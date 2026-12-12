@@ -306,6 +306,12 @@ function LessonView({ meta, content }: { meta: LessonMeta; content: LessonConten
                         </button>
                       )}
                       <span className="continue-meta">Section {i + 1} of {total}</span>
+                      {/* Looking through a lesson is not reading it: this shows the rest and records nothing. */}
+                      {nextSec && (
+                        <button className="link-btn continue-browse" onClick={() => setShown(total)}>
+                          Just looking? Show the whole lesson
+                        </button>
+                      )}
                     </div>
                   )}
                 </section>

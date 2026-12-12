@@ -168,6 +168,25 @@ export function reduce(course: Course, eventsIn: readonly ProgressEvent[]): Lear
     }
   };
 
+  // Looking through a lesson is not studying it. Time on a lesson's page counts only on a day when the
+  // learner also did something in that lesson (read a section through, answered, revealed, ticked a lab
+  // step, wrote a note); until then it waits here, and is dropped if nothing follows that day.
+  const held = new Map<string, number>();
+  const engaged = new Set<string>();
+  const countTime = (lesson: string | undefined, t: number, ms: number) => {
+    if (lesson && course.lessons[lesson]) L(lesson).timeMs += ms;
+    D(t).ms += ms;
+    state.totals.ms += ms;
+  };
+  const engage = (lesson: string, t: number) => {
+    const key = `${lesson}|${dayKey(t)}`;
+    if (engaged.has(key)) return;
+    engaged.add(key);
+    const ms = held.get(key);
+    if (ms) countTime(lesson, t, ms);
+    held.delete(key);
+  };
+
   for (const e of events) {
     if (e.type === "setting") {
       state.settings[e.key] = e.value;
@@ -177,6 +196,8 @@ export function reduce(course: Course, eventsIn: readonly ProgressEvent[]): Lear
     state.events++;
     state.firstAt ??= e.t;
     state.lastAt = e.t;
+
+    if (e.type !== "time" && e.type !== "frr_done" && e.lesson && course.lessons[e.lesson]) engage(e.lesson, e.t);
 
     switch (e.type) {
       case "section_read": {
@@ -294,9 +315,10 @@ export function reduce(course: Course, eventsIn: readonly ProgressEvent[]): Lear
         break;
       }
       case "time": {
-        if (e.lesson && course.lessons[e.lesson]) L(e.lesson).timeMs += e.ms;
-        D(e.t).ms += e.ms;
-        state.totals.ms += e.ms;
+        const key = `${e.lesson}|${dayKey(e.t)}`;
+        const page = (e.scope === "read" || e.scope === "lab") && e.lesson && course.lessons[e.lesson];
+        if (page && !engaged.has(key)) held.set(key, (held.get(key) ?? 0) + e.ms);
+        else countTime(e.lesson, e.t, e.ms);
         break;
       }
       case "note": {

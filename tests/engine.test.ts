@@ -57,6 +57,23 @@ describe("state reducer", () => {
     expect(s.totals.mastered).toBe(0);
   });
 
+  test("time on a lesson's page counts only on a day the learner did something in it", () => {
+    const MIN = 60_000;
+    // Day 1: ten minutes looking through lesson a, nothing else. Day 2: five minutes, and a section read.
+    const s = reduce(course, [
+      ev(T0, { type: "time", scope: "read", lesson: "a", ms: 10 * MIN }),
+      ev(T0 + DAY, { type: "time", scope: "read", lesson: "a", ms: 3 * MIN }),
+      ev(T0 + DAY + 1000, { type: "section_read", lesson: "a", section: "s1" }),
+      ev(T0 + DAY + 2000, { type: "time", scope: "read", lesson: "a", ms: 2 * MIN }),
+      ev(T0 + DAY + 3000, { type: "time", scope: "read", lesson: "c", ms: 4 * MIN }),
+      ev(T0 + DAY + 4000, { type: "time", scope: "practice", lesson: "c", ms: 1 * MIN }),
+    ]);
+    expect(s.lessons.a!.timeMs).toBe(5 * MIN);
+    expect(s.lessons.c?.timeMs ?? 0).toBe(1 * MIN);
+    expect(s.totals.ms).toBe(6 * MIN);
+    expect(lessonStatus(course, s, "c", T0 + DAY)).not.toBe("in-progress");
+  });
+
   test("reading marks pages; passing practice masters and unlocks", () => {
     const events = [
       ev(T0, { type: "section_read", lesson: "a", section: "s1" }),
