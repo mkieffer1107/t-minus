@@ -134,7 +134,7 @@ export function EarthStage({ actions }: { actions: ReactNode }) {
       <CraftDrawing craft={craft} treatment={treatment} w={w} h={h} />
       <h1 className="sr-only">T-MINUS</h1>
       {/* Keyed on the window size: a browser can keep painting the lettering at its old size after only the font size changes. */}
-      <Name key={`${w}x${h}`} w={w} h={h} limb={limb} straight={devParam("name") === "straight"} />
+      <Name key={`${w}x${h}`} w={w} h={h} limb={limb} straight={devParam("name") === "straight"} still={reduced} />
       <button type="button" className="stage-menu" onClick={openMenu} aria-label="Menu">
         <Icon name="menu" size={18} />
       </button>
@@ -178,7 +178,7 @@ function CraftDrawing({ craft, treatment, w, h }: { craft: Craft; treatment: str
 }
 
 /** The name, flat, in the pixel face, on an arc just above the Earth's limb (or straight, to compare). */
-function Name({ w, h, limb, straight }: { w: number; h: number; limb: [number, number][]; straight: boolean }) {
+function Name({ w, h, limb, straight, still }: { w: number; h: number; limb: [number, number][]; straight: boolean; still: boolean }) {
   if (limb.length < 2) return null;
   const tall = w < h * 1.15;
   // In a short window the limb is steep where there is room for the word: set it smaller and straight.
@@ -212,24 +212,46 @@ function Name({ w, h, limb, straight }: { w: number; h: number; limb: [number, n
       </svg>
     );
   }
-  // The baseline: the limb, raised by the gap; the text's centre sits over cx.
-  const pts = limb.map(([x, y]) => [x, y - gap] as const);
+  // The baseline: the limb, raised by the gap; the text's centre sits over cx. The line runs on past both
+  // edges of the window, so that lettering leaving the picture slides out of it whole.
+  const over = Math.min(0.7, wordW / w);
+  const pts = limbLine(w, h, 48, over).filter(([, y]) => Number.isFinite(y)).map(([x, y]) => [x, y - gap] as const);
   const d = "M" + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
-  let along = 0;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [x0, y0] = pts[i]!, [x1, y1] = pts[i + 1]!;
-    const seg = Math.hypot(x1 - x0, y1 - y0);
-    if (cx >= x1) along += seg;
-    else if (cx > x0) along += seg * ((cx - x0) / (x1 - x0));
-  }
+  /** Distance along the baseline to the point above x. */
+  const alongTo = (x: number) => {
+    let s = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i]!, [x1, y1] = pts[i + 1]!;
+      const seg = Math.hypot(x1 - x0, y1 - y0);
+      if (x >= x1) s += seg;
+      else if (x > x0) s += seg * ((x - x0) / (x1 - x0));
+    }
+    return s;
+  };
+  const along = alongTo(cx);
+  // The name goes slowly round the limb, as if in orbit: out at one edge of the window while its twin comes
+  // in at the other, one window's width behind. Only where the window is wide enough to hold the word a few
+  // times over (on a phone the word nearly fills the width, and would be cut by an edge most of the time).
+  const lap = alongTo(w) - alongTo(0);
+  const orbit = !still && lap > wordW * 2.6;
+  const dur = `${(lap / 9).toFixed(1)}s`; // nine pixels a second
   return (
     <svg className="stage-name-svg" viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
       <path id="stage-name-arc" d={d} fill="none" />
       <text style={{ fontSize: size }}>
         <textPath href="#stage-name-arc" startOffset={along} textAnchor="middle">
           T-MINUS
+          {orbit && <animate attributeName="startOffset" from={along} to={along + lap} dur={dur} repeatCount="indefinite" />}
         </textPath>
       </text>
+      {orbit && (
+        <text style={{ fontSize: size }}>
+          <textPath href="#stage-name-arc" startOffset={along - lap} textAnchor="middle">
+            T-MINUS
+            <animate attributeName="startOffset" from={along - lap} to={along} dur={dur} repeatCount="indefinite" />
+          </textPath>
+        </text>
+      )}
     </svg>
   );
 }

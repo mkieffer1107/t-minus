@@ -10,14 +10,15 @@
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#131414" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f5f0" />
     <script>
-      // Apply the theme before first paint: the saved choice, or the system setting.
+      // Apply the theme before first paint: the saved choice (light, dark, or "system" to follow the device); light if none.
       try {
         var t = localStorage.getItem("tminus.theme");
-        if (t !== "paper" && t !== "night") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "paper";
+        if (t === "system") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "paper";
+        if (t !== "night") t = "paper";
         document.documentElement.dataset.theme = t;
+        if (t === "night") document.querySelector('meta[name="theme-color"]').content = "#131414";
       } catch (e) {}
     </script>
   </head>

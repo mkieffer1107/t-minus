@@ -40,7 +40,7 @@ export function cameraAxes(s: Shot): { right: V3; up: V3; back: V3 } {
  * Where the Earth's edge crosses the frame: for each of `n + 1` columns from left to right, the height
  * of the limb in CSS pixels from the top (NaN where the column misses the Earth entirely).
  */
-export function limbLine(width: number, height: number, n = 24): [number, number][] {
+export function limbLine(width: number, height: number, n = 24, over = 0): [number, number][] {
   const s = shotFor(width / height);
   const { right, up, back } = cameraAxes(s);
   const tanY = Math.tan((s.fovy * DEG) / 2);
@@ -56,11 +56,13 @@ export function limbLine(width: number, height: number, n = 24): [number, number
   };
   const out: [number, number][] = [];
   for (let i = 0; i <= n; i++) {
-    const nx = (i / n) * 2 - 1;
+    // `over` carries the line past both edges of the window, by that share of its width.
+    const fx = -over + (i / n) * (1 + 2 * over);
+    const nx = fx * 2 - 1;
     // Search downward from well above the frame for the first ray that meets the Earth.
     let lo = 3, hi = -3; // ndc y: lo misses, hi hits
     if (!hits(nx, hi) || hits(nx, lo)) {
-      out.push([(i / n) * width, NaN]);
+      out.push([fx * width, NaN]);
       continue;
     }
     for (let k = 0; k < 30; k++) {
@@ -68,7 +70,7 @@ export function limbLine(width: number, height: number, n = 24): [number, number
       if (hits(nx, mid)) hi = mid;
       else lo = mid;
     }
-    out.push([(i / n) * width, ((1 - hi) / 2) * height]);
+    out.push([fx * width, ((1 - hi) / 2) * height]);
   }
   return out;
 }

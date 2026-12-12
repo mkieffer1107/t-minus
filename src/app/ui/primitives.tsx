@@ -149,7 +149,7 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
 // ───────────────────────────── theme ─────────────────────────────
 
 export type Theme = "night" | "paper";
-/** What the reader chose: a theme, or "system" (follow the device's light/dark setting — the default). */
+/** What the reader chose: a theme, or "system" (follow the device's light/dark setting). Light until they choose. */
 export type ThemeChoice = Theme | "system";
 
 const systemTheme = (): Theme => (typeof matchMedia !== "undefined" && matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "paper");
@@ -162,19 +162,20 @@ export function getTheme(): Theme {
 export function getThemeChoice(): ThemeChoice {
   try {
     const t = localStorage.getItem("tminus.theme");
-    return t === "paper" || t === "night" ? t : "system";
+    return t === "night" || t === "system" ? t : "paper";
   } catch {
-    return "system";
+    return "paper";
   }
 }
 
 const THEME_EVENT = "tminus:theme";
 
 export function setThemeChoice(choice: ThemeChoice) {
-  document.documentElement.dataset.theme = choice === "system" ? systemTheme() : choice;
+  const theme = choice === "system" ? systemTheme() : choice;
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "night" ? "#131414" : "#f7f5f0");
   try {
-    if (choice === "system") localStorage.removeItem("tminus.theme");
-    else localStorage.setItem("tminus.theme", choice);
+    localStorage.setItem("tminus.theme", choice);
   } catch {
     /* ignore */
   }
