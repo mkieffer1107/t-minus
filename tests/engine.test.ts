@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { computePlan } from "../src/core/engine/plan";
 import { advanceQueue, buildLessonQueue, sessionScore, type ItemResult } from "../src/core/engine/practice";
+import { buildMixQueue, mixCounts, mixPool } from "../src/core/engine/mix";
 import { DAY, applyImplicit, applyReview, initSrs } from "../src/core/engine/srs";
 import { isDue, lessonStatus, reduce } from "../src/core/engine/state";
 import { buildReport, renderReport } from "../src/core/report";
@@ -280,5 +281,52 @@ describe("report", () => {
     const md = renderReport(r);
     expect(md).toContain("# Test — learner progress report");
     expect(md).toContain("Why does the sign flip?");
+  });
+});
+
+describe("mixed practice", () => {
+  const course = makeCourse();
+  const terms: [string, string, string][] = [["ta", "a", "s1"], ["tb", "a", "s2"], ["tc", "c", "s1"]];
+  const attempt = (t: number, lessonId: string, problem: string, credit: number) => ev(t, { type: "attempt", lesson: lessonId, problem, seed: 1, ctx: "mix", credit, tries: 1, ms: 1000 });
+
+  test("only what has been studied is open, section by section", () => {
+    expect(mixPool(course, reduce(course, []), terms, T0)).toEqual([]);
+    const s = reduce(course, [ev(T0, { type: "section_read", lesson: "a", section: "s1" })]);
+    const pool = mixPool(course, s, terms, T0 + 1000);
+    expect(pool.map((c) => `${c.kind}:${c.lesson}:${c.id}`).sort()).toEqual(["problem:a:p1", "problem:a:p2", "term:a:ta"]);
+    expect(pool.every((c) => c.state === "new")).toBe(true);
+    expect(mixPool(course, s, terms, T0 + 1000, false).some((c) => c.kind === "term")).toBe(false);
+  });
+
+  test("a right answer comes round at widening gaps; a miss comes straight back", () => {
+    const base = [ev(T0, { type: "section_read", lesson: "a", section: "s1" })];
+    const once = reduce(course, [...base, attempt(T0 + 1000, "a", "p1", 1)]);
+    const p1 = (s: ReturnType<typeof reduce>, now: number) => mixPool(course, s, terms, now).find((c) => c.id === "p1")!;
+    expect(p1(once, T0 + 0.5 * DAY).state).toBe("later");
+    expect(p1(once, T0 + 1.5 * DAY).state).toBe("due");
+    const twice = reduce(course, [...base, attempt(T0 + 1000, "a", "p1", 1), attempt(T0 + 2 * DAY, "a", "p1", 1)]);
+    expect(p1(twice, T0 + 4 * DAY).state).toBe("later");
+    expect(p1(twice, T0 + 5.5 * DAY).state).toBe("due");
+    const missed = reduce(course, [...base, attempt(T0 + 1000, "a", "p1", 1), attempt(T0 + 2 * DAY, "a", "p1", 0.5)]);
+    expect(p1(missed, T0 + 2 * DAY + 60_000).state).toBe("missed");
+    const recalled = reduce(course, [...base, ev(T0 + 2000, { type: "recall", lesson: "a", term: "ta", correct: true, ms: 900 })]);
+    expect(mixPool(course, recalled, terms, T0 + 3000).find((c) => c.id === "ta")!.state).toBe("later");
+    expect(recalled.totals.problems).toBe(1);
+  });
+
+  test("a session puts missed and due items first and keeps multiple choice to a share", () => {
+    const s = reduce(course, [
+      pass(T0, "a"), pass(T0 + 1000, "c"),
+      attempt(T0 + 2000, "a", "p3", 0), attempt(T0 + 3000, "c", "p2", 1),
+    ]);
+    const now = T0 + 2 * DAY;
+    const pool = mixPool(course, s, terms, now);
+    expect(mixCounts(pool)).toMatchObject({ missed: 1, due: 1, problems: 10, terms: 3, lessons: 2 });
+    const q = buildMixQueue(pool, makeRng(7), 6);
+    expect(q.length).toBe(6);
+    expect(q.filter((i) => i.term).length).toBe(2);
+    expect(q.some((i) => i.lesson === "a" && i.problem === "p3")).toBe(true);
+    expect(q.some((i) => i.lesson === "c" && i.problem === "p2")).toBe(true);
+    expect(new Set(q.map((i) => i.term ?? `${i.lesson}/${i.problem}`)).size).toBe(6);
   });
 });

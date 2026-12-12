@@ -1,6 +1,6 @@
 /** The course graph (bundled) and loaders for per-lesson content (fetched on demand). */
 import { useEffect, useState } from "react";
-import type { Course, FigureBundle, FigureIndex, GlossaryEntry, LessonContent, LessonMeta, PartMeta, SearchItem } from "../core/types";
+import type { Course, FigureBundle, FigureIndex, GlossaryEntry, LessonContent, LessonMeta, PartMeta, SearchItem, TermIndex } from "../core/types";
 import courseJson from "../generated/course.json";
 
 export const course = courseJson as unknown as Course;
@@ -68,6 +68,15 @@ export function loadGlossary(): Promise<GlossaryEntry[]> {
 let searchCache: Promise<SearchItem[]> | null = null;
 export function loadSearch(): Promise<SearchItem[]> {
   return (searchCache ??= getJson<SearchItem[]>("search.json"));
+}
+
+let termIndexCache: Promise<TermIndex> | null = null;
+/** Which lesson and section introduce each glossary term (the Practice page). */
+export function loadTermIndex(): Promise<TermIndex> {
+  return (termIndexCache ??= getJson<TermIndex>("terms.json").catch((e) => {
+    termIndexCache = null;
+    throw e;
+  }));
 }
 
 let figuresCache: Promise<FigureIndex> | null = null;

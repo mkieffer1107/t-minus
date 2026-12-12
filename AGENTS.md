@@ -63,6 +63,8 @@ prints concrete variants with answers and worked solutions (generation is determ
 - **Part reviews.** When all core lessons of a part are mastered, a mixed quiz (one problem per lesson) decides whether the part is complete (`GO`; the engine calls this review `frr`); misses go straight into the review queue.
 - **What is counted.** Lessons mastered and the hours of material they stand for (each lesson's `minutes`). There is no score.
 
+- **Mixed practice.** The Practice page (`#/practice`) draws ten questions from every section the learner has read, mastered or not: problems, and up to three multiple-choice questions on glossary terms, which are made from the glossary and are not authored. Each problem and term keeps its own streak and comes round at 1, 3, 7, 16, 35, 75 days; a miss comes straight back. Its attempts carry `ctx: "mix"` and its vocabulary answers are `recall` events. It changes neither mastery nor the lesson review schedule. Code: `src/core/engine/mix.ts`.
+
 The code for all of this is small and readable: [src/core/engine/](src/core/engine/) (`state.ts`, `srs.ts`, `plan.ts`, `practice.ts`), tested in [tests/engine.test.ts](tests/engine.test.ts).
 
 ## 2. Adjusting the course

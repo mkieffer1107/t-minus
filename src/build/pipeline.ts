@@ -19,7 +19,7 @@ import { parse as parseYaml } from "yaml";
 import { instantiate } from "../core/problem";
 import type {
   Block, CodeStepBlock, Course, FigureBundle, FigureIndex, GlossaryEntry, Inline, LessonContent, LessonKind, LessonMeta, LessonTier,
-  PartMeta, ProblemTemplate, SearchItem, TermKind, TermShort,
+  PartMeta, ProblemTemplate, SearchItem, TermIndex, TermKind, TermShort,
 } from "../core/types";
 import { lessonFigures, widgetLabel, widgetTitle } from "../core/figures";
 import { Diagnostics } from "./diagnostics";
@@ -75,6 +75,33 @@ export interface BuildResult {
   /** The figure index and each part's drawings (see figure-index.ts). */
   figures: { index: FigureIndex; drawings: Map<string, FigureBundle> } | null;
   stats: { lessons: number; ready: number; problems: number; terms: number; minutes: number; words: number; widgets: number };
+}
+
+/** Each term with the lesson that introduces it and the first section of that lesson to use it (the Practice page). */
+export function termIndex(contents: Map<string, LessonContent>): TermIndex {
+  const out: TermIndex = [];
+  for (const content of contents.values()) {
+    // A question needs three other terms from the same lesson to choose among.
+    if (Object.keys(content.terms).length < 4) continue;
+    const mine = new Set(Object.values(content.terms).filter((t) => t.lesson === content.id).map((t) => t.id));
+    const walk = (node: unknown, found: Set<string>) => {
+      if (Array.isArray(node)) for (const n of node) walk(n, found);
+      else if (node && typeof node === "object") {
+        const o = node as Record<string, unknown>;
+        if (o.t === "term" && typeof o.id === "string") found.add(o.id);
+        for (const v of Object.values(o)) if (v && typeof v === "object") walk(v, found);
+      }
+    };
+    for (const section of content.sections) {
+      const found = new Set<string>();
+      walk(section.blocks, found);
+      for (const id of found) {
+        if (!mine.delete(id)) continue;
+        out.push([id, content.id, section.id]);
+      }
+    }
+  }
+  return out;
 }
 
 function readYaml(file: string, diag: Diagnostics): unknown {
@@ -593,6 +620,7 @@ export function emitContent(result: BuildResult) {
   for (const f of readdirSync(lessonsDir)) if (!keep.has(f)) rmSync(join(lessonsDir, f));
   writeJson(join(pub, "glossary.json"), result.glossary);
   writeJson(join(pub, "search.json"), result.search);
+  writeJson(join(pub, "terms.json"), termIndex(result.contents));
   if (result.figures) {
     writeJson(join(pub, "figures.json"), result.figures.index);
     const figDir = join(pub, "figures");

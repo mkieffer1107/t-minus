@@ -222,6 +222,9 @@ export interface TermShort {
   lesson?: string;
 }
 
+/** For the Practice page: each glossary term a lesson introduces, with that lesson and the first of its sections to use the term. */
+export type TermIndex = Array<[term: string, lesson: string, section: string]>;
+
 export type TermKind = "term" | "law" | "theorem" | "equation" | "unit" | "method" | "device";
 
 export interface GlossaryEntry extends TermShort {
@@ -298,7 +301,7 @@ export interface FigureIndex {
 
 // ───────────────────────────── progress events ─────────────────────────────
 
-export type AttemptContext = "quick" | "practice" | "repair" | "review" | "frr" | "drill";
+export type AttemptContext = "quick" | "practice" | "repair" | "review" | "frr" | "drill" | "mix";
 
 interface EventBase {
   /** Globally unique id. */
@@ -335,6 +338,8 @@ export type ProgressEvent = EventBase &
         mode: "practice" | "testout" | "retry";
       }
     | { type: "review_done"; lesson: string; session: string; score: number }
+    /** A multiple-choice question on a glossary term, on the Practice page. `lesson` is the lesson that introduces the term. */
+    | { type: "recall"; lesson: string; term: string; correct: boolean; ms: number; session?: string }
     | { type: "frr_done"; part: string; session: string; score: number; passed: boolean; missed: string[] }
     | { type: "lab_step"; lesson: string; step: string; done: boolean }
     | { type: "lab_measure"; lesson: string; measure: string; value: string }

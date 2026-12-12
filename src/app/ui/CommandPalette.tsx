@@ -14,6 +14,7 @@ const GO: { title: string; to: string }[] = [
   { title: "Contents", to: "/contents" },
   { title: "Map", to: "/map" },
   { title: "Review", to: "/review" },
+  { title: "Practice", to: "/practice" },
   { title: "Labs", to: "/labs" },
   { title: "Figures", to: "/figures" },
   { title: "Glossary", to: "/glossary" },

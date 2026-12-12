@@ -7,13 +7,16 @@ import {
   advanceQueue, buildDrillItem, buildFrrQueue, buildLessonQueue, buildReviewItem, isStruggling, passed, sessionScore, weakSections,
   type ItemResult, type QueueItem, type SessionMode,
 } from "../../core/engine/practice";
+import { buildMixQueue, mixCounts, mixPool } from "../../core/engine/mix";
 import { lessonStatus, prereqsMet } from "../../core/engine/state";
 import { instantiate } from "../../core/problem";
 import { makeRng, randomSeed, uid } from "../../core/rng";
-import type { AttemptContext, LessonContent, ProblemInstance } from "../../core/types";
+import type { AttemptContext, LessonContent, ProblemInstance, TermIndex } from "../../core/types";
 import { ContentProvider, type ContentCtx } from "../content/Blocks";
 import { ProblemCard, type ProblemOutcome } from "../content/ProblemCard";
-import { course, getPart, lessonNumber, loadLesson, partNumber } from "../course";
+import { capitalize } from "../content/Term";
+import { makeTermCard, TermChoice } from "../content/TermChoice";
+import { course, getPart, lessonNumber, loadLesson, loadTermIndex, partNumber } from "../course";
 import { Link, navigate, useRoute } from "../router";
 import { store, useActiveTime, useLearner, usePlan } from "../store";
 import { Icon } from "../ui/Icon";
@@ -67,7 +70,7 @@ function SessionRunner({ mode, title, subtitle, initialQueue, adaptive = false, 
   const item = queue[index];
   const content = item ? contents?.get(item.lesson) : undefined;
   const inst = useMemo<ProblemInstance | null>(() => {
-    if (!item || !content) return null;
+    if (!item || !content || item.term) return null;
     const tpl = content.problems.find((p) => p.id === item.problem);
     if (!tpl) return null;
     try {
@@ -76,6 +79,8 @@ function SessionRunner({ mode, title, subtitle, initialQueue, adaptive = false, 
       return null;
     }
   }, [item, content]);
+
+  const termCard = useMemo(() => (item?.term && content ? makeTermCard(content, item.term, item.seed) : null), [item, content]);
 
   const ctx = useMemo<ContentCtx>(
     () => ({ lessonId: item?.lesson, terms: content?.terms ?? {}, termMode: "popover" }),
@@ -86,14 +91,16 @@ function SessionRunner({ mode, title, subtitle, initialQueue, adaptive = false, 
 
   const handleDone = (o: ProblemOutcome) => {
     if (!item) return;
-    const result: ItemResult = { item, credit: o.credit, tries: o.tries, ms: o.ms };
+    const result: ItemResult = { item, credit: o.credit, tries: o.tries, ms: o.ms, ...(termCard ? { label: capitalize(termCard.term.term) } : {}) };
     const next = [...results, result];
     setResults(next);
     const attemptCtx: AttemptContext = item.repair ? "repair" : mode === "retry" || mode === "testout" ? "practice" : (mode as AttemptContext);
-    store.log({
-      type: "attempt", lesson: item.lesson, problem: item.problem, seed: item.seed, ctx: attemptCtx,
-      credit: o.credit, tries: o.tries, ms: o.ms, given: o.given, session: sessionId,
-    });
+    if (item.term) store.log({ type: "recall", lesson: item.lesson, term: item.term, correct: o.credit === 1, ms: o.ms, session: sessionId });
+    else
+      store.log({
+        type: "attempt", lesson: item.lesson, problem: item.problem, seed: item.seed, ctx: attemptCtx,
+        credit: o.credit, tries: o.tries, ms: o.ms, given: o.given, session: sessionId,
+      });
     onAnswer?.(result, next);
     let q = queue;
     if (adaptive) {
@@ -118,9 +125,9 @@ function SessionRunner({ mode, title, subtitle, initialQueue, adaptive = false, 
 
   // A problem that cannot be generated is skipped rather than blocking the session.
   useEffect(() => {
-    if (contents && item && !inst && !answered) handleNext();
+    if (contents && item && !inst && !termCard && !answered) handleNext();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [contents, item, inst]);
+  }, [contents, item, inst, termCard]);
 
   if (error) return <div className="page"><Empty title="Could not load the problems" icon="alert">{error}</Empty></div>;
   if (!initialQueue.length) return <div className="page"><Empty title="Nothing to practice here yet" icon="compass" /></div>;
@@ -156,7 +163,7 @@ function SessionRunner({ mode, title, subtitle, initialQueue, adaptive = false, 
       <div className="session-body">
         {finished ? (
           finished
-        ) : !contents || !inst ? (
+        ) : !contents || (!inst && !termCard) ? (
           <Spinner label="Preparing problems…" />
         ) : (
           <ContentProvider value={ctx}>
@@ -172,13 +179,23 @@ function SessionRunner({ mode, title, subtitle, initialQueue, adaptive = false, 
                 (opens in a new tab) before going on.
               </p>
             )}
+            {termCard ? (
+              <TermChoice
+                key={`${index}-${item!.seed}`}
+                card={termCard}
+                kicker={`${lessonNumber(item!.lesson)} ${course.lessons[item!.lesson]?.title ?? ""}`}
+                onDone={handleDone}
+                onNext={handleNext}
+                nextLabel={index + 1 < queue.length ? "Next" : "See results"}
+              />
+            ) : (
             <ProblemCard
               key={`${index}-${item!.seed}`}
-              inst={inst}
+              inst={inst!}
               kicker={
                 item!.repair
                   ? "Second look: a fresh version of one you missed"
-                  : mode === "review" || mode === "frr"
+                  : mode === "review" || mode === "frr" || mode === "mix"
                     ? `${lessonNumber(item!.lesson)} ${course.lessons[item!.lesson]?.title ?? ""}`
                     : endless
                       ? `Problem ${index + 1}`
@@ -189,6 +206,7 @@ function SessionRunner({ mode, title, subtitle, initialQueue, adaptive = false, 
               onNext={handleNext}
               nextLabel={index + 1 < queue.length ? "Next problem" : endless ? "Finish" : "See results"}
             />
+            )}
             {answered && endless && (
               <div className="session-end-link">
                 <button className="link-btn" onClick={() => setFinished(summary(results, sessionId))}>End this drill</button>
@@ -216,10 +234,10 @@ function ResultList({ results }: { results: ItemResult[] }) {
             <span className="result-n">{i + 1}</span>
             <span className="result-name">
               {r.item.repair ? "Second look: " : ""}
-              {sec?.title ?? meta?.title}
-              <span className="dim"> · level {r.item.level}</span>
+              {r.label ?? sec?.title ?? meta?.title}
+              <span className="dim"> · {r.item.term ? "vocabulary" : `level ${r.item.level}`}</span>
             </span>
-            <span className="result-state">{r.credit === 1 ? "first try" : r.credit > 0 ? "second try" : "missed"}</span>
+            <span className="result-state">{r.credit === 1 ? (r.item.term ? "right" : "first try") : r.credit > 0 ? "second try" : "missed"}</span>
             {r.credit < 1 && sec ? (
               <Link to={`/lesson/${r.item.lesson}?s=${sec.id}`} className="lesson-link result-link">Re-read</Link>
             ) : <span className="result-link" />}
@@ -642,3 +660,113 @@ export function FrrPage({ id }: { id: string }) {
     />
   );
 }
+
+// ───────────────────────────── mixed practice ─────────────────────────────
+
+/** Practice on anything already studied: problems and vocabulary, chosen by how each has gone before. */
+export function MixPage() {
+  const learner = useLearner();
+  const [terms, setTerms] = useState<TermIndex | null>(null);
+  const [session, setSession] = useState<QueueItem[] | null>(null);
+  const [round, setRound] = useState(0);
+  useEffect(() => {
+    let live = true;
+    loadTermIndex().then((t) => live && setTerms(t), () => live && setTerms([]));
+    return () => {
+      live = false;
+    };
+  }, []);
+  const withTerms = learner.settings.practiceTerms !== false;
+  const pool = useMemo(() => mixPool(course, learner, terms ?? [], Date.now(), withTerms), [learner, terms, withTerms]);
+  const counts = mixCounts(pool);
+  const start = () => {
+    const q = buildMixQueue(mixPool(course, store.getSnapshot().state, terms ?? [], Date.now(), withTerms), makeRng(randomSeed()), MIX_LENGTH);
+    if (!q.length) return;
+    setRound((r) => r + 1);
+    setSession(q);
+  };
+
+  if (session) {
+    return (
+      <SessionRunner
+        key={round}
+        mode="mix"
+        title="Practice"
+        subtitle={`${session.length} question${session.length === 1 ? "" : "s"} from what you have studied`}
+        initialQueue={session}
+        exitTo="/practice"
+        summary={(results) => (
+          <div className="summary">
+            <SummaryHead kicker="Practice" title={`${results.length} question${results.length === 1 ? "" : "s"} done`}>
+              <p className="summary-score">{scoreLine(results)}</p>
+              <p>What you got right will come round again after a longer gap; what you missed comes back in the next session.</p>
+            </SummaryHead>
+            <section className="summary-block">
+              <span className="kicker">Question by question</span>
+              <ResultList results={results} />
+            </section>
+            <div className="summary-actions">
+              <Button onClick={() => setSession(null)}>Done</Button>
+              <Button variant="primary" onClick={() => start()}>Another {MIX_LENGTH}</Button>
+            </div>
+          </div>
+        )}
+      />
+    );
+  }
+
+  const waiting = counts.missed + counts.due;
+
+  return (
+    <div className="page page-narrow review-page">
+      <header className="page-head">
+        <span className="kicker">Spaced repetition</span>
+        <h1>Practice</h1>
+        <p>
+          Questions from everything you have read so far, mastered or not: problems with fresh numbers, and some multiple choice on
+          the vocabulary. What you get right comes round again after a longer gap each time (a day, then 3, 7, 16, 35 and 75 days);
+          what you miss comes straight back.
+        </p>
+      </header>
+
+      <section className="review-now">
+        {terms === null ? (
+          <Spinner />
+        ) : pool.length === 0 ? (
+          <p>
+            <strong>Nothing to practice yet.</strong> Read a section of a lesson through and its problems and terms will appear here.{" "}
+            <Link to="/contents" className="text-link">Contents</Link>
+          </p>
+        ) : (
+          <>
+            <p>
+              <strong>
+                {waiting > 0 ? `${waiting} ${waiting === 1 ? "question is" : "questions are"} due.` : counts.new > 0 ? "Nothing is due." : "Nothing is due, and you have tried everything."}
+              </strong>{" "}
+              {waiting === 0 && counts.new > 0 && `${counts.new} you have not tried yet. `}
+              {waiting === 0 && counts.new === 0 && "A session now would repeat what comes round soonest. "}
+              The pool is {counts.problems} kind{counts.problems === 1 ? "" : "s"} of problem{counts.terms > 0 && ` and ${counts.terms} term${counts.terms === 1 ? "" : "s"}`} from{" "}
+              {counts.lessons} lesson{counts.lessons === 1 ? "" : "s"}.
+            </p>
+            <Button variant="primary" onClick={start}>
+              Start {Math.min(MIX_LENGTH, pool.length)} question{Math.min(MIX_LENGTH, pool.length) === 1 ? "" : "s"}
+            </Button>
+          </>
+        )}
+      </section>
+
+      <section className="mix-options">
+        <label className="mix-toggle">
+          <input type="checkbox" checked={withTerms} onChange={(e) => store.log({ type: "setting", key: "practiceTerms", value: e.target.checked })} />
+          <span>Include multiple choice on vocabulary (at most 3 questions in 10)</span>
+        </label>
+        <p className="dim">
+          This is separate from <Link to="/review" className="text-link">Review</Link>, which keeps mastered lessons from fading and decides when they come up again.
+          Practice does not change that schedule.
+        </p>
+      </section>
+    </div>
+  );
+}
+
+const MIX_LENGTH = 10;

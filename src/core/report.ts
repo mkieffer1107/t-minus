@@ -39,6 +39,8 @@ export interface LessonReport {
   dueInDays: number | null;
   intervalDays: number | null;
   weakest: { problem: string; attempts: number; accuracy: number }[];
+  /** Glossary terms last answered wrongly in mixed practice (the Practice page). */
+  missedTerms: string[];
 }
 
 export interface Report {
@@ -113,6 +115,7 @@ export function buildReport(course: Course, events: readonly ProgressEvent[], no
         .map(([problem, s]) => ({ problem, attempts: s.n, accuracy: s.credit / s.n }))
         .sort((a, b) => a.accuracy - b.accuracy)
         .slice(0, 4),
+      missedTerms: Object.entries(ls.recalls).filter(([, s]) => s.n > 0 && s.run === 0).map(([term]) => term),
     });
   }
 
@@ -289,7 +292,7 @@ export function renderReport(r: Report): string {
   if (r.struggles.length) {
     L.push("## Struggles");
     for (const st of r.struggles) {
-      L.push(`- **${st.title}** (\`${st.id}\`, ${st.status}): ${st.why.join("; ")}${st.weakest.length ? ` — weakest: ${st.weakest.map((w) => `\`${w.problem}\` ${pct(w.accuracy)} of ${w.attempts}`).join(", ")}` : ""}`);
+      L.push(`- **${st.title}** (\`${st.id}\`, ${st.status}): ${st.why.join("; ")}${st.weakest.length ? ` — weakest: ${st.weakest.map((w) => `\`${w.problem}\` ${pct(w.accuracy)} of ${w.attempts}`).join(", ")}` : ""}${st.missedTerms.length ? ` — terms missed: ${st.missedTerms.map((t) => `\`${t}\``).join(", ")}` : ""}`);
     }
     L.push("");
   }

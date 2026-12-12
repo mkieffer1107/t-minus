@@ -28,6 +28,7 @@ const LogPage = page(miscPages, "LogPage");
 const SettingsPage = page(miscPages, "SettingsPage");
 const WidgetGallery = page(miscPages, "WidgetGallery");
 const DrillPage = page(practicePages, "DrillPage");
+const MixPage = page(practicePages, "MixPage");
 const FrrPage = page(practicePages, "FrrPage");
 const PracticePage = page(practicePages, "PracticePage");
 const ReviewPage = page(practicePages, "ReviewPage");
@@ -88,6 +89,9 @@ export function App() {
       break;
     case "review":
       view = <ReviewPage />;
+      break;
+    case "mix":
+      view = <MixPage />;
       break;
     case "drill":
       view = <DrillPage key={id} id={id} />;

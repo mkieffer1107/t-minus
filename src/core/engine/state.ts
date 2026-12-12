@@ -19,6 +19,15 @@ export interface TemplateStat {
   misses: number;
   last: number;
   lastCredit: number;
+  /** Right first time, this many times running (0 after a miss). */
+  run: number;
+}
+
+/** How the learner has done on one glossary term in mixed practice. */
+export interface RecallStat {
+  n: number;
+  run: number;
+  last: number;
 }
 
 export interface Note {
@@ -44,6 +53,8 @@ export interface LessonState {
   srs: Srs | null;
   reviews: number;
   templates: Record<string, TemplateStat>;
+  /** term id → mixed-practice record */
+  recalls: Record<string, RecallStat>;
   thinks: Record<string, number>;
   steps: Record<string, boolean>;
   measures: Record<string, string>;
@@ -104,7 +115,7 @@ export function emptyLesson(id: string): LessonState {
     id, sections: {}, readAt: null,
     practice: { tries: 0, fails: 0, lastScore: null, bestScore: 0, lastAt: null },
     masteredAt: null, masteredBy: null, failedAt: null, tasksSinceFail: 0, srs: null, reviews: 0,
-    templates: {}, thinks: {}, steps: {}, measures: {}, labDoneAt: null, timeMs: 0, notes: [], lastActivity: null,
+    templates: {}, recalls: {}, thinks: {}, steps: {}, measures: {}, labDoneAt: null, timeMs: 0, notes: [], lastActivity: null,
   };
 }
 
@@ -220,8 +231,9 @@ export function reduce(course: Course, eventsIn: readonly ProgressEvent[]): Lear
         if (!course.lessons[e.lesson]) break;
         const ls = L(e.lesson);
         ls.lastActivity = e.t;
-        const s = (ls.templates[e.problem] ??= { n: 0, credit: 0, misses: 0, last: 0, lastCredit: 0 });
+        const s = (ls.templates[e.problem] ??= { n: 0, credit: 0, misses: 0, last: 0, lastCredit: 0, run: 0 });
         s.n++;
+        s.run = e.credit === 1 ? s.run + 1 : 0;
         s.credit += e.credit;
         if (e.credit < 1) s.misses++;
         s.last = e.t;
@@ -231,6 +243,21 @@ export function reduce(course: Course, eventsIn: readonly ProgressEvent[]): Lear
         d.credit += e.credit;
         state.totals.problems++;
         state.totals.credit += e.credit;
+        break;
+      }
+      case "recall": {
+        if (!course.lessons[e.lesson]) break;
+        const ls = L(e.lesson);
+        ls.lastActivity = e.t;
+        const s = (ls.recalls[e.term] ??= { n: 0, run: 0, last: 0 });
+        s.n++;
+        s.run = e.correct ? s.run + 1 : 0;
+        s.last = e.t;
+        const d = D(e.t);
+        d.problems++;
+        d.credit += e.correct ? 1 : 0;
+        state.totals.problems++;
+        state.totals.credit += e.correct ? 1 : 0;
         break;
       }
       case "practice_done": {

@@ -17,6 +17,7 @@ const TABLE = [
   ["practice", /^\/lesson\/([^/]+)\/practice$/],
   ["lesson", /^\/lesson\/([^/]+)$/],
   ["review", /^\/review$/],
+  ["mix", /^\/practice$/],
   ["drill", /^\/drill\/([^/]+)$/],
   // Part review. (The engine calls it "frr"; /frr/<id> is the old address and still works.)
   ["frr", /^\/(?:part\/([^/]+)\/review|frr\/([^/]+))$/],

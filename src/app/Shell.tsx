@@ -12,6 +12,7 @@ const NAV: { to: string; label: string; routes: RouteName[] }[] = [
   { to: "/contents", label: "Contents", routes: ["contents"] },
   { to: "/map", label: "Map", routes: ["map"] },
   { to: "/review", label: "Review", routes: ["review", "drill"] },
+  { to: "/practice", label: "Practice", routes: ["mix"] },
   { to: "/labs", label: "Labs", routes: ["labs"] },
   { to: "/figures", label: "Figures", routes: ["figures"] },
   { to: "/glossary", label: "Glossary", routes: ["glossary"] },

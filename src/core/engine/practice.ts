@@ -11,7 +11,7 @@ import type { Rng } from "../rng";
 import type { Course, LessonMeta, ProblemMeta } from "../types";
 import { PASS_SCORE, type LearnerState, type LessonState } from "./state";
 
-export type SessionMode = "practice" | "retry" | "testout" | "review" | "frr" | "drill";
+export type SessionMode = "practice" | "retry" | "testout" | "review" | "frr" | "drill" | "mix";
 
 export interface QueueItem {
   lesson: string;
@@ -21,6 +21,8 @@ export interface QueueItem {
   section: string;
   /** A second look at a missed problem; excluded from the score. */
   repair: boolean;
+  /** Mixed practice only: a multiple-choice question on this glossary term, not a problem (`problem` is then empty). */
+  term?: string;
 }
 
 export interface ItemResult {
@@ -29,6 +31,8 @@ export interface ItemResult {
   credit: number;
   tries: number;
   ms: number;
+  /** What to call the item in the results, where the section title will not do (a glossary term). */
+  label?: string;
 }
 
 export const MAX_LESSON_PROBLEMS = 7;
