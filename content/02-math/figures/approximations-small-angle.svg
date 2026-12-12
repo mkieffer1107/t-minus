@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>A sector of a circle of radius 1 with a small angle theta at its center. The arc subtended by the angle has length theta; the vertical drop from the arc's end to the horizontal radius is sine theta and is only slightly shorter than the arc; the small gap between the foot of that drop and the end of the radius is one minus cosine theta, about theta squared over two.</title>
+  <defs><marker id="approximations-small-angle-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker></defs>
+  <path d="M100,240 L520,240 A420,420 0 0 0 483.7,69.2 Z" class="tone1"/>
+  <line x1="100" y1="240" x2="520" y2="240" class="ink"/>
+  <line x1="100" y1="240" x2="483.7" y2="69.2" class="ink"/>
+  <path d="M156,240 A56,56 0 0 0 151.2,217.2" class="thin"/>
+  <text x="164" y="231" class="sym">θ</text>
+  <text x="283.9" y="146.6" class="sym" text-anchor="end">1</text>
+  <path d="M520,240 A420,420 0 0 0 483.7,69.2" class="ink c1"/>
+  <text x="530" y="156.7" class="t1">arc length θ</text>
+  <line x1="483.7" y1="69.2" x2="483.7" y2="240" class="ink c2"/>
+  <text x="473.7" y="158.6" class="t2" text-anchor="end">sin θ</text>
+  <circle cx="100" cy="240" r="2.5" class="solid"/>
+  <circle cx="483.7" cy="69.2" r="2.5" class="solid"/>
+  <line x1="100" y1="246" x2="100" y2="270" class="faint"/>
+  <line x1="483.7" y1="246" x2="483.7" y2="270" class="faint"/>
+  <line x1="520" y1="246" x2="520" y2="270" class="faint"/>
+  <line x1="103" y1="260" x2="480.7" y2="260" class="thin" marker-start="url(#approximations-small-angle-ah)" marker-end="url(#approximations-small-angle-ah)"/>
+  <text x="291.9" y="280" class="sym" text-anchor="middle">cos θ</text>
+  <line x1="485.7" y1="260" x2="518" y2="260" class="thin" marker-start="url(#approximations-small-angle-ah)" marker-end="url(#approximations-small-angle-ah)"/>
+  <text x="528" y="264" class="sym">1 − cos θ ≈ θ²/2</text>
+  <text x="100" y="40" class="quiet">drawn for θ = 24° = 0.42 rad</text>
+</svg>

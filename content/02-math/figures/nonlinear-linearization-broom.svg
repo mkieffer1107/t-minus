@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 345">
+  <title>A rod of length L stands on a hand, tilted by angle phi from the dashed vertical, with a mass at its top. The hand has an acceleration arrow u in the direction of the lean. At the mass, a weight arrow mg points down and an inertial force arrow mu points horizontally backward. Dimension lines mark the horizontal offset L sine phi and the height L cosine phi of the mass above the pivot.</title>
+  <defs><marker id="nonlinear-linearization-broom-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="nonlinear-linearization-broom-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker><marker id="nonlinear-linearization-broom-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker></defs>
+
+  <path d="M204,304 q0,-14 18,-14 h56 q18,0 18,14 v16 q0,10 -10,10 h-72 q-10,0 -10,-10 z" class="tone1 ink"/>
+  <text x="194" y="322" text-anchor="end">hand</text>
+  <line x1="310" y1="318" x2="370" y2="318" class="ink" marker-end="url(#nonlinear-linearization-broom-ah)"/>
+  <text x="376" y="322" class="sym">u</text>
+  <text x="396" y="322" class="quiet">hand's acceleration</text>
+  <line x1="250" y1="300" x2="250" y2="80" class="faint dash"/>
+  <path d="M250,240A60,60 0 0 1 270.5,243.6" class="thin"/>
+  <text x="260" y="234" class="sym">φ</text>
+  <line x1="250" y1="300" x2="321.8" y2="102.7" class="ink"/>
+  <circle cx="250" cy="300" r="3.5" class="paper ink"/>
+  <text x="299.5" y="191.5" class="sym">L</text>
+  <line x1="321.8" y1="102.7" x2="321.8" y2="172.7" class="ink c1" marker-end="url(#nonlinear-linearization-broom-ah1)"/>
+  <text x="329.8" y="168.7" class="sym t1">mg</text>
+  <line x1="321.8" y1="102.7" x2="271.8" y2="102.7" class="ink c2" marker-end="url(#nonlinear-linearization-broom-ah2)"/>
+  <text x="291.8" y="93.7" class="sym t2" text-anchor="middle">mu</text>
+  <circle cx="321.8" cy="102.7" r="10" class="tone2 ink"/>
+  <line x1="250" y1="72.7" x2="321.8" y2="72.7" class="thin c1" marker-start="url(#nonlinear-linearization-broom-ah)" marker-end="url(#nonlinear-linearization-broom-ah)"/>
+  <text x="285.9" y="64.7" text-anchor="middle" class="sym t1">L sin φ</text>
+  <line x1="361.8" y1="102.7" x2="361.8" y2="300" class="thin c2" marker-start="url(#nonlinear-linearization-broom-ah)" marker-end="url(#nonlinear-linearization-broom-ah)"/>
+  <line x1="335.8" y1="102.7" x2="367.8" y2="102.7" class="faint"/>
+  <line x1="258" y1="300" x2="367.8" y2="300" class="faint"/>
+  <text x="369.8" y="205.35" class="sym t2">L cos φ</text>
+  <text x="470" y="60" class="tag">seen from the hand</text>
+  <text x="470" y="84" class="quiet">gravity's arm tips it over</text>
+  <text x="470" y="100" class="quiet">the inertial force's arm</text>
+  <text x="470" y="116" class="quiet">tips it back</text>
+
+</svg>

@@ -1,0 +1,7 @@
+{"id": "lab-gps-solver", "path": "content/12-comms/13-lab-gps-solver.md", "prev": "content/12-comms/12-gnss.md", "note": ""}
+{"id": "channel-capacity", "path": "content/12-comms/04-channel-capacity.md", "prev": "content/12-comms/03-information-entropy.md", "note": ""}
+{"id": "capstone-design", "path": "content/14-capstone/06-capstone-design.md", "prev": "content/14-capstone/05-mars-mission.md", "note": ""}
+{"id": "space-environment", "path": "content/13-systems/01-space-environment.md", "prev": "content/12-comms/14-satellite-networks.md", "note": ""}
+{"id": "error-correction", "path": "content/12-comms/06-error-correction.md", "prev": "content/12-comms/05-modulation.md", "note": ""}
+{"id": "signals-bandwidth", "path": "content/12-comms/02-signals-bandwidth.md", "prev": "content/12-comms/01-em-waves.md", "note": ""}
+{"id": "orbital-refilling", "path": "content/14-capstone/04-orbital-refilling.md", "prev": "content/14-capstone/03-starship-flight.md", "note": ""}

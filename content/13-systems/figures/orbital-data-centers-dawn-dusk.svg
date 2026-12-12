@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>Two side views of a dawn-dusk orbit at 600 km, to scale, with sunlight from the left and the Earth's shadow extending to the right. The orbit is seen edge-on as a line. With the Sun at 90 degrees to the orbit plane the line stands on the day-night boundary and never enters the shadow. With the Sun at 60 degrees the line is tilted, and its far end dips into the shadow band, so the satellite is eclipsed for part of each orbit.</title>
+  <rect x="110" y="82" width="215" height="176" class="tone2"/>
+  <line x1="110" y1="82" x2="325" y2="82" class="thin dash"/>
+  <line x1="110" y1="258" x2="325" y2="258" class="thin dash"/>
+  <circle cx="110" cy="170" r="88" class="tone1 ink"/>
+  <line x1="110" y1="82" x2="110" y2="258" class="faint dash"/>
+  <line x1="110.0" y1="266.3" x2="110.0" y2="73.7" class="ink"/>
+  <circle cx="110.0" cy="73.7" r="2.6" class="solid"/>
+  <circle cx="110.0" cy="266.3" r="2.6" class="solid"/>
+  <line x1="116" y1="72" x2="136" y2="64" class="thin"/>
+  <text x="140" y="60">the orbit stays on the day–night line,</text>
+  <text x="140" y="75">outside the shadow</text>
+    <line x1="110" y1="170" x2="325" y2="170" class="faint dash"/>
+  <text x="22" y="34" class="strong">β = 90°</text>
+  <text x="22" y="50" class="quiet">near the equinoxes</text>
+  <rect x="450" y="82" width="215" height="176" class="tone2"/>
+  <line x1="450" y1="82" x2="665" y2="82" class="thin dash"/>
+  <line x1="450" y1="258" x2="665" y2="258" class="thin dash"/>
+  <circle cx="450" cy="170" r="88" class="tone1 ink"/>
+  <line x1="450" y1="82" x2="450" y2="258" class="faint dash"/>
+  <line x1="401.9" y1="253.4" x2="498.1" y2="86.6" class="ink"/>
+  <circle cx="498.1" cy="86.6" r="2.6" class="solid"/>
+  <circle cx="401.9" cy="253.4" r="2.6" class="solid"/>
+  <line x1="489.1" y1="102.3" x2="498.1" y2="86.6" class="ink c1"/>
+  <circle cx="498.1" cy="86.6" r="4" class="f1"/>
+  <line x1="502.1" y1="90.6" x2="570" y2="210" class="thin"/>
+  <text x="574" y="218" class="t1">this end of the orbit</text>
+  <text x="574" y="233" class="t1">is in the shadow</text>
+  <path d="M490,170 A40,40 0 0 0 470.0,135.4" class="thin"/>
+  <text x="494" y="160" class="sym">β</text>
+  <line x1="450" y1="170" x2="665" y2="170" class="faint dash"/>
+  <text x="362" y="34" class="strong">β = 60°</text>
+  <text x="362" y="50" class="quiet">near one solstice</text>
+  <text x="22" y="294" class="quiet">sunlight from the left; orbit seen edge-on, 600 km, to scale</text>
+</svg>

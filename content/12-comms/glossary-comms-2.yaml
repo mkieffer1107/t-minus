@@ -1,0 +1,324 @@
+# Glossary entries for the comms-2 batch (error correction, antennas, link budget, Deep Space Network).
+
+- id: error-correcting-code
+  term: error-correcting code
+  aka: [ECC, channel code]
+  kind: term
+  short: |
+    A rule for adding structured extra bits to a message so that the receiver can detect, and often repair, bit errors caused by noise.
+  long: |
+    A code maps $k$ message bits to $n > k$ code bits chosen so that the allowed words are far apart. Noise that flips a few bits leaves a word that is still closer to the original than to any other allowed word, so the receiver can recover it. The price is the [[code-rate]] $k/n$; the reward is [[coding-gain]].
+  see: [code-rate, hamming-distance, forward-error-correction]
+
+- id: hamming-code
+  term: Hamming code
+  aka: [Hamming(7,4)]
+  kind: method
+  short: |
+    A single-error-correcting block code whose parity bits sit at power-of-two positions; the pattern of failed checks spells the position of the flipped bit in binary.
+  long: |
+    Hamming(7,4) turns 4 data bits into 7 code bits (rate 4/7, minimum distance 3). Parity bit $p_i$ checks the positions whose binary address has bit $i$ set. The three check results form the [[syndrome]], which equals the position of a single error (0 for none). The general family is $(2^m - 1,\; 2^m - 1 - m)$.
+  see: [syndrome, parity-bit, hamming-distance]
+
+- id: code-rate
+  term: code rate
+  kind: term
+  short: |
+    The fraction $r = k/n$ of transmitted bits that carry the message, with $k$ message bits per $n$ code bits. A lower rate means more redundancy.
+  long: |
+    A rate-$\tfrac12$ code sends two coded bits per message bit, doubling the bandwidth needed at a given message rate, or halving the message rate in a fixed bandwidth. Each coded bit carries only $r$ times the energy of a message bit, so $E_s/N_0 = r\,E_b/N_0$.
+  see: [coding-gain, error-correcting-code]
+
+- id: coding-gain
+  term: coding gain
+  kind: term
+  short: |
+    The reduction in required $E_b/N_0$, in dB, that a code allows at the same bit-error rate, compared with no code.
+  long: |
+    $G_\text{coding} = (E_b/N_0)_\text{uncoded} - (E_b/N_0)_\text{coded}$ at a chosen error rate. It can be spent as lower transmit power, a smaller antenna or a higher data rate. Typical values at $10^{-5}$ error rate: about 5 dB for a constraint-length-7 convolutional code, about 7 dB with an outer Reed–Solomon code, 9 dB or more for turbo and LDPC codes.
+  see: [code-rate, shannon-limit]
+
+- id: forward-error-correction
+  term: forward error correction
+  aka: [FEC]
+  kind: method
+  short: |
+    Sending enough redundancy that the receiver can repair errors on its own, with no return channel and no resend.
+  long: |
+    The alternative is automatic repeat request (ARQ): detect errors and ask for a retransmission. FEC pays a fixed overhead but needs no feedback, which is why it is the primary error control on deep-space links, where a retransmission costs three one-way light times.
+  see: [error-correcting-code, light-time]
+
+- id: low-density-parity-check-code
+  term: LDPC code
+  aka: [low-density parity-check code, LDPC]
+  kind: term
+  short: |
+    A capacity-approaching block code defined by a sparse parity-check matrix and decoded by iterative message passing.
+  long: |
+    Invented by Robert Gallager in 1960 and revived in the 1990s, LDPC codes come within a fraction of a dB of the Shannon limit. They are used in Wi-Fi, 5G, DVB-S2 satellite television and space-link standards.
+  see: [turbo-code, coding-gain]
+
+- id: reed-solomon-code
+  term: Reed–Solomon code
+  aka: [RS code]
+  kind: term
+  short: |
+    A block code that works on multi-bit symbols (typically bytes) and corrects whole wrong symbols, which makes it strong against burst errors.
+  long: |
+    RS(255,223) adds 32 parity bytes to 223 data bytes and corrects up to 16 byte errors per block. It is widely used as an outer code behind a convolutional inner code, whose decoder tends to fail in bursts, and in CDs, QR codes and space-link standards.
+  see: [convolutional-code, error-correcting-code]
+
+- id: parity-bit
+  term: parity bit
+  kind: term
+  short: |
+    An extra bit chosen so that the number of 1s in a group of bits is even (or odd); it detects any single flipped bit.
+  long: |
+    One parity bit gives minimum distance 2: it detects one error but cannot locate it. [[hamming-code|Hamming codes]] use several overlapping parity bits so that the failed checks locate the error.
+  see: [hamming-code, hamming-distance]
+
+- id: hamming-distance
+  term: Hamming distance
+  kind: term
+  short: |
+    The number of bit positions in which two equal-length words differ.
+  long: |
+    A code's minimum distance $d_\text{min}$ is the smallest Hamming distance between two allowed words. It detects up to $d_\text{min} - 1$ errors and corrects $\lfloor (d_\text{min}-1)/2 \rfloor$.
+  see: [error-correcting-code, hamming-code]
+
+- id: syndrome
+  term: syndrome
+  kind: term
+  short: |
+    The vector of parity-check results on a received word. It is zero for a valid codeword; otherwise it identifies the error pattern.
+  long: |
+    In Hamming(7,4) the syndrome $s_4 s_2 s_1$, read as a binary number, is the position of a single flipped bit.
+  see: [hamming-code]
+
+- id: convolutional-code
+  term: convolutional code
+  kind: term
+  short: |
+    A code that works on a bit stream: each input bit produces several output bits depending on the last few inputs held in a short shift register.
+  long: |
+    Typically decoded with the Viterbi algorithm, which finds the most likely path through the register's states and uses soft decisions well. A rate-$\tfrac12$, constraint-length-7 code gives roughly 5 dB of coding gain and has flown on many deep-space missions, including Voyager.
+  see: [reed-solomon-code, coding-gain]
+
+- id: turbo-code
+  term: turbo code
+  kind: term
+  short: |
+    A code built from two simple convolutional codes separated by an interleaver, decoded by passing confidence estimates between the two decoders.
+  long: |
+    Announced by Berrou, Glavieux and Thitimajshima in 1993, turbo codes were the first practical codes to operate within about 1 dB of the Shannon limit.
+  see: [low-density-parity-check-code, coding-gain]
+
+- id: antenna-gain
+  term: antenna gain
+  aka: [gain, dBi]
+  kind: term
+  short: |
+    The ratio of the power density an antenna delivers in its best direction to that of an isotropic radiator fed the same power, quoted in dBi.
+  long: |
+    Gain redistributes power; it does not amplify. For an antenna with effective aperture $A_e$, $G = 4\pi A_e/\lambda^2$, and for a dish $G = \eta(\pi D/\lambda)^2$. The gain is the same for transmitting and receiving (reciprocity). A rule of thumb is $G \approx 30{,}000/(\theta_x\theta_y)$, with the beamwidths in degrees.
+  see: [effective-aperture, beamwidth, isotropic-radiator]
+
+- id: beamwidth
+  term: beamwidth
+  aka: [half-power beamwidth]
+  kind: term
+  short: |
+    The angle between the two directions, on either side of the main beam, in which the gain has fallen by 3 dB. For a dish it is roughly $70^\circ\lambda/D$.
+  long: |
+    A narrower beam means higher gain and stricter pointing. A pointing error $e$ costs about $12(e/\theta_{3\,\text{dB}})^2$ dB near the peak.
+  see: [antenna-gain, pointing-loss]
+
+- id: effective-aperture
+  term: effective aperture
+  kind: term
+  short: |
+    The area of wavefront an antenna effectively captures, $A_e = \eta A$ for a dish with physical area $A$ and efficiency $\eta$.
+  long: |
+    Gain and aperture are linked by $G = 4\pi A_e/\lambda^2$. An isotropic antenna has $A_e = \lambda^2/4\pi$.
+  see: [antenna-gain]
+
+- id: phased-array
+  term: phased array
+  kind: device
+  short: |
+    A flat set of many small antenna elements whose individual phases are set electronically so that their fields add in a chosen direction, steering the beam with no moving parts.
+  long: |
+    For spacing $d$ the beam points to $\theta_0$ when adjacent elements differ in phase by $\beta = (2\pi d/\lambda)\sin\theta_0$. Spacing beyond about $\lambda/(1+|\sin\theta_0|)$ creates [[grating-lobe|grating lobes]]. Used in satellite user terminals, radar and the ground and spacecraft antennas of many constellations.
+  see: [grating-lobe, antenna-gain]
+
+- id: parabolic-dish
+  term: parabolic dish
+  kind: device
+  short: |
+    A reflector shaped as a paraboloid that focuses a plane wave to a feed at its focus, the standard high-gain antenna for space links.
+  long: |
+    Gain is $\eta(\pi D/\lambda)^2$ with efficiency $\eta$ typically 0.5 to 0.75. The 70 m and 34 m antennas of the Deep Space Network and spacecraft high-gain antennas are dishes. Surface errors must be a small fraction of a wavelength.
+  see: [antenna-gain, effective-aperture]
+
+- id: isotropic-radiator
+  term: isotropic radiator
+  kind: term
+  short: |
+    An imaginary antenna that radiates equally in all directions, the reference for gain in dBi.
+  see: [antenna-gain]
+
+- id: pointing-loss
+  term: pointing loss
+  kind: term
+  short: |
+    The drop in antenna gain when the beam is not aimed exactly at the other end of the link; about $12(e/\theta_{3\,\text{dB}})^2$ dB for pointing error $e$.
+  see: [beamwidth, link-budget]
+
+- id: side-lobe
+  term: side lobe
+  kind: term
+  short: |
+    A weaker beam of radiation in a direction other than the main beam, a diffraction effect of the finite aperture. A uniformly lit line or rectangular aperture has its first side lobe about 13 dB below the peak, and a uniformly lit circular one about 17.6 dB below.
+  see: [beamwidth, grating-lobe]
+
+- id: grating-lobe
+  term: grating lobe
+  kind: term
+  short: |
+    An unwanted full-strength copy of an array's main beam that appears when the element spacing is too large, at $\sin\theta = \sin\theta_0 + m\lambda/d$.
+  long: |
+    It is avoided by keeping $d < \lambda/(1 + |\sin\theta_0|)$, which is why arrays use spacings of about half a wavelength.
+  see: [phased-array, side-lobe]
+
+- id: link-budget
+  term: link budget
+  kind: method
+  short: |
+    The decibel ledger of every gain and loss between transmitter and receiver, ending in the margin by which the link meets its required $E_b/N_0$.
+  long: |
+    The chain: $\text{EIRP} - L_{fs} - L_\text{other} + G/T + 228.6 = C/N_0$ (dB-Hz); then $E_b/N_0 = C/N_0 - 10\log_{10}R_b$; then margin $= E_b/N_0 - (E_b/N_0)_\text{req}$. Run backward, it gives the maximum data rate.
+  see: [friis-equation, eirp, g-over-t, link-margin]
+
+- id: friis-equation
+  term: Friis transmission equation
+  aka: [Friis equation]
+  kind: equation
+  short: |
+    The received power of a free-space radio link: $P_r = P_t G_t G_r (\lambda/4\pi d)^2$.
+  long: |
+    It combines spreading of the transmitted power over a sphere of radius $d$ with the effective aperture $G_r\lambda^2/4\pi$ of the receiving antenna. With $d$ in km and $f$ in GHz, the path loss is $92.45 + 20\log_{10}d + 20\log_{10}f$ dB.
+  see: [free-space-path-loss, antenna-gain]
+
+- id: eirp
+  term: EIRP
+  aka: [effective isotropic radiated power]
+  kind: term
+  short: |
+    Transmit power plus antenna gain minus feed losses: the power an isotropic radiator would need to deliver the same flux in the beam direction. In dBW.
+  see: [link-budget, antenna-gain]
+
+- id: free-space-path-loss
+  term: free-space path loss
+  aka: [FSPL]
+  kind: term
+  short: |
+    The spreading loss $(4\pi d/\lambda)^2$ between two isotropic antennas; 6 dB more for every doubling of distance or of frequency.
+  long: |
+    Nothing is absorbed. The apparent dependence on frequency comes from the receive aperture $\lambda^2/4\pi$, which shrinks as frequency rises if the gain is held fixed.
+  see: [friis-equation, link-budget]
+
+- id: g-over-t
+  term: G/T
+  aka: [figure of merit, G over T]
+  kind: term
+  short: |
+    A receiving station's figure of merit: antenna gain divided by system noise temperature, in dB/K. Higher means more sensitive.
+  long: |
+    $G/T = G_r\,[\text{dBi}] - 10\log_{10}T_s\,[\text{K}]$. A 70 m DSN dish at X-band has about 61 dB/K; a home satellite-TV dish about 15 dB/K.
+  see: [link-budget, noise-temperature]
+
+- id: link-margin
+  term: link margin
+  kind: term
+  short: |
+    How many dB the received $E_b/N_0$ exceeds what the modem and code require; the safety allowance of a link budget.
+  long: |
+    A margin of about 3 dB is a common minimum; links affected by rain at higher frequencies are designed with more.
+  see: [link-budget]
+
+- id: carrier-to-noise-density
+  term: carrier-to-noise-density ratio
+  aka: [C/N0, C/N_0]
+  kind: term
+  short: |
+    Received carrier power divided by noise power per hertz, in dB-Hz. It is independent of bandwidth and rate; subtract $10\log_{10}R_b$ to get $E_b/N_0$.
+  see: [link-budget, eb-n0]
+
+- id: deep-space-network
+  term: Deep Space Network
+  aka: [DSN]
+  kind: term
+  short: |
+    NASA's worldwide set of large radio antennas, at Goldstone (California), near Madrid and near Canberra, used to communicate with and track spacecraft beyond Earth orbit.
+  long: |
+    Operated by the Jet Propulsion Laboratory, the DSN has complexes roughly a third of the way around the Earth from each other, so a distant spacecraft is almost always visible from one of them. Its antennas include 70 m and 34 m dishes with cryogenically cooled receivers ($T_s \approx 20$ K at X-band for the largest).
+  see: [low-noise-amplifier, antenna-arraying, doppler-tracking]
+
+- id: low-noise-amplifier
+  term: low-noise amplifier
+  aka: [LNA]
+  kind: device
+  short: |
+    The first amplifier in a receiver chain, designed to add as little noise as possible; cryogenic cooling brings its noise temperature down to a few kelvin.
+  long: |
+    Because later stages' noise is divided by the LNA's gain, it sets the noise of the whole receiver. DSN receivers use cooled amplifiers to reach a system noise temperature of about 20 K at X-band.
+  see: [noise-temperature, g-over-t]
+
+- id: doppler-tracking
+  term: Doppler tracking
+  aka: [two-way Doppler]
+  kind: method
+  short: |
+    Measuring a spacecraft's line-of-sight velocity from the frequency shift of a transponded carrier: $v = c\,\Delta f/(2f)$ for two-way tracking.
+  long: |
+    The factor 2 arises because the shift occurs on both the uplink and the downlink. At 7.2 GHz, 1 Hz is about 21 mm/s; velocity precision of order 0.1 mm/s or better is possible.
+  see: [two-way-ranging, delta-dor]
+
+- id: two-way-ranging
+  term: two-way ranging
+  kind: method
+  short: |
+    Measuring distance from the round-trip time of a coded signal sent up to a spacecraft and returned: $d = c\tau/2$.
+  long: |
+    A round-trip time of 1 ns is 15 cm of range. Together with Doppler it gives distance and range rate along the line of sight.
+  see: [doppler-tracking, delta-dor]
+
+- id: light-time
+  term: light time
+  aka: [one-way light time]
+  kind: term
+  short: |
+    The time a radio signal takes to cross the distance to a spacecraft: about 499 s (8.3 min) per AU.
+  long: |
+    Mars is between about 3 and 22 minutes away; Jupiter 35 to 52 minutes; Voyager 1 over 22 hours. The delay forces autonomous landings, onboard fault protection and planned operations.
+  see: [deep-space-network, forward-error-correction]
+
+- id: antenna-arraying
+  term: antenna arraying
+  aka: [arraying]
+  kind: method
+  short: |
+    Combining the signals from several antennas, delayed and phase-aligned, so they act like one antenna with the total collecting area.
+  long: |
+    For $N$ equal dishes the sensitivity gain is up to $10\log_{10}N$ dB, less combining losses. Used by the DSN for the faintest signals.
+  see: [deep-space-network, g-over-t]
+
+- id: delta-dor
+  term: delta-DOR
+  aka: [delta differential one-way ranging]
+  kind: method
+  short: |
+    A navigation technique in which two distant stations compare the arrival times of a spacecraft's signal and a quasar's, fixing the spacecraft's angular position on the sky to nanoradians.
+  long: |
+    The angle is $\delta\theta = c\,\delta\tau/B$ for baseline $B$ and delay difference $\delta\tau$. Observing the quasar cancels clock and atmospheric errors common to both signals. It complements Doppler and ranging, which measure only along the line of sight.
+  see: [doppler-tracking, two-way-ranging]

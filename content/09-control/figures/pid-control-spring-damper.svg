@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220">
+  <title>A block standing for the rocket's pitch rests on the ground, displaced to the right of a dashed line marking the setpoint by an error theta. A spring labeled mu_c K_p and a damper labeled mu_c K_d connect it to a wall on the left. To the right, the closed-loop equation theta double-dot equals minus mu_c K_p theta minus mu_c K_d theta-dot is set beside the equation of a mass on a spring and damper, x double-dot equals minus k over m x minus c over m x-dot.</title>
+  <defs><marker id="pdsd-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><pattern id="pdsd-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern></defs>
+  <rect x="40" y="60" width="20" height="126" fill="url(#pdsd-hatch)"/>
+  <line x1="60" y1="60" x2="60" y2="186" class="ink"/>
+  <rect x="40" y="186" width="480" height="10" fill="url(#pdsd-hatch)"/>
+  <line x1="40" y1="186" x2="520" y2="186" class="ink"/>
+  <polyline points="60,96 104,96 109.8,88 121.4,104 133.0,88 144.6,104 156.2,88 167.8,104 179.4,88 191.0,104 202.6,88 214.2,104 225.8,88 237.4,104 249.0,88 260.6,104 272.2,88 283.8,104 295.4,88 307.0,104 318.6,88 330.2,104 336,96 420,96" fill="none" class="ink c1"/>
+  <text x="214" y="76" text-anchor="end" class="t1">spring</text>
+  <text x="222" y="76" class="sym t1">μ<tspan dy="3" font-size="9">c</tspan><tspan dy="-3">K</tspan><tspan dy="3" font-size="9">p</tspan></text>
+  <text x="214" y="172" text-anchor="end" class="t2">damper</text>
+  <text x="222" y="172" class="sym t2">μ<tspan dy="3" font-size="9">c</tspan><tspan dy="-3">K</tspan><tspan dy="3" font-size="9">d</tspan></text>
+  <text x="536" y="96" class="tag">the pd loop</text>
+  <text x="536" y="120" class="sym">θ̈ = −μ<tspan dy="3" font-size="9">c</tspan><tspan dy="-3">K</tspan><tspan dy="3" font-size="9">p</tspan><tspan dy="-3">θ − μ</tspan><tspan dy="3" font-size="9">c</tspan><tspan dy="-3">K</tspan><tspan dy="3" font-size="9">d</tspan><tspan dy="-3">θ̇</tspan></text>
+  <text x="536" y="156" class="tag">mass, spring, damper</text>
+  <text x="536" y="180" class="sym">m ẍ = −k x − c ẋ</text>
+  <line x1="60" y1="136" x2="180" y2="136" class="ink c2"/>
+  <path d="M262,124 L180,124 L180,148 L262,148" fill="none" class="ink c2"/>
+  <line x1="244" y1="128" x2="244" y2="144" class="ink c2"/>
+  <line x1="244" y1="136" x2="420" y2="136" class="ink c2"/>
+  <rect x="420" y="80" width="80" height="106" rx="2" class="tone1 ink"/>
+  <text x="460" y="160" text-anchor="middle" class="strong">pitch</text>
+  <text x="460" y="176" text-anchor="middle" class="quiet">inertia</text>
+  <line x1="360" y1="40" x2="360" y2="186" class="faint dash"/>
+  <text x="354" y="32" text-anchor="end" class="quiet">setpoint</text>
+  <line x1="360" y1="56" x2="420" y2="56" class="thin" marker-start="url(#pdsd-ah)" marker-end="url(#pdsd-ah)"/>
+  
+  <line x1="420" y1="50" x2="420" y2="78" class="faint"/>
+  <text x="428" y="60" class="quiet">error</text>
+  <text x="464" y="60" class="sym">θ</text>
+</svg>

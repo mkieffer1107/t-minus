@@ -1,0 +1,46 @@
+# Review: control-1
+
+Five lessons of 09-control. I recomputed every number in the prose and worked examples (python3, bun), sampled every problem (`content.ts sample --n 1`), ran voice-lint, and drove the lab simulator (`src/widgets/labs/_pid-sim.ts`) directly to check the lab's claims about what the figures do. I read the widget sources (feedback-loop-delay, splane-pole-explorer, pid-step-explorer, pid-lab) for agreement with the text, and the text in every SVG under `figures/` that these lessons use. Test-rocket figures were checked against AUTHORING §9.
+
+## feedback   verdict: minor
+Physics: All checked out. Recomputed: broom a = 3.50 s⁻¹ and doubling 0.198 s, pencil 9.90 s⁻¹ and 0.070 s (table and SVG agree); e^35 ≈ 1.6e15; sensitivity derivation δf/f = δK/K/(1+L0); cruise example (L0 = 8, 20/9 = 2.2 km/h, 30/9 = 3.3 s, 88.9 km/h); delay boundary ωT_d = π/2, ω = K, period 4T_d, 50 ms → 31 s⁻¹; the signal-around-the-loop argument; top-heavy stick tipping more slowly (point mass at top gives √(g/L) < √(3g/2L)). Problems: all five numeric/expression variants checked; plant-gain-insensitivity's "small-change rule is optimistic" is always true (exact drop is p/(1+L1) > p/(1+L0)).
+Prose: Reads well: a real opening puzzle answered at the end, derivations in full, read-backs on known cases. The block-diagram bullet list is a definitions list and acceptable. Line ~288, "So the integrator contributes a quarter-period of lag on its own (it lags a sine by 90°), the delay ... the other quarter" repeats what the preceding paragraph just derived; could be cut to one clause.
+Figures: The delay widget was dropped in with no instruction in the text (the text after it opened "What you see..."); fixed. SVGs agree with the text.
+Fixed by me: added a sentence before the delay widget saying what to try; "a factor of three or more below the limit" → "a factor of two or three", to agree with frequency-domain's 6 dB (factor 2) gain-margin rule.
+For the editor: nothing else.
+
+## transfer-functions   verdict: minor
+Physics: All checked out except one understatement. Recomputed μ_c = 30,000 × 3.0 / 9,000 = 10 s⁻² (matches §9), τ_a = 1/(2π·10) = 15.9 ms, poles −2.1 ± 2.14j, ζ = 0.7, zero at −2.14, FVT derivation, the s(s−2) warning (y = ½(e^{2t} − 1), sY(0) = −½), fvt-misuse roots ½ ± j√23/2, GS for input disturbance, δT/T = S δG/G, misalignment offset d/K_p. Line 213 said the zero "adds some overshoot beyond what ζ = 0.7 alone would give": simulated, the step response of (4.2s+9)/(s²+4.2s+9) overshoots 21.0% against 4.6% without the zero, so "some" badly understated it.
+Prose: Good. Thinking aloud, every algebra step shown, the open question from the opening (does the rocket stop short like the car?) answered in a think block. Nothing stiff.
+Figures: fine. The reduction SVG includes the actuator while the worked example leaves it out, but the text says so explicitly.
+Fixed by me: line 213 now gives the numbers (about 21% against 5%).
+For the editor: nothing.
+
+## stability-poles   verdict: good
+Physics: All checked out. Recomputed broom a² = 12.3, a = 3.5; the conjugate-pair cosine; pole geometry (|s| = ω_n, cos θ = ζ); ln 50 = 3.91; M_p formula and its inversion; (s+2)(s²−s+4) = s³+s²+2s+8; the cubic boundary a1a2 = a0a3 and its stable side via (s+1)³; actuator pole −62.5 vs pitch poles −2.1 (ratio ≈ 30); K_d/K_p > τ_a and its Taylor-forecast reading; 0.42/0.9 = 0.47 s vs 16 ms; resonance transform ω0/(s²+ω0²)²; θ = Mt²/2I; routh-max-gain 8a³ and boundary √3 a with 3 × 60° = 180°. The slow-actuator numbers (τ_a = 0.15 s, K_p = 1.5) match the pid-step-explorer widget's "slow" plant. All problems sampled and correct.
+Prose: The best of the five. Derivations are walked, the "roots can't jump" argument for Routh–Hurwitz is found rather than handed over, and the voice holds through the algebra.
+Figures: fine; the explorer's caption tells the reader what to do.
+Fixed by me: nothing.
+For the editor: nothing.
+
+## pid-control   verdict: minor
+Physics: Numbers all check: K_p = 0.9, K_d = 0.42 s, M_p = 4.6%, t_s = 1.9 s, 4.5° first command; at 40% thrust ω_n = 1.90, ζ = 0.443; K_i < 3.78 s⁻¹, rule-of-thumb 0.27 to 0.54; noise 6.3°/s, 2.6°, filtered gain 8.4 and 0.17°; Ziegler–Nichols constants (0.6K_u, 1.2K_u/P_u, 0.075K_uP_u) are the classic ones. The "somewhat higher" overshoot with D on the error is really 21% vs 4.6% (simulated); fixed. One physical claim is wrong, not fixed (see For the editor).
+Corrections list: confirmed. "Derivative kick comes from ṙ generally": the text now derives ė = ṙ − ẏ and puts the kick in ṙ when the setpoint jumps, which is right; the baseline located it only at a setpoint "jump" without saying where in ė it lives. The new version is correct and more general.
+Prose: Reads well; the three-term opening on the broom is good. "The integral term is a patient accountant" sits beside the spring and the damper, which are literal mechanical analogues; the accountant is decoration and makes three images in a row. Line 180, "The second half of the caption, about the disturbance and windup, is for the next section", is a stage direction and could go.
+Figures: Checked the pid-step-explorer source: rocket plant 10/s², 20° command, ±8° limit, D on measurement, dashed integral trace, anti-windup toggle, a slow-actuator plant with τ_a = 0.15 s. All as the text says. Spring-damper SVG: the drawing shows "m ẍ = −k x − c ẋ" while its alt text says "x double-dot equals minus k over m x minus c over m x-dot"; harmless, but they disagree.
+Fixed by me: line 165, "somewhat higher" → "much higher, about 21%", with the reason (a zero that close to the poles).
+For the editor:
+1. Line 64, the intuition block: "Take the integral away instead and the broom stays up, but it wanders across the room." The integral of the lean doesn't stop the hand wandering. The wandering comes from there being no loop on the hand's position, and the lab says so outright ("Nothing in this controller cares where the hand is... Holding the position as well needs a second, slower loop") and adds that "the integral doesn't help" on the broom. The two lessons contradict each other, and the lab is right. Suggest replacing the sentence with something true, for example that without the integral a steady push (a draft, a bent handle) leaves the broom leaning a little to one side.
+2. "Patient accountant" (line 59, recap): consider dropping the metaphor (AUTHORING §3, "no similes or metaphors for decoration").
+
+## lab-pid-tuning   verdict: minor
+Physics: I recomputed the limits 5.2 and 3.8 m/s²; the P-only periods 8.9 s and 4.4 s; the sag 4.9 m; the noise rate (0.3√2/0.02 ≈ 21 m/s, × 1.5 ≈ 32 m/s²); hover at 65% throttle (25 points above the floor, 35 below the ceiling); the broom equation in the hand's frame; √(g/L) = 2.86 s⁻¹ and 0.24 s; K_i limit 34; pole placement K_p = 1.44, K_d = 1.80, M_p = 2.8%, t_s = 4.4 s. Ran the simulator: the 5 m step gives 2.60% and 4.66 s (text "2.6% and 4.7 s": right); the 2 m step gives 2.61% and 4.20 s. Saturation step: 57.7% overshoot without anti-windup and 22.3% with it, with the throttle pinned 4.9 s and 1.3 s (the self-check prompt's ">50%" and "about 20%", and the auto-tick conditions, all hold). With the noise on and no filter, the rocket drifts 2 to 4 m upward and the throttle is clipped 84 to 93% of the time, as the think block says. Broom with the 50 ms hand lag goes unstable between K_i = 26 and 28 ("somewhere in the twenties": right); K_d = 0 with the lag falls and without the lag doesn't.
+Error found and fixed: line 38 said "a minute of tuning uses only a few percent of the mass". At hover the engine burns F/(I_sp g0) = 19.6 kN / (250 × 9.81) ≈ 8 kg/s (I_sp 250 s from §9), so 480 kg a minute, about 24% of 2,000 kg; the wet rocket carries only 800 kg of propellant, enough for about 100 s of hover. The claim was inherited from the baseline.
+Corrections list: confirmed. The 2 m step simulates to 2.6% and 4.2 s against the linear 2.8% and 4.4 s, which is "close" rather than "almost exact". The "4.7 s" in the text belongs to the 5 m step and is also right.
+Prose: Lively and clear; steps say what to do and the think blocks predict before the figure shows. The broom section switches from the uniform rod of the earlier lessons (3.5 s⁻¹, 0.2 s) to a point mass (2.86 s⁻¹, 0.24 s) without saying so; I added a sentence.
+Figures: Checked against pid-lab.tsx: defaults K_p 0.5, step 5 m, step sizes 2/5/20 m, engine lag 0.25 s, noise 0.3 m, D filter 0.25 s, hand lag on by default, broom defaults K_p 20 and K_d 4. All agree with the text.
+Fixed by me: the mass sentence (line 38), rewritten with the real burn rate and an honest reason for ignoring it; a parenthesis linking the point-mass broom to the feedback lesson's uniform rod; broom-time-to-double prompt 2 now says "a point mass on a light rod" (the answer assumes a point mass, and the earlier lessons taught a uniform rod).
+For the editor: nothing serious. The intuition block calls μ_α "the angular acceleration the air produces per radian of angle of attack", which agrees with tvc-control.
+
+## Not checked
+I didn't look at the widgets in the app, only at their source. I didn't run the full `bun test`. I didn't read glossary entries line by line beyond the terms these lessons lean on.

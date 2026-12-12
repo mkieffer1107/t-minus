@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280">
+  <title>From a point representing the vehicle, five arrows reach a vertical dashed line at equally spaced points labeled t zero to t four, from high above the horizontal to slightly below it. The horizontal distance to the line is lambda u, the constant worth of horizontal speed; the height of each tip is lambda w, the falling worth of vertical speed. The thrust points along the arrow, so tan theta equals lambda w over lambda u, which is A minus B t.</title>
+  <defs>
+    <marker id="agpv-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="agpv-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <line x1="90" y1="200" x2="440" y2="200" class="faint"/>
+  <line x1="410" y1="36" x2="410" y2="240" class="thin dash"/>
+  <line x1="110" y1="200" x2="408" y2="60" class="thin" marker-end="url(#agpv-ah)"/>
+  <circle cx="410" cy="60" r="3" class="solid"/>
+  <text x="422" y="64" class="sym">t<tspan dy="3" font-size="9">0</tspan></text>
+  <line x1="110" y1="200" x2="408" y2="100" class="ink c1" marker-end="url(#agpv-ah1)"/>
+  <circle cx="410" cy="100" r="3" class="solid"/>
+  <text x="422" y="104" class="sym">t<tspan dy="3" font-size="9">1</tspan></text>
+  <line x1="110" y1="200" x2="408" y2="140" class="thin" marker-end="url(#agpv-ah)"/>
+  <circle cx="410" cy="140" r="3" class="solid"/>
+  <text x="422" y="144" class="sym">t<tspan dy="3" font-size="9">2</tspan></text>
+  <line x1="110" y1="200" x2="408" y2="180" class="thin" marker-end="url(#agpv-ah)"/>
+  <circle cx="410" cy="180" r="3" class="solid"/>
+  <text x="422" y="184" class="sym">t<tspan dy="3" font-size="9">3</tspan></text>
+  <line x1="110" y1="200" x2="408" y2="220" class="thin" marker-end="url(#agpv-ah)"/>
+  <circle cx="410" cy="220" r="3" class="solid"/>
+  <text x="422" y="224" class="sym">t<tspan dy="3" font-size="9">4</tspan></text>
+  <path d="M180,200 A70,70 0 0 0 176.4,177.9" class="thin c1"/>
+  <text x="188" y="192" class="sym t1">θ</text>
+  <circle cx="110" cy="200" r="3" class="solid"/>
+  <line x1="110" y1="258" x2="410" y2="258" class="thin" marker-start="url(#agpv-ah)" marker-end="url(#agpv-ah)"/>
+  <text x="260" y="252" text-anchor="middle"><tspan font-style="italic">λ</tspan><tspan dy="3" font-size="9">u</tspan><tspan dy="-3">: worth of horizontal speed, constant</tspan></text>
+  <text x="470" y="64">the tip of the price vector</text>
+  <text x="470" y="80">slides down by equal steps</text>
+  <text x="470" y="96">in equal times, as the worth</text>
+  <text x="470" y="112">of vertical speed <tspan font-style="italic">λ</tspan><tspan dy="3" font-size="9">w</tspan><tspan dy="-3"> falls</tspan></text>
+  <text x="470" y="150" class="t1">the thrust points along it:</text>
+  <text x="470" y="168" class="t1">tan <tspan font-style="italic">θ</tspan> = <tspan font-style="italic">λ</tspan><tspan dy="3" font-size="9">w</tspan><tspan dy="-3"> / </tspan><tspan font-style="italic">λ</tspan><tspan dy="3" font-size="9">u</tspan><tspan dy="-3"> = </tspan><tspan font-style="italic">A</tspan> − <tspan font-style="italic">Bt</tspan></text>
+  <text x="470" y="206" class="quiet">a tip below the horizontal:</text>
+  <text x="470" y="222" class="quiet">the nose dips below it</text>
+  <text x="102" y="218" text-anchor="end" class="quiet">vehicle</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200">
+  <title>A block diagram. Payload plus engines, m_L plus b, enter a summing point, pass through a block multiplying by R minus 1, and come out as the propellant m_p. A branch of the propellant passes through a block multiplying by a, giving the structure a m_p, which is fed back into the summing point. A note says each pass around the loop multiplies by a times R minus 1; in the reference upper stage R minus 1 is 4.43, a is 0.041 and the loop gain is 0.18.</title>
+  <defs>
+    <marker id="cl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <g transform="translate(0,-56)">
+  <!-- input -->
+  <rect x="20" y="78" width="130" height="44" rx="4" class="tone1 ink"/>
+  <text x="85" y="97" text-anchor="middle">payload + engines</text>
+  <text x="85" y="113" text-anchor="middle"><tspan font-style="italic">m</tspan><tspan dy="3" font-size="9">L</tspan><tspan dy="-3"> + </tspan><tspan font-style="italic">b</tspan></text>
+  <line x1="150" y1="100" x2="176" y2="100" class="ink" marker-end="url(#cl-ah)"/>
+
+  <!-- summing point -->
+  <circle cx="190" cy="100" r="12" class="paper ink"/>
+  <path d="M184,100 L196,100 M190,94 L190,106" class="ink"/>
+  <line x1="202" y1="100" x2="238" y2="100" class="ink" marker-end="url(#cl-ah)"/>
+
+  <!-- gain R - 1 -->
+  <rect x="240" y="78" width="110" height="44" rx="4" class="tone2 ink"/>
+  <text x="295" y="105" text-anchor="middle">× (<tspan font-style="italic">R</tspan> − 1)</text>
+  <line x1="350" y1="100" x2="556" y2="100" class="ink c1" marker-end="url(#cl-ah)"/>
+  <circle cx="460" cy="100" r="3" class="solid"/>
+  <text x="566" y="97" class="t1">propellant</text>
+  <text x="566" y="113" class="t1"><tspan font-style="italic">m</tspan><tspan dy="3" font-size="9">p</tspan></text>
+
+  <!-- feedback through a -->
+  <path d="M460,100 L460,180 L414,180" class="ink" marker-end="url(#cl-ah)"/>
+  <rect x="300" y="158" width="110" height="44" rx="4" class="tone2 ink"/>
+  <text x="355" y="185" text-anchor="middle">× <tspan font-style="italic">a</tspan></text>
+  <path d="M300,180 L190,180 L190,116" class="ink" marker-end="url(#cl-ah)"/>
+  <text x="245" y="172" text-anchor="middle">structure, <tspan font-style="italic">a m</tspan><tspan dy="3" font-size="9">p</tspan></text>
+
+  <text x="470" y="146">each pass around the loop</text>
+  <text x="470" y="162">multiplies by <tspan font-style="italic">a</tspan>(<tspan font-style="italic">R</tspan> − 1)</text>
+
+  <text x="340" y="236" text-anchor="middle" class="quiet">reference upper stage: <tspan font-style="italic">R</tspan> − 1 = 4.43, <tspan font-style="italic">a</tspan> = 0.041, loop gain 0.18</text>
+  </g>
+</svg>

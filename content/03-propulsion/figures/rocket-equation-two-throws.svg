@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230">
+  <title>Three frames of a person floating in space with two wrenches. First she holds both and is at rest. Then she throws one wrench backward and drifts forward with a small speed. Then she throws the second wrench at the same speed and gains a larger increment of speed, because only she is left to be pushed.</title>
+  <defs>
+    <marker id="ah-ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-ret-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <text x="20" y="22" class="tag">1 · holding both</text>
+  <text x="246" y="22" class="tag">2 · first throw</text>
+  <text x="472" y="22" class="tag">3 · second throw</text>
+  <line x1="232" y1="14" x2="232" y2="196" class="faint"/>
+  <line x1="458" y1="14" x2="458" y2="196" class="faint"/>
+
+  <!-- frame 1: at rest, a wrench in each hand -->
+  <g>
+    <circle cx="130" cy="62" r="10" class="tone1 ink"/>
+    <rect x="120" y="75" width="20" height="38" rx="7" class="tone1 ink"/>
+    <line x1="122" y1="84" x2="100" y2="96" class="ink"/>
+    <line x1="138" y1="84" x2="100" y2="104" class="ink"/>
+    <line x1="125" y1="112" x2="118" y2="146" class="ink"/>
+    <line x1="135" y1="112" x2="142" y2="146" class="ink"/>
+    <rect x="76" y="93" width="24" height="5" rx="2.5" class="tone2 ink"/>
+    <rect x="76" y="102" width="24" height="5" rx="2.5" class="tone2 ink"/>
+    <text x="70" y="126" text-anchor="middle" class="quiet">wrenches</text>
+  </g>
+  <text x="125" y="176" text-anchor="middle">at rest</text>
+
+  <!-- frame 2: one wrench thrown -->
+  <g>
+    <circle cx="370" cy="62" r="10" class="tone1 ink"/>
+    <rect x="360" y="75" width="20" height="38" rx="7" class="tone1 ink"/>
+    <line x1="362" y1="84" x2="340" y2="100" class="ink"/>
+    <line x1="378" y1="84" x2="392" y2="96" class="ink"/>
+    <line x1="365" y1="112" x2="358" y2="146" class="ink"/>
+    <line x1="375" y1="112" x2="382" y2="146" class="ink"/>
+    <rect x="316" y="97" width="24" height="5" rx="2.5" class="tone2 ink"/>
+    <rect x="262" y="70" width="24" height="5" rx="2.5" class="tone2 ink c1"/>
+    <line x1="260" y1="86" x2="244" y2="86" class="ink c1" marker-end="url(#ah-ret-1)"/>
+    <text x="268" y="100" class="sym t1">u</text>
+    <line x1="396" y1="124" x2="436" y2="124" class="ink" marker-end="url(#ah-ret)"/>
+    <text x="400" y="116" class="sym">Δv<tspan dy="3" font-size="9">1</tspan></text>
+  </g>
+  <text x="345" y="176" text-anchor="middle">pushes herself</text>
+  <text x="345" y="192" text-anchor="middle">and the other wrench</text>
+
+  <!-- frame 3: the second wrench thrown -->
+  <g>
+    <circle cx="590" cy="62" r="10" class="tone1 ink"/>
+    <rect x="580" y="75" width="20" height="38" rx="7" class="tone1 ink"/>
+    <line x1="582" y1="84" x2="562" y2="98" class="ink"/>
+    <line x1="598" y1="84" x2="612" y2="96" class="ink"/>
+    <line x1="585" y1="112" x2="578" y2="146" class="ink"/>
+    <line x1="595" y1="112" x2="602" y2="146" class="ink"/>
+    <rect x="488" y="70" width="24" height="5" rx="2.5" class="tone2 ink c1"/>
+    <line x1="486" y1="86" x2="470" y2="86" class="ink c1" marker-end="url(#ah-ret-1)"/>
+    <text x="494" y="100" class="sym t1">u</text>
+    <line x1="604" y1="124" x2="664" y2="124" class="ink" marker-end="url(#ah-ret)"/>
+    <text x="608" y="116" class="sym">Δv<tspan dy="3" font-size="9">2</tspan></text>
+  </g>
+  <text x="571" y="176" text-anchor="middle">pushes only herself:</text>
+  <text x="571" y="192" text-anchor="middle">Δv₂ is larger than Δv₁</text>
+
+  <text x="660" y="220" text-anchor="end" class="quiet">wrench speed u the same each time; arrows not to scale</text>
+</svg>

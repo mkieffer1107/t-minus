@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+  <title>Three frames in the plane of altitude error (across) and velocity error (up). First, before prediction, the uncertainty is a circle: the two errors are unrelated. Second, after prediction, the circle has been sheared into a tilted ellipse, wider in altitude, because a velocity error has turned into an altitude error of the same sign. Third, a barometer measurement constrains altitude to a narrow vertical strip; the updated ellipse is narrow in altitude and, because it was tilted, shorter in velocity as well.</title>
+  <defs>
+    <marker id="kel-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <text x="20" y="24" class="strong">1  before</text>
+  <line x1="20" y1="150" x2="215" y2="150" class="faint" marker-end="url(#kel-ah)"/>
+  <line x1="115" y1="245" x2="115" y2="50" class="faint" marker-end="url(#kel-ah)"/>
+  <text x="215" y="168" text-anchor="end" class="sym">δh</text>
+  <text x="123" y="60" class="sym">δv</text>
+  <text x="250" y="24" class="strong">2  after predicting</text>
+  <line x1="250" y1="150" x2="445" y2="150" class="faint" marker-end="url(#kel-ah)"/>
+  <line x1="345" y1="245" x2="345" y2="50" class="faint" marker-end="url(#kel-ah)"/>
+  <text x="445" y="168" text-anchor="end" class="sym">δh</text>
+  <text x="353" y="60" class="sym">δv</text>
+  <text x="480" y="24" class="strong">3  after the barometer</text>
+  <line x1="480" y1="150" x2="675" y2="150" class="faint" marker-end="url(#kel-ah)"/>
+  <line x1="575" y1="245" x2="575" y2="50" class="faint" marker-end="url(#kel-ah)"/>
+  <text x="675" y="168" text-anchor="end" class="sym">δh</text>
+  <text x="583" y="60" class="sym">δv</text>
+  <ellipse cx="115" cy="150" rx="50.0" ry="50.0" transform="rotate(0.0 115 150)" class="tone1 ink"/>
+  <ellipse cx="345" cy="150" rx="50.0" ry="50.0" transform="rotate(0.0 345 150)" class="thin dash"/>
+  <ellipse cx="345" cy="150" rx="80.9" ry="30.9" transform="rotate(-31.7 345 150)" class="tone1 ink"/>
+  <rect x="539.6" y="75" width="70.7" height="170" class="f2 wash"/>
+  <line x1="539.6" y1="75" x2="539.6" y2="245" class="thin c2"/>
+  <line x1="610.4" y1="75" x2="610.4" y2="245" class="thin c2"/>
+  <ellipse cx="575" cy="150" rx="80.9" ry="30.9" transform="rotate(-31.7 575 150)" class="thin dash"/>
+  <ellipse cx="575" cy="150" rx="42.5" ry="26.3" transform="rotate(-58.3 575 150)" class="f1 wash"/>
+  <ellipse cx="575" cy="150" rx="42.5" ry="26.3" transform="rotate(-58.3 575 150)" class="ink c1" fill="none"/>
+  <text x="614.4" y="232" class="t2">barometer</text>
+  <text x="20" y="280">errors unrelated</text>
+  <text x="20" y="296"></text>
+  <text x="250" y="280">velocity error becomes</text>
+  <text x="250" y="296">altitude error: tilted</text>
+  <text x="480" y="280">narrow in altitude, and</text>
+  <text x="480" y="296">shorter in velocity too</text>
+  <text x="20" y="322" class="quiet">δh altitude error, δv velocity error; one-sigma ellipses, not to scale</text>
+</svg>

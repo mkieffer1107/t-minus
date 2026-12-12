@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270">
+  <title>Two panels, each showing two small parts joined by a conducting link and losing heat to cold surroundings above them. Left, the (1, 1) mode: both parts equally warm, no heat in the link, each cools only to the surroundings. Right, the (1, minus 1) mode: one part warm and one cool, heat flows through the link from the warm part to the cool one while the surroundings also pull each back toward zero, so the pattern dies twice as fast.</title>
+  <defs>
+    <marker id="eigenvalues-thermal-modes-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="eigenvalues-thermal-modes-a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <rect x="50" y="120" width="80" height="60" class="f1 wash"/><rect x="50" y="120" width="80" height="60" class="ink c1"/>
+  <rect x="200" y="120" width="80" height="60" class="f1 wash"/><rect x="200" y="120" width="80" height="60" class="ink c1"/>
+  <rect x="130" y="144" width="70" height="12" class="tone1 thin"/>
+  <line x1="20" y1="60" x2="310" y2="60" class="faint"/>
+  <text x="165" y="48" class="quiet" text-anchor="middle">surroundings, excess 0</text>
+  <text x="90" y="155" class="num" text-anchor="middle">+1</text>
+  <text x="240" y="155" class="num" text-anchor="middle">+1</text>
+  <line x1="90" y1="114" x2="90" y2="70" class="ink c1" marker-end="url(#eigenvalues-thermal-modes-a1)"/><line x1="240" y1="114" x2="240" y2="70" class="ink c1" marker-end="url(#eigenvalues-thermal-modes-a1)"/>
+  <text x="165" y="176" text-anchor="middle">no flow</text>
+  <text x="165" y="232" class="strong" text-anchor="middle">mode (1, 1): λ = −2</text>
+  <text x="165" y="250" class="quiet" text-anchor="middle">time constant ½ minute</text>
+  <rect x="400" y="120" width="80" height="60" class="f1 wash"/><rect x="400" y="120" width="80" height="60" class="ink c1"/>
+  <rect x="550" y="120" width="80" height="60" class="f2 wash"/><rect x="550" y="120" width="80" height="60" class="ink c2"/>
+  <rect x="480" y="144" width="70" height="12" class="tone1 thin"/>
+  <line x1="370" y1="60" x2="660" y2="60" class="faint"/>
+  <text x="515" y="48" class="quiet" text-anchor="middle">surroundings, excess 0</text>
+  <text x="440" y="155" class="num" text-anchor="middle">+1</text>
+  <text x="590" y="155" class="num" text-anchor="middle">−1</text>
+  <line x1="440" y1="114" x2="440" y2="70" class="ink c1" marker-end="url(#eigenvalues-thermal-modes-a1)"/><line x1="590" y1="70" x2="590" y2="114" class="ink c2" marker-end="url(#eigenvalues-thermal-modes-a2)"/>
+  <line x1="484" y1="150" x2="546" y2="150" class="ink c1" marker-end="url(#eigenvalues-thermal-modes-a1)"/>
+  <text x="515" y="176" text-anchor="middle">heat flows</text>
+  <text x="515" y="232" class="strong" text-anchor="middle">mode (1, −1): λ = −4</text>
+  <text x="515" y="250" class="quiet" text-anchor="middle">time constant ¼ minute</text>
+  <line x1="340" y1="40" x2="340" y2="250" class="faint"/>
+</svg>

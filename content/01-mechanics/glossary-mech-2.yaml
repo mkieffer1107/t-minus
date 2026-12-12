@@ -1,0 +1,390 @@
+# Glossary entries for mechanics lessons 05, 06, 09, 10, 11, 12 (batch mech-2).
+
+# ───────────────────────────── work and energy ─────────────────────────────
+
+- id: work
+  term: work
+  kind: term
+  short: |
+    The energy a force transfers to a body as the body moves, $W = \int \mathbf F\cdot d\mathbf r$, the force along the path integrated over the distance. It is measured in joules (N·m), and only the component of the force along the motion does work.
+  long: |
+    $$W = \int \mathbf{F}\cdot d\mathbf{r}$$
+
+    Positive work adds energy to the body, negative work removes it. A force perpendicular to the motion, such as gravity on a satellite in a circular orbit, does no work. In thermodynamics, the work a gas does on its surroundings is $\int p\,dV$.
+  see: [work-energy-theorem, power, kinetic-energy]
+
+- id: work-energy-theorem
+  term: work–energy theorem
+  kind: theorem
+  short: |
+    The net work done on a body equals the change in its kinetic energy: $W_\text{net} = \Delta(\tfrac12 m v^2)$. It is Newton's second law integrated over distance rather than time.
+  long: |
+    In one dimension, $F = m\,dv/dt$ and $dx = v\,dt$, so $\int F\,dx = \int m v\,dv = \tfrac12 m v_1^2 - \tfrac12 m v_0^2$.
+
+    It is the natural tool when we know how far a force acts; [[impulse]] and momentum are the natural tools when we know how long.
+  see: [work, kinetic-energy]
+
+- id: kinetic-energy
+  term: kinetic energy
+  kind: term
+  short: |
+    The energy a body has because it is moving, $\tfrac12 m v^2$. It depends on the frame of reference. A satellite in low Earth orbit carries about 29 MJ per kilogram relative to the ground.
+  long: |
+    $E_k = \tfrac12 m v^2$, in joules. Because it depends on $v^2$, doubling the speed quadruples the energy.
+
+    Because $v$ depends on the observer, so does $E_k$, and an energy balance must be carried out in a single inertial frame from start to finish.
+  see: [work-energy-theorem, potential-energy]
+
+- id: potential-energy
+  term: potential energy
+  kind: term
+  short: |
+    Energy associated with a body's position in a conservative force field, such as $mgh$ near Earth's surface. It can be converted into kinetic energy, and only differences in it have physical meaning.
+  see: [conservative-force, gravitational-potential-energy, energy-conservation]
+
+- id: power
+  term: power
+  kind: term
+  short: |
+    The rate of doing work or transferring energy, in watts (J/s). For a force on a body moving at velocity $\mathbf v$, $P = \mathbf F\cdot\mathbf v$. An engine's jet power is $\tfrac12 F v_e$.
+  long: |
+    $$P = \frac{dW}{dt} = \mathbf F\cdot\mathbf v$$
+
+    A rocket engine's **jet power**, the kinetic energy it gives its exhaust each second, is $\tfrac12\dot m v_e^2 = \tfrac12 F v_e$. For a large engine this amounts to gigawatts. A higher exhaust velocity at the same thrust requires proportionally more power, which is the central trade-off of electric propulsion.
+  see: [work, kinetic-energy]
+
+- id: conservative-force
+  term: conservative force
+  kind: term
+  short: |
+    A force whose work between two points is independent of the path, so it can be written as the gradient of a potential energy. Gravity and ideal springs are conservative; drag and friction are not.
+  see: [potential-energy, energy-conservation]
+
+- id: energy-conservation
+  term: conservation of energy
+  aka: [energy conservation]
+  kind: law
+  short: |
+    Energy is neither created nor destroyed, only converted from one form to another. Mechanical energy ($E_k + U$) is conserved under conservative forces alone; drag and friction convert it to heat, and the total including heat is conserved.
+  long: |
+    $$\tfrac12 m v^2 + U = \text{constant} \quad\text{(conservative forces only)}$$
+
+    With dissipative forces the mechanical energy decreases by the work they do, and an equal amount of energy appears as heat. Spacecraft reentry is the extreme case, in which nearly all the orbital kinetic energy ends up as heat in the air.
+  see: [conservative-force, work-energy-theorem]
+
+# ───────────────────────────── circular motion ─────────────────────────────
+
+- id: centripetal-acceleration
+  term: centripetal acceleration
+  kind: equation
+  short: |
+    The acceleration of a body moving on a circle, $a_c = v^2/r = \omega^2 r$, directed toward the center. Some real force, such as gravity, tension or a normal force, must supply $m a_c$.
+  long: |
+    $$a_c = \frac{v^2}{r} = \omega^2 r$$
+
+    It changes the direction of the velocity, not its magnitude. "Centripetal force" is a name for whichever real force points toward the center, not a separate kind of force. For a circular orbit just above a planet's surface, $g = v^2/R$ gives $v = \sqrt{gR}$, about $7.9\,\text{km/s}$ at Earth.
+  see: [angular-velocity, centrifugal-force]
+
+- id: angular-velocity
+  term: angular velocity
+  aka: [angular speed]
+  kind: term
+  short: |
+    The rate at which an angle is swept out, $\omega = d\theta/dt$, in rad/s. On a circle of radius $r$, $v = \omega r$, and $\omega = 2\pi/T$. A rate in rpm is converted by multiplying by $2\pi/60$.
+  see: [period, centripetal-acceleration]
+
+- id: period
+  term: period
+  kind: term
+  short: |
+    The time for one complete cycle of a repeating motion, $T = 1/f = 2\pi/\omega$. A low Earth orbit has a period of about 90 minutes.
+  see: [angular-velocity, natural-frequency]
+
+- id: rotating-frame
+  term: rotating frame
+  aka: [rotating reference frame]
+  kind: term
+  short: |
+    A frame of reference that turns relative to an inertial frame, such as the ground on the rotating Earth. Newton's laws hold in it only if the fictitious centrifugal and Coriolis terms are added.
+  see: [centrifugal-force, coriolis-effect, inertial-frame]
+
+- id: centrifugal-force
+  term: centrifugal force
+  kind: term
+  short: |
+    The apparent outward force $m\omega^2 r$ that appears in a rotating frame. No body exerts it: it is the body's inertia as seen from the rotating frame, and it disappears in an inertial frame.
+  long: |
+    In a frame rotating at $\omega$, a mass $m$ at distance $r$ from the axis experiences $m\omega^2 r$ outward. At Earth's equator, $\omega^2 R \approx 0.034\,\text{m/s}^2$, about $0.35\%$ of $g$.
+  see: [coriolis-effect, rotating-frame, centripetal-acceleration]
+
+- id: coriolis-effect
+  term: Coriolis effect
+  aka: [Coriolis acceleration, Coriolis force]
+  kind: term
+  short: |
+    The apparent sideways deflection of a body moving in a rotating frame, with acceleration $-2\boldsymbol\omega\times\mathbf v$. It acts only on bodies that move relative to the frame, and it is perpendicular to the motion.
+  long: |
+    $$\mathbf a_\text{Cor} = -2\,\boldsymbol\omega\times\mathbf v$$
+
+    Its magnitude is $2\omega v\sin(\text{angle between}\ \boldsymbol\omega\ \text{and}\ \mathbf v)$. On Earth ($\Omega = 7.29\times10^{-5}\,\text{rad/s}$) it deflects horizontal motion to the right in the northern hemisphere and makes a vertically rising body drift westwards. For a rocket climbing at $1\,\text{km/s}$ at the equator it is about $0.15\,\text{m/s}^2$.
+  see: [rotating-frame, centrifugal-force]
+
+# ───────────────────────────── oscillations ─────────────────────────────
+
+- id: restoring-force
+  term: restoring force
+  kind: term
+  short: |
+    A force that pushes a displaced system back toward equilibrium. For small displacements it is usually proportional to the displacement, $F = -kx$, which produces simple harmonic motion.
+  see: [simple-harmonic-motion]
+
+- id: simple-harmonic-motion
+  term: simple harmonic motion
+  aka: [SHM]
+  kind: term
+  short: |
+    Oscillation under a linear restoring force, $m\ddot x = -kx$, which gives a sinusoid $x = A\cos(\omega_n t + \phi)$ whose frequency is set by the system alone and does not depend on the amplitude.
+  long: |
+    $$\ddot x = -\omega_n^2 x \qquad x(t) = A\cos(\omega_n t + \phi) \qquad \omega_n = \sqrt{k/m}$$
+
+    Energy passes back and forth between potential ($\tfrac12 kx^2$) and kinetic ($\tfrac12 m\dot x^2$) forms, with the sum $\tfrac12 kA^2$ constant. A pendulum at small angles also performs SHM, with $\omega_n = \sqrt{g/L}$.
+  see: [natural-frequency, amplitude, damping]
+
+- id: natural-frequency
+  term: natural frequency
+  kind: equation
+  short: |
+    The frequency at which a system oscillates when disturbed and left alone: $\omega_n = \sqrt{k/m}$ for a mass on a spring. A stiffer spring or a lighter mass raises it.
+  long: |
+    $$\omega_n = \sqrt{\frac{k}{m}}\ \text{rad/s},\qquad f_n = \frac{\omega_n}{2\pi}\ \text{Hz}$$
+
+    A structure has many natural frequencies, one for each mode of vibration, and designers keep them away from the frequencies of the forces that excite the structure.
+  see: [resonance, simple-harmonic-motion]
+
+- id: damping
+  term: damping
+  kind: term
+  short: |
+    The loss of an oscillation's energy to friction, drag or internal dissipation. It is measured by the damping ratio $\zeta = c/(2\sqrt{km})$. Below 1 the system rings inside a decaying envelope, at 1 it is critically damped, and above 1 it creeps back without oscillating.
+  long: |
+    For $m\ddot x + c\dot x + kx = 0$, the damping ratio is $\zeta = c/(2\sqrt{km})$. For $\zeta < 1$ the motion is a sinusoid at $\omega_d = \omega_n\sqrt{1-\zeta^2}$ inside an envelope $e^{-\zeta\omega_n t}$, losing a fraction $1 - e^{-2\pi\zeta/\sqrt{1-\zeta^2}}$ of its amplitude every cycle.
+
+    Structural modes of vehicles typically have $\zeta$ of order $0.005$ to $0.05$. Baffles in propellant tanks add damping to slosh.
+  see: [resonance, natural-frequency]
+
+- id: resonance
+  term: resonance
+  kind: term
+  short: |
+    The large response of an oscillator driven near its natural frequency. At resonance the steady amplitude is $Q = 1/(2\zeta)$ times the static deflection, so lightly damped systems are strongly amplified.
+  long: |
+    For a driven, damped oscillator with $r = \omega/\omega_n$, the steady amplitude relative to the static deflection $F_0/k$ is $1/\sqrt{(1-r^2)^2 + (2\zeta r)^2}$. It equals $Q = 1/(2\zeta)$ at $r = 1$, tends to 1 for $r \ll 1$ and falls like $1/r^2$ for $r \gg 1$.
+
+    Pogo and propellant slosh are resonance problems in launch vehicles, and they are controlled by adding damping and by keeping frequencies apart.
+  see: [natural-frequency, damping]
+
+- id: amplitude
+  term: amplitude
+  kind: term
+  short: |
+    The maximum displacement of an oscillation from equilibrium. In simple harmonic motion it is set by the initial conditions and does not change the frequency.
+  see: [simple-harmonic-motion]
+
+# ───────────────────────────── fluids ─────────────────────────────
+
+- id: pressure
+  term: pressure
+  kind: term
+  short: |
+    Force per unit area acting perpendicular to a surface, $p = F/A$, measured in pascals; $1\,\text{bar} = 10^5\,\text{Pa}$, $1\,\text{atm} = 101{,}325\,\text{Pa}$, $1\,\text{psi} = 6{,}895\,\text{Pa}$.
+  long: |
+    Gauge pressure is measured relative to the surrounding atmosphere; absolute pressure is measured from vacuum. The stress in a wall is set by the gauge pressure across it, whereas the gas laws require absolute pressure.
+
+    | Unit | Pa |
+    |:--|--:|
+    | 1 bar | 100,000 |
+    | 1 atm | 101,325 |
+    | 1 psi | 6,894.76 |
+  see: [hydrostatic-pressure, density]
+
+- id: density
+  term: density
+  kind: term
+  short: |
+    Mass per unit volume, $\rho = m/V$, in kg/m³. Liquid oxygen is about 1,141 kg/m³, RP-1 about 810, liquid methane about 422 and liquid hydrogen about 71.
+  see: [pressure, mass-flow-rate]
+
+- id: hydrostatic-pressure
+  term: hydrostatic pressure
+  kind: equation
+  short: |
+    The pressure in a fluid at rest due to its own weight: $p = p_0 + \rho g h$ at depth $h$. In a vehicle accelerating at load factor $n$, $g$ is replaced by $n g_0$.
+  long: |
+    $$p = p_0 + \rho\,g\,h \qquad\text{(with } g \to n g_0 \text{ in a vehicle at load factor } n\text{)}$$
+
+    It follows from a force balance on a thin horizontal slab, $dp/dz = -\rho g$. The pressure depends only on depth, density and the pressure at the surface, not on the shape of the container. A tall propellant tank therefore has its highest pressure at the bottom, and that pressure is greatest late in the burn, when the acceleration is highest.
+  see: [pressure, density]
+
+- id: mass-flow-rate
+  term: mass flow rate
+  aka: [mdot, "ṁ"]
+  kind: term
+  short: |
+    The mass passing a cross-section per second, $\dot m = \rho A v$, in kg/s. For a rocket engine, thrust is $F = \dot m\,v_e$.
+  see: [continuity-equation]
+
+- id: continuity-equation
+  term: continuity equation
+  kind: equation
+  short: |
+    In steady flow, the mass flow rate is the same at every cross-section of a duct: $\rho_1 A_1 v_1 = \rho_2 A_2 v_2$. For constant density, $A_1 v_1 = A_2 v_2$.
+  long: |
+    $$\rho_1 A_1 v_1 = \rho_2 A_2 v_2 = \dot m$$
+
+    Where a pipe narrows, the flow speeds up. In a gas the density also changes along the flow, and continuity combined with the energy equation determines the shape of a rocket nozzle.
+  see: [mass-flow-rate, incompressible-flow]
+
+- id: incompressible-flow
+  term: incompressible flow
+  kind: term
+  short: |
+    Flow in which the fluid's density can be treated as constant. It is a good approximation for liquids, and for gases well below the speed of sound (below roughly Mach 0.3).
+  see: [bernoulli-equation, continuity-equation]
+
+- id: bernoulli-equation
+  term: Bernoulli's equation
+  aka: [Bernoulli equation, Bernoulli's principle]
+  kind: equation
+  short: |
+    For steady, frictionless, incompressible flow along a streamline, $p + \tfrac12\rho v^2 + \rho g z$ is constant, so that where the flow is faster the pressure is lower. It gives the injector speed $v = \sqrt{2\Delta p/\rho}$.
+  long: |
+    $$p + \tfrac12\rho v^2 + \rho g z = \text{constant along a streamline}$$
+
+    It is the work–energy theorem for a parcel of fluid, written per unit volume. It fails when viscosity is significant (real feed lines lose pressure), in compressible flow (gases near or above Mach 0.3) and in unsteady flow (the surge when a valve closes). Real orifices pass less flow than the ideal, which is accounted for by a discharge coefficient.
+  see: [incompressible-flow, continuity-equation, work-energy-theorem]
+
+# ───────────────────────────── thermodynamics: gases ─────────────────────────────
+
+- id: ideal-gas-law
+  term: ideal gas law
+  kind: law
+  short: |
+    For a gas at modest pressure, $pV = nR_uT$, or per unit mass $p = \rho R T$, with $R = R_u/M$ the specific gas constant. Temperature and pressure must be absolute.
+  long: |
+    $$pV = n R_u T \qquad p = \rho R T \qquad R = \frac{R_u}{M}$$
+
+    with $R_u = 8.314\,\text{J/(mol·K)}$. The law is accurate far from condensation. At hundreds of bar, as in a helium pressurant bottle, real-gas corrections reach ten or twenty percent.
+  see: [specific-gas-constant, enthalpy]
+
+- id: specific-gas-constant
+  term: specific gas constant
+  kind: term
+  short: |
+    The gas constant per kilogram of a particular gas, $R = R_u/M$ with $M$ the molar mass in kg/mol. About 4,124 J/(kg·K) for hydrogen, 2,077 for helium, 287 for air.
+  long: |
+    $R = R_u/M$, in J/(kg·K), so light gases have a large $R$. It appears in $p = \rho R T$, in $c_p - c_v = R$ and in the exhaust-velocity formula $v_e \propto \sqrt{RT_0}$; at the same temperature, an exhaust of low molar mass therefore leaves faster.
+  see: [ideal-gas-law, heat-capacity-ratio]
+
+- id: first-law-of-thermodynamics
+  term: first law of thermodynamics
+  kind: law
+  short: |
+    The conservation of energy for a thermodynamic system: the change in internal energy equals the heat added minus the work done by the system, $dU = \delta Q - \delta W$.
+  long: |
+    $$dU = \delta Q - \delta W,\qquad \delta W = p\,dV$$
+
+    Heat flowing in and work done by the gas are both counted as positive. For a steady flow with no exchange of heat or work it becomes $h + v^2/2 = \text{constant}$, the energy equation used for nozzles.
+  see: [internal-energy, enthalpy]
+
+- id: internal-energy
+  term: internal energy
+  kind: term
+  short: |
+    The energy stored in the random motion, rotation and vibration of a substance's molecules. For an ideal gas it depends only on temperature: $u = c_v T$ per kilogram.
+  see: [first-law-of-thermodynamics, enthalpy, specific-heat]
+
+- id: enthalpy
+  term: enthalpy
+  kind: term
+  short: |
+    The energy a flowing gas carries per kilogram, equal to its internal energy plus the flow work needed to push it along, $h = u + p/\rho$. For an ideal gas $h = c_p T$.
+  long: |
+    $$h = u + \frac{p}{\rho} = c_p T \quad\text{(ideal gas)}$$
+
+    In steady adiabatic flow $h + v^2/2$ is constant, so the energy a nozzle converts into speed is the drop in enthalpy. Hot rocket exhaust typically carries several MJ/kg.
+  see: [internal-energy, specific-heat]
+
+- id: specific-heat
+  term: specific heat
+  aka: [specific heat capacity, heat capacity]
+  kind: term
+  short: |
+    The heat needed to raise the temperature of one kilogram by one kelvin, $c_v$ at constant volume and $c_p$ at constant pressure. For an ideal gas $c_p - c_v = R$.
+  long: |
+    $c_v = R/(\gamma-1)$ and $c_p = \gamma R/(\gamma-1)$. Air has $c_p \approx 1{,}005$ J/(kg·K), helium $5{,}193$ and hydrogen about $14{,}300$. Both specific heats rise somewhat with temperature.
+  see: [heat-capacity-ratio, enthalpy]
+
+- id: heat-capacity-ratio
+  term: heat-capacity ratio
+  aka: [adiabatic index, ratio of specific heats, "γ"]
+  kind: term
+  short: |
+    The ratio $\gamma = c_p/c_v$ of a gas's specific heats. About 5/3 for monatomic gases, 1.4 for air and other diatomics at ordinary temperatures, and roughly 1.15–1.25 for hot rocket exhaust.
+  long: |
+    It governs the isentropic relations, such as $T/T_0 = (p/p_0)^{(\gamma-1)/\gamma}$, and the exhaust-velocity formula. The more ways a molecule has of storing energy, the lower $\gamma$. (The same letter also denotes the flight-path angle elsewhere in the course.)
+  see: [specific-heat, isentropic-process]
+
+# ───────────────────────────── thermodynamics: processes ─────────────────────────────
+
+- id: adiabatic-process
+  term: adiabatic process
+  kind: term
+  short: |
+    A process in which no heat flows into or out of the gas. A fast expansion through a nozzle is nearly adiabatic, so the gas supplies the work it does from its own internal energy, and cools.
+  see: [isentropic-process, first-law-of-thermodynamics]
+
+- id: isentropic-process
+  term: isentropic process
+  kind: term
+  short: |
+    A reversible adiabatic process, with no heat exchange and no friction or shocks, so that the entropy is constant. For an ideal gas $p\rho^{-\gamma}$ and $T/p^{(\gamma-1)/\gamma}$ stay constant.
+  long: |
+    $$\frac{T}{T_0} = \left(\frac{p}{p_0}\right)^{\frac{\gamma-1}{\gamma}} = \left(\frac{\rho}{\rho_0}\right)^{\gamma-1}$$
+
+    The relations follow from the first law with $\delta Q = 0$. The flow in a nozzle is well modeled as isentropic, and friction and shocks are the departures from it.
+  see: [adiabatic-process, entropy, heat-capacity-ratio]
+
+- id: entropy
+  term: entropy
+  kind: term
+  short: |
+    A measure of how many microscopic arrangements are consistent with a system's state. For a reversible flow of heat, $dS = \delta Q_\text{rev}/T$. It never decreases in an isolated system.
+  long: |
+    Statistically $S = k_B\ln\Omega$. For an ideal gas, per kilogram, $\Delta s = c_p\ln(T_2/T_1) - R\ln(p_2/p_1)$, which vanishes for an isentropic process. Friction, turbulence, shock waves and mixing create entropy, and every real nozzle loses some performance to them.
+  see: [second-law-of-thermodynamics, isentropic-process]
+
+- id: second-law-of-thermodynamics
+  term: second law of thermodynamics
+  kind: law
+  formula: '\Delta S_\text{isolated} \ge 0'
+  short: |
+    The entropy of an isolated system never decreases, so processes with friction, shocks or heat flow across a temperature difference are irreversible. An equivalent statement is that no engine can convert heat entirely into work.
+  see: [entropy, carnot-efficiency, heat-engine]
+
+- id: carnot-efficiency
+  term: Carnot efficiency
+  kind: equation
+  short: |
+    The maximum efficiency of any heat engine working between a hot source at $T_h$ and a cold sink at $T_c$ (in kelvin): $\eta = 1 - T_c/T_h$.
+  long: |
+    $$\eta_\text{Carnot} = 1 - \frac{T_c}{T_h}$$
+
+    Only a reversible cycle achieves it, and real engines fall short. An ideal rocket nozzle obeys a limit of the same form, converting a fraction $1 - T_e/T_0$ of the gas's enthalpy into kinetic energy.
+  see: [heat-engine, second-law-of-thermodynamics]
+
+- id: heat-engine
+  term: heat engine
+  kind: device
+  short: |
+    A device that takes heat from a hot source, does work, and rejects the remaining heat to a cold sink. A rocket engine is an open heat engine whose "work" is the kinetic energy of its exhaust.
+  see: [carnot-efficiency, second-law-of-thermodynamics]

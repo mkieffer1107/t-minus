@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270">
+  <title>What sets the capacity per square kilometer. The capacity per unit area equals eta times B divided by K times A. Each factor has its own limit: the spectrum B is regulated and shared; the spectral efficiency eta is set by the signal-to-noise and interference ratio through Shannon's formula; the reuse factor K is set by how much neighboring beams leak into each other; and the cell area A is set by the satellite's aperture, through the beamwidth times the altitude.</title>
+  <rect x="200" y="20" width="280" height="44" class="tone1 ink"/>
+  <text x="340" y="40" text-anchor="middle" class="strong">capacity per km²</text>
+  <text x="340" y="57" text-anchor="middle" class="sym">= η B / (K A)</text>
+  <line x1="95" y1="104" x2="290" y2="64" class="thin"/>
+  <rect x="23" y="104" width="144" height="44" class="paper ink c2"/>
+  <text x="95" y="122" text-anchor="middle">spectrum</text>
+  <text x="95" y="140" text-anchor="middle" class="sym t2">B</text>
+  <text x="95" y="166" text-anchor="middle" class="quiet">more is better</text>
+  <text x="95" y="200" text-anchor="middle">regulated, shared with</text>
+  <text x="95" y="217" text-anchor="middle">other services</text>
+  <text x="95" y="234" text-anchor="middle">and other systems</text>
+  <line x1="255" y1="104" x2="290" y2="64" class="thin"/>
+  <rect x="183" y="104" width="144" height="44" class="paper ink c2"/>
+  <text x="255" y="122" text-anchor="middle">spectral efficiency</text>
+  <text x="255" y="140" text-anchor="middle" class="sym t2">η</text>
+  <text x="255" y="166" text-anchor="middle" class="quiet">more is better</text>
+  <text x="255" y="200" text-anchor="middle">set by SNR and</text>
+  <text x="255" y="217" text-anchor="middle">interference,</text>
+  <text x="255" y="234" text-anchor="middle">through Shannon</text>
+  <line x1="425" y1="104" x2="390" y2="64" class="thin"/>
+  <rect x="353" y="104" width="144" height="44" class="paper ink c1"/>
+  <text x="425" y="122" text-anchor="middle">reuse factor</text>
+  <text x="425" y="140" text-anchor="middle" class="sym t1">K</text>
+  <text x="425" y="166" text-anchor="middle" class="quiet">smaller is better</text>
+  <text x="425" y="200" text-anchor="middle">set by side lobes:</text>
+  <text x="425" y="217" text-anchor="middle">smaller K, more</text>
+  <text x="425" y="234" text-anchor="middle">interference</text>
+  <line x1="585" y1="104" x2="390" y2="64" class="thin"/>
+  <rect x="513" y="104" width="144" height="44" class="paper ink c1"/>
+  <text x="585" y="122" text-anchor="middle">cell area</text>
+  <text x="585" y="140" text-anchor="middle" class="sym t1">A</text>
+  <text x="585" y="166" text-anchor="middle" class="quiet">smaller is better</text>
+  <text x="585" y="200" text-anchor="middle">set by aperture:</text>
+  <text x="585" y="217" text-anchor="middle">spot ≈ (70λ/D) h,</text>
+  <text x="585" y="234" text-anchor="middle">bigger arrays</text>
+</svg>

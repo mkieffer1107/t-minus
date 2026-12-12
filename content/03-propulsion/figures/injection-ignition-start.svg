@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 346">
+  <title>Chamber pressure against time for two engine starts. A clean start: the igniter is burning before the main valves open, so the propellant burns as it arrives and the pressure rises smoothly to its design value. A hard start: the main valves open but the flame takes hold late, so unburned propellant collects in the chamber, and when it lights it burns almost at once, driving the pressure in a spike to about twice the design value before it settles.</title>
+
+  <!-- clean start -->
+  <text x="20" y="22" class="tag">a clean start</text>
+  <line x1="120" y1="30" x2="120" y2="135" class="faint dash"/>
+  <line x1="210" y1="30" x2="210" y2="135" class="faint dash"/>
+  <text x="124" y="24">igniter lit</text>
+  <text x="214" y="24">main valves open</text>
+  <line x1="90" y1="80" x2="650" y2="80" class="thin dash"/>
+  <text x="650" y="74" text-anchor="end" class="quiet">design chamber pressure</text>
+  <text x="84" y="84" text-anchor="end" class="sym">p<tspan dy="3" font-size="10">c</tspan></text>
+  <line x1="90" y1="135" x2="650" y2="135" class="thin"/>
+  <path d="M90,135 L210,135 C265,135 280,81 350,80 L650,80" class="ink c2"/>
+  <rect x="120" y="143" width="210" height="5" class="tone2 ink"/>
+  <text x="336" y="150" class="quiet">igniter burning</text>
+  <text x="650" y="152" text-anchor="end" class="quiet">time →</text>
+
+  <!-- hard start -->
+  <text x="20" y="186" class="tag">a hard start</text>
+  <line x1="210" y1="194" x2="210" y2="305" class="faint dash"/>
+  <line x1="350" y1="194" x2="350" y2="305" class="faint dash"/>
+  <text x="206" y="186" text-anchor="end">main valves open</text>
+  <text x="354" y="186">flame takes hold, late</text>
+  <line x1="90" y1="250" x2="206" y2="250" class="thin dash"/>
+  <line x1="354" y1="250" x2="650" y2="250" class="thin dash"/>
+  <text x="650" y="244" text-anchor="end" class="quiet">design chamber pressure</text>
+  <text x="84" y="254" text-anchor="end" class="sym">p<tspan dy="3" font-size="10">c</tspan></text>
+  <line x1="90" y1="305" x2="650" y2="305" class="thin"/>
+  <polygon points="211,305 349,305 349,252" class="f1 wash"/>
+  <text x="345" y="284" text-anchor="end" class="t1">unburned</text>
+  <text x="345" y="298" text-anchor="end" class="t1">propellant</text>
+  <path d="M90,305 L350,305 L357,195 L372,272 C392,280 415,251 450,250 L650,250" class="ink c2"/>
+  <text x="374" y="212">spike, here about twice the design pressure</text>
+  <rect x="350" y="313" width="110" height="5" class="tone2 ink"/>
+  <text x="466" y="320" class="quiet">igniter burning</text>
+  <text x="650" y="320" text-anchor="end" class="quiet">time →</text>
+  <text x="20" y="340" class="quiet">each trace spans a few tenths of a second; not to scale</text>
+</svg>

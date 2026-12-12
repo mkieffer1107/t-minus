@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 305">
+  <title>Two panels showing the same curved solution of a decay, starting at the same point. Left: a single straight Euler step along the starting tangent, ending well below the curve, with the gap marked as the error. Right: four short slope marks labeled k1 at the start, k2 and k3 at the midpoint and k4 at the end, and one step along their weighted average that ends almost exactly on the curve.</title>
+  <defs><marker id="numerical-integration-euler-rk4-step-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="numerical-integration-euler-rk4-step-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker><marker id="numerical-integration-euler-rk4-step-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker></defs>
+
+  <text x="50" y="26" class="tag">Euler</text>
+  <text x="375" y="26" class="tag">RK4</text>
+  
+  <line x1="50" y1="280" x2="310" y2="280" class="faint"/>
+  <line x1="50" y1="280" x2="50" y2="56" class="faint"/>
+  <line x1="250" y1="280" x2="250" y2="80" class="faint dash"/>
+  <text x="50" y="298" text-anchor="middle" class="sym">t</text>
+  <text x="250" y="298" text-anchor="middle" class="sym">t + Δt</text>
+  <path d="M50,80L54,84L58,87.8L62,91.6L66,95.4L70,99L74,102.6L78,106.1L82,109.6L86,112.9L90,116.3L94,119.5L98,122.7L102,125.8L106,128.8L110,131.8L114,134.8L118,137.6L122,140.5L126,143.2L130,145.9L134,148.6L138,151.2L142,153.7L146,156.2L150,158.7L154,161.1L158,163.5L162,165.8L166,168L170,170.2L174,172.4L178,174.5L182,176.6L186,178.7L190,180.7L194,182.6L198,184.6L202,186.5L206,188.3L210,190.1L214,191.9L218,193.7L222,195.4L226,197L230,198.7L234,200.3L238,201.9L242,203.4L246,204.9L250,206.4L254,207.9L258,209.3L262,210.7L266,212.1L270,213.4L274,214.7L278,216L282,217.3L286,218.5L290,219.8L294,221L298,222.1" class="ink"/>
+  <circle cx="50" cy="80" r="3" class="solid"/>
+  <circle cx="250" cy="206.4" r="3" class="solid"/>
+  <text x="266" y="200">exact solution</text>
+  <line x1="50" y1="80" x2="250" y2="280" class="ink c1" marker-end="url(#numerical-integration-euler-rk4-step-ah1)"/>
+  <text x="66" y="220" class="t1">slope at the start,</text>
+  <text x="66" y="235" class="t1">held for the whole step</text>
+  <path d="M260,277L264,277L264,209.4L260,209.4" class="thin"/>
+  <text x="270" y="247.2">error</text>
+  
+  <line x1="375" y1="280" x2="635" y2="280" class="faint"/>
+  <line x1="375" y1="280" x2="375" y2="56" class="faint"/>
+  <line x1="575" y1="280" x2="575" y2="80" class="faint dash"/>
+  <text x="375" y="298" text-anchor="middle" class="sym">t</text>
+  <text x="575" y="298" text-anchor="middle" class="sym">t + Δt</text>
+  <path d="M375,80L379,84L383,87.8L387,91.6L391,95.4L395,99L399,102.6L403,106.1L407,109.6L411,112.9L415,116.3L419,119.5L423,122.7L427,125.8L431,128.8L435,131.8L439,134.8L443,137.6L447,140.5L451,143.2L455,145.9L459,148.6L463,151.2L467,153.7L471,156.2L475,158.7L479,161.1L483,163.5L487,165.8L491,168L495,170.2L499,172.4L503,174.5L507,176.6L511,178.7L515,180.7L519,182.6L523,184.6L527,186.5L531,188.3L535,190.1L539,191.9L543,193.7L547,195.4L551,197L555,198.7L559,200.3L563,201.9L567,203.4L571,204.9L575,206.4L579,207.9L583,209.3L587,210.7L591,212.1L595,213.4L599,214.7L603,216L607,217.3L611,218.5L615,219.8L619,221L623,222.1" class="ink"/>
+  <circle cx="375" cy="80" r="3" class="solid"/>
+  <circle cx="575" cy="206.4" r="3" class="solid"/>
+  <line x1="375" y1="80" x2="415" y2="120" class="ink"/>
+  <line x1="449" y1="167" x2="501" y2="193" class="ink"/>
+  <line x1="449" y1="110.5" x2="501" y2="149.5" class="ink"/>
+  <line x1="549" y1="223.5" x2="601" y2="236.5" class="ink"/>
+  <circle cx="375" cy="80" r="2.4" class="paper ink"/>
+  <circle cx="475" cy="180" r="2.4" class="paper ink"/>
+  <circle cx="475" cy="130" r="2.4" class="paper ink"/>
+  <circle cx="575" cy="230" r="2.4" class="paper ink"/>
+  <text x="385" y="70" class="sym">k₁</text>
+  <text x="497" y="124" class="sym">k₃</text>
+  <text x="451" y="196" class="sym">k₂</text>
+  <text x="603" y="250" class="sym">k₄</text>
+  <line x1="375" y1="80" x2="575" y2="205" class="ink c1" marker-end="url(#numerical-integration-euler-rk4-step-ah1)"/>
+  <text x="585" y="195" class="t1">RK4 step</text>
+
+</svg>

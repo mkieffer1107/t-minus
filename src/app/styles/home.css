@@ -1,0 +1,259 @@
+/* ───────── Home: the picture is the whole window ───────── */
+html.home-lock, html.home-lock body { overflow: hidden; overscroll-behavior: none; }
+
+/* The stage is one plate: the page, and everything on it drawn in one ink. Paper by day, dark at night. */
+.stage {
+  --stage-bg: #f7f5f0;
+  --ink-on-dark: #1c1b18;
+  --ink-on-dark-2: rgba(28, 27, 24, 0.62);
+  --stage-line: rgba(28, 27, 24, 0.3);
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: var(--stage-bg);
+  color: var(--ink-on-dark);
+  overflow: hidden;
+}
+:root[data-theme="night"] .stage {
+  --stage-bg: #0e0f10;
+  --ink-on-dark: #e9e6df;
+  --ink-on-dark-2: rgba(233, 230, 223, 0.62);
+  --stage-line: rgba(233, 230, 223, 0.3);
+}
+.stage-picture {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.stage-picture[data-dragging] { cursor: grabbing; }
+.stage[data-mode="ink"] .stage-picture { cursor: default; }
+.stage-picture:focus-visible { outline: 2px solid var(--ink-on-dark); outline-offset: -4px; }
+.stage-canvas { display: block; width: 100%; height: 100%; }
+.stage-ink { display: block; width: 100%; height: 100%; }
+
+.stage-plain { display: block; width: 100%; height: 100%; }
+
+/* The name: flat lettering in the pixel face along the Earth's limb, light on the dark of space. */
+.stage-name-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.stage-name-svg text {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.16em;
+  fill: var(--ink-on-dark);
+}
+
+/*
+ * The spacecraft, an ink drawing inlined from src/app/home/craft/<id>.svg, coloured by treatment.
+ * Line weights are screen pixels whatever the drawing's scale. Both treatments read over black space
+ * and over bright cloud: "paper" by its paper fills and dark ink, "engraving" by its dark fills and light lines.
+ */
+.home-craft { position: absolute; pointer-events: none; }
+.home-craft svg { display: block; width: 100%; height: auto; overflow: visible; }
+.home-craft :where(.ink, .thin, .faint, .c1) { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.home-craft :where(.ink, .thin, .faint):where(:not([fill])):not(.paper, .tone1, .tone2, .solid, .f1) { fill: none; }
+.home-craft .ink { stroke: var(--k-ink); stroke-width: 1.5; }
+.home-craft .thin { stroke: var(--k-thin); stroke-width: 0.9; }
+.home-craft .faint { stroke: var(--k-faint); stroke-width: 0.7; }
+.home-craft .paper { fill: var(--k-paper); }
+.home-craft .tone1 { fill: var(--k-tone1); }
+.home-craft .tone2 { fill: var(--k-tone2); }
+.home-craft .solid { fill: var(--k-solid); }
+.home-craft .c1 { stroke: var(--k-accent); }
+.home-craft .f1 { fill: var(--k-accent); }
+.home-craft[data-treatment="paper"] {
+  --k-paper: #f7f5f0;
+  --k-tone1: #e4dfd3;
+  --k-tone2: #ccc5b6;
+  --k-solid: #24231f;
+  --k-ink: #1c1b18;
+  --k-thin: #3d3b36;
+  --k-faint: #6e6a62;
+  --k-accent: #c65a2e;
+}
+.home-craft[data-treatment="engraving"] {
+  --k-paper: #0e0f10;
+  --k-tone1: rgba(22, 25, 30, 0.95);
+  --k-tone2: rgba(32, 36, 42, 0.95);
+  --k-solid: #050608;
+  --k-ink: #ece9e1;
+  --k-thin: rgba(236, 233, 225, 0.78);
+  --k-faint: rgba(236, 233, 225, 0.5);
+  --k-accent: #e08a5c;
+}
+
+/* Small things at the edges. */
+.stage-menu {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-on-dark-2);
+  transition: color 0.14s, border-color 0.14s;
+}
+.stage-menu:hover { color: var(--ink-on-dark); border-color: var(--stage-line); }
+.stage-menu:focus-visible, .stage-go:focus-visible, .stage-contents:focus-visible { outline: 2px solid var(--ink-on-dark); outline-offset: 2px; }
+.stage-credit {
+  position: absolute;
+  top: 0.95rem;
+  right: 1rem;
+  max-width: min(22rem, calc(100vw - 5rem));
+  margin: 0;
+  text-align: right;
+  font: 400 0.7rem/1.45 var(--font-ui);
+  color: var(--ink-on-dark-2);
+  pointer-events: none;
+}
+/* The way in: a small group of plain buttons in the bottom-left corner. */
+.stage-actions {
+  position: absolute;
+  left: clamp(1rem, 4vw, 3rem);
+  bottom: clamp(1rem, 5vh, 3rem);
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  max-width: calc(100vw - 2rem);
+}
+.stage-go {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: 0.6rem 1rem 0.62rem;
+  border-radius: var(--radius);
+  background: var(--ink-on-dark);
+  color: var(--stage-bg);
+  transition: opacity 0.14s;
+}
+.stage-go:hover { opacity: 0.9; }
+.stage-go-label { display: inline-flex; align-items: center; gap: 0.45rem; font: 600 0.95rem/1.2 var(--font-ui); }
+.stage-go-where {
+  max-width: 22rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 400 0.76rem/1.3 var(--font-ui);
+  color: inherit;
+  opacity: 0.72;
+}
+.stage-go-where .num { margin-right: 0.3rem; font-family: var(--font-mono); font-size: 0.72rem; }
+.stage-contents {
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  border: 1px solid var(--stage-line);
+  border-radius: var(--radius);
+  background: var(--stage-bg);
+  color: var(--ink-on-dark);
+  font: 500 0.88rem/1.2 var(--font-ui);
+  transition: border-color 0.14s;
+}
+.stage-contents:hover { border-color: var(--ink-on-dark); }
+@media (max-height: 420px) {
+  .stage-go { padding: 0.4rem 0.8rem 0.42rem; }
+  .stage-go-where { font-size: 0.7rem; }
+  .stage-credit { max-width: 16rem; }
+}
+@media (max-width: 520px) {
+  .stage-credit { top: 0.85rem; max-width: calc(100vw - 4.2rem); font-size: 0.66rem; }
+  .stage-go-where { max-width: calc(100vw - 9.5rem); }
+}
+
+/* Where things stand: one statement and the target date. */
+.standing { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.2rem 3rem; flex-wrap: wrap; padding: 1.2rem 0 1.3rem; border-bottom: 1px solid var(--border); }
+.standing-text { flex: 1 1 28rem; display: flex; flex-direction: column; gap: 0.45rem; font: 400 1rem/1.55 var(--font-body); color: var(--text-2); }
+.standing-text b { font-weight: 600; color: var(--text); }
+.standing-text .num { font-family: inherit; font-variant-numeric: lining-nums tabular-nums; }
+.target .link-btn { font-size: 0.82rem; margin-left: 0.2rem; }
+
+.goal-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.7rem; font-family: var(--font-ui); }
+.goal-form-actions { display: flex; gap: 0.3rem; }
+
+/* The Contents page: every part and every lesson, like a book's table of contents. */
+.contents { padding-top: 0.4rem; }
+.contents-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem 2rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+.contents-head h2.kicker { font-size: 0.8rem; color: var(--text); }
+.contents-key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.74rem; color: var(--text-3); }
+.contents-key > span { display: inline-flex; align-items: baseline; gap: 0.35rem; }
+.tmark-locked-key { font: italic 400 0.82rem var(--font-body); color: var(--text-3); opacity: 0.75; }
+
+.contents-cols { columns: 3 19rem; column-gap: 3rem; }
+.toc-part { break-inside: avoid; padding: 1rem 0 1.8rem; border-top: 1px solid var(--border-2); }
+.toc-part-head { display: block; color: var(--text); }
+.toc-part-num { display: block; color: var(--text-2); margin-bottom: 0.35rem; }
+.toc-part-head h3 { font: 600 1.2rem/1.25 var(--font-body); letter-spacing: -0.01em; }
+.toc-part-head:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.toc-part-meta { display: flex; flex-wrap: wrap; gap: 0.15rem 0.5rem; margin-top: 0.35rem; font-size: 0.76rem; color: var(--text-3); }
+.toc-part-meta > * + *::before { content: "·"; margin-right: 0.5rem; color: var(--text-3); }
+.toc-part-meta [data-status="IN WORK"] { color: var(--text-2); }
+.toc-part-meta [data-status="GO"] { color: var(--accent); }
+
+.toc-lessons { list-style: none; margin: 0.8rem 0 0; padding: 0; }
+.toc-lesson {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.16rem 0;
+}
+.toc-lesson-num { font: 400 0.72rem/1 var(--font-pixel); letter-spacing: 0.04em; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.toc-lesson-title { font: 400 0.95rem/1.4 var(--font-body); color: var(--text); }
+.toc-lesson-title a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color 0.14s, text-decoration-color 0.14s; }
+.toc-lesson-title a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.toc-lesson-title .badge { margin-left: 0.4rem; padding: 0.06rem 0.28rem 0.02rem; font-size: 0.6rem; vertical-align: 0.12em; color: var(--text-3); border-color: var(--border); }
+.toc-lesson[data-status="locked"] .toc-lesson-title { color: var(--text-3); }
+.toc-lesson[data-status="mastered"] .toc-lesson-title { color: var(--text-2); }
+.toc-lesson[data-next] .toc-lesson-num { color: var(--accent); }
+.toc-lesson[data-next] .toc-lesson-title a { color: var(--accent); }
+.toc-next { margin-left: 0.45rem; font: 400 0.62rem/1 var(--font-pixel); letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+.toc-lesson-mark { min-width: 1rem; text-align: right; }
+
+/* Quiet state marks. */
+.tmark { font-style: normal; }
+.tmark-done { font: 400 0.82rem/1 var(--font-ui); color: var(--accent); }
+.tmark-going { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); vertical-align: 0.12em; }
+.tmark-due, .tmark-retry, .tmark-rest { font: 400 0.6rem/1 var(--font-pixel); letter-spacing: 0.04em; text-transform: uppercase; }
+.tmark-due { color: var(--warn); }
+.tmark-retry { color: var(--warn); }
+.tmark-rest { color: var(--text-3); }
+
+@media (max-width: 900px) {
+  .contents-key { display: none; }
+}
+
+/* ───────── shared with the Progress page: stats and activity bars ───────── */
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--border); }
+.stat-grid-wide { grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); margin-bottom: 1.4rem; }
+@media (max-width: 600px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+.stat { padding: 0.8rem 0.9rem 0.9rem 0; display: flex; flex-direction: column; gap: 0.2rem; border-bottom: 1px solid var(--border); }
+.stat-value { font-size: 1.3rem; font-weight: 400; letter-spacing: -0.01em; color: var(--text); }
+.stat-label { font-size: 0.76rem; color: var(--text-2); }
+
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 9rem; margin-top: 0.9rem; }
+.bar-col { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-width: 0; }
+.bar-track { flex: 1; width: 100%; display: flex; align-items: flex-end; border-bottom: 1px solid var(--border-2); }
+.bar-val { width: 100%; min-height: 0; background: var(--text); transition: height 0.18s var(--ease); }
+.bar-val[data-zero] { background: transparent; }
+.bar-day { font: 400 0.62rem var(--font-pixel); color: var(--text-3); text-transform: uppercase; }
+
+/* Colophon: one quiet line at the foot of the Contents page, as at the back of a book. */
+.home-colophon {
+  margin-top: 4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+  font: 400 0.8rem/1.6 var(--font-ui);
+  color: var(--text-3);
+}
+.home-colophon p { margin: 0; max-width: 46rem; }
+
+/* The target date on the Progress page. */
+.progress-target { margin: 1.1rem 0 2.2rem; font: 400 1rem/1.55 var(--font-body); color: var(--text-2); }
+.progress-target b { font-weight: 600; color: var(--text); }

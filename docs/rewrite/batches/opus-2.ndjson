@@ -1,0 +1,15 @@
+{"id": "flight-computers", "path": "content/07-electronics/20-flight-computers.md", "prev": "content/07-electronics/19-actuators-power.md", "note": "A previous writer was stopped partway through this lesson, so the file may be partly in the new voice and partly in the old. Rewrite all of it so it reads as one piece, and compare with the original in docs/rewrite/baseline/<path> to make sure nothing was lost."}
+{"id": "inertia-tensor", "path": "content/08-attitude/04-inertia-tensor.md", "prev": "content/08-attitude/03-angular-velocity-kinematics.md", "note": ""}
+{"id": "stability-poles", "path": "content/09-control/03-stability-poles.md", "prev": "content/09-control/02-transfer-functions.md", "note": ""}
+{"id": "lqr", "path": "content/09-control/08-lqr.md", "prev": "content/09-control/07-state-feedback.md", "note": ""}
+{"id": "lab-tvc-hopper", "path": "content/09-control/13-lab-tvc-hopper.md", "prev": "content/09-control/12-tvc-control.md", "note": ""}
+{"id": "keplers-equation", "path": "content/10-orbits/05-keplers-equation.md", "prev": "content/10-orbits/04-orbital-elements.md", "note": ""}
+{"id": "perturbations", "path": "content/10-orbits/10-perturbations.md", "prev": "content/10-orbits/09-rendezvous.md", "note": ""}
+{"id": "three-body", "path": "content/10-orbits/15-three-body.md", "prev": "content/10-orbits/14-gravity-assist.md", "note": ""}
+{"id": "powered-descent", "path": "content/11-gnc/04-powered-descent.md", "prev": "content/11-gnc/03-ascent-guidance.md", "note": ""}
+{"id": "entry-guidance", "path": "content/11-gnc/09-entry-guidance.md", "prev": "content/11-gnc/08-booster-recovery.md", "note": ""}
+{"id": "modulation", "path": "content/12-comms/05-modulation.md", "prev": "content/12-comms/04-channel-capacity.md", "note": ""}
+{"id": "laser-physics", "path": "content/12-comms/10-laser-physics.md", "prev": "content/12-comms/09-deep-space-network.md", "note": ""}
+{"id": "space-environment", "path": "content/13-systems/01-space-environment.md", "prev": "content/12-comms/14-satellite-networks.md", "note": ""}
+{"id": "starship-architecture", "path": "content/14-capstone/02-starship-architecture.md", "prev": "content/14-capstone/01-falcon9-case-study.md", "note": ""}
+{"id": "where-next", "path": "content/14-capstone/07-where-next.md", "prev": "content/14-capstone/06-capstone-design.md", "note": ""}

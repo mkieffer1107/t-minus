@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>Three boxes in a loop: structure, feed line and pump, engine. Vibration changes the pump inlet pressure, the flow to the engine pulses, and the thrust pulses shake the vehicle. An accumulator hangs on the feed line.</title>
+  <defs>
+    <marker id="oscillations-pogo-loop-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <rect x="245" y="30" width="190" height="56" rx="4" class="tone1 ink"/>
+  <text x="340" y="54" text-anchor="middle" class="strong">structure</text>
+  <text x="340" y="72" text-anchor="middle">longitudinal mode</text>
+  <rect x="440" y="190" width="200" height="56" rx="4" class="tone1 ink"/>
+  <text x="540" y="214" text-anchor="middle" class="strong">feed line and pump</text>
+  <text x="540" y="232" text-anchor="middle">propellant column</text>
+  <rect x="40" y="190" width="200" height="56" rx="4" class="tone1 ink"/>
+  <text x="140" y="214" text-anchor="middle" class="strong">engine</text>
+  <text x="140" y="232" text-anchor="middle">combustion chamber</text>
+  <path d="M435,58 Q530,62 540,184" class="ink c1" marker-end="url(#oscillations-pogo-loop-ah1)"/>
+  <text x="550" y="104" class="t1">vibration changes</text>
+  <text x="550" y="119" class="t1">the pump inlet</text>
+  <text x="550" y="134" class="t1">pressure</text>
+  <line x1="434" y1="218" x2="246" y2="218" class="ink c1" marker-end="url(#oscillations-pogo-loop-ah1)"/>
+  <text x="340" y="208" text-anchor="middle" class="t1">flow to the engine pulses</text>
+  <path d="M140,184 Q150,62 239,58" class="ink c1" marker-end="url(#oscillations-pogo-loop-ah1)"/>
+  <text x="138" y="110" text-anchor="end" class="t1">thrust pulses</text>
+  <text x="138" y="125" text-anchor="end" class="t1">shake the vehicle</text>
+  <line x1="470" y1="246" x2="470" y2="262" class="ink"/>
+  <circle cx="470" cy="272" r="10" class="paper ink"/>
+  <text x="488" y="276">accumulator: detunes, damps</text>
+  <text x="340" y="150" text-anchor="middle" class="quiet">a loop that closes</text>
+  <text x="340" y="165" text-anchor="middle" class="quiet">at the frequencies where it oscillates</text>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+  <title>The junction under forward and reverse bias. Forward bias (p side positive) narrows the depletion region and lowers the energy step by qV, so many electrons from the n side climb it and the current grows exponentially with the voltage. Reverse bias (p side negative) widens the depletion region and raises the step by qV, so no electron climbs it and only the small current I_s of minority electrons falls back the other way.</title>
+  <defs>
+    <marker id="diodesbias-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="diodesbias-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="diodesbias-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <text x="175" y="22" text-anchor="middle" class="strong">forward bias</text>
+  <text x="175" y="38" text-anchor="middle" class="quiet">p side made positive</text>
+  <rect x="30" y="50" width="122" height="54" class="tone1"/>
+  <rect x="198" y="50" width="122" height="54" class="tone1"/>
+  <rect x="30" y="50" width="290" height="54" class="ink" fill="none"/>
+  <line x1="152" y1="50" x2="152" y2="104" class="thin dash"/>
+  <line x1="198" y1="50" x2="198" y2="104" class="thin dash"/>
+  <circle cx="40" cy="73.2" r="3.6" class="paper ink c2"/>
+  <circle cx="67.2" cy="72.5" r="3.6" class="paper ink c2"/>
+  <circle cx="101" cy="82.6" r="3.6" class="paper ink c2"/>
+  <circle cx="54.4" cy="60.3" r="3.6" class="paper ink c2"/>
+  <circle cx="43.9" cy="87.9" r="3.6" class="paper ink c2"/>
+  <circle cx="90.3" cy="62.7" r="3.6" class="paper ink c2"/>
+  <circle cx="118.2" cy="87.5" r="3.6" class="paper ink c2"/>
+  <circle cx="208" cy="84.6" r="3.4" class="f1"/>
+  <circle cx="291.9" cy="93.6" r="3.4" class="f1"/>
+  <circle cx="270.4" cy="88.7" r="3.4" class="f1"/>
+  <circle cx="292.7" cy="64.4" r="3.4" class="f1"/>
+  <circle cx="308.5" cy="86.1" r="3.4" class="f1"/>
+  <circle cx="251.6" cy="92.4" r="3.4" class="f1"/>
+  <circle cx="275" cy="62.4" r="3.4" class="f1"/>
+  <circle cx="166" cy="62" r="6.5" class="paper thin"/><line x1="162.8" y1="62" x2="169.2" y2="62" class="thin"/>
+  <circle cx="184" cy="62" r="6.5" class="paper thin"/><line x1="180.8" y1="62" x2="187.2" y2="62" class="thin"/><line x1="184" y1="58.8" x2="184" y2="65.2" class="thin"/>
+  <circle cx="166" cy="77" r="6.5" class="paper thin"/><line x1="162.8" y1="77" x2="169.2" y2="77" class="thin"/>
+  <circle cx="184" cy="77" r="6.5" class="paper thin"/><line x1="180.8" y1="77" x2="187.2" y2="77" class="thin"/><line x1="184" y1="73.8" x2="184" y2="80.2" class="thin"/>
+  <circle cx="166" cy="92" r="6.5" class="paper thin"/><line x1="162.8" y1="92" x2="169.2" y2="92" class="thin"/>
+  <circle cx="184" cy="92" r="6.5" class="paper thin"/><line x1="180.8" y1="92" x2="187.2" y2="92" class="thin"/><line x1="184" y1="88.8" x2="184" y2="95.2" class="thin"/>
+  <text x="175" y="120" text-anchor="middle" class="quiet">narrower</text>
+  <path d="M30,262 L152,262 C175,262 175,286 198,286 L320,286" class="ink"/>
+  <text x="34" y="280">barrier lowered by qV</text>
+  <circle cx="208" cy="282" r="3.4" class="f1"/>
+  <circle cx="221" cy="282" r="3.4" class="f1"/>
+  <circle cx="234" cy="282" r="3.4" class="f1"/>
+  <circle cx="247" cy="282" r="3.4" class="f1"/>
+  <circle cx="260" cy="282" r="3.4" class="f1"/>
+  <circle cx="273" cy="282" r="3.4" class="f1"/>
+  <circle cx="286" cy="282" r="3.4" class="f1"/>
+  <circle cx="299" cy="282" r="3.4" class="f1"/>
+  <circle cx="312" cy="282" r="3.4" class="f1"/>
+  <circle cx="214" cy="273" r="3.4" class="f1"/>
+  <circle cx="227" cy="273" r="3.4" class="f1"/>
+  <circle cx="240" cy="273" r="3.4" class="f1"/>
+  <circle cx="253" cy="273" r="3.4" class="f1"/>
+  <circle cx="266" cy="273" r="3.4" class="f1"/>
+  <circle cx="279" cy="273" r="3.4" class="f1"/>
+  <circle cx="220" cy="264" r="3.4" class="f1"/>
+  <circle cx="238" cy="264" r="3.4" class="f1"/>
+  <circle cx="256" cy="264" r="3.4" class="f1"/>
+  <path d="M212,264 Q178,236 128,256" class="ink c1" marker-end="url(#diodesbias-ah1)"/>
+  <path d="M212,254 Q178,226 128,246" class="ink c1" marker-end="url(#diodesbias-ah1)"/>
+  <path d="M212,244 Q178,216 128,236" class="ink c1" marker-end="url(#diodesbias-ah1)"/>
+  <text x="175" y="312" text-anchor="middle" class="t1">many electrons climb: the current</text>
+  <text x="175" y="328" text-anchor="middle" class="t1">grows exponentially with V</text>
+  <text x="505" y="22" text-anchor="middle" class="strong">reverse bias</text>
+  <text x="505" y="38" text-anchor="middle" class="quiet">p side made negative</text>
+  <rect x="360" y="50" width="75" height="54" class="tone1"/>
+  <rect x="575" y="50" width="75" height="54" class="tone1"/>
+  <rect x="360" y="50" width="290" height="54" class="ink" fill="none"/>
+  <line x1="435" y1="50" x2="435" y2="104" class="thin dash"/>
+  <line x1="575" y1="50" x2="575" y2="104" class="thin dash"/>
+  <circle cx="370" cy="82.7" r="3.6" class="paper ink c2"/>
+  <circle cx="412.8" cy="69.6" r="3.6" class="paper ink c2"/>
+  <circle cx="382.9" cy="73.2" r="3.6" class="paper ink c2"/>
+  <circle cx="422" cy="82.5" r="3.6" class="paper ink c2"/>
+  <circle cx="400.3" cy="88.2" r="3.6" class="paper ink c2"/>
+  <circle cx="382.9" cy="91.9" r="3.6" class="paper ink c2"/>
+  <circle cx="370.8" cy="61.6" r="3.6" class="paper ink c2"/>
+  <circle cx="585" cy="67.5" r="3.4" class="f1"/>
+  <circle cx="631.5" cy="87.7" r="3.4" class="f1"/>
+  <circle cx="588.1" cy="85" r="3.4" class="f1"/>
+  <circle cx="615.1" cy="91" r="3.4" class="f1"/>
+  <circle cx="635" cy="59.2" r="3.4" class="f1"/>
+  <circle cx="607.5" cy="63.7" r="3.4" class="f1"/>
+  <circle cx="620" cy="74.1" r="3.4" class="f1"/>
+  <circle cx="496" cy="62" r="6.5" class="paper thin"/><line x1="492.8" y1="62" x2="499.2" y2="62" class="thin"/>
+  <circle cx="514" cy="62" r="6.5" class="paper thin"/><line x1="510.8" y1="62" x2="517.2" y2="62" class="thin"/><line x1="514" y1="58.8" x2="514" y2="65.2" class="thin"/>
+  <circle cx="496" cy="77" r="6.5" class="paper thin"/><line x1="492.8" y1="77" x2="499.2" y2="77" class="thin"/>
+  <circle cx="514" cy="77" r="6.5" class="paper thin"/><line x1="510.8" y1="77" x2="517.2" y2="77" class="thin"/><line x1="514" y1="73.8" x2="514" y2="80.2" class="thin"/>
+  <circle cx="496" cy="92" r="6.5" class="paper thin"/><line x1="492.8" y1="92" x2="499.2" y2="92" class="thin"/>
+  <circle cx="514" cy="92" r="6.5" class="paper thin"/><line x1="510.8" y1="92" x2="517.2" y2="92" class="thin"/><line x1="514" y1="88.8" x2="514" y2="95.2" class="thin"/>
+  <circle cx="480" cy="62" r="6.5" class="paper thin"/><line x1="476.8" y1="62" x2="483.2" y2="62" class="thin"/>
+  <circle cx="530" cy="62" r="6.5" class="paper thin"/><line x1="526.8" y1="62" x2="533.2" y2="62" class="thin"/><line x1="530" y1="58.8" x2="530" y2="65.2" class="thin"/>
+  <circle cx="480" cy="77" r="6.5" class="paper thin"/><line x1="476.8" y1="77" x2="483.2" y2="77" class="thin"/>
+  <circle cx="530" cy="77" r="6.5" class="paper thin"/><line x1="526.8" y1="77" x2="533.2" y2="77" class="thin"/><line x1="530" y1="73.8" x2="530" y2="80.2" class="thin"/>
+  <circle cx="480" cy="92" r="6.5" class="paper thin"/><line x1="476.8" y1="92" x2="483.2" y2="92" class="thin"/>
+  <circle cx="530" cy="92" r="6.5" class="paper thin"/><line x1="526.8" y1="92" x2="533.2" y2="92" class="thin"/><line x1="530" y1="88.8" x2="530" y2="95.2" class="thin"/>
+  <circle cx="464" cy="62" r="6.5" class="paper thin"/><line x1="460.8" y1="62" x2="467.2" y2="62" class="thin"/>
+  <circle cx="546" cy="62" r="6.5" class="paper thin"/><line x1="542.8" y1="62" x2="549.2" y2="62" class="thin"/><line x1="546" y1="58.8" x2="546" y2="65.2" class="thin"/>
+  <circle cx="464" cy="77" r="6.5" class="paper thin"/><line x1="460.8" y1="77" x2="467.2" y2="77" class="thin"/>
+  <circle cx="546" cy="77" r="6.5" class="paper thin"/><line x1="542.8" y1="77" x2="549.2" y2="77" class="thin"/><line x1="546" y1="73.8" x2="546" y2="80.2" class="thin"/>
+  <circle cx="464" cy="92" r="6.5" class="paper thin"/><line x1="460.8" y1="92" x2="467.2" y2="92" class="thin"/>
+  <circle cx="546" cy="92" r="6.5" class="paper thin"/><line x1="542.8" y1="92" x2="549.2" y2="92" class="thin"/><line x1="546" y1="88.8" x2="546" y2="95.2" class="thin"/>
+  <circle cx="448" cy="62" r="6.5" class="paper thin"/><line x1="444.8" y1="62" x2="451.2" y2="62" class="thin"/>
+  <circle cx="562" cy="62" r="6.5" class="paper thin"/><line x1="558.8" y1="62" x2="565.2" y2="62" class="thin"/><line x1="562" y1="58.8" x2="562" y2="65.2" class="thin"/>
+  <circle cx="448" cy="77" r="6.5" class="paper thin"/><line x1="444.8" y1="77" x2="451.2" y2="77" class="thin"/>
+  <circle cx="562" cy="77" r="6.5" class="paper thin"/><line x1="558.8" y1="77" x2="565.2" y2="77" class="thin"/><line x1="562" y1="73.8" x2="562" y2="80.2" class="thin"/>
+  <circle cx="448" cy="92" r="6.5" class="paper thin"/><line x1="444.8" y1="92" x2="451.2" y2="92" class="thin"/>
+  <circle cx="562" cy="92" r="6.5" class="paper thin"/><line x1="558.8" y1="92" x2="565.2" y2="92" class="thin"/><line x1="562" y1="88.8" x2="562" y2="95.2" class="thin"/>
+  <text x="505" y="120" text-anchor="middle" class="quiet">wider</text>
+  <path d="M360,142 L435,142 C505,142 505,286 575,286 L650,286" class="ink"/>
+  <line x1="565" y1="142" x2="650" y2="142" class="faint dash"/>
+  <line x1="642" y1="144" x2="642" y2="284" class="thin" marker-start="url(#diodesbias-ah)" marker-end="url(#diodesbias-ah)"/>
+  <text x="634" y="196" text-anchor="end">barrier</text>
+  <text x="634" y="212" text-anchor="end">raised by qV</text>
+  <circle cx="585" cy="282" r="3.4" class="f1"/>
+  <circle cx="598" cy="282" r="3.4" class="f1"/>
+  <circle cx="611" cy="282" r="3.4" class="f1"/>
+  <circle cx="624" cy="282" r="3.4" class="f1"/>
+  <circle cx="591" cy="273" r="3.4" class="f1"/>
+  <circle cx="604" cy="273" r="3.4" class="f1"/>
+  <circle cx="405" cy="138" r="3.4" class="f1"/>
+  <path d="M409,152 Q475,292 577,304" class="ink c1" marker-end="url(#diodesbias-ah1)"/>
+  <text x="505" y="328" text-anchor="middle" class="t1">no electron climbs; only I<tspan dy="3" font-size="9">s</tspan><tspan dy="-3"> </tspan>flows back</text>
+</svg>

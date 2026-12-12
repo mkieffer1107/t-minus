@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 316">
+  <title>An inverting amplifier with R_in of 10 kilohms and R_f of 22 kilohms drawn end to end, their lengths in proportion. Above them the voltage along the chain is a straight line: +1 V at the input end, 0 V at the junction with the − input, which acts as a pivot, and −2.2 V at the output end. The same current flows through both resistors.</title>
+  <defs>
+    <marker id="opampslever-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="opampslever-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="opampslever-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <line x1="40" y1="110" x2="640" y2="110" class="faint dash"/>
+  <text x="646" y="114" class="num">0 V</text>
+  <line x1="60" y1="80" x2="60" y2="206" class="faint dash"/>
+  <line x1="620" y1="176" x2="620" y2="206" class="faint dash"/>
+  <line x1="60" y1="80" x2="620" y2="176" class="ink c1"/>
+  <circle cx="60" cy="80" r="3" class="f1"/>
+  <circle cx="620" cy="176" r="3" class="f1"/>
+  <path d="M235,110 L227,123 L243,123 Z" class="solid"/>
+  <text x="54" y="84" text-anchor="end" class="num">+1 V</text>
+  <text x="628" y="180" class="num">−2.2 V</text>
+  <text x="221" y="132" text-anchor="end">pivot: the − input, held at 0 V</text>
+  <text x="250" y="178" class="t1">same current, so the same volts per ohm</text>
+  <text x="60" y="40" class="quiet">voltage along the two resistors</text>
+  <line x1="40" y1="215" x2="60" y2="215" class="ink"/>
+  <circle cx="40" cy="215" r="3" class="paper ink"/>
+  <rect x="60" y="208" width="175" height="14" class="tone1 ink"/>
+  <rect x="235" y="208" width="385" height="14" class="tone1 ink"/>
+  <circle cx="235" cy="215" r="2.6" class="solid"/>
+  <text x="147.5" y="241" text-anchor="middle">R<tspan dy="3" font-size="9">in</tspan><tspan dy="-3"> </tspan>= 10 kΩ</text>
+  <text x="520" y="241" text-anchor="middle">R<tspan dy="3" font-size="9">f</tspan><tspan dy="-3"> </tspan>= 22 kΩ</text>
+  <text x="40" y="201" text-anchor="middle">V<tspan dy="3" font-size="9">in</tspan><tspan dy="-3"> </tspan></text>
+  <line x1="235" y1="215" x2="235" y2="262" class="ink"/>
+  <line x1="235" y1="262" x2="300" y2="262" class="ink"/>
+  <path d="M300,248 L300,304 L390,276 Z" class="paper ink"/>
+  <text x="309" y="267" class="strong">−</text>
+  <text x="309" y="295" class="strong">+</text>
+  <line x1="300" y1="290" x2="280" y2="290" class="ink"/>
+  <line x1="280" y1="290" x2="280" y2="298" class="ink"/>
+  <line x1="270" y1="298" x2="290" y2="298" class="ink"/>
+  <line x1="274" y1="303" x2="286" y2="303" class="ink"/>
+  <line x1="277.5" y1="308" x2="282.5" y2="308" class="ink"/>
+  <line x1="390" y1="276" x2="620" y2="276" class="ink"/>
+  <line x1="620" y1="276" x2="620" y2="222" class="ink"/>
+  <text x="614" y="296" text-anchor="end">V<tspan dy="3" font-size="9">out</tspan><tspan dy="-3"> </tspan></text>
+</svg>

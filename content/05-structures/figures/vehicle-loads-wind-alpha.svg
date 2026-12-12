@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260">
+  <title>A vehicle climbing straight up at airspeed V meets a horizontal wind w. Seen from the vehicle, the air comes at it from above and to one side: the vehicle's own motion, minus V, plus the wind give a relative wind inclined to the vehicle's axis by the angle of attack alpha, with tangent alpha equal to w over V.</title>
+  <defs>
+    <marker id="ah-vl-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-vl-w-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <!-- vehicle -->
+  <path d="M190,30 C198,44 206,60 208,74 L208,210 L172,210 L172,74 C174,60 182,44 190,30 Z" class="tone1 ink"/>
+  <line x1="190" y1="18" x2="190" y2="240" class="faint dash"/>
+  <text x="200" y="240" class="quiet">axis</text>
+  <line x1="110" y1="20" x2="134.6" y2="85.5" class="ink c1" marker-end="url(#ah-vl-w-c1)"/><line x1="95" y1="75" x2="119.6" y2="140.5" class="ink c1" marker-end="url(#ah-vl-w-c1)"/><line x1="80" y1="130" x2="104.6" y2="195.5" class="ink c1" marker-end="url(#ah-vl-w-c1)"/>
+  <text x="20" y="242" class="t1">air meeting the vehicle</text>
+
+  <!-- velocity triangle -->
+  <line x1="440" y1="50" x2="440" y2="208" class="ink" marker-end="url(#ah-vl-w)"/>
+  <line x1="440" y1="210" x2="498" y2="210" class="ink" marker-end="url(#ah-vl-w)"/>
+  <line x1="440" y1="50" x2="499" y2="207.3" class="ink c1" marker-end="url(#ah-vl-w-c1)"/>
+  <path d="M440.0,90.0 A40,40 0 0 0 454.0,87.5" class="thin"/>
+  <text x="445" y="121" class="sym">α</text>
+  <text x="430" y="134" text-anchor="end">air from the vehicle's</text>
+  <text x="430" y="150" text-anchor="end">own climb, <tspan font-style="italic">V</tspan></text>
+  <text x="470" y="232" text-anchor="middle">wind <tspan font-style="italic">w</tspan></text>
+  <text x="488" y="120" class="t1">relative wind</text>
+  <text x="560" y="60">tan <tspan font-style="italic">α</tspan> = <tspan font-style="italic">w</tspan> / <tspan font-style="italic">V</tspan></text>
+  <text x="560" y="80" class="quiet">angle exaggerated</text>
+</svg>

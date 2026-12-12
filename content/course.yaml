@@ -1,0 +1,94 @@
+id: t-minus
+title: T-Minus
+tagline: An interactive textbook of rocket engineering.
+parts:
+  - id: preflight
+    dir: 00-preflight
+    title: Introduction
+    short: Start
+    hue: 28
+    blurb: "How the book works and how to use it, followed by a tour of the machine we are learning to design."
+  - id: mechanics
+    dir: 01-mechanics
+    title: Mechanics & Thermodynamics
+    short: Mechanics
+    hue: 215
+    blurb: "The mechanics and thermodynamics of a physics degree, revisited as working tools for rocket problems. Anything familiar can be tested out of."
+  - id: math
+    dir: 02-math
+    title: Mathematics for Engineers
+    short: Math
+    hue: 268
+    blurb: "Differential equations, linear algebra, transforms, probability and optimization, each introduced through the rocket problem it is needed for."
+  - id: propulsion
+    dir: 03-propulsion
+    title: Propulsion
+    short: Propulsion
+    hue: 18
+    blurb: "Why a rocket works, why it is mostly propellant, and how an engine turns chemical energy into thrust: the rocket equation, nozzles, combustion and engine cycles."
+  - id: flight
+    dir: 04-flight
+    title: Atmospheric Flight
+    short: Flight
+    hue: 192
+    blurb: "The first minutes of a launch and the last minutes of a return: air density and drag, maximum dynamic pressure, shock waves, stability, the gravity turn and reentry."
+  - id: structures
+    dir: 05-structures
+    title: Structures & Materials
+    short: Structures
+    hue: 48
+    blurb: "How a thin pressurized shell carries the loads of flight: stress and strain, bending, buckling, pressure vessels, materials and vibration."
+  - id: thermal
+    dir: 06-thermal
+    title: Thermal Engineering
+    short: Thermal
+    hue: 2
+    blurb: "Moving heat to where it is wanted and keeping it away from where it is not: conduction, radiation, cryogenic tanks, heat shields and radiators."
+  - id: electronics
+    dir: 07-electronics
+    title: Electronics & Avionics
+    short: Electronics
+    hue: 142
+    blurb: "From Ohm's law to a flight computer. Each idea is met twice, once in the built-in circuit simulator and once on a breadboard."
+  - id: attitude
+    dir: 08-attitude
+    title: Rigid Bodies & Attitude
+    short: Attitude
+    hue: 305
+    blurb: "Which way a vehicle points and how it turns: rotation matrices, quaternions, the inertia tensor and Euler's equations."
+  - id: control
+    dir: 09-control
+    title: Control
+    short: Control
+    hue: 335
+    blurb: "Feedback, PID, state space, LQR and Kalman filters, developed around one problem: keeping an unstable rocket pointing where it should."
+  - id: orbits
+    dir: 10-orbits
+    title: Orbital Mechanics
+    short: Orbits
+    hue: 238
+    blurb: "Kepler's laws derived from Newton's, then transfers, rendezvous, perturbations, interplanetary trajectories and the three-body problem."
+  - id: gnc
+    dir: 11-gnc
+    title: Guidance, Navigation & Landing
+    short: GNC
+    hue: 165
+    blurb: "Finding out where the vehicle is, deciding where it should go and steering it there: inertial navigation, ascent guidance and propulsive landing."
+  - id: comms
+    dir: 12-comms
+    title: Communications & Navigation Signals
+    short: Comms
+    hue: 98
+    blurb: "How information crosses space: bandwidth, information theory, antennas, link budgets, lasers, satellite navigation and satellite networks."
+  - id: systems
+    dir: 13-systems
+    title: Spacecraft Systems
+    short: Systems
+    hue: 62
+    blurb: "What it takes for a machine to work for years where nobody can reach it: the space environment, power, margins, and a critical look at data centers in orbit."
+  - id: capstone
+    dir: 14-capstone
+    title: "Capstone: Reusable Launch Vehicles"
+    short: Capstone
+    hue: 8
+    blurb: "The whole book applied at once: Falcon 9 and Starship analyzed with the tools developed so far, refilling in orbit, a mission to Mars, and a launch vehicle of the reader's own design."

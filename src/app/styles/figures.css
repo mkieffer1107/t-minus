@@ -1,0 +1,152 @@
+/* ───────── Figures (#/figures): the book's plates, in reading order ───────── */
+
+/* A wider page than the others: the plates sit two to a row on a laptop, three on a wide screen. */
+.figures-page { max-width: 88rem; }
+
+/* The filters stay in reach while the list scrolls, as on the Glossary. */
+.fig-top { scroll-margin-top: var(--topbar-h, 0px); }
+.fig-tools {
+  position: sticky;
+  top: var(--topbar-h, 0px);
+  z-index: 10;
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.8rem 0 0.75rem;
+  margin-bottom: 0.4rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.fig-parts { display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; }
+.fig-parts button {
+  padding: 0.15rem 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--text-2);
+  font: 0.82rem var(--font-ui);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.fig-parts button .num { font-size: 0.72rem; color: var(--text-3); margin-left: 0.15rem; }
+.fig-parts button:hover:not(:disabled) { color: var(--text); }
+.fig-parts button[data-active] { color: var(--text); border-bottom-color: var(--text); }
+.fig-parts button:disabled { color: var(--text-3); cursor: default; }
+.fig-parts button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+.fig-tools-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.fig-search {
+  flex: 1 1 16rem;
+  max-width: 26rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  color: var(--text-3);
+  transition: border-color 0.15s;
+}
+.fig-search:focus-within { border-color: var(--accent); }
+.fig-search input { flex: 1; min-width: 0; padding: 0.36rem 0; border: 0; background: transparent; outline: none; font: 0.86rem var(--font-ui); color: var(--text); }
+.fig-search input::placeholder { color: var(--text-3); }
+.fig-clear { display: grid; place-items: center; padding: 0.2rem; border: 0; background: none; color: var(--text-3); cursor: pointer; }
+.fig-clear:hover { color: var(--text); }
+.fig-none { margin-top: 2rem; color: var(--text-3); font-style: italic; }
+
+/* ── a part, a lesson ── */
+.fig-part { margin-top: 2.6rem; }
+.fig-part-head { padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-2); }
+.fig-part-head h2 { margin: 0.35rem 0 0; font: 600 1.45rem/1.25 var(--font-body); }
+
+.fig-lesson { margin-top: 1.7rem; }
+.fig-lesson-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  font: 400 1.05rem/1.35 var(--font-body);
+}
+.fig-lesson-num { font: 400 0.95rem var(--font-mono); color: var(--text-3); min-width: 2.6rem; }
+.fig-lesson-title { color: var(--text); text-decoration: none; }
+.fig-lesson-title:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* ── the plates ── */
+.fig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 2.4rem 2.4rem;
+}
+/* Each card spans two rows of the grid (plate, caption), so the captions in a row start on one line
+   and a shorter drawing stands on its caption, as plates do in a book. */
+.fig-card {
+  grid-row: span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.fig-plate { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; }
+.fig-plate > * { min-width: 0; }
+.fig-card[data-kind="interactive"] .fig-plate { align-items: start; }
+
+/* A drawing, inked as in the lessons (the .figure-svg classes in prose.css), shown whole at its own shape. */
+.fig-shape { aspect-ratio: var(--ar); min-width: 0; }
+.fig-shape .figure-svg svg { display: block; width: 100%; height: auto; }
+.fig-shape img { display: block; width: 100%; height: auto; }
+/* Here a drawing is shown whole even on a phone; the lesson lets it scroll sideways instead. */
+@media (max-width: 640px) {
+  .fig-shape .figure-svg { overflow: visible; }
+  .fig-shape .figure-svg svg { min-width: 0; }
+}
+
+/* An interactive figure: live while it is near the window, a quiet frame of the same size otherwise. */
+.fig-plate-live .widget-host { margin: 0; }
+.fig-plate-live .w-figure { margin: 0; }
+.fig-plate-live .w-kicker[data-fig]::after { content: "\00a0" var(--fig-num); }
+.fig-idle {
+  height: 100%;
+  min-height: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.fig-idle-title { font: 400 1.05rem/1.35 var(--font-body); color: var(--text-2); }
+
+/* The caption, set as under a figure in a lesson. */
+.fig-text { display: block; align-self: start; margin-top: 0.75rem; padding-top: 0.6rem; border-top: 1px solid var(--border); color: inherit; text-decoration: none; }
+.fig-cap { margin: 0; font: 400 0.84rem/1.5 var(--font-ui); color: var(--text-2); }
+.fig-num {
+  margin-right: 0.7em;
+  font: 400 0.72rem/1 var(--font-pixel);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.fig-tag { color: var(--text-2); }
+.fig-where { margin: 0.3rem 0 0; font: 400 0.78rem/1.4 var(--font-ui); color: var(--text-3); }
+.fig-card:hover .fig-cap,
+.fig-open:hover .fig-where,
+.fig-open:hover .fig-tag { color: var(--text); }
+.fig-card:hover .fig-text,
+.fig-open:hover { border-top-color: var(--border-2); }
+.fig-open .fig-where { margin: 0; }
+.fig-card[data-kind="drawing"]:focus-visible,
+.fig-open:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; border-radius: var(--radius-s); }
+.fig-card, .fig-cap, .fig-text { transition: color 0.14s, border-color 0.14s; }
+
+@media (max-width: 640px) {
+  /* On a phone the filters would take half the screen: they stay at the top of the page instead. */
+  .fig-tools { position: static; }
+  .fig-part { margin-top: 2rem; }
+  .fig-grid { gap: 1.8rem; }
+  .fig-parts { gap: 0.1rem 0.8rem; }
+}

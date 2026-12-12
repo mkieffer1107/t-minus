@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 416">
+  <title>The same nozzle in three conditions. Overexpanded, with exit pressure below ambient, near the ground: the surrounding air squeezes the jet, which narrows and re-expands in a chain of bright shock diamonds. Ideally expanded, with exit pressure equal to ambient: the jet leaves as a straight column. Underexpanded, with exit pressure above ambient, high up or in vacuum: the jet keeps expanding after it leaves and the plume spreads wide.</title>
+  <defs>
+    <marker id="ah-npp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <!-- overexpanded -->
+  <text x="20" y="24" class="strong">overexpanded</text>
+  <text x="122" y="24" class="sym">p<tspan dy="3" font-size="9">e</tspan><tspan dy="-3"> &lt; p</tspan><tspan dy="3" font-size="9">a</tspan></text>
+  <text x="660" y="24" text-anchor="end" class="quiet">near the ground</text>
+  <path d="M40,66 L80,66 L92,72 C110,64 128,56 150,52 L150,108 C128,104 110,96 92,88 L80,94 L40,94 Z" class="tone1 ink"/>
+  <path d="M150,52 C180,60 200,66 225,66 C255,66 275,56 300,56 C330,56 350,65 375,65 C405,65 425,58 450,58 C480,58 500,65 525,65 C560,65 590,62 620,62" class="thin"/>
+  <path d="M150,108 C180,100 200,94 225,94 C255,94 275,104 300,104 C330,104 350,95 375,95 C405,95 425,102 450,102 C480,102 500,95 525,95 C560,95 590,98 620,98" class="thin"/>
+  <g class="f1 wash">
+    <path d="M160,80 L225,67 L290,80 L225,93 Z"/>
+    <path d="M300,80 L375,66 L445,80 L375,94 Z"/>
+    <path d="M455,80 L525,67 L590,80 L525,93 Z"/>
+  </g>
+  <g class="thin c1">
+    <path d="M160,80 L225,67 L290,80 L225,93 Z"/>
+    <path d="M300,80 L375,66 L445,80 L375,94 Z"/>
+    <path d="M455,80 L525,67 L590,80 L525,93 Z"/>
+  </g>
+  <g class="thin" marker-end="url(#ah-npp)">
+    <line x1="225" y1="40" x2="225" y2="60"/>
+    <line x1="225" y1="120" x2="225" y2="100"/>
+  </g>
+  <text x="233" y="46" class="sym">p<tspan dy="3" font-size="9">a</tspan></text>
+  <text x="375" y="122" text-anchor="middle" class="t1">shock diamonds</text>
+
+  <!-- ideally expanded -->
+  <text x="20" y="160" class="strong">ideally expanded</text>
+  <text x="152" y="160" class="sym">p<tspan dy="3" font-size="9">e</tspan><tspan dy="-3"> = p</tspan><tspan dy="3" font-size="9">a</tspan></text>
+  <text x="660" y="160" text-anchor="end" class="quiet">at the design altitude</text>
+  <path d="M40,202 L80,202 L92,208 C110,200 128,192 150,188 L150,244 C128,240 110,232 92,224 L80,230 L40,230 Z" class="tone1 ink"/>
+  <path d="M150,188 L620,184" class="thin"/>
+  <path d="M150,244 L620,248" class="thin"/>
+  <text x="385" y="220" text-anchor="middle" class="quiet">a straight column</text>
+
+  <!-- underexpanded -->
+  <text x="20" y="296" class="strong">underexpanded</text>
+  <text x="130" y="296" class="sym">p<tspan dy="3" font-size="9">e</tspan><tspan dy="-3"> &gt; p</tspan><tspan dy="3" font-size="9">a</tspan></text>
+  <text x="660" y="296" text-anchor="end" class="quiet">high up, or in vacuum</text>
+  <path d="M40,342 L80,342 L92,348 C110,340 128,332 150,328 L150,384 C128,380 110,372 92,364 L80,370 L40,370 Z" class="tone1 ink"/>
+  <path d="M150,328 C190,316 240,310 300,308 C400,306 520,308 620,312" class="thin"/>
+  <path d="M150,384 C190,396 240,402 300,404 C400,406 520,404 620,400" class="thin"/>
+  <g class="thin" marker-end="url(#ah-npp)">
+    <line x1="190" y1="340" x2="204" y2="322"/>
+    <line x1="190" y1="372" x2="204" y2="390"/>
+  </g>
+  <text x="385" y="360" text-anchor="middle" class="quiet">the jet keeps expanding outside the nozzle</text>
+</svg>

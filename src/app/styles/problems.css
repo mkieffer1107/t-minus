@@ -1,0 +1,152 @@
+/* ───────── problems ─────────
+ * In a lesson a problem is a hairline box; in a practice session it is the page itself (see practice.css). */
+.problem {
+  margin: 2.2em auto;
+  padding: 0.9rem 1.2rem 1.05rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-2);
+}
+.problem-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.problem-kicker,
+.problem-level,
+.hint-label,
+.solution-head,
+.answer-preview-label {
+  font: 400 0.72rem/1.2 var(--font-pixel);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.problem-level { font-size: 0.66rem; }
+.problem-prompt { font-family: var(--font-body); font-size: 1.1rem; line-height: 1.65; }
+.problem-prompt p { margin: 0.55em 0; }
+.problem-prompt .math-block { margin: 0.9em 0; }
+
+/* The answer line: an underlined field with its unit, and a plain Check button. */
+.answer { margin-top: 1rem; font-family: var(--font-ui); }
+.answer-row { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: flex-end; }
+.answer-field {
+  flex: 1 1 14rem;
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  max-width: 26rem;
+  border-bottom: 1px solid var(--text-2);
+  transition: border-color 0.15s;
+}
+.answer-field:focus-within { border-bottom-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+.answer-field[data-invalid] { border-bottom-color: var(--warn); }
+.answer-field[data-locked] { border-bottom-color: var(--border-2); }
+.answer-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.1rem 0.35rem;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font: 400 1.02rem var(--font-mono);
+  color: var(--text);
+}
+.answer-field input:disabled { color: var(--text-2); }
+.answer-field input::placeholder { color: var(--text-3); font-family: var(--font-ui); font-size: 0.9rem; }
+.answer-unit {
+  padding: 0 0.15rem 0 0.6rem;
+  font: 400 0.92rem var(--font-mono);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.answer-preview {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 0.45rem;
+  color: var(--text-3);
+  font-size: 0.86rem;
+  min-height: 1.4rem;
+}
+.answer-preview-label { font-size: 0.64rem; }
+.answer-preview .katex { font-size: 0.98em; }
+.answer-note {
+  margin-top: 0.6rem;
+  padding: 0 0 0 0.7rem;
+  border-left: 1px solid currentColor;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.answer-note[data-tone="warn"] { color: var(--warn); }
+.answer-note[data-tone="bad"] { color: var(--bad); }
+.answer-note-dim { color: var(--text-3); }
+.answer-help { margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-3); }
+.answer-help code { font: 400 0.92em var(--font-mono); color: var(--text-2); background: none; border: 0; padding: 0; }
+
+/* Hints and the way out: plain links. */
+.problem-aids { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.85rem; }
+.problem-aids .dim { margin-left: 0.25rem; text-decoration: none; }
+.hints { margin-top: 0.7rem; display: grid; gap: 0.6rem; }
+.hint {
+  padding: 0 0 0 0.8rem;
+  border-left: 1px solid var(--border-2);
+  color: var(--text);
+  font: 400 0.92rem/1.55 var(--font-ui);
+  animation: reveal 0.15s ease-out;
+}
+.hint p { margin: 0.15rem 0 0; }
+
+/* Self-graded problems */
+.selfgrade { margin-top: 1rem; font-family: var(--font-ui); }
+.selfgrade-review { margin-top: 0.6rem; animation: reveal 0.15s ease-out; }
+.selfgrade-rate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem 1rem;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+  font: 400 0.86rem/1.45 var(--font-ui);
+  color: var(--text-2);
+}
+.selfgrade-buttons { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+/* The verdict: words in the semantic colour, under a hairline of the same colour. */
+.verdict {
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-2);
+  font-family: var(--font-ui);
+  animation: reveal 0.15s ease-out;
+}
+.verdict[data-tone="good"] { border-top-color: var(--good); }
+.verdict[data-tone="partial"] { border-top-color: var(--warn); }
+.verdict[data-tone="bad"] { border-top-color: var(--bad); }
+.verdict-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1.2rem; }
+.verdict-text { font-weight: 600; font-size: 0.95rem; }
+.verdict[data-tone="good"] .verdict-text { color: var(--good); }
+.verdict[data-tone="partial"] .verdict-text { color: var(--warn); }
+.verdict[data-tone="bad"] .verdict-text { color: var(--bad); }
+.verdict-answer { color: var(--text-2); font-size: 0.95rem; }
+.verdict-answer .katex { color: var(--text); }
+.verdict-unit { font: 400 0.88rem var(--font-mono); color: var(--text-2); }
+.verdict-show { margin-top: 0.6rem; }
+.verdict-next { display: flex; justify-content: flex-end; margin-top: 1rem; }
+
+/* Worked solution and model answer: a labelled passage under a rule, no fill. */
+.solution {
+  margin-top: 0.9rem;
+  padding: 0 0 0 1rem;
+  border-left: 1px solid var(--border-2);
+  font-family: var(--font-body);
+  font-size: 1.03rem;
+  line-height: 1.65;
+  color: var(--text);
+  animation: reveal 0.15s ease-out;
+}
+.solution p { margin: 0.55em 0; }
+.solution .math-block { margin: 0.8em 0; }
+.solution-head { margin: 0.2rem 0 0.1rem; }
+.solution-head.rubric-head { margin-top: 1rem; }
+.rubric { margin: 0.3rem 0 0.4rem; padding-left: 1.2em; font-size: 0.98rem; }
+.rubric li { margin: 0.2em 0; }
+.rubric li::marker { color: var(--text-3); }
+.rubric p { margin: 0; }

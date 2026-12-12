@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+  <title>Left: a radiator panel seen face-on, with five heat pipes running up through it from an electronics box along its lower edge. Right: one heat pipe cut lengthwise. At the hot end, the evaporator, liquid in the wick boils and absorbs latent heat; the vapor flows along the core to the cold end, the condenser, where it condenses and gives its heat to the panel; capillary action in the wick draws the liquid back.</title>
+  <defs>
+    <marker id="ah-rhr-panel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-rhr-panel-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <!-- panel face-on -->
+  <text x="40" y="28" class="tag">panel, face-on</text>
+  <rect x="40" y="44" width="240" height="250" class="tone1 ink"/>
+  <g class="ink c1">
+    <line x1="72" y1="64" x2="72" y2="318"/>
+    <line x1="116" y1="64" x2="116" y2="318"/>
+    <line x1="160" y1="64" x2="160" y2="318"/>
+    <line x1="204" y1="64" x2="204" y2="318"/>
+    <line x1="248" y1="64" x2="248" y2="318"/>
+  </g>
+  <rect x="40" y="294" width="240" height="46" class="tone2 ink"/>
+  <text x="160" y="322" text-anchor="middle" class="strong">electronics box</text>
+  <text x="160" y="362" text-anchor="middle">heat enters at the bottom</text>
+  <line x1="290" y1="150" x2="248" y2="150" class="thin"/>
+  <text x="296" y="146" class="t1">heat pipe</text>
+  <text x="160" y="384" text-anchor="middle" class="quiet">both faces radiate to space</text>
+
+  <!-- one heat pipe, cut lengthwise -->
+  <text x="380" y="28" class="tag">one heat pipe, cut lengthwise</text>
+  <rect x="380" y="170" width="270" height="60" class="paper ink"/>
+  <rect x="380" y="170" width="270" height="9" class="tone2"/>
+  <rect x="380" y="221" width="270" height="9" class="tone2"/>
+  <rect x="380" y="170" width="270" height="60" class="ink"/>
+  <line x1="410" y1="200" x2="610" y2="200" class="ink c1" marker-end="url(#ah-rhr-panel-c1)"/>
+  <text x="510" y="194" text-anchor="middle" class="t1">vapor</text>
+  <g class="thin" marker-end="url(#ah-rhr-panel)">
+    <line x1="600" y1="175" x2="520" y2="175"/>
+    <line x1="600" y1="226" x2="520" y2="226"/>
+  </g>
+  <text x="515" y="252" text-anchor="middle">liquid returns along the wick</text>
+
+  <!-- heat in and out -->
+  <g class="ink" marker-end="url(#ah-rhr-panel)">
+    <line x1="400" y1="290" x2="400" y2="238"/>
+    <line x1="430" y1="290" x2="430" y2="238"/>
+  </g>
+  <g class="ink" marker-end="url(#ah-rhr-panel)">
+    <line x1="600" y1="162" x2="600" y2="124"/>
+    <line x1="630" y1="162" x2="630" y2="124"/>
+  </g>
+  <text x="380" y="310">heat in</text>
+  <text x="380" y="80">evaporator:</text>
+  <text x="380" y="95" class="quiet">liquid boils,</text>
+  <text x="380" y="110" class="quiet">taking latent heat</text>
+  <text x="650" y="80" text-anchor="end">condenser:</text>
+  <text x="650" y="95" text-anchor="end" class="quiet">vapor condenses,</text>
+  <text x="650" y="110" text-anchor="end" class="quiet">heat out to panel</text>
+  <text x="380" y="330" class="quiet">from the box</text>
+</svg>

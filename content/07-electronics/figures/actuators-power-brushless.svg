@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+  <title>Cross-section of a brushless motor: a fixed steel stator with six inward teeth carrying coils of phases A, B and C, around a rotor with four permanent magnets (N, S, N, S) on the shaft; the two phase A coils are highlighted as energized.</title>
+  <defs><marker id="apb-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker></defs>
+  <circle cx="220" cy="190" r="150" class="tone1 ink"/>
+  <circle cx="220" cy="190" r="110" class="paper"/>
+  <path d="M207.0,79.0 L207.0,114.0 L196.0,118.0 A72,72 0 0 1 244.0,118.0 L233.0,114.0 L233.0,79.0 Z" class="tone1 ink"/>
+  <path d="M195.0,108.0 L195.0,86.0 L207.0,86.0 L207.0,108.0 Z" class="f1 wash ink c1"/>
+  <path d="M233.0,108.0 L233.0,86.0 L245.0,86.0 L245.0,108.0 Z" class="f1 wash ink c1"/>
+  <text x="220" y="66" text-anchor="middle" class="strong t1">A</text>
+  <path d="M309.6,123.2 L279.3,140.7 L270.4,133.2 A72,72 0 0 1 294.4,174.8 L292.3,163.3 L322.6,145.8 Z" class="tone1 ink"/>
+  <path d="M278.5,127.3 L297.6,116.3 L303.6,126.7 L284.5,137.7 Z" class="tone2 ink"/>
+  <path d="M297.5,160.3 L316.6,149.3 L322.6,159.7 L303.5,170.7 Z" class="tone2 ink"/>
+  <text x="330.85125168440817" y="130" text-anchor="middle" class="strong">B</text>
+  <path d="M322.6,234.2 L292.3,216.7 L294.4,205.2 A72,72 0 0 1 270.4,246.8 L279.3,239.3 L309.6,256.8 Z" class="tone1 ink"/>
+  <path d="M303.5,209.3 L322.6,220.3 L316.6,230.7 L297.5,219.7 Z" class="tone2 ink"/>
+  <path d="M284.5,242.3 L303.6,253.3 L297.6,263.7 L278.5,252.7 Z" class="tone2 ink"/>
+  <text x="330.85125168440817" y="258" text-anchor="middle" class="strong">C</text>
+  <path d="M233.0,301.0 L233.0,266.0 L244.0,262.0 A72,72 0 0 1 196.0,262.0 L207.0,266.0 L207.0,301.0 Z" class="tone1 ink"/>
+  <path d="M245.0,272.0 L245.0,294.0 L233.0,294.0 L233.0,272.0 Z" class="f1 wash ink c1"/>
+  <path d="M207.0,272.0 L207.0,294.0 L195.0,294.0 L195.0,272.0 Z" class="f1 wash ink c1"/>
+  <text x="220" y="322" text-anchor="middle" class="strong t1">A</text>
+  <path d="M130.4,256.8 L160.7,239.3 L169.6,246.8 A72,72 0 0 1 145.6,205.2 L147.7,216.7 L117.4,234.2 Z" class="tone1 ink"/>
+  <path d="M161.5,252.7 L142.4,263.7 L136.4,253.3 L155.5,242.3 Z" class="tone2 ink"/>
+  <path d="M142.5,219.7 L123.4,230.7 L117.4,220.3 L136.5,209.3 Z" class="tone2 ink"/>
+  <text x="109.14874831559185" y="258" text-anchor="middle" class="strong">B</text>
+  <path d="M117.4,145.8 L147.7,163.3 L145.6,174.8 A72,72 0 0 1 169.6,133.2 L160.7,140.7 L130.4,123.2 Z" class="tone1 ink"/>
+  <path d="M136.5,170.7 L117.4,159.7 L123.4,149.3 L142.5,160.3 Z" class="tone2 ink"/>
+  <path d="M155.5,137.7 L136.4,126.7 L142.4,116.3 L161.5,127.3 Z" class="tone2 ink"/>
+  <text x="109.14874831559186" y="130" text-anchor="middle" class="strong">C</text>
+  <circle cx="220" cy="190" r="62" class="paper ink"/>
+  <path d="M180.1,142.5 A62,62 0 0 1 259.9,142.5 L248.3,156.3 A44,44 0 0 0 191.7,156.3 Z" class="tone2 ink"/>
+  <text x="220" y="141" text-anchor="middle" class="strong">N</text>
+  <path d="M267.5,150.1 A62,62 0 0 1 267.5,229.9 L253.7,218.3 A44,44 0 0 0 253.7,161.7 Z" class="tone2 ink"/>
+  <text x="273" y="194" text-anchor="middle" class="strong">S</text>
+  <path d="M259.9,237.5 A62,62 0 0 1 180.1,237.5 L191.7,223.7 A44,44 0 0 0 248.3,223.7 Z" class="tone2 ink"/>
+  <text x="220" y="247" text-anchor="middle" class="strong">N</text>
+  <path d="M172.5,229.9 A62,62 0 0 1 172.5,150.1 L186.3,161.7 A44,44 0 0 0 186.3,218.3 Z" class="tone2 ink"/>
+  <text x="167" y="194" text-anchor="middle" class="strong">S</text>
+  <circle cx="220" cy="190" r="44" class="tone1 ink"/>
+  <circle cx="220" cy="190" r="8" class="solid"/>
+  <line x1="341.24355652982143" y1="120.00000000000001" x2="420" y2="70" class="thin"/>
+  <text x="428" y="74">stator: steel, fixed to the case</text>
+  <line x1="310" y1="160" x2="420" y2="128" class="thin"/>
+  <text x="428" y="132">coil wound on a stator tooth</text>
+  <line x1="239" y1="97" x2="420" y2="40" class="thin"/>
+  <text x="428" y="44" class="t1">phase A coils, energized now</text>
+  <line x1="275.1492341686836" y1="199.7242979493481" x2="420" y2="214" class="thin"/>
+  <text x="428" y="218">rotor magnets, N and S</text>
+  <text x="220" y="214" text-anchor="middle">shaft</text>
+  <text x="428" y="300" class="quiet">the controller switches A, B and C</text>
+  <text x="428" y="316" class="quiet">in turn, so the field the coils make</text>
+  <text x="428" y="332" class="quiet">keeps pulling the magnets around</text>
+</svg>
+

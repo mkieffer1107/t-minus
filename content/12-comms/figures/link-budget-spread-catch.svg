@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240">
+  <title>A transmitting antenna on the left sends its beam outward; at distance d the power is spread over part of a sphere of area 4 pi d squared, giving a flux density S equal to P_t G_t over 4 pi d squared. A receiving dish on the sphere at the right intercepts a small patch of area A_e and collects P_r equal to S times A_e.</title>
+
+  <!-- transmitter -->
+  <path d="M62,102 Q46,120 62,138" class="ink"/>
+  <line x1="62" y1="120" x2="74" y2="120" class="thin"/>
+  <circle cx="75" cy="120" r="2.5" class="solid"/>
+  <text x="56" y="160" text-anchor="middle">transmitter</text>
+  <text x="56" y="176" text-anchor="middle" class="sym">P<tspan dy="3" font-size="9">t</tspan><tspan dy="-3">, G</tspan><tspan dy="3" font-size="9">t</tspan></text>
+
+  <!-- beam edges -->
+  <line x1="75" y1="120" x2="496.9" y2="13.5" class="thin dash"/>
+  <line x1="75" y1="120" x2="496.9" y2="226.5" class="thin dash"/>
+
+  <!-- part of the sphere at distance d -->
+  <path d="M496.9,13.5 A440,440 0 0 1 496.9,226.5" class="ink"/>
+
+  <!-- distance -->
+  <line x1="84" y1="120" x2="500" y2="120" class="faint dash"/>
+  <text x="290" y="112" text-anchor="middle" class="sym">d</text>
+
+  <!-- the patch the dish intercepts -->
+  <path d="M509.4,97 A440,440 0 0 1 509.4,143" class="ink c1"/>
+  <path d="M520,96 Q538,120 520,144" class="tone1 ink"/>
+  <line x1="520" y1="120" x2="508" y2="120" class="thin"/>
+
+  <text x="514" y="30">sphere of area 4πd²</text>
+  <text x="514" y="212">flux density S = P<tspan dy="3" font-size="9">t</tspan><tspan dy="-3">G</tspan><tspan dy="3" font-size="9">t</tspan><tspan dy="-3"> / 4πd²</tspan></text>
+  <text x="550" y="112" class="t1">dish of area A<tspan dy="3" font-size="9">e</tspan></text>
+  <text x="550" y="130">catches P<tspan dy="3" font-size="9">r</tspan><tspan dy="-3"> = S A</tspan><tspan dy="3" font-size="9">e</tspan></text>
+  <text x="290" y="232" text-anchor="middle" class="quiet">not to scale</text>
+</svg>

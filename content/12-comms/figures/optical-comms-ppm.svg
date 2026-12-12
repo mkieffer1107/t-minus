@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230">
+  <title>Pulse-position modulation with 8 slots per frame. Time runs to the right. In the first frame the single pulse sits in slot 5, which encodes the bits 101; in the second it sits in slot 2, encoding 010. Each pulse delivers a few detected photons, shown as dots; a stray dark count appears in an empty slot. The receiver picks the slot with the most counts, so each pulse carries log2 8 = 3 bits.</title>
+  <line x1="40" y1="150" x2="640" y2="150" class="faint"/>
+  <line x1="50" y1="70" x2="50" y2="158" class="ink"/>
+  <line x1="84" y1="145" x2="84" y2="155" class="thin"/>
+  <line x1="118" y1="145" x2="118" y2="155" class="thin"/>
+  <line x1="152" y1="145" x2="152" y2="155" class="thin"/>
+  <line x1="186" y1="145" x2="186" y2="155" class="thin"/>
+  <line x1="220" y1="145" x2="220" y2="155" class="thin"/>
+  <line x1="254" y1="145" x2="254" y2="155" class="thin"/>
+  <line x1="288" y1="145" x2="288" y2="155" class="thin"/>
+  <line x1="322" y1="70" x2="322" y2="158" class="ink"/>
+  <line x1="356" y1="145" x2="356" y2="155" class="thin"/>
+  <line x1="390" y1="145" x2="390" y2="155" class="thin"/>
+  <line x1="424" y1="145" x2="424" y2="155" class="thin"/>
+  <line x1="458" y1="145" x2="458" y2="155" class="thin"/>
+  <line x1="492" y1="145" x2="492" y2="155" class="thin"/>
+  <line x1="526" y1="145" x2="526" y2="155" class="thin"/>
+  <line x1="560" y1="145" x2="560" y2="155" class="thin"/>
+  <line x1="594" y1="70" x2="594" y2="158" class="ink"/>
+  <text x="67" y="172" text-anchor="middle" class="num quiet">0</text>
+  <text x="101" y="172" text-anchor="middle" class="num quiet">1</text>
+  <text x="135" y="172" text-anchor="middle" class="num quiet">2</text>
+  <text x="169" y="172" text-anchor="middle" class="num quiet">3</text>
+  <text x="203" y="172" text-anchor="middle" class="num quiet">4</text>
+  <text x="237" y="172" text-anchor="middle" class="num quiet">5</text>
+  <text x="271" y="172" text-anchor="middle" class="num quiet">6</text>
+  <text x="305" y="172" text-anchor="middle" class="num quiet">7</text>
+  <text x="339" y="172" text-anchor="middle" class="num quiet">0</text>
+  <text x="373" y="172" text-anchor="middle" class="num quiet">1</text>
+  <text x="407" y="172" text-anchor="middle" class="num quiet">2</text>
+  <text x="441" y="172" text-anchor="middle" class="num quiet">3</text>
+  <text x="475" y="172" text-anchor="middle" class="num quiet">4</text>
+  <text x="509" y="172" text-anchor="middle" class="num quiet">5</text>
+  <text x="543" y="172" text-anchor="middle" class="num quiet">6</text>
+  <text x="577" y="172" text-anchor="middle" class="num quiet">7</text>
+  <rect x="223" y="96" width="28" height="54" class="f1 wash"/>
+  <rect x="223" y="96" width="28" height="54" class="ink c1"/>
+  <circle cx="243" cy="110" r="3" class="solid"/>
+  <circle cx="231" cy="124" r="3" class="solid"/>
+  <circle cx="243" cy="138" r="3" class="solid"/>
+  <text x="237" y="86" text-anchor="middle" class="t1">slot 5 → 101</text>
+  <rect x="393" y="96" width="28" height="54" class="f1 wash"/>
+  <rect x="393" y="96" width="28" height="54" class="ink c1"/>
+  <circle cx="413" cy="110" r="3" class="solid"/>
+  <circle cx="401" cy="124" r="3" class="solid"/>
+  <circle cx="413" cy="138" r="3" class="solid"/>
+  <text x="407" y="86" text-anchor="middle" class="t1">slot 2 → 010</text>
+  <circle cx="543" cy="140" r="3" class="solid"/>
+  <text x="543" y="128" text-anchor="middle" class="quiet">dark count</text>
+  <line x1="50" y1="128" x2="84" y2="128" class="thin"/>
+  <text x="67" y="120" text-anchor="middle" class="sym">T<tspan dy="3" font-size="9">s</tspan></text>
+  <line x1="50" y1="190" x2="322" y2="190" class="thin"/>
+  <line x1="50" y1="184" x2="50" y2="196" class="thin"/><line x1="322" y1="184" x2="322" y2="196" class="thin"/>
+  <text x="186" y="208" text-anchor="middle">one frame, M = 8 slots</text>
+  <line x1="322" y1="190" x2="594" y2="190" class="thin"/>
+  <line x1="322" y1="184" x2="322" y2="196" class="thin"/><line x1="594" y1="184" x2="594" y2="196" class="thin"/>
+  <text x="458" y="208" text-anchor="middle">one frame, M = 8 slots</text>
+  <text x="340" y="40" text-anchor="middle">each frame holds one pulse; its position carries log<tspan dy="3" font-size="9">2</tspan><tspan dy="-3"> 8 = 3 bits</tspan></text>
+  <text x="668" y="166" text-anchor="end" class="quiet">time</text>
+</svg>

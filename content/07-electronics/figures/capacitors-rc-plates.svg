@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 256">
+  <title>Left: two parallel plates of area A separated by a gap d filled with an insulator, the top plate carrying plus Q and the bottom minus Q, with field arrows running from top to bottom and the voltage V across them. Right: a cut through a multilayer ceramic capacitor, with thin electrodes alternately joined to the left and right end terminals and ceramic layers between them.</title>
+  <defs>
+    <marker id="crp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="crp-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <!-- left: parallel plates -->
+  <rect x="60" y="78" width="240" height="84" class="tone1"/>
+  <rect x="60" y="70" width="240" height="8" class="tone2 ink"/>
+  <rect x="60" y="162" width="240" height="8" class="tone2 ink"/>
+  <line x1="180" y1="70" x2="180" y2="42" class="ink"/>
+  <circle cx="180" cy="38" r="3.5" class="paper ink"/>
+  <line x1="180" y1="170" x2="180" y2="198" class="ink"/>
+  <circle cx="180" cy="202" r="3.5" class="paper ink"/>
+
+  <g class="strong" text-anchor="middle">
+    <text x="75" y="93">+</text><text x="105" y="93">+</text><text x="135" y="93">+</text><text x="165" y="93">+</text><text x="195" y="93">+</text><text x="225" y="93">+</text><text x="255" y="93">+</text><text x="285" y="93">+</text>
+    <text x="75" y="157">−</text><text x="105" y="157">−</text><text x="135" y="157">−</text><text x="165" y="157">−</text><text x="195" y="157">−</text><text x="225" y="157">−</text><text x="255" y="157">−</text><text x="285" y="157">−</text>
+  </g>
+  <g class="ink c1">
+    <line x1="80" y1="100" x2="80" y2="142" marker-end="url(#crp-a1)"/>
+    <line x1="115" y1="100" x2="115" y2="142" marker-end="url(#crp-a1)"/>
+    <line x1="245" y1="100" x2="245" y2="142" marker-end="url(#crp-a1)"/>
+    <line x1="280" y1="100" x2="280" y2="142" marker-end="url(#crp-a1)"/>
+  </g>
+  <text x="180" y="118" text-anchor="middle">insulator, ε</text>
+  <text x="180" y="138" text-anchor="middle" class="t1">field E</text>
+
+  <line x1="44" y1="80" x2="44" y2="160" class="thin" marker-start="url(#crp-ah)" marker-end="url(#crp-ah)"/>
+  <text x="34" y="124" text-anchor="end" class="sym">d</text>
+  <text x="230" y="60">plate area A</text>
+
+  <text x="312" y="78" class="strong">+Q</text>
+  <text x="312" y="172" class="strong">−Q</text>
+  <line x1="360" y1="74" x2="360" y2="166" class="thin" marker-start="url(#crp-ah)" marker-end="url(#crp-ah)"/>
+  <text x="370" y="125" class="sym">V = Ed</text>
+
+  <!-- right: multilayer ceramic chip, cut -->
+  <rect x="510" y="80" width="135" height="90" class="tone1 ink"/>
+  <rect x="487" y="74" width="25" height="102" rx="3" class="tone2 ink"/>
+  <rect x="643" y="74" width="25" height="102" rx="3" class="tone2 ink"/>
+  <g class="ink">
+    <line x1="512" y1="90" x2="622" y2="90"/>
+    <line x1="643" y1="100" x2="533" y2="100"/>
+    <line x1="512" y1="110" x2="622" y2="110"/>
+    <line x1="643" y1="120" x2="533" y2="120"/>
+    <line x1="512" y1="130" x2="622" y2="130"/>
+    <line x1="643" y1="140" x2="533" y2="140"/>
+    <line x1="512" y1="150" x2="622" y2="150"/>
+    <line x1="643" y1="160" x2="533" y2="160"/>
+  </g>
+  <text x="577" y="52" text-anchor="middle">electrodes</text>
+  <line x1="577" y1="57" x2="577" y2="89" class="thin"/>
+  <text x="499" y="200" text-anchor="middle">end terminal</text>
+  <line x1="499" y1="188" x2="499" y2="177" class="thin"/>
+  <text x="615" y="200" text-anchor="middle">ceramic layers</text>
+  <line x1="615" y1="188" x2="615" y2="166" class="thin"/>
+
+  <text x="180" y="244" text-anchor="middle" class="tag">parallel plates</text>
+  <text x="577" y="244" text-anchor="middle" class="tag">chip capacitor, cut</text>
+  <text x="577" y="226" text-anchor="middle" class="quiet">not to scale</text>
+</svg>

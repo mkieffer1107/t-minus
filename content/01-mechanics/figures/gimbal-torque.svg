@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380">
+  <title>A rocket with its engine swung sideways through an angle delta. The thrust line passes the center of gravity at a perpendicular distance l sin delta.</title>
+  <defs>
+    <marker id="gt-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="gt-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <!-- body axis -->
+  <line x1="190" y1="16" x2="190" y2="372" class="faint dash"/>
+
+  <!-- vehicle -->
+  <path d="M150,270 L150,92 Q152,52 190,34 Q228,52 230,92 L230,270 Z" class="tone1 ink"/>
+
+  <!-- engine, swung through the gimbal angle (exaggerated) -->
+  <g transform="translate(190 270) rotate(-18)">
+    <path d="M-7,2 Q-12,32 -21,58 L21,58 Q12,32 7,2 Z" class="tone2 ink"/>
+    <line x1="0" y1="62" x2="0" y2="96" class="faint dash"/>
+  </g>
+
+  <!-- gimbal angle -->
+  <path d="M190,354 A84,84 0 0 0 215.96,349.89" class="thin"/>
+  <text x="203" y="372" text-anchor="middle" class="sym">δ</text>
+
+  <!-- line of action of the thrust -->
+  <line x1="190" y1="270" x2="123.6" y2="65.5" class="thin c1 dash"/>
+  <text x="118" y="60" text-anchor="end" class="t1">line of action</text>
+
+  <!-- thrust vector -->
+  <line x1="190" y1="270" x2="166" y2="196" class="ink c1" marker-end="url(#gt-ah1)"/>
+  <text x="162" y="234" text-anchor="middle" class="sym t1">F</text>
+
+  <!-- lever arm: perpendicular from the CG to the line of action -->
+  <line x1="190" y1="160" x2="157.67" y2="170.5" class="ink c2"/>
+  <path d="M160.14,178.11 L167.75,175.64 L165.28,168.03" class="thin c2"/>
+  <text x="142" y="176" text-anchor="end"><tspan class="t2">lever arm </tspan><tspan class="sym t2">ℓ</tspan><tspan class="t2"> sin </tspan><tspan class="sym t2">δ</tspan></text>
+
+  <!-- CG symbol -->
+  <circle cx="190" cy="160" r="8" class="paper ink"/>
+  <path d="M190,160 L190,152 A8,8 0 0 1 198,160 Z" class="solid"/>
+  <path d="M190,160 L190,168 A8,8 0 0 1 182,160 Z" class="solid"/>
+  <text x="204" y="152" class="strong">CG</text>
+
+  <!-- gimbal pivot -->
+  <circle cx="190" cy="270" r="3.5" class="solid"/>
+  <text x="140" y="292" text-anchor="end">gimbal pivot</text>
+
+  <!-- distance from pivot to CG -->
+  <line x1="252" y1="160" x2="252" y2="270" class="thin"/>
+  <line x1="245" y1="160" x2="259" y2="160" class="thin"/>
+  <line x1="245" y1="270" x2="259" y2="270" class="thin"/>
+  <text x="266" y="220" class="sym">ℓ</text>
+
+  <!-- sense of rotation -->
+  <path d="M212,26 Q244,34 253,72" class="thin" marker-end="url(#gt-ah)"/>
+  <text x="262" y="44">nose swings this way</text>
+
+  <!-- the result -->
+  <text x="350" y="150" class="sym">τ = F ℓ sin δ</text>
+  <text x="350" y="172">the thrust times its lever arm</text>
+  <text x="350" y="188">about the CG</text>
+  <text x="350" y="226" class="quiet">gimbal angle drawn much larger than life</text>
+</svg>

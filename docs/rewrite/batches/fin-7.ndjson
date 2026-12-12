@@ -1,0 +1,7 @@
+{"id": "angular-velocity-kinematics", "path": "content/08-attitude/03-angular-velocity-kinematics.md", "prev": "content/08-attitude/02-quaternions.md", "note": ""}
+{"id": "digital-control", "path": "content/09-control/09-digital-control.md", "prev": "content/09-control/08-lqr.md", "note": ""}
+{"id": "orbital-maneuvers", "path": "content/10-orbits/06-orbital-maneuvers.md", "prev": "content/10-orbits/05-keplers-equation.md", "note": ""}
+{"id": "powered-descent", "path": "content/11-gnc/04-powered-descent.md", "prev": "content/11-gnc/03-ascent-guidance.md", "note": ""}
+{"id": "information-entropy", "path": "content/12-comms/03-information-entropy.md", "prev": "content/12-comms/02-signals-bandwidth.md", "note": ""}
+{"id": "optical-comms", "path": "content/12-comms/11-optical-comms.md", "prev": "content/12-comms/10-laser-physics.md", "note": ""}
+{"id": "falcon9-case-study", "path": "content/14-capstone/01-falcon9-case-study.md", "prev": "content/13-systems/04-systems-engineering.md", "note": ""}

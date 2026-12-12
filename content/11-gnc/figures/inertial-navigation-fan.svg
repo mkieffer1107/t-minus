@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280">
+  <title>A straight true track seen from above, starting at a point where the position is known. Around it a shaded fan opens to the right, its half-width drawn to scale: about 80 meters at 2 minutes, 1 kilometer at 6 minutes and 3.5 kilometers at 10 minutes. A dashed inner fan shows the accelerometer bias alone, half a b t squared; the shaded fan adds the gyro term, one sixth g epsilon t cubed, which accounts for half the total by 10 minutes.</title>
+  <text x="20" y="22" class="tag">seen from above, no aiding</text>
+
+  <path d="M40.0,130.0 L56.0,129.9 L72.0,129.8 L88.0,129.4 L104.0,129.0 L120.0,128.4 L136.0,127.6 L152.0,126.6 L168.0,125.5 L184.0,124.1 L200.0,122.5 L216.0,120.8 L232.0,118.7 L248.0,116.5 L264.0,113.9 L280.0,111.2 L296.0,108.1 L312.0,104.8 L328.0,101.1 L344.0,97.1 L360.0,92.9 L376.0,88.3 L392.0,83.3 L408.0,78.0 L424.0,72.3 L440.0,66.3 L456.0,59.9 L472.0,53.0 L488.0,45.8 L504.0,38.1 L520.0,30.1 L520.0,229.9 L504.0,221.9 L488.0,214.2 L472.0,207.0 L456.0,200.1 L440.0,193.7 L424.0,187.7 L408.0,182.0 L392.0,176.7 L376.0,171.7 L360.0,167.1 L344.0,162.9 L328.0,158.9 L312.0,155.2 L296.0,151.9 L280.0,148.8 L264.0,146.1 L248.0,143.5 L232.0,141.3 L216.0,139.2 L200.0,137.5 L184.0,135.9 L168.0,134.5 L152.0,133.4 L136.0,132.4 L120.0,131.6 L104.0,131.0 L88.0,130.6 L72.0,130.2 L56.0,130.1 L40.0,130.0 Z" class="f1 wash"/>
+  <polyline points="40.0,130.0 56.0,129.9 72.0,129.8 88.0,129.4 104.0,129.0 120.0,128.4 136.0,127.6 152.0,126.6 168.0,125.5 184.0,124.1 200.0,122.5 216.0,120.8 232.0,118.7 248.0,116.5 264.0,113.9 280.0,111.2 296.0,108.1 312.0,104.8 328.0,101.1 344.0,97.1 360.0,92.9 376.0,88.3 392.0,83.3 408.0,78.0 424.0,72.3 440.0,66.3 456.0,59.9 472.0,53.0 488.0,45.8 504.0,38.1 520.0,30.1" class="thin c1"/>
+  <polyline points="520.0,229.9 504.0,221.9 488.0,214.2 472.0,207.0 456.0,200.1 440.0,193.7 424.0,187.7 408.0,182.0 392.0,176.7 376.0,171.7 360.0,167.1 344.0,162.9 328.0,158.9 312.0,155.2 296.0,151.9 280.0,148.8 264.0,146.1 248.0,143.5 232.0,141.3 216.0,139.2 200.0,137.5 184.0,135.9 168.0,134.5 152.0,133.4 136.0,132.4 120.0,131.6 104.0,131.0 88.0,130.6 72.0,130.2 56.0,130.1 40.0,130.0" class="thin c1"/>
+  <polyline points="40.0,130.0 56.0,129.9 72.0,129.8 88.0,129.5 104.0,129.1 120.0,128.6 136.0,128.0 152.0,127.2 168.0,126.4 184.0,125.4 200.0,124.4 216.0,123.2 232.0,121.9 248.0,120.5 264.0,118.9 280.0,117.3 296.0,115.6 312.0,113.7 328.0,111.7 344.0,109.6 360.0,107.4 376.0,105.1 392.0,102.7 408.0,100.2 424.0,97.5 440.0,94.8 456.0,91.9 472.0,88.9 488.0,85.8 504.0,82.6 520.0,79.3" class="thin dash"/>
+  <polyline points="40.0,130.0 56.0,130.1 72.0,130.2 88.0,130.5 104.0,130.9 120.0,131.4 136.0,132.0 152.0,132.8 168.0,133.6 184.0,134.6 200.0,135.6 216.0,136.8 232.0,138.1 248.0,139.5 264.0,141.1 280.0,142.7 296.0,144.4 312.0,146.3 328.0,148.3 344.0,150.4 360.0,152.6 376.0,154.9 392.0,157.3 408.0,159.8 424.0,162.5 440.0,165.2 456.0,168.1 472.0,171.1 488.0,174.2 504.0,177.4 520.0,180.7" class="thin dash"/>
+  <line x1="40" y1="130" x2="520" y2="130" class="ink"/>
+  <circle cx="40" cy="130" r="3.5" class="solid"/>
+  <line x1="136" y1="124" x2="136" y2="136" class="ink"/>
+  <line x1="328" y1="124" x2="328" y2="136" class="ink"/>
+  <line x1="520" y1="124" x2="520" y2="136" class="ink"/>
+
+  <text x="36" y="156" class="quiet">start: position known</text>
+  <text x="534" y="34" class="t1">accelerometer + gyro</text>
+  <text x="534" y="49" class="t1">½<tspan font-style="italic">bt</tspan>² + ⅙<tspan font-style="italic">gεt</tspan>³</text>
+  <text x="534" y="80">accelerometer alone</text>
+  <text x="534" y="95">½<tspan font-style="italic">bt</tspan>²</text>
+  <text x="534" y="134" class="strong">true track</text>
+
+  <text x="136" y="252" text-anchor="middle" class="num">2 min: 80 m</text>
+  <text x="328" y="252" text-anchor="middle" class="num">6 min: 1 km</text>
+  <text x="520" y="252" text-anchor="middle" class="num">10 min: 3.5 km</text>
+
+  <line x1="80" y1="40" x2="80" y2="68.7" class="thin"/>
+  <line x1="75" y1="40" x2="85" y2="40" class="thin"/>
+  <line x1="75" y1="68.7" x2="85" y2="68.7" class="thin"/>
+  <text x="92" y="58.4" class="num">1 km</text>
+  <text x="20" y="274" class="quiet">tactical grade: b = 1 mg, ε = 1 °/h · widths to scale, length not</text>
+</svg>

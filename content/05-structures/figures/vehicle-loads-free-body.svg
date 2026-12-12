@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+  <title>Left: the part of a launch vehicle above a cut station, with the forces on it: the weight and inertia of the mass above, equal to that mass times n times g zero, acting down; a side force from the air; and, at the cut, the push of the structure below. Right: that push spread along the cut wall. It has a uniform part, P over 2 pi r, and a part from bending that adds M over pi r squared on the compressed side and subtracts it on the other.</title>
+  <defs>
+    <marker id="ah-vl-fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-vl-fb-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <!-- left: the piece above the cut -->
+  <text x="40" y="26" class="tag">the vehicle above a station</text>
+  <path d="M150,40 C162,58 176,80 180,100 L180,250 L120,250 L120,100 C124,80 138,58 150,40 Z" class="tone1 ink"/>
+  
+  <path d="M120,250 L120,330 M180,250 L180,330" class="faint dash"/>
+  <line x1="96" y1="250" x2="204" y2="250" class="thin dash"/>
+  <text x="210" y="254" class="quiet">cut</text>
+  <line x1="40" y1="130" x2="116" y2="130" class="ink" marker-end="url(#ah-vl-fb)"/>
+  <text x="40" y="120">side force</text>
+  <text x="40" y="150" class="quiet">from the air</text>
+  <circle cx="150" cy="160" r="3" class="solid"/>
+  <line x1="150" y1="160" x2="150" y2="222" class="ink" marker-end="url(#ah-vl-fb)"/>
+  <text x="196" y="196"><tspan font-style="italic">m</tspan><tspan dy="3" font-size="9">above</tspan><tspan dy="-3"> </tspan><tspan font-style="italic">n g</tspan>₀</text>
+  <line x1="192" y1="192" x2="156" y2="192" class="faint"/>
+  <g class="ink c1" marker-end="url(#ah-vl-fb-c1)">
+    <line x1="122" y1="268" x2="122" y2="253"/>
+    <line x1="178" y1="300" x2="178" y2="253"/>
+  </g>
+  <text x="196" y="296" class="t1">push from below</text>
+
+  <!-- right: line load along the cut -->
+  <text x="390" y="26" class="tag">the push, spread along the cut wall</text>
+  <rect x="384" y="232" width="242" height="18" class="tone1 ink"/>
+  <text x="505" y="224" text-anchor="middle" class="quiet">cut wall, seen from the side</text>
+  <g class="ink c1" marker-end="url(#ah-vl-fb-c1)">
+    <line x1="390.0" y1="262.0" x2="390.0" y2="252" /><line x1="418.8" y1="269.0" x2="418.8" y2="252" /><line x1="447.5" y1="276.0" x2="447.5" y2="252" /><line x1="476.2" y1="283.0" x2="476.2" y2="252" /><line x1="505.0" y1="290.0" x2="505.0" y2="252" /><line x1="533.8" y1="297.0" x2="533.8" y2="252" /><line x1="562.5" y1="304.0" x2="562.5" y2="252" /><line x1="591.2" y1="311.0" x2="591.2" y2="252" /><line x1="620.0" y1="318.0" x2="620.0" y2="252" />
+  </g>
+  <path d="M390.0,262.0 L620.0,318.0" class="thin"/>
+  <line x1="384" y1="290" x2="626" y2="290" class="thin dash"/>
+  <text x="632" y="294" class="quiet">uniform</text>
+  <text x="632" y="309" class="quiet">part</text>
+  <text x="384" y="338" class="t1">windward side</text>
+  <text x="626" y="338" class="t1" text-anchor="end">compressed side</text>
+  <text x="400" y="100"><tspan font-style="italic">N</tspan>ₓ = <tspan font-style="italic">P</tspan> / 2π<tspan font-style="italic">r</tspan>  ±  <tspan font-style="italic">M</tspan> / π<tspan font-style="italic">r</tspan>²</text>
+  <text x="400" y="122" class="quiet">uniform part, plus or minus bending</text>
+</svg>

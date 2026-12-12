@@ -1,0 +1,15 @@
+{"id": "transistors-mosfet", "path": "content/07-electronics/11-transistors-mosfet.md", "prev": "content/07-electronics/10-transistors-bjt.md", "note": "A previous writer was stopped partway through this lesson, so the file may be partly in the new voice and partly in the old. Rewrite all of it so it reads as one piece, and compare with the original in docs/rewrite/baseline/<path> to make sure nothing was lost."}
+{"id": "lab-servo-gimbal", "path": "content/07-electronics/21-lab-servo-gimbal.md", "prev": "content/07-electronics/20-flight-computers.md", "note": ""}
+{"id": "feedback", "path": "content/09-control/01-feedback.md", "prev": "content/08-attitude/07-attitude-actuators.md", "note": ""}
+{"id": "frequency-domain", "path": "content/09-control/06-frequency-domain.md", "prev": "content/09-control/05-lab-pid-tuning.md", "note": ""}
+{"id": "kalman-filter", "path": "content/09-control/11-kalman-filter.md", "prev": "content/09-control/10-estimation-filters.md", "note": ""}
+{"id": "vis-viva", "path": "content/10-orbits/03-vis-viva.md", "prev": "content/10-orbits/02-conic-orbits.md", "note": ""}
+{"id": "launch-windows", "path": "content/10-orbits/08-launch-windows.md", "prev": "content/10-orbits/07-oberth-plane-changes.md", "note": ""}
+{"id": "lamberts-porkchop", "path": "content/10-orbits/13-lamberts-porkchop.md", "prev": "content/10-orbits/12-interplanetary.md", "note": ""}
+{"id": "inertial-navigation", "path": "content/11-gnc/02-inertial-navigation.md", "prev": "content/11-gnc/01-gnc-architecture.md", "note": ""}
+{"id": "lab-landing", "path": "content/11-gnc/07-lab-landing.md", "prev": "content/11-gnc/06-convex-landing.md", "note": ""}
+{"id": "information-entropy", "path": "content/12-comms/03-information-entropy.md", "prev": "content/12-comms/02-signals-bandwidth.md", "note": ""}
+{"id": "link-budget", "path": "content/12-comms/08-link-budget.md", "prev": "content/12-comms/07-antennas.md", "note": ""}
+{"id": "lab-gps-solver", "path": "content/12-comms/13-lab-gps-solver.md", "prev": "content/12-comms/12-gnss.md", "note": ""}
+{"id": "systems-engineering", "path": "content/13-systems/04-systems-engineering.md", "prev": "content/13-systems/03-orbital-data-centers.md", "note": ""}
+{"id": "mars-mission", "path": "content/14-capstone/05-mars-mission.md", "prev": "content/14-capstone/04-orbital-refilling.md", "note": ""}

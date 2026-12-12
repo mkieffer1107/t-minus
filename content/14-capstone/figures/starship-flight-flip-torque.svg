@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+  <title>The ship tilted 35 degrees, nose up and to the right, with its center of gravity marked. At the tail, the engine is gimbaled by a small angle delta from the ship's axis; the thrust arrow F points along the engine, slightly off the axis. A dimension l_cg runs along the axis from the gimbal to the center of gravity. A curved arrow around the center of gravity, labeled M_c equals F l_cg sin delta, turns the nose upward.</title>
+  <defs>
+    <marker id="fl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="fl-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <line x1="60" y1="170" x2="620" y2="170" class="faint dash"/>
+  <text x="620" y="164" text-anchor="end" class="quiet">horizontal</text>
+
+  <g transform="rotate(-35 320 170)">
+    <path d="M160,152 L440,152 C468,152 485,162 488,170 C485,178 468,188 440,188 L160,188 Z" class="tone1 ink"/>
+    <path d="M420,188 L432,196 L448,196 L444,188 M170,188 L170,198 L200,198 L204,188" class="ink"/>
+  </g>
+  <g transform="rotate(-21 188.9 261.8)">
+    <path d="M188.9,256.8 L168.9,251.8 L168.9,271.8 L188.9,266.8 Z" class="tone2 ink"/>
+  </g>
+  <circle cx="188.9" cy="261.8" r="2.5" class="solid"/>
+
+  <line x1="188.9" y1="261.8" x2="127.5" y2="304.8" class="thin dash"/>
+  <line x1="86.2" y1="301.2" x2="185.1656782940112" y2="263.2" class="ink c1" marker-end="url(#fl-ah1)"/>
+  <path d="M141.4,295.1 A58,58 0 0 0 134.8,282.6" class="thin"/>
+  <text x="118.3" y="303.4" text-anchor="middle" class="sym">δ</text>
+  <text x="80.2" y="305.2" text-anchor="end" class="sym t1">F</text>
+
+  <circle cx="320" cy="170" r="6" class="paper ink"/>
+  <path d="M320,164 A6,6 0 0 1 326,170 L320,170 Z M320,176 A6,6 0 0 1 314,170 L320,170 Z" class="solid"/>
+  <text x="278" y="150" text-anchor="end">center of gravity</text>
+  <line x1="282" y1="152" x2="313" y2="166" class="thin"/>
+
+  <line x1="207.3" y1="288" x2="338.4" y2="196.2" class="thin" marker-start="url(#fl-ah)" marker-end="url(#fl-ah)"/>
+  <text x="282" y="259.2" text-anchor="middle"><tspan font-style="italic">l</tspan><tspan dy="3" font-size="9">cg</tspan></text>
+
+  <path d="M374,105.7 A84,84 0 0 0 299.7,88.5" class="ink c1" marker-end="url(#fl-ah1)"/>
+  <text x="290" y="80" text-anchor="end" class="t1"><tspan font-style="italic">M</tspan><tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> = </tspan><tspan font-style="italic">F l</tspan><tspan dy="3" font-size="9">cg</tspan><tspan dy="-3"> sin </tspan><tspan font-style="italic">δ</tspan></text>
+
+  <text x="474" y="84">nose</text>
+  <text x="150" y="236" text-anchor="end">gimbal</text>
+  <line x1="154" y1="238" x2="194" y2="263" class="thin"/>
+  <text x="620" y="320" text-anchor="end" class="quiet">gimbal angle exaggerated</text>
+</svg>
+

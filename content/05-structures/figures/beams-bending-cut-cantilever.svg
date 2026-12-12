@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310">
+  <title>A cantilever built into a wall carries a load P at its tip. Cut at a distance x from the wall, the outer piece is held in balance by an upward shear force V equal to P and a counterclockwise bending moment M equal to P times (L minus x), both supplied by the cut face.</title>
+  <defs>
+    <marker id="ah-bb-cut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-bb-cut-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <pattern id="hatch-bb-cut" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+  </defs>
+
+  <!-- the whole cantilever -->
+  <text x="100" y="24" class="tag">the cantilever</text>
+  <rect x="64" y="40" width="16" height="96" fill="url(#hatch-bb-cut)"/>
+  <line x1="80" y1="40" x2="80" y2="136" class="ink"/>
+  <rect x="80" y="78" width="440" height="20" class="tone1 ink"/>
+  <line x1="520" y1="36" x2="520" y2="76" class="ink" marker-end="url(#ah-bb-cut)"/>
+  <text x="530" y="52" class="sym">P</text>
+  <line x1="260" y1="66" x2="260" y2="110" class="thin dash"/>
+  <text x="268" y="66" class="quiet">cut</text>
+  <line x1="80" y1="116" x2="260" y2="116" class="thin" marker-start="url(#ah-bb-cut)" marker-end="url(#ah-bb-cut)"/>
+  <text x="170" y="111" class="sym" text-anchor="middle">x</text>
+  <line x1="80" y1="134" x2="520" y2="134" class="thin" marker-start="url(#ah-bb-cut)" marker-end="url(#ah-bb-cut)"/>
+  <rect x="290" y="126" width="20" height="14" class="paper"/>
+  <text x="300" y="138" class="sym" text-anchor="middle">L</text>
+  <text x="56" y="92" class="quiet" text-anchor="end">wall</text>
+
+  <!-- the outer piece, cut free -->
+  <text x="100" y="180" class="tag">the outer piece, cut free</text>
+  <rect x="260" y="210" width="260" height="20" class="tone1 ink"/>
+  <line x1="260" y1="210" x2="260" y2="230" class="ink c1"/>
+  <line x1="520" y1="168" x2="520" y2="208" class="ink" marker-end="url(#ah-bb-cut)"/>
+  <text x="530" y="184" class="sym">P</text>
+  <line x1="272" y1="268" x2="272" y2="233" class="ink c1" marker-end="url(#ah-bb-cut-c1)"/>
+  <text x="282" y="262" class="t1"><tspan font-style="italic">V</tspan> = <tspan font-style="italic">P</tspan></text>
+  <path d="M248,199.2 A24,24 0 0 0 248,240.8" class="ink c1" marker-end="url(#ah-bb-cut-c1)"/>
+  <text x="228" y="224" class="t1" text-anchor="end"><tspan font-style="italic">M</tspan> = <tspan font-style="italic">P</tspan>(<tspan font-style="italic">L</tspan> − <tspan font-style="italic">x</tspan>)</text>
+  <line x1="260" y1="290" x2="520" y2="290" class="thin" marker-start="url(#ah-bb-cut)" marker-end="url(#ah-bb-cut)"/>
+  <rect x="368" y="282" width="44" height="14" class="paper"/>
+  <text x="390" y="294" class="sym" text-anchor="middle">L − x</text>
+</svg>

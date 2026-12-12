@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+  <title>A delta-v map drawn like a transit map, with horizontal length in proportion to delta-v. The climb from the Earth's surface to low Earth orbit costs 9.4 kilometers per second: 7.67 of orbital speed plus 1.6 of gravity loss and 0.4 of drag and steering, less 0.29 from the Earth's rotation. From low orbit, three lines branch off: to geostationary transfer orbit, 2.4, then geostationary orbit, 1.8; to the Moon, 3.1, lunar orbit, about 0.85, and the lunar surface, about 1.9; and to Mars, 3.6, then low Mars orbit by engine, 2.1.</title>
+  <defs>
+    <marker id="ah-dvm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <text x="24" y="60" class="quiet">Δv in km/s · horizontal length in proportion to Δv</text>
+
+  <!-- the climb to orbit, as a budget -->
+  <text x="24" y="152" class="strong">Earth's surface to LEO: 9.4</text>
+  <rect x="24" y="194" width="306.8" height="12" class="tone1 ink"/>
+  <rect x="330.8" y="194" width="64" height="12" class="f1 wash"/>
+  <rect x="330.8" y="194" width="64" height="12" class="ink c1"/>
+  <rect x="394.8" y="194" width="16" height="12" class="tone2 ink"/>
+  <text x="177" y="184" text-anchor="middle">orbital speed 7.67</text>
+  <text x="362" y="184" text-anchor="middle" class="t1">gravity 1.6</text>
+  <text x="392" y="226" text-anchor="end">drag and steering 0.4</text>
+  <line x1="410.8" y1="214" x2="400.5" y2="214" class="thin" marker-end="url(#ah-dvm)"/>
+  <text x="392" y="242" text-anchor="end">Earth's rotation −0.29</text>
+  <circle cx="24" cy="200" r="5" class="paper ink"/>
+  <text x="24" y="226" class="quiet">surface</text>
+
+  <!-- branches from low Earth orbit -->
+  <path d="M400,200 L400,112 Q400,100 412,100 L568,100" class="ink"/>
+  <line x1="400" y1="200" x2="634" y2="200" class="ink"/>
+  <path d="M400,200 L400,288 Q400,300 412,300 L628,300" class="ink"/>
+  <circle cx="400" cy="200" r="6" class="paper ink"/>
+  <text x="408" y="188" class="strong">LEO</text>
+
+  <!-- geostationary -->
+  <circle cx="496" cy="100" r="5" class="paper ink"/>
+  <circle cx="568" cy="100" r="5" class="paper ink"/>
+  <text x="448" y="90" text-anchor="middle" class="num">2.4</text>
+  <text x="532" y="90" text-anchor="middle" class="num">1.8</text>
+  <text x="496" y="122" text-anchor="middle">GTO</text>
+  <text x="568" y="122" text-anchor="middle">GEO</text>
+
+  <!-- the Moon -->
+  <circle cx="524" cy="200" r="5" class="paper ink"/>
+  <circle cx="558" cy="200" r="5" class="paper ink"/>
+  <circle cx="634" cy="200" r="5" class="paper ink"/>
+  <text x="462" y="190" text-anchor="middle" class="num">3.1</text>
+  <text x="541" y="190" text-anchor="middle" class="num">0.85</text>
+  <text x="596" y="190" text-anchor="middle" class="num">1.9</text>
+  <text x="524" y="222" text-anchor="middle">to the Moon</text>
+  <text x="566" y="240" text-anchor="middle">lunar orbit</text>
+  <text x="634" y="222" text-anchor="middle">surface</text>
+
+  <!-- Mars -->
+  <circle cx="544" cy="300" r="5" class="paper ink"/>
+  <circle cx="628" cy="300" r="5" class="paper ink"/>
+  <text x="472" y="290" text-anchor="middle" class="num">3.6</text>
+  <text x="586" y="290" text-anchor="middle" class="num">2.1</text>
+  <text x="544" y="322" text-anchor="middle">to Mars</text>
+  <text x="620" y="322" text-anchor="middle">Mars orbit</text>
+</svg>

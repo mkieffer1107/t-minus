@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310">
+  <title>Three frames of a propellant tank with its outlet at the bottom. First, coasting: the liquid floats in blobs and clings to the walls, and a gas bubble sits over the outlet. Second, small thrusters accelerate the stage forward and the liquid moves toward the aft end. Third, the liquid has collected at the aft end and covers the outlet, and the engine can start.</title>
+  <defs>
+    <marker id="ah-ull" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-ull2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <text x="113" y="30" text-anchor="middle" class="tag">coasting</text>
+  <text x="340" y="30" text-anchor="middle" class="tag">settling thrusters fire</text>
+  <text x="567" y="30" text-anchor="middle" class="tag">ready to start</text>
+  <rect x="58" y="50" width="110" height="170" rx="22" class="ink"/>
+  <line x1="108" y1="220" x2="108" y2="246" class="ink"/>
+  <line x1="118" y1="220" x2="118" y2="246" class="ink"/>
+  <ellipse cx="95" cy="104" rx="24" ry="14" class="f2 wash ink c2"/>
+  <path d="M168,120 Q151,132 153,152 Q155,170 168,176" class="f2 wash ink c2"/>
+  <path d="M58,150 Q71,160 67,178 Q65,192 58,196" class="f2 wash ink c2"/>
+  <ellipse cx="117" cy="166" rx="10" ry="7" class="f2 wash ink c2"/>
+  <text x="113" y="208" text-anchor="middle" class="quiet">gas at the outlet</text>
+  <rect x="285" y="50" width="110" height="170" rx="22" class="ink"/>
+  <line x1="335" y1="220" x2="335" y2="246" class="ink"/>
+  <line x1="345" y1="220" x2="345" y2="246" class="ink"/>
+  <path d="M298,140 Q310,118 340,124 Q374,116 384,142 Q390,170 360,176 Q340,184 316,176 Q290,168 298,140 Z" class="f2 wash ink c2"/>
+  <line x1="326" y1="138" x2="326" y2="164" class="ink c2" marker-end="url(#ah-ull2)"/>
+  <line x1="354" y1="138" x2="354" y2="164" class="ink c2" marker-end="url(#ah-ull2)"/>
+  <line x1="416" y1="200" x2="416" y2="120" class="ink" marker-end="url(#ah-ull)"/>
+  <text x="424" y="164" class="sym">a</text>
+  <rect x="512" y="50" width="110" height="170" rx="22" class="ink"/>
+  <line x1="562" y1="220" x2="562" y2="246" class="ink"/>
+  <line x1="572" y1="220" x2="572" y2="246" class="ink"/>
+  <path d="M512,170 L622,170 L622,198 Q622,220 600,220 L534,220 Q512,220 512,198 Z" class="f2 wash"/>
+  <line x1="512" y1="170" x2="622" y2="170" class="ink c2"/>
+  <line x1="643" y1="200" x2="643" y2="120" class="ink" marker-end="url(#ah-ull)"/>
+  <text x="651" y="164" class="sym">a</text>
+  <text x="113" y="272" text-anchor="middle">the liquid floats;</text>
+  <text x="113" y="288" text-anchor="middle">gas may cover the outlet</text>
+  <text x="340" y="272" text-anchor="middle">the liquid falls aft</text>
+  <text x="340" y="288" text-anchor="middle">under a small acceleration</text>
+  <text x="567" y="272" text-anchor="middle">liquid over the outlet;</text>
+  <text x="567" y="288" text-anchor="middle">the engine can start</text>
+  <text x="183" y="66" class="quiet">forward</text>
+  <line x1="179" y1="120" x2="179" y2="76" class="thin" marker-end="url(#ah-ull)"/>
+</svg>

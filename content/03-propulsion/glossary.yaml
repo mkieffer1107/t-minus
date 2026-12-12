@@ -1,0 +1,62 @@
+# Glossary entries owned by the Propulsion part. See AUTHORING.md → Glossary.
+- id: rocket-equation
+  term: rocket equation
+  aka: [Tsiolkovsky rocket equation, ideal rocket equation]
+  kind: equation
+  short: |
+    $\Delta v = v_e \ln(m_0/m_f)$. The velocity change a rocket gains from a burn depends only on its exhaust velocity and on the ratio of its mass before the burn to its mass after.
+  long: |
+    $$\Delta v = v_e \ln\frac{m_0}{m_f} = I_{sp}\,g_0 \ln\frac{m_0}{m_f}$$
+
+    Here $v_e$ is the [[effective-exhaust-velocity]], $m_0$ is the mass at the start of the burn and $m_f$ is the mass at the end of it (the [[burnout-mass]]).
+
+    **Where it comes from.** Conservation of momentum for one small ejection of exhaust gives $m\,dv = -v_e\,dm$. Integrating over the burn gives the logarithm.
+
+    **What it assumes.** No external forces during the burn (no gravity, no drag) and a constant exhaust velocity. Real ascents subtract [[gravity-loss]] and [[drag-loss]] from this ideal value.
+
+    **Inverted form.** $m_0/m_f = e^{\Delta v/v_e}$: each additional $v_e$ of velocity change multiplies the required [[mass-ratio]] by $e \approx 2.72$. This exponential is the reason launch vehicles are 85 to 95% propellant by mass, and the reason they are built in stages.
+  see: [delta-v, mass-ratio, specific-impulse, staging]
+
+- id: delta-v
+  term: delta-v
+  aka: ["Δv", delta-vee]
+  kind: term
+  short: |
+    The total change in velocity, $\Delta v$ in m/s, that a maneuver requires or that a vehicle can produce. Maneuvers are costed in it and vehicles are rated in it, which is what makes the two comparable.
+  long: |
+    Delta-v measures what a vehicle can do, and it is not a speed. A stage with $9\,\text{km/s}$ of $\Delta v$ can change its velocity by that much in free space, whatever its current velocity is.
+
+    It is useful because, to a good approximation, the cost of a maneuver (reach low orbit: about $9.4\,\text{km/s}$; go from low Earth orbit to a Mars transfer: about $3.6\,\text{km/s}$) does not depend on the vehicle, while a vehicle's capacity, from the [[rocket-equation]], does not depend on the maneuver. Mission design consists largely of matching the one to the other.
+  see: [rocket-equation, delta-v-budget]
+
+- id: mass-ratio
+  term: mass ratio
+  aka: [MR]
+  kind: term
+  short: |
+    The ratio $m_0/m_f$ of a vehicle's mass at the start of a burn to its mass at the end. Together with exhaust velocity it fixes the $\Delta v$.
+  long: |
+    $$\text{mass ratio} = \frac{m_0}{m_f} = \frac{\text{structure} + \text{payload} + \text{propellant}}{\text{structure} + \text{payload}}$$
+
+    A mass ratio of 10 means that 90% of the starting mass is propellant. Some older texts define the ratio the other way up, as $m_f/m_0$; this course always uses $m_0/m_f$, which is greater than 1.
+  see: [rocket-equation, propellant-mass-fraction]
+
+- id: propellant-mass-fraction
+  term: propellant mass fraction
+  kind: term
+  short: |
+    The fraction of a vehicle's (or stage's) initial mass that is propellant: $m_p/m_0 = 1 - m_f/m_0$.
+  long: |
+    Related to the [[mass-ratio]] $R = m_0/m_f$ by
+
+    $$\frac{m_p}{m_0} = 1 - \frac{1}{R}$$
+
+    The stages of orbital launch vehicles typically have propellant fractions between 0.88 and 0.95.
+  see: [mass-ratio, structural-coefficient]
+
+- id: burnout-mass
+  term: burnout mass
+  aka: [final mass, "m_f"]
+  kind: term
+  short: |
+    The mass of a vehicle at the end of a burn, $m_f$: structure, engines, residual propellant and payload, which is to say everything that was not expelled.

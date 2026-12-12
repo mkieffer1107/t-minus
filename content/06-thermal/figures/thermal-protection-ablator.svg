@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350">
+  <title>Cross-section of an ablative heat shield. From the hot gas downward: the boundary layer, into which pyrolysis gases are blown; the receding char surface, with the original surface shown dashed above it; a porous char layer that radiates from its surface; a thin pyrolysis zone where the resin decomposes; the untouched virgin material; and the bonded structure beneath.</title>
+  <defs>
+    <marker id="ah-tps-abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-tps-abl-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="ah-tps-abl-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+    <pattern id="hatch-tps-abl" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+  </defs>
+
+  <text x="60" y="30" class="quiet">hot gas behind the shock</text>
+
+  <!-- layers -->
+  <rect x="60" y="140" width="440" height="60" class="tone2"/>
+  <circle cx="169" cy="173" r="2" class="thin"/>
+  <circle cx="456" cy="170" r="2.5" class="thin"/>
+  <circle cx="96" cy="149" r="2" class="thin"/>
+  <circle cx="178" cy="159" r="2.5" class="thin"/>
+  <circle cx="267" cy="186" r="2" class="thin"/>
+  <circle cx="236" cy="188" r="1.5" class="thin"/>
+  <circle cx="337" cy="188" r="2.5" class="thin"/>
+  <circle cx="233" cy="149" r="1.5" class="thin"/>
+  <circle cx="136" cy="192" r="1.5" class="thin"/>
+  <circle cx="196" cy="149" r="2" class="thin"/>
+  <circle cx="268" cy="181" r="2" class="thin"/>
+  <circle cx="371" cy="190" r="2" class="thin"/>
+  <circle cx="377" cy="175" r="1.5" class="thin"/>
+  <circle cx="441" cy="152" r="1.5" class="thin"/>
+  <circle cx="278" cy="160" r="2.5" class="thin"/>
+  <circle cx="253" cy="177" r="2" class="thin"/>
+  <circle cx="247" cy="186" r="2.5" class="thin"/>
+  <circle cx="217" cy="175" r="2.5" class="thin"/>
+  <circle cx="167" cy="163" r="1.5" class="thin"/>
+  <circle cx="431" cy="194" r="2.5" class="thin"/>
+  <circle cx="363" cy="180" r="2" class="thin"/>
+  <circle cx="477" cy="190" r="2.5" class="thin"/>
+  <circle cx="112" cy="178" r="2.5" class="thin"/>
+  <circle cx="421" cy="174" r="2" class="thin"/>
+  <circle cx="121" cy="170" r="2.5" class="thin"/>
+  <circle cx="488" cy="152" r="1.5" class="thin"/>
+  <circle cx="242" cy="155" r="2" class="thin"/>
+  <circle cx="249" cy="167" r="1.5" class="thin"/>
+  <circle cx="87" cy="176" r="1.5" class="thin"/>
+  <circle cx="228" cy="175" r="2.5" class="thin"/>
+  <circle cx="442" cy="193" r="2.5" class="thin"/>
+  <circle cx="168" cy="150" r="1.5" class="thin"/>
+  <circle cx="101" cy="176" r="1.5" class="thin"/>
+  <circle cx="470" cy="193" r="2" class="thin"/>
+  <circle cx="327" cy="155" r="1.5" class="thin"/>
+  <circle cx="483" cy="164" r="2" class="thin"/>
+  <circle cx="474" cy="189" r="2" class="thin"/>
+  <circle cx="228" cy="188" r="2" class="thin"/>
+  <circle cx="341" cy="175" r="2.5" class="thin"/>
+  <circle cx="111" cy="193" r="2.5" class="thin"/>
+  <circle cx="183" cy="177" r="2.5" class="thin"/>
+  <circle cx="169" cy="162" r="2" class="thin"/>
+  <circle cx="289" cy="173" r="1.5" class="thin"/>
+  <circle cx="402" cy="193" r="2" class="thin"/>
+  <circle cx="77" cy="176" r="2.5" class="thin"/>
+  <circle cx="125" cy="177" r="2" class="thin"/>
+  <circle cx="266" cy="179" r="2" class="thin"/>
+  <circle cx="326" cy="161" r="2" class="thin"/>
+  <circle cx="77" cy="151" r="2.5" class="thin"/>
+  <circle cx="77" cy="165" r="2.5" class="thin"/>
+  <circle cx="261" cy="175" r="2" class="thin"/>
+  <circle cx="143" cy="157" r="2" class="thin"/>
+  <circle cx="426" cy="160" r="2" class="thin"/>
+  <circle cx="112" cy="185" r="2.5" class="thin"/>
+  <circle cx="358" cy="154" r="2.5" class="thin"/>
+  <circle cx="162" cy="185" r="1.5" class="thin"/>
+  <circle cx="207" cy="179" r="2.5" class="thin"/>
+  <circle cx="364" cy="153" r="2" class="thin"/>
+  <circle cx="470" cy="179" r="1.5" class="thin"/>
+  <circle cx="254" cy="187" r="1.5" class="thin"/>
+  <circle cx="102" cy="182" r="1.5" class="thin"/>
+  <circle cx="443" cy="169" r="1.5" class="thin"/>
+  <circle cx="402" cy="150" r="1.5" class="thin"/>
+  <circle cx="202" cy="186" r="2.5" class="thin"/>
+  <circle cx="146" cy="161" r="2.5" class="thin"/>
+  <circle cx="104" cy="176" r="2.5" class="thin"/>
+  <circle cx="123" cy="161" r="2" class="thin"/>
+  <circle cx="265" cy="177" r="2" class="thin"/>
+  <circle cx="246" cy="167" r="2" class="thin"/>
+  <circle cx="134" cy="148" r="2.5" class="thin"/>
+  <rect x="60" y="200" width="440" height="16" class="f1 wash"/>
+  <rect x="60" y="216" width="440" height="84" class="tone1"/>
+  <rect x="60" y="300" width="440" height="30" fill="url(#hatch-tps-abl)"/>
+  <line x1="60" y1="110" x2="500" y2="110" class="thin dash"/>
+  <line x1="60" y1="140" x2="500" y2="140" class="ink"/>
+  <line x1="60" y1="300" x2="500" y2="300" class="ink"/>
+  <line x1="60" y1="330" x2="500" y2="330" class="ink"/>
+  <line x1="60" y1="200" x2="500" y2="200" class="faint"/>
+  <line x1="60" y1="216" x2="500" y2="216" class="faint"/>
+
+  <!-- labels on the right -->
+  <line x1="512" y1="110" x2="512" y2="140" class="thin" marker-start="url(#ah-tps-abl)" marker-end="url(#ah-tps-abl)"/>
+  <text x="522" y="106">original surface</text>
+  <text x="522" y="130">recession</text>
+  <text x="522" y="174" class="strong">char</text>
+  <text x="522" y="190" class="quiet">porous carbon</text>
+  <text x="522" y="212" class="t1">pyrolysis zone</text>
+  <text x="522" y="262" class="strong">virgin ablator</text>
+  <text x="522" y="320">structure</text>
+
+  <!-- heat in -->
+  <g class="ink c1" marker-end="url(#ah-tps-abl-c1)">
+    <line x1="100" y1="44" x2="100" y2="132"/>
+    <line x1="140" y1="44" x2="140" y2="132"/>
+  </g>
+  <text x="152" y="62" class="t1">heat flux in</text>
+
+  <!-- gases blown out -->
+  <g class="thin" marker-end="url(#ah-tps-abl)">
+    <path d="M250,206 C250,160 256,110 290,84"/>
+    <path d="M300,206 C300,160 306,110 340,84"/>
+    <path d="M350,206 C350,160 356,110 390,84"/>
+  </g>
+  <text x="262" y="40">pyrolysis gas blown</text>
+  <text x="262" y="54">into the boundary layer</text>
+
+  <!-- radiation out -->
+  <g class="ink c2" marker-end="url(#ah-tps-abl-c2)">
+    <path d="M440,136 q5,-7 0,-14 q-5,-7 0,-14 q5,-7 0,-14 q-5,-7 0,-14"/>
+    <path d="M476,136 q5,-7 0,-14 q-5,-7 0,-14 q5,-7 0,-14 q-5,-7 0,-14"/>
+  </g>
+  <text x="436" y="40" class="t2">char surface</text>
+  <text x="436" y="54" class="t2">radiates</text>
+</svg>

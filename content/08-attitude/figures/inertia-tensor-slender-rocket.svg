@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270">
+  <title>A scale side view of a rocket 8 meters long and 1.2 meters in diameter, lying horizontally, with its center of mass marked. The roll axis runs along its length and the pitch axis crosses it at the center of mass. Dimension lines show that the farthest mass is 4 meters from the pitch axis but only 0.6 meters from the roll axis. Labels give a pitch inertia of about 8,700 and a roll inertia of about 290 kilogram square meters.</title>
+  <defs>
+    <marker id="itr-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <path d="M76,100.4 L604,100.4 L604,179.6 L76,179.6 Z" class="tone1"/>
+  <path d="M76,100.4 L604,100.4 L604,179.6 L76,179.6 Z" class="ink"/>
+  <line x1="36" y1="140" x2="638" y2="140" class="thin dash"/>
+  <text x="642" y="144">roll axis</text>
+  <line x1="340" y1="48.4" x2="340" y2="219.6" class="thin dash"/>
+  <text x="340" y="42.4" text-anchor="middle">pitch axis</text>
+  <circle cx="340" cy="140" r="6" class="paper"/>
+  <circle cx="340" cy="140" r="6" class="ink"/>
+  <path d="M340,140 L340,134 A6,6 0 0 1 346,140 Z" class="solid"/>
+  <path d="M340,140 L340,146 A6,6 0 0 1 334,140 Z" class="solid"/>
+  <line x1="340" y1="78.4" x2="604" y2="78.4" class="thin" marker-start="url(#itr-ah)" marker-end="url(#itr-ah)"/>
+  <line x1="604" y1="96.4" x2="604" y2="72.4" class="faint"/>
+  <text x="472" y="72.4" text-anchor="middle" class="num">4 m</text>
+  <line x1="564" y1="140" x2="564" y2="100.4" class="ink c1" marker-start="url(#itr-ah)" marker-end="url(#itr-ah)"/>
+  <text x="558" y="124.2" text-anchor="end" class="num t1">0.6 m</text>
+  <line x1="76" y1="203.6" x2="604" y2="203.6" class="thin" marker-start="url(#itr-ah)" marker-end="url(#itr-ah)"/>
+  <line x1="76" y1="183.6" x2="76" y2="209.6" class="faint"/>
+  <line x1="604" y1="183.6" x2="604" y2="209.6" class="faint"/>
+  <text x="208" y="197.6" text-anchor="middle" class="num">8 m</text>
+  <line x1="58" y1="100.4" x2="58" y2="179.6" class="thin" marker-start="url(#itr-ah)" marker-end="url(#itr-ah)"/>
+  <line x1="52" y1="100.4" x2="72" y2="100.4" class="faint"/>
+  <line x1="52" y1="179.6" x2="72" y2="179.6" class="faint"/>
+  <text x="52" y="197.6" text-anchor="middle" class="num">1.2 m</text>
+  <text x="200" y="250" text-anchor="middle">pitch: I ≈ ¹⁄₁₂ m (L² + 3r²) ≈ 8,700 kg·m²</text>
+  <text x="490" y="250" text-anchor="middle" class="t1">roll: I ≈ ½ m r² ≈ 290 kg·m²</text>
+  <text x="36" y="26" class="quiet">m ≈ 1,600 kg, drawn to scale</text>
+</svg>

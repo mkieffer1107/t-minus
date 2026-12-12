@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 172">
+  <title>A scale drawing of a plain cylinder 3.66 m in diameter and 39 m long, the volume that holds 411 t of propellant at about 1,000 kg per cubic meter, lying on the ground beside a person 1.8 m tall.</title>
+  <defs>
+    <marker id="tnk-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <g transform="translate(0,-30)">
+
+  <!-- ground -->
+  <line x1="20" y1="132" x2="664" y2="132" class="faint"/>
+
+  <!-- the tank, to scale: 14 px per meter -->
+  <rect x="80" y="80.8" width="546" height="51.2" class="tone1 ink"/>
+  <ellipse cx="626" cy="106.4" rx="9" ry="25.6" class="tone2 ink"/>
+  <text x="353" y="103" text-anchor="middle" class="strong">411 m³ of propellant</text>
+  <text x="353" y="119" text-anchor="middle" class="quiet">411 t at about 1,000 kg/m³</text>
+
+  <!-- length -->
+  <line x1="80" y1="74" x2="80" y2="50" class="faint"/>
+  <line x1="626" y1="74" x2="626" y2="50" class="faint"/>
+  <line x1="81" y1="58" x2="625" y2="58" class="thin" marker-start="url(#tnk-ah)" marker-end="url(#tnk-ah)"/>
+  <text x="353" y="50" text-anchor="middle" class="num">39 m</text>
+
+  <!-- diameter and cross-section -->
+  <line x1="640" y1="80.8" x2="660" y2="80.8" class="faint"/>
+  <line x1="640" y1="132" x2="660" y2="132" class="faint"/>
+  <line x1="652" y1="82" x2="652" y2="131" class="thin" marker-start="url(#tnk-ah)" marker-end="url(#tnk-ah)"/>
+  <text x="664" y="160" text-anchor="end" class="num">3.66 m</text>
+  <text x="664" y="175" text-anchor="end" class="quiet">10.5 m² in section</text>
+
+  <!-- a person, 1.8 m -->
+  <circle cx="44" cy="109.5" r="3.2" class="ink"/>
+  <path d="M44,113 L44,123.5 M44,123.5 L40.5,132 M44,123.5 L47.5,132 M39.5,116.5 L48.5,116.5" class="ink"/>
+  <text x="44" y="150" text-anchor="middle" class="quiet">1.8 m</text>
+
+  <!-- scale bar -->
+  <line x1="80" y1="170" x2="220" y2="170" class="ink"/>
+  <line x1="80" y1="165" x2="80" y2="175" class="ink"/>
+  <line x1="150" y1="167" x2="150" y2="173" class="ink"/>
+  <line x1="220" y1="165" x2="220" y2="175" class="ink"/>
+  <text x="80" y="190" text-anchor="middle" class="num">0</text>
+  <text x="220" y="190" text-anchor="middle" class="num">10 m</text>
+  </g>
+</svg>

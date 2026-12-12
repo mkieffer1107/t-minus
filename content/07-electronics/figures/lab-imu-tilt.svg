@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+  <title>A circuit board tilted up by angle θ from level, its x axis along the board and z axis normal to it, y into the page; a vertical 1 g arrow from the chip resolves into g sin θ along x and g cos θ along z.</title>
+  <defs><marker id="lit-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="lit-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker></defs>
+  <line x1="60" y1="330" x2="640" y2="330" class="faint"/>
+  <line x1="170" y1="330" x2="420" y2="330" class="faint dash"/>
+  <path d="M170.0,330.0 L499.1,140.0 L493.1,129.6 L164.0,319.6 Z" class="tone1 ink"/>
+  <path d="M337.2,219.6 L371.8,199.6 L367.3,191.8 L332.7,211.8 Z" class="tone2 ink"/>
+  <path d="M240.0,330.0 A70,70 0 0 0 230.6,295.0" class="thin"/>
+  <text x="248" y="316" class="sym">θ</text>
+  <line x1="350.02558883257655" y1="201.8134665205268" x2="497.24990747593114" y2="116.8134665205268" class="thin" marker-end="url(#lit-ah)"/>
+  <text x="503.24990747593114" y="120.8134665205268" class="sym">x</text>
+  <line x1="350.02558883257655" y1="201.8134665205268" x2="265.02558883257655" y2="54.589147877172195" class="thin" marker-end="url(#lit-ah)"/>
+  <text x="251.02558883257655" y="56.589147877172195" class="sym">z</text>
+  <circle cx="350.02558883257655" cy="201.8134665205268" r="5" class="paper ink"/>
+  <line x1="346.52558883257655" y1="198.3134665205268" x2="353.52558883257655" y2="205.3134665205268" class="thin"/>
+  <line x1="346.52558883257655" y1="205.3134665205268" x2="353.52558883257655" y2="198.3134665205268" class="thin"/>
+  <line x1="350.02558883257655" y1="201.8134665205268" x2="350.02558883257655" y2="51.81346652052679" class="ink c1" marker-end="url(#lit-ah1)"/>
+  <text x="358.02558883257655" y="53.81346652052679" class="t1">1 g, the reading at rest</text>
+  <line x1="350.02558883257655" y1="51.81346652052679" x2="285.07368354874365" y2="89.31346652052677" class="faint dash"/>
+  <line x1="350.02558883257655" y1="51.81346652052679" x2="414.97749411640945" y2="164.3134665205268" class="faint dash"/>
+  <line x1="350.02558883257655" y1="201.8134665205268" x2="285.07368354874365" y2="89.31346652052677" class="ink c1 dash"/>
+  <line x1="350.02558883257655" y1="201.8134665205268" x2="414.97749411640945" y2="164.3134665205268" class="ink c1 dash"/>
+  <text x="304.30204092646846" y="143.9384665205268" text-anchor="end" class="t1">g cos θ</text>
+  <text x="383" y="156" text-anchor="middle" class="t1">g sin θ</text>
+  <text x="560" y="322" text-anchor="end" class="quiet">level</text>
+</svg>
+

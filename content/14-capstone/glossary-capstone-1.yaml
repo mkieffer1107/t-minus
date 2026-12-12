@@ -1,0 +1,124 @@
+# Glossary entries for capstone lessons 01–03 (batch capstone-1). See AUTHORING.md → Glossary.
+
+- id: expendable-launch
+  term: expendable launch
+  kind: term
+  short: |
+    A launch in which every stage is thrown away after use. The vehicle carries no recovery propellant or hardware, so it delivers its largest payload, at the cost of building new stages for every flight.
+  see: [reusable-launch, payload-to-orbit]
+
+- id: reusable-launch
+  term: reusable launch
+  kind: term
+  short: |
+    A launch in which one or more stages return to be flown again. Recovery propellant and hardware ride along and reduce the payload, in exchange for not building those stages again.
+  long: |
+    The payload cost comes through the rocket equation: propellant kept for the return raises a stage's burnout mass and lowers its $\Delta v$. On Falcon 9 a first-stage landing on a ship at sea costs roughly a quarter of the expendable payload (about 22.8 t against 17.5 t, approximate public figures). The Space Shuttle recovered its solid boosters and its orbiter. The economic case rests on refurbishing a stage costing much less than building a new one.
+  see: [expendable-launch, recovery-propellant-reserve, full-reusability]
+
+- id: payload-to-orbit
+  term: payload to orbit
+  kind: term
+  short: |
+    The largest mass a launch vehicle can place in a stated reference orbit. The figure means little unless the orbit, the recovery mode and the margins it assumes are stated with it.
+  long: |
+    It is what remains when the rocket equation is satisfied for every stage at once, so it is a small difference between large numbers and very sensitive to the inputs. For Falcon 9, 100 m/s of ideal $\Delta v$ is worth roughly 0.85 t. Quoted figures usually refer to a low reference orbit and often to a specific inclination.
+  see: [performance-margin, delta-v-budget]
+
+- id: performance-margin
+  term: performance margin
+  aka: [flight performance reserve]
+  kind: term
+  short: |
+    Propellant or $\Delta v$ held back beyond the nominal requirement, to cover engine, mass and weather dispersions. Commonly a fraction of a percent to about one percent of the $\Delta v$.
+  see: [payload-to-orbit, delta-v-budget]
+
+- id: starship
+  term: Starship
+  kind: device
+  short: |
+    A two-stage methane–oxygen launch system under development by SpaceX, designed to be fully reusable: the Super Heavy booster plus an upper stage, also called Starship or the ship, which reaches orbit and returns belly-first. Its design is still changing.
+  long: |
+    Approximate public figures, revised often: stack about 5,000 t and 121 m tall, 9 m in diameter; booster about 3,400 t of propellant and 33 Raptors; ship about 1,200 to 1,500 t of propellant and six Raptors (three sea-level, three vacuum). The stated goal is of order 100 t to low orbit with both stages recovered.
+  see: [super-heavy-booster, raptor-engine, full-reusability]
+
+- id: super-heavy-booster
+  term: Super Heavy
+  aka: [Super Heavy booster]
+  kind: device
+  short: |
+    The first stage of Starship: a 9 m stainless-steel stage with 33 Raptor engines and about 75 MN of liftoff thrust, designed to fly back to the launch site and be caught by arms on the launch tower.
+  see: [starship, tower-catch, hot-stage-ring]
+
+- id: raptor-engine
+  term: Raptor
+  aka: [Raptor engine]
+  kind: device
+  short: |
+    SpaceX's methane–oxygen engine, the first full-flow staged-combustion engine to fly. Chamber pressure is about 300 bar and thrust about 2,300 kN; sea-level and vacuum versions exist.
+  long: |
+    Approximate public figures that keep changing: $I_{sp}$ about 327 s at sea level and 350 s in vacuum for the sea-level engine, about 380 s for the vacuum version with its large nozzle; mixture ratio about 3.6. Both a fuel-rich and an oxygen-rich [[preburner]] drive the turbopumps, so all the propellant passes through a turbine before reaching the main chamber.
+  see: [full-flow-staged-combustion, methalox, starship]
+
+- id: methalox
+  term: methalox
+  kind: term
+  short: |
+    Liquid methane burned with liquid oxygen. Between kerosene and hydrogen in $I_{sp}$ and density, it does not coke, both liquids are stored at similar temperatures, and it can in principle be made on Mars.
+  see: [propellant-combination, coking, raptor-engine]
+
+- id: full-reusability
+  term: full reusability
+  kind: term
+  short: |
+    Recovering every stage of a launch vehicle, including the upper stage from orbit. The upper stage must then carry a heat shield, control surfaces and landing propellant all the way to orbit, where each kilogram costs a kilogram of payload. The Space Shuttle's orbiter was reusable, but its external tank was discarded on every flight.
+  see: [reusable-launch, dry-mass-sensitivity, starship]
+
+- id: dry-mass-sensitivity
+  term: dry-mass sensitivity
+  kind: term
+  short: |
+    The payload lost per unit of dry mass added to a stage. For the stage that reaches orbit it is exactly one; for a first stage it is much smaller, about 0.1 for Falcon 9 and Starship.
+  long: |
+    The final stage's dry mass $m_d$ and the payload $P$ appear in the rocket equation only as their sum, so for a fixed $\Delta v$ requirement $\partial P/\partial m_d = -1$. A first stage's dry mass appears only in its own burnout mass, next to the whole loaded upper stage, so its effect is diluted.
+  see: [full-reusability, payload-to-orbit, staging]
+
+- id: belly-flop-maneuver
+  term: belly-flop maneuver
+  aka: [belly flop, belly-first descent]
+  kind: method
+  short: |
+    Starship's descent with its long axis roughly horizontal, broadside to the flow at a high angle of attack, steered by four flaps; "belly flop" is the informal name. Falling broadside lowers the ballistic coefficient, so the ship slows high in the atmosphere and falls at only about 70 to 90 m/s near the ground.
+  see: [ballistic-coefficient, flip-and-burn, terminal-velocity-descent]
+
+- id: flip-and-burn
+  term: flip-and-burn
+  aka: [landing flip]
+  kind: method
+  short: |
+    The end of a belly-first descent, informally called the flip-and-burn: the ship lights its engines and swings from horizontal to vertical in a few seconds, using gimbaled thrust, then makes a short landing burn.
+  long: |
+    The rotation is driven by the [[control-moment]] $F\,l_{cg}\sin\delta$ of the gimbaled engines (with help from the flaps) acting on a moment of inertia of order $10^7\,\text{kg·m}^2$. The flip, the braking burn and the engine starts all have to fit into the few seconds the ship takes to fall a few hundred meters at terminal speed. The details are not fully public and change between vehicles.
+  see: [belly-flop-maneuver, thrust-vector-control, header-tank]
+
+- id: hot-stage-ring
+  term: hot-staging ring
+  aka: [hot-stage adapter, hot-stage ring]
+  kind: device
+  short: |
+    A vented structure on top of Super Heavy that lets the ship's engine exhaust escape sideways during hot staging, so that it does not press on the booster's tank dome.
+  see: [hot-staging, super-heavy-booster]
+
+- id: header-tank
+  term: header tank
+  kind: device
+  short: |
+    A small propellant tank, inside or beside a main tank, that holds the landing propellant. It stays full and settled while the main tanks are nearly empty and the vehicle tumbles or flips, so the engines can be fed for the landing.
+  see: [flip-and-burn, propellant-settling]
+
+- id: terminal-velocity-descent
+  term: terminal-velocity descent
+  kind: term
+  short: |
+    The phase of an unpowered fall where drag has grown to balance weight, so the speed tracks the local terminal velocity $\sqrt{2\beta g/\rho}$ and slowly falls as the air thickens.
+  see: [terminal-velocity, ballistic-coefficient, belly-flop-maneuver]

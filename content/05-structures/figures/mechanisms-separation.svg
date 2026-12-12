@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370">
+  <title>Stage separation in three frames. First, the upper stage sits latched on the interstage at the top of the spent first stage, with its engine nozzle inside the interstage. Second, the latches release and pneumatic pushers extend over a short stroke, pushing the stages apart. Third, the two coast apart, the light spent stage moving away faster than the heavy upper stage, in the ratio of their masses.</title>
+  <defs>
+    <marker id="ah-mc-sep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <path d="M80,252 Q120,226 160,252 L160,300 L80,300 Z" class="tone1"/>
+  <path d="M80,252 Q120,226 160,252" class="ink"/>
+  <path d="M80,190 L80,300 M160,190 L160,300" class="ink"/>
+  <path d="M74,300 L86,294 L98,302 L110,296 L122,302 L134,295 L146,301 L158,295 L166,299" class="faint"/>
+  <rect x="80" y="90" width="80" height="100" class="tone1 ink"/>
+  <path d="M110,190 L130,190 L140,224 L100,224 Z" class="tone2 ink"/>
+  <rect x="86" y="190" width="6" height="12" class="tone2 ink"/>
+  <rect x="148" y="190" width="6" height="12" class="tone2 ink"/>
+  <circle cx="80" cy="190" r="2.5" class="solid"/><circle cx="160" cy="190" r="2.5" class="solid"/>
+  <line x1="166" y1="190" x2="196" y2="190" class="faint"/>
+  <text x="200" y="186">latched joint</text>
+  <text x="200" y="202" class="quiet">at the interstage</text>
+  <text x="120" y="66" text-anchor="middle" class="quiet">upper stage</text>
+  <text x="120" y="282" text-anchor="middle" class="quiet">spent stage</text>
+
+  <path d="M300,252 Q340,226 380,252 L380,300 L300,300 Z" class="tone1"/>
+  <path d="M300,252 Q340,226 380,252" class="ink"/>
+  <path d="M300,190 L300,300 M380,190 L380,300" class="ink"/>
+  <path d="M294,300 L306,294 L318,302 L330,296 L342,302 L354,295 L366,301 L378,295 L386,299" class="faint"/>
+  <rect x="300" y="74" width="80" height="100" class="tone1 ink"/>
+  <path d="M330,174 L350,174 L360,208 L320,208 Z" class="tone2 ink"/>
+  <rect x="306" y="190" width="6" height="12" class="tone2 ink"/>
+  <line x1="309" y1="190" x2="309" y2="174" class="ink c1"/>
+  <rect x="368" y="190" width="6" height="12" class="tone2 ink"/>
+  <line x1="371" y1="190" x2="371" y2="174" class="ink c1"/>
+  <line x1="396" y1="174" x2="396" y2="190" class="thin" marker-start="url(#ah-mc-sep)" marker-end="url(#ah-mc-sep)"/>
+  <text x="404" y="186" class="t1">pushers extend,</text>
+  <text x="404" y="202" class="t1">stroke <tspan font-style="italic">s</tspan></text>
+
+  <path d="M520,268 Q560,242 600,268 L600,300 L520,300 Z" class="tone1"/>
+  <path d="M520,268 Q560,242 600,268" class="ink"/>
+  <path d="M520,206 L520,300 M600,206 L600,300" class="ink"/>
+  <path d="M514,300 L526,294 L538,302 L550,296 L562,302 L574,295 L586,301 L598,295 L606,299" class="faint"/>
+  <rect x="520" y="20" width="80" height="100" class="tone1 ink"/>
+  <path d="M550,120 L570,120 L580,154 L540,154 Z" class="tone2 ink"/>
+  <rect x="526" y="206" width="6" height="12" class="tone2 ink"/>
+  <line x1="529" y1="206" x2="529" y2="190" class="ink c1"/>
+  <rect x="588" y="206" width="6" height="12" class="tone2 ink"/>
+  <line x1="591" y1="206" x2="591" y2="190" class="ink c1"/>
+  <line x1="610" y1="70" x2="610" y2="50" class="ink" marker-end="url(#ah-mc-sep)"/>
+  <text x="618" y="66"><tspan font-style="italic">v</tspan><tspan dy="3" font-size="9">2</tspan></text>
+  <line x1="610" y1="214" x2="610" y2="306" class="ink" marker-end="url(#ah-mc-sep)"/>
+  <text x="618" y="264"><tspan font-style="italic">v</tspan><tspan dy="3" font-size="9">1</tspan></text>
+
+  <text x="120" y="336" text-anchor="middle" class="strong">1. latched</text>
+  <text x="340" y="336" text-anchor="middle" class="strong">2. release and push</text>
+  <text x="560" y="336" text-anchor="middle" class="strong">3. coast apart</text>
+  <text x="560" y="356" text-anchor="middle" class="quiet">speeds in inverse ratio to mass</text>
+</svg>

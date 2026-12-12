@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270">
+  <title>A bar pulled by a force F at each end, with an imaginary cut across it. The left piece, cut free, is held in balance by stress spread evenly over the cut face: the total pull of the face equals F, so the stress is F divided by the cross-sectional area A.</title>
+  <defs>
+    <marker id="ah-ss-cut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-ss-cut-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <!-- the whole bar -->
+  <text x="100" y="32" class="tag">the whole bar</text>
+  <rect x="100" y="56" width="330" height="34" class="tone1 ink"/>
+  <line x1="100" y1="73" x2="40" y2="73" class="ink" marker-end="url(#ah-ss-cut)"/>
+  <line x1="430" y1="73" x2="490" y2="73" class="ink" marker-end="url(#ah-ss-cut)"/>
+  <text x="62" y="64" class="sym" text-anchor="middle">F</text>
+  <text x="468" y="64" class="sym" text-anchor="middle">F</text>
+  <line x1="270" y1="44" x2="270" y2="102" class="thin dash"/>
+  <text x="270" y="118" text-anchor="middle" class="quiet">imaginary cut</text>
+
+  <!-- the left piece, cut free -->
+  <text x="100" y="160" class="tag">the left piece, cut free</text>
+  <rect x="100" y="184" width="170" height="34" class="tone1 ink"/>
+  <line x1="100" y1="201" x2="40" y2="201" class="ink" marker-end="url(#ah-ss-cut)"/>
+  <text x="62" y="192" class="sym" text-anchor="middle">F</text>
+  <line x1="270" y1="184" x2="270" y2="218" class="ink c1"/>
+  <g class="ink c1" marker-end="url(#ah-ss-cut-c1)">
+    <line x1="272" y1="187" x2="300" y2="187"/>
+    <line x1="272" y1="194" x2="300" y2="194"/>
+    <line x1="272" y1="201" x2="300" y2="201"/>
+    <line x1="272" y1="208" x2="300" y2="208"/>
+    <line x1="272" y1="215" x2="300" y2="215"/>
+  </g>
+  <text x="314" y="198" class="t1">stress <tspan font-style="italic">σ</tspan> = <tspan font-style="italic">F</tspan> / <tspan font-style="italic">A</tspan></text>
+  <text x="314" y="214" class="quiet">the same on every part of the face</text>
+
+  <!-- the cut face seen end-on -->
+  <circle cx="590" cy="200" r="26" class="f1 wash"/>
+  <circle cx="590" cy="200" r="26" class="ink c1"/>
+  <text x="590" y="246" text-anchor="middle">cut face,</text>
+  <text x="590" y="261" text-anchor="middle">area <tspan font-style="italic">A</tspan></text>
+</svg>

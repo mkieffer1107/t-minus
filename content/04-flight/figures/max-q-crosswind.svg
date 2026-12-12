@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+  <title>Left: the air meeting a rising rocket is the sum of the air streaming down past it at its own speed v and a sideways wind w, so the relative wind is tilted from the rocket's axis by an angle alpha whose tangent is w over v. Right: that tilted airflow pushes sideways on the rocket with a normal force N acting near the nose, and N times its distance to a section lower down is the bending moment the section must carry.</title>
+  <defs>
+    <marker id="mq-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="mq-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="mq-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+
+  <!-- LEFT: velocity triangle, in the rocket's frame -->
+  <text x="40" y="28" class="tag">the air, seen from the rocket</text>
+  <line x1="110" y1="70" x2="110" y2="290" class="ink" marker-end="url(#mq-ah)"/>
+  <text x="98" y="190" text-anchor="end">rocket's</text>
+  <text x="98" y="206" text-anchor="end">own speed</text>
+  <text x="98" y="224" text-anchor="end" class="sym">v</text>
+  <line x1="110" y1="292" x2="166" y2="292" class="ink" marker-end="url(#mq-ah)"/>
+  <text x="140" y="314" text-anchor="middle">wind</text>
+  <text x="140" y="332" text-anchor="middle" class="sym">w</text>
+  <line x1="110" y1="70" x2="166" y2="290" class="ink c2" marker-end="url(#mq-ah2)"/>
+  <text x="168" y="178" class="t2">relative</text>
+  <text x="168" y="194" class="t2">wind</text>
+  <path d="M110,120 A50,50 0 0 0 122.3,118.5" class="thin" fill="none"/>
+  <text x="113" y="150" class="sym">α</text>
+  <text x="40" y="372" class="quiet">tan α = w / v; angle exaggerated</text>
+
+  <line x1="270" y1="30" x2="270" y2="380" class="faint"/>
+
+  <!-- RIGHT: the vehicle and its sideways load -->
+  <!-- relative wind arriving at angle alpha -->
+  <line x1="372" y1="40" x2="400" y2="150" class="thin c2" marker-end="url(#mq-ah2)"/>
+  <line x1="342" y1="80" x2="370" y2="190" class="thin c2" marker-end="url(#mq-ah2)"/>
+  <line x1="312" y1="120" x2="340" y2="230" class="thin c2" marker-end="url(#mq-ah2)"/>
+
+  <!-- body: nose at top -->
+  <path d="M470,50 Q458,74 456,104 L456,370 L484,370 L484,104 Q482,74 470,50 Z" class="tone1 ink"/>
+  <line x1="456" y1="104" x2="484" y2="104" class="thin"/>
+  <line x1="470" y1="30" x2="470" y2="388" class="faint dash"/>
+  <text x="476" y="392" class="quiet">axis</text>
+
+  <!-- normal force at the center of pressure -->
+  <circle cx="470" cy="118" r="2.5" class="solid"/>
+  <line x1="470" y1="118" x2="560" y2="118" class="ink c1" marker-end="url(#mq-ah1)"/>
+  <text x="566" y="123" class="sym t1">N</text>
+  <text x="496" y="138" class="t1">sideways force</text>
+
+  <!-- section of interest and lever arm -->
+  <line x1="440" y1="300" x2="500" y2="300" class="thin dash"/>
+  <text x="434" y="304" text-anchor="end">section</text>
+  <line x1="610" y1="120" x2="610" y2="298" class="thin" marker-start="url(#mq-ah)" marker-end="url(#mq-ah)"/>
+  <line x1="582" y1="118" x2="616" y2="118" class="faint"/>
+  <line x1="502" y1="300" x2="616" y2="300" class="faint"/>
+  <text x="602" y="214" class="sym" text-anchor="end">ℓ</text>
+  <text x="500" y="336">bending moment at</text>
+  <text x="500" y="352">the section ≈ <tspan class="sym">N ℓ</tspan></text>
+  <text x="650" y="392" text-anchor="end" class="quiet">not to scale</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390">
+  <title>The masses of a two-stage rocket drawn to scale as columns, using the Falcon 9 figures of the example. At liftoff 563 tons: 411 tons of stage 1 propellant, 25.6 tons of stage 1 structure, 107.5 tons of stage 2 propellant, 4 tons of stage 2 structure and 15 tons of payload. When stage 1 is empty, 152 tons remain; after it is dropped, 126.5 tons; in orbit, 19 tons. Stage 1 burns through a mass ratio of 3.70 and stage 2 through 6.66.</title>
+
+  <!-- liftoff -->
+  <text x="68" y="28" text-anchor="middle" class="strong">liftoff · 563 t</text>
+  <rect x="40" y="326.4" width="56" height="13.6" class="tone2 ink"/>
+  <rect x="40" y="107.4" width="56" height="219" class="tone1 ink"/>
+  <rect x="40" y="105.3" width="56" height="2.1" class="tone2 ink"/>
+  <rect x="40" y="48" width="56" height="57.3" class="tone1 ink"/>
+  <rect x="40" y="40" width="56" height="8" class="f1 wash"/>
+  <rect x="40" y="40" width="56" height="8" class="ink c1"/>
+  <g class="thin">
+    <line x1="98" y1="44" x2="106" y2="44"/>
+    <line x1="98" y1="77" x2="106" y2="77"/>
+    <line x1="98" y1="106.3" x2="106" y2="110"/>
+    <line x1="98" y1="217" x2="106" y2="217"/>
+    <line x1="98" y1="333" x2="106" y2="333"/>
+  </g>
+  <text x="110" y="48" class="t1">payload 15 t</text>
+  <text x="110" y="81">stage 2 propellant 107.5 t</text>
+  <text x="110" y="114">stage 2 structure 4 t</text>
+  <text x="110" y="221">stage 1 propellant 411 t</text>
+  <text x="110" y="337">stage 1 structure 25.6 t</text>
+
+  <!-- stage 1 empty -->
+  <text x="328" y="237" text-anchor="middle">stage 1 empty</text>
+  <text x="328" y="251" text-anchor="middle" class="num">152 t</text>
+  <rect x="300" y="326.4" width="56" height="13.6" class="tone2 ink"/>
+  <rect x="300" y="324.3" width="56" height="2.1" class="tone2 ink"/>
+  <rect x="300" y="267" width="56" height="57.3" class="tone1 ink"/>
+  <rect x="300" y="259" width="56" height="8" class="f1 wash"/>
+  <rect x="300" y="259" width="56" height="8" class="ink c1"/>
+
+  <!-- after separation -->
+  <text x="438" y="250" text-anchor="middle">separated</text>
+  <text x="438" y="264" text-anchor="middle" class="num">126.5 t</text>
+  <rect x="410" y="337.9" width="56" height="2.1" class="tone2 ink"/>
+  <rect x="410" y="280.6" width="56" height="57.3" class="tone1 ink"/>
+  <rect x="410" y="272.6" width="56" height="8" class="f1 wash"/>
+  <rect x="410" y="272.6" width="56" height="8" class="ink c1"/>
+
+  <!-- in orbit -->
+  <text x="548" y="308" text-anchor="middle">in orbit</text>
+  <text x="548" y="322" text-anchor="middle" class="num">19 t</text>
+  <rect x="520" y="337.9" width="56" height="2.1" class="tone2 ink"/>
+  <rect x="520" y="329.9" width="56" height="8" class="f1 wash"/>
+  <rect x="520" y="329.9" width="56" height="8" class="ink c1"/>
+
+  <line x1="24" y1="340" x2="660" y2="340" class="faint"/>
+  <text x="198" y="364" text-anchor="middle">stage 1 burns: 563 t → 152 t, mass ratio 3.70</text>
+  <text x="493" y="364" text-anchor="middle">stage 2 burns: 126.5 t → 19 t, ratio 6.66</text>
+  <text x="660" y="384" text-anchor="end" class="quiet">heights in proportion to mass</text>
+</svg>

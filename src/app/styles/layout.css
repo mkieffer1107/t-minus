@@ -1,0 +1,201 @@
+/* App shell: a quiet sidebar (wordmark, search, plain navigation, contents) beside the page. */
+
+.shell {
+  --topbar-h: 0rem;
+  --sidebar-w: 15rem;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  background: var(--bg-2);
+  z-index: 40;
+}
+.sidebar-top { padding: 1.15rem 1rem 0.6rem; }
+.sidebar-brand { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.brand { display: inline-flex; align-items: center; color: var(--text); }
+.wordmark {
+  font: 400 1.05rem/1 var(--font-pixel);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sidebar-hide { width: 1.7rem; height: 1.7rem; color: var(--text-3); }
+
+.search-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.4rem 0.55rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-3);
+  font-size: 0.82rem;
+  transition: border-color 0.14s, color 0.14s;
+}
+.search-btn:hover { border-color: var(--border-2); color: var(--text-2); }
+.search-btn span { flex: 1; text-align: left; }
+
+.sidebar-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0.4rem 0 1rem; }
+
+/* Plain text navigation; the current page carries an ink rule. */
+.nav { display: flex; flex-direction: column; padding: 0 0.6rem 0 0; }
+.nav-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.28rem 0.4rem 0.28rem calc(1rem - 2px);
+  border-left: 2px solid transparent;
+  color: var(--text-2);
+  font: 400 0.9rem/1.45 var(--font-ui);
+  transition: color 0.14s, border-color 0.14s;
+}
+.nav-item:hover { color: var(--text); }
+.nav-item[data-active] { color: var(--text); border-left-color: var(--text); font-weight: 500; }
+.nav-item span:first-child { flex: 1; }
+.nav-count { font-size: 0.74rem; color: var(--accent); }
+
+.toc { display: flex; flex-direction: column; margin-top: 1.3rem; padding: 0 0.6rem 0 0; }
+.toc-head { padding: 0 0 0.5rem 1rem; }
+.toc-item {
+  display: grid;
+  grid-template-columns: 1.3rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.2rem 0.4rem 0.2rem calc(1rem - 2px);
+  border-left: 2px solid transparent;
+  color: var(--text-2);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  transition: color 0.14s, border-color 0.14s;
+}
+.toc-item:hover { color: var(--text); }
+.toc-item[data-active] { color: var(--text); border-left-color: var(--text); }
+.toc-num { font: 400 0.72rem/1 var(--font-pixel); letter-spacing: 0.04em; color: var(--text-3); }
+.toc-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-count { font-size: 0.68rem; color: var(--text-3); }
+.toc-item[data-done] .toc-count { color: var(--accent); }
+
+.sidebar-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem 0.8rem;
+  border-top: 1px solid var(--border);
+}
+.theme-toggle { margin-left: -0.45rem; }
+.foot-link { font-size: 0.8rem; color: var(--text-2); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color 0.14s, text-decoration-color 0.14s; }
+.foot-link:hover, .foot-link[data-active] { color: var(--text); text-decoration-color: currentColor; }
+
+/* When the sidebar is hidden, a small button at the top left brings it back. */
+.sidebar-show {
+  display: none;
+  position: fixed;
+  top: 0.8rem;
+  left: 0.8rem;
+  z-index: 45;
+  width: 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text-3);
+  transition: color 0.14s, border-color 0.14s;
+}
+.sidebar-show:hover { color: var(--text); border-color: var(--border-2); }
+
+.main { min-width: 0; display: flex; flex-direction: column; }
+#content { flex: 1; min-width: 0; }
+.topbar { display: none; }
+.scrim { display: none; }
+
+.page {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.6rem 2.4rem 5rem;
+}
+.page-narrow { max-width: 50rem; }
+.page-head { margin-bottom: 1.8rem; }
+.page-head h1 { font-size: 2rem; font-weight: 600; margin: 0.4rem 0 0.4rem; }
+.page-head p { color: var(--text-2); max-width: var(--measure); font: 400 1.05rem/1.6 var(--font-body); }
+
+/* Focus mode (practice): no sidebar, nothing but the problem. */
+.shell[data-focus] { grid-template-columns: minmax(0, 1fr); }
+.shell[data-focus] .sidebar { display: none; }
+
+@media (min-width: 901px) {
+  .shell[data-collapsed] { grid-template-columns: minmax(0, 1fr); }
+  .shell[data-collapsed] .sidebar { display: none; }
+  .shell[data-collapsed]:not([data-focus]) .sidebar-show { display: grid; }
+}
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); --topbar-h: 3rem; }
+  .shell[data-focus] { --topbar-h: 0rem; }
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 17rem;
+    max-width: 86vw;
+    transform: translateX(-101%);
+    visibility: hidden;
+    transition: transform 0.18s var(--ease), visibility 0s linear 0.18s;
+    z-index: 60;
+  }
+  .shell[data-menu] .sidebar { transform: none; visibility: visible; transition: transform 0.18s var(--ease); }
+  .sidebar-hide { display: none; }
+  .shell[data-menu] .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: color-mix(in oklab, var(--bg) 70%, transparent);
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--topbar-h);
+    padding: 0 0.6rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .shell[data-focus] .topbar { display: none; }
+  .page { padding: 1.6rem 1rem 4rem; }
+  .page-head h1 { font-size: 1.7rem; }
+}
+
+/* Home: the picture is the whole window. The sidebar leaves the layout and opens over the picture
+   (the menu button on the picture, or ⌘B / Ctrl+B); the top bar is not drawn. */
+.shell[data-home] { grid-template-columns: minmax(0, 1fr); --topbar-h: 0rem; }
+.shell[data-home] .topbar, .shell[data-home] .sidebar-show { display: none; }
+.shell[data-home] .sidebar {
+  display: flex;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 16rem;
+  max-width: 86vw;
+  transform: translateX(-101%);
+  visibility: hidden;
+  transition: transform 0.18s var(--ease), visibility 0s linear 0.18s;
+  z-index: 60;
+}
+.shell[data-home][data-menu] .sidebar { transform: none; visibility: visible; transition: transform 0.18s var(--ease); }
+.shell[data-home] .sidebar-hide { display: grid; }
+.shell[data-home][data-menu] .scrim { display: block; position: fixed; inset: 0; z-index: 55; background: transparent; }
+

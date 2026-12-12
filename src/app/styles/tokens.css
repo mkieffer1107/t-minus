@@ -1,0 +1,148 @@
+/*
+ * Design tokens (see DESIGN.md). Two themes, one design:
+ *   paper — ink on warm off-white
+ *   night — the same page with the lights off
+ * With no saved choice the page follows the system setting (index.html sets data-theme before first paint).
+ * Everything is flat: there are no gradients, glows or drop shadows anywhere.
+ */
+:root,
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f7f5f0;
+  --bg-2: #f0ede6;
+  --surface: #fbfaf7;
+  --surface-2: #ebe8e0;
+  --surface-3: #e0dcd2;
+  --border: rgba(28, 27, 24, 0.14);
+  --border-2: rgba(28, 27, 24, 0.32);
+  --text: #1c1b18;
+  --text-2: #4b4944;
+  --text-3: #85827a;
+  --accent: #2b3fce;
+  --accent-soft: rgba(43, 63, 206, 0.08);
+  --accent-ink: #fbfaf7;
+  --accent-2: #2b3fce;
+  --accent-2-soft: rgba(43, 63, 206, 0.08);
+  --good: #1d7a4f;
+  --good-soft: rgba(29, 122, 79, 0.1);
+  --warn: #946200;
+  --warn-soft: rgba(148, 98, 0, 0.1);
+  --bad: #c2203f;
+  --bad-soft: rgba(194, 32, 63, 0.08);
+  --think: #4b4944;
+  --think-soft: rgba(28, 27, 24, 0.04);
+  --shadow: none;
+  --shadow-pop: 0 14px 34px -22px rgba(28, 27, 24, 0.45);
+  --part-l: 0.5;
+  --part-c: 0.11;
+
+  /* Figure series: the same hues in both themes, so text that names a colour stays true. */
+  --w-1: #d4480c;
+  --w-2: #0a72b0;
+  --w-3: #1d8f5b;
+  --w-4: #a96d0a;
+  --w-5: #6a4bd0;
+  --w-6: #c2255c;
+  --w-grid: rgba(28, 27, 24, 0.1);
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #131414;
+  --bg-2: #0f1010;
+  --surface: #191a1a;
+  --surface-2: #212323;
+  --surface-3: #2c2e2e;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-2: rgba(255, 255, 255, 0.26);
+  --text: #e9e6df;
+  --text-2: #b5b2aa;
+  --text-3: #7e7c76;
+  --accent: #a5b1ff;
+  --accent-soft: rgba(165, 177, 255, 0.12);
+  --accent-ink: #131414;
+  --accent-2: #a5b1ff;
+  --accent-2-soft: rgba(165, 177, 255, 0.12);
+  --good: #63cf9a;
+  --good-soft: rgba(99, 207, 154, 0.12);
+  --warn: #e3b550;
+  --warn-soft: rgba(227, 181, 80, 0.12);
+  --bad: #ff6b81;
+  --bad-soft: rgba(255, 107, 129, 0.12);
+  --think: #b5b2aa;
+  --think-soft: rgba(255, 255, 255, 0.04);
+  --shadow: none;
+  --shadow-pop: 0 14px 34px -22px rgba(0, 0, 0, 0.9);
+  --part-l: 0.76;
+  --part-c: 0.1;
+
+  --w-1: #ff8a4c;
+  --w-2: #6cb6ff;
+  --w-3: #5fd39a;
+  --w-4: #e8b84a;
+  --w-5: #c5a3ff;
+  --w-6: #ff7fa3;
+  --w-grid: rgba(255, 255, 255, 0.09);
+}
+
+/* Digits only, from JetBrains Mono, scaled to sit at the pixel face's cap height. */
+@font-face {
+  font-family: "TM Label Digits";
+  src: url("../../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+  size-adjust: 92%;
+}
+
+:root {
+  --font-body: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-ui: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Headings are set in the serif too: this is a book. */
+  --font-display: var(--font-body);
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /*
+   * The pixel face: wordmark, kickers, part and section numbers, figure labels. Uppercase, small, never sentences.
+   * Its numerals come from the mono face ("TM Label Digits", below): the pixel face draws 7 almost like 1,
+   * which will not do for section and figure numbers.
+   */
+  --font-pixel: "TM Label Digits", "WDXL Lubrifont JP N", "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --radius-s: 2px;
+  --radius: 4px;
+  --radius-l: 6px;
+  --measure: 44rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --h: 30;
+}
+
+/*
+ * Each part of the course has a hue, used on the course map and as a small marker.
+ * Put class="tint" and style="--h: <hue>" on an element and everything inside can use var(--part).
+ * (Re-declared on .tint so the colour is computed from that element's --h.)
+ */
+:root,
+.tint {
+  --part: oklch(var(--part-l) var(--part-c) var(--h));
+  --part-soft: oklch(var(--part-l) var(--part-c) var(--h) / 0.12);
+  --part-faint: oklch(var(--part-l) var(--part-c) var(--h) / 0.06);
+}
+
+/* Shared small pieces of the design language. */
+.kicker {
+  font: 400 0.74rem/1.2 var(--font-pixel);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.rule {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

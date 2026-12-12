@@ -1,0 +1,91 @@
+# Glossary entries for the first half of the Engineer's Mathematics part
+# (lessons 01-approximations … 07-forced-response). See AUTHORING.md → Glossary.
+
+# ───────────────────────── 01 approximations ─────────────────────────
+
+- id: taylor-series
+  term: Taylor series
+  aka: [Taylor expansion, Maclaurin series, power series]
+  kind: theorem
+  short: |
+    A smooth function written as a sum of powers of the distance from a chosen point $a$: $f(x) = f(a) + f'(a)(x-a) + \tfrac12 f''(a)(x-a)^2 + \dots$ Keeping the first few terms gives an approximation that is accurate near $a$.
+  long: |
+    $$f(x) = f(a) + f'(a)\,(x-a) + \frac{f''(a)}{2!}\,(x-a)^2 + \frac{f'''(a)}{3!}\,(x-a)^3 + \dots$$
+
+    Each term is chosen so that the series has the same $n$-th derivative at $a$ as the function itself. A series about $a = 0$ is also called a Maclaurin series.
+
+    **Series worth knowing** (about $x = 0$):
+
+    - $e^x = 1 + x + x^2/2 + x^3/6 + \dots$
+    - $\sin x = x - x^3/6 + x^5/120 - \dots$
+    - $\cos x = 1 - x^2/2 + x^4/24 - \dots$
+    - $\ln(1+x) = x - x^2/2 + x^3/3 - \dots$
+    - $(1+x)^n = 1 + nx + \tfrac12 n(n-1)x^2 + \dots$
+
+    **Error.** For small steps, the error made by stopping early is approximately the first term left out. Stopping after the slope term gives a [[linearization]] whose error is about $\tfrac12 f''(a)(x-a)^2$.
+  see: [linearization, first-order-approximation, small-angle-approximation, binomial-approximation]
+
+- id: linearization
+  term: linearization
+  aka: [linear approximation, tangent-line approximation]
+  kind: method
+  short: |
+    Replacing a function by its tangent line at a chosen operating point $a$: $f(x) \approx f(a) + f'(a)(x-a)$. It is exact at $a$, and its error grows roughly as the square of the distance from $a$.
+  long: |
+    $$f(x) \approx f(a) + f'(a)\,(x-a)$$
+
+    The slope $f'(a)$ is a **sensitivity**: the change in output per unit change in input near the operating point. For a power law $y \propto x^n$ this gives the rule $\Delta y/y \approx n\,\Delta x/x$.
+
+    The error is approximately the first neglected term of the [[taylor-series]], $\tfrac12 f''(a)(x-a)^2$, so halving the distance from the operating point quarters the error.
+
+    Linearization fails far from the operating point and at kinks or hard limits, where no tangent exists. It also fails where the slope is zero, since the first-order term then vanishes and the second-order term carries the whole answer.
+
+    Engineers linearize because linear equations can be solved, their solutions superposed, and the results analyzed with standard tools. The same idea applied to a set of differential equations is the subject of [Linearizing Nonlinear Systems](lesson:nonlinear-linearization).
+  see: [taylor-series, first-order-approximation, operating-point]
+
+- id: small-angle-approximation
+  term: small-angle approximation
+  aka: [small-angle approximations]
+  kind: method
+  short: |
+    For an angle $\theta$ much less than 1 radian: $\sin\theta \approx \theta$, $\tan\theta \approx \theta$ and $\cos\theta \approx 1 - \theta^2/2$. The angle must be in radians.
+  long: |
+    These are the leading terms of the [[taylor-series]] of the trigonometric functions about zero:
+
+    $$\sin\theta \approx \theta \qquad \tan\theta \approx \theta \qquad \cos\theta \approx 1 - \frac{\theta^2}{2}$$
+
+    The relative error of $\sin\theta \approx \theta$ is about $\theta^2/6$: 0.13% at 5°, 1% at about 14°. The cruder $\cos\theta \approx 1$ is within 1% up to about 8°.
+
+    Because sine starts with a slope and cosine starts flat, a small angle has a first-order effect through sine and only a second-order effect through cosine. A small gimbal angle $\delta$ produces a side force $F\delta$ while costing only $F\delta^2/2$ of axial thrust.
+
+    The usual mistake is to use degrees. Convert first: radians = degrees $\times\ \pi/180$.
+  see: [taylor-series, first-order-approximation]
+
+- id: binomial-approximation
+  term: binomial approximation
+  kind: method
+  short: |
+    For $|x|$ much less than 1, $(1+x)^n \approx 1 + nx$ for any exponent $n$, including negative and fractional values. The first neglected term is $\tfrac12 n(n-1)x^2$.
+  long: |
+    $$(1+x)^n \approx 1 + nx \qquad (|nx| \ll 1)$$
+
+    Useful special cases:
+
+    $$\frac{1}{1+x} \approx 1 - x \qquad \sqrt{1+x} \approx 1 + \frac{x}{2} \qquad \frac{1}{(1+x)^2} \approx 1 - 2x$$
+
+    To use it, factor out the large part so that what remains is one plus something small. Gravity at altitude $h$, for example: $(R+h)^{-2} = R^{-2}(1+h/R)^{-2} \approx R^{-2}(1 - 2h/R)$.
+  see: [taylor-series, first-order-approximation]
+
+- id: first-order-approximation
+  term: first-order approximation
+  aka: [to first order, first-order estimate]
+  kind: term
+  short: |
+    An approximation that keeps only the terms proportional to the first power of a small quantity and drops its squares and higher powers. Its error is typically of the order of the small quantity squared.
+  long: |
+    "To first order in $\varepsilon$" means that we expand in a [[taylor-series]] in the small quantity $\varepsilon$ and keep the constant and the term proportional to $\varepsilon$. A [[linearization]] is a first-order approximation.
+
+    The error is roughly the first neglected term, usually proportional to $\varepsilon^2$: about 1% when $\varepsilon = 0.1$, about 10% when $\varepsilon = 0.3$.
+
+    A *second-order* approximation also keeps the $\varepsilon^2$ term. It is needed when the first-order term happens to vanish, as for $\cos\theta \approx 1 - \theta^2/2$.
+  see: [linearization, taylor-series]

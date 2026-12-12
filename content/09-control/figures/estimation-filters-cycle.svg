@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+  <title>Four frames of one cycle of a one-dimensional Kalman filter. First, the estimate with its uncertainty band. Second, the prediction moves the estimate by the model's step and widens the band by the process noise. Third, a measurement arrives with its own band. Fourth, the update places the new estimate between prediction and measurement, with a band narrower than either. The cycle then repeats.</title>
+  <defs>
+    <marker id="kst-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <text x="20" y="26" class="strong">1  estimate</text>
+  <line x1="20" y1="190" x2="155" y2="190" class="faint"/>
+  <text x="20" y="292">band ±σ, variance P</text>
+  <line x1="157" y1="40" x2="157" y2="270" class="faint"/>
+  <text x="185" y="26" class="strong">2  predict</text>
+  <line x1="185" y1="190" x2="320" y2="190" class="faint"/>
+  <text x="185" y="292">moved by the model,</text>
+  <text x="185" y="308" class="sym">P⁻ = P + Q</text>
+  <line x1="322" y1="40" x2="322" y2="270" class="faint"/>
+  <text x="350" y="26" class="strong">3  measure</text>
+  <line x1="350" y1="190" x2="485" y2="190" class="faint"/>
+  <text x="350" y="292">sensor reading z,</text>
+  <text x="350" y="308" class="quiet">variance R</text>
+  <line x1="487" y1="40" x2="487" y2="270" class="faint"/>
+  <text x="515" y="26" class="strong">4  update</text>
+  <line x1="515" y1="190" x2="650" y2="190" class="faint"/>
+  <text x="515" y="292">between the two,</text>
+  <text x="515" y="308" class="sym">P = (1 − K) P⁻</text>
+  <rect x="66" y="150.0" width="28" height="80.0" class="tone1 ink"/>
+  <circle cx="80" cy="190.0" r="4" class="solid"/>
+  <text x="102" y="183" class="sym">x̂</text>
+  <rect x="201" y="150.0" width="28" height="80.0" class="thin dash"/>
+  <circle cx="215" cy="190.0" r="4" class="paper ink"/>
+  <line x1="227" y1="184.0" x2="239" y2="160.0" class="thin" marker-end="url(#kst-ah)"/>
+  <rect x="243" y="98.0" width="28" height="120.0" class="tone1 ink"/>
+  <circle cx="257" cy="158.0" r="4" class="solid"/>
+  <text x="279" y="162.0" class="sym">x̂⁻</text>
+  <rect x="386" y="98.0" width="28" height="120.0" class="tone1 ink"/>
+  <circle cx="400" cy="158.0" r="4" class="solid"/>
+  <rect x="426" y="50.0" width="28" height="120.0" class="f2 wash"/>
+  <rect x="426" y="50.0" width="28" height="120.0" class="ink c2" fill="none"/>
+  <circle cx="440" cy="110.0" r="4" class="f2"/>
+  <text x="462" y="114.0" class="sym t2">z</text>
+  <rect x="531" y="98.0" width="28" height="120.0" class="thin dash"/>
+  <rect x="601" y="50.0" width="28" height="120.0" class="thin dash c2"/>
+  <rect x="566" y="91.6" width="28" height="84.9" class="f1 wash"/>
+  <rect x="566" y="91.6" width="28" height="84.9" class="ink c1" fill="none"/>
+  <circle cx="580" cy="134.0" r="4" class="f1"/>
+  <text x="580" y="83.6" text-anchor="middle" class="sym t1">x̂</text>
+  <path d="M640,258 L640,272 L205,272 L205,262" class="thin dot" fill="none" marker-end="url(#kst-ah)"/>
+  <text x="422.5" y="266" text-anchor="middle" class="quiet">repeat</text>
+</svg>

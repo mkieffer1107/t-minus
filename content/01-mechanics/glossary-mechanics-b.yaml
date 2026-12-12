@@ -1,0 +1,237 @@
+# Glossary entries for mechanics lessons 07–12 (gravitation, rotational-dynamics, oscillations,
+# fluids, thermo-gases, thermo-processes). See AUTHORING.md → Glossary.
+
+# ───────────────────────────── gravitation ─────────────────────────────
+
+- id: inverse-square-law
+  term: inverse-square law
+  kind: law
+  short: |
+    Any law in which an effect falls off as $1/r^2$ with distance from its source: double the distance, a quarter of the effect. Gravity, electrostatic force and the intensity of light and radio signals all obey one.
+  long: |
+    For gravity between a body of [[gravitational-parameter]] $\mu = GM$ and a mass $m$ a distance $r$ from its center:
+
+    $$F = \frac{G M m}{r^2} = \frac{\mu m}{r^2} \qquad g = \frac{\mu}{r^2}$$
+
+    The power of $r$ has a geometric origin. Anything that spreads evenly outward from a point is diluted over a sphere of area $4\pi r^2$, and for the same reason the brightness of sunlight and the strength of a radio signal fall off in the same way.
+
+    The distance $r$ is measured from the *center* of the body, not from its surface, and forgetting this is the most common error in orbital calculations. At an altitude $h$ above a planet of radius $R$, $r = R + h$, so
+
+    $$g(h) = g_\text{surface}\left(\frac{R}{R+h}\right)^2$$
+
+    At the International Space Station (400 km) gravity is still about 89% of its surface value.
+  see: [shell-theorem, gravitational-potential-energy]
+
+- id: gravitational-parameter
+  term: gravitational parameter
+  aka: ["μ", GM, standard gravitational parameter]
+  kind: term
+  short: |
+    The product $\mu = GM$ of the gravitational constant and a body's mass, in m³/s². It is the one number that sets the strength of a body's gravity, and it is known far more precisely than $G$ or $M$ separately.
+  long: |
+    Every two-body formula uses $G$ and $M$ only as a product:
+
+    $$g = \frac{\mu}{r^2} \qquad v_\text{circ} = \sqrt{\frac{\mu}{r}} \qquad v_\text{esc} = \sqrt{\frac{2\mu}{r}} \qquad T = 2\pi\sqrt{\frac{r^3}{\mu}}$$
+
+    | Body | $\mu$ (m³/s²) |
+    |---|:--:|
+    | Sun | $1.327\times10^{20}$ |
+    | Earth | $3.986\times10^{14}$ |
+    | Mars | $4.283\times10^{13}$ |
+    | Moon | $4.905\times10^{12}$ |
+
+    The product is used rather than its factors because of how each is measured. Tracking satellites and planets determines $GM$ directly, to a few parts in a billion for the Earth. $G$ itself has to be measured in the laboratory and is known only to about two parts in 100,000, so any mass in kilograms inherits that uncertainty. Multiplying a rounded $G$ by a rounded $M$ discards accuracy to no purpose.
+
+    In km³/s² the Earth's value is $398{,}600$, a convenient form when distances are in km and speeds in km/s.
+  see: [circular-orbit-speed, escape-velocity]
+
+- id: gravitational-potential-energy
+  term: gravitational potential energy
+  aka: [gravity well]
+  kind: term
+  short: |
+    The energy of position in a gravitational field, $U = -\mu m/r$: zero at infinite distance and more negative the closer the mass is to the body. For a short climb near a planet's surface it reduces to the familiar $mgh$.
+  long: |
+    Integrating the [[inverse-square-law]] force from $r$ out to infinity gives
+
+    $$U(r) = -\frac{\mu m}{r}$$
+
+    The minus sign comes from choosing $U = 0$ at infinity. $|U|$ is what it would cost to lift the mass out of the "gravity well" altogether: $62.6\,\text{MJ}$ for each kilogram on the Earth's surface.
+
+    Per kilogram, the total energy of a coasting object is
+
+    $$\varepsilon = \frac{v^2}{2} - \frac{\mu}{r}$$
+
+    and it is conserved while gravity is the only force acting. If $\varepsilon < 0$ the object is bound to the planet; if $\varepsilon \ge 0$ it escapes.
+
+    For a climb from $R$ to $R+h$, $\Delta U = mgh/(1 + h/R)$, which is $mgh$ when $h \ll R$. At 400 km the difference is 6%.
+  see: [potential-energy, escape-velocity, specific-orbital-energy]
+
+- id: escape-velocity
+  term: escape velocity
+  aka: [escape speed, "v_esc"]
+  kind: term
+  short: |
+    The speed at which a coasting object at radius $r$ has exactly zero total energy, $v_\text{esc} = \sqrt{2\mu/r}$, so that it just never falls back. It is $\sqrt2$ times the circular orbit speed at the same radius.
+  long: |
+    Setting kinetic plus [[gravitational-potential-energy]] to zero:
+
+    $$\frac{v^2}{2} - \frac{\mu}{r} = 0 \qquad\Longrightarrow\qquad v_\text{esc} = \sqrt{\frac{2\mu}{r}} = \sqrt2\,v_\text{circ}$$
+
+    From the Earth's surface it is $11.2\,\text{km/s}$; from a 400 km orbit, $10.85\,\text{km/s}$; from the surface of the Moon, $2.4\,\text{km/s}$; from Mars, $5.0\,\text{km/s}$.
+
+    Three points are often misunderstood. It depends on position, falling with distance as $1/\sqrt r$. Its direction does not matter (provided the path misses the planet), because it comes from an energy balance. And it is a criterion for *coasting*: a rocket under thrust never has to reach the surface value.
+
+    An object moving faster than escape speed keeps a speed $v_\infty = \sqrt{v^2 - v_\text{esc}^2}$ far away, the [[hyperbolic-excess-velocity]].
+  see: [circular-orbit-speed, gravitational-parameter]
+
+- id: shell-theorem
+  term: shell theorem
+  kind: theorem
+  formula: 'g = \frac{\mu}{r^2} \qquad (r \ge R)'
+  short: |
+    Outside a spherically symmetric body, its gravity is exactly that of a point mass at its center. Inside a hollow spherical shell, the shell's gravity cancels to zero.
+  long: |
+    Newton's result is what allows planets to be treated as points: distances in $F = \mu m/r^2$ are measured from the center, and only the total mass matters, not how it is layered.
+
+    It has two consequences:
+
+    - **Outside** a planet of radius $R$ (for $r \ge R$): $g = \mu/r^2$, as if all the mass were at the center.
+    - **Inside** a uniform-density planet, only the mass closer to the center than the point in question contributes, so $g$ falls linearly to zero at the center.
+
+    Real planets are not perfectly spherical. The Earth's equatorial bulge adds a small extra term to its gravity, and that term slowly shifts the orientation of satellite orbits; it is called the [[j2-perturbation]].
+  see: [inverse-square-law, gravitational-parameter]
+
+- id: circular-orbit-speed
+  term: circular orbit speed
+  aka: [circular speed, "v_circ"]
+  kind: term
+  short: |
+    The one speed at which an object at radius $r$ stays on a circular orbit, $v_\text{circ} = \sqrt{\mu/r}$: gravity then supplies exactly the centripetal acceleration $v^2/r$. It does not depend on the object's mass.
+  long: |
+    Setting gravitational acceleration equal to [[centripetal-acceleration]]:
+
+    $$\frac{\mu}{r^2} = \frac{v^2}{r} \qquad\Longrightarrow\qquad v_\text{circ} = \sqrt{\frac{\mu}{r}}$$
+
+    | Orbit around the Earth | $r$ (km) | $v_\text{circ}$ (km/s) |
+    |---|:--:|:--:|
+    | At the surface (hypothetical) | 6,371 | 7.91 |
+    | 400 km altitude | 6,771 | 7.67 |
+    | Geostationary | 42,164 | 3.07 |
+
+    Higher orbits are slower, with period $T = 2\pi r/v_\text{circ} = 2\pi\sqrt{r^3/\mu}$. They still cost more energy to reach, because of the climb out of the gravity well.
+
+    An object moving faster than $v_\text{circ}$ at a given radius follows an ellipse that rises higher on the far side. At $\sqrt2\,v_\text{circ}$ the object reaches [[escape-velocity]].
+  see: [gravitational-parameter, circular-velocity, orbital-period]
+
+# ───────────────────────────── rotational-dynamics ─────────────────────────────
+
+- id: torque
+  term: torque
+  aka: [moment, "τ"]
+  kind: term
+  short: |
+    The turning effect of a force about an axis: force times lever arm, $\tau = F d_\perp$, or as a vector $\boldsymbol{\tau} = \mathbf{r}\times\mathbf{F}$. Measured in N·m. It is to rotation what force is to straight-line motion.
+  long: |
+    $$\boldsymbol{\tau} = \mathbf{r}\times\mathbf{F} \qquad \tau = rF\sin\phi = F\,d_\perp$$
+
+    Here $\mathbf{r}$ runs from the axis to the point where the force acts, and $d_\perp$ is the lever arm, the perpendicular distance from the axis to the force's line of action. A force whose line of action passes through the axis has no lever arm and exerts no torque, however large it is.
+
+    For a gimbaled engine, thrust $F$ acting through a pivot a distance $\ell$ from the center of gravity, with the engine swung through an angle $\delta$, gives
+
+    $$\tau = F\,\ell\,\sin\delta \approx F\,\ell\,\delta$$
+
+    about the CG. For the course's small single-engine test rocket at full thrust and full gimbal that is $30\,\text{kN} \times 3.0\,\text{m} \times \sin 8^\circ \approx 12.5\,\text{kN·m}$.
+
+    About a fixed axis $\tau = I\alpha$, and in general $\boldsymbol{\tau} = d\mathbf{L}/dt$. Engineers often say *moment* instead of torque; the two words mean the same thing here.
+  see: [moment-of-inertia, angular-momentum, moment-arm]
+
+- id: moment-of-inertia
+  term: moment of inertia
+  aka: [rotational inertia, mass moment of inertia, "I"]
+  kind: term
+  short: |
+    A body's resistance to angular acceleration about a given axis, $I = \sum m r^2$, in kg·m². It plays the part of mass in $\tau = I\alpha$, but it depends on how the mass is spread around the axis, not only on how much there is.
+  long: |
+    $$I = \sum m_i r_i^2 = \int r^2\,dm$$
+
+    where $r$ is each element's distance from the axis. Mass far from the axis counts for much more than mass near it.
+
+    | Shape and axis | $I$ |
+    |---|:--:|
+    | Point mass at distance $r$ | $mr^2$ |
+    | Thin rod, length $L$, about its center | $\tfrac{1}{12}mL^2$ |
+    | Thin rod about one end | $\tfrac{1}{3}mL^2$ |
+    | Solid cylinder or disc, radius $R$, about its own axis | $\tfrac{1}{2}mR^2$ |
+    | Thin-walled tube or hoop about its own axis | $mR^2$ |
+    | Solid sphere about a diameter | $\tfrac{2}{5}mR^2$ |
+
+    A launch vehicle in pitch or yaw behaves roughly like a slender rod, $I \approx \tfrac{1}{12}mL^2$; about its long (roll) axis it is a cylinder with a far smaller $I$. The course's 8 m, 1.6 t test rocket has $I \approx 9{,}000\,\text{kg·m}^2$ in pitch. To change axis use the [[parallel-axis-theorem]]; for all three axes at once, the [[inertia-tensor]].
+
+    It should not be confused with the *second moment of area* used for beams, which is also written $I$ but has units of m⁴.
+  see: [torque, angular-acceleration, second-moment-of-area]
+
+- id: angular-momentum
+  term: angular momentum
+  aka: ["L", moment of momentum]
+  kind: term
+  short: |
+    The rotational counterpart of momentum: $L = I\omega$ for a body spinning about a fixed axis, or $\mathbf{L} = \mathbf{r}\times\mathbf{p}$ for a particle. It changes only when an external torque acts, and is otherwise conserved.
+  long: |
+    $$\mathbf{L} = \mathbf{r}\times m\mathbf{v} \quad (\text{magnitude } m\,r\,v_\perp) \qquad L = I\omega \qquad \boldsymbol{\tau} = \frac{d\mathbf{L}}{dt}$$
+
+    With no external torque, $\mathbf{L}$ is constant. Spacecraft engineering uses this in several ways:
+
+    - When $I\omega$ is fixed, deploying booms or solar arrays slows a spin, and pulling mass inward speeds it up.
+    - Weights released on long cables (a yo-yo despin) take up a spacecraft's angular momentum and carry it away when the cables are cut.
+    - Gravity points at the planet's center and exerts no torque about it, so $m\,r\,v_\perp$ is constant around an orbit, and a satellite moves fast when close and slowly when far. Per kilogram this is the [[specific-angular-momentum]] $h$ of orbital mechanics.
+
+    The unit is kg·m²/s, the same as N·m·s.
+  see: [torque, moment-of-inertia, conservation-of-momentum, reaction-wheel]
+
+- id: parallel-axis-theorem
+  term: parallel-axis theorem
+  aka: [Steiner's theorem]
+  kind: theorem
+  short: |
+    The moment of inertia about any axis equals the moment of inertia about the parallel axis through the center of mass, plus $md^2$, where $d$ is the distance between the two axes: $I = I_\text{cm} + md^2$.
+  long: |
+    $$I = I_\text{cm} + m d^2$$
+
+    Because $md^2$ is never negative, the axis through the center of mass always has the smallest moment of inertia of all the axes in that direction.
+
+    For example, a uniform rod has $I_\text{cm} = \tfrac{1}{12}mL^2$. About one end, $d = L/2$:
+
+    $$I = \tfrac{1}{12}mL^2 + m\left(\tfrac{L}{2}\right)^2 = \tfrac{1}{3}mL^2$$
+
+    The moment of inertia of a vehicle is built up by adding those of its parts (tanks, engines, payload), each shifted from its own center of mass to the vehicle's. The theorem only connects *parallel* axes, and one of them must pass through the center of mass.
+  see: [moment-of-inertia, center-of-mass]
+
+- id: angular-acceleration
+  term: angular acceleration
+  aka: ["α"]
+  kind: term
+  short: |
+    The rate of change of angular velocity, $\alpha = d\omega/dt$, in rad/s². A torque $\tau$ about a fixed axis produces $\alpha = \tau/I$.
+  long: |
+    Constant angular acceleration obeys the same equations as constant linear acceleration, with $\theta$, $\omega$, $\alpha$ in place of $x$, $v$, $a$:
+
+    $$\omega = \omega_0 + \alpha t \qquad \theta = \theta_0 + \omega_0 t + \tfrac12\alpha t^2$$
+
+    A point a distance $r$ from the axis has tangential acceleration $a_t = r\alpha$.
+
+    In the flight-dynamics lessons the letter $\alpha$ is taken by the [[angle-of-attack]]; angular acceleration is then written $\dot\omega$ or $\ddot\theta$.
+  see: [torque, moment-of-inertia, angular-velocity]
+
+- id: rotational-kinetic-energy
+  term: rotational kinetic energy
+  kind: term
+  short: |
+    The kinetic energy a body has because it is turning, $K_\text{rot} = \tfrac12 I\omega^2$. A body that is both moving and spinning has $\tfrac12 mv_\text{cm}^2 + \tfrac12 I\omega^2$ in total.
+  long: |
+    $$K_\text{rot} = \tfrac12 I\omega^2 = \frac{L^2}{2I}$$
+
+    The second form matters when [[angular-momentum]] $L$ is conserved but the [[moment-of-inertia]] changes. Raising $I$ (deploying booms) lowers the kinetic energy; pulling mass inward takes work and raises it.
+
+    A free spinning body that can dissipate energy internally (through sloshing propellant or flexing antennas, for example) keeps its $L$ but drifts toward the lowest-energy rotation, which is about the axis of largest $I$. For this reason a long thin spacecraft spun about its long axis ends up tumbling, as Explorer 1 did in 1958.
+  see: [kinetic-energy, spin-stabilization]

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>Cross-section of an open tank of cross-sectional area A, filled with water to a height h above a small hole of area a near the bottom of its side wall. A jet leaves the hole horizontally at speed root 2 g h and curves down to the ground, while the water level falls.</title>
+  <defs>
+    <marker id="first-order-odes-tank-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="first-order-odes-tank-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <rect x="220" y="100" width="180" height="146" class="f2 wash"/>
+  <line x1="220" y1="100" x2="400" y2="100" class="ink c2"/>
+  <path d="M220,60 L220,246 L400,246 L400,236" class="ink"/>
+  <path d="M400,226 L400,60" class="ink"/>
+  <path d="M400,231 Q450,231 490,284" class="ink c2 dot"/>
+  <line x1="404" y1="231" x2="440" y2="231" class="thin c2" marker-end="url(#first-order-odes-tank-ah2)"/>
+  <text x="448" y="222" class="sym t2">√(2gh)</text>
+  <line x1="394" y1="254" x2="399" y2="236" class="thin"/>
+  <text x="392" y="266" text-anchor="end">hole, area a</text>
+  <line x1="150" y1="284" x2="600" y2="284" class="faint"/>
+  <text x="310" y="48" text-anchor="middle">cross-section area A</text>
+  <line x1="200" y1="102" x2="200" y2="229" class="thin" marker-start="url(#first-order-odes-tank-ah)" marker-end="url(#first-order-odes-tank-ah)"/>
+  <line x1="194" y1="100" x2="216" y2="100" class="faint"/>
+  <line x1="194" y1="231" x2="216" y2="231" class="faint"/>
+  <text x="188" y="170" class="sym" text-anchor="end">h</text>
+  <line x1="310" y1="106" x2="310" y2="136" class="thin" marker-end="url(#first-order-odes-tank-ah)"/>
+  <text x="318" y="128" class="quiet">level falls</text>
+  <text x="600" y="40" class="quiet" text-anchor="end">not to scale</text>
+</svg>

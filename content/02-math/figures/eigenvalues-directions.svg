@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370">
+  <title>A circle of unit vectors and the ellipse that the symmetric matrix with rows (2, 1) and (1, 2) turns it into. Along the diagonal direction (1, 1) the vector is stretched three times and stays on its line; along (1, minus 1) it is left unchanged. A vector along the x-axis is carried to (2, 1), off its original line.</title>
+  <defs>
+    <marker id="eigenvalues-directions-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="eigenvalues-directions-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="eigenvalues-directions-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <line x1="180.9" y1="354.1" x2="479.1" y2="55.9" class="faint"/>
+  <line x1="242.3" y1="117.3" x2="417.7" y2="292.7" class="faint"/>
+  <line x1="180" y1="205" x2="550" y2="205" class="faint dash"/>
+  <circle cx="330" cy="205" r="62" class="thin dash"/>
+  <ellipse cx="330" cy="205" rx="186" ry="62" transform="rotate(-45 330 205)" class="ink"/>
+  <line x1="330" y1="205" x2="461.5" y2="73.5" class="ink c1" marker-end="url(#eigenvalues-directions-ah1)"/>
+  <line x1="330" y1="205" x2="373.8" y2="161.2" class="ink" marker-end="url(#eigenvalues-directions-ah)"/>
+  <line x1="330" y1="205" x2="373.8" y2="248.8" class="ink c1" marker-end="url(#eigenvalues-directions-ah1)"/>
+  <line x1="330" y1="205" x2="392" y2="205" class="ink" marker-end="url(#eigenvalues-directions-ah)"/>
+  <line x1="330" y1="205" x2="454" y2="143" class="ink c2" marker-end="url(#eigenvalues-directions-ah2)"/>
+  <circle cx="330" cy="205" r="2.5" class="solid"/>
+  <text x="361" y="168" class="sym" text-anchor="end">v₁</text>
+  <text x="471.5" y="77.5" class="sym t1">Av₁ = 3v₁</text>
+  <text x="381.8" y="264.8" class="sym t1">Av₂ = v₂</text>
+  <text x="364" y="223" class="sym">u</text>
+  <text x="464" y="147" class="sym t2">Au = (2, 1)</text>
+  <text x="487.1" y="59.9" class="quiet">eigenvector line (1, 1)</text>
+  <text x="425.7" y="302.7" class="quiet">eigenvector line (1, −1)</text>
+  <text x="325" y="252" class="quiet" text-anchor="middle">unit circle</text>
+  <text x="182" y="320" class="quiet" text-anchor="end">its image under A</text>
+</svg>

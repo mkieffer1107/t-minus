@@ -1,0 +1,280 @@
+/* ───────── lesson page: a chapter of the book ───────── */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 70;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 0.18s linear;
+}
+.lesson { padding: 3.2rem 2.2rem 5rem; }
+
+/* Head: kicker, title with its number, summary, meta line, objectives. */
+.lesson-head { max-width: var(--measure); margin: 0 auto 3rem; font-family: var(--font-body); }
+.lesson-kicker { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline; margin-bottom: 1.1rem; }
+.lesson-kicker a { color: inherit; }
+.lesson-kicker a:hover { color: var(--text); }
+.lesson-kind { color: var(--text-2); }
+.lesson-titlerow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1.5rem;
+}
+.lesson-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.lesson-number {
+  font: 300 clamp(2.4rem, 5vw, 3.6rem) / 0.95 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--text-3);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+.lesson-summary {
+  margin-top: 0.9rem;
+  font: italic 400 1.22rem/1.5 var(--font-body);
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  margin-top: 1.4rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  font: 400 0.84rem/1.55 var(--font-ui);
+  color: var(--text-3);
+}
+.lesson-meta > span:not(:last-child)::after { content: "·"; margin: 0 0.55rem; color: var(--text-3); }
+.lesson-prereqs { margin-top: 0.35rem; font: 400 0.84rem/1.55 var(--font-ui); color: var(--text-2); }
+.lesson-prereqs .lesson-link { color: var(--text-2); text-decoration-color: var(--border-2); }
+.lesson-prereqs .lesson-link:hover { color: var(--text); }
+.lesson-meta-good { color: var(--good); }
+.lesson-meta .lesson-link { color: var(--text-2); text-decoration-color: var(--border-2); }
+.lesson-meta .lesson-link:hover { color: var(--text); }
+
+.objectives { margin-top: 1.8rem; }
+.objectives ul { margin: 0.55rem 0 0; padding-left: 1.2em; display: grid; gap: 0.25rem; }
+.objectives li { font-size: 1.04rem; line-height: 1.55; color: var(--text-2); }
+.objectives li::marker { color: var(--text-3); }
+.testout { margin-top: 1.2rem; font: 400 0.86rem/1.5 var(--font-ui); color: var(--text-3); }
+
+/* A plain notice: a short line beside a hairline. Shared with a few other pages. */
+.notice {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 1.1rem;
+  padding: 0.1rem 0 0.1rem 0.85rem;
+  border-left: 1px solid var(--border-2);
+  font: 400 0.9rem/1.55 var(--font-ui);
+  color: var(--text-2);
+}
+.notice > .icon { flex: none; margin-top: 0.2rem; color: var(--text-3); }
+.notice strong { color: var(--text); font-weight: 600; }
+.notice[data-tone="warn"] { border-left-color: var(--warn); }
+.notice[data-tone="warn"] > .icon { color: var(--warn); }
+.notice[data-tone="info"] { border-left-color: var(--accent); }
+.notice[data-tone="good"] { border-left-color: var(--good); }
+
+/* Body */
+.lesson-body { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: center; position: relative; }
+.lesson-article { min-width: 0; container-type: inline-size; container-name: article; }
+.lesson-section { scroll-margin-top: 2rem; animation: fade-in 0.18s ease-out; }
+@keyframes fade-in { from { opacity: 0; } }
+.lesson-section + .lesson-section { margin-top: 3.6rem; }
+
+.section-title {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  max-width: var(--measure);
+  margin: 0 auto 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.section-num {
+  flex: none;
+  font: 400 0.8rem/1 var(--font-pixel);
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  position: relative;
+  top: -0.15em;
+}
+/* When the column has room, the number hangs in the left margin, as in a printed book. */
+@container article (min-width: 50rem) {
+  .section-title { display: block; }
+  .section-num {
+    position: absolute;
+    right: calc(100% + 1rem);
+    top: 0.62rem;
+    text-align: right;
+  }
+}
+
+/* Continue: a plain outlined control naming the next section. */
+.continue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.2rem;
+  max-width: var(--measure);
+  margin: 2.8rem auto 0;
+  font-family: var(--font-ui);
+}
+.continue-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.continue-btn:hover { border-color: var(--text); }
+.continue-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.continue-btn .icon { flex: none; color: var(--text-2); }
+.continue-label { font: 400 0.74rem/1 var(--font-pixel); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); }
+.continue-target { display: inline-flex; align-items: baseline; gap: 0.55rem; min-width: 0; }
+.continue-num { font: 400 0.74rem/1 var(--font-pixel); letter-spacing: 0.04em; color: var(--text-3); }
+.continue-title { font: 500 1.02rem/1.3 var(--font-body); }
+.continue-finish { background: var(--text); border-color: var(--text); color: var(--bg); }
+.continue-finish:hover { opacity: 0.86; border-color: var(--text); }
+.continue-finish .continue-title { font-family: var(--font-ui); font-size: 0.92rem; }
+.continue-meta { font-size: 0.8rem; color: var(--text-3); }
+
+/* Outline ("On this page"): quiet text in the right column on wide screens. */
+.outline { display: none; }
+@media (min-width: 1280px) {
+  .lesson-head,
+  .lesson-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    column-gap: 2.25rem;
+    max-width: 70rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .lesson-head > * { grid-column: 1; justify-self: center; width: 100%; max-width: var(--measure); }
+  .outline { display: block; grid-column: 2; }
+  .outline-inner { position: sticky; top: 2.4rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; font-family: var(--font-ui); }
+}
+.outline ol { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0; width: 100%; }
+.outline li button {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.24rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.outline li button:hover .outline-title { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-2); text-underline-offset: 3px; }
+.outline-num { font: 400 0.68rem/1 var(--font-pixel); letter-spacing: 0.04em; color: var(--text-3); }
+.outline li[data-hidden] .outline-title { color: var(--text-3); }
+.outline-check { color: var(--text-3); margin-left: 0.35rem; align-self: center; }
+.outline-practice { width: 100%; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+.outline-practice-row { margin-top: 0.35rem; font-size: 0.8rem; color: var(--text-2); }
+
+/* Notes */
+.notes { width: 100%; padding-top: 0.75rem; border-top: 1px solid var(--border); font-family: var(--font-ui); }
+.notes-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.1rem 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: 500 0.82rem var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+}
+.notes-toggle:hover { color: var(--text); }
+.notes-chevron { color: var(--text-3); transition: transform 0.15s; }
+.notes-toggle[aria-expanded="true"] .notes-chevron { transform: rotate(90deg); }
+.notes-count { font: 400 0.68rem/1 var(--font-pixel); color: var(--text-3); }
+.notes-body { margin-top: 0.6rem; display: grid; gap: 0.6rem; }
+.notes-body .think-jot { margin: 0; font-size: 0.84rem; }
+.notes-buttons { display: flex; gap: 0.4rem; }
+.note { padding: 0.1rem 0 0.1rem 0.7rem; border-left: 1px solid var(--border-2); font-size: 0.84rem; line-height: 1.5; }
+.note[data-kind="question"] { border-left-color: var(--accent); }
+.note[data-resolved] { border-left-color: var(--border); color: var(--text-3); }
+.note-kind { font: 400 0.66rem/1 var(--font-pixel); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); }
+.note p { margin: 0.25rem 0 0.2rem; white-space: pre-wrap; }
+.note-actions { display: flex; gap: 0.9rem; }
+.note-actions .link-btn { font-size: 0.74rem; }
+
+/* Without the outline column, notes sit under the lesson. */
+.notes-inline { max-width: var(--measure); margin: 2.8rem auto 0; }
+@media (min-width: 1280px) { .notes-inline { display: none; } }
+
+/* End of the lesson: a rule and a few plain lines. */
+.lesson-end {
+  max-width: var(--measure);
+  margin: 4rem auto 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border-2);
+  font-family: var(--font-ui);
+}
+.prose .lesson-end h3 { font: 600 1.35rem/1.25 var(--font-display); margin: 0.5rem 0 0; }
+.lesson-end[data-tone="good"] h3 { color: var(--good); }
+.prose .lesson-end p { margin: 0.4rem 0 0; font-size: 0.95rem; line-height: 1.6; color: var(--text-2); }
+.lesson-end-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+.lesson-end-actions:empty { display: none; }
+
+/* Inline quick check */
+.quick { margin: 2.2em auto; }
+.quick .problem { margin: 0; }
+.quick-again { margin-top: 0.5rem; }
+
+/* Previous / next */
+.lesson-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: var(--measure);
+  margin: 4.5rem auto 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-ui);
+}
+.foot-link { display: flex; flex-direction: column; gap: 0.35rem; max-width: 48%; color: var(--text); }
+.foot-title { font: 500 1rem/1.35 var(--font-body); }
+.foot-num { font-family: var(--font-body); font-weight: 300; color: var(--text-3); margin-right: 0.2rem; }
+.foot-link:hover .foot-title { text-decoration: underline; text-decoration-color: var(--border-2); text-underline-offset: 3px; }
+.foot-next { text-align: right; margin-left: auto; align-items: flex-end; }
+
+@media (max-width: 900px) {
+  .lesson { padding: 2rem 1rem 4rem; }
+  .prose { font-size: 1.08rem; }
+  .lesson-summary { font-size: 1.1rem; }
+  .lesson-head { margin-bottom: 2.2rem; }
+  .lesson-section { scroll-margin-top: 4.5rem; }
+  .lesson-titlerow { gap: 1rem; }
+  .continue-btn { width: 100%; }
+  .continue-target { flex: 1; }
+}

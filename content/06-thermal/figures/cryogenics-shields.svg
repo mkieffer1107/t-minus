@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+  <title>Two parallel plates, the warmer at T1 on the left and the colder at T2 on the right. A beam leaves the left plate and zigzags between them. At each arrival a fraction epsilon is absorbed and a fraction one minus epsilon reflected, so the beam weakens on each pass: epsilon is absorbed by the right plate first, then epsilon times (1 minus epsilon) squared, and so on.</title>
+  <defs>
+    <marker id="ah-cry-sh-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <rect x="190" y="50" width="20" height="240" class="tone1 ink"/>
+  <rect x="470" y="50" width="20" height="240" class="tone1 ink"/>
+  <text x="200" y="36" text-anchor="middle" class="strong">warmer shield, <tspan class="sym">T</tspan>₁</text>
+  <text x="480" y="36" text-anchor="middle" class="strong">colder shield, <tspan class="sym">T</tspan>₂</text>
+  <line x1="210" y1="78" x2="470" y2="116" class="ink c1" marker-end="url(#ah-cry-sh-c1)"/>
+  <line x1="470" y1="116" x2="210" y2="154" class="ink c1" marker-end="url(#ah-cry-sh-c1)"/>
+  <line x1="210" y1="154" x2="470" y2="192" class="thin c1" marker-end="url(#ah-cry-sh-c1)"/>
+  <line x1="470" y1="192" x2="210" y2="230" class="thin c1" marker-end="url(#ah-cry-sh-c1)"/>
+  <line x1="210" y1="230" x2="470" y2="268" class="thin c1 dash" marker-end="url(#ah-cry-sh-c1)"/>
+  <text x="250" y="72" class="t1">emitted: 1</text>
+  <text x="500" y="120">absorbed: <tspan class="sym">ε</tspan></text>
+  <text x="500" y="196">absorbed: <tspan class="sym">ε</tspan>(1 − <tspan class="sym">ε</tspan>)²</text>
+  <text x="500" y="272">absorbed: <tspan class="sym">ε</tspan>(1 − <tspan class="sym">ε</tspan>)⁴</text>
+  <text x="180" y="158" text-anchor="end">absorbed: <tspan class="sym">ε</tspan>(1 − <tspan class="sym">ε</tspan>)</text>
+  <text x="180" y="234" text-anchor="end">absorbed: <tspan class="sym">ε</tspan>(1 − <tspan class="sym">ε</tspan>)³</text>
+  <text x="340" y="314" text-anchor="middle" class="quiet">vacuum gap, much narrower than the shields are wide</text>
+</svg>

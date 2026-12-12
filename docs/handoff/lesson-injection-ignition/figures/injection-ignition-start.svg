@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+  <title>Chamber pressure against time for two engine starts. A clean start: the igniter is burning before the main valves open, so the propellant burns as it arrives and the pressure rises smoothly to its design value. A hard start: the main valves open but the flame comes late, unburned propellant collects in the chamber, and when it lights it all burns at once, driving the pressure in a spike well above the design value.</title>
+
+  <!-- clean start -->
+  <text x="20" y="26" class="tag">a clean start</text>
+  <line x1="130" y1="32" x2="130" y2="135" class="faint dash"/>
+  <line x1="230" y1="32" x2="230" y2="135" class="faint dash"/>
+  <text x="134" y="26">igniter lit</text>
+  <text x="234" y="26">main valves open</text>
+  <line x1="90" y1="80" x2="650" y2="80" class="thin dash"/>
+  <text x="650" y="74" text-anchor="end" class="quiet">design chamber pressure</text>
+  <text x="84" y="84" text-anchor="end" class="sym">p<tspan class="sym" dy="3">c</tspan></text>
+  <line x1="90" y1="135" x2="650" y2="135" class="thin"/>
+  <path d="M90,135 L230,135 C285,135 300,81 370,80 L650,80" class="ink c2"/>
+  <rect x="130" y="143" width="210" height="4" class="f3"/>
+  <text x="134" y="161" class="quiet">igniter burning</text>
+  <text x="650" y="149" text-anchor="end" class="quiet">time →</text>
+
+  <!-- hard start -->
+  <text x="20" y="186" class="tag">a hard start</text>
+  <line x1="230" y1="192" x2="230" y2="295" class="faint dash"/>
+  <line x1="330" y1="192" x2="330" y2="295" class="faint dash"/>
+  <text x="234" y="186">main valves open</text>
+  <text x="342" y="186">flame takes hold</text>
+  <line x1="90" y1="240" x2="650" y2="240" class="thin dash"/>
+  <text x="650" y="234" text-anchor="end" class="quiet">design chamber pressure</text>
+  <text x="84" y="244" text-anchor="end" class="sym">p<tspan class="sym" dy="3">c</tspan></text>
+  <line x1="90" y1="295" x2="650" y2="295" class="thin"/>
+  <rect x="231" y="255" width="98" height="40" class="f1 wash"/>
+  <text x="280" y="271" text-anchor="middle" class="t1">unburned</text>
+  <text x="280" y="285" text-anchor="middle" class="t1">propellant</text>
+  <path d="M90,295 L330,295 L338,200 L352,262 C372,270 395,241 430,240 L650,240" class="ink c2"/>
+  <text x="348" y="216">spike</text>
+  <rect x="330" y="303" width="110" height="4" class="f3"/>
+  <text x="334" y="321" class="quiet">igniter lit late</text>
+  <text x="650" y="309" text-anchor="end" class="quiet">time →</text>
+  <text x="20" y="321" class="quiet">a few tenths of a second, not to scale</text>
+</svg>

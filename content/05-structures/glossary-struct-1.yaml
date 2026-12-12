@@ -1,0 +1,228 @@
+- id: stress
+  term: stress
+  kind: term
+  short: |
+    Force per unit area inside a material, $\sigma = F/A$, in pascals. It measures how hard the material is being pushed or pulled, independent of the size of the part.
+  long: |
+    For a bar loaded along its axis the stress is the force divided by the cross-sectional area. Engineers use MPa, where $1\,\text{MPa} = 1\,\text{N/mm}^2$. Stress is what is compared against a material's [[yield-strength]] and [[ultimate-strength]]. Normal stress acts perpendicular to the surface; shear stress acts along it.
+  see: [strain, hookes-law]
+- id: strain
+  term: strain
+  kind: term
+  short: |
+    The fractional change in length, $\varepsilon = \Delta L/L$. It is dimensionless: 0.1% strain is $10^{-3}$.
+  see: [stress, hookes-law]
+- id: youngs-modulus
+  term: Young's modulus
+  aka: [elastic modulus, E]
+  kind: term
+  short: |
+    The stiffness of a material: stress divided by strain in the elastic range, $E = \sigma/\varepsilon$. It is about 70 GPa for aluminum and 200 GPa for steel.
+  long: |
+    The slope of the straight part of the stress–strain curve. Steels are close to 200 GPa whatever their strength, aluminum alloys about 70 GPa and titanium about 110 GPa; for composites it depends on the lay-up. A bar's axial stiffness is $k = EA/L$. Stiffness and strength are independent properties.
+  see: [hookes-law, stress]
+- id: yield-strength
+  term: yield strength
+  aka: [σ_y]
+  kind: term
+  short: |
+    The stress at which a material starts to deform permanently. For metals without a sharp knee it is the stress leaving 0.2% strain behind after unloading.
+  see: [ultimate-strength, factor-of-safety]
+- id: ultimate-strength
+  term: ultimate strength
+  aka: [ultimate tensile strength, UTS, σ_u]
+  kind: term
+  short: |
+    The highest engineering stress on the stress–strain curve, reached just before the material necks and fails.
+  see: [yield-strength, factor-of-safety]
+- id: factor-of-safety
+  term: factor of safety
+  aka: [FS, safety factor]
+  kind: term
+  short: |
+    A multiplier applied to the expected load so that uncertainty does not cause failure. Launch vehicles typically use about 1.25 against yield and 1.4 against ultimate.
+  long: |
+    Defined as (load the part can take) / (load it is expected to see). Aerospace factors are low because structural mass costs payload through the rocket equation; the confidence comes instead from detailed analysis and testing. Buildings and bridges often use 2 to 3 or more. The exact values are set by each program and standard.
+  see: [limit-load, margin-of-safety]
+- id: margin-of-safety
+  term: margin of safety
+  aka: [MS]
+  kind: term
+  short: |
+    How much spare capacity a part has beyond the required factor of safety: $\text{MS} = \text{allowable}/(\text{FS}\times\text{applied}) - 1$. A margin of zero just passes.
+  long: |
+    One is calculated for each requirement (yield, ultimate, buckling and so on), and the smallest is reported. A negative margin means the part fails that requirement.
+  see: [factor-of-safety, limit-load]
+- id: hookes-law
+  term: Hooke's law
+  kind: law
+  short: |
+    Stress is proportional to strain in the elastic range: $\sigma = E\varepsilon$. For a spring, force is proportional to stretch: $F = kx$.
+  long: |
+    For an axially loaded bar, $\Delta L = FL/(AE)$, so its stiffness is $k = EA/L$. It holds only below the elastic limit (about the [[yield-strength]]).
+  see: [youngs-modulus, stress, strain]
+- id: limit-load
+  term: limit load
+  kind: term
+  short: |
+    The highest load a structure is expected to see in service. Safety factors multiply it to get the yield and ultimate design loads.
+  see: [factor-of-safety]
+- id: bending-moment
+  term: bending moment
+  aka: [M]
+  kind: term
+  short: |
+    The internal couple at a cut section of a beam that balances the turning effect of the loads on one side: force times lever arm, in N·m.
+  long: |
+    If the beam is cut, the cut face must supply a force (the [[shear-force]]) and a couple (the bending moment) to hold the rest in equilibrium. The slope of the moment diagram equals the shear force, $dM/dx = V$. Bending stress follows from $\sigma = My/I$.
+  see: [shear-force, bending-stress]
+- id: shear-force
+  term: shear force
+  aka: [V]
+  kind: term
+  short: |
+    The internal force perpendicular to a beam's axis at a cut section, equal to the net load on one side of the cut.
+  see: [bending-moment]
+- id: second-moment-of-area
+  term: second moment of area
+  aka: [area moment of inertia, I]
+  kind: term
+  short: |
+    A property of a cross-section, $I = \int y^2\,dA$, that measures how well its shape resists bending. It grows quickly as material moves away from the neutral axis.
+  long: |
+    Rectangle of width $b$ and depth $h$: $I = bh^3/12$. Thin tube of radius $r$ and wall $t$: $I \approx \pi r^3 t$. Not to be confused with the mass [[moment-of-inertia]]; the second moment of area has units of length to the fourth power. $EI$ is the flexural rigidity.
+  see: [bending-stress, section-modulus, neutral-axis]
+- id: neutral-axis
+  term: neutral axis
+  kind: term
+  short: |
+    The line through a bent beam's cross-section where the bending strain and stress are zero. It passes through the centroid.
+  see: [bending-stress]
+- id: bending-stress
+  term: bending stress
+  kind: equation
+  short: |
+    The normal stress in a bent beam, $\sigma = My/I$: zero on the neutral axis and largest at the outer surface, tension on one side and compression on the other.
+  long: |
+    Derived assuming plane sections stay plane: strain $\varepsilon = \kappa y$, stress $\sigma = E\kappa y$, and the moment balance $M = E\kappa I$ gives $\kappa = M/EI$ and $\sigma = My/I$. Maximum stress is $M/S$ with $S$ the [[section-modulus]]. Valid in the elastic range for slender beams.
+  see: [second-moment-of-area, section-modulus, bending-moment]
+- id: cantilever
+  term: cantilever
+  kind: term
+  short: |
+    A beam fixed at one end and free at the other. A rocket standing on the pad, or a wing, behaves as one.
+  see: [bending-moment]
+- id: section-modulus
+  term: section modulus
+  aka: [S]
+  kind: term
+  short: |
+    The second moment of area divided by the distance to the outermost fiber, $S = I/y_{max}$. The peak bending stress is the bending moment divided by it, $\sigma_{max} = M/S$.
+  see: [second-moment-of-area, bending-stress]
+- id: hoop-stress
+  term: hoop stress
+  kind: equation
+  short: |
+    The circumferential tension in the wall of a pressurized cylinder, $\sigma = pr/t$. It is twice the axial stress, which is why a pressurized tube splits lengthwise.
+  long: |
+    It is derived by slicing the cylinder through its axis: the pressure pushes each half outward with $p\cdot 2r\ell$ (pressure times projected area), and the two cut edges of area $t\ell$ hold it in place. The result is valid for thin walls ($r/t \gtrsim 10$). Axial stress in a closed cylinder is $pr/2t$; a sphere has $pr/2t$ in every direction.
+  see: [thin-wall-approximation, pressure-vessel, burst-pressure]
+- id: pressure-vessel
+  term: pressure vessel
+  kind: term
+  short: |
+    A closed container that holds a fluid at a pressure different from its surroundings. A propellant tank is one; a helium bottle is a much higher-pressure one.
+  see: [hoop-stress, copv]
+- id: thin-wall-approximation
+  term: thin-wall approximation
+  kind: method
+  short: |
+    Treating a shell as having uniform stress through its thickness and neglecting the radial stress, valid when the wall is much thinner than the radius ($r/t$ above about 10).
+  see: [hoop-stress]
+- id: specific-strength
+  term: specific strength
+  kind: term
+  short: |
+    Strength divided by density, $\sigma/\rho$, in J/kg. It ranks materials for any structure whose mass is set by stress, such as a pressure vessel.
+  long: |
+    For a pressure vessel the mass is $m = k\,pV\rho/\sigma$, so a higher $\sigma/\rho$ means a lighter tank. Dividing it by $g$ gives a length, the longest hanging column of the material that can support its own weight. Compare with specific stiffness, $E/\rho$, which governs deflection and vibration. (The mass of a thin shell sized by buckling goes as $\rho/\sqrt{E}$.)
+  see: [hoop-stress, copv]
+- id: copv
+  term: composite overwrapped pressure vessel
+  aka: [COPV]
+  kind: device
+  short: |
+    A high-pressure gas bottle made of a thin metal liner wrapped in carbon fiber. The fiber's very high specific strength makes it much lighter than an all-metal bottle.
+  see: [specific-strength, pressure-vessel, proof-test]
+- id: burst-pressure
+  term: burst pressure
+  kind: term
+  short: |
+    The internal pressure at which a vessel wall reaches its ultimate strength and fails. For a thin cylinder, $p_{burst} = \sigma_u t/r$.
+  see: [meop, proof-test, hoop-stress]
+- id: proof-test
+  term: proof test
+  kind: method
+  short: |
+    Pressurizing every flight vessel once to a level above its maximum operating pressure (often around 1.25 times) to confirm it is sound before use.
+  see: [meop, burst-pressure]
+- id: meop
+  term: maximum expected operating pressure
+  aka: [MEOP]
+  kind: term
+  short: |
+    The highest pressure a tank or vessel is expected to see in service, including regulator tolerances. Wall thickness and test pressures are set from it.
+  see: [burst-pressure, proof-test]
+- id: buckling
+  term: buckling
+  kind: term
+  short: |
+    A sudden sideways collapse of a slender or thin structure under compression, at a load set by its stiffness and geometry rather than by the strength of its material.
+  see: [euler-buckling-load, shell-buckling, slenderness-ratio]
+- id: euler-buckling-load
+  term: Euler buckling load
+  kind: equation
+  short: |
+    The compressive load at which a slender column buckles, $P_{cr} = \pi^2 EI/(KL)^2$, with $KL$ the effective length set by the end conditions.
+  long: |
+    It follows from $EI\,y'' = -P\,y$, a harmonic-oscillator equation in $x$ whose solutions with pinned ends exist only at $P = n^2\pi^2EI/L^2$. $K = 1$ for pinned–pinned, $2$ for fixed–free, about $0.7$ for fixed–pinned and $0.5$ for fixed–fixed. The load depends on the stiffness $EI$ and not on the strength; the formula is valid while $P_{cr}/A$ is below yield.
+  see: [slenderness-ratio, buckling]
+- id: shell-buckling
+  term: shell buckling
+  kind: term
+  short: |
+    The wrinkling or dimpling collapse of a thin cylinder or sphere under compression. Classically $\sigma_{cr} \approx 0.6\,E\,t/r$ for a cylinder, but real shells fail at a fraction of that.
+  long: |
+    A perfect thin cylinder buckles at $\sigma_{cl} = Et/(r\sqrt{3(1-\nu^2)}) \approx 0.6\,Et/r$. Imperfections of the order of the wall thickness reduce that sharply, which is allowed for by a [[knockdown-factor]]. The engineering estimate is $\sigma_{cr} \approx 0.6\gamma Et/r$ with $\gamma$ about 0.2 to 0.5 for unpressurized cylinders; NASA SP-8007 and test data give design values.
+  see: [knockdown-factor, pressure-stabilization, isogrid]
+- id: knockdown-factor
+  term: knockdown factor
+  aka: [γ]
+  kind: term
+  short: |
+    The empirical fraction (often 0.2–0.5 for thin cylinders) by which the classical buckling stress of a perfect shell is reduced to allow for imperfections.
+  see: [shell-buckling]
+- id: pressure-stabilization
+  term: pressure stabilization
+  kind: term
+  short: |
+    The stiffening effect of internal pressure on a thin shell: it offsets axial compression with tension in the wall and pushes dents out, raising the load at which the shell buckles.
+  see: [shell-buckling, knockdown-factor]
+- id: isogrid
+  term: isogrid
+  kind: term
+  short: |
+    A skin machined with a lattice of equilateral-triangle ribs, giving high bending stiffness in every direction for little mass. It is common in launch-vehicle tanks and shells.
+  see: [stringer, shell-buckling]
+- id: stringer
+  term: stringer
+  kind: term
+  short: |
+    A stiffener running along the length of a skin, such as a fuselage or tank wall, that raises its resistance to buckling; ring frames cross it at intervals.
+  see: [isogrid, shell-buckling]
+- id: slenderness-ratio
+  term: slenderness ratio
+  kind: term
+  short: |
+    The effective length of a column divided by its radius of gyration, $KL/\rho_g$. The higher it is, the lower the stress at which the column buckles.
+  see: [euler-buckling-load]

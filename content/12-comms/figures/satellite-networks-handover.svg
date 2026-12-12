@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <title>A handover. A user terminal can use a satellite only while it is more than 25 degrees above the horizon, inside the cone between two mask lines. Satellite A, moving along its track, is about to drop below the mask on one side while satellite B has just risen above it on the other. The terminal links to B before it drops A. A timeline below shows the two links overlapping for a short time: make before break.</title>
+  <defs><marker id="snho-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker></defs>
+  <line x1="30" y1="250" x2="650" y2="250" class="faint"/>
+  <line x1="340" y1="250" x2="640.0" y2="110.1" class="thin dash"/>
+  <line x1="340" y1="250" x2="40.0" y2="110.1" class="thin dash"/>
+  <path d="M400.0,250.0 A60,60 0 0 0 394.4,224.6" class="thin"/>
+  <text x="406" y="242" class="sym">25°</text>
+  <text x="30" y="168" class="quiet">elevation mask</text>
+  <path d="M40,110 Q340,30 640,110" class="faint dot"/>
+  <line x1="340" y1="246" x2="574.0" y2="100.3" class="ink dash"/>
+  <line x1="340" y1="246" x2="118.0" y2="97.9" class="ink c1"/>
+  <rect x="566.0" y="88.3" width="16" height="12" class="tone2 ink"/>
+  <line x1="588.0" y1="80.3" x2="618.0" y2="84.3" class="thin" marker-end="url(#snho-ah)"/>
+  <rect x="110.0" y="85.9" width="16" height="12" class="tone2 ink"/>
+  <line x1="132.0" y1="77.9" x2="162.0" y2="81.9" class="thin" marker-end="url(#snho-ah)"/>
+  <text x="574.0" y="72.3" text-anchor="middle">A, setting</text>
+  <text x="118.0" y="69.9" text-anchor="middle" class="t1">B, rising</text>
+  <text x="455" y="170" text-anchor="end" class="quiet">old link</text>
+  <text x="232" y="170" class="t1">new link</text>
+  <rect x="326" y="244" width="28" height="6" class="tone2 ink"/>
+  <text x="340" y="268" text-anchor="middle">terminal</text>
+  <text x="30" y="294" class="quiet">link to A</text>
+  <rect x="110" y="285" width="320" height="10" class="tone2 thin"/>
+  <text x="30" y="314" class="t1">link to B</text>
+  <rect x="390" y="305" width="260" height="10" class="f1 wash"/>
+  <rect x="390" y="305" width="260" height="10" class="ink c1"/>
+  <line x1="390" y1="280" x2="390" y2="318" class="thin dash"/><line x1="430" y1="280" x2="430" y2="318" class="thin dash"/>
+  <text x="440" y="294" class="quiet">both: make before break</text>
+</svg>

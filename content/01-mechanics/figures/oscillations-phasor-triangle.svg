@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <title>A right triangle of force arrows: a horizontal leg (k minus m omega squared) X, the spring force less the inertia force; a vertical leg, the damping force c omega X; and the applied force F zero as the hypotenuse, at the lag angle delta.</title>
+  <defs>
+    <marker id="oscillations-phasor-triangle-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="oscillations-phasor-triangle-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <line x1="120" y1="230" x2="360" y2="230" class="ink" marker-end="url(#oscillations-phasor-triangle-ah)"/>
+  <text x="300" y="220" text-anchor="middle">(<tspan class="sym">k</tspan> − <tspan class="sym">m</tspan>ω²)<tspan class="sym">X</tspan></text>
+  <line x1="360" y1="230" x2="360" y2="70" class="ink" marker-end="url(#oscillations-phasor-triangle-ah)"/>
+  <text x="374" y="146">damping, <tspan class="sym">c</tspan>ω<tspan class="sym">X</tspan></text>
+  <text x="374" y="162" class="quiet">a quarter cycle ahead</text>
+  <line x1="120" y1="230" x2="358" y2="72" class="ink c1" marker-end="url(#oscillations-phasor-triangle-ah1)"/>
+  <text x="214" y="132" text-anchor="end" class="t1">applied force, <tspan class="sym">F</tspan>₀</text>
+  <path d="M170,230 A50,50 0 0 0 161.6,202.3" class="thin"/>
+  <text x="174" y="221" class="sym">δ</text>
+  <path d="M348,230 L348,218 L360,218" class="thin"/>
+  <line x1="120" y1="236" x2="120" y2="290" class="faint dash"/>
+  <line x1="360" y1="236" x2="360" y2="290" class="faint dash"/>
+  <line x1="120" y1="268" x2="560" y2="268" class="thin" marker-end="url(#oscillations-phasor-triangle-ah)"/>
+  <text x="572" y="271">spring, <tspan class="sym">kX</tspan></text>
+  <line x1="560" y1="284" x2="362" y2="284" class="thin" marker-end="url(#oscillations-phasor-triangle-ah)"/>
+  <text x="572" y="288">inertia, <tspan class="sym">m</tspan>ω²<tspan class="sym">X</tspan></text>
+  <text x="120" y="310" class="quiet">along the displacement</text>
+</svg>

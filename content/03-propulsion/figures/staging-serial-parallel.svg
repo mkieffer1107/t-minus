@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 335">
+  <title>Serial and parallel staging, each in two frames. Serial: the first stage burns at liftoff; then it drops away and the second stage lights in flight. Parallel: the core and two side boosters all burn from liftoff; then the empty boosters fall away and the core burns on.</title>
+
+  <text x="30" y="22" class="tag">serial</text>
+  <text x="350" y="22" class="tag">parallel</text>
+  <line x1="320" y1="14" x2="320" y2="326" class="faint"/>
+
+  <!-- serial, frame 1: stage 1 burning -->
+  <path d="M78,70 Q80,46 90,36 Q100,46 102,70 Z" class="tone1 ink"/>
+  <rect x="78" y="70" width="24" height="50" class="tone1 ink"/>
+  <rect x="78" y="120" width="24" height="130" class="tone1 ink"/>
+  <path d="M82,250 L98,250 L100,258 L80,258 Z" class="tone2 ink"/>
+  <path d="M80,258 L100,258 L90,292 Z" class="f1 wash"/>
+  <path d="M80,258 L100,258 L90,292 Z" class="ink c1"/>
+  <text x="90" y="314" text-anchor="middle">stage 1 burns</text>
+
+  <!-- serial, frame 2: stage 1 dropped, stage 2 burning -->
+  <path d="M198,60 Q200,36 210,26 Q220,36 222,60 Z" class="tone1 ink"/>
+  <rect x="198" y="60" width="24" height="50" class="tone1 ink"/>
+  <path d="M202,110 L218,110 L220,118 L200,118 Z" class="tone2 ink"/>
+  <path d="M200,118 L220,118 L210,146 Z" class="f1 wash"/>
+  <path d="M200,118 L220,118 L210,146 Z" class="ink c1"/>
+  <g transform="translate(222 226) rotate(14)">
+    <rect x="-12" y="-65" width="24" height="130" class="tone1 ink"/>
+    <path d="M-8,65 L8,65 L10,73 L-10,73 Z" class="tone2 ink"/>
+  </g>
+  <text x="210" y="314" text-anchor="middle">stage 1 drops,</text>
+  <text x="210" y="329" text-anchor="middle">stage 2 lights</text>
+
+  <!-- parallel, frame 1: core and boosters burning -->
+  <path d="M408,80 Q410,56 420,46 Q430,56 432,80 Z" class="tone1 ink"/>
+  <rect x="408" y="80" width="24" height="50" class="tone1 ink"/>
+  <rect x="408" y="130" width="24" height="120" class="tone1 ink"/>
+  <path d="M412,250 L428,250 L430,258 L410,258 Z" class="tone2 ink"/>
+  <path d="M410,258 L430,258 L420,292 Z" class="f1 wash"/>
+  <path d="M410,258 L430,258 L420,292 Z" class="ink c1"/>
+  <path d="M386,150 Q388,130 396,122 Q404,130 406,150 Z" class="tone2 ink"/>
+  <rect x="386" y="150" width="20" height="100" class="tone2 ink"/>
+  <path d="M390,250 L402,250 L404,256 L388,256 Z" class="tone2 ink"/>
+  <path d="M388,256 L404,256 L396,284 Z" class="f1 wash"/>
+  <path d="M388,256 L404,256 L396,284 Z" class="ink c1"/>
+  <path d="M434,150 Q436,130 444,122 Q452,130 454,150 Z" class="tone2 ink"/>
+  <rect x="434" y="150" width="20" height="100" class="tone2 ink"/>
+  <path d="M438,250 L450,250 L452,256 L436,256 Z" class="tone2 ink"/>
+  <path d="M436,256 L452,256 L444,284 Z" class="f1 wash"/>
+  <path d="M436,256 L452,256 L444,284 Z" class="ink c1"/>
+  <text x="420" y="314" text-anchor="middle">core and boosters</text>
+  <text x="420" y="329" text-anchor="middle">light together</text>
+
+  <!-- parallel, frame 2: boosters dropped, core burning -->
+  <path d="M558,60 Q560,36 570,26 Q580,36 582,60 Z" class="tone1 ink"/>
+  <rect x="558" y="60" width="24" height="50" class="tone1 ink"/>
+  <rect x="558" y="110" width="24" height="120" class="tone1 ink"/>
+  <path d="M562,230 L578,230 L580,238 L560,238 Z" class="tone2 ink"/>
+  <path d="M560,238 L580,238 L570,272 Z" class="f1 wash"/>
+  <path d="M560,238 L580,238 L570,272 Z" class="ink c1"/>
+  <g transform="translate(522 236) rotate(-20)">
+    <path d="M-10,-50 Q-8,-70 0,-78 Q8,-70 10,-50 Z" class="tone2 ink"/>
+    <rect x="-10" y="-50" width="20" height="100" class="tone2 ink"/>
+  </g>
+  <g transform="translate(618 236) rotate(20)">
+    <path d="M-10,-50 Q-8,-70 0,-78 Q8,-70 10,-50 Z" class="tone2 ink"/>
+    <rect x="-10" y="-50" width="20" height="100" class="tone2 ink"/>
+  </g>
+  <text x="570" y="314" text-anchor="middle">boosters drop,</text>
+  <text x="570" y="329" text-anchor="middle">core burns on</text>
+</svg>

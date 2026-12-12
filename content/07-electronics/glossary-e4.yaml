@@ -1,0 +1,283 @@
+# Glossary entries for batch e4: opamps, digital-logic, microcontrollers.
+
+- id: operational-amplifier
+  term: operational amplifier
+  aka: [op-amp, opamp]
+  kind: device
+  short: |
+    An amplifier chip with two inputs and one output, whose output is a very large gain (10⁵ to 10⁶) times the difference between its inputs. With [[negative-feedback]], external resistors set its gain precisely.
+  long: |
+    $V_\text{out} = A\,(V_+ - V_-)$, where the open-loop gain $A$ is huge and poorly controlled. The output is limited to the range between the supply rails, and the input currents are picoamps to nanoamps.
+
+    With negative feedback of a fraction $\beta$ the closed-loop gain is $A/(1 + A\beta) \approx 1/\beta$, so the feedback network rather than the chip sets the gain. Without feedback the op-amp behaves as a [[comparator]]. Real parts are limited by their [[gain-bandwidth-product]], input offset voltage and output swing, which the datasheet gives.
+  see: [golden-rules, negative-feedback, non-inverting-amplifier, inverting-amplifier]
+
+- id: golden-rules
+  term: golden rules
+  aka: [op-amp golden rules, virtual short]
+  kind: law
+  formula: 'V_+ = V_-, \qquad I_+ = I_- = 0'
+  short: |
+    Two rules for analyzing op-amp circuits with negative feedback: the output does whatever makes the two input voltages equal, and no current flows into either input.
+  long: |
+    1. With negative feedback, and the output not at a rail, $V_+ = V_-$. This follows from $V_+ - V_- = V_\text{out}/A$ with $A \approx 10^5$ or more.
+    2. No current flows into the inputs. This is a property of the chip and holds with or without feedback.
+
+    Rule 1 fails for a [[comparator]] (no feedback) and whenever the output is saturated at a rail.
+  see: [operational-amplifier, negative-feedback]
+
+- id: negative-feedback
+  term: negative feedback
+  kind: term
+  short: |
+    Feeding a fraction of a system's output back so that it opposes the input. It exchanges a large, unreliable gain for a smaller, precise one set by the feedback path.
+  long: |
+    For an amplifier of gain $A$ with a fraction $\beta$ fed back, the closed-loop gain is
+
+    $$G = \frac{A}{1 + A\beta}$$
+
+    which tends to $1/\beta$ when the loop gain $A\beta \gg 1$. Errors, distortion and sensitivity to $A$ are all divided by $1 + A\beta$. This is the same mathematics as [[feedback-control]] in the Control part.
+  see: [operational-amplifier, loop-gain, feedback-control]
+
+- id: inverting-amplifier
+  term: inverting amplifier
+  kind: device
+  short: |
+    An op-amp circuit with gain $-R_f/R_\text{in}$. The input drives the − input through $R_\text{in}$, $R_f$ feeds back from the output, and the + input is grounded.
+  long: |
+    Negative feedback holds the − input at 0 V (a *virtual ground*), so all of the input current $V_\text{in}/R_\text{in}$ flows through $R_f$ and
+
+    $$V_\text{out} = -\frac{R_f}{R_\text{in}}\,V_\text{in}$$
+
+    The source sees an input resistance of only $R_\text{in}$. Several inputs, each with its own resistor into the virtual ground, make a summing amplifier.
+  see: [non-inverting-amplifier, golden-rules]
+
+- id: non-inverting-amplifier
+  term: non-inverting amplifier
+  kind: device
+  short: |
+    An op-amp circuit with gain $1 + R_f/R_g$. The signal drives the + input, and a divider from the output feeds back to the − input. Its input draws almost no current.
+  long: |
+    The divider feeds back $\beta = R_g/(R_g + R_f)$, so
+
+    $$\frac{V_\text{out}}{V_\text{in}} = 1 + \frac{R_f}{R_g}$$
+
+    With $R_f = 0$ (the output tied to the − input) the gain is 1. This is a *voltage follower*, or buffer, used to drive a load without loading the source.
+  see: [inverting-amplifier, golden-rules, loading-effect]
+
+- id: comparator
+  term: comparator
+  kind: device
+  short: |
+    A circuit whose output swings to its high rail when one input is above the other and to its low rail otherwise. It turns an analog level into a logic signal.
+  long: |
+    An op-amp with no feedback acts as a comparator, because its huge gain drives the output to a rail for any input difference larger than microvolts. Dedicated comparator chips switch faster and often have open-drain outputs. A little positive feedback gives hysteresis (a Schmitt trigger), so that a noisy input near the threshold does not make the output chatter. Typical uses are brown-out detectors, over-temperature trips and zero-crossing detection.
+  see: [operational-amplifier, logic-level]
+
+- id: instrumentation-amplifier
+  term: instrumentation amplifier
+  aka: [in-amp, INA]
+  kind: device
+  short: |
+    A precision difference amplifier, usually a single chip, with very high input resistance on both inputs and a gain set by one resistor. It is the standard way to amplify the small differential signal of a bridge sensor.
+  long: |
+    The classic design uses three op-amps: two input buffers with gain, followed by a difference amplifier with matched resistors. It amplifies $V_+ - V_-$ while rejecting the voltage the two inputs share (common-mode rejection), and it does not load the source. Most have a reference pin that sets the output for zero input, for example to the middle of an ADC's range. The gain formula is specific to each part and is given on its datasheet.
+  see: [wheatstone-bridge, operational-amplifier]
+
+- id: wheatstone-bridge
+  term: Wheatstone bridge
+  aka: [bridge circuit, resistive bridge]
+  kind: device
+  formula: 'V_\text{out} \approx \frac{V_\text{ex}}{4}\,\frac{\Delta R}{R}'
+  short: |
+    Two voltage dividers fed from the same source and read by the voltage between their mid-points. A small change in one resistor gives a small output measured from zero, which is how strain gauges and load cells are read.
+  long: |
+    With four equal arms $R$ and excitation $V_\text{ex}$, both mid-points sit at $V_\text{ex}/2$. If one arm changes by $\Delta R \ll R$ the output is approximately
+
+    $$V_\text{out} \approx \frac{V_\text{ex}}{4}\,\frac{\Delta R}{R}$$
+
+    Load cells use four active gauges and are rated in millivolts of output per volt of excitation at full load (often 1 to 3 mV/V). The output is millivolts riding on a large common-mode voltage, so it is read with an [[instrumentation-amplifier]].
+  see: [instrumentation-amplifier, voltage-divider]
+
+- id: gain-bandwidth-product
+  term: gain–bandwidth product
+  aka: [GBW, GBP, unity-gain bandwidth]
+  kind: term
+  short: |
+    For most op-amps, closed-loop gain times bandwidth is roughly constant. A 1 MHz GBW part gives about 100 kHz of bandwidth at gain 10, or 1 kHz at gain 1000.
+  long: |
+    The open-loop gain of an internally compensated op-amp falls as $1/f$ above a low corner frequency, reaching 1 at the GBW frequency. A closed-loop amplifier with noise gain $1/\beta$ therefore has a −3 dB bandwidth of about $\text{GBW}\cdot\beta$. A separate limit is the slew rate, the maximum rate of change of the output in V/µs, which restricts large, fast signals.
+  see: [operational-amplifier, bandwidth]
+
+- id: logic-gate
+  term: logic gate
+  aka: [gate]
+  kind: device
+  short: |
+    A circuit whose output is a fixed Boolean function of its inputs, such as NOT, AND, OR, NAND, NOR or XOR. Gates are built from transistor switches, and all digital electronics is built from gates.
+  long: |
+    | Gate | Output is 1 when |
+    |---|---|
+    | NOT | the input is 0 |
+    | AND / NAND | all inputs are 1 / not all are 1 |
+    | OR / NOR | any input is 1 / no input is 1 |
+    | XOR | an odd number of inputs are 1 |
+
+    NAND (and NOR) is *universal*: any logic function can be built from NAND gates alone. In [[cmos]] a NAND takes four transistors.
+  see: [cmos, boolean-algebra]
+
+- id: cmos
+  term: CMOS
+  aka: [complementary metal–oxide–semiconductor]
+  kind: term
+  short: |
+    The logic family used in almost every chip. Each gate pairs P-MOSFETs that pull the output up with N-MOSFETs that pull it down, so one network is always off and the gate draws almost no current except while switching.
+  long: |
+    A CMOS inverter is one P-MOSFET from the supply to the output and one N-MOSFET from the output to ground, with their gates joined. With the input at either logic level one transistor is off, so the static current is only leakage. Power is spent in charging and discharging capacitance at each transition, $P \approx \alpha C V^2 f$ (with activity factor $\alpha$, switched capacitance $C$, supply $V$ and clock frequency $f$), plus a brief shoot-through current while both transistors are partly on.
+  see: [mosfet, logic-gate]
+
+- id: boolean-algebra
+  term: Boolean algebra
+  kind: method
+  short: |
+    The algebra of true and false values (1 and 0) under AND, OR and NOT. It is used to simplify logic and to prove that two networks of gates compute the same function.
+  long: |
+    AND is written $A \cdot B$, OR $A + B$, and NOT $\overline{A}$. Useful identities include $A + A B = A$, $A \cdot \overline{A} = 0$, $A + \overline{A} = 1$, and De Morgan's laws
+
+    $$\overline{A \cdot B} = \overline{A} + \overline{B}, \qquad \overline{A + B} = \overline{A} \cdot \overline{B}$$
+
+    A truth table lists the output for every combination of inputs, $2^n$ rows for $n$ inputs.
+  see: [logic-gate]
+
+- id: binary-number
+  term: binary number
+  aka: [binary, base 2, two's complement, hexadecimal]
+  kind: term
+  short: |
+    A number written in base 2, in which each digit (bit) stands for a power of two. An $N$-bit unsigned value runs from 0 to $2^N - 1$; in two's complement a signed value runs from $-2^{N-1}$ to $2^{N-1} - 1$.
+  long: |
+    $1011_2 = 8 + 0 + 2 + 1 = 11$. Hexadecimal groups four bits into each digit (0 to 9, then A to F), so a byte is two hexadecimal digits: $1011\,0110_2 = \text{B6}_{16} = 182$.
+
+    **Two's complement** represents $-x$ as $2^N - x$; to negate a number, invert every bit and add 1. The top bit then acts as the sign, and the same addition works for signed and unsigned numbers. Adding past the top of the range wraps around, which is called integer overflow.
+  see: [boolean-algebra]
+
+- id: flip-flop
+  term: flip-flop
+  aka: [latch, D flip-flop, register]
+  kind: device
+  short: |
+    A circuit that stores one bit. A D flip-flop copies its input to its output at the rising edge of a clock and holds it until the next edge. A row of them is a register.
+  long: |
+    The simplest memory is an SR latch, two cross-coupled NAND or NOR gates whose feedback holds either of two stable states. A clocked (edge-triggered) D flip-flop samples its D input only at the clock edge, so a whole synchronous circuit changes state in step. The input must be stable for a short *setup time* before the edge and a *hold time* after it.
+  see: [clock-signal, logic-gate]
+
+- id: logic-level
+  term: logic level
+  aka: [V_IH, V_IL, noise margin]
+  kind: term
+  short: |
+    The voltage ranges that a digital input accepts as 0 or 1, and that an output guarantees to produce. The gap between what an output guarantees and what an input needs is the noise margin.
+  long: |
+    Datasheets give four numbers: $V_{OH}$ (minimum high output), $V_{OL}$ (maximum low output), $V_{IH}$ (minimum input read as high) and $V_{IL}$ (maximum input read as low). The noise margins are $NM_H = V_{OH} - V_{IH}$ and $NM_L = V_{IL} - V_{OL}$. Voltages between $V_{IL}$ and $V_{IH}$ are undefined. Common families run on 5 V, 3.3 V or 1.8 V. Connecting different families needs care, and a 5 V signal into a pin that is not 5 V tolerant can damage it.
+  see: [pull-up-resistor, cmos]
+
+- id: pull-up-resistor
+  term: pull-up resistor
+  aka: [pull-down resistor, pull-up, pull-down]
+  kind: device
+  short: |
+    A resistor from a signal line to the supply (pull-up) or to ground (pull-down) that sets a defined logic level whenever nothing else is driving the line, such as an open switch or an undriven pin.
+  long: |
+    A CMOS input draws almost no current, so an unconnected input floats and picks up noise. A pull-up, typically 4.7 to 100 kΩ, holds it high, and a button to ground then reads low when pressed, drawing $V/R$. Too large a value is overwhelmed by leakage and noise and makes edges slow; too small a value wastes current. Most microcontrollers have optional internal pull-ups of tens of kilohms, and open-drain buses such as I²C rely on pull-ups.
+  see: [logic-level, open-drain]
+
+- id: clock-signal
+  term: clock signal
+  aka: [clock]
+  kind: term
+  short: |
+    A square wave that sets the pace of a digital system. Flip-flops update on its edges, so everything changes in step, once per period.
+  long: |
+    Between edges, signals ripple through the logic, and the clock period must be longer than the slowest such path plus the flip-flops' setup time. Microcontrollers run from a crystal or an internal oscillator, typically at tens to hundreds of megahertz, and divide its frequency down for peripherals such as [[hardware-timer|timers]].
+  see: [flip-flop]
+
+- id: microcontroller
+  term: microcontroller
+  aka: [MCU, µC]
+  kind: device
+  short: |
+    A complete small computer on one chip (processor, flash, RAM, and peripherals such as GPIO, timers, ADCs and serial ports), built to sense and control hardware in real time.
+  long: |
+    Typical hobby and flight parts (the AVR in older Arduinos, ESP32, STM32, the NXP chips on Teensy boards) run at 16–600 MHz with kilobytes to megabytes of memory. Unlike a PC, a microcontroller runs one program (the [[firmware]]) with predictable timing, starts in milliseconds, and draws from milliwatts to a few hundred milliwatts. Its peripherals do the timing-critical work in hardware, so that the processor does not have to.
+  see: [gpio, analog-to-digital-converter, hardware-timer, interrupt, firmware]
+
+- id: gpio
+  term: GPIO
+  aka: [general-purpose input/output, digital pin]
+  kind: term
+  short: |
+    A microcontroller pin that firmware can set as a digital input (reading a level) or output (driving high or low). It is the basic means of reading switches and of driving LEDs, transistors and enable lines.
+  long: |
+    Each pin is configured separately: as an input, as an output (push-pull or [[open-drain]]), with an internal [[pull-up-resistor|pull-up or pull-down]], and often with an alternate function (timer output, serial line, ADC input). An output pin can source or sink only a few milliamps to a few tens of milliamps, and the chip has a total limit as well, so anything larger is driven through a transistor. The pin's voltage tolerance should be checked before it is connected to signals from another supply.
+  see: [microcontroller, logic-level]
+
+- id: analog-to-digital-converter
+  term: analog-to-digital converter
+  aka: [ADC, A/D converter]
+  kind: device
+  short: |
+    A circuit that measures a voltage and returns it as an integer. An $N$-bit ADC with reference $V_\text{ref}$ has $2^N$ codes, each worth $V_\text{ref}/2^N$ volts.
+  long: |
+    $$\text{code} = \left\lfloor \frac{V_\text{in}}{V_\text{ref}}\,2^N \right\rfloor, \qquad \text{LSB} = \frac{V_\text{ref}}{2^N}$$
+
+    (Some datasheets divide by $2^N - 1$; the difference is one count.) Microcontroller ADCs usually have 10–12 bits, and dedicated sensor ADCs reach 16–24. The sample rate must be more than twice the highest frequency present, or the signal [[aliasing|aliases]]. Accuracy is worse than resolution, because offset, gain error, noise and the accuracy of the reference itself all contribute.
+  see: [quantization, microcontroller, sampling-theorem]
+
+- id: quantization
+  term: quantization
+  aka: [quantization error, LSB]
+  kind: term
+  short: |
+    Rounding a continuous value to one of a finite set of levels, as an ADC does. The step is one LSB; the error of a rounding converter is at most half a step and behaves like noise of RMS value LSB/√12.
+  long: |
+    For an $N$-bit converter over the range $V_\text{ref}$, the step is $\text{LSB} = V_\text{ref}/2^N$, and for a rounding converter the error lies within $\pm\tfrac12$ LSB. For a signal that moves a good deal, the error is roughly uniformly distributed, with RMS $\text{LSB}/\sqrt{12}$. This sets the ideal signal-to-noise ratio for a full-scale sine at $\approx 6.02N + 1.76$ dB.
+  see: [analog-to-digital-converter]
+
+- id: interrupt
+  term: interrupt
+  aka: [ISR, interrupt service routine]
+  kind: term
+  short: |
+    A hardware signal that makes the processor pause what it is doing, run a short handler (the interrupt service routine), and return. It lets firmware react to an event within microseconds without checking for it continually.
+  long: |
+    Interrupts can come from pin edges, timer overflows, finished ADC conversions and bytes arriving on a serial port. Handlers must be short. Data shared with the main loop must be declared `volatile`, and read with interrupts briefly disabled if it is wider than the processor can read in one instruction. The alternative is polling, in which the main loop checks a flag on every pass; it is simpler, but slower to respond and wasteful when events are rare.
+  see: [microcontroller, hardware-timer]
+
+- id: hardware-timer
+  term: hardware timer
+  aka: [timer, counter/timer]
+  kind: device
+  short: |
+    A counter inside a microcontroller that counts clock ticks independently of the program. It measures time, triggers interrupts at a fixed rate and generates PWM outputs without work from the processor.
+  long: |
+    A timer counts a (prescaled) clock up to a *top* value and then wraps. Comparing the count with a second register switches an output pin, which gives PWM with frequency $f_\text{clk}/(\text{prescaler}\cdot(\text{top}+1))$ and $\text{top}+1$ possible duty-cycle steps, so a higher frequency means fewer steps. Timers can also capture the time of an input edge, and their overflow interrupt is the usual way to run a fixed-rate control loop.
+  see: [pulse-width-modulation, interrupt, control-loop-rate]
+
+- id: control-loop-rate
+  term: control loop rate
+  aka: [loop rate, update rate]
+  kind: term
+  short: |
+    The number of times per second a digital controller reads its sensors, computes, and updates its actuators. Flight computers typically run attitude loops at hundreds of hertz to a few kilohertz, at a fixed rate with little jitter.
+  long: |
+    The loop rate sets the [[sample-period]] $T$. Sampling adds roughly $T/2$ of effective delay, plus the computation time, and delay erodes phase margin, so the rate must be well above the control bandwidth (often 10–20 times). Variation in the period, called jitter, acts as a randomly varying delay and puts an error into every integral and derivative the controller computes. See [the digital control lesson](lesson:digital-control).
+  see: [hardware-timer, sample-period]
+
+- id: firmware
+  term: firmware
+  kind: term
+  short: |
+    The program stored in a microcontroller's flash memory that runs from power-up. On a flight computer it reads sensors, runs estimation and control, drives actuators, and logs data.
+  long: |
+    Firmware usually has a short setup phase followed by an endless loop or a scheduler, and runs either without an operating system or with a small real-time one. It is compiled on a PC (usually from C or C++) and written into flash over USB or a debug port. Because it controls hardware directly, a bug in it can move valves and fire pyros, which is the reason for watchdogs, arming interlocks and hardware-in-the-loop testing.
+  see: [microcontroller, watchdog-timer]

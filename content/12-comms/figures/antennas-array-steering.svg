@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+  <title>A row of eight antenna elements, a distance d apart, each fed through a phase shifter. Each element lags its left-hand neighbor by the same phase step beta, so its wavelet, drawn as an arc, has traveled a little less far. The wavelets touch a common straight wavefront that is tilted, so the beam leaves at an angle theta_0 from broadside, the direction straight out of the array. Between neighbors the wavefront is set back by d sin theta_0, which is what the phase step makes up.</title>
+  <defs>
+    <marker id="apa-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="apa-ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <path d="M108.0,17.7 A245.0,245.0 0 0 1 292.6,124.2" class="faint"/>
+  <path d="M169.7,49.6 A213.0,213.0 0 0 1 330.1,142.2" class="faint"/>
+  <path d="M231.3,81.5 A181.0,181.0 0 0 1 367.7,160.2" class="faint"/>
+  <path d="M293.0,113.4 A149.0,149.0 0 0 1 405.2,178.2" class="faint"/>
+  <path d="M354.6,145.3 A117.0,117.0 0 0 1 442.7,196.2" class="faint"/>
+  <path d="M416.3,177.2 A85.0,85.0 0 0 1 480.3,214.2" class="faint"/>
+  <path d="M477.9,209.1 A53.0,53.0 0 0 1 517.8,232.2" class="faint"/>
+  <path d="M539.5,241.1 A21.0,21.0 0 0 1 555.4,250.2" class="faint"/>
+  <line x1="186.5" y1="34.8" x2="574.5" y2="258.8" class="ink c1"/>
+  <text x="470" y="190" class="t1">wavefront</text>
+  <line x1="380.5" y1="146.8" x2="415.5" y2="86.2" class="ink c1" marker-end="url(#apa-ah)"/>
+  <text x="423.5" y="86.2" class="t1">beam</text>
+  <line x1="90" y1="262" x2="90" y2="62" class="faint dash"/>
+  <text x="84" y="74" text-anchor="end" class="quiet">broadside</text>
+  <line x1="90" y1="262" x2="165.0" y2="132.1" class="thin"/>
+  <path d="M90,202 A60,60 0 0 1 120.0,210.0" class="thin"/>
+  <text x="103" y="196" class="sym">θ<tspan dy="3" font-size="9">0</tspan></text>
+  <line x1="70" y1="268" x2="558" y2="268" class="faint"/>
+  <rect x="83" y="258" width="14" height="8" class="tone2 ink"/>
+  <line x1="90" y1="266" x2="90" y2="284" class="thin"/>
+  <rect x="73" y="284" width="34" height="22" class="paper ink"/>
+  <text x="90" y="300" text-anchor="middle" class="sym">0</text>
+  <rect x="147" y="258" width="14" height="8" class="tone2 ink"/>
+  <line x1="154" y1="266" x2="154" y2="284" class="thin"/>
+  <rect x="137" y="284" width="34" height="22" class="paper ink"/>
+  <text x="154" y="300" text-anchor="middle" class="sym">β</text>
+  <rect x="211" y="258" width="14" height="8" class="tone2 ink"/>
+  <line x1="218" y1="266" x2="218" y2="284" class="thin"/>
+  <rect x="201" y="284" width="34" height="22" class="paper ink"/>
+  <text x="218" y="300" text-anchor="middle" class="sym">2β</text>
+  <rect x="275" y="258" width="14" height="8" class="tone2 ink"/>
+  <line x1="282" y1="266" x2="282" y2="284" class="thin"/>
+  <rect x="265" y="284" width="34" height="22" class="paper ink"/>
+  <text x="282" y="300" text-anchor="middle" class="sym">3β</text>
+  <rect x="339" y="258" width="14" height="8" class="tone2 ink"/>
+  <line x1="346" y1="266" x2="346" y2="284" class="thin"/>
+  <rect x="329" y="284" width="34" height="22" class="paper ink"/>
+  <text x="346" y="300" text-anchor="middle" class="sym">4β</text>
+  <rect x="403" y="258" width="14" height="8" class="tone2 ink"/>
+  <line x1="410" y1="266" x2="410" y2="284" class="thin"/>
+  <rect x="393" y="284" width="34" height="22" class="paper ink"/>
+  <text x="410" y="300" text-anchor="middle" class="sym">5β</text>
+  <rect x="467" y="258" width="14" height="8" class="tone2 ink"/>
+  <line x1="474" y1="266" x2="474" y2="284" class="thin"/>
+  <rect x="457" y="284" width="34" height="22" class="paper ink"/>
+  <text x="474" y="300" text-anchor="middle" class="sym">6β</text>
+  <rect x="531" y="258" width="14" height="8" class="tone2 ink"/>
+  <line x1="538" y1="266" x2="538" y2="284" class="thin"/>
+  <rect x="521" y="284" width="34" height="22" class="paper ink"/>
+  <text x="538" y="300" text-anchor="middle" class="sym">7β</text>
+  <text x="566" y="292">phase lag</text>
+  <text x="566" y="308">of each element</text>
+  <line x1="410" y1="324" x2="474" y2="324" class="thin" marker-start="url(#apa-ah0)" marker-end="url(#apa-ah0)"/>
+  <text x="442" y="338" text-anchor="middle" class="sym">d</text>
+</svg>

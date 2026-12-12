@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270">
+  <title>Two panels, each starting from the same dashed circular orbit with a burn made at the point on its right. On the left a prograde burn, along the motion, turns the burn point into the periapsis of a larger ellipse whose far side is raised well above the circle. On the right a retrograde burn, against the motion, turns the burn point into the apoapsis of a smaller ellipse whose far side drops toward the planet. In both, the burn point itself stays on the new orbit.</title>
+  <defs>
+    <marker id="om-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="om-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <circle cx="190" cy="135" r="70" class="thin dash"/>
+  <ellipse cx="155.0" cy="135" rx="105.0" ry="99.0" class="ink c1"/>
+  <circle cx="190" cy="135" r="12" class="tone2 ink"/>
+  <circle cx="260" cy="135" r="4" class="paper ink"/>
+  <line x1="272" y1="135" x2="272" y2="95" class="ink c1" marker-end="url(#om-ah1)"/>
+  <text x="280" y="113" class="t1">prograde</text>
+  <text x="80" y="127" class="quiet">raised</text>
+  <line x1="120" y1="135" x2="50" y2="135" class="thin" marker-end="url(#om-ah)"/>
+  <text x="190" y="253" text-anchor="middle" class="tag">prograde burn</text>
+  <circle cx="500" cy="135" r="70" class="thin dash"/>
+  <ellipse cx="520.0" cy="135" rx="50.0" ry="45.8" class="ink c1"/>
+  <circle cx="500" cy="135" r="12" class="tone2 ink"/>
+  <circle cx="570" cy="135" r="4" class="paper ink"/>
+  <line x1="582" y1="135" x2="582" y2="175" class="ink c1" marker-end="url(#om-ah1)"/>
+  <text x="590" y="163" class="t1">retrograde</text>
+  <line x1="430" y1="135" x2="468" y2="135" class="thin" marker-end="url(#om-ah)"/>
+  <text x="424" y="139" text-anchor="end" class="quiet">lowered</text>
+  <text x="500" y="253" text-anchor="middle" class="tag">retrograde burn</text>
+  <text x="340" y="22" text-anchor="middle" class="quiet">motion counterclockwise; the burn is made at the open dot</text>
+</svg>

@@ -1,0 +1,14 @@
+{"id": "rocket-6dof", "path": "content/08-attitude/06-rocket-6dof.md", "prev": "content/08-attitude/05-eulers-equations.md", "note": "A previous writer was stopped partway through this lesson, so the file may be partly in the new voice and partly in the old. Rewrite all of it so it reads as one piece, and compare with the original in docs/rewrite/baseline/<path> to make sure nothing was lost."}
+{"id": "attitude-actuators", "path": "content/08-attitude/07-attitude-actuators.md", "prev": "content/08-attitude/06-rocket-6dof.md", "note": ""}
+{"id": "lab-pid-tuning", "path": "content/09-control/05-lab-pid-tuning.md", "prev": "content/09-control/04-pid-control.md", "note": ""}
+{"id": "estimation-filters", "path": "content/09-control/10-estimation-filters.md", "prev": "content/09-control/09-digital-control.md", "note": ""}
+{"id": "conic-orbits", "path": "content/10-orbits/02-conic-orbits.md", "prev": "content/10-orbits/01-two-body-problem.md", "note": ""}
+{"id": "oberth-plane-changes", "path": "content/10-orbits/07-oberth-plane-changes.md", "prev": "content/10-orbits/06-orbital-maneuvers.md", "note": ""}
+{"id": "interplanetary", "path": "content/10-orbits/12-interplanetary.md", "prev": "content/10-orbits/11-orbit-zoo.md", "note": ""}
+{"id": "gnc-architecture", "path": "content/11-gnc/01-gnc-architecture.md", "prev": "content/10-orbits/16-lab-orbit-sandbox.md", "note": ""}
+{"id": "convex-landing", "path": "content/11-gnc/06-convex-landing.md", "prev": "content/11-gnc/05-landing-guidance.md", "note": ""}
+{"id": "signals-bandwidth", "path": "content/12-comms/02-signals-bandwidth.md", "prev": "content/12-comms/01-em-waves.md", "note": ""}
+{"id": "antennas", "path": "content/12-comms/07-antennas.md", "prev": "content/12-comms/06-error-correction.md", "note": ""}
+{"id": "gnss", "path": "content/12-comms/12-gnss.md", "prev": "content/12-comms/11-optical-comms.md", "note": ""}
+{"id": "orbital-data-centers", "path": "content/13-systems/03-orbital-data-centers.md", "prev": "content/13-systems/02-space-power.md", "note": ""}
+{"id": "orbital-refilling", "path": "content/14-capstone/04-orbital-refilling.md", "prev": "content/14-capstone/03-starship-flight.md", "note": ""}

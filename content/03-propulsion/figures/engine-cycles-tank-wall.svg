@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+  <title>A spherical tank cut in half through its center. Inside the right half, gas pressure pushes outward on the wall, and the net push is p times pi R squared to the right. At the cut, the wall, a ring of circumference 2 pi R and thickness t, pulls back to the left with stress sigma. Balancing the two gives sigma equals p R over 2 t.</title>
+  <defs>
+    <pattern id="tw-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+    <marker id="ah-tank1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="ah-tank2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+    <marker id="ah-tank" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <!-- the removed half -->
+  <path d="M250,60 A140,140 0 0 0 250,340" class="faint dash"/>
+  <line x1="250" y1="36" x2="250" y2="364" class="faint dash"/>
+  <text x="250" y="384" text-anchor="middle" class="quiet">cut through the center</text>
+
+  <!-- gas and wall of the right half -->
+  <path d="M250,70 A130,130 0 0 1 250,330 Z" class="f1 wash"/>
+  <path d="M250,60 A140,140 0 0 1 250,340 L250,330 A130,130 0 0 0 250,70 Z" fill="url(#tw-hatch)"/><path d="M250,60 A140,140 0 0 1 250,340 L250,330 A130,130 0 0 0 250,70 Z" class="ink"/>
+
+  <!-- pressure on the inside of the wall -->
+  <g class="ink c1" marker-end="url(#ah-tank1)">
+    <line x1="273.7" y1="142.7" x2="297.5" y2="85.4"/>
+    <line x1="307.3" y1="176.3" x2="364.6" y2="152.5"/>
+    <line x1="307.3" y1="223.7" x2="364.6" y2="247.5"/>
+    <line x1="273.7" y1="257.3" x2="297.5" y2="314.6"/>
+  </g>
+  <text x="318" y="205" class="sym t1">p</text>
+
+  <!-- radius -->
+  <circle cx="250" cy="200" r="2.5" class="solid"/>
+  <line x1="250" y1="200" x2="341.9" y2="108.1" class="thin"/>
+  <text x="284" y="146" class="sym">R</text>
+
+  <!-- wall thickness -->
+  <line x1="390" y1="200" x2="404" y2="200" class="thin"/>
+  <text x="408" y="204" class="sym">t</text>
+
+  <!-- wall pull at the cut -->
+  <line x1="244" y1="65" x2="194" y2="65" class="ink c2" marker-end="url(#ah-tank2)"/>
+  <line x1="244" y1="335" x2="194" y2="335" class="ink c2" marker-end="url(#ah-tank2)"/>
+  <text x="186" y="69" text-anchor="end" class="sym t2">σ</text>
+  <text x="186" y="339" text-anchor="end" class="sym t2">σ</text>
+
+  <!-- the balance -->
+  <text x="446" y="112">gas pushes the half outward;</text>
+  <text x="446" y="128">the sideways parts cancel,</text>
+  <text x="446" y="144" class="t1">leaving p · πR² to the right</text>
+
+  <text x="446" y="196">the wall along the cut, a ring</text>
+  <text x="446" y="212">2πR long and t thick, pulls back</text>
+  <text x="446" y="228" class="t2">with σ · 2πR t</text>
+
+  <text x="446" y="280" class="strong">σ · 2πR t = p · πR²</text>
+  <text x="446" y="302" class="strong">σ = pR / 2t</text>
+</svg>

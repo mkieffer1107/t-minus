@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430">
+  <title>Two outlines of the same two-engine stage, with the center of mass marked 10 meters ahead of the engines. Left: both thrust lines are tilted by a small angle delta, and their side forces act at the engines, a lever arm l of 10 meters from the center of mass. Right: the thrusts stay parallel to the axis but one is larger than the other by delta F, and the difference acts at the engine offset y of 1 meter from the centerline.</title>
+  <defs>
+    <marker id="ah-lev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <text x="170" y="22" text-anchor="middle" class="tag">gimbal both engines</text>
+  <text x="510" y="22" text-anchor="middle" class="tag">throttle them apart</text>
+
+  <!-- left vehicle -->
+  <line x1="170" y1="34" x2="170" y2="410" class="faint dash"/>
+  <path d="M140,300 L140,64 Q142,46 170,36 Q198,46 200,64 L200,300 Z" class="tone1 ink"/>
+  <path d="M144,300 L152,300 L155,318 L141,318 Z" class="tone2 ink"/>
+  <path d="M188,300 L196,300 L199,318 L185,318 Z" class="tone2 ink"/>
+  <circle cx="170" cy="80" r="7" class="paper ink"/>
+  <path d="M170,80 L170,73 A7,7 0 0 1 177,80 Z M170,80 L170,87 A7,7 0 0 1 163,80 Z" class="solid"/>
+  <text x="132" y="84" text-anchor="end">center of mass</text>
+  <line x1="136.9" y1="385" x2="148" y2="322" class="ink" marker-end="url(#ah-lev)"/>
+  <line x1="180.9" y1="385" x2="192" y2="322" class="ink" marker-end="url(#ah-lev)"/>
+  <text x="126" y="370" text-anchor="end" class="sym">F</text>
+  <text x="200" y="404" class="quiet">angle δ drawn larger than life</text>
+  <!-- lever arm l -->
+  <line x1="232" y1="80" x2="232" y2="300" class="ink c1"/>
+  <line x1="226" y1="80" x2="238" y2="80" class="ink c1"/>
+  <line x1="226" y1="300" x2="238" y2="300" class="ink c1"/>
+  <line x1="204" y1="300" x2="226" y2="300" class="faint dash"/>
+  <text x="242" y="186" class="sym t1">l</text>
+  <text x="242" y="204" class="t1">10 m</text>
+  <text x="250" y="130" class="sym">τ = 2Fδ l</text>
+
+  <!-- right vehicle -->
+  <line x1="510" y1="34" x2="510" y2="410" class="faint dash"/>
+  <path d="M480,300 L480,64 Q482,46 510,36 Q538,46 540,64 L540,300 Z" class="tone1 ink"/>
+  <path d="M484,300 L492,300 L495,318 L481,318 Z" class="tone2 ink"/>
+  <path d="M528,300 L536,300 L539,318 L525,318 Z" class="tone2 ink"/>
+  <circle cx="510" cy="80" r="7" class="paper ink"/>
+  <path d="M510,80 L510,73 A7,7 0 0 1 517,80 Z M510,80 L510,87 A7,7 0 0 1 503,80 Z" class="solid"/>
+  <line x1="488" y1="410" x2="488" y2="322" class="ink" marker-end="url(#ah-lev)"/>
+  <line x1="532" y1="370" x2="532" y2="322" class="ink" marker-end="url(#ah-lev)"/>
+  <text x="480" y="396" text-anchor="end" class="sym">F + ΔF/2</text>
+  <text x="540" y="366" class="sym">F − ΔF/2</text>
+  <!-- lever arm y -->
+  <line x1="510" y1="284" x2="532" y2="284" class="ink c1"/>
+  <line x1="510" y1="278" x2="510" y2="290" class="ink c1"/>
+  <line x1="532" y1="278" x2="532" y2="290" class="ink c1"/>
+  <text x="558" y="280" class="t1">y = 1 m</text>
+  <line x1="536" y1="282" x2="554" y2="278" class="thin"/>
+  <text x="560" y="130" class="sym">τ = ΔF y</text>
+</svg>

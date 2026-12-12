@@ -1,0 +1,8 @@
+{"id": "stability-poles", "path": "content/09-control/03-stability-poles.md", "prev": "content/09-control/02-transfer-functions.md", "note": "A previous writer was stopped partway through this lesson, so some of it may already be in the new voice and some still in the old. Finish the job without throwing away good work: keep the parts already in the new voice, editing them only where needed for the lesson to read as one piece, and convert what is still in the old voice. Compare with the original in docs/rewrite/baseline/<path> to make sure nothing was lost."}
+{"id": "eulers-equations", "path": "content/08-attitude/05-eulers-equations.md", "prev": "content/08-attitude/04-inertia-tensor.md", "note": ""}
+{"id": "kalman-filter", "path": "content/09-control/11-kalman-filter.md", "prev": "content/09-control/10-estimation-filters.md", "note": ""}
+{"id": "perturbations", "path": "content/10-orbits/10-perturbations.md", "prev": "content/10-orbits/09-rendezvous.md", "note": ""}
+{"id": "convex-landing", "path": "content/11-gnc/06-convex-landing.md", "prev": "content/11-gnc/05-landing-guidance.md", "note": ""}
+{"id": "modulation", "path": "content/12-comms/05-modulation.md", "prev": "content/12-comms/04-channel-capacity.md", "note": ""}
+{"id": "lab-gps-solver", "path": "content/12-comms/13-lab-gps-solver.md", "prev": "content/12-comms/12-gnss.md", "note": ""}
+{"id": "starship-flight", "path": "content/14-capstone/03-starship-flight.md", "prev": "content/14-capstone/02-starship-architecture.md", "note": ""}

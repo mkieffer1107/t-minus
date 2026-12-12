@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>A flow diagram. Carbon dioxide from the atmosphere, about 600 tons, flows into a Sabatier reactor. Water from ground ice, about 490 tons, flows into electrolysis, which is driven by electric power of about 230 kilowatts with no losses. Hydrogen flows up from electrolysis to the reactor and water flows back down from the reactor to electrolysis. The reactor releases heat and delivers about 217 tons of methane; electrolysis delivers about 870 tons of oxygen, of which about 783 tons are used.</title>
+  <defs>
+    <marker id="pp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <!-- inputs -->
+  <rect x="20" y="60" width="130" height="44" rx="4" class="tone1 ink"/>
+  <text x="85" y="80" text-anchor="middle" class="strong">atmosphere</text>
+  <text x="85" y="96" text-anchor="middle" class="quiet">95% CO₂</text>
+  <rect x="20" y="190" width="130" height="44" rx="4" class="tone1 ink"/>
+  <text x="85" y="210" text-anchor="middle" class="strong">ground ice</text>
+  <text x="85" y="226" text-anchor="middle" class="quiet">mined and melted</text>
+
+  <!-- process blocks -->
+  <rect x="250" y="52" width="170" height="60" rx="4" class="tone2 ink"/>
+  <text x="335" y="76" text-anchor="middle" class="strong">Sabatier reactor</text>
+  <text x="335" y="96" text-anchor="middle">CO₂ + 4H₂ → CH₄ + 2H₂O</text>
+  <rect x="250" y="182" width="170" height="60" rx="4" class="tone2 ink"/>
+  <text x="335" y="206" text-anchor="middle" class="strong">electrolysis</text>
+  <text x="335" y="226" text-anchor="middle">2H₂O → 2H₂ + O₂</text>
+
+  <!-- outputs -->
+  <rect x="520" y="60" width="140" height="44" rx="4" class="f1 wash"/>
+  <rect x="520" y="60" width="140" height="44" rx="4" class="ink c1"/>
+  <text x="590" y="80" text-anchor="middle" class="strong">methane</text>
+  <text x="590" y="96" text-anchor="middle" class="num">≈ 217 t</text>
+  <rect x="520" y="190" width="140" height="44" rx="4" class="f1 wash"/>
+  <rect x="520" y="190" width="140" height="44" rx="4" class="ink c1"/>
+  <text x="590" y="210" text-anchor="middle" class="strong">oxygen</text>
+  <text x="590" y="226" text-anchor="middle" class="num">≈ 870 t (783 used)</text>
+
+  <!-- flows -->
+  <line x1="150" y1="82" x2="246" y2="82" class="ink" marker-end="url(#pp-ah)"/>
+  <text x="198" y="74" text-anchor="middle">CO₂ ≈ 600 t</text>
+  <line x1="150" y1="212" x2="246" y2="212" class="ink" marker-end="url(#pp-ah)"/>
+  <text x="198" y="204" text-anchor="middle">H₂O ≈ 490 t</text>
+  <line x1="310" y1="182" x2="310" y2="116" class="ink" marker-end="url(#pp-ah)"/>
+  <text x="302" y="152" text-anchor="end">H₂</text>
+  <line x1="360" y1="112" x2="360" y2="178" class="ink" marker-end="url(#pp-ah)"/>
+  <text x="368" y="152">H₂O, recycled</text>
+  <line x1="420" y1="82" x2="516" y2="82" class="ink c1" marker-end="url(#pp-ah)"/>
+  <line x1="420" y1="212" x2="516" y2="212" class="ink c1" marker-end="url(#pp-ah)"/>
+
+  <!-- energy -->
+  <line x1="335" y1="290" x2="335" y2="246" class="ink c2" marker-end="url(#pp-ah)"/>
+  <text x="345" y="278" class="t2">electric power, ≈ 230 kW, no losses</text>
+  <line x1="335" y1="52" x2="335" y2="16" class="thin dash" marker-end="url(#pp-ah)"/>
+  <text x="345" y="28" class="quiet">heat, ≈ 250 kJ per mole of CH₄</text>
+</svg>

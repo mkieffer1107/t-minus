@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <title>All eight 3-bit words drawn as the corners of a cube, with an edge joining any two words that differ in one bit. The two codewords of the repetition code, 000 and 111, sit at opposite corners, three edges apart. The three words one flip from 000 are shaded with it, and the three words one flip from 111 are shaded with that codeword. The two groups do not overlap and together cover every corner, so a single flip is always decoded correctly, while two flips land in the other codeword's group.</title>
+  <line x1="110" y1="290" x2="280" y2="290" class="thin"/>
+  <line x1="110" y1="290" x2="110" y2="120" class="thin"/>
+  <line x1="110" y1="290" x2="190" y2="220" class="thin"/>
+  <line x1="280" y1="290" x2="280" y2="120" class="thin"/>
+  <line x1="280" y1="290" x2="360" y2="220" class="thin"/>
+  <line x1="110" y1="120" x2="280" y2="120" class="thin"/>
+  <line x1="110" y1="120" x2="190" y2="50" class="thin"/>
+  <line x1="280" y1="120" x2="360" y2="50" class="thin"/>
+  <line x1="190" y1="220" x2="360" y2="220" class="thin"/>
+  <line x1="190" y1="220" x2="190" y2="50" class="thin"/>
+  <line x1="360" y1="220" x2="360" y2="50" class="thin"/>
+  <line x1="190" y1="50" x2="360" y2="50" class="thin"/>
+  <circle cx="110" cy="290" r="15" class="f1"/>
+  <text x="88" y="295" text-anchor="end" class="num strong t1">000</text>
+  <circle cx="280" cy="290" r="13" class="paper"/>
+  <circle cx="280" cy="290" r="13" class="f1 wash"/>
+  <circle cx="280" cy="290" r="13" class="thin c1"/>
+  <text x="302" y="295" text-anchor="start" class="num t1">001</text>
+  <circle cx="110" cy="120" r="13" class="paper"/>
+  <circle cx="110" cy="120" r="13" class="f1 wash"/>
+  <circle cx="110" cy="120" r="13" class="thin c1"/>
+  <text x="88" y="125" text-anchor="end" class="num t1">010</text>
+  <circle cx="280" cy="120" r="13" class="paper"/>
+  <circle cx="280" cy="120" r="13" class="f2 wash"/>
+  <circle cx="280" cy="120" r="13" class="thin c2"/>
+  <text x="302" y="125" text-anchor="start" class="num t2">011</text>
+  <circle cx="190" cy="220" r="13" class="paper"/>
+  <circle cx="190" cy="220" r="13" class="f1 wash"/>
+  <circle cx="190" cy="220" r="13" class="thin c1"/>
+  <text x="168" y="225" text-anchor="end" class="num t1">100</text>
+  <circle cx="360" cy="220" r="13" class="paper"/>
+  <circle cx="360" cy="220" r="13" class="f2 wash"/>
+  <circle cx="360" cy="220" r="13" class="thin c2"/>
+  <text x="382" y="225" text-anchor="start" class="num t2">101</text>
+  <circle cx="190" cy="50" r="13" class="paper"/>
+  <circle cx="190" cy="50" r="13" class="f2 wash"/>
+  <circle cx="190" cy="50" r="13" class="thin c2"/>
+  <text x="168" y="55" text-anchor="end" class="num t2">110</text>
+  <circle cx="360" cy="50" r="15" class="f2"/>
+  <text x="382" y="55" text-anchor="start" class="num strong t2">111</text>
+  <text x="470" y="250" class="t1">codeword 000 and the</text>
+  <text x="470" y="266" class="t1">three words one flip away</text>
+  <text x="470" y="40" class="t2">codeword 111 and the</text>
+  <text x="470" y="56" class="t2">three words one flip away</text>
+  <text x="470" y="150">000 to 111: three edges,</text>
+  <text x="470" y="166">so d<tspan dy="3" font-size="9">min</tspan><tspan dy="-3"> = 3</tspan></text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+  <title>A pipe that narrows and rises from section 1 to section 2. A short, fat slug of length v1 dt and a long, thin slug of length v2 dt hold the same mass. Pressure p1 A1 pushes the fluid forward, p2 A2 pushes back, and the heights z1 and z2 are measured from a datum.</title>
+  <defs>
+    <marker id="fluids-streamtube-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="fluids-streamtube-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <path d="M40,150 L160,150 C320,150 360,90 520,90 L650,90 L650,150 L520,150 C360,150 320,250 160,250 L40,250 Z" class="f2 wash"/>
+  <path d="M40,150 L160,150 C320,150 360,90 520,90 L650,90" class="ink"/>
+  <path d="M40,250 L160,250 C320,250 360,150 520,150 L650,150" class="ink"/>
+  <rect x="90" y="150" width="30" height="100" class="f1 wash"/>
+  <rect x="90" y="150" width="30" height="100" class="ink c1"/>
+  <rect x="545" y="90" width="83" height="60" class="f1 wash"/>
+  <rect x="545" y="90" width="83" height="60" class="ink c1"/>
+  <line x1="56" y1="200" x2="88" y2="200" class="ink c1" marker-end="url(#fluids-streamtube-ah1)"/>
+  <text x="44" y="140" class="t1"><tspan class="sym">p</tspan>₁<tspan class="sym">A</tspan>₁ pushes</text>
+  <line x1="662" y1="120" x2="630" y2="120" class="ink c1" marker-end="url(#fluids-streamtube-ah1)"/>
+  <text x="640" y="80" text-anchor="end" class="t1"><tspan class="sym">p</tspan>₂<tspan class="sym">A</tspan>₂ pushes back</text>
+  <line x1="250" y1="200" x2="310" y2="200" class="thin" marker-end="url(#fluids-streamtube-ah)"/>
+  <text x="280" y="190" text-anchor="middle" class="quiet">flow</text>
+  <line x1="90" y1="262" x2="120" y2="262" class="thin"/>
+  <line x1="90" y1="256" x2="90" y2="268" class="thin"/>
+  <line x1="120" y1="256" x2="120" y2="268" class="thin"/>
+  <text x="105" y="282" text-anchor="middle"><tspan class="sym">v</tspan>₁<tspan class="sym">dt</tspan></text>
+  <line x1="545" y1="162" x2="628" y2="162" class="thin"/>
+  <line x1="545" y1="156" x2="545" y2="168" class="thin"/>
+  <line x1="628" y1="156" x2="628" y2="168" class="thin"/>
+  <text x="586" y="182" text-anchor="middle"><tspan class="sym">v</tspan>₂<tspan class="sym">dt</tspan></text>
+  <text x="105" y="300" text-anchor="middle">section 1: wide, slow, low</text>
+  <text x="586" y="200" text-anchor="middle">section 2: narrow, fast, high</text>
+  <line x1="20" y1="324" x2="660" y2="324" class="faint"/>
+  <text x="656" y="318" text-anchor="end" class="quiet">datum</text>
+  <line x1="204" y1="200" x2="204" y2="324" class="thin" marker-start="url(#fluids-streamtube-ah)" marker-end="url(#fluids-streamtube-ah)"/>
+  <text x="212" y="268" class="sym">z₁</text>
+  <line x1="470" y1="120" x2="470" y2="324" class="thin" marker-start="url(#fluids-streamtube-ah)" marker-end="url(#fluids-streamtube-ah)"/>
+  <text x="480" y="268" class="sym">z₂</text>
+  <text x="330" y="300" text-anchor="middle" class="quiet">the two shaded slugs hold the same mass</text>
+</svg>

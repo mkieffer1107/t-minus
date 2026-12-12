@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+  <title>A rocket flying straight up but leaning by an angle theta from its flight path. The air flowing past produces a normal force at the center of pressure, which lies ahead of the center of gravity, so it turns the nose further from the flight path. The engine is swung through a gimbal angle delta; the sideways part of its thrust, acting a distance l c g below the center of gravity, turns the nose back. A rate gyro on the vehicle feeds the flight computer, which commands the actuator that swings the engine.</title>
+  <defs>
+    <marker id="tvl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="tvl-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="tvl-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <line x1="175" y1="20" x2="175" y2="400" class="faint dash"/>
+  <text x="169" y="30" text-anchor="end" class="quiet">flight path</text>
+  <path d="M133.4,328.8 L180.2,108.8 Q186.4,79.4 206.2,68.3 Q219.7,86.5 213.5,115.8 L166.7,335.9 Z" class="tone1 ink"/>
+  <line x1="180.2" y1="108.8" x2="213.5" y2="115.8" class="thin"/>
+  <path d="M144.4,330.2 L124.8,359.1 L150.9,369.1 L155.7,334.5 Z" class="tone2 ink"/>
+  <line x1="151.5" y1="328.6" x2="125.0" y2="397.7" class="thin dash"/>
+  <line x1="149.2" y1="336.3" x2="135.5" y2="400.8" class="faint"/>
+  <circle cx="150.1" cy="332.4" r="3.5" class="solid"/>
+  <path d="M137.6,391.1 A60,60 0 0 1 128.5,388.4" class="thin" fill="none"/>
+  <text x="129.1" y="405.7" text-anchor="middle" class="sym">δ</text>
+  <line x1="206.2" y1="68.3" x2="213.3" y2="35.0" class="thin dash"/>
+  <path d="M175.0,43.0 A172,172 0 0 1 210.8,46.8" class="thin" fill="none"/>
+  <text x="183.0" y="37.0" class="sym">θ</text>
+  <circle cx="175" cy="215" r="6" class="paper ink"/>
+  <path d="M175,209 A6,6 0 0 1 181,215 L175,215 Z" class="solid"/>
+  <path d="M175,221 A6,6 0 0 1 169,215 L175,215 Z" class="solid"/>
+  <text x="201" y="255">CG</text>
+  <line x1="199" y1="245" x2="181" y2="221" class="thin"/>
+  <circle cx="184.4" cy="171.0" r="3.5" class="f2"/>
+  <text x="158.4" y="175.0" text-anchor="end" class="t2">CP</text>
+  <line x1="184.4" y1="171.0" x2="245.0" y2="183.9" class="ink c2" marker-end="url(#tvl-ah2)"/>
+  <text x="251.0" y="187.9" class="t2">normal force</text>
+  <line x1="250" y1="40" x2="250" y2="76" class="thin c2" marker-end="url(#tvl-ah2)"/>
+  <line x1="272" y1="40" x2="272" y2="76" class="thin c2" marker-end="url(#tvl-ah2)"/>
+  <line x1="294" y1="40" x2="294" y2="76" class="thin c2" marker-end="url(#tvl-ah2)"/>
+  <text x="305" y="58" class="t2">relative wind</text>
+  <line x1="166.7" y1="335.9" x2="209.7" y2="345.1" class="ink c1" marker-end="url(#tvl-ah1)"/>
+  <text x="215.7" y="349.1" class="t1"><tspan class="sym">F</tspan> sin <tspan class="sym">δ</tspan></text>
+  <path d="M205.0,187.0 A41,41 0 0 1 215.0,227.0" class="thin c2" fill="none" marker-end="url(#tvl-ah2)"/>
+  <path d="M135.0,227.0 A41,41 0 0 1 145.0,187.0" class="thin c1" fill="none" marker-end="url(#tvl-ah1)"/>
+  <line x1="98.7" y1="198.8" x2="73.8" y2="316.2" class="thin" marker-start="url(#tvl-ah)" marker-end="url(#tvl-ah)"/>
+  <line x1="98.7" y1="198.8" x2="108.1" y2="154.8" class="thin" marker-start="url(#tvl-ah)" marker-end="url(#tvl-ah)"/>
+  <text x="78.2" y="261.5" text-anchor="end" class="sym">l<tspan dy="3" font-size="9">cg</tspan><tspan dy="-3"></tspan></text>
+  <text x="95.4" y="180.8" text-anchor="end" class="sym">l<tspan dy="3" font-size="9">cp</tspan><tspan dy="-3"></tspan></text>
+  <rect x="185.6" y="130.7" width="12" height="12" class="paper ink"/>
+  <rect x="430" y="104" width="220" height="60" rx="4" class="paper ink"/>
+  <text x="540" y="128" text-anchor="middle" class="strong">flight computer</text>
+  <text x="540" y="150" text-anchor="middle" class="sym">δ = −(K<tspan dy="3" font-size="9">p</tspan><tspan dy="-3"> θ + K</tspan><tspan dy="3" font-size="9">d</tspan><tspan dy="-3"> θ̇)</tspan></text>
+  <rect x="460" y="250" width="160" height="44" rx="4" class="paper ink"/>
+  <text x="540" y="277" text-anchor="middle" class="strong">gimbal actuator</text>
+  <line x1="540" y1="164" x2="540" y2="248" class="ink" marker-end="url(#tvl-ah)"/>
+  <text x="548" y="212" class="sym">δ<tspan dy="3" font-size="9">cmd</tspan></text>
+  <path d="M197.6,136.7 L428,136.7" class="ink" fill="none" marker-end="url(#tvl-ah)"/>
+  <text x="244" y="128.7">rate gyro</text>
+  <text x="400" y="128.7" text-anchor="end" class="sym">θ, θ̇</text>
+  <path d="M460,272 L300,272 L300,356.7 L163.8,356.7" class="ink" fill="none" marker-end="url(#tvl-ah)"/>
+</svg>

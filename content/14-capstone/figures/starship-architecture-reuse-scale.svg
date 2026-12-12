@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+  <title>Four bars of equal height, each the burnout mass of a reusable upper stage as a percentage of its propellant, for 150, 600, 1,200 and 2,400 metric tons of propellant. Tanks and engines take 5 percent in each. The reuse kit takes 10.0, 6.3, 5.0 and 4.0 percent. The payload takes the rest: 5.9, 9.5, 10.9 and 11.9 percent, or about 8.8, 57, 130 and 285 tons.</title>
+
+  <text x="345" y="40" text-anchor="middle" class="quiet">burnout mass, as a percentage of the stage's propellant</text>
+  <line x1="140" y1="360" x2="610" y2="360" class="faint"/>
+
+  <!-- 150 t -->
+  <rect x="150" y="290" width="60" height="70" class="tone2 ink"/>
+  <rect x="150" y="150.4" width="60" height="139.6" class="f2 wash"/>
+  <rect x="150" y="150.4" width="60" height="139.6" class="ink c2"/>
+  <rect x="150" y="68.3" width="60" height="82.1" class="f1 wash"/>
+  <rect x="150" y="68.3" width="60" height="82.1" class="ink c1"/>
+  <!-- 600 t -->
+  <rect x="280" y="290" width="60" height="70" class="tone2 ink"/>
+  <rect x="280" y="202" width="60" height="88" class="f2 wash"/>
+  <rect x="280" y="202" width="60" height="88" class="ink c2"/>
+  <rect x="280" y="68.3" width="60" height="133.7" class="f1 wash"/>
+  <rect x="280" y="68.3" width="60" height="133.7" class="ink c1"/>
+  <!-- 1,200 t -->
+  <rect x="410" y="290" width="60" height="70" class="tone2 ink"/>
+  <rect x="410" y="220.2" width="60" height="69.8" class="f2 wash"/>
+  <rect x="410" y="220.2" width="60" height="69.8" class="ink c2"/>
+  <rect x="410" y="68.3" width="60" height="151.9" class="f1 wash"/>
+  <rect x="410" y="68.3" width="60" height="151.9" class="ink c1"/>
+  <!-- 2,400 t -->
+  <rect x="540" y="290" width="60" height="70" class="tone2 ink"/>
+  <rect x="540" y="234.6" width="60" height="55.4" class="f2 wash"/>
+  <rect x="540" y="234.6" width="60" height="55.4" class="ink c2"/>
+  <rect x="540" y="68.3" width="60" height="166.3" class="f1 wash"/>
+  <rect x="540" y="68.3" width="60" height="166.3" class="ink c1"/>
+
+  <!-- percentages -->
+  <g text-anchor="middle">
+    <text class="num" x="180" y="329">5%</text><text class="num" x="310" y="329">5%</text><text class="num" x="440" y="329">5%</text><text class="num" x="570" y="329">5%</text>
+    <text class="num" x="180" y="224">10.0%</text><text class="num" x="310" y="250">6.3%</text><text class="num" x="440" y="259">5.0%</text><text class="num" x="570" y="266">4.0%</text>
+    <text class="num" x="180" y="113">5.9%</text><text class="num" x="310" y="139">9.5%</text><text class="num" x="440" y="148">10.8%</text><text class="num" x="570" y="155">11.9%</text>
+  </g>
+
+  <!-- row labels -->
+  <text x="140" y="113" text-anchor="end" class="t1">payload</text>
+  <text x="140" y="224" text-anchor="end" class="t2">reuse kit</text>
+  <text x="140" y="322" text-anchor="end">tanks and</text>
+  <text x="140" y="336" text-anchor="end">engines</text>
+
+  <!-- sizes -->
+  <text x="140" y="382" text-anchor="end" class="quiet">propellant</text>
+  <text x="140" y="402" text-anchor="end" class="quiet">payload</text>
+  <g text-anchor="middle">
+    <text x="180" y="382" class="num">150 t</text><text x="310" y="382" class="num">600 t</text><text x="440" y="382" class="num">1,200 t</text><text x="570" y="382" class="num">2,400 t</text>
+    <text x="180" y="402" class="t1">8.8 t</text><text x="310" y="402" class="t1">57 t</text><text x="440" y="402" class="t1">130 t</text><text x="570" y="402" class="t1">285 t</text>
+  </g>
+</svg>

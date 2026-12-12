@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270">
+  <title>Left: half of a cylindrical tank wall, hatched, cut along a diameter of length 2r. Pressure arrows p push outward on the inside. At each cut a force sigma t L pulls downward. The balance reads p times 2rL equals 2 sigma t L, so t equals p r over sigma. Right: the whole cylindrical tank, of length L and diameter 2r, with volume V equal to pi r squared L; its wall mass is 2 pi r L times t times rho_w, which equals 2 p V rho_w over sigma.</title>
+  <defs>
+    <marker id="hp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="hp-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <pattern id="hp-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+  </defs>
+
+  <text x="30" y="28" class="strong">half the wall, cut free</text>
+  <path d="M70,180 A110,110 0 0 1 290,180 L278,180 A98,98 0 0 0 82,180 Z" fill="url(#hp-hatch)" class="ink"/>
+  <line x1="223.3" y1="155.0" x2="260.5" y2="133.5" class="thin c1" marker-end="url(#hp-ah1)"/>
+  <line x1="205.0" y1="136.7" x2="226.5" y2="99.5" class="thin c1" marker-end="url(#hp-ah1)"/>
+  <line x1="180.0" y1="130.0" x2="180.0" y2="87.0" class="thin c1" marker-end="url(#hp-ah1)"/>
+  <line x1="155.0" y1="136.7" x2="133.5" y2="99.5" class="thin c1" marker-end="url(#hp-ah1)"/>
+  <line x1="136.7" y1="155.0" x2="99.5" y2="133.5" class="thin c1" marker-end="url(#hp-ah1)"/>
+  <text x="180" y="158" text-anchor="middle" class="t1"><tspan font-style="italic">p</tspan></text>
+  <line x1="82" y1="180" x2="278" y2="180" class="faint dash"/>
+  <text x="180" y="198" text-anchor="middle">2<tspan font-style="italic">r</tspan></text>
+  <line x1="76" y1="186" x2="76" y2="226" class="ink" marker-end="url(#hp-ah)"/>
+  <line x1="284" y1="186" x2="284" y2="226" class="ink" marker-end="url(#hp-ah)"/>
+  <text x="68" y="214" text-anchor="end"><tspan font-style="italic">σ t L</tspan></text>
+  <text x="292" y="214"><tspan font-style="italic">σ t L</tspan></text>
+  <text x="250" y="62">wall, thickness <tspan font-style="italic">t</tspan></text>
+  <line x1="254" y1="67" x2="231.7" y2="89.8" class="thin"/>
+  <text x="180" y="262" text-anchor="middle"><tspan font-style="italic">p</tspan> · 2<tspan font-style="italic">r L</tspan> = 2<tspan font-style="italic">σ t L</tspan>, so <tspan font-style="italic">t</tspan> = <tspan font-style="italic">p r</tspan> / <tspan font-style="italic">σ</tspan></text>
+
+  <line x1="370" y1="40" x2="370" y2="250" class="faint"/>
+
+  <text x="400" y="28" class="strong">the whole tank</text>
+  <path d="M420,100 L600,100 M420,180 L600,180" class="ink"/>
+  <ellipse cx="420" cy="140" rx="14" ry="40" class="tone1 ink"/>
+  <path d="M600,100 A14,40 0 0 1 600,180" class="ink"/>
+  <path d="M600,100 A14,40 0 0 0 600,180" class="faint dash"/>
+  <text x="515" y="146" text-anchor="middle"><tspan font-style="italic">V</tspan> = <tspan font-style="italic">π r</tspan>²<tspan font-style="italic">L</tspan></text>
+  <line x1="420" y1="200" x2="600" y2="200" class="thin" marker-start="url(#hp-ah)" marker-end="url(#hp-ah)"/>
+  <text x="510" y="216" text-anchor="middle"><tspan font-style="italic">L</tspan></text>
+  <line x1="636" y1="100" x2="636" y2="180" class="thin" marker-start="url(#hp-ah)" marker-end="url(#hp-ah)"/>
+  <text x="644" y="144">2<tspan font-style="italic">r</tspan></text>
+  <text x="400" y="244">wall mass = 2<tspan font-style="italic">π r L</tspan> · <tspan font-style="italic">t</tspan> · <tspan font-style="italic">ρ</tspan><tspan dy="3" font-size="9">w</tspan><tspan dy="-3"></tspan></text>
+  <text x="472" y="262">= 2<tspan font-style="italic">p V ρ</tspan><tspan dy="3" font-size="9">w</tspan><tspan dy="-3"> / <tspan font-style="italic">σ</tspan></tspan></text>
+</svg>
+

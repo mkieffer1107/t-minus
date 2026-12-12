@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <title>A smooth curve f(x) with its tangent line drawn at an operating point a. A short way from a the line and the curve nearly coincide; at a farther point x the curve has pulled away above the line, and the gap between them is marked as the error, about one half f double-prime of a times (x minus a) squared.</title>
+  <defs><marker id="approximations-tangent-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker></defs>
+  <line x1="60" y1="290" x2="640" y2="290" class="faint" marker-end="url(#approximations-tangent-ah)"/>
+  <line x1="70" y1="300" x2="70" y2="24" class="faint" marker-end="url(#approximations-tangent-ah)"/>
+  <text x="640" y="308" class="sym" text-anchor="end">x</text>
+  <line x1="250" y1="290" x2="250" y2="246.8" class="faint dash"/>
+  <line x1="484" y1="290" x2="484" y2="101.8" class="faint dash"/>
+  <text x="250" y="308" class="sym" text-anchor="middle">a</text>
+  <text x="484" y="308" class="sym" text-anchor="middle">x</text>
+  <path d="M88,274.6L92.5,274.4L97,274.2L101.5,274L106,273.8L110.5,273.5L115,273.2L119.5,272.9L124,272.5L128.5,272.1L133,271.7L137.5,271.2L142,270.7L146.5,270.1L151,269.5L155.5,268.9L160,268.3L164.5,267.6L169,266.8L173.5,266.1L178,265.3L182.5,264.4L187,263.5L191.5,262.6L196,261.6L200.5,260.6L205,259.6L209.5,258.5L214,257.4L218.5,256.2L223,255L227.5,253.7L232,252.4L236.5,251.1L241,249.7L245.5,248.3L250,246.8L254.5,245.3L259,243.8L263.5,242.2L268,240.5L272.5,238.8L277,237.1L281.5,235.3L286,233.5L290.5,231.6L295,229.7L299.5,227.7L304,225.7L308.5,223.6L313,221.5L317.5,219.3L322,217.1L326.5,214.9L331,212.5L335.5,210.2L340,207.8L344.5,205.3L349,202.8L353.5,200.2L358,197.6L362.5,194.9L367,192.2L371.5,189.4L376,186.6L380.5,183.7L385,180.8L389.5,177.8L394,174.7L398.5,171.6L403,168.5L407.5,165.3L412,162L416.5,158.7L421,155.3L425.5,151.8L430,148.3L434.5,144.8L439,141.2L443.5,137.5L448,133.8L452.5,130L457,126.1L461.5,122.2L466,118.2L470.5,114.2L475,110.1L479.5,106L484,101.8L488.5,97.5L493,93.1L497.5,88.7L502,84.3L506.5,79.8L511,75.2L515.5,70.5L520,65.8L524.5,61L529,56.2L533.5,51.3L538,46.3" class="ink"/>
+  <text x="548" y="50.3" class="sym">f(x)</text>
+  <line x1="151" y1="279.6" x2="520" y2="157.5" class="ink c1"/>
+  <text x="528" y="161.5" class="t1">tangent line</text>
+  <line x1="250" y1="246.8" x2="484" y2="246.8" class="thin dash"/>
+  <line x1="254" y1="260.8" x2="480" y2="260.8" class="thin" marker-start="url(#approximations-tangent-ah)" marker-end="url(#approximations-tangent-ah)"/>
+  <text x="367" y="276.8" class="sym" text-anchor="middle">x − a</text>
+  <line x1="498" y1="244.8" x2="498" y2="171.4" class="thin" marker-start="url(#approximations-tangent-ah)" marker-end="url(#approximations-tangent-ah)"/>
+  <text x="506" y="212.1" class="sym">f′(a)(x − a)</text>
+  <line x1="484" y1="169.4" x2="484" y2="101.8" class="ink c2"/>
+  <line x1="479" y1="169.4" x2="489" y2="169.4" class="ink c2"/>
+  <line x1="479" y1="101.8" x2="489" y2="101.8" class="ink c2"/>
+  <text x="498" y="123.6" class="t2">error</text>
+  <text x="498" y="140.6" class="sym">≈ ½ f″(a)(x − a)²</text>
+  <circle cx="250" cy="246.8" r="3.5" class="solid"/>
+  <text x="236" y="230.8" text-anchor="end">operating point</text>
+  <text x="236" y="244.8" class="sym" text-anchor="end">(a, f(a))</text>
+  <circle cx="484" cy="101.8" r="2.5" class="solid"/>
+  <circle cx="484" cy="169.4" r="2.5" class="f1"/>
+</svg>

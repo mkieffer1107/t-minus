@@ -1,0 +1,367 @@
+# Glossary entries for the second half of the Control part (batch ctrl-2):
+# LQR, digital control, estimation, Kalman filtering and thrust vector control.
+
+# --- LQR ---------------------------------------------------------------------
+
+- id: optimal-control
+  term: optimal control
+  kind: method
+  short: |
+    Designing a controller by writing the goal as a cost to be minimized (made up of errors, effort, fuel or time)
+    and solving for the inputs or feedback law that make that cost as small as possible.
+  long: |
+    Instead of choosing poles or gains directly, the designer states what matters as a cost function $J$ and lets
+    the mathematics find the best controller. The [[linear-quadratic-regulator]] is the best-known case: a linear
+    model with a quadratic cost gives linear state feedback. Fuel-optimal landing and ascent guidance are other
+    examples, usually solved numerically.
+  see: [linear-quadratic-regulator, cost-function]
+
+- id: linear-quadratic-regulator
+  term: linear-quadratic regulator
+  aka: [LQR]
+  kind: method
+  short: |
+    The state-feedback law $u = -K\mathbf{x}$ that minimizes $\int (\mathbf{x}^\mathsf{T}Q\mathbf{x} + u^\mathsf{T}Ru)\,dt$
+    for a linear model. The designer chooses the weights $Q$ and $R$, and the Riccati equation gives the gains.
+  long: |
+    For $\dot{\mathbf{x}} = A\mathbf{x} + Bu$ and cost $J = \int_0^\infty (\mathbf{x}^\mathsf{T}Q\mathbf{x} + u^\mathsf{T}Ru)\,dt$,
+    the optimal control is $u = -K\mathbf{x}$ with
+
+    $$K = R^{-1}B^\mathsf{T}P, \qquad A^\mathsf{T}P + PA - PBR^{-1}B^\mathsf{T}P + Q = 0.$$
+
+    In the scalar case $\dot x = ax + bu$, the gain is $k = \big(a + \sqrt{a^2 + b^2q/r}\big)/b$ and the closed-loop
+    pole is $-\sqrt{a^2 + b^2 q/r}$. The closed loop is always stable if the plant is controllable. With a perfect
+    measurement of the state, single-input LQR has at least 60° of phase margin and a gain margin from ½ to ∞; these
+    guarantees do not survive the addition of estimators and delays.
+  see: [riccati-equation, state-weighting, control-weighting, brysons-rule, state-feedback]
+
+- id: riccati-equation
+  term: Riccati equation
+  aka: [algebraic Riccati equation, ARE, CARE]
+  kind: equation
+  short: |
+    The matrix equation $A^\mathsf{T}P + PA - PBR^{-1}B^\mathsf{T}P + Q = 0$ whose positive-definite solution $P$
+    gives the LQR gain $K = R^{-1}B^\mathsf{T}P$. It is quadratic in $P$.
+  long: |
+    In the scalar case it reads $2aP - (b^2/r)P^2 + q = 0$, a quadratic whose positive root gives
+    $P = (r/b^2)\big(a + \sqrt{a^2 + b^2 q/r}\big)$. $P$ has a meaning of its own: the minimum cost from the initial
+    state $\mathbf{x}_0$ is $\mathbf{x}_0^\mathsf{T}P\mathbf{x}_0$, so $P$ describes the cost-to-go, and the equation says
+    that along the optimal path this cost falls exactly as fast as cost is paid. For more than two states it is solved numerically. A
+    closely related Riccati equation propagates the covariance in the [[kalman-filter]].
+  see: [linear-quadratic-regulator]
+
+- id: state-weighting
+  term: state weighting
+  aka: [Q matrix]
+  kind: term
+  short: |
+    The matrix $Q$ in an LQR cost, which sets how much each state's deviation from zero costs. Larger entries make
+    the regulator work harder to keep that state small.
+  see: [control-weighting, brysons-rule]
+
+- id: control-weighting
+  term: control weighting
+  aka: [R matrix]
+  kind: term
+  short: |
+    The weight $R$ on control effort in an LQR cost. Raising it makes the controller gentler and slower; only its
+    size relative to the state weighting $Q$ matters.
+  see: [state-weighting, brysons-rule]
+
+- id: brysons-rule
+  term: Bryson's rule
+  kind: method
+  short: |
+    A first guess for LQR weights: $Q_{ii} = 1/x_{i,\max}^2$ and $R = 1/u_{\max}^2$, where the maxima are the largest
+    values the designer is prepared to tolerate. Each cost term then equals 1 at its limit.
+  see: [linear-quadratic-regulator]
+
+- id: gain-scheduling
+  term: gain scheduling
+  kind: method
+  short: |
+    Designing controllers at several operating points (for a rocket: points along the trajectory) and switching
+    or interpolating between their gains in flight according to a measured variable such as time, Mach number or
+    dynamic pressure.
+  long: |
+    A linear design is valid near one operating point, but a launch vehicle's mass, inertia, thrust and dynamic
+    pressure change by large factors during flight. Gain scheduling stores a table of gains and interpolates. A
+    common rule is to divide the gains by the control effectiveness $\mu_c = F l_{cg}/I$ so that the closed-loop poles
+    stay in place. The method works when the vehicle changes slowly compared with the closed-loop response, and it is
+    checked by simulating the whole flight.
+  see: [linear-quadratic-regulator, thrust-vector-control]
+
+# --- Digital control ---------------------------------------------------------
+
+- id: discrete-time-system
+  term: discrete-time system
+  kind: term
+  short: |
+    A system described only at sample instants $t_k = kT$, stepping forward by a rule such as
+    $x_{k+1} = \Phi x_k + \Gamma u_k$. Every controller running on a computer is one.
+  long: |
+    Its behavior is set by the poles of the update rule: $x_{k+1} = \lambda x_k$ gives $x_k = \lambda^k x_0$, so the
+    system is stable when every pole satisfies $|z| < 1$. A continuous pole $s$ sampled every $T$ seconds appears at
+    $z = e^{sT}$, which maps the left half of the s-plane to the inside of the unit circle.
+  see: [difference-equation, z-transform, sample-period]
+
+- id: zero-order-hold
+  term: zero-order hold
+  aka: [ZOH]
+  kind: device
+  short: |
+    Holding each computed command constant until the next one arrives, turning a sequence of numbers into a staircase
+    signal. It behaves roughly like a time delay of half a sample period.
+  see: [sample-period, time-delay]
+
+- id: z-transform
+  term: z-transform
+  kind: method
+  short: |
+    The sampled-data counterpart of the Laplace transform: $X(z) = \sum_k x_k z^{-k}$. Multiplying by $z^{-1}$ means
+    "one sample earlier", which turns difference equations into algebra.
+  long: |
+    Discrete transfer functions are ratios of polynomials in $z$, and their poles must lie inside the unit circle for
+    stability. Sampling maps $z = e^{sT}$. Continuous controllers are converted by substituting for $s$:
+    $(z-1)/T$ (forward Euler), $(z-1)/(Tz)$ (backward Euler) or $\tfrac{2}{T}\tfrac{z-1}{z+1}$ (Tustin).
+  see: [tustin-transform, laplace-transform, discrete-time-system]
+
+- id: difference-equation
+  term: difference equation
+  kind: equation
+  short: |
+    An equation giving the next value of a sequence from current and past values, such as
+    $y_k = 0.6\,y_{k-1} + 0.2(e_k + e_{k-1})$. It is how a controller is actually written in code.
+  see: [discrete-time-system, z-transform]
+
+- id: sample-period
+  term: sample period
+  aka: [sampling interval, T]
+  kind: term
+  short: |
+    The time $T$ between successive samples or controller updates; the sample rate is $f_s = 1/T$. A zero-order hold
+    plus computation adds an effective delay of about $T/2$ to $1.5\,T$.
+  see: [zero-order-hold, control-loop-rate]
+
+- id: tustin-transform
+  term: Tustin transform
+  aka: [bilinear transform, trapezoidal rule]
+  kind: method
+  short: |
+    Discretizing a controller by substituting $s \to \tfrac{2}{T}\tfrac{z-1}{z+1}$, the trapezoidal rule for
+    integration. It maps every stable continuous filter to a stable discrete one.
+  see: [z-transform, difference-equation]
+
+# --- Estimation --------------------------------------------------------------
+
+- id: state-estimation
+  term: state estimation
+  kind: method
+  short: |
+    Working out the quantities a controller needs (attitude, velocity, position and so on) from noisy, incomplete
+    sensor readings and a model of how the vehicle moves.
+  see: [kalman-filter, complementary-filter, sensor-fusion]
+
+- id: complementary-filter
+  term: complementary filter
+  kind: method
+  short: |
+    A sensor-fusion filter that high-passes one sensor and low-passes another, with the two filters summing to 1. The
+    classic case combines the integrated gyro for fast motion with the accelerometer tilt for the long-term average.
+  long: |
+    In discrete form, $\hat\theta_k = \beta(\hat\theta_{k-1} + \omega_k T) + (1-\beta)\theta_{\text{acc},k}$, with
+    $\beta$ typically 0.98 to 0.995 and time constant $\tau \approx T/(1-\beta)$. Because the two transfer functions
+    $\tau s/(\tau s+1)$ and $1/(\tau s+1)$ add to 1, perfect sensors would give the true angle with no lag. A constant
+    gyro bias $b$ leaves a steady error of about $b\tau$. It is a [[kalman-filter]] frozen at its steady-state gain.
+  see: [sensor-fusion, kalman-filter, gyroscope, accelerometer]
+
+- id: kalman-filter
+  term: Kalman filter
+  aka: [KF]
+  kind: method
+  short: |
+    A recursive estimator that alternates predicting the state with a model (uncertainty grows) and updating it with
+    measurements weighted by their relative uncertainty (uncertainty shrinks). It is the minimum-variance linear estimator.
+  long: |
+    One-dimensional form: predict $\hat x^- = \hat x + u$, $P^- = P + Q$; update $K = P^-/(P^-+R)$,
+    $\hat x = \hat x^- + K(z - \hat x^-)$, $P = (1-K)P^-$. Matrix form:
+
+    $$\hat{\mathbf{x}}^- = F\hat{\mathbf{x}} + G\mathbf{u}, \quad P^- = FPF^\mathsf{T} + Q$$
+    $$K = P^-H^\mathsf{T}(HP^-H^\mathsf{T} + R)^{-1}, \quad \hat{\mathbf{x}} = \hat{\mathbf{x}}^- + K(\mathbf{z} - H\hat{\mathbf{x}}^-), \quad P = (I - KH)P^-$$
+
+    It was published by Rudolf Kálmán in 1960 and first flown in the Apollo guidance computer. With Gaussian noise and a
+    linear model it is optimal; nonlinear problems use the [[extended-kalman-filter]].
+  see: [kalman-gain, process-noise, measurement-noise, covariance-matrix, innovation]
+
+- id: kalman-gain
+  term: Kalman gain
+  kind: term
+  short: |
+    The weight $K$ a Kalman filter gives a new measurement. In one dimension $K = P^-/(P^- + R)$: near 1 when the
+    prediction is uncertain, near 0 when the sensor is noisy.
+  long: |
+    It is the minimum-variance blend of a prediction (variance $P^-$) and a measurement (variance $R$), with each
+    weighted by its inverse variance. In matrix form, $K = P^-H^\mathsf{T}S^{-1}$ with $S = HP^-H^\mathsf{T} + R$: the
+    covariance between the state error and the innovation divided by the innovation's variance, the slope of a
+    least-squares fit of one on the other. That is how a measurement of one state corrects another.
+  see: [kalman-filter, innovation]
+
+- id: process-noise
+  term: process noise
+  aka: [Q]
+  kind: term
+  short: |
+    The uncertainty a Kalman filter adds at each prediction step, with covariance $Q$, to account for everything the
+    model leaves out, such as unmodeled forces, gusts and noise on the sensor inputs used in the prediction.
+  see: [measurement-noise, filter-tuning]
+
+- id: measurement-noise
+  term: measurement noise
+  aka: [R]
+  kind: term
+  short: |
+    The random error on a sensor reading, described in a Kalman filter by its covariance $R$. A larger $R$ makes the
+    filter trust that sensor less.
+  see: [process-noise, filter-tuning]
+
+- id: sensor-fusion
+  term: sensor fusion
+  kind: method
+  short: |
+    Combining several sensors with different strengths (one fast but drifting, another slow but absolute) into one
+    estimate that is better than any of them alone.
+  see: [complementary-filter, kalman-filter]
+
+- id: covariance-matrix
+  term: covariance matrix
+  kind: term
+  short: |
+    The matrix $P = \mathrm{E}[\mathbf{e}\mathbf{e}^\mathsf{T}]$ of an error vector: variances on the diagonal,
+    covariances (how the errors in two states move together) off it. A Kalman filter carries one for its estimate.
+  long: |
+    Through linear dynamics $\mathbf{e} \to F\mathbf{e}$ it propagates as $P \to FPF^\mathsf{T}$. For altitude and
+    velocity, coasting turns velocity uncertainty into altitude uncertainty and creates a positive covariance
+    between them, which is what allows an altitude measurement to correct the velocity. It is always symmetric and
+    positive semi-definite.
+  see: [kalman-filter, covariance, variance]
+
+- id: innovation
+  term: innovation
+  aka: [measurement residual]
+  kind: term
+  short: |
+    The difference $y = z - H\hat{\mathbf{x}}^-$ between a measurement and the value the filter predicted for it, that
+    is, the surprise. A well-tuned filter's innovations are zero-mean, uncorrelated and of variance $S = HP^-H^\mathsf{T} + R$.
+  see: [kalman-filter, filter-tuning]
+
+- id: extended-kalman-filter
+  term: extended Kalman filter
+  aka: [EKF]
+  kind: method
+  short: |
+    A Kalman filter for nonlinear models: it propagates the state with the nonlinear equations but computes covariance
+    and gain with Jacobians linearized about the current estimate, at every step.
+  long: |
+    With $\mathbf{x}_{k+1} = f(\mathbf{x}_k, \mathbf{u}_k)$ and $\mathbf{z} = h(\mathbf{x})$, the EKF uses
+    $F = \partial f/\partial\mathbf{x}$ and $H = \partial h/\partial\mathbf{x}$ evaluated at the estimate. It is the
+    standard filter of spacecraft and rocket navigation (Apollo used an early form). It can diverge if the estimate is
+    far from the truth or the filter is overconfident, because the linearization is then poor.
+  see: [kalman-filter, jacobian, linearization]
+
+- id: state-transition-matrix
+  term: state-transition matrix
+  aka: [F, Φ]
+  kind: term
+  short: |
+    The matrix that carries a discrete-time state forward one step with no input, $\mathbf{x}_{k+1} = F\mathbf{x}_k$.
+    For altitude and velocity over a step $T$, $F = \begin{bmatrix}1 & T\\ 0 & 1\end{bmatrix}$.
+  see: [discrete-time-system, kalman-filter]
+
+- id: measurement-model
+  term: measurement model
+  aka: [observation model, H matrix]
+  kind: term
+  short: |
+    The relation $\mathbf{z} = H\mathbf{x} + \mathbf{n}$ (or $h(\mathbf{x}) + \mathbf{n}$) between a sensor's reading
+    and the state, including its noise. A barometer used for altitude has $H = [1\ 0]$ on the state $[h,\ v]$.
+  see: [kalman-filter, measurement-noise]
+
+- id: filter-tuning
+  term: filter tuning
+  kind: method
+  short: |
+    Choosing a Kalman filter's noise covariances $Q$ and $R$ so that its claimed uncertainty matches its real errors.
+    The usual check is that the normalized innovations $y^2/S$ average about 1.
+  see: [process-noise, measurement-noise, innovation]
+
+# --- Thrust vector control ---------------------------------------------------
+
+- id: thrust-vector-control
+  term: thrust vector control
+  aka: [TVC]
+  kind: method
+  short: |
+    Steering a rocket by tilting the direction of its thrust, usually by gimbaling the engine, so that the thrust
+    produces a turning moment about the center of gravity.
+  long: |
+    In the pitch plane the vehicle obeys $\ddot\theta = \mu_c\delta + \mu_\alpha\alpha$ with $\mu_c = Fl_{cg}/I$ and
+    $\mu_\alpha = N_\alpha l_{cp}/I$, giving the plant $\theta(s)/\delta(s) = \mu_c/(s^2 - \mu_\alpha)$. A PD loop with
+    rate-gyro feedback stabilizes it if $K_p > \mu_\alpha/\mu_c$. The crossover frequency must sit above about
+    $2\sqrt{\mu_\alpha}$ (the instability) and below limits set by actuator bandwidth, loop delay and the first
+    bending mode. Gains are scheduled as thrust, mass, inertia and dynamic pressure change.
+  see: [engine-gimbal, pitch-plane-model, control-authority, rate-gyro-feedback, notch-filter]
+
+- id: actuator-saturation
+  term: actuator saturation
+  kind: term
+  short: |
+    An actuator reaching its limit (maximum gimbal angle, rate or force), so that it can no longer follow the
+    controller's command. While saturated the feedback loop is effectively open, which on an unstable vehicle means divergence.
+  see: [control-authority, anti-windup]
+
+- id: notch-filter
+  term: notch filter
+  aka: [band-stop filter]
+  kind: device
+  short: |
+    A filter that removes a narrow band of frequencies and passes the rest, used in flight control to keep a
+    structural resonance out of the loop. It costs some phase lag at lower frequencies.
+  long: |
+    A common form is $N(s) = (s^2 + 2\zeta_z\omega_b s + \omega_b^2)/(s^2 + 2\zeta_p\omega_b s + \omega_b^2)$ with
+    $\zeta_z \ll \zeta_p$. Its gain at $\omega_b$ is $\zeta_z/\zeta_p$ and it tends to 1 far from $\omega_b$. At
+    $r = \omega/\omega_b$ well below 1, its phase lag is roughly $2(\zeta_p - \zeta_z)r/(1 - r^2)$ radians.
+  see: [bending-mode-filter, bending-mode]
+
+- id: control-authority
+  term: control authority
+  kind: term
+  short: |
+    How large a disturbance the actuators can overcome at their limits. For a gimbaled rocket, the largest angle of
+    attack it can hold is $\alpha_{\max} = \delta_{\max}\,\mu_c/\mu_\alpha$.
+  see: [actuator-saturation, thrust-vector-control]
+
+- id: time-to-double
+  term: time to double
+  kind: term
+  short: |
+    The time an unstable system takes to double a small error when left uncontrolled: $t_2 = \ln 2/p$ for an unstable
+    pole at $s = +p$. For a rocket's pitch plane, $t_2 = \ln 2/\sqrt{\mu_\alpha}$.
+  see: [unstable-pole, thrust-vector-control]
+
+- id: rate-gyro-feedback
+  term: rate-gyro feedback
+  kind: method
+  short: |
+    Feeding a gyroscope's measured angular rate directly into the controller as the derivative (damping) term,
+    instead of differentiating a noisy attitude signal. It is the standard inner loop of launch-vehicle attitude
+    control.
+  see: [derivative-action, gyroscope, thrust-vector-control]
+
+- id: bending-mode-filter
+  term: bending-mode filter
+  kind: device
+  short: |
+    A filter (often one or more notches, or a low-pass) in a flight-control loop that suppresses the vehicle's
+    structural bending frequencies so that the controller does not excite them. It is usually scheduled or made wide,
+    because the frequencies shift as propellant is used.
+  see: [notch-filter, bending-mode]

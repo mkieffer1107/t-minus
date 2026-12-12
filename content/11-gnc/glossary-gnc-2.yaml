@@ -1,0 +1,222 @@
+# Glossary entries for the gnc-2 batch: landing-guidance, convex-landing, booster-recovery, entry-guidance.
+
+# ── landing-guidance ──────────────────────────────────────────────
+
+- id: polynomial-guidance
+  term: polynomial guidance
+  aka: [E-guidance, Apollo guidance, constant-jerk guidance]
+  kind: method
+  short: |
+    A landing guidance law that plans a trajectory, polynomial in time, meeting the target position and velocity at a chosen time to go, and commands the acceleration that begins it. Recomputed every cycle, it becomes feedback.
+  long: |
+    With constant jerk (acceleration linear in time), the four boundary conditions (current position and velocity, target position and velocity) give
+
+    $$\mathbf{a}_{cmd} = \frac{6(\mathbf{r}_t - \mathbf{r})}{t_{go}^2} - \frac{4\mathbf{v} + 2\mathbf{v}_t}{t_{go}} - \mathbf{g}$$
+
+    where $\mathbf{g}$ is the gravity vector and $\mathbf{a}_{cmd}$ the thrust acceleration. It is state feedback with gains $6/t_{go}^2$ and $4/t_{go}$ that grow as the landing approaches (frozen-gain damping ratio $2/\sqrt6 \approx 0.82$). Apollo's lunar descent guidance used a higher-order version that also targeted acceleration. The law ignores thrust, tilt and glideslope limits; those are handled by clipping or by guidance based on optimization.
+  see: [time-to-go, acceleration-command, terminal-constraints, lossless-convexification]
+
+- id: time-to-go
+  term: time-to-go
+  aka: [t_go, TTG]
+  kind: term
+  short: |
+    The time remaining until a guidance target should be reached. In landing guidance it is the one free parameter that sets how aggressively the vehicle brakes and diverts.
+  long: |
+    Written $t_{go}$. It can be fixed at ignition and counted down, chosen each cycle to shape the profile (for example zero jerk, giving $t_{go} = 2h/|v|$ for a vertical landing, which reproduces the constant-deceleration landing burn), or found by searching for the cheapest feasible value. The gains of laws built on $t_{go}$ grow as $1/t_{go}$ or faster, so commands are usually frozen in the last second or two.
+  see: [polynomial-guidance, velocity-to-go]
+
+- id: glideslope-constraint
+  term: glideslope constraint
+  kind: term
+  short: |
+    A landing constraint that keeps the vehicle inside an upward-opening cone above the landing site, so that it approaches from above and never skims low over the ground or dips below the pad.
+  long: |
+    With $\gamma_{gs}$ the minimum glideslope angle, $\text{altitude} \ge \tan\gamma_{gs} \times \text{horizontal distance to the target}$. It is a second-order-cone constraint on position, so it fits directly into convex landing guidance.
+  see: [second-order-cone-program, terminal-constraints]
+
+- id: divert-maneuver
+  term: divert maneuver
+  aka: [divert]
+  kind: term
+  short: |
+    A sideways change of landing target or correction of position error during powered descent, achieved by tilting the thrust vector. Large diverts are limited by tilt, thrust bounds and propellant.
+  see: [polynomial-guidance, lossless-convexification]
+
+- id: acceleration-command
+  term: acceleration command
+  kind: term
+  short: |
+    The output of a guidance law: the acceleration vector the engine should produce. The thrust magnitude is the mass times its length, and the thrust direction is its direction, which becomes the target of the attitude controller.
+  long: |
+    $F = m\lVert\mathbf{a}_{cmd}\rVert$, throttle $= F/F_{max}$, tilt from vertical $= \arctan(a_{horiz}/a_{up})$. If the command lies outside what the engine can do, it must be clipped (usually giving up the horizontal part before the vertical), and at that point simple guidance laws lose their guarantees.
+  see: [polynomial-guidance, engine-gimbal]
+
+- id: terminal-constraints
+  term: terminal constraints
+  aka: [terminal conditions, boundary conditions at touchdown]
+  kind: term
+  short: |
+    The conditions a guided trajectory must satisfy at its end; for a landing, a position on the pad, nearly zero velocity and an upright attitude.
+  see: [polynomial-guidance, time-to-go]
+
+# ── convex-landing ────────────────────────────────────────────────
+
+- id: convex-optimization
+  term: convex optimization
+  aka: [convex program]
+  kind: method
+  short: |
+    Minimizing a convex cost over a convex set. Every local minimum is the global minimum, and interior-point solvers reach it in a predictable number of iterations, which makes the method usable in flight software.
+  long: |
+    A set is convex if the straight segment between any two of its points stays inside it; a function is convex if the segment between two points on its graph lies on or above it. Such problems have no false valleys, and any minimum is the global one. Linear programs, quadratic programs and second-order cone programs are convex, and modern interior-point methods solve them to a set tolerance in a bounded number of iterations, with a certificate of infeasibility if no solution exists.
+  see: [convex-function, second-order-cone-program, lossless-convexification]
+
+- id: lossless-convexification
+  term: lossless convexification
+  kind: method
+  short: |
+    Replacing a non-convex constraint by a convex relaxation that provably has the same optimal solution. For powered descent it turns the thrust annulus ρ₁ ≤ ‖T‖ ≤ ρ₂ into a convex cone using a slack variable Γ.
+  long: |
+    The lower bound on thrust magnitude makes the set of allowed thrust vectors an annulus (a shell), which is not convex. One introduces a slack $\Gamma$ with $\lVert\mathbf{T}\rVert \le \Gamma$, $\rho_1 \le \Gamma \le \rho_2$, and charges fuel for $\Gamma$ instead of $\lVert\mathbf{T}\rVert$. The relaxed problem is a second-order cone program, and Açıkmeşe and Ploen (2007), extended by Blackmore and others, proved that at its optimum $\lVert\mathbf{T}\rVert = \Gamma$, so the relaxed solution is feasible and optimal for the original problem. It underlies JPL's G-FOLD, flight-tested on Masten's Xombie in 2012–2013.
+  see: [convex-optimization, second-order-cone-program, bang-bang-control]
+
+- id: bang-bang-control
+  term: bang-bang control
+  aka: [bang–bang, max–min–max thrust]
+  kind: term
+  short: |
+    A control that sits at one bound or the other, switching between them, instead of taking intermediate values. Fuel-optimal landings are bang-bang in thrust magnitude: maximum, minimum, maximum (where some arcs may have zero length).
+  long: |
+    It arises whenever the cost and dynamics are linear in the control: Pontryagin's principle then chooses the control to minimize a linear function over the allowed set, and the minimum lies on a boundary. For powered descent the switching function involves the length of a costate vector that varies linearly in time; that length is a convex function of time, so it crosses its threshold at most twice, giving at most three arcs: max–min–max.
+  see: [lossless-convexification, optimal-control]
+
+- id: second-order-cone-program
+  term: second-order cone program
+  aka: [SOCP]
+  kind: method
+  short: |
+    A convex optimization problem with a linear cost and constraints of the form ‖Ax + b‖ ≤ cᵀx + d. It covers thrust-magnitude limits, pointing cones and glideslopes, and solves in milliseconds.
+  long: |
+    Each constraint says a vector (affine in the unknowns) lies inside a circular cone (an "ice-cream cone"). Linear and convex quadratic programs are special cases. Interior-point methods solve SOCPs reliably; embedded solvers such as ECOS, and custom code generated for a fixed problem structure, run on flight computers.
+  see: [convex-optimization, lossless-convexification, glideslope-constraint]
+
+- id: successive-convexification
+  term: successive convexification
+  aka: [SCvx, sequential convex programming]
+  kind: method
+  short: |
+    Solving a non-convex trajectory problem as a sequence of convex ones: linearize the dynamics about the last trajectory, solve the convex subproblem inside a trust region, and repeat until the trajectory stops changing.
+  long: |
+    Used for problems that cannot be made convex exactly, such as six-degree-of-freedom landing with attitude dynamics and aerodynamics. Each iteration is a fast SOCP; virtual controls and trust regions keep the subproblems feasible and the steps small. Its convergence guarantees are weaker than for a single convex problem, but in practice it usually converges in a handful of iterations.
+  see: [convex-optimization, lossless-convexification]
+
+- id: model-predictive-control
+  term: model predictive control
+  aka: [MPC, receding-horizon control]
+  kind: method
+  short: |
+    Solving an optimal-control problem again from the current state every cycle, applying only the first part of the solution, and repeating. It turns an open-loop optimizer into closed-loop feedback that respects constraints.
+  see: [convex-optimization, optimal-control]
+
+# ── booster-recovery ──────────────────────────────────────────────
+
+- id: boostback-burn
+  term: boostback burn
+  kind: term
+  short: |
+    A first-stage burn shortly after separation that cancels and reverses the stage's downrange velocity so that it falls back toward the launch site (or shortens its trip to a landing ship). It is the most expensive of the recovery burns.
+  long: |
+    For return-to-launch-site recovery it must remove the horizontal velocity at separation (typically over 1 km/s) and add a comparable return velocity, of order 1.5–2 km/s of Δv in all. Falcon 9 uses three engines for it. Partial boostbacks are flown on some missions that land at sea to bring the landing point closer to shore.
+  see: [return-to-launch-site, entry-burn, landing-burn]
+
+- id: entry-burn
+  term: entry burn
+  kind: term
+  short: |
+    A retrograde burn as a returning booster falls into the denser atmosphere, cutting its speed so that aerodynamic heating and loads on the way down stay survivable.
+  long: |
+    Stagnation heating scales roughly as $\sqrt{\rho}\,v^3$ and dynamic pressure as $\rho v^2$, so removing even a third of the speed before the dense air cuts peak heating by more than half. On Falcon 9 it uses three engines for roughly 15–30 s, and the exhaust plume also shields the engine section.
+  see: [stagnation-point-heating, boostback-burn, landing-burn]
+
+- id: landing-burn
+  term: landing burn
+  kind: term
+  short: |
+    The final burn that brings a returning stage from near-terminal speed to rest on the landing site. On Falcon 9 it is flown on one engine (sometimes starting on three) and timed to reach zero speed exactly at the ground, since the stage cannot hover.
+  see: [hoverslam, suicide-burn, polynomial-guidance]
+
+- id: return-to-launch-site
+  term: return to launch site
+  aka: [RTLS]
+  kind: term
+  short: |
+    Recovering a first stage by flying it back to a landing zone near the launch pad. It is the simplest option logistically, but it needs a boostback burn and therefore the largest propellant reserve and payload penalty.
+  see: [boostback-burn, droneship-landing, recovery-propellant-reserve]
+
+- id: droneship-landing
+  term: landing at sea
+  aka: [ship landing, droneship landing, ASDS]
+  kind: term
+  short: |
+    Landing a booster on an uncrewed ship stationed near where the stage would fall ballistically, hundreds of kilometers downrange ("drone ship" is the operator's name for the Falcon 9 landing ships). No boostback is needed, so the propellant reserve and payload penalty are much smaller than for RTLS.
+  see: [return-to-launch-site, entry-burn, landing-burn]
+
+- id: recovery-propellant-reserve
+  term: recovery propellant reserve
+  kind: term
+  short: |
+    Propellant left in a first stage at separation to fly it home. Because it is still aboard at staging, it raises the stage's burnout mass and costs payload through the rocket equation.
+  long: |
+    A reserve $m_r$ changes the first-stage mass ratio from $m_0/m_f$ to $m_0/(m_f + m_r)$. The payload cost per metric ton of reserve is well below one metric ton, because only part of the lost stage-1 Δv must be made up by the upper stage. For Falcon 9, published payloads (about 22.8 t expendable, about 17.5 t with a landing at sea) imply a reserve of a few tens of metric tons plus the mass of legs and grid fins.
+  see: [boostback-burn, rocket-equation, staging]
+
+- id: tower-catch
+  term: tower catch
+  kind: term
+  short: |
+    Recovering a booster by having arms on the launch tower grab it as it hovers beside the tower at the end of its landing burn, so that the booster needs no landing legs. It was first done with the Super Heavy booster in October 2024.
+  see: [return-to-launch-site, landing-burn]
+
+# ── entry-guidance ────────────────────────────────────────────────
+
+- id: entry-guidance
+  term: entry guidance
+  kind: method
+  short: |
+    The guidance that steers a lifting vehicle through atmospheric entry to a target, usually by rolling the lift vector, while keeping heating, deceleration and dynamic pressure within limits.
+  see: [bank-angle-modulation, drag-reference-profile, bank-reversal]
+
+- id: bank-angle-modulation
+  term: bank-angle modulation
+  kind: method
+  short: |
+    Controlling an entry vehicle's trajectory by rolling about its velocity vector: with bank angle φ, L cos φ acts in the vertical plane (setting range) and L sin φ sideways (setting cross-range).
+  long: |
+    The lift magnitude is fixed by the trim angle of attack, and only its direction is controlled. A bank of 0° lifts the vehicle up and stretches the range, 90° spends all the lift sideways, and 180° pushes the vehicle down. Apollo, the Shuttle and modern capsules all steered this way.
+  see: [lift-to-drag-ratio, bank-reversal, cross-range]
+
+- id: cross-range
+  term: cross-range
+  kind: term
+  short: |
+    How far sideways from its original ground track an entry vehicle can steer. It grows with the lift-to-drag ratio, from a few tens of kilometers for a capsule to about 2,000 km for the Space Shuttle.
+  see: [bank-angle-modulation, lift-to-drag-ratio]
+
+- id: drag-reference-profile
+  term: drag reference profile
+  aka: [drag-acceleration profile, drag tracking]
+  kind: method
+  short: |
+    A planned drag deceleration as a function of speed (or energy) for entry. Because the range flown equals ∫ v/D dv, choosing the drag profile sets the range, and guidance then tracks it by adjusting the bank angle.
+  long: |
+    With drag deceleration $D$ the dominant force, $dv/dt \approx -D$, so the range is $s = \int v\,dt = \int_{v_f}^{v_0} \frac{v}{D(v)}\,dv$. Shuttle entry guidance planned a drag profile built from segments (quadratic in speed, constant drag, linear in energy) that met the range to go while staying within the heating, load and equilibrium-glide limits, and then commanded $\cos\varphi$ to track it with a feedback loop.
+  see: [entry-guidance, bank-angle-modulation]
+
+- id: bank-reversal
+  term: bank reversal
+  aka: [roll reversal, S-turn]
+  kind: term
+  short: |
+    Rolling an entry vehicle through wings-level to the opposite bank angle, so that its sideways lift changes sign. A few reversals keep the cross-range error inside a corridor while the vertical lift needed for range is preserved.
+  see: [bank-angle-modulation, cross-range]

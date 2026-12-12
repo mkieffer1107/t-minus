@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 196">
+  <title>Four frames of the same loop of a capacitor and a coil. At t equals 0 the top plate is positive and no current flows. At a quarter period the capacitor is empty and the current is largest, with a magnetic field in the coil. At half a period the bottom plate is positive and no current flows. At three quarters of a period the current is largest in the opposite direction.</title>
+  <defs>
+    <marker id="ilc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ilc-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="ilc-a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <text x="80" y="26" text-anchor="middle" class="strong">t = 0</text>
+  <path class="ink" d="M35,92 V60 H125 V75 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 V150 H35 V118"/>
+  <line x1="21" y1="92" x2="49" y2="92" class="ink"/>
+  <line x1="21" y1="118" x2="49" y2="118" class="ink"/>
+  <text x="15" y="96" text-anchor="end" class="strong">+</text>
+  <text x="15" y="122" text-anchor="end" class="strong">−</text>
+  <line x1="29" y1="96" x2="29" y2="113" class="ink c1" marker-end="url(#ilc-a1)"/>
+  <line x1="41" y1="96" x2="41" y2="113" class="ink c1" marker-end="url(#ilc-a1)"/>
+  <text x="80" y="52" text-anchor="middle" class="quiet">i = 0</text>
+  <text x="80" y="180" text-anchor="middle" class="t1">energy in C</text>
+  <line x1="170" y1="40" x2="170" y2="160" class="faint"/>
+  <text x="250" y="26" text-anchor="middle" class="strong">t = T/4</text>
+  <path class="ink" d="M205,92 V60 H295 V75 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 V150 H205 V118"/>
+  <line x1="191" y1="92" x2="219" y2="92" class="ink"/>
+  <line x1="191" y1="118" x2="219" y2="118" class="ink"/>
+  <line x1="230" y1="60" x2="270" y2="60" class="ink" marker-end="url(#ilc-ah)"/>
+  <text x="250" y="50" text-anchor="middle" class="sym">i</text>
+  <line x1="318" y1="82" x2="318" y2="128" class="ink c2" marker-end="url(#ilc-a2)"/>
+  <text x="326" y="110" class="sym t2">B</text>
+  <text x="250" y="180" text-anchor="middle" class="t2">energy in L</text>
+  <line x1="340" y1="40" x2="340" y2="160" class="faint"/>
+  <text x="420" y="26" text-anchor="middle" class="strong">t = T/2</text>
+  <path class="ink" d="M375,92 V60 H465 V75 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 V150 H375 V118"/>
+  <line x1="361" y1="92" x2="389" y2="92" class="ink"/>
+  <line x1="361" y1="118" x2="389" y2="118" class="ink"/>
+  <text x="355" y="96" text-anchor="end" class="strong">−</text>
+  <text x="355" y="122" text-anchor="end" class="strong">+</text>
+  <line x1="369" y1="114" x2="369" y2="97" class="ink c1" marker-end="url(#ilc-a1)"/>
+  <line x1="381" y1="114" x2="381" y2="97" class="ink c1" marker-end="url(#ilc-a1)"/>
+  <text x="420" y="52" text-anchor="middle" class="quiet">i = 0</text>
+  <text x="420" y="180" text-anchor="middle" class="t1">energy in C</text>
+  <line x1="510" y1="40" x2="510" y2="160" class="faint"/>
+  <text x="590" y="26" text-anchor="middle" class="strong">t = 3T/4</text>
+  <path class="ink" d="M545,92 V60 H635 V75 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 V150 H545 V118"/>
+  <line x1="531" y1="92" x2="559" y2="92" class="ink"/>
+  <line x1="531" y1="118" x2="559" y2="118" class="ink"/>
+  <line x1="610" y1="60" x2="570" y2="60" class="ink" marker-end="url(#ilc-ah)"/>
+  <text x="590" y="50" text-anchor="middle" class="sym">i</text>
+  <line x1="658" y1="128" x2="658" y2="82" class="ink c2" marker-end="url(#ilc-a2)"/>
+  <text x="666" y="110" class="sym t2">B</text>
+  <text x="590" y="180" text-anchor="middle" class="t2">energy in L</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+  <title>One flyby of Jupiter seen two ways. On the left, in Jupiter's frame, the spacecraft swings round behind the planet on a hyperbola, arriving and leaving at the same speed v-infinity, 5.64 kilometers per second; only its direction turns, by 115.9 degrees. On the right, in the Sun's frame, each velocity is Jupiter's orbital velocity, 13.06 kilometers per second, plus the v-infinity vector. Before the flyby v-infinity points backward and the spacecraft moves at 7.4 kilometers per second; after it, v-infinity points forward and up, and the spacecraft moves at 16.3. The change between the two v-infinity vectors closes the triangle. All the possible outgoing v-infinity vectors end on a circle around the tip of Jupiter's velocity.</title>
+  <defs>
+    <marker id="vtr-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="vtr-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="vtr-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <text x="150" y="24" text-anchor="middle" class="tag">in Jupiter's frame</text>
+  <text x="510" y="24" text-anchor="middle" class="tag">in the Sun's frame</text>
+  <line x1="310" y1="40" x2="310" y2="310" class="faint"/>
+
+  <!-- planet frame -->
+  <path d="M277.8,253.1 L261.3,251.6 L247.6,250.2 L236.1,248.8 L226.3,247.5 L217.9,246.2 L210.6,245.0 L204.1,243.8 L198.4,242.6 L193.3,241.5 L188.8,240.4 L184.7,239.3 L180.9,238.3 L177.6,237.3 L174.5,236.3 L171.6,235.4 L169.0,234.4 L166.5,233.5 L164.3,232.6 L162.2,231.8 L160.2,230.9 L158.4,230.0 L156.7,229.2 L155.1,228.4 L153.6,227.6 L152.1,226.8 L150.8,226.0 L149.5,225.2 L148.3,224.4 L147.1,223.6 L146.0,222.9 L145.0,222.1 L144.0,221.4 L143.0,220.6 L142.1,219.9 L141.2,219.1 L140.4,218.4 L139.6,217.6 L138.8,216.9 L138.0,216.1 L137.3,215.4 L136.6,214.6 L136.0,213.9 L135.3,213.1 L134.7,212.4 L134.1,211.6 L133.5,210.8 L132.9,210.1 L132.4,209.3 L131.9,208.5 L131.4,207.7 L130.9,206.9 L130.4,206.0 L129.9,205.2 L129.5,204.4 L129.0,203.5 L128.6,202.6 L128.2,201.7 L127.8,200.8 L127.4,199.9 L127.0,198.9 L126.7,198.0 L126.3,197.0 L126.0,195.9 L125.7,194.9 L125.4,193.8 L125.1,192.7 L124.8,191.5 L124.6,190.3 L124.3,189.1 L124.1,187.8 L123.9,186.5 L123.7,185.1 L123.5,183.7 L123.4,182.2 L123.3,180.6 L123.2,179.0 L123.1,177.3 L123.1,175.5 L123.1,173.6 L123.1,171.5 L123.2,169.4 L123.3,167.1 L123.5,164.7 L123.7,162.1 L124.0,159.4 L124.4,156.4 L124.9,153.2 L125.5,149.7 L126.2,145.9 L127.0,141.7 L128.0,137.2 L129.2,132.1 L130.7,126.5 L132.4,120.1 L134.5,113.0 L137.0,104.9 L140.1,95.5 L143.9,84.5 L148.5,71.6 L154.4,56.1" class="ink c2" marker-end="url(#vtr-ah2)"/>
+  <circle cx="150" cy="196" r="8" class="tone1 ink"/>
+  <text x="164" y="200" class="quiet">Jupiter</text>
+  <line x1="277.8" y1="253.1" x2="243.8" y2="253.1" class="ink c2" marker-end="url(#vtr-ah2)"/>
+  <text x="267.8" y="271.1" text-anchor="middle" class="t2">v∞ in, 5.64</text>
+  <text x="164.4" y="60.1" class="t2">v∞ out, 5.64</text>
+  <line x1="40" y1="300" x2="96" y2="300" class="ink" marker-end="url(#vtr-ah)"/>
+  <text x="104" y="304" class="quiet">Jupiter's motion around the Sun</text>
+
+  <!-- Sun frame: velocity triangle -->
+  <circle cx="574.4" cy="262" r="87.4" class="faint dot"/>
+  <line x1="372" y1="262" x2="574.4" y2="262" class="ink" marker-end="url(#vtr-ah)"/>
+  <text x="530" y="282" text-anchor="middle">V<tspan dy="3" font-size="9">J</tspan><tspan dy="-3"> = 13.06</tspan></text>
+  <line x1="574.4" y1="262" x2="487.0" y2="262" class="ink c2" marker-end="url(#vtr-ah2)"/>
+  <line x1="574.4" y1="262" x2="612.6" y2="183.4" class="ink c2" marker-end="url(#vtr-ah2)"/>
+  <line x1="372" y1="256" x2="487.0" y2="256" class="ink c1" marker-end="url(#vtr-ah1)"/>
+  <line x1="372" y1="262" x2="612.6" y2="183.4" class="ink c1" marker-end="url(#vtr-ah1)"/>
+  <line x1="487.0" y1="262" x2="612.6" y2="183.4" class="thin dash"/>
+  <path d="M550.4,262 A24,24 0 0 1 584.9,240.4" class="thin"/>
+  <text x="568.4" y="232" text-anchor="middle" class="sym">δ</text>
+  <text x="429.5" y="279" text-anchor="middle" class="t1">before: 7.4</text>
+  <text x="470" y="214.7" text-anchor="middle" class="t1">after: 16.3</text>
+  <text x="512" y="236" class="sym">Δv</text>
+  <circle cx="372" cy="262" r="2.5" class="solid"/>
+  <text x="372" y="306" class="quiet">speeds in km/s</text>
+</svg>

@@ -1,0 +1,445 @@
+# Glossary entries for Orbits lessons 01–05 (batch orbits-1). See AUTHORING.md → Glossary.
+
+# ───────────── two-body-problem ─────────────
+
+- id: two-body-problem
+  term: two-body problem
+  kind: term
+  short: |
+    The motion of two point masses under their mutual gravity alone. It reduces exactly to one body moving in a fixed inverse-square field, $\ddot{\mathbf{r}} = -\mu\mathbf{r}/r^3$, and its solutions are the conic sections.
+  long: |
+    Subtracting the two bodies' equations of motion gives a single equation for their separation $\mathbf{r} = \mathbf{r}_2 - \mathbf{r}_1$:
+
+    $$\ddot{\mathbf{r}} = -\frac{\mu}{r^3}\,\mathbf{r}, \qquad \mu = G(m_1 + m_2)$$
+
+    while adding them shows that the center of mass (the [[barycentre]]) moves at constant velocity. For a spacecraft $m_2 \ll m_1$ and $\mu$ is in effect the planet's [[gravitational-parameter]].
+
+    The model neglects the planet's departure from a sphere, atmospheric drag, the pull of third bodies and radiation pressure. It is the starting point of orbital mechanics: real orbits are treated as two-body orbits that drift slowly under these smaller effects.
+  see: [central-force, conic-section, gravitational-parameter]
+
+- id: barycentre
+  term: barycenter
+  aka: [common center of mass]
+  kind: term
+  short: |
+    The center of mass of two or more bodies orbiting each other, which is the point they all in fact circle. The Earth–Moon barycenter lies about 4,700 km from the Earth's center, inside the Earth.
+  long: |
+    For two bodies a distance $d$ apart, the barycenter lies $d\,m_2/(m_1+m_2)$ from the larger body's center. Earth–Moon: about 4,700 km (inside the Earth). Pluto–Charon: about 2,100 km, outside Pluto. Sun–Jupiter: about 742,000 km, just outside the Sun's surface.
+
+    In the [[two-body-problem]] the barycenter moves at constant velocity, and each body traces a scaled copy of the relative orbit around it.
+  see: [two-body-problem, center-of-mass]
+
+- id: central-force
+  term: central force
+  kind: term
+  short: |
+    A force that always points along the line to a fixed center, with a size that depends only on the distance from it. Gravity from a spherical planet is one. It exerts no torque about the center, so angular momentum is conserved.
+  see: [specific-angular-momentum, keplers-second-law]
+
+- id: specific-angular-momentum
+  term: specific angular momentum
+  aka: [h]
+  kind: term
+  short: |
+    Angular momentum per unit mass of an orbiting body, $\mathbf{h} = \mathbf{r}\times\mathbf{v}$, in km²/s. Gravity exerts no torque about the planet's center, so $\mathbf{h}$ is constant along a coasting orbit; it is perpendicular to the orbital plane.
+  long: |
+    $$\mathbf{h} = \mathbf{r}\times\mathbf{v}, \qquad h = r v\cos\gamma = r^2\dot\theta$$
+
+    where $\gamma$ is the [[flight-path-angle]] and $\theta$ the polar angle in the orbital plane. Its direction fixes the [[orbital-plane]] (and so the [[inclination]] and [[right-ascension-of-ascending-node]]); its size fixes the [[semi-latus-rectum]], $p = h^2/\mu$.
+
+    A 400 km circular Earth orbit has $h \approx 51{,}950\,\text{km}^2/\text{s}$. At periapsis and apoapsis the velocity is horizontal, so $h = r_p v_p = r_a v_a$.
+
+    In this part $h$ is reserved for angular momentum; altitude is written $z$.
+  see: [specific-orbital-energy, keplers-second-law, angular-momentum]
+
+- id: specific-orbital-energy
+  term: specific orbital energy
+  aka: [ε, epsilon]
+  kind: equation
+  short: |
+    Kinetic plus potential energy per kilogram of an orbiting body, $\varepsilon = v^2/2 - \mu/r$. It is constant on a coasting orbit, negative for bound orbits, and depends only on the semi-major axis: $\varepsilon = -\mu/2a$.
+  long: |
+    $$\varepsilon = \frac{v^2}{2} - \frac{\mu}{r} = -\frac{\mu}{2a}$$
+
+    In km and km/s it comes out in km²/s², numerically equal to MJ/kg. A 400 km circular Earth orbit has $\varepsilon \approx -29.4\,\text{MJ/kg}$.
+
+    - $\varepsilon < 0$: a bound orbit, either a circle or an ellipse.
+    - $\varepsilon = 0$: a parabola, which escapes with no speed to spare.
+    - $\varepsilon > 0$: a hyperbola; far from the planet the body keeps the speed $v_\infty = \sqrt{2\varepsilon}$, the [[hyperbolic-excess-velocity]].
+
+    The second form, $-\mu/2a$, is derived in the lesson on the [[vis-viva-equation]].
+  see: [vis-viva-equation, orbital-energy, specific-angular-momentum]
+
+- id: orbital-plane
+  term: orbital plane
+  kind: term
+  short: |
+    The fixed plane, through the central body's center, in which a two-body orbit lies. It is perpendicular to the specific angular momentum $\mathbf{h}$, which gravity cannot change.
+  long: |
+    Because $\mathbf{r}\cdot(\mathbf{r}\times\mathbf{v}) = 0$ and $\mathbf{h}$ is constant, position and velocity always lie in the plane perpendicular to $\mathbf{h}$. The plane passes through the planet's center, not the launch site, so a rocket launched from latitude $\phi$ reaches an [[inclination]] of at least $\phi$ without a separate plane-change burn. The plane's orientation is given by two [[orbital-elements]]: inclination and [[right-ascension-of-ascending-node]].
+  see: [specific-angular-momentum, inclination]
+
+- id: keplers-second-law
+  term: Kepler's second law
+  aka: [law of equal areas, equal areas in equal times]
+  kind: law
+  formula: '\frac{dA}{dt} = \frac{h}{2} = \frac{r^2\dot\theta}{2} = \text{constant}'
+  short: |
+    The line from the central body to an orbiting body sweeps out equal areas in equal times. It is conservation of angular momentum in geometric form, and holds for any central force.
+  long: |
+    In polar coordinates $h = r^2\dot\theta$ and the area swept in time $dt$ is $\tfrac12 r^2\,d\theta$, so
+
+    $$\frac{dA}{dt} = \frac{h}{2} = \text{constant}$$
+
+    Consequences: a spacecraft moves fastest at periapsis and slowest at apoapsis, with $v_a/v_p = r_p/r_a$; and the period of an ellipse is its area divided by $h/2$, which leads to [[keplers-third-law]]. Kepler found it in 1602 from Tycho Brahe's observations of Mars.
+  see: [specific-angular-momentum, keplers-first-law, keplers-third-law]
+
+# ───────────── conic-orbits ─────────────
+
+- id: orbit-equation
+  term: orbit equation
+  aka: [conic equation, trajectory equation]
+  kind: equation
+  short: |
+    The shape of every two-body orbit: $r = p/(1 + e\cos\nu)$, where $p$ is the semi-latus rectum, $e$ the eccentricity and $\nu$ the true anomaly measured from periapsis.
+  long: |
+    $$r = \frac{p}{1 + e\cos\nu}, \qquad p = \frac{h^2}{\mu}$$
+
+    It comes from the radial equation of motion with the substitution $u = 1/r$ and angle as the independent variable, which gives an undamped harmonic oscillator, $u'' + u = \mu/h^2$. The solution is a constant plus a cosine; the constant gives $p$ and the cosine's amplitude gives $e$.
+
+    Because the oscillator's frequency is exactly 1, bound orbits close on themselves, a property peculiar to the inverse-square law. The curve is a [[conic-section]] with the central body at a focus.
+  see: [eccentricity, semi-latus-rectum, true-anomaly, keplers-first-law]
+
+- id: conic-section
+  term: conic section
+  aka: [conic]
+  kind: term
+  short: |
+    A curve made by slicing a cone with a plane: circle, ellipse, parabola or hyperbola. Every two-body orbit is one, with the central body at a focus; the eccentricity says which.
+  long: |
+    | $e$ | Curve | Energy |
+    |:--:|:--:|:--:|
+    | 0 | circle | $\varepsilon < 0$ |
+    | 0–1 | ellipse | $\varepsilon < 0$ |
+    | 1 | parabola | $\varepsilon = 0$ |
+    | > 1 | hyperbola | $\varepsilon > 0$ |
+  see: [orbit-equation, eccentricity]
+
+- id: eccentricity
+  term: eccentricity
+  aka: [e]
+  kind: term
+  short: |
+    The number $e$ that sets an orbit's shape: 0 for a circle, between 0 and 1 for an ellipse, exactly 1 for a parabola, above 1 for a hyperbola. For an ellipse, $e = (r_a - r_p)/(r_a + r_p)$.
+  long: |
+    It can be found in several ways:
+
+    $$e = \frac{r_a - r_p}{r_a + r_p} = 1 - \frac{r_p}{a} = \sqrt{1 + \frac{2\varepsilon h^2}{\mu^2}}$$
+
+    The last form gives $e$ from the energy and angular momentum at any single point. Typical values: geostationary ≈ 0, ISS ≈ 0.001, the Moon 0.055, a geostationary transfer orbit ≈ 0.73, Molniya ≈ 0.74. The eccentricity vector, pointing at periapsis with length $e$, is $\mathbf{e} = \mathbf{v}\times\mathbf{h}/\mu - \hat{\mathbf{r}}$.
+  see: [orbit-equation, semi-major-axis, conic-section]
+
+- id: semi-major-axis
+  term: semi-major axis
+  aka: [a]
+  kind: term
+  short: |
+    Half the longest diameter of an elliptical orbit, $a = (r_p + r_a)/2$. It alone fixes the orbit's energy, $\varepsilon = -\mu/2a$, and its period, $T = 2\pi\sqrt{a^3/\mu}$. Hyperbolas have $a < 0$.
+  long: |
+    $$a = \frac{r_p + r_a}{2} = \frac{p}{1 - e^2}, \qquad r_p = a(1-e), \quad r_a = a(1+e)$$
+
+    It is the most important dimension of an orbit, because the energy and the period depend on $a$ and on nothing else ([[vis-viva-equation]], [[keplers-third-law]]). For a hyperbola the same formulas work with $a$ negative.
+  see: [eccentricity, vis-viva-equation, keplers-third-law]
+
+- id: semi-latus-rectum
+  term: semi-latus rectum
+  aka: [p, parameter of the conic]
+  kind: term
+  short: |
+    The radius of an orbit at true anomaly 90°, written $p$: half the chord through the focus perpendicular to the long axis. It is set by angular momentum alone, $p = h^2/\mu$.
+  long: |
+    $$p = \frac{h^2}{\mu} = a(1 - e^2) = r_p(1 + e)$$
+
+    It is the numerator of the [[orbit-equation]] $r = p/(1 + e\cos\nu)$, and unlike $a$ it stays finite for a parabola.
+  see: [orbit-equation, specific-angular-momentum]
+
+- id: periapsis
+  term: periapsis
+  aka: [perigee, perihelion, perilune, periselene, pericenter]
+  kind: term
+  short: |
+    The point of an orbit closest to the central body, at true anomaly 0, radius $r_p = a(1-e)$. Around the Earth it is called perigee, around the Sun perihelion, around the Moon perilune. The spacecraft is fastest there.
+  see: [apoapsis, line-of-apsides, true-anomaly]
+
+- id: apoapsis
+  term: apoapsis
+  aka: [apogee, aphelion, apolune, apocenter]
+  kind: term
+  short: |
+    The point of an elliptical orbit farthest from the central body, at true anomaly 180°, radius $r_a = a(1+e)$. Around the Earth it is apogee. The spacecraft is slowest there; open orbits have none.
+  see: [periapsis, line-of-apsides]
+
+- id: line-of-apsides
+  term: line of apsides
+  aka: [apse line, apsidal line]
+  kind: term
+  short: |
+    The line through periapsis, the central body and apoapsis: the long axis of an elliptical orbit. Its direction within the orbital plane is the argument of periapsis.
+  see: [periapsis, apoapsis, argument-of-periapsis]
+
+- id: true-anomaly
+  term: true anomaly
+  aka: [ν, nu]
+  kind: term
+  short: |
+    The angle $\nu$, measured at the central body in the direction of motion, from periapsis to the orbiting object's current position. It is the angle in the orbit equation $r = p/(1 + e\cos\nu)$.
+  long: |
+    "Anomaly" is the old astronomers' word for an angle that describes position along an orbit. The true anomaly is the geometric one; it does not advance uniformly in time. Its relatives, the [[eccentric-anomaly]] and the [[mean-anomaly]], connect it to time through [[keplers-equation]].
+
+    $$\tan\frac{\nu}{2} = \sqrt{\frac{1+e}{1-e}}\,\tan\frac{E}{2}$$
+  see: [orbit-equation, eccentric-anomaly, mean-anomaly]
+
+- id: keplers-first-law
+  term: Kepler's first law
+  aka: [law of ellipses]
+  kind: law
+  short: |
+    Planets, and any body bound to another by gravity, move on ellipses with the central body at one focus. It is the bound ($e < 1$) case of the orbit equation.
+  long: |
+    Kepler published it in 1609 from Tycho Brahe's observations of Mars. Newton showed in 1687 that an inverse-square force produces exactly this, and that unbound orbits are parabolas and hyperbolas. In the two-body problem the "central body" is really the [[barycentre]], but for spacecraft the difference is negligible.
+  see: [orbit-equation, keplers-second-law, keplers-third-law]
+
+# ───────────── vis-viva ─────────────
+
+- id: vis-viva-equation
+  term: vis-viva equation
+  aka: [vis viva]
+  kind: equation
+  short: |
+    The speed of an orbiting body at radius $r$: $v^2 = \mu(2/r - 1/a)$, where $a$ is the orbit's semi-major axis. It is energy conservation with $\varepsilon = -\mu/2a$.
+  long: |
+    $$v^2 = \mu\left(\frac{2}{r} - \frac{1}{a}\right)$$
+
+    Special cases: $r = a$ gives the circular speed $\sqrt{\mu/r}$; $a \to \infty$ gives the escape speed $\sqrt{2\mu/r}$; $a < 0$ (hyperbola) gives $v^2 = v_\text{esc}^2 + v_\infty^2$.
+
+    It needs neither the eccentricity nor the direction of motion, only the present radius and the size of the orbit, and for that reason it is the formula used most in mission design. *Vis viva*, "living force", is Leibniz's name for $mv^2$.
+  see: [orbital-energy, specific-orbital-energy, semi-major-axis]
+
+- id: orbital-energy
+  term: orbital energy
+  aka: [energy–semi-major-axis relation]
+  kind: equation
+  short: |
+    The specific energy of a two-body orbit expressed through its size: $\varepsilon = -\mu/2a$. Orbits with the same semi-major axis have the same energy, whatever their eccentricity.
+  long: |
+    $$\varepsilon = \frac{v^2}{2} - \frac{\mu}{r} = -\frac{\mu}{2a}$$
+
+    It follows from $\varepsilon = -\mu(1-e^2)/2p$ and $p = a(1-e^2)$. Raising the energy increases $a$ and the period; lowering it reduces both. For hyperbolas $a < 0$ and $\varepsilon > 0$. See [[specific-orbital-energy]] for the general definition.
+  see: [specific-orbital-energy, vis-viva-equation]
+
+- id: circular-velocity
+  term: circular velocity
+  aka: [circular speed, v_circ]
+  kind: term
+  short: |
+    The speed needed for a circular orbit at radius $r$: $v_\text{circ} = \sqrt{\mu/r}$. About 7.67 km/s at 400 km above the Earth and 3.07 km/s at geostationary radius. The same quantity as the circular orbit speed.
+  see: [circular-orbit-speed, vis-viva-equation, escape-velocity]
+
+- id: orbital-period
+  term: orbital period
+  aka: [period, T]
+  kind: term
+  short: |
+    The time for one complete revolution on a closed orbit, $T = 2\pi\sqrt{a^3/\mu}$. It depends only on the semi-major axis: 92.4 min for a 400 km circular Earth orbit, one sidereal day (86,164 s) at geostationary radius.
+  see: [keplers-third-law, mean-motion, semi-major-axis]
+
+- id: keplers-third-law
+  term: Kepler's third law
+  aka: [harmonic law, T² ∝ a³]
+  kind: law
+  short: |
+    The square of an orbit's period is proportional to the cube of its semi-major axis: $T^2 = 4\pi^2 a^3/\mu$. Eccentricity does not enter.
+  long: |
+    $$T = 2\pi\sqrt{\frac{a^3}{\mu}}, \qquad \mu = G(m_1 + m_2)$$
+
+    It follows by dividing the area of the ellipse, $\pi a b$, by the constant areal rate $h/2$, with $b = a\sqrt{1-e^2}$ and $h = \sqrt{\mu a(1-e^2)}$; the eccentricity cancels.
+
+    Kepler found $T^2 \propto a^3$ for the planets in 1619. Newton's form shows a small dependence on the orbiting mass through $\mu$, which is negligible for spacecraft and is used to measure the masses of binary stars.
+  see: [orbital-period, keplers-second-law, semi-major-axis]
+
+- id: hyperbolic-excess-velocity
+  term: hyperbolic excess velocity
+  aka: [v-infinity, v∞, excess speed]
+  kind: term
+  short: |
+    The speed an escaping body keeps once it is far from the planet, $v_\infty = \sqrt{2\varepsilon} = \sqrt{-\mu/a}$. At any radius on the hyperbola, $v^2 = v_\text{esc}^2 + v_\infty^2$.
+  long: |
+    $$v_\infty^2 = 2\varepsilon = -\frac{\mu}{a}, \qquad v^2 = \frac{2\mu}{r} + v_\infty^2$$
+
+    It is the quantity interplanetary missions are specified in: an Earth–Mars Hohmann transfer needs $v_\infty \approx 2.94\,\text{km/s}$ at departure, which from a 400 km parking orbit takes a burn of about 3.6 km/s. Launch-vehicle performance is quoted in terms of $C_3 = v_\infty^2$, in km²/s². It is the squares of the speeds that combine, not the speeds themselves.
+  see: [vis-viva-equation, escape-velocity, specific-orbital-energy]
+
+# ───────────── orbital-elements ─────────────
+
+- id: orbital-elements
+  term: orbital elements
+  aka: [classical orbital elements, Keplerian elements, COEs]
+  kind: term
+  short: |
+    Six numbers that fix a two-body orbit and the spacecraft's place on it: semi-major axis $a$, eccentricity $e$, inclination $i$, right ascension of the ascending node $\Omega$, argument of periapsis $\omega$, and true anomaly $\nu$ (or mean anomaly at an epoch).
+  long: |
+    | Element | Meaning |
+    |:--|:--|
+    | $a$ | size; fixes energy and period |
+    | $e$ | shape |
+    | $i$ | tilt of the orbital plane to the equator |
+    | $\Omega$ | angle from the vernal equinox to the ascending node, in the equator |
+    | $\omega$ | angle from the ascending node to periapsis, in the orbit plane |
+    | $\nu$ | angle from periapsis to the spacecraft |
+
+    They carry the same information as the [[orbital-state-vector]], but five of them are constant on an unperturbed orbit. The orientation angles are a 3-1-3 Euler sequence: $\mathbf{r} = R_z(\Omega)R_x(i)R_z(\omega)\,\mathbf{r}_{pf}$. They become singular for circular ($\omega$ undefined) and equatorial ($\Omega$ undefined) orbits, where non-singular sets are used instead.
+  see: [orbital-state-vector, inclination, right-ascension-of-ascending-node, argument-of-periapsis, true-anomaly]
+
+- id: orbital-state-vector
+  term: state vector
+  aka: [orbital state vector, r and v, Cartesian state]
+  kind: term
+  short: |
+    The position $\mathbf{r}$ and velocity $\mathbf{v}$ of a spacecraft at one instant, six numbers in all. They are enough to predict the whole two-body orbit, and can be converted to and from the six orbital elements.
+  long: |
+    Navigation systems measure and propagate state vectors, while people find elements easier to interpret. The conversion from $(\mathbf{r}, \mathbf{v})$ starts with $\mathbf{h} = \mathbf{r}\times\mathbf{v}$ (giving $i$), the node vector $\hat{\mathbf{z}}\times\mathbf{h}$ (giving $\Omega$), the eccentricity vector $\mathbf{v}\times\mathbf{h}/\mu - \hat{\mathbf{r}}$ (giving $e$ and $\omega$) and the energy (giving $a$).
+  see: [orbital-elements, specific-angular-momentum]
+
+- id: inclination
+  term: inclination
+  aka: [i]
+  kind: term
+  short: |
+    The tilt of an orbital plane to the equator, $i$, from 0° to 180°: the angle between the orbit's angular momentum and the planet's spin axis. Below 90° the orbit is prograde, above 90° retrograde. The ground track reaches latitudes up to $i$.
+  long: |
+    $$\cos i = \frac{h_z}{h}$$
+
+    Examples: geostationary ≈ 0°; ISS 51.6°; Molniya 63.4°; sun-synchronous ≈ 97–99° (slightly retrograde). A launch from latitude $\phi$ reaches $i \ge \phi$ directly; changing the inclination afterward is among the most expensive maneuvers in spaceflight.
+  see: [orbital-elements, orbital-plane, ascending-node]
+
+- id: ascending-node
+  term: ascending node
+  aka: [node, line of nodes]
+  kind: term
+  short: |
+    The point where an orbit crosses the equatorial plane heading north. The descending node is the southbound crossing; the line through both and the planet's center is the line of nodes.
+  see: [right-ascension-of-ascending-node, inclination, argument-of-periapsis]
+
+- id: right-ascension-of-ascending-node
+  term: right ascension of the ascending node
+  aka: [RAAN, Ω, longitude of the ascending node]
+  kind: term
+  short: |
+    The angle $\Omega$, measured eastward in the equatorial plane from the vernal-equinox direction to the ascending node. With the inclination it fixes the orientation of the orbital plane in space.
+  long: |
+    Computed from the node vector $\mathbf{n} = \hat{\mathbf{z}}\times\mathbf{h}$: $\cos\Omega = n_x/n$, with $\Omega > 180°$ when $n_y < 0$. Undefined for equatorial orbits. For inclined orbits the Earth's equatorial bulge makes it drift steadily, and sun-synchronous orbits are designed around that drift.
+  see: [ascending-node, vernal-equinox, inclination]
+
+- id: argument-of-periapsis
+  term: argument of periapsis
+  aka: [argument of perigee, ω]
+  kind: term
+  short: |
+    The angle $\omega$, measured in the orbital plane in the direction of motion, from the ascending node to periapsis. It says where the long axis of the ellipse points within its plane.
+  long: |
+    $\cos\omega = \mathbf{n}\cdot\mathbf{e}/(ne)$, with $\omega > 180°$ when periapsis is south of the equator ($e_z < 0$). Undefined for circular orbits. Molniya orbits use $\omega = 270°$, which puts perigee at the southernmost point and apogee at the northernmost.
+  see: [line-of-apsides, ascending-node, orbital-elements]
+
+- id: argument-of-latitude
+  term: argument of latitude
+  aka: [u]
+  kind: term
+  short: |
+    The angle $u = \omega + \nu$ in the orbital plane from the ascending node to the spacecraft. It stays defined on circular orbits, and gives the latitude through $\sin\phi = \sin i\sin u$.
+  see: [argument-of-periapsis, true-anomaly, ground-track]
+
+- id: vernal-equinox
+  term: vernal equinox direction
+  aka: [♈, first point of Aries, March equinox direction]
+  kind: term
+  short: |
+    The direction from the Earth to the Sun at the March equinox, where the equator and the ecliptic cross. It is the $x$ axis of the equatorial inertial frame and the zero point for right ascension.
+  long: |
+    The symbol ♈ is the ram of Aries, where the direction pointed two thousand years ago; precession of the Earth's axis has since moved it into Pisces, at about 50 arcseconds a year. Precise work therefore names the epoch of the frame (J2000, or the modern ICRF), but for orbit geometry it is a fixed direction among the stars.
+  see: [right-ascension-of-ascending-node, orbital-elements]
+
+- id: ground-track
+  term: ground track
+  aka: [sub-satellite track]
+  kind: term
+  short: |
+    The path traced on the planet's surface by the point directly beneath a spacecraft. It stays between latitudes $\pm i$ and shifts west by $360° \times T/T_\text{sid}$ each orbit as the planet turns underneath.
+  long: |
+    Latitude: $\sin\phi = \sin i\sin u$, with $u$ the [[argument-of-latitude]]. Longitude: the orbit's own eastward progress minus the planet's rotation. A 400 km orbit shifts about 23° per revolution, and makes roughly 15½ revolutions a day. If the period divides a whole number of sidereal days, the track repeats. Geostationary satellites have a track that is a single point; inclined geosynchronous ones trace a figure of eight.
+  see: [inclination, argument-of-latitude, orbital-period]
+
+# ───────────── keplers-equation ─────────────
+
+- id: keplers-equation
+  term: Kepler's equation
+  kind: equation
+  short: |
+    $M = E - e\sin E$: the link between time (through the mean anomaly $M$) and position (through the eccentric anomaly $E$) on an elliptical orbit. It has no closed-form solution for $E$ and is solved numerically, usually by Newton's method.
+  long: |
+    $$M = E - e\sin E, \qquad M = n(t - t_p), \qquad n = \sqrt{\mu/a^3}$$
+
+    It comes from Kepler's second law: the area swept from periapsis, computed with the auxiliary circle, is $\tfrac12 ab(E - e\sin E)$, and area is proportional to time.
+
+    - Position → time: $\nu \to E \to M \to t$, all closed-form.
+    - Time → position: solve for $E$ by [[newtons-method]], $E_{k+1} = E_k - (E_k - e\sin E_k - M)/(1 - e\cos E_k)$, starting from $E_0 = M + e\sin M$ (or $\pi$ for $e \gtrsim 0.9$).
+
+    Angles must be in radians. Hyperbolic orbits use $M_h = e\sinh F - F$.
+  see: [mean-anomaly, eccentric-anomaly, true-anomaly, time-of-flight]
+
+- id: mean-anomaly
+  term: mean anomaly
+  aka: [M]
+  kind: term
+  short: |
+    $M = n(t - t_p)$: the time since periapsis expressed as an angle, growing uniformly through 360° per orbit. It is where a satellite on a circular orbit of the same period would be, not where the real one is.
+  see: [mean-motion, keplers-equation, eccentric-anomaly]
+
+- id: eccentric-anomaly
+  term: eccentric anomaly
+  aka: [E]
+  kind: term
+  short: |
+    The angle $E$, measured at the center of the ellipse, from periapsis to the point on the auxiliary circle (radius $a$) directly above or below the spacecraft. It links time to position through Kepler's equation.
+  long: |
+    $$r = a(1 - e\cos E), \qquad \tan\frac{\nu}{2} = \sqrt{\frac{1+e}{1-e}}\,\tan\frac{E}{2}$$
+
+    In the focus-centered frame the spacecraft is at $x = a(\cos E - e)$, $y = b\sin E$. $E$ equals the true anomaly at periapsis and apoapsis and lies between the mean and true anomalies elsewhere.
+  see: [keplers-equation, true-anomaly, mean-anomaly]
+
+- id: mean-motion
+  term: mean motion
+  aka: [n]
+  kind: term
+  short: |
+    The average angular rate of an orbit, $n = 2\pi/T = \sqrt{\mu/a^3}$, in rad/s (or revolutions per day, as published orbit data quote it). It is the rate at which the mean anomaly grows.
+  see: [mean-anomaly, orbital-period]
+
+- id: newtons-method
+  term: Newton's method
+  aka: [Newton–Raphson method]
+  kind: method
+  short: |
+    An iterative root-finder: to solve $f(x) = 0$, replace $f$ by its tangent line at the current guess and jump to where that line crosses zero, $x_{k+1} = x_k - f(x_k)/f'(x_k)$. Near the root the number of correct digits roughly doubles each step.
+  long: |
+    It is the first-order Taylor expansion used as a solver. Convergence is quadratic when the start is close enough and $f'$ is not near zero; a poor start can wander or diverge, so practical codes choose the start with care and cap the iterations.
+
+    In orbital mechanics its classic use is [[keplers-equation]], where $f(E) = E - e\sin E - M$ and $f'(E) = 1 - e\cos E > 0$ for ellipses, so three or four steps from $E_0 = M + e\sin M$ reach machine precision. The same method appears in guidance, trajectory targeting and circuit simulation.
+  see: [keplers-equation, linearization, taylor-series]
+
+- id: time-of-flight
+  term: time of flight
+  aka: [TOF]
+  kind: term
+  short: |
+    The time to travel between two points of an orbit. Between true anomalies $\nu_1$ and $\nu_2$ it is $(M_2 - M_1)/n$, with each $M$ found from $\nu$ through the eccentric anomaly; add a period if the path passes periapsis.
+  see: [keplers-equation, mean-anomaly, mean-motion]

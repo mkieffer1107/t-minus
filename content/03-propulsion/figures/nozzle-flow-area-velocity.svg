@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250">
+  <title>Two ducts, each with three parcels of gas of equal mass moving left to right and speeding up. In the subsonic duct the walls converge: the gas barely changes density, so each parcel becomes longer and narrower. In the supersonic duct the walls diverge: the density falls faster than the speed rises, so each parcel needs more room in both length and cross-section.</title>
+  <defs>
+    <marker id="ah-nav" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <text x="30" y="24" class="tag">subsonic, M &lt; 1</text>
+  <text x="370" y="24" class="tag">supersonic, M &gt; 1</text>
+
+  <!-- subsonic: converging duct -->
+  <line x1="30" y1="40" x2="310" y2="80" class="ink"/>
+  <line x1="30" y1="180" x2="310" y2="140" class="ink"/>
+  <g class="f1 wash">
+    <path d="M60,44.3 L80,47.1 L80,172.9 L60,175.7 Z"/>
+    <path d="M150,57.1 L178,61.1 L178,158.9 L150,162.9 Z"/>
+    <path d="M250,71.4 L288,76.9 L288,143.1 L250,148.6 Z"/>
+  </g>
+  <g class="thin c1">
+    <path d="M60,44.3 L80,47.1 L80,172.9 L60,175.7 Z"/>
+    <path d="M150,57.1 L178,61.1 L178,158.9 L150,162.9 Z"/>
+    <path d="M250,71.4 L288,76.9 L288,143.1 L250,148.6 Z"/>
+  </g>
+  <g class="ink" marker-end="url(#ah-nav)">
+    <line x1="60" y1="200" x2="80" y2="200"/>
+    <line x1="150" y1="200" x2="180" y2="200"/>
+    <line x1="250" y1="200" x2="292" y2="200"/>
+  </g>
+  <text x="30" y="204" class="sym">v</text>
+  <text x="170" y="232" text-anchor="middle">narrowing speeds it up</text>
+
+  <!-- supersonic: diverging duct -->
+  <line x1="370" y1="80" x2="650" y2="40" class="ink"/>
+  <line x1="370" y1="140" x2="650" y2="180" class="ink"/>
+  <g class="f1 wash">
+    <path d="M390,77.1 L400,75.7 L400,144.3 L390,142.9 Z"/>
+    <path d="M480,64.3 L498,61.7 L498,158.3 L480,155.7 Z"/>
+    <path d="M580,50 L612,45.4 L612,174.6 L580,170 Z"/>
+  </g>
+  <g class="thin c1">
+    <path d="M390,77.1 L400,75.7 L400,144.3 L390,142.9 Z"/>
+    <path d="M480,64.3 L498,61.7 L498,158.3 L480,155.7 Z"/>
+    <path d="M580,50 L612,45.4 L612,174.6 L580,170 Z"/>
+  </g>
+  <g class="ink" marker-end="url(#ah-nav)">
+    <line x1="390" y1="200" x2="412" y2="200"/>
+    <line x1="480" y1="200" x2="512" y2="200"/>
+    <line x1="580" y1="200" x2="624" y2="200"/>
+  </g>
+  <text x="510" y="232" text-anchor="middle">widening speeds it up</text>
+  <text x="340" y="114" text-anchor="middle" class="quiet">equal</text>
+  <text x="340" y="128" text-anchor="middle" class="quiet">masses</text>
+</svg>

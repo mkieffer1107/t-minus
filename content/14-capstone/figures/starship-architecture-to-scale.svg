@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440">
+  <title>Four vehicles drawn to one scale with a 50 meter scale bar. Saturn V, about 111 meters and 2,970 metric tons. The Space Shuttle stack, about 56 meters and 2,030 tons, with the orbiter on the side of the external tank and a solid booster in front. Falcon 9, 70 meters and 549 tons, a thin cylinder. Starship, about 121 meters and 5,000 tons, a 9 meter cylinder with the booster below and the ship above.</title>
+
+  <line x1="30" y1="392" x2="660" y2="392" class="faint"/>
+
+  <!-- Saturn V: S-IC and S-II 10.1 m, S-IVB 6.6 m, then the spacecraft and escape tower -->
+  <g class="tone1 ink">
+    <rect x="85.9" y="274.4" width="28.3" height="117.6"/>
+    <rect x="85.9" y="204.4" width="28.3" height="70"/>
+    <path d="M85.9,204.4 L114.1,204.4 L109.2,196 L90.8,196 Z"/>
+    <rect x="90.8" y="145.6" width="18.4" height="50.4"/>
+    <path d="M90.8,145.6 L109.2,145.6 L105.4,117.6 L94.6,117.6 Z"/>
+    <path d="M94.6,117.6 L105.4,117.6 L100,107.8 Z"/>
+  </g>
+  <line x1="100" y1="107.8" x2="100" y2="82.3" class="ink"/>
+  <path d="M85.9,392 L80,392 L85.9,372 M114.1,392 L120,392 L114.1,372" class="ink"/>
+
+  <!-- Space Shuttle: external tank, one solid booster in front, orbiter on the side -->
+  <path d="M228.3,366.2 L228.3,266 C228.3,250 234,240 240,234.9 C246,240 251.7,250 251.7,266 L251.7,366.2 Z" class="tone1 ink"/>
+  <path d="M251.7,380.8 L251.7,290 C251.7,282 256,277.2 261,277.2 C265,277.2 266.6,284 266.6,292 L266.6,380.8 Z" class="tone1 ink"/>
+  <path d="M266.6,372 L284,352 L284,346 L266.6,352" class="tone1 ink"/>
+  <path d="M234.8,392 L234.8,276 L240,264.6 L245.2,276 L245.2,392 Z" class="tone2 ink"/>
+
+  <!-- Falcon 9: 3.66 m body, 5.2 m fairing -->
+  <rect x="384.9" y="232.4" width="10.2" height="159.6" class="tone1 ink"/>
+  <line x1="384.9" y1="276.6" x2="395.1" y2="276.6" class="ink"/>
+  <path d="M382.7,232.4 L397.3,232.4 L397.3,214 C397.3,204 393,198 390,196 C387,198 382.7,204 382.7,214 Z" class="tone1 ink"/>
+  <path d="M384.9,392 L380,392 M395.1,392 L400,392" class="ink"/>
+
+  <!-- Starship: 9 m stack, booster below, ship above -->
+  <rect x="507.4" y="193.2" width="25.2" height="198.8" class="tone1 ink"/>
+  <rect x="507.4" y="187.6" width="25.2" height="5.6" class="tone2 ink"/>
+  <path d="M507.4,187.6 L507.4,89.6 C507.4,72 513,60 520,53.2 C527,60 532.6,72 532.6,89.6 L532.6,187.6 Z" class="tone1 ink"/>
+  <path d="M507.4,180 L502,180 L502,160 L507.4,156 M532.6,180 L538,180 L538,160 L532.6,156" class="ink"/>
+  <path d="M509,92 L504,94 L504,104 L507.4,104 M531,92 L536,94 L536,104 L532.6,104" class="ink"/>
+
+  <!-- scale bar: 50 m -->
+  <line x1="620" y1="392" x2="620" y2="252" class="thin"/>
+  <line x1="614" y1="392" x2="626" y2="392" class="thin"/>
+  <line x1="614" y1="252" x2="626" y2="252" class="thin"/>
+  <text x="630" y="326" class="num">50 m</text>
+
+  <!-- labels -->
+  <text x="100" y="412" text-anchor="middle" class="strong">Saturn V</text>
+  <text x="100" y="428" text-anchor="middle" class="num">≈ 111 m · 2,970 t</text>
+  <text x="252" y="412" text-anchor="middle" class="strong">Space Shuttle</text>
+  <text x="252" y="428" text-anchor="middle" class="num">≈ 56 m · 2,030 t</text>
+  <text x="390" y="412" text-anchor="middle" class="strong">Falcon 9</text>
+  <text x="390" y="428" text-anchor="middle" class="num">70 m · 549 t</text>
+  <text x="520" y="412" text-anchor="middle" class="strong t1">Starship</text>
+  <text x="520" y="428" text-anchor="middle" class="num">≈ 121 m · 5,000 t</text>
+  <text x="546" y="130" class="quiet">ship</text>
+  <text x="546" y="300" class="quiet">booster</text>
+</svg>

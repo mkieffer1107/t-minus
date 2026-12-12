@@ -1,0 +1,64 @@
+/*
+ * The isometric kit (iso-kit.ts, iso.css) brings its own grey tokens. Here they are tied to the
+ * course's paper-and-ink tokens, so an isometric figure sits on the page like any other figure
+ * and follows the theme. One colour is allowed in a drawing: the part the reader has selected
+ * ("lit") is inked in the first series colour, as everywhere else in the figures.
+ */
+.iso {
+  --anatomy-page: var(--bg);
+  --anatomy-card: var(--bg);
+  --anatomy-paper: var(--bg);
+  --anatomy-text: var(--text-2);
+  --anatomy-strong: var(--text);
+  --anatomy-muted: var(--text-3);
+  --anatomy-mono: var(--font-mono);
+  --anatomy-lit: var(--w-1);
+  --anatomy-red: var(--w-1);
+  --anatomy-blue: var(--w-2);
+  --anatomy-green: var(--w-3);
+  --anatomy-weight: 0.7px;
+  --anatomy-lift: none;
+}
+
+/* Paper: ink on warm off-white. Faces are a little lighter than the page; shade steps stay warm. */
+:root .iso,
+:root[data-theme="paper"] .iso {
+  --anatomy-face: #fdfcfa;
+  --anatomy-top: #fdfcfa;
+  --anatomy-shade-0: #dcd9d1;
+  --anatomy-shade-1: #e4e1d9;
+  --anatomy-shade-2: #ebe8e1;
+  --anatomy-shade-3: #f1eee8;
+  --anatomy-lit-top: #ffffff;
+  --anatomy-lit-shade: #f3e9e2;
+  --anatomy-hi: #24231f;
+  --anatomy-mid: #85827a;
+  --anatomy-lo: #b1aea6;
+  --anatomy-faint: #d3d0c8;
+  --anatomy-dot: #3a3935;
+  --anatomy-halo: #8f8b80;
+  --anatomy-halo-opacity: 0.22;
+}
+
+/* Night: the same drawing with the lights off. */
+:root[data-theme="night"] .iso {
+  --anatomy-face: #1b1c1c;
+  --anatomy-top: #1e1f1f;
+  --anatomy-shade-0: #0e0f0f;
+  --anatomy-shade-1: #121313;
+  --anatomy-shade-2: #161717;
+  --anatomy-shade-3: #191a1a;
+  --anatomy-lit-top: #2a2623;
+  --anatomy-lit-shade: #211d1b;
+  --anatomy-hi: #d8d5ce;
+  --anatomy-mid: #73716c;
+  --anatomy-lo: #474642;
+  --anatomy-faint: #2c2c2a;
+  --anatomy-dot: #e9e6df;
+  --anatomy-halo: #050505;
+  --anatomy-halo-opacity: 0.7;
+}
+
+/* Inside the course's own figure frame the kit's card is not used: no extra margin or border. */
+.w-figure .iso-figure { margin: 0; }
+.w-figure .iso-stage { display: block; }

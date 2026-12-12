@@ -1,0 +1,24 @@
+# Editor's notes on the rewrites so far
+
+What the editor has had to correct in lessons already rewritten. Newest at the bottom. If a note describes something you are about to do, don't.
+
+## From the reference lesson (specific-impulse), which took two passes
+
+1. **Compressed prose.** The first pass was accurate and came out clipped: sentences carrying three clauses, a colon and a parenthesis; paragraphs that were lists of facts with the reasoning squeezed out; sections that stopped the instant the last fact was stated. The fix was room: one idea per sentence, the reasoning said out loud, and each loss or cause given its own short paragraph. Read "Where the rest of the energy goes" in the reference lesson for the difference.
+2. **A tour of the lesson in the opening.** "We'll work out what it is, how it's measured, and why… Then we'll see what it leaves out" is the old "In this lesson we will" with contractions. Open on the thing itself. A puzzle left open at the start and answered at the end is good.
+3. **A question at the top of every section.** Six of eight sections opened with one. Two or three in a lesson, where the question is real. Open the others on a thing, a number, a statement.
+4. **List items dressed as paragraphs.** "*Cold gas*: compressed nitrogen and a valve, about 70 s, for small thrusters where…" has no verb. If it is a paragraph, write sentences.
+5. **The ending cut to a stub** for fear of writing a moral. Telling the reader what the section adds up to, in plain words, with information in it, is not a moral. A moral adds only a tone of wisdom.
+6. **A reason that was not the real reason.** "That's why both stages of the Falcon 9 burn kerosene" was attached to an argument about first stages. When you give a cause, make sure it is the cause of that thing. If you are not sure why something was done, say what was done and stop.
+7. **What worked,** so do more of it: checking a formula on a number the reader has already met ("Check it on nitrogen: 3.5 × 8.314/0.028 ≈ 1,040, the value we just used"); "I've cheated a little", followed by exactly how and how much; asking for a guess before a calculation; a prediction tested against real engines (1.28 predicted, 1.30 observed).
+8. **Borrowing the guide's own sentences.** "Seconds? Why would you rate an engine in seconds?" is the guide's example of a real question, and it turned up word for word in a lesson. The samples and examples in §3 show a register. Write your own sentences.
+
+## From the owner's own reading of the reference lesson
+
+9. **An equation used but not shown.** "Since $v_e$ multiplies the logarithm, the hydrogen engine gets 45% more" leaned on the rocket equation, which was in another lesson and not on the page. The owner: "anytime you reference an equation or part of an equation, it's good to have a way to actually see that equation… I don't like having to guess what equation was this again." Now the equation is displayed there, with a glossary link and a link to its lesson. Do this everywhere.
+10. **Using a number's meaning before giving it.** "Hydrogen engines score far higher, about 450 s against 330" came before the reader knew that a higher figure is better. Say what the number means first, or make the point without it ("hydrogen makes the more efficient engine").
+11. **Numbers strung through a sentence.** Four engines and their figures became a small table.
+12. **A phrase nobody says.** "But hold on to a second puzzle while we work it out." If a transition sounds like a stage direction, cut it and say the next thing.
+13. **A step with unclear units.** "The kilogram lasts $1/\dot m$ seconds." Now: the engine burns $\dot m$ kilograms every second, so one kilogram is gone after $1\,\text{kg}/\dot m$ seconds, with a number to make it concrete and the cancellation displayed.
+14. **Flat, terse telling** (the owner again, on the same lesson): "it seems a bit chunky… very didactic… it just tells you everything without any flair… a little too terse… they can go on a little bit longer." The test-stand section read as an inventory of hardware and ended in a row of commands ("Hold the engine at a steady setting, read the force and the two flows, add the flows, divide"). §3 "Some life in it" has that passage before and after. Tell it as a chain of difficulties and what was done about them, say every step and what it is for, and let sentences run. Still no decorative similes or metaphors.
+15. **The guide's before-and-after table is not a phrase book either.** A writer found three of its "as it should sound" sentences in a draft nearly word for word ("They look alike because…", "So x always heads for…", "If it's been a few years…"). They show a register. The lesson `first-order-odes` is the one place where §3's samples are used as they stand, because they were written for it.

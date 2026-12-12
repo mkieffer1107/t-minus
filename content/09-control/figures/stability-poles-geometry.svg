@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280">
+  <title>The upper pole of a second-order pair in the left half of the s-plane. A right triangle joins the origin, the pole and the point on the real axis below it: the horizontal leg is zeta omega_n, the vertical leg is the damped frequency omega_d, which equals omega_n times the square root of one minus zeta squared, and the hypotenuse is omega_n. The angle theta at the origin, between the hypotenuse and the negative real axis, has cosine zeta. A faint ray from the origin through the pole is a line of constant zeta, and a faint arc through the pole centered on the origin is a circle of constant omega_n.</title>
+  <defs><marker id="spg-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker></defs>
+
+  <line x1="110" y1="240" x2="650" y2="240" class="faint" marker-end="url(#spg-ah)"/>
+  <line x1="520" y1="266" x2="520" y2="14" class="faint" marker-end="url(#spg-ah)"/>
+  <text x="648" y="230" text-anchor="end" class="sym">Re s</text>
+  <text x="528" y="24" class="sym">Im s</text>
+
+  <path d="M320,240 A200,200 0 0 1 520,40" class="faint dash"/>
+  <line x1="520" y1="240" x2="362" y2="29" class="faint dash"/>
+  <text x="338" y="130" text-anchor="end" class="quiet">circle of constant ωₙ</text>
+  <text x="356" y="24" text-anchor="end" class="quiet">ray of constant ζ</text>
+
+  <path d="M400,80 L400,240 L520,240 z" class="f1 wash"/>
+  <line x1="520" y1="240" x2="400" y2="80" class="ink c1"/>
+  <line x1="400" y1="80" x2="400" y2="240" class="ink"/>
+  <line x1="400" y1="240" x2="520" y2="240" class="ink"/>
+  <path d="M400,228 L412,228 L412,240" class="thin"/>
+  <path d="M480,240 A40,40 0 0 1 496,208" class="thin"/>
+  <text x="466" y="226" class="sym">θ</text>
+
+  <path d="M394,74 L406,86 M394,86 L406,74" class="ink c1"/>
+  <text x="416" y="98" class="t1">pole at −ζωₙ + jω<tspan dy="3" font-size="9">d</tspan></text>
+
+  <text x="470" y="150" class="sym t1">ωₙ</text>
+  <text x="460" y="260" text-anchor="middle" class="sym">ζωₙ</text>
+  <text x="418" y="178" text-anchor="middle" transform="rotate(-90 418 178)" class="sym">ω<tspan dy="3" font-size="9">d</tspan><tspan dy="-3"> = ωₙ√(1 − ζ²)</tspan></text>
+  <text x="120" y="190" class="strong">cos θ = ζ</text>
+  <text x="120" y="206" class="quiet">the angle sets the damping,</text>
+  <text x="120" y="222" class="quiet">the distance the frequency</text>
+</svg>

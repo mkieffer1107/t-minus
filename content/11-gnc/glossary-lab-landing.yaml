@@ -1,0 +1,21 @@
+- id: penalty-method
+  term: penalty method
+  kind: method
+  short: |
+    Handling a constraint in optimization by adding a term to the cost that is zero when the constraint holds and grows (usually quadratically) with the violation, so that an unconstrained optimizer is pushed back inside the limits.
+  long: |
+    To keep $g(x) \le 0$ while minimizing $f(x)$, one minimizes instead
+
+    $$f(x) + \frac{\max\big(g(x), 0\big)^2}{s^2},$$
+
+    where the scale $s$ sets how much violation is tolerated. The squared ReLU is zero inside the feasible region and has a continuous first derivative, so [[gradient-descent]] gets a smooth push back. Smaller $s$ means smaller violations at the optimum but a stiffer, harder problem. Augmented-Lagrangian and barrier methods refine the idea; convex solvers handle constraints exactly instead (see [[convex-optimization]]).
+  see: [cost-function, gradient-descent, convex-optimization]
+- id: dispersion-ellipse
+  term: dispersion ellipse
+  aka: [error ellipse, landing ellipse]
+  kind: term
+  short: |
+    The ellipse that summarizes the scatter of many simulated or real landing (or impact) points: centered on their mean, with axes along the eigenvectors of their covariance. The 3-σ ellipse is the usual design figure.
+  long: |
+    For touchdown points with covariance matrix $\Sigma$, the $k$-σ ellipse is $\{\mathbf r : (\mathbf r - \bar{\mathbf r})^\top \Sigma^{-1} (\mathbf r - \bar{\mathbf r}) = k^2\}$. Its semi-axes are $k\sqrt{\lambda_1}$ and $k\sqrt{\lambda_2}$, where $\lambda_i$ are the eigenvalues of $\Sigma$. For a 2-D Gaussian scatter, about 39% of points fall inside the 1-σ ellipse and 98.9% inside the 3-σ ellipse. Mission designers size landing zones, range-safety areas and splashdown boxes from these ellipses, computed by [[monte-carlo-method|Monte Carlo]] runs.
+  see: [covariance, monte-carlo-method]

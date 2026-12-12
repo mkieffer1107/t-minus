@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>A side view, not to scale. The ascent rises from the launch site to stage separation, where the second stage continues toward orbit. For a return to the launch site the booster flips, fires a short boostback burn that reverses it, coasts back over a high apogee with its grid fins out, fires an entry burn on the way down, falls through an aerodynamic descent and fires a landing burn just above a landing zone near the launch site. For a ship landing the booster coasts on downrange without a boostback, then fires an entry burn and a landing burn above a ship at sea.</title>
+  <line x1="20" y1="270" x2="400" y2="270" class="faint"/>
+  <line x1="400" y1="270" x2="660" y2="270" class="faint dash"/>
+  <text x="60" y="288" text-anchor="middle">launch</text>
+  <text x="152" y="288" text-anchor="middle">landing zone</text>
+  <text x="520" y="288" text-anchor="middle" class="quiet">sea</text>
+
+  <!-- ascent and second stage -->
+  <path d="M60,268 Q70,150 280,118" class="ink"/>
+  <path d="M280,118 Q420,70 640,60" class="thin dash"/>
+  <text x="640" y="48" text-anchor="end" class="quiet">second stage to orbit</text>
+  <circle cx="280" cy="118" r="3" class="solid"/>
+  <text x="300" y="154">separation, flip</text>
+
+  <!-- return to the launch site -->
+  <path d="M280,118 Q302,108 296,94" class="ink c1"/>
+  <text x="300" y="136" class="t1">boostback burn</text>
+  <path d="M296,94 Q240,-20 190,150" class="thin dot"/>
+  <text x="200" y="36" text-anchor="end">coast over apogee,</text>
+  <text x="200" y="50" text-anchor="end">grid fins out</text>
+  <path d="M190,150 L182,176" class="ink c1"/>
+  <text x="196" y="170" class="t1">entry burn</text>
+  <path d="M182,176 Q160,225 152,248" class="thin dot"/>
+  <text x="178" y="216">aerodynamic descent</text>
+  <path d="M152,248 L150,268" class="ink c1"/>
+  <text x="162" y="258" class="t1">landing burn</text>
+
+  <!-- landing on a ship -->
+  <path d="M280,118 Q450,-40 560,190" class="thin dot"/>
+  <text x="390" y="170" class="quiet">ship landing: no boostback</text>
+  <path d="M560,190 L570,214" class="ink c1"/>
+  <text x="576" y="206" class="t1">entry burn</text>
+  <path d="M570,214 Q584,244 589,258" class="thin dot"/>
+  <path d="M589,258 L591,266" class="ink c1"/>
+  <text x="600" y="250" class="t1">landing burn</text>
+  <path d="M574,266 L608,266 L604,273 L578,273 z" class="tone2 ink"/>
+
+  <text x="660" y="296" text-anchor="end" class="quiet">not to scale</text>
+</svg>

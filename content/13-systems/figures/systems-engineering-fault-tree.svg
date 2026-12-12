@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+  <title>A fault tree. The top event, no thrust at ignition, sits above an OR gate with three inputs: main valve fails to open; engine controller fails; and an AND gate whose two inputs are igniter A fails and igniter B fails.</title>
+
+  <!-- top event -->
+  <rect x="250" y="20" width="180" height="40" rx="3" class="tone2 ink"/>
+  <text x="340" y="45" text-anchor="middle" class="strong">no thrust at ignition</text>
+  <line x1="340" y1="60" x2="340" y2="78" class="ink"/>
+
+  <!-- OR gate -->
+  <path d="M316,112 Q340,100 364,112 Q364,88 340,78 Q316,88 316,112 Z" class="paper ink c1"/>
+  <text x="372" y="98" class="t1">OR</text>
+  <path d="M340,108 L340,130 M110,130 L570,130 M110,130 L110,160 M340,130 L340,160 M570,130 L570,160" class="ink"/>
+
+  <!-- inputs -->
+  <rect x="30" y="160" width="160" height="40" rx="3" class="tone1 ink"/>
+  <text x="110" y="185" text-anchor="middle">main valve fails to open</text>
+  <rect x="490" y="160" width="160" height="40" rx="3" class="tone1 ink"/>
+  <text x="570" y="185" text-anchor="middle">engine controller fails</text>
+
+  <!-- AND gate -->
+  <path d="M320,196 L320,178 Q320,160 340,160 Q360,160 360,178 L360,196 Z" class="paper ink c2"/>
+  <text x="368" y="184" class="t2">AND</text>
+  <path d="M340,196 L340,220 M260,220 L420,220 M260,220 L260,250 M420,220 L420,250" class="ink"/>
+  <rect x="200" y="250" width="120" height="40" rx="3" class="tone1 ink"/>
+  <text x="260" y="275" text-anchor="middle">igniter A fails</text>
+  <rect x="360" y="250" width="120" height="40" rx="3" class="tone1 ink"/>
+  <text x="420" y="275" text-anchor="middle">igniter B fails</text>
+
+  <text x="30" y="226" class="quiet">single point of failure</text>
+  <text x="650" y="226" text-anchor="end" class="quiet">single point of failure</text>
+  <text x="340" y="314" text-anchor="middle" class="quiet">redundant pair: both must fail</text>
+</svg>

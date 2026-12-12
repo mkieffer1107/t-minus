@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+  <title>Cross-section of a cylindrical tank of radius R filled to depth h, its liquid surface tilted, with an equivalent pendulum of length about 0.54 R drawn inside. Beside it, the vehicle accelerates upward and the effective gravity n g zero points down.</title>
+  <defs>
+    <marker id="oscillations-slosh-pendulum-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="oscillations-slosh-pendulum-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <path d="M170,232 L410,208 L410,370 L170,370 Z" class="f2 wash"/>
+  <line x1="170" y1="232" x2="410" y2="208" class="ink c2"/>
+  <line x1="170" y1="220" x2="410" y2="220" class="faint dash"/>
+  <path d="M170,370 L170,120 Q170,62 290,58 Q410,62 410,120 L410,370 Z" class="ink"/>
+  <line x1="290" y1="40" x2="290" y2="392" class="faint dash"/>
+  <line x1="290" y1="175" x2="290" y2="250" class="thin dash"/>
+  <line x1="290" y1="175" x2="306.8" y2="237.8" class="ink c1"/>
+  <circle cx="290" cy="175" r="3" class="paper ink"/>
+  <circle cx="306.8" cy="237.8" r="7" class="f1"/>
+  <text x="316" y="196" class="t1"><tspan class="sym">L</tspan> ≈ 0.54<tspan class="sym">R</tspan></text>
+  <text x="300" y="146" class="t1">equivalent</text>
+  <text x="300" y="161" class="t1">pendulum</text>
+  <text x="182" y="212">free surface</text>
+  <text x="196" y="300" class="quiet">liquid</text>
+  <text x="196" y="100" class="quiet">ullage gas</text>
+  <line x1="290" y1="384" x2="410" y2="384" class="thin" marker-start="url(#oscillations-slosh-pendulum-ah)" marker-end="url(#oscillations-slosh-pendulum-ah)"/>
+  <text x="350" y="404" text-anchor="middle" class="sym">R</text>
+  <line x1="436" y1="220" x2="436" y2="370" class="thin" marker-start="url(#oscillations-slosh-pendulum-ah)" marker-end="url(#oscillations-slosh-pendulum-ah)"/>
+  <line x1="414" y1="220" x2="442" y2="220" class="faint"/>
+  <line x1="414" y1="370" x2="442" y2="370" class="faint"/>
+  <text x="448" y="300" class="sym">h</text>
+  <line x1="530" y1="250" x2="530" y2="150" class="ink" marker-end="url(#oscillations-slosh-pendulum-ah)"/>
+  <text x="530" y="272" text-anchor="middle">vehicle</text>
+  <text x="530" y="287" text-anchor="middle">acceleration</text>
+  <line x1="610" y1="150" x2="610" y2="250" class="ink" marker-end="url(#oscillations-slosh-pendulum-ah)"/>
+  <text x="610" y="272" text-anchor="middle">effective</text>
+  <text x="610" y="287" text-anchor="middle">gravity <tspan class="sym">n g</tspan>₀</text>
+</svg>

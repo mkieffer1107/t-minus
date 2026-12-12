@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 432">
+  <title>A trip to Mars built from three pieces. In the middle, seen from the Sun, the spacecraft follows half of a transfer ellipse from the Earth's orbit out to the orbit of Mars. Each end is magnified in a circle that stands for the planet's sphere of influence. At the Earth, a burn in a low parking orbit puts the spacecraft on a departure hyperbola that leaves the sphere of influence with the excess speed v-infinity along the Earth's direction of motion. At Mars, the spacecraft enters the sphere of influence on an arrival hyperbola, and a capture burn at its closest point puts it into orbit around Mars.</title>
+  <defs>
+    <marker id="pcn-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="pcn-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="pcn-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <!-- the Sun's view -->
+  <circle cx="190" cy="212" r="92" class="faint"/>
+  <circle cx="190" cy="212" r="140.2" class="faint"/>
+  <circle cx="190" cy="212" r="9" class="tone2 ink"/>
+  <text x="190" y="238" text-anchor="middle" class="quiet">Sun</text>
+  <path d="M190.0,304.0 L195.9,303.8 L201.9,303.4 L207.8,302.6 L213.6,301.5 L219.4,300.0 L225.1,298.3 L230.7,296.3 L236.2,294.0 L241.6,291.3 L246.8,288.4 L251.9,285.3 L256.8,281.8 L261.5,278.1 L266.0,274.2 L270.3,270.0 L274.4,265.6 L278.3,261.0 L281.9,256.1 L285.3,251.1 L288.4,245.9 L291.2,240.6 L293.8,235.1 L296.0,229.5 L298.0,223.8 L299.7,217.9 L301.1,212.0 L302.2,206.1 L303.0,200.0 L303.4,194.0 L303.6,187.9 L303.4,181.8 L303.0,175.8 L302.2,169.7 L301.1,163.8 L299.7,157.8 L298.0,152.0 L296.0,146.3 L293.8,140.7 L291.2,135.2 L288.4,129.8 L285.3,124.7 L281.9,119.7 L278.3,114.8 L274.4,110.2 L270.3,105.8 L266.0,101.6 L261.5,97.7 L256.8,94.0 L251.9,90.5 L246.8,87.3 L241.6,84.4 L236.2,81.8 L230.7,79.5 L225.1,77.5 L219.4,75.7 L213.6,74.3 L207.8,73.2 L201.9,72.4 L195.9,72.0 L190.0,71.8" class="ink c1" marker-end="url(#pcn-ah1)"/>
+  <text x="313.6" y="183.9" class="t1">2  transfer ellipse</text>
+  <text x="313.6" y="198.9" class="t1">around the Sun</text>
+  <text x="106" y="216" class="quiet">Earth's orbit</text>
+  <text x="88" y="100" text-anchor="end" class="quiet">orbit of Mars</text>
+  <circle cx="190" cy="304" r="5" class="tone1 ink"/>
+  <circle cx="190" cy="304" r="11" class="thin dash"/>
+  <circle cx="190" cy="71.8" r="4" class="tone1 ink"/>
+  <circle cx="190" cy="71.8" r="11" class="thin dash"/>
+  <text x="174" y="309" text-anchor="end">Earth</text>
+  <text x="174" y="76.8" text-anchor="end">Mars</text>
+  <!-- magnifier leaders -->
+  <line x1="201" y1="304" x2="448" y2="318" class="faint dash"/>
+  <line x1="201" y1="71.8" x2="448" y2="104" class="faint dash"/>
+
+  <!-- departure inset -->
+  <circle cx="530" cy="318" r="82" class="paper thin dash"/>
+  <circle cx="530" cy="318" r="15" class="thin"/>
+  <circle cx="530" cy="318" r="8" class="tone1 ink"/>
+  <path d="M519.3,328.5 L519.7,328.9 L520.1,329.3 L520.6,329.7 L521.0,330.1 L521.5,330.5 L521.9,330.9 L522.4,331.3 L522.9,331.7 L523.4,332.1 L523.9,332.5 L524.4,332.9 L525.0,333.2 L525.5,333.6 L526.1,334.0 L526.7,334.3 L527.3,334.7 L527.9,335.1 L528.6,335.4 L529.2,335.8 L530.0,336.2 L530.7,336.5 L531.5,336.9 L532.3,337.3 L533.1,337.6 L534.0,338.0 L534.9,338.4 L535.8,338.7 L536.9,339.1 L537.9,339.5 L539.1,339.9 L540.3,340.2 L541.6,340.6 L543.0,341.0 L544.4,341.4 L546.0,341.8 L547.7,342.2 L549.6,342.6 L551.6,343.0 L553.8,343.5 L556.2,343.9 L558.8,344.3 L561.7,344.8 L565.0,345.2 L568.7,345.7 L572.8,346.2 L577.5,346.6 L583.0,347.1 L589.4,347.6 L596.9,348.2 L606.0,348.7" class="ink c2"/>
+  <line x1="606.0" y1="348.7" x2="640.0" y2="348.7" class="ink c2" marker-end="url(#pcn-ah2)"/>
+  <text x="618.0" y="364.7" class="sym t2">v∞</text>
+  <circle cx="519.3" cy="328.5" r="3" class="solid"/>
+  <line x1="444" y1="350" x2="516" y2="331" class="thin"/>
+  <text x="440" y="358" text-anchor="end">departure burn</text>
+  <text x="530" y="418" text-anchor="middle" class="t2">1  departure hyperbola</text>
+  <text x="618" y="254" class="quiet">sphere of</text>
+  <text x="618" y="268" class="quiet">influence</text>
+
+  <!-- arrival inset -->
+  <circle cx="530" cy="104" r="82" class="paper thin dash"/>
+  <ellipse cx="519.3" cy="93.5" rx="30.0" ry="26.0" transform="rotate(44.4 519.3 93.5)" class="thin"/>
+  <circle cx="530" cy="104" r="6" class="tone1 ink"/>
+  <path d="M454.0,134.7 L463.1,134.2 L470.6,133.6 L477.0,133.1 L482.5,132.6 L487.2,132.2 L491.3,131.7 L495.0,131.2 L498.3,130.8 L501.2,130.3 L503.8,129.9 L506.2,129.5 L508.4,129.0 L510.4,128.6 L512.3,128.2 L514.0,127.8 L515.6,127.4 L517.0,127.0 L518.4,126.6 L519.7,126.2 L520.9,125.9 L522.1,125.5 L523.1,125.1 L524.2,124.7 L525.1,124.4 L526.0,124.0 L526.9,123.6 L527.7,123.3 L528.5,122.9 L529.3,122.5 L530.0,122.2 L530.8,121.8 L531.4,121.4 L532.1,121.1 L532.7,120.7 L533.3,120.3 L533.9,120.0 L534.5,119.6 L535.0,119.2 L535.6,118.9 L536.1,118.5 L536.6,118.1 L537.1,117.7 L537.6,117.3 L538.1,116.9 L538.5,116.5 L539.0,116.1 L539.4,115.7 L539.9,115.3 L540.3,114.9 L540.7,114.5" class="ink c2"/>
+  <line x1="424.0" y1="134.7" x2="452.0" y2="134.7" class="ink c2" marker-end="url(#pcn-ah2)"/>
+  <text x="430.0" y="126.7" class="sym t2">v∞</text>
+  <circle cx="540.7" cy="114.5" r="3" class="solid"/>
+  <line x1="524" y1="149" x2="538" y2="119" class="thin"/>
+  <text x="476" y="161">capture burn</text>
+  <text x="530" y="204" text-anchor="middle" class="t2">3  arrival hyperbola</text>
+  <text x="618" y="40" class="quiet">sphere of</text>
+  <text x="618" y="54" class="quiet">influence</text>
+  <text x="24" y="424" class="quiet">not to scale; the circles on the right are magnified</text>
+</svg>

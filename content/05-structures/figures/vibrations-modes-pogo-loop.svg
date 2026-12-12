@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310">
+  <title>The pogo feedback loop. The structure vibrates along its axis; the vibration shakes the propellant in the feedline, so the pressure at the pump inlet oscillates; that changes the flow into the engine and the thrust; the oscillating thrust pushes on the structure in step with its motion, closing the loop. An accumulator, a cushion of gas on the feedline, detunes and damps the line and breaks the loop.</title>
+  <defs>
+    <marker id="ah-vm-pg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <rect x="30" y="125" width="200" height="60" rx="6" class="tone1 ink"/>
+  <text x="130" y="151" text-anchor="middle" class="strong">structure</text>
+  <text x="130" y="169" text-anchor="middle">vibrates along its axis</text>
+
+  <rect x="400" y="30" width="220" height="60" rx="6" class="tone1 ink"/>
+  <text x="510" y="56" text-anchor="middle" class="strong">feedline</text>
+  <text x="510" y="74" text-anchor="middle">pump-inlet pressure oscillates</text>
+
+  <rect x="400" y="220" width="220" height="60" rx="6" class="tone1 ink"/>
+  <text x="510" y="246" text-anchor="middle" class="strong">engine</text>
+  <text x="510" y="264" text-anchor="middle">flow and thrust oscillate</text>
+
+  <path d="M130,125 L130,60 L398,60" class="ink c1" marker-end="url(#ah-vm-pg)"/>
+  <text x="264" y="50" text-anchor="middle">shakes the liquid in the line</text>
+  <path d="M440,90 L440,218" class="ink c1" marker-end="url(#ah-vm-pg)"/>
+  <text x="432" y="150" text-anchor="end">changes the flow</text>
+  <text x="432" y="165" text-anchor="end">into the engine</text>
+  <path d="M398,250 L130,250 L130,187" class="ink c1" marker-end="url(#ah-vm-pg)"/>
+  <text x="264" y="270" text-anchor="middle">pushes the structure, in step</text>
+
+  <line x1="565" y1="90" x2="565" y2="122" class="ink c2"/>
+  <rect x="490" y="122" width="150" height="70" rx="6" class="f2 wash"/>
+  <rect x="490" y="122" width="150" height="70" rx="6" class="ink c2"/>
+  <text x="565" y="142" text-anchor="middle" class="t2">accumulator</text>
+  <text x="565" y="160" text-anchor="middle" class="t2">gas cushion that</text>
+  <text x="565" y="177" text-anchor="middle" class="t2">detunes and damps</text>
+</svg>

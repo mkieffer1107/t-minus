@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250">
+  <title>The outline of a Gaussian beam along its axis. At the waist its radius is w0. Within a Rayleigh range z_R of the waist it stays nearly parallel, and at z_R its radius has grown to the square root of 2 times w0. Far away the outline follows two straight lines through the waist, at the half-angle theta equal to lambda over pi w0, so the radius grows as theta z.</title>
+
+  <line x1="30" y1="120" x2="650" y2="120" class="faint dash"/>
+
+  <!-- asymptotes through the waist -->
+  <line x1="50" y1="80" x2="620" y2="232" class="thin dash"/>
+  <line x1="50" y1="160" x2="620" y2="8" class="thin dash"/>
+
+  <!-- beam outline w(z) -->
+  <path d="M50.0,73.4 L60.0,75.6 L70.0,77.8 L80.0,80.0 L90.0,82.1 L100.0,84.1 L110.0,86.1 L120.0,87.9 L130.0,89.6 L140.0,91.2 L150.0,92.5 L160.0,93.7 L170.0,94.7 L180.0,95.4 L190.0,95.9 L200.0,96.0 L210.0,95.9 L220.0,95.4 L230.0,94.7 L240.0,93.7 L250.0,92.5 L260.0,91.2 L270.0,89.6 L280.0,87.9 L290.0,86.1 L300.0,84.1 L310.0,82.1 L320.0,80.0 L330.0,77.8 L340.0,75.6 L350.0,73.4 L360.0,71.0 L370.0,68.7 L380.0,66.3 L390.0,63.9 L400.0,61.5 L410.0,59.1 L420.0,56.6 L430.0,54.1 L440.0,51.6 L450.0,49.1 L460.0,46.6 L470.0,44.1 L480.0,41.6 L490.0,39.0 L500.0,36.5 L510.0,33.9 L520.0,31.4 L530.0,28.8 L540.0,26.2 L550.0,23.6 L560.0,21.0 L570.0,18.5 L580.0,15.9 L590.0,13.3 L600.0,10.7" class="ink c1"/>
+  <path d="M50.0,166.6 L60.0,164.4 L70.0,162.2 L80.0,160.0 L90.0,157.9 L100.0,155.9 L110.0,153.9 L120.0,152.1 L130.0,150.4 L140.0,148.8 L150.0,147.5 L160.0,146.3 L170.0,145.3 L180.0,144.6 L190.0,144.1 L200.0,144.0 L210.0,144.1 L220.0,144.6 L230.0,145.3 L240.0,146.3 L250.0,147.5 L260.0,148.8 L270.0,150.4 L280.0,152.1 L290.0,153.9 L300.0,155.9 L310.0,157.9 L320.0,160.0 L330.0,162.2 L340.0,164.4 L350.0,166.6 L360.0,169.0 L370.0,171.3 L380.0,173.7 L390.0,176.1 L400.0,178.5 L410.0,180.9 L420.0,183.4 L430.0,185.9 L440.0,188.4 L450.0,190.9 L460.0,193.4 L470.0,195.9 L480.0,198.4 L490.0,201.0 L500.0,203.5 L510.0,206.1 L520.0,208.6 L530.0,211.2 L540.0,213.8 L550.0,216.4 L560.0,219.0 L570.0,221.5 L580.0,224.1 L590.0,226.7 L600.0,229.3" class="ink c1"/>
+
+  <!-- waist -->
+  <line x1="200" y1="96" x2="200" y2="120" class="thin"/>
+  <text x="194" y="112" text-anchor="end" class="sym">w<tspan dy="3" font-size="9">0</tspan></text>
+  <text x="200" y="166" text-anchor="middle">waist</text>
+
+  <!-- Rayleigh range -->
+  <line x1="290" y1="86" x2="290" y2="120" class="thin"/>
+  <text x="296" y="108" class="sym">√2 w<tspan dy="3" font-size="9">0</tspan></text>
+  <line x1="200" y1="184" x2="290" y2="184" class="thin"/>
+  <line x1="200" y1="178" x2="200" y2="190" class="thin"/>
+  <line x1="290" y1="178" x2="290" y2="190" class="thin"/>
+  <text x="245" y="202" text-anchor="middle" class="sym">z<tspan dy="3" font-size="9">R</tspan></text>
+
+  <!-- far field -->
+  <path d="M260,120 A60,60 0 0 0 257.9,104.6" class="thin"/>
+  <text x="266" y="114" class="sym">θ</text>
+  <text x="600" y="64" text-anchor="end" class="quiet">far field: w ≈ θz</text>
+  <text x="430" y="120" dy="-6" class="sym t1">θ = λ / πw<tspan dy="3" font-size="9">0</tspan></text>
+  <text x="340" y="244" text-anchor="middle" class="quiet">not to scale: for a 10 cm terminal, z<tspan dy="3" font-size="9">R</tspan><tspan dy="-3"> ≈ 5 km and θ ≈ 10 µrad</tspan></text>
+</svg>

@@ -1,0 +1,47 @@
+- id: gauss-newton
+  term: Gauss–Newton method
+  aka: [Gauss-Newton, iterative least squares]
+  kind: method
+  short: |
+    An iterative way to fit a nonlinear model by least squares: linearize the model about the current guess, solve the linear least-squares problem for a correction, apply it, and repeat. Near the answer each step roughly squares the error.
+  long: |
+    For measurements $\mathbf{y}$ and a model $\mathbf{f}(\mathbf{p})$, write the residuals $\mathbf{r} = \mathbf{y} - \mathbf{f}(\mathbf{p})$ and the [[jacobian]] $H = \partial\mathbf{f}/\partial\mathbf{p}$ at the current guess. The update minimizes $\lVert \mathbf{r} - H\,\Delta\mathbf{p}\rVert^2$, which gives the normal equations
+
+    $$H^\mathsf{T} H\,\Delta\mathbf{p} = H^\mathsf{T}\mathbf{r}.$$
+
+    It is [[newtons-method]] with the second-derivative terms of the cost dropped, which is a good approximation when the residuals at the solution are small. A GPS receiver uses it to turn pseudoranges into a position and clock bias, usually in a handful of iterations.
+  see: [least-squares, jacobian, newtons-method, geometry-matrix]
+
+- id: geometry-matrix
+  term: geometry matrix
+  aka: [H matrix, design matrix]
+  kind: term
+  short: |
+    In GNSS positioning, the Jacobian of the pseudoranges with respect to position and clock: one row per satellite, holding minus the unit vector toward that satellite followed by a 1 for the receiver clock.
+  long: |
+    For pseudoranges $\rho_i = \lVert \mathbf{s}_i - \mathbf{x}\rVert + c\,b$,
+
+    $$H_i = \begin{bmatrix} -\hat{\mathbf{u}}_i^\mathsf{T} & 1 \end{bmatrix}, \qquad \hat{\mathbf{u}}_i = \frac{\mathbf{s}_i - \mathbf{x}}{\lVert \mathbf{s}_i - \mathbf{x}\rVert}.$$
+
+    It depends only on the directions to the satellites, not their distances. With independent pseudorange errors of standard deviation $\sigma$, the covariance of the fix is $\sigma^2 (H^\mathsf{T}H)^{-1}$, whose diagonal gives the [[dilution-of-precision]] figures.
+  see: [dilution-of-precision, gauss-newton, jacobian]
+
+- id: automatic-differentiation
+  term: automatic differentiation
+  aka: [autodiff, AD]
+  kind: method
+  short: |
+    Computing exact derivatives of a program by applying the chain rule to each elementary operation as it runs. It uses neither symbolic algebra nor finite differences, and the result is exact to rounding error.
+  long: |
+    Forward mode carries a derivative alongside every intermediate value ("dual numbers"); one pass gives the derivative of all outputs with respect to one input direction, so a full [[jacobian]] of $n$ inputs takes $n$ passes. Reverse mode (back-propagation) runs backward from one output and suits functions with many inputs and few outputs. Libraries such as JAX and jax-js expose these as `jacfwd`, `jacrev` and `grad`.
+  see: [jacobian, gradient]
+
+- id: monte-carlo-method
+  term: Monte-Carlo method
+  aka: [Monte Carlo, Monte-Carlo simulation]
+  kind: method
+  short: |
+    Estimating how uncertainty propagates by running a calculation many times with randomly drawn inputs and looking at the spread of the outputs.
+  long: |
+    It needs no linearization and works for any model that can be evaluated, at the cost of many evaluations: the statistical error of an estimated mean falls only as $1/\sqrt{N}$ with the number of runs. It is the standard check on an analytic error prediction, such as a covariance from a linearized model, and the standard tool for landing dispersions and launch-window studies.
+  see: [standard-deviation, covariance]

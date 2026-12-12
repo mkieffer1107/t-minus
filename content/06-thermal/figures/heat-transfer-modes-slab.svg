@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270">
+  <title>Left: a single slab of thickness L with its faces at T1 and T2; the temperature falls in a straight line through it and heat flows from the hot face to the cold one. Right: two identical slabs stacked, total thickness 2L, between the same two temperatures. The same heat crosses both, so each takes half the drop and the interface sits halfway between T1 and T2.</title>
+  <defs>
+    <marker id="ah-htm-slab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <pattern id="hatch-htm-slab" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+  </defs>
+
+  <!-- one slab -->
+  <text x="110" y="28" class="tag">one slab</text>
+  <rect x="130" y="70" width="80" height="130" fill="url(#hatch-htm-slab)"/>
+  <rect x="130" y="70" width="80" height="130" class="ink"/>
+  <line x1="130" y1="52" x2="210" y2="52" class="thin" marker-start="url(#ah-htm-slab)" marker-end="url(#ah-htm-slab)"/>
+  <text x="170" y="46" class="sym" text-anchor="middle">L</text>
+  <line x1="130" y1="86" x2="210" y2="184" class="ink c1"/>
+  <circle cx="130" cy="86" r="2.6" class="f1"/>
+  <circle cx="210" cy="184" r="2.6" class="f1"/>
+  <text x="120" y="90" class="sym t1" text-anchor="end">T₁</text>
+  <text x="220" y="188" class="sym t1">T₂</text>
+  <text x="120" y="140" text-anchor="end" class="quiet">hot</text>
+  <text x="220" y="140" class="quiet">cold</text>
+  <line x1="122" y1="226" x2="218" y2="226" class="ink" marker-end="url(#ah-htm-slab)"/>
+  <text x="170" y="246" text-anchor="middle">heat flows through face area <tspan class="sym">A</tspan></text>
+
+  <!-- two slabs -->
+  <text x="390" y="28" class="tag">two slabs in series</text>
+  <rect x="410" y="70" width="80" height="130" fill="url(#hatch-htm-slab)"/>
+  <rect x="490" y="70" width="80" height="130" fill="url(#hatch-htm-slab)"/>
+  <rect x="410" y="70" width="160" height="130" class="ink"/>
+  <line x1="490" y1="70" x2="490" y2="200" class="ink"/>
+  <line x1="410" y1="52" x2="570" y2="52" class="thin" marker-start="url(#ah-htm-slab)" marker-end="url(#ah-htm-slab)"/>
+  <text x="490" y="46" class="sym" text-anchor="middle">2L</text>
+  <line x1="410" y1="86" x2="570" y2="184" class="ink c1"/>
+  <circle cx="410" cy="86" r="2.6" class="f1"/>
+  <circle cx="490" cy="135" r="2.6" class="f1"/>
+  <circle cx="570" cy="184" r="2.6" class="f1"/>
+  <text x="400" y="90" class="sym t1" text-anchor="end">T₁</text>
+  <text x="580" y="188" class="sym t1">T₂</text>
+  <line x1="496" y1="129" x2="590" y2="110" class="thin"/>
+  <text x="596" y="108" class="t1">halfway</text>
+  <line x1="402" y1="226" x2="578" y2="226" class="ink" marker-end="url(#ah-htm-slab)"/>
+  <text x="490" y="246" text-anchor="middle">the same heat crosses both</text>
+  <text x="450" y="216" text-anchor="middle" class="quiet">½ ΔT</text>
+  <text x="530" y="216" text-anchor="middle" class="quiet">½ ΔT</text>
+</svg>

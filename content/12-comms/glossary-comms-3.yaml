@@ -1,0 +1,301 @@
+# Glossary entries for batch comms-3: laser-physics, optical-comms, gnss, satellite-networks.
+
+# ── laser-physics ───────────────────────────────────────────────────────────────────────
+
+- id: laser
+  term: laser
+  kind: device
+  short: |
+    A source of light made by stimulated emission in an inverted gain medium placed in an optical cavity. Its output is coherent and, from a large enough aperture, a very narrow beam.
+  long: |
+    "Light amplification by stimulated emission of radiation." A laser needs a [[gain-medium]] with a [[population-inversion]], a pump that maintains the inversion, and an [[optical-cavity]] that feeds light back through the medium. Above threshold the output is [[coherence|coherent]] and has a [[gaussian-beam]] profile whose spread is set by [[diffraction-limit|diffraction]].
+  see: [stimulated-emission, optical-cavity, gain-medium]
+
+- id: stimulated-emission
+  term: stimulated emission
+  kind: law
+  formula: none
+  short: |
+    The process in which a photon passing an excited atom makes it drop to a lower level and emit a second photon identical to the first in frequency, phase, direction and polarization.
+  long: |
+    Einstein introduced it in 1917 to make atoms in a thermal radiation field reproduce Planck's law. The rate coefficients satisfy $g_1B_{12} = g_2B_{21}$ and $A_{21}/B_{21} = 8\pi h\nu^3/c^3$, so absorption and stimulated emission are equally strong per state, and spontaneous emission dominates thermal light at optical frequencies.
+  see: [population-inversion, laser]
+
+- id: population-inversion
+  term: population inversion
+  kind: term
+  short: |
+    A state in which more atoms (per quantum state) are in an upper energy level than in a lower one, so that stimulated emission outweighs absorption and the medium amplifies light.
+  long: |
+    It cannot occur in thermal equilibrium, where the Boltzmann factor makes the lower level fuller. A two-level system pumped by light can reach only equal populations, so lasers use three or four levels: in a four-level scheme the lower laser level drains quickly and stays nearly empty, giving a low threshold.
+  see: [stimulated-emission, gain-medium]
+
+- id: optical-cavity
+  term: optical cavity
+  aka: [resonator]
+  kind: device
+  short: |
+    Two (or more) mirrors that send light back through the gain medium many times, selecting one direction and a few frequencies and turning an amplifier into an oscillator.
+  long: |
+    A cavity of length $L$ supports longitudinal modes spaced by $c/2L$. Threshold occurs when the round-trip gain equals the round-trip loss: $R_1R_2e^{2(\gamma-\alpha)L} = 1$, so $\gamma_{th} = \alpha + \tfrac{1}{2L}\ln\tfrac{1}{R_1R_2}$. Above it the gain clamps at this value.
+  see: [laser, gain-medium]
+
+- id: coherence
+  term: coherence
+  kind: term
+  short: |
+    A fixed phase relationship in light, across time (temporal coherence) or across the beam (spatial coherence). Laser light is coherent because stimulated photons are copies of each other.
+  long: |
+    Temporal coherence is measured by the coherence time $\approx 1/\Delta\nu$ and the coherence length $\ell_c \approx c/\Delta\nu$ for linewidth $\Delta\nu$. A 100 kHz laser has $\ell_c \approx 3$ km; an LED has a few micrometers. Coherent receivers need it to detect phase.
+  see: [laser, gaussian-beam]
+
+- id: gaussian-beam
+  term: Gaussian beam
+  kind: term
+  short: |
+    A beam whose intensity falls off as $e^{-2r^2/w^2}$ across its width. It is the natural output of a laser cavity and the narrowest beam a given waist can make.
+  long: |
+    The radius $w$ evolves as $w(z) = w_0\sqrt{1+(z/z_R)^2}$ with Rayleigh range $z_R = \pi w_0^2/\lambda$. Far away $w \approx \theta z$ with half-angle $\theta = \lambda/(\pi w_0)$. The on-axis gain relative to an isotropic source is about $8/\theta^2$.
+  see: [beam-divergence, diffraction-limit]
+
+- id: diffraction-limit
+  term: diffraction limit
+  kind: law
+  formula: '\theta = \frac{\lambda}{\pi w_0}'
+  short: |
+    The smallest angular spread a beam of a given wavelength and aperture can have. It follows from the wave nature of light: confining a beam in space spreads its directions.
+  long: |
+    For a Gaussian beam the limit is $\theta = \lambda/(\pi w_0)$. For a uniformly lit circular aperture of diameter $D$ the first dark ring is at $1.22\lambda/D$. Real optics reach it only with wavefront errors well below a wavelength.
+  see: [gaussian-beam, beam-divergence]
+
+- id: beam-divergence
+  term: beam divergence
+  kind: term
+  short: |
+    The angle by which a beam spreads in the far field, usually quoted as the half-angle at the $1/e^2$ intensity points. For a diffraction-limited Gaussian beam it is $\lambda/\pi w_0$.
+  long: |
+    At range $R$ the beam radius is $w \approx \theta R$. A 10 cm aperture at 1550 nm gives $\theta \approx 10\,\mu\text{rad}$, a spot of about 3.8 km radius at the Moon. Radio beams from similar apertures are thousands of times wider.
+  see: [gaussian-beam, diffraction-limit]
+
+- id: gain-medium
+  term: gain medium
+  kind: term
+  short: |
+    The material in a laser (a crystal, gas, fiber or semiconductor) in which a population inversion is created, so that light passing through is amplified.
+  see: [population-inversion, optical-cavity]
+
+# ── optical-comms ───────────────────────────────────────────────────────────────────────
+
+- id: optical-communication
+  term: optical communication
+  aka: [laser communication, lasercom, free-space optics]
+  kind: term
+  short: |
+    Carrying data on a laser beam through space or the atmosphere. The short wavelength gives huge antenna gain for a small telescope, at the price of microradian pointing and weather sensitivity.
+  long: |
+    Received power is $\eta P_t\,2A_r/(\pi\theta^2R^2)$, best counted as photons per bit, $n_b = P_r/(h\nu R_b)$. Demonstrations include lunar, geostationary-relay and deep-space terminals; operational use is first in space-to-space links.
+  see: [pointing-acquisition-tracking, photon-counting, pulse-position-modulation]
+
+- id: pointing-acquisition-tracking
+  term: pointing, acquisition and tracking
+  aka: [PAT]
+  kind: method
+  short: |
+    The three steps that keep a laser link aimed: point roughly using orbit and attitude knowledge, acquire the partner's beacon by scanning, then track it with a fast steering mirror.
+  long: |
+    Pointing error costs $e^{-2\delta^2/\theta^2}$ ($8.7(\delta/\theta)^2$ dB), so tracking must hold $\delta$ to a fraction of the divergence angle, typically with a quadrant detector and a mirror loop running at hundreds of hertz to kilohertz.
+  see: [point-ahead-angle, optical-communication]
+
+- id: point-ahead-angle
+  term: point-ahead angle
+  kind: term
+  short: |
+    The angle by which a transmitter must aim ahead of where it sees its partner, because light travel time lets the partner move. It is about $2v_\perp/c$, independent of range.
+  long: |
+    For a LEO satellite with $v_\perp \approx 7.6$ km/s it is about 51 µrad, several beam divergences. When both ends move, the relative transverse velocity is the one to use.
+  see: [pointing-acquisition-tracking]
+
+- id: pulse-position-modulation
+  term: pulse-position modulation
+  aka: [PPM]
+  kind: method
+  short: |
+    A modulation that sends one short pulse in one of $M$ time slots per frame, so the pulse position carries $\log_2 M$ bits. It suits photon-starved optical links.
+  long: |
+    Bit rate $R_b = \log_2 M/(M T_s)$ and photons per bit $n_b = n_s/\log_2 M$ for $n_s$ detected photons per pulse. Larger $M$ lowers $n_b$ but needs faster slots: a trade of bandwidth for energy efficiency.
+  see: [photon-counting]
+
+- id: photon-counting
+  term: photon counting
+  kind: method
+  short: |
+    Detecting light as individual photon arrivals, with Poisson statistics. At a few photons per bit the receiver counts clicks per time slot instead of measuring a smooth waveform.
+  long: |
+    If a pulse delivers a mean of $n$ detected photons, the probability of none is $e^{-n}$. Detectors include avalanche photodiodes and superconducting nanowire detectors.
+  see: [pulse-position-modulation]
+
+- id: inter-satellite-link
+  term: inter-satellite link
+  aka: [ISL, crosslink]
+  kind: term
+  short: |
+    A direct communication link between two satellites, usually laser in new constellations. It sees no atmosphere, so it avoids clouds and turbulence.
+  see: [optical-communication, bent-pipe]
+
+- id: optical-ground-station
+  term: optical ground station
+  kind: device
+  short: |
+    A ground telescope that receives or sends laser links with a satellite. Sites are chosen with clear skies, and several are spaced widely apart so that one is likely free of cloud.
+  long: |
+    With $N$ sites that are clear with probability $p$ and have independent weather, availability is $1-(1-p)^N$. Real weather is correlated over hundreds of kilometers, so diversity is less effective than this idealization suggests.
+  see: [optical-communication]
+
+# ── gnss ────────────────────────────────────────────────────────────────────────────────
+
+- id: gnss
+  term: GNSS
+  aka: [global navigation satellite system, GPS, Galileo, GLONASS, BeiDou]
+  kind: term
+  short: |
+    A constellation of satellites, each broadcasting its position and time, from which a receiver computes its own position and time. GPS is the US system; Galileo, GLONASS and BeiDou are others.
+  long: |
+    GPS satellites orbit at about 20,200 km (period near 12 hours). The receiver is passive and solves for $x, y, z$ and its clock bias from at least four pseudoranges.
+  see: [pseudorange, receiver-clock-bias]
+
+- id: pseudorange
+  term: pseudorange
+  kind: term
+  short: |
+    A measured distance to a satellite computed as the speed of light times the signal's apparent travel time on the receiver's clock. It equals the true range plus $c$ times the receiver clock bias, plus other errors.
+  long: |
+    $\rho_i = |\mathbf{s}_i - \mathbf{x}| + c\,b + \varepsilon_i$. "Pseudo" because the common clock term makes every measured range wrong by the same length.
+  see: [receiver-clock-bias, trilateration]
+
+- id: trilateration
+  term: trilateration
+  kind: method
+  short: |
+    Finding a position from distances to known points: the position lies on a sphere (a circle in 2-D) around each. Three distances fix a 3-D point up to a mirror pair; GNSS adds a fourth to find the clock.
+  see: [pseudorange]
+
+- id: receiver-clock-bias
+  term: receiver clock bias
+  kind: term
+  short: |
+    The unknown offset of the receiver's cheap clock from system time. It adds the same length $c\,b$ (30 cm per nanosecond) to every pseudorange and is solved for as a fourth unknown.
+  see: [pseudorange, gnss]
+
+- id: dilution-of-precision
+  term: dilution of precision
+  aka: [DOP, PDOP, HDOP, GDOP]
+  kind: term
+  short: |
+    A number that says how much satellite geometry magnifies ranging errors into position errors. Position error is roughly DOP times the range error; satellites spread across the sky give a small DOP.
+  long: |
+    With geometry matrix $G$ (rows $[-\mathbf{e}_i^\top, 1]$) and independent range errors $\sigma$, the covariance is $\sigma^2(G^\top G)^{-1}$. $\text{PDOP} = \sqrt{\operatorname{tr}\text{ of the position block}}$. In a 2-D toy with a known clock and two lines of sight $\varphi$ apart, $\text{HDOP} = \sqrt2/\sin\varphi$.
+  see: [pseudorange]
+
+- id: pseudorandom-noise-code
+  term: pseudorandom noise code
+  aka: [PRN code, spreading code, C/A code]
+  kind: term
+  short: |
+    A known, noise-like binary sequence that a transmitter multiplies onto its data to spread the signal over a wide bandwidth. The receiver correlates with its copy to recover the signal and measure its delay.
+  long: |
+    The GPS C/A code has 1,023 chips at 1.023 Mchip/s, repeating every millisecond. With 50 bit/s data the processing gain is $10\log_{10}(1.023\times10^6/50) \approx 43$ dB, which lets the signal be received about 17 dB below the noise at the antenna.
+  see: [code-division-multiple-access]
+
+- id: atomic-clock
+  term: atomic clock
+  kind: device
+  short: |
+    A clock that counts oscillations of an atomic transition (cesium, rubidium or hydrogen), stable to nanoseconds per day or better. GNSS satellites carry them so that range can be derived from time.
+  see: [gnss, relativistic-clock-correction]
+
+- id: code-division-multiple-access
+  term: code division multiple access
+  aka: [CDMA]
+  kind: method
+  short: |
+    A way of sharing one frequency by giving each transmitter its own spreading code with low cross-correlation. The receiver selects one by correlating with that code.
+  long: |
+    GPS satellites all transmit at 1575.42 MHz; C/A Gold codes keep cross-correlation about 24 dB below the matched peak.
+  see: [pseudorandom-noise-code, multiple-access]
+
+- id: relativistic-clock-correction
+  term: relativistic clock correction
+  kind: equation
+  formula: '\frac{\Delta f}{f} = -\frac{v^2}{2c^2} + \frac{\mu}{c^2}\left(\frac{1}{R_E} - \frac{1}{r}\right)'
+  short: |
+    The built-in adjustment for GNSS satellite clocks: special relativity slows them by about 7 µs/day, general relativity speeds them by about 45 µs/day, a net +38 µs/day (about 11 km/day of range) that is removed before launch.
+  long: |
+    Fractional rate offset: $-\dfrac{v^2}{2c^2} + \dfrac{\mu}{c^2}\left(\dfrac{1}{R_E} - \dfrac{1}{r}\right)$. At GPS radius 26,571 km this is about $+4.5\times10^{-10}$. The satellite oscillators are set slightly slow on the ground to cancel it. A small periodic term from orbit eccentricity is corrected by the receiver.
+  see: [atomic-clock, gnss]
+
+# ── satellite-networks ──────────────────────────────────────────────────────────────────
+
+- id: spot-beam
+  term: spot beam
+  kind: term
+  short: |
+    A narrow beam from a satellite antenna that illuminates a small cell on the ground. Many spot beams together cover the satellite's footprint and allow the same frequencies to be reused.
+  long: |
+    The beam width is about $70\lambda/D$ degrees. A 1 m array at 12 GHz gives about 1.75°, a spot about 17 km across at 550 km altitude.
+  see: [frequency-reuse]
+
+- id: frequency-reuse
+  term: frequency reuse
+  kind: method
+  short: |
+    Using the same frequencies in several cells that are far enough apart not to interfere. With reuse factor $K$ each cell gets $1/K$ of the band.
+  long: |
+    Capacity per area is $\eta B/(K A_\text{cell})$, with spectral efficiency $\eta$, total bandwidth $B$ and cell area $A_\text{cell}$. Smaller $K$ means more capacity but more interference.
+  see: [spot-beam, multiple-access]
+
+- id: handover
+  term: handover
+  aka: [handoff]
+  kind: term
+  short: |
+    The switch of a user's connection from one satellite (or beam) to the next as the first moves out of view. In LEO it happens every few minutes and can be planned because orbits are known.
+  see: [spot-beam]
+
+- id: multiple-access
+  term: multiple access
+  kind: method
+  short: |
+    A rule for how several users share one channel: by frequency (FDMA), time (TDMA), code (CDMA) or space (separate beams).
+  see: [code-division-multiple-access, frequency-reuse]
+
+- id: gateway-station
+  term: gateway station
+  aka: [gateway]
+  kind: device
+  short: |
+    A large ground station that connects the satellite network to the terrestrial internet, communicating with satellites over high-bandwidth feeder links.
+  see: [bent-pipe, inter-satellite-link]
+
+- id: propagation-latency
+  term: propagation latency
+  kind: term
+  short: |
+    The delay due to signal travel at finite speed: $d/c$ in vacuum, $d/(0.67c)$ in glass fiber. Up-and-down to a satellite overhead is about 3.7 ms at 550 km and 239 ms at GEO.
+  long: |
+    A round trip across the system doubles those figures. Real fiber routes are longer than great circles, so on long routes a laser constellation through vacuum can be faster than fiber.
+  see: [bent-pipe, delay-tolerant-networking]
+
+- id: delay-tolerant-networking
+  term: delay-tolerant networking
+  aka: [DTN, bundle protocol]
+  kind: method
+  short: |
+    A network architecture for links with long delays or frequent disconnections. Nodes store data bundles and forward them when the next link opens, with no end-to-end connection.
+  see: [propagation-latency]
+
+- id: bent-pipe
+  term: bent pipe
+  kind: term
+  short: |
+    A satellite design that only amplifies and retransmits what it receives to a ground station in view, with no onboard processing or routing. Geostationary broadcast satellites are classic examples.
+  see: [gateway-station, inter-satellite-link]

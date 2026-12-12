@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>Three rows. In each a rocket moves right at speed v and leaves exhaust behind it. Top, v is a quarter of v e: the exhaust moves left at three quarters of v e. Middle, v equals v e: the exhaust is at rest. Bottom, v is one and a half v e: the exhaust moves right, following the rocket, at half of v e.</title>
+  <defs>
+    <marker id="exf-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="exf-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <!-- velocities to scale: vₑ = 100 px -->
+
+  <!-- row 1: v = vₑ/4 -->
+  <text x="20" y="66" class="sym">v = ¼ vₑ</text>
+  <path d="M300,50 L360,50 Q376,50 384,58 Q376,66 360,66 L300,66 Z" class="tone1 ink"/>
+  <line x1="392" y1="58" x2="417" y2="58" class="ink" marker-end="url(#exf-ah)"/>
+  <circle cx="270" cy="58" r="6" class="f1 wash"/>
+  <circle cx="270" cy="58" r="6" class="thin c1"/>
+  <line x1="262" y1="58" x2="187" y2="58" class="ink c1" marker-end="url(#exf-ah1)"/>
+  <text x="210" y="46" text-anchor="middle" class="sym t1">¾ vₑ</text>
+  <text x="448" y="54">exhaust thrown back fast:</text>
+  <text x="448" y="69">it carries off most of the energy</text>
+
+  <!-- row 2: v = vₑ -->
+  <text x="20" y="156" class="sym">v = vₑ</text>
+  <path d="M300,140 L360,140 Q376,140 384,148 Q376,156 360,156 L300,156 Z" class="tone1 ink"/>
+  <line x1="392" y1="148" x2="492" y2="148" class="ink" marker-end="url(#exf-ah)"/>
+  <circle cx="270" cy="148" r="6" class="f1 wash"/>
+  <circle cx="270" cy="148" r="6" class="thin c1"/>
+  <text x="270" y="178" text-anchor="middle" class="t1">at rest</text>
+  <text x="508" y="144">exhaust left at rest:</text>
+  <text x="508" y="159">nothing carried away</text>
+
+  <!-- row 3: v = 1.5 vₑ -->
+  <text x="20" y="246" class="sym">v = 1½ vₑ</text>
+  <path d="M300,230 L360,230 Q376,230 384,238 Q376,246 360,246 L300,246 Z" class="tone1 ink"/>
+  <line x1="392" y1="238" x2="542" y2="238" class="ink" marker-end="url(#exf-ah)"/>
+  <circle cx="220" cy="238" r="6" class="f1 wash"/>
+  <circle cx="220" cy="238" r="6" class="thin c1"/>
+  <line x1="228" y1="238" x2="278" y2="238" class="ink c1" marker-end="url(#exf-ah1)"/>
+  <text x="240" y="268" text-anchor="middle" class="sym t1">½ vₑ</text>
+  <text x="556" y="234">exhaust follows</text>
+  <text x="556" y="249">the rocket</text>
+
+  <text x="660" y="292" text-anchor="end" class="quiet">velocities in the ground frame, to scale</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440">
+  <title>Two engines drawn to the same scale with the same combustion chamber and a 0.26 meter throat. The upper one has an expansion ratio of 16 and an exit about 1 meter across; the lower one has an expansion ratio of 165 and an exit about 3.3 meters across. The chamber sets the characteristic velocity, about 1,770 m/s, for both; the nozzle sets the thrust coefficient, 1.80 against 1.98 in vacuum in the ideal model.</title>
+
+  <!-- epsilon = 16 -->
+  <text x="20" y="28" class="strong">ε = 16</text>
+  <text x="20" y="44" class="quiet">sea-level engine</text>
+  <path d="M120,62 L160,62 L176,69.6 C200,62 240,44 269,38.4 L269,121.6 C240,116 200,98 176,90.4 L160,98 L120,98 Z" class="tone1"/>
+  <path d="M269,38.4 C240,44 200,62 176,69.6 L160,62 L120,62 L120,98 L160,98 L176,90.4 C200,98 240,116 269,121.6" class="ink"/>
+  <text x="290" y="76">ideal C<tspan dy="3" font-size="9">F</tspan><tspan dy="-3"> in vacuum 1.80</tspan></text>
+  <text x="290" y="92" class="quiet">ideal I<tspan dy="3" font-size="9">sp</tspan><tspan dy="-3"> 325 s</tspan></text>
+
+  <!-- epsilon = 165 -->
+  <text x="20" y="150" class="strong">ε = 165</text>
+  <text x="20" y="166" class="quiet">vacuum engine</text>
+  <path d="M120,272 L160,272 L176,279.6 C230,250 420,170 544,156.4 L544,423.6 C420,410 230,330 176,300.4 L160,308 L120,308 Z" class="tone1"/>
+  <path d="M544,156.4 C420,170 230,250 176,279.6 L160,272 L120,272 L120,308 L160,308 L176,300.4 C230,330 420,410 544,423.6" class="ink"/>
+  <text x="556" y="282">ideal C<tspan dy="3" font-size="9">F</tspan><tspan dy="-3"> 1.98</tspan></text>
+  <text x="556" y="298" class="quiet">ideal I<tspan dy="3" font-size="9">sp</tspan><tspan dy="-3"> 358 s</tspan></text>
+
+  <!-- the shared chamber -->
+  <rect x="112" y="54" width="72" height="262" rx="6" class="thin dash c1"/>
+  <text x="148" y="336" text-anchor="middle" class="t1">same chamber:</text>
+  <text x="148" y="352" text-anchor="middle" class="t1">c* ≈ 1,770 m/s</text>
+  <text x="360" y="292" text-anchor="middle" class="quiet">the nozzle sets C<tspan dy="3" font-size="9">F</tspan></text>
+
+  <!-- scale -->
+  <line x1="20" y1="420" x2="100" y2="420" class="thin"/>
+  <line x1="20" y1="415" x2="20" y2="425" class="thin"/>
+  <line x1="100" y1="415" x2="100" y2="425" class="thin"/>
+  <text x="60" y="410" text-anchor="middle" class="num quiet">1 m</text>
+  <text x="20" y="436" class="quiet">diameters to scale; bell lengths approximate</text>
+</svg>

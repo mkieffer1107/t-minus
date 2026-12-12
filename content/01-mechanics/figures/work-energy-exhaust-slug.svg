@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250">
+  <title>A rocket engine nozzle pointing left, with a shaded column of exhaust gas just leaving it. The column has length v e times dt and mass m dot times dt, moves left at v e, and carries momentum m dot dt times v e and kinetic energy one half m dot dt times v e squared. The thrust F equals m dot times v e and points right, on the vehicle.</title>
+  <defs>
+    <marker id="slug-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="slug-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <!-- the tail of the vehicle and its engine -->
+  <rect x="440" y="62" width="220" height="96" class="tone1 ink"/>
+  <rect x="404" y="96" width="36" height="28" class="tone2 ink"/>
+  <path d="M404,99 C372,97 340,84 316,62 L316,158 C340,136 372,123 404,121 Z" class="tone2 ink"/>
+  <text x="560" y="114" text-anchor="middle" class="quiet">vehicle</text>
+
+  <!-- the column of exhaust expelled in dt -->
+  <rect x="116" y="62" width="200" height="96" class="f1 wash"/>
+  <rect x="116" y="62" width="200" height="96" class="thin c1 dash"/>
+  <line x1="246" y1="110" x2="176" y2="110" class="ink c1" marker-end="url(#slug-ah1)"/>
+  <text x="212" y="100" text-anchor="middle" class="sym t1">vₑ</text>
+  <text x="216" y="140" text-anchor="middle" class="t1">mass ṁ dt</text>
+
+  <!-- its length -->
+  <line x1="116" y1="166" x2="116" y2="188" class="faint"/>
+  <line x1="316" y1="166" x2="316" y2="188" class="faint"/>
+  <line x1="117" y1="180" x2="315" y2="180" class="thin" marker-start="url(#slug-ah)" marker-end="url(#slug-ah)"/>
+  <text x="216" y="200" text-anchor="middle" class="sym">vₑ dt</text>
+
+  <!-- what it carries -->
+  <text x="116" y="34" class="strong">carries away</text>
+  <text x="210" y="34" class="sym">momentum (ṁ dt) vₑ</text>
+  <text x="210" y="50" class="sym">energy ½ (ṁ dt) vₑ²</text>
+
+  <!-- the thrust on the vehicle -->
+  <line x1="560" y1="186" x2="640" y2="186" class="ink" marker-end="url(#slug-ah)"/>
+  <text x="560" y="210" class="sym">F = ṁ vₑ</text>
+  <text x="560" y="226" class="quiet">thrust on the vehicle</text>
+
+  <text x="20" y="240" class="quiet">seen from the vehicle</text>
+</svg>

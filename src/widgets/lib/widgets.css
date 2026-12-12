@@ -1,0 +1,457 @@
+/*
+ * Styles for interactive figures (src/widgets). Everything is prefixed w-.
+ * A figure is a plate in a book: a hairline frame on the page colour, a pixel label and a serif title,
+ * the drawing, then quiet read-outs, small flat controls and a caption. See DESIGN.md, "Figures".
+ * Nothing here glows, lifts, blurs or pulses; the only gradients draw shapes (the stage's dots,
+ * the slider's filled portion, the select's caret), never a wash.
+ */
+
+.w-figure {
+  /* Drawings that knock text out of a line with C.surface should knock out to the page itself. */
+  --surface: var(--bg);
+  margin: 2.2rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: var(--text);
+}
+
+/* header: FIG  Title */
+.w-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
+  padding: 0.62rem 1.1rem 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+.w-kicker {
+  font: 400 0.72rem/1 var(--font-pixel);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.w-title {
+  font: 600 1rem/1.3 var(--font-display);
+  color: var(--text);
+}
+
+/* stage: the drawing, on a faint dot grid (the dots stay out from behind plots) */
+.w-stage {
+  /* Side padding as a variable, so a figure can bleed a panel to the frame's edges. */
+  --w-stage-x: 1.1rem;
+  padding: 0.8rem var(--w-stage-x) 0.6rem;
+  position: relative;
+  background-image: radial-gradient(circle at center, var(--w-grid) 0.9px, transparent 1.3px);
+  background-size: 14px 14px;
+  background-position: 7px 7px;
+}
+.w-stage:has(.w-plot),
+.w-stage:has(.w-grid-lines),
+.w-stage:has(> canvas) {
+  background-image: none;
+}
+/* Read-outs and controls that a figure places inside its stage sit on plain paper. */
+.w-stage .w-readouts,
+.w-stage .w-controls {
+  background: var(--bg);
+}
+.w-stage > canvas {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-s);
+}
+.w-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+  /* A finger on a drawing scrolls and zooms the page; drawings with something to drag opt out. */
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.w-svg[data-interactive] { touch-action: none; }
+/* A mouse click on a drawing should not leave a focus ring round the whole figure; keyboard focus still shows one. */
+.w-figure svg:focus:not(:focus-visible) { outline: none; }
+.w-figure :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.w-svg-label {
+  font: 500 13px var(--font-ui);
+}
+.w-svg-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.w-grid-lines line {
+  stroke: var(--w-grid);
+  stroke-width: 1;
+}
+
+/* read-outs: label over value, columns divided by hairlines (the first in each row loses its rule) */
+.w-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.55rem;
+  padding: 0.6rem 1.1rem 0.65rem 0;
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+.w-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 5.5rem;
+  margin-left: -1px;
+  padding: 0.05rem 1.3rem 0.05rem 1.1rem;
+  border-left: 1px solid var(--border);
+}
+.w-readout-label {
+  /* No upper-casing here: it would turn μ into Μ, m/s into M/S and v∞ into V∞. */
+  font: 400 0.74rem/1.25 var(--font-ui);
+  color: var(--text-3);
+}
+.w-readout-label .katex {
+  font-size: 1.1em;
+  color: var(--text-2);
+}
+.w-readout-value {
+  font: 450 1.02rem/1.25 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  white-space: nowrap;
+}
+.w-readout[data-tone="accent"] .w-readout-value { color: var(--w-1); }
+.w-readout[data-tone="good"] .w-readout-value { color: var(--good); }
+.w-readout[data-tone="warn"] .w-readout-value { color: var(--warn); }
+.w-readout[data-tone="bad"] .w-readout-value { color: var(--bad); }
+.w-unit {
+  font-size: 0.78em;
+  color: var(--text-3);
+}
+
+/* controls */
+.w-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.45rem 1.8rem;
+  padding: 0.75rem 1.1rem 0.85rem;
+  border-top: 1px solid var(--border);
+}
+.w-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  grid-column: 1 / -1;
+}
+.w-controls > * { min-width: 0; }
+/* A lone button in the controls grid keeps its own width instead of stretching across the column. */
+.w-controls > .w-button { justify-self: start; }
+.w-slider-label,
+.w-toggle,
+.w-seg,
+.w-select,
+.w-button {
+  -webkit-tap-highlight-color: transparent;
+}
+.w-slider-label {
+  font: 400 0.8rem/1.25 var(--font-ui);
+  color: var(--text-2);
+  min-width: 4.5rem;
+}
+
+/* slider: a thin ink track, the travelled part solid, a small solid thumb */
+.w-slider {
+  display: grid;
+  /* A long label wraps instead of squeezing the track. */
+  grid-template-columns: fit-content(46%) minmax(4rem, 1fr) minmax(4.6rem, auto);
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2rem;
+}
+.w-slider[data-disabled] { opacity: 0.4; }
+.w-slider-value {
+  font: 450 0.8rem/1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  text-align: right;
+  white-space: nowrap;
+}
+.w-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  --pos: 50%;
+  --track: var(--border-2);
+  --ink: var(--text);
+}
+.w-range:disabled { cursor: default; }
+.w-range::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(to right, var(--ink) var(--pos), var(--track) var(--pos));
+}
+.w-range::-moz-range-track {
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(to right, var(--ink) var(--pos), var(--track) var(--pos));
+}
+.w-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--ink);
+  transition: background-color 0.15s;
+}
+.w-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--ink);
+}
+.w-range:focus-visible { outline: none; }
+.w-range:focus-visible::-webkit-slider-thumb {
+  background: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.w-range:focus-visible::-moz-range-thumb {
+  background: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* toggle: a small flat rectangular switch */
+.w-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  font: 400 0.8rem/1.25 var(--font-ui);
+  color: var(--text-2);
+  min-height: 2rem;
+}
+.w-toggle input {
+  /* The real checkbox covers the whole control (invisible), so it has a size, takes clicks and focus,
+     and shows up to assistive tools as the thing to press. */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.w-toggle-track {
+  width: 26px;
+  height: 14px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-s);
+  background: transparent;
+  position: relative;
+  transition: background-color 0.15s, border-color 0.15s;
+  flex: none;
+  box-sizing: border-box;
+}
+.w-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--text-3);
+  transition: transform 0.15s var(--ease), background-color 0.15s;
+}
+.w-toggle:hover .w-toggle-track { border-color: var(--text-2); }
+.w-toggle input:checked + .w-toggle-track { background: var(--text); border-color: var(--text); }
+.w-toggle input:checked + .w-toggle-track .w-toggle-thumb {
+  transform: translateX(12px);
+  background: var(--bg);
+}
+.w-toggle input:checked ~ .w-toggle-label { color: var(--text); }
+.w-toggle input:focus-visible + .w-toggle-track { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* segmented: a hairline group, the chosen option in solid ink */
+.w-segmented-wrap,
+.w-select-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.7rem;
+  min-height: 2rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.w-segmented {
+  display: inline-flex;
+  /* Long option rows wrap onto a second line instead of running out of the figure. */
+  flex-wrap: wrap;
+  max-width: 100%;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  /* Each option draws the rule on its left and top; the frame clips the ones on the outer edges. */
+  overflow: hidden;
+}
+.w-seg {
+  /* When the group wraps, each row stretches to the full width so the rules line up as a grid. */
+  flex: 1 0 auto;
+  margin: -1px 0 0 -1px;
+  border: 0;
+  border-left: 1px solid var(--border-2);
+  border-top: 1px solid var(--border-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-2);
+  font: 450 0.78rem/1 var(--font-ui);
+  padding: 0 0.72rem;
+  min-height: calc(1.9rem + 1px);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s, color 0.12s;
+}
+.w-seg:hover { color: var(--text); background: var(--surface-2); }
+.w-seg[data-active],
+.w-seg[data-active]:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+.w-seg:focus-visible { outline-offset: -3px; }
+
+.w-select {
+  -webkit-appearance: none;
+  appearance: none;
+  max-width: 100%;
+  min-height: 1.9rem;
+  font: 450 0.8rem/1.2 var(--font-ui);
+  color: var(--text);
+  background-color: var(--bg);
+  /* A small caret, drawn with two hard-edged triangles. */
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-2) 50%),
+    linear-gradient(135deg, var(--text-2) 50%, transparent 50%);
+  background-position: calc(100% - 13px) 52%, calc(100% - 9px) 52%;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  padding: 0.3rem 1.7rem 0.3rem 0.55rem;
+  cursor: pointer;
+}
+.w-select:hover { border-color: var(--text-2); }
+
+/* buttons: primary solid ink, default a hairline outline, ghost plain text */
+.w-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 1.9rem;
+  font: 500 0.78rem/1 var(--font-ui);
+  padding: 0 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-2);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.12s, border-color 0.12s, opacity 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+.w-button:hover:not(:disabled) { border-color: var(--text); }
+.w-button:disabled { opacity: 0.35; cursor: default; }
+.w-button[data-variant="primary"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+.w-button[data-variant="primary"]:hover:not(:disabled) { opacity: 0.82; }
+.w-button[data-variant="ghost"] {
+  border-color: transparent;
+  color: var(--text-2);
+}
+.w-button[data-variant="ghost"]:hover:not(:disabled) {
+  border-color: transparent;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.w-play {
+  display: inline-flex;
+  /* A long row of buttons wraps instead of running out of the figure on a phone. */
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  max-width: 100%;
+}
+
+/* caption */
+.w-caption {
+  padding: 0.7rem 1.1rem 0.85rem;
+  border-top: 1px solid var(--border);
+  font: 400 0.82rem/1.55 var(--font-ui);
+  color: var(--text-2);
+  /* Keep the line length comfortable on a wide figure: the text stops at about 40rem. */
+  padding-right: max(1.1rem, calc(100% - 42rem));
+}
+.w-caption strong { color: var(--text); font-weight: 600; }
+
+/* plot */
+.w-plot { width: 100%; }
+.w-plot svg { display: block; touch-action: pan-y; }
+.w-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+  padding: 0 0 0.4rem 3rem;
+  font: 400 0.74rem/1.4 var(--font-ui);
+  color: var(--text-2);
+}
+.w-legend-item { display: inline-flex; align-items: center; gap: 0.45rem; }
+.w-legend-swatch { display: block; width: 18px; flex: none; }
+.w-grid-line { stroke: var(--w-grid); stroke-width: 1; opacity: 0.55; shape-rendering: crispEdges; }
+.w-plot-frame { fill: none; stroke: var(--border-2); stroke-width: 1; shape-rendering: crispEdges; }
+.w-plot-tick { stroke: var(--border-2); stroke-width: 1; shape-rendering: crispEdges; }
+.w-tick { font: 400 10px var(--font-mono); fill: var(--text-3); font-variant-numeric: tabular-nums; }
+.w-axis-label { font: 400 11.5px var(--font-ui); fill: var(--text-2); }
+.w-plot-note { font: 500 10.5px var(--font-ui); }
+.w-marker-label { font: 500 11.5px var(--font-ui); fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.w-crosshair { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 2 3; shape-rendering: crispEdges; }
+.w-tip { fill: var(--bg); stroke: var(--border-2); stroke-width: 1; shape-rendering: crispEdges; }
+.w-tip-head { font: 400 10px var(--font-mono); fill: var(--text-3); }
+.w-tip-row { font: 450 11px var(--font-mono); fill: var(--text); font-variant-numeric: tabular-nums; }
+
+.w-math .katex { font-size: 1.05em; }
+
+/* Touch screens: every control at least ~40px tall. */
+@media (pointer: coarse) {
+  .w-slider { min-height: 2.5rem; }
+  .w-range { height: 2.5rem; }
+  .w-range::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -8px; }
+  .w-range::-moz-range-thumb { width: 18px; height: 18px; }
+  .w-toggle { min-height: 2.5rem; }
+  .w-seg { min-height: calc(2.5rem + 1px); padding: 0 0.85rem; }
+  .w-button, .w-select { min-height: 2.5rem; }
+  .w-segmented-wrap, .w-select-wrap { min-height: 2.5rem; }
+}
+
+/* Phones: give the drawing every pixel. */
+@media (max-width: 560px) {
+  .w-head { padding: 0.55rem 0.8rem 0.5rem; }
+  .w-stage { --w-stage-x: 0.35rem; }
+  .w-stage { padding: 0.6rem var(--w-stage-x) 0.4rem; }
+  .w-readouts { padding: 0.55rem 0.8rem 0.6rem 0; }
+  .w-readout { padding: 0.05rem 1rem 0.05rem 0.8rem; min-width: 5rem; }
+  .w-controls { padding: 0.65rem 0.8rem 0.8rem; }
+  .w-caption { padding: 0.65rem 0.8rem 0.8rem; }
+}

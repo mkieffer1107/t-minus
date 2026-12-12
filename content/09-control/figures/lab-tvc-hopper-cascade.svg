@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230">
+  <title>Block diagram of the cascade. The position error goes into the position loop, which commands a lean angle. The lean command goes into the attitude loop, which commands a gimbal angle. The gimbal turns the vehicle, and the vehicle's lean makes it accelerate sideways. The attitude loop feeds back pitch and pitch rate and is the fast inner loop, at about 3 rad per second; the position loop feeds back position and velocity and is the slow outer loop, at about 0.5 rad per second.</title>
+  <defs>
+    <marker id="lcs-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="lcs-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <text x="20" y="74" class="sym">x<tspan dy="3" font-size="9">ref</tspan></text>
+  <line x1="48" y1="70" x2="78" y2="70" class="ink" marker-end="url(#lcs-ah)"/>
+  <rect x="80" y="44" width="130" height="52" rx="4" class="paper ink"/>
+  <text x="145" y="66" text-anchor="middle" class="strong">position loop</text>
+  <text x="145" y="84" text-anchor="middle" class="quiet">lean = acceleration/g</text>
+  <line x1="210" y1="70" x2="268" y2="70" class="ink c1" marker-end="url(#lcs-ah1)"/>
+  <text x="239" y="60" text-anchor="middle" class="sym t1">θ<tspan dy="3" font-size="9">cmd</tspan></text>
+  <rect x="270" y="44" width="130" height="52" rx="4" class="f1 wash"/>
+  <rect x="270" y="44" width="130" height="52" rx="4" class="ink c1" fill="none"/>
+  <text x="335" y="66" text-anchor="middle" class="strong">attitude loop</text>
+  <text x="335" y="84" text-anchor="middle" class="quiet">PD on the gimbal</text>
+  <line x1="400" y1="70" x2="458" y2="70" class="ink c1" marker-end="url(#lcs-ah1)"/>
+  <text x="429" y="60" text-anchor="middle" class="sym t1">δ</text>
+  <rect x="460" y="44" width="150" height="52" rx="4" class="tone1 ink"/>
+  <text x="535" y="66" text-anchor="middle" class="strong">vehicle</text>
+  <text x="535" y="84" text-anchor="middle" class="quiet">turns, then slides</text>
+  <path d="M560,96 L560,140 L335,140 L335,98" class="ink c1" fill="none" marker-end="url(#lcs-ah1)"/>
+  <text x="448" y="132" text-anchor="middle" class="sym t1">θ, ω</text>
+  <path d="M600,96 L600,190 L145,190 L145,98" class="ink" fill="none" marker-end="url(#lcs-ah)"/>
+  <text x="372" y="182" text-anchor="middle" class="sym">x, ẋ</text>
+  <text x="448" y="158" text-anchor="middle" class="t1">inner loop, fast: about 3 rad/s</text>
+  <text x="372" y="212" text-anchor="middle">outer loop, slow: about 0.5 rad/s</text>
+</svg>

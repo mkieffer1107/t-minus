@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260">
+  <title>A closed loop of three blocks. Structure, its axial mode, sends acceleration to the propellant feed line; the feed line sends a pressure oscillation at the pump inlet to the engine; the engine sends a thrust oscillation back to the structure. An accumulator is attached to the feed line block.</title>
+  <defs>
+    <marker id="forced-response-pogo-loop-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="forced-response-pogo-loop-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <rect x="250" y="20" width="180" height="56" rx="4" class="tone1 ink"/>
+  <text x="340" y="45" class="strong" text-anchor="middle">structure</text>
+  <text x="340" y="63" text-anchor="middle">axial mode, ωₙ and ζ</text>
+  <rect x="440" y="160" width="200" height="56" rx="4" class="tone1 ink"/>
+  <text x="540" y="185" class="strong" text-anchor="middle">propellant feed line</text>
+  <text x="540" y="203" text-anchor="middle">liquid column, own frequency</text>
+  <rect x="40" y="160" width="200" height="56" rx="4" class="tone1 ink"/>
+  <text x="140" y="185" class="strong" text-anchor="middle">engine</text>
+  <text x="140" y="203" text-anchor="middle">thrust follows inlet pressure</text>
+  <path d="M430,48 L540,48 L540,156" class="ink c1" marker-end="url(#forced-response-pogo-loop-ah1)"/>
+  <text x="548" y="104" class="t1">vibration</text>
+  <text x="548" y="120" class="t1">shakes the line</text>
+  <line x1="436" y1="188" x2="244" y2="188" class="ink c1" marker-end="url(#forced-response-pogo-loop-ah1)"/>
+  <text x="340" y="180" class="t1" text-anchor="middle">pressure oscillation</text>
+  <text x="340" y="206" class="t1" text-anchor="middle">at the pump inlet</text>
+  <path d="M140,156 L140,48 L246,48" class="ink c1" marker-end="url(#forced-response-pogo-loop-ah1)"/>
+  <text x="132" y="104" class="t1" text-anchor="end">thrust</text>
+  <text x="132" y="120" class="t1" text-anchor="end">oscillation</text>
+  <line x1="540" y1="216" x2="540" y2="232" class="ink"/>
+  <rect x="510" y="232" width="60" height="22" rx="11" class="paper ink"/>
+  <text x="502" y="248" text-anchor="end">gas-filled accumulator</text>
+</svg>

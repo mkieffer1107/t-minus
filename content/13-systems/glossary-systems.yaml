@@ -1,0 +1,326 @@
+# Glossary entries for the systems part (batch: systems). See AUTHORING.md → Glossary.
+
+# ---- space-environment ----
+
+- id: van-allen-belts
+  term: Van Allen belts
+  aka: [radiation belts, trapped radiation belts]
+  kind: term
+  short: |
+    Two doughnut-shaped regions around Earth where its magnetic field traps energetic charged particles: an inner belt dominated by protons and an outer belt dominated by electrons.
+  long: |
+    Trapped particles spiral along magnetic field lines, bounce between the northern and southern mirror points and drift around the Earth. Roughly, the inner belt spans about 1,000–6,000 km altitude and the outer belt about 13,000–60,000 km; both boundaries move with solar activity.
+
+    Orbits inside the belts (medium Earth orbit, transfer orbits) accumulate dose quickly and need shielding and hardened parts. Low orbits sit underneath them except where the inner belt dips down in the [[south-atlantic-anomaly]]. The belts are named after James Van Allen, whose instrument on Explorer 1 (1958) discovered them.
+  see: [south-atlantic-anomaly, total-ionizing-dose]
+
+- id: total-ionizing-dose
+  term: total ionizing dose
+  aka: [TID, total dose]
+  kind: term
+  short: |
+    The radiation energy absorbed per unit mass of a material, accumulated over a mission. It slowly degrades electronics by trapping charge in insulating layers, and is measured in rad or gray (1 krad = 10 Gy).
+  long: |
+    $1\,\text{Gy} = 1\,\text{J/kg} = 100\,\text{rad}$. Engineers usually quote krad of silicon. Effects build gradually: transistor thresholds shift, leakage current rises, and eventually a part drifts out of specification.
+
+    Typical tolerances are a few to a few tens of krad for ordinary commercial parts and 100 krad or more for radiation-hardened ones. A part is chosen for the predicted mission dose behind its shielding times a margin, usually at least 2. Contrast with [[single-event-effect|single-event effects]], which are caused by one particle and do not depend on accumulated dose.
+  see: [single-event-effect, van-allen-belts]
+
+- id: outgassing
+  term: outgassing
+  kind: term
+  short: |
+    The slow release of trapped or volatile molecules from materials in vacuum. The vapor condenses on the coldest nearby surfaces, contaminating optics, sensors and radiators.
+  long: |
+    Polymers, adhesives, paints, potting compounds and lubricants are the usual sources. Materials for spaceflight are screened with a standard vacuum bake test, with typical acceptance limits of less than 1% total mass loss and less than 0.1% collected volatile condensable material. Spacecraft are often baked out before launch, and sensitive optics are kept warm early in the mission so that contaminants condense elsewhere.
+  see: [atomic-oxygen]
+
+- id: atomic-oxygen
+  term: atomic oxygen
+  aka: [AO]
+  kind: term
+  short: |
+    Single oxygen atoms, produced when ultraviolet sunlight splits O₂, that dominate the thin atmosphere between about 200 and 700 km. Striking a spacecraft at orbital speed, they erode polymers and oxidize surfaces.
+  long: |
+    At about $7.7\,\text{km/s}$ each atom arrives with roughly 5 eV, enough to break chemical bonds. Erosion is proportional to the fluence (atoms per unit area), which is the number density times the speed times the exposure time, so forward-facing surfaces suffer most. Unprotected Kapton loses about $3\times10^{-24}\,\text{cm}^3$ per atom. Remedies are protective coatings (silicon oxides, for example), resistant materials and shielding geometry. The density varies by orders of magnitude with altitude and solar activity.
+  see: [outgassing]
+
+- id: space-debris
+  term: space debris
+  aka: [orbital debris, space junk]
+  kind: term
+  short: |
+    Human-made objects in orbit that no longer serve a purpose: dead satellites, spent rocket stages, and fragments from explosions and collisions. At typical relative speeds of about 10 km/s, even millimeter-sized pieces can damage spacecraft.
+  long: |
+    Objects larger than roughly 10 cm in low orbit are tracked and cataloged, so operators can maneuver to avoid them. Objects between about 1 mm and 1 cm can often be stopped by a stand-off bumper (a Whipple shield). Objects from about 1 to 10 cm are the hardest case, too small to track reliably and too energetic for the shielding most spacecraft can carry.
+
+    For a first estimate, the expected number of impacts on a cross-section $A$ over time $t$ is $N = F A t$, with $F$ the flux at that size and altitude; for $N \ll 1$ that is also the probability of a hit.
+  see: [kessler-syndrome]
+
+- id: single-event-effect
+  term: single-event effect
+  aka: [SEE]
+  kind: term
+  short: |
+    A malfunction in electronics caused by one energetic particle depositing charge in a sensitive spot: a flipped bit (upset), a functional interrupt, or a parasitic short circuit (latch-up) that can destroy the part.
+  long: |
+    Unlike [[total-ionizing-dose]], single-event effects do not accumulate: they can occur on the first day of a mission, and their rate depends on the particle environment and on the device. The main types are:
+
+    - single-event upset: a stored bit flips, which can be recovered by rewriting it;
+    - single-event functional interrupt: a device hangs and needs a reset;
+    - single-event latch-up: a parasitic thyristor turns on and draws high current until the power is removed, destroying the part if not caught quickly.
+
+    Mitigations are error-correcting memory with scrubbing, watchdogs, redundancy and voting, and current-limiting circuits that power-cycle a device when its current jumps.
+  see: [total-ionizing-dose, single-event-upset]
+
+- id: south-atlantic-anomaly
+  term: South Atlantic Anomaly
+  aka: [SAA]
+  kind: term
+  short: |
+    A region over South America and the South Atlantic where the inner Van Allen belt reaches down to low-orbit altitudes, because Earth's magnetic field is offset and tilted. Low-orbit satellites take much of their radiation dose there.
+  long: |
+    Earth's magnetic dipole is tilted relative to the rotation axis and displaced from the planet's center, so the field is weakest over the South Atlantic and the trapped protons of the inner belt dip lowest there. Satellites at a few hundred kilometers cross it on several orbits a day for a few minutes each time. Upset rates in electronics spike during these passes, and some instruments are switched to a safe mode or their data flagged while inside it.
+  see: [van-allen-belts]
+
+- id: kessler-syndrome
+  term: Kessler syndrome
+  aka: [collisional cascade]
+  kind: term
+  short: |
+    A runaway in which the density of objects in an orbital region is high enough that collisions create fragments faster than atmospheric drag removes them, so the debris population keeps growing on its own.
+  long: |
+    The idea was proposed by Donald Kessler and Burton Cour-Palais in 1978. Each collision between large objects can produce thousands of fragments, each able to cause further collisions. Whether, and at which altitudes, the threshold has been crossed is a matter of ongoing modeling. The practical responses are to avoid explosions of spent stages, to remove satellites from crowded orbits promptly at end of life, and to prefer low orbits where drag clears debris within years.
+  see: [space-debris]
+
+# ---- space-power ----
+
+- id: solar-array
+  term: solar array
+  aka: [solar panel, solar wing]
+  kind: device
+  short: |
+    An assembly of photovoltaic cells, wired in series strings and parallel groups, mounted on panels or flexible blankets, that converts sunlight into a spacecraft's electrical power.
+  long: |
+    Output is $P = S\,\eta\,A\cos\theta \times k$, where $S$ is the solar flux ($1361\,\text{W/m}^2$ at 1 AU, falling as $1/d^2$), $\eta$ the cell efficiency, $A$ the area, $\theta$ the angle off the Sun line and $k$ a combined factor for packing, wiring, temperature and radiation degradation. Arrays are sized for end of life. Good arrays at the Earth's distance deliver roughly 300–350 W per square meter of panel at the start of life, and they are judged by their [[specific-power]] in W/kg.
+  see: [photovoltaic-cell, specific-power, maximum-power-point-tracking]
+
+- id: photovoltaic-cell
+  term: photovoltaic cell
+  aka: [solar cell, PV cell]
+  kind: device
+  short: |
+    A large-area semiconductor diode in which absorbed photons create electron–hole pairs that the junction's built-in field separates, driving a current. Space cells are about 20–24% (silicon) to about 30% (triple-junction) efficient.
+  long: |
+    Photons below the bandgap pass through unused, and the energy of photons above it beyond the bandgap is lost as heat, which limits a single-junction cell to roughly 30% in theory. Multi-junction cells stack several junctions with different bandgaps, each converting its own band of the spectrum; space-grade triple-junction cells reach about 30% at the start of life. Efficiency falls with temperature and with accumulated radiation damage.
+  see: [solar-array, maximum-power-point-tracking]
+
+- id: eclipse-fraction
+  term: eclipse fraction
+  kind: equation
+  formula: 'f = \frac{1}{\pi}\arccos\!\left(\frac{\sqrt{1-(R/r)^2}}{\cos\beta}\right)'
+  short: |
+    The fraction of each orbit a satellite spends in a planet's shadow. For a circular orbit with the Sun in the orbit plane and a cylindrical shadow, it is arcsin(R/r)/π, about 0.39 at 400 km altitude.
+  long: |
+    With the Sun at a [[beta-angle]] $\beta$ from the orbit plane, the cylindrical-shadow model gives
+
+    $$f = \frac{1}{\pi}\arccos\!\left(\frac{\sqrt{1-(R/r)^2}}{\cos\beta}\right)$$
+
+    which reduces to $\arcsin(R/r)/\pi$ at $\beta = 0$ and is zero when $|\beta| > \arcsin(R/r)$. Eclipse time is $f$ times the orbital period. The model ignores the penumbra and the atmosphere's refraction, which change the result by a few percent at most.
+  see: [beta-angle, depth-of-discharge]
+
+- id: depth-of-discharge
+  term: depth of discharge
+  aka: [DoD]
+  kind: term
+  short: |
+    The fraction of a battery's rated capacity removed in one discharge. Cycle life falls steeply as it rises, so low-orbit satellites, cycling about 16 times a day, typically limit it to 20–40%.
+  long: |
+    Battery capacity is sized as $C = P_\text{load}\,t_e / (\eta_d \times \text{DoD})$, with $t_e$ the eclipse time and $\eta_d$ the discharge efficiency. A low-orbit satellite sees tens of thousands of cycles over its life and is held to shallow depths; a geostationary satellite sees fewer than a hundred eclipses a year and can use 70–80%. The price of shallow cycling is carrying several times more battery than the energy actually used per orbit.
+  see: [eclipse-fraction]
+
+- id: radioisotope-thermoelectric-generator
+  term: radioisotope thermoelectric generator
+  aka: [RTG, MMRTG]
+  kind: device
+  short: |
+    A power source that converts the heat of decaying plutonium-238 into electricity with thermocouples. It has no moving parts and needs no sunlight, but it is only about 6% efficient and supplies a few hundred watts at most.
+  long: |
+    The unit on the Curiosity and Perseverance rovers makes about 110 W of electricity from about 2,000 W of heat and has a mass of about 45 kg. Output falls with the 87.7-year half-life of the fuel, $P = P_0 (1/2)^{t/87.7\,\text{yr}}$, and somewhat faster in practice because the thermocouples degrade. It is used where sunlight is too weak or interrupted: at the outer planets, through long nights, on dusty surfaces. The waste heat often keeps the spacecraft warm.
+  see: [solar-array]
+
+- id: maximum-power-point-tracking
+  term: maximum power point tracking
+  aka: [MPPT]
+  kind: method
+  short: |
+    Continuously adjusting the operating voltage of a solar array so that it delivers its greatest power, which occurs at the "knee" of its current–voltage curve. The point moves with temperature, illumination and aging.
+  long: |
+    A lit cell acts like a current source in parallel with a diode: current stays nearly constant as voltage rises, then collapses as the diode conducts. Power $IV$ peaks near the knee. A tracker, usually a switching converter, perturbs the voltage and keeps moving in whichever direction increases the power. The alternative, direct energy transfer, ties the array to a fixed bus voltage; it is simpler but wastes some power when the array is cold or new.
+  see: [solar-array, photovoltaic-cell]
+
+- id: beta-angle
+  term: beta angle
+  aka: [β angle, solar beta angle]
+  kind: term
+  short: |
+    The angle between the Sun direction and a satellite's orbit plane. At zero the orbit passes straight through the planet's shadow; as it grows the eclipse shortens, and above arcsin(R/r) there is none.
+  long: |
+    The beta angle changes through the year as the Earth moves around the Sun and as the orbit plane precesses. It sets eclipse duration and also the thermal environment, since a high-beta orbit sees the Sun continuously. A dawn–dusk Sun-synchronous orbit is designed to keep $\beta$ near $90^\circ$ year-round, giving almost permanent sunlight apart from short eclipse seasons for some altitudes.
+  see: [eclipse-fraction, dawn-dusk-orbit]
+
+- id: specific-power
+  term: specific power
+  aka: [power-to-mass ratio]
+  kind: term
+  short: |
+    Electrical power delivered per unit mass of a power source, in W/kg. Rigid solar panels manage roughly 50–80 W/kg, and modern flexible roll-out arrays exceed 100 W/kg.
+  long: |
+    Because launch is priced roughly by the kilogram, specific power converts a power requirement directly into mass and cost: $m = P/\alpha$ for specific power $\alpha$. A quoted figure should state whether it includes the deployment mechanism, the drive that points the array, and the power electronics, and whether it is at start or end of life; published numbers vary widely on these points.
+  see: [solar-array]
+
+# ---- orbital-data-centers ----
+
+- id: dawn-dusk-orbit
+  term: dawn–dusk orbit
+  aka: [dawn-dusk Sun-synchronous orbit, terminator orbit]
+  kind: term
+  short: |
+    A Sun-synchronous orbit whose plane follows the line between day and night, so the Sun stays roughly perpendicular to the plane (beta angle near 90°). The satellite sees sunlight on all or nearly all of every orbit.
+  long: |
+    Earth's equatorial bulge makes a near-polar orbit's plane precess; at an inclination of about 97–99° for low orbits the precession matches the Earth's yearly motion around the Sun, so the plane keeps a fixed orientation to the Sun. Placing the ascending node at 06:00 or 18:00 local time gives the dawn–dusk case.
+
+    Because the Sun's declination changes through the year, the [[beta-angle]] dips to roughly 58–60° near one solstice. Low dawn–dusk orbits therefore have short eclipses for a few months around one solstice each year; orbits above roughly 1,100–1,300 km (depending on the exact geometry) avoid them entirely. Such orbits are used by radar satellites and solar observatories, and have been proposed for orbital power and computing systems that would otherwise need large batteries.
+  see: [beta-angle, eclipse-fraction]
+
+- id: power-usage-effectiveness
+  term: power usage effectiveness
+  aka: [PUE]
+  kind: term
+  short: |
+    A data center's total facility power divided by the power delivered to its computing equipment. A value of 1.0 would mean no cooling or conversion overhead; the best modern sites reach about 1.1–1.2, and the industry average is nearer 1.5.
+  long: |
+    $\text{PUE} = P_\text{facility}/P_\text{IT}$. The overhead is mostly cooling (chillers, fans, pumps) and power conversion losses. It says nothing about how useful the computing is, and it hides water use, so it is one figure of merit among several. For a spacecraft the analogous quantity is the bus power (pumps, pointing, communications, conversion) as a fraction of the payload power.
+  see: [compute-power-density]
+
+- id: compute-power-density
+  term: compute power density
+  kind: term
+  short: |
+    How much electrical power computing hardware draws per unit of rack, volume or mass. On the ground it is quoted per rack (tens to over a hundred kW for AI racks); for launch, watts per kilogram is what matters.
+  long: |
+    Rising power density is what moved AI data centers from air to liquid cooling: a rack drawing 100 kW cannot be cooled by blowing room air through it. For an orbital computer the figure per kilogram sets the launch cost; present AI hardware is very roughly 50–100 W/kg including frames and plumbing, before any changes for launch loads, cold plates or radiation shielding. All of the power ends up as heat to be removed.
+  see: [power-usage-effectiveness, specific-power]
+
+- id: radiation-tolerant-computing
+  term: radiation-tolerant computing
+  aka: [radiation-tolerant design, rad-tolerant computing]
+  kind: method
+  short: |
+    Building reliable computers for space from parts that radiation can upset, by detecting and correcting errors in software and system design rather than relying only on radiation-hardened chips.
+  long: |
+    The techniques include error-correcting codes on memory with regular scrubbing, running computations twice or three times and comparing ([[triple-modular-redundancy]] is the classic form), watchdog timers, frequent checkpoints so work can restart after an upset, current monitors that power-cycle a part on latch-up, and screening commercial parts in particle beams to measure their tolerance. It accepts extra hardware, power and software complexity in exchange for commercial chips that are far faster and cheaper than radiation-hardened ones.
+  see: [single-event-effect, total-ionizing-dose]
+
+# ---- systems-engineering ----
+
+- id: systems-engineering
+  term: systems engineering
+  kind: method
+  short: |
+    The discipline of making many parts, designed by many teams, work together as one system: turning mission goals into requirements, tracking shared budgets and margins, managing interfaces, and verifying by analysis and test that the whole meets its purpose.
+  long: |
+    Its tools are requirements flowdown and traceability, budgets (mass, power, Δv, data, pointing, link) with margins, interface control documents, trade studies, risk lists, failure analyses (FMEA, fault trees) and a verification plan that says how each requirement will be shown to be met. Its characteristic failures occur at the interfaces between teams; the Mars Climate Orbiter, lost in 1999 to a mismatch between pound-force seconds and newton-seconds, is the textbook case.
+  see: [requirements-flowdown, design-margin, reliability]
+
+- id: requirements-flowdown
+  term: requirements flowdown
+  aka: [requirements decomposition, flow-down]
+  kind: method
+  short: |
+    Breaking a mission-level requirement into derived requirements on systems, subsystems and components, each traceable to the parent it serves, so every team has numbers it owns.
+  long: |
+    "Deliver 5 t to a 500 km orbit" flows down to a Δv, stage masses, engine thrust and specific impulse, tank pressures and finally dimensions of individual parts. Each requirement should be verifiable (by test, analysis, inspection or demonstration) and traceable both up (why does it exist?) and down (what implements it?). Requirements without a parent are candidates for deletion.
+  see: [systems-engineering]
+
+- id: design-margin
+  term: design margin
+  aka: [margin, mass growth allowance, contingency]
+  kind: term
+  short: |
+    Spare capability deliberately held in a budget against uncertainty: the difference between what is available (or allocated) and what the design is currently estimated to need, including growth allowances.
+  long: |
+    Budgets usually carry two layers. A growth allowance on each item reflects its maturity, typically 20–30% for a new concept and a few percent for hardware that has been built and weighed. A system margin between the allocation and the grown total is held centrally for surprises. Margins are drawn down as a design matures; running out early is a warning sign.
+
+    Do not confuse it with the [[factor-of-safety]], which covers uncertainty in loads and material strength at the moment of failure.
+  see: [factor-of-safety, systems-engineering]
+
+- id: reliability
+  term: reliability
+  aka: [R]
+  kind: term
+  short: |
+    The probability that an item performs its required function under stated conditions for a stated time. For independent parts, series reliabilities multiply and redundant (parallel) units fail only if all fail.
+  long: |
+    $$R_\text{series} = \prod_i R_i, \qquad R_\text{parallel} = 1 - \prod_i (1 - R_i)$$
+
+    For $N$ series parts each failing with small probability $\epsilon$, $R \approx e^{-N\epsilon}$, so the expected number of failures sets the answer. With a constant failure rate $\lambda$, $R(t) = e^{-\lambda t}$. Two-out-of-three voting gives $3R^2 - 2R^3$. All these assume independent failures; common-cause failures usually limit real redundant systems.
+  see: [hardware-redundancy, fault-tree-analysis]
+
+- id: hardware-redundancy
+  term: hardware redundancy
+  aka: [redundancy]
+  kind: method
+  short: |
+    Carrying more units than needed so that a failed one can be tolerated, such as two strings of electronics, three voting computers or spare thrusters. It improves reliability only against independent failures.
+  long: |
+    Forms include active (all units running, as in voting), standby (a cold spare switched in) and functional redundancy (a different system that can do the same job). Costs are mass, power, complexity and the switching or voting logic, which can itself fail. Common-cause failures (shared software, shared power, a shared environment, the same manufacturing defect) defeat identical redundancy, which is why critical systems mix designs and separate units physically.
+  see: [reliability, triple-modular-redundancy]
+
+- id: failure-modes-and-effects-analysis
+  term: failure modes and effects analysis
+  aka: [FMEA, FMECA]
+  kind: method
+  short: |
+    A bottom-up review that lists, for each component, every way it can fail, the effect of each failure on the subsystem and the mission, its likelihood and severity, and the action taken in response.
+  long: |
+    Each row reads: component, failure mode (stuck open, short, leak, drift…), local effect, system effect, severity, likelihood, how it would be detected, and the mitigation (redesign, redundancy, a sensor, a procedure, or accepted risk). With criticality ranking it is called FMECA. Its value lies in completeness, since it forces attention onto ordinary parts. It handles single failures well and combinations poorly, which is what [[fault-tree-analysis]] is for.
+  see: [fault-tree-analysis, reliability]
+
+- id: fault-tree-analysis
+  term: fault tree analysis
+  aka: [FTA, fault tree]
+  kind: method
+  short: |
+    A top-down analysis that starts from an undesired event and breaks it into the combinations of lower-level failures that could cause it, joined by AND and OR gates, so that its probability and its single points of failure can be found.
+  long: |
+    For independent events, an AND gate's probability is the product of its inputs, and an OR gate's is $1 - \prod(1 - p_i) \approx \sum p_i$ when the $p_i$ are small. A path from a single basic event to the top through OR gates only is a single point of failure. The minimal sets of events that together cause the top event are its cut sets.
+  see: [failure-modes-and-effects-analysis, reliability]
+
+- id: technology-readiness-level
+  term: technology readiness level
+  aka: [TRL]
+  kind: term
+  short: |
+    A 1–9 scale of how mature a technology is: 1 means a basic principle observed, 4 a component validated in the laboratory, 6 a prototype demonstrated in a relevant environment, and 9 a system proven in flight.
+  long: |
+    The scale originated at NASA and is now used widely, including by the US Department of Defense and the European Space Agency. Programs that depend on low-TRL technology carry the most schedule and cost risk, so reviews usually require critical technologies to reach about TRL 6 before full-scale development starts. A flight-proven part used in a new environment or in a new way may drop back down the scale.
+  see: [qualification-test]
+
+- id: qualification-test
+  term: qualification test
+  aka: [qual test, qualification testing]
+  kind: method
+  short: |
+    Testing a dedicated unit at levels beyond the worst predicted flight environment (more vibration, wider temperature range, longer duration) to prove that the design has margin. The qualification unit is usually not flown.
+  long: |
+    Typical practice is a few decibels more vibration than the maximum expected, some ten kelvin beyond the predicted temperature extremes, and longer durations, though the exact levels are set by each program's standard. The tests consume life, which is why the unit does not fly. A compromise, protoflight testing, tests the flight unit itself at reduced qualification levels. Contrast [[acceptance-test]].
+  see: [acceptance-test, technology-readiness-level]
+
+- id: acceptance-test
+  term: acceptance test
+  aka: [acceptance testing]
+  kind: method
+  short: |
+    Testing every flight unit at flight-level environments to catch workmanship defects, such as a cracked joint or a loose connector, without using up significant life. It proves the unit was built right; qualification proved the design.
+  see: [qualification-test]

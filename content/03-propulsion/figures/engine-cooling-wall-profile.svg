@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+  <title>A section through a regeneratively cooled wall, from the hot gas through a thin copper skin into a coolant channel and the closeout jacket, with the temperature plotted above it. The temperature falls from 3,400 K in the gas to 750 K at the wall across the gas boundary layer, which takes 84 percent of the drop; the copper takes about 100 K, 3 percent; the coolant boundary layer takes the rest, down to 250 K in the coolant.</title>
+  <defs>
+    <pattern id="wp-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+  </defs>
+
+  <!-- temperature axis -->
+  <line x1="60" y1="36" x2="60" y2="270" class="faint"/>
+  <line x1="56" y1="270" x2="60" y2="270" class="faint"/>
+  <line x1="56" y1="207.1" x2="60" y2="207.1" class="faint"/>
+  <line x1="56" y1="144.3" x2="60" y2="144.3" class="faint"/>
+  <line x1="56" y1="81.4" x2="60" y2="81.4" class="faint"/>
+  <text x="52" y="273.5" text-anchor="end" class="num">0</text>
+  <text x="52" y="210.6" text-anchor="end" class="num">1000</text>
+  <text x="52" y="147.8" text-anchor="end" class="num">2000</text>
+  <text x="52" y="84.9" text-anchor="end" class="num">3000</text>
+  <text x="20" y="26" class="quiet">temperature, K</text>
+
+  <!-- zone boundaries -->
+  <line x1="150" y1="40" x2="150" y2="296" class="faint dash"/>
+  <line x1="290" y1="40" x2="290" y2="296" class="faint dash"/>
+  <line x1="320" y1="40" x2="320" y2="296" class="faint dash"/>
+  <line x1="400" y1="40" x2="400" y2="296" class="faint dash"/>
+
+  <!-- the temperature profile -->
+  <path d="M64,56.3 L150,56.3 C214,56.3 262,140 290,222.9 L320,229.1 C340,246 370,254 400,254.3 L490,254.3" class="ink c1"/>
+  <text x="72" y="48" class="t1">3,400 K</text>
+  <text x="280" y="214" text-anchor="end" class="t1">750 K</text>
+  <text x="412" y="246" class="t1">250 K</text>
+
+  <text x="220" y="268" text-anchor="middle">gas boundary layer</text>
+  <text x="220" y="284" text-anchor="middle" class="t1">84% of the drop</text>
+  <text x="360" y="196" text-anchor="middle">coolant layer</text>
+  <text x="360" y="212" text-anchor="middle" class="t1">13%</text>
+
+  <!-- the section -->
+  <rect x="290" y="300" width="30" height="50" fill="url(#wp-hatch)"/><rect x="290" y="300" width="30" height="50" class="ink"/>
+  <rect x="320" y="300" width="150" height="50" class="f2 wash"/>
+  <line x1="320" y1="300" x2="470" y2="300" class="thin"/>
+  <line x1="320" y1="350" x2="470" y2="350" class="thin"/>
+  <rect x="470" y="300" width="20" height="50" fill="url(#wp-hatch)"/><rect x="470" y="300" width="20" height="50" class="ink"/>
+  <text x="177" y="330" text-anchor="middle">hot gas</text>
+  <text x="395" y="322" text-anchor="middle" class="t2">coolant,</text>
+  <text x="395" y="336" text-anchor="middle" class="t2">in a channel</text>
+  <text x="305" y="372" text-anchor="middle">copper skin</text>
+  <text x="305" y="388" text-anchor="middle" class="t1">100 K, 3%</text>
+  <text x="480" y="372" text-anchor="middle">closeout</text>
+
+  <!-- the circuit -->
+  <text x="520" y="92">the same flux</text>
+  <text x="520" y="108">crosses every layer,</text>
+  <text x="520" y="124" class="strong">q ≈ 40 MW/m²</text>
+  <text x="520" y="156">each drop is q times</text>
+  <text x="520" y="172">that layer's resistance:</text>
+  <text x="520" y="190" class="sym">1/h<tspan dy="3" font-size="9">g</tspan><tspan dy="-3">,  t/k,  1/h</tspan><tspan dy="3" font-size="9">c</tspan></text>
+  <text x="520" y="230" class="quiet">thicknesses not to scale;</text>
+  <text x="520" y="246" class="quiet">the skin is about 0.8 mm</text>
+</svg>

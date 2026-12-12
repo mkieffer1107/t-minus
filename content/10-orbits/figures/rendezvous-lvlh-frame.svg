@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280">
+  <title>A target in a circular orbit above the Earth, with its local frame attached: x points straight up, away from the Earth, along the R-bar; y points along the direction of flight, along the V-bar; z points out of the page, along the orbit normal. A few minutes later the target has moved on and the frame has turned with it. A chaser in a slightly lower circular orbit, behind the target, moves a little faster and slides ahead.</title>
+  <defs>
+    <marker id="lvlh-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="lvlh-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <!-- Earth -->
+  <path d="M20,246.8 A800,800 0 0 1 660,246.8 L660,280 L20,280 Z" class="tone1 ink"/>
+  <text x="340" y="268" text-anchor="middle" class="tag">Earth</text>
+
+  <!-- target's orbit and the chaser's lower orbit -->
+  <path d="M20,192.5 A850,850 0 0 1 660,192.5" class="thin"/>
+  <path d="M20,214.1 A830,830 0 0 1 660,214.1" class="thin dash"/>
+  <text x="190" y="112" class="quiet">target's orbit</text>
+  <line x1="220" y1="116" x2="225" y2="136" class="thin"/>
+  <text x="340" y="177" text-anchor="middle" class="quiet">chaser's orbit, Δx lower</text>
+
+  <!-- target and its frame -->
+  <line x1="340" y1="130" x2="340" y2="56" class="ink" marker-end="url(#lvlh-ah)"/>
+  <line x1="340" y1="130" x2="424" y2="130" class="ink" marker-end="url(#lvlh-ah)"/>
+  <rect x="335" y="125" width="10" height="10" class="paper ink"/>
+  <text x="350" y="62" class="sym">x</text>
+  <text x="362" y="62" class="quiet">R-bar: up</text>
+  <text x="430" y="134" class="sym">y</text>
+  <text x="442" y="134" class="quiet">V-bar: flight</text>
+  <circle cx="372" cy="96" r="6" class="paper ink"/>
+  <circle cx="372" cy="96" r="1.6" class="solid"/>
+  <text x="384" y="100" class="sym">z</text>
+  <text x="396" y="100" class="quiet">out of the page</text>
+  <text x="329" y="124" text-anchor="end" class="strong">target</text>
+
+  <!-- the same frame a few minutes later -->
+  <line x1="602.7" y1="171.6" x2="618.2" y2="124.0" class="ink" marker-end="url(#lvlh-ah)"/>
+  <line x1="602.7" y1="171.6" x2="650.2" y2="187.1" class="ink" marker-end="url(#lvlh-ah)"/>
+  <rect x="598" y="167" width="9" height="9" class="paper ink"/>
+  <text x="560" y="96" class="quiet">five minutes on:</text>
+  <text x="560" y="111" class="quiet">the frame has turned</text>
+
+  <!-- chaser drifting ahead -->
+  <circle cx="139.2" cy="174.7" r="5" class="f1"/>
+  <line x1="146" y1="173" x2="190" y2="162" class="ink c1" marker-end="url(#lvlh-ah1)"/>
+  <text x="40" y="112" class="t1">chaser: lower, faster,</text>
+  <text x="40" y="127" class="t1">slides ahead</text>
+  <text x="28" y="22" class="quiet">heights exaggerated, not to scale</text>
+</svg>

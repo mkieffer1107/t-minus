@@ -1,0 +1,314 @@
+# Glossary entries for batch orbits-3: orbit-zoo, interplanetary, lamberts-porkchop, gravity-assist,
+# three-body. See AUTHORING.md → Glossary.
+
+# ── orbit-zoo ───────────────────────────────────────────────────────────────────────────
+
+- id: low-earth-orbit
+  term: low Earth orbit
+  aka: [LEO]
+  kind: term
+  short: |
+    Orbits from roughly 300 to 2,000 km altitude, with periods of about 90 to 127 minutes. They are the cheapest to reach and the closest to the ground, and they hold the ISS, imaging satellites and the large broadband constellations.
+  long: |
+    The lower edge is set by drag (below ≈ 300 km an orbit decays within weeks), and the upper edge by convention and by the inner Van Allen belt. A 400 km circular orbit has a speed of 7.67 km/s and a period of 92.4 minutes (92.6 if the 400 km is measured from the equatorial radius, 6,378 km, and not the mean radius, 6,371 km). At such low altitudes each satellite's footprint is small, so a global service in LEO needs a large [Walker constellation](term:walker-constellation).
+  see: [medium-earth-orbit, geostationary-orbit, orbital-shell]
+
+- id: medium-earth-orbit
+  term: medium Earth orbit
+  aka: [MEO]
+  kind: term
+  short: |
+    Orbits between LEO (≈ 2,000 km) and geostationary altitude (35,786 km). They are used mainly by navigation systems such as GPS (≈ 20,200 km, 12-hour period) and Galileo (≈ 23,200 km).
+  see: [low-earth-orbit, geostationary-orbit]
+
+- id: geostationary-orbit
+  term: geostationary orbit
+  aka: [GEO, geostationary, Clarke orbit]
+  kind: term
+  short: |
+    The circular, equatorial orbit whose period equals one sidereal day (23 h 56 min), so that a satellite in it stays over one point of the equator. Its radius is 42,164 km and its altitude 35,786 km.
+  long: |
+    Kepler's third law with $T = 86{,}164\,\text{s}$ gives
+
+    $$r_\text{GEO} = \left(\frac{\mu T^2}{4\pi^2}\right)^{1/3} = 42{,}164\,\text{km}, \qquad v = 3.07\,\text{km/s}$$
+
+    "Geosynchronous" means only that the period is one sidereal day. Such an orbit may be inclined or eccentric, and the satellite then traces a figure-eight or a loop in the sky; geostationary is the special case $i = 0$, $e = 0$. The ring has room for only a limited number of satellites using the same frequencies, so longitude slots are allocated through the ITU. A GEO relay adds at least ≈ 0.48 s of round-trip delay.
+  see: [geostationary-transfer-orbit, coverage-footprint]
+
+- id: molniya-orbit
+  term: Molniya orbit
+  kind: term
+  short: |
+    A highly elliptical 12-hour orbit ($e \approx 0.74$) inclined at 63.4°, with its apogee high over the northern hemisphere, where the satellite spends about nine hours of each orbit.
+  long: |
+    A period of half a sidereal day gives $a = 26{,}562$ km, and a perigee near 600 km altitude then puts the apogee near 39,800 km. The inclination is the [[critical-inclination]], at which $J_2$ does not rotate the line of apsides, so the apogee stays over the northern hemisphere. The Soviet Union developed the orbit for communications at latitudes where GEO satellites sit too low in the sky.
+  see: [critical-inclination, keplers-second-law]
+
+- id: walker-constellation
+  term: Walker constellation
+  aka: [Walker delta pattern, "i:T/P/F"]
+  kind: term
+  short: |
+    A constellation of $T$ satellites in $P$ equally spaced circular orbital planes of the same inclination $i$, with $T/P$ satellites in each plane and a phasing parameter $F$. It is written $i : T/P/F$.
+  long: |
+    The planes' ascending nodes are $360°/P$ apart, the satellites within a plane are $360°P/T$ apart, and a satellite leads its counterpart in the previous plane by $F \times 360°/T$, with $F = 0 \ldots P-1$. All the planes share one altitude and inclination, so that [[nodal-regression]] turns the whole pattern together. An example is Starlink's first shell, $53° : 1584/72/F$ at 550 km. In the "delta" form the nodes span 360°; a "star" pattern (Iridium, OneWeb) spreads near-polar planes over 180°.
+  see: [orbital-shell, coverage-footprint]
+
+- id: coverage-footprint
+  term: coverage footprint
+  aka: [footprint]
+  kind: term
+  short: |
+    The area of ground from which a satellite is seen above a minimum elevation angle. Its half-angle at the Earth's center is $\lambda = \arccos\!\big(R\cos\varepsilon/(R+z)\big) - \varepsilon$.
+  long: |
+    In the triangle formed by the Earth's center, the user and the satellite, the law of sines gives the angle at the satellite, $\sin\eta = R\cos\varepsilon/(R+z)$, and the sum of the angles gives
+
+    $$\lambda = 90° - \varepsilon - \eta$$
+
+    The footprint radius along the ground is $R\lambda$, its area is a fraction $(1-\cos\lambda)/2$ of the Earth's, and the slant range to its edge is $d = R\sin\lambda/\sin\eta$. For example, at 550 km with $\varepsilon = 25°$, $\lambda = 8.45°$ and the radius is ≈ 940 km.
+  see: [elevation-angle, walker-constellation]
+
+- id: elevation-angle
+  term: elevation angle
+  aka: [elevation mask, minimum elevation]
+  kind: term
+  short: |
+    The angle $\varepsilon$ of a satellite above a ground observer's local horizon. Links usually require a minimum elevation, between 5° and 40°, to clear terrain and limit the path through the atmosphere.
+  see: [coverage-footprint]
+
+- id: orbital-shell
+  term: orbital shell
+  aka: [shell]
+  kind: term
+  short: |
+    One layer of a large constellation, whose satellites share one altitude and inclination and are arranged in a Walker pattern. Different shells use different altitudes so that they do not cross.
+  see: [walker-constellation, low-earth-orbit]
+
+# ── interplanetary ──────────────────────────────────────────────────────────────────────
+
+- id: patched-conics
+  term: patched conics
+  aka: [patched-conic approximation]
+  kind: method
+  short: |
+    The approximation of an interplanetary trajectory by a chain of two-body conics: a hyperbola around the departure planet, an ellipse around the Sun and a hyperbola at the target, joined at the boundaries of the spheres of influence.
+  long: |
+    Inside a planet's [[sphere-of-influence]] only the planet's gravity is used, and outside it only the Sun's. The legs are matched through the velocity: the speed relative to the planet far from it, $v_\infty$, is the difference between the spacecraft's heliocentric velocity and the planet's. Because spheres of influence are tiny on the scale of the solar system, the heliocentric leg can be computed as if it started and ended at the planets' centers. The method gives $\Delta v$ to within a few percent, which is good enough for design; navigation integrates all the forces numerically.
+  see: [sphere-of-influence, hyperbolic-excess-velocity, heliocentric-orbit]
+
+- id: sphere-of-influence
+  term: sphere of influence
+  aka: [SOI]
+  kind: term
+  short: |
+    The region around a planet inside which it is better to treat the planet as the main attracting body and the Sun as a perturbation. Its radius is $r_\text{SOI} \approx a\,(m/M)^{2/5}$, about 925,000 km for the Earth.
+  long: |
+    $$r_\text{SOI} \approx a\left(\frac{m}{M}\right)^{2/5}$$
+
+    Here $a$ is the planet's distance from the Sun, $m$ its mass and $M$ the Sun's. Laplace's criterion places the boundary where the ratio of perturbing to central acceleration is the same in either description. Typical values are ≈ 0.925 million km for the Earth, ≈ 0.58 million km for Mars and ≈ 48 million km for Jupiter; the Moon's, relative to the Earth, is ≈ 66,000 km. The sphere is a bookkeeping boundary for [[patched-conics]] rather than a physical edge; compare the larger [[hill-sphere]].
+  see: [patched-conics, hill-sphere]
+
+- id: characteristic-energy
+  term: characteristic energy
+  aka: [C3]
+  kind: term
+  short: |
+    Twice the specific orbital energy of a departure hyperbola, $C_3 = v_\infty^2$, in km²/s². Launch vehicles quote their payload as a function of C3; a trip from the Earth to Mars needs about 8 to 16 km²/s².
+  long: |
+    $$C_3 = v_\infty^2 = v^2 - \frac{2\mu}{r} = 2\varepsilon$$
+
+    $C_3 = 0$ corresponds to a parabolic escape, and negative values to bound orbits (GTO has $C_3 \approx -16$ km²/s²). Mission designers read C3 from [porkchop plots](term:porkchop-plot) and look up the launch vehicle's capability at that C3.
+  see: [hyperbolic-excess-velocity, departure-hyperbola, porkchop-plot]
+
+- id: trans-mars-injection
+  term: trans-Mars injection
+  aka: [TMI]
+  kind: term
+  short: |
+    The burn that sends a spacecraft from Earth orbit onto its transfer to Mars. From a 400 km parking orbit, a Hohmann-type transfer needs about 3.6 km/s.
+  long: |
+    The burn raises the speed at the parking-orbit radius $r$ from the circular speed to the hyperbolic speed that leaves the required $v_\infty$:
+
+    $$\Delta v = \sqrt{v_\infty^2 + \frac{2\mu}{r}} - \sqrt{\frac{\mu}{r}}$$
+
+    With $v_\infty = 2.94$ km/s and $r = 6778$ km this is $11.24 - 7.67 = 3.57$ km/s. Making the burn deep in the Earth's gravity well exploits the [[oberth-effect]].
+  see: [departure-hyperbola, characteristic-energy, oberth-effect]
+
+- id: capture-burn
+  term: capture burn
+  aka: [orbit insertion burn, MOI]
+  kind: term
+  short: |
+    The braking burn at the periapsis of the arrival hyperbola that turns a flyby into an orbit around the target planet. Capture into a long ellipse costs far less than capture into a low circular orbit.
+  long: |
+    $$\Delta v = \sqrt{v_\infty^2 + \frac{2\mu}{r_p}} - v_\text{orbit}(r_p)$$
+
+    where $v_\text{orbit}(r_p)$ is the periapsis speed of the desired capture orbit. At Mars with $v_\infty = 2.65$ km/s, capture into a 400 km circular orbit costs ≈ 2.1 km/s, and into a loose ellipse under 1 km/s. [[aerocapture]] and aerobraking use the atmosphere in place of propellant.
+  see: [departure-hyperbola, trans-mars-injection]
+
+- id: departure-hyperbola
+  term: departure hyperbola
+  kind: term
+  short: |
+    The hyperbolic orbit, relative to the departure planet, that a spacecraft follows from its injection burn until it leaves the sphere of influence with speed $v_\infty$ in the required direction.
+  long: |
+    Its energy is fixed by $v_\infty$, as $\varepsilon = v_\infty^2/2$, and its periapsis is the radius of the parking orbit in which the burn is made. The outgoing asymptote is turned from the periapsis direction by $\arccos(-1/e)$, and this angle sets *where* in the parking orbit the burn must be made for the spacecraft to leave in the right direction.
+  see: [hyperbolic-excess-velocity, trans-mars-injection]
+
+- id: heliocentric-orbit
+  term: heliocentric orbit
+  kind: term
+  short: |
+    An orbit around the Sun. Interplanetary transfers are heliocentric orbits that connect the orbits of two planets.
+  see: [patched-conics]
+
+# ── lamberts-porkchop ───────────────────────────────────────────────────────────────────
+
+- id: lamberts-problem
+  term: Lambert's problem
+  aka: [Lambert problem, two-point boundary value problem]
+  kind: theorem
+  short: |
+    The problem of finding the orbit that takes a body from position $\mathbf r_1$ to position $\mathbf r_2$ in a given time of flight. Its solution fixes the velocities needed at departure and arrival.
+  long: |
+    It is a two-point boundary-value problem for the two-body equation. Lambert's theorem (1761) states that the time of flight depends only on the semi-major axis $a$, the sum of the radii $r_1 + r_2$ and the chord $c = |\mathbf r_2 - \mathbf r_1|$. For each transfer angle a family of conics passes through both points, and the time of flight selects one of them. The problem is solved numerically: modern methods iterate on a single variable (the universal variable $z$, or Izzo's $x$) with Newton's method or bisection. The minimum-energy ellipse has $a_m = s/2$, where $s = (r_1+r_2+c)/2$, and the parabola marks the boundary between elliptic and hyperbolic transfers.
+  see: [porkchop-plot, type-i-transfer, time-of-flight]
+
+- id: porkchop-plot
+  term: porkchop plot
+  kind: method
+  short: |
+    A contour plot of launch energy (C3) or Δv against departure date and arrival date, built by solving Lambert's problem for every pair of dates. The regions of low energy are shaped like pork chops.
+  long: |
+    Each point on the plot is one transfer, and the diagonals are lines of constant time of flight. In a realistic model, with inclined and eccentric orbits, there are usually two lobes separated by a ridge where the transfer angle is near 180° and the transfer plane would have to tilt sharply: the faster [[type-i-transfer|Type I]] lobe and the slower Type II lobe. Designers choose a [[launch-period]] of consecutive days on which C3 stays below what the launch vehicle can deliver.
+  see: [lamberts-problem, characteristic-energy, launch-period]
+
+- id: type-i-transfer
+  term: Type I and Type II transfers
+  aka: [Type I transfer, Type II transfer, short way, long way]
+  kind: term
+  short: |
+    An interplanetary transfer is Type I if it sweeps less than 180° around the Sun and Type II if it sweeps between 180° and 360°. Type I transfers are generally faster.
+  long: |
+    The Hohmann transfer lies on the 180° boundary between them. In the real solar system, where the planets' orbits are inclined, a transfer angle near 180° leaves the transfer plane poorly defined and forces a large out-of-plane velocity, so the porkchop plot shows a ridge there and the useful transfers lie clearly on one side or the other. Types III and IV sweep the same angles with one additional revolution.
+  see: [porkchop-plot, lamberts-problem]
+
+- id: launch-period
+  term: launch period
+  kind: term
+  short: |
+    The span of consecutive days, often two to four weeks, on which a mission can depart, each day with its own short launch window. Interplanetary launch periods recur once every synodic period.
+  see: [launch-window, porkchop-plot, synodic-period]
+
+# ── gravity-assist ──────────────────────────────────────────────────────────────────────
+
+- id: gravity-assist
+  term: gravity assist
+  aka: [slingshot, swing-by]
+  kind: term
+  short: |
+    The use of a planet's gravity during a flyby to change a spacecraft's heliocentric velocity without propellant. The speed relative to the planet is unchanged and only its direction turns; the planet's own motion converts that turn into a change of speed relative to the Sun.
+  long: |
+    In the planet's frame the flyby is an elastic deflection: $v_\infty$ is the same in and out, rotated by the [[turning-angle]] $\delta$. In the Sun's frame,
+
+    $$\mathbf v_\text{out} = \mathbf V_p + \mathbf v_{\infty,\text{out}}, \qquad |\Delta\mathbf v| = 2 v_\infty \sin\frac{\delta}{2}$$
+
+    The energy is exchanged with the planet, whose orbit changes by an immeasurably small amount. Passing behind the planet, relative to its motion, speeds the spacecraft up; passing in front slows it down.
+  see: [turning-angle, velocity-triangle, planetary-flyby]
+
+- id: planetary-flyby
+  term: planetary flyby
+  aka: [flyby]
+  kind: term
+  short: |
+    A pass by a planet on a hyperbolic trajectory without capture, made for science, for a gravity assist, or for both.
+  see: [gravity-assist]
+
+- id: turning-angle
+  term: turning angle
+  aka: [deflection angle, bend angle]
+  kind: equation
+  short: |
+    The angle $\delta$ between the incoming and outgoing asymptotes of a flyby, given by $\sin(\delta/2) = 1/e = 1/(1 + r_p v_\infty^2/\mu)$. Slow, close passes by massive planets turn the trajectory most.
+  long: |
+    For a hyperbola with periapsis $r_p$ and excess speed $v_\infty$ the eccentricity is $e = 1 + r_p v_\infty^2/\mu$, and the asymptotes make an angle $\arccos(-1/e)$ with the periapsis direction, so
+
+    $$\sin\frac{\delta}{2} = \frac{1}{e} = \frac{1}{1 + r_p v_\infty^2/\mu}$$
+
+    The velocity change from the flyby is $2v_\infty\sin(\delta/2)$. For a fixed $r_p$ it is largest at $v_\infty = \sqrt{\mu/r_p}$, where it equals the circular speed at $r_p$.
+  see: [gravity-assist, velocity-triangle]
+
+- id: velocity-triangle
+  term: velocity triangle
+  aka: [vector diagram]
+  kind: method
+  short: |
+    The vector sum $\mathbf v_\text{helio} = \mathbf V_\text{planet} + \mathbf v_\infty$, drawn before and after a flyby. Rotating $\mathbf v_\infty$ through the turning angle changes the heliocentric speed.
+  see: [gravity-assist, turning-angle]
+
+# ── three-body ──────────────────────────────────────────────────────────────────────────
+
+- id: three-body-problem
+  term: three-body problem
+  aka: [circular restricted three-body problem, CR3BP]
+  kind: term
+  short: |
+    The motion of three gravitating bodies, which has no general closed-form solution. The restricted version, a massless body moving near two massive ones on circular orbits, is the standard model for the Lagrange points.
+  long: |
+    In the circular restricted three-body problem (CR3BP), two primaries of masses $M$ and $m$ circle their barycenter at angular rate $\omega$. In a frame rotating with them they are at rest, and a third body of negligible mass moves under their gravity and the centrifugal and Coriolis forces. The system has one conserved quantity, the [[rotating-frame-potential|Jacobi constant]], and five equilibria, the [[lagrange-point|Lagrange points]]. The motion is in general chaotic, and trajectories must be found numerically.
+  see: [lagrange-point, rotating-frame-potential, effective-potential]
+
+- id: lagrange-point
+  term: Lagrange point
+  aka: [libration point, L1, L2, L3, L4, L5]
+  kind: term
+  short: |
+    One of five points, fixed in the frame rotating with two orbiting bodies, where a small object can remain at rest: three on the line through the bodies (L1 to L3, unstable) and two at the points that form equilateral triangles with them (L4, L5).
+  long: |
+    They are the stationary points of the [[effective-potential]] in the rotating frame. L1 and L2 lie on either side of the smaller body at roughly the [[hill-sphere]] radius ($\approx 1.5$ million km for the Sun and Earth), and L3 lies on the far side of the larger body. All three collinear points are saddles and unstable, with an e-folding time of about 23 days for Sun–Earth L1 and L2, so spacecraft there need station-keeping. L4 and L5, 60° ahead of and behind the smaller body, are maxima of the potential, but the Coriolis force makes them stable when $M/m > 24.96$, which holds for Sun–Jupiter (the Trojan asteroids) and for Earth–Moon.
+  see: [three-body-problem, halo-orbit, hill-sphere]
+
+- id: halo-orbit
+  term: halo orbit
+  aka: [Lissajous orbit, NRHO]
+  kind: term
+  short: |
+    A periodic three-dimensional orbit around an L1, L2 or L3 point in the rotating frame. JWST, Gaia and SOHO have flown halo or Lissajous orbits around Sun–Earth L1 or L2.
+  long: |
+    Seen from the smaller body, a halo orbit traces a loop around the Lagrange point, hundreds of thousands of kilometers across in the case of Sun–Earth L2. Because the point is unstable the orbit is unstable too, and small station-keeping burns every few weeks, totaling a few m/s per year, maintain it. Lissajous orbits are the quasi-periodic relatives that do not close. The near-rectilinear halo orbit (NRHO) planned for the lunar Gateway is a very elongated member of the Earth–Moon L2 family.
+  see: [lagrange-point, station-keeping]
+
+- id: effective-potential
+  term: effective potential
+  kind: term
+  short: |
+    A potential that includes a fictitious-force term as well as gravity, such as the centrifugal term in a rotating frame. Its hills and valleys show where a body can remain at rest and where it cannot go.
+  long: |
+    In the frame rotating at $\omega$ with two primaries, the effective potential per unit mass is
+
+    $$U_\text{eff} = -\frac{GM}{r_1} - \frac{Gm}{r_2} - \tfrac12\omega^2 (x^2 + y^2)$$
+
+    The Coriolis force does no work, so it does not appear in the potential, although it does affect stability. The same idea in the two-body problem adds $h^2/2r^2$ to $-\mu/r$ and produces the radial "centrifugal barrier".
+  see: [rotating-frame-potential, lagrange-point]
+
+- id: rotating-frame-potential
+  term: Jacobi constant
+  aka: [rotating-frame potential, Jacobi integral, zero-velocity curve]
+  kind: equation
+  short: |
+    The one conserved quantity of the restricted three-body problem: in the rotating frame, the kinetic energy plus the effective potential, $\tfrac12 v^2 + U_\text{eff}$, stays constant. Regions where $U_\text{eff}$ exceeds it are forbidden.
+  long: |
+    It is conventionally written $C_J = -2(\tfrac12 v^2 + U_\text{eff})$ in normalized units. Because $v^2 \ge 0$, a body can only be where $U_\text{eff}$ does not exceed its energy, and the boundary of that region is the zero-velocity curve. The contours of $U_\text{eff}$ through L1 and L2 enclose the narrow passages through which a body can move from the neighborhood of one primary to that of the other, or escape, and low-energy trajectory design makes use of these passages.
+  see: [effective-potential, three-body-problem]
+
+- id: hill-sphere
+  term: Hill sphere
+  aka: [Hill radius, Roche sphere]
+  kind: equation
+  short: |
+    The region around a body of mass $m$, orbiting a much larger mass $M$ at distance $a$, in which its own gravity dominates the tidal pull of $M$. Its radius is $r_H \approx a\,(m/3M)^{1/3}$, about 1.5 million km for the Earth in orbit around the Sun.
+  long: |
+    $$r_H \approx a\left(\frac{m}{3M}\right)^{1/3}$$
+
+    The formula follows from balancing the smaller body's gravity against the tidal and centrifugal acceleration in the rotating frame, and it gives, to leading order, the distance from $m$ to L1 and L2. Stable satellite orbits exist only well inside the sphere, roughly within a third to a half of $r_H$. The Earth's Hill sphere has a radius of 1.5 million km, and the Moon's, relative to the Earth, about 61,500 km.
+  see: [lagrange-point, sphere-of-influence]

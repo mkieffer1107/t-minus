@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280">
+  <title>Six horizontal bars for motor classes H, I, J, K, L and M, each twice as long as the one above, ending at 320, 640, 1,280, 2,560, 5,120 and 10,240 newton-seconds. Brackets group H and I as Level 1, J to L as Level 2, and M as Level 3.</title>
+  <text x="170" y="24" class="quiet">largest total impulse per class, to scale; dashed: where the class begins</text>
+  <path d="M128,50 L122,50 L122,104 L128,104" class="thin"/>
+  <text x="114" y="81" text-anchor="end" class="t2">Level 1</text>
+  <path d="M128,118 L122,118 L122,206 L128,206" class="thin"/>
+  <text x="114" y="166" text-anchor="end" class="strong">Level 2</text>
+  <path d="M128,220 L122,220 L122,240 L128,240" class="thin"/>
+  <text x="114" y="234" text-anchor="end" class="t1">Level 3</text>
+  <text x="156" y="65" text-anchor="end" class="strong">H</text>
+  <rect x="170" y="51" width="12.5" height="18" class="f2 wash"/>
+  <rect x="170" y="51" width="12.5" height="18" class="ink c2"/>
+  <line x1="176.3" y1="51" x2="176.3" y2="69" class="thin dash"/>
+  <text x="190.5" y="64" class="num">320 N·s</text>
+  <text x="156" y="99" text-anchor="end" class="strong">I</text>
+  <rect x="170" y="85" width="25.0" height="18" class="f2 wash"/>
+  <rect x="170" y="85" width="25.0" height="18" class="ink c2"/>
+  <line x1="182.5" y1="85" x2="182.5" y2="103" class="thin dash"/>
+  <text x="203.0" y="98" class="num">640 N·s</text>
+  <text x="156" y="133" text-anchor="end" class="strong">J</text>
+  <rect x="170" y="119" width="50.0" height="18" class="tone1"/>
+  <rect x="170" y="119" width="50.0" height="18" class="ink"/>
+  <line x1="195.0" y1="119" x2="195.0" y2="137" class="thin dash"/>
+  <text x="228.0" y="132" class="num">1,280 N·s</text>
+  <text x="156" y="167" text-anchor="end" class="strong">K</text>
+  <rect x="170" y="153" width="100.0" height="18" class="tone1"/>
+  <rect x="170" y="153" width="100.0" height="18" class="ink"/>
+  <line x1="220.0" y1="153" x2="220.0" y2="171" class="thin dash"/>
+  <text x="278.0" y="166" class="num">2,560 N·s</text>
+  <text x="156" y="201" text-anchor="end" class="strong">L</text>
+  <rect x="170" y="187" width="200.0" height="18" class="tone1"/>
+  <rect x="170" y="187" width="200.0" height="18" class="ink"/>
+  <line x1="270.0" y1="187" x2="270.0" y2="205" class="thin dash"/>
+  <text x="378.0" y="200" class="num">5,120 N·s</text>
+  <text x="156" y="235" text-anchor="end" class="strong">M</text>
+  <rect x="170" y="221" width="400.0" height="18" class="f1 wash"/>
+  <rect x="170" y="221" width="400.0" height="18" class="ink c1"/>
+  <line x1="370.0" y1="221" x2="370.0" y2="239" class="thin dash"/>
+  <text x="578.0" y="234" class="num">10,240 N·s</text>
+  <text x="170" y="270" class="quiet">model rocket motors (A to G) would be slivers at the left edge</text>
+</svg>
+

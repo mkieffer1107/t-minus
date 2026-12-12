@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410">
+  <title>The hyperbolic path of a flyby, drawn in the planet's frame. The planet sits at the focus, and the path's closest point, the periapsis, is a distance r_p from it. Far away the path runs along two straight asymptotes, which cross beyond the periapsis. The spacecraft comes in along one asymptote at speed v-infinity and leaves along the other at the same speed. The angle between the incoming direction, extended, and the outgoing direction is the turning angle delta; each asymptote makes the angle nu-infinity with the periapsis direction, measured at the planet.</title>
+  <defs>
+    <marker id="hyg-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="hyg-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <!-- asymptotes and axis -->
+  <line x1="154.2" y1="361.9" x2="340.0" y2="65.3" class="faint dash"/>
+  <line x1="340.0" y1="65.3" x2="525.8" y2="361.9" class="faint dash"/>
+  <line x1="340.0" y1="65.3" x2="377.2" y2="6.0" class="faint dash"/>
+  <line x1="340" y1="272" x2="340" y2="55.3" class="faint"/>
+  <path d="M358.0,36.5 A34,34 0 0 1 358.0,94.1" class="thin c1"/>
+  <text x="384.0" y="69.3" class="sym t1">δ</text>
+  <path d="M340.0,238.0 A24,24 0 0 1 352.7,282.3" class="thin"/>
+  <text x="370.0" y="276.0" class="sym">ν∞</text>
+  <!-- the path -->
+  <path d="M182.0,367.6 L195.7,349.7 L207.1,335.1 L217.0,322.9 L225.6,312.6 L233.1,303.9 L239.8,296.3 L245.8,289.8 L251.3,284.1 L256.2,279.0 L260.8,274.6 L264.9,270.6 L268.8,267.1 L272.4,263.9 L275.8,261.0 L278.9,258.4 L281.9,256.1 L284.7,253.9 L287.4,252.0 L289.9,250.2 L292.3,248.6 L294.6,247.1 L296.8,245.7 L298.9,244.4 L301.0,243.3 L302.9,242.2 L304.8,241.2 L306.7,240.3 L308.4,239.4 L310.2,238.7 L311.8,238.0 L313.5,237.3 L315.1,236.7 L316.6,236.1 L318.2,235.6 L319.7,235.1 L321.1,234.7 L322.6,234.3 L324.0,233.9 L325.4,233.6 L326.8,233.3 L328.1,233.1 L329.5,232.8 L330.8,232.6 L332.2,232.5 L333.5,232.3 L334.8,232.2 L336.1,232.1 L337.4,232.1 L338.7,232.0 L340.0,232.0 L341.3,232.0 L342.6,232.1 L343.9,232.1 L345.2,232.2 L346.5,232.3 L347.8,232.5 L349.2,232.6 L350.5,232.8 L351.9,233.1 L353.2,233.3 L354.6,233.6 L356.0,233.9 L357.4,234.3 L358.9,234.7 L360.3,235.1 L361.8,235.6 L363.4,236.1 L364.9,236.7 L366.5,237.3 L368.2,238.0 L369.8,238.7 L371.6,239.4 L373.3,240.3 L375.2,241.2 L377.1,242.2 L379.0,243.3 L381.1,244.4 L383.2,245.7 L385.4,247.1 L387.7,248.6 L390.1,250.2 L392.6,252.0 L395.3,253.9 L398.1,256.1 L401.1,258.4 L404.2,261.0 L407.6,263.9 L411.2,267.1 L415.1,270.6 L419.2,274.6 L423.8,279.0 L428.7,284.1 L434.2,289.8 L440.2,296.3 L446.9,303.9 L454.4,312.6 L463.0,322.9 L472.9,335.1 L484.3,349.7 L498.0,367.6" class="ink" marker-end="url(#hyg-ah)"/>
+  <circle cx="340" cy="262" r="9" class="tone1 ink"/>
+  <text x="340" y="304" text-anchor="middle">planet (focus)</text>
+  <line x1="334" y1="232.0" x2="334" y2="253" class="thin"/>
+  <text x="328" y="251.0" text-anchor="end" class="sym">r<tspan dy="3" font-size="9">p</tspan></text>
+  <text x="330.0" y="224.0" text-anchor="end" class="quiet">periapsis</text>
+  <!-- v-infinity arrows -->
+  <line x1="182.0" y1="367.6" x2="202.2" y2="335.4" class="ink c1" marker-end="url(#hyg-ah1)"/>
+  <text x="174.0" y="371.6" text-anchor="end" class="t1">v∞ in</text>
+  <text x="508.0" y="371.6" class="t1">v∞ out, same speed</text>
+  <text x="326.0" y="69.3" text-anchor="end" class="quiet">asymptotes cross here</text>
+</svg>

@@ -1,0 +1,315 @@
+- id: aluminum-lithium-alloy
+  term: aluminum–lithium alloy
+  aka: [Al-Li, "Al–Li", "2195"]
+  kind: term
+  short: |
+    An aluminum alloy with a few percent of lithium, which makes it lighter and stiffer than ordinary aluminum. It was the tank material of the Space Shuttle's later External Tanks (from 1998) and is that of the Falcon 9.
+  long: |
+    Lithium is the lightest metal, and a few percent of it lowers density and raises stiffness. Alloy 2195 has a density of about 2,700 kg/m³, a typical yield strength near 550 MPa and a modulus near 76 GPa at room temperature, and it gains strength when cold. It welds well by friction stir, but it loses strength quickly above about 150 to 200 °C and costs several times as much per kilogram as stainless sheet. These values are typical, not design allowables.
+  see: [specific-strength, stainless-steel]
+
+- id: stainless-steel
+  term: stainless steel
+  aka: [304L, 301, 30X]
+  kind: term
+  short: |
+    An iron alloy containing chromium (and nickel, in the 300 series) that resists corrosion, stays tough at cryogenic temperatures and keeps its strength at high temperature. Starship is built from a 300-series grade.
+  long: |
+    The 300-series steels have a face-centered cubic crystal structure, so they stay ductile when cold, unlike ordinary carbon steel. Annealed 304L has a typical yield near 210 MPa; cold-rolled 301 can exceed 900 MPa. Strength rises substantially at liquid-propellant temperatures and the steel melts near 1,400 °C. It is much cheaper than aluminum–lithium or carbon fiber and easy to weld; its penalty is its density, about 7,900 kg/m³. SpaceX calls its grade "30X" and has not published the composition.
+  see: [cryogenic-strengthening, ductility]
+
+- id: carbon-fiber-composite
+  term: carbon-fiber composite
+  aka: [CFRP, carbon fiber]
+  kind: term
+  short: |
+    Carbon fibers embedded in a polymer resin. It is very strong and stiff for its weight, but it is brittle, it cannot be used above the softening point of the resin, and it is costly to make.
+  long: |
+    Laminates of aligned fibers reach very high specific strength and stiffness along the fiber direction, and their properties can be tailored by the layup. They never yield but fail suddenly, so the stress–strain curve is a straight line to fracture. Epoxy resins soften at about 120 to 180 °C. The material is used for fairings, interstages and overwrapped pressure vessels; SpaceX abandoned a carbon-fiber Starship for steel in 2019.
+  see: [specific-stiffness, ductility]
+
+- id: superalloy
+  term: superalloy
+  aka: [Inconel, nickel superalloy]
+  kind: term
+  short: |
+    A nickel-based alloy such as Inconel 718 that keeps most of its strength above 600 °C. It is used for turbines, hot-gas parts and engine structure, at the price of high cost and density.
+  long: |
+    Superalloys are strengthened by tiny precipitates that resist deformation at temperature. Inconel 718 has a density near 8,200 kg/m³, a room-temperature yield of about 1,100 MPa, and keeps nearly all of it past 600 °C. They are hard to machine and expensive, so they are used only where nothing else survives.
+  see: [stainless-steel]
+
+- id: specific-stiffness
+  term: specific stiffness
+  aka: ["E/ρ"]
+  kind: term
+  short: |
+    Young's modulus divided by density, $E/\rho$: stiffness per kilogram. It sets the mass of a member that must not stretch more than a given amount under load. For all common metals it is nearly the same, about 24 to 28 MN·m/kg.
+  long: |
+    A tie rod of length $L$ that may stretch by at most $\delta$ under a force $F$ needs an area $A = FL/(E\delta)$, so its mass $\rho A L$ goes as $\rho/E$. Aluminum (28), titanium (26) and steel (25 MN·m/kg) lie within about 15% of one another; carbon-fiber laminates reach 30 or more. Other stiffness-limited parts bring in $E$ differently: a thin shell carrying a given compressive load without buckling has a mass that goes as $\rho/\sqrt{E}$, which favors the lighter metals.
+  see: [specific-strength, shell-buckling]
+
+- id: cryogenic-strengthening
+  term: cryogenic strengthening
+  kind: term
+  short: |
+    The rise in yield and ultimate strength of many metals when they are cooled to propellant temperatures. Austenitic stainless steel roughly doubles its yield strength at liquid-nitrogen temperature.
+  long: |
+    Chilled atoms vibrate less, so it is harder for dislocations to move and the metal resists plastic flow better. Aluminum alloys gain perhaps 20 to 30%, titanium more, and 304-type stainless roughly doubles its yield (its ultimate strength rises more, partly through strain-induced transformation). The effect is useful for tanks, which are loaded when cold. It is paired with a loss of toughness in some metals, notably ferritic steels, so ductility at temperature must be checked.
+  see: [ductility, stainless-steel]
+
+- id: ductility
+  term: ductility
+  kind: term
+  short: |
+    How far a material stretches plastically before it breaks, usually quoted as the elongation at fracture. A ductile material warns before failing; a brittle one cracks without notice.
+  long: |
+    Annealed stainless steel stretches 40 to 55% before breaking, aluminum–lithium about 8 to 10% and a carbon-fiber laminate about 1%. Ductility lets local overstress spread out instead of cracking, and lets a crack grow slowly. Some materials lose ductility when cold (ordinary carbon steel) or hot-worked, so it is checked at the service temperature.
+  see: [yield-strength, strain, fracture-toughness]
+
+- id: load-path
+  term: load path
+  kind: term
+  short: |
+    The route a force takes through the structure from where it is applied to where it is reacted. Following it shows which parts carry how much of the load and where the structure must be strengthened.
+  long: |
+    On a launch vehicle the thrust enters at the engines, spreads through the [[thrust-structure]] into the tank walls or a central tube, and travels upward, each cut carrying the weight of everything above it multiplied by the load factor. The path changes direction at joints, rings and fittings, and it is there that stress concentrates.
+  see: [line-load, thrust-structure]
+
+- id: line-load
+  term: line load
+  aka: [running load, "N_x"]
+  kind: term
+  short: |
+    Force per unit length of the shell's circumference, in N/m. It is stress times wall thickness, and the natural quantity to compare with a shell's buckling capacity.
+  long: |
+    For an axial force $P$ on a tube of radius $r$, the line load is $N = P/(2\pi r)$. Dividing by the thickness gives stress. Because the buckling capacity of a shell per meter depends on how the shell is built, structural engineers compare line loads instead of stresses.
+  see: [equivalent-axial-load, shell-buckling]
+
+- id: equivalent-axial-load
+  term: equivalent axial load
+  kind: equation
+  short: |
+    The axial force that would give the same peak compressive line load as a combined axial force and bending moment: $P_{eq} = P + 2M/r$.
+  long: |
+    On the compressed side of a thin tube the line load is
+    $$N_x = \frac{P}{2\pi r} + \frac{M}{\pi r^2} - \frac{p\,r}{2}$$
+    where $P$ is the axial force, $M$ the bending moment, $r$ the radius, and the last term is the relief from internal pressure $p$. The first two terms equal $P_{eq}/(2\pi r)$ with $P_{eq} = P + 2M/r$.
+  see: [line-load, load-case]
+
+- id: wind-shear
+  term: wind shear
+  kind: term
+  short: |
+    A rapid change of wind speed or direction with altitude. It gives a climbing rocket a sudden angle of attack, and with it a lateral aerodynamic load.
+  long: |
+    A horizontal wind $w$ meeting a vehicle at airspeed $V$ gives an angle of attack of about $\arctan(w/V)$. Jet-stream winds lie near the altitudes of max-q, so the product $q\alpha$ can be large. Launches are cleared against measured wind profiles, and the guidance can steer to relieve the load.
+  see: [load-case, max-q]
+
+- id: load-case
+  term: load case
+  kind: term
+  short: |
+    A specific combination of loads, such as liftoff, max-$q\alpha$ or late-burn maximum acceleration, at which a structure is checked. The design load at each station is the largest from any case.
+  long: |
+    Instead of analyzing every instant of flight, engineers define a handful of load cases, each representing the worst moment for some kind of load, and check every station against all of them. Factors of safety are applied on top. The envelope over cases varies along the vehicle.
+  see: [equivalent-axial-load, factor-of-safety]
+
+- id: structural-mass-fraction
+  term: structural mass fraction
+  aka: [structural fraction]
+  kind: term
+  short: |
+    The dry structure's share of a stage's loaded mass without payload, $\varepsilon = m_s/(m_s + m_p)$. For the Falcon 9 it is about 6% for stage 1 and 3.6% for stage 2.
+  long: |
+    A low structural fraction raises the stage's mass ratio and so its $\Delta v$ through the rocket equation. Orbital-class stages are typically a few percent to about ten. Mass saved on a last stage counts almost one for one in payload.
+  see: [rocket-equation, mass-ratio]
+
+- id: thrust-structure
+  term: thrust structure
+  kind: term
+  short: |
+    The structure at a stage's base that collects the thrust of the engines and spreads it into the tank walls or main shell.
+  long: |
+    Engines produce concentrated point loads, while the shell is best loaded by a uniform line load. The thrust structure (a cone, a truss or an octagonal web) converts the one into the other. It carries the full thrust, so it is heavily loaded at liftoff.
+  see: [load-path]
+
+- id: mode-shape
+  term: mode shape
+  kind: term
+  short: |
+    The pattern of deformation in which a structure vibrates at one natural frequency, with every point oscillating in step. Each mode has its own shape and its own frequency.
+  long: |
+    A mode is a solution $y(x,t) = \phi(x)\cos\omega t$. A free–free beam has two rigid-body modes (zero frequency), then bending modes with 2, 3, 4, ... nodes. Mode shapes are normally orthogonal, so a structure's response to a load can be written as a sum of modes.
+  see: [bending-mode, natural-frequency]
+
+- id: bending-mode
+  term: bending mode
+  kind: term
+  short: |
+    A vibration mode in which a slender body flexes sideways. A free–free beam's first mode has frequency $f_1 = 3.56\sqrt{EI/(mL^3)}$.
+  long: |
+    For a uniform free–free beam,
+    $$f_n = \frac{(\beta_n L)^2}{2\pi}\sqrt{\frac{EI}{mL^3}},\qquad \beta_nL = 4.730,\ 7.853,\ 10.996,\dots$$
+    The frequency climbs as propellant burns off. A control system must either avoid exciting the bending modes or remove them with notch filters.
+  see: [mode-shape, thrust-vector-control]
+
+- id: pogo-oscillation
+  term: pogo oscillation
+  aka: [pogo]
+  kind: term
+  short: |
+    A self-excited axial vibration in which the motion of the structure, the feedline pressure and the thrust drive each other in a loop. It is named after the pogo stick and is suppressed by gas accumulators in the feedlines.
+  long: |
+    Vibration of the structure causes the feedline pressure to oscillate, which makes the mass flow and thrust oscillate, and the thrust shakes the structure in turn. When the gain and phase of the loop are right, the oscillation grows at the structure's axial frequency (of the order of 5 to 20 Hz). It affected Titan II, Apollo 6 and Apollo 13. The usual cure is an accumulator that moves the feedline's frequency away from the structure's and adds damping.
+  see: [resonance, propellant-slosh]
+
+- id: propellant-slosh
+  term: propellant slosh
+  aka: [slosh]
+  kind: term
+  short: |
+    The sideways motion of liquid propellant in a partly filled tank. A cylindrical tank behaves like a pendulum with effective gravity $n g_0$, and can couple into the vehicle's attitude control.
+  long: |
+    For a deep cylindrical tank of radius $R$ with axial acceleration $g_{ax}$, the first mode is
+    $$\omega^2 = \frac{1.841\,g_{ax}}{R}$$
+    (multiplied by a $\tanh$ factor for a shallow fill). The frequency rises as the vehicle accelerates and changes with the fill level. In free fall there is no restoring force.
+  see: [slosh-baffle, thrust-vector-control]
+
+- id: acoustic-load
+  term: acoustic load
+  kind: term
+  short: |
+    The pressure loading on a vehicle from sound, chiefly the exhaust noise reflected off the pad at liftoff, of the order of 140 dB overall. It shakes large thin panels, solar arrays and fairings.
+  long: |
+    The sound pressure level is $L = 20\log_{10}(p_{rms}/20\,\mu\text{Pa})$, so 140 dB is 200 Pa rms. It excites light surfaces between about 20 Hz and 2 kHz. Pads use water deluge to reduce it, and components are tested in reverberant chambers.
+  see: [random-vibration]
+
+- id: random-vibration
+  term: random vibration
+  kind: term
+  short: |
+    Broadband shaking with no single frequency, specified as a power spectral density in g²/Hz. The overall level is the root of its integral, $g_{rms}$.
+  long: |
+    $g_{rms} = \sqrt{\int \text{PSD}(f)\,df}$. A flat spectrum of 0.04 g²/Hz from 20 to 2000 Hz gives about 8.9 g rms. Equipment is qualified on a shaker to the predicted environment plus margin.
+  see: [acoustic-load]
+
+- id: slosh-baffle
+  term: slosh baffle
+  kind: device
+  short: |
+    A ring or plate fixed to the inside of a tank wall that forces moving liquid through a constriction, turning slosh energy into turbulence and raising the damping.
+  long: |
+    Without baffles, slosh damping is a fraction of a percent; with baffles it can reach several percent. The size and spacing of the baffles near the free surface set the damping, so they work best placed where the liquid surface lies during the part of the flight when slosh is worst.
+  see: [propellant-slosh]
+
+- id: fatigue
+  term: fatigue
+  kind: term
+  short: |
+    Damage that builds from repeated loading, even far below the yield strength, as microscopic cracks grow a little each cycle until the part fails.
+  long: |
+    High-cycle fatigue comes from vibration at low stresses, and low-cycle fatigue from large swings of temperature or pressure that cause plastic strain. The life depends very strongly on the stress amplitude, $N\sigma_a^{\,m} = \text{const}$ with $m \approx 8$ to $12$.
+  see: [s-n-curve, stress-concentration]
+
+- id: s-n-curve
+  term: S–N curve
+  aka: [Wöhler curve, SN curve]
+  kind: method
+  short: |
+    A plot of stress amplitude against the number of cycles to failure, usually on log axes. For many metals the middle section is a straight line, described by Basquin's relation.
+  long: |
+    Basquin's relation is $\sigma_a = \sigma_f'(2N)^b$ with $b \approx -0.1$, or equivalently $N\sigma_a^{\,m} = \text{const}$ with $m = -1/b \approx 10$. Some steels show an endurance limit; aluminum does not. The scatter between nominally identical specimens is large, so a life is divided by a scatter factor (often 4) before it is used.
+  see: [fatigue]
+
+- id: stress-concentration
+  term: stress concentration
+  aka: ["K_t"]
+  kind: term
+  short: |
+    The local rise in stress around a hole, notch or sharp corner, expressed as a factor $K_t$ on the nominal stress. A circular hole in a wide plate has $K_t = 3$.
+  long: |
+    $\sigma_{max} = K_t\sigma_{nom}$. Because fatigue life goes as $\sigma^{-m}$, a concentration of 3 shortens life by a factor of $3^m$, about 59,000 at $m = 10$. Designers therefore round corners, add doublers and grind the toes of welds smooth.
+  see: [fatigue, fracture-toughness]
+
+- id: fracture-toughness
+  term: fracture toughness
+  aka: ["K_Ic"]
+  kind: term
+  short: |
+    A material's resistance to a running crack, the stress intensity $K_{Ic}$ (in MPa√m) at which a crack becomes unstable. Typical values are about 30 for aluminum–lithium, about 60 for titanium and 100 or more for ductile stainless steel.
+  long: |
+    The stress intensity for a crack of length $a$ is $K = Y\sigma\sqrt{\pi a}$, where $Y \approx 1$ is a geometry factor. Failure occurs when $K = K_{Ic}$. Toughness varies with temper, thickness and temperature, so it is measured on the actual material.
+  see: [critical-crack-size, ductility]
+
+- id: critical-crack-size
+  term: critical crack size
+  kind: equation
+  short: |
+    The crack length at which the stress intensity reaches the fracture toughness and the crack runs: $a_c = \frac{1}{\pi}\left(K_{Ic}/(Y\sigma)\right)^2$.
+  long: |
+    Since $a_c \propto \sigma^{-2}$, raising the stress by 50% cuts the tolerable crack to less than half. Inspection intervals are set so that a crack just below the detectable size cannot reach $a_c$ before the next check.
+  see: [fracture-toughness, leak-before-break]
+
+- id: leak-before-break
+  term: leak before break
+  kind: method
+  short: |
+    A design principle for pressure vessels: the critical length of a through-wall crack is made several wall thicknesses, so a crack that breaks through causes a detectable leak long before it can burst the wall.
+  long: |
+    The check computes the hoop stress $pr/t$, then the critical crack length $2a_c$, and compares it with the wall thickness $t$. A ratio of a few or more favors leak-before-break. It requires a tough material and a moderate stress, and uses toughness measured at the real thickness.
+  see: [critical-crack-size, hoop-stress]
+
+- id: stage-separation
+  term: stage separation
+  kind: term
+  short: |
+    The release and pushing apart of a spent stage from the stage above. Momentum is conserved, so the lighter stage gains most of the relative speed.
+  long: |
+    The pusher supplies energy $\tfrac12\mu v_{sep}^2$ with reduced mass $\mu = m_1m_2/(m_1+m_2)$, and the force over a stroke $s$ is $F = E/s$. The release can be pyrotechnic or pneumatic; the Falcon 9 uses pneumatic pushers.
+  see: [pyrotechnic-device, hot-staging]
+
+- id: hot-staging
+  term: hot staging
+  kind: term
+  short: |
+    Lighting the upper stage's engines before it has separated, so that its own thrust settles its propellant and pushes it away. Starship uses a vented ring to let the exhaust out.
+  long: |
+    It removes the coast and the ullage-settling step between stages, and with them the associated gravity loss. The top of the booster must survive the exhaust, so it carries a ring with vents. Details of Starship's hardware have changed between versions.
+  see: [stage-separation, staging]
+
+- id: grid-fin
+  term: grid fin
+  kind: device
+  short: |
+    A lattice control surface, a frame filled with thin walls, that folds flat during ascent. It produces force with low hinge moments and works at high angles of attack, at the cost of high drag.
+  long: |
+    The force is $F = qAC_N$ with $C_N \approx C_{N\alpha}\alpha$, where $A$ is the frontal area. The short chord of each cell keeps the center of pressure steady, so the actuator torque is small. In transonic flow the cells can choke, raising the drag. The Falcon 9's grid fins are titanium.
+  see: [dynamic-pressure, stage-separation]
+
+- id: landing-leg
+  term: landing leg
+  kind: device
+  short: |
+    A folding strut that deploys before touchdown and absorbs the stage's landing energy, typically in a crush core, while keeping the stage upright.
+  long: |
+    The leg must absorb $\tfrac12mv^2 + mgs$ over its stroke. With a constant-force crush core the force is $F = m(v^2/2s + g)$. The stroke needed for a given net deceleration $a$ is $s = v^2/2a$.
+  see: [crush-core]
+
+- id: pyrotechnic-device
+  term: pyrotechnic device
+  aka: [pyro, explosive bolt, frangible joint]
+  kind: device
+  short: |
+    A device that uses a small explosive charge to cut, release or open something, such as a bolt, a joint or a valve. Such devices are light and fast, but single-use, and they produce shock.
+  long: |
+    Pyrotechnic release sends shock through the structure at kilohertz frequencies, reaching thousands of g near the joint, and the flight unit cannot be fired before use. Many reusable vehicles prefer pneumatic mechanisms that can be tested repeatedly.
+  see: [stage-separation]
+
+- id: crush-core
+  term: crush core
+  kind: device
+  short: |
+    A block of honeycomb or foam that collapses at a roughly constant stress, absorbing impact energy, force times stroke, without rebound. It is used in landing legs.
+  long: |
+    Because the force is flat across the stroke, the material absorbs energy efficiently, and because it does not spring back, the stage does not bounce or tip. It is usually single-use. The stroke is set by the touchdown speed and the deceleration the structure can tolerate.
+  see: [landing-leg]

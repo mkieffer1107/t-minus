@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280">
+  <title>Fluid flowing over a hot wall. The fluid speed rises from zero at the wall to the free-stream speed, and the temperature falls from the wall temperature Ts to the fluid temperature T-infinity across a thin film of thickness delta next to the wall. Inside that film heat crosses by conduction.</title>
+  <defs>
+    <marker id="ah-htm-film" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-htm-film-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <pattern id="hatch-htm-film" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+  </defs>
+
+  <!-- wall -->
+  <rect x="60" y="210" width="560" height="28" fill="url(#hatch-htm-film)"/>
+  <line x1="60" y1="210" x2="620" y2="210" class="ink"/>
+  <text x="340" y="260" text-anchor="middle">hot wall at <tspan class="sym">T</tspan><tspan dy="3" font-size="9">s</tspan></text>
+
+  <!-- edge of the film -->
+  <line x1="60" y1="160" x2="620" y2="160" class="thin dash"/>
+  <line x1="40" y1="160" x2="40" y2="210" class="thin" marker-start="url(#ah-htm-film)" marker-end="url(#ah-htm-film)"/>
+  <text x="30" y="190" class="sym" text-anchor="end">δ</text>
+
+  <!-- velocity profile -->
+  <text x="90" y="34" class="tag">speed</text>
+  <line x1="90" y1="44" x2="90" y2="210" class="faint"/>
+  <g class="ink" marker-end="url(#ah-htm-film)">
+    <line x1="90" y1="198" x2="104" y2="198"/>
+    <line x1="90" y1="184" x2="132" y2="184"/>
+    <line x1="90" y1="170" x2="160" y2="170"/>
+    <line x1="90" y1="152" x2="182" y2="152"/>
+    <line x1="90" y1="126" x2="192" y2="126"/>
+    <line x1="90" y1="98" x2="194" y2="98"/>
+    <line x1="90" y1="70" x2="194" y2="70"/>
+  </g>
+  <text x="206" y="86">fluid moving at</text>
+  <text x="206" y="101">full speed</text>
+  <text x="206" y="196">at rest at the wall</text>
+
+  <!-- temperature profile -->
+  <text x="420" y="34" class="tag">temperature</text>
+  <line x1="420" y1="44" x2="420" y2="210" class="faint"/>
+  <path d="M560,210 C482,196 446,178 446,146 L446,44" class="ink c1"/>
+  <circle cx="560" cy="210" r="2.6" class="f1"/>
+  <text x="566" y="203" class="sym t1">T<tspan dy="3" font-size="9">s</tspan></text>
+  <text x="452" y="66" class="sym t1">T<tspan dy="3" font-size="9">∞</tspan></text>
+  <text x="474" y="86" class="quiet">far from the wall</text>
+  <line x1="596" y1="196" x2="596" y2="170" class="ink c1" marker-end="url(#ah-htm-film-c1)"/>
+  <text x="604" y="118" class="t1">heat</text>
+  <text x="604" y="133" class="t1">conducts</text>
+  <text x="604" y="148" class="t1">across</text>
+</svg>

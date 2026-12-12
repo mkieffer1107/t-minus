@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>Left: a hovering rocket tilted by an angle theta from the vertical, its thrust F along its axis. Right: the thrust resolved into a vertical component F cos theta equal to the weight mg and a horizontal component F sin theta equal to ma, so that tan theta equals a over g.</title>
+  <defs>
+    <marker id="gnct-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="gnct-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <text x="20" y="22" class="tag">the vehicle, tilted</text>
+  <text x="330" y="22" class="tag">the thrust, resolved</text>
+
+  <!-- tilted rocket -->
+  <g transform="rotate(20 150 190)">
+    <path d="M135,110 L150,80 L165,110 z" class="tone1 ink"/>
+    <rect x="135" y="110" width="30" height="150" class="tone1 ink"/>
+    <path d="M144,260 L156,260 L162,284 L138,284 z" class="tone2 ink"/>
+  </g>
+  <line x1="187.6" y1="86.6" x2="187.6" y2="30" class="thin dash"/>
+  <line x1="187.6" y1="86.6" x2="208.1" y2="30.2" class="ink c1" marker-end="url(#gnct-ah1)"/>
+  <path d="M187.6,51.6 A35,35 0 0 1 199.6,53.7" class="thin"/>
+  <text x="196" y="44" class="sym">θ</text>
+  <text x="216" y="44" class="sym t1">F</text>
+  <text x="20" y="250" class="quiet">angle drawn</text><text x="20" y="265" class="quiet">larger than life</text>
+
+  <!-- force triangle -->
+  <line x1="430" y1="270" x2="430" y2="93" class="ink" marker-end="url(#gnct-ah)"/>
+  <line x1="430" y1="91.5" x2="493" y2="91.5" class="ink" marker-end="url(#gnct-ah)"/>
+  <line x1="430" y1="270" x2="494" y2="94" class="ink c1" marker-end="url(#gnct-ah1)"/>
+  <path d="M430,230 A40,40 0 0 0 443.7,232.4" class="thin"/>
+  <text x="438" y="222" class="sym">θ</text>
+  <text x="472" y="196" class="sym t1">F</text>
+  <text x="420" y="178" text-anchor="end"><tspan font-style="italic">F</tspan> cos <tspan font-style="italic">θ</tspan> = <tspan font-style="italic">mg</tspan></text>
+  <text x="420" y="194" text-anchor="end" class="quiet">holds up the weight</text>
+  <text x="462" y="62" text-anchor="middle"><tspan font-style="italic">F</tspan> sin <tspan font-style="italic">θ</tspan> = <tspan font-style="italic">ma</tspan></text>
+  <text x="462" y="78" text-anchor="middle" class="quiet">the sideways push</text>
+
+  <text x="550" y="160" class="strong">tan <tspan font-style="italic">θ</tspan> = <tspan font-style="italic">a</tspan> / <tspan font-style="italic">g</tspan></text>
+  <text x="550" y="186"><tspan font-style="italic">F</tspan> = <tspan font-style="italic">m</tspan>√(<tspan font-style="italic">g</tspan>² + <tspan font-style="italic">a</tspan>²)</text>
+</svg>

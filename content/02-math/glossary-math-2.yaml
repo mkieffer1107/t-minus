@@ -1,0 +1,236 @@
+# Glossary entries for the math-2 batch: Fourier, linearization, probability, optimization.
+
+# ───────────────────────────── fourier ─────────────────────────────
+
+- id: fourier-series
+  term: Fourier series
+  kind: theorem
+  short: |
+    The representation of a periodic signal as a constant plus sinusoids at the fundamental frequency and its whole-number multiples, each with its own amplitude and phase.
+  long: |
+    $$x(t) = a_0 + \sum_{k=1}^{\infty}\big[a_k\cos(2\pi k f_0 t) + b_k\sin(2\pi k f_0 t)\big], \qquad f_0 = 1/T$$
+
+    The weights are $a_k = \frac{2}{T}\int_0^T x\cos(2\pi k f_0 t)\,dt$, and $b_k$ is given by the same integral with a sine. A square wave of amplitude $A$ has only odd harmonics, with $b_k = 4A/(\pi k)$.
+
+    The decomposition is useful because a linear system acts on each sinusoid separately.
+  see: [fourier-transform, harmonic, fundamental-frequency, spectrum]
+
+- id: fourier-transform
+  term: Fourier transform
+  kind: equation
+  short: |
+    The continuous counterpart of the Fourier series. $X(f) = \int x(t)\,e^{-j2\pi f t}\,dt$ gives the strength and phase of each frequency in a signal that need not repeat.
+  long: |
+    $$X(f) = \int_{-\infty}^{\infty} x(t)\,e^{-j2\pi f t}\,dt$$
+
+    $|X(f)|$ is the [[spectrum]]. A rectangular pulse of width $w$ has $|X(f)| = w\,|\sin(\pi f w)/(\pi f w)|$, with its first zero at $f = 1/w$. For sampled data the transform is computed on a computer by the fast Fourier transform (FFT).
+
+    The [[laplace-transform]] rests on the same idea, with $j\omega$ generalized to a complex variable $s$.
+  see: [fourier-series, spectrum, time-frequency-tradeoff]
+
+- id: spectrum
+  term: spectrum
+  kind: term
+  short: |
+    A plot of how much of a signal lies at each frequency. Sharp peaks indicate periodic content and a broad hump indicates random content.
+  long: |
+    The spectrum of a signal is the magnitude of its [[fourier-transform]] (or the harmonic amplitudes of its [[fourier-series]]) plotted against frequency. Peaks at multiples of one frequency indicate a periodic source such as a rotating shaft, peaks at other frequencies indicate resonances or tones, and a broad hump indicates noise or turbulence.
+
+    The spectrum of a sampled signal extends only to half the sample rate, and faster content is aliased into it.
+  see: [harmonic, fourier-transform]
+
+- id: harmonic
+  term: harmonic
+  kind: term
+  short: |
+    A sinusoidal component of a periodic signal at a whole-number multiple of its fundamental frequency; the $k$-th harmonic lies at $kf_0$.
+  see: [fundamental-frequency, fourier-series]
+
+- id: fundamental-frequency
+  term: fundamental frequency
+  kind: term
+  short: |
+    The lowest frequency in the Fourier series of a periodic signal, $f_0 = 1/T$ for period $T$. All the harmonics are multiples of it.
+  see: [harmonic, fourier-series]
+
+- id: time-frequency-tradeoff
+  term: time–frequency trade-off
+  aka: [time-bandwidth product, uncertainty principle for signals]
+  kind: law
+  short: |
+    A signal that is short in time must be wide in frequency, and the reverse: the product of duration and bandwidth is of order one.
+  long: |
+    $$\Delta t\,\Delta f \sim 1$$
+
+    A rectangular pulse of width $w$ has its first spectral zero at $1/w$. The exact constant depends on how the two widths are defined, but the inverse relation does not. It is the reason high bit rates need wide bandwidth and short shocks need fast sensors, and it rests on the same mathematics as the Heisenberg uncertainty principle.
+  see: [fourier-transform, spectrum]
+
+# ───────────────────────────── nonlinear-linearization ─────────────────────────────
+
+- id: nonlinear-system
+  term: nonlinear system
+  kind: term
+  short: |
+    A system whose equations are not linear in the state, so that superposition fails: doubling the input does not double the response. Most real dynamics are nonlinear.
+  see: [equilibrium-point, jacobian]
+
+- id: equilibrium-point
+  term: equilibrium point
+  aka: [fixed point, equilibrium]
+  kind: term
+  short: |
+    A state $\mathbf{x}^*$ at which all rates of change are zero, $f(\mathbf{x}^*) = 0$, so that a system placed there stays there. A system can have several, some stable and some not.
+  long: |
+    A pendulum has two: hanging down ($\theta = 0$, stable) and balanced upright ($\theta = \pi$, unstable). A body falling with quadratic drag has one, at its terminal velocity.
+
+    The behavior near an equilibrium is studied by [linearizing](lesson:nonlinear-linearization) with the [[jacobian]].
+  see: [jacobian, local-stability, operating-point]
+
+- id: jacobian
+  term: Jacobian
+  aka: [Jacobian matrix]
+  kind: method
+  short: |
+    The matrix of all first partial derivatives of a vector function, $J_{ij} = \partial f_i/\partial x_j$. At an equilibrium it takes the place of the system matrix $A$ in the linearized system.
+  long: |
+    $$\dot{\mathbf{x}} = f(\mathbf{x}) \;\Rightarrow\; \dot{\boldsymbol\delta} \approx J\boldsymbol\delta, \quad J_{ij} = \left.\frac{\partial f_i}{\partial x_j}\right|_{\mathbf{x}^*}$$
+
+    The [[eigenvalue]]s of $J$ give the local stability. With inputs, $A = \partial f/\partial\mathbf{x}$ and $B = \partial f/\partial\mathbf{u}$ evaluated at an [[operating-point]] give the standard linear form $\dot{\boldsymbol\delta} = A\boldsymbol\delta + B\boldsymbol\mu$.
+  see: [equilibrium-point, local-stability, state-space]
+
+- id: operating-point
+  term: operating point
+  kind: term
+  short: |
+    A steady condition, specified by state and input together, about which a nonlinear system is linearized; for example, a hover in which thrust balances weight.
+  see: [jacobian, equilibrium-point]
+
+- id: local-stability
+  term: local stability
+  kind: term
+  short: |
+    The stability of an equilibrium for small disturbances only. It is read from the eigenvalues of the linearization: if all real parts are negative the equilibrium is stable, and if any is positive it is unstable.
+  long: |
+    If the largest real part is exactly zero, the linearization cannot decide and the nonlinear terms determine the outcome. A locally stable equilibrium may still be left after a large enough disturbance, and a linear model gives no information about how large that disturbance must be.
+  see: [jacobian, equilibrium-point, stability]
+
+# ───────────────────────────── probability-noise ─────────────────────────────
+
+- id: random-variable
+  term: random variable
+  kind: term
+  short: |
+    A quantity whose value varies unpredictably from one trial to the next but follows a definite pattern, such as a noisy sensor reading. It is described by its mean and variance.
+  see: [variance, gaussian-distribution]
+
+- id: gaussian-distribution
+  term: Gaussian distribution
+  aka: [normal distribution, bell curve]
+  kind: law
+  short: |
+    The bell-shaped distribution determined by its mean $\mu$ and standard deviation $\sigma$. About 68%, 95% and 99.7% of values fall within $1\sigma$, $2\sigma$ and $3\sigma$ of the mean.
+  long: |
+    $$p(x) = \frac{1}{\sigma\sqrt{2\pi}}\exp\!\left[-\frac{(x-\mu)^2}{2\sigma^2}\right]$$
+
+    It is the standard model of noise because the sum of many small independent errors is approximately Gaussian (the central limit theorem). Real noise often has heavier tails, so a $3\sigma$ bound is a property of the model and not a guarantee.
+  see: [standard-deviation, variance]
+
+- id: variance
+  term: variance
+  kind: term
+  short: |
+    The mean squared deviation from the mean, $\sigma^2 = \mathbb{E}[(x-\mu)^2]$. The variances of independent errors add.
+  see: [standard-deviation, root-sum-square, covariance]
+
+- id: standard-deviation
+  term: standard deviation
+  aka: [sigma, "1-sigma"]
+  kind: term
+  short: |
+    The square root of the variance, $\sigma$. It measures the typical size of the scatter, in the same units as the quantity, and is quoted as "$1\sigma$".
+  see: [variance, gaussian-distribution]
+
+- id: root-sum-square
+  term: root-sum-square
+  aka: [RSS, quadrature sum]
+  kind: method
+  short: |
+    The rule by which independent errors combine, $\sigma = \sqrt{\sigma_1^2 + \sigma_2^2 + \dots}$. The result is smaller than the plain sum of the errors and is dominated by the largest term.
+  long: |
+    It is used for error budgets and tolerance stack-ups. Averaging $N$ independent readings follows the same rule and gives $\sigma/\sqrt N$. The rule requires independence: a bias, or errors that move together, do not combine in this way (see [[covariance]]).
+  see: [variance, covariance]
+
+- id: covariance
+  term: covariance
+  kind: term
+  short: |
+    A measure of how two errors vary together, $\mathrm{cov}(x,y) = \mathbb{E}[(x-\mu_x)(y-\mu_y)]$. It is zero for independent errors.
+  long: |
+    $$\sigma_{x\pm y}^2 = \sigma_x^2 + \sigma_y^2 \pm 2\,\mathrm{cov}(x,y)$$
+
+    The variances and covariances of several quantities form the covariance matrix. Its [[eigenvector]]s are the principal axes of the scatter, and the square roots of its eigenvalues are the $1\sigma$ semi-axes; the dispersion ellipse of a landing is an example. Shared errors cancel when a difference is taken, which is the principle of differential GPS.
+  see: [variance, root-sum-square]
+
+- id: least-squares
+  term: least squares
+  kind: method
+  short: |
+    The fitting of a model to data by minimizing the sum of the squared residuals. For a linear model $A\mathbf{p} \approx \mathbf{y}$ the solution satisfies the normal equations $A^TA\,\hat{\mathbf{p}} = A^T\mathbf{y}$.
+  long: |
+    The fitted values are the projection of $\mathbf{y}$ onto the columns of $A$, so the residual is orthogonal to them. For Gaussian noise the least-squares fit is also the most probable one.
+
+    A GPS position fix is a nonlinear least-squares problem solved by repeated linearization, and the [[kalman-filter]] is least squares updated one measurement at a time.
+  see: [gradient, covariance]
+
+# ───────────────────────────── optimization ─────────────────────────────
+
+- id: cost-function
+  term: cost function
+  aka: [objective function, objective]
+  kind: term
+  short: |
+    The scalar measure of how poor a design is (its mass, propellant use or error, for example), which an optimization minimizes over the design variables.
+  see: [constraint, gradient]
+
+- id: constraint
+  term: constraint
+  kind: term
+  short: |
+    A condition a solution must satisfy, either an equality $g(\mathbf{x}) = 0$ or an inequality $g(\mathbf{x}) \le 0$, such as a fixed volume or a maximum thrust.
+  see: [cost-function, lagrange-multiplier]
+
+- id: gradient
+  term: gradient
+  kind: term
+  short: |
+    The vector of partial derivatives $\nabla f$ of a scalar function. It points in the direction of steepest increase and is perpendicular to the contour lines; at a minimum it is zero.
+  see: [gradient-descent, lagrange-multiplier]
+
+- id: lagrange-multiplier
+  term: Lagrange multiplier
+  kind: method
+  short: |
+    The number $\lambda$ in the optimality condition $\nabla f = \lambda\nabla g$ for minimizing $f$ subject to the constraint $g = 0$. It is the price of the constraint: the rate at which the best achievable cost changes as the constraint is shifted.
+  long: |
+    At the constrained optimum a contour of $f$ is tangent to the constraint curve, so the two gradients are parallel. Together with $g(\mathbf{x}) = 0$ this gives $n+1$ equations for the $n$ variables and $\lambda$.
+
+    If the constraint is $g(\mathbf{x}) = c$, then $\lambda = df^*/dc$. For the closed cylinder of volume $V$ with minimum area, $\lambda = 2/r$. When $\Delta v$ is divided optimally between stages, the marginal cost of one more meter per second is the same in each stage.
+  see: [constraint, gradient, cost-function]
+
+- id: gradient-descent
+  term: gradient descent
+  kind: method
+  short: |
+    An iterative method of minimization that repeatedly steps against the gradient, $\mathbf{x}_{k+1} = \mathbf{x}_k - \alpha\nabla f(\mathbf{x}_k)$. The step size must be small enough for stability, and narrow valleys make convergence slow.
+  long: |
+    On a quadratic with curvatures $\lambda_{\min} \le \dots \le \lambda_{\max}$, stability requires $\alpha < 2/\lambda_{\max}$. With the best fixed step the error shrinks by the factor $(\kappa-1)/(\kappa+1)$ per iteration, where $\kappa = \lambda_{\max}/\lambda_{\min}$. On a non-convex function the method may stop in a local minimum or near a saddle.
+  see: [gradient, convex-function]
+
+- id: convex-function
+  term: convex function
+  kind: term
+  short: |
+    A function with a single valley: the straight line between any two points on its graph lies on or above the graph. Every local minimum of such a function is the global minimum.
+  long: |
+    For a smooth function, convexity means that the Hessian has no negative eigenvalues anywhere. An optimization with a convex cost and convex constraints can be solved reliably and quickly, which is why landing guidance is formulated as a convex problem.
+  see: [gradient-descent, cost-function]

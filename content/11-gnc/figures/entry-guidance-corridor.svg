@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <title>A side view, not to scale, of a band of altitude descending from left to right above the curved ground, as the vehicle's speed falls. Above the band the vehicle is too high: even with all its lift pointing up it cannot hold its altitude. Below the band it is too low: heating, deceleration or dynamic pressure would exceed their limits. A dotted guided path enters from the left and stays inside the band, with gentle undulations; arrows show that less bank makes it climb toward less drag and more bank makes it sink toward more drag.</title>
+  <defs>
+    <marker id="egcr-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <path d="M0,300 Q340,250 680,300" class="faint"/>
+  <text x="340" y="292" text-anchor="middle" class="quiet">ground</text>
+  <path d="M40,60.0 L60,61.7 L80,63.5 L100,65.4 L120,67.5 L140,69.7 L160,72.0 L180,74.5 L200,77.1 L220,79.8 L240,82.7 L260,85.7 L280,88.9 L300,92.2 L320,95.6 L340,99.1 L360,102.8 L380,106.6 L400,110.6 L420,114.7 L440,118.9 L460,123.2 L480,127.7 L500,132.3 L520,137.1 L540,142.0 L560,147.0 L580,152.2 L600,157.5 L620,162.9 L640,168.5 L640,220.5 L620,215.5 L600,210.7 L580,206.0 L560,201.4 L540,197.0 L520,192.7 L500,188.5 L480,184.5 L460,180.6 L440,176.9 L420,173.3 L400,169.8 L380,166.4 L360,163.2 L340,160.1 L320,157.2 L300,154.4 L280,151.7 L260,149.1 L240,146.7 L220,144.4 L200,142.3 L180,140.3 L160,138.4 L140,136.7 L120,135.1 L100,133.6 L80,132.3 L60,131.1 L40,130.0 Z" class="tone1"/>
+  <polyline points="40,60.0 60,61.7 80,63.5 100,65.4 120,67.5 140,69.7 160,72.0 180,74.5 200,77.1 220,79.8 240,82.7 260,85.7 280,88.9 300,92.2 320,95.6 340,99.1 360,102.8 380,106.6 400,110.6 420,114.7 440,118.9 460,123.2 480,127.7 500,132.3 520,137.1 540,142.0 560,147.0 580,152.2 600,157.5 620,162.9 640,168.5" class="ink"/>
+  <polyline points="40,130.0 60,131.1 80,132.3 100,133.6 120,135.1 140,136.7 160,138.4 180,140.3 200,142.3 220,144.4 240,146.7 260,149.1 280,151.7 300,154.4 320,157.2 340,160.1 360,163.2 380,166.4 400,169.8 420,173.3 440,176.9 460,180.6 480,184.5 500,188.5 520,192.7 540,197.0 560,201.4 580,206.0 600,210.7 620,215.5 640,220.5" class="ink"/>
+  <polyline points="20,55.0 30,75.0 40,95.0 50,97.6 60,100.0 70,102.3 80,104.2 90,105.8 100,107.0 110,107.9 120,108.5 130,108.7 140,108.8 150,108.6 160,108.3 170,107.9 180,107.6 190,107.4 200,107.3 210,107.4 220,107.8 230,108.5 240,109.5 250,110.7 260,112.3 270,114.2 280,116.3 290,118.5 300,121.0 310,123.5 320,126.1 330,128.7 340,131.2 350,133.7 360,136.0 370,138.2 380,140.2 390,142.1 400,143.8 410,145.4 420,146.9 430,148.2 440,149.6 450,150.9 460,152.2 470,153.6 480,155.1 490,156.7 500,158.4 510,160.3 520,162.3 530,164.6 540,166.9 550,169.5 560,172.1 570,174.9 580,177.8 590,180.8 600,183.8 610,186.8 620,189.9 630,192.9 640,195.9" class="ink c1 dot"/>
+  <text x="44" y="40">entry</text>
+
+  <text x="250" y="54">too high: even with all its lift pointing up,</text>
+  <text x="250" y="68">the vehicle cannot hold its altitude (glide limit)</text>
+  <text x="40" y="196">too low: the air is dense enough that heating, deceleration</text>
+  <text x="40" y="210">or dynamic pressure would exceed its limit</text>
+  <text x="300" y="146" class="t1">guided path</text>
+
+  <line x1="96" y1="93.16684799999999" x2="96" y2="69" class="thin" marker-end="url(#egcr-ah)"/>
+  <line x1="96" y1="105.16684799999999" x2="96" y2="129" class="thin" marker-end="url(#egcr-ah)"/>
+  <text x="104" y="86" class="quiet">less bank</text>
+  <text x="104" y="125" class="quiet">more bank</text>
+  <text x="640" y="20" text-anchor="end" class="quiet">speed falls from left to right; schematic, not to scale</text>
+</svg>

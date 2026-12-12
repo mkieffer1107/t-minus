@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270">
+  <title>Two velocity triangles. On the left, a pure plane change: the old and new velocities have the same length v and differ in direction by the angle delta i; the burn delta v joins their tips, forming an isosceles triangle, and the line that bisects the apex angle cuts delta v into two halves of v sin of delta i over 2. On the right, drawn to scale for a transfer orbit from Cape Canaveral, the velocity at apogee of 1.62 km/s must become the geostationary velocity of 3.07 km/s, turned through 28.5 degrees. One combined burn, the straight side joining the two tips, is 1.82 km/s. Doing it as a speed change of 1.46 km/s followed by a rotation of 1.51 km/s, the dashed path, costs 2.97 km/s.</title>
+  <defs>
+    <marker id="pc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="pc-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <text x="40" y="26" class="tag">pure plane change</text>
+  <line x1="60" y1="200" x2="250" y2="200" class="ink" marker-end="url(#pc-ah)"/>
+  <line x1="60" y1="200" x2="205.5" y2="77.9" class="ink" marker-end="url(#pc-ah)"/>
+  <line x1="60" y1="200" x2="227.8" y2="138.9" class="faint dash"/>
+  <line x1="250" y1="200" x2="205.5" y2="77.9" class="ink c1" marker-end="url(#pc-ah1)"/>
+  <path d="M106.0,200.0 L106.0,198.4 L105.9,196.8 L105.7,195.2 L105.6,193.6 L105.3,192.0 L105.0,190.4 L104.6,188.9 L104.2,187.3 L103.7,185.8 L103.2,184.3 L102.7,182.8 L102.0,181.3 L101.3,179.8 L100.6,178.4 L99.8,177.0 L99.0,175.6 L98.1,174.3 L97.2,173.0 L96.2,171.7 L95.2,170.4" class="thin"/>
+  <text x="114" y="188" class="sym">Δi</text>
+  <text x="155.0" y="220" text-anchor="middle" class="sym">v, before</text>
+  <text x="123" y="133" text-anchor="end" class="sym">v, after</text>
+  <text x="240" y="143" class="sym t1">Δv = 2v sin(Δi/2)</text>
+
+  <text x="380" y="26" class="tag">combined, to scale</text>
+  <line x1="380" y1="222" x2="477.1" y2="222" class="ink" marker-end="url(#pc-ah)"/>
+  <line x1="380" y1="222" x2="542.1" y2="134.0" class="ink" marker-end="url(#pc-ah)"/>
+  <line x1="477.1" y1="222" x2="564.5" y2="222" class="thin dash"/>
+  <line x1="564.5" y1="222" x2="542.1" y2="134.0" class="thin dash"/>
+  <line x1="477.1" y1="222" x2="542.1" y2="134.0" class="ink c1" marker-end="url(#pc-ah1)"/>
+  <path d="M420.0,222.0 L420.0,221.0 L420.0,220.0 L419.9,219.0 L419.8,218.0 L419.7,217.0 L419.6,216.1 L419.4,215.1 L419.2,214.1 L419.0,213.1 L418.8,212.2 L418.5,211.2 L418.2,210.2 L417.9,209.3 L417.6,208.4 L417.2,207.4 L416.9,206.5 L416.5,205.6 L416.1,204.7 L415.6,203.8 L415.2,202.9" class="thin"/>
+  <text x="426" y="216" class="num">28.5°</text>
+  <text x="429" y="242" text-anchor="middle" class="num">1.62</text>
+  <text x="453" y="170" text-anchor="end" class="num">3.07</text>
+  <text x="518" y="186" class="num t1">1.82</text>
+  <text x="521" y="242" text-anchor="middle" class="num">1.46</text>
+  <text x="561" y="178" class="num">1.51</text>
+  <text x="380" y="262" class="quiet">km/s; dashed: two separate burns, 2.97</text>
+</svg>

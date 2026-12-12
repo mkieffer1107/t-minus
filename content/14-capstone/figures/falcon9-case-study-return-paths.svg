@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <title>A side view, not to scale. The ascent rises from the launch site to the staging point. One dotted path, returning to the launch site, turns back with a boostback burn, passes over the top, makes an entry burn on the way down and a landing burn at a landing zone beside the launch site. A second dotted path continues downrange on its ballistic arc and makes only an entry burn and a landing burn, onto a ship at sea.</title>
+
+  <!-- ground and sea -->
+  <line x1="20" y1="268" x2="380" y2="268" class="ink"/>
+  <line x1="380" y1="268" x2="660" y2="268" class="faint dash"/>
+  <text x="640" y="286" text-anchor="end" class="quiet">sea</text>
+
+  <!-- launch site and landing zone -->
+  <rect x="146" y="262" width="28" height="6" class="tone2 ink"/>
+  <line x1="78" y1="268" x2="102" y2="268" class="ink" stroke-width="3"/>
+  <text x="150" y="290" text-anchor="start">launch site</text>
+  <text x="100" y="290" text-anchor="end">landing zone</text>
+
+  <!-- ascent -->
+  <path d="M160,262 C164,170 200,100 300,80" class="ink"/>
+  <text x="206" y="160">ascent</text>
+  <circle cx="300" cy="80" r="3.5" class="paper ink"/>
+  <text x="306" y="100">staging</text>
+
+  <!-- return to launch site: three burns -->
+  <path d="M300,80 Q326,72 344,66 C330,6 150,0 110,150 C100,190 90,240 90,268" class="ink c1 dot"/>
+  <circle cx="340" cy="56" r="4.5" class="f1"/>
+  <circle cx="102.5" cy="181" r="4.5" class="f1"/>
+  <circle cx="91" cy="252" r="4.5" class="f1"/>
+  <text x="236" y="14" text-anchor="middle" class="t1">return to the launch site: three burns</text>
+  <text x="350" y="56" class="t1">boostback burn</text>
+  <text x="94" y="186" text-anchor="end" class="t1">entry burn</text>
+  <text x="84" y="250" text-anchor="end" class="t1">landing burn</text>
+
+  <!-- landing at sea: two burns -->
+  <path d="M344,66 C420,42 520,90 586,262" class="ink c2 dot"/>
+  <circle cx="519" cy="139.3" r="4.5" class="f2"/>
+  <circle cx="575.9" cy="237.1" r="4.5" class="f2"/>
+  <rect x="574" y="262" width="28" height="6" class="tone2 ink"/>
+  <text x="472" y="30" text-anchor="middle" class="t2">landing at sea: two burns</text>
+  <text x="534" y="138" class="t2">entry burn</text>
+  <text x="590" y="234" class="t2">landing burn</text>
+  <text x="588" y="286" text-anchor="middle">ship</text>
+
+  <text x="660" y="310" text-anchor="end" class="quiet">not to scale</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>The energy of an electron plotted along an NPN transistor. In the emitter the level is low and crowded with electrons. At the base-emitter junction there is a low step up, set by V_BE, which a fraction of the electrons climb. Across the thin base the level is flat and the electrons drift across it by diffusion. At the base-collector junction the level drops a long way, and the electrons fall down it into the collector.</title>
+  <defs>
+    <marker id="transistorsbjtenergy-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="transistorsbjtenergy-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="transistorsbjtenergy-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <text x="150" y="40" text-anchor="middle" class="strong">emitter</text>
+  <text x="320" y="40" text-anchor="middle" class="strong">base</text>
+  <text x="540" y="40" text-anchor="middle" class="strong">collector</text>
+  <line x1="250" y1="50" x2="250" y2="290" class="faint dash"/>
+  <line x1="406" y1="50" x2="406" y2="290" class="faint dash"/>
+  <text x="60" y="76" class="quiet">energy of an electron</text>
+  <path d="M60,206 L232,206 C252,206 248,166 268,166 L372,166 C412,166 400,276 440,276 L620,276" class="ink"/>
+  <circle cx="70" cy="202" r="3.4" class="f1"/>
+  <circle cx="83" cy="202" r="3.4" class="f1"/>
+  <circle cx="96" cy="202" r="3.4" class="f1"/>
+  <circle cx="109" cy="202" r="3.4" class="f1"/>
+  <circle cx="122" cy="202" r="3.4" class="f1"/>
+  <circle cx="135" cy="202" r="3.4" class="f1"/>
+  <circle cx="148" cy="202" r="3.4" class="f1"/>
+  <circle cx="161" cy="202" r="3.4" class="f1"/>
+  <circle cx="174" cy="202" r="3.4" class="f1"/>
+  <circle cx="187" cy="202" r="3.4" class="f1"/>
+  <circle cx="200" cy="202" r="3.4" class="f1"/>
+  <circle cx="213" cy="202" r="3.4" class="f1"/>
+  <circle cx="120" cy="193" r="3.4" class="f1"/>
+  <circle cx="137" cy="193" r="3.4" class="f1"/>
+  <circle cx="154" cy="193" r="3.4" class="f1"/>
+  <circle cx="171" cy="193" r="3.4" class="f1"/>
+  <circle cx="188" cy="193" r="3.4" class="f1"/>
+  <circle cx="205" cy="193" r="3.4" class="f1"/>
+  <circle cx="222" cy="193" r="3.4" class="f1"/>
+  <circle cx="176" cy="184" r="3.4" class="f1"/>
+  <circle cx="210" cy="184" r="3.4" class="f1"/>
+  <circle cx="224" cy="174" r="3.4" class="f1"/>
+  <path d="M226,166 Q240,144 274,156" class="ink c1" marker-end="url(#transistorsbjtenergy-ah1)"/>
+  <circle cx="288" cy="162" r="3.4" class="f1"/>
+  <circle cx="318" cy="162" r="3.4" class="f1"/>
+  <circle cx="348" cy="162" r="3.4" class="f1"/>
+  <line x1="284" y1="180" x2="362" y2="180" class="thin c1" marker-end="url(#transistorsbjtenergy-ah1)"/>
+  <path d="M378,158 Q426,160 434,260" class="ink c1" marker-end="url(#transistorsbjtenergy-ah1)"/>
+  <circle cx="452" cy="272" r="3.4" class="f1"/>
+  <circle cx="468" cy="272" r="3.4" class="f1"/>
+  <circle cx="484" cy="272" r="3.4" class="f1"/>
+  <circle cx="500" cy="272" r="3.4" class="f1"/>
+  <circle cx="516" cy="272" r="3.4" class="f1"/>
+  <circle cx="532" cy="272" r="3.4" class="f1"/>
+  <circle cx="548" cy="272" r="3.4" class="f1"/>
+  <circle cx="564" cy="272" r="3.4" class="f1"/>
+  <circle cx="580" cy="272" r="3.4" class="f1"/>
+  <circle cx="596" cy="272" r="3.4" class="f1"/>
+  <circle cx="612" cy="272" r="3.4" class="f1"/>
+  <text x="222" y="118" text-anchor="end">a low step:</text>
+  <text x="222" y="134" text-anchor="end">V<tspan dy="3" font-size="9">BE</tspan><tspan dy="-3"> </tspan>sets how many climb</text>
+  <text x="320" y="118" text-anchor="middle">diffuse across</text>
+  <text x="320" y="134" text-anchor="middle">the thin base</text>
+  <text x="454" y="198">a long drop: every electron</text>
+  <text x="454" y="214">that reaches it falls</text>
+  <text x="454" y="242" class="quiet">reverse bias deepens it</text>
+</svg>

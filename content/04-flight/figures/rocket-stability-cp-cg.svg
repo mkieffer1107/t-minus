@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310">
+  <title>Two rockets flying at the same small angle of attack, with the relative wind arriving from ahead. Left: the center of pressure is behind the center of gravity, so the sideways force pushes the tail and turns the nose back toward the wind; the moment is restoring. Right: the center of pressure is ahead of the center of gravity, so the same force pushes the nose further away from the wind; the moment is overturning.</title>
+  <defs>
+    <marker id="st-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="st-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="st-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <path d="M49.4,191.6 L230.3,153.1 L259.6,136.7 L226.2,133.6 L45.2,172.0 Z" class="tone1 ink"/>
+  <path d="M45.2,172.0 L41.5,154.4 L62.0,150.1 L83.4,163.9" class="tone1 ink"/>
+  <path d="M49.4,191.6 L53.1,209.2 L73.7,204.9 L87.5,183.5" class="tone1 ink"/>
+  <line x1="20" y1="155.4" x2="300" y2="155.4" class="faint dash"/>
+  <circle cx="171.5" cy="155.4" r="6" class="paper ink"/>
+  <path d="M171.5,149.4 A6,6 0 0 1 177.5,155.4 L171.5,155.4 Z" class="solid"/>
+  <path d="M171.5,161.4 A6,6 0 0 1 165.5,155.4 L171.5,155.4 Z" class="solid"/>
+  <line x1="87.4" y1="173.3" x2="75.3" y2="116.6" class="ink c1" marker-end="url(#st-ah1)"/>
+  <circle cx="87.4" cy="173.3" r="3" class="f1"/>
+  <text x="69.3" y="112.6" class="sym t1" text-anchor="end">N</text>
+  <text x="94.5" y="214.6" text-anchor="middle" class="t1">CP</text>
+  <text x="176.5" y="186.9" text-anchor="middle">CG</text>
+  <path d="M143.8,139.4 A32,32 0 0 1 196.0,134.9" class="ink" fill="none" marker-end="url(#st-ah)"/>
+  <line x1="305" y1="160" x2="265" y2="160" class="thin c2" marker-end="url(#st-ah2)"/>
+  <line x1="305" y1="190" x2="265" y2="190" class="thin c2" marker-end="url(#st-ah2)"/>
+  <line x1="305" y1="220" x2="265" y2="220" class="thin c2" marker-end="url(#st-ah2)"/>
+  <text x="160.0" y="28" text-anchor="middle" class="tag">CP behind CG</text>
+  <line x1="340" y1="40" x2="340" y2="290" class="faint"/>
+  <path d="M379.4,191.6 L560.3,153.1 L589.6,136.7 L556.2,133.6 L375.2,172.0 Z" class="tone1 ink"/>
+  <line x1="370" y1="164.6" x2="630" y2="164.6" class="faint dash"/>
+  <circle cx="458.5" cy="164.6" r="6" class="paper ink"/>
+  <path d="M458.5,158.6 A6,6 0 0 1 464.5,164.6 L458.5,164.6 Z" class="solid"/>
+  <path d="M458.5,170.6 A6,6 0 0 1 452.5,164.6 L458.5,164.6 Z" class="solid"/>
+  <line x1="538.7" y1="147.5" x2="526.6" y2="90.8" class="ink c1" marker-end="url(#st-ah1)"/>
+  <circle cx="538.7" cy="147.5" r="3" class="f1"/>
+  <text x="520.6" y="86.8" class="sym t1" text-anchor="end">N</text>
+  <text x="543.7" y="179.0" text-anchor="middle" class="t1">CP</text>
+  <text x="463.5" y="196.0" text-anchor="middle">CG</text>
+  <path d="M486.2,148.6 A32,32 0 0 0 434.0,144.0" class="ink" fill="none" marker-end="url(#st-ah)"/>
+  <line x1="635" y1="160" x2="595" y2="160" class="thin c2" marker-end="url(#st-ah2)"/>
+  <line x1="635" y1="190" x2="595" y2="190" class="thin c2" marker-end="url(#st-ah2)"/>
+  <line x1="635" y1="220" x2="595" y2="220" class="thin c2" marker-end="url(#st-ah2)"/>
+  <text x="500.0" y="28" text-anchor="middle" class="tag">CP ahead of CG</text>
+  <text x="160" y="262" text-anchor="middle">restoring: the nose</text>
+  <text x="160" y="278" text-anchor="middle">turns back into the wind</text>
+  <text x="500" y="262" text-anchor="middle">overturning: the nose</text>
+  <text x="500" y="278" text-anchor="middle">turns further away</text>
+  <text x="660" y="304" text-anchor="end" class="quiet">relative wind from the right</text>
+</svg>

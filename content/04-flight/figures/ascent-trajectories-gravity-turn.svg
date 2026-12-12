@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>Four moments of a gravity turn. At liftoff the rocket points straight up and gravity acts straight back along its path, so the path does not turn. After a small pitch-over kick the path leans slightly, and the component of gravity across the path, g cos gamma, begins to bend it. A minute in, the lean is larger, the cross-path component larger, and the path bends further. Near first-stage shutdown the rocket is fast and well over toward the horizontal; the bending continues but slowly, because the turning rate is g cos gamma divided by the speed.</title>
+  <defs>
+    <marker id="atgt-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="atgt-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <path d="M72.0,196.0 L72.0,118.0 L80.0,98.0 L88.0,118.0 L88.0,196.0 Z" class="tone1 ink"/>
+  <line x1="80.0" y1="92.0" x2="80.0" y2="60.0" class="ink" marker-end="url(#atgt-ah)"/>
+  <text x="87.0" y="65.0" class="sym">v</text>
+  <circle cx="80.0" cy="150.0" r="2.5" class="solid"/>
+  <line x1="80.0" y1="150.0" x2="80.0" y2="200.0" class="ink c1" marker-end="url(#atgt-ah1)"/>
+  <text x="80" y="216" class="sym t1" text-anchor="middle">g</text>
+  <text x="80" y="252" text-anchor="middle" class="strong">liftoff</text>
+  <text x="80" y="268" text-anchor="middle">straight up</text>
+  <path d="M238.0,195.1 L244.8,117.4 L254.5,98.2 L260.8,118.8 L254.0,196.5 Z" class="tone1 ink"/>
+  <line x1="255.1" y1="92.2" x2="257.8" y2="60.3" class="ink" marker-end="url(#atgt-ah)"/>
+  <text x="264.8" y="65.3" class="sym">v</text>
+  <circle cx="250.0" cy="150.0" r="2.5" class="solid"/>
+  <line x1="250.0" y1="150.0" x2="250.0" y2="200.0" class="ink c1" marker-end="url(#atgt-ah1)"/>
+  <text x="250" y="216" class="sym t1" text-anchor="middle">g</text>
+  <text x="250" y="252" text-anchor="middle" class="strong">pitch-over kick</text>
+  <text x="250" y="268" text-anchor="middle">about a degree</text>
+  <line x1="165" y1="30" x2="165" y2="240" class="faint"/>
+  <path d="M390.1,185.8 L429.1,118.3 L446.0,105.0 L442.9,126.3 L403.9,193.8 Z" class="tone1 ink"/>
+  <line x1="449.0" y1="99.8" x2="465.0" y2="72.1" class="ink" marker-end="url(#atgt-ah)"/>
+  <text x="472.0" y="77.1" class="sym">v</text>
+  <circle cx="420.0" cy="150.0" r="2.5" class="solid"/>
+  <line x1="420.0" y1="150.0" x2="420.0" y2="200.0" class="ink c1" marker-end="url(#atgt-ah1)"/>
+  <text x="420" y="216" class="sym t1" text-anchor="middle">g</text>
+  <line x1="420.0" y1="150.0" x2="441.7" y2="162.5" class="thin c1 dash" marker-end="url(#atgt-ah1)"/>
+  <line x1="441.7" y1="162.5" x2="420.0" y2="200.0" class="faint dash"/>
+  <text x="449.7" y="172.5" class="sym t1">g cos γ</text>
+  <text x="420" y="252" text-anchor="middle" class="strong">about a minute in</text>
+  <text x="420" y="268" text-anchor="middle">gravity bends the path</text>
+  <line x1="335" y1="30" x2="335" y2="240" class="faint"/>
+  <path d="M547.7,169.8 L611.6,125.1 L632.6,120.2 L620.8,138.2 L556.9,182.9 Z" class="tone1 ink"/>
+  <line x1="637.5" y1="116.7" x2="663.7" y2="98.4" class="ink" marker-end="url(#atgt-ah)"/>
+  <text x="670.7" y="103.4" class="sym">v</text>
+  <circle cx="590.0" cy="150.0" r="2.5" class="solid"/>
+  <line x1="590.0" y1="150.0" x2="590.0" y2="200.0" class="ink c1" marker-end="url(#atgt-ah1)"/>
+  <text x="590" y="216" class="sym t1" text-anchor="middle">g</text>
+  <line x1="590.0" y1="150.0" x2="613.5" y2="183.6" class="thin c1 dash" marker-end="url(#atgt-ah1)"/>
+  <line x1="613.5" y1="183.6" x2="590.0" y2="200.0" class="faint dash"/>
+  <text x="621.5" y="193.6" class="sym t1">g cos γ</text>
+  <text x="590" y="252" text-anchor="middle" class="strong">near stage-1 shutdown</text>
+  <text x="590" y="268" text-anchor="middle">fast, bending slowly</text>
+  <line x1="505" y1="30" x2="505" y2="240" class="faint"/>
+  <text x="660" y="294" text-anchor="end" class="quiet">not to scale</text>
+</svg>

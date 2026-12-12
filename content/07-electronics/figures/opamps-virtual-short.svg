@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250">
+  <title>A non-inverting amplifier: 0.5 V on the + input, a divider of 10 kilohms from the output to the − input and 1 kilohm from the − input to ground. With an open-loop gain of 100,000 the output is 5.4994 V, the − input sits at 0.499945 V, and the difference between the inputs is only 55 microvolts, the output divided by the gain. No current enters either input.</title>
+  <defs>
+    <marker id="opampsvirtualshort-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="opampsvirtualshort-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="opampsvirtualshort-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <path d="M300,60 L300,180 L420,120 Z" class="paper ink"/>
+  <text x="309" y="95" class="strong">−</text>
+  <text x="309" y="155" class="strong">+</text>
+  <text x="346" y="125" class="num">A = 10⁵</text>
+  <line x1="100" y1="150" x2="300" y2="150" class="ink"/>
+  <circle cx="100" cy="150" r="3" class="paper ink"/>
+  <text x="92" y="146" text-anchor="end">V<tspan dy="3" font-size="9">in</tspan><tspan dy="-3"> </tspan></text>
+  <text x="92" y="162" text-anchor="end" class="num">0.5 V</text>
+  <line x1="250" y1="90" x2="300" y2="90" class="ink"/>
+  <circle cx="250" cy="90" r="2.6" class="solid"/>
+  <line x1="250" y1="90" x2="250" y2="40" class="ink"/>
+  <line x1="250" y1="40" x2="350" y2="40" class="ink"/>
+  <rect x="350" y="33" width="60" height="14" class="paper ink"/>
+  <line x1="410" y1="40" x2="520" y2="40" class="ink"/>
+  <line x1="520" y1="40" x2="520" y2="120" class="ink"/>
+  <text x="380" y="25" text-anchor="middle">R<tspan dy="3" font-size="9">f</tspan><tspan dy="-3"> </tspan></text>
+  <text x="380" y="64" text-anchor="middle" class="num">10 kΩ</text>
+  <line x1="250" y1="90" x2="220" y2="90" class="ink"/>
+  <rect x="160" y="83" width="60" height="14" class="paper ink"/>
+  <line x1="160" y1="90" x2="140" y2="90" class="ink"/>
+  <line x1="140" y1="90" x2="140" y2="104" class="ink"/>
+  <line x1="130" y1="104" x2="150" y2="104" class="ink"/>
+  <line x1="134" y1="109" x2="146" y2="109" class="ink"/>
+  <line x1="137.5" y1="114" x2="142.5" y2="114" class="ink"/>
+  <text x="190" y="75" text-anchor="middle">R<tspan dy="3" font-size="9">g</tspan><tspan dy="-3"> </tspan></text>
+  <text x="190" y="114" text-anchor="middle" class="num">1 kΩ</text>
+  <line x1="420" y1="120" x2="600" y2="120" class="ink"/>
+  <circle cx="520" cy="120" r="2.6" class="solid"/>
+  <circle cx="600" cy="120" r="3" class="paper ink"/>
+  <text x="600" y="108" text-anchor="end">V<tspan dy="3" font-size="9">out</tspan><tspan dy="-3"> </tspan></text>
+  <text x="600" y="140" text-anchor="end" class="num">5.4994 V</text>
+  <text x="282" y="112" text-anchor="end" class="num t1">0.499945 V</text>
+  <text x="282" y="172" text-anchor="end" class="num t1">0.500000 V</text>
+  <line x1="290" y1="96" x2="290" y2="144" class="thin c1" marker-start="url(#opampsvirtualshort-ah1)" marker-end="url(#opampsvirtualshort-ah1)"/>
+  <text x="340" y="214" text-anchor="middle" class="t1">difference between the inputs: 5.4994 V ÷ 100,000 = 55 µV</text>
+  <text x="340" y="234" text-anchor="middle" class="quiet">no current flows into either input</text>
+</svg>

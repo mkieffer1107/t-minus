@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>Left: a small rocket standing on its engine. A gyro near the top measures the tilt, a flight computer in the middle compares it with upright and decides a correction, and an actuator at the bottom pushes the gimbaled engine, whose thrust turns the vehicle. Right: the same loop as a block diagram, with the setpoint entering a summing junction, then boxes for the computer, the actuator and the vehicle in a row, a gust entering the vehicle from above, and the gyro on the return path feeding the measured tilt back to be subtracted.</title>
+  <defs>
+    <marker id="fbhw-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="fbhw-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <text x="20" y="22" class="tag">the hardware</text>
+  <text x="350" y="22" class="tag">the block diagram</text>
+
+  <!-- rocket -->
+  <path d="M128,64 L150,30 L172,64 z" class="tone1 ink"/>
+  <rect x="128" y="64" width="44" height="170" class="tone1 ink"/>
+  <rect x="139" y="80" width="22" height="16" class="paper ink"/>
+  <rect x="136" y="132" width="28" height="22" class="paper ink"/>
+  <g transform="rotate(-7 150 236)">
+    <path d="M143,236 L157,236 L164,268 L136,268 z" class="tone2 ink"/>
+  </g>
+  <circle cx="150" cy="236" r="3" class="paper ink"/>
+  <line x1="174" y1="214" x2="162" y2="252" class="ink"/>
+  <circle cx="174" cy="214" r="2.5" class="paper ink"/>
+  <circle cx="162" cy="252" r="2.5" class="paper ink"/>
+
+  <!-- signals inside the vehicle -->
+  <line x1="150" y1="96" x2="150" y2="130" class="thin c1" marker-end="url(#fbhw-ah1)"/>
+  <polyline points="150,154 150,206 170,213" class="thin c1" marker-end="url(#fbhw-ah1)"/>
+
+  <!-- labels -->
+  <line x1="163" y1="88" x2="202" y2="88" class="thin"/>
+  <text x="208" y="86" class="strong">gyro</text>
+  <text x="208" y="100" class="quiet">measures the tilt</text>
+  <line x1="166" y1="143" x2="202" y2="143" class="thin"/>
+  <text x="208" y="141" class="strong">flight computer</text>
+  <text x="208" y="155" class="quiet">compares, decides</text>
+  <line x1="178" y1="222" x2="202" y2="222" class="thin"/>
+  <text x="208" y="220" class="strong">actuator</text>
+  <text x="208" y="234" class="quiet">moves the engine</text>
+  <line x1="170" y1="262" x2="202" y2="262" class="thin"/>
+  <text x="208" y="260" class="strong">engine</text>
+  <text x="208" y="274" class="quiet">turns the vehicle</text>
+  <text x="120" y="190" text-anchor="end" class="strong">vehicle</text>
+
+  <!-- block diagram -->
+  <line x1="342" y1="120" x2="358" y2="120" class="ink" marker-end="url(#fbhw-ah)"/>
+  <text x="344" y="111" class="sym">r</text>
+  <circle cx="368" cy="120" r="10" class="paper ink"/>
+  <text x="352" y="140" class="strong">−</text>
+  <line x1="378" y1="120" x2="396" y2="120" class="ink c1" marker-end="url(#fbhw-ah1)"/>
+  <text x="384" y="111" class="sym t1">e</text>
+
+  <rect x="396" y="100" width="72" height="40" rx="3" class="paper ink"/>
+  <text x="432" y="117" text-anchor="middle" class="strong">computer</text>
+  <text x="432" y="132" text-anchor="middle" class="quiet">controller</text>
+  <line x1="468" y1="120" x2="484" y2="120" class="ink" marker-end="url(#fbhw-ah)"/>
+
+  <rect x="484" y="100" width="70" height="40" rx="3" class="paper ink"/>
+  <text x="519" y="117" text-anchor="middle" class="strong">actuator</text>
+  <text x="519" y="132" text-anchor="middle" class="quiet">and engine</text>
+  <line x1="554" y1="120" x2="570" y2="120" class="ink" marker-end="url(#fbhw-ah)"/>
+
+  <rect x="570" y="100" width="66" height="40" rx="3" class="tone1 ink"/>
+  <text x="603" y="117" text-anchor="middle" class="strong">vehicle</text>
+  <text x="603" y="132" text-anchor="middle" class="quiet">plant</text>
+  <line x1="636" y1="120" x2="672" y2="120" class="ink" marker-end="url(#fbhw-ah)"/>
+  <text x="660" y="111" class="sym">y</text>
+
+  <line x1="603" y1="60" x2="603" y2="98" class="ink" marker-end="url(#fbhw-ah)"/>
+  <text x="598" y="52" text-anchor="end">gust</text>
+  <text x="603" y="52" class="sym">d</text>
+
+  <polyline points="652,120 652,212 556,212" class="ink" marker-end="url(#fbhw-ah)"/>
+  <circle cx="652" cy="120" r="2.5" class="solid"/>
+  <rect x="486" y="194" width="70" height="36" rx="3" class="paper ink"/>
+  <text x="521" y="210" text-anchor="middle" class="strong">gyro</text>
+  <text x="521" y="224" text-anchor="middle" class="quiet">sensor</text>
+  <polyline points="486,212 368,212 368,132" class="ink" marker-end="url(#fbhw-ah)"/>
+  <text x="427" y="204" text-anchor="middle" class="quiet">measured tilt</text>
+  <text x="350" y="262" class="quiet">each box stands for one piece of hardware,</text>
+  <text x="350" y="278" class="quiet">each arrow for one signal passed between them</text>
+</svg>

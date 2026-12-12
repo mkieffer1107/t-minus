@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+  <title>Three frames of a hand balancing a broom, one for each term of a PID controller. P, the lean now: the broom leans by an angle theta and the hand moves under it by an amount proportional to the lean. D, how fast it is falling: the broom leans only a little but is rotating fast, shown by a curved arrow at its head, and the hand moves sooner and harder. I, the lean that persists: a small lean has lasted a long time, faint earlier positions of the hand trail behind, and the hand has shifted its whole stance in proportion to the lean accumulated over time.</title>
+  <defs><marker id="pidb-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="pidb-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker><marker id="pidb-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker></defs>
+  <text x="20" y="24" class="tag">P · the lean now</text>
+  <line x1="110" y1="242" x2="110" y2="72" class="faint dash"/>
+  <g transform="rotate(16 110 242)">
+    <rect x="107.5" y="94" width="5" height="148" class="tone2 ink"/>
+    <path d="M107,94 L113,94 L125,72 L95,72 z" class="tone1 ink"/>
+  </g>
+  <path d="M110,186 A56,56 0 0 1 125.4,188.2" class="thin"/>
+  <text x="116" y="178" class="sym">θ</text>
+  <path d="M92,258 Q92,244 110,244 Q128,244 128,258 z" class="tone1 ink"/>
+  <line x1="110" y1="272" x2="162" y2="272" class="ink c1" marker-end="url(#pidb-ah1)"/>
+  <text x="170" y="276" class="sym t1">K<tspan dy="3" font-size="9">p</tspan><tspan dy="-3">θ</tspan></text>
+  <text x="20" y="318" class="quiet">bigger lean, bigger move</text>
+  <text x="250" y="24" class="tag">D · how fast it falls</text>
+  <line x1="340" y1="242" x2="340" y2="72" class="faint dash"/>
+  <g transform="rotate(7 340 242)">
+    <rect x="337.5" y="94" width="5" height="148" class="tone2 ink"/>
+    <path d="M337,94 L343,94 L355,72 L325,72 z" class="tone1 ink"/>
+  </g>
+  <path d="M362.4,59.4 A184,184 0 0 1 408.9,71.4" class="ink c2" marker-end="url(#pidb-ah2)"/>
+  <text x="419" y="75" class="sym t2">θ̇</text>
+  <path d="M322,258 Q322,244 340,244 Q358,244 358,258 z" class="tone1 ink"/>
+  <line x1="340" y1="272" x2="418" y2="272" class="ink c1" marker-end="url(#pidb-ah1)"/>
+  <text x="426" y="276" class="sym t1">K<tspan dy="3" font-size="9">d</tspan><tspan dy="-3">θ̇</tspan></text>
+  <text x="250" y="318" class="quiet">falling fast: move sooner</text>
+  <text x="480" y="24" class="tag">I · the lean that persists</text>
+  <path d="M512,258 Q512,244 530,244 Q548,244 548,258 z" class="faint dash"/>
+  <path d="M532,258 Q532,244 550,244 Q568,244 568,258 z" class="faint dash"/>
+  <path d="M552,258 Q552,244 570,244 Q588,244 588,258 z" class="faint dash"/>
+  <line x1="590" y1="242" x2="590" y2="72" class="faint dash"/>
+  <g transform="rotate(5 590 242)">
+    <rect x="587.5" y="94" width="5" height="148" class="tone2 ink"/>
+    <path d="M587,94 L593,94 L605,72 L575,72 z" class="tone1 ink"/>
+  </g>
+  <path d="M572,258 Q572,244 590,244 Q608,244 608,258 z" class="tone1 ink"/>
+  <line x1="512" y1="272" x2="598" y2="272" class="ink dot c1" marker-end="url(#pidb-ah1)"/>
+  <text x="606" y="276" class="sym t1">K<tspan dy="3" font-size="9">i</tspan><tspan dy="-3">∫θ dt</tspan></text>
+  <text x="480" y="318" class="quiet">a small lean, summed over time</text>
+</svg>

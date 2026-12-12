@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>Left: a pressurized cylinder cut lengthwise, seen end-on. The pressure pushes the upper half outward with a net force p times 2r times the length; the two cut edges of the wall pull it back, each with the hoop stress times the wall's cut area t times the length. Right: the cylinder cut across, seen from the side. The pressure on the end cap pushes with p times pi r squared; the ring of wall, of area 2 pi r t, pulls back with the axial stress.</title>
+  <defs>
+    <marker id="ah-pv-cut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-pv-cut-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="ah-pv-cut-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+    <pattern id="hatch-pv-cut" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" class="faint"/></pattern>
+  </defs>
+
+  <!-- left: cut along the axis, seen end-on -->
+  <text x="40" y="34" class="tag">cut along the axis, seen end-on</text>
+  <path d="M64,190 A106,106 0 0 1 276,190 L270,190 A100,100 0 0 0 70,190 Z" class="tone2 ink"/>
+  <g class="ink c2" marker-end="url(#ah-pv-cut-c2)">
+    <line x1="213.3" y1="165" x2="249.7" y2="144"/>
+    <line x1="195" y1="146.7" x2="216" y2="110.3"/>
+    <line x1="170" y1="140" x2="170" y2="98"/>
+    <line x1="145" y1="146.7" x2="124" y2="110.3"/>
+    <line x1="126.7" y1="165" x2="90.3" y2="144"/>
+  </g>
+  <text x="170" y="178" class="sym t2" text-anchor="middle">p</text>
+  <g class="ink c1" marker-end="url(#ah-pv-cut-c1)">
+    <line x1="67" y1="192" x2="67" y2="236"/>
+    <line x1="273" y1="192" x2="273" y2="236"/>
+  </g>
+  <text x="58" y="222" class="t1" text-anchor="end">σₕ <tspan font-style="italic">t ℓ</tspan></text>
+  <text x="282" y="222" class="t1">σₕ <tspan font-style="italic">t ℓ</tspan></text>
+  <line x1="67" y1="262" x2="273" y2="262" class="thin" marker-start="url(#ah-pv-cut)" marker-end="url(#ah-pv-cut)"/>
+  <rect x="155" y="254" width="30" height="14" class="paper"/>
+  <text x="170" y="266" class="sym" text-anchor="middle">2r</text>
+  <text x="170" y="290" class="quiet" text-anchor="middle">length ℓ into the page</text>
+
+  <!-- right: cut across the axis, seen from the side -->
+  <text x="400" y="34" class="tag">cut across, seen from the side</text>
+  <rect x="440" y="84" width="140" height="6" class="tone2 ink"/>
+  <rect x="440" y="250" width="140" height="6" class="tone2 ink"/>
+  <path d="M580,84 A86,86 0 0 1 580,256 L580,250 A80,80 0 0 0 580,90 Z" class="tone2 ink"/>
+  <rect x="440" y="84" width="6" height="6" fill="url(#hatch-pv-cut)"/>
+  <rect x="440" y="250" width="6" height="6" fill="url(#hatch-pv-cut)"/>
+  <line x1="440" y1="90" x2="440" y2="250" class="faint dash"/>
+  <g class="ink c2" marker-end="url(#ah-pv-cut-c2)">
+    <line x1="600" y1="135.4" x2="617" y2="105.9"/>
+    <line x1="614.6" y1="150" x2="644.1" y2="133"/>
+    <line x1="620" y1="170" x2="654" y2="170"/>
+    <line x1="614.6" y1="190" x2="644.1" y2="207"/>
+    <line x1="600" y1="204.6" x2="617" y2="234.1"/>
+  </g>
+  <text x="590" y="174" class="sym t2" text-anchor="end">p</text>
+  <g class="ink c1" marker-end="url(#ah-pv-cut-c1)">
+    <line x1="438" y1="87" x2="400" y2="87"/>
+    <line x1="438" y1="253" x2="400" y2="253"/>
+  </g>
+  <text x="396" y="91" class="t1" text-anchor="end">σₐ</text>
+  <text x="396" y="257" class="t1" text-anchor="end">σₐ</text>
+  <text x="456" y="166">push on the end:</text>
+  <text x="456" y="182"><tspan font-style="italic">p</tspan> π<tspan font-style="italic">r</tspan>²</text>
+  <text x="510" y="280" text-anchor="middle">wall ring, area 2π<tspan font-style="italic">r t</tspan></text>
+</svg>

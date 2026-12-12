@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 334">
+  <title>The geometry of the Earth's curvature. From a point on the surface, a horizontal line of length x, the radius R to the center, and the line from the center to the end of the horizontal form a right triangle. The hypotenuse is R plus h, where h is how far the ground has dropped below the horizontal line, and for small x it is about x squared over 2R.</title>
+  <defs>
+    <marker id="crv-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <g transform="translate(0,-70)">
+
+  <!-- the Earth, much smaller than the distances drawn, so the curvature shows -->
+  <path d="M0,185.1 A260,260 0 0 1 420,390 L420,400 L0,400 Z" class="tone1"/>
+  <path d="M0,185.1 A260,260 0 0 1 420,390 L420,400" class="ink"/>
+
+  <!-- right triangle: radius, horizontal, hypotenuse -->
+  <line x1="160" y1="390" x2="160" y2="130" class="thin"/>
+  <line x1="160" y1="130" x2="460" y2="130" class="ink"/>
+  <line x1="160" y1="390" x2="356.5" y2="219.7" class="thin"/>
+  <line x1="356.5" y1="219.7" x2="460" y2="130" class="ink c1"/>
+  <path d="M160,142 L172,142 L172,130" class="thin"/>
+
+  <circle cx="160" cy="390" r="3" class="solid"/>
+  <circle cx="160" cy="130" r="3" class="solid"/>
+  <circle cx="356.5" cy="219.7" r="3" class="solid"/>
+
+  <!-- labels -->
+  <text x="148" y="394" text-anchor="end" class="quiet">Earth's center</text>
+  <text x="148" y="268" text-anchor="end" class="sym">R</text>
+  <text x="272" y="326" class="sym">R</text>
+  <text x="310" y="118" text-anchor="middle" class="sym">x</text>
+  <text x="310" y="104" text-anchor="middle" class="quiet">horizontal line</text>
+  <text x="152" y="118" text-anchor="end">we stand here</text>
+  <text x="418" y="190" class="sym t1">h</text>
+  <text x="432" y="208" class="t1">the ground has dropped</text>
+  <text x="432" y="223" class="t1">this far below the line</text>
+
+  <text x="480" y="300" class="sym">(R + h)² = R² + x²</text>
+  <text x="480" y="326" class="sym">h ≈ x² / 2R</text>
+  <text x="480" y="346" class="quiet">when x is much less than R</text>
+
+  <text x="664" y="392" text-anchor="end" class="quiet">not to scale</text>
+  </g>
+</svg>

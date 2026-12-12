@@ -1,0 +1,218 @@
+# Glossary entries for capstone lessons 04–07 (batch capstone-2). See AUTHORING.md → Glossary.
+
+- id: orbital-refilling
+  term: orbital refilling
+  aka: [in-orbit refueling, on-orbit refueling, propellant refilling]
+  kind: method
+  short: |
+    Filling a spacecraft's tanks again after it has reached orbit, using propellant launched separately, so its
+    next burn starts from a fresh mass ratio.
+  long: |
+    The rocket equation depends only on the mass ratio at the start of each burn, so propellant delivered in orbit
+    resets it. A ship that arrives in low Earth orbit nearly empty can, once refilled, have more $\Delta v$ than it
+    took to get there. The price is paid in [[tanker-flight|tanker flights]], transfer losses and [[boil-off]].
+  see: [tanker-flight, propellant-depot, propellant-transfer]
+
+- id: propellant-depot
+  term: propellant depot
+  aka: [fuel depot, orbital depot]
+  kind: device
+  short: |
+    A long-lived tank in orbit that tankers fill and mission vehicles draw from, decoupling propellant launches from
+    mission departures.
+  long: |
+    A depot can be designed for storage (shaded, insulated, possibly with cryocoolers for [[zero-boil-off]]), so it
+    loses less propellant per day than a vehicle built for flight. With tankers delivering $d$ every $T_c$ days and a
+    boil-off fraction $b$ per day, the stored mass can never exceed $d/(1-(1-b)^{T_c}) \approx d/(bT_c)$.
+  see: [orbital-refilling, tanker-flight, boil-off]
+
+- id: tanker-flight
+  term: tanker flight
+  aka: [tanker launch, tanker]
+  kind: term
+  short: |
+    A launch whose payload is propellant for another vehicle in orbit. Its delivery is roughly the launcher's
+    payload to that orbit, less transfer losses.
+  long: |
+    The number of tanker flights for a target $M$ is at least $M/P$ for a delivery $P$ per flight. With transfer
+    loss $f$, boil-off $b$ per day and one flight every $T_c$ days,
+    $N = \lceil \ln(1 - M(1-r)/d)/\ln r \rceil$ with $d = P(1-f)$ and $r = (1-b)^{T_c}$.
+  see: [orbital-refilling, propellant-depot]
+
+- id: propellant-transfer
+  term: propellant transfer
+  aka: [ship-to-ship transfer, cryogenic transfer]
+  kind: method
+  short: |
+    Moving liquid propellant from one tank or vehicle to another in orbit: settle the liquid, chill the lines,
+    then push it across with a pressure difference while the receiver vents only gas.
+  long: |
+    In free fall the liquid must first be collected over the outlets by a small [[settling-acceleration]]. The
+    flow is pressure-fed: a pressure difference $\Delta p$ drives the liquid at roughly $v = \sqrt{2\Delta p/\rho}$
+    in the line. The first liquid into warm hardware boils ([[chilldown]]), so early flow is two-phase, and the
+    receiving tank must vent displaced vapor without venting liquid.
+  see: [settling-acceleration, propellant-settling, chilldown]
+
+- id: settling-acceleration
+  term: settling acceleration
+  aka: [settling thrust]
+  kind: term
+  short: |
+    The small, deliberate acceleration applied to a spacecraft so its liquid propellant collects at one end of each
+    tank, typically a millionth to a ten-thousandth of g.
+  long: |
+    The acceleration needed is set by the [[bond-number]]: $a = \text{Bo}\,\sigma/(\rho L^2)$ for surface tension
+    $\sigma$, density $\rho$ and tank radius $L$. For large cryogenic tanks Bo ≈ 10 needs only about
+    $10^{-6}$ to $10^{-5}\,\text{m/s}^2$, but the liquid then takes of order $\sqrt{2L/a}$, many minutes, to move.
+  see: [bond-number, propellant-settling, ullage-settling]
+
+- id: bond-number
+  term: Bond number
+  aka: [Bo, Eötvös number]
+  kind: term
+  short: |
+    The ratio of the pressure an acceleration produces in a liquid to the pressure of surface tension,
+    $\text{Bo} = \rho a L^2/\sigma$. Well above 1, the liquid lies flat; well below 1, surface tension shapes it.
+  long: |
+    $\rho$ is the liquid density, $a$ the acceleration (gravity or thrust), $L$ a length such as the tank radius
+    and $\sigma$ the surface tension. The ratio compares the hydrostatic pressure $\rho a L$ with the capillary
+    pressure $\sigma/L$. On Earth, Bo for a rocket tank is in the millions. In orbit, Bo is set by
+    whatever [[settling-acceleration]] is applied, and designers aim for tens or more before transferring or
+    restarting an engine.
+  see: [settling-acceleration, propellant-settling]
+
+- id: entry-descent-and-landing
+  term: entry, descent and landing
+  aka: [EDL]
+  kind: term
+  short: |
+    The phase from the top of a planet's atmosphere to touchdown: hypersonic entry behind a heat shield, deceleration
+    by drag (and parachutes or engines), and the final landing.
+  long: |
+    At Mars EDL is hard because the atmosphere is thin: the air column above each square meter is about
+    $165\,\text{kg}$, against about $10{,}300\,\text{kg}$ on Earth. A body with [[ballistic-coefficient]] $\beta$
+    well above that column reaches the low atmosphere still fast, and since $\beta$ grows with vehicle size, heavy
+    landers must use lift, large drag areas and [[supersonic-retropropulsion]].
+  see: [supersonic-retropropulsion, aerocapture, heat-shield]
+
+- id: supersonic-retropropulsion
+  term: supersonic retropropulsion
+  aka: [SRP]
+  kind: method
+  short: |
+    Firing rocket engines against the direction of travel while still moving faster than sound in an atmosphere,
+    to brake a vehicle too heavy for drag and parachutes alone.
+  long: |
+    The engine plumes push the bow shock forward and reshape the flow around the vehicle, so aerodynamics and
+    propulsion interact strongly. Falcon 9 first stages do it on their entry burns at Earth, and those flights have
+    been studied as an analog for heavy Mars landers, which are expected to need it for their last several hundred
+    m/s.
+  see: [entry-descent-and-landing, entry-burn]
+
+- id: in-situ-resource-utilization
+  term: in-situ resource utilization
+  aka: [ISRU, in situ resource utilization]
+  kind: method
+  short: |
+    Making what a mission needs (propellant, oxygen, water) from materials found where it lands, instead of
+    carrying it from Earth.
+  long: |
+    For Mars the main target is methane and oxygen made from atmospheric carbon dioxide and ground ice by the
+    [[sabatier-reaction]] and electrolysis. The net reaction, $\mathrm{CO_2 + 2H_2O \to CH_4 + 2O_2}$, is methane
+    combustion in reverse, so it needs at least the methane's heat of combustion (about $890\,\text{kJ/mol}$) and in
+    practice much more. A return load of about 1,000 t in one synodic period needs hundreds of kilowatts to a
+    megawatt.
+  see: [sabatier-reaction, methalox]
+
+- id: sabatier-reaction
+  term: Sabatier reaction
+  kind: equation
+  short: |
+    $\mathrm{CO_2 + 4H_2 \rightarrow CH_4 + 2H_2O}$: carbon dioxide and hydrogen over a nickel or ruthenium catalyst
+    give methane and water, releasing heat.
+  long: |
+    Paired with water electrolysis, $\mathrm{2H_2O \to 2H_2 + O_2}$, it turns Martian carbon dioxide and water ice
+    into rocket propellant: net $\mathrm{CO_2 + 2H_2O \to CH_4 + 2O_2}$, at an oxygen-to-methane mass ratio of 4.
+    Electrolyzing the four waters per methane needs about $4 \times 286 = 1{,}143\,\text{kJ}$ ideally; the Sabatier
+    step returns roughly $250\,\text{kJ}$ as heat. Also used on the ISS to recover water from exhaled carbon dioxide.
+  see: [in-situ-resource-utilization]
+
+- id: aerocapture
+  term: aerocapture
+  kind: method
+  short: |
+    Capturing into orbit around a planet by one deliberate pass through its atmosphere, using drag instead of a
+    capture burn to shed the excess speed.
+  long: |
+    It can save most of the [[capture-burn]] $\Delta v$, but the vehicle must hit a narrow entry corridor: too shallow
+    and it skips out still on an escape path, too deep and it slows too much or overheats. It needs a heat shield and
+    guidance that adjusts lift during the pass. Distinct from aerobraking, which lowers an existing orbit gradually
+    over many shallow passes.
+  see: [capture-burn, entry-descent-and-landing, entry-corridor]
+
+- id: conjunction-class-mission
+  term: conjunction-class mission
+  aka: [long-stay mission]
+  kind: term
+  short: |
+    A round trip to Mars on low-energy transfers both ways, with a long surface stay while the planets realign:
+    about 259 days out, roughly 450 days on Mars and 259 days back.
+  long: |
+    Named because the return leg flies near solar conjunction. Arriving on a Hohmann-like transfer, the crew must
+    wait for Earth to reach the right phase for the return, about 454 days; the whole trip is about 2.7 years. The
+    alternative, an opposition-class (short-stay) mission, spends only weeks at Mars but needs much more $\Delta v$.
+  see: [synodic-period, trans-mars-injection]
+
+- id: design-closure
+  term: design closure
+  aka: [closing the design, a design that closes]
+  kind: term
+  short: |
+    The state in which every number in a design agrees with every other, with the required margins: the propellant
+    fits the tanks, the tank mass was counted when sizing the propellant, and the engines can lift it all.
+  long: |
+    A launch vehicle "closes" when its mass, $\Delta v$, thrust and other budgets are mutually consistent and every
+    check passes. If a stage's dry mass grows as $m_s = a\,m_p + b$, the stage closes only while
+    $a(e^{\Delta v/v_e} - 1) < 1$; beyond that, no size of stage works. A design that does not close must change an
+    assumption; making it bigger does not help.
+  see: [design-iteration, design-margin, structural-coefficient]
+
+- id: design-iteration
+  term: design iteration
+  kind: method
+  short: |
+    Repeating a design loop (estimate the mass, size the parts, recompute the mass) until the numbers stop changing
+    and the design closes.
+  long: |
+    Most design relations are coupled: propellant depends on dry mass, which depends on tank size, which depends on
+    propellant. Engineers guess, compute and repeat, a fixed-point iteration that usually converges in a few passes
+    when the design can close at all, and diverges when it cannot. Each iteration also feeds back what tests and
+    detailed analysis reveal, which is why margins shrink as a program matures.
+  see: [design-closure, systems-engineering]
+
+- id: high-power-rocketry
+  term: high-power rocketry
+  aka: [HPR]
+  kind: term
+  short: |
+    Amateur rocketry with larger commercial motors than model rocketry (H impulse class and up), flown by people
+    certified by a national association, at organized launches with airspace permission.
+  long: |
+    Motor classes double in total impulse with each letter: an H motor delivers 160.01–320 N·s, an M motor
+    5,120.01–10,240 N·s. In the NAR and Tripoli system, Level 1 certification allows H and I motors, Level 2 J to L
+    (with a written exam), and Level 3 M and above (with a design review). Each level is earned by a successful,
+    witnessed flight. Other countries' associations run similar schemes.
+  see: [range-safety]
+
+- id: range-safety
+  term: range safety
+  kind: term
+  short: |
+    The rules, people and procedures that keep a launch from hurting anyone or anything outside the vehicle:
+    exclusion distances, launch criteria such as wind limits, and the authority to stop or terminate a flight.
+  long: |
+    At an amateur launch, a range safety officer checks each rocket and enforces the association's safety code. At an
+    orbital launch site, range safety covers hazard areas, airspace and sea closures, tracking, and a flight
+    termination system that can destroy a vehicle leaving its safe corridor. Such systems are increasingly autonomous
+    instead of being commanded from the ground.
+  see: [high-power-rocketry]

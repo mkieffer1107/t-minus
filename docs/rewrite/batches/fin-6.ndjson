@@ -1,0 +1,7 @@
+{"id": "lab-servo-gimbal", "path": "content/07-electronics/21-lab-servo-gimbal.md", "prev": "content/07-electronics/20-flight-computers.md", "note": ""}
+{"id": "lqr", "path": "content/09-control/08-lqr.md", "prev": "content/09-control/07-state-feedback.md", "note": ""}
+{"id": "keplers-equation", "path": "content/10-orbits/05-keplers-equation.md", "prev": "content/10-orbits/04-orbital-elements.md", "note": ""}
+{"id": "ascent-guidance", "path": "content/11-gnc/03-ascent-guidance.md", "prev": "content/11-gnc/02-inertial-navigation.md", "note": ""}
+{"id": "signals-bandwidth", "path": "content/12-comms/02-signals-bandwidth.md", "prev": "content/12-comms/01-em-waves.md", "note": ""}
+{"id": "laser-physics", "path": "content/12-comms/10-laser-physics.md", "prev": "content/12-comms/09-deep-space-network.md", "note": ""}
+{"id": "systems-engineering", "path": "content/13-systems/04-systems-engineering.md", "prev": "content/13-systems/03-orbital-data-centers.md", "note": ""}

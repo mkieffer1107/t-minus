@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200">
+  <title>A block diagram. Gyro rates pass through an integrator to give attitude. The attitude rotates the accelerometer reading into a fixed frame, a gravity model is added at a summing junction to give acceleration, and two integrators in a row give velocity and then position. Beneath each signal, in color, the error from a gyro bias epsilon and an accelerometer bias b: epsilon, then a tilt epsilon t, then b plus g epsilon t, then b t plus one half g epsilon t squared, then one half b t squared plus one sixth g epsilon t cubed.</title>
+  <defs>
+    <marker id="insc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <!-- inputs from above -->
+  <text x="236" y="24" text-anchor="middle">accelerometers <tspan font-style="italic">f</tspan><tspan dy="3" font-size="9">b</tspan></text>
+  <text x="236" y="40" text-anchor="middle" class="t1">bias <tspan font-style="italic">b</tspan></text>
+  <line x1="236" y1="46" x2="236" y2="70" class="ink" marker-end="url(#insc-ah)"/>
+  <text x="352" y="24" text-anchor="middle">gravity model</text>
+  <text x="352" y="40" text-anchor="middle" class="quiet">added back</text>
+  <line x1="352" y1="46" x2="352" y2="78" class="ink" marker-end="url(#insc-ah)"/>
+
+  <!-- gyros -->
+  <text x="20" y="86">gyros</text>
+  <text x="20" y="100" class="sym">ω</text>
+  <line x1="56" y1="90" x2="88" y2="90" class="ink" marker-end="url(#insc-ah)"/>
+  <rect x="90" y="72" width="36" height="36" rx="3" class="paper ink"/>
+  <text x="108" y="96" text-anchor="middle" class="sym">∫</text>
+  <line x1="126" y1="90" x2="194" y2="90" class="ink" marker-end="url(#insc-ah)"/>
+  <text x="160" y="82" text-anchor="middle">attitude</text>
+
+  <!-- rotate into the fixed frame -->
+  <rect x="196" y="72" width="80" height="36" rx="3" class="paper ink"/>
+  <text x="236" y="95" text-anchor="middle">rotate</text>
+  <line x1="276" y1="90" x2="340" y2="90" class="ink" marker-end="url(#insc-ah)"/>
+  <circle cx="352" cy="90" r="10" class="paper ink"/>
+  <text x="352" y="94" text-anchor="middle">+</text>
+
+  <!-- integrate twice -->
+  <line x1="362" y1="90" x2="408" y2="90" class="ink" marker-end="url(#insc-ah)"/>
+  <text x="385" y="82" text-anchor="middle" class="sym">a</text>
+  <rect x="410" y="72" width="36" height="36" rx="3" class="paper ink"/>
+  <text x="428" y="96" text-anchor="middle" class="sym">∫</text>
+  <line x1="446" y1="90" x2="508" y2="90" class="ink" marker-end="url(#insc-ah)"/>
+  <text x="477" y="82" text-anchor="middle" class="sym">v</text>
+  <rect x="510" y="72" width="36" height="36" rx="3" class="paper ink"/>
+  <text x="528" y="96" text-anchor="middle" class="sym">∫</text>
+  <line x1="546" y1="90" x2="606" y2="90" class="ink" marker-end="url(#insc-ah)"/>
+  <text x="576" y="82" text-anchor="middle" class="sym">r</text>
+  <text x="614" y="94">position</text>
+
+  <!-- what a constant error becomes -->
+  <line x1="20" y1="124" x2="660" y2="124" class="faint"/>
+  <text x="20" y="146" class="t1">bias <tspan font-style="italic">ε</tspan></text>
+  <text x="160" y="146" text-anchor="middle" class="t1">tilt <tspan font-style="italic">εt</tspan></text>
+  <text x="385" y="146" text-anchor="middle" class="t1"><tspan font-style="italic">b</tspan> + <tspan font-style="italic">gεt</tspan></text>
+  <text x="477" y="146" text-anchor="middle" class="t1"><tspan font-style="italic">bt</tspan> + ½<tspan font-style="italic">gεt</tspan>²</text>
+  <text x="606" y="146" text-anchor="middle" class="t1">½<tspan font-style="italic">bt</tspan>² + ⅙<tspan font-style="italic">gεt</tspan>³</text>
+  <text x="20" y="182" class="quiet">in color: the error at each stage, for constant sensor biases on a level, unaccelerated vehicle;</text>
+  <text x="20" y="196" class="quiet">each integrator raises the power of t by one</text>
+</svg>

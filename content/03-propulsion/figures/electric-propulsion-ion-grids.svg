@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+  <title>A gridded ion thruster in section, with the electric potential drawn beneath it on the same horizontal scale. Xenon enters a discharge chamber, where it is ionized; the plasma there sits at about plus 1,100 volts, the potential of the screen grid. The ions pass through the holes of the screen grid and of the accelerating grid, which is held a little below zero, and leave as a beam near zero volts, where electrons from a neutralizer join them. Each ion falls through about 1,100 volts and gains the kinetic energy q V.</title>
+  <defs>
+    <marker id="ah-ion1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="ah-ion2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+    <marker id="ah-ion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <!-- discharge chamber -->
+  <path d="M290,50 L70,50 L70,190 L290,190" class="tone1 ink"/>
+  <line x1="30" y1="120" x2="68" y2="120" class="ink" marker-end="url(#ah-ion)"/>
+  <text x="30" y="140" class="quiet">xenon</text>
+  <text x="180" y="72" text-anchor="middle">discharge chamber:</text>
+  <text x="180" y="86" text-anchor="middle" class="quiet">xenon is ionized</text>
+
+  <!-- ions in the chamber -->
+  <g class="ink c1">
+    <circle cx="120" cy="120" r="4"/><circle cx="160" cy="150" r="4"/><circle cx="200" cy="112" r="4"/>
+    <circle cx="240" cy="160" r="4"/><circle cx="250" cy="104" r="4"/><circle cx="140" cy="170" r="4"/>
+  </g>
+
+  <!-- grids: bars with holes -->
+  <g class="solid">
+    <rect x="288" y="50" width="4" height="22"/><rect x="288" y="84" width="4" height="22"/>
+    <rect x="288" y="118" width="4" height="22"/><rect x="288" y="152" width="4" height="38"/>
+    <rect x="308" y="50" width="4" height="23"/><rect x="308" y="83" width="4" height="24"/>
+    <rect x="308" y="117" width="4" height="24"/><rect x="308" y="151" width="4" height="39"/>
+  </g>
+  <text x="290" y="40" text-anchor="end">screen grid</text>
+  <text x="314" y="40">accel grid</text>
+
+  <!-- ion beam -->
+  <g class="ink c1" marker-end="url(#ah-ion1)">
+    <line x1="270" y1="78" x2="400" y2="78"/>
+    <line x1="270" y1="112" x2="420" y2="112"/>
+    <line x1="270" y1="146" x2="400" y2="146"/>
+  </g>
+  <text x="430" y="100" class="t1">ions, about 40 km/s</text>
+
+  <!-- neutralizer -->
+  <rect x="360" y="196" width="34" height="14" class="tone2 ink"/>
+  <text x="400" y="222" class="t2">neutralizer: electrons</text>
+  <text x="400" y="236" class="t2">join the beam</text>
+  <path d="M380,194 Q392,170 420,160" class="ink c2" marker-end="url(#ah-ion2)"/>
+
+  <!-- potential profile -->
+  <text x="40" y="250" class="quiet">potential</text>
+  <line x1="40" y1="345" x2="640" y2="345" class="faint"/>
+  <text x="646" y="349" class="num">0 V</text>
+  <line x1="290" y1="196" x2="290" y2="380" class="faint dash"/>
+  <line x1="310" y1="196" x2="310" y2="380" class="faint dash"/>
+  <path d="M70,280 L282,280 C296,280 300,364 310,364 C322,364 326,345 344,345 L640,345" class="ink c1"/>
+  <text x="76" y="272" class="num">+1,100 V</text>
+  <text x="322" y="382" class="quiet">a little below zero</text>
+  <circle cx="200" cy="274" r="4.5" class="ink c1"/>
+  <text x="200" y="262" text-anchor="middle" class="t1">an ion</text>
+
+  <line x1="480" y1="282" x2="480" y2="343" class="ink c1"/>
+  <line x1="474" y1="280" x2="486" y2="280" class="ink c1"/>
+  <line x1="474" y1="345" x2="486" y2="345" class="ink c1"/>
+  <line x1="344" y1="280" x2="474" y2="280" class="faint dash"/>
+  <text x="492" y="304" class="t1">falls through V ≈ 1,100 V</text>
+  <text x="492" y="322" class="sym t1">qV = ½mv²</text>
+</svg>

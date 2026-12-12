@@ -1,0 +1,220 @@
+# Glossary entries for the Atmospheric Flight lessons (atmosphere → reference-frames).
+# See AUTHORING.md → Glossary.
+
+# ───────────────────────────── atmosphere ─────────────────────────────
+
+- id: scale-height
+  term: scale height
+  aka: ["H", e-folding height]
+  kind: term
+  short: |
+    The height of climb over which atmospheric pressure falls by a factor of $e$, $H = RT/g$. For the Earth's lower atmosphere it lies between 6 and 8.5 km, and 7 km is the usual round number.
+  long: |
+    $$H = \frac{RT}{g}$$
+
+    - $R$: the [[specific-gas-constant]] of the gas ($287\,\text{J/(kg·K)}$ for air)
+    - $T$: the absolute temperature
+    - $g$: the local gravity
+
+    It is the length that appears in the [[barometric-formula]], $p = p_0 e^{-h/H}$, in the place the [[time-constant]] occupies in $e^{-t/\tau}$.
+
+    Its value is $8.4\,\text{km}$ at the sea-level temperature (288 K) and $6.3\,\text{km}$ in the cold lower stratosphere (217 K). With $H \approx 7\,\text{km}$, pressure falls by a factor of 2 every 5 km and by a factor of 10 every 16 km. For Mars it is about 11 km, for Venus about 16 km and for Titan about 20 km.
+
+    Per molecule, $H = k_BT/(mg)$, the height at which a molecule's gravitational potential energy equals its thermal energy.
+
+    In a real atmosphere the temperature changes with height, so pressure and density do not share a single scale height. Fitted to *density* over the lowest 15 km, the Earth's value is nearer 8.5 to 9 km; fitted from the ground to 80 km it is about 7.2 km.
+  see: [barometric-formula, standard-atmosphere]
+
+- id: barometric-formula
+  term: barometric formula
+  aka: [exponential atmosphere, isothermal atmosphere]
+  kind: equation
+  short: |
+    $p = p_0\,e^{-h/H}$. In an atmosphere at constant temperature, pressure and density fall exponentially with altitude, with [[scale-height]] $H = RT/g$.
+  long: |
+    $$p(h) = p_0\,e^{-h/H}, \qquad \rho(h) = \rho_0\,e^{-h/H}, \qquad H = \frac{RT}{g}$$
+
+    Hydrostatic balance on a thin slab of air gives $dp/dh = -\rho g$. Replacing the density by means of the [[ideal-gas-law]], $\rho = p/(RT)$, gives the first-order equation $dp/dh = -p/H$, whose solution is an exponential.
+
+    The formula assumes constant temperature, constant gravity and a gas at rest. The Earth's temperature varies between about 187 K and 288 K below 100 km, so with $H \approx 7\,\text{km}$ the formula predicts pressure to within roughly 20% up to 80 km, and density to within roughly 30%.
+
+    When the temperature varies linearly, $T = T_0 - Lh$, the same equation integrates to a power law, $p = p_0\,(1 - Lh/T_0)^{g/(RL)}$, which is the form the [[standard-atmosphere]] uses in the [[troposphere]].
+  see: [scale-height, hydrostatic-pressure, standard-atmosphere]
+
+- id: standard-atmosphere
+  term: standard atmosphere
+  aka: [ISA, International Standard Atmosphere, US Standard Atmosphere 1976]
+  kind: term
+  short: |
+    An agreed model of how temperature, pressure and density vary with altitude on an average day, used as a common reference in design and testing. It is a convention and does not describe the weather on any particular day.
+  long: |
+    The model fixes sea-level values ($288.15\,\text{K}$, $101{,}325\,\text{Pa}$, $1.225\,\text{kg/m}^3$) and a temperature profile made of straight-line segments, and integrates hydrostatic balance upward to obtain the pressure. The density follows from the [[ideal-gas-law]].
+
+    | Altitude (km) | Temperature (K) | Pressure (Pa) | Density (kg/m³) |
+    |:--:|:--:|:--:|:--:|
+    | 0 | 288.2 | 101,325 | 1.225 |
+    | 5 | 255.7 | 54,050 | 0.736 |
+    | 11 | 216.8 | 22,700 | 0.365 |
+    | 20 | 216.7 | 5,529 | 0.0889 |
+    | 30 | 226.5 | 1,197 | 0.0184 |
+    | 50 | 270.7 | 79.8 | $1.03\times10^{-3}$ |
+    | 80 | 198.6 | 1.05 | $1.85\times10^{-5}$ |
+    | 100 | 195.1 | 0.032 | $5.6\times10^{-7}$ |
+
+    This course uses the 1976 US Standard Atmosphere, which matches the International Standard Atmosphere (ISA) through the lower atmosphere.
+
+    On a real day the density at a given altitude can differ from the standard by several percent, sometimes by more than 10%, and the standard contains no wind. Loads on launch day are computed from balloon measurements, not from this table.
+  see: [scale-height, barometric-formula, troposphere]
+
+- id: troposphere
+  term: troposphere
+  kind: term
+  short: |
+    The lowest layer of the atmosphere, from the ground to about 11 km at mid-latitudes. The temperature falls with height by about 6.5 K per kilometer, and the layer holds roughly three quarters of the atmosphere's mass and all of its weather.
+  long: |
+    The troposphere is heated from below by the ground, so it is warmest at the bottom and convects, which is why the weather occurs here. Its top, the tropopause, is at about 11 km in the [[standard-atmosphere]] (lower near the poles, up to 17 km in the tropics), where the temperature has fallen to about 217 K.
+
+    Above it come the stratosphere (to about 50 km, warmed by ozone absorbing ultraviolet light), the mesosphere (to about 85 km, the coldest part of the atmosphere) and the thermosphere.
+
+    For a launch vehicle, the troposphere and the lowest stratosphere are where almost all of the aerodynamic loading occurs: [[max-q]] typically falls between 10 and 15 km, in or just above the jet stream.
+  see: [standard-atmosphere, max-q]
+
+- id: karman-line
+  term: Kármán line
+  aka: [Karman line, edge of space]
+  kind: term
+  short: |
+    The conventional boundary between the atmosphere and space, at an altitude of 100 km. It marks no physical edge, since the air thins exponentially and never quite ends.
+  long: |
+    Theodore von Kármán argued that above a certain altitude the air is too thin for wings: an aircraft would have to fly at close to orbital speed to stay up, and at orbital speed it would stay up without them. His own estimate was nearer 84 km; the FAI, which certifies aviation records, uses 100 km. The United States awards astronaut wings above 50 statute miles (80.5 km).
+
+    The line does not mean two things that are often read into it.
+
+    - The atmosphere does not stop there. Satellites in low orbit, hundreds of kilometers higher, still lose altitude to drag.
+    - Reaching it is not reaching orbit. Coasting up to 100 km takes about $1\,\text{MJ/kg}$, while staying in low orbit takes about $30\,\text{MJ/kg}$ of kinetic energy, almost all of it in sideways speed.
+  see: [standard-atmosphere, scale-height]
+
+# ───────────────────────────── aero-forces ─────────────────────────────
+
+- id: dynamic-pressure
+  term: dynamic pressure
+  aka: ["q", q-bar, velocity pressure]
+  kind: equation
+  short: |
+    $q = \tfrac12\rho v^2$, the kinetic energy of the oncoming air per unit volume, in pascals. Every aerodynamic force is a coefficient times $q$ times an area.
+  long: |
+    $$q = \tfrac12 \rho v^2$$
+
+    - $\rho$: the air density at the vehicle's altitude
+    - $v$: the speed of the vehicle relative to the air
+
+    Air arriving at a body carries momentum at the rate $\rho v^2$ per unit area, and $\rho v^2 A$ is the only combination of density, speed and area with the units of force. The factor of one half makes $q$ equal to the pressure rise where slowly moving air is brought to rest ([[bernoulli-equation]]).
+
+    Typical values are 0.5 kPa for a car at highway speed, about 11 kPa for an airliner in cruise, and 25 to 40 kPa for a launch vehicle at [[max-q]]. In American units, $1\,\text{psf} = 47.9\,\text{Pa}$.
+
+    Drag is $C_D\,q\,A$, lift is $C_L\,q\,A$, the drag deceleration is $q/\beta$ ([[ballistic-coefficient]]), and the bending loads on a launch vehicle scale with $q\alpha$ ([[q-alpha]]).
+  see: [drag-coefficient, max-q, ballistic-coefficient]
+
+- id: drag-coefficient
+  term: drag coefficient
+  aka: ["C_D", Cd]
+  kind: term
+  short: |
+    The dimensionless number $C_D$ in $D = C_D\,q\,A$, the drag force divided by the [[dynamic-pressure]] and a [[reference-area]]. It depends on shape, attitude, Mach number and Reynolds number.
+  long: |
+    $$C_D = \frac{D}{q\,A}$$
+
+    Drag acts along the oncoming airflow, opposing the motion.
+
+    | Body | Typical $C_D$ | Reference area |
+    |---|:--:|---|
+    | Flat plate, face-on | 1.2 | plate area |
+    | Launch vehicle, subsonic | 0.2–0.3 | body cross-section |
+    | Launch vehicle, near Mach 1 | 0.4–0.6 | body cross-section |
+    | Blunt capsule, hypersonic | 1.3–1.5 | heat-shield area |
+    | Airliner in cruise | 0.03 | wing area |
+
+    A drag coefficient is meaningless without its reference area and the flight condition at which it was measured. For launch vehicles it should be treated as a function of [[mach-number]], since it rises steeply through the [[transonic]] range because of [[wave-drag]].
+  see: [dynamic-pressure, reference-area, wave-drag, ballistic-coefficient]
+
+- id: lift-coefficient
+  term: lift coefficient
+  aka: ["C_L", Cl]
+  kind: term
+  short: |
+    The dimensionless number $C_L$ in $L = C_L\,q\,A$, the aerodynamic force perpendicular to the oncoming airflow divided by the [[dynamic-pressure]] and a [[reference-area]].
+  long: |
+    $$C_L = \frac{L}{q\,A}$$
+
+    For small angles it grows in proportion to the [[angle-of-attack]]. A symmetric body flying exactly nose-on to the flow has no lift.
+
+    On a launch vehicle the sideways force caused by an angle of attack is usually resolved perpendicular to the body axis and called the normal force; it bends the vehicle near [[max-q]] and makes it [[weathercocking|weathercock]]. On a returning vehicle, lift is used to steer and to reduce the deceleration, and the figure of merit is the [[lift-to-drag-ratio]].
+  see: [drag-coefficient, angle-of-attack, lift-to-drag-ratio]
+
+- id: reference-area
+  term: reference area
+  aka: ["A", "S", "A_ref"]
+  kind: term
+  short: |
+    The area that an aerodynamic coefficient is defined against. By convention it is the body's cross-section for rockets and capsules and the wing planform area for aircraft.
+  long: |
+    Coefficients are defined by dividing a force by $q\,A$, so the choice of $A$ is arbitrary but must be stated. A launch vehicle with $C_D = 0.3$ on $10\,\text{m}^2$ of cross-section and an airliner with $C_D = 0.03$ on $350\,\text{m}^2$ of wing do *not* have a ten-to-one ratio of drag; the products $C_D A$ are $3\,\text{m}^2$ and about $10\,\text{m}^2$.
+
+    When in doubt, quote the product $C_D A$ (the "drag area"), which is unambiguous.
+  see: [drag-coefficient, lift-coefficient]
+
+- id: reynolds-number
+  term: Reynolds number
+  aka: [Re]
+  kind: term
+  short: |
+    $Re = \rho v \ell/\mu$, the ratio of inertial to viscous effects in a flow. Flows with the same shape, Reynolds number and Mach number have the same force coefficients.
+  long: |
+    $$Re = \frac{\rho\,v\,\ell}{\mu}$$
+
+    - $\ell$: a characteristic length (body length, diameter or wing chord; state which)
+    - $\mu$: the dynamic viscosity (about $1.8\times10^{-5}\,\text{Pa·s}$ for air at sea level)
+
+    At low Reynolds number viscosity dominates and the flow is smooth (laminar); at high Reynolds number the boundary layer becomes turbulent. Launch vehicles fly at $10^7$ to $10^9$, where the coefficients change only slowly with $Re$, so for them the [[mach-number]] is the similarity parameter that matters most.
+
+    Matching $Re$ and $M$ together is what allows a small wind-tunnel model to represent the full-size vehicle.
+  see: [mach-number, drag-coefficient]
+
+- id: terminal-velocity
+  term: terminal velocity
+  kind: term
+  short: |
+    The steady falling speed at which drag equals weight, $v_t = \sqrt{2mg/(\rho\,C_D A)}$. It is higher in thin air, so a body falling from high altitude slows down as it descends.
+  long: |
+    $$v_t = \sqrt{\frac{2mg}{\rho\,C_D A}} = \sqrt{\frac{2\beta g}{\rho}}$$
+
+    where $\beta$ is the [[ballistic-coefficient]]. Equivalently, at terminal velocity the [[dynamic-pressure]] equals $\beta g$.
+
+    A body approaches terminal velocity on a timescale of about $v_t/g$. Because the density increases toward the ground, the local terminal velocity keeps falling during a descent, and a body arriving from high altitude stays above it all the way down.
+
+    Rough sea-level values are 45 to 55 m/s for a skydiver falling belly-down, about 200 m/s for a Falcon 9 first stage falling engines first, and 7 m/s for a capsule under parachutes.
+  see: [ballistic-coefficient, dynamic-pressure]
+
+- id: ballistic-coefficient
+  term: ballistic coefficient
+  aka: ["β", beta]
+  kind: term
+  short: |
+    $\beta = m/(C_D A)$, in kg/m², a body's mass per unit of effective frontal area. The drag deceleration is $q/\beta$, so a body with a high $\beta$ is hard to slow down.
+  long: |
+    $$\beta = \frac{m}{C_D A}, \qquad a_{\text{drag}} = \frac{q}{\beta}$$
+
+    | Body | $\beta$ (kg/m²), roughly |
+    |---|:--:|
+    | Capsule under parachutes | 3 |
+    | Skydiver, belly-down | 120 |
+    | Crew capsule, heat shield first | 350–600 |
+    | Falcon 9 first stage, engines first | 2,700 |
+    | Ballistic-missile warhead | 10,000 |
+
+    Because mass grows with the cube of size and area with the square, $\beta$ grows with size, and large launch vehicles lose little to drag.
+
+    In [[atmospheric-entry]], $\beta$ sets the altitude at which a vehicle does its braking. A body with a low $\beta$ decelerates high up, in thin air, with lower heating, which is one reason capsules are blunt and Starship enters belly-first.
+
+    Definitions vary. Some sources quote $\beta$ in lb/ft² ($1\,\text{lb/ft}^2 = 4.88\,\text{kg/m}^2$), some multiply by $g$ and quote pascals, and work on satellite drag often uses the inverse, $C_D A/m$, under the same name.
+  see: [terminal-velocity, dynamic-pressure, atmospheric-entry, peak-deceleration]

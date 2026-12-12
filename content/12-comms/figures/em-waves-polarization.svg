@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260">
+  <title>The tip of the electric field vector at eight moments in one cycle, seen looking along the direction of travel. In linear polarization the field swings up and down along one line, so a receiving dipole turned at right angles to it picks up nothing. In circular polarization the field keeps its length and turns once per cycle, so a dipole at any angle receives the same power.</title>
+  <defs>
+    <marker id="empol-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="empol-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <text x="170" y="22" text-anchor="middle" class="tag">linear</text>
+  <text x="510" y="22" text-anchor="middle" class="tag">circular</text>
+  <line x1="340" y1="14" x2="340" y2="246" class="faint"/>
+  <line x1="75" y1="120" x2="265" y2="120" class="faint"/>
+  <line x1="170" y1="36" x2="170" y2="204" class="faint"/>
+  <line x1="170" y1="120" x2="170" y2="50" class="ink c1" marker-end="url(#empol-ah1)"/>
+  <circle cx="170" cy="50.0" r="2.6" class="f1"/>
+  <circle cx="170" cy="70.5" r="2.6" class="f1"/>
+  <circle cx="170" cy="120.0" r="2.6" class="f1"/>
+  <circle cx="170" cy="169.5" r="2.6" class="f1"/>
+  <circle cx="170" cy="190.0" r="2.6" class="f1"/>
+  <circle cx="170" cy="169.5" r="2.6" class="f1"/>
+  <circle cx="170" cy="120.0" r="2.6" class="f1"/>
+  <circle cx="170" cy="70.5" r="2.6" class="f1"/>
+  <text x="160" y="68" text-anchor="end" class="sym t1">E</text>
+  <text x="182" y="194" class="quiet">swings along one line</text>
+  <line x1="106" y1="164" x2="158" y2="164" class="ink"/>
+  <circle cx="132" cy="164" r="3.5" class="paper ink"/>
+  <text x="170" y="226" text-anchor="middle">a dipole across the field</text>
+  <text x="170" y="242" text-anchor="middle" class="quiet">receives nothing</text>
+  <line x1="415" y1="120" x2="605" y2="120" class="faint"/>
+  <line x1="510" y1="36" x2="510" y2="204" class="faint"/>
+  <circle cx="510" cy="120" r="70" class="thin dot"/>
+  <line x1="510" y1="120" x2="510.0" y2="50.0" class="ink c1" marker-end="url(#empol-ah1)"/>
+  <circle cx="559.5" cy="70.5" r="2.6" class="f1"/>
+  <circle cx="580.0" cy="120.0" r="2.6" class="f1"/>
+  <circle cx="559.5" cy="169.5" r="2.6" class="f1"/>
+  <circle cx="510.0" cy="190.0" r="2.6" class="f1"/>
+  <circle cx="460.5" cy="169.5" r="2.6" class="f1"/>
+  <circle cx="440.0" cy="120.0" r="2.6" class="f1"/>
+  <circle cx="460.5" cy="70.5" r="2.6" class="f1"/>
+  <text x="500" y="68" text-anchor="end" class="sym t1">E</text>
+  <path d="M539.4,39.2 A86,86 0 0 1 587.9,83.7" class="thin" marker-end="url(#empol-ah)"/>
+  <text x="586" y="58">turns once</text>
+  <text x="586" y="72">per cycle</text>
+  <line x1="455.5" y1="151.0" x2="500.5" y2="177.0" class="ink"/>
+  <circle cx="478.0" cy="164.0" r="3.5" class="paper ink"/>
+  <line x1="527.3" y1="179.9" x2="560.7" y2="140.1" class="ink"/>
+  <circle cx="544.0" cy="160.0" r="3.5" class="paper ink"/>
+  <text x="510" y="226" text-anchor="middle">a dipole at any angle</text>
+  <text x="510" y="242" text-anchor="middle" class="quiet">receives the same power</text>
+</svg>

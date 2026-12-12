@@ -1,0 +1,139 @@
+# Terms introduced by the lesson injection-ignition (11b-injection-ignition.md).
+
+- id: characteristic-length
+  term: characteristic length
+  aka: [L*, L-star]
+  kind: term
+  formula: 'L^* = \frac{V_c}{A_t}'
+  short: |
+    The volume of a combustion chamber, up to the throat, divided by the throat area: the length the chamber would have if it were a straight pipe as narrow as the throat. It sets how long the gas stays in the chamber.
+  long: |
+    With the [[stay-time]] $t_s = L^*/(\Gamma^2 c^*)$, a larger $L^*$ gives the propellants more time to evaporate, mix and burn, at the cost of a heavier chamber with more wall to cool. The usual textbook ranges, from experience: about 1.0 to 1.3 m for liquid oxygen and kerosene, 0.75 to 1.0 m for liquid oxygen and liquid hydrogen, and 0.75 to 0.9 m for nitrogen tetroxide with a hydrazine fuel.
+  see: [stay-time, characteristic-velocity]
+
+- id: stay-time
+  term: stay time
+  aka: [residence time]
+  kind: term
+  formula: 't_s = \frac{L^*}{\Gamma^2 c^*}'
+  short: |
+    The average time gas spends in a combustion chamber: the mass of gas the chamber holds divided by the mass flow. About 1.5 ms in a kerosene engine and under a millisecond in a hydrogen one.
+  long: |
+    The chamber holds $p_c V_c/(RT_c)$ of gas and passes $\dot m = p_c A_t/c^*$, so
+
+    $$t_s = \frac{V_c}{A_t}\,\frac{c^*}{RT_c} = \frac{L^*}{\Gamma^2 c^*}$$
+
+    using $c^* = \sqrt{RT_c}/\Gamma$. The chamber pressure cancels. With $L^* = 1.1\,\text{m}$, $c^* = 1{,}770\,\text{m/s}$ and $\Gamma = 0.649$ it is 1.5 ms. Breakup, evaporation, mixing and burning all have to finish within it.
+  see: [characteristic-length, hard-start]
+
+- id: atomization
+  term: atomization
+  kind: term
+  short: |
+    Breaking a liquid into small drops so that it can evaporate quickly. A rocket injector does it by crashing jets together, by tearing at slow liquid with fast gas, or by spreading the liquid into a thin sheet that breaks up.
+  long: |
+    A drop survives in a gas stream only while its [[weber-number]] stays below about 12, so faster and denser gas makes smaller drops. Drops of a few tens of micrometers evaporate within the millisecond or so the gas spends in the chamber ([[d-squared-law]]).
+  see: [weber-number, d-squared-law, injector]
+
+- id: weber-number
+  term: Weber number
+  aka: [We]
+  kind: term
+  formula: '\text{We} = \frac{\rho_g u^2 d}{\sigma}'
+  short: |
+    The push of a gas stream on a drop compared with the surface tension holding it together. Above a critical value of about 12 the drop is torn apart, so the largest drop a stream leaves whole is about 12σ/(ρ_g u²).
+  long: |
+    $\rho_g$ is the gas density, $u$ the speed of the gas relative to the drop, $d$ the drop's diameter and $\sigma$ the surface tension. It is (up to a factor of 8) the dynamic pressure $\tfrac12\rho_g u^2$ divided by the Laplace pressure $4\sigma/d$. Turned around, $d_{max} \approx 12\,\sigma/(\rho_g u^2)$: in gas at 100 bar and 2,500 K (10.6 kg/m³) moving at 40 m/s past kerosene drops, about 14 µm.
+  see: [atomization]
+
+- id: d-squared-law
+  term: d² law
+  aka: [d-squared law]
+  kind: law
+  formula: 'd^2 = d_0^2 - K t'
+  short: |
+    The square of an evaporating drop's diameter falls at a steady rate, so its lifetime is d₀²/K, the square of its starting size. For fuel drops in a rocket chamber K is about 1 to a few mm²/s.
+  long: |
+    Heat conducted to a sphere in still gas is $Q = 2\pi k\,d\,\Delta T$, in proportion to the diameter, and each kilogram evaporated takes the latent heat $L$. With the drop's mass $\rho_l\pi d^3/6$ this gives $d(d^2)/dt = -8k\Delta T/(\rho_l L)$. The vapor flowing out carries heat back with it, and including that gives
+
+    $$K = \frac{8k}{\rho_l c_p}\ln(1 + B), \qquad B = \frac{c_p\,\Delta T}{L}$$
+
+    Burning drops of kerosene-like fuels in air at atmospheric pressure measure about 1 mm²/s. Above a liquid's critical pressure there is no sharp surface and no latent heat, and the law is only a rough guide.
+  see: [atomization, stay-time]
+
+- id: impinging-injector
+  term: impinging injector
+  aka: [like doublet, unlike doublet, impinging jets]
+  kind: device
+  short: |
+    An injector whose holes aim jets of propellant to collide just off the face, where they flatten into fans that tear into drops. Like doublets crash fuel on fuel and oxidizer on oxidizer (the F-1); unlike doublets crash a fuel jet into an oxidizer jet.
+  long: |
+    The combined spray carries the total momentum of the jets, so an unlike doublet is aimed to cancel the sideways momentum: $\dot m_f v_f\sin\alpha_f = \dot m_o v_o\sin\alpha_o$. With equal pressure drops this gives $\sin\alpha_o = \sin\alpha_f\sqrt{\rho_o/\rho_f}/r$, where $r$ is the mixture ratio.
+  see: [injector, coaxial-injector, pintle-injector]
+
+- id: coaxial-injector
+  term: coaxial injector
+  aka: [shear coaxial, swirl coaxial, coaxial element]
+  kind: device
+  short: |
+    An injector built of elements in which one propellant flows down a central post and the other through a ring around it. In shear coaxial elements fast gas strips a slow liquid core (J-2, RS-25); in swirl coaxial elements a spinning liquid leaves as a thin cone (RD-170, RD-180).
+  long: |
+    Shear coaxial elements suit engines in which the fuel reaches the injector as gas, such as hydrogen warmed in the cooling jacket or hydrogen-rich gas from a preburner, with liquid oxygen in the center. In the RD-170 and RD-180, hot oxygen-rich turbine gas comes down the center and kerosene swirls in the ring around it.
+  see: [injector, impinging-injector, pintle-injector]
+
+- id: combustion-efficiency
+  term: c* efficiency
+  aka: [combustion efficiency, characteristic velocity efficiency]
+  kind: term
+  formula: '\eta_{c^*} = \frac{c^*_\text{meas}}{c^*_\text{ideal}} = \frac{p_c A_t/\dot m}{c^*_\text{ideal}}'
+  short: |
+    The measured characteristic velocity, p_c A_t/ṁ, divided by the ideal value for the same propellants and mixture ratio. It is the standard grade for an injector and its chamber; good engines reach 95 to 99%.
+  long: |
+    The shortfall comes from drops that do not finish evaporating, from streaks of gas richer or leaner than the design mixture (near its peak, $c^*$ falls whichever way the mixture moves), and from heat lost to the walls, including the fuel-rich layer kept along the wall for cooling.
+  see: [characteristic-velocity, injector]
+
+- id: rayleigh-criterion
+  term: Rayleigh criterion
+  kind: law
+  formula: '\overline{\delta p\,\delta\dot q} > 0'
+  short: |
+    A pressure wave gains energy from heat released in step with it: when the fluctuation in heat release is, on average over a cycle, in phase with the fluctuation in pressure, the heat drives the wave, and it grows if the driving beats the losses.
+  long: |
+    For $\delta p = P\cos\omega t$ and a heat release delayed by $\tau$, $\delta\dot q = Q\cos\omega(t - \tau)$, the cycle average is $\tfrac12 PQ\cos\omega\tau$, so the heat drives the wave when the delay is within a quarter period of a whole number of periods. Lord Rayleigh stated it in the 1870s for singing flames; it is the starting point for [[combustion-instability]] in rocket chambers.
+  see: [combustion-instability, injector-baffle]
+
+- id: injector-baffle
+  term: injector baffle
+  aka: [baffle, acoustic cavity]
+  kind: device
+  short: |
+    Walls standing out from an injector face that divide it into compartments, so that a pressure wave cannot swing around the chamber near the face, where most of the heat is released. Copper baffles made the F-1 stable.
+  long: |
+    Baffles are one of the standard cures for high-frequency [[combustion-instability]]. Another is the acoustic cavity: a small volume of gas behind a narrow neck in the chamber wall, tuned to the frequency of the troublesome mode so that it absorbs energy there. Either is proven by bomb tests, in which a small charge is set off in the chamber during a firing.
+  see: [combustion-instability, rayleigh-criterion]
+
+- id: torch-igniter
+  term: torch igniter
+  aka: [augmented spark igniter, ASI, spark igniter]
+  kind: device
+  short: |
+    A small combustion chamber in the injector, fed a little of each propellant and lit by a spark, whose flame lights the main chamber. It needs only electricity, so an engine can start as many times as it likes (J-2, RS-25, RL10).
+  see: [tea-teb, engine-restart, hard-start]
+
+- id: tea-teb
+  term: TEA-TEB
+  aka: [triethylaluminum-triethylborane]
+  kind: term
+  short: |
+    A mixture of triethylaluminum and triethylborane that ignites on contact with oxygen, used to light kerosene engines such as the F-1 and Merlin. Its boron burns green, which gives the green flash at ignition. Each start uses up a charge.
+  see: [torch-igniter, engine-restart]
+
+- id: hard-start
+  term: hard start
+  kind: term
+  formula: '\frac{\Delta p}{p_c} \approx \frac{f\,\tau}{t_s}'
+  short: |
+    An ignition in which propellant collects in the chamber before the flame takes hold and then burns almost at once, driving the pressure in a spike above its design value.
+  long: |
+    Propellant arriving at a fraction $f$ of full flow for a delay $\tau$ collects a mass $f\dot m\tau$, against the $\dot m t_s$ the chamber holds at its design pressure, so the spike is roughly $f\tau/t_s$ times $p_c$. With a stay time of 1.5 ms, 10% flow for 30 ms gives about twice $p_c$. Slow burning vents some through the throat; detonation of pooled liquid can make it far worse.
+  see: [stay-time, torch-igniter]

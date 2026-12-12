@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370">
+  <title>A circle centered on the origin of the phase plane, the true orbit of the state. Starting on the circle, a chain of straight segments, each tangent to the circle through its starting point, spirals outward. The first step is drawn as a right triangle with legs r and omega r delta t and hypotenuse r times the square root of one plus omega squared delta t squared.</title>
+  <defs><marker id="numerical-integration-euler-circle-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="numerical-integration-euler-circle-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker><marker id="numerical-integration-euler-circle-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker></defs>
+
+  <line x1="75" y1="185" x2="440" y2="185" class="faint" marker-end="url(#numerical-integration-euler-circle-ah)"/>
+  <line x1="250" y1="350" x2="250" y2="15" class="faint" marker-end="url(#numerical-integration-euler-circle-ah)"/>
+  <text x="440" y="203" text-anchor="end" class="sym">x</text>
+  <text x="260" y="25" class="sym">ẋ/ω</text>
+  <path d="M316,185L315.9,181.7L315.7,178.4L315.3,175.1L314.7,171.9L313.9,168.7L313.1,165.5L312,162.4L310.8,159.3L309.4,156.3L307.9,153.4L306.3,150.5L304.5,147.7L302.5,145.1L300.5,142.5L298.3,140L296,137.7L293.6,135.4L291,133.3L288.4,131.3L285.7,129.5L282.8,127.8L279.9,126.2L277,124.8L273.9,123.5L270.8,122.4L267.7,121.4L264.5,120.6L261.2,120L258,119.5L254.7,119.2L251.4,119L248.1,119L244.8,119.2L241.5,119.6L238.2,120.1L235,120.7L231.8,121.6L228.7,122.5L225.6,123.7L222.5,125L219.6,126.4L216.7,128L213.9,129.8L211.2,131.6L208.5,133.6L206,135.8L203.6,138L201.3,140.4L199.2,142.9L197.1,145.5L195.2,148.2L193.4,151L191.8,153.8L190.3,156.8L189,159.8L187.8,162.9L186.8,166L185.9,169.2L185.2,172.4L184.7,175.7L184.3,179L184.1,182.3L184,185.6L184.1,188.9L184.4,192.1L184.8,195.4L185.4,198.7L186.2,201.9L187.1,205L188.2,208.2L189.4,211.2L190.8,214.2L192.3,217.1L194,220L195.8,222.7L197.8,225.4L199.9,227.9L202.1,230.4L204.4,232.7L206.9,234.9L209.4,237L212.1,239L214.8,240.8L217.6,242.5L220.6,244.1L223.5,245.5L226.6,246.7L229.7,247.8L232.9,248.7L236.1,249.5L239.3,250.1L242.6,250.6L245.9,250.9L249.2,251L252.5,251L255.8,250.7L259.1,250.4L262.3,249.8L265.5,249.1L268.7,248.3L271.9,247.3L274.9,246.1L278,244.8L280.9,243.3L283.8,241.7L286.6,239.9L289.3,238L291.9,236L294.4,233.8L296.8,231.6L299,229.2L301.2,226.7L303.2,224.1L305.1,221.3L306.8,218.5L308.4,215.7L309.9,212.7L311.2,209.7L312.4,206.6L313.4,203.4L314.2,200.3L314.9,197L315.4,193.8L315.8,190.5L316,187.2" class="ink"/>
+  <path d="M250,119L284.6,119L319.1,137.1L344.2,173.3L350.3,222.6L330.6,275.1L283.4,317.4" class="ink c1"/>
+  <circle cx="250" cy="119" r="2.6" class="f1"/>
+  <circle cx="284.6" cy="119" r="2.6" class="f1"/>
+  <circle cx="319.1" cy="137.1" r="2.6" class="f1"/>
+  <circle cx="344.2" cy="173.3" r="2.6" class="f1"/>
+  <circle cx="350.3" cy="222.6" r="2.6" class="f1"/>
+  <circle cx="330.6" cy="275.1" r="2.6" class="f1"/>
+  <circle cx="283.4" cy="317.4" r="2.6" class="f1"/>
+  <line x1="250" y1="185" x2="250" y2="119" class="thin"/>
+  <line x1="250" y1="185" x2="284.6" y2="119" class="thin dash"/>
+  <path d="M250,127L258,127L258,119" class="thin"/>
+  <text x="244" y="156" text-anchor="end" class="sym">r</text>
+  <text x="267.3" y="112" text-anchor="middle" class="sym">ωr Δt</text>
+  <text x="330" y="99" class="sym">r √(1 + ω²Δt²)</text>
+  <line x1="327" y1="101" x2="290.6" y2="115" class="thin"/>
+  <text x="190" y="233" text-anchor="end">true motion</text>
+  <text x="362.3" y="240.6" class="t1">Euler steps</text>
+  <text x="242" y="111" text-anchor="end">start</text>
+
+</svg>

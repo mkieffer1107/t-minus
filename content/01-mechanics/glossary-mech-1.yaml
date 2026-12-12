@@ -1,0 +1,173 @@
+- id: dimensional-analysis
+  term: dimensional analysis
+  kind: method
+  short: |
+    Checking an equation, or finding its form, by tracking the dimensions (mass, length, time) of every term. Both sides must match, and the argument of a function such as $\ln$ must be dimensionless.
+  long: |
+    Write each quantity as a product of powers of $[M]$, $[L]$ and $[T]$. An equation is valid only if both sides have equal powers. The method can often fix the form of a law, for example $p \propto \rho v^2$, but never a dimensionless constant such as the $\tfrac12$ in dynamic pressure.
+  see: [si-units, order-of-magnitude]
+- id: si-units
+  term: SI units
+  aka: [SI, metric units]
+  kind: unit
+  short: |
+    The international system of units, built on the meter, the kilogram and the second. Its derived units, such as the newton (kg·m/s²) and the pascal (N/m²), need no conversion factors in $F = ma$. The course works in SI throughout.
+  see: [pound-force, dimensional-analysis]
+- id: order-of-magnitude
+  term: order-of-magnitude estimate
+  aka: [Fermi estimate, back-of-envelope]
+  kind: method
+  short: |
+    A quick calculation with round numbers and stated assumptions, intended to be right within a factor of two or three. It shows whether a detailed result is plausible.
+  see: [significant-figures, dimensional-analysis]
+- id: significant-figures
+  term: significant figures
+  aka: [sig figs]
+  kind: term
+  short: |
+    The digits of a number that carry information. A result should be quoted with the precision of its least precise input, and rounded only at the end of a calculation.
+  see: [order-of-magnitude]
+- id: pound-force
+  term: pound-force
+  aka: [lbf]
+  kind: unit
+  short: |
+    The US unit of force, defined as the weight of one pound-mass at standard gravity: exactly 4.4482216 N. Rocket thrust is often quoted in lbf. It should not be confused with the pound-mass (lbm), which is a unit of mass.
+  long: |
+    1 lbf = 0.45359237 kg × 9.80665 m/s² ≈ 4.448 N. The slug (14.594 kg) is the mass that accelerates at 1 ft/s² under 1 lbf. Because 1 lbf is the weight of 1 lbm, specific impulse in seconds equals thrust in lbf divided by flow in lbm/s.
+  see: [si-units]
+- id: vector
+  term: vector
+  kind: term
+  short: |
+    A quantity with both a magnitude and a direction, written as components along chosen axes. Vectors add component by component.
+  long: |
+    In two dimensions, $\mathbf{v} = (v\cos\gamma,\, v\sin\gamma)$ for a speed $v$ at angle $\gamma$ above the horizontal. The magnitude is $\sqrt{v_x^2 + v_y^2}$. The dot product $\mathbf{a}\cdot\mathbf{b} = ab\cos\theta$ gives the component of one vector along another.
+  see: [velocity, displacement]
+- id: displacement
+  term: displacement
+  kind: term
+  short: |
+    The vector from a body's starting position to its present position, that is, a change of position with a direction. It differs in general from the distance traveled along the path.
+  see: [vector, velocity]
+- id: velocity
+  term: velocity
+  kind: term
+  short: |
+    The rate of change of position, $\mathbf{v} = d\mathbf{r}/dt$. It is a vector whose magnitude is the speed and whose direction is the direction of motion.
+  see: [acceleration, displacement]
+- id: acceleration
+  term: acceleration
+  kind: term
+  short: |
+    The rate of change of velocity, $\mathbf{a} = d\mathbf{v}/dt$. An acceleration may change the speed, the direction of motion, or both.
+  see: [velocity, newtons-second-law]
+- id: projectile-motion
+  term: projectile motion
+  kind: term
+  short: |
+    Motion under gravity alone, with a constant vertical acceleration $-g$. The horizontal velocity stays constant, the vertical motion is independent of it, and the path is a parabola.
+  long: |
+    With launch speed $v$ at angle $\gamma$: $x = v\cos\gamma\,t$ and $y = y_0 + v\sin\gamma\,t - \tfrac12 gt^2$. The maximum height is $y_0 + v_{y0}^2/2g$. An orbit is the limiting case in which the ground curves away as fast as the projectile falls.
+  see: [velocity, acceleration]
+- id: relative-velocity
+  term: relative velocity
+  kind: term
+  short: |
+    The velocity of one body as seen from another, $\mathbf{v}_{A/B} = \mathbf{v}_A - \mathbf{v}_B$. A rocket's exhaust speed is quoted relative to the rocket, not to the ground.
+  see: [velocity]
+- id: free-body-diagram
+  term: free-body diagram
+  aka: [FBD]
+  kind: method
+  short: |
+    A sketch of one body, isolated from everything else, showing only the forces that act on it. The forces are summed along each axis and set equal to mass times acceleration.
+  long: |
+    Every force that acts on the body is drawn, including contact forces (thrust, normal force, drag) and gravity, and the forces the body exerts on other bodies are left out. For a rocket these are thrust, weight, the aerodynamic force and, on the pad, the reaction of the ground or the hold-down clamps.
+  see: [newtons-second-law, weight]
+- id: newtons-second-law
+  term: Newton's second law
+  kind: law
+  short: |
+    The net force on a body equals its mass times its acceleration, $\Sigma\mathbf{F} = m\mathbf{a}$. It is a vector equation and holds in an inertial frame.
+  long: |
+    Equivalently, the net force is the rate of change of momentum, $\Sigma\mathbf{F} = d\mathbf{p}/dt$. For a rocket, whose mass changes, the thrust is treated as an external force and the current mass is used: $m(t)\,\dot{\mathbf{v}} = \mathbf{F}_{\text{thrust}} + \mathbf{F}_{\text{other}}$.
+  see: [free-body-diagram, inertial-frame, momentum]
+- id: weight
+  term: weight
+  kind: term
+  short: |
+    The gravitational force on a body, $W = mg$. Weight depends on where the body is, whereas mass does not.
+  see: [g-load, normal-force]
+- id: thrust-to-weight-ratio
+  term: thrust-to-weight ratio
+  aka: [T/W, F/W]
+  kind: term
+  short: |
+    Engine thrust divided by the vehicle's current weight. Below 1 the vehicle cannot leave the ground, and in vertical flight its acceleration is $g(F/W - 1)$.
+  long: |
+    Launch vehicles leave the pad with $F/W$ of about 1.2 to 1.5 (about 1.41 for Falcon 9). The ratio rises through the burn as propellant is used, and this sets the g-load late in the flight. A vehicle that must land may have $F/W$ greater than 1 even at its lowest throttle setting.
+  see: [g-load, weight]
+- id: g-load
+  term: g-load
+  aka: [load factor, proper acceleration in g]
+  kind: term
+  short: |
+    The non-gravitational force on a body divided by its weight at the surface, $n = F_{\text{non-grav}}/(m g_0)$. It is what an accelerometer reads and what a person feels: 1 on the pad and 0 in free fall.
+  see: [weight, thrust-to-weight-ratio]
+- id: inertial-frame
+  term: inertial frame
+  kind: term
+  short: |
+    A frame of reference that is neither accelerating nor rotating, in which Newton's laws hold without additional fictitious forces. For the first minutes of a launch the ground is a good approximation to one.
+  see: [newtons-second-law]
+- id: normal-force
+  term: normal force
+  kind: term
+  short: |
+    The contact force that a surface exerts perpendicular to itself, which prevents a body from passing through it. A rocket resting on the pad receives a normal force equal to its weight.
+  see: [free-body-diagram, weight]
+- id: momentum
+  term: momentum
+  kind: term
+  short: |
+    Mass times velocity, $\mathbf{p} = m\mathbf{v}$. The net force on a body is the rate of change of its momentum, and the total momentum of an isolated system does not change.
+  see: [impulse, conservation-of-momentum]
+- id: impulse
+  term: impulse
+  kind: term
+  short: |
+    The integral of a force over time, $\mathbf{J} = \int \mathbf{F}\,dt$, which is the area under the force-time curve. It equals the change of momentum the force produces.
+  long: |
+    For a constant mass, $J = m\,\Delta v$. The unit is the newton-second. A force may be large for a short time or small for a long time, and only its integral matters for $\Delta v$.
+  see: [momentum, total-impulse]
+- id: conservation-of-momentum
+  term: conservation of momentum
+  kind: law
+  formula: '\mathbf P = \sum_i m_i\,\mathbf v_i = \text{constant} \qquad (\text{no external force})'
+  short: |
+    If no net external force acts on a system, its total momentum stays constant. This is why throwing a wrench pushes the thrower backward, and why a rocket works in vacuum.
+  long: |
+    Internal forces come in equal and opposite pairs, so their impulses cancel in the sum. For two bodies pushing apart from rest, $m_1 v_1 + m_2 v_2 = 0$, and the lighter body ends up moving faster. For bodies that stick together, $v = (m_1 v_1 + m_2 v_2)/(m_1 + m_2)$.
+  see: [momentum, recoil, center-of-mass]
+- id: center-of-mass
+  term: center of mass
+  aka: [center of gravity, CG]
+  kind: term
+  short: |
+    The mass-weighted average position of a system, $\mathbf{r}_{cm} = \sum m_i \mathbf{r}_i / \sum m_i$. It moves as though all the mass were concentrated there and only the external forces acted on it.
+  see: [conservation-of-momentum]
+- id: total-impulse
+  term: total impulse
+  kind: term
+  short: |
+    The area under a motor's entire thrust-time curve, $I_t = \int F\,dt$, in newton-seconds. For a steady exhaust velocity it equals the propellant mass times $v_e$.
+  long: |
+    Model-rocket motors are classified by total impulse: class A goes up to 2.5 N·s, B up to 5 and C up to 10, and each later letter doubles the upper limit. The Falcon 9 first stage has a total impulse of the order of $10^9$ N·s.
+  see: [impulse]
+- id: recoil
+  term: recoil
+  kind: term
+  short: |
+    The backward motion of a body that throws something forward, as conservation of momentum requires. The recoil speed is the thrown mass times its speed, divided by the thrower's mass.
+  see: [conservation-of-momentum]

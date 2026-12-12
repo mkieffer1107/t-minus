@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350">
+  <title>Left, a rocket standing on a launch pad, held by clamps at its base, with exhaust coming from the engine. Right, the same rocket drawn alone with three force arrows: thrust F up at the engine, weight W down from the center of mass, and the clamp force H down at the base.</title>
+  <defs>
+    <marker id="fbd-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="fbd-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="fbd-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+
+  <!-- left: the scene -->
+  <text x="40" y="30" class="tag">the scene</text>
+  <rect x="50" y="286" width="62" height="22" class="tone2 ink"/>
+  <rect x="148" y="286" width="62" height="22" class="tone2 ink"/>
+  <path d="M118,274 L118,58 Q118,42 130,30 Q142,42 142,58 L142,274 Z" class="tone1 ink"/>
+  <path d="M124,274 L120,286 L140,286 L136,274" class="tone2 ink"/>
+  <path d="M106,286 L106,264 L118,264" class="ink"/>
+  <path d="M154,286 L154,264 L142,264" class="ink"/>
+  <path d="M124,292 L118,334 M130,292 L130,338 M136,292 L142,334" class="thin dash"/>
+  <text x="96" y="262" text-anchor="end">clamps</text>
+  <line x1="98" y1="259" x2="104" y2="266" class="thin"/>
+  <text x="220" y="302">pad</text>
+  <text x="150" y="330">exhaust</text>
+
+  <line x1="290" y1="24" x2="290" y2="336" class="faint dash"/>
+
+  <!-- right: the vehicle alone -->
+  <text x="330" y="30" class="tag">the body, cut free</text>
+  <path d="M488,274 L488,58 Q488,42 500,30 Q512,42 512,58 L512,274 Z" class="tone1 ink"/>
+  <path d="M494,274 L490,286 L510,286 L506,274" class="tone2 ink"/>
+
+  <line x1="500" y1="334" x2="500" y2="292" class="ink c1" marker-end="url(#fbd-ah1)"/>
+  <text x="512" y="316" class="sym t1">F</text>
+  <text x="526" y="316" class="t1">thrust, from the exhaust</text>
+
+  <circle cx="500" cy="160" r="3" class="solid"/>
+  <line x1="500" y1="160" x2="500" y2="226" class="ink c2" marker-end="url(#fbd-ah2)"/>
+  <text x="520" y="206" class="sym t2">W</text>
+  <text x="536" y="206" class="t2">weight</text>
+
+  <line x1="480" y1="268" x2="480" y2="300" class="ink" marker-end="url(#fbd-ah)"/>
+  <line x1="480" y1="264" x2="488" y2="264" class="thin"/>
+  <text x="468" y="290" text-anchor="end" class="sym">H</text>
+  <text x="468" y="306" text-anchor="end">clamps</text>
+
+  <text x="664" y="30" text-anchor="end" class="quiet">not to scale</text>
+</svg>

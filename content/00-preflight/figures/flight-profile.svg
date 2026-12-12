@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>The flight of a Falcon 9: ascent to orbit and the return of the first stage</title>
+  <defs>
+    <marker id="fp-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+
+  <!-- ground and sea -->
+  <line x1="14" y1="262" x2="666" y2="262" class="faint"/>
+  <line x1="14" y1="262" x2="118" y2="262" class="ink"/>
+  <g class="faint">
+    <path d="M150,270 q6,-4 12,0 t12,0"/>
+    <path d="M250,274 q6,-4 12,0 t12,0"/>
+    <path d="M360,270 q6,-4 12,0 t12,0"/>
+    <path d="M580,272 q6,-4 12,0 t12,0"/>
+  </g>
+  <text x="640" y="286" text-anchor="end" class="quiet">not to scale</text>
+
+  <!-- pad and droneship -->
+  <rect x="44" y="232" width="5" height="30" class="tone2 ink"/>
+  <path d="M478,262 h46 l-5,7 h-36 z" class="tone2 ink"/>
+
+  <!-- first stage burning -->
+  <path d="M60,258 C60,170 110,105 215,82" class="ink c1"/>
+  <!-- second stage burning -->
+  <path d="M228,79.5 C320,58 480,36 655,34" class="ink c2" marker-end="url(#fp-ah2)"/>
+  <!-- first stage coming home -->
+  <path d="M228,79.5 C300,66 410,76 455,150 C475,185 495,225 500,256" class="ink c1 dash"/>
+
+  <!-- path captions -->
+  <text x="128" y="150" class="t1">first stage burning</text>
+  <text x="430" y="30" text-anchor="middle" class="t2">second stage burning, about 6 minutes</text>
+  <text x="345" y="112" text-anchor="middle" class="t1">first stage coasts,</text>
+  <text x="345" y="126" text-anchor="middle" class="t1">then falls back</text>
+
+  <!-- events -->
+  <g class="paper ink">
+    <circle cx="60" cy="258" r="4.5"/>
+    <circle cx="66" cy="208" r="4.5"/>
+    <circle cx="215" cy="82" r="4.5"/>
+    <circle cx="298" cy="65.5" r="4.5"/>
+    <circle cx="606" cy="34.7" r="4.5"/>
+    <circle cx="455" cy="150" r="4.5"/>
+    <circle cx="500" cy="256" r="4.5"/>
+  </g>
+
+  <text x="74" y="255" class="strong">Liftoff</text>
+  <text x="122" y="255" class="quiet">T+0:00</text>
+
+  <text x="80" y="205" class="strong">Max-Q</text>
+  <text x="122" y="205" class="quiet">≈ T+1:10</text>
+  <text x="80" y="220" class="quiet">air loads peak</text>
+
+  <text x="204" y="52" text-anchor="end" class="strong">MECO, then separation</text>
+  <text x="204" y="67" text-anchor="end" class="quiet">≈ T+2:30 · ≈ 70 km · ≈ 2.2 km/s</text>
+
+  <text x="298" y="50" text-anchor="middle"><tspan class="strong">Fairing off</tspan><tspan class="quiet"> ≈ T+3</tspan></text>
+
+  <text x="606" y="56" text-anchor="middle" class="strong">SECO</text>
+  <text x="606" y="71" text-anchor="middle" class="quiet">≈ T+8:40 · ≈ 7.8 km/s</text>
+
+  <text x="468" y="148" class="strong">Entry burn</text>
+  <text x="468" y="163" class="quiet">≈ T+6:30</text>
+
+  <text x="532" y="248" class="strong">Landing</text>
+  <text x="584" y="248" class="quiet">≈ T+8:30</text>
+</svg>

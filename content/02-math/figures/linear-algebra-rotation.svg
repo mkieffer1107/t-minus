@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+  <title>The unit vectors x-hat and y-hat, drawn dashed, and the same two vectors turned counterclockwise through an angle theta. The turned x-hat has components cosine theta across and sine theta up; the turned y-hat has components minus sine theta across and cosine theta up. These two pairs are the columns of the rotation matrix.</title>
+  <defs>
+    <marker id="linear-algebra-rotation-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="linear-algebra-rotation-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <line x1="100" y1="300" x2="600" y2="300" class="faint"/>
+  <line x1="340" y1="310" x2="340" y2="40" class="faint"/>
+  <path d="M540,300 A200,200 0 0 0 225.3,136.2" class="faint dot"/>
+  <line x1="340" y1="300" x2="540" y2="300" class="ink dash" marker-end="url(#linear-algebra-rotation-ah)"/>
+  <line x1="340" y1="300" x2="340" y2="100" class="ink dash" marker-end="url(#linear-algebra-rotation-ah)"/>
+  <text x="548" y="316" class="sym">x̂</text>
+  <text x="348" y="96" class="sym">ŷ</text>
+  <line x1="513.2" y1="200" x2="513.2" y2="300" class="thin dash"/>
+  <line x1="240" y1="126.8" x2="340" y2="126.8" class="thin dash"/>
+  <line x1="340" y1="300" x2="513.2" y2="200" class="ink c1" marker-end="url(#linear-algebra-rotation-ah1)"/>
+  <line x1="340" y1="300" x2="240" y2="126.8" class="ink c1" marker-end="url(#linear-algebra-rotation-ah1)"/>
+  <path d="M400,300 A60,60 0 0 0 392,270" class="thin"/>
+  <path d="M340,240 A60,60 0 0 0 310,248" class="thin"/>
+  <text x="409.5" y="285.4" class="sym">θ</text>
+  <text x="321.4" y="232.5" class="sym" text-anchor="end">θ</text>
+  <text x="426.6" y="320" class="sym" text-anchor="middle">cos θ</text>
+  <text x="521.2" y="254" class="sym">sin θ</text>
+  <text x="290" y="118.8" class="sym" text-anchor="middle">−sin θ</text>
+  <text x="348" y="243.4" class="sym">cos θ</text>
+  <text x="523.2" y="192" class="sym t1">R x̂ = (cos θ, sin θ)</text>
+  <text x="230" y="118.8" class="sym t1" text-anchor="end">R ŷ = (−sin θ, cos θ)</text>
+</svg>

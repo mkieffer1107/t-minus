@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+  <title>The complex plane with two similar triangles. The first has corners at 0, at 1 on the real axis and at z2, which lies at 45 degrees. The second, larger and turned through 30 degrees, has corners at 0, at z1 and at the product z1 z2, which lies at 75 degrees. Matching angles at the origin are marked.</title>
+  <defs>
+    <marker id="complex-numbers-multiply-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="complex-numbers-multiply-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <line x1="190" y1="385" x2="560" y2="385" class="faint" marker-end="url(#complex-numbers-multiply-ah)"/>
+  <line x1="230" y1="399" x2="230" y2="20" class="faint" marker-end="url(#complex-numbers-multiply-ah)"/>
+  <text x="560" y="403" class="quiet" text-anchor="end">real</text>
+  <text x="222" y="28" class="quiet" text-anchor="end">imaginary</text>
+  <path d="M230,385 L288,385 L353,262 Z" class="tone2"/>
+  <path d="M230,385 L330.5,327 L320.1,48.9 Z" class="f1 wash"/>
+  <line x1="288" y1="385" x2="353" y2="262" class="thin dash"/>
+  <line x1="330.5" y1="327" x2="320.1" y2="48.9" class="thin dash c1"/>
+  <line x1="230" y1="385" x2="288" y2="385" class="ink" marker-end="url(#complex-numbers-multiply-ah)"/>
+  <line x1="230" y1="385" x2="353" y2="262" class="ink" marker-end="url(#complex-numbers-multiply-ah)"/>
+  <line x1="230" y1="385" x2="330.5" y2="327" class="ink c1" marker-end="url(#complex-numbers-multiply-ah1)"/>
+  <line x1="230" y1="385" x2="320.1" y2="48.9" class="ink c1" marker-end="url(#complex-numbers-multiply-ah1)"/>
+  <path d="M260,385 A30,30 0 0 0 251.2,363.8" class="thin"/>
+  <text x="270.9" y="373.3" class="num" text-anchor="start">45°</text>
+  <path d="M309.7,339 A92,92 0 0 0 253.8,296.1" class="thin c1"/>
+  <text x="275.4" y="299.9" class="num" text-anchor="middle">45°</text>
+  <text x="288" y="403" class="sym" text-anchor="middle">1</text>
+  <text x="363" y="266" class="sym" text-anchor="start">z₂ = 3∠45°</text>
+  <text x="340.5" y="333" class="sym" text-anchor="start">z₁ = 2∠30°</text>
+  <text x="332.1" y="52.9" class="sym" text-anchor="start">z₁z₂ = 6∠75°</text>
+  <text x="218" y="401" class="sym" text-anchor="end">0</text>
+</svg>

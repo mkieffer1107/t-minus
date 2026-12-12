@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250">
+  <title>A right triangle drawn to scale for a Mars departure from a 400 km orbit: the long leg is the escape speed, 10.85 km/s, the short leg is the excess speed, 2.94 km/s, and the hypotenuse is the speed needed after the burn, 11.24 km/s. Swung down onto the base line, the hypotenuse reaches only 0.39 km/s beyond the escape speed. Along the same line, the circular speed of 7.67 km/s is marked, and the burn of 3.57 km/s spans from it to the end of the hypotenuse.</title>
+  <defs>
+    <marker id="vv-tr-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <!-- the triangle, 40 px per km/s -->
+  <line x1="60" y1="150" x2="494" y2="150" class="ink"/>
+  <line x1="494" y1="150" x2="494" y2="32.4" class="ink"/>
+  <line x1="60" y1="150" x2="494" y2="32.4" class="ink c1"/>
+  <path d="M484,150 L484,140 L494,140" class="thin"/>
+  <text x="270" y="142" text-anchor="middle" class="sym">v<tspan dy="3" font-size="9">esc</tspan><tspan dy="-3"> = 10.85</tspan></text>
+  <text x="486" y="100" text-anchor="end" class="sym">v<tspan dy="3" font-size="9">∞</tspan><tspan dy="-3"> = 2.94</tspan></text>
+  <text x="250" y="80" text-anchor="middle" class="sym t1">v = 11.24</text>
+
+  <!-- the hypotenuse swung down onto the base -->
+  <path d="M494,32.4 A449.6,449.6 0 0 1 509.6,150" class="faint dash"/>
+  <circle cx="509.6" cy="150" r="2.5" class="f1"/>
+
+  <!-- circular speed and the burn -->
+  <line x1="366.8" y1="144" x2="366.8" y2="156" class="ink"/>
+  <text x="366.8" y="172" text-anchor="middle" class="sym">v<tspan dy="3" font-size="9">circ</tspan><tspan dy="-3"> = 7.67</tspan></text>
+  <line x1="366.8" y1="180" x2="366.8" y2="214" class="faint dash"/>
+  <line x1="509.6" y1="156" x2="509.6" y2="214" class="faint dash"/>
+  <line x1="494" y1="156" x2="494" y2="186" class="faint dash"/>
+  <line x1="494" y1="182" x2="509.6" y2="182" class="thin"/>
+  <text x="518" y="186" class="num">0.39</text>
+  <line x1="366.8" y1="208" x2="509.6" y2="208" class="thin" marker-start="url(#vv-tr-ah)" marker-end="url(#vv-tr-ah)"/>
+  <text x="438" y="228" text-anchor="middle">burn, 3.57 km/s</text>
+
+  <text x="60" y="172" class="quiet">0</text>
+  <text x="60" y="232" class="quiet">speeds in km/s, to scale</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <title>Two cross-sections side by side. Cold staging: the booster with its engines off, a gap, and above it the upper stage with its engines not yet lit and its propellant floating as blobs; gravity's component along the path, g sin gamma, slows the pair. Hot staging: the upper stage sits on a vented ring on top of the throttled-down booster with its engines lit; its propellant is settled, and its exhaust flows out sideways through openings in the ring.</title>
+  <defs>
+    <marker id="hs-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="hs-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <!-- cold staging -->
+  <text x="150" y="22" text-anchor="middle" class="strong">cold staging</text>
+  <path d="M110,40 L110,138 L190,138 L190,40" class="tone1 ink"/>
+  <path d="M110,40 C110,30 190,30 190,40" class="ink"/>
+  <path d="M122,138 L126,158 L138,158 L142,138 Z M140,138 L144,158 L156,158 L160,138 Z M158,138 L162,158 L174,158 L178,138 Z" class="tone2 ink"/>
+  <path d="M110,300 L110,212 C110,196 190,196 190,212 L190,300" class="tone1 ink"/>
+  <path d="M104,300 L196,300" class="faint dash"/>
+  <path d="M118,100 C130,94 140,106 152,98 C162,92 172,104 182,96" class="thin c2"/>
+  <circle cx="132" cy="80" r="2.2" class="f2"/>
+  <circle cx="166" cy="72" r="1.8" class="f2"/>
+  <text x="200" y="104" class="t2">propellant floats</text>
+  <text x="200" y="152">engines not yet lit</text>
+  <text x="200" y="176" class="quiet">gap: nothing pushes</text>
+  <text x="200" y="230">booster, engines off</text>
+  <line x1="76" y1="80" x2="76" y2="130" class="thin" marker-end="url(#hs-ah)"/>
+  <text x="66" y="110" text-anchor="end"><tspan font-style="italic">g</tspan> sin <tspan font-style="italic">γ</tspan></text>
+
+  <line x1="340" y1="30" x2="340" y2="300" class="faint"/>
+
+  <!-- hot staging -->
+  <text x="510" y="22" text-anchor="middle" class="strong">hot staging</text>
+  <path d="M470,40 L470,138 L550,138 L550,40" class="tone1 ink"/>
+  <path d="M470,40 C470,30 550,30 550,40" class="ink"/>
+  <path d="M482,138 L486,158 L498,158 L502,138 Z M500,138 L504,158 L516,158 L520,138 Z M518,138 L522,158 L534,158 L538,138 Z" class="tone2 ink"/>
+  <rect x="466" y="138" width="8" height="12" class="tone2 ink"/>
+  <rect x="466" y="184" width="8" height="12" class="tone2 ink"/>
+  <path d="M466,150 L474,184 M474,150 L466,184" class="thin"/>
+  <rect x="546" y="138" width="8" height="12" class="tone2 ink"/>
+  <rect x="546" y="184" width="8" height="12" class="tone2 ink"/>
+  <path d="M546,150 L554,184 M554,150 L546,184" class="thin"/>
+  <path d="M466,196 L554,196" class="ink"/>
+  <path d="M470,300 L470,206 C470,198 550,198 550,206 L550,300" class="tone1 ink"/>
+  <path d="M464,300 L556,300" class="faint dash"/>
+  <path d="M478,104 L542,104" class="thin c2"/>
+  <path d="M492,160 Q492,166 480,166 L448,166" class="ink c1" marker-end="url(#hs-ah1)"/>
+  <path d="M528,160 Q528,166 540,166 L572,166" class="ink c1" marker-end="url(#hs-ah1)"/>
+  <text x="440" y="162" text-anchor="end" class="t1">exhaust escapes</text>
+  <text x="440" y="176" text-anchor="end" class="t1">sideways</text>
+  <text x="560" y="96" class="t2">propellant</text>
+  <text x="560" y="110" class="t2">settled</text>
+  <text x="580" y="130">engines lit</text>
+  <text x="580" y="190">vented ring</text>
+  <line x1="576" y1="186" x2="556" y2="186" class="thin"/>
+  <text x="560" y="240">booster, throttled</text>
+  <text x="560" y="254">down</text>
+</svg>

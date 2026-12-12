@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 344">
+  <title>The triangle behind a satellite's coverage. O is the Earth's center, S the satellite at radius R plus z directly above the sub-satellite point, and U a user at the edge of the coverage footprint on the surface. At U the line to the satellite rises an angle epsilon above the local horizon, the elevation angle, so the angle inside the triangle at U is 90 degrees plus epsilon. The angle at S between straight down and the user is eta, and the angle at O is lambda, the half-angle of the footprint. The slant range d is the side from U to S, and the footprint along the ground runs a distance R lambda on each side of the sub-satellite point.</title>
+  <path d="M131.2,330 A170,170 0 1 1 468.8,330 Z" class="tone1 ink"/>
+  <path d="M209.7,166.0 A170,170 0 0 1 300.0,140.0" class="ink c1 dash"/>
+  <path d="M300.0,140.0 A170,170 0 0 1 390.3,166.0" class="ink c1"/>
+  <!-- triangle -->
+  <line x1="300" y1="310" x2="300" y2="50" class="ink"/>
+  <line x1="300" y1="310" x2="390.3" y2="166.0" class="ink"/>
+  <line x1="390.3" y1="166.0" x2="300" y2="50" class="ink c1"/>
+  <line x1="209.7" y1="166.0" x2="300" y2="50" class="thin dash"/>
+  <!-- local horizon and vertical at U -->
+  <line x1="297.1" y1="107.5" x2="458.1" y2="208.5" class="thin"/>
+  <line x1="390.3" y1="166.0" x2="422.2" y2="115.1" class="faint dash"/>
+  <text x="464.1" y="220.5" class="quiet">local horizon</text>
+  <text x="428.2" y="115.1" class="quiet">local vertical</text>
+  <!-- angle arcs -->
+  <path d="M300.0,270.0 A40,40 0 0 1 321.3,276.1" class="thin"/>
+  <path d="M320.9,76.8 A34,34 0 0 1 300.0,84.0" class="thin"/>
+  <path d="M354.7,143.7 A42,42 0 0 1 364.5,132.8" class="thin"/>
+  <text x="315.5" y="260.2" text-anchor="middle" class="sym">λ</text>
+  <text x="316.2" y="101.3" text-anchor="middle" class="sym">η</text>
+  <text x="347.3" y="131.1" text-anchor="middle" class="sym">ε</text>
+  <!-- points -->
+  <circle cx="300" cy="310" r="3" class="solid"/>
+  <rect x="295" y="45" width="10" height="10" class="paper ink"/>
+  <circle cx="390.3" cy="166.0" r="3.5" class="solid"/>
+  <text x="288" y="314" text-anchor="end">O, Earth's center</text>
+  <text x="312" y="44">S, satellite</text>
+  <text x="404.3" y="162.0">U, user</text>
+  <!-- sides -->
+  <text x="290" y="210" text-anchor="end" class="sym">R + z</text>
+  <text x="355.2" y="254.0" class="sym">R</text>
+  <text x="355.2" y="104.0" class="sym t1">d</text>
+  <line x1="152" y1="218" x2="251" y2="150" class="thin"/>
+  <text x="148" y="230" text-anchor="end" class="t1">footprint radius Rλ</text>
+  <text x="24" y="24" class="quiet">altitude exaggerated</text>
+</svg>

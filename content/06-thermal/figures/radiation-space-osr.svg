@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>Cross-section of an optical solar reflector bonded to a spacecraft panel: a thin layer of quartz glass on top, a silver film beneath it, and adhesive below. A ray of sunlight enters the glass, reflects off the silver and leaves again. Wavy infrared arrows leave the top surface of the glass.</title>
+  <defs>
+    <marker id="ah-rs-osr-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="ah-rs-osr-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+    <marker id="ah-rs-osr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <pattern id="hatch-rs-osr" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+  </defs>
+
+  <!-- layers -->
+  <rect x="80" y="130" width="480" height="44" class="tone1"/>
+  <line x1="80" y1="130" x2="560" y2="130" class="ink"/>
+  <rect x="80" y="174" width="480" height="4" class="solid"/>
+  <rect x="80" y="178" width="480" height="12" class="paper"/>
+  <rect x="80" y="190" width="480" height="50" fill="url(#hatch-rs-osr)"/>
+  <line x1="80" y1="190" x2="560" y2="190" class="ink"/>
+  <line x1="80" y1="240" x2="560" y2="240" class="ink"/>
+  <line x1="80" y1="130" x2="80" y2="240" class="ink"/>
+  <line x1="560" y1="130" x2="560" y2="240" class="ink"/>
+
+  <text x="572" y="156">quartz glass</text>
+  <text x="572" y="178">silver film</text>
+  <text x="572" y="192" class="quiet">adhesive</text>
+  <text x="572" y="220">panel</text>
+
+  <!-- sunlight in and out -->
+  <path d="M150,40 L212,172 L274,40" class="ink c1" marker-end="url(#ah-rs-osr-c1)"/>
+  <text x="96" y="34" class="t1">sunlight, about 0.5 µm</text>
+  <text x="292" y="72" class="t1">reflected by the silver,</text>
+  <text x="292" y="87" class="t1">little absorbed</text>
+
+  <!-- infrared out -->
+  <g class="ink c2" marker-end="url(#ah-rs-osr-c2)">
+    <path d="M440,126 q5,-8 0,-16 q-5,-8 0,-16 q5,-8 0,-16 q-5,-8 0,-16"/>
+    <path d="M490,126 q5,-8 0,-16 q-5,-8 0,-16 q5,-8 0,-16 q-5,-8 0,-16"/>
+    <path d="M540,126 q5,-8 0,-16 q-5,-8 0,-16 q5,-8 0,-16 q-5,-8 0,-16"/>
+  </g>
+  <text x="440" y="34" class="t2">infrared, about 10 µm:</text>
+  <text x="440" y="49" class="t2">the glass emits well</text>
+
+  <!-- heat from the panel -->
+  <g class="thin" marker-end="url(#ah-rs-osr)">
+    <line x1="490" y1="232" x2="490" y2="198"/>
+    <line x1="540" y1="232" x2="540" y2="198"/>
+  </g>
+  <text x="300" y="268">heat from inside the spacecraft conducts up</text>
+  <text x="80" y="268" class="quiet">not to scale</text>
+</svg>

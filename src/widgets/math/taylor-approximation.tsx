@@ -1,0 +1,170 @@
+import { useMemo, useState } from "react";
+import { C, ControlRow, Figure, M, Plot, Readout, Segmented, Slider, clamp, linspace } from "../lib";
+import { signed } from "./_matha-shared";
+
+type FnKey = "sin" | "cos" | "exp" | "inv2";
+
+interface Fn {
+  label: string;
+  tex: string;
+  /** f, f′, f″, f‴ */
+  d: readonly [(x: number) => number, (x: number) => number, (x: number) => number, (x: number) => number];
+  /** Plotted x-range, y-range, and the allowed range of the operating point a. */
+  x: readonly [number, number];
+  y: readonly [number, number];
+  a: readonly [number, number];
+}
+
+const FUNCS: Record<FnKey, Fn> = {
+  sin: {
+    label: "sin x",
+    tex: "\\sin x",
+    d: [Math.sin, Math.cos, (x) => -Math.sin(x), (x) => -Math.cos(x)],
+    x: [-3.2, 3.2],
+    y: [-1.6, 1.6],
+    a: [-1.5, 1.5],
+  },
+  cos: {
+    label: "cos x",
+    tex: "\\cos x",
+    d: [Math.cos, (x) => -Math.sin(x), (x) => -Math.cos(x), Math.sin],
+    x: [-3.2, 3.2],
+    y: [-1.6, 1.6],
+    a: [-1.5, 1.5],
+  },
+  exp: {
+    label: "eˣ",
+    tex: "e^{x}",
+    d: [Math.exp, Math.exp, Math.exp, Math.exp],
+    x: [-2.5, 2.5],
+    y: [-1, 8],
+    a: [-1, 1.5],
+  },
+  inv2: {
+    label: "(1+x)⁻²",
+    tex: "(1+x)^{-2}",
+    d: [(x) => (1 + x) ** -2, (x) => -2 * (1 + x) ** -3, (x) => 6 * (1 + x) ** -4, (x) => -24 * (1 + x) ** -5],
+    x: [-0.5, 2.5],
+    y: [0, 3],
+    a: [0, 1.5],
+  },
+};
+
+const ORDER_NAME = ["", "tangent line (1st order)", "parabola (2nd order)", "cubic (3rd order)"];
+
+/** Taylor polynomial of `order` about `a`, evaluated at x. */
+function taylor(fn: Fn, a: number, order: number, x: number): number {
+  let sum = 0;
+  let fact = 1;
+  let pow = 1;
+  for (let k = 0; k <= order; k++) {
+    if (k > 0) {
+      fact *= k;
+      pow *= x - a;
+    }
+    sum += (fn.d[k]!(a) / fact) * pow;
+  }
+  return sum;
+}
+
+/**
+ * A function, its Taylor approximation about a movable operating point, and the
+ * error as you step away from that point. The shaded band is where the
+ * approximation is within 1% of the true value.
+ */
+export default function TaylorApproximation({ fn: fn0 = "sin", order: order0 = 1 }: { fn?: FnKey; order?: number }) {
+  const [key, setKey] = useState<FnKey>(fn0 in FUNCS ? fn0 : "sin");
+  const [order, setOrder] = useState(clamp(Math.round(order0), 1, 3));
+  const [a, setA] = useState(0);
+  const [step, setStep] = useState(0.8);
+
+  const fn = FUNCS[key];
+  const aa = clamp(a, fn.a[0], fn.a[1]);
+  // The step is limited to the plotted range, so the slider always shows the step actually taken.
+  const stepMin = Math.max(-2, fn.x[0] - aa);
+  const stepMax = Math.min(2, fn.x[1] - aa);
+  const x = aa + clamp(step, stepMin, stepMax);
+  const exact = fn.d[0](x);
+  const approx = taylor(fn, aa, order, x);
+  const err = approx - exact;
+  const rel = Math.abs(exact) > 1e-6 ? err / Math.abs(exact) : null;
+
+  const { exactCurve, approxCurve, band } = useMemo(() => {
+    const f = FUNCS[key];
+    const xs = linspace(f.x[0], f.x[1], 321);
+    const ok = (xx: number) => Math.abs(taylor(f, aa, order, xx) - f.d[0](xx)) <= 0.01 * Math.abs(f.d[0](xx)) + 1e-4;
+    // Walk outwards from the operating point until the approximation leaves the 1% band.
+    const h = (f.x[1] - f.x[0]) / 1600;
+    let lo = aa;
+    let hi = aa;
+    for (let i = 0; i < 1600 && lo - h >= f.x[0] && ok(lo - h); i++) lo -= h;
+    for (let i = 0; i < 1600 && hi + h <= f.x[1] && ok(hi + h); i++) hi += h;
+    return {
+      exactCurve: xs.map((xx) => [xx, f.d[0](xx)] as [number, number]),
+      approxCurve: xs.map((xx) => [xx, taylor(f, aa, order, xx)] as [number, number]),
+      band: [lo, hi] as const,
+    };
+  }, [key, aa, order]);
+
+  const pct = rel === null ? null : Math.abs(rel) * 100;
+  const tone = pct === null ? "default" : pct < 1 ? "good" : pct < 10 ? "warn" : "bad";
+
+  return (
+    <Figure
+      title="A curve and its Taylor approximation"
+      caption={
+        <>
+          Drag <strong>Step away</strong> outward: the red gap between the curve and its approximation opens slowly at
+          first, then much faster than the step itself grows. Raise the <strong>order</strong> and the green band (within
+          1%) widens. Then try <M>{"\\cos x"}</M> about <M>{"a = 0"}</M> at first order: the tangent is flat, so the
+          approximation says nothing changes at all.
+        </>
+      }
+      readouts={
+        <>
+          <Readout label={<>Exact <M>{fn.tex}</M></>} value={signed(exact, 4)} />
+          <Readout label="Approximation" value={signed(approx, 4)} tone="accent" />
+          <Readout label="Error" value={pct === null ? signed(err, 4) : `${pct < 0.01 ? "< 0.01" : pct.toFixed(pct < 10 ? 2 : 0)}%`} tone={tone} />
+          <Readout label="Within 1% for x from" value={`${signed(band[0])} to ${signed(band[1])}`} tone="good" />
+        </>
+      }
+      controls={
+        <>
+          <ControlRow>
+            <Segmented
+              label="Function"
+              value={key}
+              onChange={(k) => {
+                setKey(k);
+                setA(0);
+              }}
+              options={(Object.keys(FUNCS) as FnKey[]).map((k) => ({ value: k, label: FUNCS[k].label }))}
+            />
+            <Segmented label="Order" value={order} onChange={setOrder} options={[1, 2, 3]} />
+          </ControlRow>
+          <Slider label={<>Operating point <M>{"a"}</M></>} value={aa} onChange={setA} min={fn.a[0]} max={fn.a[1]} step={0.05} format={(v) => signed(v)} />
+          <Slider label={<>Step away, <M>{"x - a"}</M></>} value={x - aa} onChange={setStep} min={stepMin} max={stepMax} step={0.02} format={(v) => signed(v)} />
+        </>
+      }
+    >
+      <Plot
+        height={300}
+        x={{ label: key === "sin" || key === "cos" ? "x (radians)" : "x", domain: fn.x }}
+        y={{ domain: fn.y }}
+        series={[
+          { points: exactCurve, label: `exact ${fn.label}`, color: 1, width: 2.6 },
+          { points: approxCurve, label: ORDER_NAME[order], color: 2, dashed: true },
+        ]}
+        bands={[{ x0: band[0], x1: band[1], color: C.good, label: "within 1%" }]}
+        markers={[
+          { x: aa, y: fn.d[0](aa), label: "a", color: C.fg },
+          { x, y: approx, color: 2 },
+          { x, y: exact, color: 1 },
+        ]}
+        overlay={({ sx, sy }) => (
+          <line x1={sx(x)} x2={sx(x)} y1={sy(exact)} y2={sy(approx)} stroke={C.bad} strokeWidth={2.5} strokeLinecap="round" />
+        )}
+      />
+    </Figure>
+  );
+}

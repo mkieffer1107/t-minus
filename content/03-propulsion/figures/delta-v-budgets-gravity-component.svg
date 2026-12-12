@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290">
+  <title>A rocket climbing along a curved flight path at a flight-path angle gamma above the local horizontal. Its thrust acceleration points along the path. The gravitational acceleration g points straight down and is resolved into g sin gamma, along the path and opposing the motion, and g cos gamma, across the path.</title>
+  <defs>
+    <marker id="ah-dvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-dvg-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <g transform="translate(0 -50)">
+    <line x1="60" y1="325" x2="660" y2="325" class="faint"/>
+    <path d="M194,325 A400,400 0 0 1 559,88" class="thin dot"/>
+    <text x="500" y="126" class="quiet">flight path</text>
+
+    <!-- local horizontal and the flight-path angle -->
+    <line x1="360" y1="160" x2="440" y2="160" class="faint dash"/>
+    <text x="448" y="164" class="quiet">local horizontal</text>
+    <path d="M405,160 A75,75 0 0 0 391.4,117" class="thin"/>
+    <text x="414" y="140" class="sym">γ</text>
+
+    <!-- the rocket, pointing along the path -->
+    <g transform="translate(330 160) rotate(-35)">
+      <path d="M-46,-9 L34,-9 L54,0 L34,9 L-46,9 Z" class="tone1 ink"/>
+      <path d="M-46,-5 L-56,-9 L-56,9 L-46,5" class="ink"/>
+      <line x1="60" y1="0" x2="125" y2="0" class="ink" marker-end="url(#ah-dvg)"/>
+    </g>
+    <text x="440" y="84" class="sym">F/m</text>
+
+    <!-- gravity and its two components -->
+    <line x1="268.9" y1="202.8" x2="330" y2="290" class="faint dash"/>
+    <line x1="391.1" y1="247.2" x2="330" y2="290" class="faint dash"/>
+    <line x1="330" y1="160" x2="330" y2="290" class="ink" marker-end="url(#ah-dvg)"/>
+    <line x1="330" y1="160" x2="268.9" y2="202.8" class="ink c1" marker-end="url(#ah-dvg-1)"/>
+    <line x1="330" y1="160" x2="391.1" y2="247.2" class="thin" marker-end="url(#ah-dvg)"/>
+    <circle cx="330" cy="160" r="2.5" class="solid"/>
+    <text x="330" y="308" text-anchor="middle" class="sym">g</text>
+    <text x="262" y="196" text-anchor="end" class="sym t1">g sin γ</text>
+    <text x="400" y="262" class="sym">g cos γ</text>
+  </g>
+</svg>

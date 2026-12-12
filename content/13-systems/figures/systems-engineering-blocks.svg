@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+  <title>Three reliability block diagrams. Series: three blocks in a chain, reliability R1 times R2 times R3. Parallel: two blocks side by side between the same two points, reliability one minus the product of their failure probabilities. Two-of-three voting: three identical units feeding a voter, reliability 3R squared minus 2R cubed.</title>
+
+  <!-- series -->
+  <text x="30" y="30" class="tag">series</text>
+  <path d="M30,70 L70,70 M130,70 L170,70 M230,70 L270,70 M330,70 L370,70" class="ink"/>
+  <g class="tone1 ink">
+    <rect x="70" y="52" width="60" height="36" rx="3"/>
+    <rect x="170" y="52" width="60" height="36" rx="3"/>
+    <rect x="270" y="52" width="60" height="36" rx="3"/>
+  </g>
+  <text x="100" y="75" text-anchor="middle" class="sym">R₁</text>
+  <text x="200" y="75" text-anchor="middle" class="sym">R₂</text>
+  <text x="300" y="75" text-anchor="middle" class="sym">R₃</text>
+  <text x="420" y="75"><tspan class="sym">R</tspan> = <tspan class="sym">R</tspan>₁<tspan class="sym">R</tspan>₂<tspan class="sym">R</tspan>₃</text>
+  <text x="420" y="92" class="quiet">every block must work</text>
+
+  <!-- parallel -->
+  <text x="30" y="135" class="tag">parallel</text>
+  <path d="M30,195 L120,195 M120,165 L120,225 M120,165 L170,165 M120,225 L170,225 M230,165 L280,165 M230,225 L280,225 M280,165 L280,225 M280,195 L370,195" class="ink"/>
+  <g class="tone1 ink">
+    <rect x="170" y="147" width="60" height="36" rx="3"/>
+    <rect x="170" y="207" width="60" height="36" rx="3"/>
+  </g>
+  <circle cx="120" cy="195" r="2.6" class="solid"/>
+  <circle cx="280" cy="195" r="2.6" class="solid"/>
+  <text x="200" y="170" text-anchor="middle" class="sym">R₁</text>
+  <text x="200" y="230" text-anchor="middle" class="sym">R₂</text>
+  <text x="420" y="200"><tspan class="sym">R</tspan> = 1 − (1 − <tspan class="sym">R</tspan>₁)(1 − <tspan class="sym">R</tspan>₂)</text>
+  <text x="420" y="217" class="quiet">any one block will do</text>
+
+  <!-- two of three -->
+  <text x="30" y="282" class="tag">two-of-three vote</text>
+  <path d="M30,340 L100,340 M100,300 L100,380 M100,300 L140,300 M100,340 L140,340 M100,380 L140,380 M200,300 L250,330 M200,340 L250,340 M200,380 L250,350 M310,340 L370,340" class="ink"/>
+  <circle cx="100" cy="340" r="2.6" class="solid"/>
+  <g class="tone1 ink">
+    <rect x="140" y="284" width="60" height="32" rx="3"/>
+    <rect x="140" y="324" width="60" height="32" rx="3"/>
+    <rect x="140" y="364" width="60" height="32" rx="3"/>
+  </g>
+  <text x="170" y="305" text-anchor="middle" class="sym">R</text>
+  <text x="170" y="345" text-anchor="middle" class="sym">R</text>
+  <text x="170" y="385" text-anchor="middle" class="sym">R</text>
+  <rect x="250" y="318" width="60" height="44" rx="3" class="tone2 ink"/>
+  <text x="280" y="337" text-anchor="middle" class="strong">voter</text>
+  <text x="280" y="352" text-anchor="middle" class="quiet">2 of 3</text>
+  <text x="420" y="345"><tspan class="sym">R</tspan> = 3<tspan class="sym">R</tspan>² − 2<tspan class="sym">R</tspan>³</text>
+  <text x="420" y="362" class="quiet">any two must work and agree</text>
+</svg>

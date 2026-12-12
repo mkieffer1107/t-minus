@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430">
+  <title>Two phasors drawn head to tail in the complex plane, both turned 20 degrees from their starting position: the first of length 3, the second of length 4 at right angles to it, and their sum of length 5. Dotted lines drop from each tip to the real axis, where the projections are labeled as the two measured signals and their sum.</title>
+  <defs>
+    <marker id="complex-numbers-phasor-sum-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="complex-numbers-phasor-sum-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <line x1="150" y1="340" x2="600" y2="340" class="faint" marker-end="url(#complex-numbers-phasor-sum-ah)"/>
+  <line x1="290" y1="348" x2="290" y2="30" class="faint" marker-end="url(#complex-numbers-phasor-sum-ah)"/>
+  <text x="600" y="332" class="quiet" text-anchor="end">real</text>
+  <text x="282" y="38" class="quiet" text-anchor="end">imaginary</text>
+  <line x1="459.1" y1="278.4" x2="459.1" y2="388" class="faint dot"/>
+  <line x1="377" y1="52.9" x2="377" y2="412" class="faint dot"/>
+  <line x1="290" y1="340" x2="290" y2="412" class="faint dot"/>
+  <path d="M449.7,281.8 L446.3,272.4 L455.7,269" class="thin"/>
+  <line x1="290" y1="340" x2="459.1" y2="278.4" class="ink" marker-end="url(#complex-numbers-phasor-sum-ah)"/>
+  <line x1="459.1" y1="278.4" x2="377" y2="52.9" class="ink" marker-end="url(#complex-numbers-phasor-sum-ah)"/>
+  <line x1="290" y1="340" x2="377" y2="52.9" class="ink c1" marker-end="url(#complex-numbers-phasor-sum-ah1)"/>
+  <path d="M338,340 A48,48 0 0 0 335.1,323.6" class="thin"/>
+  <text x="346" y="335" class="num">20°</text>
+  <text x="396.6" y="333.2" class="sym">3</text>
+  <text x="430.1" y="169.6" class="sym">4</text>
+  <text x="325" y="262" class="t1">sum, 5</text>
+  <line x1="290" y1="364" x2="459.1" y2="364" class="ink" marker-end="url(#complex-numbers-phasor-sum-ah)"/>
+  <text x="469.1" y="368">x₁ = 2.82</text>
+  <line x1="459.1" y1="388" x2="377" y2="388" class="ink" marker-end="url(#complex-numbers-phasor-sum-ah)"/>
+  <text x="469.1" y="392">x₂ = −1.37</text>
+  <line x1="290" y1="412" x2="377" y2="412" class="ink c1" marker-end="url(#complex-numbers-phasor-sum-ah1)"/>
+  <text x="469.1" y="416" class="t1">x₁ + x₂ = 1.45</text>
+</svg>

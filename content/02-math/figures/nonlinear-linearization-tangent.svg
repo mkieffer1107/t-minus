@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <title>A downward-curving parabola of rate of change against speed, starting at g on the vertical axis and crossing zero at v-star. A straight tangent line touches it at v-star with slope f-prime of v-star. On the horizontal axis, arrows on both sides of v-star point toward it.</title>
+  <defs><marker id="nonlinear-linearization-tangent-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="nonlinear-linearization-tangent-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker><marker id="nonlinear-linearization-tangent-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker></defs>
+
+  <line x1="90" y1="165" x2="606" y2="165" class="faint" marker-end="url(#nonlinear-linearization-tangent-ah)"/>
+  <line x1="90" y1="297" x2="90" y2="15" class="faint" marker-end="url(#nonlinear-linearization-tangent-ah)"/>
+  <text x="606" y="185" text-anchor="end">speed <tspan dx="2"> </tspan></text>
+  <text x="608" y="185" class="sym">v</text>
+  <text x="100" y="23" class="sym">dv/dt</text>
+  <text x="142" y="23">rate of change</text>
+  <path d="M90,47.3L96,47.3L102,47.4L108,47.6L114,47.9L120,48.2L126,48.7L132,49.2L138,49.7L144,50.4L150,51.1L156,51.9L162,52.8L168,53.8L174,54.8L180,55.9L186,57.1L192,58.4L198,59.7L204,61.1L210,62.6L216,64.2L222,65.9L228,67.6L234,69.4L240,71.3L246,73.2L252,75.3L258,77.4L264,79.6L270,81.8L276,84.2L282,86.6L288,89.1L294,91.7L300,94.3L306,97L312,99.8L318,102.7L324,105.7L330,108.7L336,111.8L342,115L348,118.3L354,121.6L360,125L366,128.5L372,132.1L378,135.8L384,139.5L390,143.3L396,147.2L402,151.1L408,155.1L414,159.3L420,163.4L426,167.7L432,172L438,176.5L444,181L450,185.5L456,190.2L462,194.9L468,199.7L474,204.6L480,209.5L486,214.6L492,219.7L498,224.8L504,230.1L510,235.4L516,240.9L522,246.3L528,251.9L534,257.6L540,263.3L546,269.1L552,275L558,280.9" class="ink"/>
+  <text x="82" y="51.3" text-anchor="end" class="sym">g</text>
+  <text x="174" y="37.3" class="sym">f = g − kv²</text>
+  <line x1="258" y1="48.6" x2="570" y2="269.7" class="ink c1"/>
+  <text x="578" y="273.7" class="t1">tangent line</text>
+  <text x="578" y="288.7" class="t1">slope</text>
+  <text x="616" y="288.7" class="sym t1">f′(v*)</text>
+  <circle cx="422.2" cy="165" r="3.5" class="solid"/>
+  <text x="422.2" y="187" text-anchor="middle" class="sym">v*</text>
+  <line x1="288" y1="165" x2="384" y2="165" class="ink c2" marker-end="url(#nonlinear-linearization-tangent-ah2)"/>
+  <line x1="558" y1="165" x2="462" y2="165" class="ink c2" marker-end="url(#nonlinear-linearization-tangent-ah2)"/>
+  <text x="336" y="185" text-anchor="middle" class="t2">speeds up</text>
+  <text x="510" y="155" text-anchor="middle" class="t2">slows down</text>
+
+</svg>

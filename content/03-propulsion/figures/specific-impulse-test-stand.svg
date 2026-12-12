@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310">
+  <title>A liquid rocket engine on a horizontal test stand. The engine is bolted to a thrust frame that rests on flexures; a load cell sits between the frame and a fixed concrete block and measures the thrust F. Oxidizer and fuel run from their tanks to the engine through separate lines, each with a flow meter, which together give the mass flow. Specific impulse is F divided by the mass flow times g0.</title>
+  <defs>
+    <marker id="sits-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <pattern id="sits-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+  </defs>
+
+  <!-- ground and the fixed block the stand reacts against -->
+  <rect x="20" y="272" width="340" height="10" fill="url(#sits-hatch)"/>
+  <line x1="20" y1="272" x2="360" y2="272" class="ink"/>
+  <rect x="30" y="150" width="40" height="122" fill="url(#sits-hatch)"/>
+  <rect x="30" y="150" width="40" height="122" class="ink"/>
+
+  <!-- load cell between block and thrust frame -->
+  <rect x="70" y="189" width="34" height="22" class="f1 wash"/>
+  <rect x="70" y="189" width="34" height="22" class="ink c1"/>
+  <text x="50" y="118" text-anchor="middle" class="strong">load cell</text>
+  <text x="50" y="134" text-anchor="middle">measures <tspan class="sym t1">F</tspan></text>
+  <line x1="72" y1="139" x2="84" y2="187" class="thin"/>
+
+  <!-- thrust frame on flexures -->
+  <rect x="104" y="150" width="14" height="100" class="tone2 ink"/>
+  <line x1="107" y1="250" x2="107" y2="272" class="thin"/>
+  <line x1="115" y1="250" x2="115" y2="272" class="thin"/>
+  <text x="124" y="266" class="quiet">thrust frame, on flexures</text>
+
+  <!-- engine: chamber, throat, bell open at the exit -->
+  <path d="M118,165 L210,165 L240,184 C270,175 305,158 340,148 L340,252 C305,242 270,225 240,216 L210,235 L118,235 Z" class="tone1"/>
+  <path d="M340,148 C305,158 270,175 240,184 L210,165 L118,165 L118,235 L210,235 L240,216 C270,225 305,242 340,252" class="ink"/>
+  <line x1="200" y1="200" x2="128" y2="200" class="ink c1" marker-end="url(#sits-ah)"/>
+  <text x="164" y="192" text-anchor="middle" class="sym t1">F</text>
+
+  <!-- exhaust -->
+  <line x1="340" y1="148" x2="440" y2="138" class="thin dash"/>
+  <line x1="340" y1="252" x2="440" y2="262" class="thin dash"/>
+  <text x="392" y="204" text-anchor="middle" class="quiet">exhaust</text>
+
+  <!-- tanks and feed lines -->
+  <rect x="190" y="20" width="110" height="40" rx="14" class="tone1 ink"/>
+  <text x="245" y="44" text-anchor="middle">oxidizer</text>
+  <rect x="330" y="20" width="90" height="40" rx="14" class="tone1 ink"/>
+  <text x="375" y="44" text-anchor="middle">fuel</text>
+  <path d="M240,60 L240,95 L150,95 L150,165" class="ink"/>
+  <path d="M375,60 L375,115 L180,115 L180,165" class="ink"/>
+
+  <!-- flow meters -->
+  <circle cx="200" cy="95" r="9" class="paper ink c1"/>
+  <path d="M194,89 L206,101 M194,101 L206,89" class="thin c1"/>
+  <text x="200" y="81" text-anchor="middle" class="sym t1">ṁ<tspan dy="3" font-size="9">ox</tspan></text>
+  <circle cx="300" cy="115" r="9" class="paper ink c1"/>
+  <path d="M294,109 L306,121 M294,121 L306,109" class="thin c1"/>
+  <text x="300" y="101" text-anchor="middle" class="sym t1">ṁ<tspan dy="3" font-size="9">fuel</tspan></text>
+  <text x="300" y="138" text-anchor="middle" class="quiet">flow meter in each line</text>
+
+  <!-- what is computed -->
+  <text x="480" y="190" class="sym">I<tspan dy="3" font-size="9">sp</tspan><tspan dy="-3"> = F / (ṁ g</tspan><tspan dy="3" font-size="9">0</tspan><tspan dy="-3">)</tspan></text>
+  <text x="480" y="212" class="sym">ṁ = ṁ<tspan dy="3" font-size="9">ox</tspan><tspan dy="-3"> + ṁ</tspan><tspan dy="3" font-size="9">fuel</tspan></text>
+  <text x="480" y="234" class="quiet">both read with the engine</text>
+  <text x="480" y="250" class="quiet">held at a steady setting</text>
+
+  <text x="660" y="300" text-anchor="end" class="quiet">not to scale</text>
+</svg>

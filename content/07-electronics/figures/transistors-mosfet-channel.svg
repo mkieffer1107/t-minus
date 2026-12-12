@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 264">
+  <title>Three cross-sections of an N-channel MOSFET: a p-type body with n-type source and drain islands, and a gate on a thin oxide between them. Gate at 0 V: no channel. Gate above threshold, small drain voltage: an even layer of electrons joins source to drain. Large drain voltage: the layer thins to nothing near the drain.</title>
+  <defs>
+    <marker id="transistorsmosfetchannel-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="transistorsmosfetchannel-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="transistorsmosfetchannel-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <text x="114" y="22" text-anchor="middle" class="strong">gate at 0 V</text>
+  <text x="114" y="38" text-anchor="middle" class="quiet">no channel</text>
+  <rect x="14" y="120" width="200" height="94" class="tone1 ink"/>
+  <path d="M22,120 L22,142 Q22,154 34,154 L64,154 Q76,154 76,142 L76,120" class="tone2 ink"/>
+  <path d="M152,120 L152,142 Q152,154 164,154 L194,154 Q206,154 206,142 L206,120" class="tone2 ink"/>
+  <text x="49" y="142" text-anchor="middle">n⁺</text>
+  <text x="179" y="142" text-anchor="middle">n⁺</text>
+  <text x="114" y="202" text-anchor="middle" class="quiet">p body</text>
+  <rect x="68" y="114" width="92" height="6" class="paper ink"/>
+  <rect x="68" y="96" width="92" height="18" class="tone2 ink"/>
+  <text x="114" y="109" text-anchor="middle">gate</text>
+  <line x1="49" y1="120" x2="49" y2="70" class="ink"/>
+  <circle cx="49" cy="70" r="2.6" class="solid"/>
+  <text x="49" y="62" text-anchor="middle">S</text>
+  <line x1="114" y1="96" x2="114" y2="70" class="ink"/>
+  <circle cx="114" cy="70" r="2.6" class="solid"/>
+  <text x="114" y="62" text-anchor="middle">G</text>
+  <line x1="179" y1="120" x2="179" y2="70" class="ink"/>
+  <circle cx="179" cy="70" r="2.6" class="solid"/>
+  <text x="179" y="62" text-anchor="middle">D</text>
+  <text x="114" y="234" text-anchor="middle">drain cut off by the</text>
+  <text x="114" y="250" text-anchor="middle">p body–n⁺ drain junction</text>
+  <text x="340" y="22" text-anchor="middle" class="strong">gate above threshold</text>
+  <text x="340" y="38" text-anchor="middle" class="quiet">small drain voltage</text>
+  <rect x="240" y="120" width="200" height="94" class="tone1 ink"/>
+  <path d="M248,120 L248,142 Q248,154 260,154 L290,154 Q302,154 302,142 L302,120" class="tone2 ink"/>
+  <path d="M378,120 L378,142 Q378,154 390,154 L420,154 Q432,154 432,142 L432,120" class="tone2 ink"/>
+  <text x="275" y="142" text-anchor="middle">n⁺</text>
+  <text x="405" y="142" text-anchor="middle">n⁺</text>
+  <text x="340" y="202" text-anchor="middle" class="quiet">p body</text>
+  <rect x="294" y="114" width="92" height="6" class="paper ink"/>
+  <rect x="294" y="96" width="92" height="18" class="tone2 ink"/>
+  <text x="340" y="109" text-anchor="middle">gate</text>
+  <line x1="275" y1="120" x2="275" y2="70" class="ink"/>
+  <circle cx="275" cy="70" r="2.6" class="solid"/>
+  <text x="275" y="62" text-anchor="middle">S</text>
+  <line x1="340" y1="96" x2="340" y2="70" class="ink"/>
+  <circle cx="340" cy="70" r="2.6" class="solid"/>
+  <text x="340" y="62" text-anchor="middle">G</text>
+  <line x1="405" y1="120" x2="405" y2="70" class="ink"/>
+  <circle cx="405" cy="70" r="2.6" class="solid"/>
+  <text x="405" y="62" text-anchor="middle">D</text>
+  <rect x="302" y="120" width="76" height="11" class="f1 wash"/>
+  <rect x="302" y="120" width="76" height="11" class="thin c1"/>
+  <circle cx="307" cy="125.5" r="2.4" class="f1"/>
+  <circle cx="315" cy="125.5" r="2.4" class="f1"/>
+  <circle cx="323" cy="125.5" r="2.4" class="f1"/>
+  <circle cx="331" cy="125.5" r="2.4" class="f1"/>
+  <circle cx="339" cy="125.5" r="2.4" class="f1"/>
+  <circle cx="347" cy="125.5" r="2.4" class="f1"/>
+  <circle cx="355" cy="125.5" r="2.4" class="f1"/>
+  <circle cx="363" cy="125.5" r="2.4" class="f1"/>
+  <circle cx="371" cy="125.5" r="2.4" class="f1"/>
+  <text x="340" y="240" text-anchor="middle" class="t1">an even channel of</text>
+  <text x="340" y="256" text-anchor="middle" class="t1">electrons: a resistor</text>
+  <text x="566" y="22" text-anchor="middle" class="strong">gate above threshold</text>
+  <text x="566" y="38" text-anchor="middle" class="quiet">large drain voltage</text>
+  <rect x="466" y="120" width="200" height="94" class="tone1 ink"/>
+  <path d="M474,120 L474,142 Q474,154 486,154 L516,154 Q528,154 528,142 L528,120" class="tone2 ink"/>
+  <path d="M604,120 L604,142 Q604,154 616,154 L646,154 Q658,154 658,142 L658,120" class="tone2 ink"/>
+  <text x="501" y="142" text-anchor="middle">n⁺</text>
+  <text x="631" y="142" text-anchor="middle">n⁺</text>
+  <text x="566" y="202" text-anchor="middle" class="quiet">p body</text>
+  <rect x="520" y="114" width="92" height="6" class="paper ink"/>
+  <rect x="520" y="96" width="92" height="18" class="tone2 ink"/>
+  <text x="566" y="109" text-anchor="middle">gate</text>
+  <line x1="501" y1="120" x2="501" y2="70" class="ink"/>
+  <circle cx="501" cy="70" r="2.6" class="solid"/>
+  <text x="501" y="62" text-anchor="middle">S</text>
+  <line x1="566" y1="96" x2="566" y2="70" class="ink"/>
+  <circle cx="566" cy="70" r="2.6" class="solid"/>
+  <text x="566" y="62" text-anchor="middle">G</text>
+  <line x1="631" y1="120" x2="631" y2="70" class="ink"/>
+  <circle cx="631" cy="70" r="2.6" class="solid"/>
+  <text x="631" y="62" text-anchor="middle">D</text>
+  <path d="M528,120 L592,120 L528,131 Z" class="f1 wash"/>
+  <path d="M528,120 L592,120 L528,131 Z" class="thin c1"/>
+  <circle cx="533" cy="125.1" r="2.4" class="f1"/>
+  <circle cx="541" cy="124.4" r="2.4" class="f1"/>
+  <circle cx="549" cy="123.7" r="2.4" class="f1"/>
+  <circle cx="557" cy="123" r="2.4" class="f1"/>
+  <circle cx="565" cy="122.3" r="2.4" class="f1"/>
+  <text x="566" y="240" text-anchor="middle" class="t1">thins toward the drain</text>
+  <text x="566" y="256" text-anchor="middle" class="t1">and pinches off</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370">
+  <title>Three insulated cylinders of air with the piston at volumes V, 2V and 4V. The pressure falls from 10 to 3.8 to 1.4 bar and the temperature from 300 to 227 to 172 kelvin. An isothermal expansion would have left 5.0 and 2.5 bar.</title>
+  <defs>
+    <pattern id="thermo-processes-adiabatic-piston-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+  </defs>
+  <rect x="75" y="240" width="110" height="50" class="f2 wash"/>
+  <rect x="75" y="228" width="110" height="12" class="tone2 ink"/>
+  <line x1="130" y1="228" x2="130" y2="200" class="ink"/>
+  <rect x="63" y="66" width="12" height="236" fill="url(#thermo-processes-adiabatic-piston-hatch)"/>
+  <rect x="185" y="66" width="12" height="236" fill="url(#thermo-processes-adiabatic-piston-hatch)"/>
+  <rect x="75" y="290" width="110" height="12" fill="url(#thermo-processes-adiabatic-piston-hatch)"/>
+  <path d="M75,66 L75,290 L185,290 L185,66" class="ink"/>
+  <text x="130" y="270" text-anchor="middle" class="sym">V</text>
+  <text x="130" y="324" text-anchor="middle" class="t1"><tspan class="sym">p</tspan> = 10 bar</text>
+  <text x="130" y="340" text-anchor="middle" class="t1"><tspan class="sym">T</tspan> = 300 K</text>
+  <rect x="285" y="190" width="110" height="100" class="f2 wash"/>
+  <rect x="285" y="178" width="110" height="12" class="tone2 ink"/>
+  <line x1="340" y1="178" x2="340" y2="150" class="ink"/>
+  <rect x="273" y="66" width="12" height="236" fill="url(#thermo-processes-adiabatic-piston-hatch)"/>
+  <rect x="395" y="66" width="12" height="236" fill="url(#thermo-processes-adiabatic-piston-hatch)"/>
+  <rect x="285" y="290" width="110" height="12" fill="url(#thermo-processes-adiabatic-piston-hatch)"/>
+  <path d="M285,66 L285,290 L395,290 L395,66" class="ink"/>
+  <text x="340" y="245" text-anchor="middle" class="sym">2V</text>
+  <text x="340" y="324" text-anchor="middle" class="t1"><tspan class="sym">p</tspan> = 3.8 bar</text>
+  <text x="340" y="340" text-anchor="middle" class="t1"><tspan class="sym">T</tspan> = 227 K</text>
+  <text x="340" y="356" text-anchor="middle" class="quiet">isothermal: 5.0 bar</text>
+  <rect x="495" y="90" width="110" height="200" class="f2 wash"/>
+  <rect x="495" y="78" width="110" height="12" class="tone2 ink"/>
+  <line x1="550" y1="78" x2="550" y2="50" class="ink"/>
+  <rect x="483" y="66" width="12" height="236" fill="url(#thermo-processes-adiabatic-piston-hatch)"/>
+  <rect x="605" y="66" width="12" height="236" fill="url(#thermo-processes-adiabatic-piston-hatch)"/>
+  <rect x="495" y="290" width="110" height="12" fill="url(#thermo-processes-adiabatic-piston-hatch)"/>
+  <path d="M495,66 L495,290 L605,290 L605,66" class="ink"/>
+  <text x="550" y="195" text-anchor="middle" class="sym">4V</text>
+  <text x="550" y="324" text-anchor="middle" class="t1"><tspan class="sym">p</tspan> = 1.4 bar</text>
+  <text x="550" y="340" text-anchor="middle" class="t1"><tspan class="sym">T</tspan> = 172 K</text>
+  <text x="550" y="356" text-anchor="middle" class="quiet">isothermal: 2.5 bar</text>
+  <text x="24" y="30" class="quiet">insulated walls: no heat in or out; air, γ = 1.4</text>
+</svg>

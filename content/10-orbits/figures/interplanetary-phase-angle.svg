@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+  <title>The geometry of a Hohmann launch to Mars, seen from above the Sun. At launch the Earth is at the start of a half-ellipse that reaches the orbit of Mars on the far side of the Sun, 180 degrees around. The flight takes 259 days, in which Mars moves 136 degrees along its orbit, so at launch Mars must already be 44 degrees ahead of the Earth. By the time the spacecraft arrives, the Earth has moved about 255 degrees around its own orbit.</title>
+  <defs>
+    <marker id="pha-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="pha-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="pha-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <circle cx="330" cy="222" r="108" class="faint"/>
+  <circle cx="330" cy="222" r="164.6" class="faint"/>
+  <circle cx="330" cy="222" r="9" class="tone2 ink"/>
+  <text x="330" y="248" text-anchor="middle" class="quiet">Sun</text>
+  <!-- radial reference lines -->
+  <line x1="330" y1="222" x2="504.6" y2="222" class="faint dash"/>
+  <line x1="330" y1="222" x2="447.8" y2="107.0" class="faint dash"/>
+  <line x1="330" y1="222" x2="165.4" y2="222" class="faint dash"/>
+  <path d="M378.0,222.0 A48.0,48.0 0 0 0 364.4,188.5" class="thin"/>
+  <text x="385.6" y="203.5" class="num">44°</text>
+  <!-- transfer and the motion of Mars -->
+  <path d="M438.0,222.0 L437.8,215.0 L437.3,208.1 L436.3,201.1 L435.0,194.3 L433.4,187.5 L431.3,180.8 L428.9,174.2 L426.2,167.8 L423.1,161.5 L419.7,155.3 L416.0,149.4 L412.0,143.6 L407.6,138.1 L403.0,132.8 L398.1,127.7 L392.9,122.9 L387.5,118.4 L381.8,114.1 L375.9,110.2 L369.9,106.5 L363.6,103.2 L357.1,100.2 L350.5,97.5 L343.8,95.2 L337.0,93.2 L330.0,91.6 L323.0,90.3 L316.0,89.4 L308.8,88.9 L301.7,88.7 L294.6,88.9 L287.5,89.4 L280.4,90.3 L273.4,91.6 L266.4,93.2 L259.6,95.2 L252.9,97.5 L246.3,100.2 L239.8,103.2 L233.6,106.5 L227.5,110.2 L221.6,114.1 L215.9,118.4 L210.5,122.9 L205.3,127.7 L200.4,132.8 L195.8,138.1 L191.4,143.6 L187.4,149.4 L183.7,155.3 L180.3,161.5 L177.2,167.8 L174.5,174.2 L172.1,180.8 L170.1,187.5 L168.4,194.3 L167.1,201.1 L166.2,208.1 L165.6,215.0 L165.4,222.0" class="ink c1" marker-end="url(#pha-ah1)"/>
+  <path d="M443.2,91.7 A172.6,172.6 0 0 0 157.8,210.0" class="ink c2 dot" marker-end="url(#pha-ah2)"/>
+  <text x="260.1" y="45.0" text-anchor="middle" class="t2">Mars moves 136° in 259 days</text>
+  <text x="301.7" y="110" text-anchor="middle" class="t1">spacecraft: 180°</text>
+  <!-- bodies -->
+  <circle cx="438.0" cy="222.0" r="6" class="tone1 ink"/>
+  <circle cx="447.8" cy="107.0" r="5" class="tone1 ink"/>
+  <circle cx="165.4" cy="222.0" r="5" class="tone1 ink"/>
+  <circle cx="302.6" cy="326.5" r="6" class="paper thin dash"/>
+  <text x="428" y="242" text-anchor="end">Earth at launch</text>
+  <text x="459.8" y="111.0">Mars at launch</text>
+  <text x="156" y="244" text-anchor="end">Mars at arrival</text>
+  <text x="314.6" y="342.5" class="quiet">Earth at arrival</text>
+</svg>

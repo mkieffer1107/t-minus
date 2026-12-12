@@ -1,0 +1,346 @@
+# Glossary entries for the orbits-2 batch: manoeuvres, plane changes, launch windows,
+# rendezvous and perturbations. See AUTHORING.md → Glossary.
+
+# ── orbital-maneuvers ──────────────────────────────────────────────
+
+- id: impulsive-maneuver
+  term: impulsive maneuver
+  aka: [impulsive burn]
+  kind: method
+  short: |
+    The approximation that a burn changes a spacecraft's velocity instantly while its position stays fixed. It is a good approximation whenever the burn is short compared with the orbital period.
+  long: |
+    Most orbital burns last seconds to minutes, while most orbits take hours. If each burn is treated as a sudden change $\Delta\mathbf{v}$ at a fixed point, the new orbit follows from the old position and the new velocity through the [[vis-viva-equation]].
+
+    The approximation fails for long, low-thrust burns (ion engines, which spiral outward) and for long chemical burns deep in a gravity well, where the burn is spread along the orbit and some $\Delta v$ is lost to finite-burn effects.
+  see: [hohmann-transfer, delta-v]
+
+- id: prograde
+  term: prograde
+  kind: term
+  short: |
+    Along the direction of the spacecraft's velocity. A prograde burn adds orbital energy and raises the opposite side of the orbit. (For a whole orbit, "prograde" also means circulating the same way the planet spins.)
+  see: [retrograde, impulsive-maneuver]
+
+- id: retrograde
+  term: retrograde
+  kind: term
+  short: |
+    Against the direction of the spacecraft's velocity. A retrograde burn removes orbital energy and lowers the opposite side of the orbit. (For a whole orbit, "retrograde" means inclination above 90°, circulating against the planet's spin.)
+  see: [prograde]
+
+- id: transfer-orbit
+  term: transfer orbit
+  kind: term
+  short: |
+    An intermediate orbit used only to travel from one orbit to another. It is usually an ellipse that touches both, entered with one burn and left with another.
+  see: [hohmann-transfer, geostationary-transfer-orbit]
+
+- id: hohmann-transfer
+  term: Hohmann transfer
+  kind: method
+  short: |
+    The two-burn transfer between coplanar circular orbits along half of an ellipse that is tangent to both. It is the cheapest two-impulse transfer, and the reference against which other transfers are costed.
+  long: |
+    With $a_t = (r_1 + r_2)/2$:
+
+    $$\Delta v_1 = \sqrt{\frac{\mu}{r_1}}\left(\sqrt{\frac{2 r_2}{r_1 + r_2}} - 1\right), \qquad \Delta v_2 = \sqrt{\frac{\mu}{r_2}}\left(1 - \sqrt{\frac{2 r_1}{r_1 + r_2}}\right), \qquad t = \pi\sqrt{\frac{a_t^3}{\mu}}$$
+
+    Both burns are [[prograde]] when going up and [[retrograde]] when going down. From a 400 km orbit to geostationary radius it costs about $2.40 + 1.46 = 3.85\,\text{km/s}$ and takes 5.3 hours. Walter Hohmann published it in 1925. For radius ratios above about 12–16 a [[bi-elliptic-transfer]] is slightly cheaper.
+  see: [transfer-orbit, bi-elliptic-transfer, vis-viva-equation]
+
+- id: bi-elliptic-transfer
+  term: bi-elliptic transfer
+  kind: method
+  short: |
+    A three-burn transfer between circular orbits that first overshoots to a distant apoapsis, adjusts there cheaply, and falls back to the target. It costs less than a Hohmann transfer only when the target radius exceeds about 12–16 times the starting radius, and takes much longer.
+  long: |
+    Burn 1 raises apoapsis to $r_b > r_2$; burn 2, at $r_b$, raises periapsis to $r_2$; burn 3, at $r_2$, is retrograde and circularizes. It is cheaper than a [[hohmann-transfer]] for any $r_b > r_2$ once $r_2/r_1 > 15.58$, and for large enough $r_b$ once $r_2/r_1 > 11.94$. The saving is a few percent at most.
+  see: [hohmann-transfer]
+
+- id: apogee-kick
+  term: apogee kick
+  aka: [apogee kick motor, apogee burn, AKM, circularization burn]
+  kind: term
+  short: |
+    The burn at apoapsis of a transfer orbit that circularizes the spacecraft at the higher altitude. For GEO satellites it is about 1.5 km/s, and it is often combined with a plane change.
+  long: |
+    It was formerly made by a solid apogee kick motor inside the satellite, and is now usually made by a liquid apogee engine, sometimes as several burns at successive apogees. From GTO it is the second burn of a [[hohmann-transfer]], usually combined with the remaining inclination change into a single [[combined-maneuver]].
+  see: [hohmann-transfer, geostationary-transfer-orbit]
+
+# ── oberth-plane-changes ───────────────────────────────────────────
+
+- id: oberth-effect
+  term: Oberth effect
+  kind: law
+  short: |
+    A burn adds more orbital energy the faster the spacecraft is already moving, because $d\varepsilon = \mathbf v\cdot d\mathbf v$. Burns are therefore worth most at periapsis, deep in a gravity well.
+  long: |
+    In an impulsive burn the radius does not change, so only the kinetic energy changes:
+
+    $$\Delta\varepsilon = v\,\Delta v + \tfrac12\Delta v^2$$
+
+    On departure from a planet, $v_\infty = \sqrt{(v + \Delta v)^2 - v_\text{esc}^2}$ at the burn radius. Starting from escape speed 400 km above the Earth ($10.85\,\text{km/s}$), a 1 km/s burn gives $v_\infty \approx 4.8\,\text{km/s}$, nearly five times what the same burn would give far away.
+
+    Energy is still conserved: propellant carried deep into the well and burned there is left behind with less kinetic energy than it had. The effect is named after Hermann Oberth, who described it in 1929.
+  see: [hyperbolic-excess-velocity, specific-orbital-energy]
+
+- id: plane-change
+  term: plane change
+  aka: [inclination change]
+  kind: term
+  short: |
+    A burn that rotates the orbital plane by turning the velocity vector. A pure plane change costs $2v\sin(\Delta i/2)$, about 130 m/s per degree in low Earth orbit, so it is made where the speed is lowest.
+  long: |
+    $$\Delta v = 2v\sin\frac{\Delta i}{2}$$
+
+    The burn must be made where the old and new planes intersect (on the line of nodes). In a 400 km orbit a rotation of 28.5° costs 3.78 km/s, and a rotation of 60° costs the whole orbital speed. Large changes are cheaper at the apoapsis of an elliptical orbit, and cheapest when combined with another burn (a [[combined-maneuver]]).
+  see: [combined-maneuver, inclination, vector-delta-v]
+
+- id: combined-maneuver
+  term: combined maneuver
+  aka: [combined burn]
+  kind: method
+  short: |
+    One burn that changes speed and plane at the same time. Its cost is the third side of the velocity triangle, which is never more than the cost of making the two changes separately.
+  long: |
+    With speeds $v_1$ before and $v_2$ after and an angle $\Delta i$ between the velocities,
+
+    $$\Delta v = \sqrt{v_1^2 + v_2^2 - 2v_1v_2\cos\Delta i}$$
+
+    The classic case is the GTO apogee burn: from Cape Canaveral (28.5°) it costs about 1.82 km/s, against 2.97 km/s for circularising and then rotating the plane separately.
+  see: [plane-change, apogee-kick, vector-delta-v]
+
+- id: geostationary-transfer-orbit
+  term: geostationary transfer orbit
+  aka: [GTO]
+  kind: term
+  short: |
+    The elliptical orbit most geostationary satellites are launched into: perigee a few hundred kilometers up, apogee near 35,786 km altitude, inclination set by the launch site. The satellite completes the transfer with its own apogee burn.
+  long: |
+    A GTO is the first half of a [[hohmann-transfer]] from low orbit to GEO, flown by the launch vehicle. The satellite's [[apogee-kick]] then circularises and removes the inclination in one [[combined-maneuver]], which costs about 1.5 km/s from a near-equatorial site such as Kourou and about 1.8 km/s from Cape Canaveral. Launch-vehicle providers often quote GTO capability "at 1,800 m/s to GEO" or similar, meaning the Δv the satellite still has to supply.
+  see: [hohmann-transfer, apogee-kick, combined-maneuver]
+
+- id: vector-delta-v
+  term: vector Δv
+  kind: term
+  short: |
+    The velocity change a burn must supply is the vector difference between the present velocity and the desired one. Its cost depends on the angle between them as well as on the change in speed.
+  long: |
+    $\Delta v = |\mathbf v_2 - \mathbf v_1|$. Moving between two velocities of equal size can be very expensive if they point in different directions: rotating $7.67\,\text{km/s}$ by 60° costs $7.67\,\text{km/s}$. The law of cosines turns this into $\Delta v^2 = v_1^2 + v_2^2 - 2v_1v_2\cos\theta$.
+  see: [plane-change, combined-maneuver, delta-v]
+
+# ── launch-windows ─────────────────────────────────────────────────
+
+- id: launch-window
+  term: launch window
+  kind: term
+  short: |
+    The span of time in which a launch can reach its target orbit or trajectory within the vehicle's performance. It may be an instant (rendezvous), several hours (many Earth orbits) or some weeks every couple of years (planetary missions).
+  long: |
+    For a target orbital plane, the window opens when the Earth's rotation carries the launch site through the plane, which happens twice a day if the inclination exceeds the latitude of the site. Rendezvous missions need the plane exactly and have an [[instantaneous-window]]; missions that need only the inclination have long windows, limited by lighting, weather and the availability of the range. Interplanetary windows recur every synodic period of the two planets. A launch "period" is the set of days on which a window exists.
+  see: [instantaneous-window, launch-azimuth]
+
+- id: launch-azimuth
+  term: launch azimuth
+  kind: equation
+  short: |
+    The compass heading of a launch at orbit insertion, measured clockwise from north. From latitude $\varphi$, reaching inclination $i$ needs $\sin\beta = \cos i/\cos\varphi$ (inertial azimuth).
+  long: |
+    $$\cos i = \cos\varphi\,\sin\beta$$
+
+    Due east ($\beta = 90°$) gives the minimum inclination $i = \varphi$. Each reachable inclination has two azimuths, $\beta$ and $180° - \beta$ (north-east and south-east). For the ISS ($51.64°$) from Cape Canaveral ($28.5°$), $\beta \approx 44.9°$. Relative to the rotating ground the rocket aims a little further from east, because the Earth's eastward surface speed $\omega_E R\cos\varphi$ must be subtracted as a vector.
+  see: [launch-window, inclination]
+
+- id: parking-orbit
+  term: parking orbit
+  kind: term
+  short: |
+    A temporary low circular orbit where a vehicle coasts between launch and its next major burn, so that the burn can be made at the best place rather than wherever the ascent ended.
+  see: [direct-ascent, geostationary-transfer-orbit]
+
+- id: direct-ascent
+  term: direct ascent
+  kind: method
+  short: |
+    Flying from launch straight into the target orbit or transfer trajectory without coasting in a parking orbit. It is simpler and quicker, but it ties the place and timing of the burn to the time of launch.
+  see: [parking-orbit, launch-window]
+
+- id: instantaneous-window
+  term: instantaneous window
+  aka: [instantaneous launch window]
+  kind: term
+  short: |
+    A launch window of essentially zero length: the vehicle must lift off at a planned second, because any delay rotates the site out of the target orbital plane. Typical for rendezvous with a space station.
+  long: |
+    The Earth turns $0.25°$ per minute, so each minute of delay shifts the node of the new orbit by that amount. For the ISS this is roughly $0.2°$ of plane angle per minute, or about 26 m/s of plane change in LEO. Launch vehicles can absorb small errors by steering sideways during the ascent, at a cost in payload.
+  see: [launch-window, plane-change]
+
+# ── rendezvous ─────────────────────────────────────────────────────
+
+- id: orbital-rendezvous
+  term: orbital rendezvous
+  aka: [rendezvous]
+  kind: term
+  short: |
+    Bringing two spacecraft to the same place at the same time with the same velocity. The orbit plane is matched at launch, the angle between them is closed with phasing orbits, and the final approach is flown in the target's frame.
+  see: [phasing-orbit, clohessy-wiltshire-equations, proximity-operations]
+
+- id: phasing-orbit
+  term: phasing orbit
+  kind: method
+  short: |
+    A temporary orbit with a slightly different period, used to change a spacecraft's position along its orbit relative to a target. To catch up, the chaser drops into a lower orbit with a shorter period; to fall back, it goes higher.
+  long: |
+    To close an angle $\theta$ on a target ahead in $k$ laps, starting and ending at the same point,
+
+    $$T_\text{ph} = T\left(1 - \frac{\theta}{2\pi k}\right), \qquad a_\text{ph} = \left(\frac{\mu T_\text{ph}^2}{4\pi^2}\right)^{1/3}$$
+
+    One burn enters the phasing orbit and an equal and opposite burn leaves it. With more laps the burns are cheaper and the phasing orbit lies closer to the original one.
+  see: [orbital-rendezvous, synodic-period]
+
+- id: synodic-period
+  term: synodic period
+  kind: equation
+  short: |
+    The time one orbiting body takes to lap another, after which the same relative geometry recurs. For circular orbits it is $2\pi/|n_1 - n_2|$.
+  long: |
+    $$T_\text{syn} = \frac{2\pi}{|n_1 - n_2|} = \frac{1}{|1/T_1 - 1/T_2|}$$
+
+    For two spacecraft it sets how long a lower one takes to catch a higher one. For planets it sets how often launch windows recur: Earth and Mars return to the same alignment every 780 days, about 26 months.
+  see: [phasing-orbit, mean-motion]
+
+- id: lvlh-frame
+  term: LVLH frame
+  aka: [local vertical local horizontal, Hill frame, RSW frame]
+  kind: term
+  short: |
+    A frame centered on a target spacecraft that rotates with its orbit, with one axis radial (the R-bar), one along the velocity (the V-bar) and one normal to the orbit plane. Relative motion near the target is described in it.
+  long: |
+    In this course $x$ points radially outward, $y$ along-track and $z$ along the orbit normal. Conventions vary (NASA's ISS documents, for instance, point one axis toward the Earth), so the labels on any diagram should be checked. Because the frame rotates at the orbital rate $n$, motion in it shows Coriolis and centrifugal effects, which the [[clohessy-wiltshire-equations]] capture.
+  see: [clohessy-wiltshire-equations, v-bar-approach, rotating-frame]
+
+- id: clohessy-wiltshire-equations
+  term: Clohessy–Wiltshire equations
+  aka: [CW equations, Hill's equations, Hill–Clohessy–Wiltshire equations]
+  kind: equation
+  formula: '\ddot x - 2n\dot y - 3n^2 x = 0,\ \ \ddot y + 2n\dot x = 0,\ \ \ddot z + n^2 z = 0'
+  short: |
+    Linear equations for the motion of a spacecraft near a target in a circular orbit, written in the target's rotating LVLH frame. They explain why a spacecraft that thrusts toward a target drifts away from it.
+  long: |
+    With $x$ radial, $y$ along-track, $z$ out of plane and $n$ the target's mean motion,
+
+    $$\ddot x - 2n\dot y - 3n^2 x = 0, \qquad \ddot y + 2n\dot x = 0, \qquad \ddot z + n^2 z = 0$$
+
+    The main free-drift solutions are these: a circular orbit $\Delta x$ lower drifts ahead by $3\pi\Delta x$ per orbit; a prograde impulse $\Delta v$ climbs to $4\Delta v/n$ and drifts back $6\pi\Delta v/n$ per orbit; a radial impulse produces a closed 2:1 ellipse. The equations are linearized: they drop terms of relative size $\rho/r$ and treat the V-bar as a straight line, so they hold for separations much smaller than the orbit radius, in practice a few tens of kilometers. Clohessy and Wiltshire published them in 1960, following G. W. Hill's lunar theory.
+  see: [lvlh-frame, orbital-rendezvous]
+
+- id: proximity-operations
+  term: proximity operations
+  aka: [prox ops, RPO]
+  kind: term
+  short: |
+    Spacecraft operations within a few kilometers of another object, such as final approach, station-keeping, fly-arounds, docking or capture. They are flown slowly, with approach corridors, hold points and passively safe trajectories.
+  see: [v-bar-approach, orbital-rendezvous]
+
+- id: v-bar-approach
+  term: V-bar approach
+  kind: method
+  short: |
+    A final approach along the target's direction of flight. Every point on the V-bar is an equilibrium, so the chaser can hold at any distance without thrust; it closes with small along-track pushes trimmed by radial burns.
+  long: |
+    Its counterpart, the R-bar approach, rises toward the target from directly below. Holding position there needs continuous thrust, but the motion is braked by the dynamics, and a chaser that stops thrusting drifts away ahead and below rather than into the target.
+  see: [lvlh-frame, proximity-operations, clohessy-wiltshire-equations]
+
+# ── perturbations ──────────────────────────────────────────────────
+
+- id: orbital-perturbation
+  term: orbital perturbation
+  aka: [perturbation]
+  kind: term
+  short: |
+    Any acceleration on an orbiting body other than the point-mass gravity of the central body, such as the planet's oblateness, air drag, the pull of other bodies and the pressure of sunlight. Perturbations make real orbits drift away from fixed conics.
+  long: |
+    Their effects are classed as **secular**, growing steadily (nodal regression, drag decay), or **periodic**, oscillating over an orbit or longer. Rough sizes at 400 km are: the Earth's oblateness $\sim10^{-2}\,\text{m/s}^2$, drag $\sim10^{-6}$, the tides of the Moon and Sun $\sim10^{-6}$, sunlight pressure $\sim10^{-7}$. In GEO the Moon and Sun matter as much as oblateness, and drag is absent.
+  see: [j2-perturbation, orbital-decay, station-keeping]
+
+- id: j2-perturbation
+  term: J₂ perturbation
+  aka: [J2, oblateness, "J_2"]
+  kind: term
+  short: |
+    The effect of a planet's equatorial bulge on orbits, measured by the coefficient $J_2$ (for the Earth, $1.0826\times10^{-3}$). It turns the orbit plane (nodal regression) and rotates the ellipse within it, without changing the orbit's size on average.
+  long: |
+    $J_2$ is the leading term, beyond the point mass, in the expansion of a spinning planet's gravity field. Its orbit-averaged effects are
+
+    $$\dot\Omega = -\tfrac32 J_2\left(\tfrac{R}{p}\right)^2 n\cos i, \qquad \dot\omega = \tfrac34 J_2\left(\tfrac{R}{p}\right)^2 n\,(4 - 5\sin^2 i)$$
+
+    where $R$ is the equatorial radius. Mars has $J_2 \approx 1.96\times10^{-3}$.
+  see: [nodal-regression, apsidal-rotation, sun-synchronous-orbit]
+
+- id: nodal-regression
+  term: nodal regression
+  aka: [nodal precession, precession of the node]
+  kind: equation
+  short: |
+    The slow turning of an orbit's line of nodes caused by the planet's equatorial bulge, westward for prograde orbits. It is about 5° a day for the ISS and zero for polar orbits.
+  long: |
+    $$\frac{d\Omega}{dt} = -\frac32 J_2\left(\frac{R}{p}\right)^2 n\cos i$$
+
+    Averaged over an orbit, the bulge exerts a torque on the orbit's angular momentum, which precesses like a gyroscope. Retrograde orbits ($\cos i < 0$) precess eastward, and this is what makes [[sun-synchronous-orbit|Sun-synchronous orbits]] possible.
+  see: [j2-perturbation, right-ascension-of-ascending-node, sun-synchronous-orbit]
+
+- id: sun-synchronous-orbit
+  term: Sun-synchronous orbit
+  aka: [SSO, heliosynchronous orbit]
+  kind: term
+  short: |
+    An orbit whose plane turns eastward by 0.9856° a day, once a year, so that it keeps a fixed angle to the Sun and passes over each latitude at the same local solar time. In low Earth orbit it needs an inclination of about 97° to 99°.
+  long: |
+    The inclination follows from setting the nodal regression equal to the Sun's apparent motion:
+
+    $$-\frac32 J_2\left(\frac{R}{a}\right)^2 n\cos i = \frac{2\pi}{365.24\,\text{days}}$$
+
+    At 700 km this gives $i \approx 98.2°$. The local time of the ascending node is chosen at launch: mid-morning orbits for imaging, dawn–dusk orbits for nearly continuous sunlight. Because these orbits are retrograde, they cost extra launch $\Delta v$.
+  see: [nodal-regression, j2-perturbation]
+
+- id: apsidal-rotation
+  term: apsidal rotation
+  aka: [apsidal precession, rotation of the line of apsides]
+  kind: equation
+  short: |
+    The slow turning of an elliptical orbit's line of apsides within its plane, that is, a drift of the argument of periapsis, caused mainly by the planet's oblateness.
+  long: |
+    $$\frac{d\omega}{dt} = \frac34 J_2\left(\frac{R}{p}\right)^2 n\,(4 - 5\sin^2 i)$$
+
+    The rotation is forward below the [[critical-inclination]] of 63.4° and backward above it. High eccentricity strengthens it, through the small semi-latus rectum $p$.
+  see: [critical-inclination, argument-of-periapsis, j2-perturbation]
+
+- id: critical-inclination
+  term: critical inclination
+  kind: term
+  short: |
+    The inclination, 63.4° (or 116.6°), at which a planet's oblateness stops rotating the line of apsides, because $4 - 5\sin^2 i = 0$. Molniya orbits use it to keep their apogee over the northern hemisphere.
+  see: [apsidal-rotation, j2-perturbation]
+
+- id: orbital-decay
+  term: orbital decay
+  kind: equation
+  short: |
+    The gradual lowering of an orbit by atmospheric drag. For a near-circular orbit $\dot a = -\rho\sqrt{\mu a}/\beta$. The satellite speeds up as it sinks, and the decay accelerates as the air grows denser.
+  long: |
+    From the rate of energy loss to drag, $\dot\varepsilon = -\rho v^3/2\beta$, and $\varepsilon = -\mu/2a$,
+
+    $$\frac{da}{dt} = -\frac{\rho\sqrt{\mu a}}{\beta}$$
+
+    where $\beta = m/(C_D A)$ is the [[ballistic-coefficient]]. The density above 200 km varies about tenfold with solar activity, so predicted lifetimes are uncertain by factors of a few. The ISS, at about 400 km, loses of order 50 to 150 m a day.
+  see: [ballistic-coefficient, station-keeping, orbital-perturbation]
+
+- id: station-keeping
+  term: station-keeping
+  kind: method
+  short: |
+    Small, regular burns that hold a spacecraft in its intended orbit or position against perturbations: drag make-up in low orbit, control of inclination and longitude in GEO, or holding a position near another spacecraft.
+  long: |
+    Typical budgets are roughly 20 m/s a year of reboost for the ISS (more near solar maximum) and about 50 m/s a year for a geostationary satellite, mostly to cancel the tilting of its orbit by the Moon and Sun. A satellite's useful life usually ends when its station-keeping propellant runs out.
+  see: [orbital-decay, orbital-perturbation]

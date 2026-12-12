@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+  <title>Concentric circles around the origin of the u1, u2 plane, the contours of the cost. A straight line, the constraint, crosses the outer circles and touches one circle of radius root 5 at the point (1, 2). At that point an arrow for the gradient of f points outward along the radius, and an arrow for the gradient of g points the same way, perpendicular to the line.</title>
+  <defs><marker id="optimization-lagrange-tangent-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="optimization-lagrange-tangent-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker><marker id="optimization-lagrange-tangent-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker></defs>
+
+  <line x1="100" y1="300" x2="485.8" y2="300" class="faint" marker-end="url(#optimization-lagrange-tangent-ah)"/>
+  <line x1="120" y1="320" x2="120" y2="21" class="faint" marker-end="url(#optimization-lagrange-tangent-ah)"/>
+  <text x="485.8" y="320" text-anchor="end" class="sym">u₁</text>
+  <text x="110" y="29" text-anchor="end" class="sym">u₂</text>
+  <path d="M181.3,309.3A62,62 0 0 0 110.7,238.7" class="thin"/>
+  <path d="M218.1,314.8A99.2,99.2 0 0 0 105.2,201.9" class="thin"/>
+  <path d="M257.1,320.7A138.6,138.6 0 0 0 99.3,162.9" class="ink"/>
+  <path d="M303.9,327.8A186,186 0 0 0 92.2,116.1" class="thin"/>
+  <path d="M353,335.2A235.6,235.6 0 0 0 84.8,67" class="thin"/>
+  <line x1="101.4" y1="135.7" x2="467.2" y2="318.6" class="ink c2"/>
+  <text x="374.2" y="228" class="t2">constraint</text>
+  <text x="374.2" y="243" class="sym t2">u₁ + 2u₂ = 5</text>
+  <line x1="182" y1="176" x2="219.2" y2="101.6" class="ink c1" marker-end="url(#optimization-lagrange-tangent-ah1)"/>
+  <line x1="189" y1="179.5" x2="207.6" y2="142.3" class="ink c2" marker-end="url(#optimization-lagrange-tangent-ah2)"/>
+  <text x="227.2" y="103.6" class="sym t1">∇f</text>
+  <text x="216.6" y="146.8" class="sym t2">∇g</text>
+  <circle cx="182" cy="176" r="4" class="solid"/>
+  <text x="176" y="196" text-anchor="end">(1, 2)</text>
+  <text x="245.8" y="341.5" class="quiet">cost contours</text>
+  <text x="265.6" y="292" class="sym">f = 5</text>
+</svg>

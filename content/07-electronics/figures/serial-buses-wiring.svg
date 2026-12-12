@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+  <title>UART: two chips with crossed TX and RX wires. I²C: several addressed chips on two shared lines with pull-ups. SPI: shared clock and data lines plus one chip-select per chip. CAN: nodes on a twisted pair with 120-ohm terminators.</title>
+  <defs><marker id="sbw-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker></defs>
+  <line x1="340" y1="14" x2="340" y2="406" class="faint"/>
+  <line x1="10" y1="212" x2="670" y2="212" class="faint"/>
+  <text x="16" y="24" class="tag">UART</text>
+  <rect x="30" y="50" width="80" height="110" rx="3" class="tone1 ink"/>
+  <text x="70" y="44" text-anchor="middle" class="strong">MCU</text>
+  <rect x="240" y="50" width="80" height="110" rx="3" class="tone1 ink"/>
+  <text x="280" y="44" text-anchor="middle" class="strong">GPS module</text>
+  <text x="104" y="84" text-anchor="end" class="quiet">TX</text>
+  <text x="104" y="114" text-anchor="end" class="quiet">RX</text>
+  <text x="104" y="149" text-anchor="end" class="quiet">GND</text>
+  <text x="246" y="84" class="quiet">TX</text>
+  <text x="246" y="114" class="quiet">RX</text>
+  <text x="246" y="149" class="quiet">GND</text>
+  <path d="M110,80 H150 L200,110 H238" class="ink c1" marker-end="url(#sbw-ah1)"/>
+  <path d="M240,80 H200 L150,110 H112" class="ink c1" marker-end="url(#sbw-ah1)"/>
+  <line x1="110" y1="145" x2="240" y2="145" class="thin"/>
+  <text x="175" y="182" text-anchor="middle" class="quiet">TX crosses to RX; no clock wire</text>
+  <text x="350" y="24" class="tag">I²C</text>
+  <line x1="392" y1="48" x2="662" y2="48" class="thin"/>
+  <text x="662" y="40" text-anchor="end" class="quiet">supply</text>
+  <line x1="392" y1="82" x2="620" y2="82" class="ink"/>
+  <line x1="392" y1="102" x2="650" y2="102" class="ink"/>
+  <text x="386" y="86" text-anchor="end">SDA</text>
+  <text x="386" y="106" text-anchor="end">SCL</text>
+  <path d="M620,48 V56 L625,57.5 L615,60.5 L625,63.5 L615,66.5 L625,69.5 L615,72.5 L620,74 V82" class="ink"/>
+  <path d="M650,48 V56 L655,59.2 L645,65.5 L655,71.8 L645,78.2 L655,84.5 L645,90.8 L650,94 V102" class="ink"/>
+  <text x="600" y="66" text-anchor="end" class="quiet">pull-ups</text>
+  <rect x="392" y="128" width="58" height="44" rx="3" class="tone1 ink"/>
+  <text x="421" y="154" text-anchor="middle" class="strong">MCU</text>
+  <line x1="410" y1="128" x2="410" y2="82" class="thin"/>
+  <circle cx="410" cy="82" r="2.4" class="solid"/>
+  <line x1="432" y1="128" x2="432" y2="102" class="thin"/>
+  <circle cx="432" cy="102" r="2.4" class="solid"/>
+  <rect x="462" y="128" width="58" height="44" rx="3" class="tone1 ink"/>
+  <text x="491" y="147" text-anchor="middle" class="strong">IMU</text>
+  <text x="491" y="163" text-anchor="middle" class="num">0x68</text>
+  <line x1="480" y1="128" x2="480" y2="82" class="thin"/>
+  <circle cx="480" cy="82" r="2.4" class="solid"/>
+  <line x1="502" y1="128" x2="502" y2="102" class="thin"/>
+  <circle cx="502" cy="102" r="2.4" class="solid"/>
+  <rect x="532" y="128" width="58" height="44" rx="3" class="tone1 ink"/>
+  <text x="561" y="147" text-anchor="middle" class="strong">baro</text>
+  <text x="561" y="163" text-anchor="middle" class="num">0x77</text>
+  <line x1="550" y1="128" x2="550" y2="82" class="thin"/>
+  <circle cx="550" cy="82" r="2.4" class="solid"/>
+  <line x1="572" y1="128" x2="572" y2="102" class="thin"/>
+  <circle cx="572" cy="102" r="2.4" class="solid"/>
+  <text x="520" y="192" text-anchor="middle" class="quiet">two shared wires; chips answer to an address</text>
+  <text x="16" y="234" class="tag">SPI</text>
+  <rect x="20" y="250" width="62" height="140" rx="3" class="tone1 ink"/>
+  <text x="51" y="325" text-anchor="middle" class="strong">MCU</text>
+  <line x1="82" y1="262" x2="300" y2="262" class="ink"/>
+  <text x="304" y="266">SCLK</text>
+  <line x1="82" y1="278" x2="300" y2="278" class="ink"/>
+  <text x="304" y="282">MOSI</text>
+  <line x1="82" y1="294" x2="300" y2="294" class="ink"/>
+  <text x="304" y="298">MISO</text>
+  <rect x="130" y="316" width="64" height="40" rx="3" class="tone1 ink"/>
+  <text x="162" y="340" text-anchor="middle" class="strong">IMU</text>
+  <line x1="142" y1="316" x2="142" y2="262" class="thin"/>
+  <circle cx="142" cy="262" r="2.4" class="solid"/>
+  <line x1="162" y1="316" x2="162" y2="278" class="thin"/>
+  <circle cx="162" cy="278" r="2.4" class="solid"/>
+  <line x1="182" y1="316" x2="182" y2="294" class="thin"/>
+  <circle cx="182" cy="294" r="2.4" class="solid"/>
+  <rect x="220" y="316" width="64" height="40" rx="3" class="tone1 ink"/>
+  <text x="252" y="340" text-anchor="middle" class="strong">flash</text>
+  <line x1="232" y1="316" x2="232" y2="262" class="thin"/>
+  <circle cx="232" cy="262" r="2.4" class="solid"/>
+  <line x1="252" y1="316" x2="252" y2="278" class="thin"/>
+  <circle cx="252" cy="278" r="2.4" class="solid"/>
+  <line x1="272" y1="316" x2="272" y2="294" class="thin"/>
+  <circle cx="272" cy="294" r="2.4" class="solid"/>
+  <path d="M82,370 H162 V356" class="ink c1"/>
+  <path d="M82,384 H252 V356" class="ink c1"/>
+  <text x="88" y="366" class="t1">CS1</text>
+  <text x="178" y="380" class="t1">CS2</text>
+  <text x="166" y="410" text-anchor="middle" class="quiet">one chip-select line per chip</text>
+  <text x="350" y="234" class="tag">CAN</text>
+  <line x1="372" y1="274" x2="668" y2="274" class="ink"/>
+  <line x1="372" y1="316" x2="668" y2="316" class="ink"/>
+  <text x="520" y="264" text-anchor="middle" class="quiet">twisted pair, up to tens of meters</text>
+  <path d="M372,274 V282 L377,284.2 L367,288.5 L377,292.8 L367,297.2 L377,301.5 L367,305.8 L372,308 V316" class="ink"/>
+  <path d="M668,274 V282 L673,284.2 L663,288.5 L673,292.8 L663,297.2 L673,301.5 L663,305.8 L668,308 V316" class="ink"/>
+  <text x="382" y="300" class="quiet">120 Ω</text>
+  <text x="658" y="300" text-anchor="end" class="quiet">120 Ω</text>
+  <rect x="396" y="342" width="68" height="44" rx="3" class="tone1 ink"/>
+  <text x="430" y="360" text-anchor="middle" class="strong">flight</text>
+  <text x="430" y="376" text-anchor="middle" class="strong">computer</text>
+  <line x1="420" y1="342" x2="420" y2="274" class="thin"/>
+  <circle cx="420" cy="274" r="2.4" class="solid"/>
+  <line x1="440" y1="342" x2="440" y2="316" class="thin"/>
+  <circle cx="440" cy="316" r="2.4" class="solid"/>
+  <rect x="486" y="342" width="68" height="44" rx="3" class="tone1 ink"/>
+  <text x="520" y="360" text-anchor="middle" class="strong">engine</text>
+  <text x="520" y="376" text-anchor="middle" class="strong">bay</text>
+  <line x1="510" y1="342" x2="510" y2="274" class="thin"/>
+  <circle cx="510" cy="274" r="2.4" class="solid"/>
+  <line x1="530" y1="342" x2="530" y2="316" class="thin"/>
+  <circle cx="530" cy="316" r="2.4" class="solid"/>
+  <rect x="576" y="342" width="68" height="44" rx="3" class="tone1 ink"/>
+  <text x="610" y="368" text-anchor="middle" class="strong">tail</text>
+  <line x1="600" y1="342" x2="600" y2="274" class="thin"/>
+  <circle cx="600" cy="274" r="2.4" class="solid"/>
+  <line x1="620" y1="342" x2="620" y2="316" class="thin"/>
+  <circle cx="620" cy="316" r="2.4" class="solid"/>
+  <text x="520" y="410" text-anchor="middle" class="quiet">any node may talk; the receiver takes the difference</text>
+</svg>

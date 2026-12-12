@@ -1,0 +1,253 @@
+- id: semiconductor
+  term: semiconductor
+  kind: term
+  short: |
+    A material, such as silicon, whose band gap is small enough that its conductivity sits between a metal's and an insulator's and can be set precisely by doping.
+  long: |
+    Silicon's band gap is about $1.12\,\text{eV}$. At room temperature only about $10^{10}$ electrons per cm³ are thermally excited across it, so pure silicon conducts poorly. Adding dopants raises the carrier density by many orders of magnitude and chooses whether the carriers are electrons (n-type) or holes (p-type). Every diode, transistor and integrated circuit is built from such regions.
+  see: [doping, pn-junction]
+
+- id: doping
+  term: doping
+  kind: method
+  short: |
+    Adding a small, controlled amount of impurity to a semiconductor to supply free electrons (donors such as phosphorus: n-type) or holes (acceptors such as boron: p-type).
+  long: |
+    Typical dopant densities are $10^{15}$ to $10^{18}\,\text{cm}^{-3}$, parts per million or less of the silicon atoms, yet they set the carrier density. In n-type material electrons are the majority carriers and holes the minority; in p-type it is the reverse. Transistors work by injecting *minority* carriers into a region.
+  see: [semiconductor, pn-junction]
+
+- id: pn-junction
+  term: PN junction
+  aka: [p-n junction]
+  kind: term
+  short: |
+    The boundary between p-type and n-type semiconductor. A depletion region and built-in barrier form there, so current flows easily one way and hardly at all the other.
+  long: |
+    Carriers diffuse across the boundary and recombine, leaving fixed, charged dopant ions on each side. These form the depletion region, with a built-in potential of roughly $0.6$ to $0.9\,\text{V}$ in silicon. Forward bias (p side positive) lowers the barrier and the current grows exponentially, $I = I_s(e^{V/nV_T} - 1)$; reverse bias raises it and only a tiny leakage $I_s$ flows, until breakdown.
+  see: [diode, forward-voltage, zener-diode]
+
+- id: diode
+  term: diode
+  kind: device
+  short: |
+    A two-terminal part that conducts current in one direction (anode to cathode) and blocks it in the other, acting as a one-way valve for current.
+  long: |
+    The Shockley equation gives its current:
+
+    $$I = I_s\left(e^{V/(nV_T)} - 1\right), \qquad V_T = k_BT/q \approx 25.9\,\text{mV}$$
+
+    with a saturation current $I_s \sim 10^{-14}\,\text{A}$ for a small silicon diode and an ideality factor $n$ between 1 and 2. The voltage rises about 60 mV ($n = 1$) for each tenfold increase in current. For design, a conducting silicon diode is usually treated as a fixed drop of 0.6 to 0.8 V. The cathode is marked with a band.
+  see: [pn-junction, forward-voltage, rectifier]
+
+- id: forward-voltage
+  term: forward voltage
+  aka: [V_F, "diode drop"]
+  kind: term
+  short: |
+    The voltage across a diode when it conducts in the forward direction: about 0.6 to 0.8 V for a silicon diode, 0.2 to 0.4 V for a Schottky diode, and 1.8 to 3.3 V for an LED.
+  long: |
+    $V_F$ varies. It rises about 60 mV per decade of current (more for LEDs, and at high current, where series resistance adds to it), and it falls about 2 mV per °C. Datasheets give it at a stated current. The constant-drop model treats it as fixed, which is good to a tenth of a volt or so over the usual range of currents.
+  see: [diode, light-emitting-diode]
+
+- id: light-emitting-diode
+  term: light-emitting diode
+  aka: [LED]
+  kind: device
+  short: |
+    A diode made of a direct-band-gap compound semiconductor, which emits light when forward current flows. Its forward voltage rises with the photon energy, from about 1.9 V for red to about 3 V for blue.
+  long: |
+    Electrons and holes recombine across the band gap and release photons of about the gap energy, so bluer LEDs need higher forward voltages. Because the current is exponential in voltage, an LED is always driven at a set current, usually through a series resistor $R = (V_S - V_F)/I$. Indicator LEDs run at 2 to 20 mA; the datasheet gives $V_F$ and the maximum current.
+  see: [diode, forward-voltage, current-limiting-resistor]
+
+- id: rectifier
+  term: rectifier
+  kind: device
+  short: |
+    A circuit of one or more diodes that turns alternating current into current that flows one way. It is usually followed by a capacitor that smooths the output into DC.
+  long: |
+    A half-wave rectifier (one diode) passes the positive half-cycles, and a full-wave bridge (four diodes) passes both. With a smoothing capacitor $C$ supplying a load current $I$, the ripple is about $\Delta V \approx I/(fC)$ for half-wave rectification, where $f$ is the power-line frequency (50 or 60 Hz), and half that for full-wave. The output peak is one or two diode drops below the input peak.
+  see: [diode]
+
+- id: zener-diode
+  term: Zener diode
+  kind: device
+  short: |
+    A diode designed to break down sharply, and to survive doing so, at a specified reverse voltage. It is used to hold or clamp a voltage.
+  long: |
+    Reverse biased beyond its Zener voltage $V_Z$ (common values are 2.4 to 30 V), it conducts whatever current is needed to keep its voltage close to $V_Z$. With a series resistor it makes a simple regulator. The resistor is sized so that at the lowest input and the heaviest load it still supplies the load plus a few milliamps, and the Zener's power, $V_Z I_Z$, is then checked at the highest input with no load. Zeners are also used as clamps to protect inputs and MOSFET gates.
+  see: [diode, pn-junction]
+
+- id: flyback-diode
+  term: flyback diode
+  aka: [freewheeling diode, snubber diode]
+  kind: device
+  short: |
+    A diode across an inductive load (a coil, solenoid, relay or motor), cathode to the supply, that gives the load's current a path when the switch opens and so clamps the voltage spike.
+  long: |
+    An inductor's current cannot change instantly. When a low-side switch opens, the switch node would rise until something conducts, often to hundreds of volts. The flyback diode conducts instead, holding the node about one diode drop above the supply while the current decays with time constant $L/R$. The cost is a slower turn-off. A Zener in series with the diode allows a higher, controlled clamp voltage and a faster decay.
+  see: [diode, inductive-kick]
+
+- id: transistor
+  term: transistor
+  kind: device
+  short: |
+    A three-terminal semiconductor device in which a small signal at one terminal controls a much larger current between the other two. Used as a switch or an amplifier.
+  long: |
+    The two main families are the bipolar junction transistor (BJT), controlled by base *current*, and the MOSFET, controlled by gate *voltage*. In switching circuits a transistor is driven fully off or fully on so that it dissipates little power; in amplifiers it is held in between.
+  see: [bipolar-junction-transistor, mosfet]
+
+- id: bipolar-junction-transistor
+  term: bipolar junction transistor
+  aka: [BJT, NPN, PNP]
+  kind: device
+  short: |
+    A transistor made of two back-to-back PN junctions (NPN or PNP) with a thin middle layer, the base. A small base current controls a collector current about β times larger.
+  long: |
+    Forward-biasing the base–emitter junction injects carriers from the heavily doped emitter into the thin base. Almost all of them diffuse across it and are swept into the collector by the reverse-biased collector–base junction; the few that recombine in the base must be replaced by base current. Hence $I_C \approx \beta I_B$ in the active region, with $V_{BE} \approx 0.6$ to $0.7\,\text{V}$. The 2N3904 and 2N2222 are common small-signal NPN parts.
+  see: [transistor, current-gain, active-region, saturation-region, cutoff-region]
+
+- id: current-gain
+  term: current gain
+  aka: [β, beta, h_FE]
+  kind: term
+  short: |
+    For a BJT in its active region, the ratio of collector current to base current, $\beta = I_C/I_B$. It is typically 50 to 300 and varies widely between parts, with current and with temperature.
+  long: |
+    Datasheets list it as $h_{FE}$, usually as a minimum and a broad range. Because it is so poorly controlled, a good circuit does not depend on its exact value: switches are overdriven (forced β ≈ 10), and amplifiers use feedback. The simulator uses β = 100.
+  see: [bipolar-junction-transistor, saturation-region]
+
+- id: active-region
+  term: active region
+  aka: [forward-active region, linear region]
+  kind: term
+  short: |
+    The BJT operating region in which the base–emitter junction is forward biased and the collector–base junction reverse biased, so $I_C \approx \beta I_B$ almost regardless of $V_{CE}$.
+  long: |
+    Amplifiers and emitter followers work in this region. A transistor in the active region that carries a significant current also has a significant $V_{CE}$, so it dissipates $V_{CE} I_C$. For that reason a switch should pass through the region quickly and never stay in it.
+  see: [cutoff-region, saturation-region, current-gain]
+
+- id: cutoff-region
+  term: cutoff
+  aka: [cutoff region]
+  kind: term
+  short: |
+    The fully off state of a transistor. For a BJT the base–emitter voltage is below about 0.5 V, so no base current flows; for a MOSFET the gate–source voltage is below threshold. Only leakage current flows.
+  long: |
+    In cutoff the full supply voltage appears across the transistor but almost no current flows, so it dissipates almost nothing. Cutoff and saturation are the two states of a transistor switch.
+  see: [saturation-region, active-region]
+
+- id: saturation-region
+  term: saturation
+  aka: [saturation region]
+  kind: term
+  short: |
+    For a BJT, the fully on state, in which both junctions are forward biased, $V_{CE}$ is only about 0.05 to 0.2 V, and $I_C$ is set by the load rather than by $\beta I_B$.
+  long: |
+    A BJT saturates when the base current is more than the load can use, $\beta I_B > I_{C,\text{load}}$. Switches are designed for a **forced β** ($I_C/I_B$) of about 10, a large overdrive that keeps the transistor saturated despite the spread in β between parts. The word means something different for a MOSFET, where "saturation" is the constant-current region; a fully on MOSFET switch is said to be in the triode or ohmic region.
+  see: [cutoff-region, active-region, current-gain]
+
+- id: emitter-follower
+  term: emitter follower
+  aka: [common-collector amplifier, voltage buffer]
+  kind: method
+  short: |
+    A BJT circuit with the load on the emitter. The output follows the input about 0.65 V lower, while the source supplies only about 1/(β+1) of the load current, so the circuit acts as a buffer.
+  long: |
+    The collector goes to the supply, the input to the base, and the load from the emitter to ground. Then $V_{out} \approx V_{in} - V_{BE}$: the voltage gain is just under 1, but the current gain is β + 1. To the source the load looks $(β+1)$ times larger, and to the load a source resistance $R_S$ looks $(β+1)$ times smaller. The circuit lets a weak signal drive a heavy load.
+  see: [bipolar-junction-transistor, output-impedance]
+
+- id: mosfet
+  term: MOSFET
+  aka: [metal–oxide–semiconductor field-effect transistor, FET]
+  kind: device
+  short: |
+    A transistor whose gate, insulated by a thin oxide, controls a conducting channel by its voltage. The gate draws no steady current, and a fully on MOSFET behaves like a small resistor.
+  long: |
+    In an enhancement-mode N-channel MOSFET, a gate–source voltage above the threshold $V_{th}$ attracts electrons to the surface under the gate and forms a channel between drain and source. With a small $V_{DS}$ the channel is a resistor, $R_{DS(on)}$, which falls as the gate voltage rises; with a large $V_{DS}$ the current saturates at roughly $\tfrac{k}{2}(V_{GS} - V_{th})^2$. P-channel parts work with all polarities reversed. Every power MOSFET has a body diode, from source to drain in an N-channel part.
+  see: [threshold-voltage, on-resistance, body-diode, gate-drive]
+
+- id: threshold-voltage
+  term: threshold voltage
+  aka: [V_th, "V_GS(th)"]
+  kind: term
+  short: |
+    The gate–source voltage at which a MOSFET's channel starts to conduct, typically defined at a small current such as 250 µA. The part is fully on only well above it.
+  long: |
+    Datasheets give $V_{GS(th)}$ as a range (for example 1 to 2 V, or 2 to 4 V) at a small drain current. It is *not* the voltage at which the part is usefully on; for that, check the $R_{DS(on)}$ specification and the gate voltage at which it is guaranteed. A **logic-level** MOSFET has its $R_{DS(on)}$ specified at 4.5 V or lower (some at 2.5 V or 1.8 V), so a microcontroller pin can drive it.
+  see: [mosfet, on-resistance]
+
+- id: on-resistance
+  term: on-resistance
+  aka: ["R_DS(on)"]
+  kind: term
+  short: |
+    The drain–source resistance of a fully on MOSFET, from milliohms to ohms. It sets the conduction loss $I^2 R_{DS(on)}$, and it rises with temperature and as the gate voltage is lowered.
+  long: |
+    Datasheets give $R_{DS(on)}$ at a stated $V_{GS}$ (for example 10 V, 4.5 V or 2.5 V) and junction temperature, typically 25 °C; at 100 °C it is often 1.5 to 2 times higher. The conduction loss is $P = I_{rms}^2 R_{DS(on)}$, and for a PWM load carrying $I$ at duty cycle $D$, $P \approx D I^2 R_{DS(on)}$.
+  see: [mosfet, threshold-voltage]
+
+- id: body-diode
+  term: body diode
+  aka: [intrinsic diode]
+  kind: device
+  short: |
+    The diode built into every power MOSFET by its structure, from source to drain in an N-channel part. It conducts if the drain is pulled below the source, so a MOSFET blocks in one direction only.
+  long: |
+    Because of the body diode, a single MOSFET cannot block current in both directions. The diode is useful in H-bridges, where it carries an inductive load's current during the dead time. It also lets a P-MOSFET serve for reverse-polarity protection: the body diode conducts first, and the channel then turns on across it.
+  see: [mosfet, h-bridge]
+
+- id: low-side-switch
+  term: low-side switch
+  kind: method
+  short: |
+    A switch placed between the load and ground (the negative supply). An N-MOSFET or NPN transistor with its source or emitter grounded is easy to drive directly from a logic pin.
+  long: |
+    The load connects from the supply to the switch, and turning the switch on pulls the load's lower end to ground. The advantage is that the gate or base drive is referenced to ground. The drawback is that the load sits at the supply voltage while off, so a short from the load wire to the vehicle structure turns it on, which is one reason pyrotechnic circuits often switch both sides.
+  see: [high-side-switch, mosfet, flyback-diode]
+
+- id: high-side-switch
+  term: high-side switch
+  kind: method
+  short: |
+    A switch placed between the supply and the load, so that the load's other end stays at ground. It is usually a P-MOSFET (or PNP transistor), or an N-MOSFET with a gate driver that can go above the supply.
+  long: |
+    A P-MOSFET high-side switch has its source on the supply and is turned on by pulling its gate *below* the source by more than the threshold. Its gate must therefore swing between the supply (off) and several volts lower (on). A 3.3 V logic pin cannot do this directly when the supply is higher, so a small N-MOSFET or NPN transistor pulls the gate down while a resistor pulls it up.
+  see: [low-side-switch, mosfet, gate-drive]
+
+- id: gate-drive
+  term: gate drive
+  kind: method
+  short: |
+    The circuit that charges and discharges a MOSFET's gate: the driving pin or driver chip, a series gate resistor, and a pull-down that defines the gate's state when nothing drives it.
+  long: |
+    The gate is a capacitor (nanofarads for power MOSFETs), so switching it takes a pulse of current. The series resistor (typically 10 to 100 Ω) limits that pulse and damps ringing. A pull-down of 10 to 100 kΩ from gate to source holds the MOSFET off while the microcontroller is in reset and its pins are high-impedance. For fast switching of large MOSFETs, a dedicated driver supplies amperes of gate current.
+  see: [mosfet, threshold-voltage]
+
+- id: pulse-width-modulation
+  term: pulse-width modulation
+  aka: [PWM]
+  kind: method
+  formula: '\bar V = D\,V_\text{supply}'
+  short: |
+    Controlling the average power to a load by switching it fully on and off rapidly and varying the fraction of each period it is on (the duty cycle).
+  long: |
+    The switch is always either fully on or fully off, so it wastes little power, while the load responds to the average, $D \times V_{supply}$. The smoothing may come from a motor's inductance, a heater's thermal mass, an RC filter, or the eye watching an LED. The frequency must be high compared with the load's response (for example, above $1/(2\pi\tau)$ for an inductive load with $\tau = L/R$) so that the ripple is small, but not so high that switching losses dominate.
+  see: [duty-cycle, mosfet]
+
+- id: duty-cycle
+  term: duty cycle
+  aka: [D]
+  kind: term
+  formula: 'D = \frac{t_\text{on}}{T}, \qquad \bar V = D\,V'
+  short: |
+    The fraction of each period that a periodic signal is high (on), from 0 to 1 or 0 to 100%. The average of a PWM signal between 0 and V is D × V.
+  see: [pulse-width-modulation]
+
+- id: h-bridge
+  term: H-bridge
+  kind: device
+  short: |
+    Four switches arranged so that a load, usually a DC motor, can be connected across the supply either way round. It controls the direction of the motor and, with PWM, its speed.
+  long: |
+    Two high-side and two low-side switches have the load across the middle, like the bar of an H. Closing one high-side switch and the opposite low-side switch drives current one way, and the other pair drives it the other way. The two switches on the same side must never be on together, since this **shoot-through** short-circuits the supply, so drivers insert a short dead time during which the MOSFET body diodes carry the motor's current. Integrated H-bridge chips handle this for small motors.
+  see: [low-side-switch, high-side-switch, body-diode, pulse-width-modulation]

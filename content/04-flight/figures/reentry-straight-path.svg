@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <title>A ballistic entry drawn as a straight path descending through the atmosphere at a constant angle. Arrows along the path show the speed: the full entry speed high up, about 0.85 of it where the heating peaks, about 0.61 of it where the deceleration peaks, and little left lower down. The heating peak lies above the deceleration peak by H ln 3, about 8 km.</title>
+  <defs>
+    <marker id="ae-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <line x1="20" y1="292" x2="660" y2="292" class="ink"/>
+  <text x="30" y="308" class="quiet">ground</text>
+  <line x1="71.1" y1="42.3" x2="580.1" y2="279.7" class="ink dot"/>
+  <line x1="314.9" y1="152.3" x2="640" y2="152.3" class="faint dash"/>
+  <line x1="428.0" y1="205.0" x2="640" y2="205.0" class="faint dash"/>
+  <line x1="625" y1="154.3" x2="625" y2="203.0" class="thin" marker-start="url(#ae-ah)" marker-end="url(#ae-ah)"/>
+  <text x="616" y="176.6" text-anchor="end" class="sym">H ln 3</text>
+  <text x="616" y="192.6" text-anchor="end" class="num">≈ 8 km</text>
+  <line x1="105.1" y1="40.5" x2="186.7" y2="78.5" class="ink" marker-end="url(#ae-ah)"/>
+  <text x="113.1" y="28.5" class="sym">v = v<tspan dy="3" font-size="9">E</tspan></text>
+  <line x1="313.7" y1="137.8" x2="383.0" y2="170.1" class="ink" marker-end="url(#ae-ah)"/>
+  <circle cx="306.9" cy="152.3" r="4" class="f1"/>
+  <text x="307.7" y="125.8" class="sym">0.85 v<tspan dy="3" font-size="9">E</tspan></text>
+  <text x="292.9" y="170.3" text-anchor="end" class="t1 strong">peak heating</text>
+  <line x1="426.8" y1="190.5" x2="476.5" y2="213.7" class="ink" marker-end="url(#ae-ah)"/>
+  <circle cx="420.0" cy="205.0" r="4" class="f2"/>
+  <text x="420.8" y="178.5" class="sym">0.61 v<tspan dy="3" font-size="9">E</tspan></text>
+  <text x="406.0" y="223.0" text-anchor="end" class="t2 strong">peak deceleration</text>
+  <line x1="559.7" y1="252.5" x2="572.0" y2="258.2" class="ink" marker-end="url(#ae-ah)"/>
+  <text x="576" y="250.5">lower down, slow</text>
+  <text x="660" y="316" text-anchor="end" class="quiet">path angle exaggerated</text>
+</svg>

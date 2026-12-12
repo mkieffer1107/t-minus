@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>A spacecraft on its orbit with the radius vector r drawn from the planet's center. Its velocity v makes the flight-path angle gamma with the local horizontal, the line perpendicular to r. The velocity splits into a radial part, v sin gamma, along r, and a transverse part, v cos gamma, across r. Only the transverse part contributes to r cross v, so h equals r v cos gamma.</title>
+  <defs>
+    <marker id="tb-vp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="tb-vp-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <!-- planet -->
+  <path d="M110,300 A70,70 0 0 1 250,300" class="tone1 ink"/>
+  <circle cx="180" cy="290" r="2.5" class="solid"/>
+  <text x="196" y="286" class="quiet">center</text>
+
+  <!-- orbit through the spacecraft -->
+  <path d="M70,175 Q125,135.6 180,110 Q260,73 340,70" class="faint dot"/>
+
+  <!-- radius vector -->
+  <line x1="180" y1="288" x2="180" y2="116" class="ink" marker-end="url(#tb-vp-ah)"/>
+  <text x="166" y="210" text-anchor="end" class="sym">r</text>
+
+  <!-- local horizontal -->
+  <line x1="100" y1="110" x2="420" y2="110" class="faint dash"/>
+  <text x="428" y="114" class="quiet">local horizontal</text>
+
+  <!-- velocity and its parts -->
+  <line x1="352" y1="110" x2="352" y2="32" class="faint dash"/>
+  <line x1="180" y1="30" x2="352" y2="30" class="faint dash"/>
+  <line x1="180" y1="110" x2="350" y2="31" class="ink" marker-end="url(#tb-vp-ah)"/>
+  <text x="360" y="28" class="sym">v</text>
+  <line x1="180" y1="110" x2="350" y2="110" class="ink c1" marker-end="url(#tb-vp-ah1)"/>
+  <text x="266" y="132" text-anchor="middle" class="t1">v cos γ</text>
+  <line x1="180" y1="110" x2="180" y2="32" class="thin" marker-end="url(#tb-vp-ah)"/>
+  <text x="172" y="66" text-anchor="end">v sin γ</text>
+
+  <!-- angle -->
+  <path d="M232,110 A52,52 0 0 0 227.1,88" class="thin"/>
+  <text x="240" y="101" class="sym">γ</text>
+
+  <!-- spacecraft -->
+  <circle cx="180" cy="110" r="5" class="paper ink"/>
+
+  <!-- notes -->
+  <text x="470" y="190" class="sym">h = r v<tspan dy="3" font-size="9">⊥</tspan><tspan dy="-3"> = r v cos γ</tspan></text>
+  <text x="470" y="214" class="quiet">the part along r adds</text>
+  <text x="470" y="230" class="quiet">nothing to r × v</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>Left: two identical brooms stand on the ends of a tray held in one hand, leaning by different angles theta_1 and theta_2. Moving the tray pushes both alike, so it cannot change the difference between their leans, which grows on its own: the pair is uncontrollable. Right: a short broom and a long broom on the same tray. Because they fall at different rates, the same motion of the tray affects them differently, and both can be held up: the pair is controllable.</title>
+  <defs><marker id="tbr-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker></defs>
+  <text x="20" y="22" class="tag">identical brooms</text>
+  <rect x="60" y="222" width="240" height="7" rx="2" class="tone2 ink"/>
+  <path d="M162,252 Q162,231 180,231 Q198,231 198,252 z" class="tone1 ink"/>
+  <g transform="rotate(9 80 222)">
+    <rect x="78" y="88" width="4" height="134" class="tone2 ink c1"/>
+    <path d="M77.5,88 L82.5,88 L91,72 L69,72 z" class="tone1 ink c1"/>
+  </g>
+  <line x1="80" y1="222" x2="80" y2="66" class="faint dash"/>
+  <g transform="rotate(-4 280 222)">
+    <rect x="278" y="88" width="4" height="134" class="tone2 ink c1"/>
+    <path d="M277.5,88 L282.5,88 L291,72 L269,72 z" class="tone1 ink c1"/>
+  </g>
+  <line x1="280" y1="222" x2="280" y2="66" class="faint dash"/>
+  <text x="104" y="114" class="sym t1">θ₁</text>
+  <text x="252" y="114" text-anchor="end" class="sym t1">θ₂</text>
+  <line x1="140" y1="266" x2="220" y2="266" class="ink" marker-start="url(#tbr-ah)" marker-end="url(#tbr-ah)"/>
+  <text x="180" y="286" text-anchor="middle" class="quiet">the tray moves both alike</text>
+  <text x="20" y="44" class="t1">θ₁ − θ₂ grows whatever the hand does</text>
+  <text x="360" y="22" class="tag">different lengths</text>
+  <rect x="390" y="222" width="250" height="7" rx="2" class="tone2 ink"/>
+  <path d="M497,252 Q497,231 515,231 Q533,231 533,252 z" class="tone1 ink"/>
+  <g transform="rotate(7 410 222)">
+    <rect x="408" y="138" width="4" height="84" class="tone2 ink c2"/>
+    <path d="M407.5,138 L412.5,138 L421,122 L399,122 z" class="tone1 ink c2"/>
+  </g>
+  <line x1="410" y1="222" x2="410" y2="116" class="faint dash"/>
+  <g transform="rotate(-4 620 222)">
+    <rect x="618" y="68" width="4" height="154" class="tone2 ink c2"/>
+    <path d="M617.5,68 L622.5,68 L631,52 L609,52 z" class="tone1 ink c2"/>
+  </g>
+  <line x1="620" y1="222" x2="620" y2="46" class="faint dash"/>
+  <line x1="475" y1="266" x2="555" y2="266" class="ink" marker-start="url(#tbr-ah)" marker-end="url(#tbr-ah)"/>
+  <text x="515" y="286" text-anchor="middle" class="quiet">the same push affects each differently</text>
+  <text x="360" y="44" class="t2">both can be held up</text>
+</svg>

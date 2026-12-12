@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270">
+  <title>A pump driving water around a pipe loop with a narrow section, gauges showing the pressure drop across it, beside a battery driving current through a resistor with the potential drop V across it.</title>
+  <defs>
+    <marker id="cvcw-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="cvcw-a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+
+  <!-- left: water loop -->
+  <path class="f2 wash" fill-rule="evenodd" d="M52,62 H130 L138,67 H202 L210,62 H288 V208 H52 Z M68,78 V192 H272 V78 H210 L202,73 H138 L130,78 Z"/>
+  <path class="ink" d="M52,62 H130 L138,67 H202 L210,62 H288 V208 H52 Z"/>
+  <path class="ink" d="M68,78 V192 H272 V78 H210 L202,73 H138 L130,78 Z"/>
+
+  <!-- pump -->
+  <circle cx="60" cy="135" r="19" class="paper ink"/>
+  <path d="M60,122 L69,140 L51,140 Z" class="solid"/>
+  <text x="90" y="132" class="strong">pump</text>
+  <text x="90" y="146">raises pressure</text>
+
+  <!-- gauges across the narrow section -->
+  <line x1="120" y1="62" x2="120" y2="46" class="ink"/>
+  <circle cx="120" cy="38" r="8" class="paper ink"/>
+  <line x1="120" y1="38" x2="124" y2="33" class="thin"/>
+  <line x1="220" y1="62" x2="220" y2="46" class="ink"/>
+  <circle cx="220" cy="38" r="8" class="paper ink"/>
+  <line x1="220" y1="38" x2="214" y2="35" class="thin"/>
+  <line x1="132" y1="38" x2="208" y2="38" class="ink c1" marker-start="url(#cvcw-a1)" marker-end="url(#cvcw-a1)"/>
+  <text x="170" y="22" text-anchor="middle" class="t1">pressure drop Δp</text>
+  <text x="170" y="96" text-anchor="middle">narrow pipe</text>
+
+  <!-- flow -->
+  <line x1="200" y1="200" x2="140" y2="200" class="ink c2" marker-end="url(#cvcw-a2)"/>
+  <text x="170" y="228" text-anchor="middle" class="t2">flow, liters per second</text>
+
+  <!-- right: circuit -->
+  <path class="ink" d="M420,128 V70 H480 L485,63 L495,77 L505,63 L515,77 L525,63 L535,77 L545,63 L555,77 L560,70 H620 V200 H420 V142"/>
+  <line x1="404" y1="128" x2="436" y2="128" class="ink"/>
+  <rect x="413" y="140" width="14" height="4" class="solid"/>
+  <text x="400" y="122" text-anchor="end" class="strong">+</text>
+  <text x="446" y="132" class="strong">battery</text>
+  <text x="446" y="146">raises potential</text>
+
+  <circle cx="480" cy="70" r="2.4" class="solid"/>
+  <circle cx="560" cy="70" r="2.4" class="solid"/>
+  <line x1="480" y1="64" x2="480" y2="32" class="thin"/>
+  <line x1="560" y1="64" x2="560" y2="32" class="thin"/>
+  <line x1="484" y1="38" x2="556" y2="38" class="ink c1" marker-start="url(#cvcw-a1)" marker-end="url(#cvcw-a1)"/>
+  <text x="520" y="22" text-anchor="middle" class="t1">potential drop V</text>
+  <text x="520" y="96" text-anchor="middle">resistor</text>
+
+  <line x1="550" y1="200" x2="490" y2="200" class="ink c2" marker-end="url(#cvcw-a2)"/>
+  <text x="520" y="228" text-anchor="middle" class="t2">current I, coulombs per second</text>
+
+  <text x="170" y="258" text-anchor="middle" class="tag">water loop</text>
+  <text x="520" y="258" text-anchor="middle" class="tag">circuit</text>
+</svg>

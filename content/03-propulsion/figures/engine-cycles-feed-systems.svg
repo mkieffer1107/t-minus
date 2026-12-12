@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+  <title>Two feed systems side by side. Left, pressure-fed: a helium bottle and regulator press on thick-walled fuel and oxidizer tanks at about 25 bar, which push the liquids through valves into a chamber at under 20 bar. Right, pump-fed: thin-walled tanks at about 3 bar feed two pumps on one shaft with a turbine between them, and the pumps raise the liquids to 100 to 300 bar for the chamber.</title>
+  <defs>
+    <marker id="ah-feed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <text x="20" y="22" class="tag">pressure-fed</text>
+  <text x="370" y="22" class="tag">pump-fed</text>
+  <line x1="345" y1="14" x2="345" y2="406" class="faint dash"/>
+
+  <!-- ===== pressure-fed ===== -->
+  <circle cx="170" cy="58" r="22" class="tone1 ink"/>
+  <text x="200" y="54">helium,</text>
+  <text x="200" y="68" class="quiet">high pressure</text>
+  <line x1="170" y1="80" x2="170" y2="92" class="ink"/>
+  <rect x="162" y="92" width="16" height="14" class="paper ink"/>
+  <text x="186" y="103" class="quiet">regulator</text>
+  <polyline points="170,106 170,116 95,116 95,130" class="ink"/>
+  <polyline points="170,116 245,116 245,130" class="ink"/>
+
+  <!-- thick-walled tanks -->
+  <rect x="55" y="130" width="80" height="120" rx="10" class="tone2 ink"/>
+  <rect x="61" y="136" width="68" height="108" rx="6" class="paper ink"/>
+  <rect x="205" y="130" width="80" height="120" rx="10" class="tone2 ink"/>
+  <rect x="211" y="136" width="68" height="108" rx="6" class="paper ink"/>
+  <text x="95" y="184" text-anchor="middle">fuel</text>
+  <text x="95" y="202" text-anchor="middle" class="t1">≈ 25 bar</text>
+  <text x="245" y="184" text-anchor="middle">oxidizer</text>
+  <text x="245" y="202" text-anchor="middle" class="t1">≈ 25 bar</text>
+  <text x="170" y="268" text-anchor="middle" class="quiet">thick walls</text>
+
+  <!-- lines and valves -->
+  <polyline points="95,250 95,334 150,334" class="ink"/>
+  <polyline points="245,250 245,334 190,334" class="ink"/>
+  <path d="M88,284 L102,296 L102,284 L88,296 Z" class="paper ink"/>
+  <path d="M238,284 L252,296 L252,284 L238,296 Z" class="paper ink"/>
+  <text x="80" y="294" text-anchor="end" class="quiet">valve</text>
+
+  <!-- chamber -->
+  <path d="M150,318 L190,318 L190,348 L180,362 L196,404 L144,404 L160,362 L150,348 Z" class="tone1 ink"/>
+  <text x="206" y="382" class="t1">chamber,</text>
+  <text x="206" y="396" class="t1">under 20 bar</text>
+
+  <!-- ===== pump-fed ===== -->
+  <rect x="390" y="50" width="80" height="150" rx="10" class="tone1 ink"/>
+  <rect x="550" y="50" width="80" height="150" rx="10" class="tone1 ink"/>
+  <text x="430" y="118" text-anchor="middle">fuel</text>
+  <text x="430" y="136" text-anchor="middle" class="t1">≈ 3 bar</text>
+  <text x="590" y="118" text-anchor="middle">oxidizer</text>
+  <text x="590" y="136" text-anchor="middle" class="t1">≈ 3 bar</text>
+  <text x="510" y="218" text-anchor="middle" class="quiet">thin walls</text>
+
+  <line x1="430" y1="200" x2="430" y2="262" class="ink"/>
+  <line x1="590" y1="200" x2="590" y2="262" class="ink"/>
+  <text x="404" y="284" text-anchor="end" class="quiet">pump</text>
+  <text x="616" y="284" class="quiet">pump</text>
+
+  <!-- shaft, pumps, turbine -->
+  <line x1="448" y1="280" x2="572" y2="280" class="ink"/>
+  <circle cx="430" cy="280" r="18" class="tone1 ink"/>
+  <circle cx="590" cy="280" r="18" class="tone1 ink"/>
+  <path d="M424,272 Q430,280 436,288 M436,272 Q430,280 424,288" class="thin"/>
+  <path d="M584,272 Q590,280 596,288 M596,272 Q590,280 584,288" class="thin"/>
+  <path d="M494,264 L526,270 L526,290 L494,296 Z" class="tone2 ink"/>
+    <line x1="510" y1="232" x2="510" y2="262" class="thin" marker-end="url(#ah-feed)"/>
+  <text x="518" y="242">turbine,</text>
+  <text x="518" y="256" class="quiet">hot gas in</text>
+
+  <polyline points="430,298 430,334 490,334" class="ink c1"/>
+  <polyline points="590,298 590,334 530,334" class="ink c1"/>
+
+  <path d="M490,318 L530,318 L530,348 L520,362 L536,404 L484,404 L500,362 L490,348 Z" class="tone1 ink"/>
+  <text x="546" y="368" class="t1">pump outlets and</text>
+  <text x="546" y="382" class="t1">chamber, 100 to</text>
+  <text x="546" y="396" class="t1">300 bar</text>
+</svg>

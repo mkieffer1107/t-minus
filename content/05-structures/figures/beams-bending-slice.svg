@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+  <title>Left: a short slice of a bent beam, bounded by two plane sections that meet at the center of curvature. The neutral axis has radius R; a fiber a height y above it has radius R plus y and is stretched by the fraction y over R. Right: the resulting stress across the depth, zero at the neutral axis and growing linearly, tension on the outside of the bend and compression on the inside.</title>
+  <defs>
+    <marker id="ah-bb-sl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-bb-sl-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <!-- the slice -->
+  <text x="80" y="40" class="tag">a slice of the bent beam</text>
+  <line x1="200" y1="330" x2="152.2" y2="105" class="faint dash"/>
+  <line x1="200" y1="330" x2="247.8" y2="105" class="faint dash"/>
+  <path d="M152.2,105 A230,230 0 0 1 247.8,105 L235.3,163.7 A170,170 0 0 0 164.7,163.7 Z" class="tone1 ink"/>
+  <path d="M158.4,134.4 A200,200 0 0 1 241.6,134.4" class="thin dash"/>
+  <path d="M154.3,114.8 A220,220 0 0 1 245.7,114.8" class="ink c1"/>
+  <circle cx="200" cy="330" r="2.5" class="solid"/>
+  <text x="212" y="334">center of curvature</text>
+  <line x1="200" y1="324" x2="200" y2="131" class="thin" marker-end="url(#ah-bb-sl)"/>
+  <text x="195" y="205" class="sym" text-anchor="end">R</text>
+  <line x1="247" y1="134" x2="294" y2="134" class="faint"/>
+  <text x="298" y="138">neutral axis</text>
+  <line x1="252" y1="114" x2="294" y2="98" class="faint"/>
+  <text x="298" y="98" class="t1">fiber at height <tspan font-style="italic">y</tspan>:</text>
+  <text x="298" y="113" class="t1">radius <tspan font-style="italic">R</tspan> + <tspan font-style="italic">y</tspan></text>
+
+  <!-- stress across the depth -->
+  <text x="440" y="40" class="tag">stress across the depth</text>
+  <line x1="500" y1="80" x2="500" y2="280" class="ink"/>
+  <line x1="420" y1="180" x2="620" y2="180" class="thin dash"/>
+  <line x1="580" y1="80" x2="420" y2="280" class="thin"/>
+  <g class="ink c1" marker-end="url(#ah-bb-sl-c1)">
+    <line x1="500" y1="80" x2="580" y2="80"/>
+    <line x1="500" y1="105" x2="560" y2="105"/>
+    <line x1="500" y1="130" x2="540" y2="130"/>
+    <line x1="500" y1="155" x2="520" y2="155"/>
+    <line x1="500" y1="205" x2="480" y2="205"/>
+    <line x1="500" y1="230" x2="460" y2="230"/>
+    <line x1="500" y1="255" x2="440" y2="255"/>
+    <line x1="500" y1="280" x2="420" y2="280"/>
+  </g>
+  <text x="590" y="84" class="t1">tension</text>
+  <text x="410" y="284" class="t1" text-anchor="end">compression</text>
+  <text x="626" y="184">σ = 0</text>
+  <line x1="470" y1="180" x2="470" y2="108" class="thin" marker-start="url(#ah-bb-sl)" marker-end="url(#ah-bb-sl)"/>
+  <text x="462" y="148" class="sym" text-anchor="end">y</text>
+  <text x="590" y="130" class="t1"><tspan font-style="italic">σ</tspan> = <tspan font-style="italic">E y</tspan> / <tspan font-style="italic">R</tspan></text>
+</svg>

@@ -1,0 +1,232 @@
+# Glossary entries for GNC lessons 01–04 (batch gnc-1). See AUTHORING.md → Glossary.
+
+- id: guidance-navigation-and-control
+  term: guidance, navigation and control
+  aka: [GNC, GN&C]
+  kind: term
+  short: |
+    The flight-software functions that fly a vehicle: navigation estimates its state, guidance decides what it should do to reach its target, and control drives the actuators so that the vehicle does it.
+  long: |
+    The three functions are separate boxes with well-defined interfaces. Navigation passes a state estimate (position, velocity, attitude, rates) to guidance; guidance passes a command (attitude, throttle, engine on and off) to control; control moves gimbals, valves, fins and thrusters. They run as nested loops at different rates (see [[time-scale-separation]]).
+  see: [navigation, guidance, autopilot, cascade-control]
+
+- id: navigation
+  term: navigation
+  kind: term
+  short: |
+    The GNC function that estimates where the vehicle is, how fast it is moving and how it is oriented, by combining sensor measurements (IMU, GPS, star trackers, altimeters) with a motion model.
+  long: |
+    The output of navigation is a best estimate of the state vector, together with its uncertainty. On a rocket the core of it is an [[inertial-navigation-system]], corrected by external measurements such as GPS ([[gps-aided-navigation]]) or star sightings.
+  see: [guidance-navigation-and-control, inertial-navigation-system]
+
+- id: guidance
+  term: guidance
+  kind: term
+  short: |
+    The GNC function that decides, from the estimated state and the mission target, what the vehicle should do next: which way to thrust, how hard, and when to stop.
+  long: |
+    Guidance turns the vehicle's present state and its target into commands for the autopilot, usually a desired thrust direction (attitude), a throttle level and engine on and off events. It may follow a pre-computed program ([[open-loop-guidance]]) or re-plan from the current state every cycle ([[closed-loop-guidance]]).
+  see: [guidance-navigation-and-control, powered-explicit-guidance]
+
+- id: autopilot
+  term: autopilot
+  aka: [attitude control system, flight control]
+  kind: device
+  short: |
+    The inner control loop that makes the vehicle follow the attitude (and throttle) commanded by guidance, by moving engine gimbals, fins or thrusters in response to measured attitude and rates.
+  see: [guidance-navigation-and-control, thrust-vector-control, cascade-control]
+
+- id: cascade-control
+  term: cascade control
+  aka: [nested loops, inner and outer loops]
+  kind: method
+  short: |
+    An arrangement of feedback loops in which the output of an outer loop is the setpoint of an inner loop; for example, a position loop produces an attitude command, and the attitude loop turns it into a gimbal command.
+  long: |
+    Cascading allows each loop to be designed as if the loop inside it were perfect, provided the inner loop is much faster ([[time-scale-separation]]). Launchers cascade guidance, attitude control and actuator servos; a hovering vehicle cascades position, attitude and gimbal loops.
+  see: [time-scale-separation, autopilot]
+
+- id: time-scale-separation
+  term: time-scale separation
+  kind: term
+  short: |
+    The design rule that each inner loop of a cascade should be several times (typically 5 to 10 times) faster than the loop around it, so that the outer loop can treat it as ideal.
+  long: |
+    Modeling the closed inner loop as a first-order lag with bandwidth $\omega_i$, it costs the outer loop a phase of
+    $$\Delta\phi = \arctan\frac{\omega_o}{\omega_i}$$
+    at the outer crossover $\omega_o$: about $11^\circ$ for a 5× separation, $6^\circ$ for 10×, and $45^\circ$ if the two loops have equal bandwidth.
+  see: [cascade-control, phase-margin]
+
+- id: inertial-navigation-system
+  term: inertial navigation system
+  aka: [INS, inertial navigation]
+  kind: device
+  short: |
+    A navigation system that computes position, velocity and attitude by integrating gyro rates and accelerometer specific force from a known starting state, with no outside reference.
+  long: |
+    A strapdown INS integrates
+    $$\dot{\mathbf{C}} = \mathbf{C}\,[\boldsymbol\omega\times], \qquad \dot{\mathbf{v}} = \mathbf{C}\,\mathbf{f}_b + \mathbf{g}(\mathbf{r}), \qquad \dot{\mathbf{r}} = \mathbf{v}$$
+    where $\mathbf{f}_b$ is the measured specific force in the body frame and $\mathbf{g}$ comes from a gravity model. Its output is smooth and fast and cannot be jammed, but its errors grow without bound ([[navigation-drift]]), so it is usually corrected by GPS or star sightings.
+  see: [inertial-measurement-unit, strapdown-integration, navigation-drift, gps-aided-navigation]
+
+- id: dead-reckoning
+  term: dead reckoning
+  kind: method
+  short: |
+    Navigating by carrying a known starting position forward in time with measured speed and heading (or acceleration), without external position fixes. Inertial navigation is dead reckoning with accelerometers and gyros.
+  see: [inertial-navigation-system, navigation-drift]
+
+- id: navigation-drift
+  term: navigation drift
+  aka: [INS drift, inertial drift]
+  kind: term
+  short: |
+    The unbounded growth of an inertial navigator's position error, caused by integrating sensor errors: an accelerometer bias grows as $t^2$, a gyro bias as $t^3$.
+  long: |
+    For a level, non-accelerating INS, an accelerometer bias $b$ gives a position error $\tfrac12 b t^2$; an initial tilt $\theta_0$ resolves gravity wrongly and gives $\tfrac12 g\theta_0 t^2$; a gyro bias $\varepsilon$ makes the tilt grow as $\theta = \varepsilon t$, giving $\tfrac16 g\varepsilon t^3$. Over periods approaching 84 minutes the Schuler effect turns the horizontal errors from an accelerometer bias or an initial tilt into bounded oscillations, but a gyro bias still leaves a position error that grows steadily, in proportion to time. The vertical channel is unstable.
+  see: [inertial-navigation-system, imu-grade, sensor-bias]
+
+- id: gps-aided-navigation
+  term: GPS-aided navigation
+  aka: [GPS/INS, loosely coupled GPS/INS, INS/GNSS integration]
+  kind: method
+  short: |
+    Combining an inertial navigator with GPS in a Kalman filter: the INS propagates the state at high rate, and each GPS fix corrects it and lets the filter estimate the sensor biases.
+  long: |
+    In the loosely coupled form the GPS receiver produces position and velocity fixes; the filter's [[innovation]] is GPS minus INS, and the corrections are fed back into the INS. The result has the smoothness and rate of the INS and the bounded long-term error of GPS, a few meters instead of kilometers.
+  see: [kalman-filter, inertial-navigation-system, gnss]
+
+- id: imu-grade
+  term: IMU grade
+  kind: term
+  short: |
+    The performance class of an inertial measurement unit (consumer, tactical, navigation or strategic), set mainly by the bias stability of its gyros and accelerometers.
+  long: |
+    Order-of-magnitude bias levels:
+
+    | Grade | Gyro bias | Accelerometer bias |
+    |---|---|---|
+    | Consumer (MEMS) | ≳ 100 °/h | ≳ 10 mg |
+    | Tactical | 1–10 °/h | ≈ 1 mg |
+    | Navigation | ≈ 0.01 °/h | ≈ 50 µg |
+    | Strategic | ≈ 0.0001–0.001 °/h | ≈ 1 µg |
+
+    Each step down the table costs roughly an order of magnitude in price.
+  see: [inertial-measurement-unit, navigation-drift, sensor-bias]
+
+- id: initial-alignment
+  term: initial alignment
+  aka: [IMU alignment, gyrocompassing]
+  kind: method
+  short: |
+    Finding an inertial navigator's starting attitude before launch: the accelerometers find "down" from gravity (leveling) and the gyros find north from Earth's rotation (gyrocompassing).
+  long: |
+    Alignment accuracy is limited by the sensors themselves. Leveling cannot do better than a tilt of about $b/g$ for an accelerometer bias $b$; gyrocompassing cannot do better than a heading error of about $\varepsilon/(\Omega_E\cos L)$ for gyro bias $\varepsilon$, Earth rate $\Omega_E = 15.04\,°/\text{h}$ and latitude $L$.
+  see: [inertial-navigation-system, navigation-drift]
+
+- id: open-loop-guidance
+  term: open-loop guidance
+  kind: method
+  short: |
+    Guidance that flies a pre-computed program, for example pitch angle against time, without correcting for where the vehicle actually is. Used in the lower atmosphere, where structural loads matter more than precision.
+  see: [closed-loop-guidance, pitch-program]
+
+- id: closed-loop-guidance
+  term: closed-loop guidance
+  kind: method
+  short: |
+    Guidance that recomputes the path to the target from the current navigated state every cycle, so dispersions, thrust shortfalls and engine failures are corrected automatically.
+  see: [open-loop-guidance, powered-explicit-guidance]
+
+- id: linear-tangent-steering
+  term: linear-tangent steering
+  aka: [linear tangent law, bilinear tangent law]
+  kind: law
+  short: |
+    The optimal thrust-direction law for a burn in vacuum over a flat Earth: the tangent of the pitch angle varies linearly with time, $\tan\theta = A - Bt$.
+  long: |
+    It follows from optimal control (or Lagrange multipliers). The "price" of horizontal velocity is constant, while the price of vertical velocity falls linearly with time, because vertical speed gained earlier turns into more altitude by cutoff. Maximizing $\lambda_u\cos\theta + \lambda_w\sin\theta$ gives $\tan\theta = \lambda_w/\lambda_u$, linear in $t$. The form does not depend on the thrust history. If the final downrange position is also constrained, the law becomes bilinear tangent, a ratio of two linear functions of time.
+  see: [powered-explicit-guidance, closed-loop-guidance]
+
+- id: powered-explicit-guidance
+  term: powered explicit guidance
+  aka: [PEG]
+  kind: method
+  short: |
+    A closed-loop ascent-guidance scheme (flown on the Space Shuttle, and the basis of several later schemes) that every cycle estimates the time to go, solves for linear-tangent steering constants that reach the cutoff target, and commands the resulting attitude.
+  long: |
+    In each cycle it reads the navigated state; predicts the [[velocity-to-go]], including gravity; gets the time to go from the rocket equation, $t_{go} = \tau\,(1 - e^{-v_{go}/v_e})$ with $\tau = m/\dot m$; solves for the steering constants that meet the radius, speed, flight-path angle and plane targets; and sends the attitude to the autopilot. The solution is refined over successive cycles and frozen in the last few seconds.
+  see: [linear-tangent-steering, orbit-insertion, velocity-to-go]
+
+- id: orbit-insertion
+  term: orbit insertion
+  kind: term
+  short: |
+    The end of the ascent burn, when the vehicle's position and velocity define the target orbit; guidance must hit radius, speed, flight-path angle and orbital plane at cutoff.
+  long: |
+    For a circular orbit of radius $r$ the cutoff targets are $v = \sqrt{\mu/r}$ and a flight-path angle $\gamma = 0$. Small errors matter: a speed error $\delta v$ moves the opposite side of the orbit by $\approx 4r\,\delta v/v$ (about 3.5 km per m/s in LEO), and a flight-path-angle error $\delta\gamma$ gives an eccentricity $\approx\delta\gamma$.
+  see: [powered-explicit-guidance, vis-viva-equation]
+
+- id: velocity-to-go
+  term: velocity to go
+  aka: [v_go, velocity-to-be-gained]
+  kind: term
+  short: |
+    The velocity change still needed to reach the cutoff target, including an allowance for the gravity that will act during the rest of the burn. Guidance converts it into a time to go with the rocket equation.
+  see: [powered-explicit-guidance, orbit-insertion]
+
+- id: suicide-burn
+  term: suicide burn
+  aka: [hoverslam, landing burn timing]
+  kind: term
+  short: |
+    Informal name for a landing burn lit at the last possible moment and timed so that the vehicle reaches zero speed exactly at zero altitude. Such a burn is required when the engine cannot throttle low enough to hover, and it is also the least wasteful way to land.
+  long: |
+    At constant thrust $F$ and mass $m$, a vehicle falling at speed $v$ must ignite at
+    $$h_{ign} = \frac{v^2}{2\,(F/m - g)}.$$
+    Higher thrust gives a later ignition, a shorter burn and less [[gravity-loss]].
+  see: [hoverslam, ignition-altitude, powered-descent]
+
+- id: powered-descent
+  term: powered descent
+  kind: term
+  short: |
+    The phase of a landing in which the engine, rather than aerodynamic drag, removes the remaining velocity and steers the vehicle to the touchdown point.
+  see: [suicide-burn, terminal-descent, landing-burn-propellant]
+
+- id: ignition-altitude
+  term: ignition altitude
+  kind: term
+  short: |
+    The altitude at which a landing burn must start so that the vehicle stops exactly at the ground. At constant thrust and mass, $h_{ign} = v^2/\big(2(F/m - g)\big)$.
+  long: |
+    Mass loss during the burn increases the deceleration, so the true value lies between the constant-mass formula evaluated with the ignition mass (too high) and with the landing mass (too low). Drag before and during the burn lowers it further, by an amount that is hard to predict; guidance closes the gap in flight with the throttle.
+  see: [suicide-burn, hoverslam]
+
+- id: hoverslam
+  term: hoverslam
+  kind: term
+  formula: '\frac{F_\text{min}}{m g} > 1'
+  short: |
+    Informal name for a landing by a vehicle that cannot hover, because its minimum thrust exceeds its weight, so that it must decelerate continuously and reach zero velocity exactly at touchdown. Falcon 9 first stages land this way.
+  long: |
+    The condition is $F_{min}/(mg) > 1$. A nearly empty Falcon 9 first stage (about 28 t) on one Merlin at its minimum throttle of about 40% has $F/W \approx 338/275 \approx 1.2$. If such a vehicle stops above the ground it starts to climb, and the only option is to shut down and fall.
+  see: [suicide-burn, minimum-throttle]
+
+- id: landing-burn-propellant
+  term: landing-burn propellant
+  kind: term
+  short: |
+    The propellant a landing burn needs: enough $\Delta v$ to cancel the descent speed plus the gravity loss during the burn, $\Delta v = v_0 + g\,t_b$, turned into mass with the rocket equation.
+  long: |
+    With touchdown mass $m_f$ and exhaust velocity $v_e$,
+    $$m_p = m_f\left(e^{(v_0 + g t_b)/v_e} - 1\right).$$
+    Because the gravity term grows with burn time, a hard, late, short burn costs less propellant than a gentle early one.
+  see: [suicide-burn, gravity-loss, rocket-equation]
+
+- id: terminal-descent
+  term: terminal descent
+  kind: term
+  short: |
+    The last few seconds and meters of a powered landing, when the vehicle is nearly vertical and moving at a few meters per second, and guidance holds a constant low descent rate or removes the last of the velocity before touchdown.
+  see: [powered-descent, suicide-burn]

@@ -1,0 +1,276 @@
+- id: mixture-ratio
+  term: mixture ratio
+  aka: [O/F, oxidizer-to-fuel ratio]
+  kind: term
+  short: |
+    The mass flow of oxidizer divided by the mass flow of fuel in an engine, $r = \dot m_{ox}/\dot m_f$, usually written O/F. Raptor runs at about 3.6 and the RS-25 at about 6.
+  long: |
+    $$r = \frac{\dot m_{ox}}{\dot m_f}, \qquad \dot m_f = \frac{\dot m}{1+r}, \qquad \dot m_{ox} = \frac{r\,\dot m}{1+r}$$
+
+    It is always defined by mass. The best $I_{sp}$ occurs [[fuel-rich]] of the [[stoichiometric-ratio]], and real engines move further from it for the sake of tank size, wall life and turbine temperature. The mixture ratio also fixes how a stage's volume is divided between its tanks: $V_f/V_{ox} = \rho_{ox}/(r\,\rho_f)$.
+  see: [stoichiometric-ratio, fuel-rich, bulk-density]
+
+- id: stoichiometric-ratio
+  term: stoichiometric mixture ratio
+  aka: [stoichiometric O/F]
+  kind: term
+  short: |
+    The oxidizer-to-fuel mass ratio at which all the fuel is completely oxidized (carbon to CO₂, hydrogen to H₂O) with no oxidizer left over: about 4.0 for methane, 3.4 for kerosene and 7.9 for hydrogen.
+  long: |
+    For a hydrocarbon $\text{C}_n\text{H}_m$ burning in oxygen,
+
+    $$r_{st} = \frac{32.00\,(n + m/4)}{12.01\,n + 1.008\,m}$$
+
+    This mixture releases nearly the most heat per kilogram, but it does not give the best $I_{sp}$, because its products are heavy and dissociation flattens the peak in temperature.
+  see: [mixture-ratio, fuel-rich]
+
+- id: adiabatic-flame-temperature
+  term: adiabatic flame temperature
+  kind: term
+  short: |
+    The temperature the combustion products reach if all the chemical energy released goes into heating them and none is lost to the surroundings. For rocket propellants it is about 3,000 to 3,800 K, and it sets the chamber temperature $T_c$.
+  long: |
+    It is calculated by chemical-equilibrium programs that balance the energy and allow the products to dissociate. Dissociation (H₂O and CO₂ partly splitting into OH, H, O and CO) absorbs energy and limits the flame temperature of every chemical propellant to roughly 3,500 to 3,800 K, with a flat peak near the [[stoichiometric-ratio]].
+  see: [mixture-ratio, characteristic-velocity]
+
+- id: hypergolic-propellant
+  term: hypergolic propellant
+  aka: [hypergol, hypergolics]
+  kind: term
+  short: |
+    A fuel and oxidizer that ignite spontaneously on contact, such as nitrogen tetroxide with hydrazine or MMH. They need no igniter and can be stored for years at room temperature, but they are highly toxic.
+  long: |
+    Typical pairs are N₂O₄ (NTO) with MMH, UDMH or Aerozine-50, giving a vacuum $I_{sp}$ of around 300 to 330 s. Their reliability and storability make them the usual choice for spacecraft thrusters and for engines in space that must restart many times after months or years. Their toxicity and carcinogenicity make handling them on the ground slow and expensive.
+  see: [cryogenic-propellant, mixture-ratio]
+
+- id: cryogenic-propellant
+  term: cryogenic propellant
+  aka: [cryogen]
+  kind: term
+  short: |
+    A propellant that is a gas at room temperature and must be stored as a very cold liquid: liquid oxygen (boiling point 90 K), liquid methane (112 K) and liquid hydrogen (20 K).
+  long: |
+    Cryogenic propellants give the best performance, but they must be insulated, loaded shortly before launch and topped up as they boil away. Hydrogen is the most difficult: its low density (71 kg/m³) makes the tanks very large, and it boils off fastest, leaks easily and makes many metals brittle. Oxygen and methane have boiling points close enough for the two tanks to share a common bulkhead.
+  see: [hypergolic-propellant, boil-off]
+
+- id: fuel-rich
+  term: fuel-rich
+  aka: [running rich]
+  kind: term
+  short: |
+    A mixture with more fuel than the stoichiometric ratio, that is, an O/F below the stoichiometric value. All liquid engines run fuel-rich, because the lighter products raise the exhaust velocity and the cooler gas is easier on the metal.
+  long: |
+    Making the mixture fuel-rich lowers the mean molar mass of the exhaust (leftover H₂ and CO in place of H₂O and CO₂) faster than it lowers the flame temperature, so $\sqrt{T_c/M}$ and $I_{sp}$ rise until the mixture becomes very rich. Fuel-rich gas is also chemically reducing, which protects copper chamber walls and turbine blades. Very fuel-rich gas (O/F well below 1) drives the turbines of gas-generator and fuel-rich staged-combustion engines.
+  see: [mixture-ratio, stoichiometric-ratio, preburner]
+
+- id: coking
+  term: coking
+  kind: term
+  short: |
+    The thermal decomposition of a hydrocarbon fuel such as kerosene into solid carbon deposits when it is heated, in cooling channels or in fuel-rich turbine gas. The deposits clog passages and insulate walls.
+  long: |
+    Coking limits how hot the channel walls may run when kerosene is the coolant, and it makes fuel-rich kerosene preburners impractical because they soot up the turbines. This is one reason kerosene staged-combustion engines such as the RD-180 use oxygen-rich preburners. Methane and hydrogen coke far less, which helps engines that are meant to be reused many times.
+  see: [regenerative-cooling, staged-combustion-cycle]
+
+- id: engine-cycle
+  term: engine cycle
+  aka: [power cycle]
+  kind: term
+  short: |
+    The arrangement by which a liquid rocket engine powers its pumps: which propellant drives the turbine, and whether the turbine exhaust is dumped overboard (an open cycle) or burned in the main chamber (a closed cycle).
+  long: |
+    The main cycles are [[pressure-fed-engine|pressure feeding]] (no pumps), the [[gas-generator-cycle|gas generator]] (open), the [[expander-cycle|expander]] (closed, with heat from the cooling jacket), [[staged-combustion-cycle|staged combustion]] (closed, with a fuel-rich or oxygen-rich [[preburner]]), [[full-flow-staged-combustion|full-flow staged combustion]] (closed, with both) and electric pumps. Closed cycles spend no propellant on the turbine and allow higher chamber pressures, at the cost of complexity.
+  see: [turbopump, preburner]
+
+- id: pressure-fed-engine
+  term: pressure-fed engine
+  kind: device
+  short: |
+    A liquid engine with no pumps, in which high-pressure gas (usually helium) in the tanks pushes the propellant into the chamber. It is simple and reliable, but the tanks must be above chamber pressure, so they are heavy and the chamber pressure stays low.
+  long: |
+    Tank mass is proportional to pressure times volume (for a sphere $m = \tfrac32 pV\rho_w/\sigma$), so pressure-fed engines run at roughly 5 to 20 bar. They suit spacecraft thrusters, small stages and landers. The engine of the Apollo service module was pressure-fed.
+  see: [engine-cycle, turbopump]
+
+- id: gas-generator-cycle
+  term: gas-generator cycle
+  aka: [GG cycle]
+  kind: term
+  short: |
+    An open engine cycle in which a few percent of the propellant is burned very fuel-rich in a small gas generator to drive the turbopump, and the turbine exhaust is dumped overboard. It is simple and costs a few percent of I_sp. The F-1, J-2, Vulcain 2 and Merlin use it.
+  long: |
+    The dumped gas leaves at low pressure and temperature and contributes little thrust, so the engine's $I_{sp}$ is the flow-weighted mean $(1-f)I_{main} + f I_{gg}$. The turbine loop is largely independent of the main chamber, which simplifies development and starting.
+  see: [engine-cycle, staged-combustion-cycle]
+
+- id: staged-combustion-cycle
+  term: staged-combustion cycle
+  aka: [closed cycle]
+  kind: term
+  short: |
+    A closed engine cycle in which a preburner burns most or all of one propellant with a little of the other, the hot gas drives the turbine, and the turbine exhaust is injected into the main chamber and burned. The RS-25 (fuel-rich) and the RD-180 and BE-4 (oxygen-rich) use it.
+  long: |
+    No propellant is dumped, and chamber pressures of 200 to 300 bar become practical, but the pumps must also overcome the pressure drops across the preburner, turbine and injector. Kerosene engines use oxygen-rich preburners because fuel-rich kerosene gas deposits soot ([[coking]]); hot oxygen-rich gas in turn requires special alloys.
+  see: [preburner, full-flow-staged-combustion, gas-generator-cycle]
+
+- id: full-flow-staged-combustion
+  term: full-flow staged combustion
+  aka: [FFSC]
+  kind: term
+  short: |
+    A staged-combustion cycle with two preburners: a fuel-rich one that takes all the fuel and drives the fuel pump, and an oxygen-rich one that takes all the oxygen and drives the oxygen pump. Raptor is the first engine of this kind to fly.
+  long: |
+    Because all the propellant passes through a turbine, each turbine can run cooler for the same power. Each turbopump handles a single propellant, which removes the hazardous seal between fuel-rich gas and liquid oxygen, and both propellants reach the main injector as hot gas, which mixes and burns well. The price is two hot-gas systems and the metallurgy needed for oxygen-rich gas.
+  see: [staged-combustion-cycle, preburner, raptor-engine]
+
+- id: expander-cycle
+  term: expander cycle
+  kind: term
+  short: |
+    A closed engine cycle with no combustion chamber for the turbine: the fuel (usually hydrogen) is heated in the cooling jacket, drives the turbine as a gas, and is then burned in the main chamber. The RL10 uses it.
+  long: |
+    It is clean and reliable, but the turbine power is limited by the heat the chamber walls absorb. That heat grows roughly as $\dot m^{2/3}$ while the pump power grows as $\dot m$, so closed expander engines are limited to modest thrust (≈ 100 to 200 kN). Variants called "expander bleed" cycles dump part of the turbine gas in order to reach larger sizes.
+  see: [engine-cycle, regenerative-cooling]
+
+- id: turbopump
+  term: turbopump
+  kind: device
+  short: |
+    A pump driven by a turbine on the same shaft, which raises the propellant from tank pressure (a few bar) to hundreds of bar before it enters the engine. Large ones absorb tens of megawatts.
+  long: |
+    The shaft power of the pump is $P = \dot m\,\Delta p/(\rho\eta)$. A hydrogen pump needs far more power than an oxygen pump for the same mass flow, because hydrogen is 16 times less dense. Typical pump efficiencies are 0.6 to 0.8. The turbine is driven by a gas generator, a preburner or heated fuel (in an expander), or in small engines is replaced by an electric motor.
+  see: [engine-cycle, pump-head, cavitation]
+
+- id: preburner
+  term: preburner
+  kind: device
+  short: |
+    A small combustion chamber in a staged-combustion engine that burns most or all of one propellant with a little of the other, making hot, high-pressure gas that drives a turbine and then flows on into the main chamber.
+  long: |
+    A preburner runs very far from the stoichiometric mixture, either strongly fuel-rich or strongly oxygen-rich, so that its gas (typically several hundred to roughly a thousand kelvin) does not destroy the turbine. Unlike the output of a gas generator, its exhaust is not dumped but burned in the main chamber.
+  see: [staged-combustion-cycle, full-flow-staged-combustion, fuel-rich]
+
+- id: cavitation
+  term: cavitation
+  kind: term
+  short: |
+    The formation and violent collapse of vapor bubbles in a liquid wherever its local pressure falls below its vapor pressure; in rocket pumps, at the impeller inlet. It erodes metal and can make a pump lose head and starve the engine.
+  long: |
+    It is prevented by giving the liquid enough [[net-positive-suction-head]] at the pump inlet. The means are pressurized, cold tanks; short feed lines with low losses; and inducers designed to tolerate a little cavitation ahead of the main impeller.
+  see: [net-positive-suction-head, turbopump]
+
+- id: net-positive-suction-head
+  term: net positive suction head
+  aka: [NPSH, NPSP]
+  kind: equation
+  short: |
+    The margin by which the total pressure of the liquid at a pump inlet exceeds its vapor pressure, expressed as a height of liquid. A pump cavitates if the available NPSH falls below what its design requires.
+  long: |
+    $$\text{NPSH}_a = \frac{p_{ull} + \rho\,a\,h - \Delta p_{loss} - p_v}{\rho\,g_0}$$
+
+    Here $p_{ull}$ is the ullage pressure, $\rho a h$ the acceleration head of a liquid column of height $h$ under the vehicle's thrust acceleration $a$, $\Delta p_{loss}$ the loss in the feed line and $p_v$ the vapor pressure. The same margin expressed as a pressure is the net positive suction pressure (NPSP).
+  see: [cavitation, ullage, pump-head]
+
+- id: injector
+  term: injector
+  kind: device
+  short: |
+    The plate at the head of a combustion chamber that meters the propellants through many small orifices, atomizes them and mixes the fuel with the oxidizer in the right ratio.
+  long: |
+    The flow through each orifice follows $\dot m = C_d A\sqrt{2\rho\,\Delta p_{inj}}$. The injector pressure drop is typically chosen at 15 to 20% of the chamber pressure, so that fluctuations in chamber pressure change the flow only weakly ($\delta\dot m/\dot m = -\delta p_c/2\Delta p_{inj}$). Types of element include impinging jets, coaxial elements (shear or swirl) and the [[pintle-injector]].
+  see: [combustion-instability, pintle-injector]
+
+- id: autogenous-pressurization
+  term: autogenous pressurization
+  kind: method
+  short: |
+    Pressurizing a propellant tank with its own propellant: a little is tapped after the pump, vaporized and warmed on the engine, and fed back to the tank as gas. The Space Shuttle's external tank and Starship use it.
+  long: |
+    It avoids a separate supply of helium and the high-pressure bottles that hold it. The gas is heavier per unit volume than helium ($m = pVM/R_uT$), but warming it reduces the penalty, and for a vehicle returning from Mars it removes the need for helium altogether.
+  see: [ullage, net-positive-suction-head]
+
+- id: combustion-instability
+  term: combustion instability
+  kind: term
+  short: |
+    Self-sustaining pressure oscillations in a combustion chamber, driven by feedback between pressure, propellant flow and heat release. Low-frequency forms couple with the feed system; high-frequency forms couple with the acoustics of the chamber and can destroy an engine in under a second.
+  long: |
+    Low-frequency "chugging" (tens to hundreds of Hz) is suppressed by a stiff injector, with a pressure drop of about 15 to 20% of $p_c$. High-frequency instability excites the acoustic modes of the chamber; the first tangential mode of a chamber of diameter $D$ lies at $f \approx 1.84\,a/(\pi D)$. It is cured with baffles on the injector face, acoustic cavities and changes to the injector, and the cure is proven by bomb tests. The stability program of the F-1 is the classic case.
+  see: [injector]
+
+- id: ullage
+  term: ullage
+  kind: term
+  short: |
+    The gas-filled space above the liquid in a propellant tank. Its pressure (typically 2 to 4 bar) pushes on the liquid. In weightlessness the liquid and the ullage gas can change places unless the propellant is settled.
+  long: |
+    The ullage pressure provides NPSH at the pump inlet and stiffens the tank walls, and it must be maintained as the liquid drains by adding pressurant gas (stored helium or [[autogenous-pressurization|autogenous]] gas). Before an engine is restarted in orbit, small "ullage motors" or thrusters accelerate the vehicle so that the liquid settles over the tank outlet.
+  see: [net-positive-suction-head, autogenous-pressurization]
+
+- id: pump-head
+  term: pump head
+  aka: [head]
+  kind: term
+  short: |
+    A pump's pressure rise expressed as the height of a column of the pumped liquid, $H = \Delta p/(\rho g_0)$. The head per stage is set by the impeller's tip speed, so liquids of low density such as hydrogen need a very large head and pumps with several stages.
+  long: |
+    For a centrifugal stage $g_0 H \approx \psi u^2$, with tip speed $u$ and head coefficient $\psi \approx 0.5$. The pump power is $P = \dot m\,g_0 H/\eta = \dot m\,\Delta p/(\rho\eta)$. A rise of 300 bar is a head of about 2,700 m in liquid oxygen; a rise of 400 bar is about 57,000 m in liquid hydrogen.
+  see: [turbopump, net-positive-suction-head]
+
+- id: pintle-injector
+  term: pintle injector
+  kind: device
+  short: |
+    An injector with a single central post (the pintle) that sprays one propellant outward as a radial sheet through an annular sheet of the other. It resists combustion instability and suits deep throttling. It was used on the Apollo lunar descent engine and is used on Merlin.
+  see: [injector, combustion-instability]
+
+- id: regenerative-cooling
+  term: regenerative cooling
+  aka: [regen cooling]
+  kind: method
+  short: |
+    Cooling a rocket chamber and nozzle by passing a propellant (usually the fuel) through channels in the wall before injecting it. The heat absorbed returns to the chamber with the propellant, so almost none is wasted.
+  long: |
+    The coolant's temperature rise is $\Delta T = \dot Q/(\dot m_c c_p)$. The wall is a thin liner of high conductivity (usually a copper alloy) whose temperature follows from a thermal circuit in series: $q = (T_{aw} - T_{cool})/(1/h_g + t/k + 1/h_c)$. The cost is the pump pressure needed to drive the coolant through the channels. Hydrogen is an excellent coolant; kerosene is limited by [[coking]].
+  see: [throat-heat-flux, film-cooling, expander-cycle]
+
+- id: film-cooling
+  term: film cooling
+  kind: method
+  short: |
+    Protecting a chamber or nozzle wall by injecting a layer of cooler fluid, usually extra fuel or turbine exhaust, along its surface, so that the hot core gas does not touch it directly. It costs a little I_sp.
+  long: |
+    It is often used together with [[regenerative-cooling]] at the throat, where the heat flux peaks. The film propellant burns incompletely, typically costing a percent or two of $I_{sp}$. The F-1 ducted the exhaust of its gas generator along its nozzle extension as a film.
+  see: [regenerative-cooling, ablative-cooling]
+
+- id: ablative-cooling
+  term: ablative cooling
+  kind: method
+  short: |
+    Protecting a chamber or nozzle with a liner of resin-impregnated composite that chars and erodes, absorbing heat and releasing cool gas into the boundary layer. It is simple, but the liner wears away, so it suits hardware that is used once or has a short life.
+  see: [ablation, radiative-cooling, film-cooling]
+
+- id: radiative-cooling
+  term: radiative cooling
+  kind: method
+  short: |
+    Cooling a nozzle wall by letting it run hot enough to radiate away all the heat it receives, $q = \varepsilon\sigma T^4$. It is practical only where the heat flux is low, far down large nozzles or on small thrusters, and uses refractory metals such as niobium alloys.
+  long: |
+    The equilibrium wall temperature is $T = (q/\varepsilon\sigma)^{1/4}$: about 1,600 K for $0.3\,\text{MW/m}^2$, but over 5,000 K for a throat flux of $40\,\text{MW/m}^2$. The nozzle extension of the Merlin Vacuum engine is a radiatively cooled niobium alloy.
+  see: [stefan-boltzmann-law, regenerative-cooling]
+
+- id: heat-flux
+  term: heat flux
+  kind: term
+  short: |
+    The rate of heat flow per unit area, $q = \dot Q/A$, in W/m². Rocket throats receive tens of MW/m²; sunlight at the Earth delivers about 1.4 kW/m².
+  long: |
+    For convection $q = h\,\Delta T$; for conduction through a slab $q = k\,\Delta T/t$; for radiation from a surface $q = \varepsilon\sigma T^4$. Through layers in series the same $q$ crosses each layer, and the temperature drops add like the voltages across resistors in series.
+  see: [heat-rate, heat-transfer-coefficient, throat-heat-flux]
+
+- id: throat-heat-flux
+  term: throat heat flux
+  kind: term
+  short: |
+    The heat flux into a rocket nozzle wall at the throat, where it peaks because the mass flux $\dot m/A$ is greatest there. It is typically tens of MW/m² for large engines and rises roughly as $p_c^{0.8}$.
+  long: |
+    The gas-side heat-transfer coefficient scales roughly as $h_g \propto G^{0.8}/D^{0.2}$ (the Bartz correlation refines this). Since $G_t = \dot m/A_t = p_c/c^*$, the throat heat flux grows with chamber pressure, which is why engines with high chamber pressures are hard to cool. Along the nozzle $h_g$ falls roughly as $(A/A_t)^{-0.9}$.
+  see: [heat-flux, regenerative-cooling, chamber-pressure]

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 172">
+  <title>Block diagram, left to right: the commanded gimbal angle enters an actuator box containing 1 over (tau s plus 1); the actual gimbal angle enters a rocket box containing b over s squared; the pitch angle enters a gyro box containing omega squared over (s squared plus 2 zeta omega s plus omega squared); the measured pitch leaves on the right. Under the boxes are the matching time-domain equations: tau delta-dot plus delta equals the command, theta double-dot equals b delta, and the second-order gyro equation.</title>
+  <defs><marker id="laplace-transform-pitch-chain-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="laplace-transform-pitch-chain-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker><marker id="laplace-transform-pitch-chain-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker></defs>
+
+  
+  <line x1="4" y1="70" x2="72" y2="70" class="ink" marker-end="url(#laplace-transform-pitch-chain-ah)"/>
+  <text x="38" y="61" text-anchor="middle" class="sym">δ<tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> </tspan></text>
+  <text x="38" y="90" text-anchor="middle" class="quiet">command</text>
+  
+  <rect x="72" y="40" width="114" height="60" rx="3" class="tone1 ink"/>
+  <text x="129" y="30" text-anchor="middle" class="tag">actuator</text>
+  <text x="129" y="63" text-anchor="middle" class="sym t1">1</text>
+  <line x1="101.4" y1="70" x2="156.6" y2="70" class="ink c1"/>
+  <text x="129" y="87" text-anchor="middle" class="sym t1">τs + 1</text>
+  <text x="129" y="130" text-anchor="middle" class="sym">τ δ̇ + δ = δ<tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> </tspan></text>
+  
+  <line x1="186" y1="70" x2="238" y2="70" class="ink" marker-end="url(#laplace-transform-pitch-chain-ah)"/>
+  <text x="212" y="61" text-anchor="middle" class="sym">δ</text>
+  <text x="212" y="90" text-anchor="middle" class="quiet">gimbal</text>
+  
+  <rect x="238" y="40" width="92" height="60" rx="3" class="tone1 ink"/>
+  <text x="284" y="30" text-anchor="middle" class="tag">rocket</text>
+  <text x="284" y="63" text-anchor="middle" class="sym t1">b</text>
+  <line x1="270.8" y1="70" x2="297.2" y2="70" class="ink c1"/>
+  <text x="284" y="87" text-anchor="middle" class="sym t1">s²</text>
+  <text x="284" y="130" text-anchor="middle" class="sym">θ̈ = b δ</text>
+  
+  <line x1="330" y1="70" x2="384" y2="70" class="ink" marker-end="url(#laplace-transform-pitch-chain-ah)"/>
+  <text x="357" y="61" text-anchor="middle" class="sym">θ</text>
+  <text x="357" y="90" text-anchor="middle" class="quiet">pitch</text>
+  
+  <rect x="384" y="40" width="220" height="60" rx="3" class="tone1 ink"/>
+  <text x="494" y="30" text-anchor="middle" class="tag">gyro</text>
+  <text x="494" y="63" text-anchor="middle" class="sym t1">ω²</text>
+  <line x1="437.6" y1="70" x2="550.4" y2="70" class="ink c1"/>
+  <text x="494" y="87" text-anchor="middle" class="sym t1">s² + 2ζωs + ω²</text>
+  <text x="494" y="130" text-anchor="middle" class="sym">θ̈<tspan dy="3" font-size="9">m</tspan><tspan dy="-3"> </tspan>+ 2ζω θ̇<tspan dy="3" font-size="9">m</tspan><tspan dy="-3"> </tspan>+ ω²θ<tspan dy="3" font-size="9">m</tspan><tspan dy="-3"> </tspan>= ω²θ</text>
+  
+  <line x1="604" y1="70" x2="672" y2="70" class="ink" marker-end="url(#laplace-transform-pitch-chain-ah)"/>
+  <text x="638" y="61" text-anchor="middle" class="sym">θ<tspan dy="3" font-size="9">m</tspan><tspan dy="-3"> </tspan></text>
+  <text x="638" y="90" text-anchor="middle" class="quiet">measured</text>
+  <text x="340" y="158" text-anchor="middle" class="quiet">in time: three differential equations · in s: three fractions that multiply</text>
+
+</svg>

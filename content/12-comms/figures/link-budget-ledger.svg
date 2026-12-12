@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440">
+  <title>The low-orbit downlink budget drawn as a staircase on a decibel scale. Starting at 0 dBW, the 5 W transmitter climbs to +7, the antenna gain to +15, the line losses bring it to +12, then the path loss drops it 175 dB to −163, and the 3 m dish lifts it 46 dB to the carrier power of −117 dBW. Dividing by the data rate drops another 80 dB to the energy per bit, −197 dBJ, which sits 9.5 dB above the noise density of −207 dBW/Hz: 4 dB needed and 5.5 dB of margin.</title>
+
+  <!-- axis: y = 64 - 1.6 dB -->
+  <line x1="74" y1="34" x2="74" y2="404" class="faint"/>
+  <text x="66" y="28" text-anchor="end" class="quiet">dBW</text>
+  <line x1="70" y1="64" x2="74" y2="64" class="faint"/>
+  <text x="66" y="68" text-anchor="end" class="num">0</text>
+  <line x1="70" y1="144" x2="74" y2="144" class="faint"/>
+  <text x="66" y="148" text-anchor="end" class="num">−50</text>
+  <line x1="70" y1="224" x2="74" y2="224" class="faint"/>
+  <text x="66" y="228" text-anchor="end" class="num">−100</text>
+  <line x1="70" y1="304" x2="74" y2="304" class="faint"/>
+  <text x="66" y="308" text-anchor="end" class="num">−150</text>
+  <line x1="70" y1="384" x2="74" y2="384" class="faint"/>
+  <text x="66" y="388" text-anchor="end" class="num">−200</text>
+  <line x1="74" y1="64" x2="100" y2="64" class="faint dash"/>
+
+  <!-- 1 transmitter power 0 -> +7 -->
+  <rect x="100" y="52.8" width="44" height="11.2" class="f2 wash"/>
+  <rect x="100" y="52.8" width="44" height="11.2" class="ink c2"/>
+  <text x="122" y="44" text-anchor="middle">5 W</text>
+  <text x="122" y="80" text-anchor="middle" class="num t2">+7</text>
+  <line x1="144" y1="52.8" x2="170" y2="52.8" class="thin dash"/>
+
+  <!-- 2 transmit gain +7 -> +15 -->
+  <rect x="170" y="40" width="44" height="12.8" class="f2 wash"/>
+  <rect x="170" y="40" width="44" height="12.8" class="ink c2"/>
+  <text x="192" y="32" text-anchor="middle">antenna</text>
+  <text x="192" y="68" text-anchor="middle" class="num t2">+8</text>
+  <line x1="214" y1="40" x2="240" y2="40" class="thin dash"/>
+
+  <!-- 3 losses +15 -> +12 -->
+  <rect x="240" y="40" width="44" height="4.8" class="f1 wash"/>
+  <rect x="240" y="40" width="44" height="4.8" class="ink c1"/>
+  <text x="262" y="32" text-anchor="middle">losses</text>
+  <text x="262" y="60" text-anchor="middle" class="num t1">−3</text>
+  <line x1="284" y1="44.8" x2="310" y2="44.8" class="thin dash"/>
+
+  <!-- 4 path loss +12 -> -163.3 -->
+  <rect x="310" y="44.8" width="44" height="280.5" class="f1 wash"/>
+  <rect x="310" y="44.8" width="44" height="280.5" class="ink c1"/>
+  <text x="364" y="176" class="strong">path loss</text>
+  <text x="364" y="192">1,695 km at 8.2 GHz</text>
+  <text x="364" y="208" class="num t1">−175.3</text>
+  <line x1="354" y1="325.3" x2="380" y2="325.3" class="thin dash"/>
+
+  <!-- 5 receive gain -163.3 -> -117.3 -->
+  <rect x="380" y="251.7" width="44" height="73.6" class="f2 wash"/>
+  <rect x="380" y="251.7" width="44" height="73.6" class="ink c2"/>
+  <text x="402" y="342" text-anchor="middle">3 m dish</text>
+  <text x="402" y="292" text-anchor="middle" class="num t2">+46</text>
+
+  <!-- carrier level -->
+  <line x1="424" y1="251.7" x2="600" y2="251.7" class="thin dash"/>
+  <text x="502" y="245" class="strong">carrier C = −117.3 dBW</text>
+
+  <!-- 6 divide by data rate -117.3 -> -197.3 -->
+  <rect x="450" y="251.7" width="44" height="128" class="f1 wash"/>
+  <rect x="450" y="251.7" width="44" height="128" class="ink c1"/>
+  <text x="472" y="320" text-anchor="middle" class="num t1">−80</text>
+  <text x="502" y="300">÷ data rate</text>
+  <text x="502" y="316" class="quiet">100 Mbit/s</text>
+  <line x1="494" y1="379.7" x2="560" y2="379.7" class="thin dash"/>
+  <text x="502" y="373">energy per bit E<tspan dy="3" font-size="9">b</tspan></text>
+
+  <!-- noise density -->
+  <line x1="440" y1="394.9" x2="660" y2="394.9" class="ink"/>
+  <text x="440" y="414">noise density N₀ = kT<tspan dy="3" font-size="9">s</tspan><tspan dy="-3"> = −206.8 dBW/Hz</tspan></text>
+
+  <!-- brackets -->
+  <line x1="610" y1="251.7" x2="610" y2="394.9" class="thin"/>
+  <line x1="604" y1="251.7" x2="616" y2="251.7" class="thin"/>
+  <text x="620" y="318">C/N₀</text>
+  <text x="620" y="334" class="num">89.5</text>
+  <text x="620" y="350" class="quiet">dB-Hz</text>
+  <line x1="570" y1="379.7" x2="570" y2="394.9" class="thin"/>
+  <line x1="564" y1="379.7" x2="576" y2="379.7" class="thin"/>
+  <text x="440" y="432" class="quiet">E<tspan dy="3" font-size="9">b</tspan><tspan dy="-3">/N₀ = 9.5 dB: 4 needed, 5.5 of margin</tspan></text>
+</svg>

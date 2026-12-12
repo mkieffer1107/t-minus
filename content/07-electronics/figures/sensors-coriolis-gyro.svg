@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350">
+  <title>Two snapshots of a MEMS gyro's proof mass on drive and sense springs, the chip rotating counterclockwise: moving right, the Coriolis force pushes it down; moving left, it pushes it up.</title>
+  <defs><marker id="scg-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="scg-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker><pattern id="scg-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern></defs>
+  <rect x="40" y="155" width="20" height="30" rx="0" fill="url(#scg-hatch)"/>
+  <rect x="40" y="155" width="20" height="30" rx="0" class="ink"/>
+  <rect x="280" y="155" width="20" height="30" rx="0" fill="url(#scg-hatch)"/>
+  <rect x="280" y="155" width="20" height="30" rx="0" class="ink"/>
+  <rect x="155" y="40" width="30" height="20" rx="0" fill="url(#scg-hatch)"/>
+  <rect x="155" y="40" width="30" height="20" rx="0" class="ink"/>
+  <rect x="155" y="280" width="30" height="20" rx="0" fill="url(#scg-hatch)"/>
+  <rect x="155" y="280" width="30" height="20" rx="0" class="ink"/>
+  <path d="M60,170 L66.0,170.0 L69.0,176.0 L75.0,164.0 L81.0,176.0 L87.0,164.0 L93.0,176.0 L99.0,164.0 L105.0,176.0 L111.0,164.0 L114.0,170.0 L120,170" class="ink"/>
+  <path d="M220,170 L226.0,170.0 L229.0,176.0 L235.0,164.0 L241.0,176.0 L247.0,164.0 L253.0,176.0 L259.0,164.0 L265.0,176.0 L271.0,164.0 L274.0,170.0 L280,170" class="ink"/>
+  <path d="M170,60 L170.0,66.0 L164.0,69.0 L176.0,75.0 L164.0,81.0 L176.0,87.0 L164.0,93.0 L176.0,99.0 L164.0,105.0 L176.0,111.0 L170.0,114.0 L170,120" class="ink"/>
+  <path d="M170,220 L170.0,226.0 L164.0,229.0 L176.0,235.0 L164.0,241.0 L176.0,247.0 L164.0,253.0 L176.0,259.0 L164.0,265.0 L176.0,271.0 L170.0,274.0 L170,280" class="ink"/>
+  <rect x="120" y="120" width="100" height="100" rx="3" class="tone2 ink"/>
+  <line x1="140" y1="145" x2="200" y2="145" class="ink" marker-end="url(#scg-ah)"/>
+  <text x="170" y="138" text-anchor="middle" class="sym">v</text>
+  <line x1="170" y1="162" x2="170" y2="208" class="ink c1" marker-end="url(#scg-ah1)"/>
+  <text x="180" y="194" class="sym t1">F</text>
+  <text x="90" y="200" text-anchor="middle" class="quiet">drive</text>
+  <text x="196" y="86" class="quiet">sense</text>
+  <text x="170" y="322" text-anchor="middle">mass moving right:</text>
+  <text x="170" y="338" text-anchor="middle" class="t1">pushed down</text>
+  <rect x="380" y="155" width="20" height="30" rx="0" fill="url(#scg-hatch)"/>
+  <rect x="380" y="155" width="20" height="30" rx="0" class="ink"/>
+  <rect x="620" y="155" width="20" height="30" rx="0" fill="url(#scg-hatch)"/>
+  <rect x="620" y="155" width="20" height="30" rx="0" class="ink"/>
+  <rect x="495" y="40" width="30" height="20" rx="0" fill="url(#scg-hatch)"/>
+  <rect x="495" y="40" width="30" height="20" rx="0" class="ink"/>
+  <rect x="495" y="280" width="30" height="20" rx="0" fill="url(#scg-hatch)"/>
+  <rect x="495" y="280" width="30" height="20" rx="0" class="ink"/>
+  <path d="M400,170 L406.0,170.0 L409.0,176.0 L415.0,164.0 L421.0,176.0 L427.0,164.0 L433.0,176.0 L439.0,164.0 L445.0,176.0 L451.0,164.0 L454.0,170.0 L460,170" class="ink"/>
+  <path d="M560,170 L566.0,170.0 L569.0,176.0 L575.0,164.0 L581.0,176.0 L587.0,164.0 L593.0,176.0 L599.0,164.0 L605.0,176.0 L611.0,164.0 L614.0,170.0 L620,170" class="ink"/>
+  <path d="M510,60 L510.0,66.0 L504.0,69.0 L516.0,75.0 L504.0,81.0 L516.0,87.0 L504.0,93.0 L516.0,99.0 L504.0,105.0 L516.0,111.0 L510.0,114.0 L510,120" class="ink"/>
+  <path d="M510,220 L510.0,226.0 L504.0,229.0 L516.0,235.0 L504.0,241.0 L516.0,247.0 L504.0,253.0 L516.0,259.0 L504.0,265.0 L516.0,271.0 L510.0,274.0 L510,280" class="ink"/>
+  <rect x="460" y="120" width="100" height="100" rx="3" class="tone2 ink"/>
+  <line x1="540" y1="145" x2="480" y2="145" class="ink" marker-end="url(#scg-ah)"/>
+  <text x="510" y="138" text-anchor="middle" class="sym">v</text>
+  <line x1="510" y1="208" x2="510" y2="162" class="ink c1" marker-end="url(#scg-ah1)"/>
+  <text x="520" y="194" class="sym t1">F</text>
+  <text x="430" y="200" text-anchor="middle" class="quiet">drive</text>
+  <text x="536" y="86" class="quiet">sense</text>
+  <text x="510" y="322" text-anchor="middle">mass moving left:</text>
+  <text x="510" y="338" text-anchor="middle" class="t1">pushed up</text>
+  <path d="M352.3,72.3 A16,16 0 1 0 327.7,72.3" class="ink" marker-end="url(#scg-ah)"/>
+  <circle cx="340" cy="62" r="4.5" class="paper ink"/>
+  <circle cx="340" cy="62" r="1.6" class="solid"/>
+  <text x="340" y="104" text-anchor="middle" class="quiet">chip turns at Ω</text>
+  <text x="340" y="120" text-anchor="middle" class="quiet">(axis out of page)</text>
+</svg>
+

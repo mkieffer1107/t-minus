@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+  <title>The Earth seen from above the north pole. The ECI x-axis points to a fixed direction among the stars. The ECEF x-axis, through the Greenwich meridian, has turned from it by the angle theta E, which grows at the Earth's rotation rate. A launch site at longitude lambda sits at angle lambda + theta E from the ECI x-axis, on a circle of radius R cos phi, and is carried eastward along that circle at speed omega E R cos phi.</title>
+  <defs>
+    <marker id="top-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="top-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="top-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <circle cx="250" cy="185" r="130" class="tone1 ink"/>
+  <circle cx="250" cy="185" r="106.5" class="thin dash" fill="none"/>
+  <circle cx="250" cy="185" r="3" class="solid"/>
+  <text x="242" y="201" text-anchor="end" class="quiet">north pole</text>
+  <line x1="250" y1="185" x2="460" y2="185" class="ink" marker-end="url(#top-ah)"/>
+  <text x="466" y="189" class="strong">x</text>
+  <text x="478" y="189">ECI: fixed among the stars</text>
+  <line x1="250" y1="185" x2="403.2" y2="56.4" class="ink c2" marker-end="url(#top-ah2)"/>
+  <text x="409.2" y="56.4" class="t2 strong">x</text>
+  <text x="421.2" y="56.4" class="t2">ECEF: toward Greenwich</text>
+  <path d="M310,185 A60,60 0 0 0 296.0,146.4" class="thin c2" fill="none"/>
+  <text x="316" y="171" class="sym t2">θ<tspan dy="3" font-size="9">E</tspan></text>
+  <line x1="250" y1="185" x2="227.9" y2="80.8" class="thin"/>
+  <path d="M280.6,159.3 A40,40 0 0 0 241.7,145.9" class="thin" fill="none"/>
+  <text x="266.3" y="137.7" class="sym" text-anchor="middle">λ</text>
+  <circle cx="227.9" cy="80.8" r="4.5" class="f1"/>
+  <text x="237" y="104" class="t1 strong">launch site</text>
+  <line x1="227.9" y1="80.8" x2="130.1" y2="101.6" class="ink c1" marker-end="url(#top-ah1)"/>
+  <text x="124" y="106" text-anchor="end" class="sym t1">ω<tspan dy="3" font-size="9">E</tspan><tspan dy="-3"> R cos φ</tspan></text>
+  <path d="M100.3,211.4 A152,152 0 0 0 174.0,316.6" class="thin" fill="none" marker-end="url(#top-ah)"/>
+  <text x="94.3" y="241.4" text-anchor="end">Earth turns</text>
+  <text x="94.3" y="257.4" text-anchor="end">eastward</text>
+  <text x="430" y="300">dashed: the circle of</text>
+  <text x="430" y="316">the site's latitude,</text>
+  <text x="430" y="332">radius <tspan class="sym">R</tspan> cos <tspan class="sym">φ</tspan></text>
+</svg>

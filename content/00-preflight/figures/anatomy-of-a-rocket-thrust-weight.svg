@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+  <title>Two force diagrams with arrows to scale. Left, the whole vehicle at liftoff: thrust of 7,607 kN up is longer than the weight of 5,386 kN down, leaving a net 2,221 kN upward. Right, the second stage with its payload: thrust of 981 kN up is shorter than the weight of 1,240 kN down.</title>
+  <defs>
+    <marker id="atw-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="atw-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="atw-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+
+  <!-- left panel: the whole vehicle at liftoff -->
+  <path d="M110,296 L110,82 Q110,60 122,44 Q134,60 134,82 L134,296 Z" class="tone1 ink"/>
+  <path d="M114,296 L110,306 L134,306 L130,296" class="tone2 ink"/>
+  <line x1="122" y1="174" x2="122" y2="24" class="ink c1" marker-end="url(#atw-ah1)"/>
+  <line x1="122" y1="174" x2="122" y2="280" class="ink c2" marker-end="url(#atw-ah2)"/>
+  <circle cx="122" cy="174" r="3" class="solid"/>
+
+  <text x="142" y="40" class="t1">thrust</text>
+  <text x="142" y="55" class="num">7,607 kN</text>
+  <text x="142" y="262" class="t2">weight</text>
+  <text x="142" y="277" class="num">5,386 kN</text>
+
+  <line x1="200" y1="174" x2="200" y2="130" class="ink" marker-end="url(#atw-ah)"/>
+  <line x1="190" y1="174" x2="210" y2="174" class="faint"/>
+  <text x="214" y="146" class="strong">net force</text>
+  <text x="214" y="161" class="num">2,221 kN up</text>
+
+  <text x="40" y="340" class="strong">Liftoff</text>
+  <text x="98" y="340">F / W = 1.41</text>
+
+  <line x1="340" y1="24" x2="340" y2="330" class="faint dash"/>
+
+  <!-- right panel: second stage and payload -->
+  <path d="M478,222 L478,140 Q478,122 490,110 Q502,122 502,140 L502,222 Z" class="tone1 ink"/>
+  <path d="M482,222 L474,240 L506,240 L498,222" class="tone2 ink"/>
+  <line x1="490" y1="170" x2="490" y2="54" class="ink c1" marker-end="url(#atw-ah1)"/>
+  <line x1="490" y1="170" x2="490" y2="317" class="ink c2" marker-end="url(#atw-ah2)"/>
+  <circle cx="490" cy="170" r="3" class="solid"/>
+
+  <text x="510" y="70" class="t1">thrust</text>
+  <text x="510" y="85" class="num">981 kN</text>
+  <text x="510" y="296" class="t2">weight</text>
+  <text x="510" y="311" class="num">1,240 kN</text>
+
+  <text x="380" y="340" class="strong">Second stage</text>
+  <text x="470" y="340">F / W = 0.79</text>
+  <text x="660" y="24" text-anchor="end" class="quiet">arrows 6× longer</text>
+  <text x="660" y="39" text-anchor="end" class="quiet">than on the left</text>
+</svg>

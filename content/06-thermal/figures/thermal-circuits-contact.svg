@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310">
+  <title>Two metal blocks pressed together, with the interface magnified. The surfaces are rough and touch only at a few high points; heat-flow lines crowd together to pass through those contacts, and the gaps between them are empty.</title>
+  <defs>
+    <pattern id="hatch-tc-contact" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+  </defs>
+  <path d="M30.0,40 L560.0,40 L560.0,155 L531.6,150 L498.5,157 L474.8,170 L455.9,160 L427.5,150 L399.1,157 L370.7,149 L342.3,156 L313.9,170 L285.5,158 L257.1,147 L228.8,156 L200.4,150 L172.0,158 L143.6,170 L115.2,160 L86.8,148 L58.4,158 L30.0,150 Z" fill="url(#hatch-tc-contact)"/>
+  <path d="M30.0,190 L58.4,182 L86.8,192 L115.2,180 L143.6,170 L172.0,183 L200.4,191 L228.8,184 L257.1,193 L285.5,182 L313.9,170 L342.3,185 L370.7,192 L399.1,183 L427.5,190 L455.9,181 L474.8,170 L498.5,184 L531.6,191 L560.0,186 L560.0,290 L30.0,290 Z" fill="url(#hatch-tc-contact)"/>
+  <path d="M48.9,52 C48.9,120 143.6,138 143.6,170 C143.6,202 48.9,220 48.9,282" class="thin c1"/>
+  <path d="M96.2,52 C96.2,120 143.6,138 143.6,170 C143.6,202 96.2,220 96.2,282" class="thin c1"/>
+  <path d="M143.6,52 C143.6,120 143.6,138 143.6,170 C143.6,202 143.6,220 143.6,282" class="thin c1"/>
+  <path d="M190.9,52 C190.9,120 143.6,138 143.6,170 C143.6,202 190.9,220 190.9,282" class="thin c1"/>
+  <path d="M228.8,52 C228.8,120 143.6,138 143.6,170 C143.6,202 228.8,220 228.8,282" class="thin c1"/>
+  <path d="M266.6,52 C266.6,120 313.9,138 313.9,170 C313.9,202 266.6,220 266.6,282" class="thin c1"/>
+  <path d="M304.5,52 C304.5,120 313.9,138 313.9,170 C313.9,202 304.5,220 304.5,282" class="thin c1"/>
+  <path d="M351.8,52 C351.8,120 313.9,138 313.9,170 C313.9,202 351.8,220 351.8,282" class="thin c1"/>
+  <path d="M389.6,52 C389.6,120 313.9,138 313.9,170 C313.9,202 389.6,220 389.6,282" class="thin c1"/>
+  <path d="M427.5,52 C427.5,120 474.8,138 474.8,170 C474.8,202 427.5,220 427.5,282" class="thin c1"/>
+  <path d="M470.1,52 C470.1,120 474.8,138 474.8,170 C474.8,202 470.1,220 470.1,282" class="thin c1"/>
+  <path d="M517.4,52 C517.4,120 474.8,138 474.8,170 C474.8,202 517.4,220 517.4,282" class="thin c1"/>
+  <path d="M550.5,52 C550.5,120 474.8,138 474.8,170 C474.8,202 550.5,220 550.5,282" class="thin c1"/>
+  <path d="M30.0,150 L58.4,158 L86.8,148 L115.2,160 L143.6,170 L172.0,158 L200.4,150 L228.8,156 L257.1,147 L285.5,158 L313.9,170 L342.3,156 L370.7,149 L399.1,157 L427.5,150 L455.9,160 L474.8,170 L498.5,157 L531.6,150 L560.0,155" class="ink"/>
+  <path d="M30.0,190 L58.4,182 L86.8,192 L115.2,180 L143.6,170 L172.0,183 L200.4,191 L228.8,184 L257.1,193 L285.5,182 L313.9,170 L342.3,185 L370.7,192 L399.1,183 L427.5,190 L455.9,181 L474.8,170 L498.5,184 L531.6,191 L560.0,186" class="ink"/>
+  <text x="578" y="96" class="strong">box base</text>
+  <text x="578" y="112" class="quiet">hot side</text>
+  <text x="578" y="236" class="strong">cold plate</text>
+  <text x="578" y="252" class="quiet">cold side</text>
+  <line x1="478" y1="170" x2="572" y2="170" class="thin"/>
+  <text x="578" y="166">contact point</text>
+  <text x="578" y="182" class="quiet">gaps on</text>
+  <text x="578" y="196" class="quiet">either side</text>
+  <text x="30" y="28" class="quiet">magnified, not to scale</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+  <title>A rocket engine in outline, with the cooling method used along it. The chamber, throat and first part of the nozzle have a double wall through which fuel flows, regenerative cooling. A dotted layer of fuel runs along the inside of the wall from the injector to the throat, film cooling. Beyond, a thin single-walled nozzle extension radiates its heat away, radiative cooling.</title>
+  <defs>
+    <marker id="ah-cool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+
+  <line x1="40" y1="220" x2="660" y2="220" class="faint dash"/>
+
+  <!-- injector -->
+  <rect x="52" y="162" width="8" height="116" class="tone2 ink"/>
+  <text x="44" y="204" text-anchor="end">injector</text>
+
+  <!-- regeneratively cooled section, upper and lower -->
+  <path d="M60,170 L180,170 C205,170 215,194 230,194 C255,194 330,128 400,108 L400,100 C330,120 255,186 230,186 C215,186 205,162 180,162 L60,162 Z" class="f2 wash ink c2"/>
+  <path d="M60,270 L180,270 C205,270 215,246 230,246 C255,246 330,312 400,332 L400,340 C330,320 255,254 230,254 C215,254 205,278 180,278 L60,278 Z" class="f2 wash ink c2"/>
+
+  <!-- film of fuel along the wall -->
+  <path d="M64,176 L180,176 C204,176 214,199 228,200" class="ink c2 dot" marker-end="url(#ah-cool)"/>
+  <path d="M64,264 L180,264 C204,264 214,241 228,240" class="ink c2 dot" marker-end="url(#ah-cool)"/>
+
+  <!-- radiatively cooled extension -->
+  <path d="M400,104 C470,86 560,76 640,70" class="ink c1"/>
+  <path d="M400,336 C470,354 560,364 640,370" class="ink c1"/>
+
+  <!-- labels -->
+  <text x="70" y="96" class="t2">regenerative: fuel flows</text>
+  <text x="70" y="112" class="t2">through channels in the wall</text>
+  <line x1="130" y1="118" x2="130" y2="160" class="thin"/>
+
+  <text x="84" y="196">film: a little fuel</text>
+  <text x="84" y="210">along the wall</text>
+
+  <text x="230" y="300" text-anchor="middle">throat:</text>
+  <text x="230" y="316" text-anchor="middle">highest flux</text>
+  <line x1="230" y1="286" x2="230" y2="258" class="thin"/>
+
+  <text x="440" y="34" class="t1">radiative: a thin niobium skirt</text>
+  <text x="440" y="50" class="t1">glowing at about 1,500 K</text>
+  <line x1="520" y1="56" x2="520" y2="80" class="thin"/>
+
+  <text x="430" y="262" class="quiet">flux falls to a fraction of</text>
+  <text x="430" y="278" class="quiet">a MW/m² far down the nozzle</text>
+  <text x="640" y="396" text-anchor="end" class="quiet">not to scale</text>
+</svg>

@@ -1,0 +1,212 @@
+# Glossary entries for actuators-power, flight-computers and lab-servo-gimbal (batch e6).
+
+- id: back-emf
+  term: back-EMF
+  aka: [back EMF, counter-EMF, back electromotive force]
+  kind: term
+  short: |
+    The voltage a spinning motor generates, $k\omega$, which opposes the supply. It is why a running motor draws far less current than a stalled one.
+  long: |
+    A motor's coil moving through a magnetic field acts as a generator. Seen from its terminals, a brushed DC motor is its winding resistance $R$ in series with this voltage:
+
+    $$V = IR + k\omega$$
+
+    At rest $\omega = 0$, so nothing but $R$ limits the current, which is then the stall current $V/R$. As the motor speeds up, the back-EMF grows and the current falls. The same constant $k$ (in V·s/rad, equal to N·m/A) gives the torque, $\tau = kI$, because the power flowing into the back-EMF, $k\omega I$, is the mechanical power coming out, $\tau\omega$.
+  see: [electromechanical-actuator, inductive-kick]
+
+- id: brushless-motor
+  term: brushless motor
+  aka: [BLDC motor, brushless DC motor]
+  kind: device
+  short: |
+    A motor whose coils are fixed and switched in sequence by electronics instead of brushes. It is efficient, durable and power-dense, but needs a controller that knows the rotor's position.
+  long: |
+    A brushless motor has permanent magnets on the rotor and three sets of coils on the stator. A three-phase bridge of transistors (an electronic speed controller, ESC) energizes the coils in turn, using either sensors or the coils' own back-EMF to find where the rotor is. With no brushes to wear or spark, brushless motors deliver much more power per kilogram than brushed ones. They drive drones, reaction wheels, electromechanical actuators and the electric pumps of some small rocket engines.
+  see: [back-emf, electromechanical-actuator, h-bridge]
+
+- id: servo-motor
+  term: servo
+  aka: [hobby servo, servo motor, RC servo]
+  kind: device
+  short: |
+    A motor, gearbox, position sensor and controller in one case. A pulse of 1–2 ms, repeated about every 20 ms, commands an angle, and the internal feedback loop drives the shaft there.
+  long: |
+    A hobby servo has three wires: ground, power (often 4.8–6 V) and signal. A pulse width of about 1.5 ms is center, and roughly 1–2 ms covers the normal range, about 90° on many servos (the datasheet says; some accept 0.5–2.5 ms). Inside, a potentiometer measures the angle of the output shaft, and a small controller drives the motor through an H-bridge in proportion to the error between the commanded and measured angles.
+
+    Because it is a closed loop, a servo has a *slew-rate limit* (large moves run the motor flat out, typically at 0.1–0.2 s per 60° for small servos) and a *dead band* (a small error that it ignores), and it draws stall current whenever it fights a load.
+  see: [pulse-width-modulation, electromechanical-actuator, back-emf]
+
+- id: electromechanical-actuator
+  term: electromechanical actuator
+  aka: [EMA]
+  kind: device
+  short: |
+    An actuator driven by an electric motor, usually a brushless motor turning a ball screw, used for example to gimbal an engine. The alternative is a hydraulic actuator.
+  long: |
+    A thrust-vector-control actuator must push an engine's gimbal with a large force and a bandwidth of several hertz. Hydraulic actuators, in which servo-valves and a pump move pistons, were the classic choice for large engines because they are compact for the force they deliver. An electromechanical actuator replaces the hydraulics with a brushless motor, a gearbox or ball screw, and a position sensor. It needs no fluid, pump or accumulator, at the cost of motor heat and large peak currents drawn from the vehicle's batteries. In either case the actuator contains its own position loop, like a hobby servo.
+  see: [servo-motor, brushless-motor, thrust-vector-control]
+
+- id: solenoid-valve
+  term: solenoid valve
+  kind: device
+  short: |
+    A valve opened by an electromagnet that pulls a plunger off its seat. Electrically it is an inductor with resistance, switched by a transistor with a flyback path.
+  long: |
+    Energizing the coil lifts the plunger, and a spring closes the valve when the current stops. Many valves need a larger *pull-in* current to open than the *hold* current needed to stay open, so drivers sometimes reduce the current with PWM after opening. Because the coil is an inductor, switching it off needs a [[flyback-diode]]. A plain diode lets the current decay slowly, with time constant $L/R$, which delays closing; a Zener or TVS diode in series with it lets the coil voltage rise higher and closes the valve faster.
+  see: [flyback-diode, inductive-kick, low-side-switch]
+
+- id: lithium-polymer-battery
+  term: lithium-polymer battery
+  aka: [LiPo, Li-Po, lithium polymer]
+  kind: device
+  short: |
+    A light, high-power lithium-ion battery in a soft pouch. Each cell is at 4.2 V when full and 3.7 V nominal, and must not be overcharged, over-discharged, shorted or punctured.
+  long: |
+    LiPo packs are described by cell count ("2S" means two cells in series, 7.4 V nominal), capacity in mAh, and [[c-rating]]. The cells should stay between about 3.0–3.3 V and 4.2 V. They are charged with a balance charger, which keeps the voltages of all the cells equal. A damaged or abused cell can vent and burn, so packs are charged on a non-flammable surface and never unattended, and swollen packs are retired.
+  see: [c-rating, internal-resistance, power-budget]
+
+- id: c-rating
+  term: C-rating
+  aka: [C-rate, C rating]
+  kind: unit
+  short: |
+    A battery current expressed in multiples of the capacity per hour. A current of 1C empties the pack in an hour, and a 1,000 mAh pack rated at 20C may deliver 20 A.
+  long: |
+    The maximum continuous current is the C-rating times the capacity, $I_{\max} = C \times Q$. Charging rates are quoted the same way, and LiPo cells are usually charged at 1C or less. Manufacturers' ratings are often optimistic, so a design should stay well inside them, and the peak current with every actuator stalled at once should be checked against the rating.
+  see: [lithium-polymer-battery, power-budget]
+
+- id: internal-resistance
+  term: internal resistance
+  aka: [source resistance of a battery, ESR of a battery]
+  kind: term
+  short: |
+    The resistance inside a battery, in series with its ideal voltage. Under a current $I$ the terminal voltage sags by $IR_{\text{int}}$.
+  long: |
+    A real battery behaves like an ideal source $E$ in series with $R_{\text{int}}$, so $V = E - IR_{\text{int}}$. A healthy small LiPo cell has tens of milliohms; alkaline AA cells have far more, and the internal resistance rises in the cold and with age. Connectors and thin wires add to it. The sag it causes when a motor starts is a common cause of brown-out resets.
+  see: [brown-out-reset, lithium-polymer-battery, thevenin-equivalent]
+
+- id: brown-out-reset
+  term: brown-out reset
+  aka: [brown-out, brownout, BOR, brown-out detector, BOD]
+  kind: term
+  short: |
+    A microcontroller feature that holds the chip in reset while its supply is below a threshold, so it never runs with corrupted logic. A supply dip that triggers it is a brown-out.
+  long: |
+    Below its rated voltage a microcontroller can misread instructions or corrupt its memory. A brown-out detector compares the supply with a threshold and holds the chip in reset until the supply recovers. In avionics the usual trigger is an actuator's current surge, which drags the shared supply down through the battery's internal resistance and the wiring. The cures are separate supplies for actuators and logic with a common ground, bulk capacitance, and batteries and wiring of lower resistance.
+  see: [internal-resistance, decoupling-capacitor, watchdog-timer]
+
+- id: voltage-regulator
+  term: voltage regulator
+  aka: [regulator, linear regulator, LDO]
+  kind: device
+  short: |
+    A circuit that holds its output at a fixed voltage while its input and load change. Linear regulators burn the excess as heat; switching regulators convert it.
+  long: |
+    A *linear regulator* is a transistor that acts as an automatically adjusted series resistor. The input and output currents are equal, so it dissipates
+
+    $$P = (V_{\text{in}} - V_{\text{out}})\,I$$
+
+    and its efficiency cannot exceed $V_{\text{out}}/V_{\text{in}}$. It needs a minimum headroom, the dropout voltage; a low-dropout regulator (LDO) needs only a few hundred millivolts. It is quiet and simple, and well suited to small currents. A *switching regulator*, such as a [[buck-converter]], is far more efficient for large voltage drops or currents.
+  see: [buck-converter, power-budget]
+
+- id: buck-converter
+  term: buck converter
+  aka: [step-down converter, switching regulator, buck regulator]
+  kind: device
+  short: |
+    A switching regulator that steps a voltage down by chopping the input into an inductor and capacitor. Efficiencies of 85–95% are typical, and its input current is less than its output current.
+  long: |
+    A transistor switches the input on for a fraction $D$ of each cycle, and an inductor and capacitor average the result, giving $V_{\text{out}} \approx D\,V_{\text{in}}$, with feedback adjusting $D$. Ideal switches and inductors dissipate nothing, so the only losses are switching and resistive ones. Power is nearly conserved, $V_{\text{in}}I_{\text{in}} \approx V_{\text{out}}I_{\text{out}}/\eta$. The price is ripple and switching noise at frequencies from tens of kHz to MHz, which must be filtered away from sensitive sensors.
+  see: [voltage-regulator, pulse-width-modulation, inductor]
+
+- id: power-budget
+  term: power budget
+  kind: method
+  short: |
+    A table of every electrical consumer with its voltage, average and peak current and running time, used to size batteries, regulators and wiring with margin.
+  long: |
+    Summing average power times time gives the energy, and hence the battery capacity once the converter efficiency, the usable depth of discharge and a margin are included. Summing the peak currents checks the battery's C-rating, the regulators and the wiring. Peaks matter as much as averages, because several actuators stalling at once can draw far more than the average and cause brown-outs.
+  see: [c-rating, voltage-regulator, lithium-polymer-battery]
+
+- id: flight-computer
+  term: flight computer
+  aka: [avionics computer, flight controller]
+  kind: device
+  short: |
+    The computer that runs a vehicle's software. It reads the sensors, estimates the state, decides what to do and commands the actuators, in a loop at a fixed rate.
+  long: |
+    At its core is a fixed-rate loop that senses, estimates, guides and controls, and actuates, every few milliseconds. Around it run a flight state machine (which records the phase of flight), fault management, logging and telemetry. Launch-vehicle flight computers are usually redundant, with several units cross-checking one another, and are protected against radiation upsets and software hangs by error-correcting memory and watchdogs.
+  see: [state-machine, triple-modular-redundancy, watchdog-timer, telemetry]
+
+- id: state-machine
+  term: state machine
+  aka: [finite-state machine, FSM, flight state machine, mode logic]
+  kind: method
+  short: |
+    A program structure with a fixed set of states (pad, boost, coast, descent and so on) and explicit conditions, called guards, for moving between them. The flight software does different things in each state.
+  long: |
+    Each state defines what the software does, and each transition has a guard that must be true for the software to move on. Flight transitions are irreversible and safety-critical (deploying a parachute, firing a stage), so guards should require more than one independent piece of evidence, persisting for some time, with timers as backups for when sensors fail. A liftoff guard might require "acceleration above 3 g for 0.1 s *and* barometric altitude rising".
+  see: [flight-computer, fault-tolerance]
+
+- id: triple-modular-redundancy
+  term: triple modular redundancy
+  aka: [TMR, two-out-of-three voting, majority voting]
+  kind: method
+  short: |
+    Running three copies of a unit and taking the majority answer, so that any single unit that fails, or is merely wrong, is outvoted.
+  long: |
+    With three independent units, each of reliability $R$, the voted system works when at least two of them work:
+
+    $$R_{\text{TMR}} = R^3 + 3R^2(1 - R) = 3R^2 - 2R^3$$
+
+    For $R = 0.95$ this is 0.993. TMR helps only while $R > 0.5$, and only against independent failures. Three copies of the same software share its bugs, and the voter itself must not become a single point of failure. TMR is used for whole computers and, inside radiation-tolerant chips, for individual memory bits.
+  see: [fault-tolerance, single-event-upset, hardware-redundancy]
+
+- id: single-event-upset
+  term: single-event upset
+  aka: [SEU, bit flip, soft error]
+  kind: term
+  short: |
+    A bit flipped in memory or logic by the charge a single energetic particle leaves in a chip. Nothing is damaged, but the stored value is wrong until rewritten.
+  long: |
+    A heavy ion or proton crossing a transistor frees charge along its track, and if enough of it is collected at a storage node, the bit flips. Upsets are one kind of [[single-event-effect]]; others, such as latch-up, can destroy a part. The mitigations are error-correcting memory with periodic scrubbing, voting between redundant units, watchdogs, and resetting or power-cycling. Upsets occur on the ground too, caused by cosmic-ray neutrons, but far more rarely than in space.
+  see: [single-event-effect, triple-modular-redundancy, watchdog-timer]
+
+- id: watchdog-timer
+  term: watchdog timer
+  aka: [watchdog, WDT]
+  kind: device
+  short: |
+    An independent hardware timer that resets the processor unless the software "kicks" it regularly. It turns a hung program into a quick, known recovery.
+  long: |
+    Healthy software restarts the countdown on every loop. If the software hangs, loops forever or misses its deadlines, the watchdog runs out and forces a reset. Good practice is to kick it only from the main loop after all the loop's tasks have completed (and not from a timer interrupt, which keeps running when the main loop hangs), and to design the software so that a reset in mid-flight resumes safely, with the flight state stored somewhere that survives the reset.
+  see: [flight-computer, brown-out-reset, fault-tolerance]
+
+- id: hardware-in-the-loop
+  term: hardware-in-the-loop
+  aka: [HIL, HWIL, hardware in the loop]
+  kind: method
+  short: |
+    Testing real flight hardware by connecting it to a simulation of the vehicle and its world, so it sees sensor data from a simulated flight and its commands move the simulated vehicle.
+  long: |
+    The flight computer (sometimes with real actuators) runs its flight software unchanged, while a real-time simulator supplies the sensor signals and integrates the vehicle's motion in response to the computer's commands. The method finds timing, interface and software faults that pure simulation cannot, without flying. It sits between software-in-the-loop testing (everything simulated) and flight test.
+  see: [flight-computer, telemetry]
+
+- id: telemetry
+  term: telemetry
+  kind: term
+  short: |
+    Measurements of health, state and events sent from the vehicle to the ground while it flies, so that the team knows what happened even if the vehicle is lost.
+  long: |
+    Telemetry is limited by the data rate of the radio link, so it carries a selection of channels at reduced rates. The full-rate record goes to on-board logging, which needs the vehicle (or its memory) to be recovered. Telemetry is the record of last resort for a failure investigation, so the most important channels (state machine transitions, faults, attitude, actuator commands) are sent first. Its design is a link-budget problem.
+  see: [flight-computer, link-budget]
+
+- id: fault-tolerance
+  term: fault tolerance
+  aka: [fault-tolerant, fail-operational, fail-safe]
+  kind: term
+  short: |
+    The ability of a system to keep working safely after a component fails. "Fail-operational" keeps the mission going; "fail-safe" stops in a harmless state.
+  long: |
+    A system is described by the number of faults it tolerates; *one-fault-tolerant* means that any single failure leaves it working. The means include redundancy and voting, cross-strapping (connecting each redundant computer to each redundant sensor and actuator), watchdogs and graceful degradation. Fail-safe design decides in advance what "off" means: an igniter channel whose every failure leaves it unable to fire, or a valve that closes when it loses power.
+  see: [triple-modular-redundancy, hardware-redundancy, watchdog-timer]

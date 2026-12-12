@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 334">
+  <title>Two views from above the Earth's orbit, each showing the Earth at four points of its year around the Sun with a satellite's orbit plane seen edge-on. On the left the plane is fixed in space: it faces the Sun squarely in one season and is edge-on to it a quarter of a year later. On the right, a Sun-synchronous plane turns by about one degree a day, once a year, and so keeps the same angle to the Sun in every season.</title>
+  <defs>
+    <marker id="sso-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <text x="170" y="24" text-anchor="middle" class="tag">plane fixed in space</text>
+  <text x="510" y="24" text-anchor="middle" class="tag">Sun-synchronous</text>
+  <line x1="340" y1="40" x2="340" y2="290" class="faint"/>
+  <circle cx="170" cy="160" r="100" class="faint"/>
+  <circle cx="170" cy="160" r="14" class="tone2 ink"/>
+  <text x="170" y="164" text-anchor="middle" class="quiet">Sun</text>
+  <line x1="270.0" y1="134.0" x2="270.0" y2="186.0" class="ink"/>
+  <circle cx="270.0" cy="160.0" r="6" class="tone1 ink"/>
+  <line x1="170.0" y1="34.0" x2="170.0" y2="86.0" class="ink"/>
+  <circle cx="170.0" cy="60.0" r="6" class="tone1 ink"/>
+  <line x1="70.0" y1="134.0" x2="70.0" y2="186.0" class="ink"/>
+  <circle cx="70.0" cy="160.0" r="6" class="tone1 ink"/>
+  <line x1="170.0" y1="234.0" x2="170.0" y2="286.0" class="ink"/>
+  <circle cx="170.0" cy="260.0" r="6" class="tone1 ink"/>
+  <path d="M256.6,110.0 A100,100 0 0 0 227.4,78.1" class="thin" marker-end="url(#sso-ah)"/>
+  <circle cx="510" cy="160" r="100" class="faint"/>
+  <circle cx="510" cy="160" r="14" class="tone2 ink"/>
+  <text x="510" y="164" text-anchor="middle" class="quiet">Sun</text>
+  <line x1="610.0" y1="186.0" x2="610.0" y2="134.0" class="ink c1"/>
+  <circle cx="610.0" cy="160.0" r="6" class="tone1 ink"/>
+  <line x1="536.0" y1="60.0" x2="484.0" y2="60.0" class="ink c1"/>
+  <circle cx="510.0" cy="60.0" r="6" class="tone1 ink"/>
+  <line x1="410.0" y1="134.0" x2="410.0" y2="186.0" class="ink c1"/>
+  <circle cx="410.0" cy="160.0" r="6" class="tone1 ink"/>
+  <line x1="484.0" y1="260.0" x2="536.0" y2="260.0" class="ink c1"/>
+  <circle cx="510.0" cy="260.0" r="6" class="tone1 ink"/>
+  <path d="M596.6,110.0 A100,100 0 0 0 567.4,78.1" class="thin" marker-end="url(#sso-ah)"/>
+
+  <text x="170" y="308" text-anchor="middle">same direction all year:</text>
+  <text x="170" y="323" text-anchor="middle" class="quiet">the lighting changes with the seasons</text>
+  <text x="510" y="308" text-anchor="middle" class="t1">turns 0.9856° a day eastward:</text>
+  <text x="510" y="323" text-anchor="middle" class="quiet">the same angle to the Sun all year</text>
+  <text x="20" y="52" class="quiet">not to scale</text>
+</svg>

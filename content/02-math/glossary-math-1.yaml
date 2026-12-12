@@ -1,0 +1,315 @@
+- id: complex-number
+  term: complex number
+  kind: term
+  short: |
+    A number $z = a + bj$ with a real part $a$ and an imaginary part $b$, drawn as a point or arrow in the plane. It has a magnitude $|z|$ and a phase angle.
+  long: |
+    A complex number may be written in rectangular form, $z = a + bj$, or in polar form, $z = |z|e^{j\theta}$, with $a = |z|\cos\theta$ and $b = |z|\sin\theta$. Addition adds the rectangular parts; multiplication multiplies the magnitudes and adds the phases.
+
+    Engineers use complex numbers as bookkeeping for oscillations, since a real sinusoid is the real part of a rotating complex number.
+  see: [imaginary-unit, magnitude-and-phase, eulers-formula, phasor]
+
+- id: imaginary-unit
+  term: imaginary unit
+  aka: [j]
+  kind: term
+  short: |
+    The number $j$ with $j^2 = -1$ (written $i$ in mathematics, but $i$ means current in engineering). Multiplying by $j$ rotates a complex number by $90^\circ$.
+  see: [complex-number, eulers-formula]
+
+- id: magnitude-and-phase
+  term: magnitude and phase
+  kind: term
+  short: |
+    The polar description of a complex number: magnitude $|z| = \sqrt{a^2 + b^2}$ is the length of its arrow, and phase $\theta = \operatorname{atan2}(b, a)$ is the angle from the positive real axis.
+  long: |
+    The phase should be computed with $\operatorname{atan2}$ rather than $\arctan(b/a)$, so that it falls in the correct quadrant. For a sinusoidal signal the magnitude is the amplitude and the phase measures how far the signal is shifted in time. For a system's frequency response, the magnitude is the gain and the phase is the lead or lag.
+  see: [complex-number, phasor]
+
+- id: complex-conjugate
+  term: complex conjugate
+  aka: [conjugate]
+  kind: term
+  short: |
+    The complex number with the sign of the imaginary part flipped: $\overline{a + bj} = a - bj$. It mirrors the point in the real axis, and $z\bar z = |z|^2$.
+  see: [complex-number]
+
+- id: eulers-formula
+  term: Euler's formula
+  kind: equation
+  short: |
+    $e^{j\theta} = \cos\theta + j\sin\theta$. The exponential of an imaginary number is a point on the unit circle, and the formula turns trigonometry into algebra.
+  long: |
+    It follows from substituting $x = j\theta$ into the series for $e^x$ and separating the real and imaginary terms, which form the series for $\cos\theta$ and $\sin\theta$.
+
+    Among its consequences: $e^{j\pi} = -1$; the rule $e^{j\alpha}e^{j\beta} = e^{j(\alpha + \beta)}$ contains the angle-addition identities; and $\cos\theta = (e^{j\theta} + e^{-j\theta})/2$, $\sin\theta = (e^{j\theta} - e^{-j\theta})/2j$. The formula also explains why complex roots $-\sigma \pm j\omega$ of a characteristic equation mean oscillation at $\omega$ inside an envelope $e^{-\sigma t}$.
+  see: [complex-number, phasor, characteristic-equation]
+
+- id: phasor
+  term: phasor
+  kind: method
+  short: |
+    The complex number $X = Ae^{j\varphi}$ that carries the amplitude and phase of a sinusoid $A\cos(\omega t + \varphi)$, which is the real part of $Xe^{j\omega t}$.
+  long: |
+    When every signal in a linear system has the same frequency, the common factor $e^{j\omega t}$ can be dropped and the calculation done with the phasors alone. Adding sinusoids becomes adding phasors, and differentiation becomes multiplication by $j\omega$, so a differential equation turns into an algebraic one.
+  see: [complex-number, eulers-formula, frequency-response]
+
+- id: matrix
+  term: matrix
+  kind: term
+  short: |
+    A rectangular array of numbers that acts on a vector to produce another vector. Its columns are the images of the unit vectors, so it describes a transformation of the whole space.
+  long: |
+    $\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix} = x\begin{bmatrix}a\\c\end{bmatrix} + y\begin{bmatrix}b\\d\end{bmatrix}$. The product $AB$ applies $B$ first and then $A$, and in general $AB \neq BA$.
+  see: [linear-transformation, identity-matrix, determinant]
+
+- id: linear-transformation
+  term: linear transformation
+  kind: term
+  short: |
+    A map that keeps straight lines straight and the origin fixed, with $A(\alpha\mathbf u + \beta\mathbf v) = \alpha A\mathbf u + \beta A\mathbf v$. Every such map is multiplication by a matrix.
+  see: [matrix, rotation-matrix]
+
+- id: identity-matrix
+  term: identity matrix
+  kind: term
+  short: |
+    The matrix $I$ with ones on the diagonal and zeros elsewhere. It leaves every vector unchanged, so $AI = IA = A$.
+  see: [matrix, matrix-inverse]
+
+- id: determinant
+  term: determinant
+  kind: term
+  short: |
+    A number computed from a square matrix: the factor by which the matrix scales area (or volume), negative if it reverses orientation. A determinant of zero means the matrix collapses space onto a lower dimension and has no inverse.
+  long: |
+    For a $2\times2$ matrix, $\det\begin{bmatrix}a&b\\c&d\end{bmatrix} = ad - bc$. For a $3\times3$ matrix, expanding along the first row gives $a(ei - fh) - b(di - fg) + c(dh - eg)$. Determinants multiply, $\det(AB) = \det A\,\det B$, and a rotation has $\det = 1$.
+
+    The eigenvalues multiply to the determinant, and $\det(A - \lambda I) = 0$ is the equation that finds them.
+  see: [matrix-inverse, linear-system, eigenvalue]
+
+- id: matrix-inverse
+  term: matrix inverse
+  kind: term
+  short: |
+    The matrix $A^{-1}$ that undoes $A$, so $A^{-1}A = AA^{-1} = I$. It exists exactly when $\det A \neq 0$.
+  long: |
+    For a $2\times2$ matrix, $A^{-1} = \dfrac{1}{ad - bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$. The inverse solves $A\mathbf x = \mathbf b$ as $\mathbf x = A^{-1}\mathbf b$. The inverse of a rotation is its transpose.
+  see: [determinant, linear-system, identity-matrix]
+
+- id: linear-system
+  term: linear system of equations
+  kind: term
+  short: |
+    Several equations, each linear in the same unknowns, written $A\mathbf x = \mathbf b$. With $\det A \neq 0$ it has exactly one solution; otherwise none or infinitely many.
+  see: [matrix-inverse, determinant]
+
+- id: rotation-matrix
+  term: rotation matrix
+  kind: term
+  short: |
+    The matrix $R(\theta) = \begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}$ that turns vectors by $\theta$ counter-clockwise. It preserves lengths and has $R^{-1} = R^T$ and $\det R = 1$.
+  long: |
+    The same matrix converts the components of a vector from a frame rotated by $\theta$ into the original frame, which is how a thrust vector is carried from body axes to inertial axes. In three dimensions there is one such matrix for each axis; they compose by multiplication, and the order of multiplication matters.
+  see: [matrix, linear-transformation]
+
+- id: eigenvalue
+  term: eigenvalue
+  kind: term
+  short: |
+    A number $\lambda$ for which $A\mathbf v = \lambda\mathbf v$ has a nonzero solution: the factor by which the matrix stretches its eigenvector.
+  long: |
+    The eigenvalues solve $\det(A - \lambda I) = 0$. They sum to the trace and multiply to the determinant. For $\dot{\mathbf x} = A\mathbf x$ each eigenvalue sets the behavior of a mode $e^{\lambda t}$: its real part gives growth or decay, and its imaginary part oscillation. The system is stable when all real parts are negative.
+  see: [eigenvector, characteristic-polynomial, mode, diagonalization]
+
+- id: eigenvector
+  term: eigenvector
+  kind: term
+  short: |
+    A nonzero vector that a matrix only stretches, $A\mathbf v = \lambda\mathbf v$, so that it keeps its line. In a dynamic system it is the shape of a mode.
+  see: [eigenvalue, mode]
+
+- id: characteristic-polynomial
+  term: characteristic polynomial
+  kind: term
+  short: |
+    The polynomial $\det(A - \lambda I)$ whose roots are the eigenvalues. For a $2\times2$ matrix it is $\lambda^2 - (\operatorname{tr}A)\lambda + \det A$.
+  see: [eigenvalue, characteristic-equation]
+
+- id: diagonalization
+  term: diagonalization
+  kind: method
+  short: |
+    Writing $A = P\Lambda P^{-1}$ with the eigenvectors as the columns of $P$ and the eigenvalues on the diagonal of $\Lambda$. It turns matrix powers into scalar powers.
+  long: |
+    With it, $A^n = P\Lambda^nP^{-1}$. A matrix can be diagonalized when it has a full set of independent eigenvectors. Every symmetric matrix has one; a shear, for example, does not.
+  see: [eigenvalue, eigenvector]
+
+- id: mode
+  term: mode
+  kind: term
+  short: |
+    A natural pattern of motion of a linear system: a fixed shape (an eigenvector) that evolves in time as $e^{\lambda t}$. A general motion is a sum of modes.
+  long: |
+    Each eigenpair of $\dot{\mathbf x} = A\mathbf x$ gives a mode. A guitar string, a launch vehicle's bending and a pair of coupled thermal masses all have modes, each with its own frequency and damping.
+  see: [eigenvalue, eigenvector]
+
+- id: differential-equation
+  term: differential equation
+  aka: [ODE]
+  kind: term
+  short: |
+    An equation relating an unknown function to its derivatives. Solving it means finding the function, given the initial conditions.
+  see: [initial-condition, separable-equation]
+
+- id: initial-condition
+  term: initial condition
+  kind: term
+  short: |
+    The value of the unknown (and, for a higher-order equation, of its derivatives) at the start, $t = 0$. A differential equation fixes only the rates of change, so the initial conditions select one solution from many.
+  see: [differential-equation]
+
+- id: time-constant
+  term: time constant
+  aka: [tau]
+  kind: term
+  formula: '\tau\,\dot x + x = x_{ss}'
+  short: |
+    The time $\tau$ in $e^{-t/\tau}$. After one $\tau$ a first-order system has covered 63% of the gap to its steady state, after $3\tau$ about 95%, and after $5\tau$ about 99%.
+  long: |
+    In the equation $\tau\dot x + x = x_{ss}$, the time constant is the storage divided by the rate of leakage: $mc/hA$ for a cooling part, $RC$ for a circuit, $m/b$ for a mass with linear drag. A real pole at $s = -1/\tau$ corresponds to this time constant.
+  see: [steady-state, exponential-decay]
+
+- id: steady-state
+  term: steady state
+  kind: term
+  short: |
+    The value to which a system settles once the transient has died away. For constant inputs it is found by setting all derivatives to zero and solving.
+  see: [time-constant, transient-response]
+
+- id: exponential-decay
+  term: exponential decay
+  kind: term
+  short: |
+    A quantity that shrinks in proportion to its own size, $x = x_0e^{-t/\tau}$. It loses the same fraction in every equal interval of time.
+  see: [time-constant]
+
+- id: separable-equation
+  term: separable equation
+  kind: method
+  short: |
+    A first-order ODE whose variables can be separated, with everything in $x$ on one side and everything in $t$ on the other, so that each side can be integrated. An example is $dy/y = -dt/\tau$.
+  see: [differential-equation, integrating-factor]
+
+- id: integrating-factor
+  term: integrating factor
+  kind: method
+  short: |
+    A multiplier $e^{at}$ that turns $\dot x + ax = f(t)$ into $\frac{d}{dt}(e^{at}x) = e^{at}f(t)$, which can be integrated directly.
+  see: [separable-equation, time-constant]
+
+- id: characteristic-equation
+  term: characteristic equation
+  kind: equation
+  short: |
+    The algebraic equation obtained by trying $e^{st}$ in a linear ODE with constant coefficients. For $\ddot x + 2\zeta\omega_n\dot x + \omega_n^2x = 0$ it is $s^2 + 2\zeta\omega_ns + \omega_n^2 = 0$.
+  long: |
+    The roots $s = -\zeta\omega_n \pm \omega_n\sqrt{\zeta^2 - 1}$ determine the response: two real negative roots give an overdamped response, a double root a critically damped one, and a complex pair an underdamped, oscillating one. The roots are the poles of the system, and the coefficients of the equation match those of the characteristic polynomial of the state matrix.
+  see: [damping-ratio, characteristic-polynomial, pole]
+
+- id: undamped-natural-frequency
+  term: undamped natural frequency
+  aka: [wn, omega_n]
+  kind: term
+  short: |
+    The angular frequency $\omega_n = \sqrt{k/m}$, in rad/s, at which a second-order system would oscillate with no damping. It is also the distance of the characteristic roots from the origin.
+  see: [damping-ratio, underdamped]
+
+- id: damping-ratio
+  term: damping ratio
+  aka: [zeta]
+  kind: term
+  short: |
+    The dimensionless number $\zeta = c/(2\sqrt{km})$, the actual damping as a fraction of its critical value. Below 1 the system oscillates as it decays; at 1 it is critically damped; above 1 it creeps toward rest.
+  long: |
+    Together with $\omega_n$ it describes any second-order linear system. The overshoot of the step response depends on $\zeta$ alone, $M_p = \exp(-\pi\zeta/\sqrt{1 - \zeta^2})$, and the resonance peak is about $1/(2\zeta)$. In the root plane, $\cos\theta = \zeta$, where $\theta$ is the angle of the roots from the negative real axis.
+  see: [undamped-natural-frequency, underdamped, overdamped, critically-damped]
+
+- id: underdamped
+  term: underdamped
+  kind: term
+  short: |
+    Describes a second-order system with $\zeta < 1$. Its roots are a complex pair $-\sigma \pm j\omega_d$, so it oscillates at $\omega_d = \omega_n\sqrt{1 - \zeta^2}$ inside a decaying envelope.
+  see: [damping-ratio, critically-damped, overdamped]
+
+- id: critically-damped
+  term: critically damped
+  kind: term
+  short: |
+    The boundary case $\zeta = 1$, with a double root at $-\omega_n$ and solution $(c_1 + c_2t)e^{-\omega_nt}$. The system returns to rest as quickly as is possible without oscillating.
+  see: [damping-ratio, underdamped, overdamped]
+
+- id: overdamped
+  term: overdamped
+  kind: term
+  short: |
+    Describes a second-order system with $\zeta > 1$, which has two distinct real negative roots and does not oscillate. The slower root dominates, so additional damping makes the response slower.
+  see: [damping-ratio, critically-damped, underdamped]
+
+- id: homogeneous-solution
+  term: homogeneous solution
+  kind: term
+  short: |
+    The solution of the unforced equation, with the right-hand side set to zero. It carries the arbitrary constants that are fitted to the initial conditions, and for a stable system it is the transient part of the response.
+  see: [particular-solution, transient-response]
+
+- id: particular-solution
+  term: particular solution
+  kind: term
+  short: |
+    Any one solution of the forced equation. Adding the homogeneous solution to it gives the general solution. For a constant or sinusoidal input it is the steady-state response.
+  see: [homogeneous-solution, steady-state]
+
+- id: transient-response
+  term: transient response
+  kind: term
+  short: |
+    The part of a response that dies away (the homogeneous solution), as distinct from the steady-state part, which persists for as long as the input continues.
+  see: [steady-state, homogeneous-solution]
+
+- id: step-response
+  term: step response
+  kind: term
+  short: |
+    The response of a system, starting at rest, to an input that jumps from 0 to a constant value. It is the standard test from which overshoot, rise time and settling time are measured.
+  see: [overshoot, rise-time, settling-time]
+
+- id: overshoot
+  term: overshoot
+  kind: term
+  short: |
+    The amount by which a step response exceeds its final value, as a fraction of that value. For a standard second-order system $M_p = \exp(-\pi\zeta/\sqrt{1 - \zeta^2})$, which is 4.6% at $\zeta = 0.7$.
+  see: [step-response, damping-ratio, settling-time]
+
+- id: rise-time
+  term: rise time
+  kind: term
+  short: |
+    The time for a step response to go from 10% to 90% of its final value. It is of order $1/\omega_n$ and grows with $\zeta$.
+  see: [step-response, settling-time]
+
+- id: settling-time
+  term: settling time
+  kind: term
+  short: |
+    The time after which a step response stays within a tolerance band (often 2%) of its final value. For a second-order system it is roughly $4/(\zeta\omega_n)$.
+  see: [step-response, overshoot, time-constant]
+
+- id: frequency-response
+  term: frequency response
+  kind: term
+  short: |
+    The steady response of a linear system to a sinusoidal input at each frequency: an output at the same frequency, with a gain (amplitude ratio) and a phase shift that both depend on that frequency.
+  long: |
+    For $\ddot x + 2\zeta\omega_n\dot x + \omega_n^2x = \omega_n^2u$ it is $1/(1 - r^2 + 2j\zeta r)$, with $r = \Omega/\omega_n$. For light damping its magnitude peaks near $r = 1$ at about $1/(2\zeta)$. The phase lag is $90^\circ$ at resonance and approaches $180^\circ$ at high frequency.
+  see: [phasor, step-response, transfer-function]

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270">
+  <title>Two routes between two cities on a curved Earth. The fiber route runs along the sea floor, longer than the great circle by a route factor f because it follows coasts and the sea bed, and light in the glass travels at about 0.67 c. The laser route climbs to a satellite about 550 km up, crosses from satellite to satellite along a shell slightly larger than the Earth, and comes down again, all at the full speed of light. Each up or down leg is a slant path about two altitudes long.</title>
+  <path d="M30,189.0 A1250,1250 0 0 1 650,189.0 L650,270 L30,270 Z" class="tone1"/>
+  <path d="M30,189.0 A1250,1250 0 0 1 650,189.0" class="ink"/>
+  <path d="M40,124.8 A1310,1310 0 0 1 640,124.8" class="faint dash"/>
+  <path d="M100,173.3 C150,230 210,200 260,226 S350,250 400,222 S500,236 580,173.3" class="ink c2"/>
+  <line x1="100" y1="173.3" x2="170" y2="101.1" class="ink c1"/>
+  <path d="M170,101.1 A1310,1310 0 0 1 510,101.1" class="ink c1"/>
+  <line x1="510" y1="101.1" x2="580" y2="173.3" class="ink c1"/>
+  <rect x="163" y="96.1" width="14" height="10" class="tone2 ink"/>
+  <rect x="248" y="87.8" width="14" height="10" class="tone2 ink"/>
+  <rect x="333" y="85.0" width="14" height="10" class="tone2 ink"/>
+  <rect x="418" y="87.8" width="14" height="10" class="tone2 ink"/>
+  <rect x="503" y="96.1" width="14" height="10" class="tone2 ink"/>
+  <circle cx="100" cy="173.3" r="4" class="solid"/>
+  <text x="90" y="163.3" text-anchor="end">city 1</text>
+  <circle cx="580" cy="173.3" r="4" class="solid"/>
+  <text x="590" y="163.3" text-anchor="start">city 2</text>
+  <text x="340" y="70" text-anchor="middle" class="t1">laser links through vacuum, at c</text>
+  <text x="340" y="262" text-anchor="middle" class="t2">fiber on the sea floor, f times longer, at 0.67c</text>
+  <text x="142" y="150" class="quiet">up ≈ 2h</text>
+  <text x="546" y="150" text-anchor="end" class="quiet">down ≈ 2h</text>
+  <text x="650" y="96" text-anchor="end" class="quiet">shell, h ≈ 550 km</text>
+  <text x="30" y="24" class="quiet">heights exaggerated</text>
+</svg>

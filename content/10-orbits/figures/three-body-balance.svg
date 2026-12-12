@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>Two force balances in the rotating frame. Left, at L1 between a large body M and a small body m: M pulls toward itself, m pulls the other way, and the difference between the two pulls is exactly the inward pull needed to go round with the bodies at their angular rate. Right, at L4, a point the same distance a from both bodies: the two pulls, in proportion to the two masses, add up to a single pull that points at the center of mass, the center of the circular motion, which is why L4 sits at the corner of an equilateral triangle.</title>
+  <defs>
+    <marker id="tbb-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="tbb-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <text x="160" y="24" text-anchor="middle" class="tag">at L1</text>
+  <text x="510" y="24" text-anchor="middle" class="tag">at L4</text>
+  <line x1="320" y1="40" x2="320" y2="290" class="faint"/>
+
+  <!-- L1 panel -->
+  <line x1="50" y1="170" x2="270" y2="170" class="faint dash"/>
+  <circle cx="50" cy="170" r="13" class="tone2 ink"/>
+  <circle cx="270" cy="170" r="6" class="tone1 ink"/>
+  <text x="50" y="206" text-anchor="middle" class="sym">M</text>
+  <text x="270" y="194" text-anchor="middle" class="sym">m</text>
+  <line x1="72" y1="164" x2="72" y2="176" class="ink"/>
+  <line x1="66" y1="170" x2="78" y2="170" class="ink"/>
+  <circle cx="200" cy="170" r="4" class="f1"/>
+  <text x="200" y="196" text-anchor="middle" class="strong t1">L1</text>
+  <line x1="196" y1="130" x2="126" y2="130" class="ink" marker-end="url(#tbb-ah)"/>
+  <text x="161" y="120" text-anchor="middle">pull of M</text>
+  <line x1="204" y1="130" x2="232" y2="130" class="ink" marker-end="url(#tbb-ah)"/>
+  <text x="222" y="104" class="quiet">pull of m</text>
+  <line x1="222" y1="108" x2="218" y2="125" class="thin"/>
+  <line x1="196" y1="88" x2="152" y2="88" class="ink c1" marker-end="url(#tbb-ah1)"/>
+  <text x="174" y="62" text-anchor="middle" class="t1">difference: just the pull</text>
+  <text x="174" y="77" text-anchor="middle" class="t1">needed to circle at ω</text>
+  <line x1="200" y1="84" x2="200" y2="166" class="faint"/>
+  <!-- dimensions -->
+  <line x1="50" y1="236" x2="270" y2="236" class="thin" marker-start="url(#tbb-ah)" marker-end="url(#tbb-ah)"/>
+  <text x="160" y="252" text-anchor="middle" class="sym">a</text>
+  <line x1="200" y1="216" x2="270" y2="216" class="thin" marker-start="url(#tbb-ah)" marker-end="url(#tbb-ah)"/>
+  <text x="235" y="210" text-anchor="middle" class="sym">r</text>
+  <text x="34" y="284" class="quiet">+ marks the center of mass</text>
+
+  <!-- L4 panel -->
+  <line x1="400" y1="260" x2="620" y2="260" class="thin dash"/>
+  <line x1="400" y1="260" x2="510" y2="69.5" class="thin dash"/>
+  <line x1="620" y1="260" x2="510" y2="69.5" class="thin dash"/>
+  <circle cx="400" cy="260" r="13" class="tone2 ink"/>
+  <circle cx="620" cy="260" r="6" class="tone1 ink"/>
+  <text x="400" y="294" text-anchor="middle" class="sym">M</text>
+  <text x="620" y="284" text-anchor="middle" class="sym">m</text>
+  <line x1="422" y1="254" x2="422" y2="266" class="ink"/>
+  <line x1="416" y1="260" x2="428" y2="260" class="ink"/>
+  <text x="424" y="196" class="sym">a</text>
+  <text x="574" y="164" class="sym">a</text>
+  <text x="510" y="278" text-anchor="middle" class="sym">a</text>
+  <line x1="510" y1="69.5" x2="450" y2="173.4" class="ink" marker-end="url(#tbb-ah)"/>
+  <line x1="510" y1="69.5" x2="516.6" y2="81" class="ink" marker-end="url(#tbb-ah)"/>
+  <line x1="450" y1="173.4" x2="456.6" y2="184.9" class="thin dash"/>
+  <line x1="510" y1="69.5" x2="456.6" y2="184.9" class="ink c1" marker-end="url(#tbb-ah1)"/>
+  <line x1="456.6" y1="184.9" x2="422" y2="260" class="thin c1 dash"/>
+  <circle cx="510" cy="69.5" r="4" class="f1"/>
+  <text x="510" y="56" text-anchor="middle" class="strong t1">L4</text>
+  <text x="470" y="124" text-anchor="end">pull of M</text>
+  <text x="474" y="206" class="t1">sum points at the</text>
+  <text x="474" y="221" class="t1">center of mass</text>
+  <text x="528" y="84">pull of m</text>
+</svg>

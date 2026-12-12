@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <title>A dotted parabola of a firework shell. At the top the shell bursts into fragments that fly off in several directions; a moment later the fragments are spread out, and the marked center of mass of the fragments lies on the continuation of the original parabola.</title>
+
+  <line x1="20" y1="300" x2="660" y2="300" class="faint"/>
+
+  <!-- the shell before the burst, and the parabola it would have followed -->
+  <path d="M40,300 Q170,80 300,80" class="ink dot"/>
+  <path d="M300,80 Q430,80 560,300" class="ink c1 dot"/>
+  <circle cx="200" cy="112.5" r="4" class="solid"/>
+  <text x="190" y="104" text-anchor="end">shell</text>
+
+  <!-- the burst -->
+  <circle cx="300" cy="80" r="3" class="solid"/>
+  <text x="300" y="40" text-anchor="middle" class="strong">burst</text>
+  <line x1="300" y1="46" x2="300" y2="72" class="thin"/>
+
+  <!-- fragments a moment later, each on its own path from the burst -->
+  <g class="faint">
+    <line x1="300" y1="80" x2="424.4" y2="88.9"/>
+    <line x1="300" y1="80" x2="403.0" y2="61.0"/>
+    <line x1="300" y1="80" x2="368.1" y2="56.4"/>
+    <line x1="300" y1="80" x2="340.2" y2="77.8"/>
+    <line x1="300" y1="80" x2="335.6" y2="112.7"/>
+    <line x1="300" y1="80" x2="357.0" y2="140.7"/>
+    <line x1="300" y1="80" x2="391.9" y2="145.3"/>
+    <line x1="300" y1="80" x2="419.8" y2="123.8"/>
+  </g>
+  <g class="solid">
+    <circle cx="424.4" cy="88.9" r="3"/>
+    <circle cx="403.0" cy="61.0" r="3"/>
+    <circle cx="368.1" cy="56.4" r="3"/>
+    <circle cx="340.2" cy="77.8" r="3"/>
+    <circle cx="335.6" cy="112.7" r="3"/>
+    <circle cx="357.0" cy="140.7" r="3"/>
+    <circle cx="391.9" cy="145.3" r="3"/>
+    <circle cx="419.8" cy="123.8" r="3"/>
+  </g>
+  <text x="436" y="52">fragments</text>
+
+  <!-- their center of mass -->
+  <circle cx="380" cy="100.8" r="5" class="paper ink c1"/>
+  <circle cx="380" cy="100.8" r="46" class="faint dash"/>
+  <line x1="386" y1="102" x2="470" y2="114" class="thin"/>
+  <text x="476" y="120" class="t1">center of mass of the fragments,</text>
+  <text x="476" y="135" class="t1">still on the shell's parabola</text>
+</svg>

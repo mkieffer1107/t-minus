@@ -1,0 +1,8 @@
+{"id": "vis-viva", "path": "content/10-orbits/03-vis-viva.md", "prev": "content/10-orbits/02-conic-orbits.md", "note": "A previous writer was stopped partway through this lesson, so some of it may already be in the new voice and some still in the old. Finish the job without throwing away good work: keep the parts already in the new voice, editing them only where needed for the lesson to read as one piece, and convert what is still in the old voice. Compare with the original in docs/rewrite/baseline/<path> to make sure nothing was lost."}
+{"id": "lab-pid-tuning", "path": "content/09-control/05-lab-pid-tuning.md", "prev": "content/09-control/04-pid-control.md", "note": ""}
+{"id": "two-body-problem", "path": "content/10-orbits/01-two-body-problem.md", "prev": "content/09-control/13-lab-tvc-hopper.md", "note": ""}
+{"id": "three-body", "path": "content/10-orbits/15-three-body.md", "prev": "content/10-orbits/14-gravity-assist.md", "note": ""}
+{"id": "entry-guidance", "path": "content/11-gnc/09-entry-guidance.md", "prev": "content/11-gnc/08-booster-recovery.md", "note": ""}
+{"id": "link-budget", "path": "content/12-comms/08-link-budget.md", "prev": "content/12-comms/07-antennas.md", "note": ""}
+{"id": "space-power", "path": "content/13-systems/02-space-power.md", "prev": "content/13-systems/01-space-environment.md", "note": ""}
+{"id": "capstone-design", "path": "content/14-capstone/06-capstone-design.md", "prev": "content/14-capstone/05-mars-mission.md", "note": ""}

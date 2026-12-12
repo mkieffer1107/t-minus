@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290">
+  <title>The upper root of an underdamped pair in the complex plane, at minus zeta omega-n plus j omega-d. It lies on a circle of radius omega-n about the origin. The right triangle from the origin has a horizontal leg zeta omega-n, a vertical leg omega-d equal to omega-n times the square root of one minus zeta squared, and a hypotenuse omega-n; the angle theta at the origin, measured from the negative real axis, has cosine zeta.</title>
+  <defs>
+    <marker id="second-order-odes-root-triangle-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <line x1="200" y1="250" x2="600" y2="250" class="faint" marker-end="url(#second-order-odes-root-triangle-ah)"/>
+  <line x1="480" y1="270" x2="480" y2="30" class="faint" marker-end="url(#second-order-odes-root-triangle-ah)"/>
+  <text x="600" y="268" class="sym" text-anchor="end">Re s</text>
+  <text x="490" y="38" class="sym">Im s</text>
+  <path d="M480,50 A200,200 0 0 0 280,250" class="faint dot"/>
+  <polygon points="480,250 380,250 380,76.8" class="f1 wash"/>
+  <line x1="480" y1="250" x2="380" y2="76.8" class="ink c1"/>
+  <line x1="380" y1="250" x2="380" y2="76.8" class="ink"/>
+  <line x1="380" y1="250" x2="480" y2="250" class="ink"/>
+  <path d="M380,238 L392,238 L392,250" class="thin"/>
+  <path d="M374,70.8 L386,82.8 M374,82.8 L386,70.8" class="ink c1"/>
+  <path d="M440,250 A40,40 0 0 1 460,215.4" class="thin"/>
+  <text x="434" y="232" class="sym">θ</text>
+  <text x="430" y="270" class="sym" text-anchor="middle">ζω<tspan dy="3" font-size="9">n</tspan></text>
+  <text x="370" y="168" class="sym" text-anchor="end">ω<tspan dy="3" font-size="9">d</tspan></text>
+  <text x="440" y="150" class="sym t1">ω<tspan dy="3" font-size="9">n</tspan></text>
+  <text x="366" y="64" class="t1" text-anchor="end">root s = −ζω<tspan dy="3" font-size="9">n</tspan><tspan dy="-3"> + jω</tspan><tspan dy="3" font-size="9">d</tspan></text>
+  <text x="490" y="236" class="sym">cos θ = ζ</text>
+</svg>

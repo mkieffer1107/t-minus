@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+  <title>Top view of a MEMS accelerometer: a proof mass between two springs anchored to the chip, with comb fingers on the mass interleaved with fixed fingers above and below; the spring stretch is x = m f / k along the sensitive axis.</title>
+  <defs><marker id="sma-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="sma-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker><pattern id="sma-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern></defs>
+  <rect x="110" y="150" width="30" height="40" rx="0" fill="url(#sma-hatch)"/>
+  <rect x="110" y="150" width="30" height="40" rx="0" class="ink"/>
+  <rect x="540" y="150" width="30" height="40" rx="0" fill="url(#sma-hatch)"/>
+  <rect x="540" y="150" width="30" height="40" rx="0" class="ink"/>
+  <path d="M140,170 L148.0,170.0 L152.7,177.0 L162.1,163.0 L171.5,177.0 L180.9,163.0 L190.3,177.0 L199.7,163.0 L209.1,177.0 L218.5,163.0 L227.9,177.0 L237.3,163.0 L242.0,170.0 L250,170" class="ink"/>
+  <path d="M430,170 L438.0,170.0 L442.7,177.0 L452.1,163.0 L461.5,177.0 L470.9,163.0 L480.3,177.0 L489.7,163.0 L499.1,177.0 L508.5,163.0 L517.9,177.0 L527.3,163.0 L532.0,170.0 L540,170" class="ink"/>
+  <rect x="250" y="125" width="180" height="90" rx="3" class="tone2 ink c1"/>
+  <text x="340" y="166" text-anchor="middle" class="strong">proof mass</text>
+  <text x="340" y="184" text-anchor="middle" class="sym">m</text>
+  <rect x="232" y="40" width="216" height="16" rx="0" fill="url(#sma-hatch)"/>
+  <rect x="232" y="40" width="216" height="16" rx="0" class="ink"/>
+  <rect x="232" y="284" width="216" height="16" rx="0" fill="url(#sma-hatch)"/>
+  <rect x="232" y="284" width="216" height="16" rx="0" class="ink"/>
+  <rect x="259" y="80" width="6" height="45" rx="0" class="tone2 ink c1"/>
+  <rect x="259" y="215" width="6" height="45" rx="0" class="tone2 ink c1"/>
+  <rect x="299" y="80" width="6" height="45" rx="0" class="tone2 ink c1"/>
+  <rect x="299" y="215" width="6" height="45" rx="0" class="tone2 ink c1"/>
+  <rect x="339" y="80" width="6" height="45" rx="0" class="tone2 ink c1"/>
+  <rect x="339" y="215" width="6" height="45" rx="0" class="tone2 ink c1"/>
+  <rect x="379" y="80" width="6" height="45" rx="0" class="tone2 ink c1"/>
+  <rect x="379" y="215" width="6" height="45" rx="0" class="tone2 ink c1"/>
+  <rect x="419" y="80" width="6" height="45" rx="0" class="tone2 ink c1"/>
+  <rect x="419" y="215" width="6" height="45" rx="0" class="tone2 ink c1"/>
+  <rect x="279" y="56" width="6" height="50" rx="0" class="tone1 ink"/>
+  <rect x="279" y="234" width="6" height="50" rx="0" class="tone1 ink"/>
+  <rect x="319" y="56" width="6" height="50" rx="0" class="tone1 ink"/>
+  <rect x="319" y="234" width="6" height="50" rx="0" class="tone1 ink"/>
+  <rect x="359" y="56" width="6" height="50" rx="0" class="tone1 ink"/>
+  <rect x="359" y="234" width="6" height="50" rx="0" class="tone1 ink"/>
+  <rect x="399" y="56" width="6" height="50" rx="0" class="tone1 ink"/>
+  <rect x="399" y="234" width="6" height="50" rx="0" class="tone1 ink"/>
+  <text x="468" y="52">fixed electrode</text>
+  <text x="125" y="140" text-anchor="middle" class="quiet">anchor</text>
+  <text x="195" y="152" text-anchor="middle">spring</text>
+  <text x="195" y="200" text-anchor="middle" class="sym">k</text>
+  <line x1="460" y1="92" x2="428" y2="92" class="thin"/>
+  <text x="466" y="96" class="t1">finger on the mass</text>
+  <line x1="460" y1="72" x2="408" y2="72" class="thin"/>
+  <text x="466" y="76">fixed finger</text>
+  <text x="340" y="322" text-anchor="middle" class="quiet">each pair of fingers is a capacitor; the gaps change as the mass moves</text>
+  <text x="485" y="152" text-anchor="middle">stretch</text>
+  <text x="485" y="200" text-anchor="middle" class="t1">x = m f / k</text>
+  <line x1="40" y1="250" x2="110" y2="250" class="ink" marker-end="url(#sma-ah)"/>
+  <text x="40" y="240" class="quiet">sensitive axis</text>
+</svg>
+

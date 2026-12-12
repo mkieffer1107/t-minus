@@ -1,0 +1,267 @@
+# Glossary entries for batch e1: charge-voltage-current, lab-bench-basics, kirchhoff-dividers, circuit-analysis.
+
+- id: voltage
+  term: voltage
+  aka: [potential difference, EMF]
+  kind: term
+  short: |
+    Energy per unit charge between two points, in volts (1 V = 1 J/C). Always a difference: "a node at 5 V" means 5 V above the circuit's ground.
+  long: |
+    Moving a charge $q$ from B to A across a potential difference $V_{AB}$ takes energy $qV_{AB}$. A source such as a battery gives each coulomb a fixed energy; the rest of the circuit takes it back out.
+
+    A voltage is defined between two points, so quoting the voltage of a single node implies a reference node, the [[ground-reference]]. It is measured with a voltmeter connected *in parallel* with the part.
+  see: [electric-current, ground-reference, ohms-law]
+
+- id: electric-current
+  term: electric current
+  aka: [current, amperage]
+  kind: term
+  short: |
+    The rate at which charge flows past a point, $I = dq/dt$, in amperes (1 A = 1 C/s, about $6.24\times10^{18}$ electrons per second).
+  long: |
+    Charge does not accumulate in a wire, so the current is the same everywhere along an unbranched path, and the currents into any junction sum to zero ([[kirchhoffs-current-law]]). By convention current flows from + to − outside a source, opposite to the motion of the electrons. It is measured with an ammeter connected *in series*.
+  see: [voltage, kirchhoffs-current-law]
+
+- id: resistance
+  term: resistance
+  kind: term
+  short: |
+    The ratio of the voltage across a part to the current through it, $R = V/I$, in ohms (Ω = V/A). It sets how much current a given voltage drives.
+  long: |
+    For a [[resistor]] the ratio is constant ([[ohms-law]]). For other parts (lamps, diodes, batteries) $V/I$ depends on the operating point, and engineers often quote the *incremental* resistance $dV/dI$ instead. A conductor's resistance is $R = \rho L / A$ for resistivity $\rho$, length $L$ and cross-section $A$.
+  see: [ohms-law, resistor]
+
+- id: ohms-law
+  term: Ohm's law
+  kind: law
+  short: |
+    $V = IR$: the voltage across a resistor is proportional to the current through it. It is a property of particular parts, such as resistors, rather than a universal law.
+  long: |
+    $$V = IR$$
+
+    Metal-film and carbon resistors obey it closely over their whole rated range. Filaments (whose resistance rises as they heat), diodes and LEDs (whose current rises exponentially with voltage) and batteries (which contain a source) do not. Combined with $P = VI$ it gives the power forms $I^2R$ and $V^2/R$.
+  see: [resistance, resistor, electrical-power]
+
+- id: electrical-power
+  term: electrical power
+  kind: equation
+  short: |
+    The rate of energy transfer into a part, $P = VI$ (watts). For a resistor $P = I^2R = V^2/R$, all of it turned into heat.
+  long: |
+    $$P = VI$$
+
+    follows from multiplying energy per charge (V) by charge per second (I). It holds for any part. For a resistor, Ohm's law gives the equivalent forms $P = I^2R$ (useful when the current is known) and $P = V^2/R$ (when the voltage is known). Parts have **power ratings**, and the usual practice is to derate by half: a part expected to dissipate 0.1 W should be rated at least 0.25 W.
+  see: [ohms-law, resistor]
+
+- id: ground-reference
+  term: ground
+  aka: [GND, common, 0 V reference, ground reference]
+  kind: term
+  short: |
+    The node a circuit's designer agrees to call 0 V; every other node voltage is quoted relative to it. Not necessarily connected to the earth.
+  long: |
+    Drawn ⏚. In a battery circuit it is usually the negative terminal. On a vehicle it is the common return conductor shared by the avionics; it may be tied to structure ("chassis ground") at one point. Two circuits with no connection between their grounds have no defined voltage between them: they *float* relative to each other.
+  see: [voltage]
+
+- id: resistor
+  term: resistor
+  kind: device
+  short: |
+    A part made to have a fixed, known resistance that obeys Ohm's law, specified by value, tolerance (typically 1% or 5%) and power rating.
+  long: |
+    Common through-hole resistors are rated $\tfrac14\,\text{W}$; small surface-mount ones often 0.1 W or less. Values come from the [[e-series]]. Through-hole parts show their value as color bands (digits, multiplier, tolerance), so that brown-black-red is $1\,\text{k}\Omega$. Resistors limit current, divide voltage, convert a current into a voltage, and pull a signal to a known level.
+  see: [ohms-law, e-series, electrical-power]
+
+- id: e-series
+  term: E-series
+  aka: [E12, E24, E96, preferred values]
+  kind: term
+  short: |
+    The standard sets of component values, spaced evenly on a log scale: E12 has 12 per decade (10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82), E24 has 24, E96 has 96.
+  long: |
+    Each value is about $10^{1/N}$ times the previous one, so the nearest available value is always within a fixed *percentage* of the value wanted: roughly ±10% for E12, ±5% for E24, ±1% for E96, matching the tolerances they were made for. Resistors, capacitors and inductors are all sold in these values.
+  see: [resistor]
+
+- id: breadboard
+  term: breadboard
+  aka: [solderless breadboard, protoboard]
+  kind: device
+  short: |
+    A board of spring-contact holes on a 0.1-inch grid for building circuits without soldering. Each numbered column of five holes is one node; the long rails carry power.
+  long: |
+    A half-size board has 30 columns. In each column, holes a–e are joined, and f–j are joined; the center channel separates the two halves so that a chip can straddle it. The [[power-rail|power rails]] along the long edges are joined along their length, although on some full-size boards they are split in the middle, which a meter will show. Breadboards suit low currents (up to a few hundred mA) and low frequencies.
+  see: [power-rail]
+
+- id: multimeter
+  term: multimeter
+  aka: [DMM, digital multimeter]
+  kind: device
+  short: |
+    A hand-held meter that measures voltage (connected in parallel), current (in series, through a separate jack) and resistance (on an unpowered part).
+  long: |
+    As a voltmeter it has a high input resistance (typically about 10 MΩ) so it draws almost no current. As an ammeter it has a small shunt resistance and the circuit current flows *through* it; connecting it across a source is a [[short-circuit]], usually protected only by an internal fuse. As an ohmmeter it pushes a small test current of its own, so the part must be unpowered. Most also have a continuity beeper and a diode test.
+  see: [short-circuit]
+
+- id: short-circuit
+  term: short circuit
+  aka: [short]
+  kind: term
+  short: |
+    An unintended path of very low resistance between two nodes at different voltages. The current is limited only by wiring and source resistance, so it can be enormous.
+  long: |
+    Across a battery, a short drives a current $V/(R_{\text{int}} + R_{\text{short}})$, often hundreds of amps for a LiPo pack, heating the cell from inside. Common causes on the bench are a component's legs in the same breadboard column, a stray jumper between rails, and an ammeter connected across a source. The defenses are fuses, current-limited supplies, and a check of the resistance between the rails before power is applied.
+  see: [multimeter, internal-resistance]
+
+- id: current-limiting-resistor
+  term: current-limiting resistor
+  aka: [ballast resistor, series resistor]
+  kind: device
+  short: |
+    A resistor in series with a part such as an LED to set its current: $R = (V_s - V_f)/I$.
+  long: |
+    An LED's current rises steeply with voltage, so it cannot be driven from a voltage source directly. A series resistor turns the "spare" voltage $V_s - V_f$ into a well-defined current. With a 5 V supply, a red LED ($V_f \approx 2\,\text{V}$) and a 10 mA target, $R = 3\,\text{V}/10\,\text{mA} = 300\,\Omega$; the nearest common value is 330 Ω.
+  see: [resistor, ohms-law]
+
+- id: power-rail
+  term: power rail
+  aka: [rail, supply rail, bus strip]
+  kind: term
+  short: |
+    A conductor that distributes one supply voltage (or ground) to many parts: on a breadboard, the long strips marked + and − along each edge.
+  long: |
+    On a schematic a rail is a named supply node: "+5 V", "+3.3 V", "GND". On a [[breadboard]] the red (+) and blue (−) strips run the length of the board; they are connected to the supply once, and short jumpers run from them to each part.
+  see: [breadboard, ground-reference]
+
+- id: kirchhoffs-current-law
+  term: Kirchhoff's current law
+  aka: [KCL, junction rule]
+  kind: law
+  short: |
+    The currents flowing into any node sum to zero, so whatever flows in flows out. It is conservation of charge applied to a junction.
+  long: |
+    $$\sum_k I_k = 0 \quad\text{(currents into a node)}$$
+
+    Charge cannot pile up on a wire junction (it has negligible capacitance), so at every instant the net current into it is zero. KCL written at every node is the basis of the [[node-voltage-method]].
+  see: [kirchhoffs-voltage-law, node-voltage-method]
+
+- id: kirchhoffs-voltage-law
+  term: Kirchhoff's voltage law
+  aka: [KVL, loop rule]
+  kind: law
+  short: |
+    The voltages around any closed loop sum to zero, so the rises equal the drops. It is conservation of energy for a charge carried around the loop.
+  long: |
+    $$\sum_k V_k = 0 \quad\text{(around a closed loop)}$$
+
+    Equivalently, voltage is a potential: the voltage between two nodes is the same whichever path it is summed along. It holds exactly for circuits with no changing magnetic flux threading the loop, which is the lumped-circuit assumption.
+  see: [kirchhoffs-current-law, voltage]
+
+- id: voltage-divider
+  term: voltage divider
+  aka: [potential divider]
+  kind: equation
+  short: |
+    Two resistors in series across a voltage; the junction sits at $V_{\text{out}} = V_{\text{in}}\,R_2/(R_1 + R_2)$, as long as nothing draws current from it.
+  long: |
+    $$V_{\text{out}} = V_{\text{in}}\,\frac{R_2}{R_1 + R_2}$$
+
+    with $R_2$ the resistor between the output and ground. Dividers scale a battery voltage down to an ADC's range, set reference voltages and read resistive sensors. Loaded by a resistance $R_L$, the output falls: the divider behaves as a source of $V_{\text{in}}R_2/(R_1+R_2)$ behind $R_1 \parallel R_2$ (see [[loading-effect]], [[thevenin-equivalent]]).
+  see: [loading-effect, potentiometer, series-and-parallel]
+
+- id: equivalent-resistance
+  term: equivalent resistance
+  kind: term
+  short: |
+    The single resistance that draws the same current as a whole network at the same applied voltage, $R_{\text{eq}} = V/I$ seen from two terminals.
+  long: |
+    For resistors in series $R_{\text{eq}} = R_1 + R_2 + \dots$; in parallel $1/R_{\text{eq}} = 1/R_1 + 1/R_2 + \dots$, which for two is $R_1R_2/(R_1+R_2)$. Networks that are neither series nor parallel (a bridge) need node analysis or a Thévenin calculation.
+  see: [series-and-parallel, thevenin-equivalent]
+
+- id: loading-effect
+  term: loading
+  aka: [loading effect]
+  kind: term
+  short: |
+    The change in a circuit's output voltage when something connected to it draws current. Small when the load resistance is much larger than the source's output resistance.
+  long: |
+    A source with open-circuit voltage $V_{\text{oc}}$ and [[output-impedance|output resistance]] $R_{\text{out}}$, loaded by $R_L$, delivers $V_{\text{oc}}\,R_L/(R_L + R_{\text{out}})$. Keep $R_L \gtrsim 10\,R_{\text{out}}$ for less than about 10% sag. A [[voltage-divider]] and a battery under load both show it.
+  see: [voltage-divider, output-impedance, thevenin-equivalent]
+
+- id: potentiometer
+  term: potentiometer
+  aka: [pot, trimmer]
+  kind: device
+  short: |
+    A resistor with a sliding third contact (the wiper), making an adjustable voltage divider. It is used for manual adjustment and as a position sensor.
+  long: |
+    The two ends connect across a voltage; the wiper's voltage moves linearly (for a linear-taper pot) from one end to the other as the shaft turns. A pot on a valve shaft or a gimbal axis, read by an ADC, is a simple position sensor. Like any divider it must feed a high-resistance input or its reading sags.
+  see: [voltage-divider, loading-effect]
+
+- id: series-and-parallel
+  term: series and parallel
+  kind: term
+  short: |
+    Parts in series share one current and their voltages add; parts in parallel share one voltage and their currents add.
+  long: |
+    Series resistors add: $R_1 + R_2$. Parallel resistors add as conductances: $1/R = 1/R_1 + 1/R_2$, so two in parallel give $R_1R_2/(R_1+R_2)$, always less than the smaller one. The parallel combination is written $R_1 \parallel R_2$.
+  see: [equivalent-resistance, kirchhoffs-current-law, kirchhoffs-voltage-law]
+
+- id: node-voltage-method
+  term: node-voltage method
+  aka: [nodal analysis, node analysis]
+  kind: method
+  short: |
+    Solve a circuit by taking the unknown node voltages as variables and writing Kirchhoff's current law at each node: a linear system $G\mathbf{v} = \mathbf{i}$.
+  long: |
+    Choose a ground and label the voltages of the other nodes. At each node, sum the currents leaving through each resistor, $(V_n - V_m)/R$, and set the sum equal to the current injected by sources. The result is $G\mathbf{v} = \mathbf{i}$, with $G$ the conductance matrix (symmetric for resistor networks). Voltage sources are handled by adding their currents as extra unknowns (modified nodal analysis), which is what circuit simulators do.
+  see: [kirchhoffs-current-law, linear-system]
+
+- id: thevenin-equivalent
+  term: Thévenin equivalent
+  aka: [Thevenin equivalent]
+  kind: theorem
+  short: |
+    Any linear two-terminal network behaves, at its terminals, exactly like one voltage source $V_{\text{th}}$ in series with one resistance $R_{\text{th}}$.
+  long: |
+    $V_{\text{th}}$ is the open-circuit voltage at the terminals. $R_{\text{th}}$ is the resistance seen looking into the terminals with every independent source switched off (voltage sources replaced by wires, current sources by open circuits), or equivalently $V_{\text{oc}}/I_{\text{sc}}$. For a [[voltage-divider]]: $V_{\text{th}} = V_{\text{in}}R_2/(R_1+R_2)$, $R_{\text{th}} = R_1 \parallel R_2$.
+  see: [norton-equivalent, output-impedance, loading-effect]
+
+- id: superposition-principle
+  term: superposition
+  aka: [superposition principle]
+  kind: theorem
+  formula: none
+  short: |
+    In a linear circuit with several independent sources, any voltage or current is the sum of the values each source produces acting alone, with the others switched off.
+  long: |
+    A voltage source is switched off by replacing it with a wire (0 V), and a current source by an open circuit (0 A). Superposition follows from the linearity of the node equations $G\mathbf{v} = \mathbf{i}$, whose solution is linear in the source vector. It applies to voltages and currents, not to power, which is quadratic.
+  see: [node-voltage-method, thevenin-equivalent]
+
+- id: output-impedance
+  term: output impedance
+  aka: [output resistance, source resistance, source impedance]
+  kind: term
+  short: |
+    The Thévenin resistance of a source seen from its output, which says how much its voltage sags per ampere drawn, $R_{\text{out}} = -\Delta V/\Delta I$.
+  long: |
+    A source should have a low value: a bench supply has milliohms, a LiPo cell tens of milliohms, a 10 k/10 k divider 5 kΩ. With a load $R_L$ the output is $V_{\text{oc}}R_L/(R_L + R_{\text{out}})$. "Impedance" generalizes resistance to AC ([AC and impedance](lesson:ac-impedance-filters)); at DC the two coincide.
+  see: [input-impedance, thevenin-equivalent, loading-effect]
+
+- id: input-impedance
+  term: input impedance
+  aka: [input resistance, load resistance]
+  kind: term
+  short: |
+    The resistance an input presents to whatever drives it, which sets how much current it draws per volt. A measuring input should have a high value, so that it does not load the source.
+  long: |
+    A voltmeter (about 10 MΩ), an op-amp input (often far higher) and a microcontroller ADC input (high, but it draws brief charging currents when it samples) are high-impedance inputs. As a rule of thumb, the input impedance should be at least 10 times, and ideally 100 times, the source's [[output-impedance]].
+  see: [output-impedance, loading-effect]
+
+- id: norton-equivalent
+  term: Norton equivalent
+  kind: theorem
+  short: |
+    Any linear two-terminal network behaves like a current source $I_N$ in parallel with a resistance $R_N$, where $I_N$ is the short-circuit current and $R_N = R_{\text{th}}$.
+  long: |
+    The Norton and [[thevenin-equivalent|Thévenin]] forms describe the same terminal behavior: $I_N = V_{\text{th}}/R_{\text{th}}$ and $R_N = R_{\text{th}}$. Norton's form suits sources that behave like currents, such as a photodiode, a transistor's collector or a 4–20 mA sensor loop.
+  see: [thevenin-equivalent]

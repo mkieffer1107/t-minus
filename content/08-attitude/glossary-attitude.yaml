@@ -1,0 +1,460 @@
+# Glossary entries for the Rigid Bodies & Attitude part (batch "attitude"). See AUTHORING.md → Glossary.
+
+# ── rotations-3d ──────────────────────────────────────────────
+
+- id: direction-cosine-matrix
+  term: direction cosine matrix
+  aka: [DCM, rotation matrix, attitude matrix]
+  kind: term
+  short: |
+    A 3×3 orthogonal matrix describing an attitude. In this course its columns are the body axes written in reference-frame components, so v_ref = R v_body; each entry is the cosine of the angle between a reference axis and a body axis.
+  long: |
+    $$R = \begin{bmatrix} \hat{\mathbf x}_b & \hat{\mathbf y}_b & \hat{\mathbf z}_b \end{bmatrix}, \qquad R_{ij} = \hat{\mathbf e}_i\cdot\hat{\mathbf b}_j$$
+
+    It converts body components to reference components, $\mathbf v_{\text{ref}} = R\,\mathbf v_b$, and its transpose goes the other way, $\mathbf v_b = R^{\mathsf T}\mathbf v_{\text{ref}}$. It is an [[orthogonal-matrix]] with determinant $+1$: nine numbers carrying three degrees of freedom.
+
+    Beware: many textbooks define "the DCM" as the reference-to-body matrix, which is the transpose of this one. Always check which way a matrix goes.
+  see: [orthogonal-matrix, euler-angles, quaternion]
+
+- id: orthogonal-matrix
+  term: orthogonal matrix
+  kind: term
+  short: |
+    A square matrix whose columns (and rows) are mutually perpendicular unit vectors, so its inverse is its transpose: RᵀR = I. It preserves lengths and angles. With determinant +1 it is a rotation; with −1, a reflection.
+  see: [direction-cosine-matrix]
+
+- id: euler-angles
+  term: Euler angles
+  kind: term
+  short: |
+    Three angles describing an attitude as three successive rotations about coordinate axes, in a stated order. They are easy for people to read, but every set of three angles has a singular attitude ([[gimbal-lock]]).
+  long: |
+    A set of Euler angles means nothing without its [[rotation-sequence]]: which axes, in which order, and whether each turn is about the body's current axes or the fixed reference axes. The aerospace default is [[yaw-pitch-roll]] (3-2-1 about body axes). Twelve sequences exist (3-2-1, 3-1-3 and 1-2-3 among them), and all have a singularity somewhere, because three numbers cannot cover the space of rotations smoothly. Flight software stores a [[quaternion]] or [[direction-cosine-matrix]] and converts to angles for display.
+  see: [yaw-pitch-roll, gimbal-lock, rotation-sequence]
+
+- id: yaw-pitch-roll
+  term: yaw, pitch and roll
+  aka: [3-2-1 Euler angles, heading-elevation-bank, Tait–Bryan angles]
+  kind: term
+  short: |
+    The standard aerospace Euler-angle set: yaw ψ about body z, then pitch θ about the new body y, then roll φ about the new body x. In this course R = R_z(ψ) R_y(θ) R_x(φ), singular at θ = ±90°.
+  long: |
+    Starting from north–east–down axes: yaw $\psi$ is the heading (from north toward east), pitch $\theta$ is nose-up elevation, roll $\phi$ is right-side-down bank.
+
+    $$R = R_z(\psi)\,R_y(\theta)\,R_x(\phi)$$
+
+    The angles are recovered from the matrix with $\theta = -\arcsin R_{31}$, $\psi = \operatorname{atan2}(R_{21}, R_{11})$, $\phi = \operatorname{atan2}(R_{32}, R_{33})$. At $\theta = \pm 90°$ (nose straight up or down) yaw and roll become the same rotation: [[gimbal-lock]].
+  see: [euler-angles, gimbal-lock]
+
+- id: rotation-sequence
+  term: rotation sequence
+  kind: term
+  short: |
+    The order and axes of the successive rotations that define a set of Euler angles, written as axis numbers (3-2-1 = z, then y, then x). Different sequences give different attitudes for the same three angles.
+  long: |
+    For rotations about the body's own (moving) axes, the matrices multiply on the right in the order applied: $R = R_1 R_2 R_3$. For rotations about fixed reference axes, each new rotation multiplies on the left. Because rotations do not commute, swapping the order changes the result.
+  see: [euler-angles, yaw-pitch-roll]
+
+- id: gimbal-lock
+  term: gimbal lock
+  kind: term
+  short: |
+    The loss of one rotational degree of freedom in an Euler-angle description when two of its rotation axes line up; for yaw, pitch and roll this happens at pitch ±90°. The angles stop being unique and their rates become unbounded.
+  long: |
+    The term began as a hardware failure. In a three-gimbal inertial platform, when the middle gimbal turns through 90° the inner and outer axes align and the platform cannot follow a rotation about the missing axis. Apollo's guidance computer warned the crew as the middle gimbal angle approached it.
+
+    Mathematically, at $\theta = 90°$ the 3-2-1 matrix depends only on $\phi - \psi$, and the Euler-angle rate equations contain $1/\cos\theta$. Every three-parameter representation has such a singularity somewhere, which is why flight software uses [[quaternion|quaternions]].
+  see: [euler-angles, quaternion]
+
+# ── quaternions ──────────────────────────────────────────────
+
+- id: quaternion
+  term: quaternion
+  kind: term
+  short: |
+    A four-component number w + xi + yj + zk, written [w, v] with a scalar and a 3-vector part. Unit quaternions represent rotations without singularities and are the standard attitude state in flight software.
+  long: |
+    Invented by Hamilton in 1843, with $i^2 = j^2 = k^2 = ijk = -1$. Written as $q = [\,w,\ \mathbf v\,]$, the product is
+
+    $$[\,a,\ \mathbf a\,]\otimes[\,b,\ \mathbf b\,] = [\,ab - \mathbf a\cdot\mathbf b,\ a\mathbf b + b\mathbf a + \mathbf a\times\mathbf b\,]$$
+
+    The conjugate is $q^* = [\,w,\ -\mathbf v\,]$ and the norm $|q| = \sqrt{w^2 + |\mathbf v|^2}$. A [[unit-quaternion]] represents a rotation. This course stores them scalar first, $[w, x, y, z]$, with the Hamilton product and $\mathbf v_{\text{ref}} = q\otimes[0,\mathbf v_b]\otimes q^*$; other conventions (scalar last, the "JPL" product) exist, so check before mixing code.
+  see: [unit-quaternion, quaternion-multiplication, axis-angle, double-cover]
+
+- id: unit-quaternion
+  term: unit quaternion
+  aka: [attitude quaternion, rotation quaternion]
+  kind: term
+  short: |
+    A quaternion of norm 1, q = [cos(θ/2), sin(θ/2) n̂], representing a rotation by θ about the unit axis n̂. Its inverse is its conjugate.
+  long: |
+    $$q = \big[\cos\tfrac{\theta}{2},\ \sin\tfrac{\theta}{2}\,\hat{\mathbf n}\big], \qquad \mathbf v' = q\otimes[\,0,\ \mathbf v\,]\otimes q^*$$
+
+    Numerical updates make $|q|$ drift from 1, so flight software renormalizes (divides by $|q|$) after every step. Its rotation matrix is
+
+    $$R = \begin{bmatrix} 1 - 2(y^2+z^2) & 2(xy - wz) & 2(xz + wy) \\ 2(xy + wz) & 1 - 2(x^2+z^2) & 2(yz - wx) \\ 2(xz - wy) & 2(yz + wx) & 1 - 2(x^2+y^2)\end{bmatrix}$$
+  see: [quaternion, axis-angle, double-cover]
+
+- id: axis-angle
+  term: axis–angle representation
+  aka: [rotation vector, Euler axis and angle, eigenaxis]
+  kind: term
+  short: |
+    The description of a rotation as a single turn by an angle θ about a unit axis n̂. Euler's rotation theorem guarantees that every rotation has one. The rotation vector θn̂ packs both into three numbers.
+  see: [unit-quaternion, quaternion]
+
+- id: quaternion-multiplication
+  term: quaternion multiplication
+  aka: [Hamilton product]
+  kind: equation
+  short: |
+    The product [a, 𝐚] ⊗ [b, 𝐛] = [ab − 𝐚·𝐛, a𝐛 + b𝐚 + 𝐚×𝐛]. It is associative but not commutative, and composes rotations: q₁ ⊗ q₂ is q₁ followed by q₂ about the body's new axes.
+  long: |
+    $$[\,a,\ \mathbf a\,]\otimes[\,b,\ \mathbf b\,] = \big[\,ab - \mathbf a\cdot\mathbf b,\ a\,\mathbf b + b\,\mathbf a + \mathbf a\times\mathbf b\,\big]$$
+
+    The cross product makes it non-commutative, mirroring 3-D rotations. With this course's convention, $q_1\otimes q_2$ corresponds to $R_1R_2$: rotate by $q_1$, then by $q_2$ about the rotated (body) axes. It takes sixteen multiplications, against 27 for a matrix product.
+  see: [quaternion, rotation-sequence]
+
+- id: slerp
+  term: slerp
+  aka: [spherical linear interpolation]
+  kind: method
+  short: |
+    Spherical linear interpolation between two unit quaternions: the path along the great circle joining them, which turns the body at a constant rate about a fixed axis.
+  long: |
+    $$q(t) = \frac{\sin\big((1-t)\Omega\big)}{\sin\Omega}\,q_0 + \frac{\sin(t\Omega)}{\sin\Omega}\,q_1, \qquad \cos\Omega = q_0\cdot q_1,\quad 0\le t\le 1$$
+
+    Choose the sign of $q_1$ so that $q_0\cdot q_1 \ge 0$, or the interpolation takes the long way round. Used for commanded slews and for animation.
+  see: [unit-quaternion, double-cover]
+
+- id: double-cover
+  term: double cover
+  kind: term
+  short: |
+    The fact that q and −q represent the same rotation, so unit quaternions cover the set of attitudes twice. Turning by θ + 360° flips the quaternion's sign but returns the body to the same attitude.
+  long: |
+    Since the sandwich $q\otimes[0,\mathbf v]\otimes q^*$ contains $q$ twice, its sign cancels. In practice, attitudes are compared with $|q_1\cdot q_2|$, the scalar part of an error quaternion is forced to be non-negative so that a controller takes the short way round, and a sign flip in telemetry is no cause for alarm.
+  see: [unit-quaternion, slerp]
+
+# ── angular-velocity-kinematics ──────────────────────────────
+
+- id: attitude
+  term: attitude
+  aka: [orientation]
+  kind: term
+  short: |
+    The orientation of a vehicle's body axes relative to a reference frame: which way the vehicle points and how it is rolled. Flight software stores it as a quaternion or a direction cosine matrix.
+  see: [direction-cosine-matrix, unit-quaternion, euler-angles]
+
+- id: angular-velocity-vector
+  term: angular velocity vector
+  kind: term
+  short: |
+    The vector ω whose direction is the instantaneous axis of rotation (right-hand rule) and whose magnitude is the rotation rate in rad/s. Any vector fixed in the body changes as ω × v.
+  long: |
+    For any vector $\mathbf b$ fixed in a rigid body, $\dot{\mathbf b} = \boldsymbol\omega\times\mathbf b$. Applied to the columns of the attitude matrix this gives $\dot R = R\,[\boldsymbol\omega_b\times]$, where $\boldsymbol\omega_b$ is $\boldsymbol\omega$ in body components (the [[body-rates]]). Unlike a finite rotation, angular velocities add as vectors.
+  see: [body-rates, quaternion-kinematics]
+
+- id: body-rates
+  term: body rates
+  aka: [p, q, r, roll rate, pitch rate, yaw rate]
+  kind: term
+  short: |
+    The three components of the angular velocity along the vehicle's own axes: the roll, pitch and yaw rates. They are what body-mounted gyros measure, and they differ from the rates of change of the Euler angles.
+  long: |
+    In this course $\boldsymbol\omega_b = (\omega_x, \omega_y, \omega_z)$; aircraft texts write $(p, q, r)$. For 3-2-1 Euler angles,
+
+    $$\boldsymbol\omega_b = \begin{pmatrix} \dot\phi - \dot\psi\sin\theta \\ \dot\theta\cos\phi + \dot\psi\cos\theta\sin\phi \\ -\dot\theta\sin\phi + \dot\psi\cos\theta\cos\phi \end{pmatrix}$$
+
+    and the inverse relation contains $1/\cos\theta$, singular at [[gimbal-lock]].
+  see: [angular-velocity-vector, quaternion-kinematics]
+
+- id: quaternion-kinematics
+  term: quaternion kinematic equation
+  aka: [quaternion rate equation]
+  kind: equation
+  short: |
+    The equation q̇ = ½ q ⊗ [0, ω_b] giving the rate of change of the attitude quaternion from the body rates. It is linear in q and has no singularities.
+  long: |
+    $$\dot q = \tfrac12\,q\otimes[\,0,\ \boldsymbol\omega_b\,]$$
+
+    In components, $\dot w = -\tfrac12\boldsymbol\omega_b\cdot\mathbf v$ and $\dot{\mathbf v} = \tfrac12(w\,\boldsymbol\omega_b + \mathbf v\times\boldsymbol\omega_b)$. It follows from $q(t+dt) = q(t)\otimes[1, \tfrac12\boldsymbol\omega_b\,dt]$: a small rotation about body axes multiplies on the right.
+  see: [unit-quaternion, body-rates, strapdown-integration]
+
+- id: strapdown-integration
+  term: strapdown integration
+  aka: [strapdown attitude algorithm]
+  kind: method
+  short: |
+    Computing attitude by integrating the measurements of gyros fixed rigidly to the vehicle, in software, rather than holding the sensors steady on gimbals. Each sample's angle increment updates the attitude quaternion.
+  long: |
+    With an angle increment $\Delta\boldsymbol\theta$ from the gyros over one interval,
+
+    $$q_{k+1} = q_k\otimes\big[\cos\tfrac{|\Delta\boldsymbol\theta|}{2},\ \sin\tfrac{|\Delta\boldsymbol\theta|}{2}\,\Delta\hat{\boldsymbol\theta}\big]$$
+
+    followed by renormalization. The update is exact for a fixed rotation axis; when the axis moves within an interval it needs a coning correction such as $\tfrac23\,\Delta\boldsymbol\theta_1\times\Delta\boldsymbol\theta_2$. A gyro bias gives a drift that grows linearly in time, while coning and sculling errors come from the algorithm.
+  see: [attitude-propagation, quaternion-kinematics]
+
+- id: attitude-propagation
+  term: attitude propagation
+  kind: method
+  short: |
+    Advancing the attitude estimate from one instant to the next using measured or modeled body rates, between (or in the absence of) direct attitude measurements. Its errors grow with time until an external fix corrects them.
+  see: [strapdown-integration, attitude]
+
+# ── inertia-tensor ──────────────────────────────
+
+- id: inertia-tensor
+  term: inertia tensor
+  aka: [inertia matrix]
+  kind: term
+  short: |
+    The symmetric 3×3 matrix I that relates a rigid body's angular momentum to its angular velocity, L = Iω. Moments of inertia sit on its diagonal and products of inertia off it, so L need not be parallel to ω.
+  long: |
+    $$\mathbf I = \sum m\,\big(r^2\,\mathbb 1 - \mathbf r\,\mathbf r^{\mathsf T}\big), \qquad I_{xx} = \sum m(y^2 + z^2),\quad I_{xy} = -\sum m\,xy$$
+
+    It is symmetric and positive definite; the kinetic energy is $T = \tfrac12\boldsymbol\omega^{\mathsf T}\mathbf I\boldsymbol\omega$. Moving it from a part's own center of mass to a point offset by $\mathbf d$ adds $m(d^2\mathbb 1 - \mathbf d\mathbf d^{\mathsf T})$ (the tensor [[parallel-axis-theorem]]). Its eigenvectors are the [[principal-axes]].
+  see: [principal-axes, principal-moments, products-of-inertia, mass-properties]
+
+- id: products-of-inertia
+  term: products of inertia
+  kind: term
+  short: |
+    The off-diagonal terms of the inertia tensor, built from sums like Σ m x y. They measure how lopsided the mass is relative to the chosen axes and vanish when those axes are principal axes.
+  long: |
+    In this course the tensor entries are $I_{xy} = -\sum m\,xy$ (and likewise for $xz$, $yz$). Some references define the product of inertia as $+\sum m\,xy$ and write the minus sign in the matrix instead; the matrix is the same. An off-center part adds $-m\,d_xd_y$ even if it is symmetric itself, which is why spinning stages are balanced with trim masses.
+  see: [inertia-tensor, principal-axes]
+
+- id: principal-axes
+  term: principal axes
+  kind: term
+  short: |
+    The three mutually perpendicular body axes in which the inertia tensor is diagonal; they are its eigenvectors. For a spin about a principal axis, the angular momentum is parallel to the angular velocity. Every symmetry axis is a principal axis.
+  see: [principal-moments, inertia-tensor]
+
+- id: principal-moments
+  term: principal moments of inertia
+  kind: term
+  short: |
+    The eigenvalues I₁, I₂, I₃ of the inertia tensor: the moments of inertia about the principal axes. In principal axes L = (I₁ω₁, I₂ω₂, I₃ω₃).
+  see: [principal-axes, inertia-tensor]
+
+- id: mass-properties
+  term: mass properties
+  kind: term
+  short: |
+    A vehicle's mass, center-of-mass location and inertia tensor. They change as propellant is used, are tracked as a design budget, and are measured on the flight hardware because control design depends on them.
+  see: [inertia-tensor]
+
+# ── eulers-equations ──────────────────────────────
+
+- id: eulers-equations
+  term: Euler's equations
+  kind: equation
+  short: |
+    The rotational equations of motion of a rigid body written in body axes: I ω̇ + ω × (Iω) = τ. In principal axes, I₁ω̇₁ = (I₂ − I₃)ω₂ω₃ + τ₁ and cyclically.
+  long: |
+    $$\mathbf I\,\dot{\boldsymbol\omega} + \boldsymbol\omega\times(\mathbf I\boldsymbol\omega) = \boldsymbol\tau$$
+
+    They follow from $\dot{\mathbf L} = \boldsymbol\tau$ (inertial) and the rotating-frame rule $(d\mathbf L/dt)_{\text{inertial}} = (d\mathbf L/dt)_{\text{body}} + \boldsymbol\omega\times\mathbf L$, using body axes so that $\mathbf I$ is constant. In principal axes:
+
+    $$I_1\dot\omega_1 = (I_2 - I_3)\omega_2\omega_3 + \tau_1, \quad I_2\dot\omega_2 = (I_3 - I_1)\omega_3\omega_1 + \tau_2, \quad I_3\dot\omega_3 = (I_1 - I_2)\omega_1\omega_2 + \tau_3$$
+
+    The products are the gyroscopic coupling. Together with the [[quaternion-kinematics]] they form the complete rotational model of a rigid body.
+  see: [inertia-tensor, torque-free-motion, quaternion-kinematics]
+
+- id: torque-free-motion
+  term: torque-free motion
+  kind: term
+  short: |
+    The rotation of a rigid body with no external torque. Angular momentum is fixed in space and, for a rigid body, kinetic energy is constant, yet the body can wobble, cone or tumble as its rates exchange between axes.
+  see: [eulers-equations, nutation, intermediate-axis-theorem]
+
+- id: intermediate-axis-theorem
+  term: intermediate-axis theorem
+  aka: [tennis racket theorem, Dzhanibekov effect]
+  kind: theorem
+  formula: '\ddot\epsilon = -\Omega^2\,\frac{(I_1 - I_2)(I_1 - I_3)}{I_2 I_3}\,\epsilon'
+  short: |
+    For a rigid body spinning freely, rotation about the axes of greatest and least moment of inertia is stable, but rotation about the intermediate axis is unstable: small wobbles grow and the body repeatedly flips over.
+  long: |
+    Linearizing Euler's equations about a steady spin $\Omega$ about axis 1 gives
+
+    $$\ddot\epsilon = -\Omega^2\frac{(I_1 - I_2)(I_1 - I_3)}{I_2I_3}\,\epsilon$$
+
+    which oscillates if $I_1$ is the largest or smallest moment and grows exponentially if it is the middle one. A well-known example is a wingnut spinning off its bolt on Salyut 7 (1985). For bodies that are not rigid, energy dissipation also destabilizes spin about the minor axis; see [[spin-stabilization]].
+  see: [eulers-equations, torque-free-motion]
+
+- id: precession
+  term: precession
+  kind: term
+  short: |
+    The slow turning of a spinning body's angular momentum vector caused by a torque perpendicular to it, at rate Ω_p = τ/L. The spin axis moves at right angles to the applied torque.
+  see: [nutation, spin-stabilization]
+
+- id: nutation
+  term: nutation
+  aka: [coning, wobble]
+  kind: term
+  short: |
+    The coning motion of a spinning body's axis around its angular momentum vector, present whenever the body has some rotation rate across its spin axis. In torque-free motion it needs no torque to sustain it.
+  long: |
+    For an axisymmetric body (transverse moment $I_t$, axial $I_a$) spinning at $\omega_3$ with transverse rate $\omega_t$, the symmetry axis cones about $\mathbf L$ at half-angle $\theta_n$ with $\tan\theta_n = I_t\omega_t/(I_a\omega_3)$, and in the body frame the transverse rate rotates at $\omega_3(I_a - I_t)/I_t$. Energy dissipation makes nutation grow for spin about the minor axis and decay for spin about the major axis.
+  see: [precession, spin-stabilization, torque-free-motion]
+
+- id: spin-stabilization
+  term: spin stabilization
+  kind: method
+  short: |
+    Holding the attitude of a spacecraft or stage by spinning it, so that its large angular momentum resists disturbance torques and torques fixed in the body average out. It must spin about its axis of maximum inertia (the major-axis rule).
+  long: |
+    A disturbance torque $\tau$ perpendicular to $\mathbf L$ only precesses the axis at $\tau/L$, so a fast spin makes the attitude stiff without sensors or power. Torques fixed in the body (such as thrust misalignment) rotate with it and largely cancel, which is why solid kick motors are spun before firing. Because real bodies dissipate energy, passive spinners must spin about the major axis, as Explorer 1 showed. The drawback is that the whole vehicle spins.
+  see: [precession, nutation, intermediate-axis-theorem]
+
+# ── rocket-6dof ──────────────────────────────
+
+- id: six-degrees-of-freedom
+  term: six degrees of freedom
+  aka: [6-DOF, 6DOF]
+  kind: term
+  short: |
+    The three translational and three rotational freedoms of a rigid body. A 6-DOF simulation integrates position, velocity, attitude and body rates together under thrust, aerodynamic and gravity forces and their moments.
+  long: |
+    $$m\dot{\mathbf v} = R\,\mathbf F_b + m\mathbf g, \quad \dot{\mathbf r} = \mathbf v, \quad \mathbf I\dot{\boldsymbol\omega} + \boldsymbol\omega\times\mathbf I\boldsymbol\omega = \mathbf M_b, \quad \dot q = \tfrac12 q\otimes[0,\boldsymbol\omega]$$
+
+    With a quaternion for the attitude there are thirteen states, plus mass properties that change as propellant burns. 3-DOF (point-mass) trajectory simulations, by contrast, ignore the attitude dynamics.
+  see: [pitch-plane-model, eulers-equations]
+
+- id: moment-arm
+  term: moment arm
+  aka: [lever arm]
+  kind: term
+  short: |
+    The perpendicular distance from a reference point (on a rocket, the CG) to a force's line of action. Moment = force × moment arm.
+  see: [control-moment, aerodynamic-moment]
+
+- id: control-moment
+  term: control moment
+  kind: term
+  short: |
+    The moment about the CG produced deliberately by an actuator; on a rocket, by gimbaling the engine: M_c = F l_cg sin δ ≈ F l_cg δ, with l_cg the distance from the gimbal pivot to the CG.
+  see: [pitch-plane-model, moment-arm]
+
+- id: normal-force-slope
+  term: normal-force slope
+  aka: [N_α, C_Nα]
+  kind: term
+  short: |
+    The rate at which a body's aerodynamic normal force grows with angle of attack, N_α = q S C_Nα in newtons per radian. C_Nα is about 2 per radian for a slender nose and body, more with fins.
+  long: |
+    For small angles of attack the force across a slender body is $N = N_\alpha\,\alpha$ with
+
+    $$N_\alpha = q\,S\,C_{N\alpha}, \qquad q = \tfrac12\rho V^2$$
+
+    where $S$ is a reference area (usually the body cross-section). It acts at the [[center-of-pressure]], so its moment about the CG is $N_\alpha\,l_{cp}\,\alpha$.
+  see: [aerodynamic-moment, pitch-plane-model]
+
+- id: aerodynamic-moment
+  term: aerodynamic moment
+  kind: term
+  short: |
+    The moment about the CG of the aerodynamic force, which acts at the center of pressure. In the pitch plane it is N_α l_cp α, destabilizing when the CP is ahead of the CG and restoring when it is behind.
+  see: [normal-force-slope, pitch-plane-model]
+
+- id: jet-damping
+  term: jet damping
+  kind: term
+  short: |
+    A small moment opposing a rocket's rotation, because exhaust leaving a turning vehicle carries away angular momentum. Roughly −ṁ l_e² θ̇, with l_e the CG-to-nozzle-exit distance; usually neglected in control design.
+  see: [pitch-plane-model]
+
+- id: pitch-plane-model
+  term: pitch-plane model
+  kind: equation
+  short: |
+    The single-axis rigid-body model used to design rocket attitude control: I θ̈ = F l_cg δ + N_α l_cp α, or θ̈ = μ_c δ + μ_α α. With α ≈ θ it is an inverted pendulum when the CP is ahead of the CG.
+  long: |
+    $$I\,\ddot\theta = F\,l_{cg}\,\delta + N_\alpha\,l_{cp}\,\alpha \qquad\Longleftrightarrow\qquad \ddot\theta = \mu_c\,\delta + \mu_\alpha\,\alpha$$
+
+    with $\mu_c = F l_{cg}/I$ (control effectiveness) and $\mu_\alpha = N_\alpha l_{cp}/I$ (aerodynamic, positive when unstable). $\theta$ is pitch, $\alpha$ angle of attack, $\delta$ gimbal angle, $l_{cg}$ the gimbal-to-CG arm and $l_{cp}$ the CP-to-CG arm, positive with the CP ahead. With $\alpha \approx \theta$,
+
+    $$\ddot\theta - \mu_\alpha\theta = \mu_c\delta, \qquad \frac{\theta(s)}{\delta(s)} = \frac{\mu_c}{s^2 - \mu_\alpha}$$
+
+    and a pole at $+\sqrt{\mu_\alpha}$ gives a [[time-to-double]] of $\ln 2/\sqrt{\mu_\alpha}$. For the small test rocket of the control lessons, $\mu_c = 10\,\text{s}^{-2}$.
+  see: [control-moment, aerodynamic-moment, normal-force-slope, six-degrees-of-freedom]
+
+# ── attitude-actuators ──────────────────────────────
+
+- id: reaction-wheel
+  term: reaction wheel
+  aka: [momentum wheel]
+  kind: device
+  short: |
+    A motor-driven flywheel inside a spacecraft. Accelerating the wheel one way turns the spacecraft the other, because total angular momentum is conserved; it gives smooth, precise torque but cannot remove momentum.
+  long: |
+    In one axis $I_{sc}\omega_{sc} + I_w\Omega_w = \text{const}$. A bang-bang slew through $\theta$ with wheel torque $\tau$ takes $t = 2\sqrt{\theta I/\tau}$ and peaks at wheel momentum $\sqrt{\theta I\tau}$. Typical small-satellite wheels give millinewton-meters of torque and store up to a few N·m·s at a few thousand rpm. Accumulated disturbance momentum eventually saturates them, so they need [[momentum-desaturation]].
+  see: [momentum-desaturation, control-moment-gyroscope]
+
+- id: control-moment-gyroscope
+  term: control-moment gyroscope
+  aka: [CMG]
+  kind: device
+  short: |
+    A wheel spinning at a constant high speed on a motorized gimbal. Tilting its angular momentum h at gimbal rate Ω_g produces a torque Ω_g × h, far larger than the gimbal motor itself could apply. Used on large spacecraft such as the ISS.
+  long: |
+    $$\boldsymbol\tau = \boldsymbol\Omega_g\times\mathbf h$$
+
+    acting on the wheel; the spacecraft feels the opposite. CMG arrays have singular gimbal configurations in which no torque is available about some axis, so steering laws must avoid them. The ISS uses four double-gimbaled CMGs storing roughly 4,800 N·m·s each.
+  see: [reaction-wheel]
+
+- id: momentum-desaturation
+  term: momentum desaturation
+  aka: [momentum dumping, momentum unloading]
+  kind: method
+  short: |
+    Removing angular momentum accumulated in reaction wheels or CMGs by applying an external torque, from thrusters or magnetorquers, while the wheels slow down, so that the spacecraft's attitude does not change.
+  long: |
+    With thrusters at moment arm $l$, dumping momentum $H$ needs impulse $H/l$ and propellant $m_p = H/(l\,I_{sp}\,g_0)$. With [[magnetorquer|magnetorquers]] it costs only power but takes minutes to hours and works only in a planetary magnetic field.
+  see: [reaction-wheel, magnetorquer, gravity-gradient-torque]
+
+- id: magnetorquer
+  term: magnetorquer
+  aka: [torque rod, magnetic torquer]
+  kind: device
+  short: |
+    An electromagnet coil or rod that produces a torque τ = m × B by pushing its magnetic dipole m against the Earth's field. The torque is weak and always perpendicular to B, but the device has no moving parts and uses no propellant; it is standard in low Earth orbit.
+  see: [momentum-desaturation]
+
+- id: gravity-gradient-torque
+  term: gravity-gradient torque
+  kind: term
+  short: |
+    The torque on an extended body in orbit because gravity pulls its nearer parts harder than its farther ones. It tends to align the axis of least inertia with the local vertical.
+  long: |
+    For a body tilted by $\theta$ from the local vertical in the orbit plane,
+
+    $$\tau_{gg} = \frac{3\mu}{2r^3}\,|I_z - I_x|\,\sin 2\theta$$
+
+    It is typically $10^{-5}$–$10^{-3}$ N·m for satellites in LEO. It is a disturbance for most spacecraft, and is also used for passive stabilization with long booms.
+  see: [momentum-desaturation]
+
+- id: minimum-impulse-bit
+  term: minimum impulse bit
+  kind: term
+  short: |
+    The smallest impulse a thruster can deliver reliably in a single pulse. It sets how finely a thruster-controlled spacecraft can adjust its rate: each pulse changes it by at least I_bit · l / I.
+  see: [momentum-desaturation]
+
+- id: star-tracker
+  term: star tracker
+  kind: device
+  short: |
+    A camera that images the star field, identifies the stars against an onboard catalog and outputs the full spacecraft attitude, typically to a few arcseconds at a few hertz. It is blinded when the Sun, Earth or Moon is near its view.
+  see: [sun-sensor, attitude]
+
+- id: sun-sensor
+  term: sun sensor
+  kind: device
+  short: |
+    A sensor that measures the direction to the Sun in spacecraft axes, from coarse photocells (degrees) to fine digital sensors (about 0.01°–0.1°). One direction fixes only two of the three attitude angles, and it gives nothing in eclipse.
+  see: [star-tracker, attitude]

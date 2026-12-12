@@ -1,0 +1,453 @@
+---
+id: mars-mission
+title: Mission to Mars
+summary: The departure window, the transit, entry and landing at Mars, and the propellant plant that would make
+  the return possible.
+minutes: 45
+prereqs:
+  - orbital-refilling
+  - interplanetary
+  - space-power
+exercises:
+  - interplanetary
+  - reentry
+  - space-power
+objectives:
+  - Build the Δv and timeline budget for an Earth–Mars–Earth mission
+  - Explain why entry, descent and landing at Mars is unusually hard for heavy vehicles
+  - Compute the power and mass flows of making methane and oxygen on Mars
+  - Identify the items that set the schedule (life support, power, entry, reliability)
+terms:
+  - entry-descent-and-landing
+  - supersonic-retropropulsion
+  - in-situ-resource-utilization
+  - sabatier-reaction
+  - aerocapture
+  - conjunction-class-mission
+notes: "Reuse the interplanetary numbers (TMI ≈ 3.6 km/s, 259-day Hohmann, 26-month windows; faster
+  transits cost more, computed for tangent-departure ellipses, a simple non-optimal family). Mars atmosphere
+  column ≈ 165 kg/m² vs Earth ≈ 10,300 (ρ0 ≈ 0.015 kg/m³, H ≈ 11 km). Sabatier + electrolysis: net CO2 + 2H2O →
+  CH4 + 2O2; ideal electrolysis 4 × 285.8 kJ per mol CH4; 1,000 t at O/F 3.6 over 780 days ≈ 230 kW ideal.
+  No new widget."
+---
+
+A refilled ship leaving low Earth orbit has about 6.8 km/s in its tanks. That was the result of [the last lesson](lesson:orbital-refilling). The burn that sends it to Mars, trans-Mars injection, spends 3.6 km/s of it. Then nothing happens for eight and a half months.
+
+After that, a great deal happens in a short time. The ship meets Mars at about 5.6 km/s, and it has a matter of minutes to come to rest on the ground, through an atmosphere that's too thin to slow it down properly and still thick enough to make it glow. And when the crew are ready to come home, there's no propellant for the trip. It has to be made on Mars, out of the air and the ice in the ground, with power from a plant that has to be built there too.
+
+So the trip has three hard parts in it: when to go, how to land, and where the propellant for the way back comes from. I'll work through all of them with the refilled Starship of the last lesson, and its numbers are as rough here as they were there. Nothing in the reasoning is special to that ship, though. Any heavy crewed lander runs into the same three problems, and NASA's design studies for crewed Mars missions have had to face each of them.
+
+## The budget, out and back
+
+The outbound leg we've done already, in [the interplanetary lesson](lesson:interplanetary). A Hohmann transfer to Mars leaves the Earth with a [[hyperbolic-excess-velocity|hyperbolic excess speed]] of $v_\infty \approx 2.94\,\text{km/s}$, the speed that's left over once the ship has climbed out of the Earth's gravity. From a 400 km parking orbit, getting onto that hyperbola takes a [[trans-mars-injection]] burn of about 3.6 km/s. Then the ship coasts for 259 days and comes up to Mars with $v_\infty \approx 2.65\,\text{km/s}$ relative to the planet. It can't go whenever it likes, either, because the Earth and Mars come back into the right arrangement only once per [[synodic-period]], every 26 months.
+
+Here's the whole trip, leg by leg, with what each leg costs and what pays for it.
+
+| Leg | $\Delta v$ (km/s) | How it is paid |
+|:--|:--:|:--|
+| Trans-Mars injection from 400 km | ≈ 3.6 | engines (refilled in orbit) |
+| Course corrections | ≈ 0.1 | engines |
+| Mars entry from ≈ 5.6 km/s | none | the atmosphere, and a heat shield |
+| Mars landing burn | ≈ 0.7–1 (estimate) | engines |
+| Ascent to Earth-bound trajectory | ≈ 6 (with losses) | propellant made on Mars |
+| Earth entry from ≈ 11.5 km/s | none | the atmosphere |
+
+The drawing lays the same budget out as a chain, with each burn drawn to scale. Notice that the legs take turns. The engines pay for some of them and the atmosphere pays for the others. And the biggest burn in the whole chain, the climb home off the surface of Mars, has to be paid for with propellant that doesn't exist yet on the day the ship lands.
+
+::figure[The mission as a chain of legs. Bars are burns, drawn in proportion to their Δv, and the dashed legs are entries, paid for by the atmosphere. The largest burn, the climb home, uses propellant made on Mars.]{src="figures/mars-mission-dv-chain.svg" alt="Two rows. Outbound: from low Earth orbit a bar for trans-Mars injection, 3.6 km/s; a dotted cruise of 259 days with about 0.1 km/s of corrections; a dashed entry at Mars from 5.6 km/s; a short bar for the landing burn, 0.7 to 1 km/s; Mars surface. A dashed connector reads about 454 days on the surface, making propellant. Return: a long bar for ascent and departure, about 6 km/s, colored as propellant made on Mars; a dotted cruise of 259 days; a dashed entry at Earth from 11.5 km/s; Earth."}
+
+Two of the numbers in that table need explaining: the 5.6 km/s at which the ship hits the Martian air, and the 6 km/s it takes to leave. They come from the same energy argument. Close to Mars the ship is on a hyperbola, and along it the energy per kilogram, kinetic plus potential, doesn't change:
+
+$$\tfrac12 v^2 - \frac{\mu}{r} = \text{constant}$$
+
+Far from Mars the potential term $\mu/r$ has dropped to nothing and the speed is $v_\infty$, so the constant has to be $\tfrac12 v_\infty^2$. Set the two equal and multiply through by 2:
+
+$$v^2 = v_\infty^2 + \frac{2\mu}{r}$$
+
+That's the [[vis-viva-equation|vis-viva equation]] for a hyperbola, from [the vis-viva lesson](lesson:vis-viva). The second term is the square of the [[escape-velocity|escape speed]] at radius $r$, $\sqrt{2\mu/r}$, so the speed near the planet is the speed far away and the escape speed added in quadrature, like the two short sides of a right triangle. You'll use it for the arrival in the first problem below.
+
+For the ascent we run it backward. A ship leaving for home wants the same $v_\infty = 2.65\,\text{km/s}$ relative to Mars, because the Hohmann transfer back is the outbound one run in reverse. At the surface $r = 3390\,\text{km}$, and the escape speed there is
+
+$$\sqrt{\frac{2\mu}{r}} = \sqrt{\frac{2 \times 42{,}830\,\text{km}^3/\text{s}^2}{3390\,\text{km}}} = 5.03\,\text{km/s}$$
+
+so the ship needs
+
+$$v = \sqrt{2.65^2 + 5.03^2} = 5.7\,\text{km/s}$$
+
+That's an ideal figure, the speed it would need if it could get it all at once, standing on the surface. A real ascent loses some to gravity and to steering on the way up, which brings it to about 6 km/s.
+
+How much propellant does that climb take? Recall the [[rocket-equation|rocket equation]], [derived here](lesson:rocket-equation):
+
+$$\Delta v = v_e \ln\frac{m_0}{m_f}$$
+
+With methane engines $v_e$ is about 3.6 km/s, so 6 km/s needs a mass ratio of $m_0/m_f = e^{6/3.6} \approx 5$. The ship has to leave the ground carrying about four tons of propellant for every ton of ship, crew and cargo. The second problem below puts real masses on that, and the answer comes to hundreds of tons.
+
+The two entries cost no propellant at all. What they cost is a great deal of heat shielding, and a great deal of risk.
+
+```problem
+id: mars-entry-speed
+level: 1
+quick: true
+params:
+  vinf: {range: [2.6, 5.0], step: 0.1}
+  z: {range: [100, 150], step: 10}
+derived:
+  r: 3390 + z
+  v: sqrt(vinf ^ 2 + 2 * 42830 / r)
+prompts:
+  - |
+    A ship arrives at Mars with $v_\infty = {{vinf}}\,\text{km/s}$. How fast is it going when it reaches the top of the atmosphere, ${{z}}\,\text{km}$ above the surface? For Mars, $R = 3390\,\text{km}$ and $\mu = 42{,}830\,\text{km}^3/\text{s}^2$.
+  - |
+    A ship approaches Mars with a hyperbolic excess speed of ${{vinf}}\,\text{km/s}$. What is its entry speed, in km/s, at ${{z}}\,\text{km}$ altitude? Take $R = 3390\,\text{km}$ and $\mu = 42{,}830\,\text{km}^3/\text{s}^2$.
+answer: v
+unit: km/s
+hint: |
+  The energy along the hyperbola gives $v^2 = v_\infty^2 + 2\mu/r$, with $r$ measured from the center of Mars.
+solution: |
+  Measure $r$ from the center of Mars, not from the surface: $r = 3390 + {{z}} = {{r}}\,\text{km}$. Then the energy along the hyperbola gives
+
+  $$v = \sqrt{ {{vinf}}^2 + \frac{2 \times 42{,}830}{ {{r}} } } = {{v:3}}\,\text{km/s}$$
+
+  Look at the two terms under the root. The $2\mu/r$ term is about $24\,\text{km}^2/\text{s}^2$, the square of Mars's escape speed, and for a slow arrival it's the bigger of the two. For a fast arrival the $v_\infty^2$ term takes over.
+```
+
+```problem
+id: return-propellant
+level: 2
+params:
+  dv: {range: [5.6, 6.6], step: 0.1}
+  mf: {range: [130, 180], step: 10}
+  isp: {range: [360, 380], step: 5}
+derived:
+  ve: isp * g0 / 1000
+  ratio: exp(dv / ve)
+  mp: mf * (ratio - 1)
+prompt: |
+  A ship sitting on Mars needs $\Delta v = {{dv}}\,\text{km/s}$ to climb onto its trajectory home. Its dry mass, with crew and cargo, is ${{mf}}\,\text{t}$, and its engines give $I_{sp} = {{isp}}\,\text{s}$. How many metric tons of propellant does the plant on Mars have to make?
+answer: mp
+unit: t
+hint: |
+  Turn the rocket equation around: $m_p = m_f\,(e^{\Delta v/v_e} - 1)$.
+solution: |
+  First the exhaust velocity, in km/s to match the $\Delta v$: $v_e = I_{sp}\,g_0 = {{isp}} \times 9.807\,\text{m/s}$, which is ${{ve:4}}\,\text{km/s}$. The mass ratio is then $m_0/m_f = e^{ {{dv}}/{{ve:4}} } = {{ratio:4}}$, and the propellant is everything above the final mass:
+
+  $$m_p = {{mf}} \times ({{ratio:4}} - 1) = {{mp:4}}\,\text{t}$$
+
+  Hundreds of metric tons, all of it made from air and ice, which is the job of the plant later in this lesson. Planning for a full load of around 1,000 t gives some margin.
+```
+
+## How long the trip takes
+
+Now the calendar. When the ship gets to Mars, the Earth isn't where it needs to be for the trip home. It's already ahead of Mars, and since it goes round the Sun faster, it's pulling away. So the crew wait until the planets are lined up for the trip back, and that takes about 454 days. Add it up: 259 days out, 454 on the surface and 259 home, roughly 2.7 years in all. A long-stay plan like this is called a [[conjunction-class-mission]]. The alternative, a short-stay opposition-class trip, needs considerably more $\Delta v$ and has long, hot or fast legs of its own, and most architectures assume the conjunction class.
+
+:::think
+The refilled ship has $\Delta v$ to spare, and one thing it could buy is a shorter trip. Here is a simple family of trajectories that all leave tangent to the Earth's orbit. They aren't the best trajectories there are, but they show the trend correctly. For each transit time the table gives the injection burn and the speeds at Mars. Where does the cost of going faster show up?
+
+| Transit | TMI from 400 km | $v_\infty$ at Mars | Entry speed at Mars |
+|:--:|:--:|:--:|:--:|
+| 259 d | 3.57 km/s | 2.65 km/s | 5.6 km/s |
+| 200 d | 3.64 km/s | 3.96 km/s | 6.3 km/s |
+| 180 d | 3.71 km/s | 4.96 km/s | 7.0 km/s |
+| 150 d | 3.94 km/s | 7.00 km/s | 8.6 km/s |
+
+---
+
+Hardly at all at the Earth end. Cutting 80 days off the trip raises the injection burn by only about 0.15 km/s, and the reason is the energy equation from the last section, $v^2 = v_\infty^2 + 2\mu/r$, applied at the Earth this time. The burn is made deep in the Earth's gravity well, where the escape speed $\sqrt{2\mu/r}$ is nearly 11 km/s, and $v_\infty$ is added to it in quadrature. Lengthen the short side of a right triangle whose long side is 11 and the hypotenuse barely grows. That's the [Oberth effect](lesson:oberth-plane-changes) again.
+
+The bill comes due at Mars. A faster ellipse doesn't arrive tangent to Mars's orbit the way the Hohmann one does. It cuts across it at an angle, so Mars meets the ship with a much larger $v_\infty$: 7 km/s on the 150-day trip, against 2.65 on the slow one. A ship that braked with its engines would need several km/s more to stop. A ship that brakes in the air gets a faster, hotter, harder entry instead. So how quickly you can get to Mars is limited by the heat shield about as much as by the tanks.
+:::
+
+## Entry, descent and landing
+
+[[entry-descent-and-landing]] (EDL) at Mars is the hardest part of the trip for a heavy vehicle, and what makes it hard is simply how little air Mars has.
+
+What slows an entering body down is the air it has to shove out of the way, so the number we want is the mass of air above the ground. The surface pressure hands it to us. The pressure at the bottom of a column of air is the weight of all the air resting on each square meter, $p = m_{col}\,g$, where $m_{col}$ is the mass of air over each square meter, and so $m_{col} = p/g$. For the Earth that's $101{,}325/9.81 \approx 10{,}300\,\text{kg}$ over every square meter. Mars has a surface pressure of about 600 Pa and $g = 3.71\,\text{m/s}^2$, which gives
+
+$$m_{col} = \frac{600\,\text{Pa}}{3.71\,\text{m/s}^2} \approx 165\,\text{kg/m}^2$$
+
+That's less than 2% of the Earth's column. The surface pressure itself is under 1% of the Earth's; the column comes out a little better than that because Mars's weaker gravity lets the same pressure hold up more air.
+
+[The reentry lesson](lesson:reentry) turned this into an equation. Take a ballistic body, one with no lift, with [[ballistic-coefficient]] $\beta = m/(C_D A)$, which is its mass per square meter of effective frontal area. It enters at speed $v_E$ on a path slanting $\gamma$ below the horizontal, into an atmosphere whose density falls off exponentially with height, with [[scale-height|scale height]] $H$. Then at the height where the density is $\rho$, its speed is
+
+$$v = v_E \exp\!\left(-\frac{\rho H}{2\beta\sin\gamma}\right)$$
+
+It's worth recalling where that shape comes from, because the whole trouble with Mars is in it. Drag slows the body at $\tfrac12\rho v^2 C_D A/m$, which with $\beta$ is $\rho v^2/(2\beta)$. The body covers one meter of its path in $1/v$ seconds, so over that meter its speed drops by
+
+$$\frac{\rho v^2}{2\beta}\times\frac{1}{v} = \frac{\rho v}{2\beta}$$
+
+Now notice that $\rho$ times one meter is the mass of air the body has pushed through in that meter, per square meter of its front. So for every kilogram of air it meets per square meter, the body loses the same fraction, $1/(2\beta)$, of whatever speed it has, however fast it's going and however thick the air is. Anything that loses a fixed fraction of itself at every step dies away exponentially, and that's where the exponential comes from. What's left is to count the air. On a straight path slanting down at $\gamma$, by the time the body is down to height $h$ it has swept through $\rho(h)\,H/\sin\gamma$ kilograms of it per square meter (the derivation below does that integral). So the speed falls by a factor of $e$ for every $2\beta$ of air swept per square meter.
+
+At the surface, $\rho H$ becomes $\rho_0 H$, the mass of the whole column, the 165 kg/m² we just found. You can check that another way: the density at the Martian surface is about $0.015\,\text{kg/m}^3$ and the scale height about 11 km, and $0.015 \times 11{,}000 = 165$. So the question at Mars comes down to how that column compares with $\beta$.
+
+:::derivation[The ballistic entry from the drag equation]
+Leave gravity out, and the only force on the body is drag: $m\,dv/dt = -\tfrac12\rho v^2 C_D A$, or with $\beta$, $dv/dt = -\rho v^2/(2\beta)$. We want speed against distance, not against time, so use $ds = v\,dt$ to trade one for the other, and then divide by $v$:
+
+$$\frac{dv}{ds} = -\frac{\rho v}{2\beta} \quad\Longrightarrow\quad \frac{d(\ln v)}{ds} = -\frac{\rho}{2\beta}$$
+
+On a straight descent at angle $\gamma$, each meter of path loses $\sin\gamma$ meters of height, so $ds = -dh/\sin\gamma$. And in an exponential atmosphere, $\rho = \rho_0 e^{-h/H}$, the air above any height adds up to $\int_h^\infty \rho\,dh' = \rho(h)\,H$. Now integrate from the top of the atmosphere, where $v = v_E$, down to height $h$:
+
+$$\ln\frac{v}{v_E} = -\frac{1}{2\beta\sin\gamma}\int_h^\infty \rho\,dh' = -\frac{\rho(h)\,H}{2\beta\sin\gamma}$$
+
+That's the result above. I've left out gravity and the curving of the path, so treat it as a trend and not as a trajectory.
+:::
+
+On the Earth the exponent at the ground is very large for any vehicle at all, and everything has slowed to its terminal speed long before it gets there. At Mars, with only $\rho_0 H \approx 165\,\text{kg/m}^2$ to work with, everything depends on $\beta$. Take a light body, $\beta \approx 100\,\text{kg/m}^2$, coming in at $\gamma = 15^\circ$. The exponent at the surface is $165/(2 \times 100 \times \sin 15^\circ) = 3.2$, and $e^{-3.2}$ is about 0.04, so the body reaches the surface at 4% of its entry speed. Now make it heavy, $\beta = 1{,}000\,\text{kg/m}^2$. The exponent is ten times smaller, 0.32, and the body reaches the surface at 73% of its entry speed, still moving at kilometers per second.
+
+```problem
+id: ballistic-surface-speed
+level: 2
+params:
+  beta: {range: [100, 2000], step: 100}
+  gam: {range: [10, 25], step: 1}
+  vE: {range: [5.5, 7.0], step: 0.1}
+derived:
+  x: 165 / (2 * beta * sind(gam))
+  v: vE * exp(-x)
+prompt: |
+  A ballistic body with $\beta = {{beta}}\,\text{kg/m}^2$ enters the Martian atmosphere at ${{vE}}\,\text{km/s}$, on a path ${{gam}}^\circ$ below the horizontal. Take the column of air above the surface as $\rho_0 H = 165\,\text{kg/m}^2$ and use the straight-line ballistic model. How fast is the body still going when it reaches the surface, in km/s?
+answer: v
+unit: km/s
+hint: |
+  Evaluate $v = v_E \exp\big(-\rho H/(2\beta\sin\gamma)\big)$ at the surface, where $\rho H$ is the full column mass.
+solution: |
+  At the surface the body has swept through the whole column, so the exponent is
+
+  $$\frac{\rho_0 H}{2\beta\sin\gamma} = \frac{165}{2 \times {{beta}} \times \sin {{gam}}^\circ} = {{x:3}}$$
+
+  and $v = {{vE}} \times e^{-{{x:3}}} = {{v:3}}\,\text{km/s}$. The model leaves out gravity and the curving of the path, so read it as a trend: the more mass a body carries per square meter of drag area, the less Mars's air can do for it.
+```
+
+## Heavy landers at Mars
+
+Robotic landers get around this by staying light. They keep $\beta$ under about $150\,\text{kg/m}^2$, with a wide aeroshell around a light payload, and once the air has taken off most of their speed they open a parachute while still flying faster than sound.
+
+:::think
+Why can't a 100 t ship do the same? Think about what happens to $\beta$ when you make a vehicle bigger without changing its shape or its density.
+
+---
+
+Make it twice as long. The mass goes with the volume, so it's eight times as much. The frontal area goes with the square of the length, so it's four times as much. And $\beta = m/(C_D A)$ doubles. In general $\beta \propto L$, so a big vehicle has a high $\beta$ just by being big. A ship the size of Starship falling belly first, with a couple of hundred metric tons spread over roughly $450\,\text{m}^2$, has a $\beta$ of several hundred kg/m², even with the broadest face it can be given.
+
+A parachute doesn't rescue it either. Near the ground a falling body stops speeding up when drag balances its weight:
+
+$$\tfrac12\rho v_t^2 C_D A = m g \quad\Longrightarrow\quad v_t = \sqrt{\frac{2\beta g}{\rho}}$$
+
+So doubling the size raises the terminal speed by $\sqrt2$, and at Mars the terminal speed starts out far higher than at home. Compare the same $\beta$ on both planets. Mars has $g = 3.71\,\text{m/s}^2$ and, near the ground, $\rho \approx 0.015\,\text{kg/m}^3$, against $9.81$ and $1.225$ for the Earth, so
+
+$$\frac{v_{t,\text{Mars}}}{v_{t,\text{Earth}}} = \sqrt{\frac{3.71/0.015}{9.81/1.225}} \approx 5.6$$
+
+For a $\beta$ of several hundred kg/m², that's hundreds of meters per second near the ground, which is faster than sound. A parachute that could hold tens of metric tons at Mach 2 would be far beyond anything ever flown, and the largest Mars landings so far have put about one metric ton on the surface.
+:::
+
+So Mars is too thin to stop a heavy vehicle, which comes down into the low atmosphere still supersonic. Yet it's thick enough to heat it. At 5.6 km/s each kilogram of ship arrives with $\tfrac12 v^2 \approx 16\,\text{MJ}$ of kinetic energy, and most of that is shed as heat into the air ahead of it, so a [[heat-shield]] is still needed.
+
+With drag and parachutes both falling short, heavy landers put three things together. The first is lift. A vehicle flying at an angle of attack has some [[lift-to-drag-ratio]], and it can use the lift to hold itself up longer in the thin upper air, where it sheds speed gently, instead of plunging into the thicker air below while it's still fast. The second is a very large drag face, which is why the ship comes in belly first. The third is [[supersonic-retropropulsion]]: lighting the engines while still supersonic and taking off the last several hundred meters per second on thrust, with the exhaust pushing forward through the shock layer in front of the vehicle. That last one has been done, though not at Mars. Falcon 9 first stages do exactly this on their entry burns, and their flight data has been studied as an analog for Mars. Starship is planned to enter belly first and finish with a landing burn, much as it does at the Earth, and nobody has flown that approach at Mars yet.
+
+An orbiter has one more option, [[aerocapture]]. Instead of making a [[capture-burn]] with its engines, it makes a single deep pass through the atmosphere, sheds just enough speed to be caught into orbit, and climbs back out. That saves most of the $\Delta v$ of capture, but the ship has to hit a narrow corridor: too shallow and it doesn't slow down enough, too deep and it loses too much speed to climb back out. Aerocapture has been studied extensively, and at the time of writing it hasn't been flown at any planet.
+
+```problem
+id: mars-terminal-velocity
+level: 2
+params:
+  beta: {range: [100, 1500], step: 50}
+  rho: {range: [0.012, 0.020], step: 0.001}
+derived:
+  vm: sqrt(2 * beta * 3.71 / rho)
+  ve: sqrt(2 * beta * 9.81 / 1.225)
+  ratio: vm / ve
+prompt: |
+  A vehicle with ballistic coefficient $\beta = {{beta}}\,\text{kg/m}^2$ is falling near the Martian surface, where $\rho = {{rho}}\,\text{kg/m}^3$ and $g = 3.71\,\text{m/s}^2$. What is its terminal speed, in m/s?
+answer: vm
+unit: m/s
+hints:
+  - At terminal speed drag balances weight. With $\beta = m/(C_D A)$ that gives $v_t = \sqrt{2\beta g/\rho}$.
+solution: |
+  Drag balances weight, and with the ballistic coefficient that gives
+
+  $$v_t = \sqrt{\frac{2\beta g}{\rho}} = \sqrt{\frac{2 \times {{beta}} \times 3.71}{ {{rho}} }} = {{vm:3}}\,\text{m/s}$$
+
+  The same body falling at sea level on the Earth would reach only ${{ve:3}}\,\text{m/s}$, so at Mars it falls ${{ratio:3}}$ times faster. The speed of sound on Mars is about 240 m/s, so a vehicle with $\beta$ much above $100\,\text{kg/m}^2$ is still supersonic near the ground, and the last of the braking has to be done with engines.
+```
+
+## Making propellant on Mars
+
+Why not just bring the propellant for the trip home? Because it's hundreds of metric tons, and every one of them would have to be landed on Mars, which is the very thing the last two sections were about. So the plan instead is [[in-situ-resource-utilization]]: making methane and oxygen on Mars, out of what's there. In fact methane and oxygen were chosen partly *because* they can be made there. The Martian air is 95% carbon dioxide, and there's water ice in the ground at many latitudes. NASA's MOXIE experiment, on the Perseverance rover, has already made small amounts of oxygen from Martian carbon dioxide. Making methane as well needs hydrogen, and that has to come from the water.
+
+Two reactions do it. The [[sabatier-reaction]] combines carbon dioxide with hydrogen, over a nickel or ruthenium catalyst, to make methane and water. Electrolysis splits water, which supplies the hydrogen, and the oxygen with it:
+
+$$\mathrm{CO_2 + 4H_2 \rightarrow CH_4 + 2H_2O}, \qquad \mathrm{2H_2O \rightarrow 2H_2 + O_2}$$
+
+Count the molecules. Each methane needs four molecules of hydrogen, and they come from electrolyzing four molecules of water. But the Sabatier step gives two of those waters back, and they go round again, so the plant only has to dig up two new waters for each methane. The drawing shows the loop.
+
+::figure[A propellant plant on Mars, for 1,000 t of methane and oxygen. Hydrogen goes round and round between electrolysis and the Sabatier reactor. What comes in is carbon dioxide, water and electric power, and what goes out is methane, oxygen and heat.]{src="figures/mars-mission-propellant-plant.svg" alt="A flow diagram. Carbon dioxide from the atmosphere, about 600 tons, flows into a Sabatier reactor. Water from ground ice, about 490 tons, flows into electrolysis, which is driven by electric power of about 230 kilowatts with no losses. Hydrogen flows up from electrolysis to the reactor and water flows back down from the reactor to electrolysis. The reactor releases heat and delivers about 217 tons of methane; electrolysis delivers about 870 tons of oxygen, of which about 783 tons are used."}
+
+:::think
+Add the two reactions so that the hydrogen cancels (you'll need the electrolysis twice). What's the net reaction, and what O/F does it make? And what's the *least* energy the plant could possibly need for each mole of methane?
+
+---
+
+Take one Sabatier step and two electrolyses, $\mathrm{CO_2 + 4H_2 \to CH_4 + 2H_2O}$ plus $2\times(\mathrm{2H_2O \to 2H_2 + O_2})$. The four hydrogens the Sabatier step uses are the four the electrolysis makes, so they cancel, and the two waters the Sabatier step makes cancel two of the four the electrolysis uses. What's left is
+
+$$\mathrm{CO_2 + 2H_2O \rightarrow CH_4 + 2O_2}$$
+
+and you may recognize it: it's methane burning, run backward. It makes two oxygen molecules, 64 g, for every 16 g of methane, an [[mixture-ratio|O/F]] of 4.0. A Raptor burns at 3.6, so there's a little oxygen to spare, and the surplus is breathable.
+
+That backward combustion also sets the floor on the energy. The plant starts with carbon dioxide and water and ends with methane and oxygen, which are exactly the products and the reactants of burning methane, swapped. Energy is conserved between the same two states whatever route you take between them, so whatever burning the methane will give out later, the plant has to have put in first. That's methane's heat of combustion, about $890\,\text{kJ/mol}$, and it's the least the plant can possibly use.
+:::
+
+The real plant needs more than that, and it's worth seeing where the extra goes. The plant buys its energy at the electrolyzer, as electricity. Splitting a mole of liquid water takes 286 kJ of energy in all (285.8, to be exact). An ideal cell could take about 49 kJ of that as heat and only 237 kJ as electricity, but a practical cell supplies all of it electrically, and there are four moles of water to split for each mole of methane, so that's $4 \times 285.8 = 1{,}143\,\text{kJ}$. The Sabatier reactor then gives about 250 kJ per mole of methane back, but as low-temperature heat, and the plant can't use that to drive the electrolysis. So the books balance, $1{,}143 - 250 \approx 890$, as they have to, and the plant pays 1,143 kJ of electricity for every mole of methane it makes.
+
+## Power for the plant
+
+Once we know the energy per mole, the power follows from two choices: how much propellant to make, and how long the plant has to make it.
+
+:::example[Power for a return load]
+Make 1,000 t of methane and oxygen at O/F 3.6 in one [[synodic-period]], 780 days, so that the plant can run from one launch window to the next. Count only the electrolysis, at the 1,143 kJ of electricity per mole of methane we just found, with no other losses. What average electrical power does the plant need, and how much carbon dioxide and water go in?
+
+---
+
+First split the propellant. At O/F 3.6 there are 3.6 kg of oxygen for every kilogram of methane, so the methane is a fraction $1/(1 + 3.6)$ of the total: $1{,}000/4.6 = 217\,\text{t}$, and the other $783\,\text{t}$ is oxygen to be used.
+
+The energy is counted per mole, so turn the methane into moles. Its molar mass is 16.04 g/mol, so $217{,}400\,\text{kg}/0.01604\,\text{kg/mol} = 1.355\times10^7\,\text{mol}$ of methane.
+
+Each mole costs 1.143 MJ of electricity, so the energy is $1.355\times10^7 \times 1.143\,\text{MJ} = 1.55\times10^7\,\text{MJ} = 1.55\times10^{13}\,\text{J}$.
+
+The plant has $780 \times 86{,}400 = 6.74\times10^7\,\text{s}$ to deliver it, so the average power is
+
+$$P = \frac{1.55\times10^{13}\,\text{J}}{6.74\times10^7\,\text{s}} \approx 230\,\text{kW}$$
+
+Now the feedstock. Each mole of methane takes one $\mathrm{CO_2}$ (44 g) and, net, two $\mathrm{H_2O}$ (36 g). Multiply by the $1.355\times10^7$ moles and that's about $600\,\text{t}$ of carbon dioxide pulled out of the air and $490\,\text{t}$ of water mined from the ice. The oxygen made, two $\mathrm{O_2}$ per mole, comes to $870\,\text{t}$, so about $85\,\text{t}$ is left over after the 783 t the ship needs.
+
+That's with no losses at all, and the real plant does worse in two ways. Electrolyzers reach perhaps 60 to 80% of that. And the plant has other work to do: it has to capture and compress the carbon dioxide, dig and melt the ice, and liquefy everything it makes and keep it cold. A realistic total is roughly half a megawatt to a megawatt of continuous power.
+:::
+
+That power is what sets the schedule for the propellant plant, and it isn't easy to come by. Sunlight weakens with the square of the distance from the Sun, so at Mars, 1.524 AU out, it's $1361/1.524^2 \approx 590\,\text{W/m}^2$ ([space power](lesson:space-power)). A flat array lying on the ground doesn't get that all day, though. It collects in proportion to the cosine of the Sun's angle from overhead, and for an array at the equator, with the Sun passing straight overhead at noon, that angle swings steadily from $-90^\circ$ at sunrise to $+90^\circ$ at sunset. Averaged over the daylight half of the day, the cosine comes to
+
+$$\frac{1}{\pi}\int_{-\pi/2}^{\pi/2}\cos\theta\,d\theta = \frac{2}{\pi}$$
+
+and at night the array gets nothing, so over a whole day it sees $1/\pi$ of the overhead sunlight, about 190 W/m². Some is lost in the dusty air, leaving perhaps 140 W/m² at the panels, and cells of 25% efficiency turn that into about 35 W of electricity per square meter. Half a megawatt then needs some 14,000 m² of array, a square about 120 m on a side, plus storage for the night. And global dust storms can cut the light for weeks. Fission reactors of tens of kilowatts each are in development as the alternative.
+
+```problem
+id: isru-power
+level: 2
+params:
+  M: {range: [500, 1500], step: 100}
+  days: {range: [400, 780], step: 20}
+  eta: {range: [0.6, 0.8], step: 0.05}
+derived:
+  ch4: M * 1000 / 4.6
+  mol: ch4 / 0.01604
+  E: mol * 1.143e6 / eta
+  P: E / (days * 86400) / 1000
+prompt: |
+  A plant on Mars has to make ${{M}}\,\text{t}$ of methane and oxygen at O/F 3.6 in ${{days}}$ days. An electrolyzer with no losses, supplying all of the energy as electricity, needs $1.143\,\text{MJ}$ for each mole of methane made, and the real ones reach ${{eta}}$ of that. Ignoring every other load, what average electrical power does the plant need, in kW?
+answer: P
+unit: kW
+hints:
+  - Methane is $1/(1 + \text{O/F})$ of the propellant by mass, and its molar mass is $16.04\,\text{g/mol}$.
+  - Divide the no-loss energy by the efficiency to get the real energy, then divide by the time in seconds.
+solution: |
+  First the methane: ${{M}}\,\text{t}/4.6 = {{ch4:4}}\,\text{kg}$, which is ${{ch4:4}}/0.01604 = {{mol:3}}\,\text{mol}$.
+
+  The electrolyzers reach only ${{eta}}$ of the no-loss figure, so the energy is ${{mol:3}} \times 1.143\times10^6\,\text{J}/{{eta}} = {{E:3}}\,\text{J}$.
+
+  Spread that over the time in seconds:
+
+  $$P = \frac{ {{E:3}} }{ {{days}} \times 86{,}400 } = {{P:3}}\,\text{kW}$$
+```
+
+```problem
+id: isru-water
+level: 2
+params:
+  M: {range: [400, 1400], step: 100}
+  of: {range: [3.4, 3.8], step: 0.1}
+derived:
+  ch4: M / (1 + of)
+  water: ch4 * 36.03 / 16.04
+  co2: ch4 * 44.01 / 16.04
+prompt: |
+  To fill a ship with ${{M}}\,\text{t}$ of methane and oxygen at O/F ${{of}}$, how many metric tons of water ice have to be mined, net? (The net reaction is $\mathrm{CO_2 + 2H_2O \rightarrow CH_4 + 2O_2}$; the molar masses are $\mathrm{CH_4}$ 16.04 and $\mathrm{H_2O}$ 18.02 g/mol.)
+answer: water
+unit: t
+hint: |
+  Find the mass of methane first. Each mole of methane needs two moles of water.
+solution: |
+  The methane is ${{M}}/(1 + {{of}}) = {{ch4:4}}\,\text{t}$. Each mole of it (16.04 g) needs two moles of water (36.03 g), so the water is that mass scaled up by the ratio of the two:
+
+  $$m_{\mathrm{H_2O}} = {{ch4:4}} \times \frac{36.03}{16.04} = {{water:4}}\,\text{t}$$
+
+  The plant also takes ${{co2:4}}\,\text{t}$ of carbon dioxide out of the air. Of the two, the water is the hard part, because it has to be found, dug up and melted.
+```
+
+```problem
+id: isru-array-area
+level: 3
+params:
+  P: {range: [300, 1000], step: 50}
+  eta: {range: [0.2, 0.3], step: 0.01}
+  tau: {range: [0.6, 0.85], step: 0.05}
+derived:
+  S: 1361 / 1.524 ^ 2
+  mean: S * tau / pi
+  per: mean * eta
+  A: P * 1000 / per
+prompt: |
+  A propellant plant on Mars needs ${{P}}\,\text{kW}$ on average. Flat solar arrays near the equator collect, averaged over a day, $1/\pi$ of the overhead sunlight, and the dusty atmosphere lets through a fraction ${{tau}}$ of it. With cells of efficiency ${{eta}}$, how many square meters of array does the plant need? (Mars is at 1.524 AU. Ignore the losses in storing energy for the night.)
+answer: A
+unit: m²
+hints:
+  - Sunlight at Mars is $1361/1.524^2\,\text{W/m}^2$.
+  - The average electrical output of a square meter is $S \times \tau/\pi \times \eta$.
+solution: |
+  Sunlight at Mars is weaker than at the Earth by the square of the distance, $S = 1361/1.524^2 = {{S:3}}\,\text{W/m}^2$. Averaged over a day and through the air, that's
+
+  $${{S:3}} \times \frac{ {{tau}} }{\pi} = {{mean:3}}\,\text{W/m}^2$$
+
+  of light, which the cells turn into ${{per:3}}\,\text{W/m}^2$ of electricity. The area is then
+
+  $$A = \frac{ {{P}}\times10^3 }{ {{per:3}} } = {{A:3}}\,\text{m}^2$$
+
+  Thousands to tens of thousands of square meters, all of which has to be landed, unrolled and kept free of dust. That's one reason fission power keeps being studied for Mars.
+```
+
+## What sets the schedule
+
+Engineers call the item that sets a program's schedule its "long pole": the thing that will take longest to make ready, however hard everyone works on everything else. For a crewed Mars mission most lists have the same few items on them.
+
+The first is life support, for about 2.7 years. Once trans-Mars injection is done there's no resupply and no early return, because the next way home is the next window. So the air and the water have to be recycled almost completely, and the machines that do it have to keep working for years, with spares the crew can fit themselves.
+
+Then there's radiation. The Curiosity rover carried an instrument that measured the dose during its cruise to Mars and on the surface, and those measurements suggest that a conjunction-class trip would give a dose of order one sievert. That's comparable to, or above, the career limits that space agencies use. Shielding against galactic cosmic rays is heavy and only partly effective.
+
+Two more have to be proven before any crew sets out. One is power on the surface, at the scale of the propellant plant above, landed and running. The other is EDL at tens of metric tons, with supersonic retropropulsion, onto unprepared ground that the engines will blast apart on the way down.
+
+And the last is reliability, over a long chain of events. Each ship needs a campaign of tanker flights to fill it ([the last lesson](lesson:orbital-refilling)), then a landing, a stay on the surface, and a launch on propellant made on the spot. Every step has to work, and many of them have no backup.
+
+Plans for when ships, and then crews, might go have moved repeatedly, so I'd read any date you see as a goal rather than a forecast.
+
+```problem
+id: long-poles
+type: self
+level: 3
+prompt: |
+  You're reviewing a plan for a crewed Mars mission that uses refilled ships, direct entry and propellant made on Mars. Pick the two long poles you think will be hardest to retire, and for each one say (a) what would have to be demonstrated, and (b) whether that can be done without a crew.
+rubric:
+  - Names two credible long poles (e.g. surface power and the propellant plant, heavy EDL, life support, radiation, refilling)
+  - For each, proposes a concrete demonstration (e.g. uncrewed landings at a window, a pilot plant producing propellant, long-duration life-support tests)
+  - Recognizes which can be retired by uncrewed precursors (EDL, ISRU, power) and which need human data (life support over years, radiation health effects)
+  - Ties the schedule to the 26-month window cadence
+solution: |
+  A strong answer might pick **surface power and propellant production** and **heavy EDL**. Both can be demonstrated without a crew. Uncrewed ships landed at an early window prove entry and supersonic retropropulsion at full scale, and they can carry down a pilot plant and its power system. That plant then has to make propellant at a meaningful rate before any crew commits to depending on it.
+
+  The other natural pick is **life support and crew health over 2.7 years**. Part of that can be retired on the Earth and in low orbit, where closed-loop systems have run for years on a space station. But radiation and the effects of a long mission on the body need human data, or else a risk that's knowingly accepted.
+
+  Then the windows set the pace. They come every 26 months, so each demonstration costs a window, and a plan that needs three uncrewed successes in a row before a crew flies is at least six years long. That's the main reason Mars schedules slip.
+```
+
+:::recap
+- Outbound: TMI ≈ 3.6 km/s, 259 days, windows every 26 months. A conjunction-class trip waits ≈ 454 days on Mars and takes ≈ 2.7 years. Arrival and ascent speeds both come from $v^2 = v_\infty^2 + 2\mu/r$.
+- A faster transit costs little at departure (the Oberth effect) but raises the arrival speed sharply, so it's paid for at entry.
+- Mars's air column, $p/g$, is under 2% of Earth's, and a ballistic body's speed falls by a factor $e$ for every $2\beta$ of air swept per square meter. Heavy vehicles ($\beta \propto$ size) reach the low atmosphere supersonic, so they need lift, a large drag face and supersonic retropropulsion.
+- The return propellant is made on Mars: net $\mathrm{CO_2 + 2H_2O \to CH_4 + 2O_2}$, which needs at least the methane's heat of combustion. For 1,000 t in one synodic period that's ≈ 230 kW with no losses, more like 0.5 to 1 MW in practice.
+- The long poles are power, EDL at scale, life support and radiation, and the reliability of a long chain of critical events.
+:::

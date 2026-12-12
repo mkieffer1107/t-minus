@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260">
+  <title>Two phasor diagrams side by side. In each, the displacement phasor X points to the right. The spring force k X points the same way, the inertial term minus m Omega squared X points back to the left, and the damper force j Omega c X points straight up; placed head to tail they add to the applied force F0. On the left, at 0.6 of the natural frequency, F0 points slightly above the horizontal. On the right, at the natural frequency, the spring and inertial arrows are equal and opposite, and F0 points straight up, equal to the damper force.</title>
+  <defs>
+    <marker id="forced-response-force-phasors-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="forced-response-force-phasors-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="forced-response-force-phasors-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <text x="40" y="40" class="strong">below resonance, r = 0.6</text>
+  <line x1="40" y1="190" x2="200" y2="190" class="ink" marker-end="url(#forced-response-force-phasors-ah)"/>
+  <text x="120" y="182" class="sym" text-anchor="middle">kX</text>
+  <line x1="201" y1="202" x2="144" y2="202" class="ink" marker-end="url(#forced-response-force-phasors-ah)"/>
+  <text x="196" y="220" class="sym" text-anchor="middle">−mΩ²X</text>
+  <line x1="143" y1="202" x2="143" y2="190" class="faint dash"/>
+  <line x1="143" y1="190" x2="143" y2="152.5" class="ink" marker-end="url(#forced-response-force-phasors-ah)"/>
+  <text x="151" y="164" class="sym">jcΩX</text>
+  <line x1="40" y1="190" x2="142" y2="152" class="ink c1" marker-end="url(#forced-response-force-phasors-ah1)"/>
+  <text x="80" y="162" class="sym t1">F₀</text>
+  <path d="M80,190 A40,40 0 0 0 77.4,176" class="thin"/>
+  <text x="58" y="182" class="num" text-anchor="end">21°</text>
+  <line x1="40" y1="236" x2="120" y2="236" class="ink c2" marker-end="url(#forced-response-force-phasors-ah2)"/>
+  <text x="128" y="240" class="sym t2">X</text>
+
+  <line x1="330" y1="30" x2="330" y2="240" class="faint"/>
+
+  <text x="370" y="40" class="strong">at resonance, r = 1</text>
+  <line x1="370" y1="190" x2="644" y2="190" class="ink" marker-end="url(#forced-response-force-phasors-ah)"/>
+  <text x="510" y="182" class="sym" text-anchor="middle">kX</text>
+  <line x1="645" y1="202" x2="371" y2="202" class="ink" marker-end="url(#forced-response-force-phasors-ah)"/>
+  <text x="510" y="220" class="sym" text-anchor="middle">−mΩ²X</text>
+  <line x1="370" y1="202" x2="370" y2="190" class="faint dash"/>
+  <line x1="372" y1="190" x2="372" y2="81" class="ink" marker-end="url(#forced-response-force-phasors-ah)"/>
+  <text x="382" y="140" class="sym">jcΩX</text>
+  <line x1="358" y1="190" x2="358" y2="81" class="ink c1" marker-end="url(#forced-response-force-phasors-ah1)"/>
+  <text x="350" y="140" class="sym t1" text-anchor="end">F₀</text>
+  <line x1="370" y1="236" x2="507" y2="236" class="ink c2" marker-end="url(#forced-response-force-phasors-ah2)"/>
+  <text x="515" y="240" class="sym t2">X</text>
+</svg>

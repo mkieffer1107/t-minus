@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280">
+  <title>A body axis tilted by a small angle from a fixed cone axis, with its tip tracing a circle around it. Ghost positions of the body axis are drawn around the cone. The angular velocity vector lies nearly perpendicular to the body axis and rotates around with the motion.</title>
+  <defs>
+    <marker id="avc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="avc-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <line x1="89" y1="147.6" x2="388.9" y2="181.4" class="thin dash"/>
+  <text x="394.9" y="185.4">cone axis</text>
+  <path d="M367.4,147.2 L367.4,141.3 L367.2,135.5 L366.8,129.9 L366.3,124.4 L365.7,119.2 L364.9,114.2 L364,109.5 L363,105.1 L361.9,101 L360.6,97.1 L359.3,93.7 L357.8,90.5 L356.2,87.8 L354.5,85.4 L352.8,83.4 L350.9,81.8 L349,80.5 L347.1,79.7 L345,79.3 L343,79.3 L340.9,79.8 L338.7,80.6 L336.6,81.8 L334.4,83.5 L332.3,85.5 L330.1,87.9 L328,90.7 L325.9,93.8 L323.8,97.3 L321.8,101.2 L319.8,105.3 L317.9,109.8 L316.1,114.5 L314.3,119.5 L312.7,124.7 L311.1,130.2 L309.6,135.8 L308.3,141.6 L307,147.6 L305.9,153.6 L304.8,159.8 L303.9,166 L303.2,172.3 L302.6,178.6 L302.1,184.8 L301.7,191 L301.5,197.2 L301.4,203.3 L301.5,209.2 L301.7,215 L302.1,220.6 L302.6,226.1 L303.2,231.3 L303.9,236.3 L304.8,241 L305.9,245.4 L307,249.5 L308.3,253.3 L309.6,256.8 L311.1,260 L312.7,262.7 L314.3,265.1 L316.1,267.1 L317.9,268.7 L319.8,269.9 L321.8,270.8 L323.8,271.2 L325.9,271.1 L328,270.7 L330.1,269.9 L332.3,268.7 L334.4,267 L336.6,265 L338.7,262.6 L340.9,259.8 L343,256.6 L345,253.1 L347.1,249.3 L349,245.2 L350.9,240.7 L352.8,236 L354.5,231 L356.2,225.8 L357.8,220.3 L359.3,214.7 L360.6,208.9 L361.9,202.9 L363,196.9 L364,190.7 L364.9,184.5 L365.7,178.2 L366.3,171.9 L366.8,165.7 L367.2,159.4 L367.4,153.3 L367.4,147.2" class="thin dot"/>
+  <line x1="110" y1="150" x2="361.7" y2="100.3" class="faint"/>
+  <line x1="110" y1="150" x2="323.8" y2="97.5" class="faint"/>
+  <line x1="110" y1="150" x2="301.5" y2="208.6" class="faint"/>
+  <line x1="110" y1="150" x2="327.5" y2="270.9" class="faint"/>
+  <line x1="110" y1="150" x2="360" y2="211.4" class="ink" marker-end="url(#avc-ah)"/>
+  <text x="368" y="223.4">body axis</text>
+  <path d="M204.7,160.7 L205,161 L205.2,161.4 L205.5,161.7 L205.7,162.1 L205.9,162.5 L206.1,162.8 L206.3,163.2 L206.5,163.5 L206.7,163.9 L206.8,164.2 L207,164.6 L207.2,164.9 L207.3,165.3 L207.4,165.6 L207.6,166 L207.7,166.3 L207.8,166.7 L207.9,167 L208,167.3 L208.1,167.7 L208.2,168 L208.2,168.3 L208.3,168.7 L208.3,169 L208.4,169.3 L208.4,169.7 L208.4,170 L208.4,170.3 L208.4,170.6 L208.4,171 L208.4,171.3 L208.4,171.6 L208.3,171.9 L208.3,172.2 L208.2,172.5 L208.2,172.8 L208.1,173.1 L208,173.4 L207.9,173.7 L207.8,174" class="thin"/>
+  <text x="226.4" y="166.6" class="sym">β</text>
+  <line x1="273.1" y1="190.1" x2="281.9" y2="164.5" class="ink c1" marker-end="url(#avc-ah1)"/>
+  <text x="287.1" y="161.1" class="sym t1">ω</text>
+  <path d="M376.1,200.3 L376.6,197.3 L377.1,194.3 L377.5,191.3 L378,188.3 L378.4,185.3 L378.7,182.3 L379.1,179.3 L379.4,176.2 L379.7,173.2 L379.9,170.2 L380.2,167.2 L380.4,164.2 L380.5,161.2 L380.7,158.2 L380.8,155.2 L380.8,152.3 L380.9,149.3 L380.9,146.4 L380.9,143.5 L380.8,140.7" class="ink" marker-end="url(#avc-ah)"/>
+  <circle cx="110" cy="150" r="2.4" class="solid"/>
+  <text x="480" y="86">pitch rate varies as sin Ωt</text>
+  <text x="480" y="104">yaw rate varies as cos Ωt</text>
+  <text x="480" y="132" class="quiet">each averages to zero, but the</text>
+  <text x="480" y="148" class="quiet">turns do not commute: an update</text>
+  <text x="480" y="164" class="quiet">that misses the cross term drifts</text>
+  <text x="480" y="180" class="quiet">about the cone axis</text>
+</svg>

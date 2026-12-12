@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+  <title>A circle representing the Earth cut through its poles, with the rotation axis vertical. A point on the surface at latitude phi is joined to the center by a radius R; a horizontal line from the point to the axis has length R cos phi, the radius of the circle the point travels around. The point moves east, into the page, at Omega R cos phi; a point on the equator moves at Omega R, 465 m/s.</title>
+  <defs>
+    <marker id="lat-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <!-- the Earth and its axis -->
+  <circle cx="200" cy="200" r="150" class="tone1 ink"/>
+  <line x1="200" y1="22" x2="200" y2="378" class="thin dash"/>
+  <path d="M176,34 A24,7 0 1 0 224,34" class="thin" marker-end="url(#lat-ah)"/>
+  <text x="232" y="30" class="sym">Ω</text>
+  <text x="188" y="62" text-anchor="end" class="quiet">N</text>
+  <text x="188" y="346" text-anchor="end" class="quiet">S</text>
+  <line x1="50" y1="200" x2="350" y2="200" class="faint dash"/>
+  <text x="56" y="192" class="quiet">equator</text>
+
+  <!-- the launch site at latitude phi -->
+  <line x1="200" y1="200" x2="314.9" y2="103.6" class="thin"/>
+  <path d="M240,200 A40,40 0 0 0 230.6,174.3" class="thin"/>
+  <text x="246" y="190" class="sym">φ</text>
+  <text x="250" y="146" class="sym">R</text>
+  <line x1="200" y1="103.6" x2="314.9" y2="103.6" class="ink c1"/>
+  <path d="M200,113.6 L210,113.6 L210,103.6" class="thin"/>
+  <text x="256" y="96" text-anchor="middle" class="sym t1">R cos φ</text>
+
+  <!-- moving east: into the page on this limb -->
+  <circle cx="314.9" cy="103.6" r="7" class="paper ink"/>
+  <path d="M310,98.7 L319.8,108.5 M319.8,98.7 L310,108.5" class="thin"/>
+  <circle cx="350" cy="200" r="7" class="paper ink"/>
+  <path d="M345.1,195.1 L354.9,204.9 M354.9,195.1 L345.1,204.9" class="thin"/>
+
+  <text x="332" y="88" class="strong">launch site at latitude φ</text>
+  <text x="332" y="104" class="sym">eastward speed Ω R cos φ</text>
+  <text x="366" y="196" class="strong">on the equator</text>
+  <text x="366" y="212" class="sym">Ω R = 465 m/s</text>
+
+  <text x="366" y="250" class="quiet">⊗ moving east, away from the reader</text>
+</svg>

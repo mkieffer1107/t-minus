@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430">
+  <title>An ellipse of eccentricity 0.6 with the planet at one focus. Marked on it: the periapsis and apoapsis at the two ends of the long axis, the line of apsides through them, the center, and the empty second focus. The semi-major axis a runs from the center to either end; the semi-minor axis b runs from the center to the top. The focus lies a distance a e from the center. The line from the focus to the top of the minor axis also has length a. The semi-latus rectum p rises from the focus perpendicular to the axis. A spacecraft is shown at distance r from the focus, at true anomaly nu measured from periapsis. Below, the periapsis radius r_p and apoapsis radius r_a are dimensioned from the focus.</title>
+  <defs>
+    <marker id="co-el-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <!-- the orbit and its axis -->
+  <ellipse cx="330" cy="210" rx="220" ry="176" class="ink"/>
+  <line x1="96" y1="210" x2="566" y2="210" class="faint dash"/>
+  <text x="566" y="228" class="quiet">line of apsides</text>
+
+  <!-- semi-minor axis and the focus-to-covertex line -->
+  <line x1="330" y1="210" x2="330" y2="34" class="thin"/>
+  <text x="322" y="128" text-anchor="end" class="sym">b</text>
+  <line x1="462" y1="210" x2="330" y2="34" class="thin dash"/>
+  <text x="404" y="112" class="sym">a</text>
+
+  <!-- semi-latus rectum -->
+  <line x1="462" y1="210" x2="462" y2="69" class="ink c1"/>
+  <circle cx="462" cy="69" r="2.5" class="f1"/>
+  <text x="470" y="140" class="sym t1">p</text>
+
+  <!-- a, from apoapsis to center -->
+  <line x1="110" y1="232" x2="330" y2="232" class="thin" marker-start="url(#co-el-ah)" marker-end="url(#co-el-ah)"/>
+  <text x="220" y="226" text-anchor="middle" class="sym">a</text>
+
+  <!-- ae, center to focus -->
+  <text x="396" y="203" text-anchor="middle" class="sym">ae</text>
+
+  <!-- spacecraft at nu = 60 deg -->
+  <line x1="462" y1="210" x2="516.2" y2="303.8" class="ink"/>
+  <circle cx="516.2" cy="303.8" r="5" class="paper ink"/>
+  <text x="528" y="316">spacecraft</text>
+  <text x="476" y="272" class="sym">r</text>
+  <path d="M496,210 A34,34 0 0 1 479,239.4" class="thin"/>
+  <text x="502" y="236" class="sym">ν</text>
+
+  <!-- points -->
+  <circle cx="462" cy="210" r="9" class="tone2 ink"/>
+  <line x1="455" y1="217" x2="436" y2="246" class="thin"/>
+  <text x="432" y="258" text-anchor="end">planet (focus)</text>
+  <circle cx="198" cy="210" r="3.5" class="paper ink"/>
+  <text x="198" y="200" text-anchor="middle" class="quiet">empty focus</text>
+  <line x1="325" y1="210" x2="335" y2="210" class="ink"/>
+  <text x="322" y="202" text-anchor="end" class="quiet">center</text>
+  <circle cx="550" cy="210" r="3" class="solid"/>
+  <text x="558" y="203">periapsis</text>
+  <circle cx="110" cy="210" r="3" class="solid"/>
+  <text x="102" y="203" text-anchor="end">apoapsis</text>
+
+  <!-- rp and ra from the focus -->
+  <line x1="110" y1="214" x2="110" y2="404" class="faint dash"/>
+  <line x1="462" y1="220" x2="462" y2="404" class="faint dash"/>
+  <line x1="550" y1="214" x2="550" y2="404" class="faint dash"/>
+  <line x1="110" y1="398" x2="462" y2="398" class="thin" marker-start="url(#co-el-ah)" marker-end="url(#co-el-ah)"/>
+  <line x1="462" y1="398" x2="550" y2="398" class="thin" marker-start="url(#co-el-ah)" marker-end="url(#co-el-ah)"/>
+  <text x="286" y="418" text-anchor="middle" class="sym">r<tspan dy="3" font-size="9">a</tspan><tspan dy="-3"> = a(1 + e)</tspan></text>
+  <text x="506" y="418" text-anchor="middle" class="sym">r<tspan dy="3" font-size="9">p</tspan><tspan dy="-3"> = a(1 − e)</tspan></text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280">
+  <title>An RC low-pass beside its phasor triangle: the resistor voltage I R along the current, the capacitor voltage, which is the output, at right angles to it, and the input voltage as the hypotenuse, with the output's lag marked.</title>
+  <defs>
+    <marker id="aip-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="aip-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <!-- left: the RC low-pass -->
+  <path class="ink" d="M44,100 H72 L75.3,93 L82.0,107 L88.7,93 L95.3,107 L102.0,93 L108.7,107 L112,100 H216"/>
+  <path class="ink" d="M164,100 V146"/>
+  <line x1="148" y1="146" x2="180" y2="146" class="ink"/>
+  <line x1="148" y1="158" x2="180" y2="158" class="ink"/>
+  <path class="ink" d="M164,158 V200"/>
+  <line x1="44" y1="200" x2="216" y2="200" class="ink"/>
+  <circle cx="164" cy="100" r="2.4" class="solid"/>
+  <circle cx="164" cy="200" r="2.4" class="solid"/>
+  <circle cx="40" cy="100" r="3.5" class="paper ink"/>
+  <circle cx="40" cy="200" r="3.5" class="paper ink"/>
+  <circle cx="220" cy="100" r="3.5" class="paper ink"/>
+  <circle cx="220" cy="200" r="3.5" class="paper ink"/>
+  <text x="92" y="84" text-anchor="middle" class="sym">R</text>
+  <text x="188" y="156" class="sym">C</text>
+  <text x="40" y="156" text-anchor="middle" class="sym">Ṽ<tspan dy="3" font-size="9">in</tspan></text>
+  <text x="220" y="156" text-anchor="middle" class="sym t1">Ṽ<tspan dy="3" font-size="9">out</tspan></text>
+  <line x1="40" y1="110" x2="40" y2="140" class="faint"/>
+  <line x1="40" y1="164" x2="40" y2="190" class="faint"/>
+  <line x1="220" y1="110" x2="220" y2="140" class="faint"/>
+  <line x1="220" y1="164" x2="220" y2="190" class="faint"/>
+
+  <!-- right: the phasor triangle -->
+  <line x1="310" y1="70" x2="650" y2="70" class="faint"/>
+  <line x1="330" y1="40" x2="330" y2="262" class="faint"/>
+  <text x="650" y="62" text-anchor="end" class="quiet">real axis, along Ĩ</text>
+  <text x="338" y="44" class="quiet">imaginary</text>
+
+  <line x1="330" y1="70" x2="522" y2="70" class="ink" marker-end="url(#aip-ah)"/>
+  <line x1="522" y1="70" x2="522" y2="214" class="ink c1" marker-end="url(#aip-a1)"/>
+  <line x1="330" y1="70" x2="522" y2="214" class="ink" marker-end="url(#aip-ah)"/>
+  <path d="M510,70 V82 H522" class="thin"/>
+
+  <text x="426" y="58" text-anchor="middle" class="sym">Ĩ R</text>
+  <text x="534" y="146" class="sym t1">Ĩ / jωC = Ṽ<tspan dy="3" font-size="9">out</tspan></text>
+  <text x="414" y="160" text-anchor="end" class="sym">Ṽ<tspan dy="3" font-size="9">in</tspan></text>
+
+  <path d="M522,180 A34,34 0 0 0 494.8,193.6" class="thin"/>
+  <text x="506" y="176" text-anchor="middle" class="sym">φ</text>
+  <text x="534" y="236">φ = arctan ωRC</text>
+  <text x="330" y="276" class="quiet">drawn for ωRC = 4/3</text>
+</svg>

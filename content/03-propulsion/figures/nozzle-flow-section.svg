@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+  <title>A rocket nozzle cut in half lengthwise, with the state of the gas at three places for the kerosene engine of the lessons: in the chamber, 97 bar and 3,500 K, nearly at rest; at the throat, Mach 1, 55 bar, 3,180 K and 1,200 m/s; at the exit, Mach 3.6, 0.66 bar, 1,520 K and 2,990 m/s. Below, arrows show how fast a pressure signal sent upstream actually moves: upstream in the chamber, more slowly in the converging section, not at all at the throat, and swept downstream beyond it.</title>
+  <defs>
+    <marker id="ah-nfs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-nfs-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <pattern id="hatch-nfs" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+  </defs>
+
+  <!-- the gas region -->
+  <path d="M40,90 L180,90 C200,90 225,128 250,128 C330,128 470,80 560,62 L560,238 C470,220 330,172 250,172 C225,172 200,210 180,210 L40,210 Z" class="tone1"/>
+  <!-- the cut walls -->
+  <path d="M32,82 L180,82 C202,82 227,120 250,120 C330,120 470,72 560,54 L560,62 C470,80 330,128 250,128 C225,128 200,90 180,90 L40,90 L40,210 L180,210 C200,210 225,172 250,172 C330,172 470,220 560,238 L560,246 C470,228 330,180 250,180 C227,180 202,218 180,218 L32,218 Z" fill="url(#hatch-nfs)"/>
+  <path d="M32,82 L180,82 C202,82 227,120 250,120 C330,120 470,72 560,54 L560,62 C470,80 330,128 250,128 C225,128 200,90 180,90 L40,90 L40,210 L180,210 C200,210 225,172 250,172 C330,172 470,220 560,238 L560,246 C470,228 330,180 250,180 C227,180 202,218 180,218 L32,218 Z" class="ink"/>
+  <line x1="250" y1="62" x2="250" y2="238" class="faint dash"/>
+
+  <!-- what the gas is doing -->
+  <text x="110" y="140" text-anchor="middle" class="strong">chamber</text>
+  <text x="110" y="157" text-anchor="middle">97 bar · 3,500 K</text>
+  <text x="110" y="173" text-anchor="middle" class="quiet">nearly at rest</text>
+  <text x="200" y="154" text-anchor="middle" class="quiet">M &lt; 1</text>
+  <text x="318" y="154" text-anchor="middle" class="quiet">M &gt; 1</text>
+  <text x="250" y="34" text-anchor="middle" class="strong">throat: M = 1</text>
+  <text x="250" y="50" text-anchor="middle">55 bar · 3,180 K · 1,200 m/s</text>
+  <text x="478" y="132" text-anchor="middle" class="strong">exit: M = 3.6</text>
+  <text x="478" y="149" text-anchor="middle">0.66 bar · 1,520 K</text>
+  <text x="478" y="165" text-anchor="middle">2,990 m/s</text>
+
+  <!-- how fast a signal sent upstream travels -->
+  <line x1="40" y1="282" x2="600" y2="282" class="faint"/>
+  <g class="ink c1" marker-end="url(#ah-nfs-1)">
+    <line x1="122" y1="282" x2="97" y2="282"/>
+    <line x1="216" y1="282" x2="203" y2="282"/>
+    <line x1="330" y1="282" x2="351" y2="282"/>
+    <line x1="478" y1="282" x2="521" y2="282"/>
+  </g>
+  <circle cx="250" cy="282" r="3.5" class="f1"/>
+  <text x="250" y="270" text-anchor="middle" class="t1">stalls</text>
+  <text x="96" y="270" class="quiet">upstream</text>
+  <text x="520" y="270" text-anchor="end" class="quiet">swept downstream</text>
+  <text x="320" y="312" text-anchor="middle">net speed of a pressure signal sent upstream, a − v, at each place</text>
+  <text x="320" y="328" text-anchor="middle" class="quiet">arrow lengths in proportion</text>
+</svg>

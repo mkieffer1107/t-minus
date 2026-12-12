@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+  <title>A servo with an IMU taped to its horn, wired over I²C to an Arduino containing three blocks in a loop: complementary filter giving the gimbal angle, simulated rocket, and PD law; the command returns as a pulse on pin 9 to the servo, which has its own supply.</title>
+  <defs><marker id="lsg-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="lsg-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker></defs>
+  <rect x="100" y="172" width="100" height="90" rx="3" class="tone1 ink"/>
+  <rect x="84" y="186" width="16" height="14" rx="1" class="tone1 ink"/>
+  <rect x="200" y="186" width="16" height="14" rx="1" class="tone1 ink"/>
+  <text x="150" y="284" text-anchor="middle">servo, shaft</text>
+  <text x="150" y="299" text-anchor="middle" class="quiet">toward you</text>
+  <path d="M102.5,209.2 L219.9,184.3 L217.0,170.6 L99.6,195.5 Z" class="paper ink"/>
+  <circle cx="150" cy="192" r="5" class="tone2 ink"/>
+  <path d="M170.1,180.6 L209.2,172.3 L206.7,160.5 L167.6,168.8 Z" class="tone2 ink c1"/>
+  <text x="40" y="140" text-anchor="middle">IMU on</text>
+  <text x="40" y="155" text-anchor="middle">the horn</text>
+  <line x1="72" y1="152" x2="172.1052505659948" y2="170.94393442699737" class="thin"/>
+  <text x="88" y="232" text-anchor="end" class="quiet">horn</text>
+  <line x1="92" y1="228" x2="111.70574273391881" y2="204.2290580356456" class="thin"/>
+  <rect x="280" y="50" width="240" height="240" rx="5" class="tone1 ink"/>
+  <text x="294" y="70" class="tag">arduino, every 10 ms</text>
+  <rect x="300" y="85" width="200" height="44" rx="3" class="paper ink"/>
+  <text x="400" y="104" text-anchor="middle" class="strong">complementary filter</text>
+  <text x="400" y="120" text-anchor="middle" class="quiet">gimbal angle δ it reached</text>
+  <rect x="300" y="160" width="200" height="44" rx="3" class="paper ink"/>
+  <text x="400" y="179" text-anchor="middle" class="strong">simulated rocket</text>
+  <text x="400" y="195" text-anchor="middle" class="sym">θ̈ = μ<tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> δ</tspan></text>
+  <rect x="300" y="235" width="200" height="44" rx="3" class="paper ink"/>
+  <text x="400" y="254" text-anchor="middle" class="strong">PD law</text>
+  <text x="400" y="270" text-anchor="middle" class="quiet">command δ<tspan dy="3" font-size="9">c</tspan></text>
+  <line x1="400" y1="129" x2="400" y2="158" class="ink c1" marker-end="url(#lsg-ah1)"/>
+  <text x="410" y="148" class="sym t1">δ</text>
+  <line x1="400" y1="204" x2="400" y2="233" class="ink c1" marker-end="url(#lsg-ah1)"/>
+  <text x="410" y="223" class="sym t1">θ, θ̇</text>
+  <path d="M187.1,164.7 L187.1,107 H298" class="ink c1" marker-end="url(#lsg-ah1)"/>
+  <text x="238" y="100" text-anchor="middle" class="t1">I²C</text>
+  <path d="M300,257 H240 V230 H202" class="ink c1" marker-end="url(#lsg-ah1)"/>
+  <text x="234" y="250" text-anchor="end" class="t1">pulse</text>
+  <text x="234" y="266" text-anchor="end" class="t1">pin 9</text>
+  <rect x="80" y="318" width="140" height="32" rx="3" class="tone1 ink"/>
+  <text x="150" y="339" text-anchor="middle">servo supply, 4.8–6 V</text>
+  <line x1="150" y1="262" x2="150" y2="270" class="ink"/>
+  <line x1="150" y1="304" x2="150" y2="318" class="ink"/>
+  <text x="540" y="150" class="quiet">the rocket exists</text>
+  <text x="540" y="166" class="quiet">only in software;</text>
+  <text x="540" y="190" class="quiet">the servo, its lag</text>
+  <text x="540" y="206" class="quiet">and the IMU are real</text>
+</svg>
+

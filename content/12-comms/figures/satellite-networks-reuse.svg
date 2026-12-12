@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+  <title>Spot-beam cells drawn as hexagons tiling the ground, each labeled with one of four frequency bands, 1 to 4, arranged so that no two neighboring cells share a band. Cells that reuse the same band are two cells apart. On the right, the available spectrum B is split into four bands, so each cell uses a quarter of it, and every band is used again and again across the map.</title>
+  <polygon points="110.0,128.4 98.0,149.2 74.0,149.2 62.0,128.4 74.0,107.6 98.0,107.6" class="f3 wash"/>
+  <polygon points="110.0,128.4 98.0,149.2 74.0,149.2 62.0,128.4 74.0,107.6 98.0,107.6" class="thin"/>
+  <text x="86.0" y="132.4" text-anchor="middle" class="num">3</text>
+  <polygon points="110.0,170.0 98.0,190.8 74.0,190.8 62.0,170.0 74.0,149.2 98.0,149.2" class="f1 wash"/>
+  <polygon points="110.0,170.0 98.0,190.8 74.0,190.8 62.0,170.0 74.0,149.2 98.0,149.2" class="thin"/>
+  <text x="86.0" y="174.0" text-anchor="middle" class="num">1</text>
+  <polygon points="110.0,211.6 98.0,232.4 74.0,232.4 62.0,211.6 74.0,190.8 98.0,190.8" class="f3 wash"/>
+  <polygon points="110.0,211.6 98.0,232.4 74.0,232.4 62.0,211.6 74.0,190.8 98.0,190.8" class="thin"/>
+  <text x="86.0" y="215.6" text-anchor="middle" class="num">3</text>
+  <polygon points="146.0,66.1 134.0,86.9 110.0,86.9 98.0,66.1 110.0,45.3 134.0,45.3" class="f4 wash"/>
+  <polygon points="146.0,66.1 134.0,86.9 110.0,86.9 98.0,66.1 110.0,45.3 134.0,45.3" class="thin"/>
+  <text x="122.0" y="70.1" text-anchor="middle" class="num">4</text>
+  <polygon points="146.0,107.6 134.0,128.4 110.0,128.4 98.0,107.6 110.0,86.9 134.0,86.9" class="f2 wash"/>
+  <polygon points="146.0,107.6 134.0,128.4 110.0,128.4 98.0,107.6 110.0,86.9 134.0,86.9" class="thin"/>
+  <text x="122.0" y="111.6" text-anchor="middle" class="num">2</text>
+  <polygon points="146.0,149.2 134.0,170.0 110.0,170.0 98.0,149.2 110.0,128.4 134.0,128.4" class="f4 wash"/>
+  <polygon points="146.0,149.2 134.0,170.0 110.0,170.0 98.0,149.2 110.0,128.4 134.0,128.4" class="thin"/>
+  <text x="122.0" y="153.2" text-anchor="middle" class="num">4</text>
+  <polygon points="146.0,190.8 134.0,211.6 110.0,211.6 98.0,190.8 110.0,170.0 134.0,170.0" class="f2 wash"/>
+  <polygon points="146.0,190.8 134.0,211.6 110.0,211.6 98.0,190.8 110.0,170.0 134.0,170.0" class="thin"/>
+  <text x="122.0" y="194.8" text-anchor="middle" class="num">2</text>
+  <polygon points="146.0,232.4 134.0,253.1 110.0,253.1 98.0,232.4 110.0,211.6 134.0,211.6" class="f4 wash"/>
+  <polygon points="146.0,232.4 134.0,253.1 110.0,253.1 98.0,232.4 110.0,211.6 134.0,211.6" class="thin"/>
+  <text x="122.0" y="236.4" text-anchor="middle" class="num">4</text>
+  <polygon points="146.0,273.9 134.0,294.7 110.0,294.7 98.0,273.9 110.0,253.1 134.0,253.1" class="f2 wash"/>
+  <polygon points="146.0,273.9 134.0,294.7 110.0,294.7 98.0,273.9 110.0,253.1 134.0,253.1" class="thin"/>
+  <text x="122.0" y="277.9" text-anchor="middle" class="num">2</text>
+  <polygon points="182.0,45.3 170.0,66.1 146.0,66.1 134.0,45.3 146.0,24.5 170.0,24.5" class="f1 wash"/>
+  <polygon points="182.0,45.3 170.0,66.1 146.0,66.1 134.0,45.3 146.0,24.5 170.0,24.5" class="thin"/>
+  <text x="158.0" y="49.3" text-anchor="middle" class="num">1</text>
+  <polygon points="182.0,86.9 170.0,107.6 146.0,107.6 134.0,86.9 146.0,66.1 170.0,66.1" class="f3 wash"/>
+  <polygon points="182.0,86.9 170.0,107.6 146.0,107.6 134.0,86.9 146.0,66.1 170.0,66.1" class="thin"/>
+  <text x="158.0" y="90.9" text-anchor="middle" class="num">3</text>
+  <polygon points="182.0,128.4 170.0,149.2 146.0,149.2 134.0,128.4 146.0,107.6 170.0,107.6" class="f1 wash"/>
+  <polygon points="182.0,128.4 170.0,149.2 146.0,149.2 134.0,128.4 146.0,107.6 170.0,107.6" class="thin"/>
+  <text x="158.0" y="132.4" text-anchor="middle" class="num">1</text>
+  <polygon points="182.0,170.0 170.0,190.8 146.0,190.8 134.0,170.0 146.0,149.2 170.0,149.2" class="f3 wash"/>
+  <polygon points="182.0,170.0 170.0,190.8 146.0,190.8 134.0,170.0 146.0,149.2 170.0,149.2" class="thin"/>
+  <text x="158.0" y="174.0" text-anchor="middle" class="num">3</text>
+  <polygon points="182.0,211.6 170.0,232.4 146.0,232.4 134.0,211.6 146.0,190.8 170.0,190.8" class="f1 wash"/>
+  <polygon points="182.0,211.6 170.0,232.4 146.0,232.4 134.0,211.6 146.0,190.8 170.0,190.8" class="thin"/>
+  <text x="158.0" y="215.6" text-anchor="middle" class="num">1</text>
+  <polygon points="182.0,253.1 170.0,273.9 146.0,273.9 134.0,253.1 146.0,232.4 170.0,232.4" class="f3 wash"/>
+  <polygon points="182.0,253.1 170.0,273.9 146.0,273.9 134.0,253.1 146.0,232.4 170.0,232.4" class="thin"/>
+  <text x="158.0" y="257.1" text-anchor="middle" class="num">3</text>
+  <polygon points="182.0,294.7 170.0,315.5 146.0,315.5 134.0,294.7 146.0,273.9 170.0,273.9" class="f1 wash"/>
+  <polygon points="182.0,294.7 170.0,315.5 146.0,315.5 134.0,294.7 146.0,273.9 170.0,273.9" class="thin"/>
+  <text x="158.0" y="298.7" text-anchor="middle" class="num">1</text>
+  <polygon points="218.0,24.5 206.0,45.3 182.0,45.3 170.0,24.5 182.0,3.7 206.0,3.7" class="f4 wash"/>
+  <polygon points="218.0,24.5 206.0,45.3 182.0,45.3 170.0,24.5 182.0,3.7 206.0,3.7" class="thin"/>
+  <text x="194.0" y="28.5" text-anchor="middle" class="num">4</text>
+  <polygon points="218.0,66.1 206.0,86.9 182.0,86.9 170.0,66.1 182.0,45.3 206.0,45.3" class="f2 wash"/>
+  <polygon points="218.0,66.1 206.0,86.9 182.0,86.9 170.0,66.1 182.0,45.3 206.0,45.3" class="thin"/>
+  <text x="194.0" y="70.1" text-anchor="middle" class="num">2</text>
+  <polygon points="218.0,107.6 206.0,128.4 182.0,128.4 170.0,107.6 182.0,86.9 206.0,86.9" class="f4 wash"/>
+  <polygon points="218.0,107.6 206.0,128.4 182.0,128.4 170.0,107.6 182.0,86.9 206.0,86.9" class="thin"/>
+  <text x="194.0" y="111.6" text-anchor="middle" class="num">4</text>
+  <polygon points="218.0,149.2 206.0,170.0 182.0,170.0 170.0,149.2 182.0,128.4 206.0,128.4" class="f2 wash"/>
+  <polygon points="218.0,149.2 206.0,170.0 182.0,170.0 170.0,149.2 182.0,128.4 206.0,128.4" class="thin"/>
+  <text x="194.0" y="153.2" text-anchor="middle" class="num">2</text>
+  <polygon points="218.0,190.8 206.0,211.6 182.0,211.6 170.0,190.8 182.0,170.0 206.0,170.0" class="f4 wash"/>
+  <polygon points="218.0,190.8 206.0,211.6 182.0,211.6 170.0,190.8 182.0,170.0 206.0,170.0" class="thin"/>
+  <text x="194.0" y="194.8" text-anchor="middle" class="num">4</text>
+  <polygon points="218.0,232.4 206.0,253.1 182.0,253.1 170.0,232.4 182.0,211.6 206.0,211.6" class="f2 wash"/>
+  <polygon points="218.0,232.4 206.0,253.1 182.0,253.1 170.0,232.4 182.0,211.6 206.0,211.6" class="thin"/>
+  <text x="194.0" y="236.4" text-anchor="middle" class="num">2</text>
+  <polygon points="218.0,273.9 206.0,294.7 182.0,294.7 170.0,273.9 182.0,253.1 206.0,253.1" class="f4 wash"/>
+  <polygon points="218.0,273.9 206.0,294.7 182.0,294.7 170.0,273.9 182.0,253.1 206.0,253.1" class="thin"/>
+  <text x="194.0" y="277.9" text-anchor="middle" class="num">4</text>
+  <polygon points="218.0,315.5 206.0,336.3 182.0,336.3 170.0,315.5 182.0,294.7 206.0,294.7" class="f2 wash"/>
+  <polygon points="218.0,315.5 206.0,336.3 182.0,336.3 170.0,315.5 182.0,294.7 206.0,294.7" class="thin"/>
+  <text x="194.0" y="319.5" text-anchor="middle" class="num">2</text>
+  <polygon points="254.0,45.3 242.0,66.1 218.0,66.1 206.0,45.3 218.0,24.5 242.0,24.5" class="f3 wash"/>
+  <polygon points="254.0,45.3 242.0,66.1 218.0,66.1 206.0,45.3 218.0,24.5 242.0,24.5" class="thin"/>
+  <text x="230.0" y="49.3" text-anchor="middle" class="num">3</text>
+  <polygon points="254.0,86.9 242.0,107.6 218.0,107.6 206.0,86.9 218.0,66.1 242.0,66.1" class="f1 wash"/>
+  <polygon points="254.0,86.9 242.0,107.6 218.0,107.6 206.0,86.9 218.0,66.1 242.0,66.1" class="thin"/>
+  <text x="230.0" y="90.9" text-anchor="middle" class="num">1</text>
+  <polygon points="254.0,128.4 242.0,149.2 218.0,149.2 206.0,128.4 218.0,107.6 242.0,107.6" class="f3 wash"/>
+  <polygon points="254.0,128.4 242.0,149.2 218.0,149.2 206.0,128.4 218.0,107.6 242.0,107.6" class="thin"/>
+  <text x="230.0" y="132.4" text-anchor="middle" class="num">3</text>
+  <polygon points="254.0,170.0 242.0,190.8 218.0,190.8 206.0,170.0 218.0,149.2 242.0,149.2" class="f1 wash"/>
+  <polygon points="254.0,170.0 242.0,190.8 218.0,190.8 206.0,170.0 218.0,149.2 242.0,149.2" class="thin"/>
+  <text x="230.0" y="174.0" text-anchor="middle" class="num">1</text>
+  <polygon points="254.0,211.6 242.0,232.4 218.0,232.4 206.0,211.6 218.0,190.8 242.0,190.8" class="f3 wash"/>
+  <polygon points="254.0,211.6 242.0,232.4 218.0,232.4 206.0,211.6 218.0,190.8 242.0,190.8" class="thin"/>
+  <text x="230.0" y="215.6" text-anchor="middle" class="num">3</text>
+  <polygon points="254.0,253.1 242.0,273.9 218.0,273.9 206.0,253.1 218.0,232.4 242.0,232.4" class="f1 wash"/>
+  <polygon points="254.0,253.1 242.0,273.9 218.0,273.9 206.0,253.1 218.0,232.4 242.0,232.4" class="thin"/>
+  <text x="230.0" y="257.1" text-anchor="middle" class="num">1</text>
+  <polygon points="254.0,294.7 242.0,315.5 218.0,315.5 206.0,294.7 218.0,273.9 242.0,273.9" class="f3 wash"/>
+  <polygon points="254.0,294.7 242.0,315.5 218.0,315.5 206.0,294.7 218.0,273.9 242.0,273.9" class="thin"/>
+  <text x="230.0" y="298.7" text-anchor="middle" class="num">3</text>
+  <polygon points="290.0,24.5 278.0,45.3 254.0,45.3 242.0,24.5 254.0,3.7 278.0,3.7" class="f2 wash"/>
+  <polygon points="290.0,24.5 278.0,45.3 254.0,45.3 242.0,24.5 254.0,3.7 278.0,3.7" class="thin"/>
+  <text x="266.0" y="28.5" text-anchor="middle" class="num">2</text>
+  <polygon points="290.0,66.1 278.0,86.9 254.0,86.9 242.0,66.1 254.0,45.3 278.0,45.3" class="f4 wash"/>
+  <polygon points="290.0,66.1 278.0,86.9 254.0,86.9 242.0,66.1 254.0,45.3 278.0,45.3" class="thin"/>
+  <text x="266.0" y="70.1" text-anchor="middle" class="num">4</text>
+  <polygon points="290.0,107.6 278.0,128.4 254.0,128.4 242.0,107.6 254.0,86.9 278.0,86.9" class="f2 wash"/>
+  <polygon points="290.0,107.6 278.0,128.4 254.0,128.4 242.0,107.6 254.0,86.9 278.0,86.9" class="thin"/>
+  <text x="266.0" y="111.6" text-anchor="middle" class="num">2</text>
+  <polygon points="290.0,149.2 278.0,170.0 254.0,170.0 242.0,149.2 254.0,128.4 278.0,128.4" class="f4 wash"/>
+  <polygon points="290.0,149.2 278.0,170.0 254.0,170.0 242.0,149.2 254.0,128.4 278.0,128.4" class="thin"/>
+  <text x="266.0" y="153.2" text-anchor="middle" class="num">4</text>
+  <polygon points="290.0,190.8 278.0,211.6 254.0,211.6 242.0,190.8 254.0,170.0 278.0,170.0" class="f2 wash"/>
+  <polygon points="290.0,190.8 278.0,211.6 254.0,211.6 242.0,190.8 254.0,170.0 278.0,170.0" class="thin"/>
+  <text x="266.0" y="194.8" text-anchor="middle" class="num">2</text>
+  <polygon points="290.0,232.4 278.0,253.1 254.0,253.1 242.0,232.4 254.0,211.6 278.0,211.6" class="f4 wash"/>
+  <polygon points="290.0,232.4 278.0,253.1 254.0,253.1 242.0,232.4 254.0,211.6 278.0,211.6" class="thin"/>
+  <text x="266.0" y="236.4" text-anchor="middle" class="num">4</text>
+  <polygon points="290.0,273.9 278.0,294.7 254.0,294.7 242.0,273.9 254.0,253.1 278.0,253.1" class="f2 wash"/>
+  <polygon points="290.0,273.9 278.0,294.7 254.0,294.7 242.0,273.9 254.0,253.1 278.0,253.1" class="thin"/>
+  <text x="266.0" y="277.9" text-anchor="middle" class="num">2</text>
+  <polygon points="290.0,315.5 278.0,336.3 254.0,336.3 242.0,315.5 254.0,294.7 278.0,294.7" class="f4 wash"/>
+  <polygon points="290.0,315.5 278.0,336.3 254.0,336.3 242.0,315.5 254.0,294.7 278.0,294.7" class="thin"/>
+  <text x="266.0" y="319.5" text-anchor="middle" class="num">4</text>
+  <polygon points="326.0,45.3 314.0,66.1 290.0,66.1 278.0,45.3 290.0,24.5 314.0,24.5" class="f1 wash"/>
+  <polygon points="326.0,45.3 314.0,66.1 290.0,66.1 278.0,45.3 290.0,24.5 314.0,24.5" class="thin"/>
+  <text x="302.0" y="49.3" text-anchor="middle" class="num">1</text>
+  <polygon points="326.0,86.9 314.0,107.6 290.0,107.6 278.0,86.9 290.0,66.1 314.0,66.1" class="f3 wash"/>
+  <polygon points="326.0,86.9 314.0,107.6 290.0,107.6 278.0,86.9 290.0,66.1 314.0,66.1" class="thin"/>
+  <text x="302.0" y="90.9" text-anchor="middle" class="num">3</text>
+  <polygon points="326.0,128.4 314.0,149.2 290.0,149.2 278.0,128.4 290.0,107.6 314.0,107.6" class="f1 wash"/>
+  <polygon points="326.0,128.4 314.0,149.2 290.0,149.2 278.0,128.4 290.0,107.6 314.0,107.6" class="thin"/>
+  <text x="302.0" y="132.4" text-anchor="middle" class="num">1</text>
+  <polygon points="326.0,170.0 314.0,190.8 290.0,190.8 278.0,170.0 290.0,149.2 314.0,149.2" class="f3 wash"/>
+  <polygon points="326.0,170.0 314.0,190.8 290.0,190.8 278.0,170.0 290.0,149.2 314.0,149.2" class="thin"/>
+  <text x="302.0" y="174.0" text-anchor="middle" class="num">3</text>
+  <polygon points="326.0,211.6 314.0,232.4 290.0,232.4 278.0,211.6 290.0,190.8 314.0,190.8" class="f1 wash"/>
+  <polygon points="326.0,211.6 314.0,232.4 290.0,232.4 278.0,211.6 290.0,190.8 314.0,190.8" class="thin"/>
+  <text x="302.0" y="215.6" text-anchor="middle" class="num">1</text>
+  <polygon points="326.0,253.1 314.0,273.9 290.0,273.9 278.0,253.1 290.0,232.4 314.0,232.4" class="f3 wash"/>
+  <polygon points="326.0,253.1 314.0,273.9 290.0,273.9 278.0,253.1 290.0,232.4 314.0,232.4" class="thin"/>
+  <text x="302.0" y="257.1" text-anchor="middle" class="num">3</text>
+  <polygon points="326.0,294.7 314.0,315.5 290.0,315.5 278.0,294.7 290.0,273.9 314.0,273.9" class="f1 wash"/>
+  <polygon points="326.0,294.7 314.0,315.5 290.0,315.5 278.0,294.7 290.0,273.9 314.0,273.9" class="thin"/>
+  <text x="302.0" y="298.7" text-anchor="middle" class="num">1</text>
+  <polygon points="362.0,66.1 350.0,86.9 326.0,86.9 314.0,66.1 326.0,45.3 350.0,45.3" class="f2 wash"/>
+  <polygon points="362.0,66.1 350.0,86.9 326.0,86.9 314.0,66.1 326.0,45.3 350.0,45.3" class="thin"/>
+  <text x="338.0" y="70.1" text-anchor="middle" class="num">2</text>
+  <polygon points="362.0,107.6 350.0,128.4 326.0,128.4 314.0,107.6 326.0,86.9 350.0,86.9" class="f4 wash"/>
+  <polygon points="362.0,107.6 350.0,128.4 326.0,128.4 314.0,107.6 326.0,86.9 350.0,86.9" class="thin"/>
+  <text x="338.0" y="111.6" text-anchor="middle" class="num">4</text>
+  <polygon points="362.0,149.2 350.0,170.0 326.0,170.0 314.0,149.2 326.0,128.4 350.0,128.4" class="f2 wash"/>
+  <polygon points="362.0,149.2 350.0,170.0 326.0,170.0 314.0,149.2 326.0,128.4 350.0,128.4" class="thin"/>
+  <text x="338.0" y="153.2" text-anchor="middle" class="num">2</text>
+  <polygon points="362.0,190.8 350.0,211.6 326.0,211.6 314.0,190.8 326.0,170.0 350.0,170.0" class="f4 wash"/>
+  <polygon points="362.0,190.8 350.0,211.6 326.0,211.6 314.0,190.8 326.0,170.0 350.0,170.0" class="thin"/>
+  <text x="338.0" y="194.8" text-anchor="middle" class="num">4</text>
+  <polygon points="362.0,232.4 350.0,253.1 326.0,253.1 314.0,232.4 326.0,211.6 350.0,211.6" class="f2 wash"/>
+  <polygon points="362.0,232.4 350.0,253.1 326.0,253.1 314.0,232.4 326.0,211.6 350.0,211.6" class="thin"/>
+  <text x="338.0" y="236.4" text-anchor="middle" class="num">2</text>
+  <polygon points="362.0,273.9 350.0,294.7 326.0,294.7 314.0,273.9 326.0,253.1 350.0,253.1" class="f4 wash"/>
+  <polygon points="362.0,273.9 350.0,294.7 326.0,294.7 314.0,273.9 326.0,253.1 350.0,253.1" class="thin"/>
+  <text x="338.0" y="277.9" text-anchor="middle" class="num">4</text>
+  <polygon points="398.0,128.4 386.0,149.2 362.0,149.2 350.0,128.4 362.0,107.6 386.0,107.6" class="f3 wash"/>
+  <polygon points="398.0,128.4 386.0,149.2 362.0,149.2 350.0,128.4 362.0,107.6 386.0,107.6" class="thin"/>
+  <text x="374.0" y="132.4" text-anchor="middle" class="num">3</text>
+  <polygon points="398.0,170.0 386.0,190.8 362.0,190.8 350.0,170.0 362.0,149.2 386.0,149.2" class="f1 wash"/>
+  <polygon points="398.0,170.0 386.0,190.8 362.0,190.8 350.0,170.0 362.0,149.2 386.0,149.2" class="thin"/>
+  <text x="374.0" y="174.0" text-anchor="middle" class="num">1</text>
+  <polygon points="398.0,211.6 386.0,232.4 362.0,232.4 350.0,211.6 362.0,190.8 386.0,190.8" class="f3 wash"/>
+  <polygon points="398.0,211.6 386.0,232.4 362.0,232.4 350.0,211.6 362.0,190.8 386.0,190.8" class="thin"/>
+  <text x="374.0" y="215.6" text-anchor="middle" class="num">3</text>
+  <circle cx="230.0" cy="170.0" r="12" class="ink"/>
+  <circle cx="302.0" cy="128.4" r="12" class="ink"/>
+  <text x="20" y="24" class="tag">cells on the ground</text>
+  <text x="440" y="24" class="tag">the spectrum</text>
+  <text x="440" y="136">available band B</text>
+  <text x="660" y="200" text-anchor="end" class="quiet">frequency →</text>
+  <rect x="440.0" y="150" width="55.0" height="34" class="f1 wash"/>
+  <rect x="440.0" y="150" width="55.0" height="34" class="thin"/>
+  <text x="467.5" y="172" text-anchor="middle" class="num">1</text>
+  <rect x="495.0" y="150" width="55.0" height="34" class="f2 wash"/>
+  <rect x="495.0" y="150" width="55.0" height="34" class="thin"/>
+  <text x="522.5" y="172" text-anchor="middle" class="num">2</text>
+  <rect x="550.0" y="150" width="55.0" height="34" class="f3 wash"/>
+  <rect x="550.0" y="150" width="55.0" height="34" class="thin"/>
+  <text x="577.5" y="172" text-anchor="middle" class="num">3</text>
+  <rect x="605.0" y="150" width="55.0" height="34" class="f4 wash"/>
+  <rect x="605.0" y="150" width="55.0" height="34" class="thin"/>
+  <text x="632.5" y="172" text-anchor="middle" class="num">4</text>
+  <text x="440" y="224">each cell uses one band, B/4</text>
+  <text x="440" y="242" class="quiet">reuse factor K = 4</text>
+  <text x="440" y="278">circled: the same band,</text>
+  <text x="440" y="296">two cells apart</text>
+</svg>

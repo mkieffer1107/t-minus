@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280">
+  <title>A rocket flying level at point A follows a straight line. Because the Earth curves away beneath it, the local horizontal at a later point B is tilted relative to the one at A, and the straight path now climbs at an angle gamma above it. That angle equals the angle the radius has turned through, the distance traveled along the ground divided by the radius.</title>
+  <defs>
+    <marker id="hz-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <path d="M43.2,245.1 A560,560 0 0 1 636.8,245.1 L636.8,280 L43.2,280 Z" class="tone1"/>
+  <path d="M43.2,245.1 A560,560 0 0 1 636.8,245.1" class="ink"/>
+  <line x1="194.8" y1="137.8" x2="230.3" y2="280" class="thin dash"/>
+  <line x1="454.0" y1="73.2" x2="417.6" y2="280" class="thin dash"/>
+  <line x1="136.6" y1="152.3" x2="522.0" y2="56.3" class="ink c1"/>
+  <line x1="385.1" y1="61.0" x2="523.0" y2="85.4" class="thin"/>
+  <circle cx="194.8" cy="137.8" r="3.5" class="solid"/>
+  <circle cx="454.0" cy="73.2" r="3.5" class="solid"/>
+  <text x="190.8" y="125.8" text-anchor="middle" class="strong">A</text>
+  <text x="448.0" y="61.2" text-anchor="middle" class="strong">B</text>
+  <path d="M499.4,81.2 A46,46 0 0 0 498.7,62.1" class="thin" fill="none"/>
+  <text x="506.0" y="75.2" class="sym">γ</text>
+  <text x="128" y="158" text-anchor="end" class="t1">straight path, level at A</text>
+  <text x="529.0" y="93.4">horizontal at B</text>
+  <text x="340" y="240" text-anchor="middle">Earth</text>
+  <text x="660" y="272" text-anchor="end" class="quiet">curvature exaggerated</text>
+  <text x="40" y="272" class="quiet">dashed: radii toward the center</text>
+</svg>

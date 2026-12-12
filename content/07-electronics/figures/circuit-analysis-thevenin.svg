@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250">
+  <title>Left: a dashed box containing two batteries and three resistors, with terminals A and B; a current I is drawn out of A and the terminal voltage is V. Right: a single source V-th in series with a resistor R-th, with the same terminals, current and voltage, and the equation V equals V-th minus R-th times I.</title>
+  <defs>
+    <marker id="cat-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="cat-a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+
+  <!-- left: a network in a box -->
+  <rect x="34" y="34" width="218" height="164" rx="6" class="faint dash"/>
+  <path class="ink" d="M70,112 V60 H92"/>
+  <path class="ink" d="M92,60 L95.8,53 L103.5,67 L111.2,53 L118.8,67 L126.5,53 L134.2,67 L138,60 H192"/>
+  <path class="ink" d="M192,60 L195.8,53 L203.5,67 L211.2,53 L218.8,67 L226.5,53 L234.2,67 L238,60 H276"/>
+  <path class="ink" d="M170,60 V74 L177,77.3 L163,84.0 L177,90.7 L163,97.3 L177,104.0 L163,110.7 L170,114 V132"/>
+  <line x1="156" y1="132" x2="184" y2="132" class="ink"/>
+  <rect x="163" y="140" width="14" height="4" class="solid"/>
+  <path class="ink" d="M170,144 V180"/>
+  <line x1="56" y1="112" x2="84" y2="112" class="ink"/>
+  <rect x="63" y="120" width="14" height="4" class="solid"/>
+  <path class="ink" d="M70,124 V180 H276"/>
+  <circle cx="170" cy="60" r="2.4" class="solid"/>
+  <circle cx="170" cy="180" r="2.4" class="solid"/>
+  <circle cx="280" cy="60" r="3.5" class="paper ink"/>
+  <circle cx="280" cy="180" r="3.5" class="paper ink"/>
+  <text x="280" y="46" text-anchor="middle" class="strong">A</text>
+  <text x="280" y="202" text-anchor="middle" class="strong">B</text>
+
+  <line x1="290" y1="60" x2="322" y2="60" class="ink c2" marker-end="url(#cat-a2)"/>
+  <text x="306" y="50" text-anchor="middle" class="sym t2">I</text>
+  <line x1="302" y1="70" x2="302" y2="170" class="ink c1" marker-start="url(#cat-a1)" marker-end="url(#cat-a1)"/>
+  <text x="312" y="125" class="sym t1">V</text>
+
+  <text x="372" y="125" text-anchor="middle" class="strong">behaves as</text>
+
+  <!-- right: the equivalent -->
+  <path class="ink" d="M440,112 V60 H476"/>
+  <path class="ink" d="M476,60 L481.0,53 L491.0,67 L501.0,53 L511.0,67 L521.0,53 L531.0,67 L536,60 H586"/>
+  <line x1="426" y1="112" x2="454" y2="112" class="ink"/>
+  <rect x="433" y="120" width="14" height="4" class="solid"/>
+  <path class="ink" d="M440,124 V180 H586"/>
+  <circle cx="590" cy="60" r="3.5" class="paper ink"/>
+  <circle cx="590" cy="180" r="3.5" class="paper ink"/>
+  <text x="590" y="46" text-anchor="middle" class="strong">A</text>
+  <text x="590" y="202" text-anchor="middle" class="strong">B</text>
+  <text x="462" y="122" class="sym">V<tspan dy="3" font-size="9">th</tspan></text>
+  <text x="506" y="40" text-anchor="middle" class="sym">R<tspan dy="3" font-size="9">th</tspan></text>
+
+  <line x1="600" y1="60" x2="632" y2="60" class="ink c2" marker-end="url(#cat-a2)"/>
+  <text x="616" y="50" text-anchor="middle" class="sym t2">I</text>
+  <line x1="612" y1="70" x2="612" y2="170" class="ink c1" marker-start="url(#cat-a1)" marker-end="url(#cat-a1)"/>
+  <text x="622" y="125" class="sym t1">V</text>
+
+  <text x="515" y="222" text-anchor="middle" class="sym">V = V<tspan dy="3" font-size="9">th</tspan><tspan dy="-3"> − R</tspan><tspan dy="3" font-size="9">th</tspan><tspan dy="-3"> I</tspan></text>
+  <text x="143" y="222" text-anchor="middle" class="tag">any linear network</text>
+  <text x="515" y="242" text-anchor="middle" class="tag">Thévenin equivalent</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250">
+  <title>Two tank skins sized for the same pressure, drawn in section with their thicknesses to scale. Aluminum–lithium needs 1.46 millimeters and weighs 3.9 kilograms per square meter. Cold-rolled 301 stainless steel needs only 0.83 millimeters but weighs 6.6 kilograms per square meter.</title>
+  <defs>
+    <pattern id="hatch-mt-sk" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="thin"/></pattern>
+  </defs>
+
+  <!-- aluminum-lithium, 1.46 mm at 60 px/mm -->
+  <rect x="60" y="102.4" width="230" height="87.6" class="tone1"/>
+  <rect x="60" y="102.4" width="230" height="87.6" fill="url(#hatch-mt-sk)"/>
+  <rect x="60" y="102.4" width="230" height="87.6" class="ink"/>
+  <text x="60" y="80" class="strong">aluminum–lithium 2195</text>
+  <text x="175" y="216" text-anchor="middle"><tspan class="num">1.46 mm</tspan> thick</text>
+  <text x="175" y="236" text-anchor="middle" class="t1">3.9 kg per square meter</text>
+
+  <!-- stainless 301, 0.83 mm -->
+  <rect x="390" y="140.2" width="230" height="49.8" class="tone2"/>
+  <rect x="390" y="140.2" width="230" height="49.8" fill="url(#hatch-mt-sk)"/>
+  <rect x="390" y="140.2" width="230" height="49.8" class="ink"/>
+  <text x="390" y="118" class="strong">cold-rolled stainless 301</text>
+  <text x="505" y="216" text-anchor="middle"><tspan class="num">0.83 mm</tspan> thick</text>
+  <text x="505" y="236" text-anchor="middle" class="t1">6.6 kg per square meter</text>
+
+  <!-- scale bar -->
+  <line x1="330" y1="130" x2="330" y2="190" class="thin"/>
+  <line x1="325" y1="130" x2="335" y2="130" class="thin"/>
+  <line x1="325" y1="190" x2="335" y2="190" class="thin"/>
+  <text x="340" y="164" class="num">1 mm</text>
+  <text x="620" y="30" class="quiet" text-anchor="end">sections drawn to the same scale</text>
+</svg>

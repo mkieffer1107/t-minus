@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+  <title>A small body moving to the right at twice the speed of sound. Circles show the sound pulses it sent out at earlier moments, each centered where the body was when it sent it. Their envelope is a cone with the body at its tip. One right triangle is picked out: the body has traveled v tau since sending a pulse, the pulse has spread to radius a tau, and the half-angle mu of the cone satisfies sin mu = a tau over v tau = 1/M.</title>
+  <defs>
+    <marker id="mc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <circle cx="440" cy="200" r="50.0" class="thin" fill="none"/>
+  <circle cx="440" cy="200" r="2.2" class="solid"/>
+  <circle cx="340" cy="200" r="100.0" class="thin c1" fill="none"/>
+  <circle cx="340" cy="200" r="2.2" class="solid"/>
+  <circle cx="240" cy="200" r="150.0" class="thin" fill="none"/>
+  <circle cx="240" cy="200" r="2.2" class="solid"/>
+  <line x1="160" y1="200" x2="540" y2="200" class="faint dash"/>
+  <line x1="540" y1="200" x2="228.2" y2="20.0" class="ink"/>
+  <line x1="540" y1="200" x2="228.2" y2="380.0" class="ink"/>
+  <line x1="340" y1="200" x2="390.0" y2="113.4" class="ink c1"/>
+  <line x1="340" y1="200" x2="540" y2="200" class="ink c1"/>
+  <polyline points="386.0,120.3 392.9,124.3 396.9,117.4" class="thin" fill="none"/>
+  <path d="M480,200 A60,60 0 0 1 488.0,170.0" class="thin" fill="none"/>
+  <text x="474" y="191" class="sym" text-anchor="end">μ</text>
+  <text x="470.0" y="220" text-anchor="middle" class="sym t1">vτ</text>
+  <text x="357" y="157" text-anchor="end" class="sym t1">aτ</text>
+  <circle cx="540" cy="200" r="4.5" class="solid"/>
+  <line x1="548" y1="200" x2="610" y2="200" class="ink" marker-end="url(#mc-ah)"/>
+  <text x="580" y="190" text-anchor="middle">body</text>
+  <text x="580" y="224" text-anchor="middle" class="sym">v = 2a</text>
+  <text x="292" y="44" class="strong">Mach cone</text>
+  <text x="660" y="70" text-anchor="end" class="quiet">ahead of the cone,</text>
+  <text x="660" y="86" text-anchor="end" class="quiet">no sound has arrived</text>
+</svg>

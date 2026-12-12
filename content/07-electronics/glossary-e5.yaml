@@ -1,0 +1,243 @@
+# Glossary entries for batch e5: serial-buses, sensors, lab-imu.
+
+- id: uart
+  term: UART
+  aka: [universal asynchronous receiver-transmitter, serial port, TTL serial]
+  kind: device
+  short: |
+    A serial link with no clock wire, in which each end times the bits with its own clock at an agreed baud rate. Each byte is framed by a low start bit and a high stop bit.
+  long: |
+    One wire carries data in each direction (from the TX pin of one chip to the RX pin of the other), and the two chips share a ground. The line idles high. A byte is sent as a start bit (low), the data bits least significant first, an optional parity bit, and one or more stop bits (high). In the common 8N1 format a byte costs 10 bit times, so the throughput is at most baud/10 bytes per second.
+
+    Because the receiver resynchronizes only on each start edge, the two clocks must agree to within a few percent. Microcontroller UARTs use logic levels (0 to 3.3 V or 5 V). RS-232 uses about ±12 V with inverted polarity and must not be connected to them directly.
+  see: [baud-rate, differential-signaling]
+
+- id: baud-rate
+  term: baud rate
+  aka: [baud]
+  kind: unit
+  short: |
+    The number of symbols per second on a serial line. For a UART each symbol is one bit, so at 115,200 baud a bit lasts 8.68 µs.
+  long: |
+    Strictly, baud counts symbols rather than bits, but for two-level signals such as a UART's the two are the same. Common UART rates are 9,600, 38,400, 57,600 and 115,200 baud. Framing overhead makes the data rate lower; an 8N1 UART carries baud/10 bytes per second.
+  see: [uart]
+
+- id: i2c-bus
+  term: I²C
+  aka: [I2C, IIC, inter-integrated circuit, TWI, two-wire interface]
+  kind: device
+  short: |
+    A two-wire bus (clock SCL, data SDA) on which one controller talks to many chips by 7-bit address. Both lines are open-drain, with pull-up resistors.
+  long: |
+    A transaction begins with START (SDA falls while SCL is high), sends the 7-bit address and a read/write bit, and continues with data bytes, most significant bit first. After every byte the receiver pulls SDA low for a ninth clock, the acknowledge (ACK). STOP (SDA rises while SCL is high) ends the transaction.
+
+    Standard mode runs at 100 kHz and fast mode at 400 kHz, and faster modes exist. A released line is pulled up only by a resistor charging the bus capacitance, so the rise time $t_r \approx 0.85\,RC_{bus}$ (from 30% to 70%) limits the speed. It may be at most 1000 ns in standard mode and 300 ns in fast mode, with at most 400 pF on the bus.
+  see: [open-drain, spi-bus, uart]
+
+- id: spi-bus
+  term: SPI
+  aka: [serial peripheral interface]
+  kind: device
+  short: |
+    A fast synchronous bus. The controller drives a clock (SCLK), and each clock cycle moves one bit out on MOSI and one bit back on MISO. A separate chip-select line selects each chip.
+  long: |
+    All the lines are actively driven high and low, so SPI runs at several to tens of MHz. There are no addresses and no acknowledgments, and each device needs its own chip-select line. Controller and device must agree on the mode, which fixes the clock's idle level (CPOL) and the edge on which data are sampled (CPHA). Mode 0 idles low and samples on the rising edge.
+  see: [chip-select, i2c-bus]
+
+- id: chip-select
+  term: chip select
+  aka: [CS, slave select, SS, NSS]
+  kind: term
+  short: |
+    An SPI control line, usually active low, that tells one particular chip that the clock and data lines are now addressed to it. Chips whose chip select is high ignore the bus and release their output.
+  see: [spi-bus]
+
+- id: open-drain
+  term: open-drain output
+  aka: [open drain, open collector]
+  kind: term
+  short: |
+    An output that can only pull its line low (through a transistor to ground) or let go of it. A pull-up resistor supplies the high level, so several outputs can share one wire without conflict.
+  long: |
+    The line is high only when every output sharing it has let go, an arrangement called a "wired-AND". This is what makes shared buses, acknowledgments and clock stretching possible, as in I²C. The cost is speed. When the line is released, the pull-up resistor charges the line's capacitance with time constant $RC$, so rising edges are slow, while falling edges, driven by a transistor, are fast. (With a bipolar transistor the same arrangement is called open-collector.)
+  see: [i2c-bus, pull-up-resistor]
+
+- id: differential-signaling
+  term: differential signaling
+  aka: [differential pair, balanced line]
+  kind: method
+  short: |
+    Sending a signal as the difference between two wires driven in opposite directions. Noise and ground shifts that appear equally on both wires cancel at the receiver.
+  long: |
+    One wire carries $+v_s/2$ and the other $-v_s/2$ about some common level, and the receiver measures their difference. Interference picked up equally by both wires (common-mode noise) drops out, and so does any offset between the grounds at the two ends. Twisting the pair keeps the pickup equal along the run. RS-422, RS-485, CAN, USB and Ethernet all use the method.
+  see: [can-bus, uart]
+
+- id: can-bus
+  term: CAN bus
+  aka: [CAN, controller area network]
+  kind: device
+  short: |
+    A differential bus with many nodes, developed for cars. Any node may transmit, messages carry identifiers, collisions are resolved bit by bit without loss, and every frame is checksummed and acknowledged.
+  long: |
+    Two wires (CAN-H and CAN-L) form a twisted pair, terminated by $120\,\Omega$ at each end. A dominant bit (0) overrides a recessive bit (1), so when two nodes start together, the one sending the lower identifier wins arbitration and the other backs off without corrupting the message. Classic CAN carries up to 8 data bytes per frame at up to 1 Mbit/s over a few tens of meters; CAN FD allows larger frames and faster data phases. CAN is used in cars, industrial machines, rockets and small satellites.
+  see: [differential-signaling]
+
+- id: specific-force
+  term: specific force
+  kind: term
+  short: |
+    The non-gravitational force on a body per unit mass, $\mathbf f = \mathbf a - \mathbf g$. It is what an accelerometer measures: $1g$ upward at rest on the ground, zero in free fall or in orbit.
+  long: |
+    Gravity pulls equally on every part of a body, including an accelerometer's proof mass and its case, so it cannot stretch the sensor's spring; by the equivalence principle no local instrument can feel it. The remaining forces (thrust, drag, lift, the push of the ground), divided by the mass, give the specific force $\mathbf f = \mathbf a - \mathbf g$. A rocket on the pad has $\mathbf a = 0$ and $\mathbf f = -\mathbf g$, pointing up; a coasting rocket feels only drag; a spacecraft in orbit feels essentially nothing. Navigation systems recover the acceleration by adding a gravity model, $\mathbf a = \mathbf f + \mathbf g$.
+  see: [accelerometer, inertial-measurement-unit]
+
+- id: accelerometer
+  term: accelerometer
+  kind: device
+  formula: '\mathbf f = \mathbf a - \mathbf g'
+  short: |
+    A sensor that measures specific force (non-gravitational force per unit mass) along one or more axes. At rest it reads $1g$ upward, and in free fall it reads zero.
+  long: |
+    A MEMS accelerometer suspends a silicon proof mass on springs and senses its displacement capacitively. The displacement is proportional to the specific force $\mathbf f = \mathbf a - \mathbf g$, and not to the acceleration $\mathbf a$. When the sensor is still, $\mathbf f$ points straight up with magnitude $g$, so the readings on its axes give the tilt, $\theta = \operatorname{atan2}(f_x, f_z)$. Any real acceleration or vibration corrupts that tilt estimate.
+
+    Its errors are a bias (the offset at zero input, typically tens of milli-g for consumer parts), a scale-factor error, misalignment, and white noise described by a noise density in $\mu g/\sqrt{\text{Hz}}$.
+  see: [specific-force, gyroscope, inertial-measurement-unit]
+
+- id: gyroscope
+  term: gyroscope
+  aka: [gyro, rate gyro, rate gyroscope]
+  kind: device
+  short: |
+    In a flight computer, a sensor that measures angular rate (degrees or radians per second) about one or more axes. Integrating its output gives attitude, with an error that grows with time.
+  long: |
+    Classic gyroscopes are spinning wheels that hold their direction in space. Modern strapdown systems use *rate gyros* instead. A MEMS gyro vibrates a proof mass and senses the Coriolis force $-2m\,\boldsymbol\Omega\times\mathbf v$ that rotation produces, while ring-laser and fiber-optic gyros use the Sagnac effect in light. All of them measure the rate $\boldsymbol\omega$ in the sensor's own axes.
+
+    Integrating the rate gives the angle, so every error is integrated too. A constant [[sensor-bias]] $b$ makes the angle drift by $b\,t$, and white noise makes it wander in a random walk that grows like $\sqrt t$ (the angle random walk). Bias is quoted in °/s or °/h: roughly 1–10 °/h for good MEMS parts in their stable state, much worse for uncalibrated consumer parts, and 0.01 °/h or better for navigation-grade optical gyros.
+  see: [inertial-measurement-unit, sensor-bias, accelerometer]
+
+- id: inertial-measurement-unit
+  term: inertial measurement unit
+  aka: [IMU]
+  kind: device
+  short: |
+    A package of three accelerometers and three rate gyros on perpendicular axes, measuring specific force and angular rate in its own body frame. Often a single MEMS chip.
+  long: |
+    An IMU only measures; the navigation is done in software. The software integrates the gyro rates into an attitude, combines that with the accelerometer readings and a gravity model, and integrates again for velocity and position, which makes up an inertial navigation system. Consumer IMUs (single MEMS chips costing a few dollars) communicate over I²C or SPI and, with filtering, are good for seconds to minutes. Tactical and navigation-grade IMUs cost from thousands to hundreds of thousands of dollars and drift far more slowly. Some IMUs add a magnetometer (a "9-axis" IMU) and a barometer.
+  see: [accelerometer, gyroscope, sensor-bias]
+
+- id: sensor-bias
+  term: sensor bias
+  aka: [bias, offset, zero offset, zero-rate offset, ZRO]
+  kind: term
+  short: |
+    The reading a sensor gives when its true input is zero, a constant (or slowly wandering) offset added to every measurement. Integrated, a gyro bias $b$ gives an angle error $b\,t$.
+  long: |
+    Bias is a *systematic* error, the same from one sample to the next, so averaging does not remove it as it removes noise. It has several parts. A turn-on bias differs each time the sensor is powered up, and is removed by calibrating on the pad (hold still, average, subtract). A temperature dependence is reduced by a temperature model. A slow random wander, the *bias instability*, is removed by no calibration, and must be estimated in flight against another sensor, as a complementary or Kalman filter does. The effect of bias grows with every integration: an accelerometer bias gives a velocity error $b\,t$ and a position error $\tfrac12 b\,t^2$.
+  see: [gyroscope, accelerometer, scale-factor-error, sensor-noise-density]
+
+- id: scale-factor-error
+  term: scale-factor error
+  aka: [sensitivity error, gain error, sensitivity tolerance]
+  kind: term
+  short: |
+    A fractional error in a sensor's gain, so that it reads $(1+s)$ times the true input (plus its bias). A 3% scale-factor error on a gyro turns a true 90° rotation into 92.7°.
+  long: |
+    Unlike bias, a scale-factor error shows only when there is an input, so it cannot be measured by holding the sensor still. It is calibrated with known inputs: a gyro is turned through measured angles or run on a rate table, and an accelerometer axis is flipped between $+1g$ and $-1g$, which gives both the bias, $(r_+ + r_-)/2$, and the gain, $(r_+ - r_-)/2g$.
+  see: [sensor-bias]
+
+- id: sensor-noise-density
+  term: noise density
+  aka: [noise spectral density, rate noise density, angle random walk]
+  kind: term
+  short: |
+    The random noise of a sensor per root hertz of bandwidth, for example 400 µg/√Hz. The rms noise observed is the noise density times the square root of the bandwidth let through.
+  long: |
+    White noise has equal power at every frequency, so its variance is proportional to the bandwidth $B$ of the filter that follows it:
+
+    $$\sigma = (\text{noise density})\times\sqrt{B}$$
+
+    For a first-order low-pass filter, the noise-equivalent bandwidth is $B \approx 1.57 f_c$. Quoting noise as a density allows sensors run at different bandwidths to be compared. For gyros the same number, in °/s/√Hz (or °/√h), is the *angle random walk*: the random error of the integrated angle grows as the noise density times $\sqrt t$.
+  see: [sensor-bias, standard-deviation]
+
+- id: magnetometer
+  term: magnetometer
+  kind: device
+  short: |
+    A sensor that measures the magnetic field vector. The Earth's field (about 25–65 µT at the surface) gives a heading reference, but nearby iron and electric currents easily distort it.
+  long: |
+    MEMS and Hall-effect parts are common in flight computers, and fluxgates are used on spacecraft. Magnetized steel on the vehicle adds a constant offset ("hard iron"), and permeable material bends the field ("soft iron"); both can be calibrated by rotating the sensor and fitting an ellipsoid to its readings. The fields of currents in motors, heaters and igniter wires cannot be calibrated out. In orbit, magnetometers are the classic coarse attitude sensor, and are paired with magnetorquers.
+  see: [inertial-measurement-unit]
+
+- id: barometric-altimeter
+  term: barometric altimeter
+  aka: [baro, barometer, pressure altimeter]
+  kind: device
+  short: |
+    An altimeter that measures static air pressure and converts it to altitude with an atmosphere model, for example $h = H\ln(p_0/p)$. The pressure changes by about 12 Pa per meter at sea level.
+  long: |
+    Its sensitivity is $|dp/dh| = \rho g = p/H$, so a sensor that resolves 1 Pa resolves about 8 cm at sea level, and less finely higher up. Errors come from the model (temperature, the day's sea-level pressure), from the port (airflow raising or lowering the pressure it sees, shock waves near Mach 1), and from events such as ejection charges pressurizing the airframe. Hobby flight computers typically use the barometer to detect apogee and ignore it through the transonic region.
+  see: [barometric-formula, scale-height]
+
+- id: aliasing
+  term: aliasing
+  kind: term
+  short: |
+    The appearance of a signal faster than half the sample rate as a false, slower signal at $|f - k f_s|$ once it is sampled. After sampling, the alias cannot be told apart from a real signal.
+  long: |
+    A 990 Hz vibration sampled at 1,000 Hz looks exactly like a 10 Hz motion. The only cure is prevention: a low-pass (anti-aliasing) filter before the sampler that removes content above the [[nyquist-frequency]], and a sample rate comfortably above the highest frequency that matters.
+  see: [nyquist-frequency, sampling-theorem]
+
+- id: nyquist-frequency
+  term: Nyquist frequency
+  kind: term
+  short: |
+    Half the sample rate, $f_s/2$. Signals below it are represented faithfully by the samples; signals above it alias to lower frequencies.
+  see: [aliasing, sampling-theorem]
+
+- id: strain-gauge
+  term: strain gauge
+  kind: device
+  short: |
+    A thin metal-foil resistor glued to a part. Stretching the part by a strain $\varepsilon$ changes the resistance by $\Delta R/R = GF\,\varepsilon$, with gauge factor $GF \approx 2$. Strain gauges are the basis of load cells and pressure transducers.
+  long: |
+    The change is tiny ($1000\,\mu\varepsilon$ is $0.2\%$), so gauges (commonly 120 Ω or 350 Ω) are wired into a Wheatstone bridge, whose output is only the imbalance. With one active gauge and excitation $V_{ex}$, $V_{out} \approx V_{ex}\,GF\,\varepsilon/4$; with four active gauges arranged so that their changes add, $V_{out} \approx V_{ex}\,GF\,\varepsilon$. The millivolt output needs an instrumentation amplifier. Temperature changes the resistance as well, which is one reason for using bridges with gauges in several arms.
+  see: [wheatstone-bridge]
+
+- id: thermocouple
+  term: thermocouple
+  kind: device
+  short: |
+    Two different metals joined at a junction, in which a temperature difference along the wires produces a small voltage (about 41 µV/°C for type K). Thermocouples are rugged and fast, and usable above 1000 °C.
+  long: |
+    The voltage depends on the difference between the hot junction and the "cold" junction, where the thermocouple wires meet the copper of the circuit, so the cold-junction temperature must be measured separately and added back (cold-junction compensation). Type K (chromel–alumel) is the general-purpose choice. Dedicated converter chips amplify, compensate and digitize in one package.
+  see: [resistance-temperature-detector]
+
+- id: resistance-temperature-detector
+  term: resistance temperature detector
+  aka: [RTD, Pt100, platinum resistance thermometer]
+  kind: device
+  short: |
+    A temperature sensor made of platinum wire or film whose resistance rises almost linearly with temperature. A Pt100 is 100 Ω at 0 °C and gains about 0.385 Ω per °C.
+  long: |
+    An RTD is more accurate and stable than a thermocouple, but slower and more fragile. Because the change in resistance is small, the resistance of the lead wires matters, and precise setups use three- or four-wire connections. The sensing current must be small (around a milliamp), so that it does not heat the element it is measuring.
+  see: [thermocouple]
+
+- id: raw-counts
+  term: raw counts
+  aka: [LSB, counts, raw reading, ADC counts]
+  kind: term
+  short: |
+    The integer a digital sensor reports before scaling, from −32,768 to +32,767 for a 16-bit IMU. Dividing by the scale factor (for example 16,384 counts per g on a ±2 g range) gives physical units.
+  long: |
+    One count is the sensor's resolution, the "least significant bit" (LSB). The scale factor is the full-scale count divided by the range. On a 16-bit accelerometer it is $32{,}768/2 = 16{,}384$ counts per $g$ at $\pm 2\,g$, and $2{,}048$ at $\pm 16\,g$; on a gyro it is $32{,}768/250 \approx 131$ counts per $^\circ/\text{s}$ at $\pm 250\,^\circ/\text{s}$. Multi-byte readings arrive as separate register bytes, which must be reassembled (high byte first on many parts) and interpreted as two's complement. Datasheets state the nominal scale factor, and the actual one differs from it by the scale-factor error.
+  see: [scale-factor-error, inertial-measurement-unit]
+
+- id: tilt-angle
+  term: tilt angle
+  aka: [tilt, inclination]
+  kind: term
+  short: |
+    The angle through which a body is rotated away from level. From a still accelerometer it is $\operatorname{atan2}(a_x, a_z)$; from a gyro it is the integral of the rotation rate.
+  long: |
+    The two estimates fail in opposite ways. The accelerometer estimate is right on average whenever the only specific force is the one holding the body up against gravity, but any acceleration, vibration or fast rotation corrupts it sample by sample. The gyro estimate is smooth and follows fast motion, but it integrates the gyro's bias into an error that grows linearly with time. A complementary filter or a Kalman filter combines the two.
+  see: [accelerometer, gyroscope, complementary-filter]

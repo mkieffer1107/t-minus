@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440">
+  <title>Four bars with heights proportional to mass. Stage 1 at ignition, 570.9 t: 25.6 t dry, 411 t propellant, the 111.5 t second stage and the 22.8 t payload. Stage 1 at burnout, 159.9 t, in which the payload is 14 percent. Stage 2 at ignition, 134.3 t. Stage 2 at burnout, 26.8 t, in which the payload is 85 percent. The mass ratios are 3.57 and 5.01, giving about 3,744 and 5,500 m/s.</title>
+  <defs>
+    <marker id="f9ms-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <text x="238" y="24" text-anchor="middle" class="strong">stage 1 burns</text>
+  <text x="534" y="24" text-anchor="middle" class="strong">stage 2 burns</text>
+  <line x1="386" y1="40" x2="386" y2="400" class="faint dash"/>
+  <line x1="140" y1="392" x2="632" y2="392" class="faint"/>
+
+  <!-- stage 1 at ignition -->
+  <rect x="150" y="376.6" width="64" height="15.4" class="tone2 ink"/>
+  <rect x="150" y="130.0" width="64" height="246.6" class="tone1 ink"/>
+  <rect x="150" y="127.6" width="64" height="2.4" class="tone2 ink"/>
+  <rect x="150" y="63.1" width="64" height="64.5" class="tone1 ink"/>
+  <rect x="150" y="49.5" width="64" height="13.7" class="f1 wash"/>
+  <rect x="150" y="49.5" width="64" height="13.7" class="ink c1"/>
+  <text x="140" y="60" text-anchor="end" class="t1">payload 22.8 t</text>
+  <text x="140" y="100" text-anchor="end">stage 2, 111.5 t</text>
+  <text x="140" y="257" text-anchor="end">propellant 411 t</text>
+  <text x="140" y="388" text-anchor="end">dry 25.6 t</text>
+
+  <!-- stage 1 at burnout -->
+  <line x1="222" y1="250" x2="254" y2="250" class="thin" marker-end="url(#f9ms-ah)"/>
+  <rect x="262" y="376.6" width="64" height="15.4" class="tone2 ink"/>
+  <rect x="262" y="374.2" width="64" height="2.4" class="tone2 ink"/>
+  <rect x="262" y="309.7" width="64" height="64.5" class="tone1 ink"/>
+  <rect x="262" y="296.1" width="64" height="13.7" class="f1 wash"/>
+  <rect x="262" y="296.1" width="64" height="13.7" class="ink c1"/>
+  <text x="294" y="284" text-anchor="middle" class="t1">payload: 14% of this</text>
+
+  <!-- stage 2 at ignition -->
+  <rect x="446" y="389.6" width="64" height="2.4" class="tone2 ink"/>
+  <rect x="446" y="325.1" width="64" height="64.5" class="tone1 ink"/>
+  <rect x="446" y="311.4" width="64" height="13.7" class="f1 wash"/>
+  <rect x="446" y="311.4" width="64" height="13.7" class="ink c1"/>
+  <text x="478" y="361" text-anchor="middle" class="num">107.5 t</text>
+
+  <!-- stage 2 at burnout -->
+  <line x1="518" y1="340" x2="550" y2="340" class="thin" marker-end="url(#f9ms-ah)"/>
+  <rect x="558" y="389.6" width="64" height="2.4" class="tone2 ink"/>
+  <rect x="558" y="375.9" width="64" height="13.7" class="f1 wash"/>
+  <rect x="558" y="375.9" width="64" height="13.7" class="ink c1"/>
+  <text x="590" y="364" text-anchor="middle" class="t1">payload: 85% of this</text>
+
+  <!-- masses and ratios -->
+  <text x="182" y="410" text-anchor="middle"><tspan font-style="italic">m</tspan>₀ = 570.9 t</text>
+  <text x="294" y="410" text-anchor="middle"><tspan font-style="italic">m</tspan><tspan dy="3" font-size="9">f</tspan><tspan dy="-3"> = </tspan>159.9 t</text>
+  <text x="478" y="410" text-anchor="middle"><tspan font-style="italic">m</tspan>₀ = 134.3 t</text>
+  <text x="590" y="410" text-anchor="middle"><tspan font-style="italic">m</tspan><tspan dy="3" font-size="9">f</tspan><tspan dy="-3"> = </tspan>26.8 t</text>
+  <text x="238" y="432" text-anchor="middle" class="quiet">mass ratio 3.57, Δv ≈ 3,744 m/s</text>
+  <text x="534" y="432" text-anchor="middle" class="quiet">mass ratio 5.01, Δv ≈ 5,500 m/s</text>
+</svg>

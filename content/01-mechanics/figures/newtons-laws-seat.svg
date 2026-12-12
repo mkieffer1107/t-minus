@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290">
+  <title>Two free-body diagrams of a seated astronaut. Left, in a vehicle accelerating upward: the seat pushes up with N equal to m times g plus a, longer than the weight m g pulling down. Right, in free fall: only the weight m g acts, the seat force is zero, and the astronaut and vehicle fall together.</title>
+  <defs>
+    <marker id="seat-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="seat-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="seat-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+
+  <!-- left panel: accelerating upward -->
+  <text x="40" y="34" class="tag">accelerating upward</text>
+  <path d="M46,236 L46,138 L54,138 L54,228 L124,228 L124,236 Z" class="tone2 ink"/>
+  <rect x="58" y="172" width="44" height="54" rx="10" class="tone1 ink"/>
+  <circle cx="80" cy="156" r="12" class="tone1 ink"/>
+  <text x="80" y="204" text-anchor="middle" class="sym">m</text>
+  <line x1="148" y1="236" x2="148" y2="172" class="ink" marker-end="url(#seat-ah)"/>
+  <text x="158" y="206" class="sym">a</text>
+  <text x="158" y="222" class="quiet">vehicle</text>
+
+  <circle cx="250" cy="184" r="3" class="solid"/>
+  <line x1="250" y1="184" x2="250" y2="94" class="ink c1" marker-end="url(#seat-ah1)"/>
+  <line x1="250" y1="184" x2="250" y2="244" class="ink c2" marker-end="url(#seat-ah2)"/>
+  <text x="238" y="104" text-anchor="end" class="sym t1">N = m(g + a)</text>
+  <text x="238" y="120" text-anchor="end" class="t1">seat</text>
+  <text x="262" y="240" class="sym t2">mg</text>
+  <text x="262" y="256" class="t2">gravity</text>
+
+  <line x1="340" y1="24" x2="340" y2="276" class="faint dash"/>
+
+  <!-- right panel: free fall -->
+  <text x="380" y="34" class="tag">in free fall</text>
+  <path d="M386,236 L386,138 L394,138 L394,228 L464,228 L464,236 Z" class="tone2 ink"/>
+  <rect x="398" y="172" width="44" height="54" rx="10" class="tone1 ink"/>
+  <circle cx="420" cy="156" r="12" class="tone1 ink"/>
+  <text x="420" y="204" text-anchor="middle" class="sym">m</text>
+  <line x1="488" y1="172" x2="488" y2="236" class="ink" marker-end="url(#seat-ah)"/>
+  <text x="498" y="206" class="sym">a = g</text>
+  <text x="498" y="222" class="quiet">vehicle</text>
+
+  <circle cx="590" cy="184" r="3" class="solid"/>
+  <line x1="590" y1="184" x2="590" y2="244" class="ink c2" marker-end="url(#seat-ah2)"/>
+  <text x="602" y="180" class="sym t1">N = 0</text>
+  <text x="602" y="240" class="sym t2">mg</text>
+  <text x="602" y="256" class="t2">gravity</text>
+</svg>

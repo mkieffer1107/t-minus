@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310">
+  <title>A parallelogram spanned by the column arrows (a, c) and (b, d), drawn inside the rectangle that just encloses it, of width a plus b and height c plus d. The space between them is filled by two triangles of area one half a c, two triangles of area one half b d, and two rectangles of area b c. Subtracting these pieces from the rectangle leaves the parallelogram's area, a d minus b c.</title>
+  <defs>
+    <marker id="linear-algebra-determinant-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="linear-algebra-determinant-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <polygon points="200,262 416,262 416,190" class="tone1 thin"/>
+  <polygon points="488,46 272,46 272,118" class="tone1 thin"/>
+  <polygon points="416,190 488,190 488,46" class="tone1 thin"/>
+  <polygon points="200,262 272,118 200,118" class="tone1 thin"/>
+  <polygon points="416,262 488,262 488,190 416,190" class="tone2 thin"/>
+  <polygon points="200,118 272,118 272,46 200,46" class="tone2 thin"/>
+  <polygon points="200,262 416,190 488,46 272,118" class="f1 wash"/>
+  <polygon points="200,262 488,262 488,46 200,46" class="ink"/>
+  <line x1="200" y1="262" x2="416" y2="190" class="ink c1" marker-end="url(#linear-algebra-determinant-ah1)"/>
+  <line x1="200" y1="262" x2="272" y2="118" class="ink c1" marker-end="url(#linear-algebra-determinant-ah1)"/>
+  <line x1="416" y1="190" x2="488" y2="46" class="thin c1"/>
+  <line x1="272" y1="118" x2="488" y2="46" class="thin c1"/>
+  <text x="344" y="242" class="sym" text-anchor="middle">½ac</text>
+  <text x="344" y="74" class="sym" text-anchor="middle">½ac</text>
+  <text x="464" y="146" class="sym" text-anchor="middle">½bd</text>
+  <text x="224" y="170" class="sym" text-anchor="middle">½bd</text>
+  <text x="452" y="230" class="sym" text-anchor="middle">bc</text>
+  <text x="236" y="86" class="sym" text-anchor="middle">bc</text>
+  <text x="344" y="158" class="t1" text-anchor="middle">ad − bc</text>
+  <text x="406" y="180" class="sym" text-anchor="end">(a, c)</text>
+  <text x="282" y="138" class="sym">(b, d)</text>
+  <line x1="200" y1="278" x2="416" y2="278" class="thin" marker-start="url(#linear-algebra-determinant-ah)" marker-end="url(#linear-algebra-determinant-ah)"/>
+  <line x1="416" y1="278" x2="488" y2="278" class="thin" marker-start="url(#linear-algebra-determinant-ah)" marker-end="url(#linear-algebra-determinant-ah)"/>
+  <text x="308" y="298" class="sym" text-anchor="middle">a</text>
+  <text x="452" y="298" class="sym" text-anchor="middle">b</text>
+  <line x1="504" y1="262" x2="504" y2="190" class="thin" marker-start="url(#linear-algebra-determinant-ah)" marker-end="url(#linear-algebra-determinant-ah)"/>
+  <line x1="504" y1="190" x2="504" y2="46" class="thin" marker-start="url(#linear-algebra-determinant-ah)" marker-end="url(#linear-algebra-determinant-ah)"/>
+  <text x="514" y="230" class="sym">c</text>
+  <text x="514" y="122" class="sym">d</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220">
+  <title>A metal-film resistor cut away to show a helical track in the film on a ceramic rod, and a magnified block of film of length l and area A in which electrons zigzag between collisions and drift against the field.</title>
+  <defs>
+    <marker id="cvcr-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="cvcr-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="cvcr-a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <g transform="translate(0,-66)">
+
+  <!-- left: metal-film resistor -->
+  <line x1="20" y1="150" x2="70" y2="150" class="ink"/>
+  <line x1="290" y1="150" x2="340" y2="150" class="ink"/>
+  <rect x="95" y="128" width="170" height="44" class="tone1"/>
+  <rect x="95" y="128" width="170" height="44" class="f1 wash"/>
+  <g class="paper thin">
+    <path d="M108,128 h5 l14,44 h-5 z"/>
+    <path d="M128,128 h5 l14,44 h-5 z"/>
+    <path d="M148,128 h5 l14,44 h-5 z"/>
+    <path d="M168,128 h5 l14,44 h-5 z"/>
+    <path d="M188,128 h5 l14,44 h-5 z"/>
+    <path d="M208,128 h5 l14,44 h-5 z"/>
+    <path d="M228,128 h5 l14,44 h-5 z"/>
+  </g>
+  <rect x="95" y="128" width="170" height="44" class="ink"/>
+  <rect x="70" y="120" width="25" height="60" rx="3" class="tone2 ink"/>
+  <rect x="265" y="120" width="25" height="60" rx="3" class="tone2 ink"/>
+
+  <text x="45" y="140" text-anchor="middle">lead</text>
+  <text x="82" y="108" text-anchor="middle">end cap</text>
+  <line x1="170" y1="104" x2="170" y2="127" class="thin"/>
+  <text x="170" y="98" text-anchor="middle">helical cut</text>
+  <line x1="120" y1="173" x2="114" y2="198" class="thin"/>
+  <text x="114" y="212" text-anchor="middle" class="t1">metal film track</text>
+  <text x="215" y="212" text-anchor="middle">ceramic rod</text>
+  <line x1="215" y1="198" x2="221" y2="173" class="thin"/>
+
+  <!-- magnifier -->
+  <circle cx="246" cy="150" r="11" class="thin dash"/>
+  <line x1="255" y1="143" x2="400" y2="110" class="faint dash"/>
+  <line x1="255" y1="157" x2="400" y2="190" class="faint dash"/>
+
+  <!-- right: a block of film -->
+  <rect x="400" y="110" width="240" height="80" class="tone1 ink"/>
+  <g class="faint">
+    <circle cx="412" cy="122" r="2.5"/><circle cx="436" cy="122" r="2.5"/><circle cx="460" cy="122" r="2.5"/><circle cx="484" cy="122" r="2.5"/><circle cx="508" cy="122" r="2.5"/><circle cx="532" cy="122" r="2.5"/><circle cx="556" cy="122" r="2.5"/><circle cx="580" cy="122" r="2.5"/><circle cx="604" cy="122" r="2.5"/><circle cx="628" cy="122" r="2.5"/>
+    <circle cx="424" cy="137" r="2.5"/><circle cx="448" cy="137" r="2.5"/><circle cx="472" cy="137" r="2.5"/><circle cx="496" cy="137" r="2.5"/><circle cx="520" cy="137" r="2.5"/><circle cx="544" cy="137" r="2.5"/><circle cx="568" cy="137" r="2.5"/><circle cx="592" cy="137" r="2.5"/><circle cx="616" cy="137" r="2.5"/>
+    <circle cx="412" cy="152" r="2.5"/><circle cx="436" cy="152" r="2.5"/><circle cx="460" cy="152" r="2.5"/><circle cx="484" cy="152" r="2.5"/><circle cx="508" cy="152" r="2.5"/><circle cx="532" cy="152" r="2.5"/><circle cx="556" cy="152" r="2.5"/><circle cx="580" cy="152" r="2.5"/><circle cx="604" cy="152" r="2.5"/><circle cx="628" cy="152" r="2.5"/>
+    <circle cx="424" cy="167" r="2.5"/><circle cx="448" cy="167" r="2.5"/><circle cx="472" cy="167" r="2.5"/><circle cx="496" cy="167" r="2.5"/><circle cx="520" cy="167" r="2.5"/><circle cx="544" cy="167" r="2.5"/><circle cx="568" cy="167" r="2.5"/><circle cx="592" cy="167" r="2.5"/><circle cx="616" cy="167" r="2.5"/>
+    <circle cx="412" cy="182" r="2.5"/><circle cx="436" cy="182" r="2.5"/><circle cx="460" cy="182" r="2.5"/><circle cx="484" cy="182" r="2.5"/><circle cx="508" cy="182" r="2.5"/><circle cx="532" cy="182" r="2.5"/><circle cx="556" cy="182" r="2.5"/><circle cx="580" cy="182" r="2.5"/><circle cx="604" cy="182" r="2.5"/><circle cx="628" cy="182" r="2.5"/>
+  </g>
+  <polyline points="612,144 590,172 570,128 548,160 530,131 506,176 488,142 466,164 452,129 430,158" class="ink c2"/>
+  <circle cx="430" cy="158" r="4" class="f2"/>
+  <text x="392" y="154" text-anchor="end" class="sym">V</text>
+  <text x="648" y="154" class="num">0 V</text>
+
+  <line x1="470" y1="94" x2="570" y2="94" class="ink c1" marker-end="url(#cvcr-a1)"/>
+  <text x="520" y="84" text-anchor="middle" class="t1">field E = V/ℓ</text>
+  <text x="400" y="84">area A</text>
+  <line x1="410" y1="88" x2="403" y2="108" class="thin"/>
+
+  <line x1="570" y1="206" x2="470" y2="206" class="ink c2" marker-end="url(#cvcr-a2)"/>
+  <text x="520" y="222" text-anchor="middle" class="t2">electron drift, v<tspan dy="3" font-size="9">d</tspan></text>
+
+  <line x1="400" y1="196" x2="400" y2="252" class="faint"/>
+  <line x1="640" y1="196" x2="640" y2="252" class="faint"/>
+  <line x1="404" y1="246" x2="636" y2="246" class="thin" marker-start="url(#cvcr-ah)" marker-end="url(#cvcr-ah)"/>
+  <text x="520" y="266" text-anchor="middle" class="sym">ℓ</text>
+
+  <text x="180" y="266" text-anchor="middle" class="quiet">not to scale</text>
+  </g>
+</svg>

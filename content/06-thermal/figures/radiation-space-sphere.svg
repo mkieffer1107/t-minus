@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380">
+  <title>Parallel rays of sunlight arrive from the left and fall on a sphere of radius r. The rays that hit it fill a disk of area pi r squared, drawn edge-on as the sphere's silhouette. Infrared arrows leave the sphere in every direction, from the sunlit and the dark side alike, over the full surface area of 4 pi r squared.</title>
+  <defs>
+    <marker id="ah-rs-sphere-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="ah-rs-sphere-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+    <marker id="ah-rs-sphere" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+    <line x1="60" y1="46" x2="640" y2="46" class="faint"/>
+  <line x1="60" y1="70" x2="640" y2="70" class="faint"/>
+  <line x1="60" y1="94" x2="640" y2="94" class="faint"/>
+  <line x1="60" y1="118" x2="340.7" y2="118" class="thin c1" marker-end="url(#ah-rs-sphere-c1)"/>
+  <line x1="60" y1="142" x2="319.5" y2="142" class="thin c1" marker-end="url(#ah-rs-sphere-c1)"/>
+  <line x1="60" y1="166" x2="309.2" y2="166" class="thin c1" marker-end="url(#ah-rs-sphere-c1)"/>
+  <line x1="60" y1="190" x2="306.0" y2="190" class="thin c1" marker-end="url(#ah-rs-sphere-c1)"/>
+  <line x1="60" y1="214" x2="309.2" y2="214" class="thin c1" marker-end="url(#ah-rs-sphere-c1)"/>
+  <line x1="60" y1="238" x2="319.5" y2="238" class="thin c1" marker-end="url(#ah-rs-sphere-c1)"/>
+  <line x1="60" y1="262" x2="340.7" y2="262" class="thin c1" marker-end="url(#ah-rs-sphere-c1)"/>
+  <line x1="60" y1="286" x2="640" y2="286" class="faint"/>
+  <line x1="60" y1="310" x2="640" y2="310" class="faint"/>
+  <line x1="60" y1="334" x2="640" y2="334" class="faint"/>
+  <circle cx="400" cy="190" r="92" class="tone1 ink"/>
+  <ellipse cx="400" cy="190" rx="20" ry="92" class="thin c1 dash"/>
+  <line x1="400" y1="190" x2="446.0" y2="110.3" class="thin"/>
+  <text x="446" y="140" class="sym">r</text>
+    <line x1="494.7" y1="215.4" x2="527.5" y2="224.2" class="ink c2" marker-end="url(#ah-rs-sphere-c2)"/>
+  <line x1="469.3" y1="259.3" x2="493.3" y2="283.3" class="ink c2" marker-end="url(#ah-rs-sphere-c2)"/>
+  <line x1="425.4" y1="284.7" x2="434.2" y2="317.5" class="ink c2" marker-end="url(#ah-rs-sphere-c2)"/>
+  <line x1="374.6" y1="284.7" x2="365.8" y2="317.5" class="ink c2" marker-end="url(#ah-rs-sphere-c2)"/>
+  <line x1="330.7" y1="259.3" x2="306.7" y2="283.3" class="ink c2" marker-end="url(#ah-rs-sphere-c2)"/>
+  <line x1="305.3" y1="215.4" x2="272.5" y2="224.2" class="ink c2" marker-end="url(#ah-rs-sphere-c2)"/>
+  <line x1="305.3" y1="164.6" x2="272.5" y2="155.8" class="ink c2" marker-end="url(#ah-rs-sphere-c2)"/>
+  <line x1="330.7" y1="120.7" x2="306.7" y2="96.7" class="ink c2" marker-end="url(#ah-rs-sphere-c2)"/>
+  <line x1="374.6" y1="95.3" x2="365.8" y2="62.5" class="ink c2" marker-end="url(#ah-rs-sphere-c2)"/>
+  <line x1="425.4" y1="95.3" x2="434.2" y2="62.5" class="ink c2" marker-end="url(#ah-rs-sphere-c2)"/>
+  <line x1="469.3" y1="120.7" x2="493.3" y2="96.7" class="ink c2" marker-end="url(#ah-rs-sphere-c2)"/>
+  <line x1="494.7" y1="164.6" x2="527.5" y2="155.8" class="ink c2" marker-end="url(#ah-rs-sphere-c2)"/>
+  <text x="60" y="28" class="t1">sunlight, flux <tspan class="sym">S</tspan></text>
+  <text x="374" y="195" text-anchor="end" class="t1">πr²</text>
+  <text x="546" y="146" class="t2">infrared leaves</text>
+  <text x="546" y="161" class="t2">all of 4πr²</text>
+</svg>

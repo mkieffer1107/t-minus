@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230">
+  <title>Four frames of a spinning spacecraft seen end-on. First, two small weights are wrapped on its rim and it spins at 36 rpm. Second, the cables unwind and the spin slows. Third, the cables of length l stretch out tangent to the hub, the weights move sideways, and the spacecraft has stopped. Fourth, the cables are let go and the weights fly off.</title>
+  <defs>
+    <marker id="rotational-dynamics-yoyo-despin-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <circle cx="90" cy="105" r="20" class="tone1 ink"/>
+  <circle cx="90" cy="105" r="2" class="solid"/>
+  <circle cx="90" cy="105" r="22.5" class="ink c1"/>
+  <circle cx="90.0" cy="82.5" r="4.5" class="f1"/>
+  <circle cx="90.0" cy="127.5" r="4.5" class="f1"/>
+  <path d="M56.2,117.3 A36,36 0 0 0 121.2,123.0" class="thin" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
+  <text x="90" y="160" text-anchor="middle" class="num">36 rpm</text>
+  <circle cx="260" cy="105" r="20" class="tone1 ink"/>
+  <circle cx="260" cy="105" r="2" class="solid"/>
+  <line x1="260.0" y1="85.0" x2="228.0" y2="85.0" class="ink c1"/>
+  <circle cx="228.0" cy="85.0" r="4.5" class="f1"/>
+  <line x1="260.0" y1="125.0" x2="292.0" y2="125.0" class="ink c1"/>
+  <circle cx="292.0" cy="125.0" r="4.5" class="f1"/>
+  <path d="M282.5,105.0 A22.5,22.5 0 0 0 260.0,82.5" class="ink c1"/>
+  <path d="M237.5,105.0 A22.5,22.5 0 0 0 260.0,127.5" class="ink c1"/>
+  <path d="M235.4,122.2 A30,30 0 0 0 275.0,131.0" class="thin" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
+  <circle cx="430" cy="105" r="20" class="tone1 ink"/>
+  <circle cx="430" cy="105" r="2" class="solid"/>
+  <line x1="430.0" y1="85.0" x2="368.0" y2="85.0" class="ink c1"/>
+  <circle cx="368.0" cy="85.0" r="4.5" class="f1"/>
+  <line x1="368.0" y1="85.0" x2="368.0" y2="111.0" class="ink" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
+  <line x1="430.0" y1="125.0" x2="492.0" y2="125.0" class="ink c1"/>
+  <circle cx="492.0" cy="125.0" r="4.5" class="f1"/>
+  <line x1="492.0" y1="125.0" x2="492.0" y2="99.0" class="ink" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
+  <text x="374" y="127" class="sym">v</text>
+  <text x="399" y="79" text-anchor="middle" class="sym">ℓ</text>
+  <circle cx="600" cy="105" r="20" class="tone1 ink"/>
+  <circle cx="600" cy="105" r="2" class="solid"/>
+  <line x1="564.0" y1="109.0" x2="542.0" y2="109.0" class="ink c1"/>
+  <circle cx="542.0" cy="109.0" r="4.5" class="f1"/>
+  <line x1="542.0" y1="109.0" x2="542.0" y2="133.0" class="ink" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
+  <line x1="636.0" y1="101.0" x2="658.0" y2="101.0" class="ink c1"/>
+  <circle cx="658.0" cy="101.0" r="4.5" class="f1"/>
+  <line x1="658.0" y1="101.0" x2="658.0" y2="77.0" class="ink" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
+  <text x="90" y="180" text-anchor="middle" class="tag">1</text>
+  <text x="90" y="198" text-anchor="middle">spinning, with the</text>
+  <text x="90" y="213" text-anchor="middle">weights wrapped on</text>
+  <text x="260" y="180" text-anchor="middle" class="tag">2</text>
+  <text x="260" y="198" text-anchor="middle">released: the cables</text>
+  <text x="260" y="213" text-anchor="middle">unwind, spin slows</text>
+  <text x="430" y="180" text-anchor="middle" class="tag">3</text>
+  <text x="430" y="198" text-anchor="middle">fully unwound:</text>
+  <text x="430" y="213" text-anchor="middle">the spacecraft has stopped</text>
+  <text x="600" y="180" text-anchor="middle" class="tag">4</text>
+  <text x="600" y="198" text-anchor="middle">cables let go: the weights</text>
+  <text x="600" y="213" text-anchor="middle">carry the spin away</text>
+  <text x="24" y="20" class="quiet">seen along the spin axis; not to scale</text>
+</svg>

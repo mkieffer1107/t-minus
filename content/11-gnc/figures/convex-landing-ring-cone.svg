@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+  <title>Left: a shaded ring between radii rho one and rho two in the plane of thrust vectors. Two allowed thrust vectors near the outer edge are joined by a dashed chord whose midpoint lies in the central hole, so the set is not convex. Right: a cone with its apex at zero thrust and its axis the slack Gamma, cut between the heights Gamma equals rho one and Gamma equals rho two. Its slanted surface, where the magnitude of T equals Gamma, is what the engine can do; the solid between the two heights is shaded, and a chord between two surface points has its midpoint inside the solid, which is convex.</title>
+  <text x="20" y="22" class="tag">the real engine: a ring</text>
+  <text x="370" y="22" class="tag">the relaxation: a solid cone</text>
+
+  <!-- ring -->
+  <path d="M60,175 A110,110 0 1 0 280,175 A110,110 0 1 0 60,175 Z M120,175 A50,50 0 1 1 220,175 A50,50 0 1 1 120,175 Z" class="f1 wash" fill-rule="evenodd"/>
+  <circle cx="170" cy="175" r="110" class="thin c1"/>
+  <circle cx="170" cy="175" r="50" class="thin c1"/>
+  <line x1="170" y1="175" x2="170" y2="225" class="thin"/>
+  <text x="175" y="209" class="sym">ρ₁</text>
+  <line x1="170" y1="175" x2="240.7" y2="259.3" class="thin"/>
+  <text x="226" y="237" class="sym">ρ₂</text>
+  <circle cx="170" cy="175" r="2" class="solid"/>
+  <line x1="76.0" y1="140.8" x2="264.0" y2="140.8" class="thin dash"/>
+  <circle cx="76.0" cy="140.8" r="3.5" class="solid"/>
+  <circle cx="264.0" cy="140.8" r="3.5" class="solid"/>
+  <circle cx="170" cy="140.8" r="4" class="paper ink"/>
+  <text x="170" y="39" text-anchor="middle">two allowed thrusts; their midpoint</text>
+  <text x="170" y="53" text-anchor="middle">falls in the hole, so the set is not convex</text>
+  <line x1="170" y1="135.8" x2="170" y2="59" class="thin"/>
+  <text x="170" y="307" text-anchor="middle" class="quiet">thrust vectors in a plane</text>
+
+  <!-- cone -->
+  <line x1="480" y1="300" x2="480" y2="138.0" class="faint"/>
+  <text x="488" y="140.0" class="sym">Γ</text>
+  <path d="M425,245 L360,180 A120,30.0 0 0 1 600,180 L535,245 A55,13.75 0 0 1 425,245 Z" class="f1 wash"/>
+  <line x1="480" y1="300" x2="425" y2="245" class="thin dash"/>
+  <line x1="480" y1="300" x2="535" y2="245" class="thin dash"/>
+  <path d="M425,245 A55,13.75 0 0 1 535,245" class="thin dash"/>
+  <path d="M425,245 A55,13.75 0 0 0 535,245" class="ink"/>
+  <ellipse cx="480" cy="180" rx="120" ry="30.0" class="ink"/>
+  <line x1="425" y1="245" x2="360" y2="180" class="ink c1"/>
+  <line x1="535" y1="245" x2="600" y2="180" class="ink c1"/>
+  <line x1="405" y1="225" x2="555" y2="225" class="thin dash"/>
+  <circle cx="405" cy="225" r="3.5" class="solid"/>
+  <circle cx="555" cy="225" r="3.5" class="solid"/>
+  <circle cx="480" cy="225" r="4" class="paper ink"/>
+  <text x="608" y="184" class="sym">Γ = ρ₂</text>
+  <text x="543" y="255" class="sym">Γ = ρ₁</text>
+  <text x="474" y="318" text-anchor="end" class="quiet">apex: zero thrust</text>
+  <text x="438" y="272" text-anchor="end" class="t1">surface ‖<tspan font-style="italic">T</tspan>‖ = Γ:</text>
+  <text x="438" y="287" text-anchor="end" class="t1">what the engine can do</text>
+  <line x1="404" y1="259" x2="398" y2="222" class="thin"/>
+  <text x="670" y="104" text-anchor="end">midpoints now lie inside:</text>
+  <text x="670" y="119" text-anchor="end">the solid ‖<tspan font-style="italic">T</tspan>‖ ≤ Γ is convex</text>
+</svg>

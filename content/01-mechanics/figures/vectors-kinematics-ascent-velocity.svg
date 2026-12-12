@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+  <title>An ascent path that starts vertical and ends almost horizontal, with the velocity vector drawn at three points: straight up at liftoff, at 45 degrees partway up with its horizontal and vertical components v cos gamma and v sin gamma, and nearly horizontal at engine cutoff.</title>
+  <defs>
+    <marker id="asv-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="asv-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <!-- ground and the path -->
+  <line x1="20" y1="300" x2="664" y2="300" class="faint"/>
+  <path d="M60,300 C60,150 250,60 600,60" class="thin dot"/>
+
+  <!-- liftoff -->
+  <line x1="60" y1="300" x2="60" y2="236" class="ink c1" marker-end="url(#asv-ah1)"/>
+  <circle cx="60" cy="300" r="3" class="solid"/>
+  <text x="74" y="294" class="strong">liftoff</text>
+  <text x="74" y="309" class="quiet">velocity straight up</text>
+
+  <!-- partway: velocity at 45 degrees and its components -->
+  <line x1="110.5" y1="182" x2="195.4" y2="182" class="thin dash"/>
+  <line x1="195.4" y1="182" x2="195.4" y2="97.1" class="thin dash"/>
+  <line x1="110.5" y1="182" x2="195.4" y2="97.1" class="ink c1" marker-end="url(#asv-ah1)"/>
+  <path d="M136.5,182 A26,26 0 0 0 128.9,163.6" class="thin"/>
+  <circle cx="110.5" cy="182" r="3" class="solid"/>
+  <text x="141" y="177" class="sym">γ</text>
+  <text x="140" y="124" text-anchor="end" class="sym t1">v</text>
+  <text x="153" y="200" text-anchor="middle" class="sym">v cos γ</text>
+  <text x="204" y="144" class="sym">v sin γ</text>
+
+  <!-- cutoff -->
+  <line x1="548.7" y1="60.7" x2="640" y2="60" class="ink c1" marker-end="url(#asv-ah1)"/>
+  <circle cx="548.7" cy="60.7" r="3" class="solid"/>
+  <text x="560" y="36" text-anchor="middle" class="strong">engine cutoff</text>
+  <text x="560" y="88" text-anchor="middle" class="quiet">almost horizontal, about 7.8 km/s</text>
+
+  <text x="664" y="290" text-anchor="end" class="quiet">not to scale</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>A 70 m dish and a 34 m dish drawn side by side to the same scale, both pointing straight up. The 70 m dish has 4.2 times the collecting area, which is 6.3 dB more gain: about 74 dBi against 68 dBi at X-band, with a beam about 0.04 degrees wide against 0.07 degrees.</title>
+
+  <line x1="20" y1="270" x2="660" y2="270" class="faint"/>
+
+  <!-- 70 m: 4 px per meter -->
+  <path d="M150,270 L250,270 L228,145 L172,145 Z" class="tone2 ink"/>
+  <path d="M60,75 Q200,185 340,75 Q200,200 60,75 Z" class="tone1 ink"/>
+  <line x1="100" y1="102" x2="195" y2="49" class="thin"/>
+  <line x1="300" y1="102" x2="205" y2="49" class="thin"/>
+  <path d="M188,46 Q200,53 212,46 Z" class="solid"/>
+  <line x1="60" y1="30" x2="340" y2="30" class="thin"/>
+  <line x1="60" y1="24" x2="60" y2="36" class="thin"/>
+  <line x1="340" y1="24" x2="340" y2="36" class="thin"/>
+  <text x="200" y="22" text-anchor="middle" class="strong">70 m</text>
+  <text x="200" y="290" text-anchor="middle">74 dBi, beam ≈ 0.04°</text>
+
+  <!-- 34 m, same scale -->
+  <path d="M495,270 L545,270 L533,201 L507,201 Z" class="tone2 ink"/>
+  <path d="M452,167 Q520,221 588,167 Q520,229 452,167 Z" class="tone1 ink"/>
+  <line x1="480" y1="185" x2="517" y2="156" class="thin"/>
+  <line x1="560" y1="185" x2="523" y2="156" class="thin"/>
+  <path d="M514,154 Q520,158 526,154 Z" class="solid"/>
+  <line x1="452" y1="142" x2="588" y2="142" class="thin"/>
+  <line x1="452" y1="136" x2="452" y2="148" class="thin"/>
+  <line x1="588" y1="136" x2="588" y2="148" class="thin"/>
+  <text x="520" y="134" text-anchor="middle" class="strong">34 m</text>
+  <text x="520" y="290" text-anchor="middle">68 dBi, beam ≈ 0.07°</text>
+
+  <!-- comparison -->
+  <text x="396" y="70" text-anchor="middle" class="t1">4.2 × the area</text>
+  <text x="396" y="86" text-anchor="middle" class="t1">= 6.3 dB</text>
+
+  <!-- scale -->
+  <line x1="600" y1="240" x2="640" y2="240" class="ink"/>
+  <line x1="600" y1="235" x2="600" y2="245" class="thin"/>
+  <line x1="640" y1="235" x2="640" y2="245" class="thin"/>
+  <text x="620" y="230" text-anchor="middle" class="num">10 m</text>
+  <text x="660" y="262" text-anchor="end" class="quiet">mounts simplified</text>
+</svg>

@@ -1,0 +1,231 @@
+- id: electromagnetic-wave
+  term: electromagnetic wave
+  kind: term
+  short: |
+    A self-sustaining oscillation of electric and magnetic fields that travels at the speed of light in vacuum. Radio, microwaves, light and X-rays are all such waves, differing only in frequency.
+- id: wavelength
+  term: wavelength
+  kind: term
+  short: |
+    The distance a wave travels in one cycle, $\lambda = c/f$ in vacuum. It sets antenna size, beam width and how a wave diffracts.
+- id: frequency-band
+  term: frequency band
+  aka: [band, L-band, S-band, X-band, Ku-band, Ka-band]
+  kind: term
+  short: |
+    A named range of radio frequencies, such as L (1–2 GHz), S (2–4), C (4–8), X (8–12), Ku (12–18) or Ka (26.5–40 GHz), using the IEEE letter convention.
+- id: polarization
+  term: polarization
+  kind: term
+  short: |
+    The direction of a wave's electric field, either fixed in space (linear) or rotating once per cycle (circular, right- or left-handed). The transmitting and receiving antennas must match.
+- id: power-flux-density
+  term: power flux density
+  aka: [flux density]
+  kind: term
+  short: |
+    Power per unit area carried by a wave, in W/m². For an isotropic source of power $P$ at distance $r$ it is $P/(4\pi r^2)$.
+- id: decibel-watt
+  term: decibel-watt
+  aka: [dBW, dBm]
+  kind: unit
+  short: |
+    Power relative to 1 W (dBW) or 1 mW (dBm), on the decibel scale. $0\,\text{dBW} = 30\,\text{dBm} = 1\,\text{W}$.
+- id: atmospheric-window
+  term: atmospheric window
+  kind: term
+  short: |
+    A range of frequencies to which the atmosphere is nearly transparent, such as roughly 1–10 GHz for radio and parts of the near infrared for light. Links to the ground are placed in these windows.
+- id: bandwidth
+  term: bandwidth
+  kind: term
+  short: |
+    The width, in hertz, of the range of frequencies that a signal occupies or a channel passes. It is a width in frequency, distinct from the bit rate, and it limits how many symbols per second can be sent.
+  long: |
+    For a baseband signal it is the highest frequency present; for a passband signal it is the width of the band around the carrier. Because real spectra fade gradually, the figure depends on the definition used: null-to-null, 3 dB, occupied (for example 99% of the power), or noise-equivalent.
+
+    A pulse of width $\tau$ has a bandwidth of about $1/\tau$, and an ideal baseband channel of bandwidth $B$ carries at most $2B$ symbols per second.
+  see: [time-frequency-tradeoff, symbol]
+- id: sampling-theorem
+  term: sampling theorem
+  aka: [Nyquist–Shannon sampling theorem, Nyquist rate]
+  kind: theorem
+  short: |
+    A signal containing no frequencies above $B$ is completely determined by samples taken at a rate above $2B$. Sampling more slowly makes higher tones appear as lower ones (aliasing).
+  long: |
+    The minimum rate, $2B$, is the Nyquist rate. A tone at $f$ sampled at $f_s$ appears at $|f - k f_s|$ with $k$ the nearest integer to $f/f_s$. An analog anti-aliasing filter ahead of the sampler removes content above $f_s/2$ so that nothing can fold down into the band of interest.
+- id: baseband-signal
+  term: baseband signal
+  kind: term
+  short: |
+    A signal whose spectrum is centered on zero frequency, such as a sensor voltage or a stream of voltage pulses, before it is moved to a carrier.
+- id: carrier-wave
+  term: carrier wave
+  aka: [carrier]
+  kind: term
+  short: |
+    A steady sinusoid at frequency $f_c$ whose amplitude, frequency or phase is varied to carry information. Multiplying by it moves a signal's spectrum to $f_c$ without changing its width.
+- id: passband
+  term: passband
+  kind: term
+  short: |
+    A band of frequencies of some width $B$ centered on a carrier $f_c$. A modulated radio signal occupies a passband, and a bandpass filter lets one through.
+- id: symbol
+  term: symbol
+  kind: term
+  short: |
+    One of the distinct waveforms a transmitter can send during one signaling interval. The symbol rate (baud) sets the bandwidth; the number of bits per symbol sets the bit rate.
+  see: [bandwidth]
+- id: bit
+  term: bit
+  kind: unit
+  short: |
+    The unit of information, the amount gained from one fair yes-or-no answer. A binary digit (0 or 1) carries at most one bit, and less if its value was predictable.
+- id: self-information
+  term: self-information
+  aka: [surprisal, information content]
+  kind: equation
+  short: |
+    The information gained on learning that an event of probability $p$ occurred: $-\log_2 p$ bits. Rare events carry more.
+- id: shannon-entropy
+  term: Shannon entropy
+  aka: [entropy, H]
+  kind: equation
+  short: |
+    The average information per symbol of a source, $H = -\sum_i p_i\log_2 p_i$ bits. No lossless code can average fewer bits per symbol.
+  long: |
+    $H$ is zero for a certain source and reaches its maximum, $\log_2 N$, when all $N$ symbols are equally likely. It has the same form as the Gibbs entropy of statistical mechanics, but here it measures the uncertainty of a message source.
+  see: [self-information, source-coding, redundancy]
+- id: information-theory
+  term: information theory
+  kind: term
+  short: |
+    The mathematical theory, founded by Claude Shannon in 1948, of how much information a source contains and how much a channel can carry, and the limits both set on compression and reliable communication.
+- id: source-coding
+  term: source coding
+  aka: [data compression, source-coding theorem]
+  kind: theorem
+  short: |
+    Representing a source's output in as few bits as possible. The source-coding theorem states that no lossless code can average fewer than $H$ bits per symbol, and that codes exist which come arbitrarily close.
+  long: |
+    Practical lossless codes give likely symbols short prefix-free codewords (Huffman) or spend fractional bits (arithmetic coding). A symbol-by-symbol Huffman code averages between $H$ and $H+1$ bits; coding blocks of symbols narrows the gap.
+- id: data-rate
+  term: data rate
+  aka: [bit rate]
+  kind: term
+  short: |
+    Information delivered per second, in bit/s. For a raw sensor stream it is channels × samples per second × bits per sample.
+- id: redundancy
+  term: redundancy
+  kind: term
+  short: |
+    The part of a message that is predictable and so carries no new information. Compression removes the natural redundancy of a source; error-correcting codes add a designed redundancy back so that the message survives noise.
+- id: thermal-noise
+  term: thermal noise
+  aka: [Johnson–Nyquist noise, kTB]
+  kind: law
+  short: |
+    Random noise from the thermal motion of charge carriers, with power $N = kTB$ in a bandwidth $B$ at temperature $T$. It is white and Gaussian.
+  long: |
+    $N_0 = kT$ is the noise power per hertz; with $k = 1.380649\times10^{-23}$ J/K, $10\log_{10}k = -228.6$ dBW/K/Hz. At room temperature ($290$ K) a 1 MHz channel carries $-144$ dBW ($-114$ dBm). At optical frequencies, photon (shot) noise takes over.
+  see: [noise-temperature, signal-to-noise-ratio]
+- id: noise-temperature
+  term: noise temperature
+  aka: [system noise temperature, T_sys]
+  kind: term
+  short: |
+    The temperature a matched resistor would need to produce the same noise power as the whole receiving system. $T_{\text{sys}}$ adds sky, feed-loss and amplifier contributions; $T = 290(F-1)$ for noise figure $F$.
+- id: signal-to-noise-ratio
+  term: signal-to-noise ratio
+  aka: [SNR, S/N]
+  kind: term
+  short: |
+    The ratio of received signal power to noise power in the channel bandwidth, usually quoted in dB.
+- id: channel-capacity
+  term: channel capacity
+  aka: [Shannon capacity]
+  kind: term
+  short: |
+    The highest rate, in bit/s, at which information can be sent through a noisy channel with arbitrarily small error. Below it, good enough codes exist; above it, reliable communication is impossible.
+  see: [shannon-hartley-theorem, shannon-limit]
+- id: shannon-hartley-theorem
+  term: Shannon–Hartley theorem
+  aka: [Shannon capacity formula]
+  kind: theorem
+  short: |
+    The capacity of a band-limited channel with additive white Gaussian noise: $C = B\log_2(1 + S/N)$.
+  long: |
+    Capacity is proportional to bandwidth $B$ but only logarithmic in signal-to-noise ratio. Writing $N = N_0B$, the capacity rises with $B$ but saturates at $C_\infty = P/(N_0\ln 2) \approx 1.443\,P/N_0$. A link near this ceiling is in the power-limited regime: below $S/N\approx1$, extra bandwidth gains little.
+  see: [channel-capacity, spectral-efficiency, eb-n0]
+- id: eb-n0
+  term: energy per bit to noise density
+  aka: [E_b/N_0, Eb/N0]
+  kind: term
+  short: |
+    Signal energy per information bit divided by the noise power per hertz: $E_b/N_0 = P/(N_0R_b)$. It is dimensionless, and it is the fair basis on which to compare modulations and codes.
+  long: |
+    Equal to $(S/N)/\eta$, where $\eta$ is the spectral efficiency. At capacity the minimum is $(2^\eta-1)/\eta$, which falls to $\ln2$, or $-1.59$ dB, as $\eta\to0$.
+  see: [shannon-limit, spectral-efficiency]
+- id: spectral-efficiency
+  term: spectral efficiency
+  kind: term
+  short: |
+    Bit rate per hertz of bandwidth, in bit/s/Hz. It is raised by higher-order modulation and good coding, at the cost of needing more $E_b/N_0$.
+- id: shannon-limit
+  term: Shannon limit
+  kind: law
+  short: |
+    The lowest $E_b/N_0$ at which reliable communication is possible at all: $\ln2 \approx 0.693$, or $-1.59$ dB, reached as spectral efficiency tends to zero.
+  long: |
+    For a given spectral efficiency $\eta$ the limit is $(2^\eta-1)/\eta$: 0 dB at $\eta=1$, 1.76 dB at $\eta=2$, 5.74 dB at $\eta=4$. Modern turbo and LDPC codes operate within roughly a decibel of it at low rates.
+- id: modulation
+  term: modulation
+  kind: term
+  short: |
+    Varying the amplitude, frequency or phase of a carrier in step with the data, so that bits ride on the wave. Digital versions are called keying: ASK, FSK, PSK; QAM varies amplitude and phase together.
+- id: iq-modulation
+  term: I/Q modulation
+  aka: [quadrature modulation, IQ]
+  kind: method
+  short: |
+    Sending two independent real numbers at once, $I$ on a cosine carrier and $Q$ on a sine carrier 90° apart. Together they form a complex symbol $I + jQ$.
+  long: |
+    $s(t) = I\cos(2\pi f_ct) - Q\sin(2\pi f_ct)$. Because the cosine and sine are orthogonal, a receiver can recover $I$ and $Q$ separately, so the pair doubles the bits sent in a given bandwidth compared with a single real carrier.
+- id: constellation-diagram
+  term: constellation diagram
+  kind: device
+  short: |
+    A plot of the allowed symbols of a modulation as points on the $I$–$Q$ plane. Received symbols appear as clouds around the points; the spacing sets noise tolerance.
+- id: binary-phase-shift-keying
+  term: binary phase-shift keying
+  aka: [BPSK]
+  kind: method
+  short: |
+    Modulation with two symbols, $+1$ and $-1$ (carrier phase 0° or 180°), carrying one bit each. Its bit-error rate is $Q(\sqrt{2E_b/N_0})$; it is a common choice for very weak signals.
+- id: quadrature-phase-shift-keying
+  term: quadrature phase-shift keying
+  aka: [QPSK]
+  kind: method
+  short: |
+    Modulation with four symbols $(\pm1\pm j)/\sqrt2$, carrying two bits each: BPSK on $I$ and on $Q$. It has the same BER against $E_b/N_0$ as BPSK in half the bandwidth for a given bit rate.
+- id: quadrature-amplitude-modulation
+  term: quadrature amplitude modulation
+  aka: [QAM, 16-QAM, 64-QAM]
+  kind: method
+  short: |
+    Modulation whose symbols lie on a square grid of the $I$–$Q$ plane. $M$-QAM carries $\log_2 M$ bits per symbol but its points are closer together, so it needs more $E_b/N_0$.
+  long: |
+    For square $M$-QAM with unit average symbol energy the minimum distance between points is $\sqrt{6/(M-1)}$. At the same symbol energy 16-QAM has about 7 dB less noise margin than QPSK; per bit, about 4 dB. Higher orders need a clean, high-SNR channel and a linear amplifier.
+- id: symbol-rate
+  term: symbol rate
+  aka: [baud rate, baud]
+  kind: term
+  short: |
+    The number of symbols sent per second. It sets the bandwidth, about $R_s(1+\alpha)$; the bit rate is the symbol rate times the bits per symbol, $R_s\log_2 M$.
+  see: [symbol, bandwidth]
+- id: bit-error-rate
+  term: bit-error rate
+  aka: [BER]
+  kind: term
+  short: |
+    The fraction of received bits that are wrong. For BPSK and QPSK it is $Q(\sqrt{2E_b/N_0})$; uncoded links typically need a BER of $10^{-5}$ or better.

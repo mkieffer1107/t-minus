@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>A rocket engine bolted to a test stand, with a dashed control volume drawn around it that cuts straight across the nozzle exit. Ambient pressure presses inward on every face except the exit plane, where the exhaust pressure acts; the stand pushes the engine backward with the thrust F; the exhaust carries momentum out through the exit plane.</title>
+  <defs>
+    <marker id="ah-tcv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-tcv-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <pattern id="hatch-tcv" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+  </defs>
+
+  <!-- test stand and mounting struts -->
+  <rect x="30" y="80" width="34" height="140" fill="url(#hatch-tcv)"/>
+  <rect x="30" y="80" width="34" height="140" class="ink"/>
+  <text x="47" y="240" text-anchor="middle">test stand</text>
+  <line x1="64" y1="110" x2="150" y2="128" class="ink"/>
+  <line x1="64" y1="190" x2="150" y2="172" class="ink"/>
+
+  <!-- the engine: chamber, throat, bell (open at the exit) -->
+  <path d="M150,118 Q150,110 158,110 L250,110 L290,135 C330,120 380,92 430,82 L430,218 C380,208 330,180 290,165 L250,190 L158,190 Q150,190 150,182 Z" class="tone1"/>
+  <path d="M430,82 C380,92 330,120 290,135 L250,110 L158,110 Q150,110 150,118 L150,182 Q150,190 158,190 L250,190 L290,165 C330,180 380,208 430,218" class="ink"/>
+  <text x="200" y="155" text-anchor="middle" class="quiet">chamber</text>
+  <text x="414" y="155" text-anchor="end" class="sym">A<tspan dy="3" font-size="9">e</tspan></text>
+
+  <!-- the control volume -->
+  <rect x="110" y="56" width="320" height="188" class="ink dash c2"/>
+  <text x="118" y="74" class="tag">control volume</text>
+
+  <!-- the stand's force on the engine: backward -->
+  <line x1="74" y1="150" x2="138" y2="150" class="ink" marker-end="url(#ah-tcv)"/>
+  <text x="100" y="142" text-anchor="middle" class="sym">F</text>
+
+  <!-- ambient pressure, inward on every face -->
+  <g class="thin" marker-end="url(#ah-tcv)">
+    <line x1="180" y1="26" x2="180" y2="53"/>
+    <line x1="260" y1="26" x2="260" y2="53"/>
+    <line x1="340" y1="26" x2="340" y2="53"/>
+    <line x1="180" y1="274" x2="180" y2="247"/>
+    <line x1="260" y1="274" x2="260" y2="247"/>
+    <line x1="340" y1="274" x2="340" y2="247"/>
+    <line x1="86" y1="68" x2="107" y2="68"/>
+    <line x1="86" y1="232" x2="107" y2="232"/>
+    <line x1="456" y1="67" x2="433" y2="67"/>
+    <line x1="456" y1="233" x2="433" y2="233"/>
+  </g>
+  <text x="358" y="44" class="sym">p<tspan dy="3" font-size="9">a</tspan></text>
+  <text x="376" y="44">ambient pressure, all round</text>
+
+  <!-- exit plane: exhaust pressure, and momentum leaving -->
+  <g class="ink c1" marker-end="url(#ah-tcv-1)">
+    <line x1="462" y1="108" x2="433" y2="108"/>
+    <line x1="462" y1="192" x2="433" y2="192"/>
+  </g>
+  <text x="468" y="112" class="sym t1">p<tspan dy="3" font-size="9">e</tspan></text>
+  <text x="468" y="196" class="sym t1">p<tspan dy="3" font-size="9">e</tspan></text>
+  <line x1="436" y1="150" x2="600" y2="150" class="ink c1" marker-end="url(#ah-tcv-1)"/>
+  <text x="490" y="140" class="sym t1">ṁ v<tspan dy="3" font-size="9">exit</tspan></text>
+  <text x="490" y="170" class="t1">momentum out per second</text>
+
+  <!-- sign convention -->
+  <text x="540" y="286" text-anchor="end" class="quiet">positive</text>
+  <line x1="548" y1="282" x2="598" y2="282" class="thin" marker-end="url(#ah-tcv)"/>
+  <text x="606" y="286" class="quiet">backward</text>
+</svg>

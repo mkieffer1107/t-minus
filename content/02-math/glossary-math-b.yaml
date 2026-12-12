@@ -1,0 +1,349 @@
+# Glossary entries for the second half of The Engineer's Mathematics
+# (state-space … optimization). See AUTHORING.md → Glossary.
+
+# ───────────────────────────── state-space ─────────────────────────────
+
+- id: state-space
+  term: state space
+  aka: [state-space form, state-space model, state-space representation]
+  kind: method
+  short: |
+    A way of writing dynamics as a set of first-order equations, giving the rate of change of the state as a function of the state and the inputs. For a linear system, $\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}$.
+  long: |
+    $$\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}$$
+
+    - $\mathbf{x}$ is the [[state-vector]];
+    - $\mathbf{u}$ holds the inputs (forces, gimbal angles, voltages);
+    - $A$ is the [[system-matrix]], describing what the system does by itself;
+    - $B$ is the [[input-matrix]], describing how the inputs act on the states.
+
+    **Obtaining the form.** Each derivative below the highest is given its own name. The second-order equation $m\ddot x + c\dot x + kx = F$ with $x_1 = x$, $x_2 = \dot x$ becomes
+
+    $$\frac{d}{dt}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 0 & 1 \\ -k/m & -c/m \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} + \begin{bmatrix} 0 \\ 1/m \end{bmatrix}F$$
+
+    An $n$-th order equation gives $n$ states.
+
+    **Uses.** The [[eigenvalue]]s of $A$ give the stability, decay rates and oscillation frequencies directly. A simulator needs only a function from the state to its rate of change, a control law is a rule for choosing $\mathbf{u}$ from $\mathbf{x}$, and an estimator such as the [[kalman-filter]] keeps a running estimate of $\mathbf{x}$.
+
+    **Nonlinear systems** are written $\dot{\mathbf{x}} = f(\mathbf{x}, \mathbf{u})$; near an [[operating-point]] the [[jacobian]] of $f$ takes the place of $A$. What a sensor measures is usually added as a second equation, $\mathbf{y} = C\mathbf{x}$.
+  see: [state-vector, system-matrix, input-matrix, stability, phase-portrait]
+
+- id: state-vector
+  term: state vector
+  aka: [state, state variables]
+  kind: term
+  short: |
+    The smallest list of numbers $\mathbf{x}$ that, together with the future inputs, determines a system's future. For a mechanical system it consists of the positions and the velocities.
+  long: |
+    The state is the set of initial conditions that the equations of motion require. A mass on a spring has two states (position and velocity). A rigid rocket has about fourteen: three of position, three of velocity, four of attitude (a quaternion), three body rates and the mass.
+
+    Position alone is not a state, since two solutions can pass through the same position with different velocities and then diverge. For the same reason, trajectories in a [[phase-portrait]] never cross.
+  see: [state-space, phase-portrait]
+
+- id: system-matrix
+  term: system matrix
+  aka: [A matrix, state matrix, dynamics matrix]
+  kind: term
+  short: |
+    The matrix $A$ in $\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}$. It describes how the state evolves without input; its eigenvalues give the system's decay rates and oscillation frequencies.
+  long: |
+    For the standard second-order system $\ddot x + 2\zeta\omega_n\dot x + \omega_n^2x = 0$ with states $x$ and $\dot x$,
+
+    $$A = \begin{bmatrix} 0 & 1 \\ -\omega_n^2 & -2\zeta\omega_n \end{bmatrix}$$
+
+    and $\det(A - \lambda I) = \lambda^2 + 2\zeta\omega_n\lambda + \omega_n^2$ is the [[characteristic-equation]]. The [[eigenvalue]]s of $A$ are therefore the characteristic roots, and also the poles of the corresponding [[transfer-function]].
+
+    For a 2×2 matrix the eigenvalues have sum $\operatorname{tr}A$ and product $\det A$.
+  see: [state-space, stability, eigenvalue]
+
+- id: input-matrix
+  term: input matrix
+  aka: [B matrix, control matrix]
+  kind: term
+  short: |
+    The matrix $B$ in $\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}$. It gives how each input (a force, a gimbal angle, a voltage) acts on each state.
+  long: |
+    For a force $F$ on a mass $m$, with position and velocity as states, $B = [0,\ 1/m]^\mathsf{T}$: the force changes the velocity directly and the position only through the velocity.
+
+    For the pitch axis of the course's single-engine test rocket, with gimbal angle $\delta$ as input, $B = [0,\ F\ell/I]^\mathsf{T}$, about $10\,\text{s}^{-2}$ at full thrust.
+
+    Whether the inputs can reach every state through $A$ and $B$ is the question of [[controllability]].
+  see: [state-space, system-matrix]
+
+- id: phase-portrait
+  term: phase portrait
+  aka: [phase plane, phase-plane plot]
+  kind: term
+  short: |
+    A picture of all the motions of a two-state system: the plane of the two states (for example position and velocity), with a trajectory drawn from each of many starting points.
+  long: |
+    At every point of the plane the dynamics $\dot{\mathbf{x}} = f(\mathbf{x})$ define an arrow, and trajectories follow the arrows. Time is not an axis; it runs along each curve.
+
+    For a linear system $\dot{\mathbf{x}} = A\mathbf{x}$ the pattern around the origin is set by the eigenvalues of $A$:
+
+    | Eigenvalues | Pattern |
+    |---|---|
+    | real, both negative | stable node |
+    | complex, negative real part | stable spiral |
+    | purely imaginary | center (closed loops) |
+    | real, opposite signs | saddle |
+    | positive real part | unstable node or spiral |
+
+    Trajectories never cross, because a point in the plane is a complete state and has only one future. A nonlinear system can have several equilibria, each with its own local pattern (see [[equilibrium-point]]).
+  see: [state-vector, stability, equilibrium-point]
+
+- id: stability
+  term: stability
+  aka: [stable, asymptotic stability, unstable]
+  kind: term
+  short: |
+    A system is stable if its response to a disturbance dies away instead of growing. For $\dot{\mathbf{x}} = A\mathbf{x}$ this happens exactly when every eigenvalue of $A$ has a negative real part.
+  long: |
+    Each [[eigenvalue]] $\lambda$ of $A$ contributes a term $e^{\lambda t}$ to the response:
+
+    - if $\operatorname{Re}\lambda < 0$ for all eigenvalues, every solution decays to zero (asymptotic stability);
+    - if any $\operatorname{Re}\lambda > 0$, almost every solution grows without limit (instability);
+    - if some eigenvalues lie on the imaginary axis and none to the right of it, the system is on the borderline: an undamped oscillator rings for ever, and a double zero eigenvalue drifts.
+
+    **2×2 test.** Both real parts are negative exactly when $\operatorname{tr}A < 0$ and $\det A > 0$.
+
+    In the language of the [[laplace-transform]] the same condition reads: every [[pole]] of the transfer function lies in the left half of the complex plane. For a nonlinear system the test is applied to the linearization about an equilibrium and gives [[local-stability]].
+  see: [system-matrix, pole, local-stability]
+
+# ───────────────────────────── numerical-integration ─────────────────────────────
+
+- id: time-step
+  term: time step
+  aka: [step size, "Δt", dt]
+  kind: term
+  short: |
+    The interval $\Delta t$ by which a simulation, or a digital controller, advances time on each update. A smaller step gives more accuracy and more stability at the cost of more computation.
+  long: |
+    **Choosing a step.** First find the fastest dynamics in the model: the shortest time constant $\tau_\text{min}$ or the highest frequency of oscillation. For RK4 a good starting point is $\Delta t \approx \tau_\text{min}/10$, or about 20 steps per period of the fastest oscillation. Then halve the step and check that the answer changes by less than the accuracy required.
+
+    A step that is too large can do more than reduce accuracy: beyond a limit that depends on the method, the simulation becomes unstable (see [[numerical-stability]]).
+  see: [euler-method, runge-kutta, numerical-stability, order-of-accuracy]
+
+- id: euler-method
+  term: Euler method
+  aka: [forward Euler, explicit Euler]
+  kind: method
+  short: |
+    The simplest way to advance a differential equation in time: the rate of change is assumed to hold for the whole step, $\mathbf{x} \leftarrow \mathbf{x} + \Delta t\,f(t, \mathbf{x})$. It is first-order accurate and unstable for undamped oscillations.
+  long: |
+    $$\mathbf{x}_{n+1} = \mathbf{x}_n + \Delta t\,f(t_n, \mathbf{x}_n)$$
+
+    **Accuracy.** Each step omits the $\tfrac12\Delta t^2\ddot{\mathbf{x}}$ term of the Taylor series, so the error per step is proportional to $\Delta t^2$ and the accumulated error to $\Delta t$ (first [[order-of-accuracy|order]]).
+
+    **Stability.** A mode with eigenvalue $\lambda$ is multiplied by $1 + \lambda\Delta t$ on each step. For a decaying mode ($\lambda = -1/\tau$) stability requires $\Delta t < 2\tau$. For an undamped oscillation ($\lambda = \pm j\omega$) the magnitude is $\sqrt{1 + \omega^2\Delta t^2} > 1$ for every step size, so the simulated oscillation always grows; this is why an orbit integrated by Euler spirals outward.
+
+    The method is mainly of value as the starting point that better methods refine. For real work, [[runge-kutta]] or a [[symplectic-integrator]] is used.
+  see: [runge-kutta, time-step, truncation-error, numerical-stability]
+
+- id: runge-kutta
+  term: Runge–Kutta method
+  aka: [RK4, Runge-Kutta, fourth-order Runge–Kutta]
+  kind: method
+  short: |
+    A family of methods that advance a differential equation by combining several estimates of the slope taken within one step. The classical fourth-order version, RK4, uses four and is the standard method of engineering simulation.
+  long: |
+    For $\dot{\mathbf{x}} = f(t, \mathbf{x})$ and step $\Delta t$:
+
+    $$
+    \begin{aligned}
+    k_1 &= f(t,\ \mathbf{x}) \\
+    k_2 &= f(t + \tfrac12\Delta t,\ \mathbf{x} + \tfrac12\Delta t\,k_1) \\
+    k_3 &= f(t + \tfrac12\Delta t,\ \mathbf{x} + \tfrac12\Delta t\,k_2) \\
+    k_4 &= f(t + \Delta t,\ \mathbf{x} + \Delta t\,k_3) \\
+    \mathbf{x}_\text{new} &= \mathbf{x} + \tfrac{1}{6}\Delta t\,(k_1 + 2k_2 + 2k_3 + k_4)
+    \end{aligned}
+    $$
+
+    The error at a fixed time is proportional to $\Delta t^4$, so halving the step reduces it sixteen-fold. The method needs only the function $f$, keeps no history (so it copes with events such as staging), and remains stable up to about $\Delta t \approx 2.8\tau$ for a decaying mode.
+
+    In a frictionless problem its energy error is very small but of one sign, so it accumulates over very long runs; there a [[symplectic-integrator]] does better. Adaptive solvers pair two Runge–Kutta formulas of different order to estimate the error and adjust the [[time-step]] automatically.
+  see: [euler-method, order-of-accuracy, time-step, symplectic-integrator]
+
+- id: truncation-error
+  term: truncation error
+  aka: [discretization error, local truncation error]
+  kind: term
+  short: |
+    The error a numerical method makes by keeping only the first few terms of a Taylor series on each step. For one Euler step it is proportional to $\Delta t^2$; accumulated over a whole run, to $\Delta t$.
+  long: |
+    The **local** truncation error is the error made in a single step that starts from exact data. A run to a fixed time takes $T/\Delta t$ steps, so the **global** error is one power of $\Delta t$ lower: a method with local error $\propto \Delta t^{p+1}$ has global error $\propto \Delta t^p$ and is said to be of [[order-of-accuracy|order]] $p$.
+
+    It is distinct from round-off error, which comes from the finite precision of floating-point arithmetic and grows as the step shrinks and the number of operations rises.
+  see: [order-of-accuracy, euler-method, time-step]
+
+- id: order-of-accuracy
+  term: order of accuracy
+  aka: [order, convergence order]
+  kind: term
+  short: |
+    A numerical method has order $p$ if its error at a fixed time is proportional to $\Delta t^p$. Halving the step divides the error by $2^p$: by 2 for Euler ($p = 1$), by 16 for RK4 ($p = 4$).
+  long: |
+    The order explains why high-order methods are preferred when accuracy matters. Each additional decimal digit costs a first-order method ten times the work, and a fourth-order method only $10^{1/4} \approx 1.8$ times.
+
+    The order describes how fast the error shrinks as $\Delta t \to 0$; it does not describe the kind of error that remains. A second-order [[symplectic-integrator]] can outperform fourth-order [[runge-kutta]] on a long orbit simulation because its energy error does not accumulate.
+
+    **In practice** the simulation is run twice, the second time with half the step, and the change between the two runs is taken as an estimate of the error.
+  see: [truncation-error, runge-kutta, euler-method]
+
+- id: numerical-stability
+  term: numerical stability
+  aka: [numerical instability, stability limit]
+  kind: term
+  short: |
+    Whether a numerical method's errors stay bounded as it advances. With too large a step a simulation can diverge even though the true solution decays; for forward Euler on a mode with time constant $\tau$ the limit is $\Delta t < 2\tau$.
+  long: |
+    Each mode of a linear system, with eigenvalue $\lambda$, is multiplied on every step by a factor that depends on $\lambda\Delta t$: $1 + \lambda\Delta t$ for [[euler-method|forward Euler]], and $1 + z + \tfrac12z^2 + \tfrac16z^3 + \tfrac1{24}z^4$ with $z = \lambda\Delta t$ for RK4. The method is stable for that mode if the magnitude of the factor does not exceed 1.
+
+    - Forward Euler is stable for decaying modes when $\Delta t < 2\tau$, and never stable for undamped oscillations.
+    - RK4 is stable up to $\Delta t \approx 2.8\tau$ for decaying modes and $\omega\Delta t \approx 2.8$ for oscillating ones.
+
+    The fastest mode in the model sets the limit, which is what makes a [[stiff-system]] expensive to simulate. Numerical stability is a property of the method, separate from the [[stability]] of the physical system being simulated.
+  see: [time-step, stiff-system, euler-method]
+
+- id: stiff-system
+  term: stiff system
+  aka: [stiffness, stiff equations]
+  kind: term
+  short: |
+    A system whose dynamics span widely separated time scales, so that the fastest mode, which is often of no interest, forces a very small time step on the whole simulation.
+  long: |
+    An example is a vehicle whose trajectory evolves over tens of seconds, with an actuator whose time constant is 16 ms. An explicit method must resolve the 16 ms mode to remain stable (see [[numerical-stability]]), even long after that mode has settled.
+
+    The usual remedies are a smaller [[time-step]], an *implicit* method (which solves an equation at each step and remains stable at large steps), or removing the fast dynamics from the model when they do not affect the answer.
+  see: [numerical-stability, time-step]
+
+- id: symplectic-integrator
+  term: symplectic integrator
+  aka: [leapfrog, velocity Verlet, kick-drift-kick]
+  kind: method
+  short: |
+    A time-stepping method for frictionless mechanics that preserves the geometric structure of the motion, so that its energy error stays bounded instead of drifting. Leapfrog (kick-drift-kick) is the simplest example.
+  long: |
+    Leapfrog, for $\ddot{\mathbf{x}} = \mathbf{a}(\mathbf{x})$:
+
+    $$\mathbf{v}_{1/2} = \mathbf{v} + \tfrac12\Delta t\,\mathbf{a}(\mathbf{x}) \qquad \mathbf{x}_\text{new} = \mathbf{x} + \Delta t\,\mathbf{v}_{1/2} \qquad \mathbf{v}_\text{new} = \mathbf{v}_{1/2} + \tfrac12\Delta t\,\mathbf{a}(\mathbf{x}_\text{new})$$
+
+    It is only of second [[order-of-accuracy|order]], but to a very good approximation it behaves as the exact solution of a slightly different conservative system. Its energy error therefore oscillates within a fixed band for as long as the simulation runs, whereas that of [[runge-kutta]] slowly accumulates. The cost is an error in timing (phase): the simulated body runs a little ahead of or behind the true one.
+
+    Symplectic methods are the standard choice for very long simulations of orbital and many-body dynamics. In this simple form they require forces that depend on position only, so they do not directly handle drag or thrust.
+  see: [runge-kutta, euler-method, energy-conservation]
+
+# ───────────────────────────── laplace-transform ─────────────────────────────
+
+- id: laplace-transform
+  term: Laplace transform
+  aka: ["L{f}", Laplace domain]
+  kind: method
+  short: |
+    A transform that turns a function of time $f(t)$ into a function $F(s)$ of a complex variable, $F(s) = \int_0^\infty f(t)\,e^{-st}\,dt$. It converts differentiation into multiplication by $s$, so linear differential equations become algebraic ones.
+  long: |
+    $$F(s) = \mathcal{L}\{f(t)\} = \int_0^\infty f(t)\,e^{-st}\,dt$$
+
+    **Why it works.** Exponentials $e^{st}$ are unchanged by $d/dt$ apart from a factor $s$. When signals are written in terms of them, a linear system with constant coefficients acts on each component by multiplication.
+
+    **The rules most often needed.**
+
+    | Time | Transform |
+    |---|:--:|
+    | $\dot x$ | $sX(s) - x(0)$ |
+    | $\ddot x$ | $s^2X(s) - s\,x(0) - \dot x(0)$ |
+    | unit step | $1/s$ |
+    | $e^{-at}$ | $1/(s+a)$ |
+    | $t\,e^{-at}$ | $1/(s+a)^2$ |
+    | $\sin\omega t$ | $\omega/(s^2+\omega^2)$ |
+    | $\cos\omega t$ | $s/(s^2+\omega^2)$ |
+    | $e^{-at}f(t)$ | $F(s+a)$ |
+
+    **Solving an ODE.** Transform every term, solve for $X(s)$ by algebra, split the result into [[partial-fractions]], and read each piece back from the table.
+
+    With zero initial conditions the ratio of the output and input transforms is the [[transfer-function]]. Evaluated at $s = j\omega$ it gives the response to a sinusoid, which connects it with the [[fourier-transform]].
+  see: [transfer-function, pole, partial-fractions, s-domain]
+
+- id: s-domain
+  term: s-domain
+  aka: [Laplace domain, complex frequency domain]
+  kind: term
+  short: |
+    The setting of Laplace-transformed quantities: functions of the complex variable $s = \sigma + j\omega$ instead of time. In it, derivatives become factors of $s$ and systems connected in a chain multiply.
+  long: |
+    The variable $s$ has units of 1/time. Its real part $\sigma$ is a growth or decay rate and its imaginary part $\omega$ an angular frequency, because $e^{st} = e^{\sigma t}(\cos\omega t + j\sin\omega t)$.
+
+    Working in the s-domain means manipulating $X(s)$, $G(s)$ and similar quantities algebraically, and returning to the time domain only at the end, if at all. Plotting the [[pole]]s and [[zero]]s of a system on the complex plane of $s$ gives the [[s-plane]] picture used throughout control design.
+  see: [laplace-transform, transfer-function, pole]
+
+- id: transfer-function
+  term: transfer function
+  aka: ["G(s)", system function]
+  kind: term
+  short: |
+    The ratio $G(s) = Y(s)/U(s)$ of the Laplace transform of a linear system's output to that of its input, with zero initial conditions. It is the system's differential equation written as a fraction in $s$.
+  long: |
+    For $m\ddot x + c\dot x + kx = F$:
+
+    $$G(s) = \frac{X(s)}{F(s)} = \frac{1}{ms^2 + cs + k}$$
+
+    - The roots of the denominator are the [[pole]]s; the roots of the numerator are the [[zero]]s.
+    - Systems connected in a chain multiply, $G = G_2G_1$, which is what makes block diagrams useful.
+    - For a stable system, $G(0)$ is the steady output per unit of constant input (the [[dc-gain]]).
+    - $G(j\omega)$ is the [[frequency-response]]: its magnitude is the amplitude ratio and its angle the phase shift at frequency $\omega$.
+    - The inverse transform of $G(s)$ itself is the response to an impulse.
+
+    In state-space terms, $G(s) = C(sI - A)^{-1}B$, and its poles are eigenvalues of the [[system-matrix]] $A$.
+  see: [pole, zero, laplace-transform, frequency-response]
+
+- id: pole
+  term: pole
+  aka: [poles, system pole]
+  kind: term
+  short: |
+    A value of $s$ at which a transfer function becomes infinite, that is, a root of its denominator. Each pole $p$ contributes a term $e^{pt}$ to the response, so the poles determine its decay rates, oscillation frequencies and stability.
+  long: |
+    The poles are the same numbers as the roots of the [[characteristic-equation]] and the eigenvalues of the [[system-matrix]].
+
+    | Pole location | Its term in the response |
+    |---|---|
+    | negative real | decaying exponential, time constant $1/\lvert p\rvert$ |
+    | complex pair, negative real part | decaying oscillation at $\lvert\operatorname{Im}p\rvert$ rad/s |
+    | on the imaginary axis | sustained oscillation |
+    | at the origin | constant (an integrator) |
+    | positive real part | grows without limit: unstable |
+
+    A system is stable when every pole lies in the left half of the complex plane. The pole nearest the imaginary axis decays most slowly and dominates the late response.
+
+    For the standard second-order system the poles are $-\zeta\omega_n \pm j\omega_n\sqrt{1-\zeta^2}$. They lie at distance $\omega_n$ from the origin, and $\zeta$ is the cosine of the angle they make with the negative real axis.
+  see: [zero, transfer-function, stability, s-plane]
+
+- id: zero
+  term: zero
+  aka: [zeros, transmission zero]
+  kind: term
+  short: |
+    A value of $s$ at which a transfer function equals zero, that is, a root of its numerator. Zeros add no new terms to the response; they set how strongly each pole's term appears.
+  long: |
+    For $G(s) = \dfrac{s + 3}{(s+1)(s+2)}$ the zero is at $s = -3$ and the [[pole]]s are at $-1$ and $-2$.
+
+    Through the [[partial-fractions]] coefficients, zeros change the sizes and signs of the terms $e^{pt}$ contributed by the poles. They can therefore add overshoot or an initial motion in the wrong direction, but by themselves they cannot change the decay rates or make a stable system unstable. A zero that coincides with a pole cancels that pole's term, and an input $e^{zt}$ at the frequency of a zero is blocked entirely.
+  see: [pole, transfer-function]
+
+- id: partial-fractions
+  term: partial fractions
+  aka: [partial-fraction expansion, cover-up method]
+  kind: method
+  short: |
+    The splitting of a ratio of polynomials into a sum of simple fractions, one for each root of the denominator, so that each can be inverted with a table of Laplace transforms.
+  long: |
+    For distinct roots,
+
+    $$\frac{N(s)}{(s - p_1)(s - p_2)\cdots} = \frac{c_1}{s - p_1} + \frac{c_2}{s - p_2} + \cdots \qquad\Longrightarrow\qquad c_1e^{p_1t} + c_2e^{p_2t} + \cdots$$
+
+    **Cover-up method.** To find $c_i$, delete the factor $(s - p_i)$ from the denominator and evaluate what remains at $s = p_i$.
+
+    For example, $\dfrac{s+3}{(s+1)(s+2)} = \dfrac{2}{s+1} - \dfrac{1}{s+2}$, which inverts to $2e^{-t} - e^{-2t}$.
+
+    **Complex roots:** complete the square and use the transforms of the damped sine and cosine. **Repeated roots:** a factor $(s+a)^2$ needs both $\dfrac{A}{s+a}$ and $\dfrac{B}{(s+a)^2}$; the second gives $B\,t\,e^{-at}$.
+  see: [laplace-transform, pole]

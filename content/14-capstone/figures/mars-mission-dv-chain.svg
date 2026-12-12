@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>Two rows. Outbound: from low Earth orbit a bar for trans-Mars injection, 3.6 km/s; a dotted cruise of 259 days with about 0.1 km/s of corrections; a dashed entry at Mars from 5.6 km/s; a short bar for the landing burn, 0.7 to 1 km/s; Mars surface. A dashed connector reads about 454 days on the surface, making propellant. Return: a long bar for ascent and departure, about 6 km/s, colored as propellant made on Mars; a dotted cruise of 259 days; a dashed entry at Earth from 11.5 km/s; Earth.</title>
+
+  <text x="50" y="58" class="strong">outbound</text>
+  <rect x="50" y="87" width="144.0" height="10" class="f1 wash"/><rect x="50" y="87" width="144.0" height="10" class="ink c1"/>
+  <line x1="194" y1="92" x2="304" y2="92" class="ink dot"/>
+  <line x1="304" y1="92" x2="414" y2="92" class="ink dash"/>
+  <rect x="414" y="87" width="34.0" height="10" class="f1 wash"/><rect x="414" y="87" width="34.0" height="10" class="ink c1"/>
+  <circle cx="50" cy="92" r="5" class="paper ink"/><circle cx="194" cy="92" r="5" class="paper ink"/><circle cx="304" cy="92" r="5" class="paper ink"/><circle cx="414" cy="92" r="5" class="paper ink"/><circle cx="448" cy="92" r="5" class="paper ink"/>
+  <text x="122" y="80" text-anchor="middle" class="t1">trans-Mars injection 3.6</text>
+  <text x="249" y="80" text-anchor="middle">259 days</text>
+  <text x="359" y="80" text-anchor="middle">entry</text>
+  <text x="450" y="80" text-anchor="middle" class="t1">0.7–1</text>
+  <text x="50" y="116" text-anchor="middle" class="quiet">LEO</text>
+  <text x="249" y="116" text-anchor="middle" class="quiet">corrections ≈ 0.1</text>
+  <text x="359" y="116" text-anchor="middle" class="quiet">from 5.6 km/s</text>
+  <text x="458" y="96">Mars surface</text>
+
+  <path d="M448,126 L448,156 L50,156 L50,210" class="thin dash"/>
+  <text x="249" y="150" text-anchor="middle">about 454 days on the surface, making propellant</text>
+
+  <text x="60" y="188" class="strong">return</text>
+  <rect x="50" y="217" width="240.0" height="10" class="f2 wash"/><rect x="50" y="217" width="240.0" height="10" class="ink c2"/>
+  <line x1="290" y1="222" x2="400" y2="222" class="ink dot"/>
+  <line x1="400" y1="222" x2="510" y2="222" class="ink dash"/>
+  <circle cx="50" cy="222" r="5" class="paper ink"/><circle cx="290" cy="222" r="5" class="paper ink"/><circle cx="400" cy="222" r="5" class="paper ink"/><circle cx="510" cy="222" r="5" class="paper ink"/>
+  <text x="170" y="210" text-anchor="middle" class="t2">ascent and departure ≈ 6</text>
+  <text x="345" y="210" text-anchor="middle">259 days</text>
+  <text x="455" y="210" text-anchor="middle">entry</text>
+  <text x="455" y="246" text-anchor="middle" class="quiet">from 11.5 km/s</text>
+  <text x="520" y="226">Earth</text>
+
+  <text x="640" y="280" text-anchor="end" class="quiet">bars: Δv in km/s, to scale · dashed: paid by the atmosphere</text>
+  <text x="480" y="296" text-anchor="end" class="t1">propellant from Earth</text>
+  <text x="640" y="296" text-anchor="end" class="t2">propellant made on Mars</text>
+</svg>
+

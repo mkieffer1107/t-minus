@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+  <title>Shannon's picture in two dimensions standing for many. A block of samples is one point in space. Every received block lies inside a large sphere whose radius is set by signal plus noise power. Noise moves each transmitted point to somewhere on a small sphere around it, of radius set by the noise power. Messages can be told apart if their small noise spheres do not overlap, so the number of messages is about the ratio of the two volumes.</title>
+  <defs>
+    <marker id="ccs-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="ccs-ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <circle cx="210" cy="165" r="135" class="tone1 ink"/>
+  <circle cx="210.0" cy="62.8" r="29" class="paper"/>
+  <circle cx="210.0" cy="62.8" r="29" class="thin"/>
+  <circle cx="210.0" cy="62.8" r="2.6" class="solid"/>
+  <circle cx="121.5" cy="113.9" r="29" class="paper"/>
+  <circle cx="121.5" cy="113.9" r="29" class="thin"/>
+  <circle cx="121.5" cy="113.9" r="2.6" class="solid"/>
+  <circle cx="180.5" cy="113.9" r="29" class="paper"/>
+  <circle cx="180.5" cy="113.9" r="29" class="thin"/>
+  <circle cx="180.5" cy="113.9" r="2.6" class="solid"/>
+  <circle cx="239.5" cy="113.9" r="29" class="paper"/>
+  <circle cx="239.5" cy="113.9" r="29" class="thin"/>
+  <circle cx="239.5" cy="113.9" r="2.6" class="solid"/>
+  <circle cx="298.5" cy="113.9" r="29" class="paper"/>
+  <circle cx="298.5" cy="113.9" r="29" class="thin"/>
+  <circle cx="298.5" cy="113.9" r="2.6" class="solid"/>
+  <circle cx="151.0" cy="165.0" r="29" class="paper"/>
+  <circle cx="151.0" cy="165.0" r="29" class="thin"/>
+  <circle cx="151.0" cy="165.0" r="2.6" class="solid"/>
+  <circle cx="210.0" cy="165.0" r="29" class="paper"/>
+  <circle cx="210.0" cy="165.0" r="29" class="thin"/>
+  <circle cx="210.0" cy="165.0" r="2.6" class="solid"/>
+  <circle cx="269.0" cy="165.0" r="29" class="f1 wash"/>
+  <circle cx="269.0" cy="165.0" r="29" class="thin c1"/>
+  <circle cx="269.0" cy="165.0" r="2.6" class="solid"/>
+  <circle cx="121.5" cy="216.1" r="29" class="paper"/>
+  <circle cx="121.5" cy="216.1" r="29" class="thin"/>
+  <circle cx="121.5" cy="216.1" r="2.6" class="solid"/>
+  <circle cx="180.5" cy="216.1" r="29" class="paper"/>
+  <circle cx="180.5" cy="216.1" r="29" class="thin"/>
+  <circle cx="180.5" cy="216.1" r="2.6" class="solid"/>
+  <circle cx="239.5" cy="216.1" r="29" class="paper"/>
+  <circle cx="239.5" cy="216.1" r="29" class="thin"/>
+  <circle cx="239.5" cy="216.1" r="2.6" class="solid"/>
+  <circle cx="298.5" cy="216.1" r="29" class="paper"/>
+  <circle cx="298.5" cy="216.1" r="29" class="thin"/>
+  <circle cx="298.5" cy="216.1" r="2.6" class="solid"/>
+  <circle cx="210.0" cy="267.2" r="29" class="paper"/>
+  <circle cx="210.0" cy="267.2" r="29" class="thin"/>
+  <circle cx="210.0" cy="267.2" r="2.6" class="solid"/>
+  <line x1="269.0" y1="165.0" x2="290.2" y2="184.8" class="ink c1" marker-end="url(#ccs-ah)"/>
+  <line x1="210" y1="165" x2="106.0" y2="251.1" class="thin dash"/>
+  <text x="100.0" y="269.1" text-anchor="end" class="sym">√(n(S+N))</text>
+  <line x1="300.0" y1="165.0" x2="374" y2="165.0" class="thin"/>
+  <text x="380" y="161.0" class="t1">a sent message and its</text>
+  <text x="380" y="177.0" class="t1">noise sphere, radius √(nN)</text>
+  <line x1="325.1" y1="94.4" x2="374" y2="66" class="thin"/>
+  <text x="380" y="62">every received block lies</text>
+  <text x="380" y="78">inside this sphere</text>
+  <text x="380" y="226">messages that can be told apart:</text>
+  <text x="380" y="246" class="sym">(√(S+N) / √N)ⁿ = (1 + S/N)<tspan dy="-6" font-size="10">n/2</tspan></text>
+  <text x="380" y="290" class="quiet">drawn in 2 dimensions; a block of</text>
+  <text x="380" y="306" class="quiet">n samples is a point in n dimensions</text>
+</svg>

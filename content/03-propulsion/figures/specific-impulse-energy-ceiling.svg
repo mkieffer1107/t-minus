@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>Bars comparing, for four propellants, the specific impulse an engine would reach if all the energy per kilogram went into the jet (an outlined bar) with what real engines reach in vacuum (filled). Cold nitrogen: ceiling about 80 s, real thrusters about 70 s. Kerosene and oxygen: ceiling about 450 s, real engines 310 to 350 s. Methane and oxygen: ceiling about 455 s, real engines 350 to 380 s. Hydrogen and oxygen: ceiling about 520 s, real engines 450 to 465 s.</title>
+
+  <!-- cold nitrogen -->
+  <text x="20" y="57" class="strong">cold nitrogen</text>
+  <rect x="160" y="40" width="52" height="26" class="tone1"/>
+  <rect x="212" y="40" width="6" height="26" class="f1"/>
+  <rect x="160" y="40" width="64" height="26" class="ink"/>
+  <text x="234" y="57">ceiling ≈ 80 s; real thrusters ≈ 70 s</text>
+
+  <!-- kerosene -->
+  <text x="20" y="109" class="strong">kerosene + oxygen</text>
+  <rect x="160" y="92" width="248" height="26" class="tone1"/>
+  <rect x="408" y="92" width="32" height="26" class="f1"/>
+  <rect x="160" y="92" width="360" height="26" class="ink"/>
+  <text x="402" y="109" text-anchor="end">real engines 310 to 350 s</text>
+  <text x="530" y="109">ceiling ≈ 450 s</text>
+
+  <!-- methane -->
+  <text x="20" y="161" class="strong">methane + oxygen</text>
+  <rect x="160" y="144" width="280" height="26" class="tone1"/>
+  <rect x="440" y="144" width="24" height="26" class="f1"/>
+  <rect x="160" y="144" width="364" height="26" class="ink"/>
+  <text x="434" y="161" text-anchor="end">real engines 350 to 380 s</text>
+  <text x="534" y="161">ceiling ≈ 455 s</text>
+
+  <!-- hydrogen -->
+  <text x="20" y="213" class="strong">hydrogen + oxygen</text>
+  <rect x="160" y="196" width="360" height="26" class="tone1"/>
+  <rect x="520" y="196" width="12" height="26" class="f1"/>
+  <rect x="160" y="196" width="416" height="26" class="ink"/>
+  <text x="514" y="213" text-anchor="end">real engines 450 to 465 s</text>
+  <text x="586" y="213">ceiling ≈ 520 s</text>
+
+  <!-- axis -->
+  <line x1="160" y1="244" x2="600" y2="244" class="thin"/>
+  <g class="thin">
+    <line x1="160" y1="244" x2="160" y2="250"/>
+    <line x1="240" y1="244" x2="240" y2="250"/>
+    <line x1="320" y1="244" x2="320" y2="250"/>
+    <line x1="400" y1="244" x2="400" y2="250"/>
+    <line x1="480" y1="244" x2="480" y2="250"/>
+    <line x1="560" y1="244" x2="560" y2="250"/>
+  </g>
+  <g class="num quiet" text-anchor="middle">
+    <text x="160" y="264">0</text>
+    <text x="240" y="264">100</text>
+    <text x="320" y="264">200</text>
+    <text x="400" y="264">300</text>
+    <text x="480" y="264">400</text>
+    <text x="560" y="264">500</text>
+  </g>
+  <text x="380" y="288" text-anchor="middle" class="quiet">specific impulse in vacuum (s)</text>
+</svg>

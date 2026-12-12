@@ -1,0 +1,397 @@
+# Glossary entries for Control lessons 01–07 (batch ctrl-1). See AUTHORING.md → Glossary.
+
+# ── feedback ──────────────────────────────────────────────────────────────
+
+- id: feedback-control
+  term: feedback control
+  aka: [feedback, negative feedback]
+  kind: method
+  short: |
+    Controlling a system by measuring its output, comparing it with the desired value, and acting on the difference. The correction opposes the error, which is why it is called negative feedback.
+  long: |
+    The controller sees the [[error-signal]] $e = r - y$ and produces a command $u$ that drives the [[plant]] so as to shrink $e$. Compared with [[open-loop-control]], feedback makes a system faster, rejects [[disturbance|disturbances]] and tolerates errors in the plant model, each by roughly the factor $1 + L$, where $L$ is the [[loop-gain]]. It is the only way to control an unstable plant. Its danger is delay: a correction that arrives half an oscillation period late reinforces the error instead of opposing it.
+  see: [closed-loop-control, open-loop-control, error-signal, loop-gain]
+
+- id: open-loop-control
+  term: open-loop control
+  kind: method
+  short: |
+    Applying a command worked out in advance, without measuring the result. It works only as well as the model it was computed from, and it cannot hold an unstable system.
+  see: [closed-loop-control, feedback-control]
+
+- id: closed-loop-control
+  term: closed-loop control
+  kind: method
+  short: |
+    Control in which the command depends on a measurement of the output, so that information travels around a loop: plant, sensor, controller, actuator and back to the plant. Another name for [[feedback-control]].
+  see: [feedback-control, open-loop-control, block-diagram]
+
+- id: block-diagram
+  term: block diagram
+  kind: term
+  short: |
+    A drawing of a system as boxes joined by arrows. Each box turns an input signal into an output signal (usually written as its transfer function); circles with + and − signs add and subtract signals.
+  long: |
+    The standard feedback loop has a setpoint $r$, a summing junction forming $e = r - y$, a controller $C(s)$ producing the command $u$, a [[plant]] $G(s)$ (with any [[disturbance]] $d$ added at its input) producing the output $y$, and a sensor feeding $y$ back. Block diagrams can be reduced algebraically: boxes in series multiply, boxes in parallel add, and a negative-feedback loop with forward path $L$ becomes $L/(1+L)$.
+  see: [closed-loop-transfer-function, plant]
+
+- id: plant
+  term: plant
+  kind: term
+  short: |
+    In control engineering, the system being controlled (a vehicle's attitude dynamics, a motor, a heater), including its actuator unless that is modeled separately. Written $G(s)$.
+  see: [block-diagram, feedback-control]
+
+- id: setpoint
+  term: setpoint
+  aka: [reference, reference input, command]
+  kind: term
+  short: |
+    The value a controlled output is meant to have: a target speed, temperature or pitch angle. Written $r$ (for reference).
+  see: [error-signal]
+
+- id: disturbance
+  term: disturbance
+  kind: term
+  short: |
+    Any input that pushes on the plant without being commanded: a gust, a hill, propellant slosh, a thrust misalignment. Feedback exists largely to reject disturbances.
+  see: [feedback-control, sensitivity-function]
+
+- id: error-signal
+  term: error signal
+  aka: [error, tracking error]
+  kind: term
+  short: |
+    The difference between setpoint and measured output, $e = r - y$. A feedback controller acts on the error; in a well-designed loop it is driven toward zero.
+  see: [setpoint, steady-state-error]
+
+# ── transfer-functions ────────────────────────────────────────────────────
+
+- id: loop-gain
+  term: loop gain
+  aka: [loop transfer function, open-loop transfer function, "L(s)"]
+  kind: term
+  short: |
+    The product of every transfer function met going once around a feedback loop, $L(s) = C(s)G(s)$ for a controller $C$ and plant $G$ with an ideal sensor. Its value at $s = 0$ is the loop's DC gain.
+  long: |
+    Almost everything about a feedback loop can be read from $L(s)$. The closed loop is $T = L/(1+L)$ and the error is $S = 1/(1+L)$ times the setpoint, so where $|L|$ is large the output tracks the setpoint and disturbances are suppressed. The closed-loop poles are the roots of $1 + L(s) = 0$. In the frequency domain, the [[gain-margin]] and [[phase-margin]] are read from the [[bode-plot]] of $L(j\omega)$. "Loop gain" is also used loosely for the single number $L(0)$ or for an overall multiplying constant in $L$.
+  see: [closed-loop-transfer-function, sensitivity-function, dc-gain]
+
+- id: closed-loop-transfer-function
+  term: closed-loop transfer function
+  aka: [complementary sensitivity, "T(s)"]
+  kind: equation
+  short: |
+    The transfer function from setpoint to output once the loop is closed. For unity feedback, $T(s) = L/(1+L)$ with loop gain $L = CG$.
+  long: |
+    From $Y = L\,E$ and $E = R - Y$:
+
+    $$T(s) = \frac{Y(s)}{R(s)} = \frac{L(s)}{1 + L(s)}$$
+
+    With a sensor $H(s)$ in the feedback path it becomes $CG/(1 + CGH)$. Its poles, the roots of $1 + L(s) = 0$ (the characteristic equation), decide stability and the shape of the response; $T(0)$ is the steady-state output per unit step command. $T$ is also called the complementary sensitivity, because $S + T = 1$.
+  see: [loop-gain, sensitivity-function, unity-feedback]
+
+- id: dc-gain
+  term: DC gain
+  aka: [static gain, steady-state gain]
+  kind: term
+  short: |
+    The steady output of a stable system per unit of constant input: its transfer function evaluated at $s = 0$, $G(0)$. Setting $s = 0$ is the same as setting every time derivative to zero.
+  see: [transfer-function, final-value-theorem]
+
+- id: final-value-theorem
+  term: final value theorem
+  kind: theorem
+  short: |
+    If $y(t)$ settles to a limit, that limit is $\lim_{s\to0} sY(s)$. It gives steady-state values and errors without inverting a Laplace transform, but only for responses that actually settle.
+  long: |
+    $$\lim_{t\to\infty} y(t) = \lim_{s\to 0} s\,Y(s)$$
+
+    It follows from $\mathcal{L}\{\dot y\} = sY - y(0)$: as $s \to 0$ the left side tends to $\int_0^\infty \dot y\,dt = y(\infty) - y(0)$. For a unit step command to a unity-feedback loop it gives the steady-state error $e_\infty = 1/(1 + L(0))$, which is zero whenever the loop contains an integrator. **It is valid only if every pole of $sY(s)$ lies in the open left half-plane**; applied to an unstable system it returns a finite number that means nothing.
+  see: [dc-gain, steady-state-error, laplace-transform]
+
+- id: sensitivity-function
+  term: sensitivity function
+  aka: ["S(s)"]
+  kind: equation
+  short: |
+    $S(s) = 1/(1 + L(s))$: the transfer function from setpoint to error in a unity-feedback loop, and the factor by which feedback reduces output disturbances and the effect of plant changes.
+  long: |
+    Where the [[loop-gain]] is large, $S$ is small and the loop rejects disturbances and model errors; where $|L| \ll 1$, $S \approx 1$ and feedback does nothing. $S + T = 1$, so a loop cannot make both small at the same frequency. If the plant gain changes by a small fraction $\delta G/G$, the closed loop changes by $S\,\delta G/G$. This is the precise sense in which feedback makes a system insensitive to its own plant. A peak in $|S(j\omega)|$ well above 1 means a fragile loop, close to instability.
+  see: [closed-loop-transfer-function, loop-gain, disturbance]
+
+- id: unity-feedback
+  term: unity feedback
+  kind: term
+  short: |
+    A feedback loop whose sensor is taken as ideal (gain 1, no dynamics), so that the error is the setpoint minus the output. It is the standard form in which loops are analyzed.
+  see: [closed-loop-transfer-function, block-diagram]
+
+# ── stability-poles ───────────────────────────────────────────────────────
+
+- id: s-plane
+  term: s-plane
+  aka: [complex plane, pole-zero map]
+  kind: term
+  short: |
+    The complex plane of the Laplace variable $s = \sigma + j\omega$, on which poles and zeros are plotted. Poles in the left half give decaying behavior, poles in the right half growing behavior, and the imaginary axis is the border between them.
+  long: |
+    A pole at $s = p$ contributes $e^{pt}$ to a response, so its position determines a behavior. The real part is the decay ($\sigma < 0$) or growth ($\sigma > 0$) rate; the imaginary part is the oscillation frequency $\omega_d$. For a complex pair, the distance from the origin is the natural frequency $\omega_n$ and the cosine of the angle from the negative real axis is the damping ratio $\zeta$, so rays from the origin are lines of constant damping and circles are lines of constant $\omega_n$.
+  see: [pole, bibo-stability, dominant-poles]
+
+- id: bibo-stability
+  term: BIBO stability
+  aka: [bounded-input bounded-output stability, stable]
+  kind: term
+  short: |
+    A system is BIBO stable if every bounded input gives a bounded output. For a rational transfer function this holds exactly when every pole has a strictly negative real part.
+  see: [s-plane, marginal-stability, unstable-pole]
+
+- id: marginal-stability
+  term: marginal stability
+  aka: [marginally stable, neutral stability]
+  kind: term
+  short: |
+    No poles in the right half-plane, but at least one simple pole on the imaginary axis: the free response neither grows nor dies away (an integrator, an undamped oscillator). It is not BIBO stable, because a suitable bounded input makes the output grow without limit.
+  see: [bibo-stability, s-plane]
+
+- id: unstable-pole
+  term: unstable pole
+  aka: [right-half-plane pole, RHP pole]
+  kind: term
+  short: |
+    A pole with positive real part. Its term $e^{pt}$ grows from any disturbance; a real unstable pole at $+a$ doubles errors every $\ln 2 / a$. Feedback can move it to the left; canceling it with a zero cannot remove it.
+  see: [s-plane, time-to-double, bibo-stability]
+
+- id: routh-hurwitz-criterion
+  term: Routh–Hurwitz criterion
+  aka: [Routh criterion, Hurwitz criterion, Routh array]
+  kind: theorem
+  short: |
+    A test for whether every root of a polynomial lies in the left half-plane, using only its coefficients. For a quadratic: all coefficients the same sign. For a cubic $a_3s^3 + a_2s^2 + a_1s + a_0$ ($a_3 > 0$): all positive and $a_2a_1 > a_3a_0$.
+  long: |
+    Positive coefficients are necessary at every order, because a polynomial whose roots all lie in the left half-plane is a product of factors $(s + a)$ and $(s^2 + bs + c)$ with positive coefficients. They are sufficient only up to second order. For a cubic, the extra condition $a_2a_1 > a_3a_0$ follows from asking when a root pair sits on the imaginary axis: putting $s = j\omega$ gives $\omega^2 = a_0/a_2 = a_1/a_3$, the frequency at which the loop oscillates on the boundary. Higher orders use the Routh array, a table built from the coefficients whose first column must not change sign. Applied to $1 + L(s) = 0$, the criterion gives the range of gains for which a loop is stable.
+  see: [bibo-stability, characteristic-equation]
+
+- id: dominant-poles
+  term: dominant poles
+  aka: [dominant pole pair]
+  kind: term
+  short: |
+    The poles nearest the imaginary axis, whose slowly decaying terms shape most of a response. Poles roughly five or more times further left die out quickly and can usually be ignored in a first design.
+  see: [s-plane, settling-time]
+
+# ── pid-control ───────────────────────────────────────────────────────────
+
+- id: pid-controller
+  term: PID controller
+  aka: [PID, three-term controller, PI controller, PD controller]
+  kind: device
+  short: |
+    A controller whose command is a weighted sum of the error, its integral and its derivative: $u = K_p e + K_i\int e\,dt + K_d\,\dot e$, or $C(s) = K_p + K_i/s + K_d s$. Dropping terms gives P, PI and PD control.
+  long: |
+    $$C(s) = K_p + \frac{K_i}{s} + K_d\,s$$
+
+    The proportional term acts like a spring toward the setpoint, the derivative term like a damper (and an anticipator), and the integral term removes steady-state error by accumulating past error. Practical implementations add a [[derivative-filter]], apply the derivative to the measurement rather than the error to avoid a "kick" on setpoint steps, and include [[anti-windup]]. Also written in "standard form" $K_p\big(1 + \frac{1}{T_i s} + T_d s\big)$ with integral time $T_i = K_p/K_i$ and derivative time $T_d = K_d/K_p$. For a double integrator $\mu_c/s^2$, PD gives the characteristic equation $s^2 + \mu_c K_d s + \mu_c K_p = 0$, so $K_p = \omega_n^2/\mu_c$ and $K_d = 2\zeta\omega_n/\mu_c$.
+  see: [proportional-gain, integral-action, derivative-action]
+
+- id: proportional-gain
+  term: proportional gain
+  aka: [K_p, P gain]
+  kind: term
+  short: |
+    $K_p$: how much command a controller produces per unit of present error. Higher $K_p$ makes a loop faster and stiffer against disturbances, but on its own tends to make it oscillate.
+  see: [pid-controller]
+
+- id: integral-action
+  term: integral action
+  aka: [integral term, I term, reset]
+  kind: term
+  short: |
+    The part of a controller proportional to the accumulated error, $K_i\int e\,dt$. Because it keeps growing while any error persists, it drives the steady-state error to a constant setpoint or disturbance to zero. Too much of it destabilizes the loop.
+  see: [pid-controller, integral-windup, steady-state-error]
+
+- id: derivative-action
+  term: derivative action
+  aka: [derivative term, D term, rate feedback]
+  kind: term
+  short: |
+    The part of a controller proportional to the rate of change of the error (or of the measurement), $K_d\,\dot e$. It damps oscillation and anticipates where the error is heading, but amplifies high-frequency noise.
+  see: [pid-controller, derivative-filter, lead-compensation]
+
+- id: integral-windup
+  term: integral windup
+  aka: [windup, reset windup]
+  kind: term
+  short: |
+    The large overshoot that follows when a controller's integral keeps accumulating error while the actuator is saturated and cannot respond. The stored integral holds the actuator hard over long after the error has gone.
+  see: [anti-windup, actuator-saturation, integral-action]
+
+- id: anti-windup
+  term: anti-windup
+  kind: method
+  short: |
+    Any scheme that stops a controller's integral from accumulating while the actuator is saturated, for example by pausing integration (conditional integration) or by feeding back the difference between commanded and achieved actuator output (back-calculation).
+  see: [integral-windup]
+
+- id: steady-state-error
+  term: steady-state error
+  aka: [offset, static error]
+  kind: term
+  short: |
+    The error left once a stable loop has settled. For a unit step command in a unity-feedback loop it is $1/(1 + L(0))$: nonzero for proportional control of a plant without an integrator, zero once the loop contains one.
+  see: [final-value-theorem, integral-action, error-signal]
+
+- id: derivative-filter
+  term: derivative filter
+  aka: [filtered derivative]
+  kind: device
+  short: |
+    A low-pass filter on a controller's derivative term, $K_d s/(\tau_f s + 1)$: a true derivative below $1/\tau_f$, a constant gain $K_d/\tau_f$ above it, so that high-frequency sensor noise is not amplified without limit.
+  see: [derivative-action, low-pass-filter]
+
+# ── frequency-domain ──────────────────────────────────────────────────────
+
+- id: gain-margin
+  term: gain margin
+  aka: [GM]
+  kind: term
+  short: |
+    The factor by which a loop's gain could be multiplied before it goes unstable: $1/|L(j\omega_{180})|$, where $\omega_{180}$ is the frequency at which the loop's phase is $-180°$. Usually quoted in dB; designers want at least 6 dB.
+  see: [phase-margin, loop-gain, bode-plot]
+
+- id: phase-margin
+  term: phase margin
+  aka: [PM]
+  kind: term
+  short: |
+    How far a loop's phase is from $-180°$ at the crossover frequency, where $|L| = 1$: $\text{PM} = 180° + \angle L(j\omega_c)$. Designers aim for 45° to 60°. It is the extra phase lag, for instance from delay, the loop could absorb before oscillating.
+  long: |
+    $$\text{PM} = 180° + \angle L(j\omega_c), \qquad |L(j\omega_c)| = 1$$
+
+    A loop is on the edge of instability when $L(j\omega) = -1$. The phase margin measures how far it is from that point along the phase direction. For a loop dominated by a second-order pole pair, the damping ratio is roughly $\zeta \approx \text{PM}/100$ (PM in degrees, up to about 60°). A [[time-delay]] $T_d$ reduces it by $\omega_c T_d$ radians without moving $\omega_c$, so the delay a loop can tolerate is $\text{PM}/\omega_c$ (PM in radians).
+  see: [gain-margin, crossover-frequency, time-delay]
+
+- id: crossover-frequency
+  term: crossover frequency
+  aka: [gain crossover frequency, "ω_c"]
+  kind: term
+  short: |
+    The frequency $\omega_c$ at which the loop gain's magnitude is exactly 1 (0 dB). Below it feedback dominates, and above it feedback fades. It sets the loop's speed and is of the same order as its closed-loop bandwidth.
+  see: [phase-margin, control-bandwidth]
+
+- id: control-bandwidth
+  term: control bandwidth
+  aka: [closed-loop bandwidth, loop bandwidth]
+  kind: term
+  short: |
+    Roughly, the highest frequency a control loop can follow or reject: the frequency at which the closed-loop response has fallen by 3 dB, of the same order as the crossover frequency. A loop with bandwidth $\omega_b$ responds in a time of order $1/\omega_b$.
+  see: [crossover-frequency]
+
+- id: time-delay
+  term: time delay
+  aka: [transport delay, dead time, latency]
+  kind: term
+  short: |
+    A pure lag in time, $y(t) = u(t - T_d)$, with transfer function $e^{-sT_d}$. It leaves every sinusoid's amplitude alone but adds a phase lag $\omega T_d$ that grows with frequency, which is why latency limits how fast a control loop can be.
+  see: [phase-margin, feedback-control]
+
+- id: lead-compensation
+  term: lead compensation
+  aka: [lead compensator, phase lead]
+  kind: device
+  short: |
+    A controller term $(1 + s/z)/(1 + s/p)$ with $p > z$ that adds positive phase between $z$ and $p$, peaking at $\sqrt{zp}$. Placed at crossover it raises the phase margin; it is a filtered form of derivative action.
+  long: |
+    $$C(s) = K\,\frac{1 + s/z}{1 + s/p}, \qquad \sin\phi_{\max} = \frac{\alpha - 1}{\alpha + 1}, \quad \alpha = \frac{p}{z}$$
+
+    The maximum lead $\phi_{\max}$ occurs at $\omega = \sqrt{zp}$. The price is that the compensator's gain at high frequency is $\alpha$ times its gain at low frequency, which amplifies sensor noise. A PD controller with a [[derivative-filter]] is a lead compensator.
+  see: [derivative-action, phase-margin, loop-shaping]
+
+- id: nyquist-criterion
+  term: Nyquist criterion
+  aka: [Nyquist stability criterion, Nyquist plot]
+  kind: theorem
+  short: |
+    A closed-loop stability test from the curve of $L(j\omega)$ in the complex plane: the closed loop is stable when the curve encircles $-1$ counterclockwise once for each unstable pole of $L$, and for a stable $L$ not at all.
+  long: |
+    Plot $L(j\omega)$ for $\omega$ from $-\infty$ to $\infty$. If $N$ is the number of clockwise encirclements of the point $-1$ and $P$ the number of right-half-plane poles of $L$, the closed loop has $Z = N + P$ right-half-plane poles. Stability needs $Z = 0$. Gain and phase margins measure how close the curve passes to $-1$. The criterion follows from the argument principle of complex analysis; it handles time delays exactly, which pole-based tests cannot.
+  see: [gain-margin, phase-margin, loop-gain]
+
+- id: loop-shaping
+  term: loop shaping
+  kind: method
+  short: |
+    Designing a controller by shaping the Bode plot of the loop gain $L = CG$: large at low frequency for tracking and disturbance rejection, crossing 0 dB at about $-20$ dB/decade with adequate phase margin, and small at high frequency to ignore noise and unmodeled dynamics.
+  see: [loop-gain, lead-compensation, crossover-frequency]
+
+# ── state-feedback ────────────────────────────────────────────────────────
+
+- id: state-feedback
+  term: state feedback
+  aka: ["u = −Kx"]
+  kind: method
+  short: |
+    Control in which the input is a linear combination of all the state variables, $u = -K\mathbf{x}$. The closed loop becomes $\dot{\mathbf{x}} = (A - BK)\mathbf{x}$, whose eigenvalues are the closed-loop poles.
+  long: |
+    $$u = -K\mathbf{x} \quad\Longrightarrow\quad \dot{\mathbf{x}} = (A - BK)\,\mathbf{x}$$
+
+    For a controllable system, $K$ can put the eigenvalues of $A - BK$ anywhere ([[pole-placement]]); [[linear-quadratic-regulator|LQR]] chooses $K$ by minimizing a cost instead. For a second-order plant with state $[\theta, \dot\theta]$, state feedback is PD control on the measured angle and rate. When some states are not measured, they are replaced by estimates from a [[state-observer]].
+  see: [pole-placement, controllability, full-state-feedback]
+
+- id: full-state-feedback
+  term: full-state feedback
+  kind: term
+  short: |
+    State feedback that uses every state variable of the model, all assumed measured (or perfectly estimated). It gives complete freedom over the closed-loop poles of a controllable system.
+  see: [state-feedback, state-observer]
+
+- id: pole-placement
+  term: pole placement
+  aka: [eigenvalue assignment]
+  kind: method
+  short: |
+    Choosing feedback gains so that the closed-loop poles land at chosen locations: write the desired characteristic polynomial and match its coefficients with $\det(sI - A + BK)$. Possible for any locations if the system is controllable.
+  long: |
+    For the linearized inverted pendulum or rocket pitch, $\ddot\theta = \mu_\alpha\theta + \mu_c\delta$ with $\delta = -K_\theta\theta - K_\omega\dot\theta$, the closed-loop polynomial is $s^2 + \mu_c K_\omega s + (\mu_c K_\theta - \mu_\alpha)$. Matching $s^2 + 2\zeta\omega_n s + \omega_n^2$ gives
+
+    $$K_\theta = \frac{\omega_n^2 + \mu_\alpha}{\mu_c}, \qquad K_\omega = \frac{2\zeta\omega_n}{\mu_c}$$
+
+    Faster poles need larger gains and so more actuator; with actuator limits, the linear design holds only for small enough disturbances. For many states the gains come from Ackermann's formula or software.
+  see: [state-feedback, controllability]
+
+- id: controllability
+  term: controllability
+  aka: [controllable, controllability matrix]
+  kind: term
+  short: |
+    A system is controllable if its inputs can drive the state from anywhere to anywhere. Test: the matrix $[B\ \ AB\ \cdots\ A^{n-1}B]$ has full rank $n$. Controllability is exactly what makes arbitrary pole placement possible.
+  long: |
+    $$\mathcal{C} = \begin{bmatrix} B & AB & A^2B & \cdots & A^{n-1}B \end{bmatrix}, \qquad \operatorname{rank}\mathcal{C} = n$$
+
+    The columns are the directions in which the input can push the state immediately ($B$) and after the dynamics have acted ($AB$, $A^2B$, …). A classic uncontrollable system is two identical inverted pendulums on one cart: the difference between their angles obeys an equation with no input in it. An uncontrollable mode that is unstable can never be stabilized.
+  see: [observability, pole-placement, state-feedback]
+
+- id: observability
+  term: observability
+  aka: [observable, observability matrix]
+  kind: term
+  short: |
+    A system is observable if its full state can be worked out from the history of its measured outputs (and known inputs). Test, with measurements $y = H\mathbf{x}$: the matrix stacking $H, HA, \ldots, HA^{n-1}$ has full rank.
+  long: |
+    $$\mathcal{O} = \begin{bmatrix} H \\ HA \\ \vdots \\ HA^{n-1} \end{bmatrix}, \qquad \operatorname{rank}\mathcal{O} = n$$
+
+    Observability is the mirror image of [[controllability]] and is what makes a [[state-observer]] possible. A spacecraft with only rate gyros is not observable in attitude: a constant pointing error produces no change in the measured rate, so an absolute sensor such as a star tracker is also needed.
+  see: [controllability, state-observer]
+
+- id: state-observer
+  term: state observer
+  aka: [observer, estimator, Luenberger observer]
+  kind: device
+  short: |
+    An algorithm that estimates unmeasured states by running a model of the system alongside it and correcting the model's state in proportion to the difference between actual and predicted measurements.
+  long: |
+    $$\dot{\hat{\mathbf{x}}} = A\hat{\mathbf{x}} + Bu + \mathbf{l}\,(y - H\hat{\mathbf{x}})$$
+
+    The estimation error obeys $\dot{\mathbf{e}} = (A - \mathbf{l}H)\mathbf{e}$, so the gain $\mathbf{l}$ sets how fast the estimate converges; observer poles are typically a few times faster than the controller's. For a linear model, feeding back $u = -K\hat{\mathbf{x}}$ gives closed-loop poles that are those of the controller and the observer together (the separation principle). With noisy sensors, the optimal observer is the [[kalman-filter]].
+  see: [observability, kalman-filter, state-feedback]

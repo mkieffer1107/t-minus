@@ -1,0 +1,8 @@
+{"id": "gnc-architecture", "path": "content/11-gnc/01-gnc-architecture.md", "prev": "content/10-orbits/16-lab-orbit-sandbox.md", "note": "A previous writer was stopped partway through this lesson, so some of it may already be in the new voice and some still in the old. Finish the job without throwing away good work: keep the parts already in the new voice, editing them only where needed for the lesson to read as one piece, and convert what is still in the old voice. Compare with the original in docs/rewrite/baseline/<path> to make sure nothing was lost."}
+{"id": "state-feedback", "path": "content/09-control/07-state-feedback.md", "prev": "content/09-control/06-frequency-domain.md", "note": ""}
+{"id": "orbital-elements", "path": "content/10-orbits/04-orbital-elements.md", "prev": "content/10-orbits/03-vis-viva.md", "note": ""}
+{"id": "inertial-navigation", "path": "content/11-gnc/02-inertial-navigation.md", "prev": "content/11-gnc/01-gnc-architecture.md", "note": ""}
+{"id": "em-waves", "path": "content/12-comms/01-em-waves.md", "prev": "content/11-gnc/09-entry-guidance.md", "note": ""}
+{"id": "deep-space-network", "path": "content/12-comms/09-deep-space-network.md", "prev": "content/12-comms/08-link-budget.md", "note": ""}
+{"id": "orbital-data-centers", "path": "content/13-systems/03-orbital-data-centers.md", "prev": "content/13-systems/02-space-power.md", "note": ""}
+{"id": "where-next", "path": "content/14-capstone/07-where-next.md", "prev": "content/14-capstone/06-capstone-design.md", "note": ""}

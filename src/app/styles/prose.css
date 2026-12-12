@@ -1,0 +1,488 @@
+/* Lesson text and the blocks that live inside it.
+ * Blocks are told apart by a small pixel label and by their structure (a box, a rule beside, rules above and below),
+ * never by tinted backgrounds. */
+
+.prose {
+  font-family: var(--font-body);
+  font-size: 1.16rem;
+  line-height: 1.72;
+  color: var(--text);
+  font-optical-sizing: auto;
+  hanging-punctuation: first;
+}
+/* Text keeps the measure; figures and tables may run a little wider. In a lesson the sections span the column. */
+.prose > *,
+.lesson-section > * { max-width: var(--measure); margin-left: auto; margin-right: auto; }
+.prose > .lesson-section { max-width: none; }
+.prose > .widget-host,
+.prose > .table-wrap,
+.prose > .figure,
+.lesson-section > .widget-host,
+.lesson-section > .table-wrap,
+.lesson-section > .figure { max-width: calc(var(--measure) + 6rem); }
+
+.prose p { margin: 1.05em auto; }
+.prose h3 {
+  font: 600 1.24rem/1.3 var(--font-display);
+  margin: 2.1em auto 0.5em;
+}
+.prose h4 {
+  font: 600 1.04rem/1.35 var(--font-display);
+  font-style: italic;
+  color: var(--text);
+  margin: 1.8em auto 0.3em;
+}
+.prose strong { font-weight: 640; color: var(--text); }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { padding-left: 1.35em; margin: 1em auto; }
+.prose li { margin: 0.35em 0; padding-left: 0.2em; }
+.prose li > p { margin: 0.3em 0; }
+.prose li::marker { color: var(--text-3); }
+.prose blockquote {
+  margin: 1.4em auto;
+  padding: 0 0 0 1.1em;
+  border-left: 1px solid var(--border-2);
+  color: var(--text-2);
+  font-style: italic;
+}
+.prose hr { border: 0; border-top: 1px solid var(--border); margin: 2.4em auto; }
+.prose code {
+  font: 400 0.84em var(--font-mono);
+  padding: 0.08em 0.3em;
+  border-radius: var(--radius-s);
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+}
+.code-block {
+  margin: 1.5em auto;
+  padding: 0.95em 1.1em;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  position: relative;
+}
+.code-block code { all: unset; font-family: var(--font-mono); white-space: pre; }
+.code-block[data-lang]::after {
+  content: attr(data-lang);
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  font: 400 0.66rem/1 var(--font-pixel);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.ext-link, .lesson-link, .term-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--accent) 35%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.ext-link:hover, .lesson-link:hover, .term-link:hover { text-decoration-color: currentColor; }
+
+/* The small pixel label every block carries. */
+.think-head,
+.example-label,
+.example-sublabel,
+.details-label,
+.callout-label,
+.think-mine-label,
+.widget-error-label {
+  font: 400 0.72rem/1.2 var(--font-pixel);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ───────── maths ───────── */
+.katex { font-size: 1.04em; }
+.math-inline { white-space: nowrap; }
+.math-block {
+  margin: 1.6em auto;
+  padding: 0.35em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-2) transparent;
+}
+.math-block .katex-display { margin: 0; }
+.math-block::-webkit-scrollbar { height: 4px; }
+.math-block::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 2px; }
+
+/* ───────── tables: rules above, below and under the head ───────── */
+.table-wrap { margin: 1.8em auto; overflow-x: auto; }
+.table-wrap table {
+  border-collapse: collapse;
+  margin: 0 auto;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  border-top: 1px solid var(--text-2);
+  border-bottom: 1px solid var(--text-2);
+}
+.table-wrap th {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text);
+  text-align: left;
+  padding: 0.55em 1em;
+  border-bottom: 1px solid var(--border-2);
+  white-space: nowrap;
+}
+.table-wrap td {
+  padding: 0.45em 1em;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+.table-wrap tbody tr:last-child td { border-bottom: 0; }
+
+/* ───────── glossary terms ───────── */
+.term {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--text-3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s, color 0.15s;
+}
+.term:hover, .term[data-open] { text-decoration-color: var(--accent); color: var(--accent); }
+.term:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-s); }
+.term-pop {
+  position: fixed;
+  z-index: 90;
+  width: min(360px, calc(100vw - 24px));
+  padding: 0.8rem 0.95rem 0.7rem;
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-pop);
+  font-family: var(--font-ui);
+  animation: fade-in 0.12s ease-out;
+}
+.term-pop-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; }
+.term-pop-name { font: 600 1.02rem/1.25 var(--font-display); color: var(--text); }
+.term-pop-kind { font: 400 0.66rem/1 var(--font-pixel); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); white-space: nowrap; }
+.term-pop-aka { font-size: 0.76rem; color: var(--text-3); margin-top: 0.15rem; }
+.term-pop-body { margin-top: 0.45rem; }
+/* A glossary entry's formula, on its own line; a wide one scrolls sideways inside it. */
+.term-formula { min-width: 0; max-width: 100%; color: var(--text); }
+.term-formula .math-block { margin: 0; padding: 0.3em 0 0.4em; }
+.term-formula[data-more="right"] .math-block { mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
+.term-formula[data-more="left"] .math-block { mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent); }
+.term-formula[data-more="both"] .math-block { mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }
+.term-pop-formula { margin-top: 0.45rem; }
+.term-pop-formula .katex { font-size: 1em; }
+.term-pop-formula + .term-pop-body { margin-top: 0.5rem; }
+.term-pop-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.76rem;
+}
+.term-pop-intro { color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.term-pop-intro:hover { color: var(--text); }
+.term-pop-more { color: var(--accent); white-space: nowrap; }
+.term-pop-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.prose-compact { font: 400 0.88rem/1.55 var(--font-ui); color: var(--text-2); }
+.prose-compact p { margin: 0.45em 0; }
+.prose-compact p:first-child { margin-top: 0; }
+.prose-compact p:last-child { margin-bottom: 0; }
+.prose-compact .math-block { margin: 0.6em 0; }
+.prose-compact ul, .prose-compact ol { padding-left: 1.2em; margin: 0.4em 0; }
+.prose-compact strong { color: var(--text); font-weight: 600; }
+
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes reveal { from { opacity: 0; } }
+
+/* ───────── stop and think: a hairline box ───────── */
+.think {
+  margin: 2.2em auto;
+  padding: 0.9rem 1.2rem 1.05rem;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+}
+.think-q > :first-child { margin-top: 0.35em; }
+.think-q > :last-child { margin-bottom: 0.4em; }
+.think-actions { margin-top: 0.8rem; font-family: var(--font-ui); }
+.think-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; }
+.think-btn {
+  padding: 0.42rem 0.8rem;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: 500 0.85rem/1.2 var(--font-ui);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.think-btn:hover { border-color: var(--text); }
+.think-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.think-jot, .selfgrade-text {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.7rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-2);
+  background: var(--bg);
+  color: var(--text);
+  font: 400 0.95rem/1.5 var(--font-ui);
+  resize: vertical;
+}
+.think-jot::placeholder, .selfgrade-text::placeholder { color: var(--text-3); }
+.think-jot:focus, .selfgrade-text:focus { outline: none; border-color: var(--accent); }
+.think-a {
+  margin-top: 0.9rem;
+  padding-top: 0.15rem;
+  border-top: 1px dashed var(--border-2);
+  animation: reveal 0.18s ease-out;
+}
+.think-a > :last-child { margin-bottom: 0; }
+.think-mine {
+  margin: 0.8rem 0 0.2rem;
+  padding: 0 0 0 0.8rem;
+  border-left: 1px solid var(--border-2);
+  font: 400 0.92rem/1.5 var(--font-ui);
+  color: var(--text-2);
+  white-space: pre-wrap;
+}
+.think-mine-label { display: block; margin-bottom: 0.2rem; }
+
+/* ───────── worked example: an ink rule above, a hairline below ───────── */
+.example {
+  margin: 2.4em auto;
+  padding: 0.75rem 0 0.9rem;
+  border-top: 1px solid var(--text);
+  border-bottom: 1px solid var(--border-2);
+}
+.example-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+.example-title { font: 600 1.06rem/1.3 var(--font-display); }
+.example-body > :first-child { margin-top: 0.6em; }
+.example-body > :last-child { margin-bottom: 0.2em; }
+.example-gate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 1.1rem;
+  margin-top: 0.8rem;
+  font: 400 0.84rem/1.4 var(--font-ui);
+  color: var(--text-3);
+}
+.example-gate .link-btn { color: var(--text); }
+.example-solution {
+  margin-top: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border-2);
+  animation: reveal 0.18s ease-out;
+}
+.example-solution > .example-sublabel + * { margin-top: 0.4em; }
+.example-solution > :last-child { margin-bottom: 0.2em; }
+
+/* ───────── callouts ─────────
+ * note, intuition, rule: a hairline beside the text.  warning: the same rule in red.
+ * key: a hairline box.  recap: a rule above.  aside: smaller, greyer, like a margin note.
+ * sim, bench: labelled boxes (labs). */
+.callout {
+  margin: 1.9em auto;
+  padding: 0.1rem 0 0.15rem 1.15rem;
+  border-left: 1px solid var(--border-2);
+}
+.callout-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.75rem; }
+.callout-title { font: 600 1rem/1.3 var(--font-display); color: var(--text); }
+.callout-body > :first-child { margin-top: 0.35em; }
+.callout-body > :last-child { margin-bottom: 0; }
+
+.callout[data-kind="warning"] { border-left-color: var(--bad); }
+.callout[data-kind="warning"] .callout-label { color: var(--bad); }
+
+.callout[data-kind="key"],
+.callout[data-kind="sim"],
+.callout[data-kind="bench"] {
+  padding: 0.8rem 1.15rem 0.95rem;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+}
+.callout[data-kind="key"] .callout-label { color: var(--accent); }
+
+.callout[data-kind="recap"] {
+  padding: 0.75rem 0 0;
+  border-left: 0;
+  border-top: 1px solid var(--border-2);
+}
+.callout[data-kind="recap"] .callout-body ul { padding-left: 1.1em; }
+
+.callout[data-kind="aside"] {
+  border-left-color: var(--border);
+  font-size: 0.92em;
+  line-height: 1.62;
+  color: var(--text-2);
+}
+.callout[data-kind="aside"] .callout-body strong { color: var(--text-2); }
+
+/* ───────── collapsible derivation: rules above and below ───────── */
+.details {
+  margin: 1.8em auto;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.details summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  cursor: pointer;
+  list-style: none;
+  font: 500 0.9rem/1.35 var(--font-ui);
+  color: var(--text-2);
+  user-select: none;
+}
+.details summary::-webkit-details-marker { display: none; }
+.details summary:hover { color: var(--text); }
+.details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.details-chevron { flex: none; color: var(--text-3); transition: transform 0.15s; }
+.details summary { align-items: baseline; }
+.details-chevron { align-self: center; }
+.details-title { color: var(--text); font: 500 1rem/1.35 var(--font-body); }
+.details[open] .details-chevron { transform: rotate(90deg); }
+.details-body { padding: 0 0 0.9rem 1.4rem; }
+.details-body > :first-child { margin-top: 0.3em; }
+.details-body > :last-child { margin-bottom: 0.3em; }
+
+/* ───────── figures & widget host ───────── */
+.figure { margin: 2.2em auto; text-align: center; }
+.figure-svg svg { max-width: 100%; height: auto; color: var(--text-2); }
+.figure img { max-width: 100%; border-radius: var(--radius); }
+/*
+ * Static illustrations (SVG files under content/<part>/figures/, inlined into the page) are drawn
+ * with these classes, so that every drawing in the book is inked the same way and follows the theme.
+ * See AUTHORING.md, "Static illustrations".
+ */
+.figure-svg svg { font-family: var(--font-ui); font-size: 11.5px; overflow: visible; }
+.figure-svg .ink { stroke: var(--text); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.figure-svg .thin { stroke: var(--text-2); stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
+.figure-svg .faint { stroke: var(--text-3); stroke-width: 0.7; stroke-linecap: round; stroke-linejoin: round; }
+/*
+ * A line is unfilled unless the element says otherwise: a fill class below, or its own fill="url(#…)" for
+ * hatching. :where() keeps this default weaker than the fill classes, so "tone1 ink" is filled and outlined.
+ */
+.figure-svg :where(.ink, .thin, .faint):where(:not([fill])) { fill: none; }
+.figure-svg .dash { stroke-dasharray: 4 3; }
+.figure-svg .dot { stroke-dasharray: 0.01 3.2; stroke-linecap: round; }
+.figure-svg .paper { fill: var(--bg); }
+.figure-svg .tone1 { fill: var(--surface-2); }
+.figure-svg .tone2 { fill: var(--surface-3); }
+.figure-svg .solid { fill: var(--text); stroke: none; }
+.figure-svg .c1 { stroke: var(--w-1); } .figure-svg .c2 { stroke: var(--w-2); } .figure-svg .c3 { stroke: var(--w-3); }
+.figure-svg .c4 { stroke: var(--w-4); } .figure-svg .c5 { stroke: var(--w-5); } .figure-svg .c6 { stroke: var(--w-6); }
+.figure-svg .f1 { fill: var(--w-1); } .figure-svg .f2 { fill: var(--w-2); } .figure-svg .f3 { fill: var(--w-3); }
+.figure-svg .f4 { fill: var(--w-4); } .figure-svg .f5 { fill: var(--w-5); } .figure-svg .f6 { fill: var(--w-6); }
+.figure-svg .wash { fill-opacity: 0.14; }
+.figure-svg text { fill: var(--text-2); stroke: none; }
+.figure-svg text.strong { fill: var(--text); font-weight: 600; }
+.figure-svg text.quiet { fill: var(--text-3); }
+.figure-svg text.t1 { fill: var(--w-1); } .figure-svg text.t2 { fill: var(--w-2); } .figure-svg text.t3 { fill: var(--w-3); }
+.figure-svg text.num { font-family: var(--font-mono); font-size: 10.5px; }
+.figure-svg text.sym { font-family: var(--font-body); font-style: italic; font-size: 13px; }
+/* The same emphasis inside a label: <tspan class="sym">, "num", "strong", "quiet", "t1"… */
+.figure-svg tspan.sym { font-family: var(--font-body); font-style: italic; font-size: 1.1em; }
+.figure-svg tspan.num { font-family: var(--font-mono); }
+.figure-svg tspan.strong { fill: var(--text); font-weight: 600; }
+.figure-svg tspan.quiet { fill: var(--text-3); }
+.figure-svg tspan.t1 { fill: var(--w-1); } .figure-svg tspan.t2 { fill: var(--w-2); } .figure-svg tspan.t3 { fill: var(--w-3); }
+.figure-svg text.tag { font-family: var(--font-pixel); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--text-3); }
+
+/* On a phone a 680-unit drawing would shrink its labels to about 6 px: keep it readable and let it scroll sideways inside its own frame. */
+@media (max-width: 640px) {
+  .figure-svg { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .figure-svg svg { min-width: 33rem; }
+  /* Say so, or the right-hand part of the drawing looks cut off. */
+  .figure:has(.figure-svg)::before {
+    content: "Swipe sideways to see the whole drawing";
+    display: block;
+    margin-bottom: 0.4rem;
+    text-align: left;
+    font: 400 0.68rem/1.2 var(--font-pixel);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+}
+
+.figure figcaption {
+  margin-top: 0.6rem;
+  font: 400 0.84rem/1.5 var(--font-ui);
+  color: var(--text-3);
+}
+.widget-host { margin: 2.4em auto; }
+
+/*
+ * Figures are numbered through a lesson, as in a book: FIG 4.2.1. The lesson page writes the number
+ * on each plain figure (data-num); a lab's bench or simulator keeps its own label, and outside a
+ * lesson (the figure gallery) there is no number, so the label stays a bare FIG.
+ */
+.lesson .w-kicker[data-fig][data-num]::after { content: "\00a0" attr(data-num); }
+.lesson figure.figure figcaption[data-num]::before {
+  content: "Fig\00a0" attr(data-num);
+  margin-right: 0.7em;
+  font: 400 0.72rem/1 var(--font-pixel);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.widget-host .w-figure { margin: 0; }
+/* Landing on an interactive figure from a link (the Figures page): its frame, opaque, would hide the
+   page's brief tint (base.css, [data-returned]), so the frame's rule takes the accent for a moment instead. */
+.widget-host[data-returned] { animation: none; }
+.widget-host[data-returned] .w-figure { animation: returned-frame 1.6s var(--ease, ease-out) both; }
+@keyframes returned-frame {
+  0%, 40% { border-color: var(--accent); }
+  100% { border-color: var(--border); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .widget-host[data-returned] .w-figure { animation: none; }
+}
+.widget-skeleton {
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  color: var(--text-3);
+  font: 400 0.72rem/1 var(--font-pixel);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.widget-error {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-2);
+  border-left-color: var(--bad);
+  border-radius: var(--radius);
+  color: var(--text-2);
+  font: 400 0.86rem/1.5 var(--font-ui);
+}
+.widget-error-label { color: var(--bad); }
+.widget-error-action {
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

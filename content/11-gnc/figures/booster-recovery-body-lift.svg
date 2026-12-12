@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <title>Left: a booster stage falling engines-first, its body tilted by a small angle of attack alpha from the vertical velocity v. Grid fins stick out at the trailing upper end. From the center, drag D points up, weight mg points down, and lift L points sideways. Near terminal speed D is about mg, so the sideways push is about L over D times mg. Right: a grid fin face-on, a rectangular frame filled with a lattice of small cells, on a hinge that rotates it to steer and folds it flat against the body for ascent.</title>
+  <defs>
+    <marker id="brbl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="brbl-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="brbl-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <text x="20" y="22" class="tag">falling engines-first</text>
+  <text x="400" y="22" class="tag">a grid fin, face-on</text>
+
+  <line x1="200" y1="34" x2="200" y2="290" class="faint dash"/>
+  <g transform="rotate(10 200 150)">
+    <rect x="188" y="50" width="24" height="200" class="paper ink"/>
+    <rect x="188" y="50" width="24" height="200" class="tone1"/>
+    <rect x="172" y="58" width="16" height="12" class="paper ink"/>
+    <rect x="212" y="58" width="16" height="12" class="paper ink"/>
+    <path d="M192,250 L208,250 L210,262 L190,262 z" class="tone2 ink"/>
+    <line x1="200" y1="30" x2="200" y2="50" class="thin dash"/>
+  </g>
+  <path d="M200,44 A106,106 0 0 1 218.4,45.6" class="thin"/>
+  <text x="206" y="36" class="sym">α</text>
+
+  <line x1="200" y1="150" x2="200" y2="78" class="ink" marker-end="url(#brbl-ah)"/>
+  <text x="208" y="94" class="sym">D</text>
+  <line x1="200" y1="150" x2="200" y2="222" class="ink" marker-end="url(#brbl-ah)"/>
+  <text x="208" y="216" class="sym">mg</text>
+  <line x1="200" y1="150" x2="144" y2="150" class="ink c1" marker-end="url(#brbl-ah1)"/>
+  <text x="156" y="142" class="sym t1">L</text>
+  <circle cx="200" cy="150" r="2.5" class="solid"/>
+  <line x1="300" y1="80" x2="300" y2="150" class="ink c2" marker-end="url(#brbl-ah2)"/>
+  <text x="308" y="120" class="sym t2">v</text>
+
+  <line x1="182" y1="64" x2="90" y2="46" class="thin"/>
+  <text x="84" y="50" text-anchor="end">grid fins,</text>
+  <text x="84" y="64" text-anchor="end">trailing end</text>
+  <line x1="188" y1="258" x2="96" y2="268" class="thin"/>
+  <text x="90" y="272" text-anchor="end">engines lead</text>
+
+  <text x="240" y="230" class="quiet">near terminal speed</text>
+  <text x="240" y="245"><tspan font-style="italic">D</tspan> ≈ <tspan font-style="italic">mg</tspan>, so the sideways</text>
+  <text x="240" y="260">push is <tspan font-style="italic">L</tspan> ≈ (<tspan font-style="italic">L</tspan>/<tspan font-style="italic">D</tspan>) <tspan font-style="italic">mg</tspan></text>
+  <text x="20" y="312" class="quiet">angle of attack drawn larger than life</text>
+  <rect x="430" y="60" width="170" height="120" class="tone1 ink"/>
+  <line x1="454.3" y1="60" x2="454.3" y2="180" class="thin"/>
+  <line x1="478.6" y1="60" x2="478.6" y2="180" class="thin"/>
+  <line x1="502.9" y1="60" x2="502.9" y2="180" class="thin"/>
+  <line x1="527.1" y1="60" x2="527.1" y2="180" class="thin"/>
+  <line x1="551.4" y1="60" x2="551.4" y2="180" class="thin"/>
+  <line x1="575.7" y1="60" x2="575.7" y2="180" class="thin"/>
+  <line x1="430" y1="84" x2="600" y2="84" class="thin"/>
+  <line x1="430" y1="108" x2="600" y2="108" class="thin"/>
+  <line x1="430" y1="132" x2="600" y2="132" class="thin"/>
+  <line x1="430" y1="156" x2="600" y2="156" class="thin"/>
+  <rect x="501" y="180" width="28" height="18" class="tone2 ink"/>
+  <circle cx="515" cy="189" r="3" class="paper ink"/>
+  <line x1="531" y1="189" x2="559" y2="200" class="thin"/>
+  <text x="563" y="206">hinge to the body:</text>
+  <text x="563" y="220" class="quiet">rotates to steer,</text>
+  <text x="563" y="234" class="quiet">folds flat for ascent</text>
+  <text x="430" y="270">a lattice of small cells,</text>
+  <text x="430" y="285">open to the airflow</text>
+</svg>

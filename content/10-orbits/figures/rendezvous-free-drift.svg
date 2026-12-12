@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230">
+  <title>Three paths in the target's rotating frame, drawn to one scale, with the direction of flight to the right and up away from the Earth. A chaser in a circular orbit a distance delta-x below the target slides steadily ahead, by 3 pi delta-x each orbit. A chaser pushed forward from the target climbs to 4 delta-v over n above it and, one orbit later, is back at the target's height but 6 pi delta-v over n behind. A chaser pushed radially upward traces a closed ellipse twice as long as it is high and returns to the target after one orbit.</title>
+  <defs>
+    <marker id="cwd-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="cwd-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="cwd-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+
+  <!-- axes of the target's frame -->
+  <line x1="36" y1="120" x2="648" y2="120" class="faint" marker-end="url(#cwd-ah)"/>
+  <text x="648" y="110" text-anchor="end" class="quiet">V-bar, y: direction of flight</text>
+  <line x1="430" y1="196" x2="430" y2="22" class="faint" marker-end="url(#cwd-ah)"/>
+  <text x="438" y="28" class="quiet">R-bar, x: up</text>
+
+  <!-- prograde push -->
+  <path d="M430.0,120.0 L430.9,120.0 L431.9,119.8 L432.8,119.6 L433.7,119.2 L434.5,118.8 L435.3,118.2 L436.0,117.6 L436.7,116.9 L437.2,116.1 L437.7,115.2 L438.1,114.2 L438.4,113.1 L438.6,112.0 L438.6,110.8 L438.5,109.5 L438.3,108.1 L437.9,106.7 L437.4,105.2 L436.7,103.6 L435.8,102.0 L434.8,100.3 L433.6,98.6 L432.2,96.9 L430.6,95.1 L428.9,93.3 L426.9,91.5 L424.8,89.6 L422.4,87.8 L419.9,85.9 L417.2,84.0 L414.3,82.1 L411.1,80.2 L407.8,78.4 L404.3,76.5 L400.6,74.7 L396.7,72.9 L392.6,71.1 L388.3,69.4 L383.9,67.7 L379.3,66.0 L374.5,64.4 L369.5,62.8 L364.4,61.3 L359.1,59.9 L353.7,58.5 L348.1,57.2 L342.4,56.0 L336.6,54.9 L330.7,53.8 L324.6,52.8 L318.5,51.9 L312.3,51.1 L305.9,50.4 L299.6,49.8 L293.1,49.2 L286.6,48.8 L280.1,48.4 L273.5,48.2 L266.9,48.0 L260.4,48.0 L253.8,48.0 L247.2,48.2 L240.6,48.4 L234.1,48.8 L227.6,49.2 L221.1,49.8 L214.8,50.4 L208.4,51.1 L202.2,51.9 L196.1,52.8 L190.0,53.8 L184.1,54.9 L178.3,56.0 L172.6,57.2 L167.0,58.5 L161.6,59.9 L156.3,61.3 L151.2,62.8 L146.2,64.4 L141.5,66.0 L136.8,67.7 L132.4,69.4 L128.1,71.1 L124.0,72.9 L120.1,74.7 L116.4,76.5 L112.9,78.4 L109.6,80.2 L106.5,82.1 L103.5,84.0 L100.8,85.9 L98.3,87.8 L95.9,89.6 L93.8,91.5 L91.8,93.3 L90.1,95.1 L88.5,96.9 L87.1,98.6 L85.9,100.3 L84.9,102.0 L84.0,103.6 L83.4,105.2 L82.8,106.7 L82.4,108.1 L82.2,109.5 L82.1,110.8 L82.2,112.0 L82.3,113.1 L82.6,114.2 L83.0,115.2 L83.5,116.1 L84.0,116.9 L84.7,117.6 L85.4,118.2 L86.2,118.8 L87.0,119.2 L87.9,119.6 L88.8,119.8 L89.8,120.0 L90.7,120.0" class="ink c1"/>
+  <line x1="266" y1="48" x2="250" y2="48" class="ink c1" marker-end="url(#cwd-ah1)"/>
+  <line x1="260.4" y1="116" x2="260.4" y2="52" class="thin dash"/>
+  <text x="266" y="92" class="sym">4Δv/n</text>
+  <text x="260" y="34" text-anchor="middle" class="t1">prograde push: climbs, then falls behind</text>
+  <circle cx="90.7" cy="120" r="3" class="solid"/>
+  <text x="44" y="142">one orbit later,</text>
+  <text x="44" y="158">6πΔv/n behind</text>
+
+  <!-- radial push -->
+  <path d="M430.0,120.0 L429.9,118.7 L429.6,117.5 L429.2,116.3 L428.6,115.0 L427.8,113.8 L426.9,112.7 L425.8,111.5 L424.5,110.5 L423.1,109.4 L421.6,108.4 L419.9,107.5 L418.1,106.6 L416.2,105.8 L414.1,105.1 L412.0,104.4 L409.8,103.8 L407.5,103.3 L405.1,102.9 L402.7,102.5 L400.3,102.3 L397.8,102.1 L395.3,102.0 L392.7,102.0 L390.2,102.1 L387.7,102.3 L385.3,102.5 L382.9,102.9 L380.5,103.3 L378.2,103.8 L376.0,104.4 L373.9,105.1 L371.8,105.8 L369.9,106.6 L368.1,107.5 L366.4,108.4 L364.9,109.4 L363.5,110.5 L362.2,111.5 L361.1,112.7 L360.2,113.8 L359.4,115.0 L358.8,116.3 L358.4,117.5 L358.1,118.7 L358.0,120.0 L358.1,121.3 L358.4,122.5 L358.8,123.7 L359.4,125.0 L360.2,126.2 L361.1,127.3 L362.2,128.5 L363.5,129.5 L364.9,130.6 L366.4,131.6 L368.1,132.5 L369.9,133.4 L371.8,134.2 L373.9,134.9 L376.0,135.6 L378.2,136.2 L380.5,136.7 L382.9,137.1 L385.3,137.5 L387.7,137.7 L390.2,137.9 L392.7,138.0 L395.3,138.0 L397.8,137.9 L400.3,137.7 L402.7,137.5 L405.1,137.1 L407.5,136.7 L409.8,136.2 L412.0,135.6 L414.1,134.9 L416.2,134.2 L418.1,133.4 L419.9,132.5 L421.6,131.6 L423.1,130.6 L424.5,129.5 L425.8,128.5 L426.9,127.3 L427.8,126.2 L428.6,125.0 L429.2,123.7 L429.6,122.5 L429.9,121.3 L430.0,120.0
+half 358.0,120.0 rad top 394.0,102.0" class="ink c2"/>
+  <line x1="388" y1="138" x2="400" y2="138" class="ink c2" marker-end="url(#cwd-ah2)"/>
+  <text x="330" y="172" text-anchor="middle" class="t2">radial push: closed 2 : 1</text>
+  <text x="330" y="188" text-anchor="middle" class="t2">ellipse, no drift</text>
+
+  <!-- lower circular orbit -->
+  <line x1="430" y1="138" x2="606" y2="138" class="ink" marker-end="url(#cwd-ah)"/>
+  <circle cx="430" cy="138" r="2.5" class="solid"/>
+  <text x="530" y="160" text-anchor="middle">circular orbit Δx below:</text>
+  <text x="530" y="176" text-anchor="middle">3πΔx ahead each orbit</text>
+
+  <!-- target -->
+  <rect x="425" y="115" width="10" height="10" class="paper ink"/>
+  <text x="446" y="111" class="strong">target</text>
+
+  <!-- toward the Earth -->
+  <line x1="620" y1="190" x2="620" y2="218" class="thin" marker-end="url(#cwd-ah)"/>
+  <text x="612" y="212" text-anchor="end" class="quiet">toward the Earth</text>
+  <text x="44" y="218" class="quiet">same scale both ways; Δx = Δv/n</text>
+</svg>

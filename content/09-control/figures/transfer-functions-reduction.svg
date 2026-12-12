@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+  <title>Three rows show the test rocket's pitch loop being reduced. Row 1: the setpoint enters a summing junction, then three boxes in series, the PD controller K_p plus K_d s, the actuator 1 over (tau_a s plus 1), and the rocket mu_c over s squared, with the output fed back to the junction and subtracted. Row 2: the three boxes have been multiplied into one box, the loop gain L of s, still inside the feedback loop. Row 3: the loop has been closed, leaving a single box L over (1 plus L) from setpoint to output.</title>
+  <defs>
+    <marker id="tfrd-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <!-- row 1 -->
+  <text x="20" y="22" class="tag">1 · the loop as drawn</text>
+  <text x="28" y="62" class="sym">r</text>
+  <line x1="38" y1="66" x2="79" y2="66" class="ink" marker-end="url(#tfrd-ah)"/>
+  <circle cx="90" cy="66" r="11" class="paper ink"/>
+  <text x="73" y="88" class="strong">−</text>
+  <line x1="101" y1="66" x2="128" y2="66" class="ink" marker-end="url(#tfrd-ah)"/>
+  <rect x="128" y="44" width="122" height="44" rx="3" class="paper ink"/>
+  <text x="189" y="71" text-anchor="middle" class="sym">K<tspan dy="3" font-size="9">p</tspan><tspan dy="-3"> + K</tspan><tspan dy="3" font-size="9">d</tspan><tspan dy="-3"> s</tspan></text>
+  <text x="189" y="104" text-anchor="middle" class="quiet">controller</text>
+  <line x1="250" y1="66" x2="276" y2="66" class="ink" marker-end="url(#tfrd-ah)"/>
+  <rect x="276" y="44" width="104" height="44" rx="3" class="paper ink"/>
+  <text x="328" y="61" text-anchor="middle" class="sym">1</text>
+  <line x1="296" y1="66" x2="360" y2="66" class="thin"/>
+  <text x="328" y="82" text-anchor="middle" class="sym">τ<tspan dy="3" font-size="9">a</tspan><tspan dy="-3">s + 1</tspan></text>
+  <text x="328" y="104" text-anchor="middle" class="quiet">actuator</text>
+  <line x1="380" y1="66" x2="406" y2="66" class="ink" marker-end="url(#tfrd-ah)"/>
+  <rect x="406" y="44" width="70" height="44" rx="3" class="tone1 ink"/>
+  <text x="441" y="61" text-anchor="middle" class="sym">μ<tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> </tspan></text>
+  <line x1="424" y1="66" x2="458" y2="66" class="thin"/>
+  <text x="441" y="82" text-anchor="middle" class="sym">s²</text>
+  <text x="441" y="104" text-anchor="middle" class="quiet">rocket</text>
+  <line x1="476" y1="66" x2="536" y2="66" class="ink" marker-end="url(#tfrd-ah)"/>
+  <text x="544" y="70" class="sym">y</text>
+  <circle cx="512" cy="66" r="2.5" class="solid"/>
+  <polyline points="512,66 512,118 90,118 90,79" class="ink" marker-end="url(#tfrd-ah)"/>
+
+  <!-- row 2 -->
+  <text x="20" y="150" class="tag">2 · boxes in series multiply</text>
+  <text x="28" y="190" class="sym">r</text>
+  <line x1="38" y1="194" x2="79" y2="194" class="ink" marker-end="url(#tfrd-ah)"/>
+  <circle cx="90" cy="194" r="11" class="paper ink"/>
+  <text x="73" y="216" class="strong">−</text>
+  <line x1="101" y1="194" x2="200" y2="194" class="ink" marker-end="url(#tfrd-ah)"/>
+  <rect x="200" y="172" width="210" height="44" rx="3" class="f1 wash ink c1"/>
+  <text x="305" y="199" text-anchor="middle" class="sym t1">L(s) = (K<tspan dy="3" font-size="9">p</tspan><tspan dy="-3"> + K</tspan><tspan dy="3" font-size="9">d</tspan><tspan dy="-3"> s) μ</tspan><tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> / [s²(τ</tspan><tspan dy="3" font-size="9">a</tspan><tspan dy="-3">s + 1)]</tspan></text>
+  <text x="305" y="232" text-anchor="middle" class="quiet">loop gain: everything met once around</text>
+  <line x1="410" y1="194" x2="536" y2="194" class="ink" marker-end="url(#tfrd-ah)"/>
+  <text x="544" y="198" class="sym">y</text>
+  <circle cx="512" cy="194" r="2.5" class="solid"/>
+  <polyline points="512,194 512,246 90,246 90,207" class="ink" marker-end="url(#tfrd-ah)"/>
+
+  <!-- row 3 -->
+  <text x="20" y="276" class="tag">3 · the loop closed</text>
+  <text x="28" y="306" class="sym">r</text>
+  <line x1="38" y1="310" x2="252" y2="310" class="ink" marker-end="url(#tfrd-ah)"/>
+  <rect x="252" y="284" width="106" height="44" rx="3" class="f1 wash ink c1"/>
+  <text x="305" y="301" text-anchor="middle" class="sym t1">L</text>
+  <line x1="272" y1="306" x2="338" y2="306" class="thin c1"/>
+  <text x="305" y="322" text-anchor="middle" class="sym t1">1 + L</text>
+  <line x1="358" y1="310" x2="536" y2="310" class="ink" marker-end="url(#tfrd-ah)"/>
+  <text x="544" y="314" class="sym">y</text>
+
+  <text x="596" y="66" class="quiet">three</text>
+  <text x="596" y="81" class="quiet">equations</text>
+  <text x="596" y="194" class="quiet">one</text>
+  <text x="596" y="209" class="quiet">fraction</text>
+  <text x="596" y="304" class="quiet">no loop</text>
+  <text x="596" y="319" class="quiet">left</text>
+</svg>

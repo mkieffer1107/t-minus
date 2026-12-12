@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290">
+  <title>Two diagrams. Left: a fixed vertical angular momentum vector L, with the symmetry axis of a spinning body tilted from it and sweeping a dotted cone around it. Right: an angular momentum vector L, a small torque increment tau dt added at its tip at right angles, and the new vector L plus dL, turned through a small angle equal to tau dt over L.</title>
+  <defs>
+    <marker id="eup-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="eup-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <path d="M241.1,93.8 L242.6,92.5 L243.9,91.2 L244.8,89.8 L245.4,88.5 L245.6,87.1 L245.6,85.8 L245.2,84.4 L244.5,83 L243.5,81.7 L242.2,80.4 L240.5,79.1 L238.6,77.9 L236.3,76.6 L233.8,75.5 L231,74.3 L228,73.3 L224.6,72.2 L221.1,71.3 L217.4,70.4 L213.4,69.6 L209.2,68.8 L204.9,68.2 L200.5,67.6 L195.9,67.1 L191.2,66.6 L186.4,66.3 L181.5,66.1 L176.6,65.9 L171.7,65.8 L166.7,65.8 L161.8,65.9 L156.9,66.1 L152,66.4 L147.3,66.8 L142.6,67.2 L138,67.8 L133.6,68.4 L129.4,69.1 L125.3,69.8 L121.4,70.7 L117.7,71.6 L114.2,72.6 L111,73.6 L108,74.7 L105.3,75.8 L102.9,77 L100.8,78.3 L98.9,79.5 L97.4,80.8 L96.1,82.1 L95.2,83.5 L94.6,84.8 L94.4,86.2 L94.4,87.6 L94.8,88.9 L95.5,90.3 L96.5,91.6 L97.8,92.9 L99.5,94.2 L101.4,95.5 L103.7,96.7 L106.2,97.9 L109,99 L112,100.1 L115.4,101.1 L118.9,102 L122.6,102.9 L126.6,103.7 L130.8,104.5 L135.1,105.2 L139.5,105.7 L144.1,106.3 L148.8,106.7 L153.6,107 L158.5,107.3 L163.4,107.4 L168.3,107.5 L173.3,107.5 L178.2,107.4 L183.1,107.2 L188,106.9 L192.7,106.6 L197.4,106.1 L202,105.6 L206.4,104.9 L210.6,104.3 L214.7,103.5 L218.6,102.6 L222.3,101.7 L225.8,100.8 L229,99.7 L232,98.6 L234.7,97.5 L237.1,96.3 L239.2,95.1 L241.1,93.8" class="thin dot"/>
+  <line x1="170" y1="250" x2="219.9" y2="71" class="faint"/>
+  <line x1="170" y1="250" x2="122.4" y2="70.5" class="faint"/>
+  <line x1="170" y1="250" x2="103.9" y2="96.8" class="faint"/>
+  <line x1="170" y1="250" x2="195.1" y2="106.3" class="ink" marker-end="url(#eup-ah)"/>
+  <line x1="170" y1="250" x2="170" y2="48.1" class="ink c1" marker-end="url(#eup-ah1)"/>
+  <text x="164" y="57" text-anchor="end" class="t1">L (fixed)</text>
+  <text x="215" y="118">symmetry axis</text>
+  <path d="M170,180.8 L170.5,181.2 L171,181.6 L171.5,182.1 L172,182.6 L172.5,183.1 L173,183.7 L173.5,184.3 L174,184.9 L174.5,185.5 L175,186.2 L175.5,186.9 L175.9,187.6 L176.4,188.4 L176.9,189.2 L177.4,190 L177.9,190.8 L178.3,191.7 L178.8,192.5 L179.3,193.5 L179.7,194.4" class="thin"/>
+  <text x="154.2" y="192.2" class="sym">θ<tspan dy="3" font-size="9">n</tspan><tspan dy="-3"> </tspan></text>
+  <circle cx="170" cy="250" r="2.4" class="solid"/>
+  <text x="170" y="26" text-anchor="middle" class="tag">no torque: nutation</text>
+  <line x1="340" y1="20" x2="340" y2="270" class="faint"/>
+  <line x1="420" y1="245" x2="446.4" y2="56.8" class="ink" marker-end="url(#eup-ah)"/>
+  <line x1="420" y1="245" x2="493.4" y2="63.4" class="ink" marker-end="url(#eup-ah)"/>
+  <line x1="446.4" y1="56.8" x2="493.4" y2="63.4" class="ink c1" marker-end="url(#eup-ah1)"/>
+  <text x="436.4" y="52.8" text-anchor="end" class="sym">L</text>
+  <text x="501.4" y="67.4" class="sym">L + dL</text>
+  <text x="469.9" y="46.8" text-anchor="middle" class="sym t1">dL = τ dt</text>
+  <path d="M431.1,165.8 L432.1,165.9 L433.1,166.1 L434,166.2 L435,166.4 L435.9,166.6 L436.9,166.8 L437.9,167 L438.8,167.2 L439.8,167.5 L440.7,167.7 L441.6,168 L442.6,168.3 L443.5,168.5 L444.5,168.8 L445.4,169.1 L446.3,169.4 L447.2,169.8 L448.1,170.1 L449.1,170.5 L450,170.8" class="thin"/>
+  <text x="462" y="174.8" class="sym">dφ = τ dt / L</text>
+  <circle cx="420" cy="245" r="2.4" class="solid"/>
+  <text x="505" y="26" text-anchor="middle" class="tag">torque across L: precession</text>
+</svg>

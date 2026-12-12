@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210">
+  <title>Block diagram of a feedback loop: setpoint, error, controller, disturbance, plant, output and sensor</title>
+  <defs>
+    <marker id="fbd-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <!-- signal lines -->
+  <line x1="20" y1="80" x2="104" y2="80" class="ink" marker-end="url(#fbd-head)"/>
+  <line x1="133" y1="80" x2="179" y2="80" class="ink" marker-end="url(#fbd-head)"/>
+  <line x1="290" y1="80" x2="360" y2="80" class="ink" marker-end="url(#fbd-head)"/>
+  <line x1="389" y1="80" x2="429" y2="80" class="ink" marker-end="url(#fbd-head)"/>
+  <line x1="540" y1="80" x2="664" y2="80" class="ink" marker-end="url(#fbd-head)"/>
+  <line x1="375" y1="24" x2="375" y2="65" class="ink" marker-end="url(#fbd-head)"/>
+  <polyline points="600,80 600,170 421,170" class="ink" marker-end="url(#fbd-head)"/>
+  <polyline points="310,170 119,170 119,95" class="ink" marker-end="url(#fbd-head)"/>
+  <circle cx="600" cy="80" r="3" class="solid"/>
+
+  <!-- summing junctions -->
+  <circle cx="119" cy="80" r="14" class="paper ink"/>
+  <circle cx="375" cy="80" r="14" class="paper ink"/>
+  <text x="99" y="71" class="strong" text-anchor="middle">+</text>
+  <text x="134" y="108" class="strong" text-anchor="middle">−</text>
+  <text x="355" y="71" class="strong" text-anchor="middle">+</text>
+  <text x="389" y="60" class="strong" text-anchor="middle">+</text>
+
+  <!-- blocks -->
+  <rect x="180" y="56" width="110" height="48" rx="3" class="paper ink"/>
+  <rect x="430" y="56" width="110" height="48" rx="3" class="tone1 ink"/>
+  <rect x="310" y="148" width="110" height="44" rx="3" class="paper ink"/>
+  <text x="235" y="77" class="strong" text-anchor="middle">controller</text>
+  <text x="235" y="95" class="sym" text-anchor="middle">C</text>
+  <text x="485" y="77" class="strong" text-anchor="middle">plant</text>
+  <text x="485" y="95" class="sym" text-anchor="middle">G</text>
+  <text x="365" y="166" class="strong" text-anchor="middle">sensor</text>
+  <text x="365" y="182" class="quiet" text-anchor="middle">(often taken as 1)</text>
+
+  <!-- signal names -->
+  <text x="58" y="70" text-anchor="middle">setpoint <tspan class="sym">r</tspan></text>
+  <text x="156" y="70" text-anchor="middle">error <tspan class="sym">e</tspan></text>
+  <text x="322" y="70" class="sym" text-anchor="middle">u</text>
+  <text x="326" y="98" text-anchor="middle">command</text>
+  <text x="375" y="16" text-anchor="middle">disturbance <tspan class="sym">d</tspan></text>
+  <text x="634" y="70" text-anchor="middle">output <tspan class="sym">y</tspan></text>
+  <text x="510" y="188" class="quiet" text-anchor="middle">measurement</text>
+  <text x="215" y="188" class="quiet" text-anchor="middle">fed back and subtracted</text>
+</svg>

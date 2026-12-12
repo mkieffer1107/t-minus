@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+  <title>A dumbbell in orbit, its rod tilted by theta from the local vertical, which points down toward the Earth. Small arrows show the leftover pull on each mass relative to the center of mass: toward the Earth on the lower mass and away from it on the upper mass. Together they make a couple that turns the rod back toward the vertical.</title>
+  <defs>
+    <marker id="aag-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="aag-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <path d="M121.9,315.5 L128.8,313.9 L135.6,312.3 L142.4,310.7 L149.2,309.2 L156.1,307.8 L163,306.4 L169.8,305 L176.7,303.8 L183.6,302.5 L190.5,301.4 L197.4,300.3 L204.4,299.2 L211.3,298.2 L218.2,297.3 L225.2,296.4 L232.1,295.6 L239.1,294.8 L246.1,294.1 L253.1,293.4 L260,292.9 L267,292.3 L274,291.8 L281,291.4 L288,291 L295,290.7 L302,290.5 L309,290.3 L316,290.1 L323,290 L330,290 L337,290 L344,290.1 L351,290.3 L358,290.5 L365,290.7 L372,291 L379,291.4 L386,291.8 L393,292.3 L400,292.9 L406.9,293.4 L413.9,294.1 L420.9,294.8 L427.9,295.6 L434.8,296.4 L441.8,297.3 L448.7,298.2 L455.6,299.2 L462.6,300.3 L469.5,301.4 L476.4,302.5 L483.3,303.8 L490.2,305 L497,306.4 L503.9,307.8 L510.8,309.2 L517.6,310.7 L524.4,312.3 L531.2,313.9 L538.1,315.5" class="ink"/>
+  <text x="330" y="316" text-anchor="middle" class="quiet">Earth</text>
+  <line x1="330" y1="62" x2="330" y2="282" class="faint dash"/>
+  <text x="324" y="72" text-anchor="end" class="quiet">local vertical</text>
+  <line x1="387.4" y1="78.1" x2="272.6" y2="241.9" class="ink"/>
+  <circle cx="387.4" cy="78.1" r="13" class="tone1"/>
+  <circle cx="387.4" cy="78.1" r="13" class="ink"/>
+  <circle cx="272.6" cy="241.9" r="13" class="tone1"/>
+  <circle cx="272.6" cy="241.9" r="13" class="ink"/>
+  <circle cx="330" cy="160" r="3" class="solid"/>
+  <line x1="272.6" y1="256.9" x2="272.6" y2="291.9" class="ink c1" marker-end="url(#aag-ah1)"/>
+  <line x1="387.4" y1="63.1" x2="387.4" y2="28.1" class="ink c1" marker-end="url(#aag-ah1)"/>
+  <text x="264.6" y="283.9" text-anchor="end" class="t1">pulled down</text>
+  <text x="380" y="56" text-anchor="end" class="t1">pulled up</text>
+  <path d="M330,114 L331.8,114 L333.5,114.1 L335.3,114.3 L337,114.5 L338.7,114.8 L340.4,115.2 L342.1,115.6 L343.8,116.1 L345.5,116.7 L347.1,117.3 L348.8,118 L350.3,118.7 L351.9,119.6 L353.4,120.4 L354.9,121.3 L356.4,122.3" class="thin"/>
+  <text x="342" y="108" class="sym">θ</text>
+  <path d="M422.4,63 L419,59.8 L415.5,56.8 L411.9,54 L408.2,51.2 L404.4,48.6 L400.6,46.1 L396.6,43.7 L392.6,41.5 L388.5,39.4 L384.3,37.5 L380,35.7 L375.7,34 L371.4,32.6 L367,31.2 L362.5,30 L358,29" class="ink" marker-end="url(#aag-ah)"/>
+  <text x="470" y="110">the pair turns the rod</text>
+  <text x="470" y="126">toward the vertical</text>
+  <text x="40" y="150" class="quiet">center of mass in free fall</text>
+  <line x1="200" y1="147" x2="322" y2="160" class="thin"/>
+</svg>

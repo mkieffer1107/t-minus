@@ -1,0 +1,275 @@
+# Glossary entries for batch e2: capacitors-rc, inductors-rlc, ac-impedance-filters, lab-rc-filters.
+
+- id: capacitor
+  term: capacitor
+  kind: device
+  short: |
+    A component made of two conductors separated by an insulator. It stores charge, and energy in its electric field; current flows through it only while its voltage changes, $i = C\,dv/dt$.
+  long: |
+    A capacitor stores equal and opposite charges $\pm Q$ on its two plates, with $Q = CV$. Differentiating gives the circuit law
+
+    $$i = C\,\frac{dv}{dt}$$
+
+    so a capacitor passes no current at DC (an open circuit), and its voltage cannot change instantly, because that would need infinite current. It stores energy $\tfrac12 CV^2$.
+
+    The common types are multilayer ceramic (pF to tens of µF, small, unpolarized, used for decoupling), [[electrolytic-capacitor|electrolytic]] (µF to mF, polarized, used for bulk storage) and film (precise and stable, used in filters and timing).
+  see: [capacitance, rc-circuit, decoupling-capacitor]
+
+- id: capacitance
+  term: capacitance
+  aka: [C, farad]
+  kind: term
+  short: |
+    The charge a capacitor stores per volt across it, $C = Q/V$, in farads (F). Practical values run from picofarads to millifarads.
+  long: |
+    $$C = \frac{Q}{V}$$
+
+    measured in farads (1 F = 1 C/V). For parallel plates of area $A$ a distance $d$ apart, $C = \varepsilon A/d$, where $\varepsilon$ is the permittivity of the insulator. Capacitances in parallel add; in series their reciprocals add (the opposite of resistors).
+  see: [capacitor]
+
+- id: rc-circuit
+  term: RC circuit
+  kind: term
+  short: |
+    A resistor and a capacitor together. It responds to a sudden change with an exponential approach to the new steady state, with time constant $\tau = RC$.
+  long: |
+    For a capacitor charged from $V_B$ through $R$, Kirchhoff's voltage law and $i = C\,dv/dt$ give the first-order ODE
+
+    $$RC\,\frac{dv}{dt} + v = V_B$$
+
+    whose solution from empty is $v = V_B\left(1 - e^{-t/RC}\right)$. Discharging from $V_0$ gives $v = V_0 e^{-t/RC}$. In the frequency domain the same circuit is a first-order [[low-pass-filter]] or [[high-pass-filter]], depending on which component the output is taken across.
+  see: [rc-time-constant, time-constant, low-pass-filter]
+
+- id: rc-time-constant
+  term: RC time constant
+  aka: [tau = RC]
+  kind: equation
+  short: |
+    $\tau = RC$, the time an RC circuit takes to cover 63 % of the way to its final voltage. After about $5\tau$ it has essentially arrived (99.3 %).
+  long: |
+    $$\tau = RC$$
+
+    Ohms times farads is seconds, and kilohms times microfarads is milliseconds. A larger $R$ admits less current and a larger $C$ needs more charge per volt; only the product matters. The remaining gap shrinks by a factor $e$ every $\tau$, leaving 36.8 % after $\tau$, 13.5 % after $2\tau$, 0.7 % after $5\tau$. To reach a fraction $f$ of the way takes $t = \tau\ln\frac{1}{1-f}$. The corner of the matching RC filter is $f_c = 1/(2\pi\tau)$.
+  see: [time-constant, rc-circuit, cutoff-frequency]
+
+- id: decoupling-capacitor
+  term: decoupling capacitor
+  aka: [bypass capacitor]
+  kind: device
+  short: |
+    A small capacitor, typically 100 nF ceramic, placed right beside a chip's supply pin to supply its fast current spikes locally and keep the pin voltage steady.
+  long: |
+    Digital chips draw current in spikes lasting nanoseconds. The inductance of the traces back to the supply stops it from delivering such fast changes, so the pin voltage would dip at every clock edge. A capacitor a few millimeters from the pin supplies the spike's charge $Q$ with only a small droop $\Delta V = Q/C$. The rule of thumb is one 100 nF ceramic per supply pin, plus a bulk capacitor (10–100 µF) where power enters the board. Placement matters as much as value, since a capacitor far from the pin does little.
+  see: [capacitor]
+
+- id: electrolytic-capacitor
+  term: electrolytic capacitor
+  aka: [electrolytic, "electrolytics"]
+  kind: device
+  short: |
+    A polarized capacitor with a large capacitance for its size (µF to mF), used for bulk storage and smoothing. Connected backward it can overheat, vent or burst.
+  long: |
+    Aluminum electrolytics use a very thin oxide layer as the insulator, which gives a large capacitance in a small can. In exchange they are **polarized** (the stripe on the case marks the negative lead, which is also usually the shorter one), and they have a wide tolerance (often ±20 %), noticeable series resistance and a limited life at high temperature. The voltage rating should be comfortably above the working voltage. Tantalum capacitors are also polarized and fail badly when reversed or overstressed.
+  see: [capacitor, component-tolerance]
+
+- id: inductor
+  term: inductor
+  aka: [coil, choke]
+  kind: device
+  short: |
+    A coil of wire that stores energy in its magnetic field. It opposes changes in current, $v = L\,di/dt$, so the current through an inductor cannot change instantly.
+  long: |
+    $$v = L\,\frac{di}{dt}$$
+
+    At DC an ideal inductor is a short circuit; a real one has the resistance of its winding. It stores energy $\tfrac12 LI^2$. Interrupting its current suddenly forces a large voltage, the [[inductive-kick]], which is why the coils of relays, solenoid valves and motors need a [[flyback-diode]]. In the frequency domain its impedance is $j\omega L$.
+  see: [inductance, rl-circuit, inductive-kick]
+
+- id: inductance
+  term: inductance
+  aka: [L, henry]
+  kind: term
+  short: |
+    The voltage an inductor develops per unit rate of change of its current, $L = v/(di/dt)$, in henries (H). Equivalently, magnetic flux linkage per ampere.
+  long: |
+    Inductance is measured in henries (1 H = 1 V·s/A). A coil's inductance grows with the square of its number of turns and is multiplied greatly by an iron or ferrite core. Typical values are nH for a short trace, µH for power-supply inductors, and mH to H for relay, solenoid and motor windings. The energy stored is $\tfrac12 LI^2$.
+  see: [inductor]
+
+- id: rl-circuit
+  term: RL circuit
+  kind: term
+  short: |
+    A resistor and an inductor together. Its current approaches a new steady value exponentially, with time constant $\tau = L/R$.
+  long: |
+    For a coil of inductance $L$ and total series resistance $R$ switched onto a voltage $V$:
+
+    $$L\,\frac{di}{dt} + Ri = V \quad\Longrightarrow\quad i = \frac{V}{R}\left(1 - e^{-tR/L}\right)$$
+
+    The time constant $\tau = L/R$ is set by whatever resistance the current flows through *at the time*: when a switch opens and the current is forced through a large resistance, the decay is very fast and the voltage very large (the [[inductive-kick]]).
+  see: [inductor, rc-circuit]
+
+- id: rlc-circuit
+  term: RLC circuit
+  kind: term
+  short: |
+    A resistor, inductor and capacitor together. The series RLC circuit obeys the same second-order equation as a mass–spring–damper, with $L \leftrightarrow m$, $R \leftrightarrow c$, $1/C \leftrightarrow k$.
+  long: |
+    For a series RLC circuit, with $q$ the charge on the capacitor:
+
+    $$L\ddot q + R\dot q + \frac{q}{C} = v_{in}(t)$$
+
+    Its natural frequency is $\omega_n = 1/\sqrt{LC}$ and its [[damping-ratio]] is $\zeta = \frac{R}{2}\sqrt{C/L}$. Below critical damping ($R < 2\sqrt{L/C}$) it rings after every disturbance. The [[quality-factor]] $Q = \frac1R\sqrt{L/C} = 1/(2\zeta)$ measures how sharply it resonates.
+  see: [resonant-frequency, quality-factor, damping-ratio]
+
+- id: quality-factor
+  term: quality factor
+  aka: [Q, Q factor]
+  kind: term
+  short: |
+    A dimensionless measure of how lightly damped a resonator is: roughly $2\pi$ times the energy stored over the energy lost per cycle. High $Q$ means long ringing and a sharp, tall resonance peak.
+  long: |
+    For a lightly damped second-order system $Q = 1/(2\zeta)$. For a series RLC circuit
+
+    $$Q = \frac{1}{R}\sqrt{\frac{L}{C}} = \frac{\omega_n L}{R}$$
+
+    Free ringing decays by a factor $e$ in about $Q/\pi$ cycles, and when driven at resonance the response is about $Q$ times the low-frequency response. The symbol is shared with charge, which also uses $Q$.
+  see: [rlc-circuit, damping-ratio, resonant-frequency]
+
+- id: inductive-kick
+  term: inductive kick
+  aka: [inductive spike, back-EMF spike, flyback]
+  kind: term
+  short: |
+    The large voltage spike when the current through an inductor is interrupted suddenly. The coil forces its current on through whatever path remains, at whatever voltage that takes.
+  long: |
+    Because an inductor's current cannot change instantly, opening a switch in series with a coil carrying current $I$ forces that current, for a moment, through whatever is left: the open switch's insulation, a transistor, a meter. The voltage jumps to about $I\times R_\text{path}$, hundreds or thousands of volts for a large path resistance, and the energy $\tfrac12 LI^2$ is dumped into that path. The kick destroys transistors and pits relay contacts. The remedy is a [[flyback-diode]] across the coil, which gives the current a gentle path and clamps the spike to about a diode drop above the supply.
+  see: [inductor, rl-circuit, flyback-diode]
+
+- id: resonant-frequency
+  term: resonant frequency
+  aka: [resonance frequency, f_0]
+  kind: equation
+  short: |
+    The frequency at which a system oscillates or responds most strongly. For an LC or series RLC circuit it is $f_0 = 1/(2\pi\sqrt{LC})$.
+  long: |
+    $$\omega_0 = \frac{1}{\sqrt{LC}}, \qquad f_0 = \frac{\omega_0}{2\pi} = \frac{1}{2\pi\sqrt{LC}}$$
+
+    At this frequency the inductor's and capacitor's reactances are equal and opposite, $\omega L = 1/(\omega C)$, so they cancel in a series circuit. A damped circuit rings freely at the slightly lower damped frequency $\omega_d = \omega_0\sqrt{1-\zeta^2}$, which is indistinguishable from $\omega_0$ when the damping is light.
+  see: [rlc-circuit, quality-factor, undamped-natural-frequency]
+
+- id: impedance
+  term: impedance
+  aka: [Z, complex impedance]
+  kind: term
+  short: |
+    The complex ratio of voltage phasor to current phasor for a component at angular frequency $\omega$: $R$ for a resistor, $1/(j\omega C)$ for a capacitor, $j\omega L$ for an inductor. With it, AC circuits obey Ohm's law.
+  long: |
+    $$Z = \frac{\tilde V}{\tilde I}, \qquad Z_R = R, \qquad Z_C = \frac{1}{j\omega C}, \qquad Z_L = j\omega L$$
+
+    Its magnitude $|Z|$ is the ratio of the voltage and current amplitudes; its angle is how far the voltage leads the current. Impedances combine exactly like resistances (series add, parallel add reciprocally), so dividers, Kirchhoff's laws and Thévenin's theorem all carry over to sinusoidal signals. The imaginary part is the [[reactance]].
+  see: [reactance, phasor, low-pass-filter]
+
+- id: reactance
+  term: reactance
+  aka: [X]
+  kind: term
+  short: |
+    The imaginary part of an impedance, which measures how strongly a capacitor or inductor opposes alternating current without dissipating energy. $X_C = 1/(\omega C)$ falls with frequency; $X_L = \omega L$ rises with it.
+  long: |
+    Writing $Z = R + jX$: an inductor has $X_L = \omega L$ (positive), a capacitor $X_C$ with magnitude $1/(\omega C)$ (its impedance $1/(j\omega C) = -j/(\omega C)$ has negative imaginary part). Reactance stores and returns energy each cycle instead of turning it into heat. A capacitor is nearly an open circuit at low frequency and nearly a short at high frequency; an inductor is the reverse.
+  see: [impedance]
+
+- id: low-pass-filter
+  term: low-pass filter
+  kind: device
+  short: |
+    A circuit that passes slow signals and attenuates fast ones. The simplest is a series resistor with a capacitor to ground: $H = 1/(1 + j\omega RC)$, corner at $f_c = 1/(2\pi RC)$.
+  long: |
+    For the RC low-pass, output across the capacitor:
+
+    $$H(j\omega) = \frac{1}{1 + j\omega RC}, \qquad |H| = \frac{1}{\sqrt{1 + (f/f_c)^2}}, \qquad \angle H = -\arctan\frac{f}{f_c}$$
+
+    Below $f_c$ the gain is about 1 (0 dB); at $f_c$ it is $1/\sqrt2$ (−3 dB) with −45° of phase; above $f_c$ it falls at 20 dB per decade, approaching −90° of lag. Low-pass filters are used for anti-aliasing before an ADC, for smoothing PWM and for removing sensor noise, always at the price of delay.
+  see: [high-pass-filter, cutoff-frequency, bode-plot]
+
+- id: high-pass-filter
+  term: high-pass filter
+  kind: device
+  short: |
+    A circuit that blocks DC and slow signals and passes fast ones. The simplest is a series capacitor with a resistor to ground: $H = j\omega RC/(1 + j\omega RC)$, corner at $f_c = 1/(2\pi RC)$.
+  long: |
+    For the RC high-pass, output across the resistor:
+
+    $$H(j\omega) = \frac{j\omega RC}{1 + j\omega RC}, \qquad |H| = \frac{f/f_c}{\sqrt{1 + (f/f_c)^2}}, \qquad \angle H = 90^\circ - \arctan\frac{f}{f_c}$$
+
+    Below $f_c$ the gain rises at 20 dB per decade with up to +90° of phase lead; above $f_c$ it is about 1. High-pass filters are used for AC coupling (removing a DC offset so that a small signal can be amplified) and for removing slow drift.
+  see: [low-pass-filter, cutoff-frequency]
+
+- id: cutoff-frequency
+  term: cutoff frequency
+  aka: [corner frequency, "-3 dB frequency", break frequency, f_c]
+  kind: term
+  short: |
+    The frequency at which a filter's output has fallen to $1/\sqrt2 \approx 0.707$ of its passband value, that is, −3 dB (half power). For a first-order RC filter $f_c = 1/(2\pi RC)$.
+  long: |
+    For a first-order RC filter
+
+    $$f_c = \frac{1}{2\pi RC}, \qquad \omega_c = \frac{1}{RC} = \frac{1}{\tau}$$
+
+    At $f_c$ the resistor and capacitor impedances have equal magnitude, the phase shift is 45°, and the straight-line asymptotes of the [[bode-plot]] meet. The amplitude is down to 0.707, so the power delivered to a resistor is half.
+  see: [low-pass-filter, high-pass-filter, decibel, rc-time-constant]
+
+- id: decibel
+  term: decibel
+  aka: [dB]
+  kind: unit
+  short: |
+    A logarithmic measure of a ratio. For powers, $10\log_{10}(P_2/P_1)$ dB; for amplitudes (voltages, currents), $20\log_{10}(A_2/A_1)$ dB. +20 dB is ×10 in amplitude, −3 dB is ×0.707, 0 dB is ×1.
+  long: |
+    $$G_\text{dB} = 10\log_{10}\frac{P_2}{P_1} = 20\log_{10}\frac{A_2}{A_1}$$
+
+    The two forms agree because power goes as amplitude squared (for the same load). Some landmarks:
+
+    | dB | Power ratio | Amplitude ratio |
+    |:--:|:--:|:--:|
+    | +20 | 100 | 10 |
+    | +6 | 4 | 2 |
+    | +3 | 2 | 1.41 |
+    | 0 | 1 | 1 |
+    | −3 | 0.5 | 0.707 |
+    | −20 | 0.01 | 0.1 |
+    | −40 | 0.0001 | 0.01 |
+
+    Decibels turn products into sums: the gains of stages in cascade add in dB. A decibel is always a *ratio*. Absolute levels attach a reference, as in dBW (relative to 1 W), dBm (1 mW) and dBV (1 V), and the Comms part uses these for link budgets.
+  see: [bode-plot, cutoff-frequency]
+
+- id: bode-plot
+  term: Bode plot
+  kind: method
+  short: |
+    A pair of graphs of a system's frequency response: gain in decibels and phase in degrees, both against frequency on a logarithmic axis. On it, simple factors become straight-line asymptotes.
+  long: |
+    Plotting $20\log_{10}|H(j\omega)|$ against $\log\omega$ turns the products and powers in a transfer function into sums and slopes. A first-order low-pass is flat at 0 dB below its corner and falls at −20 dB/decade above it; its phase moves from 0° to −90°, passing −45° at the corner. Each additional pole adds another −20 dB/decade and −90°. Because the gains of cascaded blocks add in dB, the Bode plot of a chain is the sum of the plots of its parts. The Control part uses Bode plots to read stability margins of feedback loops.
+  see: [decibel, cutoff-frequency, frequency-response]
+
+- id: pwm-ripple
+  term: PWM ripple
+  kind: term
+  short: |
+    The small sawtooth left on the output when a PWM signal is smoothed by a low-pass filter. For an RC filter much slower than the PWM period, its peak-to-peak size is about $V\,D(1-D)\,T/RC$.
+  long: |
+    A low-pass filter after a PWM pin passes the average, $D \times V$, and attenuates the switching frequency, though not completely: the capacitor charges a little during each on-time and discharges a little during each off-time. For $RC \gg T$, where $T$ is the PWM period,
+
+    $$\Delta V_{pp} \approx \frac{V\,D(1-D)\,T}{RC}$$
+
+    which is largest at 50 % duty. A larger $RC$ reduces the ripple in proportion, but it also slows, in the same proportion, the output's response to a change of duty. Raising the PWM frequency reduces the ripple without slowing the response, and a second filter stage reduces it much more than a larger single stage does.
+  see: [low-pass-filter, pulse-width-modulation, duty-cycle]
+
+- id: component-tolerance
+  term: component tolerance
+  aka: [tolerance]
+  kind: term
+  short: |
+    The allowed deviation of a part's actual value from its marked value, such as ±5 % for a resistor or ±20 % for an electrolytic capacitor. It is the main reason a measured circuit never matches the calculation exactly.
+  long: |
+    Typical tolerances are ±5 % for carbon-film resistors and ±1 % for metal-film; ±5 to 20 % for ceramic capacitors, some types of which also lose capacitance with applied voltage and temperature; and ±20 % or wider for electrolytics. A quantity that depends on a product, such as $\tau = RC$, can in the worst case be off by roughly the sum of the percentage tolerances. A circuit should be designed to work anywhere in the tolerance band, and when measurement and prediction disagree, the first thing to check is whether the difference lies inside the band.
+  see: [rc-time-constant, electrolytic-capacitor]

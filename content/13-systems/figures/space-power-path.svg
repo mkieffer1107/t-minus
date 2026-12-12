@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>Block diagram of a spacecraft power system for the one-kilowatt example. The solar array feeds a maximum-power-point tracker, which feeds the power bus. The bus supplies 1 kW to the loads at all times. In sunlight the array delivers 1.7 kW: 1 kW to the loads and 0.7 kW into the battery. In eclipse the array delivers nothing and the battery supplies the loads through the bus.</title>
+  <defs>
+    <marker id="ah-sp-path-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="ah-sp-path-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+
+  <!-- array -->
+  <rect x="30" y="60" width="100" height="110" class="tone1 ink"/>
+  <g class="faint">
+    <line x1="55" y1="60" x2="55" y2="170"/>
+    <line x1="80" y1="60" x2="80" y2="170"/>
+    <line x1="105" y1="60" x2="105" y2="170"/>
+    <line x1="30" y1="87.5" x2="130" y2="87.5"/>
+    <line x1="30" y1="115" x2="130" y2="115"/>
+    <line x1="30" y1="142.5" x2="130" y2="142.5"/>
+  </g>
+  <text x="80" y="44" text-anchor="middle" class="strong">solar array</text>
+  <text x="80" y="192" text-anchor="middle" class="t1">1.7 kW in sunlight,</text>
+  <text x="80" y="207" text-anchor="middle" class="t1">nothing in eclipse</text>
+
+  <!-- MPPT -->
+  <rect x="180" y="95" width="96" height="40" rx="3" class="tone1 ink"/>
+  <text x="228" y="119" text-anchor="middle" class="strong">MPPT</text>
+  <text x="228" y="152" text-anchor="middle" class="quiet">holds the array</text>
+  <text x="228" y="166" text-anchor="middle" class="quiet">at its knee</text>
+  <line x1="132" y1="115" x2="176" y2="115" class="ink c1" marker-end="url(#ah-sp-path-c1)"/>
+
+  <!-- bus -->
+  <rect x="276" y="111" width="284" height="8" class="solid"/>
+  <text x="300" y="100">power bus</text>
+
+  <!-- loads -->
+  <rect x="560" y="90" width="96" height="50" rx="3" class="tone1 ink"/>
+  <text x="608" y="113" text-anchor="middle" class="strong">loads</text>
+  <text x="608" y="129" text-anchor="middle" class="quiet">1 kW, always</text>
+
+  <!-- battery -->
+  <rect x="350" y="210" width="110" height="50" rx="3" class="tone1 ink"/>
+  <text x="405" y="233" text-anchor="middle" class="strong">battery</text>
+  <text x="405" y="249" text-anchor="middle" class="quiet">2.2 kWh</text>
+  <line x1="390" y1="124" x2="390" y2="204" class="ink c1" marker-end="url(#ah-sp-path-c1)"/>
+  <line x1="420" y1="206" x2="420" y2="126" class="ink c2 dash" marker-end="url(#ah-sp-path-c2)"/>
+  <text x="382" y="168" text-anchor="end" class="t1">sunlight:</text>
+  <text x="382" y="183" text-anchor="end" class="t1">0.7 kW in</text>
+  <text x="428" y="168" class="t2">eclipse:</text>
+  <text x="428" y="183" class="t2">1 kW out</text>
+  <text x="30" y="290" class="quiet">numbers from the one-kilowatt example below</text>
+</svg>

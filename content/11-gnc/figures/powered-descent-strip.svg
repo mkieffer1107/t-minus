@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+  <title>Left: a free-body diagram of the stage, thrust F up and weight mg down, with net upward force F minus mg and deceleration F over m minus g. Right: five frames of the stage at equal steps of time during the burn, at heights drawn to scale. At 0 seconds it is at 1,530 meters moving down at 250 meters per second; at 3 seconds 880 meters and 189 meters per second; at 6 seconds 400 meters and 128; at 9 seconds 110 meters and 67; at 12.3 seconds it stands on the ground at zero speed.</title>
+  <defs>
+    <marker id="pdst-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="pdst-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+    <marker id="pdst-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <text x="20" y="22" class="tag">forces during the burn</text>
+  <text x="230" y="22" class="tag">the burn, at equal steps of time</text>
+
+  <!-- free-body diagram -->
+  <rect x="52" y="120" width="16" height="54" class="tone1 ink"/>
+  <path d="M55,174 L65,174 L68,184 L52,184 z" class="tone2 ink"/>
+  <line x1="60" y1="118" x2="60" y2="64" class="ink c1" marker-end="url(#pdst-ah1)"/>
+  <text x="70" y="78" class="sym t1">F</text>
+  <line x1="60" y1="148" x2="60" y2="236" class="ink" marker-end="url(#pdst-ah)"/>
+  <circle cx="60" cy="148" r="2.5" class="solid"/>
+  <text x="70" y="230" class="sym">mg</text>
+  <text x="20" y="266">net upward:</text>
+  <text x="20" y="282"><tspan font-style="italic">F</tspan> − <tspan font-style="italic">mg</tspan></text>
+  <text x="20" y="306" class="quiet">deceleration</text>
+  <text x="20" y="322"><tspan font-style="italic">a</tspan> = <tspan font-style="italic">F</tspan>/<tspan font-style="italic">m</tspan> − <tspan font-style="italic">g</tspan></text>
+
+  <!-- altitude axis and ground -->
+  <line x1="200" y1="330" x2="664" y2="330" class="ink"/>
+  <line x1="200" y1="60" x2="200" y2="330" class="faint"/>
+  <line x1="200" y1="70.0" x2="270" y2="70.0" class="faint dash"/>
+  <text x="194" y="74.0" text-anchor="end" class="num">1,530 m</text>
+  <rect x="274" y="26.0" width="12" height="36" class="tone1 ink"/>
+  <path d="M276,62.0 L284,62.0 L286,70.0 L274,70.0 z" class="tone2 ink"/>
+  <path d="M275,70.0 L285,70.0 L280,86.0 z" class="f1 wash"/>
+  <path d="M275,70.0 L280,86.0 L285,70.0" class="thin c1"/>
+  <line x1="258" y1="46.0" x2="258" y2="96.0" class="ink c2" marker-end="url(#pdst-ah2)"/>
+  <text x="292" y="40.0" class="num t2">250 m/s</text>
+  <text x="280" y="350" text-anchor="middle" class="num">t = 0 s</text>
+  <line x1="200" y1="181.6" x2="355" y2="181.6" class="faint dash"/>
+  <text x="194" y="185.6" text-anchor="end" class="num">880 m</text>
+  <rect x="359" y="137.6" width="12" height="36" class="tone1 ink"/>
+  <path d="M361,173.6 L369,173.6 L371,181.6 L359,181.6 z" class="tone2 ink"/>
+  <path d="M360,181.6 L370,181.6 L365,197.6 z" class="f1 wash"/>
+  <path d="M360,181.6 L365,197.6 L370,181.6" class="thin c1"/>
+  <line x1="343" y1="157.6" x2="343" y2="195.3" class="ink c2" marker-end="url(#pdst-ah2)"/>
+  <text x="377" y="151.6" class="num t2">189 m/s</text>
+  <text x="365" y="350" text-anchor="middle" class="num">3 s</text>
+  <line x1="200" y1="262.1" x2="440" y2="262.1" class="faint dash"/>
+  <text x="194" y="266.1" text-anchor="end" class="num">400 m</text>
+  <rect x="444" y="218.1" width="12" height="36" class="tone1 ink"/>
+  <path d="M446,254.1 L454,254.1 L456,262.1 L444,262.1 z" class="tone2 ink"/>
+  <path d="M445,262.1 L455,262.1 L450,278.1 z" class="f1 wash"/>
+  <path d="M445,262.1 L450,278.1 L455,262.1" class="thin c1"/>
+  <line x1="428" y1="238.1" x2="428" y2="263.6" class="ink c2" marker-end="url(#pdst-ah2)"/>
+  <text x="462" y="232.1" class="num t2">128 m/s</text>
+  <text x="450" y="350" text-anchor="middle" class="num">6 s</text>
+  <line x1="200" y1="311.5" x2="525" y2="311.5" class="faint dash"/>
+  <text x="194" y="315.5" text-anchor="end" class="num">110 m</text>
+  <rect x="529" y="267.5" width="12" height="36" class="tone1 ink"/>
+  <path d="M531,303.5 L539,303.5 L541,311.5 L529,311.5 z" class="tone2 ink"/>
+  <path d="M530,311.5 L540,311.5 L535,327.5 z" class="f1 wash"/>
+  <path d="M530,311.5 L535,327.5 L540,311.5" class="thin c1"/>
+  <line x1="513" y1="287.5" x2="513" y2="300.8" class="ink c2" marker-end="url(#pdst-ah2)"/>
+  <text x="547" y="281.5" class="num t2">67 m/s</text>
+  <text x="535" y="350" text-anchor="middle" class="num">9 s</text>
+  <rect x="614" y="286.0" width="12" height="36" class="tone1 ink"/>
+  <path d="M616,322.0 L624,322.0 L626,330.0 L614,330.0 z" class="tone2 ink"/>
+  <line x1="614" y1="318.0" x2="607" y2="330" class="ink"/>
+  <line x1="626" y1="318.0" x2="633" y2="330" class="ink"/>
+  <text x="632" y="300.0" class="num t2">0 m/s</text>
+  <text x="620" y="350" text-anchor="middle" class="num">12.3 s</text>
+  <text x="664" y="22" text-anchor="end" class="quiet">heights to scale, stage not</text>
+</svg>

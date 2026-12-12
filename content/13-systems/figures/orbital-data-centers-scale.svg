@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>A plan drawn to scale. On the left, the outline of a soccer field, 105 by 68 meters. On the right, the two solar-array wings of a one-megawatt orbital computer, 3,370 square meters in all, a small bus between them, and its radiator panel of 1,210 square meters at 320 K, laid flat for comparison. The array alone covers about half the field.</title>
+  <defs>
+    <marker id="odc-scale-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <rect x="20" y="70" width="252" height="163" class="thin dash"/>
+  <line x1="146" y1="70" x2="146" y2="233" class="faint"/>
+  <circle cx="146" cy="152" r="22" class="faint"/>
+  <text x="20" y="58" class="quiet">soccer field, 105 m × 68 m</text>
+
+  <rect x="300" y="70" width="72" height="135" class="f1 wash"/>
+  <rect x="300" y="70" width="72" height="135" class="ink c1"/>
+  <rect x="376" y="127" width="16" height="20" class="tone2 ink"/>
+  <rect x="396" y="70" width="72" height="135" class="f1 wash"/>
+  <rect x="396" y="70" width="72" height="135" class="ink c1"/>
+  <text x="300" y="58" class="t1">solar array, 3,370 m²</text>
+
+  <rect x="560" y="70" width="53" height="132" class="f2 wash"/>
+  <rect x="560" y="70" width="53" height="132" class="ink c2"/>
+  <text x="560" y="58" class="t2">radiator, 1,210 m²</text>
+  <text x="560" y="220" class="quiet">at 320 K, two-sided,</text>
+  <text x="560" y="234" class="quiet">laid flat here</text>
+  <text x="384" y="223" text-anchor="middle" class="quiet">bus and computers between the wings</text>
+
+  <line x1="20" y1="276" x2="140" y2="276" class="ink" marker-start="url(#odc-scale-ah)" marker-end="url(#odc-scale-ah)"/>
+  <text x="150" y="280" class="num">50 m</text>
+  <text x="680" y="280" text-anchor="end" class="quiet">1 MW of compute, all to the same scale</text>
+</svg>

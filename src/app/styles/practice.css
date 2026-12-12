@@ -1,0 +1,135 @@
+/* ───────── practice sessions: one quiet column ───────── */
+.session { min-height: 100vh; display: flex; flex-direction: column; }
+.session-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--bg);
+  font-family: var(--font-ui);
+}
+.session-bar-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.4rem 0.7rem;
+}
+.session-leave {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--text-2);
+}
+.session-leave:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.session-title { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; min-width: 0; text-align: center; }
+.session-title strong {
+  max-width: 100%;
+  font: 600 1rem/1.25 var(--font-display);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.session-count { justify-self: end; font: 400 0.82rem var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-3); white-space: nowrap; }
+
+/* The progress rule: one hairline-thin segment per problem. */
+.session-rule { display: flex; gap: 2px; height: 2px; background: var(--bg); }
+.session-seg { flex: 1 1 0; background: var(--border); transition: background-color 0.18s; }
+.session-seg[data-repair] { flex-grow: 0.5; }
+.session-seg[data-state="current"] { background: var(--text-3); }
+.session-seg[data-state="right"] { background: var(--text); }
+.session-seg[data-state="partial"] { background: var(--warn); }
+.session-seg[data-state="wrong"] { background: var(--bad); }
+
+.session-body { flex: 1; width: 100%; max-width: 42rem; margin: 0 auto; padding: 3rem 1.4rem 5rem; }
+.session-body .problem {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  animation: fade-in 0.15s ease-out;
+}
+.session-body .problem-prompt { font-size: 1.18rem; margin-top: 0.6rem; }
+.session-line {
+  margin: 0 0 1.6rem;
+  font: 400 0.88rem/1.5 var(--font-ui);
+  color: var(--text-2);
+}
+.session-end-link { margin-top: 1.4rem; text-align: center; }
+@media (max-width: 560px) {
+  .session-bar-row { grid-template-columns: auto minmax(0, 1fr) auto; padding: 0.6rem 1rem; }
+  .session-body { padding: 2rem 1rem 4rem; }
+}
+
+/* ───────── summaries ───────── */
+.summary { display: flex; flex-direction: column; gap: 2rem; animation: fade-in 0.18s ease-out; font-family: var(--font-ui); }
+.summary-head h1 { font: 600 2rem/1.15 var(--font-display); margin: 0.6rem 0 0.7rem; letter-spacing: -0.01em; }
+.summary-head[data-tone="good"] h1 { color: var(--text); }
+.summary-head p { margin: 0.35rem 0 0; color: var(--text-2); font: 400 1.05rem/1.6 var(--font-body); max-width: 36rem; }
+.summary-head .summary-score { color: var(--text); font: 500 0.95rem/1.5 var(--font-ui); font-variant-numeric: tabular-nums; }
+.summary-block { display: flex; flex-direction: column; gap: 0.6rem; }
+.summary-note { font-size: 0.92rem; line-height: 1.55; color: var(--text-2); padding-left: 0.85rem; border-left: 1px solid var(--border-2); }
+.summary-lessons { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; font: 400 1rem/1.4 var(--font-body); }
+.summary-lessons li { display: flex; gap: 0.7rem; align-items: baseline; }
+.summary-num { min-width: 2.4rem; font: 300 0.95rem var(--font-body); color: var(--text-3); }
+.summary-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+
+/* Problem by problem: a ruled list. */
+.result-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border-2); }
+.result-list li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto 4rem;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 0.55rem 0;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+.result-n { font: 400 0.7rem/1 var(--font-pixel); letter-spacing: 0.04em; color: var(--text-3); }
+.result-name { min-width: 0; color: var(--text); }
+a.result-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.result-state { font: 400 0.8rem var(--font-ui); color: var(--text-2); white-space: nowrap; }
+.result-list li[data-state="right"] .result-state { color: var(--good); }
+.result-list li[data-state="partial"] .result-state { color: var(--warn); }
+.result-list li[data-state="wrong"] .result-state { color: var(--bad); }
+.result-link { font-size: 0.8rem; text-align: right; }
+@media (max-width: 560px) {
+  .result-list li { grid-template-columns: 1.8rem minmax(0, 1fr) auto; }
+  .result-link:empty { display: none; }
+  .result-link { grid-column: 2 / -1; text-align: left; }
+}
+
+/* ───────── review page ───────── */
+.review-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  margin-bottom: 2.4rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--border-2);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-ui);
+}
+.review-now p { flex: 1 1 20rem; margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--text-2); }
+.review-now strong { color: var(--text); font-weight: 600; }
+.review-list { margin-bottom: 2.2rem; font-family: var(--font-ui); }
+.review-note { margin: 0.35rem 0 0.7rem; font-size: 0.9rem; line-height: 1.55; color: var(--text-2); }
+.review-list ul { list-style: none; margin: 0.6rem 0 0; padding: 0; border-top: 1px solid var(--border); }
+.review-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.row-num { flex: none; min-width: 2.4rem; font: 300 0.95rem var(--font-body); color: var(--text-3); }
+.row-title { font: 500 1rem/1.35 var(--font-body); color: var(--text); }
+.row-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+.row-sub { flex: 1; min-width: 0; font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.review-list li:not(:has(.row-sub)) .row-title { flex: 1; }
+.row-when { margin-left: auto; font: 400 0.78rem var(--font-ui); color: var(--text-3); white-space: nowrap; }
+.row-when[data-due] { color: var(--warn); }

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250">
+  <title>A 2,000-kilometer stretch of the Earth's surface drawn to scale, with the layer that holds 99 percent of the air (below 31 km), the 100 km Karman line and the 400 km orbit of the Space Station at their true heights. The layer of air is a hairline, and the station orbits four times higher than the Karman line.</title>
+  <defs><marker id="atms-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker></defs>
+  <path d="M20,199.0 A1911.3,1911.3 0 0 1 660,199.0 L660,250 L20,250 Z" class="tone1"/>
+  <path d="M20,189.5 A1920.6,1920.6 0 0 1 660,189.5 L660,199.0 A1911.3,1911.3 0 0 0 20,199.0 Z" class="f2 wash"/>
+  <path d="M20,189.5 A1920.6,1920.6 0 0 1 660,189.5" class="thin c2"/>
+  <path d="M20,199.0 A1911.3,1911.3 0 0 1 660,199.0" class="ink"/>
+  <path d="M20,168.6 A1941.3,1941.3 0 0 1 660,168.6" class="thin dash"/>
+  <path d="M20,77.4 A2031.3,2031.3 0 0 1 660,77.4" class="thin c1 dot"/>
+  <circle cx="470" cy="56.2" r="3.5" class="f1"/>
+  <text x="470" y="44.2" text-anchor="middle" class="t1">Space Station orbit, 400 km</text>
+  <text x="180" y="140.6" text-anchor="middle">Kármán line, 100 km</text>
+  <line x1="560" y1="180.5" x2="560" y2="198" class="thin"/>
+  <text x="560" y="211" text-anchor="middle" class="t2">99% of the air, below 31 km</text>
+  <line x1="190" y1="228" x2="490" y2="228" class="thin" marker-start="url(#atms-ah)" marker-end="url(#atms-ah)"/>
+  <text x="340" y="221" text-anchor="middle" class="num">1,000 km</text>
+  <text x="650" y="242" text-anchor="end" class="quiet">to scale</text>
+</svg>

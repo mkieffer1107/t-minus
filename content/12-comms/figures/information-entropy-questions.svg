@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270">
+  <title>A question tree for a source whose four symbols A, B, C and D have probabilities one half, one quarter, one eighth and one eighth. The first question is whether it is A; if not, whether it is B; if not, whether it is C. A is identified after one question, B after two, C and D after three. Each symbol needs as many questions as its surprise in bits, and recording the answers, yes as 0 and no as 1, gives the code words 0, 10, 110 and 111.</title>
+  <line x1="152" y1="50" x2="248" y2="50" class="thin"/>
+  <line x1="352" y1="50" x2="448" y2="50" class="thin"/>
+  <line x1="100" y1="66" x2="100" y2="152" class="thin c1"/>
+  <line x1="300" y1="66" x2="300" y2="152" class="thin c1"/>
+  <line x1="486" y1="66" x2="456" y2="152" class="thin c1"/>
+  <line x1="520" y1="66" x2="592" y2="152" class="thin"/>
+  <text x="200" y="42" text-anchor="middle" class="quiet">no · 1</text>
+  <text x="400" y="42" text-anchor="middle" class="quiet">no · 1</text>
+  <text x="108" y="114" class="t1">yes · 0</text>
+  <text x="308" y="114" class="t1">yes · 0</text>
+  <text x="466" y="114" text-anchor="end" class="t1">yes · 0</text>
+  <text x="566" y="114" class="quiet">no · 1</text>
+  <rect x="48" y="34" width="104" height="32" rx="16" class="paper ink"/>
+  <text x="100" y="54" text-anchor="middle">is it A?</text>
+  <rect x="248" y="34" width="104" height="32" rx="16" class="paper ink"/>
+  <text x="300" y="54" text-anchor="middle">is it B?</text>
+  <rect x="448" y="34" width="104" height="32" rx="16" class="paper ink"/>
+  <text x="500" y="54" text-anchor="middle">is it C?</text>
+  <rect x="78" y="153" width="44" height="44" class="tone1 ink"/>
+  <text x="100" y="180" text-anchor="middle" class="strong">A</text>
+  <text x="100" y="217" text-anchor="middle" class="num">p = 1/2</text>
+  <text x="100" y="235" text-anchor="middle">1 question</text>
+  <text x="100" y="253" text-anchor="middle" class="t1">code <tspan class="num">0</tspan></text>
+  <rect x="278" y="153" width="44" height="44" class="tone1 ink"/>
+  <text x="300" y="180" text-anchor="middle" class="strong">B</text>
+  <text x="300" y="217" text-anchor="middle" class="num">p = 1/4</text>
+  <text x="300" y="235" text-anchor="middle">2 questions</text>
+  <text x="300" y="253" text-anchor="middle" class="t1">code <tspan class="num">10</tspan></text>
+  <rect x="428" y="153" width="44" height="44" class="tone1 ink"/>
+  <text x="450" y="180" text-anchor="middle" class="strong">C</text>
+  <text x="450" y="217" text-anchor="middle" class="num">p = 1/8</text>
+  <text x="450" y="235" text-anchor="middle">3 questions</text>
+  <text x="450" y="253" text-anchor="middle" class="t1">code <tspan class="num">110</tspan></text>
+  <rect x="578" y="153" width="44" height="44" class="tone1 ink"/>
+  <text x="600" y="180" text-anchor="middle" class="strong">D</text>
+  <text x="600" y="217" text-anchor="middle" class="num">p = 1/8</text>
+  <text x="600" y="235" text-anchor="middle">3 questions</text>
+  <text x="600" y="253" text-anchor="middle" class="t1">code <tspan class="num">111</tspan></text>
+</svg>

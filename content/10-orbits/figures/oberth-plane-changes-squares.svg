@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290">
+  <title>The same one kilometer per second burn made at two speeds, with each speed drawn as the side of a square, so that twice the kinetic energy per kilogram is the square's area. Far from the planet the spacecraft is almost at rest, and the burn adds only a small square of side 1. At periapsis the spacecraft already moves at 10.85 km/s, a large pale square, and the same burn widens it to 11.85 km/s; the energy gained is the thin L-shaped strip around the old square, which is about 23 times the small square.</title>
+  <rect x="70" y="215.0" width="15.0" height="15.0" class="f1 wash"/>
+  <rect x="70" y="215.0" width="15.0" height="15.0" class="ink c1"/>
+  <rect x="330" y="52.2" width="177.8" height="177.8" class="f1 wash"/>
+  <rect x="330" y="67.2" width="162.8" height="162.8" class="tone1 thin"/>
+  <rect x="330" y="52.2" width="177.8" height="177.8" class="ink c1"/>
+  <text x="70" y="250" class="num">1</text>
+  <text x="70" y="200" class="t1">gain = 1 unit</text>
+  <text x="70" y="180" class="tag">far away, v ≈ 0</text>
+  <text x="411" y="153" text-anchor="middle" class="sym">v = 10.85</text>
+  <text x="411" y="250" text-anchor="middle" class="num">10.85 + 1</text>
+  <text x="518" y="141" class="t1">gain = 2v Δv + Δv²</text>
+  <text x="518" y="159" class="t1">= 22.7 units</text>
+  <text x="330" y="42" class="tag">at periapsis, v = 10.85 km/s</text>
+  <text x="70" y="274" class="quiet">side = speed in km/s; area = 2 × kinetic energy per kilogram</text>
+</svg>

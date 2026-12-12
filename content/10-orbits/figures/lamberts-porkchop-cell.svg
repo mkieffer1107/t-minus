@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+  <title>How a porkchop plot is made. On the left is a grid whose horizontal axis is the departure date and whose vertical axis is the arrival date; one cell is highlighted, and a diagonal line through it marks every cell with the same time of flight. On the right is what that one cell means: the Earth's position on the departure date and the position of Mars on the arrival date, joined around the Sun by the one orbit that connects them in the time between, the solution of Lambert's problem. The difference between the spacecraft's velocity at departure and the Earth's velocity gives C3, the number written into the cell. Repeating this for every cell fills the plot.</title>
+  <defs>
+    <marker id="pkc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="pkc-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <line x1="70" y1="36" x2="70" y2="260" class="faint"/>
+  <line x1="70" y1="36" x2="294" y2="36" class="faint"/>
+  <line x1="98" y1="36" x2="98" y2="260" class="faint"/>
+  <line x1="70" y1="64" x2="294" y2="64" class="faint"/>
+  <line x1="126" y1="36" x2="126" y2="260" class="faint"/>
+  <line x1="70" y1="92" x2="294" y2="92" class="faint"/>
+  <line x1="154" y1="36" x2="154" y2="260" class="faint"/>
+  <line x1="70" y1="120" x2="294" y2="120" class="faint"/>
+  <line x1="182" y1="36" x2="182" y2="260" class="faint"/>
+  <line x1="70" y1="148" x2="294" y2="148" class="faint"/>
+  <line x1="210" y1="36" x2="210" y2="260" class="faint"/>
+  <line x1="70" y1="176" x2="294" y2="176" class="faint"/>
+  <line x1="238" y1="36" x2="238" y2="260" class="faint"/>
+  <line x1="70" y1="204" x2="294" y2="204" class="faint"/>
+  <line x1="266" y1="36" x2="266" y2="260" class="faint"/>
+  <line x1="70" y1="232" x2="294" y2="232" class="faint"/>
+  <line x1="294" y1="36" x2="294" y2="260" class="faint"/>
+  <line x1="70" y1="260" x2="294" y2="260" class="faint"/>
+  <rect x="70" y="36" width="224" height="224" class="thin"/>
+  <line x1="70.0" y1="232.0" x2="266.0" y2="36.0" class="thin dash"/>
+  <text x="272.0" y="32.0" class="quiet">same time of flight</text>
+  <rect x="154" y="120" width="28" height="28" class="f1 wash"/>
+  <rect x="154" y="120" width="28" height="28" class="ink c1"/>
+  <text x="182" y="282" text-anchor="middle">departure date →</text>
+  <text x="56" y="148" text-anchor="middle" transform="rotate(-90 56 148)">arrival date →</text>
+  <text x="70" y="304" class="quiet">one cell = one pair of dates</text>
+
+  <!-- arrow from the cell to its solution -->
+  <path d="M186,134.0 C 272,114.0 360,120 408,128" class="thin c1" marker-end="url(#pkc-ah1)"/>
+
+  <!-- the one Lambert solution -->
+  <g transform="translate(-20,0)">
+    <circle cx="520" cy="176" r="58" class="faint"/>
+    <circle cx="520" cy="176" r="88.4" class="faint"/>
+    <circle cx="520" cy="176" r="7" class="tone2 ink"/>
+    <text x="532" y="180" class="quiet">Sun</text>
+    <path d="M578.0,176.0 L578.2,173.5 L578.3,170.9 L578.3,168.3 L578.2,165.7 L578.0,163.1 L577.7,160.5 L577.3,157.9 L576.8,155.3 L576.3,152.7 L575.6,150.1 L574.8,147.5 L573.9,144.9 L572.9,142.3 L571.8,139.8 L570.5,137.2 L569.2,134.7 L567.8,132.2 L566.2,129.8 L564.5,127.4 L562.7,125.1 L560.9,122.8 L558.9,120.5 L556.7,118.3 L554.5,116.2 L552.2,114.2 L549.7,112.2 L547.2,110.3 L544.5,108.6 L541.8,106.9 L538.9,105.3 L536.0,103.8 L533.0,102.5 L529.8,101.3 L526.6,100.2 L523.4,99.2 L520.0,98.5 L516.6,97.8 L513.1,97.3 L509.6,97.0 L506.0,96.9 L502.5,96.9 L498.9,97.1 L495.2,97.5 L491.6,98.0 L488.0,98.8 L484.4,99.7 L480.9,100.9 L477.4,102.2 L474.0,103.7 L470.6,105.4 L467.3,107.3 L464.1,109.4 L461.0,111.7 L458.1,114.1 L455.3,116.7 L452.6,119.4 L450.0,122.3 L447.7,125.4 L445.5,128.5 L443.5,131.8" class="ink c1" marker-end="url(#pkc-ah1)"/>
+    <circle cx="578.0" cy="176.0" r="5" class="tone1 ink"/>
+    <circle cx="443.5" cy="131.8" r="5" class="tone1 ink"/>
+    <text x="620" y="180">Earth on the</text>
+    <text x="620" y="195">departure date</text>
+    <text x="424" y="153" text-anchor="end">Mars on the</text>
+    <text x="424" y="168" text-anchor="end">arrival date</text>
+    <text x="520" y="288.392" text-anchor="middle" class="t1">solve Lambert's problem for Δt,</text>
+    <text x="520" y="303.392" text-anchor="middle" class="t1">then C3 = |v₁ − v<tspan dy="3" font-size="9">Earth</tspan><tspan dy="-3">|² goes in the cell</tspan></text>
+  </g>
+</svg>

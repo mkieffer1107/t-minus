@@ -1,0 +1,503 @@
+# Glossary entries for batch prop-1: thrust, specific-impulse, delta-v-budgets, staging,
+# compressible-flow, nozzle-flow, nozzle-performance. See AUTHORING.md → Glossary.
+
+# ── thrust ──────────────────────────────────────────────────────────────────────────────
+
+- id: thrust
+  term: thrust
+  kind: term
+  short: |
+    The force a rocket engine exerts on the vehicle, $F$, in newtons: the momentum its exhaust carries away each second, plus a pressure correction at the nozzle exit.
+  long: |
+    $$F = \dot m\,v_\text{exit} + (p_e - p_a)\,A_e = \dot m\,v_e$$
+
+    The first term is the [[momentum-thrust]] and the second the [[pressure-thrust]]. A rocket pushes against its own exhaust, so it needs no surrounding medium. Ambient pressure $p_a$ can only reduce the thrust, which is why every engine's thrust is highest in vacuum.
+
+    Examples: a Merlin 1D gives about 845 kN at sea level and 914 kN in vacuum; the RS-25 of the Space Shuttle gave about 1.9 MN and 2.3 MN.
+  see: [momentum-thrust, pressure-thrust, effective-exhaust-velocity, specific-impulse]
+
+- id: momentum-thrust
+  term: momentum thrust
+  kind: term
+  short: |
+    The part of a rocket's thrust that comes from throwing mass backward, $\dot m\,v_\text{exit}$: the mass flow times the gas speed at the nozzle exit. It makes up most of the thrust.
+  see: [thrust, pressure-thrust]
+
+- id: pressure-thrust
+  term: pressure thrust
+  kind: term
+  short: |
+    The part of a rocket's thrust that arises because the exhaust leaves at a pressure different from that of its surroundings, $(p_e - p_a)A_e$. It is negative when the exhaust leaves below ambient pressure.
+  long: |
+    $$F_\text{pressure} = (p_e - p_a)\,A_e$$
+
+    Here $p_e$ is the [[exit-pressure]], $p_a$ the ambient pressure and $A_e$ the nozzle exit area. The term comes from the pressure forces on a [[control-volume]] drawn around the engine. It is usually a correction of a few percent, and it grows as the vehicle climbs and $p_a$ falls, so that the thrust in vacuum exceeds the thrust at sea level by exactly $p_a A_e$.
+  see: [thrust, momentum-thrust, exit-pressure]
+
+- id: effective-exhaust-velocity
+  term: effective exhaust velocity
+  aka: ["v_e", "c"]
+  kind: term
+  short: |
+    Thrust divided by propellant mass flow, $v_e = F/\dot m$: the exhaust speed that would give the same thrust by momentum alone. It is the $v_e$ of the rocket equation.
+  long: |
+    $$v_e = \frac{F}{\dot m} = v_\text{exit} + \frac{(p_e - p_a)A_e}{\dot m} = I_{sp}\,g_0$$
+
+    It combines the [[pressure-thrust]] with the momentum thrust in one number, and so it depends on the ambient pressure. A Merlin 1D has $v_e \approx 2.8\,\text{km/s}$ at sea level and $3.05\,\text{km/s}$ in vacuum, although its gas leaves the nozzle at about $2.9\,\text{km/s}$ in both cases. Unlike the true exit speed, it can be measured directly on a test stand. In this course $v_e$ always means the effective value, and the physical gas speed at the exit is written $v_\text{exit}$.
+  see: [specific-impulse, thrust, rocket-equation]
+
+- id: control-volume
+  term: control volume
+  aka: [CV]
+  kind: method
+  short: |
+    An imaginary closed surface drawn around a device, so that only what crosses its boundary (mass, momentum, energy) and the forces acting on it need be tracked, and not what happens inside.
+  long: |
+    For steady flow, the net force on a control volume equals the momentum flowing out per second minus the momentum flowing in per second. Drawn around a rocket engine with one face across the nozzle exit, it gives the thrust equation in two lines. The same method gives the energy equation for nozzles and the continuity equation for pipes.
+  see: [thrust, continuity-equation]
+
+- id: exit-pressure
+  term: exit pressure
+  aka: ["p_e", nozzle exit pressure]
+  kind: term
+  short: |
+    The static pressure of the exhaust gas as it crosses the nozzle exit plane, $p_e$. It is set by the chamber pressure and the nozzle's expansion ratio, not by the surroundings.
+  long: |
+    For a nozzle flowing full, $p_e/p_c$ depends only on the [[expansion-ratio]] and the gas's $\gamma$. Comparing $p_e$ with the ambient pressure $p_a$ shows how a nozzle is operating: with $p_e > p_a$ it is [[underexpanded-nozzle|underexpanded]], with $p_e < p_a$ [[overexpanded-nozzle|overexpanded]], and with $p_e = p_a$ ideally expanded. A Merlin 1D's exit pressure is roughly $0.7\,\text{bar}$, below sea-level pressure.
+  see: [pressure-thrust, expansion-ratio]
+
+# ── specific-impulse ────────────────────────────────────────────────────────────────────
+
+- id: specific-impulse
+  term: specific impulse
+  aka: [Isp, "I_sp"]
+  kind: term
+  short: |
+    Thrust per unit weight flow of propellant, $I_{sp} = F/(\dot m\,g_0) = v_e/g_0$, in seconds. It measures how efficiently an engine uses propellant: a higher value gives more $\Delta v$ from the same propellant.
+  long: |
+    $$I_{sp} = \frac{F}{\dot m\,g_0} = \frac{v_e}{g_0}, \qquad g_0 = 9.80665\,\text{m/s}^2$$
+
+    It is quoted in seconds because that unit is the same in SI and in US customary units. Physically, it is the time for which one kilogram of propellant could produce a thrust equal to its own weight at the Earth's surface.
+
+    Typical vacuum values: solids 270–290 s, kerolox 310–350 s, methalox 350–380 s, hydrolox 420–465 s, ion engines 1,500–4,000 s. Every engine has a lower value at sea level; see [[vacuum-isp]].
+  see: [effective-exhaust-velocity, vacuum-isp, density-impulse, rocket-equation]
+
+- id: vacuum-isp
+  term: vacuum specific impulse
+  aka: [vacuum Isp, "I_sp,vac"]
+  kind: term
+  short: |
+    An engine's specific impulse with no surrounding atmosphere, which is its highest value. It exceeds the sea-level figure by $p_a A_e/(\dot m g_0)$, about 10% for a typical first-stage engine (Merlin 1D 282 s and 311 s; RD-180 311 s and 338 s).
+  see: [specific-impulse, pressure-thrust]
+
+- id: propellant-combination
+  term: propellant combination
+  aka: [propellant pair, bipropellant]
+  kind: term
+  short: |
+    The fuel and oxidizer an engine burns, such as kerosene and oxygen (kerolox), methane and oxygen (methalox) or hydrogen and oxygen (hydrolox). It sets most of the achievable specific impulse and the density of the propellant.
+  long: |
+    The main families, with approximate vacuum $I_{sp}$: solid composite 270–290 s; storable hypergolics 310–330 s; kerolox 310–350 s; methalox 350–380 s; hydrolox 420–465 s. The choice also depends on [[bulk-density]], storability, cost, toxicity and handling; see [combustion and propellant chemistry](lesson:combustion).
+  see: [specific-impulse, bulk-density, mixture-ratio]
+
+- id: bulk-density
+  term: bulk density
+  aka: [average propellant density]
+  kind: term
+  short: |
+    The mass of propellant per unit tank volume, fuel and oxidizer together, at the engine's mixture ratio. About 1,020 kg/m³ for kerolox, 830 for methalox and 360 for hydrolox.
+  long: |
+    With an oxidizer-to-fuel mass ratio $r$,
+
+    $$\rho_\text{bulk} = \frac{1 + r}{r/\rho_\text{ox} + 1/\rho_\text{fuel}}$$
+
+    It sets the tank volume needed for a given mass of propellant, and the tank volume in turn drives the tank mass, the insulation and the size of the vehicle. Liquid hydrogen's density of about 71 kg/m³ is the reason hydrolox stages are so large.
+  see: [density-impulse, propellant-combination]
+
+- id: density-impulse
+  term: density impulse
+  aka: [volumetric specific impulse]
+  kind: term
+  short: |
+    Specific impulse multiplied by the bulk density of the propellant: impulse per unit of tank volume. It favors dense propellants (solids, kerolox) over hydrogen, and matters most for first stages.
+  long: |
+    $$I_d = I_{sp}\,\rho_\text{bulk}$$
+
+    It is often quoted as $I_{sp}$ times the specific gravity (the density relative to water). Approximate vacuum values: solid ≈ 490, kerolox ≈ 320, hydrolox ≈ 160. A propellant with a high $I_{sp}$ but a low density, such as hydrogen, can do worse than a denser one when tank volume is the constraint.
+  see: [specific-impulse, bulk-density]
+
+- id: test-stand
+  term: test stand
+  aka: [static firing, static fire, thrust stand]
+  kind: device
+  short: |
+    A fixed structure that holds a rocket engine or motor while it fires and measures its thrust with load cells and, for a liquid engine, its propellant flow with flow meters. Specific impulse is found from the two.
+  long: |
+    The engine is bolted to a thrust frame that can move slightly along its axis and pushes on load cells mounted against a fixed structure; the stand is calibrated in place with known forces. Each feed line has a flow meter, usually a turbine meter that gives a volume flow, converted to a mass flow with a density worked out from the measured temperature and pressure. Then $I_{sp} = F/(\dot m\,g_0)$.
+
+    A solid motor has no flow to meter, so it is weighed before and after the firing and its thrust is integrated over the burn: $I_{sp} = \int F\,dt\,/\,(m_p\,g_0)$. A stand at sea level measures the sea-level figure; altitude test facilities pump the exhaust away to hold a near-vacuum around the nozzle and measure the vacuum figure directly.
+  see: [specific-impulse, vacuum-isp, total-impulse]
+
+# ── delta-v-budgets ─────────────────────────────────────────────────────────────────────
+
+- id: delta-v-budget
+  term: Δv budget
+  aka: [delta-v budget]
+  kind: method
+  short: |
+    An itemized account of the $\Delta v$ a mission needs: the ideal velocity changes plus every loss (gravity, drag, steering) minus any gains (the Earth's rotation), compared with what the vehicle can deliver.
+  long: |
+    For a launch to a 400 km low Earth orbit, a representative budget is
+
+    | Item | km/s |
+    |---|:--:|
+    | orbital speed | 7.67 |
+    | [[gravity-loss]] | 1.2–1.6 |
+    | [[drag-loss]] | 0.05–0.15 |
+    | [[steering-loss]] | 0.05–0.35 |
+    | Earth's rotation | 0 to −0.46 |
+
+    for a total of about 9.4 km/s, the figure this course uses. Beyond orbit the losses are small, and budgets are built from a [[delta-v-map]].
+  see: [delta-v, gravity-loss, delta-v-map]
+
+- id: gravity-loss
+  term: gravity loss
+  aka: [gravity drag]
+  kind: term
+  short: |
+    The $\Delta v$ spent holding a rocket up against gravity instead of speeding it up: $\int g\sin\gamma\,dt$ over the burn, or $g\,t_b$ for a vertical burn. Roughly 1.2–1.6 km/s on the way to orbit.
+  long: |
+    For a rocket under thrust and gravity,
+
+    $$\Delta v = v_e\ln\frac{m_0}{m_f} - \int_0^{t_b} g\sin\gamma\,dt$$
+
+    where $\gamma$ is the [[flight-path-angle]] above the horizontal. For a vertical burn the loss is $g\,t_b$, and since $t_b = v_e(1 - m_f/m_0)/(\psi g_0)$ it falls as the thrust-to-weight ratio $\psi$ rises. Hovering is the extreme case, in which all of the ideal $\Delta v$ becomes gravity loss. Rockets reduce the loss by having enough thrust and by turning toward the horizontal early (a [[gravity-turn]]).
+  see: [burn-time, delta-v-budget, thrust-to-weight-ratio]
+
+- id: drag-loss
+  term: drag loss
+  kind: term
+  short: |
+    The $\Delta v$ taken by air resistance during the ascent, $\int D/m\,dt$. Typically only 0.05–0.15 km/s for an orbital launch vehicle, because large rockets are dense and leave the dense air before they are moving fast.
+  see: [gravity-loss, delta-v-budget, ballistic-coefficient]
+
+- id: steering-loss
+  term: steering loss
+  kind: term
+  short: |
+    The $\Delta v$ lost when the thrust points away from the direction of motion, $\int (F/m)(1 - \cos\alpha)\,dt$, with $\alpha$ the angle between thrust and velocity. Tens to a few hundred m/s on an ascent.
+  see: [gravity-loss, delta-v-budget]
+
+- id: burn-time
+  term: burn time
+  aka: ["t_b"]
+  kind: term
+  short: |
+    The time for which an engine or stage fires, $t_b$. For constant thrust it is the propellant mass divided by the mass flow, $t_b = m_p v_e / F$; the gravity loss grows with it.
+  long: |
+    $$t_b = \frac{m_p}{\dot m} = \frac{m_p\,v_e}{F} = \frac{v_e}{g_0}\cdot\frac{1 - m_f/m_0}{\psi}$$
+
+    with $\psi = F/(m_0 g_0)$ the initial thrust-to-weight ratio. A Falcon 9 first stage burns for about 160 s, and its second stage for about six minutes.
+  see: [gravity-loss, thrust-to-weight-ratio]
+
+- id: delta-v-map
+  term: Δv map
+  aka: [delta-v map, delta-v chart]
+  kind: term
+  short: |
+    A chart of the approximate $\Delta v$ needed for each leg between orbits and surfaces (Earth to LEO, LEO to the Moon, and so on). The cost of a journey is the sum of the legs along its path.
+  long: |
+    Approximate legs: Earth's surface → LEO 9.4 km/s; LEO → GTO 2.4; GTO → GEO 1.8 (from a 28.5° launch); LEO → trans-lunar injection 3.1; lunar arrival → low lunar orbit 0.8–0.9; low lunar orbit → surface 1.8–2.0; LEO → trans-Mars injection 3.6.
+
+    Legs on airless bodies cost the same in both directions. Where there is an atmosphere, a descent can be made largely by aerodynamic braking, so the downward leg can cost far less than the upward one.
+  see: [delta-v-budget, delta-v]
+
+# ── staging ─────────────────────────────────────────────────────────────────────────────
+
+- id: staging
+  term: staging
+  kind: method
+  short: |
+    Building a rocket from sections that are discarded when their propellant is spent, so that the rest of the vehicle no longer carries their empty tanks and engines. It is what makes chemical rockets to orbit practical.
+  long: |
+    The $\Delta v$ of a staged vehicle is the sum of the rocket equations of its stages:
+
+    $$\Delta v = \sum_i v_{ei}\ln\frac{m_{0i}}{m_{fi}}$$
+
+    where each stage's initial mass includes everything above it. Stages can be fired one after another ([[serial-staging]]) or together, with boosters dropped part of the way up ([[parallel-staging]]). Two stages is typical for Earth orbit; the Saturn V had three.
+  see: [structural-coefficient, payload-fraction, single-stage-to-orbit, rocket-equation]
+
+- id: structural-coefficient
+  term: structural coefficient
+  aka: ["ε", structural ratio]
+  kind: term
+  short: |
+    The fraction of a stage's own mass (excluding payload) that is structure rather than propellant, $\varepsilon = m_s/(m_s + m_p)$. Typically 0.04–0.10; lower is better.
+  long: |
+    $$\varepsilon = \frac{m_s}{m_s + m_p}$$
+
+    It limits a stage's performance: even with no payload the mass ratio cannot exceed $1/\varepsilon$, so $\Delta v \le v_e\ln(1/\varepsilon)$. The Falcon 9's first stage has about 0.06 and its second about 0.04. Hydrogen stages tend to have higher values because of their large insulated tanks.
+  see: [payload-ratio, staging, propellant-mass-fraction]
+
+- id: payload-ratio
+  term: payload ratio
+  aka: ["λ"]
+  kind: term
+  short: |
+    A stage's payload mass divided by its own mass (structure plus propellant), $\lambda = m_L/(m_s + m_p)$. Together with the structural coefficient it fixes the mass ratio, $(1 + \lambda)/(\varepsilon + \lambda)$.
+  see: [structural-coefficient, payload-fraction]
+
+- id: payload-fraction
+  term: payload fraction
+  aka: ["π"]
+  kind: term
+  short: |
+    The share of a rocket's liftoff mass that is payload, $\pi = m_L/m_0$. A few percent for orbital launch vehicles: the Saturn V put about 118 t of its 2,970 t into low orbit, and an expendable Falcon 9 about 4% of its liftoff mass.
+  long: |
+    For one stage with mass ratio $R$ and structural coefficient $\varepsilon$,
+
+    $$\pi = \frac{1/R - \varepsilon}{1 - \varepsilon}$$
+
+    In a stack each stage is the payload of the one below, so the overall payload fraction is the product of the stages' fractions. For $N$ identical stages sharing the $\Delta v$ equally (the optimum),
+
+    $$\pi = \left(\frac{e^{-\Delta v/(N v_e)} - \varepsilon}{1 - \varepsilon}\right)^N$$
+  see: [staging, structural-coefficient, payload-ratio]
+
+- id: serial-staging
+  term: serial staging
+  aka: [tandem staging]
+  kind: term
+  short: |
+    Stages stacked one on top of another and fired in sequence, each igniting after the one below has burned out and separated. The usual arrangement for upper stages.
+  see: [staging, parallel-staging]
+
+- id: parallel-staging
+  term: parallel staging
+  aka: [strap-on boosters]
+  kind: term
+  short: |
+    Boosters mounted beside a core stage and fired together with it from liftoff, then dropped when empty while the core continues to burn. Used by the Soyuz, the Space Shuttle, the Atlas V, Ariane 5 and Falcon Heavy.
+  long: |
+    While core and boosters burn together, they act as one engine with the exhaust velocity weighted by mass flow,
+
+    $$v_{e,\text{eff}} = \frac{\sum F}{\sum \dot m}$$
+
+    Its advantages are that all the engines are started and checked on the ground, the vehicle is shorter, and one core can fly with different numbers of boosters. Its disadvantage is that the core's engines spend the booster phase at low altitude, partly lifting the boosters.
+  see: [staging, serial-staging]
+
+- id: single-stage-to-orbit
+  term: single stage to orbit
+  aka: [SSTO]
+  kind: term
+  short: |
+    A vehicle that reaches orbit without discarding any stages. With chemical propellants its structural coefficient must be so low that almost nothing is left for payload, and none has yet flown to orbit.
+  long: |
+    A stage's maximum $\Delta v$, with no payload, is $v_e\ln(1/\varepsilon)$. For $\varepsilon = 0.08$ and $I_{sp} = 340\,\text{s}$ that is about 8.4 km/s, short of the 9.4 km/s needed. Even at $\varepsilon = 0.05$ and 350 s, the payload is only one or two percent of the liftoff mass, and any growth in structural mass during development removes it.
+  see: [staging, structural-coefficient]
+
+# ── compressible-flow ───────────────────────────────────────────────────────────────────
+
+- id: speed-of-sound
+  term: speed of sound
+  aka: ["a", sound speed]
+  kind: equation
+  short: |
+    The speed at which small pressure disturbances travel through a gas, $a = \sqrt{\gamma R T}$. It depends on temperature and composition but not on pressure: about 340 m/s in sea-level air and about 1,260 m/s in kerolox combustion gas.
+  long: |
+    $$a = \sqrt{\left(\frac{\partial p}{\partial\rho}\right)_s} = \sqrt{\gamma R T}, \qquad R = \frac{R_u}{\mathcal{M}}$$
+
+    Sound waves are isentropic, so the derivative is taken at constant entropy; for an ideal gas, $p \propto \rho^\gamma$ gives $\gamma p/\rho = \gamma R T$. Hot and light gases carry sound fastest. The speed of sound is the reference speed of compressible flow, and the [[mach-number]] is speed measured in units of it.
+  see: [mach-number, heat-capacity-ratio, specific-gas-constant]
+
+- id: mach-number
+  term: Mach number
+  aka: ["M"]
+  kind: term
+  short: |
+    The flow speed divided by the local speed of sound, $M = v/a$. Below 1 the flow is subsonic and pressure waves can travel upstream; above 1 it is supersonic and they cannot.
+  long: |
+    $$M = \frac{v}{a} = \frac{v}{\sqrt{\gamma R T}}$$
+
+    $M^2$ is proportional to the ratio of the gas's directed kinetic energy to its thermal energy. Rough regimes: below $M = 0.3$ effectively incompressible; $0.3$–$0.8$ compressible subsonic; $0.8$–$1.2$ transonic; above 1 supersonic; above about 5 hypersonic. A rocket nozzle's exit Mach number is typically 3–5.
+  see: [speed-of-sound, compressibility, isentropic-flow]
+
+- id: stagnation-temperature
+  term: stagnation temperature
+  aka: [total temperature, "T_0"]
+  kind: term
+  short: |
+    The temperature a moving gas would reach if brought to rest adiabatically: $T_0 = T + v^2/(2c_p)$, or $T_0/T = 1 + \tfrac{\gamma-1}{2}M^2$. It is constant along any adiabatic flow.
+  long: |
+    $$\frac{T_0}{T} = 1 + \frac{\gamma - 1}{2}M^2$$
+
+    It is the total enthalpy $h_0 = h + v^2/2$ expressed as a temperature, so friction and shock waves do not change it: they convert kinetic energy into heat within the flow but remove no energy from it. In a rocket the combustion-chamber temperature is the stagnation temperature for the whole nozzle. For a vehicle in flight it is the temperature the air reaches at the nose.
+  see: [stagnation-pressure, isentropic-flow, enthalpy]
+
+- id: stagnation-pressure
+  term: stagnation pressure
+  aka: [total pressure, "p_0"]
+  kind: term
+  short: |
+    The pressure a moving gas would reach if brought to rest isentropically, $p_0/p = (1 + \tfrac{\gamma-1}{2}M^2)^{\gamma/(\gamma-1)}$. Friction and shocks lower it, so its loss measures the energy wasted.
+  long: |
+    $$\frac{p_0}{p} = \left(1 + \frac{\gamma-1}{2}M^2\right)^{\frac{\gamma}{\gamma-1}}$$
+
+    In a rocket engine the chamber pressure is, to a good approximation, the stagnation pressure of the nozzle flow. At Mach 3 the static pressure is about 1/37 of the stagnation pressure for air and about 1/47 for $\gamma = 1.2$.
+  see: [stagnation-temperature, isentropic-flow, chamber-pressure]
+
+- id: isentropic-flow
+  term: isentropic flow
+  kind: term
+  short: |
+    Flow that is adiabatic and free of friction and shocks, so that its entropy is constant. Pressure, temperature and density are then related to the Mach number by the isentropic relations. Ideal nozzle flow is modeled in this way.
+  long: |
+    With chamber (stagnation) conditions $p_0$, $T_0$, $\rho_0$:
+
+    $$\frac{T_0}{T} = 1 + \frac{\gamma-1}{2}M^2, \quad \frac{p_0}{p} = \left(\frac{T_0}{T}\right)^{\frac{\gamma}{\gamma-1}}, \quad \frac{\rho_0}{\rho} = \left(\frac{T_0}{T}\right)^{\frac{1}{\gamma-1}}$$
+
+    Real nozzles come within a few percent of isentropic performance. The main departures are friction in the boundary layer, heat loss to the walls, and chemistry that changes as the gas cools.
+  see: [isentropic-process, stagnation-temperature, stagnation-pressure]
+
+- id: compressibility
+  term: compressibility
+  kind: term
+  short: |
+    The change of a fluid's density with pressure. In gas flows it matters once the Mach number exceeds about 0.3, where the density changes by more than about 5%; below that, incompressible results such as Bernoulli's equation are accurate.
+  long: |
+    For isentropic flow, $d\rho/\rho = -M^2\,dv/v$. At low Mach numbers changes of speed barely affect the density; at $M = 1$ the density falls exactly as fast as the speed rises; above Mach 1 it falls faster, so the mass flux per unit area decreases as the gas accelerates. This is why supersonic nozzles must diverge.
+  see: [mach-number, incompressible-flow, bernoulli-equation]
+
+# ── nozzle-flow ─────────────────────────────────────────────────────────────────────────
+
+- id: de-laval-nozzle
+  term: de Laval nozzle
+  aka: [converging–diverging nozzle, CD nozzle, Laval nozzle]
+  kind: device
+  short: |
+    A nozzle that narrows to a throat and then widens. Subsonic gas accelerates to Mach 1 in the converging part and continues to accelerate supersonically in the diverging part. Every rocket engine uses one.
+  long: |
+    The shape follows from the area–velocity relation, $dA/A = (M^2 - 1)\,dv/v$: below Mach 1 a gas speeds up when the area shrinks, above Mach 1 when it grows, and it can pass through Mach 1 only at the minimum area. It is named after Gustaf de Laval, who developed it for steam turbines in the 1880s.
+  see: [nozzle-throat, area-mach-relation, choked-flow]
+
+- id: choked-flow
+  term: choked flow
+  kind: term
+  short: |
+    The state in which a nozzle's throat has reached Mach 1, so that lowering the downstream pressure further cannot increase the mass flow. Rocket nozzles always run choked.
+  long: |
+    Pressure signals travel upstream at the speed of sound relative to the gas. At a sonic throat they make no progress, so the chamber is isolated from conditions downstream. The mass flow is then
+
+    $$\dot m = \Gamma\,\frac{p_0 A_t}{\sqrt{R T_0}}, \qquad \Gamma = \sqrt\gamma\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{2(\gamma-1)}}$$
+
+    with $\Gamma \approx 0.685$ for $\gamma = 1.4$ and $0.649$ for $\gamma = 1.2$. The flow chokes when the back pressure falls below the [[critical-pressure-ratio]] times $p_0$.
+  see: [nozzle-throat, critical-pressure-ratio, mass-flow-rate]
+
+- id: nozzle-throat
+  term: nozzle throat
+  aka: [throat, "A_t", "A*"]
+  kind: term
+  short: |
+    The narrowest section of a de Laval nozzle, where the flow reaches exactly Mach 1. Its area, together with the chamber pressure and temperature, sets the engine's mass flow.
+  long: |
+    For a choked nozzle, $A_t = \dot m\sqrt{R T_0}/(\Gamma p_0)$. Because the throat receives the highest heat flux in the engine, it is the most intensely cooled region. In solid motors, erosion enlarges the throat during the burn and lowers the chamber pressure.
+  see: [choked-flow, de-laval-nozzle, area-ratio]
+
+- id: area-mach-relation
+  term: area–Mach relation
+  kind: equation
+  short: |
+    The relation between a nozzle's local area ratio $A/A_t$ and the Mach number there, for isentropic choked flow. Each area ratio above 1 has one subsonic and one supersonic solution.
+  long: |
+    $$\frac{A}{A_t} = \frac{1}{M}\left[\frac{2}{\gamma+1}\left(1 + \frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}$$
+
+    It follows from continuity, $\rho v A = \rho^* a^* A_t$, together with the isentropic relations. It has no closed-form inverse, so the exit Mach number for a given [[area-ratio]] is read from tables or found numerically. For $\gamma = 1.2$: $A/A_t \approx 6.7$ at Mach 3, 28 at Mach 4 and 116 at Mach 5.
+  see: [area-ratio, de-laval-nozzle, isentropic-flow]
+
+- id: area-ratio
+  term: area ratio
+  aka: [nozzle area ratio, "A_e/A_t"]
+  kind: term
+  short: |
+    The ratio of a nozzle's exit area to its throat area, $A_e/A_t$, also called the expansion ratio $\varepsilon$. It fixes the exit Mach number and the ratio of exit pressure to chamber pressure.
+  see: [expansion-ratio, area-mach-relation]
+
+- id: critical-pressure-ratio
+  term: critical pressure ratio
+  kind: term
+  short: |
+    The ratio of throat pressure to chamber pressure when a nozzle is choked, $p^*/p_0 = (2/(\gamma+1))^{\gamma/(\gamma-1)}$: 0.528 for air and about 0.56 for combustion gas. Back pressures below this value choke the flow.
+  see: [choked-flow, nozzle-throat]
+
+# ── nozzle-performance ──────────────────────────────────────────────────────────────────
+
+- id: characteristic-velocity
+  term: characteristic velocity
+  aka: ["c*", c-star]
+  kind: term
+  short: |
+    Chamber pressure times throat area divided by mass flow, $c^* = p_c A_t/\dot m$. It measures the combustion chamber and propellants independently of the nozzle: about 1,800 m/s for kerolox and 2,200–2,400 m/s for hydrolox.
+  long: |
+    $$c^* = \frac{p_c A_t}{\dot m} = \frac{\sqrt{R T_c}}{\Gamma}, \qquad \Gamma = \sqrt\gamma\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{2(\gamma-1)}}$$
+
+    The second form follows from the choked-flow equation and depends only on the chamber gas ($T_c$, molar mass, $\gamma$). Comparing the measured value with theory gives the $c^*$ efficiency, typically 95–99%, which is the standard test of an injector and combustion chamber. With the [[thrust-coefficient]], $v_e = c^* C_F$.
+  see: [thrust-coefficient, choked-flow, specific-impulse]
+
+- id: thrust-coefficient
+  term: thrust coefficient
+  aka: ["C_F"]
+  kind: term
+  short: |
+    Thrust divided by chamber pressure times throat area, $C_F = F/(p_c A_t)$. It measures how well the nozzle converts chamber pressure into thrust; typically 1.3–2.0, rising with expansion ratio and falling with ambient pressure.
+  long: |
+    $$C_F = \Gamma\sqrt{\frac{2\gamma}{\gamma-1}\left[1 - \left(\frac{p_e}{p_c}\right)^{\frac{\gamma-1}{\gamma}}\right]} + \left(\frac{p_e}{p_c} - \frac{p_a}{p_c}\right)\varepsilon$$
+
+    It depends only on $\gamma$, the [[expansion-ratio]] $\varepsilon$ and $p_a/p_c$. Then $F = C_F\,p_c A_t$ and $I_{sp} = c^* C_F/g_0$. For $\gamma = 1.2$ the ideal vacuum value is about 1.80 at $\varepsilon = 16$ and 1.98 at $\varepsilon = 165$.
+  see: [characteristic-velocity, expansion-ratio, thrust]
+
+- id: expansion-ratio
+  term: expansion ratio
+  aka: ["ε", nozzle expansion ratio, area ratio]
+  kind: term
+  short: |
+    A nozzle's exit area divided by its throat area, $\varepsilon = A_e/A_t$. It sets the exit Mach number and exit pressure. Sea-level engines use roughly 10–70, vacuum engines 100–300.
+  long: |
+    Through the [[area-mach-relation]], $\varepsilon$ fixes $M_e$ and hence $p_e/p_c$. A larger value is better in vacuum, with diminishing returns, but at sea level the exit pressure must not fall so far below ambient that [[flow-separation]] occurs. Examples: Merlin 1D about 16, the Space Shuttle's RS-25 about 69, Merlin Vacuum about 165, RL10B-2 about 285. (It is not to be confused with the structural coefficient, which also uses the symbol $\varepsilon$.)
+  see: [area-ratio, thrust-coefficient, flow-separation]
+
+- id: overexpanded-nozzle
+  term: overexpanded nozzle
+  aka: [overexpansion]
+  kind: term
+  short: |
+    A nozzle whose exhaust leaves below ambient pressure ($p_e < p_a$), because it expands the gas further than the surroundings allow. The air compresses the jet into shock diamonds, and the thrust is a little below ideal.
+  long: |
+    This is typical of sea-level engines at liftoff: they are designed to be modestly overexpanded on the pad so that they perform well higher up. If $p_e$ falls too far below $p_a$, to roughly a quarter or two-fifths of it, the flow separates from the nozzle wall ([[flow-separation]]).
+  see: [underexpanded-nozzle, flow-separation, exit-pressure]
+
+- id: underexpanded-nozzle
+  term: underexpanded nozzle
+  aka: [underexpansion]
+  kind: term
+  short: |
+    A nozzle whose exhaust leaves above ambient pressure ($p_e > p_a$), so that it could have expanded the gas further. The plume continues to expand after leaving and spreads outward. Every nozzle is underexpanded in vacuum.
+  see: [overexpanded-nozzle, exit-pressure, pressure-thrust]
+
+- id: chamber-pressure
+  term: chamber pressure
+  aka: ["p_c"]
+  kind: term
+  short: |
+    The gas pressure in a rocket's combustion chamber, $p_c$, effectively the stagnation pressure of the nozzle flow. Roughly 10 MPa (100 bar) for a Merlin, about 20 MPa for the RS-25, about 26 MPa for the RD-180 and around 30 MPa for Raptor.
+  long: |
+    Together with the throat area it sets the mass flow, $\dot m = \Gamma p_c A_t/\sqrt{R T_c}$, and the thrust, $F = C_F p_c A_t$. A higher chamber pressure gives a smaller, lighter engine for the same thrust and allows a larger expansion ratio at sea level before the flow separates, at the cost of harder-working pumps and cooling. Liquid engines throttle by lowering it.
+  see: [stagnation-pressure, choked-flow, thrust-coefficient]
+
+- id: flow-separation
+  term: flow separation
+  aka: [nozzle flow separation]
+  kind: term
+  short: |
+    The detachment of the exhaust from the nozzle wall inside a strongly overexpanded nozzle, when the exit pressure falls well below ambient (roughly below 25–40% of it). It is often asymmetric and unsteady, and causes dangerous side loads.
+  long: |
+    Near the wall, slow-moving gas in the boundary layer cannot advance against a steep rise in pressure, so a shock forms inside the nozzle and the jet detaches from the wall downstream of it. The empirical criterion of the Summerfield type, separation once $p_e$ drops below about 0.25–0.4 $p_a$, depends on the shape of the nozzle and is confirmed by test. It limits the expansion ratio of sea-level engines, and it is why vacuum engines such as the Merlin Vacuum cannot be fired at sea level.
+  see: [overexpanded-nozzle, expansion-ratio]

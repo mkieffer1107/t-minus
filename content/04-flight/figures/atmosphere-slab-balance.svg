@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380">
+  <title>A vertical column of air standing on the ground, with a thin slab at height h picked out and enlarged. On the enlarged slab the pressure of the air below pushes up with p(h) times A, the pressure of the air above pushes down with p(h+dh) times A, and the slab's weight rho g A dh acts downward.</title>
+  <defs>
+    <marker id="atm-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="atm-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="atm-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+    <pattern id="atm-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+  </defs>
+
+  <!-- ground -->
+  <rect x="40" y="340" width="230" height="14" fill="url(#atm-hatch)"/>
+  <line x1="40" y1="340" x2="270" y2="340" class="ink"/>
+  <text x="50" y="370" class="quiet">ground</text>
+
+  <!-- the column of air -->
+  <line x1="120" y1="340" x2="120" y2="70" class="ink"/>
+  <line x1="200" y1="340" x2="200" y2="70" class="ink"/>
+  <line x1="120" y1="70" x2="120" y2="30" class="thin dash"/>
+  <line x1="200" y1="70" x2="200" y2="30" class="thin dash"/>
+  <text x="160" y="22" text-anchor="middle" class="quiet">continues upward</text>
+  <text x="212" y="296">column of air,</text>
+  <text x="212" y="312">cross-section</text>
+  <text x="290" y="312" class="sym">A</text>
+
+  <!-- the slab -->
+  <rect x="120" y="190" width="80" height="18" class="tone2 ink"/>
+
+  <!-- height dimension -->
+  <line x1="88" y1="338" x2="88" y2="210" class="thin" marker-start="url(#atm-ah)" marker-end="url(#atm-ah)"/>
+  <line x1="84" y1="208" x2="118" y2="208" class="faint"/>
+  <text x="74" y="278" class="sym" text-anchor="middle">h</text>
+
+  <!-- leaders to the enlargement -->
+  <line x1="200" y1="190" x2="380" y2="140" class="thin dash"/>
+  <line x1="200" y1="208" x2="380" y2="260" class="thin dash"/>
+
+  <!-- enlarged slab -->
+  <rect x="380" y="140" width="190" height="120" class="tone2 ink"/>
+  <text x="392" y="158" class="quiet">slab, enlarged</text>
+
+  <!-- thickness dimension -->
+  <line x1="600" y1="142" x2="600" y2="258" class="thin" marker-start="url(#atm-ah)" marker-end="url(#atm-ah)"/>
+  <line x1="572" y1="140" x2="606" y2="140" class="faint"/>
+  <line x1="572" y1="260" x2="606" y2="260" class="faint"/>
+  <text x="612" y="204" class="sym">dh</text>
+
+  <!-- pressure from above, on the top face -->
+  <line x1="410" y1="60" x2="410" y2="136" class="ink c2" marker-end="url(#atm-ah2)"/>
+  <text x="422" y="80" class="sym t2">p(h + dh) A</text>
+  <text x="422" y="96" class="t2">air above pushes down</text>
+
+  <!-- pressure from below, on the bottom face -->
+  <line x1="410" y1="340" x2="410" y2="264" class="ink c2" marker-end="url(#atm-ah2)"/>
+  <text x="422" y="318" class="sym t2">p(h) A</text>
+  <text x="422" y="334" class="t2">air below pushes up</text>
+
+  <!-- weight, from the center of the slab -->
+  <circle cx="475" cy="200" r="2.5" class="solid"/>
+  <line x1="475" y1="200" x2="475" y2="290" class="ink c1" marker-end="url(#atm-ah1)"/>
+  <text x="486" y="282" class="t1">weight</text>
+  <text x="486" y="298" class="sym t1">ρ g A dh</text>
+</svg>

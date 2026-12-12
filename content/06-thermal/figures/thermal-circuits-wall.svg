@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+  <title>Cross-section of a LOX tank wall: liquid at 90 K, a 4 mm aluminum wall, 25 mm of foam, and an air film leading to air at 300 K. Above it, the temperature profile is flat across the aluminum, rises steeply through the foam to about 278 K, and rises the last 22 K across the air film. Below it, the matching circuit of three resistors in series: aluminum 0.00003, foam 0.83 and air film 0.1 square-meter kelvin per watt.</title>
+  <defs>
+    <marker id="ah-tc-wall" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <pattern id="hatch-tc-wall" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="faint"/></pattern>
+  </defs>
+
+  <!-- temperature profile -->
+  <text x="40" y="28" class="tag">temperature</text>
+  <line x1="60" y1="60" x2="620" y2="60" class="faint dash"/>
+  <line x1="60" y1="200" x2="620" y2="200" class="faint dash"/>
+  <text x="626" y="64" class="num">300 K</text>
+  <text x="626" y="204" class="num">90 K</text>
+  <path d="M60,200 L204,200 L354,75 C380,64 402,61 424,60 L600,60" class="ink c1"/>
+  <circle cx="204" cy="200" r="2.6" class="f1"/>
+  <circle cx="354" cy="75" r="2.6" class="f1"/>
+  <text x="364" y="96" class="num t1">278 K</text>
+  <text x="300" y="160" class="t1">187 K across the foam</text>
+  <text x="440" y="96" class="t1">22 K across the film</text>
+  <line x1="436" y1="92" x2="398" y2="66" class="thin"/>
+  <text x="70" y="188" class="t1">flat through the aluminum</text>
+
+  <!-- section -->
+  <rect x="60" y="226" width="120" height="44" class="f2 wash"/>
+  <rect x="180" y="226" width="24" height="44" fill="url(#hatch-tc-wall)"/>
+  <rect x="204" y="226" width="150" height="44" class="tone1"/>
+  <line x1="180" y1="222" x2="180" y2="274" class="ink"/>
+  <line x1="204" y1="222" x2="204" y2="274" class="ink"/>
+  <line x1="354" y1="222" x2="354" y2="274" class="ink"/>
+  <line x1="424" y1="222" x2="424" y2="274" class="thin dash"/>
+  <text x="120" y="292" text-anchor="middle">LOX</text>
+  <text x="192" y="292" text-anchor="middle">Al</text>
+  <text x="279" y="292" text-anchor="middle">foam</text>
+  <text x="389" y="292" text-anchor="middle">air film</text>
+  <text x="510" y="292" text-anchor="middle">still air</text>
+  <text x="192" y="306" text-anchor="middle" class="num quiet">4 mm</text>
+  <text x="279" y="306" text-anchor="middle" class="num quiet">25 mm</text>
+
+  <!-- circuit -->
+  <text x="40" y="340" class="tag">circuit, per square meter</text>
+  <circle cx="120" cy="370" r="3" class="solid"/>
+  <circle cx="560" cy="370" r="3" class="solid"/>
+  <text x="120" y="398" text-anchor="middle" class="num">90 K</text>
+  <text x="560" y="398" text-anchor="middle" class="num">300 K</text>
+  <path d="M120,370 L172,370 l3,-5 l4,10 l4,-10 l4,10 l4,-10 l3,5 L254,370 l5,-9 l8,18 l8,-18 l8,18 l8,-18 l8,18 l8,-18 l5,9 L366,370 l4,-7 l6,14 l6,-14 l6,14 l6,-14 l4,7 L560,370" class="ink"/>
+  <text x="192" y="398" text-anchor="middle" class="num">0.00003</text>
+  <text x="296" y="398" text-anchor="middle" class="num">0.83</text>
+  <text x="389" y="398" text-anchor="middle" class="num">0.10</text>
+  <text x="389" y="414" text-anchor="middle" class="quiet">m²K/W</text>
+  <line x1="530" y1="356" x2="440" y2="356" class="thin" marker-end="url(#ah-tc-wall)"/>
+  <text x="470" y="348" class="num">225 W/m²</text>
+</svg>

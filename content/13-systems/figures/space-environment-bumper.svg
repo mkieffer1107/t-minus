@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290">
+  <title>Three frames of a fragment striking a spaced bumper shield. First, a small fragment approaches a thin bumper plate mounted some distance in front of the hull wall. Second, the bumper shatters it into a spray of much smaller particles that expands as it crosses the gap. Third, the spray strikes the hull wall over a wide patch, spreading the energy so that the wall is not penetrated.</title>
+  <defs>
+    <marker id="ah-se-wh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-se-wh-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <rect x="100" y="50" width="4" height="150" class="tone2 ink"/>
+  <rect x="185" y="50" width="16" height="150" class="tone1 ink"/>
+  <circle cx="40" cy="125" r="5" class="f1"/>
+  <line x1="50" y1="125" x2="90" y2="125" class="ink c1" marker-end="url(#ah-se-wh-c1)"/>
+  <line x1="102" y1="214" x2="185" y2="214" class="thin" marker-start="url(#ah-se-wh)" marker-end="url(#ah-se-wh)"/>
+  <text x="142" y="230" text-anchor="middle" class="quiet">standoff</text>
+  <text x="102" y="40" text-anchor="middle">bumper</text>
+  <text x="193" y="40" text-anchor="middle">hull wall</text>
+  <text x="110" y="258" text-anchor="middle">a fragment arrives</text>
+  <text x="110" y="273" text-anchor="middle">at about 10 km/s</text>
+  <text x="20" y="40" class="tag">1</text>
+  <rect x="320" y="50" width="4" height="150" class="tone2 ink"/>
+  <rect x="405" y="50" width="16" height="150" class="tone1 ink"/>
+  <circle cx="374.3" cy="130.6" r="2" class="f1"/>
+  <circle cx="370.6" cy="144.6" r="2" class="f1"/>
+  <circle cx="359.1" cy="109.2" r="1.2" class="f1"/>
+  <circle cx="381.1" cy="132.7" r="1.2" class="f1"/>
+  <circle cx="379.8" cy="118.5" r="1.6" class="f1"/>
+  <circle cx="367.2" cy="126.7" r="1.2" class="f1"/>
+  <circle cx="359.2" cy="132.4" r="1.2" class="f1"/>
+  <circle cx="372.1" cy="143.9" r="1.2" class="f1"/>
+  <circle cx="344.6" cy="129.9" r="2" class="f1"/>
+  <circle cx="347.4" cy="127.5" r="1.2" class="f1"/>
+  <circle cx="340.6" cy="132.5" r="1.2" class="f1"/>
+  <circle cx="347.2" cy="135.2" r="1.2" class="f1"/>
+  <circle cx="383.2" cy="113.6" r="2" class="f1"/>
+  <circle cx="366.9" cy="140.1" r="1.2" class="f1"/>
+  <circle cx="368.6" cy="143.7" r="1.6" class="f1"/>
+  <circle cx="357.3" cy="118.9" r="1.2" class="f1"/>
+  <circle cx="351.4" cy="136.3" r="1.6" class="f1"/>
+  <circle cx="367.8" cy="117.1" r="1.2" class="f1"/>
+  <circle cx="373.0" cy="129.2" r="1.2" class="f1"/>
+  <circle cx="377.2" cy="115.8" r="1.6" class="f1"/>
+  <circle cx="349.7" cy="129.6" r="1.6" class="f1"/>
+  <circle cx="344.2" cy="128.8" r="1.2" class="f1"/>
+  <circle cx="355.0" cy="138.3" r="1.6" class="f1"/>
+  <circle cx="371.8" cy="102.9" r="1.6" class="f1"/>
+  <circle cx="378.7" cy="118.9" r="1.6" class="f1"/>
+  <circle cx="347.8" cy="114.7" r="1.2" class="f1"/>
+  <line x1="324" y1="125" x2="390" y2="89.4" class="faint dash"/>
+  <line x1="324" y1="125" x2="390" y2="160.6" class="faint dash"/>
+  <rect x="320" y="121" width="4" height="8" class="paper"/>
+  <text x="330" y="258" text-anchor="middle">the thin bumper shatters it;</text>
+  <text x="330" y="273" text-anchor="middle">the spray expands</text>
+  <text x="240" y="40" class="tag">2</text>
+  <rect x="540" y="50" width="4" height="150" class="tone2 ink"/>
+  <rect x="625" y="50" width="16" height="150" class="tone1 ink"/>
+  <rect x="540" y="121" width="4" height="8" class="paper"/>
+  <circle cx="623.3" cy="96.8" r="1.6" class="f1"/>
+  <circle cx="622.9" cy="113.5" r="1.6" class="f1"/>
+  <circle cx="623.7" cy="145.4" r="1.6" class="f1"/>
+  <circle cx="623.9" cy="151.6" r="1.2" class="f1"/>
+  <circle cx="622.5" cy="103.4" r="1.6" class="f1"/>
+  <circle cx="623.0" cy="155.9" r="1.2" class="f1"/>
+  <circle cx="623.0" cy="111.1" r="1.2" class="f1"/>
+  <circle cx="622.1" cy="147.1" r="1.6" class="f1"/>
+  <circle cx="623.5" cy="161.8" r="1.2" class="f1"/>
+  <circle cx="622.2" cy="94.0" r="1.6" class="f1"/>
+  <circle cx="621.8" cy="90.4" r="1.6" class="f1"/>
+  <circle cx="622.6" cy="149.1" r="1.6" class="f1"/>
+  <circle cx="621.1" cy="98.8" r="1.2" class="f1"/>
+  <circle cx="623.0" cy="147.3" r="1.2" class="f1"/>
+  <circle cx="621.8" cy="97.7" r="1.2" class="f1"/>
+  <circle cx="621.6" cy="134.6" r="1.2" class="f1"/>
+  <circle cx="622.9" cy="100.5" r="1.2" class="f1"/>
+  <circle cx="623.1" cy="150.5" r="1.6" class="f1"/>
+  <circle cx="622.1" cy="156.2" r="1.2" class="f1"/>
+  <circle cx="622.6" cy="160.2" r="1.6" class="f1"/>
+  <circle cx="623.0" cy="139.0" r="1.6" class="f1"/>
+  <circle cx="622.8" cy="109.5" r="1.2" class="f1"/>
+  <circle cx="621.5" cy="96.3" r="1.2" class="f1"/>
+  <circle cx="622.5" cy="134.4" r="1.6" class="f1"/>
+  <circle cx="622.5" cy="101.3" r="1.6" class="f1"/>
+  <circle cx="621.6" cy="92.7" r="1.6" class="f1"/>
+  <circle cx="622.0" cy="139.4" r="1.6" class="f1"/>
+  <circle cx="621.9" cy="114.9" r="1.6" class="f1"/>
+  <circle cx="623.2" cy="149.8" r="1.6" class="f1"/>
+  <circle cx="623.0" cy="158.8" r="1.2" class="f1"/>
+  <path d="M625,86 Q630,125 625,164" class="ink c1"/>
+  <text x="550" y="258" text-anchor="middle">the spray spreads over</text>
+  <text x="550" y="273" text-anchor="middle">a wide patch of the wall</text>
+  <text x="460" y="40" class="tag">3</text>
+  <line x1="225" y1="30" x2="225" y2="280" class="faint"/>
+  <line x1="445" y1="30" x2="445" y2="280" class="faint"/>
+</svg>

@@ -1,0 +1,60 @@
+- id: launch-vehicle
+  term: launch vehicle
+  aka: [rocket, booster]
+  kind: term
+  short: |
+    A rocket-powered vehicle that lifts a payload from the ground to orbit or beyond, usually built as two or more [[stage]]s stacked one on another.
+  long: |
+    Examples are the Saturn V, Atlas V, Ariane 5 and Falcon 9. Most of the vehicle's mass is propellant, and the payload is a few percent of the liftoff mass. "Booster" often means the first stage, or solid motors strapped to its sides.
+  see: [stage, payload]
+- id: payload
+  term: payload
+  kind: term
+  short: |
+    What the launch vehicle exists to carry: a satellite, cargo or a crew capsule. Everything else on the vehicle is there to deliver it.
+  long: |
+    Payload capacity is quoted for a particular orbit, and it falls as the target orbit becomes harder to reach. Falcon 9 carries about 22.8 t to low Earth orbit when the vehicle is expended, and about 17.5 t when the first stage is recovered on a ship at sea.
+  see: [launch-vehicle, payload-fairing]
+- id: stage
+  term: stage
+  kind: term
+  short: |
+    One self-contained rocket in a stack, with its own tanks, engines and structure. It is discarded or recovered when its propellant is used up, so that its mass is not carried further.
+  long: |
+    Falcon 9 has two stages and the Saturn V had three. Dropping an empty stage leaves its structure behind instead of accelerating it to orbital speed for no purpose.
+  see: [meco, seco, launch-vehicle]
+- id: meco
+  term: main engine cutoff
+  aka: [MECO]
+  kind: term
+  short: |
+    The moment the first stage's engines shut down. On a Falcon 9 flight it comes a little over two minutes after liftoff, at about 70 km altitude and about 2 km/s, and stage separation follows a few seconds later.
+  see: [seco, stage]
+- id: seco
+  term: second-engine cutoff
+  aka: [SECO]
+  kind: term
+  short: |
+    The moment the second stage's engine shuts down at the end of its ascent burn, with the payload at orbital speed (about 7.8 km/s for low Earth orbit). Further burns may follow to raise the orbit.
+  see: [meco, stage]
+- id: propellant
+  term: propellant
+  kind: term
+  short: |
+    The fuel and oxidizer that a rocket carries and expels to produce thrust. Falcon 9 burns kerosene (RP-1) with liquid oxygen, and the oxygen is about 70% of the mass.
+  long: |
+    A rocket carries its own oxidizer because there is no air in space. Propellant makes up about 90 to 96% of the full mass of a stage.
+  see: [stage]
+- id: avionics
+  term: avionics
+  kind: term
+  short: |
+    The vehicle's electronics: flight computers, inertial sensors, GPS receivers, radios and batteries. They determine where the vehicle is and command the engines and actuators.
+  see: [launch-vehicle]
+- id: payload-fairing
+  term: payload fairing
+  aka: [fairing]
+  kind: device
+  short: |
+    The shell at the nose that protects the payload from air loads, noise and heating during the ascent. It splits and falls away once the air is thin, because carrying it further would cost payload.
+  see: [payload]

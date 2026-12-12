@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 284">
+  <title>Point-ahead geometry. A satellite moves along its track at transverse speed v. The ground station sees it where it was a light-time R over c ago; it is now a distance vR over c farther on, and a photon sent now arrives after another R over c, when the satellite has moved another vR over c. The receive path points at the apparent position and the transmit path at the future position, an angle of 2v over c ahead.</title>
+  <defs>
+    <marker id="ocpa-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <!-- track -->
+  <line x1="60" y1="50" x2="640" y2="50" class="faint dot"/>
+  <line x1="570" y1="50" x2="636" y2="50" class="ink" marker-end="url(#ocpa-ah)"/>
+  <text x="603" y="42" text-anchor="middle" class="sym">v</text>
+
+  <!-- three positions -->
+  <rect x="162" y="42" width="16" height="16" class="paper thin dash"/>
+  <rect x="332" y="42" width="16" height="16" class="tone1 ink"/>
+  <rect x="502" y="42" width="16" height="16" class="paper ink c1 dash"/>
+  <text x="170" y="28" text-anchor="middle" class="t2">seen here (light left R/c ago)</text>
+  <text x="340" y="28" text-anchor="middle">now</text>
+  <text x="510" y="28" text-anchor="middle" class="t1">here when the photon arrives</text>
+
+  <!-- distances moved -->
+  <line x1="170" y1="72" x2="340" y2="72" class="thin"/>
+  <line x1="170" y1="67" x2="170" y2="77" class="thin"/>
+  <line x1="340" y1="67" x2="340" y2="77" class="thin"/>
+  <text x="270" y="90" text-anchor="middle" class="sym">vR/c</text>
+  <line x1="340" y1="72" x2="510" y2="72" class="thin"/>
+  <line x1="510" y1="67" x2="510" y2="77" class="thin"/>
+  <text x="410" y="90" text-anchor="middle" class="sym">vR/c</text>
+
+  <!-- the two optical paths -->
+  <line x1="340" y1="248" x2="174" y2="60" class="ink c2"/>
+  <line x1="340" y1="248" x2="506" y2="60" class="ink c1"/>
+  <text x="218" y="170" text-anchor="end" class="t2">receive path</text>
+  <text x="462" y="170" class="t1">transmit path</text>
+
+  <!-- point-ahead angle -->
+  <path d="M301.1,202.3 A60,60 0 0 1 378.9,202.3" class="thin"/>
+  <text x="340" y="178" text-anchor="middle" class="sym">θ<tspan dy="3" font-size="9">pa</tspan><tspan dy="-3"> = 2v/c</tspan></text>
+
+  <!-- station -->
+  <path d="M328,244 Q340,262 352,244" class="ink"/>
+  <text x="340" y="278" text-anchor="middle">ground station</text>
+  <text x="660" y="278" text-anchor="end" class="quiet">angles exaggerated</text>
+</svg>

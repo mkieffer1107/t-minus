@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 236">
+  <title>Nested ellipses, long and thin, around a minimum marked with a dot. A path of straight steps starts near one end of the valley and zig-zags across it, each step perpendicular to the contour it starts on, creeping slowly toward the minimum.</title>
+  <defs><marker id="optimization-zigzag-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="optimization-zigzag-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker><marker id="optimization-zigzag-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker></defs>
+
+  <ellipse cx="330" cy="112" rx="54" ry="17.1" class="thin"/>
+  <ellipse cx="330" cy="112" rx="108" ry="34.2" class="thin"/>
+  <ellipse cx="330" cy="112" rx="162" ry="51.2" class="thin"/>
+  <ellipse cx="330" cy="112" rx="216" ry="68.3" class="thin"/>
+  <ellipse cx="330" cy="112" rx="270" ry="85.4" class="thin"/>
+  <path d="M81.6,82.3L126.8,136.3L163.7,92.1L193.9,128.3L218.7,98.7L238.9,122.9L255.5,103.1L269,119.3L280.1,106L289.2,116.9L296.6,108L302.7,115.3L307.6,109.3L311.7,114.2L315,110.2" class="ink c1"/>
+  <circle cx="81.6" cy="82.3" r="2.4" class="f1"/>
+  <circle cx="126.8" cy="136.3" r="2.4" class="f1"/>
+  <circle cx="163.7" cy="92.1" r="2.4" class="f1"/>
+  <circle cx="193.9" cy="128.3" r="2.4" class="f1"/>
+  <circle cx="218.7" cy="98.7" r="2.4" class="f1"/>
+  <circle cx="238.9" cy="122.9" r="2.4" class="f1"/>
+  <circle cx="255.5" cy="103.1" r="2.4" class="f1"/>
+  <circle cx="269" cy="119.3" r="2.4" class="f1"/>
+  <circle cx="280.1" cy="106" r="2.4" class="f1"/>
+  <circle cx="289.2" cy="116.9" r="2.4" class="f1"/>
+  <circle cx="296.6" cy="108" r="2.4" class="f1"/>
+  <circle cx="302.7" cy="115.3" r="2.4" class="f1"/>
+  <circle cx="307.6" cy="109.3" r="2.4" class="f1"/>
+  <circle cx="311.7" cy="114.2" r="2.4" class="f1"/>
+  <circle cx="315" cy="110.2" r="2.4" class="f1"/>
+  <circle cx="330" cy="112" r="3.5" class="solid"/>
+  <text x="330" y="141" text-anchor="middle">minimum</text>
+  <text x="75" y="74" text-anchor="end">start</text>
+  <line x1="27.6" y1="112" x2="632.4" y2="112" class="faint dash"/>
+  <text x="606" y="104" class="quiet">valley floor</text>
+  <text x="330" y="220" text-anchor="middle" class="t1">each step: straight downhill</text>
+</svg>

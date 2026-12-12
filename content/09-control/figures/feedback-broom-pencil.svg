@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+  <title>A 1.2 meter broom and a 15 centimeter pencil drawn to the same scale, each balanced on a fingertip. On the right, bars drawn to a common time scale show how long an uncorrected lean takes to double: about 0.20 seconds for the broom and 0.07 seconds for the pencil. A shaded band marks the eye-to-hand delay of roughly 0.1 to 0.2 seconds. The pencil's bar ends before the band begins; the broom's bar reaches the end of it.</title>
+  <defs>
+    <marker id="fbsc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+
+  <!-- broom: 200 px per meter -->
+  <rect x="147" y="58" width="6" height="200" class="tone2 ink"/>
+  <path d="M146,58 L154,58 L170,18 L130,18 z" class="tone1 ink"/>
+  <line x1="138" y1="22" x2="146" y2="56" class="faint"/>
+  <line x1="150" y1="20" x2="150" y2="56" class="faint"/>
+  <line x1="162" y1="22" x2="154" y2="56" class="faint"/>
+  <path d="M143,290 L143,266 A7,7 0 0 1 157,266 L157,290" class="tone1 ink"/>
+  <line x1="104" y1="18" x2="104" y2="258" class="thin" marker-start="url(#fbsc-ah)" marker-end="url(#fbsc-ah)"/>
+  <line x1="98" y1="18" x2="126" y2="18" class="faint"/>
+  <line x1="98" y1="258" x2="140" y2="258" class="faint"/>
+  <text x="96" y="146" text-anchor="end" class="num">1.2 m</text>
+  <text x="178" y="34" class="strong">broom</text>
+
+  <!-- pencil -->
+  <rect x="298" y="228" width="5" height="30" class="f1 wash ink c1"/>
+  <path d="M296,290 L296,266 A7,7 0 0 1 310,266 L310,290" class="tone1 ink"/>
+  <line x1="328" y1="228" x2="328" y2="258" class="thin" marker-start="url(#fbsc-ah)" marker-end="url(#fbsc-ah)"/>
+  <line x1="305" y1="228" x2="334" y2="228" class="faint"/>
+  <text x="338" y="247" class="num">15 cm</text>
+  <text x="300" y="220" text-anchor="middle" class="strong t1">pencil</text>
+  <text x="225" y="290" text-anchor="middle" class="quiet">same scale</text>
+
+  <!-- time bars: 1000 px per second, origin x = 420 -->
+  <text x="420" y="40" class="tag">time for a lean to double</text>
+  <rect x="520" y="56" width="100" height="196" class="f2 wash"/>
+  <text x="570" y="72" text-anchor="middle" class="t2">eye-to-hand</text>
+  <text x="570" y="87" text-anchor="middle" class="t2">delay</text>
+  <rect x="420" y="112" width="198" height="18" class="tone2 ink"/>
+  <text x="420" y="104" class="strong">broom</text>
+  <text x="626" y="126" class="num">0.20 s</text>
+  <rect x="420" y="168" width="70" height="18" class="f1 wash ink c1"/>
+  <text x="420" y="160" class="strong t1">pencil</text>
+  <text x="498" y="182" class="num t1">0.07 s</text>
+  <line x1="420" y1="252" x2="640" y2="252" class="faint"/>
+  <line x1="420" y1="248" x2="420" y2="256" class="faint"/>
+  <line x1="520" y1="248" x2="520" y2="256" class="faint"/>
+  <line x1="620" y1="248" x2="620" y2="256" class="faint"/>
+  <text x="420" y="270" text-anchor="middle" class="num">0</text>
+  <text x="520" y="270" text-anchor="middle" class="num">0.1 s</text>
+  <text x="620" y="270" text-anchor="middle" class="num">0.2 s</text>
+</svg>

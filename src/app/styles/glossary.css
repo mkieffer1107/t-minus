@@ -1,0 +1,100 @@
+/* ───────── glossary: a quiet reference list ───────── */
+.glossary-tools {
+  position: sticky;
+  top: var(--topbar-h, 0px);
+  z-index: 10;
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.8rem 0 0.7rem;
+  margin-bottom: 1.2rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.glossary-search {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text-3);
+  transition: border-color 0.15s;
+}
+.glossary-search:focus-within { border-color: var(--accent); }
+.glossary-search input { flex: 1; min-width: 0; padding: 0.55rem 0; border: 0; background: transparent; outline: none; font: 1rem var(--font-ui); color: var(--text); }
+.glossary-search input::placeholder { color: var(--text-3); }
+.glossary-clear { display: grid; place-items: center; padding: 0.2rem; border: 0; background: none; color: var(--text-3); cursor: pointer; }
+.glossary-clear:hover { color: var(--text); }
+
+.glossary-kinds { display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; }
+.glossary-kinds button {
+  padding: 0.15rem 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--text-2);
+  font: 0.82rem var(--font-ui);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.glossary-kinds button .num { font-size: 0.72rem; color: var(--text-3); margin-left: 0.15rem; }
+.glossary-kinds button:hover { color: var(--text); }
+.glossary-kinds button[data-active] { color: var(--text); border-bottom-color: var(--text); }
+.glossary-kinds button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.glossary-none { color: var(--text-3); font-style: italic; }
+
+.glossary-group { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 1rem; margin-bottom: 1.8rem; }
+.glossary-letter {
+  position: sticky;
+  top: calc(var(--topbar-h, 0px) + 7rem);
+  align-self: start;
+  margin: 0;
+  padding-top: 0.75rem;
+  font: 400 0.8rem var(--font-pixel);
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+.glossary-entries { border-top: 1px solid var(--border-2); }
+
+.entry { padding: 0.7rem 0 0.8rem; border-bottom: 1px solid var(--border); scroll-margin-top: calc(var(--topbar-h, 0px) + 9rem); }
+.entry[data-target] { box-shadow: inset 2px 0 0 var(--accent); padding-left: 0.8rem; }
+.entry-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: default;
+}
+.entry[data-more] .entry-head { cursor: pointer; }
+.entry[data-more] .entry-head:hover .entry-name { text-decoration: underline; text-decoration-color: var(--border-2); text-underline-offset: 3px; }
+.entry-head:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.entry-name { font: 600 1.08rem/1.3 var(--font-body); color: var(--text); }
+.entry-aka { flex: 1; min-width: 0; font: 0.78rem var(--font-ui); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.entry-side { margin-left: auto; display: inline-flex; align-items: center; gap: 0.5rem; align-self: center; }
+.entry-chevron { color: var(--text-3); transition: transform 0.15s; }
+.entry[data-open] .entry-chevron { transform: rotate(180deg); }
+.entry-formula { margin-top: 0.3rem; }
+.entry-formula .math-block, .entry-formula .katex-display, .entry-formula .katex-display > .katex { text-align: left; }
+.entry-short { margin-top: 0.25rem; font-size: 0.98rem; color: var(--text-2); }
+.entry-more { margin-top: 0.8rem; padding: 0.8rem 0 0.2rem; border-top: 1px dashed var(--border); display: grid; gap: 1rem; }
+.entry-long { font-size: 1.02rem; line-height: 1.65; }
+.entry-long > * { max-width: none; }
+.entry-long > :first-child { margin-top: 0; }
+.entry-row { display: grid; gap: 0.35rem; }
+.entry-links { margin: 0; font: 0.92rem var(--font-body); }
+.entry-lessons { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; font: 0.88rem/1.4 var(--font-ui); }
+.entry-lessons a { color: var(--text); text-decoration: none; }
+.entry-lessons a:hover { text-decoration: underline; text-decoration-color: var(--border-2); text-underline-offset: 2px; }
+.entry-lessons .num { display: inline-block; min-width: 2.6em; font-size: 0.76rem; color: var(--text-3); }
+.entry-taught { margin-left: 0.5rem; font-size: 0.76rem; color: var(--text-3); }
+@media (max-width: 600px) {
+  .glossary-group { grid-template-columns: minmax(0, 1fr); }
+  .glossary-letter { position: static; padding: 0 0 0.3rem; }
+  .entry-aka { display: none; }
+}

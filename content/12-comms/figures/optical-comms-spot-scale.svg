@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290">
+  <title>Beams from the Moon drawn to scale at the Earth. On the left, the Earth is 12,742 km across and the spot of a 1 m X-band dish is about 17,000 km across, larger than the planet; the spot of a 10 cm laser telescope is a point at its center. On the right, that point enlarged about 1,800 times: the laser spot is about 7.6 km across, and the 40 cm receiving telescope at its center is far too small to draw.</title>
+
+  <!-- left panel: true scale, 200 px = 17,000 km -->
+  <text x="20" y="22" class="tag">at the Earth, from the Moon</text>
+  <circle cx="175" cy="150" r="75" class="tone1 ink"/>
+  <circle cx="175" cy="150" r="100" class="ink c2 dash"/>
+  <text x="175" y="42" text-anchor="middle" class="t2">radio, 1 m dish: ≈ 17,000 km</text>
+  <text x="175" y="196" text-anchor="middle">Earth, 12,742 km</text>
+  <circle cx="175" cy="150" r="2" class="f1"/>
+  <rect x="169" y="144" width="12" height="12" class="thin"/>
+
+  <!-- zoom lines -->
+  <line x1="181" y1="144" x2="420" y2="60" class="faint"/>
+  <line x1="181" y1="156" x2="420" y2="240" class="faint"/>
+
+  <!-- right panel: enlarged about 1,800 times -->
+  <text x="420" y="22" class="tag">enlarged about 1,800 times</text>
+  <rect x="420" y="60" width="200" height="180" class="paper thin"/>
+  <circle cx="520" cy="150" r="80" class="f1 wash"/>
+  <circle cx="520" cy="150" r="80" class="ink c1"/>
+  <circle cx="520" cy="150" r="1.5" class="solid"/>
+  <text x="520" y="116" text-anchor="middle" class="t1">spot of a 10 cm</text>
+  <text x="520" y="132" text-anchor="middle" class="t1">laser telescope</text>
+  <line x1="440" y1="262" x2="600" y2="262" class="thin"/>
+  <line x1="440" y1="256" x2="440" y2="268" class="thin"/>
+  <line x1="600" y1="256" x2="600" y2="268" class="thin"/>
+  <text x="520" y="284" text-anchor="middle" class="num">7.6 km</text>
+  <text x="520" y="176" text-anchor="middle">receiver at the dot,</text>
+  <text x="520" y="192" text-anchor="middle" class="quiet">40 cm across</text>
+</svg>

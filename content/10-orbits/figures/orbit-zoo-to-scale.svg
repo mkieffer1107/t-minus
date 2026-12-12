@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440">
+  <title>The main families of Earth orbit drawn to one scale around one Earth, each orbit laid flat in the page. Low Earth orbit, at a few hundred kilometers, is a ring barely separated from the planet's surface. The GPS orbit at 20,200 kilometers has a radius about four Earth radii. The geostationary ring is six and a half Earth radii from the center. A Molniya orbit is a long ellipse that dips to 600 kilometers above the Earth at perigee and climbs higher than the geostationary ring at apogee.</title>
+  <circle cx="230" cy="228" r="190.0" class="ink c1"/>
+  <circle cx="230" cy="228" r="119.7" class="ink"/>
+  <ellipse cx="230" cy="139.7" rx="80.9" ry="119.8" class="ink c2"/>
+  <circle cx="230" cy="228" r="31.2" class="thin"/>
+  <circle cx="230" cy="228" r="28.7" class="tone1 ink"/>
+  <text x="230" y="232" text-anchor="middle" class="tag">Earth</text>
+
+  <line x1="298.6" y1="76.2" x2="444" y2="64" class="thin"/>
+  <text x="450" y="60" class="t2">Molniya: 600 to 39,800 km,</text>
+  <text x="450" y="75" class="t2">12 h, apogee over the north</text>
+
+  <line x1="418.2" y1="201.6" x2="444" y2="196" class="thin"/>
+  <text x="450" y="192" class="t1">geostationary: 35,786 km,</text>
+  <text x="450" y="207" class="t1">one sidereal day</text>
+
+  <line x1="342.5" y1="268.9" x2="444" y2="276" class="thin"/>
+  <text x="450" y="272">GPS (MEO): 20,200 km,</text>
+  <text x="450" y="287">half a sidereal day</text>
+
+  <line x1="252.1" y1="250.1" x2="444" y2="352" class="thin"/>
+  <text x="450" y="348">LEO: 300 to 2,000 km,</text>
+  <text x="450" y="363">about 90 min to 2 h</text>
+
+  <text x="450" y="418" class="quiet">to scale; each orbit</text>
+  <text x="450" y="432" class="quiet">laid flat in the page</text>
+</svg>

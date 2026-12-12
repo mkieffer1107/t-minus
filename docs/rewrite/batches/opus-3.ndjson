@@ -1,0 +1,14 @@
+{"id": "rotations-3d", "path": "content/08-attitude/01-rotations-3d.md", "prev": "content/07-electronics/21-lab-servo-gimbal.md", "note": "A previous writer was stopped partway through this lesson, so the file may be partly in the new voice and partly in the old. Rewrite all of it so it reads as one piece, and compare with the original in docs/rewrite/baseline/<path> to make sure nothing was lost."}
+{"id": "eulers-equations", "path": "content/08-attitude/05-eulers-equations.md", "prev": "content/08-attitude/04-inertia-tensor.md", "note": ""}
+{"id": "pid-control", "path": "content/09-control/04-pid-control.md", "prev": "content/09-control/03-stability-poles.md", "note": ""}
+{"id": "digital-control", "path": "content/09-control/09-digital-control.md", "prev": "content/09-control/08-lqr.md", "note": ""}
+{"id": "two-body-problem", "path": "content/10-orbits/01-two-body-problem.md", "prev": "content/09-control/13-lab-tvc-hopper.md", "note": ""}
+{"id": "orbital-maneuvers", "path": "content/10-orbits/06-orbital-maneuvers.md", "prev": "content/10-orbits/05-keplers-equation.md", "note": ""}
+{"id": "orbit-zoo", "path": "content/10-orbits/11-orbit-zoo.md", "prev": "content/10-orbits/10-perturbations.md", "note": ""}
+{"id": "lab-orbit-sandbox", "path": "content/10-orbits/16-lab-orbit-sandbox.md", "prev": "content/10-orbits/15-three-body.md", "note": ""}
+{"id": "landing-guidance", "path": "content/11-gnc/05-landing-guidance.md", "prev": "content/11-gnc/04-powered-descent.md", "note": ""}
+{"id": "em-waves", "path": "content/12-comms/01-em-waves.md", "prev": "content/11-gnc/09-entry-guidance.md", "note": ""}
+{"id": "error-correction", "path": "content/12-comms/06-error-correction.md", "prev": "content/12-comms/05-modulation.md", "note": ""}
+{"id": "optical-comms", "path": "content/12-comms/11-optical-comms.md", "prev": "content/12-comms/10-laser-physics.md", "note": ""}
+{"id": "space-power", "path": "content/13-systems/02-space-power.md", "prev": "content/13-systems/01-space-environment.md", "note": ""}
+{"id": "starship-flight", "path": "content/14-capstone/03-starship-flight.md", "prev": "content/14-capstone/02-starship-architecture.md", "note": ""}

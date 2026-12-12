@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 304">
+  <title>A bar of silicon in three layers: a heavily doped n-type emitter on the left, a thin p-type base in the middle, and an n-type collector on the right. The base-emitter junction is forward biased and its depletion region narrow; the base-collector junction is reverse biased and its depletion region wide. Streams of electrons run from the emitter through the base into the collector. One electron recombines with a hole in the base, and a few holes leak from the base back into the emitter; these two small leaks are the base current. Out of every hundred electrons that leave the emitter, about ninety-nine reach the collector.</title>
+  <defs>
+    <marker id="transistorsbjtcarriers-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="transistorsbjtcarriers-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="transistorsbjtcarriers-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <rect x="60" y="110" width="236" height="100" class="tone2"/>
+  <rect x="306" y="110" width="48" height="100" class="tone1"/>
+  <rect x="400" y="110" width="220" height="100" class="tone1"/>
+  <rect x="60" y="110" width="560" height="100" class="ink" fill="none"/>
+  <line x1="296" y1="110" x2="296" y2="210" class="faint dash"/>
+  <line x1="306" y1="110" x2="306" y2="210" class="faint dash"/>
+  <line x1="354" y1="110" x2="354" y2="210" class="faint dash"/>
+  <line x1="400" y1="110" x2="400" y2="210" class="faint dash"/>
+  <line x1="60" y1="160" x2="34" y2="160" class="ink"/>
+  <circle cx="34" cy="160" r="3" class="solid"/>
+  <text x="26" y="164" text-anchor="end" class="num">0 V</text>
+  <line x1="620" y1="160" x2="646" y2="160" class="ink"/>
+  <circle cx="646" cy="160" r="3" class="solid"/>
+  <text x="646" y="180" text-anchor="middle" class="num">+5 V</text>
+  <line x1="330" y1="110" x2="330" y2="50" class="ink"/>
+  <circle cx="330" cy="50" r="3" class="solid"/>
+  <text x="340" y="54" class="num">+0.65 V</text>
+  <text x="178" y="96" text-anchor="middle" class="strong">emitter, n⁺ (heavily doped)</text>
+  <text x="340" y="76" class="strong">base, p (thin)</text>
+  <text x="510" y="96" text-anchor="middle" class="strong">collector, n</text>
+  <line x1="72" y1="124" x2="604" y2="124" class="thin c1" marker-end="url(#transistorsbjtcarriers-ah1)"/>
+  <circle cx="86" cy="124" r="3.4" class="f1"/>
+  <circle cx="126" cy="124" r="3.4" class="f1"/>
+  <circle cx="166" cy="124" r="3.4" class="f1"/>
+  <circle cx="206" cy="124" r="3.4" class="f1"/>
+  <circle cx="246" cy="124" r="3.4" class="f1"/>
+  <circle cx="286" cy="124" r="3.4" class="f1"/>
+  <circle cx="326" cy="124" r="3.4" class="f1"/>
+  <circle cx="366" cy="124" r="3.4" class="f1"/>
+  <circle cx="406" cy="124" r="3.4" class="f1"/>
+  <circle cx="446" cy="124" r="3.4" class="f1"/>
+  <circle cx="486" cy="124" r="3.4" class="f1"/>
+  <circle cx="526" cy="124" r="3.4" class="f1"/>
+  <circle cx="566" cy="124" r="3.4" class="f1"/>
+  <line x1="72" y1="140" x2="604" y2="140" class="thin c1" marker-end="url(#transistorsbjtcarriers-ah1)"/>
+  <circle cx="106" cy="140" r="3.4" class="f1"/>
+  <circle cx="146" cy="140" r="3.4" class="f1"/>
+  <circle cx="186" cy="140" r="3.4" class="f1"/>
+  <circle cx="226" cy="140" r="3.4" class="f1"/>
+  <circle cx="266" cy="140" r="3.4" class="f1"/>
+  <circle cx="306" cy="140" r="3.4" class="f1"/>
+  <circle cx="346" cy="140" r="3.4" class="f1"/>
+  <circle cx="386" cy="140" r="3.4" class="f1"/>
+  <circle cx="426" cy="140" r="3.4" class="f1"/>
+  <circle cx="466" cy="140" r="3.4" class="f1"/>
+  <circle cx="506" cy="140" r="3.4" class="f1"/>
+  <circle cx="546" cy="140" r="3.4" class="f1"/>
+  <circle cx="586" cy="140" r="3.4" class="f1"/>
+  <line x1="72" y1="156" x2="604" y2="156" class="thin c1" marker-end="url(#transistorsbjtcarriers-ah1)"/>
+  <circle cx="86" cy="156" r="3.4" class="f1"/>
+  <circle cx="126" cy="156" r="3.4" class="f1"/>
+  <circle cx="166" cy="156" r="3.4" class="f1"/>
+  <circle cx="206" cy="156" r="3.4" class="f1"/>
+  <circle cx="246" cy="156" r="3.4" class="f1"/>
+  <circle cx="286" cy="156" r="3.4" class="f1"/>
+  <circle cx="326" cy="156" r="3.4" class="f1"/>
+  <circle cx="366" cy="156" r="3.4" class="f1"/>
+  <circle cx="406" cy="156" r="3.4" class="f1"/>
+  <circle cx="446" cy="156" r="3.4" class="f1"/>
+  <circle cx="486" cy="156" r="3.4" class="f1"/>
+  <circle cx="526" cy="156" r="3.4" class="f1"/>
+  <circle cx="566" cy="156" r="3.4" class="f1"/>
+  <line x1="72" y1="172" x2="604" y2="172" class="thin c1" marker-end="url(#transistorsbjtcarriers-ah1)"/>
+  <circle cx="106" cy="172" r="3.4" class="f1"/>
+  <circle cx="146" cy="172" r="3.4" class="f1"/>
+  <circle cx="186" cy="172" r="3.4" class="f1"/>
+  <circle cx="226" cy="172" r="3.4" class="f1"/>
+  <circle cx="266" cy="172" r="3.4" class="f1"/>
+  <circle cx="306" cy="172" r="3.4" class="f1"/>
+  <circle cx="346" cy="172" r="3.4" class="f1"/>
+  <circle cx="386" cy="172" r="3.4" class="f1"/>
+  <circle cx="426" cy="172" r="3.4" class="f1"/>
+  <circle cx="466" cy="172" r="3.4" class="f1"/>
+  <circle cx="506" cy="172" r="3.4" class="f1"/>
+  <circle cx="546" cy="172" r="3.4" class="f1"/>
+  <circle cx="586" cy="172" r="3.4" class="f1"/>
+  <line x1="72" y1="188" x2="326" y2="188" class="thin c1"/>
+  <circle cx="106" cy="188" r="3.4" class="f1"/>
+  <circle cx="146" cy="188" r="3.4" class="f1"/>
+  <circle cx="186" cy="188" r="3.4" class="f1"/>
+  <circle cx="226" cy="188" r="3.4" class="f1"/>
+  <circle cx="266" cy="188" r="3.4" class="f1"/>
+  <circle cx="306" cy="188" r="3.4" class="f1"/>
+  <circle cx="330" cy="188" r="3.4" class="f1"/>
+  <circle cx="339" cy="188" r="3.6" class="paper ink c2"/>
+  <circle cx="322" cy="201" r="3.6" class="paper ink c2"/>
+  <line x1="316" y1="201" x2="250" y2="201" class="thin c2" marker-end="url(#transistorsbjtcarriers-ah2)"/>
+  <line x1="338" y1="194" x2="338" y2="222" class="thin"/>
+  <text x="344" y="234">one recombines in the base</text>
+  <line x1="284" y1="205" x2="284" y2="222" class="thin"/>
+  <text x="290" y="234" text-anchor="end">a few holes leak back</text>
+  <text x="620" y="266" text-anchor="end" class="t1">about 99 of every 100 electrons reach the collector</text>
+  <text x="60" y="290" class="quiet">electrons flow left to right; conventional current, right to left</text>
+  <text x="620" y="290" text-anchor="end" class="quiet">not to scale</text>
+</svg>

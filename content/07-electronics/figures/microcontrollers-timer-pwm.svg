@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310">
+  <title>A timer counting from 0 to 11 and wrapping; the PWM pin below is high while the count is under the compare value 4, so it is high for 4 of every 12 ticks.</title>
+  <defs><marker id="mct-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker></defs>
+  <!-- reference levels -->
+  <line x1="90" y1="50" x2="630" y2="50" class="faint dash"/>
+  <line x1="90" y1="150" x2="630" y2="150" class="faint"/>
+  <text x="80" y="54" text-anchor="end" class="quiet">top = 11</text>
+  <text x="80" y="154" text-anchor="end" class="quiet">0</text>
+  <text x="20" y="30" class="tag">timer count</text>
+  <!-- compare level -->
+  <line x1="90" y1="113.6" x2="630" y2="113.6" class="thin c1 dash"/>
+  <text x="80" y="117.6" text-anchor="end" class="t1">compare = 4</text>
+  <!-- staircase count -->
+  <path d="M90,150.0 H105 V140.9 H120 V131.8 H135 V122.7 H150 V113.6 H165 V104.5 H180 V95.5 H195 V86.4 H210 V77.3 H225 V68.2 H240 V59.1 H255 V50.0 H270" class="ink"/>
+  <path d="M270,150.0 H285 V140.9 H300 V131.8 H315 V122.7 H330 V113.6 H345 V104.5 H360 V95.5 H375 V86.4 H390 V77.3 H405 V68.2 H420 V59.1 H435 V50.0 H450" class="ink"/>
+  <path d="M450,150.0 H465 V140.9 H480 V131.8 H495 V122.7 H510 V113.6 H525 V104.5 H540 V95.5 H555 V86.4 H570 V77.3 H585 V68.2 H600 V59.1 H615 V50.0 H630" class="ink"/>
+  <line x1="270" y1="50" x2="270" y2="150" class="thin dash"/>
+  <line x1="450" y1="50" x2="450" y2="150" class="thin dash"/>
+  <text x="276" y="40" class="quiet">wraps to 0</text>
+  <!-- where the count reaches compare -->
+  <line x1="150" y1="113.6" x2="150" y2="200" class="faint dot"/>
+  <line x1="330" y1="113.6" x2="330" y2="200" class="faint dot"/>
+  <line x1="510" y1="113.6" x2="510" y2="200" class="faint dot"/>
+  <!-- PWM output -->
+  <text x="20" y="190" class="tag">PWM pin</text>
+  <line x1="90" y1="240" x2="630" y2="240" class="faint"/>
+  <text x="80" y="204" text-anchor="end" class="quiet">high</text>
+  <text x="80" y="244" text-anchor="end" class="quiet">low</text>
+  <path d="M90,240 V200 H150 V240 H270 V200 H330 V240 H450 V200 H510 V240 H630" class="ink c1"/>
+  <!-- dimensions -->
+  <line x1="270" y1="182" x2="330" y2="182" class="thin" marker-start="url(#mct-ah)" marker-end="url(#mct-ah)"/>
+  <text x="338" y="186">high for 4 ticks</text>
+  <line x1="270" y1="262" x2="450" y2="262" class="thin" marker-start="url(#mct-ah)" marker-end="url(#mct-ah)"/>
+  <line x1="270" y1="244" x2="270" y2="268" class="faint"/>
+  <line x1="450" y1="244" x2="450" y2="268" class="faint"/>
+  <text x="360" y="282" text-anchor="middle">one period: top + 1 = 12 ticks</text>
+  <line x1="90" y1="296" x2="105" y2="296" class="thin"/>
+  <line x1="90" y1="291" x2="90" y2="301" class="faint"/>
+  <line x1="105" y1="291" x2="105" y2="301" class="faint"/>
+  <text x="112" y="300" class="quiet">one tick = prescaler / clock frequency</text>
+</svg>

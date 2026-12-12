@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+  <title>Two bodies with masses in the ratio four to one, both circling their common center of mass, the barycenter, which lies on the line between them. The heavy body sits a fifth of the separation from the barycenter and moves on a small circle; the light body sits four fifths of the separation away and moves on a large circle. They are always on opposite sides of it, moving in opposite directions.</title>
+  <defs>
+    <marker id="tb-bc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="tb-bc-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <!-- paths around the barycenter at (300,170) -->
+  <circle cx="300" cy="170" r="40" class="faint dot"/>
+  <circle cx="300" cy="170" r="160" class="faint dot"/>
+
+  <!-- relative vector r -->
+  <line x1="260" y1="118" x2="459" y2="118" class="thin c1" marker-end="url(#tb-bc-ah1)"/>
+  <text x="380" y="110" text-anchor="middle" class="sym t1">r</text>
+
+  <!-- bodies -->
+  <circle cx="260" cy="170" r="26" class="tone2 ink"/>
+  <text x="260" y="175" text-anchor="middle" class="sym">m₁</text>
+  <circle cx="460" cy="170" r="11" class="tone1 ink"/>
+  <text x="484" y="160" class="sym">m₂</text>
+
+  <!-- barycenter mark -->
+  <circle cx="300" cy="170" r="3.2" class="solid"/>
+  <line x1="300" y1="174" x2="318" y2="226" class="thin"/>
+  <text x="322" y="240">barycenter</text>
+
+  <!-- velocities, opposite, in ratio 1:4 -->
+  <line x1="260" y1="200" x2="260" y2="222" class="ink" marker-end="url(#tb-bc-ah)"/>
+  <line x1="460" y1="155" x2="460" y2="67" class="ink" marker-end="url(#tb-bc-ah)"/>
+
+  <!-- dimension lines -->
+  <line x1="260" y1="292" x2="300" y2="292" class="thin" marker-start="url(#tb-bc-ah)" marker-end="url(#tb-bc-ah)"/>
+  <line x1="300" y1="292" x2="460" y2="292" class="thin" marker-start="url(#tb-bc-ah)" marker-end="url(#tb-bc-ah)"/>
+  <line x1="260" y1="200" x2="260" y2="300" class="faint dash"/>
+  <line x1="300" y1="176" x2="300" y2="300" class="faint dash"/>
+  <line x1="460" y1="184" x2="460" y2="300" class="faint dash"/>
+  <text x="280" y="284" text-anchor="middle" class="sym">r₁</text>
+  <text x="380" y="284" text-anchor="middle" class="sym">r₂</text>
+
+  <!-- side notes -->
+  <text x="520" y="240" class="sym">r₁ = r · m₂ / (m₁ + m₂)</text>
+  <text x="520" y="262" class="sym">r₂ = r · m₁ / (m₁ + m₂)</text>
+  <text x="520" y="294" class="quiet">masses 4 : 1 here,</text>
+  <text x="520" y="310" class="quiet">so r₂ = 4 r₁</text>
+</svg>

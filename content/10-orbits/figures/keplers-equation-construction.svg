@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440">
+  <title>The eccentric-anomaly construction. An ellipse of eccentricity 0.6 sits inside its auxiliary circle of radius a, which shares its center. The planet is at the focus, a distance a e from the center. From the spacecraft a vertical line is drawn up to the circle, meeting it at the point Q. The eccentric anomaly E is the angle at the center from periapsis to Q; the true anomaly nu is the angle at the focus from periapsis to the spacecraft. The area swept from periapsis to the spacecraft is shaded. It is the corresponding region of the circle, a sector from the center minus the triangle formed by the center, the focus and Q, squashed vertically by b over a. The spacecraft's height above the axis is b sin E, and Q's is a sin E.</title>
+  <circle cx="300" cy="222" r="200" class="thin dash"/>
+  <ellipse cx="300" cy="222" rx="200" ry="160.0" class="ink"/>
+  <path d="M420.0,222.0 L500.0,222.0 L499.9,216.8 L499.6,211.5 L499.0,206.3 L498.3,201.1 L497.3,195.9 L496.2,190.8 L494.8,185.7 L493.2,180.6 L491.4,175.6 L489.4,170.6 L487.2,165.6 L484.8,160.8 L482.2,156.0 L479.4,151.2 L476.4,146.6 L473.2,142.0 L469.8,137.5 L466.3,133.1 L462.6,128.8 L458.7,124.6 L454.6,120.5 L450.4,116.5 L446.0,112.6 L441.4,108.9 L436.7,105.2 L431.9,101.7 L426.9,98.3 L421.8,95.1 L416.5,91.9 L411.1,89.0 L405.6,86.1 L400.0,83.4 L394.3,80.9 L388.5,78.5 L382.5,76.3 L376.5,74.2 L370.5,72.3 L364.3,70.5 L358.1,68.9 L351.8,67.5 Z" class="f1 wash"/>
+  <path d="M420.0,222.0 L500.0,222.0 L499.9,216.8 L499.6,211.5 L499.0,206.3 L498.3,201.1 L497.3,195.9 L496.2,190.8 L494.8,185.7 L493.2,180.6 L491.4,175.6 L489.4,170.6 L487.2,165.6 L484.8,160.8 L482.2,156.0 L479.4,151.2 L476.4,146.6 L473.2,142.0 L469.8,137.5 L466.3,133.1 L462.6,128.8 L458.7,124.6 L454.6,120.5 L450.4,116.5 L446.0,112.6 L441.4,108.9 L436.7,105.2 L431.9,101.7 L426.9,98.3 L421.8,95.1 L416.5,91.9 L411.1,89.0 L405.6,86.1 L400.0,83.4 L394.3,80.9 L388.5,78.5 L382.5,76.3 L376.5,74.2 L370.5,72.3 L364.3,70.5 L358.1,68.9 L351.8,67.5 Z" class="thin c1"/>
+  <line x1="86" y1="222" x2="514" y2="222" class="faint"/>
+  <!-- triangle C F Q and the radius a -->
+  <line x1="300" y1="222" x2="351.8" y2="28.8" class="thin"/>
+  <line x1="420.0" y1="222" x2="351.8" y2="28.8" class="thin dash"/>
+  <line x1="351.8" y1="28.8" x2="351.8" y2="222" class="faint dash"/>
+  <!-- r from focus -->
+  <line x1="420.0" y1="222" x2="351.8" y2="67.5" class="ink"/>
+  <path d="M334.0,222.0 L333.9,220.1 L333.8,218.3 L333.5,216.5 L333.2,214.6 L332.7,212.8 L332.2,211.1 L331.6,209.3 L330.8,207.6 L330.0,206.0 L329.1,204.4 L328.1,202.8 L327.0,201.3 L325.8,199.9 L324.6,198.5 L323.2,197.2 L321.9,196.0 L320.4,194.8 L318.9,193.7 L317.3,192.7 L315.7,191.8 L314.0,191.0 L312.3,190.3 L310.6,189.7 L308.8,189.2" class="thin"/>
+  <path d="M446.0,222.0 L445.9,219.9 L445.6,217.7 L445.2,215.6 L444.6,213.5 L443.8,211.5 L442.9,209.6 L441.8,207.8 L440.5,206.0 L439.1,204.4 L437.6,202.9 L435.9,201.5 L434.2,200.2 L432.3,199.1 L430.4,198.2 L428.4,197.4 L426.3,196.8 L424.2,196.3 L422.1,196.1 L420.0,196.0 L417.8,196.1 L415.7,196.4 L413.6,196.8 L411.5,197.4 L409.5,198.2" class="thin"/>
+  <text x="338" y="198" class="sym">E</text>
+  <text x="437" y="192" class="sym">ν</text>
+  <text x="314" y="125" text-anchor="end" class="sym">a</text>
+  <text x="376" y="150" class="sym">r</text>
+  <!-- points -->
+  <circle cx="300" cy="222" r="2.5" class="solid"/>
+  <circle cx="420.0" cy="222" r="8" class="tone2 ink"/>
+  <circle cx="500" cy="222" r="3" class="solid"/>
+  <circle cx="351.8" cy="28.8" r="3" class="solid"/>
+  <circle cx="351.8" cy="67.5" r="5" class="paper ink"/>
+  <text x="362" y="25" class="sym">Q</text>
+  <text x="338" y="50" text-anchor="end">spacecraft</text>
+  <text x="508" y="214">periapsis</text>
+  <text x="300" y="242" text-anchor="middle" class="quiet">center</text>
+  <text x="432.0" y="244" class="quiet">focus</text>
+  <!-- ae dimension -->
+  <line x1="300" y1="256" x2="420.0" y2="256" class="thin"/>
+  <line x1="300" y1="250" x2="300" y2="262" class="thin"/>
+  <line x1="420.0" y1="250" x2="420.0" y2="262" class="thin"/>
+  <text x="360.0" y="274" text-anchor="middle" class="sym">ae</text>
+  <!-- heights -->
+  <text x="358" y="206" class="sym">b sin E</text>
+  <!-- tags -->
+  <text x="140" y="90" text-anchor="end" class="quiet">auxiliary circle, radius a</text>
+  <text x="170" y="340">ellipse</text>
+  <text x="404" y="155" class="t1">swept area</text>
+</svg>

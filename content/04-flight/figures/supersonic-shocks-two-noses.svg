@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+  <title>Two noses in the same supersonic stream. Top: a slender cone carries a straight oblique shock attached to its tip, and the flow turns and expands through a fan of waves at the shoulder. Bottom: a blunt heat shield cannot be reached by an attached shock; a curved bow shock stands off ahead of it, normal to the flow on the axis, with a layer of slowed, hot gas between the shock and the face.</title>
+  <defs>
+    <marker id="bs-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="bs-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <text x="20" y="24" class="tag">pointed nose</text>
+  <line x1="20" y1="70" x2="80" y2="70" class="thin c2" marker-end="url(#bs-ah2)"/>
+  <line x1="20" y1="110" x2="80" y2="110" class="thin c2" marker-end="url(#bs-ah2)"/>
+  <line x1="20" y1="150" x2="80" y2="150" class="thin c2" marker-end="url(#bs-ah2)"/>
+  <path d="M150,110 L300,78.1 L560,78.1 L560,141.9 L300,141.9 Z" class="tone1 ink"/>
+  <line x1="300" y1="78.1" x2="300" y2="141.9" class="thin"/>
+  <line x1="150" y1="110" x2="337.3" y2="26.6" class="ink c1"/>
+  <line x1="150" y1="110" x2="337.3" y2="193.4" class="ink c1"/>
+  <line x1="300" y1="78.1" x2="332.2" y2="51.1" class="thin dash"/>
+  <line x1="300" y1="78.1" x2="325.9" y2="45.0" class="thin dash"/>
+  <line x1="300" y1="78.1" x2="318.4" y2="40.4" class="thin dash"/>
+  <line x1="300" y1="141.9" x2="332.2" y2="168.9" class="thin dash"/>
+  <line x1="300" y1="141.9" x2="325.9" y2="175.0" class="thin dash"/>
+  <line x1="300" y1="141.9" x2="318.4" y2="179.6" class="thin dash"/>
+  <text x="345" y="31" class="t1">attached oblique shock</text>
+  <line x1="334.2" y1="168.9" x2="364.2" y2="182.9" class="thin"/>
+  <text x="368" y="187">expansion fan</text>
+  <text x="580" y="106">weak shock,</text>
+  <text x="580" y="122">low drag</text>
+  <line x1="20" y1="212" x2="660" y2="212" class="faint"/>
+  <text x="20" y="238" class="tag">blunt nose</text>
+  <line x1="20" y1="270" x2="80" y2="270" class="thin c2" marker-end="url(#bs-ah2)"/>
+  <line x1="20" y1="320" x2="80" y2="320" class="thin c2" marker-end="url(#bs-ah2)"/>
+  <line x1="20" y1="370" x2="80" y2="370" class="thin c2" marker-end="url(#bs-ah2)"/>
+  <path d="M290,250 A150,150 0 0 0 290,390 L410,354 L410,286 Z" class="tone1 ink"/>
+  <text x="350" y="324" text-anchor="middle" class="quiet">capsule</text>
+  <polyline points="310.3,232 303.9,236 297.9,240 292.1,244 286.6,248 281.4,252 276.6,256 272.0,260 267.7,264 263.7,268 260.0,272 256.6,276 253.5,280 250.7,284 248.1,288 245.9,292 244.0,296 242.4,300 241.0,304 240.0,308 239.3,312 238.8,316 238.7,320 238.8,324 239.3,328 240.0,332 241.0,336 242.4,340 244.0,344 245.9,348 248.1,352 250.7,356 253.5,360 256.6,364 260.0,368 263.7,372 267.7,376 272.0,380 276.6,384 281.4,388 286.6,392 292.1,396 297.9,400 303.9,404 310.3,408" class="ink c1" fill="none"/>
+  <line x1="238.7" y1="320" x2="272.7" y2="320" class="thin" marker-start="url(#bs-ah)" marker-end="url(#bs-ah)"/>
+  <text x="230.7" y="324" text-anchor="end">stand-off distance</text>
+  <line x1="265.8" y1="262.0" x2="235.8" y2="252.0" class="thin"/>
+  <text x="231.8" y="256.0" text-anchor="end" class="t1">detached bow shock</text>
+  <text x="460" y="296">normal to the flow on the axis,</text>
+  <text x="460" y="312">with slowed, hot gas between</text>
+  <text x="460" y="328">the shock and the face;</text>
+  <text x="460" y="344">high drag</text>
+  <text x="660" y="410" text-anchor="end" class="quiet">not to scale</text>
+</svg>

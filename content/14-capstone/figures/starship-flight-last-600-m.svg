@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+  <title>A height scale from 0 to 600 meters. At about 614 meters the ship falls belly first at 75 meters per second. Partway down it is tilted 45 degrees with its engines lit. At about 284 meters it is upright and braking, and it reaches the ground upright. A bracket marks about 330 meters for the flip and about 280 meters for the braking burn.</title>
+  <defs>
+    <marker id="ds-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <line x1="70" y1="330" x2="640" y2="330" class="ink"/>
+  <line x1="70" y1="330" x2="70" y2="57" class="faint"/>
+  <line x1="66" y1="330" x2="70" y2="330" class="faint"/><text x="60" y="334" text-anchor="end" class="num">0 m</text>
+  <line x1="66" y1="246" x2="70" y2="246" class="faint"/><text x="60" y="250" text-anchor="end" class="num">200 m</text>
+  <line x1="66" y1="162" x2="70" y2="162" class="faint"/><text x="60" y="166" text-anchor="end" class="num">400 m</text>
+  <line x1="66" y1="78" x2="70" y2="78" class="faint"/><text x="60" y="82" text-anchor="end" class="num">600 m</text>
+
+  <path d="M150,72.1 C200,92.1 240,111 270,141 C310,181 360,180.7 390,210.7 C440,240.7 510,245 510,305" class="thin dot"/>
+  <g transform="rotate(0 150 72.1)"><path d="M125,66.6 L167,66.6 Q175,72.1 167,77.6 L125,77.6 Z" class="tone1 ink"/></g>
+  <g transform="rotate(-45 270 141)"><path d="M245,135.5 L287,135.5 Q295,141 287,146.5 L245,146.5 Z" class="tone1 ink"/><path d="M245,138 L229,141 L245,144" class="ink c1"/></g>
+  <g transform="rotate(-90 390 210.7)"><path d="M365,205.2 L407,205.2 Q415,210.7 407,216.2 L365,216.2 Z" class="tone1 ink"/><path d="M365,207.7 L349,210.7 L365,213.7" class="ink c1"/></g>
+  <g transform="rotate(-90 510 305)"><path d="M485,299.5 L527,299.5 Q535,305 527,310.5 L485,310.5 Z" class="tone1 ink"/></g>
+  <line x1="150" y1="84.1" x2="150" y2="116.1" class="thin" marker-end="url(#ds-ah)"/>
+  <text x="158" y="108.1" class="num">75 m/s</text>
+
+  <text x="150" y="56.099999999999994" text-anchor="middle">belly first</text>
+  <text x="292" y="115">flip, about 4.4 s</text>
+  <text x="406" y="200.7">upright, braking</text>
+  <text x="526" y="309">touchdown</text>
+
+  <line x1="600" y1="72.1" x2="600" y2="210.7" class="thin" marker-start="url(#ds-ah)" marker-end="url(#ds-ah)"/>
+  <line x1="600" y1="210.7" x2="600" y2="330" class="thin c1" marker-start="url(#ds-ah)" marker-end="url(#ds-ah)"/>
+  <line x1="590" y1="72.1" x2="610" y2="72.1" class="faint"/>
+  <line x1="590" y1="210.7" x2="610" y2="210.7" class="faint"/>
+  <line x1="182" y1="72.1" x2="586" y2="72.1" class="faint dash"/>
+  <line x1="402" y1="210.7" x2="586" y2="210.7" class="faint dash"/>
+  <text x="610" y="137.4">flip</text>
+  <text x="610" y="152.4" class="num">≈ 330 m</text>
+  <text x="610" y="266.4" class="t1">braking</text>
+  <text x="610" y="281.4" class="num">≈ 280 m</text>
+  <text x="640" y="352" text-anchor="end" class="quiet">heights to scale, ship not to scale</text>
+</svg>
+

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 212">
+  <title>A model rocket flight computer as a state machine: pad, boost, coast, apogee, descent, landed. Each arrow carries a guard, the condition that must hold to move on.</title>
+  <defs><marker id="e6-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker></defs>
+  <text x="10" y="24" class="quiet">state: what the software does there</text>
+  <text x="670" y="24" text-anchor="end" class="t2">guard: what must be true to move on</text>
+  <rect x="10.0" y="46" width="88" height="58" rx="4" class="tone1 ink"/>
+  <text x="54.0" y="65" text-anchor="middle" class="strong">PAD</text>
+  <text x="54.0" y="81" text-anchor="middle">log, wait</text>
+  <text x="54.0" y="95" text-anchor="middle">pyro safe</text>
+  <line x1="100.0" y1="75.0" x2="122.4" y2="75.0" class="ink" marker-end="url(#e6-arr)"/>
+  <line x1="111.2" y1="81.0" x2="111.2" y2="118" class="faint dot"/>
+  <text x="111.2" y="132" text-anchor="middle" class="t2">accel &gt; 3 g</text>
+  <text x="111.2" y="146" text-anchor="middle" class="t2">for 0.1 s</text>
+  <text x="111.2" y="160" text-anchor="middle" class="t2">and baro rising</text>
+  <rect x="124.4" y="46" width="88" height="58" rx="4" class="tone1 ink"/>
+  <text x="168.4" y="65" text-anchor="middle" class="strong">BOOST</text>
+  <text x="168.4" y="81" text-anchor="middle">control on</text>
+  <text x="168.4" y="95" text-anchor="middle">log fast</text>
+  <line x1="214.4" y1="75.0" x2="236.8" y2="75.0" class="ink" marker-end="url(#e6-arr)"/>
+  <line x1="225.6" y1="81.0" x2="225.6" y2="118" class="faint dot"/>
+  <text x="225.6" y="132" text-anchor="middle" class="t2">accel &lt; 0</text>
+  <text x="225.6" y="146" text-anchor="middle" class="t2">for 0.1 s</text>
+  <rect x="238.8" y="46" width="88" height="58" rx="4" class="tone1 ink"/>
+  <text x="282.8" y="65" text-anchor="middle" class="strong">COAST</text>
+  <text x="282.8" y="81" text-anchor="middle">arm pyro</text>
+  <text x="282.8" y="95" text-anchor="middle">watch baro</text>
+  <line x1="328.8" y1="75.0" x2="351.2" y2="75.0" class="ink" marker-end="url(#e6-arr)"/>
+  <line x1="340.0" y1="81.0" x2="340.0" y2="118" class="faint dot"/>
+  <text x="340.0" y="132" text-anchor="middle" class="t2">baro falling 0.5 s</text>
+  <text x="340.0" y="146" text-anchor="middle" class="t2">and speed ≈ 0</text>
+  <text x="340.0" y="160" text-anchor="middle" class="t2">or timer</text>
+  <rect x="353.2" y="46" width="88" height="58" rx="4" class="tone1 ink"/>
+  <text x="397.2" y="65" text-anchor="middle" class="strong">APOGEE</text>
+  <text x="397.2" y="81" text-anchor="middle">fire drogue</text>
+  <line x1="443.2" y1="75.0" x2="465.6" y2="75.0" class="ink" marker-end="url(#e6-arr)"/>
+  <line x1="454.4" y1="81.0" x2="454.4" y2="118" class="faint dot"/>
+  <text x="454.4" y="132" text-anchor="middle" class="t2">drogue fired</text>
+  <rect x="467.6" y="46" width="88" height="58" rx="4" class="tone1 ink"/>
+  <text x="511.6" y="65" text-anchor="middle" class="strong">DESCENT</text>
+  <text x="511.6" y="81" text-anchor="middle">fire main</text>
+  <text x="511.6" y="95" text-anchor="middle">at 300 m</text>
+  <line x1="557.6" y1="75.0" x2="580.0" y2="75.0" class="ink" marker-end="url(#e6-arr)"/>
+  <line x1="568.8" y1="81.0" x2="568.8" y2="118" class="faint dot"/>
+  <text x="568.8" y="132" text-anchor="middle" class="t2">altitude steady</text>
+  <text x="568.8" y="146" text-anchor="middle" class="t2">for 10 s</text>
+  <rect x="582.0" y="46" width="88" height="58" rx="4" class="tone1 ink"/>
+  <text x="626.0" y="65" text-anchor="middle" class="strong">LANDED</text>
+  <text x="626.0" y="81" text-anchor="middle">beacon</text>
+  <text x="626.0" y="95" text-anchor="middle">save log</text>
+  <text x="340" y="184" text-anchor="middle" class="quiet">Transitions only go forward. Each guard combines independent evidence,</text>
+  <text x="340" y="200" text-anchor="middle" class="quiet">must persist, and has a timer as a backup.</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+  <title>The Hamming(7,4) code as three overlapping circles, one for each parity check. Each of the seven regions holds one position: positions 1, 2 and 4, the parity bits, lie in one circle each; positions 3, 5 and 6 lie where two circles overlap; position 7 lies in all three. The received word of the example, 0 1 1 0 1 1 1, is filled in. The circles of checks p1 and p4 contain an odd number of 1s and fail; p2's circle is even. The only position inside both failing circles and outside the passing one is position 5, the flipped bit.</title>
+  <circle cx="255" cy="125" r="88" class="f1 wash"/>
+  <circle cx="310" cy="220" r="88" class="f1 wash"/>
+  <circle cx="255" cy="125" r="88" class="ink c1"/>
+  <circle cx="365" cy="125" r="88" class="ink"/>
+  <circle cx="310" cy="220" r="88" class="ink c1"/>
+  <text x="205" y="100" text-anchor="middle" class="num strong">0</text>
+  <text x="205" y="114" text-anchor="middle" class="quiet">1</text>
+  <text x="415" y="100" text-anchor="middle" class="num strong">1</text>
+  <text x="415" y="114" text-anchor="middle" class="quiet">2</text>
+  <text x="310" y="88" text-anchor="middle" class="num strong">1</text>
+  <text x="310" y="102" text-anchor="middle" class="quiet">3</text>
+  <text x="310" y="272" text-anchor="middle" class="num strong">0</text>
+  <text x="310" y="286" text-anchor="middle" class="quiet">4</text>
+  <circle cx="255" cy="192" r="23" class="ink c1"/>
+  <text x="255" y="190" text-anchor="middle" class="num strong t1">1</text>
+  <text x="255" y="204" text-anchor="middle" class="quiet">5</text>
+  <text x="365" y="190" text-anchor="middle" class="num strong">1</text>
+  <text x="365" y="204" text-anchor="middle" class="quiet">6</text>
+  <text x="310" y="155" text-anchor="middle" class="num strong">1</text>
+  <text x="310" y="169" text-anchor="middle" class="quiet">7</text>
+  <text x="171" y="55" text-anchor="end" class="t1">check p₁: odd, fails</text>
+  <text x="449" y="55">check p₂: even, passes</text>
+  <text x="396" y="300" class="t1">check p₄: odd, fails</text>
+  <line x1="152" y1="96" x2="196" y2="96" class="thin"/>
+  <text x="148" y="100" text-anchor="end">received bit</text>
+  <line x1="152" y1="122" x2="196" y2="112" class="thin"/>
+  <text x="148" y="126" text-anchor="end" class="quiet">its position</text>
+  <text x="490" y="190">syndrome s₄s₂s₁ = 101</text>
+  <text x="490" y="208" class="t1">points to position 5</text>
+</svg>

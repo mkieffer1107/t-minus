@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200">
+  <title>The heat path from a chip to space as a chain of blocks: chip at 360 K, cold plate at 345 K, coolant loop at 335 K, radiator panel at 325 K, and space. Each link in between is a thermal resistance that takes a temperature drop, so the panel ends up 35 K colder than the chip.</title>
+  <defs>
+    <marker id="ah-rhr-path" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-rhr-path-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <g class="tone1 ink">
+    <rect x="20" y="60" width="96" height="44" rx="3"/>
+    <rect x="160" y="60" width="96" height="44" rx="3"/>
+    <rect x="300" y="60" width="96" height="44" rx="3"/>
+    <rect x="440" y="60" width="96" height="44" rx="3"/>
+  </g>
+  <text x="68" y="87" text-anchor="middle" class="strong">chip</text>
+  <text x="208" y="87" text-anchor="middle" class="strong">cold plate</text>
+  <text x="348" y="87" text-anchor="middle" class="strong">coolant loop</text>
+  <text x="488" y="87" text-anchor="middle" class="strong">panel</text>
+
+  <path d="M116,82 L124,82 l3,-6 l5,12 l5,-12 l5,12 l5,-12 l5,12 l3,-6 L160,82" class="ink"/>
+  <path d="M256,82 L264,82 l3,-6 l5,12 l5,-12 l5,12 l5,-12 l5,12 l3,-6 L300,82" class="ink"/>
+  <path d="M396,82 L404,82 l3,-6 l5,12 l5,-12 l5,12 l5,-12 l5,12 l3,-6 L440,82" class="ink"/>
+  <text x="138" y="50" text-anchor="middle" class="num">−15 K</text>
+  <text x="278" y="50" text-anchor="middle" class="num">−10 K</text>
+  <text x="418" y="50" text-anchor="middle" class="num">−10 K</text>
+
+  <path d="M540,82 q6,-6 12,0 q6,6 12,0 q6,-6 12,0 q6,6 12,0 l14,0" class="ink c2" marker-end="url(#ah-rhr-path-c2)"/>
+  <text x="620" y="87" class="strong">space</text>
+  <text x="580" y="114" text-anchor="middle" class="t2">radiation</text>
+
+  <text x="68" y="128" text-anchor="middle" class="num t1">360 K</text>
+  <text x="208" y="128" text-anchor="middle" class="num t1">345 K</text>
+  <text x="348" y="128" text-anchor="middle" class="num t1">335 K</text>
+  <text x="488" y="128" text-anchor="middle" class="num t1">325 K</text>
+  <text x="20" y="168">The panel radiates at 325 K, not 360 K: (325/360)⁴ = 0.66, a third less flux per square meter.</text>
+  <text x="20" y="188" class="quiet">illustrative temperatures</text>
+</svg>

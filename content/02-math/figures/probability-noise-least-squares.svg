@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+  <title>Left: points at 1.1, 2.9 and 5.2 kilometers at 0, 1 and 2 seconds with the fitted line of slope 2.05 kilometers per second. Right: the residuals magnified ten times, plus 0.08, minus 0.17 and plus 0.08.</title>
+  <defs><marker id="probability-noise-least-squares-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="probability-noise-least-squares-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker><marker id="probability-noise-least-squares-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker></defs>
+
+  <line x1="57.5" y1="320" x2="447.5" y2="320" class="faint" marker-end="url(#probability-noise-least-squares-ah)"/>
+  <line x1="80" y1="330" x2="80" y2="25" class="faint" marker-end="url(#probability-noise-least-squares-ah)"/>
+  <text x="447.5" y="354" text-anchor="end">time, s</text>
+  <text x="90" y="31">range, km</text>
+  <line x1="80" y1="320" x2="80" y2="325" class="thin"/><text x="80" y="338" text-anchor="middle" class="num">0</text>
+  <line x1="230" y1="320" x2="230" y2="325" class="thin"/><text x="230" y="338" text-anchor="middle" class="num">1</text>
+  <line x1="380" y1="320" x2="380" y2="325" class="thin"/><text x="380" y="338" text-anchor="middle" class="num">2</text>
+  <line x1="75" y1="270" x2="80" y2="270" class="thin"/><text x="71" y="274" text-anchor="end" class="num">1</text>
+  <line x1="75" y1="220" x2="80" y2="220" class="thin"/><text x="71" y="224" text-anchor="end" class="num">2</text>
+  <line x1="75" y1="170" x2="80" y2="170" class="thin"/><text x="71" y="174" text-anchor="end" class="num">3</text>
+  <line x1="75" y1="120" x2="80" y2="120" class="thin"/><text x="71" y="124" text-anchor="end" class="num">4</text>
+  <line x1="75" y1="70" x2="80" y2="70" class="thin"/><text x="71" y="74" text-anchor="end" class="num">5</text>
+  <line x1="65" y1="279.4" x2="425" y2="33.4" class="ink c1"/>
+  <text x="433" y="37.4" class="t1">best line,</text>
+  <text x="433" y="52.4" class="t1">slope 2.05 km/s</text>
+  <line x1="80" y1="265" x2="80" y2="269.2" class="ink c2"/>
+  <circle cx="80" cy="265" r="4" class="solid"/>
+  <line x1="230" y1="175" x2="230" y2="166.7" class="ink c2"/>
+  <circle cx="230" cy="175" r="4" class="solid"/>
+  <line x1="380" y1="60" x2="380" y2="64.2" class="ink c2"/>
+  <circle cx="380" cy="60" r="4" class="solid"/>
+  <text x="560" y="150" text-anchor="middle" class="tag">residuals, 10× taller</text>
+  <line x1="470" y1="250" x2="650" y2="250" class="ink c1"/>
+  <text x="656" y="254" class="t1">line</text>
+  <line x1="500" y1="250" x2="500" y2="208.3" class="ink c2"/>
+  <circle cx="500" cy="208.3" r="4" class="solid"/>
+  <text x="500" y="198.3" text-anchor="middle" class="num t2">+0.08</text>
+  <text x="500" y="268" text-anchor="middle" class="quiet">0 s</text>
+  <line x1="560" y1="250" x2="560" y2="333.3" class="ink c2"/>
+  <circle cx="560" cy="333.3" r="4" class="solid"/>
+  <text x="560" y="353.3" text-anchor="middle" class="num t2">−0.17</text>
+  <text x="560" y="240" text-anchor="middle" class="quiet">1 s</text>
+  <line x1="620" y1="250" x2="620" y2="208.3" class="ink c2"/>
+  <circle cx="620" cy="208.3" r="4" class="solid"/>
+  <text x="620" y="198.3" text-anchor="middle" class="num t2">+0.08</text>
+  <text x="620" y="268" text-anchor="middle" class="quiet">2 s</text>
+</svg>

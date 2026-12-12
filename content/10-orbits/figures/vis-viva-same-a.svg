@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+  <title>Drawn to scale around the Earth: a circular orbit of radius 20,000 km and an ellipse from 6,700 to 33,300 km, which has the same semi-major axis of 20,000 km. The two orbits cross where the ellipse is exactly 20,000 km from the Earth's center, at the ends of its minor axis. At a crossing point both spacecraft move at 4.46 km/s, in different directions, since the speed depends only on the radius and the semi-major axis.</title>
+  <defs>
+    <marker id="vv-sa-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="vv-sa-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+
+  <circle cx="350" cy="205" r="190" class="thin"/>
+  <ellipse cx="223.65" cy="205" rx="190" ry="141.9" class="ink c1"/>
+  <circle cx="350" cy="205" r="60.5" class="tone1 ink"/>
+  <text x="350" y="246" text-anchor="middle" class="quiet">Earth</text>
+
+  <!-- the radius a to the crossing point -->
+  <line x1="350" y1="205" x2="223.65" y2="63.1" class="faint dash"/>
+  <text x="300" y="120" class="sym">r = a</text>
+
+  <!-- velocities at the crossing point -->
+  <line x1="223.65" y1="63.1" x2="153.65" y2="63.1" class="ink c1" marker-end="url(#vv-sa-ah1)"/>
+  <line x1="223.65" y1="63.1" x2="171.4" y2="109.6" class="ink" marker-end="url(#vv-sa-ah)"/>
+  <circle cx="223.65" cy="63.1" r="3.5" class="solid"/>
+  <circle cx="223.65" cy="346.9" r="3.5" class="solid"/>
+  <text x="150" y="44" text-anchor="middle" class="num">4.46 km/s on both</text>
+
+  <!-- apsides of the ellipse -->
+  <circle cx="413.65" cy="205" r="2.5" class="f1"/>
+  <circle cx="33.65" cy="205" r="2.5" class="f1"/>
+  <text x="42" y="200" class="num t1">33,300 km</text>
+  <text x="420" y="236" class="num t1">6,700 km</text>
+
+  <!-- labels -->
+  <text x="550" y="150">circle, 20,000 km</text>
+  <line x1="546" y1="146" x2="534" y2="146" class="thin"/>
+  <text x="24" y="336" class="t1">ellipse, same a</text>
+  <text x="556" y="390" class="quiet">to scale</text>
+</svg>

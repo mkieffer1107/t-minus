@@ -1,0 +1,15 @@
+- id: osculating-orbit
+  term: osculating orbit
+  aka: [osculating elements]
+  kind: term
+  short: |
+    The two-body orbit a spacecraft would follow from this instant if every force except the central body's gravity
+    vanished, computed from its current position and velocity alone. A burn moves the spacecraft from one osculating
+    orbit to another.
+  long: |
+    From any state vector $(\mathbf{r}, \mathbf{v})$ a conic can be computed: the energy $\varepsilon = v^2/2 - \mu/r$ fixes
+    the semi-major axis, the angular momentum $h = |\mathbf{r}\times\mathbf{v}|$ fixes the semi-latus rectum, and the
+    eccentricity vector fixes the orientation. That conic touches the true path at this instant (Latin *osculari*, to
+    kiss). In a pure two-body problem it does not change between burns; under perturbations such as $J_2$ or drag it
+    drifts slowly, and perturbation theory works by following that drift.
+  see: [orbital-elements, orbital-state-vector, impulsive-maneuver]

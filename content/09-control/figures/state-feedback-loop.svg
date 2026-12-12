@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260">
+  <title>Block diagram of state feedback on the rocket's pitch. Inside a dashed outline labeled the vehicle, the gimbal angle delta passes through a gain mu_c into a summing junction, whose output, the angular acceleration, passes through two integrators in turn to give the pitch rate and then the pitch angle. An inner path from the pitch angle through a gain mu_alpha returns to the junction: the aerodynamic instability. Inside a second dashed outline labeled the controller, the pitch rate passes through a gain K_omega and the pitch angle through a gain K_theta; both are subtracted at a second junction to form the gimbal command. The text beside it reads delta equals minus K_theta theta minus K_omega theta-dot: every state measured, one gain for each.</title>
+  <defs><marker id="sfl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="sfl-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker></defs>
+
+  <rect x="80" y="12" width="400" height="116" rx="4" class="faint dash"/>
+  <text x="88" y="28" class="tag">the vehicle</text>
+  <rect x="30" y="144" width="280" height="106" rx="4" class="faint dash"/>
+  <text x="38" y="244" class="tag t1">the controller</text>
+
+  <!-- vehicle chain -->
+  <line x1="60" y1="100" x2="90" y2="100" class="ink" marker-end="url(#sfl-ah)"/>
+  <rect x="90" y="84" width="50" height="32" rx="3" class="paper ink"/>
+  <text x="115" y="104" text-anchor="middle" class="sym">μ<tspan dy="3" font-size="9">c</tspan></text>
+  <line x1="140" y1="100" x2="169" y2="100" class="ink" marker-end="url(#sfl-ah)"/>
+  <circle cx="180" cy="100" r="11" class="paper ink"/>
+  <line x1="191" y1="100" x2="222" y2="100" class="ink" marker-end="url(#sfl-ah)"/>
+  <text x="206" y="92" text-anchor="middle" class="sym">θ̈</text>
+  <rect x="222" y="84" width="40" height="32" rx="3" class="tone1 ink"/>
+  <text x="242" y="105" text-anchor="middle" class="sym">∫</text>
+  <line x1="262" y1="100" x2="342" y2="100" class="ink" marker-end="url(#sfl-ah)"/>
+  <text x="300" y="92" text-anchor="middle" class="sym">θ̇</text>
+  <rect x="342" y="84" width="40" height="32" rx="3" class="tone1 ink"/>
+  <text x="362" y="105" text-anchor="middle" class="sym">∫</text>
+  <line x1="382" y1="100" x2="500" y2="100" class="ink" marker-end="url(#sfl-ah)"/>
+  <text x="508" y="104" class="sym">θ</text>
+
+  <!-- aerodynamic path -->
+  <polyline points="440,100 440,40 330,40" class="ink" marker-end="url(#sfl-ah)"/>
+  <rect x="280" y="26" width="50" height="28" rx="3" class="paper ink"/>
+  <text x="305" y="44" text-anchor="middle" class="sym">μ<tspan dy="3" font-size="9">α</tspan></text>
+  <polyline points="280,40 180,40 180,89" class="ink" marker-end="url(#sfl-ah)"/>
+  <text x="230" y="33" text-anchor="middle" class="quiet">aerodynamics</text>
+  <circle cx="440" cy="100" r="2.5" class="solid"/>
+
+  <!-- controller -->
+  <circle cx="300" cy="100" r="2.5" class="solid"/>
+  <polyline points="300,100 300,176 262,176" class="ink c1" marker-end="url(#sfl-ah1)"/>
+  <rect x="210" y="162" width="52" height="28" rx="3" class="paper ink c1"/>
+  <text x="236" y="181" text-anchor="middle" class="sym t1">K<tspan dy="3" font-size="9">ω</tspan></text>
+  <polyline points="440,100 440,222 262,222" class="ink c1" marker-end="url(#sfl-ah1)"/>
+  <rect x="210" y="208" width="52" height="28" rx="3" class="paper ink c1"/>
+  <text x="236" y="227" text-anchor="middle" class="sym t1">K<tspan dy="3" font-size="9">θ</tspan></text>
+  <line x1="210" y1="176" x2="71" y2="176" class="ink c1" marker-end="url(#sfl-ah1)"/>
+  <polyline points="210,222 60,222 60,187" class="ink c1" marker-end="url(#sfl-ah1)"/>
+  <circle cx="60" cy="176" r="11" class="paper ink c1"/>
+  <text x="78" y="196" class="strong t1">−</text>
+  <text x="44" y="204" class="strong t1">−</text>
+  <line x1="60" y1="165" x2="60" y2="100" class="ink c1"/>
+  <text x="50" y="136" text-anchor="end" class="sym t1">δ</text>
+
+  <text x="520" y="170" class="sym">δ = −K<tspan dy="3" font-size="9">θ</tspan><tspan dy="-3">θ − K</tspan><tspan dy="3" font-size="9">ω</tspan><tspan dy="-3">θ̇</tspan></text>
+  <text x="520" y="194" class="quiet">every state measured,</text>
+  <text x="520" y="210" class="quiet">one gain for each</text>
+</svg>

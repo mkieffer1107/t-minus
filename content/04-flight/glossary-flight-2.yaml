@@ -1,0 +1,321 @@
+- id: max-q
+  term: Max-Q
+  aka: [maximum dynamic pressure]
+  kind: term
+  formula: 'q = \tfrac12\rho v^2'
+  short: |
+    The moment in the ascent when the dynamic pressure q = ½ρv² is largest, after which the falling air density outweighs the rising speed. For a Falcon 9 it is about 30 to 35 kPa near 12 km, a little over a minute after liftoff.
+  long: |
+    For a vertical climb at constant acceleration $a$ through $\rho = \rho_0 e^{-h/H}$, Max-Q occurs at $h = H$, with $q_{max} = \rho_0 a H/e$. For any history of acceleration it occurs when $v^2 = 2aH$.
+
+    Vehicles reduce the load by throttling down ([[throttle-bucket]]) and by limiting $q\alpha$ with wind-biased steering ([[load-relief]]).
+  see: [dynamic-pressure, throttle-bucket, q-alpha]
+
+- id: angle-of-attack
+  term: angle of attack
+  aka: [alpha, AoA]
+  kind: term
+  short: |
+    The angle α between a vehicle's axis (body x-axis) and the velocity of the air relative to it. At small angles the sideways aerodynamic force grows in proportion to α.
+  long: |
+    A rocket flying exactly nose first has $\alpha = 0$ and no lift. A crosswind $w$ met at speed $v$ gives $\alpha \approx w/v$. The sideways force is $N = C_{N\alpha}\,\alpha\,q\,A$.
+  see: [q-alpha, lift-coefficient, static-margin]
+
+- id: throttle-bucket
+  term: throttle bucket
+  kind: term
+  short: |
+    A deliberate reduction of engine thrust through the dense part of the climb, around Max-Q, to lower the peak dynamic pressure. The dip in a plot of thrust against time has the shape of a bucket.
+  see: [max-q, q-alpha]
+
+- id: q-alpha
+  term: q·α
+  aka: [q alpha, q-alpha]
+  kind: term
+  short: |
+    The product of dynamic pressure and angle of attack. The sideways aerodynamic load, and the bending moment it produces along the vehicle, are proportional to it, so it is tracked throughout the ascent.
+  see: [max-q, angle-of-attack, load-relief]
+
+- id: load-relief
+  term: load relief
+  kind: method
+  short: |
+    Steering a launcher partly into the relative wind, or biasing its steering program with measured winds, to reduce the angle of attack and the q·α load, at the cost of some drift from the planned trajectory.
+  see: [q-alpha, max-q]
+
+- id: transonic
+  term: transonic flow
+  aka: [transonic]
+  kind: term
+  short: |
+    Flow between about Mach 0.8 and 1.2, in which some of the air over the body is supersonic and some subsonic. Shock waves form and move, the drag rises sharply, and the airframe is buffeted.
+  see: [mach-number, wave-drag, shock-wave]
+
+- id: shock-wave
+  term: shock wave
+  aka: [shock]
+  kind: term
+  short: |
+    A thin surface in a supersonic flow across which the pressure, density and temperature jump abruptly and the flow slows. The process is irreversible: entropy rises and the stagnation pressure falls.
+  long: |
+    A shock is a few molecular mean free paths thick. Conservation of mass, momentum and energy across it fixes the jump in terms of the upstream Mach number. Because entropy cannot decrease, shocks always compress the gas. See [[normal-shock]] and [[oblique-shock]].
+  see: [normal-shock, oblique-shock, bow-shock, wave-drag]
+
+- id: mach-cone
+  term: Mach cone
+  aka: [Mach wedge]
+  kind: term
+  short: |
+    The cone trailing a body that moves faster than sound, bounded by the envelope of the sound waves the body has emitted. Its half-angle μ satisfies sin μ = 1/M.
+  see: [mach-number, shock-wave]
+
+- id: normal-shock
+  term: normal shock
+  kind: law
+  formula: '\frac{p_2}{p_1} = 1 + \frac{2\gamma}{\gamma+1}\left(M_1^2 - 1\right)'
+  short: |
+    A shock standing square to the flow. The flow behind it is always subsonic and has a higher pressure, density and temperature. For air the density ratio across it cannot exceed 6.
+  long: |
+    For a perfect gas with heat-capacity ratio $\gamma$,
+
+    $$M_2^2 = \frac{(\gamma-1)M_1^2 + 2}{2\gamma M_1^2 - (\gamma-1)}, \quad \frac{p_2}{p_1} = 1 + \frac{2\gamma}{\gamma+1}(M_1^2 - 1), \quad \frac{\rho_2}{\rho_1} = \frac{(\gamma+1)M_1^2}{(\gamma-1)M_1^2 + 2}$$
+
+    and $T_2/T_1 = (p_2/p_1)/(\rho_2/\rho_1)$. The stagnation temperature is unchanged; the stagnation pressure falls.
+  see: [shock-wave, oblique-shock, stagnation-pressure]
+
+- id: oblique-shock
+  term: oblique shock
+  kind: term
+  short: |
+    An inclined shock, at an angle β to the oncoming flow, that turns the flow through a small angle θ. Only the component of velocity normal to it passes through a shock, so it is much weaker than a normal shock.
+  long: |
+    The normal-shock relations are applied to $M_1\sin\beta$. The downstream Mach number is $M_2 = M_{n,2}/\sin(\beta - \theta)$. The wedge angle fixes $\beta$ through $\tan\theta = \dfrac{2\cot\beta\,(M_1^2\sin^2\beta - 1)}{M_1^2(\gamma + \cos 2\beta) + 2}$. Above a maximum turning angle the shock detaches and becomes a [[bow-shock]].
+  see: [normal-shock, bow-shock, expansion-fan]
+
+- id: wave-drag
+  term: wave drag
+  kind: term
+  short: |
+    The part of the drag caused by shock waves, paid for by the entropy they generate. It rises steeply through the transonic range, peaks near Mach 1 to 1.2, and is lower for slender, pointed shapes.
+  see: [shock-wave, transonic, drag-coefficient]
+
+- id: bow-shock
+  term: bow shock
+  kind: term
+  short: |
+    A curved shock standing ahead of a blunt body, or ahead of a wedge whose angle exceeds the maximum for an attached shock. On the axis it is a normal shock, so the gas behind it is subsonic there.
+  see: [normal-shock, blunt-body]
+
+- id: expansion-fan
+  term: expansion fan
+  aka: [Prandtl–Meyer expansion]
+  kind: term
+  short: |
+    A fan of Mach waves through which a supersonic flow turns away around a convex corner. The flow speeds up, and its pressure and temperature fall smoothly, with no loss of stagnation pressure.
+  see: [oblique-shock, shock-wave]
+
+- id: center-of-pressure
+  term: center of pressure
+  aka: [CP]
+  kind: term
+  short: |
+    The point at which the total aerodynamic normal force can be taken to act. On a rocket it is the mean of the positions of the parts, weighted by their normal-force slopes, so fins move it aft.
+  long: |
+    $$x_{cp} = \frac{\sum_i C_{N\alpha,i}\,x_i}{\sum_i C_{N\alpha,i}}$$
+
+    It depends on the Mach number and the angle of attack, so real designs use wind-tunnel and CFD data. Barrowman's estimate for model rockets takes the nose cone as $C_{N\alpha} = 2$ at about 0.47 of its length and adds the contribution of the fins.
+  see: [center-of-gravity, static-margin]
+
+- id: center-of-gravity
+  term: center of gravity
+  aka: [CG]
+  kind: term
+  short: |
+    The point at which the vehicle's weight can be taken to act; for flight dynamics it is the same as the center of mass. It moves as propellant is burned.
+  see: [center-of-pressure, static-margin, center-of-mass]
+
+- id: static-margin
+  term: static margin
+  kind: equation
+  short: |
+    The distance from the center of gravity back to the center of pressure, in calibers. A positive margin means the aerodynamic moment turns the nose back into the airflow; a negative margin means the vehicle is unstable.
+  long: |
+    $$\text{SM} = \frac{x_{cp} - x_{cg}}{d}$$
+
+    with $x$ measured aft from the nose and $d$ the body diameter. The restoring moment is $C_{N\alpha}\,q\,A\,d\cdot\text{SM}\cdot\alpha$. Hobby rockets aim for roughly 1 to 2 calibers. Large launchers are usually unstable and are held on course by thrust vectoring.
+  see: [center-of-pressure, center-of-gravity, caliber, passive-stability]
+
+- id: weathercocking
+  term: weathercocking
+  kind: term
+  short: |
+    The tendency of a statically stable rocket to turn its nose into the relative wind, so that in a crosswind it drifts upwind. The effect is strongest near the pad and at low speed, where a crosswind makes up a large part of the airflow.
+  see: [static-margin, passive-stability]
+
+- id: caliber
+  term: caliber
+  kind: unit
+  short: |
+    A length measured in body diameters. Rocket stability margins are quoted in calibers, so a static margin of 2 means that the center of pressure is two body diameters behind the center of gravity.
+  see: [static-margin]
+
+- id: passive-stability
+  term: passive stability
+  kind: term
+  short: |
+    Stability that needs no sensors, computer or power. For a rocket it means a center of pressure behind the center of gravity, usually provided by fins. The alternative is active stabilization by thrust vectoring.
+  see: [static-margin, weathercocking]
+
+- id: gravity-turn
+  term: gravity turn
+  kind: method
+  formula: 'v\,\dot\gamma = -\left(g - \frac{v^2}{r}\right)\cos\gamma'
+  short: |
+    An ascent in which, after a small initial pitch-over, the thrust is kept along the velocity vector, so that gravity alone bends the path toward the horizontal. It has zero angle of attack and no steering loss.
+  long: |
+    With the thrust along the velocity, $v\dot\gamma = -(g - v^2/r)\cos\gamma$, so near the vertical a small tilt $\varepsilon$ grows as $\dot\varepsilon = (g/v)\,\varepsilon$. The rate at which the path bends is inversely proportional to the speed. Real launchers add a pitch program and closed-loop guidance.
+  see: [pitch-over, flight-path-angle, pitch-program]
+
+- id: pitch-over
+  term: pitch-over
+  aka: [pitch kick]
+  kind: term
+  short: |
+    The small, deliberate tilt applied a few seconds after liftoff, while the vehicle is still slow, to start a gravity turn.
+  see: [gravity-turn, pitch-program]
+
+- id: flight-path-angle
+  term: flight-path angle
+  aka: [γ, climb angle]
+  kind: term
+  short: |
+    The angle of the velocity vector above the local horizontal; 90° is straight up and 0° is level. It differs from the pitch of the vehicle, which describes where the nose points.
+  see: [gravity-turn, angle-of-attack]
+
+- id: pitch-program
+  term: pitch program
+  kind: method
+  short: |
+    A precomputed schedule of the vehicle's commanded pitch attitude against time or speed, flown through the first part of the ascent and adjusted for the day's winds and payload.
+  see: [gravity-turn, pitch-over]
+
+- id: downrange-distance
+  term: downrange distance
+  aka: [downrange]
+  kind: term
+  short: |
+    The distance from the launch site to the point beneath the vehicle, measured along the Earth's surface in the direction of flight.
+  see: [flight-path-angle, gravity-turn]
+
+- id: atmospheric-entry
+  term: atmospheric entry
+  aka: [reentry]
+  kind: term
+  short: |
+    The passage of a vehicle from space into the atmosphere, during which its orbital energy of about 30 MJ/kg is transferred mostly to the air, with a small fraction reaching the vehicle as heat.
+  see: [peak-deceleration, stagnation-point-heating, entry-corridor]
+
+- id: blunt-body
+  term: blunt body
+  kind: term
+  short: |
+    An entry shape with a broad, rounded nose. Its high drag makes it slow down high in the thin air, and its detached bow shock keeps hot gas away from the wall. The stagnation heating falls as the square root of the nose radius.
+  see: [stagnation-point-heating, bow-shock]
+
+- id: stagnation-point-heating
+  term: stagnation-point heating
+  kind: equation
+  formula: '\dot q = k\sqrt{\frac{\rho}{r_n}}\,v^3'
+  short: |
+    The convective heat flux at the point on a blunt nose where the flow comes to rest. It scales as √(ρ/rₙ) v³, so a blunter nose and a lower speed both reduce it.
+  long: |
+    The Sutton–Graves correlation for air is
+
+    $$\dot q = k\sqrt{\frac{\rho}{r_n}}\,v^3, \qquad k \approx 1.74\times10^{-4}\ \text{(SI: W/m}^2\text{)}$$
+
+    with $r_n$ the nose radius. It is an engineering fit, good to some tens of percent, and it excludes the radiative heating that becomes important above about 10 km/s.
+  see: [blunt-body, heat-load]
+
+- id: entry-corridor
+  term: entry corridor
+  kind: term
+  short: |
+    The narrow band of entry angles steep enough for the atmosphere to capture the vehicle and shallow enough to keep the deceleration and heating within their limits.
+  see: [peak-deceleration, lift-to-drag-ratio]
+
+- id: peak-deceleration
+  term: peak deceleration
+  kind: law
+  short: |
+    For a ballistic entry, the Allen–Eggers maximum drag deceleration v_E² sin γ/(2eH). It depends on the entry speed and angle but not on the vehicle's ballistic coefficient.
+  long: |
+    $$a_{max} = \frac{v_E^2\sin\gamma}{2eH}$$
+
+    It occurs at the density $\rho^* = \beta\sin\gamma/H$ and the speed $0.61\,v_E$. A heavier vehicle feels the same peak, but lower in the atmosphere. The result assumes a straight path, constant $\gamma$ and negligible gravity, and it is least accurate for shallow entries.
+  see: [ballistic-coefficient, entry-corridor]
+
+- id: lift-to-drag-ratio
+  term: lift-to-drag ratio
+  aka: [L/D]
+  kind: term
+  short: |
+    The ratio of lift to drag at a given attitude. A capsule with an offset center of gravity has about 0.3, and the Space Shuttle at hypersonic speed had about 1. Lift lowers the peak deceleration and widens the entry corridor.
+  see: [entry-corridor, lift-coefficient, drag-coefficient]
+
+- id: heat-load
+  term: heat load
+  aka: [total heat load]
+  kind: term
+  short: |
+    The heat absorbed per unit area over a whole entry, the integral of the heat flux over time. It determines the thickness of the insulation or ablator.
+  long: |
+    For a ballistic entry in the Allen–Eggers model, $Q = k\,v_E^2\sqrt{\pi H\beta/(r_n\sin\gamma)}$. It grows as $\sqrt\beta$, falls as the nose radius increases and, unlike the peak flux, is larger for shallow entries.
+  see: [stagnation-point-heating]
+
+- id: eci-frame
+  term: ECI frame
+  aka: [Earth-centered inertial, ECI]
+  kind: term
+  short: |
+    Earth-centered inertial axes, with the origin at the Earth's center, z along the rotation axis and x toward the vernal equinox. The frame does not rotate with the Earth, so Newton's laws hold in it.
+  see: [ecef-frame, frame-transformation, inertial-frame]
+
+- id: ecef-frame
+  term: ECEF frame
+  aka: [Earth-centered Earth-fixed, ECEF]
+  kind: term
+  short: |
+    Axes with the same origin and z-axis as ECI that rotate with the Earth, with x through the point where the equator meets the Greenwich meridian. Positions on the ground are constant in this frame.
+  see: [eci-frame, latitude-longitude]
+
+- id: body-frame
+  term: body frame
+  kind: term
+  short: |
+    Axes fixed to the vehicle, with the origin at its center of mass and, by convention, x forward, y to the right and z down. Thrust, gimbal angles and the measurements of strapdown sensors are expressed in it.
+  see: [local-level-frame, frame-transformation]
+
+- id: local-level-frame
+  term: local-level frame
+  aka: [ENU, NED, topocentric]
+  kind: term
+  short: |
+    Axes tied to the local horizon at a point, either east, north, up (ENU) or north, east, down (NED). Radars, wind measurements and pilots use it, and it differs from place to place.
+  see: [ecef-frame, body-frame]
+
+- id: latitude-longitude
+  term: latitude and longitude
+  aka: [geodetic coordinates]
+  kind: term
+  short: |
+    The angles that locate a point on the Earth: the latitude φ north of the equator and the longitude λ east of Greenwich. On a sphere, r = (R+h)(cos φ cos λ, cos φ sin λ, sin φ) in ECEF.
+  see: [ecef-frame]
+
+- id: frame-transformation
+  term: frame transformation
+  kind: method
+  short: |
+    The re-expression of a vector's components in another frame, using a rotation matrix whose columns are the axes of one frame written in the other. The inverse is the transpose.
+  long: |
+    In two dimensions, $\mathbf v_A = R(\theta)\,\mathbf v_B$ with $R(\theta) = \begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}$. ECI and ECEF differ by $R_z(\theta_0 + \omega_E t)$ with $\omega_E = 7.292\times10^{-5}\,\text{rad/s}$.
+  see: [rotation-matrix, eci-frame, ecef-frame]

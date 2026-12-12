@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380">
+  <title>Three ways of hanging the same weight. One wire of length L stretches by delta L. Two wires side by side each carry half the force and stretch half as much, so the pair is twice as stiff. Two wires end to end each carry the full force, so the stretch doubles and the pair is half as stiff.</title>
+  <defs>
+    <marker id="ah-ss-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-ss-w-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <pattern id="hatch-ss-w" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="faint"/></pattern>
+  </defs>
+
+  <!-- ceilings -->
+  <rect x="50" y="28" width="120" height="12" fill="url(#hatch-ss-w)"/>
+  <line x1="50" y1="40" x2="170" y2="40" class="ink"/>
+  <rect x="280" y="28" width="120" height="12" fill="url(#hatch-ss-w)"/>
+  <line x1="280" y1="40" x2="400" y2="40" class="ink"/>
+  <rect x="510" y="28" width="120" height="12" fill="url(#hatch-ss-w)"/>
+  <line x1="510" y1="40" x2="630" y2="40" class="ink"/>
+
+  <!-- 1: one wire -->
+  <line x1="110" y1="40" x2="110" y2="144" class="ink"/>
+  <line x1="78" y1="40" x2="78" y2="130" class="thin" marker-start="url(#ah-ss-w)" marker-end="url(#ah-ss-w)"/>
+  <text x="68" y="90" class="sym" text-anchor="end">L</text>
+  <line x1="96" y1="130" x2="150" y2="130" class="faint dash"/>
+  <rect x="85" y="144" width="50" height="28" class="tone1 ink"/>
+  <line x1="144" y1="130" x2="144" y2="144" class="ink c1"/>
+  <text x="152" y="141" class="t1">Δ<tspan font-style="italic">L</tspan></text>
+  <line x1="110" y1="172" x2="110" y2="206" class="ink" marker-end="url(#ah-ss-w)"/>
+  <text x="120" y="200" class="sym">F</text>
+
+  <!-- 2: two wires side by side -->
+  <line x1="325" y1="40" x2="325" y2="137" class="ink"/>
+  <line x1="355" y1="40" x2="355" y2="137" class="ink"/>
+  <line x1="300" y1="130" x2="377" y2="130" class="faint dash"/>
+  <rect x="305" y="137" width="70" height="28" class="tone1 ink"/>
+  <line x1="384" y1="130" x2="384" y2="137" class="ink c1"/>
+  <text x="392" y="138" class="t1">Δ<tspan font-style="italic">L</tspan>/2</text>
+  <text x="314" y="88" text-anchor="end" class="quiet">each wire</text>
+  <text x="314" y="103" text-anchor="end" class="quiet">carries <tspan font-style="italic">F</tspan>/2</text>
+  <line x1="340" y1="165" x2="340" y2="199" class="ink" marker-end="url(#ah-ss-w)"/>
+  <text x="350" y="193" class="sym">F</text>
+
+  <!-- 3: two wires end to end -->
+  <line x1="570" y1="40" x2="570" y2="140" class="ink"/>
+  <circle cx="570" cy="144" r="4" class="paper ink"/>
+  <line x1="570" y1="148" x2="570" y2="248" class="ink"/>
+  <line x1="538" y1="40" x2="538" y2="220" class="thin" marker-start="url(#ah-ss-w)" marker-end="url(#ah-ss-w)"/>
+  <text x="528" y="134" class="sym" text-anchor="end">2L</text>
+  <line x1="556" y1="220" x2="616" y2="220" class="faint dash"/>
+  <rect x="545" y="248" width="50" height="28" class="tone1 ink"/>
+  <line x1="604" y1="220" x2="604" y2="248" class="ink c1"/>
+  <text x="612" y="238" class="t1">2Δ<tspan font-style="italic">L</tspan></text>
+  <line x1="570" y1="276" x2="570" y2="310" class="ink" marker-end="url(#ah-ss-w)"/>
+  <text x="580" y="304" class="sym">F</text>
+
+  <!-- verdicts -->
+  <text x="110" y="344" text-anchor="middle" class="strong">one wire</text>
+  <text x="110" y="362" text-anchor="middle">stiffness <tspan font-style="italic">k</tspan></text>
+  <text x="340" y="344" text-anchor="middle" class="strong">side by side</text>
+  <text x="340" y="362" text-anchor="middle">stiffness 2<tspan font-style="italic">k</tspan></text>
+  <text x="570" y="344" text-anchor="middle" class="strong">end to end</text>
+  <text x="570" y="362" text-anchor="middle">stiffness <tspan font-style="italic">k</tspan>/2</text>
+</svg>

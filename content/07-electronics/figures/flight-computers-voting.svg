@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 304">
+  <title>Sensors feed a shared line to three flight computers A, B and C; A and C output +3.0 degrees, B outputs +12.4 degrees; a two-out-of-three voter sends +3.0 degrees to the servo, and B is outvoted.</title>
+  <defs><marker id="fcv-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker><marker id="fcv-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker></defs>
+  <rect x="20" y="105" width="110" height="90" rx="4" class="tone1 ink"/>
+  <text x="75" y="138" text-anchor="middle" class="strong">sensors</text>
+  <text x="75" y="155" text-anchor="middle" class="quiet">IMU, barometer,</text>
+  <text x="75" y="170" text-anchor="middle" class="quiet">GPS</text>
+  <line x1="130" y1="150" x2="170" y2="150" class="ink"/>
+  <line x1="170" y1="60" x2="170" y2="240" class="ink"/>
+  <line x1="170" y1="60" x2="220" y2="60" class="ink" marker-end="url(#fcv-ah)"/>
+  <circle cx="170" cy="60" r="2.6" class="solid"/>
+  <rect x="220" y="32" width="120" height="56" rx="4" class="tone1 ink"/>
+  <text x="280" y="56" text-anchor="middle" class="strong">flight computer</text>
+  <text x="280" y="73" text-anchor="middle" class="quiet">A</text>
+  <line x1="340" y1="60" x2="440" y2="126" class="ink" marker-end="url(#fcv-ah)"/>
+  <line x1="170" y1="150" x2="220" y2="150" class="ink" marker-end="url(#fcv-ah)"/>
+  <circle cx="170" cy="150" r="2.6" class="solid"/>
+  <rect x="220" y="122" width="120" height="56" rx="4" class="tone1 ink c1"/>
+  <text x="280" y="146" text-anchor="middle" class="strong">flight computer</text>
+  <text x="280" y="163" text-anchor="middle" class="t1">B</text>
+  <line x1="340" y1="150" x2="440" y2="150" class="ink c1" marker-end="url(#fcv-ah1)"/>
+  <line x1="170" y1="240" x2="220" y2="240" class="ink" marker-end="url(#fcv-ah)"/>
+  <circle cx="170" cy="240" r="2.6" class="solid"/>
+  <rect x="220" y="212" width="120" height="56" rx="4" class="tone1 ink"/>
+  <text x="280" y="236" text-anchor="middle" class="strong">flight computer</text>
+  <text x="280" y="253" text-anchor="middle" class="quiet">C</text>
+  <line x1="340" y1="240" x2="440" y2="174" class="ink" marker-end="url(#fcv-ah)"/>
+  <text x="352" y="52" class="num">+3.0°</text>
+  <text x="372" y="140" class="num t1">+12.4°</text>
+  <text x="352" y="258" class="num">+3.0°</text>
+  <circle cx="170" cy="60" r="0.01" class="solid"/>
+  <rect x="440" y="105" width="110" height="90" rx="4" class="tone2 ink"/>
+  <text x="495" y="140" text-anchor="middle" class="strong">voter</text>
+  <text x="495" y="157" text-anchor="middle" class="quiet">2 out of 3</text>
+  <line x1="550" y1="150" x2="595" y2="150" class="ink" marker-end="url(#fcv-ah)"/>
+  <rect x="595" y="120" width="70" height="60" rx="4" class="tone1 ink"/>
+  <text x="630" y="148" text-anchor="middle" class="strong">servo</text>
+  <text x="630" y="164" text-anchor="middle" class="num">+3.0°</text>
+  <text x="495" y="214" text-anchor="middle" class="t1">B is outvoted</text>
+  <text x="170" y="292" text-anchor="middle" class="quiet">cross-strapping: every computer reads every sensor</text>
+</svg>
+

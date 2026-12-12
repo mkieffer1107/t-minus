@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+  <title>Five rows, one for each quarter of the time T, showing a vehicle moving sideways from a start line to a target line a distance d away, both at rest. Its acceleration arrow points toward the target at the start, shrinks to nothing halfway, and points back at the end; its velocity arrow grows from zero to a maximum of 1.5 d over T halfway and shrinks to zero at the target. The vehicle leans toward the target at first and away from it at the end.</title>
+  <defs>
+    <marker id="lgrr-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="lgrr-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
+  </defs>
+  <line x1="170" y1="34" x2="170" y2="300" class="faint dash"/>
+  <line x1="530" y1="34" x2="530" y2="300" class="faint dash"/>
+  <text x="170" y="26" text-anchor="middle">start, at rest</text>
+  <text x="530" y="26" text-anchor="middle">target, at rest</text>
+  <text x="20" y="74" class="sym">τ = 0</text>
+  <line x1="150" y1="86" x2="550" y2="86" class="faint"/>
+  <g transform="rotate(12.0 170.0 82)"><rect x="166.0" y="56" width="8" height="26" class="tone1 ink"/></g>
+  <line x1="170.0" y1="46" x2="224.0" y2="46" class="ink c1" marker-end="url(#lgrr-ah1)"/>
+  <text x="20" y="129" class="sym">T/4</text>
+  <line x1="150" y1="141" x2="550" y2="141" class="faint"/>
+  <g transform="rotate(6.0 226.3 137)"><rect x="222.3" y="111" width="8" height="26" class="tone1 ink"/></g>
+  <line x1="226.3" y1="101" x2="253.3" y2="101" class="ink c1" marker-end="url(#lgrr-ah1)"/>
+  <line x1="236.3" y1="124" x2="281.3" y2="124" class="ink c2" marker-end="url(#lgrr-ah2)"/>
+  <text x="20" y="184" class="sym">T/2</text>
+  <line x1="150" y1="196" x2="550" y2="196" class="faint"/>
+  <g transform="rotate(0.0 350.0 192)"><rect x="346.0" y="166" width="8" height="26" class="tone1 ink"/></g>
+  <line x1="360.0" y1="179" x2="420.0" y2="179" class="ink c2" marker-end="url(#lgrr-ah2)"/>
+  <text x="20" y="239" class="sym">3T/4</text>
+  <line x1="150" y1="251" x2="550" y2="251" class="faint"/>
+  <g transform="rotate(-6.0 473.8 247)"><rect x="469.8" y="221" width="8" height="26" class="tone1 ink"/></g>
+  <line x1="473.8" y1="211" x2="446.8" y2="211" class="ink c1" marker-end="url(#lgrr-ah1)"/>
+  <line x1="481.8" y1="234" x2="526.8" y2="234" class="ink c2" marker-end="url(#lgrr-ah2)"/>
+  <text x="20" y="294" class="sym">T</text>
+  <line x1="150" y1="306" x2="550" y2="306" class="faint"/>
+  <g transform="rotate(-12.0 530.0 302)"><rect x="526.0" y="276" width="8" height="26" class="tone1 ink"/></g>
+  <line x1="530.0" y1="266" x2="476.0" y2="266" class="ink c1" marker-end="url(#lgrr-ah1)"/>
+  <text x="580" y="70" class="t1">acceleration:</text>
+  <text x="580" y="85" class="t1">falls in a straight</text>
+  <text x="580" y="100" class="t1">line, +6<tspan font-style="italic">d</tspan>/<tspan font-style="italic">T</tspan>² to</text>
+  <text x="580" y="115" class="t1">−6<tspan font-style="italic">d</tspan>/<tspan font-style="italic">T</tspan>²</text>
+  <text x="580" y="160" class="t2">speed: peaks at</text>
+  <text x="580" y="175" class="t2">1.5 <tspan font-style="italic">d</tspan>/<tspan font-style="italic">T</tspan> halfway</text>
+  <text x="580" y="220" class="quiet">the vehicle leans</text>
+  <text x="580" y="235" class="quiet">toward the target,</text>
+  <text x="580" y="250" class="quiet">then away from it</text>
+  <text x="20" y="324" class="quiet">a sideways divert of distance d in time T, at five equal steps of time; lean exaggerated</text>
+</svg>

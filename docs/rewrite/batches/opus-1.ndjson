@@ -1,0 +1,15 @@
+{"id": "digital-logic", "path": "content/07-electronics/14-digital-logic.md", "prev": "content/07-electronics/13-opamps.md", "note": "A previous writer was stopped partway through this lesson, so the file may be partly in the new voice and partly in the old. Rewrite all of it so it reads as one piece, and compare with the original in docs/rewrite/baseline/<path> to make sure nothing was lost."}
+{"id": "angular-velocity-kinematics", "path": "content/08-attitude/03-angular-velocity-kinematics.md", "prev": "content/08-attitude/02-quaternions.md", "note": ""}
+{"id": "transfer-functions", "path": "content/09-control/02-transfer-functions.md", "prev": "content/09-control/01-feedback.md", "note": ""}
+{"id": "state-feedback", "path": "content/09-control/07-state-feedback.md", "prev": "content/09-control/06-frequency-domain.md", "note": ""}
+{"id": "tvc-control", "path": "content/09-control/12-tvc-control.md", "prev": "content/09-control/11-kalman-filter.md", "note": ""}
+{"id": "orbital-elements", "path": "content/10-orbits/04-orbital-elements.md", "prev": "content/10-orbits/03-vis-viva.md", "note": ""}
+{"id": "rendezvous", "path": "content/10-orbits/09-rendezvous.md", "prev": "content/10-orbits/08-launch-windows.md", "note": ""}
+{"id": "gravity-assist", "path": "content/10-orbits/14-gravity-assist.md", "prev": "content/10-orbits/13-lamberts-porkchop.md", "note": ""}
+{"id": "ascent-guidance", "path": "content/11-gnc/03-ascent-guidance.md", "prev": "content/11-gnc/02-inertial-navigation.md", "note": ""}
+{"id": "booster-recovery", "path": "content/11-gnc/08-booster-recovery.md", "prev": "content/11-gnc/07-lab-landing.md", "note": ""}
+{"id": "channel-capacity", "path": "content/12-comms/04-channel-capacity.md", "prev": "content/12-comms/03-information-entropy.md", "note": ""}
+{"id": "deep-space-network", "path": "content/12-comms/09-deep-space-network.md", "prev": "content/12-comms/08-link-budget.md", "note": ""}
+{"id": "satellite-networks", "path": "content/12-comms/14-satellite-networks.md", "prev": "content/12-comms/13-lab-gps-solver.md", "note": ""}
+{"id": "falcon9-case-study", "path": "content/14-capstone/01-falcon9-case-study.md", "prev": "content/13-systems/04-systems-engineering.md", "note": ""}
+{"id": "capstone-design", "path": "content/14-capstone/06-capstone-design.md", "prev": "content/14-capstone/05-mars-mission.md", "note": ""}
