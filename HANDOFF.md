@@ -16,12 +16,12 @@ The round of work this covers began on 15 November 2026. The owner asked for: al
 |---|---|---|---|
 | Rewrite of every lesson | 23 of 160 lessons done | [docs/rewrite/STATUS.md](docs/rewrite/STATUS.md) | one Claude Opus 5.5 writer at a time, each lesson reviewed before the next |
 | New lesson: injection, mixing and ignition | researched and outlined; the lesson itself is not written | [docs/handoff/lesson-injection-ignition.md](docs/handoff/lesson-injection-ignition.md) | an Opus writer |
-| Home: the ISS drawing | finished and live on Home: no accent color, tidied, and one motion (the Dragon eases off its port and docks again, a 44 s loop) | [docs/handoff/craft-iss.md](docs/handoff/craft-iss.md) | Claude Fable (the owner asked for Fable for these drawings) |
-| Home: Starship releasing Starlink satellites | research and design only: no script and no drawing yet. The note has the vehicle facts with sources, the chosen view and a scheme for the deployment motion, none of it tried on the page | [docs/handoff/craft-starship.md](docs/handoff/craft-starship.md) | Fable |
-| Home: Space Shuttle releasing Hubble | research and design only: no script and no drawing yet. The note has the reference dimensions and the chosen view and pose, worked out on paper and not yet rendered | [docs/handoff/craft-shuttle.md](docs/handoff/craft-shuttle.md) | Fable |
-| Home: Apollo with the Saturn V third stage | a draft: the script runs and can write a valid drawing with the whole turn, close and dock cycle, but the lunar module and thruster quads are drawn wrong and it does not yet follow the shared conventions; no drawing has been put into the app | [docs/handoff/craft-apollo.md](docs/handoff/craft-apollo.md) | Fable |
+| Home: the ISS drawing | finished and live. Since 12 December 2026 it has a 150 s sequence of visitors: the Dragon leaves, a Shuttle orbiter docks and leaves, the Soyuz on Poisk leaves and returns, the Dragon returns (`scripts/craft/iss.ts`; the orbiter model is shared in `scripts/craft/orbiter.ts`) | [docs/handoff/craft-iss.md](docs/handoff/craft-iss.md) | Claude Fable (the owner asked for Fable for these drawings) |
+| Home: Starship releasing Starlink satellites | finished on 12 December 2026 and in the cast (`scripts/craft/starship.ts`) | [docs/handoff/craft-starship.md](docs/handoff/craft-starship.md) | Fable |
+| Home: Space Shuttle releasing Hubble | finished on 12 December 2026 and in the cast (`scripts/craft/shuttle.ts`); the aperture door is drawn open, as at a servicing-flight release | [docs/handoff/craft-shuttle.md](docs/handoff/craft-shuttle.md) | Fable |
+| Home: Apollo with the Saturn V third stage | finished on 12 December 2026 and in the cast (`scripts/craft/apollo.ts`) | [docs/handoff/craft-apollo.md](docs/handoff/craft-apollo.md) | Fable |
 | Home: Orion, Skylab, Falcon 9 | not started | this file, below | Fable |
-| Home: add the cast, tune placement | waiting for the drawings | this file, below | anyone |
+| Home: add the cast, tune placement | ISS, Apollo, Starship and Shuttle are in `CAST`; each was looked at on a wide window, not yet on a phone or in the dark theme | this file, below | anyone |
 | Favicon | finished and wired in (a small upright rocket; ink and paper swap in dark mode); not yet seen in a real browser tab | [docs/handoff/favicon.md](docs/handoff/favicon.md) | Fable |
 | Final checks, tests and build | not run as a final pass (the state at the pause is recorded below) | this file, below | anyone |
 
@@ -57,7 +57,7 @@ The owner's instruction for this job, which still stands: the writing is done by
 
 ## 2. The Home page
 
-What it is now: a full-window photograph of the Earth (real satellite imagery of a recent day from NASA GIBS, slowly turning, draggable, with an offline fallback), the name T-MINUS set flat along the Earth's limb, two buttons (begin or continue, and contents), and in front of the Earth one spacecraft drawn in ink, picked at random with equal odds from a cast each time the page is opened.
+What it is now (changed on 12 December 2026 at the owner's request): a full-window Earth drawn as an engraved chart from an embedded land outline (sea ruled along the parallels, land bare inside one coast line, a graticule every 15°; slowly turning, draggable; no satellite imagery is fetched any more, and the old loader sits with the retired 3D code in `src/app/home/earth/unused-3d/`), the name T-MINUS set flat along the Earth's limb (on a wide window it drifts slowly along the limb and comes round again), two buttons (begin or continue, and contents), and in front of the Earth one spacecraft drawn in ink, picked at random with equal odds from a cast each time the page is opened.
 
 - The page: `src/app/pages/Home.tsx`, `src/app/home/`, `src/app/styles/home.css`. The Earth is one WebGL pass in a lazily loaded chunk of about 22 kB; it draws 20 frames a second while idling and 60 while dragged, and nothing when hidden.
 - The cast: `src/app/home/craft/index.ts` (the list, the contract for a drawing, and the two color treatments, of which "paper" is in use). In the development build `?craft=<id>&treatment=paper|engraving` picks a craft.

@@ -5,19 +5,23 @@
  *
  *   bun scripts/craft/iss.ts                               # writes the drawing
  *   bun scripts/craft/iss.ts --out x.svg --az 40 --el 30   # a trial view somewhere else
- *   bun scripts/craft/iss.ts --out x.svg --pose 1          # the Dragon drawn where the motion takes it
+ *   bun scripts/craft/iss.ts --out x.svg --pose 1          # the Dragon standing off (--pose 2: the Shuttle docked)
  *
  * The model is in metres: x to starboard along the truss, y forward (the direction of flight, toward
  * Harmony and the Dragon), z to the zenith. Sizes follow the published ones (see the notes by each part).
  * The station is as it flew in November 2026: a roll-out array in front of all eight solar wings, a Crew
- * Dragon at Harmony's forward port, a Progress at Zvezda's aft port and another on Poisk.
+ * Dragon at Harmony's forward port, a Progress at Zvezda's aft port and a Soyuz on Poisk.
  *
  * The view is the kit's standard one (scripts/craft/README.md): from forward, port and above, so the Dragon
  * is nearest the reader and the truss runs from upper left (starboard) to lower right (port).
  *
- * One thing moves, and only for a reader who has not asked for reduced motion: the Dragon eases off its port
- * along the docking axis, waits a dozen metres out, and comes back in to dock (a 44 s loop, in the file's own
- * style). The solar wings turning on their rotary joints was the other candidate. It was not used: each wing
+ * The motion, only for a reader who has not asked for reduced motion (a 150 s loop, in the file's own style):
+ * the Dragon backs off its port and leaves; a Space Shuttle orbiter (scripts/craft/orbiter.ts) comes in to the
+ * same port, stays a while and leaves; the Soyuz leaves Poisk and comes back; the Dragon returns. Each moves
+ * straight along its docking axis. The owner asked for this parade of craft that have docked with the station,
+ * and it is not one moment in history: the Shuttle last flew in 2011, before the Dragon and these arrays. (The
+ * still drawing, the Dragon and the Soyuz docked, is a real configuration.) The solar wings turning on their
+ * rotary joints was the other candidate. It was not used: each wing
  * would pass in front of and then behind its own piece of truss, the boxy outer truss turns with them and would
  * have to be redrawn frame by frame, and from here the wings would sweep far outside the frame.
  *
@@ -28,6 +32,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { buildOrbiter } from "./orbiter";
 import { add, along, ball, block, box, camera, dot, frame, lathe, marks, mul, panel, prism, project, rad, rungs, Scene, sub, tube, turn, unit, type Camera, type Decor, type LatheOptions, type Part, type PolyOptions, type Tone, type V2, type V3 } from "./ink";
 
 const args = process.argv.slice(2);
@@ -266,7 +271,25 @@ function build(cam: Camera): Scene {
       scene.add(`${name}-wing${s}`, panel(cam, q, { front: "tone2", back: "tone2", outline: "thin", decor: [{ lines: rungs([at(1.1, -0.7), at(5.2, -0.7), at(5.2, 0.7), at(1.1, 0.7)], 3) }] }));
     }
   };
-  progress("progress-zenith", [0, -25.5, 5.15], Z, X, Y);
+  // A Soyuz on Poisk, one group painted over the rest so that the drawing's style can take it away and bring it
+  // back: orbital module (the docking end), the bell of the descent module, the service module and its skirt.
+  {
+    const MOVES = { group: "iss-soyuz" };
+    const o: V3 = [0, -25.5, 5.15];
+    const F = frame(o, Z);
+    scene.add("soyuz", [
+      lathe(cam, F, [[0, 0.45], [0.3, 0.9], [0.85, 1.13], [1.75, 1.13], [2.3, 0.9], [2.55, 0.6]], { smooth: [1, 2, 3, 4] }),
+      lathe(cam, frame(along(o, Z, 2.55), Z), [[0, 0.6], [0.2, 0.98], [2.1, 1.1]], { rings: [{ s: 0.2, line: "thin" }] }),
+      lathe(cam, frame(along(o, Z, 4.65), Z), [[0, 1.1], [2.3, 1.1]], { rings: [1.1] }),
+      lathe(cam, frame(along(o, Z, 6.95), Z), [[0, 1.1], [0.4, 1.36], [0.6, 1.36]], { cap: { tone: "tone1", rings: [{ r: 0.55 }] } }),
+    ], MOVES);
+    for (const s of [-1, 1]) {
+      const root = along(o, Z, 6.2);
+      const at = (d: number, w: number): V3 => add(add(root, mul(X, s * d)), mul(Z, w));
+      const q = facing([at(1.1, -0.7), at(1.1, 0.7), at(5.2, 0.7), at(5.2, -0.7)], Y);
+      scene.add(`soyuz-wing${s}`, panel(cam, q, { front: "tone2", back: "tone2", outline: "thin", decor: [{ lines: rungs([at(1.1, -0.7), at(5.2, -0.7), at(5.2, 0.7), at(1.1, 0.7)], 3) }] }), MOVES);
+    }
+  }
   progress("progress-aft", [0, -37.4, 0], neg(Y), X, Z);
   // Under the line of modules, and so behind the truss and the port radiators from this side: Rassvet below Zarya,
   // Nauka (13 × 4.3 m) below Zvezda with the Prichal node and a Soyuz. All that would show of them here is a lump
@@ -473,16 +496,63 @@ const [x0, y0, x1, y1] = first.extent();
 const cam = camera(AZ, EL, SCALE);
 cam.shift = [PAD - x0, PAD - y0];
 const scene = build(cam);
-// The one motion: the Dragon eases off its port, straight out along the docking axis, waits, and comes back in.
-// Under a parallel projection that is an exact translation of one group on the page, so it is a CSS transform and
-// nothing else. A reader who asks for reduced motion gets the still drawing, the Dragon docked.
-const out = project(cam, [0, AWAY, 0]);
+// A Shuttle orbiter for the forward port, a layer of its own over the station (it is the nearest thing to the
+// reader). Docked as the orbiters were: payload bay to the station, nose to the zenith, tail to the Earth, so
+// that from ahead of the station it is the tiled belly that shows. Its docking ring is 10.5 m aft of the nose
+// tip and 2.4 m above the centreline of the bay.
+const orbiter = buildOrbiter(cam, { origin: [0, 13.75 + 2.4, 10.5], aft: [0, 0, -1], star: X, up: [0, -1, 0] }, { cut: CUT > 0, contour: CONTOUR > 0, belly: "tone2" });
+const orbiterLayer = orbiter.svg(1, 1, args.includes("--names")).replace(/^<svg[^>]*>\n/, "").replace(/\n<\/svg>\n$/, "");
+
+// The Shuttle is painted over the station, but one thing stands nearer the reader than it does: the tip of a
+// forward solar array wing, which its wing passes behind as it docks. Those parts' outlines are cut out of it.
+const orbiterBox = orbiter.extent();
+const orbiterNear = Math.max(...orbiter.items.map((item) => item.depth));
+const nearer = scene.items.filter((it) => !it.group && it.depth > orbiterNear && !(it.box[0] > orbiterBox[2] || orbiterBox[0] > it.box[2] || it.box[1] > orbiterBox[3] || orbiterBox[1] > it.box[3]));
+const behind = `<clipPath id="iss-behind"><path clip-rule="evenodd" d="M-4000 -4000H6000V6000H-4000Z${nearer.map((it) => "M" + it.hull.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("L") + "Z").join("")}"/></clipPath>`;
+
+// The motion: visitors come and go, each straight along its docking axis. Under a parallel projection that is an
+// exact translation of one group on the page, so it is CSS transforms and opacity on three groups and nothing
+// else. The Dragon leaves the forward port; a Shuttle takes its place for a while; the Soyuz on Poisk leaves and
+// comes back; the Dragon returns. A reader who asks for reduced motion gets the still drawing: the Dragon and the
+// Soyuz docked, no Shuttle.
+const CYCLE = 150;
 const home = project(cam, [0, 0, 0]);
-const move = `translate(${(out[0] - home[0]).toFixed(1)}px,${(out[1] - home[1]).toFixed(1)}px)`;
-const STYLE = `<style>@media (prefers-reduced-motion:no-preference){.iss-dragon{animation:iss-berth 44s infinite}@keyframes iss-berth{0%,14%{transform:translate(0,0);animation-timing-function:cubic-bezier(.5,0,.4,1)}34%,58%{transform:${move};animation-timing-function:cubic-bezier(.45,0,.2,1)}90%,100%{transform:translate(0,0)}}}</style>`;
+const shift = (to: V3): string => {
+  const p = project(cam, to);
+  return `translate(${(p[0] - home[0]).toFixed(1)}px,${(p[1] - home[1]).toFixed(1)}px)`;
+};
+const pct = (t: number): string => `${Math.round((t / CYCLE) * 10000) / 100}%`;
+/** Keyframes from [seconds, value, easing to the next]. */
+const frames = (name: string, prop: string, steps: Array<[number, string, string?]>): string =>
+  `@keyframes ${name}{${steps.map(([t, v, ease]) => `${pct(t)}{${prop}:${v}${ease ? `;animation-timing-function:${ease}` : ""}}`).join("")}}`;
+const LEAVE = "cubic-bezier(.45,0,.85,.65)";
+const ARRIVE = "cubic-bezier(.15,.35,.35,1)";
+const HERE = "translate(0,0)";
+const dragonOut = shift([0, 40, 0]);
+const shuttleOut = shift([0, 46, 0]);
+const soyuzOut = shift([0, 0, 30]);
+const STYLE = [
+  `<style>`,
+  `.iss-shuttle{opacity:0}`,
+  `@media (prefers-reduced-motion:no-preference){`,
+  `.iss-dragon{animation:iss-dragon-go ${CYCLE}s infinite,iss-dragon-show ${CYCLE}s linear infinite}`,
+  `.iss-shuttle{animation:iss-shuttle-go ${CYCLE}s infinite,iss-shuttle-show ${CYCLE}s linear infinite}`,
+  `.iss-soyuz{animation:iss-soyuz-go ${CYCLE}s infinite,iss-soyuz-show ${CYCLE}s linear infinite}`,
+  frames("iss-dragon-go", "transform", [[0, HERE], [8, HERE, LEAVE], [30, dragonOut], [112, dragonOut, ARRIVE], [134, HERE], [CYCLE, HERE]]),
+  frames("iss-dragon-show", "opacity", [[0, "1"], [22, "1"], [30, "0"], [112, "0"], [120, "1"], [CYCLE, "1"]]),
+  frames("iss-shuttle-go", "transform", [[0, shuttleOut], [32, shuttleOut, ARRIVE], [56, HERE], [80, HERE, LEAVE], [100, shuttleOut], [CYCLE, shuttleOut]]),
+  frames("iss-shuttle-show", "opacity", [[0, "0"], [32, "0"], [40, "1"], [92, "1"], [100, "0"], [CYCLE, "0"]]),
+  frames("iss-soyuz-go", "transform", [[0, HERE], [60, HERE, LEAVE], [80, soyuzOut], [100, soyuzOut, ARRIVE], [120, HERE], [CYCLE, HERE]]),
+  frames("iss-soyuz-show", "opacity", [[0, "1"], [72, "1"], [80, "0"], [100, "0"], [108, "1"], [CYCLE, "1"]]),
+  `}`,
+  `</style>`,
+].join("\n");
+// --pose 1 draws the Dragon standing off; --pose 2 the Shuttle docked in its place (both to look at, without motion).
+const LOOK = POSE === 2 ? `<style>.iss-dragon{opacity:0}</style>` : POSE ? "" : STYLE;
 const svg = scene
   .svg(x1 - x0 + 2 * PAD, y1 - y0 + 2 * PAD, args.includes("--names"))
-  .replace(/(<svg[^>]*>\n)/, `$1<!-- The International Space Station with a Crew Dragon docked. Drawn by scripts/craft/iss.ts: change the model there, not this file. -->\n${POSE ? "" : STYLE + "\n"}`);
+  .replace(/(<svg[^>]*>\n)/, `$1<!-- The International Space Station and the craft that visit it. Drawn by scripts/craft/iss.ts: change the model there, not this file. -->\n${LOOK}\n`)
+  .replace(/<\/svg>\n$/, `${behind}\n<g clip-path="url(#iss-behind)">\n<g class="iss-shuttle">\n${orbiterLayer}\n</g>\n</g>\n</svg>\n`);
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, svg);
 console.log(`${OUT}\n${(svg.length / 1024).toFixed(1)} KB, ${(svg.match(/<path/g) ?? []).length} paths, viewBox ${(x1 - x0 + 2 * PAD).toFixed(0)} × ${(y1 - y0 + 2 * PAD).toFixed(0)}, ${scene.items.length} items`);

@@ -41,7 +41,7 @@ export const CAST: Craft[] = [
   {
     id: "iss",
     name: "International Space Station",
-    caption: "The International Space Station, and a Crew Dragon at its forward port.",
+    caption: "The International Space Station, and craft that have docked with it: a Crew Dragon, a Soyuz and a Space Shuttle.",
     wide: { x: 0.64, y: 0.6, w: 0.62, h: 0.72, rot: 0 },
     tall: { x: 0.5, y: 0.6, w: 1.0, h: 0.5, rot: 0 },
   },
