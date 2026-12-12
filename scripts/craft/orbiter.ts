@@ -61,7 +61,7 @@ function loft(cam: Camera, sections: Section[], options: PolyOptions & { dark?: 
 }
 
 /** Joins a part's separate facet fills of one tone into one path each, so that no hairline shows between facets. */
-function merged(part: Part): Part {
+export function merged(part: Part): Part {
   const fills = new Map<string, string>();
   const rest: El[] = [];
   part.els.forEach((e, i) => {
