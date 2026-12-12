@@ -173,7 +173,6 @@ export interface LessonMeta {
   /** Lessons whose skills this lesson's practice implicitly exercises. */
   exercises: { id: string; w: number }[];
   dependents: string[];
-  objectives: string[];
   sections: SectionMeta[];
   problems: ProblemMeta[];
   /** Has authored content (false = stub). */

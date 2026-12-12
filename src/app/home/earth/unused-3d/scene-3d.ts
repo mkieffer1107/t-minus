@@ -11,7 +11,7 @@
  * only while the picture is on screen, the tab is visible and something moves.
  */
 import { Builder, STRIDE, type V3 } from "./geometry";
-import { loadEarthImage } from "../imagery";
+import { loadEarthImage } from "./imagery";
 import { decodeLandMask, MASK_H, MASK_W } from "../landmask";
 import { buildLetters, wordWidth } from "./letters";
 import { ACCUM_FS, COMPOSITE_FS, EARTH_FS, OBJ_FS, OBJ_VS, QUAD_VS, SHADOW_FS, SHADOW_VS } from "./shaders-3d";

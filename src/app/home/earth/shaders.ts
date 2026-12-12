@@ -15,52 +15,13 @@ uniform mat3 uCam;        // view → world (columns: right, up, back)
 uniform float uAlt;       // camera altitude in Earth radii
 uniform mat3 uEnu;        // world (east, north, up at the point beneath) → Earth-fixed
 uniform vec3 uSun;        // towards the Sun, world
-uniform sampler2D uImg;   // one day's true-colour mosaic, equirectangular
-uniform sampler2D uMask;  // R land, G ice
-uniform float uMix;       // 0 drawn Earth … 1 photograph
+uniform sampler2D uMask;  // R land (G ice, not drawn)
 uniform vec3 uPaper;      // the page
 uniform vec3 uInk;        // the ink
 uniform float uNight;     // 0: dark ink on paper; 1: light ink on a dark page
 uniform float uPx;        // device pixels per CSS pixel
 
 const float PI = 3.14159265;
-
-float hash(vec3 p) {
-  p = fract(p * 0.3183099 + 0.1);
-  p *= 17.0;
-  return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
-}
-float noise(vec3 x) {
-  vec3 i = floor(x);
-  vec3 f = fract(x);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
-             mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
-}
-// Three octaves are as much as shows at this distance.
-float fbm(vec3 p) {
-  return 0.5 * noise(p) + 0.25 * noise(p * 2.03 + 1.7) + 0.125 * noise(p * 4.1 + 3.1);
-}
-
-/** The Earth drawn without a photograph: ocean, land from the traced outline, ice, soft cloud bands. */
-vec3 drawnEarth(vec3 p, float lat, vec2 uv) {
-  vec2 m = texture(uMask, uv).rg;
-  float n = 0.6 * noise(p * 4.0) + 0.3 * noise(p * 8.3 + 1.7);
-  float land = smoothstep(0.42, 0.58, m.r + (n - 0.5) * 0.35);
-  float ice = smoothstep(0.4, 0.6, m.g + (n - 0.5) * 0.3) * land;
-  float alat = abs(lat) * (180.0 / PI);
-  float dry = smoothstep(8.0, 18.0, alat) * (1.0 - smoothstep(30.0, 38.0, alat));
-  vec3 ground = mix(mix(vec3(0.05, 0.08, 0.03), vec3(0.38, 0.27, 0.15), dry * smoothstep(0.35, 0.6, n + 0.1)), vec3(0.12, 0.1, 0.07), smoothstep(48.0, 62.0, alat));
-  ground = mix(ground * (0.8 + 0.4 * n), vec3(0.75, 0.78, 0.82), ice);
-  vec3 c = mix(vec3(0.012, 0.035, 0.085), ground, land);
-  // Clouds: the rain belt near the equator, the storm tracks of middle latitudes, little over the subtropics.
-  float band = 0.55 * exp(-pow((alat * sign(lat) - 6.0) / 7.0, 2.0)) + 0.6 * smoothstep(35.0, 55.0, alat) - 0.25 * dry;
-  // Broad, soft systems only: an engraving has no use for speckle.
-  vec3 q = p * 2.6 + vec3(0.0, lat * 1.5, 0.0);
-  float cl = 0.62 * noise(q + 1.1 * noise(q * 1.3 + 4.0)) + 0.3 * noise(q * 2.1 + 9.0);
-  float cloud = smoothstep(0.4 - 0.2 * band, 0.86 - 0.18 * band, cl);
-  return mix(c, vec3(0.78, 0.8, 0.83), cloud * 0.9);
-}
 
 /**
  * One family of engraved lines along the level curves of s0 (a line at every whole number, to begin
@@ -125,14 +86,6 @@ void main() {
   vec2 dx = dFdx(uv), dy = dFdy(uv), dxb = dFdx(uvb), dyb = dFdy(uvb);
   if (abs(dxb.x) < abs(dx.x)) dx.x = dxb.x;
   if (abs(dyb.x) < abs(dy.x)) dy.x = dyb.x;
-  // An engraver's line swells and thins gradually, so the tone is read through a soft window about two line
-  // spacings across (four taps of a coarser level of the photograph), not pixel by pixel: that would make
-  // every line ragged and the whole plate grainy.
-  float win = 11.0 * uPx;
-  vec2 wx = dx * win, wy = dy * win;
-  vec3 raw = 0.25 * (textureGrad(uImg, uv + 0.3 * wx + 0.12 * wy, wx, wy).rgb + textureGrad(uImg, uv - 0.3 * wx - 0.12 * wy, wx, wy).rgb
-                   + textureGrad(uImg, uv - 0.12 * wx + 0.3 * wy, wx, wy).rgb + textureGrad(uImg, uv + 0.12 * wx - 0.3 * wy, wx, wy).rgb);
-
   // The traced outline of the land, read through a cubic B-spline (four bilinear taps), so that the coast is a
   // smooth curve and not the texel grid. (Read here, for every pixel, so that its screen derivative is defined.)
   vec2 mk = maskSmooth(uv);
@@ -157,47 +110,25 @@ void main() {
   float light = smoothstep(-0.12, 0.45, dot(p, uSun));
   float latd = lat * (180.0 / PI), lond = lon * (180.0 / PI);
 
-  // ── The Earth as a plate designed for the page: no photograph. The sea is ruled along the parallels, a
+  // ── The Earth as a plate designed for the page, not a photograph. The sea is ruled along the parallels, a
   // little heavier near the shore, as on an engraved chart. The land is left bare inside one coast line.
   // A graticule every fifteen degrees shows the globe turning, and the night side closes up.
-  float plate = 0.0;
-  if (uMix < 0.999) {
-    float shore = (mk.r - 0.5) / mkw;                    // device pixels from the coast, positive inland
-    float isLand = smoothstep(-0.7, 0.7, shore);
-    float near = smoothstep(0.02, 0.5, mk.r);            // 0 in open sea, 1 at the shore
-    float night = 1.0 - light;
-    // Half-width of the sea's lines, as a share of their spacing; on a dark page the ink is the light, so night thins them.
-    float sea = mix(0.15 + 0.1 * near + 0.16 * night, (0.2 + 0.1 * near) * (0.25 + 0.75 * light), uNight);
-    float ground = mix(0.2 * smoothstep(0.35, 1.0, night), 0.0, uNight);
-    plate = hatch(latd, mix(sea, ground, isLand), pitch);
-    float duskP = night * (1.0 - uNight);
-    plate = max(plate, hatch(lond * cos(lat), 0.3 * duskP, pitch * 1.2) * step(0.02, duskP));
-    // The graticule, faint over the land.
-    float grat = max(rule(latd / 15.0, 0.35 * uPx), rule(lond / 15.0, 0.35 * uPx) * step(abs(latd), 82.0));
-    plate = max(plate, grat * mix(0.75, 0.4, isLand));
-    // The coast: one firm line, wherever the outline is steep enough to have an edge.
-    plate = max(plate, (1.0 - smoothstep(0.45 * uPx, 1.35 * uPx, abs(shore))) * smoothstep(0.05, 0.14, steep) * 0.95);
-  }
-
-  // Where the photograph has no data (the polar night, encoded 0; the darkest ocean is about 0.06), keep the drawing.
-  float has = smoothstep(0.008, 0.03, max(raw.r, max(raw.g, raw.b))) * uMix;
-  vec3 albedo = raw * raw; // close enough to decoding sRGB, and cheaper
-  if (has < 0.999) albedo = mix(drawnEarth(body, lat, uv), albedo, has);
-
-  // The tone to engrave: how bright the ground or cloud is, and how much daylight falls on it.
-  float tone = sqrt(clamp(dot(albedo, vec3(0.3, 0.55, 0.15)), 0.0, 1.0));
-  tone = smoothstep(0.08, 0.9, tone);
-  float lit = tone * (0.25 + 0.75 * light);
-  // On paper the ink is the dark: sea heaviest, land lighter, cloud left bare. On a dark page the ink is the light.
-  float cov = clamp(mix(1.0 - lit, lit, uNight), 0.0, 1.0);
-
-  // Lines of latitude carry the tone, as on an engraved globe. Even the heaviest keep clear paper between them.
-  float ink = hatch(latd, 0.05 + 0.3 * cov, pitch);
-  // A second set along the meridians only where the day ends, so that the night side closes up.
-  float dusk = (1.0 - light) * mix(1.0, 0.0, uNight);
-  ink = max(ink, hatch(lond * cos(lat), 0.34 * dusk, pitch * 1.2) * step(0.02, dusk));
-  // With no photograph (or until it has loaded) the plate is the designed one.
-  ink = mix(plate, ink, uMix);
+  float shore = (mk.r - 0.5) / mkw;                    // device pixels from the coast, positive inland
+  float isLand = smoothstep(-0.7, 0.7, shore);
+  float near = smoothstep(0.02, 0.5, mk.r);            // 0 in open sea, 1 at the shore
+  float night = 1.0 - light;
+  // Half-width of the sea's lines, as a share of their spacing; on a dark page the ink is the light, so night thins them.
+  float sea = mix(0.15 + 0.1 * near + 0.16 * night, (0.2 + 0.1 * near) * (0.25 + 0.75 * light), uNight);
+  float ground = mix(0.2 * smoothstep(0.35, 1.0, night), 0.0, uNight);
+  float ink = hatch(latd, mix(sea, ground, isLand), pitch);
+  // A second set along the meridians only where the day ends.
+  float dusk = night * (1.0 - uNight);
+  ink = max(ink, hatch(lond * cos(lat), 0.3 * dusk, pitch * 1.2) * step(0.02, dusk));
+  // The graticule, faint over the land.
+  float grat = max(rule(latd / 15.0, 0.35 * uPx), rule(lond / 15.0, 0.35 * uPx) * step(abs(latd), 82.0));
+  ink = max(ink, grat * mix(0.75, 0.4, isLand));
+  // The coast: one firm line, wherever the outline is steep enough to have an edge.
+  ink = max(ink, (1.0 - smoothstep(0.45 * uPx, 1.35 * uPx, abs(shore))) * smoothstep(0.05, 0.14, steep) * 0.95);
 
   // The limb's firm line, from the ground side.
   float g = clamp(-dot(p, rd), 0.0, 1.0);

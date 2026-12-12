@@ -1,26 +1,21 @@
 /**
  * The Earth behind Home: one full-window WebGL 2 pass, loaded as its own chunk after Home has painted.
- * Drawn from an embedded outline until a real photograph of yesterday arrives.
+ * Drawn from an embedded outline of the land: nothing is fetched.
  *
  * Kept light: the canvas is drawn at most MAX_PIXELS and scaled up beyond; the slow idle turn is drawn
  * at IDLE_FPS (the ground moves well under a pixel a frame); full rate only while the reader drags or
  * the glide runs; nothing at all while the picture is off screen or the tab is hidden.
  */
-import { loadEarthImage } from "./imagery";
 import { decodeLandMask, MASK_H, MASK_W } from "./landmask";
 import { EARTH_FS, QUAD_VS } from "./shaders";
 import { cameraAxes, shotFor, type Shot, type V3 } from "./shot";
 
-export type ImageryState = { kind: "drawn" } | { kind: "loading" } | { kind: "photo"; day: string } | { kind: "failed" };
 
 export interface EarthOptions {
   /** The element that takes the pointer and the arrow keys. */
   target: HTMLElement;
   reduced: boolean;
   palette: Palette;
-  /** Fetch the day's photograph (off when the reader has asked to save data). */
-  imagery: boolean;
-  onImagery?: (s: ImageryState) => void;
   onLost?: () => void;
   /** Development only: the point beneath the camera to start from, degrees. */
   start?: { lat: number; lon: number };
@@ -111,18 +106,10 @@ export function createEarthScene(canvas: HTMLCanvasElement, opts: EarthOptions):
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
-  const imgTex = gl.createTexture()!;
-  gl.activeTexture(gl.TEXTURE0);
-  gl.bindTexture(gl.TEXTURE_2D, imgTex);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-
   const u = (n: string) => gl.getUniformLocation(prog, n);
-  const U = { res: u("uRes"), tan: u("uTan"), cam: u("uCam"), alt: u("uAlt"), enu: u("uEnu"), sun: u("uSun"), img: u("uImg"), mask: u("uMask"), mix: u("uMix"), paper: u("uPaper"), ink: u("uInk"), night: u("uNight"), px: u("uPx") };
+  const U = { res: u("uRes"), tan: u("uTan"), cam: u("uCam"), alt: u("uAlt"), enu: u("uEnu"), sun: u("uSun"), mask: u("uMask"), paper: u("uPaper"), ink: u("uInk"), night: u("uNight"), px: u("uPx") };
   let palette: Palette = opts.palette;
   gl.useProgram(prog);
-  gl.uniform1i(U.img, 0);
   gl.uniform1i(U.mask, 1);
   gl.disable(gl.DEPTH_TEST);
   gl.disable(gl.BLEND);
@@ -135,8 +122,6 @@ export function createEarthScene(canvas: HTMLCanvasElement, opts: EarthOptions):
   let vLat = 0;
   let reduced = opts.reduced;
   let dragging = false;
-  let photoMix = 0;
-  let photoTarget = 0;
   let onScreen = true;
   let raf = 0;
   let timer = 0;
@@ -148,8 +133,8 @@ export function createEarthScene(canvas: HTMLCanvasElement, opts: EarthOptions):
   const enu = new Float32Array(9);
 
   const visible = () => onScreen && document.visibilityState === "visible";
-  /** Full frame rate: the reader is dragging, the glide is running, or the photograph is fading in. */
-  const busy = () => dragging || Math.abs(vLon) + Math.abs(vLat) > 1e-4 || photoMix !== photoTarget;
+  /** Full frame rate: the reader is dragging or the glide is running. */
+  const busy = () => dragging || Math.abs(vLon) + Math.abs(vLat) > 1e-4;
 
   /** Size the canvas and set everything that depends only on the window's shape. */
   function resize() {
@@ -181,7 +166,6 @@ export function createEarthScene(canvas: HTMLCanvasElement, opts: EarthOptions):
     enu[3] = -sl * co; enu[4] = -sl * so; enu[5] = cl;
     enu[6] = cl * co; enu[7] = cl * so; enu[8] = sl;
     gl!.uniformMatrix3fv(U.enu, false, enu);
-    gl!.uniform1f(U.mix, photoMix);
     gl!.uniform3f(U.paper, palette.paper[0], palette.paper[1], palette.paper[2]);
     gl!.uniform3f(U.ink, palette.ink[0], palette.ink[1], palette.ink[2]);
     gl!.uniform1f(U.night, palette.night ? 1 : 0);
@@ -205,7 +189,6 @@ export function createEarthScene(canvas: HTMLCanvasElement, opts: EarthOptions):
       if (Math.abs(vLon) + Math.abs(vLat) < 1e-4) vLon = vLat = 0;
     }
     lat0 = Math.max(-MAX_LAT, Math.min(MAX_LAT, lat0));
-    if (photoMix !== photoTarget) photoMix = reduced ? photoTarget : Math.min(photoTarget, photoMix + dt / 0.9);
     draw();
     schedule();
   }
@@ -324,51 +307,6 @@ export function createEarthScene(canvas: HTMLCanvasElement, opts: EarthOptions):
   draw();
   wake();
 
-  // ── the day's photograph, once the page is idle ──
-  const abort = new AbortController();
-  let idleId = 0;
-  const startImagery = async () => {
-    if (disposed) return;
-    opts.onImagery?.({ kind: "loading" });
-    const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
-    // 4096 × 2048 (about 2 MB to fetch, 43 MB on the GPU with its mipmaps) once the canvas has more than
-    // 0.8 million pixels, which includes phones at double density; 2048 × 1024 (0.55 MB, 11 MB) below
-    // that or on devices that report little memory.
-    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4;
-    const want: 2048 | 4096 = canvas.width * canvas.height > 800_000 && memory >= 4 && maxTex >= 4096 ? 4096 : 2048;
-    const img = await loadEarthImage(want, abort.signal);
-    if (disposed) {
-      img?.bitmap.close();
-      return;
-    }
-    if (!img) {
-      opts.onImagery?.({ kind: "failed" });
-      return;
-    }
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, imgTex);
-    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, img.bitmap);
-    gl.useProgram(prog);
-    img.bitmap.close();
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
-    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(4, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT) as number));
-    photoTarget = 1;
-    opts.onImagery?.({ kind: "photo", day: img.day });
-    if (!visible()) photoMix = 1;
-    wake();
-  };
-  if (opts.imagery) {
-    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-    idleId = ric ? ric(() => void startImagery(), { timeout: 2500 }) : window.setTimeout(() => void startImagery(), 1200);
-  } else {
-    opts.onImagery?.({ kind: "drawn" });
-  }
-
   return {
     setPalette(p) {
       palette = p;
@@ -393,10 +331,6 @@ export function createEarthScene(canvas: HTMLCanvasElement, opts: EarthOptions):
     dispose() {
       if (disposed) return;
       disposed = true;
-      abort.abort();
-      const cic = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
-      if (cic) cic(idleId);
-      clearTimeout(idleId);
       clearTimeout(timer);
       if (raf) cancelAnimationFrame(raf);
       io.disconnect();
@@ -408,7 +342,6 @@ export function createEarthScene(canvas: HTMLCanvasElement, opts: EarthOptions):
       target.removeEventListener("pointerup", onUp);
       target.removeEventListener("pointercancel", onUp);
       target.removeEventListener("keydown", onKey);
-      gl.deleteTexture(imgTex);
       gl.deleteTexture(maskTex);
       gl.deleteBuffer(buf);
       gl.deleteVertexArray(vao);

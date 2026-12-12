@@ -9,7 +9,7 @@ import type { Course, LessonMeta, ProgressEvent } from "../src/core/types";
 
 const lesson = (id: string, part: string, prereqs: string[], extra: Partial<LessonMeta> = {}): LessonMeta => ({
   id, title: id.toUpperCase(), summary: "", part, kind: "lesson", tier: "core", minutes: 30, prereqs,
-  exercises: [], dependents: [], objectives: [], ready: true, order: 0, x: 0, y: 0, layer: 0,
+  exercises: [], dependents: [], ready: true, order: 0, x: 0, y: 0, layer: 0,
   sections: [{ id: "s1", title: "One" }, { id: "s2", title: "Two" }],
   problems: [
     { id: "p1", level: 1, section: "s1", type: "numeric", quick: false },

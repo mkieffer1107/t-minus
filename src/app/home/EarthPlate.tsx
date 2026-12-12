@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Icon } from "../ui/Icon";
 import { loadDrawing, pickCraft, pickTreatment, type Craft, type Placement } from "./craft";
 import { useEffectiveTheme, type Theme } from "../ui/primitives";
-import type { EarthScene, ImageryState, Palette } from "./earth/scene";
+import type { EarthScene, Palette } from "./earth/scene";
 import { limbLine } from "./earth/shot";
 
 /** The page and ink of the Home picture in each theme; home.css has the same four colours. */
@@ -13,11 +13,7 @@ const PALETTE: Record<Theme, Palette> = {
 
 const STILL = "(prefers-reduced-motion: reduce)";
 
-function shortDay(day: string): string {
-  return new Date(`${day}T12:00:00Z`).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-}
-
-/** Development only: ?earth=drawn (no photograph) or ?earth=ink (no WebGL); ?name=straight (the name set straight). */
+/** Development only: ?earth=ink (no WebGL); ?name=straight (the name set straight). */
 function devParam(name: string): string | null {
   if (!import.meta.env.DEV || typeof location === "undefined") return null;
   return new URLSearchParams(location.search).get(name);
@@ -45,7 +41,6 @@ export function EarthStage({ actions }: { actions: ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<EarthScene | null>(null);
   const [mode, setMode] = useState<"pending" | "gl" | "ink">("pending");
-  const [imagery, setImagery] = useState<ImageryState>({ kind: "drawn" });
   const [reduced, setReduced] = useState(() => typeof window !== "undefined" && window.matchMedia(STILL).matches);
   const [w, h] = useWindowSize();
   // One craft per visit, kept while the page is open.
@@ -86,13 +81,10 @@ export function EarthStage({ actions }: { actions: ReactNode }) {
         try {
           const { createEarthScene } = await import("./earth/scene");
           if (cancelled || !canvas.current || !picture.current) return;
-          const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
           made = createEarthScene(canvas.current, {
             target: picture.current,
             reduced: window.matchMedia(STILL).matches,
             palette: PALETTE[document.documentElement.dataset.theme === "night" ? "night" : "paper"],
-            imagery: !saveData && navigator.onLine !== false && dev !== "drawn",
-            onImagery: (s) => !cancelled && setImagery(s),
             // Development only: ?at=lat,lon fixes the starting view, for comparing screenshots.
             start: (() => {
               const at = devParam("at")?.split(",").map(Number);
@@ -131,13 +123,6 @@ export function EarthStage({ actions }: { actions: ReactNode }) {
 
   const alt = `The Earth seen from low orbit, its curved edge and thin blue line of air across the picture, with ${craft.caption.replace(/^The /, "the ").replace(/\.$/, "")} drawn in ink in the foreground.${mode === "gl" ? " Drag the globe, or use the arrow keys, to turn it." : ""}`;
 
-  let earth: ReactNode;
-  if (mode === "ink") earth = "Earth drawn: this browser cannot show the live picture.";
-  else if (imagery.kind === "photo") earth = <>Earth on {shortDay(imagery.day)}: NOAA-20 VIIRS via NASA GIBS.</>;
-  else if (imagery.kind === "failed") earth = "Earth drawn: the day’s satellite pictures could not be fetched.";
-  else if (imagery.kind === "loading") earth = "Earth drawn while the day’s satellite pictures load.";
-  else earth = "Earth drawn.";
-
   const openMenu = () => window.dispatchEvent(new CustomEvent("tminus:menu"));
 
   return (
@@ -154,7 +139,7 @@ export function EarthStage({ actions }: { actions: ReactNode }) {
         <Icon name="menu" size={18} />
       </button>
       <p className="stage-credit">
-        <span>{craft.caption}</span> <span>{earth}</span>
+        <span>{craft.caption}</span>
       </p>
       <nav className="stage-actions" aria-label="Start">
         {actions}
