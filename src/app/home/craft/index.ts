@@ -73,6 +73,13 @@ export const CAST: Craft[] = [
     tall: { x: 0.5, y: 0.6, w: 0.9, h: 0.52, rot: 0 },
   },
   {
+    id: "skylab",
+    name: "Skylab",
+    caption: "Skylab with its parasol sunshade and one workshop wing, an Apollo spacecraft coming in to dock.",
+    wide: { x: 0.63, y: 0.6, w: 0.62, h: 0.72, rot: 0 },
+    tall: { x: 0.5, y: 0.6, w: 1.0, h: 0.5, rot: 0 },
+  },
+  {
     id: "shuttle",
     name: "Space Shuttle Discovery",
     caption: "Space Shuttle Discovery releasing the Hubble Space Telescope.",

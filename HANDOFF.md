@@ -20,8 +20,8 @@ The round of work this covers began on 15 November 2026. The owner asked for: al
 | Home: Starship releasing Starlink satellites | finished on 12 December 2026 and in the cast (`scripts/craft/starship.ts`) | [docs/handoff/craft-starship.md](docs/handoff/craft-starship.md) | Fable |
 | Home: Space Shuttle releasing Hubble | finished on 12 December 2026 and in the cast (`scripts/craft/shuttle.ts`); the aperture door is drawn open, as at a servicing-flight release | [docs/handoff/craft-shuttle.md](docs/handoff/craft-shuttle.md) | Fable |
 | Home: Apollo with the Saturn V third stage | finished on 12 December 2026 and in the cast (`scripts/craft/apollo.ts`) | [docs/handoff/craft-apollo.md](docs/handoff/craft-apollo.md) | Fable |
-| Home: Orion, Skylab, Falcon 9 | not started | this file, below | Fable |
-| Home: add the cast, tune placement | ISS, Apollo, Starship and Shuttle are in `CAST`; each was looked at on a wide window, not yet on a phone or in the dark theme | this file, below | anyone |
+| Home: Orion, Skylab, Falcon 9 | finished on 12 December 2026 and in the cast (`scripts/craft/orion.ts`, still; `skylab.ts`, an Apollo craft docks; `falcon9.ts`, the fairing halves come away) | this file, below | Fable |
+| Home: add the cast, tune placement | all seven are in `CAST` (ISS, Apollo, Starship, Shuttle, Orion, Skylab, Falcon 9); each was looked at on a wide window in the light theme, not yet one by one on a phone or in the dark theme | this file, below | anyone |
 | Favicon | finished and wired in (a small upright rocket; ink and paper swap in dark mode); not yet seen in a real browser tab | [docs/handoff/favicon.md](docs/handoff/favicon.md) | Fable |
 | Final checks, tests and build | not run as a final pass (the state at the pause is recorded below) | this file, below | anyone |
 
