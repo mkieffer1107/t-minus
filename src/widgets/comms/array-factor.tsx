@@ -55,8 +55,9 @@ export default function ArrayFactor({ n: n0 = 8, spacing: d0 = 0.5, steer: s0 = 
       caption={
         <>
           The plot is the array&rsquo;s response against angle from broadside, 0 dB at the main beam. Slide the steering angle: no
-          element moves, only the phase step changes. Add elements and the beam narrows. Then push the spacing past half a
-          wavelength and watch a second full-strength beam, a grating lobe, appear on the other side.
+          element moves, only the phase step changes. Add elements and the beam narrows. Then widen the spacing. Past half a
+          wavelength a second full-strength beam, a grating lobe, can appear on the other side, and how soon it does depends on
+          how far the beam is steered.
         </>
       }
       readouts={

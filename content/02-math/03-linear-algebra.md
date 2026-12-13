@@ -147,6 +147,8 @@ params:
 derived:
   rx: x * cosd(th) - y * sind(th)
   ry: x * sind(th) + y * cosd(th)
+require:
+  - abs(rx) > 0.5
 prompts:
   - |
     Rotate the vector $(x, y) = ({{x}}, {{y}})$ counterclockwise by ${{th}}^\circ$ using the rotation matrix. What is its new $x$-component?

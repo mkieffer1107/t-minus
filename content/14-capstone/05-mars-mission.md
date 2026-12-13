@@ -161,9 +161,9 @@ The bill comes due at Mars. A faster ellipse doesn't arrive tangent to Mars's or
 
 [[entry-descent-and-landing]] (EDL) at Mars is the hardest part of the trip for a heavy vehicle, and what makes it hard is simply how little air Mars has.
 
-What slows an entering body down is the air it has to shove out of the way, so the number we want is the mass of air above the ground. The surface pressure hands it to us. The pressure at the bottom of a column of air is the weight of all the air resting on each square meter, $p = m_{col}\,g$, where $m_{col}$ is the mass of air over each square meter, and so $m_{col} = p/g$. For the Earth that's $101{,}325/9.81 \approx 10{,}300\,\text{kg}$ over every square meter. Mars has a surface pressure of about 600 Pa and $g = 3.71\,\text{m/s}^2$, which gives
+What slows an entering body down is the air it has to shove out of the way, so the number we want is the mass of air above the ground. The surface pressure hands it to us. The pressure at the bottom of a column of air is the weight of all the air resting on each square meter, $p = m_{col}\,g$, where $m_{col}$ is the mass of air over each square meter, and so $m_{col} = p/g$. For the Earth that's $101{,}325/9.81 \approx 10{,}300\,\text{kg}$ over every square meter. Mars has a surface pressure of about 610 Pa and $g = 3.71\,\text{m/s}^2$, which gives
 
-$$m_{col} = \frac{600\,\text{Pa}}{3.71\,\text{m/s}^2} \approx 165\,\text{kg/m}^2$$
+$$m_{col} = \frac{610\,\text{Pa}}{3.71\,\text{m/s}^2} \approx 165\,\text{kg/m}^2$$
 
 That's less than 2% of the Earth's column. The surface pressure itself is under 1% of the Earth's; the column comes out a little better than that because Mars's weaker gravity lets the same pressure hold up more air.
 
@@ -243,7 +243,7 @@ So Mars is too thin to stop a heavy vehicle, which comes down into the low atmos
 
 With drag and parachutes both falling short, heavy landers put three things together. The first is lift. A vehicle flying at an angle of attack has some [[lift-to-drag-ratio]], and it can use the lift to hold itself up longer in the thin upper air, where it sheds speed gently, instead of plunging into the thicker air below while it's still fast. The second is a very large drag face, which is why the ship comes in belly first. The third is [[supersonic-retropropulsion]]: lighting the engines while still supersonic and taking off the last several hundred meters per second on thrust, with the exhaust pushing forward through the shock layer in front of the vehicle. That last one has been done, though not at Mars. Falcon 9 first stages do exactly this on their entry burns, and their flight data has been studied as an analog for Mars. Starship is planned to enter belly first and finish with a landing burn, much as it does at the Earth, and nobody has flown that approach at Mars yet.
 
-An orbiter has one more option, [[aerocapture]]. Instead of making a [[capture-burn]] with its engines, it makes a single deep pass through the atmosphere, sheds just enough speed to be caught into orbit, and climbs back out. That saves most of the $\Delta v$ of capture, but the ship has to hit a narrow corridor: too shallow and it doesn't slow down enough, too deep and it loses too much speed to climb back out. Aerocapture has been studied extensively, and at the time of writing it hasn't been flown at any planet.
+An orbiter has one more option, [[aerocapture]]. Instead of making a [[capture-burn]] with its engines, it makes a single deep pass through the atmosphere, sheds just enough speed to be caught into orbit, and climbs back out. That saves most of the $\Delta v$ of capture, but the ship has to hit a narrow corridor: too shallow and it doesn't slow down enough, too deep and it loses too much speed to climb back out. Aerocapture has been studied extensively, and as of late 2026 it hasn't been flown at any planet.
 
 ```problem
 id: mars-terminal-velocity

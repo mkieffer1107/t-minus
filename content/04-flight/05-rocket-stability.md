@@ -310,7 +310,9 @@ derived:
   A: pi * d^2 / 4
   N: 2 * rad(alpha) * q * 1000 * A
   Mom: N * dx / 1e6
-  delta: deg(N * dx / (F * 1e6 * l))
+  drad: N * dx / (F * 1e6 * l)
+  delta: deg(drad)
+require: delta < 1
 prompt: |
   At a dynamic pressure of ${{q}}\,\text{kPa}$ a launcher of diameter ${{d}}\,\text{m}$ is at an angle of attack of ${{alpha}}^\circ$. Its center of pressure is ${{dx}}\,\text{m}$ ahead of its center of gravity. Take $C_{N\alpha} = 2$ per radian. The thrust is ${{F}}\,\text{MN}$ and the lever arm from the gimbal to the CG is ${{l}}\,\text{m}$. What gimbal angle cancels the aerodynamic moment?
 answer: delta
@@ -325,7 +327,7 @@ solution: |
 
   The gimbaled thrust has to supply an equal moment the other way, $F\,\ell\,\delta = M_{aero}$. Solve for $\delta$ and convert the result from radians to degrees:
 
-  $$\delta = \frac{M_{aero}}{F\,\ell} = \frac{ {{Mom:3}}\times10^6 }{ {{F}}\times10^6 \times {{l}} } = {{delta:3}}^\circ$$
+  $$\delta = \frac{M_{aero}}{F\,\ell} = \frac{ {{Mom:3}}\times10^6 }{ {{F}}\times10^6 \times {{l}} } = {{drad:3}}\,\text{rad} = {{delta:3}}^\circ$$
 
   It's a fraction of a degree, because the thrust is so much bigger than the aerodynamic force.
 ```

@@ -45,7 +45,7 @@ The figure goes through the routine for a vehicle held on the pad with its engin
 A rocket's mass changes as it burns, so you have to be a little careful with $\mathbf{F} = m\mathbf{a}$. It gives the right answer if we treat the thrust as an external force that the exhaust applies to the vehicle, and use the vehicle's *current* mass for $m$: $m(t)\,\dot{\mathbf{v}} = \mathbf{F}_{\text{thrust}} + \mathbf{F}_{\text{other}}$. Later lessons show where thrust comes from. Here we take it as a given force.
 :::
 
-There's one more condition on all of this. Newton's laws hold in an [[inertial-frame]], a frame that is neither accelerating nor rotating. Is the ground one? Not exactly, since it turns with the Earth. But how much does that matter? At the equator the ground's centripetal acceleration is $\omega^2 R \approx 0.034\,\text{m/s}^2$, about 0.3% of $g$, so for the first minutes of a launch we can treat the ground as inertial. In a frame that really is accelerating, like the cabin of a rocket, the laws only work if you add extra, fictitious forces, and [circular motion and rotating frames](lesson:circular-motion) deals with those.
+There's one more condition on all of this. Newton's laws hold in an [[inertial-frame]], a frame that is neither accelerating nor rotating. Is the ground one? Not exactly, since it turns with the Earth. But how much does that matter? At the equator the ground's centripetal acceleration is $\omega^2 R \approx 0.034\,\text{m/s}^2$, about 0.35% of $g$, so for the first minutes of a launch we can treat the ground as inertial. In a frame that really is accelerating, like the cabin of a rocket, the laws only work if you add extra, fictitious forces, and [circular motion and rotating frames](lesson:circular-motion) deals with those.
 
 ## Thrust-to-weight: does it fly?
 
@@ -74,7 +74,7 @@ Now the clamps. Before release the rocket isn't moving, so $a = 0$ and the force
 
 $$F - W - H = 0 \qquad\Longrightarrow\qquad H = F - W = 7{,}607 - 5{,}384 \approx 2{,}220\,\text{kN}$$
 
-That's the weight of roughly 225 metric tons, and the pad has to hold it. Then look at what happens at release. The same 2,220 kN that the clamps were holding back is suddenly the net force on the vehicle, and it accelerates 549 t at $4.05\,\text{m/s}^2$. (These figures are approximate. In a real launch the thrust ramps up, and the computers choose the moment of release.)
+That's the weight of roughly 226 metric tons, and the pad has to hold it. Then look at what happens at release. The same 2,220 kN that the clamps were holding back is suddenly the net force on the vehicle, and it accelerates 549 t at $4.05\,\text{m/s}^2$. (These figures are approximate. In a real launch the thrust ramps up, and the computers choose the moment of release.)
 :::
 
 A launch vehicle usually leaves the pad with $F/W$ somewhere between about 1.2 and 1.5. Why not more? A higher value gets the vehicle off the pad and out of the dense air sooner, but it needs more structure to carry the load, and it pushes the payload through higher accelerations. The [staging lesson](lesson:staging) weighs one against the other.
@@ -115,7 +115,7 @@ params:
 derived:
   W: m * g0
   H: F - W
-require: H > 300
+require: H > 300 && F < 2 * W
 prompts:
   - |
     A launch vehicle of mass ${{m}}\,\text{t}$ is held on the pad by clamps while its engines run at ${{F}}\,\text{kN}$. What downward force, in kN, do the clamps apply?

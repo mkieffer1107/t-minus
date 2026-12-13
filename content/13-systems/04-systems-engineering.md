@@ -234,26 +234,29 @@ solution: |
 ```problem
 id: units-needed
 level: 2
+cases:
+  - {target: 0.999, tshow: "0.999"}
+  - {target: 0.9999, tshow: "0.9999"}
+  - {target: 0.99999, tshow: "0.99999"}
 params:
   R: {choice: [0.8, 0.85, 0.9, 0.95]}
-  target: {choice: [0.999, 0.9999, 0.99999]}
 derived:
   q: 1 - R
   nexact: ln(1 - target) / ln(q)
-  n: ceil(nexact)
+  n: ceil(round(nexact, 6))
   Rn: 1 - q ^ n
 prompt: |
-  A heater has reliability ${{R}}$ over the mission. How many identical, independent heaters must be installed in parallel for the probability that at least one works to reach ${{target}}$?
+  A heater has reliability ${{R}}$ over the mission. How many identical, independent heaters must be installed in parallel for the probability that at least one works to reach ${{tshow}}$?
 answer: n
 abs: 0.5
 hints:
   - Set up $1 - (1 - R)^n \ge R_\text{target}$, solve it for $n$, and round up.
 solution: |
-  We need the chance that every heater fails to be small enough: $(1 - R)^n \le 1 - R_\text{target}$, that is, ${{q:2}}^n \le 1 - {{target}}$. Take logarithms of both sides, which gives $n \ln {{q:2}} \le \ln(1 - {{target}})$. Both logarithms are negative, since both numbers are less than one, so when we divide by $\ln {{q:2}}$ the inequality turns round:
+  We need the chance that every heater fails to be small enough: $(1 - R)^n \le 1 - R_\text{target}$, that is, ${{q:2}}^n \le 1 - {{tshow}}$. Take logarithms of both sides, which gives $n \ln {{q:2}} \le \ln(1 - {{tshow}})$. Both logarithms are negative, since both numbers are less than one, so when we divide by $\ln {{q:2}}$ the inequality turns round:
 
-  $$n \ge \frac{\ln(1 - {{target}})}{\ln {{q:2}}} = {{nexact:3}}$$
+  $$n \ge \frac{\ln(1 - {{tshow}})}{\ln {{q:2}}} = {{nexact:3}}$$
 
-  You can't install part of a heater, so round up to $n = {{n}}$ units, which gives $R = 1 - {{q:2}}^{ {{n}} } = {{Rn:6}}$. In practice what limits this is common-cause failure. If all the heaters hang off one power line, adding more of them stops helping.
+  You can't install part of a heater, so $n$ is the first whole number that's at least that, $n = {{n}}$ units, which gives $R = 1 - {{q:2}}^{ {{n}} } = {{Rn:6}}$. In practice what limits this is common-cause failure. If all the heaters hang off one power line, adding more of them stops helping.
 ```
 
 ## Finding failures before flight
@@ -355,7 +358,7 @@ derived:
 prompt: |
   You want to show, at ${{C}}$ confidence, that a vehicle's reliability is at least ${{R}}$, using only successful flights (no failures allowed). If the true reliability were exactly ${{R}}$, a run of $n$ successes would happen with probability ${{R}}^n$. How many successes in a row are needed before that probability falls to $1 - {{C}}$?
 answer: n
-tolerance: 0.03
+tolerance: 0.05
 hints:
   - Set ${{R}}^n = 1 - {{C}}$ and take logarithms.
 solution: |

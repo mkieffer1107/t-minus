@@ -257,6 +257,7 @@ derived:
   tr: 1 + (g - 1) / 2 * M^2
   pr: tr ^ (g / (g - 1))
   pc: pe * pr / 100
+require: pc < 400
 prompt: |
   A nozzle speeds combustion gas ($\gamma = {{g}}$) up isentropically to Mach ${{M}}$ at the exit, where the pressure is ${{pe}}\,\text{kPa}$. What chamber pressure does this take, in bar? (Treat the chamber as the stagnation state; $1\,\text{bar} = 100\,\text{kPa}$.)
 answer: pc

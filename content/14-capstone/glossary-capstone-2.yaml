@@ -133,7 +133,7 @@
   long: |
     Paired with water electrolysis, $\mathrm{2H_2O \to 2H_2 + O_2}$, it turns Martian carbon dioxide and water ice
     into rocket propellant: net $\mathrm{CO_2 + 2H_2O \to CH_4 + 2O_2}$, at an oxygen-to-methane mass ratio of 4.
-    Electrolyzing the four waters per methane needs about $4 \times 286 = 1{,}143\,\text{kJ}$ ideally; the Sabatier
+    Electrolyzing the four waters per methane needs about $4 \times 285.8 = 1{,}143\,\text{kJ}$ ideally; the Sabatier
     step returns roughly $250\,\text{kJ}$ as heat. Also used on the ISS to recover water from exhaled carbon dioxide.
   see: [in-situ-resource-utilization]
 
@@ -158,7 +158,7 @@
     A round trip to Mars on low-energy transfers both ways, with a long surface stay while the planets realign:
     about 259 days out, roughly 450 days on Mars and 259 days back.
   long: |
-    Named because the return leg flies near solar conjunction. Arriving on a Hohmann-like transfer, the crew must
+    Named because the Earth and Mars pass through conjunction, on opposite sides of the Sun, about midway through the surface stay. Arriving on a Hohmann-like transfer, the crew must
     wait for Earth to reach the right phase for the return, about 454 days; the whole trip is about 2.7 years. The
     alternative, an opposition-class (short-stay) mission, spends only weeks at Mars but needs much more $\Delta v$.
   see: [synodic-period, trans-mars-injection]

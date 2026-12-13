@@ -410,6 +410,8 @@ solution: |
   What it gets wrong is the word "free". Cooling is far from free. Every watt has to be radiated, and at temperatures the chips can stand, that takes about a square meter of two-sided panel for every kilowatt, which has to be built and launched. The "free" power needs about three square meters of array per kilowatt, and that has to be built and launched too. A first-order model puts the whole satellite at about 30–40 kg per kW.
 
   The three numbers I'd want justified are the launch price per kilogram, the cost per kilogram of building the array, radiator and bus at scale, and the service life of the computers in orbit, allowing for radiation and for the fact that nobody can repair them. The economics break even only if launch and hardware both come down to roughly \$100/kg with a five-year life. I'd want evidence on each of those before accepting the claim, and I'd also ask how the design moves data between the chips and down to the ground.
+
+  For the 10 MW demonstration, the assumptions I'd want tested are the hardware life, the mass per kilowatt and the prices per kilogram, and each has a test. For the hardware life, put the actual accelerators in a proton beam up to the mission dose before launch, then count the upsets and the failed boards in orbit against time. For the mass per kilowatt, fly an array and a radiator built the way the full system's would be, and measure the panel temperature the radiator holds at full load and the kilograms per square meter it took. For the prices, the test is what the demonstrator itself cost to build and launch per kilogram, set beside the roughly \$100/kg the full system needs.
 ```
 
 :::recap

@@ -113,11 +113,11 @@ $$\frac{I}{E} = \frac{T}{2}\,\frac{1 + z^{-1}}{1 - z^{-1}} = \frac{T}{2}\,\frac{
 
 A continuous integrator has $I/E = 1/s$. So this rule is standing in for $1/s$, and wherever $s$ appears we should put the reciprocal, $\tfrac{2}{T}\tfrac{z-1}{z+1}$. The Euler rows come out the same way. Forward Euler gives $I(1 - z^{-1}) = Tz^{-1}E$, so $I/E = T/(z-1)$ and $s$ becomes $(z-1)/T$. Backward Euler gives $I(1 - z^{-1}) = TE$, so $I/E = Tz/(z-1)$ and $s$ becomes $(z-1)/(Tz)$. To discretize any controller, then, substitute one of these expressions for $s$ in $C(s)$, clear the fractions, and read off the difference equation.
 
-The trapezoid version is the [[tustin-transform]], and it's the one people use, because it has a property the other two don't: every stable continuous controller comes out as a stable discrete one. To see why, I need a fact from the next section: a discrete system is stable when its poles lie inside the circle $|z| = 1$. Taking that on trust for now, solve the substitution for $z$. Starting from $s = \tfrac{2}{T}\tfrac{z-1}{z+1}$, multiply both sides by $\tfrac{T}{2}(z+1)$ to get $\tfrac{sT}{2}(z+1) = z - 1$, then gather the terms in $z$ on one side:
+The trapezoid version is the [[tustin-transform]], and it's the one people use, because it gets stability exactly right: every stable continuous controller comes out as a stable discrete one, and every unstable one as an unstable one. Forward Euler can turn a stable controller into an unstable one, and backward Euler, which never does that, can make an unstable one come out stable. To see why, I need a fact from the next section: a discrete system is stable when its poles lie inside the circle $|z| = 1$. Taking that on trust for now, solve the substitution for $z$. Starting from $s = \tfrac{2}{T}\tfrac{z-1}{z+1}$, multiply both sides by $\tfrac{T}{2}(z+1)$ to get $\tfrac{sT}{2}(z+1) = z - 1$, then gather the terms in $z$ on one side:
 
 $$z = \frac{1 + sT/2}{1 - sT/2}$$
 
-Multiply top and bottom by $2/T$ and the size of $z$ is $|s + 2/T|$ over $|s - 2/T|$: the distance from $s$ to the point $-2/T$, divided by its distance to the point $+2/T$. A stable pole has $\operatorname{Re}(s) < 0$, so it sits on the same side of the imaginary axis as $-2/T$ and is closer to it than to $+2/T$. The top is then smaller than the bottom, and $|z| < 1$. A point on the imaginary axis is exactly as far from one as from the other, so it lands on the circle $|z| = 1$. The whole stable half-plane goes inside the circle.
+Multiply top and bottom by $2/T$ and the size of $z$ is $|s + 2/T|$ over $|s - 2/T|$: the distance from $s$ to the point $-2/T$, divided by its distance to the point $+2/T$. A stable pole has $\operatorname{Re}(s) < 0$, so it sits on the same side of the imaginary axis as $-2/T$ and is closer to it than to $+2/T$. The top is then smaller than the bottom, and $|z| < 1$. A point on the imaginary axis is exactly as far from one as from the other, so it lands on the circle $|z| = 1$. The whole stable half-plane goes inside the circle, and by the same argument the unstable half goes outside.
 
 :::example[A filter for the flight computer]
 A first-order low-pass filter $C(s) = \dfrac{1}{\tau s + 1}$, the kind used as a [[derivative-filter]], with $\tau = 20\,\text{ms}$ has to run at $f_s = 100\,\text{Hz}$. Find its Tustin difference equation.
@@ -206,6 +206,7 @@ derived:
   I: Iprev + Ki * T * e
   D: -Kd * dy / T
   u: Kp * e + I + D
+require: abs(u) >= 0.3
 prompt: |
   A PID loop runs at ${{fs}}\,\text{Hz}$ with $K_p = {{Kp}}$, $K_i = {{Ki}}\,\text{s}^{-1}$ and $K_d = {{Kd}}\,\text{s}$. It computes
   $$u_k = K_p e_k + I_k - K_d\,\frac{y_k - y_{k-1}}{T}, \qquad I_k = I_{k-1} + K_i T e_k$$

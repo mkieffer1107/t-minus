@@ -24,7 +24,7 @@ terms:
 notes: "sin μ = 1/M by the envelope of sound circles. Normal shock relations are derived in a collapsible block from mass, momentum and energy (quadratic in density ratio, trivial root r = 1). Entropy increase forbids expansion shocks (callback to thermo-processes). Oblique shock via the normal component M sin β; θ-β-M relation stated. Wave drag qualitatively plus Newtonian C_D = 2 sin² δ for a hypersonic cone. No widget: the budget of new figures went to stability, the gravity turn and entry."
 ---
 
-When a Falcon 9 booster comes back to land, people nearby hear a sharp double crack, and they hear it some time after the stage has already gone by overhead. It isn't engine noise. The booster was falling faster than its own sound, and what reaches the ground is its shock waves, trailing behind it the way a wake trails behind a boat.
+When a Falcon 9 booster comes back to land, people nearby hear a sharp triple crack, and they hear it some time after the stage has already gone by overhead. It isn't engine noise. The booster was falling faster than its own sound, and what reaches the ground is its shock waves, trailing behind it the way a wake trails behind a boat.
 
 On the way up, the same rocket is doing about Mach 1.5 when the air loads on it are at their highest, at [Max-Q](lesson:max-q). Up to now we've taken it for granted that air flows smoothly around a body and starts getting out of the way well before the body arrives. Above Mach 1 neither of those is true, and I want to find out what the air does instead.
 

@@ -306,7 +306,7 @@ type: self
 level: 2
 prompts:
   - |
-    A satellite designer paints a radiator panel white. The black-painted panel next to it runs much hotter in sunlight, even though the two look equally dark to a thermal camera. Explain, using $\alpha$ and $\varepsilon$, why the white paint runs cooler.
+    A satellite designer paints a radiator panel white. The black-painted panel next to it runs much hotter in sunlight, even though in the infrared, where a thermal camera looks, the two paints are almost equally black. Explain, using $\alpha$ and $\varepsilon$, why the white paint runs cooler.
   - |
     Spacecraft engineers quote two numbers for a surface, $\alpha$ and $\varepsilon$, where you might expect one. Explain why, and say which you'd want low and which high for a surface that has to stay as cold as possible in sunlight.
 rubric:

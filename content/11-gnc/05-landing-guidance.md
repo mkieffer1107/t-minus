@@ -143,7 +143,9 @@ params:
 derived:
   akin: -6 * h / T^2 + 4 * vd / T
   acmd: akin + 9.81
-require: acmd > 2
+require:
+  - acmd > 2
+  - T <= 3 * h / vd
 prompts:
   - |
     A lander is ${{h}}\,\text{m}$ above its pad, descending at ${{vd}}\,\text{m/s}$, and has to arrive at rest in $t_{go} = {{T}}\,\text{s}$. Under polynomial guidance, with $g = 9.81\,\text{m/s}^2$, what upward thrust acceleration does it command right now?
@@ -285,7 +287,7 @@ The next figure flies the same law for a booster like the Falcon 9 first stage o
 
 ::widget{name="polynomial-divert"}
 
-Three things are worth trying. Shorten $t_{go}$, and the law puts the braking late: the throttle it asks for at the end climbs past 100%, and if $t_{go}$ is short enough, the start of the burn asks for the thrust to point down. Lengthen $t_{go}$, and the braking comes early instead, so near the end the demand sags below the 40% floor; lengthen it further, and the planned path even dips below the pad before climbing back up to it. Then try a 300 m divert. It hardly changes the throttle at all, and it's paid for almost entirely in tilt.
+Three things are worth trying. Shorten $t_{go}$, and the law puts the braking late: the throttle it asks for at the end climbs past 100%, and if $t_{go}$ is short enough, the start of the burn asks for the thrust to point down. Lengthen $t_{go}$, and the braking comes early instead, so near the end the demand sags below the 40% floor; lengthen it further, and the planned path even dips below the pad before climbing back up to it. Then look at the divert. The figure starts with one of 300 m; slide it down to zero and back. It hardly changes the throttle at all, and it's paid for almost entirely in tilt.
 
 ```problem
 id: divert-thrust
@@ -305,6 +307,7 @@ derived:
 require:
   - az > 3
   - thr < 100
+  - T <= 3 * h / vd
 prompts:
   - |
     The test rocket ($m = {{m}}\,\text{kg}$, $F_{max} = 30\,\text{kN}$) is ${{h}}\,\text{m}$ up and ${{dx}}\,\text{m}$ short of its pad horizontally, with no horizontal velocity, and it's descending at ${{vd}}\,\text{m/s}$. Polynomial guidance targets the pad at rest with $t_{go} = {{T}}\,\text{s}$ ($g = 9.81\,\text{m/s}^2$). What thrust does it command, in kN?
@@ -341,7 +344,9 @@ derived:
   ax: 6 * dx / T^2
   az: -6 * h / T^2 + 4 * vd / T + 9.81
   tilt: atand(ax / az)
-require: az > 5
+require:
+  - az > 5
+  - T <= 3 * h / vd
 prompt: |
   A booster is ${{h}}\,\text{m}$ up, descending at ${{vd}}\,\text{m/s}$ with no horizontal velocity. It has to divert ${{dx}}\,\text{m}$ sideways and arrive at rest in $t_{go} = {{T}}\,\text{s}$ ($g = 9.81\,\text{m/s}^2$). How far from vertical, in degrees, must its thrust point right now?
 answer: tilt

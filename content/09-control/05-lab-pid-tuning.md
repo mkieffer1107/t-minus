@@ -119,12 +119,12 @@ derived:
   sag: 9.80665 / kp
   z: zs - sag
 prompt: |
-  The hover rig is running P control only, $a = K_p e$ with $K_p = {{kp}}\,\text{s}^{-2}$, and gravity feed-forward is switched off, so the thrust is just $F = m a$. The set-point is ${{zs}}\,\text{m}$. At what altitude does the rocket settle?
+  The hover rig is running with no integral term, $a = K_p e - K_d\dot z$ with $K_p = {{kp}}\,\text{s}^{-2}$ and enough $K_d$ to damp it, and gravity feed-forward is switched off, so the thrust is just $F = m a$. The set-point is ${{zs}}\,\text{m}$. At what altitude does the rocket settle?
 answer: z
 unit: m
 hint: Once it has settled the rocket isn't accelerating, so the thrust must exactly carry the weight. What acceleration does the controller have to be asking for?
 solution: |
-  Once the rocket has settled it isn't accelerating, so the thrust equals the weight, $F = mg$. The thrust is $F = ma$, so the controller has to be asking for $a = g$, and with P only it can do that only by holding an error $e$ with $K_p e = g$:
+  Once the rocket has settled it isn't accelerating, so the thrust equals the weight, $F = mg$. The thrust is $F = ma$, so the controller has to be asking for $a = g$. At rest the D term is zero, so with no integral it can do that only by holding an error $e$ with $K_p e = g$:
 
   $$e = \frac{g}{K_p} = \frac{9.807}{ {{kp}} } = {{sag:3}}\,\text{m}$$
 

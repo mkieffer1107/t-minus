@@ -190,7 +190,7 @@
   long: |
     Earth's equatorial bulge makes a near-polar orbit's plane precess; at an inclination of about 97–99° for low orbits the precession matches the Earth's yearly motion around the Sun, so the plane keeps a fixed orientation to the Sun. Placing the ascending node at 06:00 or 18:00 local time gives the dawn–dusk case.
 
-    Because the Sun's declination changes through the year, the [[beta-angle]] dips to roughly 58–60° near one solstice. Low dawn–dusk orbits therefore have short eclipses for a few months around one solstice each year; orbits above roughly 1,100–1,300 km (depending on the exact geometry) avoid them entirely. Such orbits are used by radar satellites and solar observatories, and have been proposed for orbital power and computing systems that would otherwise need large batteries.
+    Because the Sun's declination changes through the year, the [[beta-angle]] dips to roughly 58–60° near one solstice. Low dawn–dusk orbits therefore have short eclipses for a few months around one solstice each year; orbits above roughly 1,400 km avoid them entirely. Such orbits are used by radar satellites and solar observatories, and have been proposed for orbital power and computing systems that would otherwise need large batteries.
   see: [beta-angle, eclipse-fraction]
 
 - id: power-usage-effectiveness

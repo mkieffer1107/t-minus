@@ -275,7 +275,7 @@ Here $R_f/R_a = 1\,\text{M}\Omega/10\,\text{k}\Omega = 100$ and $V_\text{ref} = 
 Did you catch that 11.8? We worked out 12.4 mV a minute ago.
 
 :::warning[The bridge is a source with resistance too]
-An unloaded bridge with ΔR = 10 Ω gives 12.4 mV, not 11.8 mV. The amplifier is loading it. Each side of the bridge has about 500 Ω of Thévenin resistance, and that sits in series with the 10 kΩ input resistor, so the effective gain from the *unloaded* bridge is $1\,\text{M}/10.5\,\text{k} \approx 95$ and not 100. The matching of the resistors matters as well. A 1% mismatch lets some of the 2.5 V common-mode voltage leak into the output. At this gain it looks like an extra millivolt or so at the input, which is a tenth of a 12 mV signal, and it changes whenever the common-mode voltage does.
+An unloaded bridge with ΔR = 10 Ω gives 12.4 mV, not 11.8 mV. The amplifier is loading it. Each side of the bridge has about 500 Ω of Thévenin resistance, and that sits in series with the 10 kΩ input resistor, so the effective gain from the *unloaded* bridge is $1\,\text{M}/10.5\,\text{k} \approx 95$ and not 100. The matching of the resistors matters as well. With 1% resistors the two ratios can differ by a few percent, and then some of the common-mode voltage leaks into the output, in proportion to how far it sits from $V_\text{ref}$. Here both are at 2.5 V, so there's nothing to leak. Reference the output to ground instead and the whole 2.5 V counts. At this gain it can look like an extra millivolt at the input, which is a tenth of a 12 mV signal, and it changes whenever the common-mode voltage does.
 :::
 
 ## The thrust-stand amplifier

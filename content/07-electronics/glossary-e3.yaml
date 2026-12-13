@@ -183,7 +183,7 @@
   short: |
     The drain–source resistance of a fully on MOSFET, from milliohms to ohms. It sets the conduction loss $I^2 R_{DS(on)}$, and it rises with temperature and as the gate voltage is lowered.
   long: |
-    Datasheets give $R_{DS(on)}$ at a stated $V_{GS}$ (for example 10 V, 4.5 V or 2.5 V) and junction temperature, typically 25 °C; at 100 °C it is often 1.5 to 2 times higher. The conduction loss is $P = I_{rms}^2 R_{DS(on)}$, and for a PWM load carrying $I$ at duty cycle $D$, $P \approx D I^2 R_{DS(on)}$.
+    Datasheets give $R_{DS(on)}$ at a stated $V_{GS}$ (for example 10 V, 4.5 V or 2.5 V) and junction temperature, typically 25 °C; at 100 °C it is typically about 1.5 times higher, and at 150 °C about 2 times. The conduction loss is $P = I_{rms}^2 R_{DS(on)}$, and for a PWM load carrying $I$ at duty cycle $D$, $P \approx D I^2 R_{DS(on)}$.
   see: [mosfet, threshold-voltage]
 
 - id: body-diode

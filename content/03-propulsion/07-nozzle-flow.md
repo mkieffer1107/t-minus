@@ -111,7 +111,7 @@ What has happened is that the throat has reached Mach 1. The flow is then said t
 
 The reason is one we met in [the thrust lesson](lesson:thrust). The chamber only finds out what's going on downstream through pressure signals, and those travel at the speed of sound *relative to the gas*. At the throat the gas is itself moving downstream at the speed of sound. A signal trying to work its way upstream through the throat makes no headway at all, so no news of anything beyond the throat ever reaches the chamber. The strip under the nozzle drawing shows this. Relative to the engine, an upstream signal moves at $a - v$, which shrinks as the gas speeds up, falls to zero at the throat and turns negative beyond it.
 
-Now, how low does the back pressure have to go? We need the pressure at the throat at the moment it reaches Mach 1, and the isentropic relations of [the previous lesson](lesson:compressible-flow) give the state of the gas at any Mach number in terms of the chamber values $T_0$ and $p_0$:
+Now, how low does the back pressure have to go? Take the simplest case first, a nozzle that stops at its throat, so that the pressure at the throat is the back pressure. We need that pressure at the moment the throat reaches Mach 1, and the isentropic relations of [the previous lesson](lesson:compressible-flow) give the state of the gas at any Mach number in terms of the chamber values $T_0$ and $p_0$:
 
 $$\frac{T_0}{T} = 1 + \frac{\gamma-1}{2}M^2, \qquad \frac{p_0}{p} = \left(\frac{T_0}{T}\right)^{\frac{\gamma}{\gamma-1}}$$
 
@@ -119,7 +119,7 @@ Set $M = 1$. I'll mark throat values with a star, as is usual. The temperature r
 
 $$\frac{p^*}{p_0} = \left(\frac{2}{\gamma + 1}\right)^{\frac{\gamma}{\gamma - 1}}$$
 
-This is the [[critical-pressure-ratio]], and it depends on nothing but $\gamma$. It's 0.528 for air and 0.564 for $\gamma = 1.2$. So any chamber at more than about twice the back pressure has a choked throat, and a rocket chamber at 100 bar exhausting to 1 bar is nowhere near the borderline. Check the number against the drawing: for our kerosene chamber $0.564 \times 97 \approx 55\,\text{bar}$, the throat pressure marked on it.
+This is the [[critical-pressure-ratio]], and it depends on nothing but $\gamma$. It's 0.528 for air and 0.564 for $\gamma = 1.2$. So any chamber at more than about twice the back pressure has a choked throat. A diverging section only makes choking easier: while the flow in it is still subsonic the gas slows down and regains pressure there, so the throat reaches Mach 1 before the back pressure has come down as far as $p^*$. A rocket chamber at 100 bar exhausting to 1 bar is nowhere near the borderline. Check the number against the drawing: for our kerosene chamber $0.564 \times 97 \approx 55\,\text{bar}$, the throat pressure marked on it.
 
 ```problem
 id: critical-back-pressure
@@ -137,7 +137,7 @@ derived:
   pstar: p0 * ratio
 prompts:
   - |
-    A tank of {{gas}} at ${{p0}}\,\text{bar}$ discharges through a nozzle. Below what back pressure will the nozzle throat be choked?
+    A tank of {{gas}} at ${{p0}}\,\text{bar}$ discharges through a converging nozzle, one that ends at its narrowest point. Below what back pressure will the nozzle be choked?
   - |
     Gas ({{gas}}) flows from a reservoir at ${{p0}}\,\text{bar}$. What is the pressure at the throat once the flow is choked?
 answer: pstar
@@ -429,5 +429,5 @@ solution: |
 
   $$p_e = {{f}}\,\% \times {{pe:3}} = {{pe2:3}}\,\text{kPa}$$
 
-  The flow pattern inside the nozzle hasn't changed, and only the pressure level has dropped. Near the ground this pushes the exit pressure further below ambient, which is the difficulty we met in the throttling problem of [the thrust lesson](lesson:thrust), and it's the cause of the flow separation discussed in the next lesson.
+  The flow pattern inside the nozzle hasn't changed, and only the pressure level has dropped. Near the ground, throttling can take the exit pressure well below ambient, which is the difficulty we met in the throttling problem of [the thrust lesson](lesson:thrust), and it's the cause of the flow separation discussed in the next lesson.
 ```

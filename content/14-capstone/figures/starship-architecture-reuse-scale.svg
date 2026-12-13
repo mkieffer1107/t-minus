@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
-  <title>Four bars of equal height, each the burnout mass of a reusable upper stage as a percentage of its propellant, for 150, 600, 1,200 and 2,400 metric tons of propellant. Tanks and engines take 5 percent in each. The reuse kit takes 10.0, 6.3, 5.0 and 4.0 percent. The payload takes the rest: 5.9, 9.5, 10.9 and 11.9 percent, or about 8.8, 57, 130 and 285 tons.</title>
+  <title>Four bars of equal height, each the burnout mass of a reusable upper stage as a percentage of its propellant, for 150, 600, 1,200 and 2,400 metric tons of propellant. Tanks and engines take 5 percent in each. The reuse kit takes 10.0, 6.3, 5.0 and 4.0 percent. The payload takes the rest: 5.9, 9.5, 10.8 and 11.9 percent, or about 8.8, 57, 130 and 285 tons.</title>
 
   <text x="345" y="40" text-anchor="middle" class="quiet">burnout mass, as a percentage of the stage's propellant</text>
   <line x1="140" y1="360" x2="610" y2="360" class="faint"/>

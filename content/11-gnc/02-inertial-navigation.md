@@ -397,7 +397,7 @@ because the gyro can't tell its own bias from a piece of the Earth's rotation. B
 Put in numbers for Cape Canaveral, at latitude $28.5^\circ$. There $\Omega_E\cos L = 15.04 \times \cos 28.5^\circ = 13.2\,°/\text{h}$, so a navigation-grade gyro of $0.01\,°/\text{h}$ finds north to about $0.01/13.2 = 7.6\times10^{-4}$ rad, which is $0.04^\circ$. A $50\,\mu g$ accelerometer finds level to $5\times10^{-5}$ rad, about $0.003^\circ$. And notice the $\cos L$. Toward the poles the horizontal part of the Earth's rotation shrinks, and gyrocompassing gets steadily worse.
 
 :::aside[Apollo's star sightings]
-The Apollo spacecraft didn't use a strapdown system. Its gyros and accelerometers sat on a gimbaled inertial platform, held steady in space while the spacecraft turned around it, and that platform drifted all the same. The drift was corrected by hand: an astronaut sighted stars through a sextant and a telescope, and the computer used the sightings to realign the platform. Position and velocity came mainly from radar tracking on the ground, uplinked to the onboard computer, with the crew's own star-horizon sightings as an independent backup.
+The Apollo spacecraft didn't use a strapdown system. Its gyros and accelerometers sat on a gimbaled inertial platform, held steady in space while the spacecraft turned around it, and that platform drifted all the same. The drift was corrected by hand: an astronaut sighted stars through a sextant and a telescope, and the computer used the sightings to realign the platform. Position and velocity came mainly from radio tracking by stations on the ground, uplinked to the onboard computer, with the crew's own star-horizon sightings as an independent backup.
 :::
 
 ```problem

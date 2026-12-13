@@ -308,7 +308,7 @@ id: coded-symbol-snr
 level: 3
 params:
   ebn0: {choice: [0.7, 1.0, 1.5, 2.0, 2.5]}
-  r: {choice: [0.5, 0.75, 0.333, 0.25]}
+  r: {choice: [0.5, 0.333, 0.25]}
 derived:
   esn0: ebn0 + 10 * log10(r)
 prompt: |

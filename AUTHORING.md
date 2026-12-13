@@ -384,7 +384,7 @@ solution: |
 ```
 ````
 
-Every attempt gets new numbers, so a learner can retry a skill without memorising an answer. **There is no multiple choice, by design.**
+Every attempt gets new numbers, so a learner can retry a skill without memorising an answer. **No authored problem is multiple choice, by design.** (The only multiple choice in the course is the vocabulary questions of the Practice page, which are made from the glossary and are not authored.)
 
 ### Three types
 
@@ -513,6 +513,7 @@ export default function RocketEquation({ isp: isp0 = 350 }: { isp?: number }) {
 | `Plot` | line/scatter plot. `series: [{points: [x, y][], label, color, dashed, fill, scatter}]`, `x`/`y`: `{label, domain, log, format}`, `markers`, `lines` (`{x}` or `{y}` reference lines with `label` and `labelAt: "start" | "end"`), `bands` (shaded `{x0,x1,y0,y1,label,labelAt}`; choose `labelAt` so the label is clear of the curves), `height`, `overlay` |
 | `Svg` | responsive drawing surface: `<Svg width={640} height={360}>…</Svg>`; draw in those coordinates, it scales to fit. Add `interactive` when something in the drawing can be dragged (touches then go to the figure; otherwise a finger on the drawing scrolls the page). |
 | `Arrow`, `Label`, `GridLines`, `pathFrom`, `arcPath` | SVG helpers: vectors with heads, text, grids, paths |
+| `labelSize(n)` | Font size for a raw `<text>` inside an `Svg`: `n` drawing units, but never under 7.6 px on screen. `Label` and `Arrow` already use it. A drawing 640 units wide is shown at half size on a phone, so leave room for lettering about a quarter larger than you drew it, and check the figure at 390 px wide. |
 | `C` | theme colours for SVG attributes: `C.fg C.muted C.faint C.grid C.accent C.accent2 C.good C.warn C.bad C.s1…C.s6 C.surface C.surface2` |
 | `usePlayback`, `PlayControls` | a clock for animations (play / pause / reset) |
 | `useAnimationFrame`, `useCanvas`, `useThemeColors`, `useSvgDrag`, `useElementSize` | lower-level hooks |
@@ -716,7 +717,7 @@ Use these everywhere so the course reads as one book.
 
 Liftoff mass ≈ 549 t, height 70 m, diameter 3.66 m. Payload to LEO ≈ 22.8 t expendable, ≈ 17.5 t with a droneship landing. Merlin 1D: 845 kN sea level, 914 kN vacuum, throttles to ≈ 40%. A landing first stage is ≈ 28 t.
 
-**Starship, approximate and still changing** — say so whenever you use it. Super Heavy: ≈ 3,400 t propellant, ≈ 200–275 t dry, 33 Raptors at ≈ 2,300 kN each (≈ 75,000 kN). Ship: ≈ 1,200–1,500 t propellant, ≈ 100–130 t dry, 3 sea-level + 3 vacuum Raptors. Stack ≈ 5,000 t, ≈ 121 m tall, 9 m diameter. Raptor $I_{sp}$ ≈ 327 s sea level, ≈ 350 s vacuum (≈ 380 s for the vacuum variant); chamber pressure ≈ 300 bar; methane/oxygen at O/F ≈ 3.6.
+**Starship, approximate and still changing** — say so whenever you use it. Super Heavy: ≈ 3,400 t propellant, ≈ 200–275 t dry, 33 Raptors at ≈ 2,300 kN each (≈ 75,000 kN). Ship: ≈ 1,200–1,500 t propellant, ≈ 100–130 t dry, 3 sea-level + 3 vacuum Raptors. Stack ≈ 5,000 t, ≈ 121 m tall, 9 m diameter. (These are the course's working figures, close to the first version of 2023–24; the third version, flown from May 2026, is ≈ 124 m tall with ≈ 3,650 t and ≈ 1,600 t of propellant. Say which you mean.) Raptor $I_{sp}$ ≈ 327 s sea level, ≈ 350 s vacuum (≈ 380 s for the vacuum variant); chamber pressure ≈ 300 bar; methane/oxygen at O/F ≈ 3.6.
 
 **The test rocket: the book's fictional example vehicle** for control, landing and attitude problems. Single gimbaled engine. Readers see only "the test rocket": the older name "Hopper H-1" survives in ids, file names and code, which never change, and must not appear in anything a reader sees.
 

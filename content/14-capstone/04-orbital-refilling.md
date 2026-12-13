@@ -354,7 +354,7 @@ solution: |
 Once the liquid is settled, the question is which way to push. Get it right and the transfer runs downhill.
 
 :::intuition[Downhill in orbit]
-SpaceX's illustrations show the two ships docked tail to tail. Push the pair gently in the direction the tanker's nose points. Inside both ships the pseudo-gravity then points the other way, from the tanker toward the receiver. The tanker's liquid settles against its aft end, right over its outlets at the docking interface, and the receiver lies "downhill" of it. The transfer becomes a gentle pour, helped along by a pressure difference.
+SpaceX's early illustrations showed the two ships docked tail to tail, and that's the easiest arrangement to picture. Push the pair gently in the direction the tanker's nose points. Inside both ships the pseudo-gravity then points the other way, from the tanker toward the receiver. The tanker's liquid settles against its aft end, right over its outlets at the docking interface, and the receiver lies "downhill" of it. The transfer becomes a gentle pour, helped along by a pressure difference. (The ships flying in 2026 carry their docking hardware on their sides, so a real pair would mate side by side. A push along their length then settles the liquid at the aft end of both, and the pressure difference has to do all the moving.)
 :::
 
 ::figure[Two ships docked tail to tail. Accelerating the pair toward the tanker's nose makes the pseudo-gravity point into the receiver, so the tanker's liquid sits over its outlet and the receiver can vent gas from its aft end, away from its liquid.]{src="figures/orbital-refilling-transfer.svg" alt="A tanker on the left with its nose pointing left, and a receiver on the right with its nose pointing right, joined at their tails by a docking interface. An arrow above shows the acceleration of the pair to the left; an arrow below shows the pseudo-gravity to the right. Liquid in the tanker has settled against its aft end, at the interface. A transfer line runs from the tanker's aft end into the receiver, and liquid flows toward the receiver's nose, where its liquid has collected. A vent at the receiver's aft end releases gas only."}
@@ -368,7 +368,7 @@ The speed grows only as the square root of the pressure difference, so it takes 
 Real transfers are slower. The first propellant into warm lines and a warm tank flashes to vapor (that's [[chilldown]] again), the flow is a mix of liquid and gas until things have cooled, and the receiver can only vent as fast as it can keep liquid away from its vents.
 
 :::warning[What this lesson can't tell you]
-At the time of writing, large-scale transfer of cryogenic propellant from one ship to another is a planned demonstration, not a routine operation. Transfers between tanks *inside* one vehicle have been flown. Every number in this section is an estimate from physics, so check the current status before you quote any of them.
+As of December 2026, large-scale transfer of cryogenic propellant from one ship to another is still a planned demonstration, not a routine operation. Transfers between tanks *inside* one vehicle have been flown. Every number in this section is an estimate from physics, so check the current status before you quote any of them.
 :::
 
 ```problem

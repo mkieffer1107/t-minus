@@ -46,7 +46,7 @@ $$G = \eta\left(\frac{\pi D}{\lambda}\right)^2$$
 
 so at the same frequency and efficiency the gain goes as the square of the diameter, which is to say as the collecting area. The 70 m dish has $(70/34)^2 = 4.2$ times the area of a 34 m dish, and $10\log_{10}4.2 = 6.3\,\text{dB}$ more gain: about 74 dBi against 68 dBi at X-band. Its beam is half as wide, because beamwidth goes as $\lambda/D$. The drawing puts the two side by side at the same scale.
 
-::figure[A 70 m and a 34 m antenna drawn to the same scale. Doubling the diameter quadruples the area, which is 6.3 dB of gain and a beam half as wide.]{src="figures/deep-space-network-dish-scale.svg" alt="A 70 m dish and a 34 m dish drawn side by side to the same scale, both pointing straight up. The 70 m dish has 4.2 times the collecting area, which is 6.3 dB more gain: about 74 dBi against 68 dBi at X-band, with a beam about 0.04 degrees wide against 0.07 degrees."}
+::figure[A 70 m and a 34 m antenna drawn to the same scale. A little more than doubling the diameter gives 4.2 times the area, which is 6.3 dB of gain and a beam about half as wide.]{src="figures/deep-space-network-dish-scale.svg" alt="A 70 m dish and a 34 m dish drawn side by side to the same scale, both pointing straight up. The 70 m dish has 4.2 times the collecting area, which is 6.3 dB more gain: about 74 dBi against 68 dBi at X-band, with a beam about 0.04 degrees wide against 0.07 degrees."}
 
 ## A receiver at 20 kelvin
 
@@ -209,7 +209,7 @@ params:
   r2: {choice: [3, 10, 20, 40, 100]}
 derived:
   rate2: rate1 * (r1 / r2) ^ 2
-  db: 20 * log10(r2 / r1)
+  db: 20 * log10(r1 / r2)
 prompt: |
   A deep-space link delivers ${{rate1}}\,\text{kbit/s}$ at a range of ${{r1}}\,\text{AU}$. If nothing else changes, what rate can it deliver at ${{r2}}\,\text{AU}$, in kbit/s?
 answer: rate2
@@ -222,7 +222,7 @@ solution: |
 
   $$R_2 = R_1\left(\frac{d_1}{d_2}\right)^2 = {{rate1}} \times \left(\frac{ {{r1}} }{ {{r2}} }\right)^2 = {{rate2:3}}\,\text{kbit/s}$$
 
-  In decibels, the extra distance costs $20\log_{10}({{r2}}/{{r1}}) = {{db:3}}\,\text{dB}$ of signal.
+  In decibels, the signal changes by $20\log_{10}({{r1}}/{{r2}}) = {{db:3}}\,\text{dB}$: negative when the spacecraft is farther away, positive when it's closer.
 ```
 
 ## Doppler and ranging: the same signal is a ruler

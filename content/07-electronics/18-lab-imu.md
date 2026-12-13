@@ -121,7 +121,7 @@ void loop() {
 }
 ```
 
-The first line it prints should be `WHO_AM_I = 0x68`, which is the chip telling us its name. Some clone chips report a different value and otherwise work fine. If you get `0xFF`, or nothing at all, the chip didn't answer, and the first thing I'd check is whether SDA and SCL are swapped.
+The first line it prints should be `WHO_AM_I = 0x68`, which is the chip telling us its name. Some clone chips report a different value and otherwise work fine. If you get `0xFFFFFFFF` (that's −1, which is what `Wire.read()` returns when no byte arrived), or nothing at all, the chip didn't answer, and the first thing I'd check is whether SDA and SCL are swapped.
 
 After that come the readings. With the board flat and still, $a_z$ should be near $+16{,}384$ and $a_x$ and $a_y$ near zero, each within a few hundred counts of where it ought to be (the datasheet allows an offset of up to about $\pm 50\,\text{m}g$, which is roughly $\pm 800$ counts). The gyro readings sit near zero too, but not at it. They're typically a few hundred counts off, and that offset is going to matter a great deal later on.
 

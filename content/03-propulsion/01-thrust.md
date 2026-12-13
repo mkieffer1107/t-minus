@@ -278,6 +278,7 @@ derived:
   dF: Fvac - Fsl
   Ae: dF / 101.325
   D: sqrt(4 * Ae / pi)
+require: dF < 0.3 * Fsl
 prompt: |
   An engine is rated at ${{Fsl}}\,\text{kN}$ at sea level and ${{Fvac}}\,\text{kN}$ in vacuum, at the same propellant flow. Estimate the diameter of its nozzle exit. (Sea-level pressure is $101.325\,\text{kPa}$.)
 answer: D

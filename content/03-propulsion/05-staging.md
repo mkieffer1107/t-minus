@@ -222,7 +222,7 @@ The left side is one over the mass ratio, which the rocket equation gives us. To
 
 $$\frac{m_f}{m_0} - \varepsilon = \pi\,(1 - \varepsilon) \qquad\Longrightarrow\qquad \pi = \frac{m_f/m_0 - \varepsilon}{1 - \varepsilon}$$
 
-Try it on the Falcon 9 second stage, where we can count the answer directly. Its mass ratio was 6.66, so $m_f/m_0 = 0.150$, and its $\varepsilon$ is 0.036. The formula gives $(0.150 - 0.036)/(1 - 0.036) \approx 0.119$, and 15 t of payload on a 126.5 t stack is $15/126.5 \approx 0.119$. Good.
+Try it on the Falcon 9 second stage, where we can count the answer directly. Its mass ratio was 6.66, so $m_f/m_0 = 0.1502$, and its $\varepsilon$ is 0.0359. The formula gives $(0.1502 - 0.0359)/(1 - 0.0359) \approx 0.119$, and 15 t of payload on a 126.5 t stack is $15/126.5 \approx 0.119$. Good.
 
 What about a stack? Each stage is the payload of the one below it, so the fractions multiply, $\pi = \pi_1\,\pi_2 \cdots$. With two stages you can see it by writing the overall fraction and slipping $m_{02}$, the mass of the second stage and payload at separation, into the top and the bottom:
 

@@ -192,7 +192,7 @@ hints:
 solution: |
   Convert both first. The thrust is ${{F}} \times 4.448 = {{Fn:4}}\,\text{N}$ and the flow is ${{mdot}} \times 0.4536 = {{mn:4}}\,\text{kg/s}$. Then
 
-  $$I_{sp} = \frac{ {{Fn:4}} }{ {{mn:4}} \times 9.81} = {{isp:4}}\,\text{s}$$
+  $$I_{sp} = \frac{ {{Fn:4}} }{ {{mn:4}} \times 9.807} = {{isp:4}}\,\text{s}$$
 
   Now divide the data-sheet numbers as they stand: ${{F}}/{{mdot}} = {{ratio:4}}$. It's the same answer, because 1 lbf is the weight of 1 lbm and the conversion constants cancel. In US units, $I_{sp}$ is just the thrust in lbf divided by the flow in lbm/s.
 ```

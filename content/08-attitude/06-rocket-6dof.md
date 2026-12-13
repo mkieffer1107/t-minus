@@ -334,7 +334,7 @@ derived:
   aw: deg(w / V)
   d: -mua / 10 * aw
 prompt: |
-  The test rocket ($\mu_c = 10\,\text{s}^{-2}$, $I = 9{,}000\,\text{kg·m}^2$, $N_\alpha = q\,S\times2$ per radian with $S = \pi\times0.6^2\,\text{m}^2$) climbs vertically at ${{V}}\,\text{m/s}$ in sea-level air with its CP ${{lcp}}\,\text{m}$ ahead of the CG. A steady crosswind of ${{w}}\,\text{m/s}$ adds an angle of attack $\alpha_w \approx w/V$ while the body stays vertical. What gimbal angle, in degrees, holds the attitude steady?
+  The test rocket ($\mu_c = 10\,\text{s}^{-2}$, $I = 9{,}000\,\text{kg·m}^2$, $N_\alpha = q\,S\times2$ per radian with $S = \pi\times0.6^2\,\text{m}^2$) climbs vertically at ${{V}}\,\text{m/s}$ in sea-level air with its CP ${{lcp}}\,\text{m}$ ahead of the CG. A steady crosswind of ${{w}}\,\text{m/s}$ adds an angle of attack $\alpha_w \approx w/V$ while the body stays vertical. Take the dynamic pressure from the climb speed alone, $q = \tfrac12\rho V^2$. What gimbal angle, in degrees, holds the attitude steady?
 answer: d
 unit: °
 abs: 0.02
@@ -379,7 +379,7 @@ solution: |
 
   $$t = \frac{\operatorname{arcosh}(1 + {{ratio:4}})}{\sqrt{ {{mua}} }} = {{t:3}}\,\text{s}$$
 
-  A gimbal stuck at a fraction of a degree tips the vehicle over in a couple of seconds. That's why gimbal actuators are among the most carefully protected parts of a launch vehicle, often with redundant channels.
+  A gimbal stuck a degree or less off center tips the vehicle over in a few seconds. That's why gimbal actuators are among the most carefully protected parts of a launch vehicle, often with redundant channels.
 ```
 
 ```problem

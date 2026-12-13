@@ -37,7 +37,7 @@ notes: "No new widget (batch limit of two figures): the timeline is a table with
   descriptive names (belly-first descent, landing flip) and mentions the informal ones once."
 ---
 
-A Starship test flight lasts about an hour. In its first seven minutes or so, a stack of about 5,000 t lifts off on 33 engines, comes apart into two pieces while both of them are still firing, and sends the lower piece, the booster, back to be caught in the air by the tower it took off from. The upper piece, the ship, coasts most of the way around the world. Then it falls back into the atmosphere at about 7 km/s, slows itself down by falling sideways, and a few hundred meters above the sea swings upright and lands on its engines.
+A suborbital Starship test flight, the kind flown before the first flight to orbit in September 2026, lasts about an hour. In its first seven minutes or so, a stack of about 5,000 t lifts off on 33 engines, comes apart into two pieces while both of them are still firing, and sends the lower piece, the booster, back to be caught in the air by the tower it took off from. The upper piece, the ship, coasts most of the way around the world. Then it falls back into the atmosphere at about 7 km/s, slows itself down by falling sideways, and a few hundred meters above the sea swings upright and lands on its engines.
 
 Every one of those steps is physics we've already done somewhere in this course. What's new is seeing it all happen to one vehicle in the space of an hour, so let's follow a single flight and do the physics of each phase as we come to it. Here is the order things happen in, and where we first met each piece:
 
@@ -392,7 +392,7 @@ So the margin is measured in seconds: at 75 m/s, lighting the engines 1 s late c
 
 There's one more requirement, and it's about plumbing. The engines have to start in the middle of the maneuver, and by now the main tanks are nearly empty. So the landing propellant isn't drawn from them. It sits in small [[header-tank|header tanks]] that stay full and settled while the ship turns. They have to work: SpaceX attributed the hard landing of an early prototype (SN8, in 2020) to low header-tank pressure during the landing burn.
 
-On early orbital test flights the landing flip ended in a splashdown at sea. SpaceX has said it intends eventually to catch ships with the tower as well, and then the ship's last few seconds would have to meet the same kind of tight terminal constraints as the booster's.
+On the suborbital test flights, and on the first flight to orbit in September 2026, the landing flip ended in a splashdown at sea. In November 2026 a ship coming back from orbit was caught by the launch tower for the first time, and for a catch the ship's last few seconds have to meet the same kind of tight terminal constraints as the booster's.
 
 ```problem
 id: ignition-altitude

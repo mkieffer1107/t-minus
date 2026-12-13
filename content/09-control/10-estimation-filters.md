@@ -176,7 +176,7 @@ prompt: |
   A complementary filter runs at ${{fs}}\,\text{Hz}$ with $\beta = {{beta}}$, and its gyro has a constant bias of ${{b}}^\circ/\text{s}$. With the sensor held still, what steady tilt error does the filter settle to?
 answer: err
 unit: °
-tolerance: 0.03
+tolerance: 0.06
 hints:
   - In steady state the bias adds $\beta\,bT$ each step, and the correction takes away $(1-\beta)$ of the error. The two balance.
 solution: |
@@ -393,11 +393,11 @@ prompts:
     A Kalman filter's estimate is very smooth, but it lags behind real changes, and its error is often several times the $\sigma$ it claims for itself. Which noise setting is probably wrong, and in which direction? What would you change?
 rubric:
   - $R$ too small (or $Q$ too large) - high gain, the estimate chases measurement noise
-  - $Q$ too small (or $R$ too large) - low gain, smooth but lagging; the filter's $P$ is smaller than its real error (overconfident)
+  - $R$ too large or $Q$ too small - low gain, smooth but lagging; with $Q$ too small the filter's $P$ is also smaller than its real error (overconfident)
   - An overconfident filter can ignore real changes and diverge from the truth; lag in a feedback loop costs phase margin
   - The fix is to raise $Q$ (or lower $R$) until actual errors match the filter's claimed uncertainty
 solution: |
-  Tell the filter that $R$ is far smaller than it is and it believes every measurement. $K$ stays near 1, the estimate jumps about with the sensor noise, and we've gained nothing over the raw sensor. The opposite mistake, $Q$ far too small (or $R$ too large), makes the gain collapse. The estimate comes out smooth but slow to follow real changes, and $P$ claims an accuracy the filter doesn't have. The filter is overconfident.
+  Tell the filter that $R$ is far smaller than it is and it believes every measurement. $K$ stays near 1, the estimate jumps about with the sensor noise, and we've gained nothing over the raw sensor. The opposite mistake, $R$ far too large, makes the gain collapse, and the estimate comes out smooth but slow to follow real changes. A $Q$ far too small does the same to the gain and adds something worse: $P$ now claims an accuracy the filter doesn't have. The filter is overconfident.
 
-  The second mistake is the more dangerous one. An overconfident filter discounts the very measurements that would show it's wrong, so it can drift away from the truth while reporting that all is well, and the lag it adds costs phase margin in any loop that uses it. A filter that's smooth and lagging, with errors several times the $\sigma$ it claims, is showing exactly these symptoms: its $Q$ is too small. Raise it until the real errors match the $\sigma$ the filter claims.
+  The low-gain mistake is the more dangerous one. The lag it adds costs phase margin in any loop that uses the estimate, and when it comes from too small a $Q$, the overconfident filter discounts the very measurements that would show it's wrong, so it can drift away from the truth while reporting that all is well. A filter that's smooth and lagging, with errors several times the $\sigma$ it claims, is showing exactly these symptoms: its $Q$ is too small. Raise it until the real errors match the $\sigma$ the filter claims.
 ```

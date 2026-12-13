@@ -156,7 +156,7 @@ solution: |
 
 ## Hot staging
 
-An ordinary separation leaves a problem behind once the push is over. With the booster's engines off, the upper stage is under little or no acceleration, and its propellant is floating loose in the tanks. The engine can't be lit until the liquid has settled over the pump inlets. That takes a small settling acceleration, called ullage, and a wait while it does its work, and all that time the stage is coasting and losing speed to gravity.
+An ordinary separation leaves a problem behind once the push is over. With the booster's engines off, the upper stage is under little or no acceleration, and its propellant is floating loose in the tanks. The engine can't be lit until the liquid has settled over the pump inlets. That takes a small settling acceleration, supplied by what's called an ullage burn (the ullage is the gas space in the tank), and a wait while it does its work, and all that time the stage is coasting and losing speed to gravity.
 
 [[hot-staging]], which Starship uses, gets around this by lighting the upper stage's engines before separation, while the stage is still attached. Their own thrust keeps the propellant settled, so there's no coast and none of the gravity loss that goes with one.
 

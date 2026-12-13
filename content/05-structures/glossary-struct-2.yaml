@@ -25,7 +25,7 @@
   short: |
     Carbon fibers embedded in a polymer resin. It is very strong and stiff for its weight, but it is brittle, it cannot be used above the softening point of the resin, and it is costly to make.
   long: |
-    Laminates of aligned fibers reach very high specific strength and stiffness along the fiber direction, and their properties can be tailored by the layup. They never yield but fail suddenly, so the stress–strain curve is a straight line to fracture. Epoxy resins soften at about 120 to 180 °C. The material is used for fairings, interstages and overwrapped pressure vessels; SpaceX abandoned a carbon-fiber Starship for steel in 2019.
+    Laminates of aligned fibers reach very high specific strength and stiffness along the fiber direction, and their properties can be tailored by the layup. They never yield but fail suddenly, so the stress–strain curve is a straight line to fracture. Epoxy resins soften at about 120 to 180 °C. The material is used for fairings, interstages and overwrapped pressure vessels; SpaceX abandoned a carbon-fiber Starship for steel at the end of 2018.
   see: [specific-stiffness, ductility]
 
 - id: superalloy
@@ -43,7 +43,7 @@
   aka: ["E/ρ"]
   kind: term
   short: |
-    Young's modulus divided by density, $E/\rho$: stiffness per kilogram. It sets the mass of a member that must not stretch more than a given amount under load. For all common metals it is nearly the same, about 24 to 28 MN·m/kg.
+    Young's modulus divided by density, $E/\rho$: stiffness per kilogram. It sets the mass of a member that must not stretch more than a given amount under load. For the common structural metals (aluminum, titanium, steel and nickel alloys) it is nearly the same, about 24 to 28 MN·m/kg.
   long: |
     A tie rod of length $L$ that may stretch by at most $\delta$ under a force $F$ needs an area $A = FL/(E\delta)$, so its mass $\rho A L$ goes as $\rho/E$. Aluminum (28), titanium (26) and steel (25 MN·m/kg) lie within about 15% of one another; carbon-fiber laminates reach 30 or more. Other stiffness-limited parts bring in $E$ differently: a thin shell carrying a given compressive load without buckling has a mass that goes as $\rho/\sqrt{E}$, which favors the lighter metals.
   see: [specific-strength, shell-buckling]
@@ -63,7 +63,7 @@
   short: |
     How far a material stretches plastically before it breaks, usually quoted as the elongation at fracture. A ductile material warns before failing; a brittle one cracks without notice.
   long: |
-    Annealed stainless steel stretches 40 to 55% before breaking, aluminum–lithium about 8 to 10% and a carbon-fiber laminate about 1%. Ductility lets local overstress spread out instead of cracking, and lets a crack grow slowly. Some materials lose ductility when cold (ordinary carbon steel) or hot-worked, so it is checked at the service temperature.
+    Annealed stainless steel stretches 40 to 55% before breaking, aluminum–lithium about 8 to 10% and a carbon-fiber laminate about 1%. Ductility lets local overstress spread out instead of cracking, and lets a crack grow slowly. Some materials lose ductility when cold (ordinary carbon steel) or after cold working (cold-rolled stainless stretches far less than annealed), so it is checked at the service temperature.
   see: [yield-strength, strain, fracture-toughness]
 
 - id: load-path

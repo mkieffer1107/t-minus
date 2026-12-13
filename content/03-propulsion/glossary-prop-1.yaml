@@ -79,7 +79,7 @@
 
     It is quoted in seconds because that unit is the same in SI and in US customary units. Physically, it is the time for which one kilogram of propellant could produce a thrust equal to its own weight at the Earth's surface.
 
-    Typical vacuum values: solids 270–290 s, kerolox 310–350 s, methalox 350–380 s, hydrolox 420–465 s, ion engines 1,500–4,000 s. Every engine has a lower value at sea level; see [[vacuum-isp]].
+    Typical vacuum values: solids 265–290 s, kerolox 310–350 s, methalox 350–380 s, hydrolox 420–465 s, ion engines 1,500–4,000 s. Every engine has a lower value at sea level; see [[vacuum-isp]].
   see: [effective-exhaust-velocity, vacuum-isp, density-impulse, rocket-equation]
 
 - id: vacuum-isp
@@ -97,7 +97,7 @@
   short: |
     The fuel and oxidizer an engine burns, such as kerosene and oxygen (kerolox), methane and oxygen (methalox) or hydrogen and oxygen (hydrolox). It sets most of the achievable specific impulse and the density of the propellant.
   long: |
-    The main families, with approximate vacuum $I_{sp}$: solid composite 270–290 s; storable hypergolics 310–330 s; kerolox 310–350 s; methalox 350–380 s; hydrolox 420–465 s. The choice also depends on [[bulk-density]], storability, cost, toxicity and handling; see [combustion and propellant chemistry](lesson:combustion).
+    The main families, with approximate vacuum $I_{sp}$: solid composite 265–290 s; storable hypergolics 310–330 s; kerolox 310–350 s; methalox 350–380 s; hydrolox 420–465 s. The choice also depends on [[bulk-density]], storability, cost, toxicity and handling; see [combustion and propellant chemistry](lesson:combustion).
   see: [specific-impulse, bulk-density, mixture-ratio]
 
 - id: bulk-density
@@ -389,7 +389,7 @@
 
     $$\dot m = \Gamma\,\frac{p_0 A_t}{\sqrt{R T_0}}, \qquad \Gamma = \sqrt\gamma\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{2(\gamma-1)}}$$
 
-    with $\Gamma \approx 0.685$ for $\gamma = 1.4$ and $0.649$ for $\gamma = 1.2$. The flow chokes when the back pressure falls below the [[critical-pressure-ratio]] times $p_0$.
+    with $\Gamma \approx 0.685$ for $\gamma = 1.4$ and $0.649$ for $\gamma = 1.2$. A nozzle that ends at its throat chokes when the back pressure falls below the [[critical-pressure-ratio]] times $p_0$; one with a diverging section chokes sooner.
   see: [nozzle-throat, critical-pressure-ratio, mass-flow-rate]
 
 - id: nozzle-throat
@@ -425,7 +425,7 @@
   term: critical pressure ratio
   kind: term
   short: |
-    The ratio of throat pressure to chamber pressure when a nozzle is choked, $p^*/p_0 = (2/(\gamma+1))^{\gamma/(\gamma-1)}$: 0.528 for air and about 0.56 for combustion gas. Back pressures below this value choke the flow.
+    The ratio of throat pressure to chamber pressure when a nozzle is choked, $p^*/p_0 = (2/(\gamma+1))^{\gamma/(\gamma-1)}$: 0.528 for air and about 0.56 for combustion gas. Back pressures below this value choke a nozzle that ends at its throat; one with a diverging section chokes at a higher back pressure still.
   see: [choked-flow, nozzle-throat]
 
 # ── nozzle-performance ──────────────────────────────────────────────────────────────────

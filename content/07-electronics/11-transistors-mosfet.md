@@ -188,7 +188,7 @@ rubric:
   - A floating gate keeps its charge or drifts with leakage and noise, so the valve or igniter can turn on without being commanded
   - A pull-down of 10 to 100 kΩ from gate to source holds the switch off whenever nothing drives it
 solution: |
-  Whenever the microcontroller is in reset, powering up or misconfigured, its pin is high-impedance and drives nothing. The gate is then a small capacitor connected to nothing. It holds whatever charge it last had, or drifts with leakage and coupled noise, so the MOSFET can be on, and open a valve or fire an igniter that nobody commanded. The fix is a resistor of 10 to 100 kΩ from gate to source. It discharges the gate and holds the switch off whenever nothing is driving it, and all it costs is a few tens of microamps while the pin is high.
+  Whenever the microcontroller is in reset, powering up or misconfigured, its pin is high-impedance and drives nothing. The gate is then a small capacitor connected to nothing. It holds whatever charge it last had, or drifts with leakage and coupled noise, so the MOSFET can be on, and open a valve or fire an igniter that nobody commanded. The fix is a resistor of 10 to 100 kΩ from gate to source. It discharges the gate and holds the switch off whenever nothing is driving it, and all it costs is a few tens to a few hundred microamps while the pin is high.
 ```
 
 ## Switching the high side
@@ -217,7 +217,7 @@ How hot does the switch get? Take first the time it spends fully on. It's a resi
 
 $$P_\text{cond} = I^2 R_{DS(on)}$$
 
-For the valve's 0.49 A and a real 25 mΩ part, that's the 6 mW we started with. The simulator's 0.28 Ω gives 70 mW. But $R_{DS(on)}$ rises as the silicon warms, by between half and double from 25 °C to 100 °C, so the hot figure is the one to check.
+For the valve's 0.49 A and a real 25 mΩ part, that's the 6 mW we started with. The simulator's 0.28 Ω gives 70 mW. But $R_{DS(on)}$ rises as the silicon warms, by about half from 25 °C to 100 °C and to roughly double by 150 °C, so the hot figure is the one to check.
 
 Fully off, the MOSFET carries no current and dissipates nothing. The trouble is in getting from one state to the other. Every time it switches, the MOSFET passes through the middle of its load line, with a good share of the supply voltage across it and a good share of the load current through it at once. It gets through quickly, but it does it thousands of times a second.
 

@@ -229,7 +229,7 @@ The tank has a price too. Leave both $r$ and $h$ free this time, with cost $A = 
 The value of $\lambda$ shows where effort is best spent. A large multiplier means the constraint is expensive, and relaxing it would pay. A multiplier near zero, $\lambda \approx 0$, means the constraint hardly binds. In the [staging](lesson:staging) lesson a total $\Delta v$ is divided between stages, and the Lagrange condition says that at the optimum the *marginal* mass cost of one more meter per second is the same in every stage. If it isn't, some $\Delta v$ should be moved from the more expensive stage to the cheaper one.
 :::
 
-Many real conditions are inequalities, $g \le 0$, such as thrust $\le$ maximum. They're handled in the same way with one addition. Such a constraint is either *active*, in which case the solution sits on its boundary and $\lambda > 0$, or *inactive*, in which case the solution lies in the interior and the constraint can be ignored.
+Many real conditions are inequalities, $g \le 0$, such as thrust $\le$ maximum. They're handled in the same way with one addition. Such a constraint is either *active*, in which case the solution sits on its boundary and $\lambda \ne 0$ (negative, with the signs as we've written them, because loosening the limit can only lower the best cost), or *inactive*, in which case the solution lies in the interior and the constraint can be ignored.
 
 ```problem
 id: tank-price
@@ -302,6 +302,7 @@ params:
 derived:
   fac: 1 - alpha * lam
   x3: fac^3 * x0
+require: abs(x3) < 10
 prompt: |
   Gradient descent with step size $\alpha = {{alpha}}$ is run on $f(x) = \tfrac12 \cdot {{lam}}\,x^2$, starting from $x_0 = {{x0}}$. What is $x$ after three steps?
 answer: x3

@@ -165,7 +165,7 @@ By then the capsule is down to $0.61 \times 7.8 = 4.7\,\text{km/s}$, which is ab
 So the hardest slowing happens 37 km up, in air two hundred times thinner than the air at the ground. And 17 g is more than a crew can tolerate comfortably. Crewed entries are flown at shallower angles, or with lift, to bring the peak down to 3 to 8 g. The interactive figure further on lets you try other angles and other vehicles.
 :::
 
-How far can we trust the model? I made four approximations to get it: a straight path, a constant $\gamma$, no gravity, and a single scale height for the whole atmosphere. For steeper entries, above about 5 degrees, the result agrees with a numerical integration of the full equations to around 10%.
+How far can we trust the model? I made four approximations to get it: a straight path, a constant $\gamma$, no gravity, and a single scale height for the whole atmosphere. For steeper entries, above about 5 degrees, the result agrees with a numerical integration of the full equations to within 10 or 20%.
 
 The shallow entries typical of a return from low orbit, at 1 to 3 degrees, are another matter. There the slowing takes long enough for gravity to bend the path downward as the vehicle loses speed, so it meets the dense air more steeply than it came in, and the true peak is higher than the formula gives. In the calculations behind the interactive figure the true peak is about one and a half times the formula's at 2 degrees, and two to three times it at 1 degree. What does survive is the scaling: the peak deceleration hardly depends on $\beta$.
 
@@ -389,7 +389,7 @@ The figure below integrates the full equations, with gravity and a curved path, 
 
 ## Blunt, lifting and belly-first
 
-Everything so far has assumed a ballistic body, and the numbers were severe. A capsule returning from low orbit at a few degrees gets 8 to 9 g in the ballistic case, which is about what a Soyuz capsule gets on a ballistic descent. There are two ways to do better.
+Everything so far has assumed a ballistic body, and the numbers were severe. A capsule returning from low orbit at a degree or two gets 8 to 9 g in the ballistic case, which is about what a Soyuz capsule gets on a ballistic descent. There are two ways to do better.
 
 The first is to add lift. A capsule whose center of gravity is set a little off its axis flies at a slight angle of attack, and that gives it some lift. The ratio of the lift to the drag is the [[lift-to-drag-ratio]], $L/D$.
 
@@ -454,7 +454,7 @@ solution: |
 
   $$\sin\gamma = \frac{2eH\,a_{lim}}{v_E^2} = \frac{2e \times {{Hm}} \times {{glim}} \times 9.81}{ {{vE}}^2 } = {{s:4}}$$
 
-  so $\gamma = {{gam:3}}^\circ$. The angles that are allowed are small, a degree or a few degrees, which is why entry guidance has to be precise. (A full numerical integration would give a somewhat smaller allowable angle for shallow entries.)
+  so $\gamma = {{gam:3}}^\circ$. The angles that are allowed are small, a degree or a few degrees, which is why entry guidance has to be precise. (Don't lean on the number, though. The formula leaves out gravity and the curve of the Earth, and at angles this shallow both matter. From low orbit the full equations give a peak well above the formula's, as we saw. At lunar-return speed a ballistic path this shallow isn't captured at all, and it skips back out.)
 ```
 
 ```problem

@@ -23,7 +23,7 @@ notes: "Rocket hooks: head pressure at the bottom of a LOX tank at 3 g; mass flo
   compressible flow comes in Propulsion."
 ---
 
-The liquid-oxygen tank of a large rocket holds a column of liquid perhaps 15 meters tall. Sitting on the pad at $1\,g_0$, the liquid at the bottom of that column is at about $1.7\,\text{bar}$ more than the liquid at the top, just from the weight of what's above it. Near the end of the first-stage burn, with the vehicle accelerating at $3\,g_0$ or more, the same column adds about $5\,\text{bar}$ at the bottom. That's five atmospheres, and nobody has pressurized the tank yet.
+The liquid-oxygen tank of a large rocket holds a column of liquid perhaps 15 meters tall. Sitting on the pad at $1\,g_0$, the liquid at the bottom of that column is at about $1.7\,\text{bar}$ more than the liquid at the top, just from the weight of what's above it. Near the end of the first-stage burn, when the [[g-load]] has climbed to 3 or more, the same column adds about $5\,\text{bar}$ at the bottom. That's five atmospheres, and nobody has pressurized the tank yet.
 
 That pressure matters twice over. The tank wall has to hold it. And the pump at the bottom of the tank depends on it, because a pump needs its liquid to arrive at a pressure comfortably above the point where the liquid would start to boil. From the pump on, it's pressure again that drives the liquid down the feed line, through the injector and into the combustion chamber. Following the oxygen along that path takes only three pieces of fluid mechanics, all of them old: how pressure grows with depth, how a liquid speeds up when its pipe narrows, and how pressure gets traded for speed.
 
@@ -138,11 +138,11 @@ The push from below now has two jobs: hold the slab up, and speed it up along wi
 It works the other way too, and that way is a nuisance. During a coast, with the engines off, $n \approx 0$, and the liquid floats around its tank wherever it likes, which may not be over the outlet. So before an upper stage restarts its engines it fires small settling thrusters, called ullage motors, to push the propellant back down over the outlets.
 
 :::example[The bottom of a LOX tank at 3 g]
-A column of liquid oxygen (LOX) stands $15\,\text{m}$ high above the outlet, under an ullage pressure of $3.0\,\text{bar}$ (absolute), in a vehicle accelerating at $3\,g_0$. What is the pressure at the outlet?
+A column of liquid oxygen (LOX) stands $15\,\text{m}$ high above the outlet, under an ullage pressure of $3.0\,\text{bar}$ (absolute), in a vehicle at a g-load of $n = 3$. What is the pressure at the outlet?
 
 ---
 
-This is the tank from the start of the lesson, where I said the column adds about 5 bar at $3\,g_0$, so we should land near 8 bar.
+This is the tank from the start of the lesson, where I said the column adds about 5 bar at a g-load of 3, so we should land near 8 bar.
 
 The column's contribution is called the head, and with $g$ replaced by $n g_0$ it's $\rho\,(n g_0)\,h = 1141\times3\times9.807\times15 = 5.04\times10^5\,\text{Pa} = 5.04\,\text{bar}$. Add the ullage pressure pushing on the surface: $p = 3.0 + 5.04 = 8.0\,\text{bar}$, as expected.
 
@@ -164,11 +164,11 @@ derived:
   head: rho * n * g0 * h / 1e5
   p: pu + head
 prompt: |
-  A tank of {{fluid}} ($\rho = {{rho}}\,\text{kg/m}^3$) has ${{h}}\,\text{m}$ of liquid above the outlet and an ullage pressure of ${{pu}}\,\text{bar}$. What is the pressure at the outlet when the vehicle is accelerating at ${{n}}\,g_0$? Answer in bar.
+  A tank of {{fluid}} ($\rho = {{rho}}\,\text{kg/m}^3$) has ${{h}}\,\text{m}$ of liquid above the outlet and an ullage pressure of ${{pu}}\,\text{bar}$. What is the pressure at the outlet when the vehicle's g-load is $n = {{n}}$ (an accelerometer on board reads ${{n}}\,g_0$)? Answer in bar.
 answer: p
 unit: bar
 solution: |
-  In the accelerating tank the effective gravity is $n g_0$, so the head is $\rho (n g_0) h = ({{rho}})({{n}}\times9.807)({{h}}) = {{head:3}}\,\text{bar}$.
+  At a g-load of $n$ the effective gravity is $n g_0$, so the head is $\rho (n g_0) h = ({{rho}})({{n}}\times9.807)({{h}}) = {{head:3}}\,\text{bar}$.
 
   The ullage gas pushes on the surface as well, so we add its pressure: $p = {{pu}} + {{head:3}} = {{p:3}}\,\text{bar}$.
 ```

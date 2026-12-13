@@ -198,6 +198,7 @@ derived:
   R: 1 / hg + tmm / 1000 / 320 + 1 / hc
   q: (Taw - Tc) / R
   Twg: Taw - q / hg
+require: Twg < 1100
 prompt: |
   A copper-alloy chamber wall ($k = 320\,\text{W/(m·K)}$) is ${{tmm}}\,\text{mm}$ thick. On the gas side, $T_{aw} = {{Taw}}\,\text{K}$ and $h_g = {{hg}}\,\text{W/(m}^2\text{K)}$. On the coolant side, $T_{cool} = {{Tc}}\,\text{K}$ and $h_c = {{hc}}\,\text{W/(m}^2\text{K)}$. What is the temperature of the wall on the gas side, in kelvin?
 answer: Twg
@@ -290,6 +291,7 @@ params:
   cp: {choice: [2.1, 3.5, 14]}
 derived:
   dT: Q * 1e6 / (mc * cp * 1000)
+require: dT < 300
 prompt: |
   A cooling jacket absorbs ${{Q}}\,\text{MW}$. The coolant flows at ${{mc}}\,\text{kg/s}$ and has $c_p = {{cp}}\,\text{kJ/(kg·K)}$. By how much does its temperature rise?
 answer: dT

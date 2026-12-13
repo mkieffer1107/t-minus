@@ -74,7 +74,7 @@ The engines are the odd ones out. Their mass follows the thrust, not the propell
 
 $$m_s = a\,m_p + b, \qquad a = 3\cdot\frac{2\,p\,\rho_w}{\sigma_\text{allow}\,\rho_\text{prop}} + 0.03, \qquad b = \frac{N F}{120\,g_0}$$
 
-So $a$ is the metric tons of structure that come with each metric ton of propellant, and $b$ is the engines. The dry mass is a straight line in the propellant, and a straight line we can put into the rocket equation and solve exactly.
+So $a$ is the metric tons of structure that come with each metric ton of propellant, and $b$ is the engines. The dry mass is a straight line in the propellant, and a straight line we can put into the rocket equation and solve exactly. (One detail for when you check the workbook by hand: the thrust you enter for the first stage is its sea-level thrust, and the workbook weighs those engines by their vacuum thrust, about 1.1 times as much, so its first-stage $b$ is 10% larger than this formula gives.)
 
 ## Sizing one stage
 

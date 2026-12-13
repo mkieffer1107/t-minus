@@ -85,6 +85,8 @@ derived:
   ideal: ve * ln(ratio)
   loss: g0 * tb
   net: ideal - loss
+  psi: isp * (1 - 1 / ratio) / tb
+require: psi > 1.2
 prompts:
   - |
     A sounding rocket with $I_{sp} = {{isp}}\,\text{s}$ and mass ratio ${{ratio}}$ burns for ${{tb}}\,\text{s}$ straight up. Leaving out drag, how fast is it going at burnout? (Take $g = 9.81\,\text{m/s}^2$ for the whole burn.)

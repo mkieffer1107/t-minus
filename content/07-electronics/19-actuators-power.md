@@ -308,6 +308,7 @@ derived:
   Rt: n * r / 1000
   drop: I * Rt
   V: n * E - drop
+require: E - I * r / 1000 >= 3
 prompt: |
   A ${{n}}$S LiPo pack has cells at an open-circuit voltage of ${{E}}\,\text{V}$, each with ${{r}}\,\text{m}\Omega$ of internal resistance. What is the pack's terminal voltage while it delivers ${{I}}\,\text{A}$?
 answer: V

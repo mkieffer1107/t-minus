@@ -354,7 +354,7 @@ Check it on the booster. Its $\beta$ is $28{,}000/(1.0 \times 10.5) \approx 2{,}
 | Falcon 9 first stage, engines first | 2,700 |
 | Ballistic-missile warhead | 10,000 |
 
-These numbers span four orders of magnitude, and so does what the bodies do. The capsule under its parachutes comes down at 7 m/s, which is what the formula gives for $\beta = 3$ at sea level. The warhead is still hypersonic when it reaches the ground.
+These numbers span more than three orders of magnitude, and the bodies behave as differently as that suggests. The capsule under its parachutes comes down at 7 m/s, which is what the formula gives for $\beta = 3$ at sea level. The warhead is still hypersonic when it reaches the ground.
 
 :::rule[Larger vehicles have larger β]
 Scale a vehicle up by a factor $k$, keeping its shape, and its mass grows as $k^3$ while its area grows as $k^2$, so $\beta$ grows as $k$. A 70-meter launcher loses about 1% of its Δv to drag, and a model rocket of the same shape can lose half its altitude, for just this reason. It's also why a vehicle that wants drag, such as Starship on its return, turns broadside to the flow.

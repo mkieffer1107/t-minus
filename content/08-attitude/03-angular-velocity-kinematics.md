@@ -323,6 +323,8 @@ derived:
   beta: rad(w * dt)
   wq: 1 / sqrt(1 + beta ^ 2 / 4)
   ang: 2 * atan(beta / 2)
+  bdeg: w * dt
+  errrad: beta - ang
   errdeg: deg(beta - ang)
 prompt: |
   A crude flight program propagates attitude with one explicit Euler step of $\dot q = \tfrac12 q\otimes[0,\boldsymbol\omega]$ and then renormalizes. Starting from $q = [1, 0, 0, 0]$, the vehicle rolls at a constant ${{w}}\,°/\text{s}$ for one step of ${{dt}}\,\text{s}$. By how many degrees does the propagated attitude fall short of the true roll angle?
@@ -335,13 +337,13 @@ hints:
   - |
     Renormalizing doesn't change the ratio of the vector part to the scalar part, and that ratio is $\tan(\text{angle}/2)$.
 solution: |
-  First, what should have happened. The vehicle rolls at ${{w}}\,°/\text{s}$ for ${{dt}}\,\text{s}$, so the true roll in one step is $\beta = {{w}}\times{{dt}}\,° = {{beta:4}}\,\text{rad}$.
+  First, what should have happened. The vehicle rolls at ${{w}}\,°/\text{s}$ for ${{dt}}\,\text{s}$, so the true roll in one step is $\beta = {{w}}\times{{dt}} = {{bdeg}}° = {{beta:6}}\,\text{rad}$. (We're about to subtract two nearly equal angles, so keep plenty of digits.)
 
   Now what the program does. One [Euler step](lesson:numerical-integration) from the identity adds $\Delta t$ times the rate there, $\tfrac12[1, \mathbf 0]\otimes[0, \boldsymbol\omega] = [0, \tfrac12\boldsymbol\omega]$, so $q_1 = [1,\ \tfrac12\beta,\ 0,\ 0]$. That isn't a unit quaternion. Renormalizing divides both parts by the same number, which leaves their ratio alone, and for a turn by $\alpha$ that ratio is $\sin(\alpha/2)/\cos(\alpha/2) = \tan(\alpha/2)$. So the angle the program ends up storing satisfies $\tan(\alpha/2) = \beta/2$:
 
-  $$\alpha = 2\arctan({{beta:4}}/2) = {{ang:5}}\,\text{rad}$$
+  $$\alpha = 2\arctan({{beta:6}}/2) = {{ang:7}}\,\text{rad}$$
 
-  The shortfall is $\beta - \alpha = {{errdeg:3}}°$ per step. To see how it scales, expand the arctangent for a small argument, $\arctan x \approx x - x^3/3$, which gives $\alpha \approx \beta - \beta^3/12$. So the shortfall is about $\beta^3/12$, and halving the step cuts it eightfold on each step (and fourfold over a fixed stretch of flight, which then takes twice as many steps). That's why flight software uses the exact, trigonometric increment, or a fast update rate.
+  The shortfall is $\beta - \alpha = {{errrad:3}}\,\text{rad} = {{errdeg:3}}°$ per step. To see how it scales, expand the arctangent for a small argument, $\arctan x \approx x - x^3/3$, which gives $\alpha \approx \beta - \beta^3/12$. So the shortfall is about $\beta^3/12$, and halving the step cuts it eightfold on each step (and fourfold over a fixed stretch of flight, which then takes twice as many steps). That's why flight software uses the exact, trigonometric increment, or a fast update rate.
 ```
 
 ```problem

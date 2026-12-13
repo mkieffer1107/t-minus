@@ -190,6 +190,7 @@ derived:
   east: nz * sind(th)
   north: cosd(th)
   down: -rise
+  cz: -ny
 prompt: |
   A rocket's nose points north, $\mathbf v_b = (1, 0, 0)$ in north–east–down axes. It is rotated by ${{th}}^\circ$ about the axis $\hat{\mathbf n} = (0, {{ny}}, {{nz}})$. How far does the nose tip *rise*, as a fraction of its length (that is, what is minus its "down" component afterward)?
 answer: rise
@@ -200,7 +201,7 @@ hints:
 solution: |
   The axis has no north component and the nose points north, so $\hat{\mathbf n}\cdot\mathbf v = 0$. The last term of Rodrigues' formula drops out and we're left with $\mathbf v' = \mathbf v\cos\theta + (\hat{\mathbf n}\times\mathbf v)\sin\theta$. We need the cross product:
 
-  $$\hat{\mathbf n}\times\mathbf v = (0, {{ny}}, {{nz}})\times(1, 0, 0) = (0,\ {{nz}},\ -{{ny}})$$
+  $$\hat{\mathbf n}\times\mathbf v = (0, {{ny}}, {{nz}})\times(1, 0, 0) = (0,\ {{nz}},\ {{cz}})$$
 
   Put the two pieces together with $\theta = {{th}}^\circ$ and $\mathbf v' = ({{north:3}},\ {{east:3}},\ {{down:3}})$. The down component is ${{down:3}}$, and rising is the opposite of going down, so the nose rises by ${{rise:3}}$ of its length. (A negative answer means it dips.) If you expand $q\otimes[0,\mathbf v]\otimes q^*$ term by term you'll get the same three numbers, with a good deal more work.
 ```

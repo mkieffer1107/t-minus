@@ -34,7 +34,7 @@ The barometer measures altitude directly, but its readings jitter by a meter or 
 
 The accelerometer has the opposite problem. Its reading is smooth and quick, but to get altitude from it we have to integrate twice, and any small error gets integrated along with it. A bias, a constant offset $b$ of only $0.05\,\text{m/s}^2$, becomes a velocity error $bt$ and an altitude error $\tfrac12 b t^2$, which is $2.5\,\text{m}$ after 10 seconds and 90 m after a minute. Unlike the barometer's jitter, it doesn't average away, and it keeps on growing.
 
-In 1960 Rudolf Kálmán published a recipe for combining sensors like these optimally, and within a few years a version of it was navigating Apollo to the Moon. We built the one-dimensional filter in [the last lesson](lesson:estimation-filters). Here it grows into matrices, because we want the altitude and the velocity at once, and with the matrices comes something that looks at first as if it shouldn't work: the barometer, which measures only altitude, ends up correcting the velocity as well.
+In 1960 Rudolf Kálmán published a recipe for combining sensors like these optimally, and within a decade a version of it was navigating Apollo to the Moon. We built the one-dimensional filter in [the last lesson](lesson:estimation-filters). Here it grows into matrices, because we want the altitude and the velocity at once, and with the matrices comes something that looks at first as if it shouldn't work: the barometer, which measures only altitude, ends up correcting the velocity as well.
 
 ## The model: state, dynamics, measurement
 
@@ -262,7 +262,6 @@ require: abs(y) > 0.4
 prompt: |
   After prediction, an altitude and velocity filter has $P^-_{hh} = {{mhh}}\,\text{m}^2$ and $P^-_{hv} = {{mhv}}\,\text{m}^2/\text{s}$. The barometer ($R = {{R}}\,\text{m}^2$) reads ${{y}}\,\text{m}$ away from the predicted altitude (positive means higher). By how much does the filter change its velocity estimate, in m/s? Give the sign.
 answer: dv
-abs: 0.005
 unit: m/s
 hints:
   - The innovation's variance is $S = P^-_{hh} + R$, and the velocity gain is $K_v = P^-_{vh}/S$. (The matrix is symmetric, so $P^-_{vh} = P^-_{hv}$.)

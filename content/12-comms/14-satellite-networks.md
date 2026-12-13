@@ -58,7 +58,7 @@ So a broadband constellation has three kinds of link: user links between the sat
 
 ## Spot beams and reuse
 
-From 550 km a single satellite can see a circle of ground nearly 2,000 km across. That's far too big for one beam, because everyone inside a beam shares its spectrum, and with one beam for that whole circle each user would get a sliver. So the satellite's phased arrays make many narrow beams instead, each a [[spot-beam]] lighting a small cell on the ground.
+From 550 km a single satellite can serve a circle of ground nearly 2,000 km across. That's far too big for one beam, because everyone inside a beam shares its spectrum, and with one beam for that whole circle each user would get a sliver. So the satellite's phased arrays make many narrow beams instead, each a [[spot-beam]] lighting a small cell on the ground.
 
 How narrow can a beam be? Think first about what it ought to depend on. A bigger antenna makes a tighter beam, but "bigger" has to mean bigger compared with the wavelength, since that's the only length the wave knows about. And a beam spreads out at a fixed angle, so the patch it lights grows in proportion to how far away the ground is, which brings in the altitude. [The antennas lesson](lesson:antennas) gave us the angle. The [[beamwidth]] of an aperture $D$ across, at wavelength $\lambda$, is about
 
@@ -435,7 +435,7 @@ solution: |
 
   $$m_p = m\left(1 - e^{-\Delta v/v_e}\right) = {{m}}\times\left(1 - e^{-{{dv:3}}/{{ve:4}}}\right) = {{mp:3}}\,\text{kg}$$
 
-  That's one percent of the satellite's mass or less, a small price for leaving the orbit clear.
+  That's about one percent of the satellite's mass or less, a small price for leaving the orbit clear.
 ```
 
 :::recap

@@ -339,7 +339,7 @@ solution: |
 ```
 
 :::recap
-- A wave obeys $c = f\lambda$, and each photon carries $hf$, so an optical photon carries about $10^4$ times the energy of an X-band photon.
+- A wave obeys $c = f\lambda$, and each photon carries $hf$, so an optical photon carries about $2\times10^4$ times the energy of an X-band photon.
 - The band letters (L, S, C, X, Ku, Ka) and optical 1550 nm trade beam width, available spectrum, atmospheric loss and pointing difficulty. Higher bands give narrower beams and more spectrum, at the price of rain fade and harder pointing.
 - Isotropic spreading gives $S = P/(4\pi r^2)$, and every doubling of distance costs 6 dB.
 - Decibels turn multiplication into addition. A ratio is $10\log_{10}$ of the power ratio; dBW is relative to 1 W, dBm to 1 mW, and $0\,\text{dBW} = 30\,\text{dBm}$.

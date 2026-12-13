@@ -150,6 +150,7 @@ prompt: |
   A pitch loop must settle to within 2% in ${{ts}}\,\text{s}$ and overshoot a step by no more than ${{Mp}}\%$. Place a pair of dominant poles that just meets both specifications. What natural frequency $\omega_n$ do they have?
 answer: wn
 unit: rad/s
+tolerance: 0.03
 hints:
   - The settling time fixes the real part, $\sigma = -4/t_s$.
   - The overshoot fixes $\zeta$. Inverting $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ gives $\zeta = -\ln M_p/\sqrt{\pi^2 + \ln^2 M_p}$. Then $\omega_n = |\sigma|/\zeta$.
@@ -240,7 +241,7 @@ solution: |
 
 Finding the roots of a cubic by hand is tedious, and most of the time we don't need them. We want to know whether any of them lie on the right, and which gains keep them all on the left. The [[routh-hurwitz-criterion]] answers both questions from the coefficients alone, without ever solving for a root.
 
-The first test costs nothing. Suppose all the roots are in the left half-plane. A real root at $-a$ with $a > 0$ gives a factor $(s + a)$, and a complex pair on the left gives a factor $(s^2 + bs + c)$ with $b, c > 0$ (a pair at $-\alpha \pm j\beta$ multiplies out to $s^2 + 2\alpha s + \alpha^2 + \beta^2$). Multiply any number of such factors together and every coefficient you get is a sum of products of positive numbers, so every coefficient is positive. Turned around: if a coefficient is missing or negative, the system is unstable, and we can say so at a glance.
+The first test costs nothing. Suppose all the roots are in the left half-plane. A real root at $-a$ with $a > 0$ gives a factor $(s + a)$, and a complex pair on the left gives a factor $(s^2 + bs + c)$ with $b, c > 0$ (a pair at $-\alpha \pm j\beta$ multiplies out to $s^2 + 2\alpha s + \alpha^2 + \beta^2$). Multiply any number of such factors together and every coefficient you get is a sum of products of positive numbers, so every coefficient is positive. Turned around: if a coefficient is missing or negative, the roots can't all be on the left, so the system isn't stable, and we can say so at a glance.
 
 For a quadratic $a_2s^2 + a_1s + a_0$ with $a_2 > 0$ the converse holds too, and positive coefficients are enough. Divide through by $a_2$ and compare with $(s - r_1)(s - r_2) = s^2 - (r_1 + r_2)\,s + r_1r_2$: the two roots multiply to $a_0/a_2$ and add to $-a_1/a_2$. If the roots are real, their product is positive, so they have the same sign, and their sum is negative, so both are negative. If they're complex, their common real part is half the sum, $-a_1/2a_2$, which is negative.
 

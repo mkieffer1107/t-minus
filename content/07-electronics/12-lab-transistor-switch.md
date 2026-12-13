@@ -37,7 +37,7 @@ For the bench cards you'll need:
 - a breadboard, jumper wires and the 5 V supply from the [bench basics lab](lesson:lab-bench-basics) (I'll assume an Arduino-class board on USB),
 - an NPN transistor, a **2N3904** or **2N2222** (TO-92 package),
 - a logic-level N-MOSFET, an **IRLZ44N** or any MOSFET whose datasheet gives $R_{DS(on)}$ at $V_{GS} = 4.5\,\text{V}$ or lower,
-- resistors of $220\,\Omega$, $330\,\Omega$, $4.7\,\text{k}\Omega$, $100\,\text{k}\Omega$ and $470\,\text{k}\Omega$ (or $1\,\text{M}\Omega$), and a $10\,\text{k}\Omega$ potentiometer,
+- resistors of $220\,\Omega$ (two of them), $330\,\Omega$, $4.7\,\text{k}\Omega$, $100\,\text{k}\Omega$ and $470\,\text{k}\Omega$ (or $1\,\text{M}\Omega$), and a $10\,\text{k}\Omega$ potentiometer,
 - a green or red LED, a **1N4007** diode, and a small DC hobby motor (3 to 6 V),
 - a separate supply for the motor, either 4 × AA cells (about 6 V) or a USB breadboard power module, so that the motor's current and its electrical noise stay off the microcontroller's 5 V pin,
 - a digital multimeter.
@@ -229,7 +229,7 @@ Take out the 100 kΩ pull-down, touch the gate jumper to 5 V, and then pull the 
 
 ---
 
-It usually stays on. The gate is a capacitor of a few nanofarads with almost no leakage, so it keeps the charge you gave it, and the MOSFET stays on with nothing driving it. Touch the gate with a finger and it may turn off, or flicker, as leakage through your body and pickup from the building's AC wiring push the charge around.
+It usually stays on. The gate is a capacitor of a few nanofarads with almost no leakage, so it keeps the charge you gave it, and the MOSFET stays on with nothing driving it. Touch the gate with a finger and it may turn off, or flicker, as leakage through your body and pickup from the building's AC wiring push the charge around. (Touch the GND rail first, though. A static charge from your body, dumped into the gate, can puncture its thin oxide.)
 
 On a flight board, a gate left floating like this is a valve that opens while the microcontroller is resetting. That's what the pull-down is for.
 :::

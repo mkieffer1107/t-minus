@@ -353,7 +353,7 @@ General relativity makes a clock higher in a gravitational potential run fast. I
 
 $$\frac{\mu}{c^2}\left(\frac{1}{R_E} - \frac{1}{r}\right) = 5.3\times10^{-10} \quad\Rightarrow\quad 45.7\,\mu\text{s/day}.$$
 
-The two pull in opposite directions, and gravity wins by a factor of about six. The net effect is about +38 µs per day: the satellite clock runs fast by 4.5 parts in $10^{10}$. That sounds negligible until you multiply by $c$. Thirty-eight microseconds of light travel is 11.5 km, and that much ranging error would pile up every day if nothing corrected it. (I've ignored the Earth's rotation, which moves the ground clock too; it changes the answer by only about a tenth of a microsecond a day.)
+The two pull in opposite directions, and gravity wins by a factor of about six. The net effect is about +38 µs per day: the satellite clock runs fast by 4.5 parts in $10^{10}$. That sounds negligible until you multiply by $c$. Thirty-eight microseconds of light travel is 11.4 km, and that much ranging error would pile up every day if nothing corrected it. (I've ignored the Earth's rotation, which moves the ground clock too; it changes the answer by only about a tenth of a microsecond a day.)
 
 So the correction is built in. Each satellite's oscillator is deliberately set slightly slow on the ground, by exactly this fractional offset, so that it keeps the right rate in orbit; this is the [[relativistic-clock-correction]]. A small remaining term, due to the slight eccentricity of each orbit, is applied by the receiver.
 

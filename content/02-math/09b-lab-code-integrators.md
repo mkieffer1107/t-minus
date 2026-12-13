@@ -588,7 +588,7 @@ hints:
 ```
 ::::
 
-There are the lesson's numbers, from your own code. Euler's altitude climbs on every orbit, by roughly 900 km in the first and somewhat less in each one after, as the growing orbit slows the satellite down. RK4 at 10 s prints a radius change of a fraction of a millimeter. At 60 s its energy falls by almost exactly the same amount on every orbit, and that steady drift is what matters over months of simulated time.
+There are the lesson's numbers, from your own code. Euler's altitude climbs on every orbit, by roughly 900 km in the first and by less in each one after (about 800 km in the second and 300 km in the third), as the growing orbit slows the satellite down. RK4 at 10 s prints a radius change of a fraction of a millimeter. At 60 s its energy falls by almost exactly the same amount on every orbit, and that steady drift is what matters over months of simulated time.
 
 ## Measuring the order of accuracy
 

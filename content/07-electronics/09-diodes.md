@@ -85,7 +85,7 @@ For $n = 1$, how much does the voltage have to rise to multiply the current by t
 
 ---
 
-Well into forward bias the exponential is enormous, so we can ignore the $-1$. A factor of ten in current needs $e^{\Delta V/V_T} = 10$. Take the logarithm of both sides and $\Delta V = V_T \ln 10 \approx 59.6\,\text{mV}$. That's about 60 mV for each decade of current.
+Well into forward bias the exponential is enormous, so we can ignore the $-1$. A factor of ten in current needs $e^{\Delta V/V_T} = 10$. Take the logarithm of both sides and $\Delta V = V_T \ln 10 \approx 59.5\,\text{mV}$. That's about 60 mV for each decade of current.
 
 From $1\,\text{mA}$ to $100\,\text{mA}$ is two decades, so the voltage rises by only $0.12\,\text{V}$. The simulator's diode ($I_s = 10\,\text{fA}$, $n = 1$) sits at $0.655\,\text{V}$ at $1\,\text{mA}$ and at $0.774\,\text{V}$ at $100\,\text{mA}$. A hundredfold change in current moves the voltage by about 20%, so a conducting diode behaves almost like a fixed voltage.
 :::
@@ -107,6 +107,7 @@ prompts:
     A conducting diode was passing ${{i1}}\,\text{mA}$, and the voltage across it is raised by ${{dv}}\,\text{mV}$. Take $n = 1$ and $V_T = 25.85\,\text{mV}$. What is the new current, in mA?
 answer: i2
 unit: mA
+tolerance: 0.04
 hints:
   - Well into forward bias the $-1$ doesn't matter, so $I \propto e^{V/V_T}$.
   - The ratio of the two currents is $e^{\Delta V / V_T}$.
@@ -166,7 +167,7 @@ Ten microamps out of nine milliamps. The constant-drop answer stands, and this i
 
 ::widget{name="circuit-lab" circuit="led-resistor"}
 
-Set R1 to 330 Ω and check the example. You should see about 9.4 mA, with 1.90 V across the red LED. Now switch the color to blue. The blue LED takes 3.0 V, which leaves 2 V for the resistor instead of 3.1 V, and the current drops to about 6.1 mA. Then drag R1 over its whole range and keep an eye on the LED voltage. It moves by about a tenth of a volt while the current changes tenfold, which is the 60 mV per decade again, doubled by the LED's $n$.
+Set R1 to 330 Ω and check the example. You should see about 9.4 mA, with 1.90 V across the red LED. Now switch the color to blue. The blue LED takes 3.0 V, which leaves 2 V for the resistor instead of 3.1 V, and the current drops to about 6.1 mA. Then drag R1 over its whole range and keep an eye on the LED voltage. From 10 kΩ down to 47 Ω the current grows nearly two-hundredfold, and the LED voltage rises by only 0.27 V. That's about 0.12 V for each tenfold change in current, which is the 60 mV per decade again, doubled by the LED's $n$.
 
 :::think
 Suppose we want a blue LED ($V_F \approx 3.0\,\text{V}$) at 10 mA on a 3.3 V board. What resistor does the formula give, and why is the design fragile?
@@ -263,6 +264,7 @@ derived:
   vdc: vpk - 0.7
   il: vdc / rl
   dv: il / (f * c * 1e-6)
+require: dv < 0.25 * vdc
 prompt: |
   A half-wave rectifier with a ${{c}}\,\mu\text{F}$ smoothing capacitor has an input that peaks at ${{vpk}}\,\text{V}$, at ${{f}}\,\text{Hz}$. The load is ${{rl}}\,\Omega$. Use a 0.7 V diode drop, take the load current as constant at its peak value, and estimate the peak-to-peak ripple.
 answer: dv

@@ -39,7 +39,7 @@
   term: Molniya orbit
   kind: term
   short: |
-    A highly elliptical 12-hour orbit ($e \approx 0.74$) inclined at 63.4°, with its apogee high over the northern hemisphere, where the satellite spends about nine hours of each orbit.
+    A highly elliptical 12-hour orbit ($e \approx 0.74$) inclined at 63.4°, with its apogee high over the northern hemisphere, where the satellite spends about eight hours of each orbit.
   long: |
     A period of half a sidereal day gives $a = 26{,}562$ km, and a perigee near 600 km altitude then puts the apogee near 39,800 km. The inclination is the [[critical-inclination]], at which $J_2$ does not rotate the line of apsides, so the apogee stays over the northern hemisphere. The Soviet Union developed the orbit for communications at latitudes where GEO satellites sit too low in the sky.
   see: [critical-inclination, keplers-second-law]

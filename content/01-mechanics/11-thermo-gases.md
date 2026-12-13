@@ -40,7 +40,7 @@ You know the [[ideal-gas-law]] from chemistry in this form:
 
 $$pV = n\,R_u\,T$$
 
-Here $n$ is the number of moles and $R_u = 8.314\,\text{J/(mol·K)}$ is the universal gas constant. It holds well for a gas at moderate pressure, far from condensing, which covers most of the gases in this course. Two cautions from [the fluids lesson](lesson:fluids) carry over: the temperature has to be absolute, in kelvin, and so does the pressure, absolute and not gauge.
+Here $n$ is the number of moles and $R_u = 8.314\,\text{J/(mol·K)}$ is the universal gas constant. It holds well for a gas at moderate pressure, far from condensing, which covers most of the gases in this course. Two cautions: the temperature has to be absolute, in kelvin, and so does the pressure, absolute and not gauge, as [the fluids lesson](lesson:fluids) warned.
 
 Engineers count kilograms, though, not moles, so let's rewrite the law in kilograms. The mass of $n$ moles is $m = nM$, where $M$ is the molar mass in kg/mol. (Tables give it in g/mol, so nitrogen's $28.01\,\text{g/mol}$ is $0.02801\,\text{kg/mol}$, and that factor of a thousand is easy to forget.) Put $n = m/M$ into the law:
 

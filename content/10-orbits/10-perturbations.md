@@ -82,7 +82,7 @@ solution: |
 
 ## The bulge that turns orbits
 
-The Earth spins once a day, and so it's flattened: its equatorial radius is 6,378 km and its polar radius 21 km less. That leaves a slight ring of extra mass around the equator, and a satellite in low orbit passes a few hundred kilometers above it about fifteen times a day.
+The Earth spins once a day, and so it's flattened: its equatorial radius is 6,378 km and its polar radius 21 km less. That leaves a slight ring of extra mass around the equator, and a satellite in low orbit passes a few hundred kilometers above it twice on every lap, about thirty times a day.
 
 The gravity of a body that isn't a perfect sphere is written as the point-mass pull plus a series of corrections, and for the Earth the first and by far the largest is the one for the flattening. Its size is a pure number, $J_2 = 1.0826\times10^{-3}$, and the bulge's effect on orbits is called the [[j2-perturbation]] after it. So what does it do?
 
@@ -220,7 +220,7 @@ derived:
   dpd: deg(wdot) * 86400
   yr: dpd * 365.25
 prompt: |
-  A Molniya-type orbit has $a = 26{,}560\,\text{km}$ and $e = {{e}}$, but by mistake it was launched at $i = {{i}}°$ instead of $63.4°$. How fast does its argument of perigee drift, in degrees per day? ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6378\,\text{km}$, $J_2 = 1.0826\times10^{-3}$.)
+  A Molniya-type orbit has $a = 26{,}560\,\text{km}$ and $e = {{e}}$, but by mistake it was launched at $i = {{i}}°$ instead of $63.4°$. How fast does its argument of perigee drift, in degrees per day? Give a positive number if the perigee moves forward, in the direction of flight, and a negative one if it moves backward. ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6378\,\text{km}$, $J_2 = 1.0826\times10^{-3}$.)
 answer: dpd
 unit: °/day
 tolerance: 0.03

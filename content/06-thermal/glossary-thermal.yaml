@@ -10,7 +10,7 @@
   term: conduction
   kind: term
   short: |
-    Heat transfer through a solid or a still fluid by molecular collisions, with no bulk motion of the material. It is driven by a temperature gradient and described by Fourier's law.
+    Heat transfer through a solid or a still fluid by molecular collisions (and, in a metal, by its free electrons), with no bulk motion of the material. It is driven by a temperature gradient and described by Fourier's law.
   long: |
     For steady flow through a flat wall, $\dot Q = kA\,\Delta T/L$, and the conduction resistance is $R = L/(kA)$. In a vacuum, conduction is the only mode that moves heat through structure.
   see: [thermal-conductivity, thermal-resistance]
@@ -165,7 +165,7 @@
   term: heat rejection
   kind: term
   short: |
-    Removing a spacecraft's waste heat from the vehicle. In vacuum this can be done only by radiating the heat to space, so every watt consumed must eventually leave as infrared.
+    Removing a spacecraft's waste heat from the vehicle. In vacuum this can be done only by radiating the heat to space, so nearly every watt consumed must eventually leave as infrared (the exception is power beamed away, such as an antenna's radio waves).
   see: [radiator]
 
 - id: radiator

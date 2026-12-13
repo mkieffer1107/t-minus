@@ -302,6 +302,7 @@ derived:
   cfs: cfv - pen
   isps: cs * cfs / g0
   ispv: cs * cfv / g0
+require: eps < 40 || pc >= 150
 prompt: |
   A methane–oxygen engine with $c^* = {{cs}}\,\text{m/s}$ has a nozzle with $\varepsilon = {{eps}}$, whose vacuum thrust coefficient is ${{cfv}}$. It runs at $p_c = {{pc}}\,\text{bar}$. What is its sea-level [[sea-level-isp|specific impulse]]?
 answer: isps
@@ -341,7 +342,7 @@ The figure is a small parametric model of this kind. It shows a thrust chamber a
 
 ::widget{name="nozzle-bench"}
 
-Set the expansion ratio to the value from your workbook. I should warn you that the two won't agree exactly. The figure treats the exhaust as a generic gas with $\gamma = 1.2$, as the nozzle lessons did, so its thrust coefficient differs a little from the workbook's value for methane and oxygen. And its divergence loss is a rough estimate: real bells lose less.
+Set the expansion ratio to the value from your workbook. I should warn you that the two won't agree exactly. The figure treats the exhaust as a generic gas with $\gamma = 1.2$, as the nozzle lessons did, so its thrust coefficient differs a little from the workbook's value for methane and oxygen. And its divergence loss is a rough estimate.
 
 Now try the bell length. A bell of about 80% is the usual compromise. It's a fifth shorter than the cone, and lighter, and it loses no more thrust to divergence than the cone does.
 

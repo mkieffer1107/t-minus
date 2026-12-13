@@ -252,7 +252,7 @@ Use the Falcon 9 reference numbers, with an average exhaust velocity for the fir
 
 | | Propellant | Dry mass | Average $v_e$ |
 |---|:--:|:--:|:--:|
-| Stage 1 | 411 t | 25.6 t | $300 \times 9.81 = 2{,}942\,\text{m/s}$ |
+| Stage 1 | 411 t | 25.6 t | $300 \times 9.807 = 2{,}942\,\text{m/s}$ |
 | Stage 2 | 107.5 t | 4.0 t | $3{,}413\,\text{m/s}$ |
 
 Assume both missions need the same total ideal $\Delta v$, and that recovery adds an unburned mass $m_r$ to stage 1 at separation. What $m_r$ turns 22.8 t of payload into 17.5 t?

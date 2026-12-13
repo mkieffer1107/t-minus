@@ -113,6 +113,7 @@ derived:
   Fmin: Fmax * 1000 * thr / 100
   W: mkg * g0
   acc: (Fmin - W) / mkg
+require: abs(acc) > 0.05
 prompts:
   - |
     A vehicle is coming in to land on one engine, and its mass is ${{m}}$ {{unit}}. The engine gives ${{Fmax}}\,\text{kN}$ at full thrust and can be throttled down to ${{thr}}\%$. With the engine at minimum throttle and pointing straight down, what is the vehicle's vertical acceleration, in m/s², taking upward as positive?
@@ -235,7 +236,7 @@ derived:
   alpha: tau / I
   adeg: deg(alpha)
 prompt: |
-  During a hover the test rocket runs at ${{thr}}\%$ throttle (30 kN maximum) with its engine deflected by ${{d}}°$. The gimbal is 3.0 m behind the center of mass, and the pitch moment of inertia is ${{I}}\,\text{kg·m}^2$. What pitch angular acceleration results, in degrees per second squared?
+  In flight the test rocket runs at ${{thr}}\%$ throttle (30 kN maximum) with its engine deflected by ${{d}}°$. The gimbal is 3.0 m behind the center of mass, and the pitch moment of inertia is ${{I}}\,\text{kg·m}^2$. What pitch angular acceleration results, in degrees per second squared?
 answer: adeg
 unit: °/s²
 hint: Find the torque $F l \sin\delta$, then $\ddot\theta = \tau / I$, and convert from radians to degrees at the end.

@@ -129,7 +129,7 @@ $$v_\text{rot} = \omega_E R \cos\varphi, \qquad \omega_E = \frac{2\pi}{86{,}164\
 At the equator that's $2\pi \times 6{,}378{,}000\,\text{m} / 86{,}164\,\text{s} = 465\,\text{m/s}$, and at Cape Canaveral, multiplied by $\cos 28.5° = 0.879$, it's $409\,\text{m/s}$. The rocket gets this velocity for nothing just by sitting there. But it changes the sum we have to do, because what the rocket has to *add* is the inertial velocity it needs minus the velocity it already has. Both are vectors, and they don't point the same way, so the subtraction has to be done as vectors.
 
 :::example[What the rocket actually flies to reach the ISS]
-At insertion into a 400 km orbit, a vehicle bound for the ISS needs an inertial speed of $7.669\,\text{km/s}$ at azimuth $44.92°$. The Earth's surface at the Cape moves east at $0.409\,\text{km/s}$. What speed and azimuth must the vehicle reach *relative to the ground*?
+At insertion into a 400 km orbit, a vehicle bound for the ISS needs an inertial speed of $7.669\,\text{km/s}$ at azimuth $44.925°$. The Earth's surface at the Cape moves east at $0.409\,\text{km/s}$. What speed and azimuth must the vehicle reach *relative to the ground*?
 
 ---
 
@@ -137,15 +137,15 @@ What should we expect? Only part of the required velocity points east, so the gr
 
 To subtract two vectors that point in different directions, the easy way is to work in components. Split the inertial velocity into its local east and north parts:
 
-$$v_E = 7.669\sin 44.92° = 5.414\,\text{km/s}, \qquad v_N = 7.669\cos 44.92° = 5.431\,\text{km/s}$$
+$$v_E = 7.669\sin 44.925° = 5.416\,\text{km/s}, \qquad v_N = 7.669\cos 44.925° = 5.430\,\text{km/s}$$
 
 The ground moves purely east, so it only touches the east component:
 
-$$v_E^\text{rel} = 5.414 - 0.409 = 5.005\,\text{km/s}, \qquad v_N^\text{rel} = 5.431\,\text{km/s}$$
+$$v_E^\text{rel} = 5.416 - 0.409 = 5.007\,\text{km/s}, \qquad v_N^\text{rel} = 5.430\,\text{km/s}$$
 
 Now put the two components back together, Pythagoras for the size and an arctangent for the heading (east over north, because azimuth is measured from north):
 
-$$v^\text{rel} = \sqrt{5.005^2 + 5.431^2} = 7.386\,\text{km/s}, \qquad \beta^\text{rel} = \arctan\frac{5.005}{5.431} = 42.7°$$
+$$v^\text{rel} = \sqrt{5.007^2 + 5.430^2} = 7.386\,\text{km/s}, \qquad \beta^\text{rel} = \arctan\frac{5.007}{5.430} = 42.7°$$
 
 Both guesses hold up. The rocket aims about 2° further north than the inertial azimuth, and the Earth's rotation saves it $7.669 - 7.386 = 0.283\,\text{km/s}$, or $283\,\text{m/s}$, which is real money but well short of the full 409.
 :::
@@ -217,7 +217,7 @@ derived:
   w: 2 * pi / day
   vr: 1000 * w * R * cosd(lat)
 prompt: |
-  {{body}} has an equatorial radius of ${{R}}\,\text{km}$ and rotates once every ${{day}}\,\text{s}$ relative to the stars. How fast, in m/s, is a launch pad at latitude ${{lat}}°$ carried eastward?
+  A launch pad sits at latitude ${{lat}}°$ on {{body}}, which has an equatorial radius of ${{R}}\,\text{km}$ and rotates once every ${{day}}\,\text{s}$ relative to the stars. How fast, in m/s, is the pad carried eastward?
 answer: vr
 unit: m/s
 hint: The pad moves on a circle of radius $R\cos\varphi$ about the rotation axis.

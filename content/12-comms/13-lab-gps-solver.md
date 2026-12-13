@@ -101,7 +101,7 @@ Then repeat from the new guess, with a new $H$, since the slopes are a little di
 
 In the simulator nobody wrote $H$ out by hand. The jax-js library computes it by [[automatic-differentiation]] (`jacfwd`): it runs the pseudorange model once per unknown, carrying the derivative along through every subtraction, square and square root by the chain rule. Then `linalg.solve` solves the normal equations. If jax-js can't load in your browser, a note says so and a hand-written Jacobian takes over; the numbers are identical.
 
-The simulator works in kilometers, and it carries the clock bias as the distance $c\,b$, also in kilometers, so that all four unknowns share a unit. To turn it back into time, divide by $c$: $c\,b = 64\,\text{km}$ is $64\,\text{km} / 299{,}792\,\text{km/s} \approx 214\,\mu\text{s}$.
+The simulator works in kilometers, and it carries the clock bias as the distance $c\,b$, also in kilometers, so that all four unknowns share a unit. To turn it back into time, divide by $c$: $c\,b = 64\,\text{km}$ is $64\,\text{km} / 299{,}792\,\text{km/s} \approx 213\,\mu\text{s}$.
 
 ::::step[Why a fourth satellite]
 Count again, in three dimensions. A satellite and its range put the receiver somewhere on a sphere. Three spheres meet in two points at most, one of them usually far out in space, so three satellites would do if the receiver's clock were perfect. It isn't, and its error changes every sphere's radius by the same amount: a fourth unknown, which needs a fourth satellite. Each satellite beyond four adds redundancy, which least squares turns into accuracy.
@@ -114,10 +114,10 @@ The solver starts from the worst sensible guess, the center of the Earth with ze
 ::widget{name="gps-solver" view="iterate"}
 :::
 
-Write down the position error after each step. It should fall from 6,400 km to about a thousand, then to a few tens of kilometers, then to tens of meters, and then stop at a few meters. That's the floor set by the noise, and no more stepping gets under it.
+Write down the position error after each step. It should fall from 6,400 km to about 1,300 km, then to a few tens of kilometers, then to tens of meters, and then stop at a few meters. That's the floor set by the noise, and no more stepping gets under it.
 ::::
 
-Why so clumsy at first and so quick at the end? On the scale of the Earth the model is strongly curved, so the straight-line picture each step relies on is poor, and the early steps are big and rough. Once the guess is close, the linearization is excellent, and the steps get better very fast. You can see it in the errors you wrote down. The first step cut the error by a factor of about five, the next by about 30 and the one after by nearly a thousand, each factor roughly the square of the one before, until the noise floor stopped it. This is the quadratic convergence of [[newtons-method]], in which the number of correct digits roughly doubles each step, and it's why a receiver needs only a handful of iterations from a cold start, and only one per update once it's tracking, starting from its last fix.
+Why so clumsy at first and so quick at the end? On the scale of the Earth the model is strongly curved, so the straight-line picture each step relies on is poor, and the early steps are big and rough. Once the guess is close, the linearization is excellent, and the steps get better very fast. You can see it in the errors you wrote down. The first step cut the error by a factor of about five, the next by about 30 and the one after by about 800, each factor roughly the square of the one before, until the noise floor stopped it. This is the quadratic convergence of [[newtons-method]], in which the number of correct digits roughly doubles each step, and it's why a receiver needs only a handful of iterations from a cold start, and only one per update once it's tracking, starting from its last fix.
 
 ```problem
 id: clock-range-error
@@ -345,7 +345,7 @@ rubric:
 solution: |
   Each row of $H$ is minus the unit vector toward a satellite, followed by a 1. If the satellites sit close together, the rows are nearly the same, so the measurements can barely tell a move in one direction from a move in another, or from a change in the clock bias. $H^\mathsf{T}H$ is then close to singular, and its inverse, the matrix $Q$ the DOPs come from, has large entries. The same meter of pseudorange noise becomes many meters of position error.
 
-  When the satellites are all near the zenith, the "up" entries of the rows are all close to $-1$, almost exactly minus the clock column of ones. Moving the receiver down and advancing its clock then change every pseudorange in nearly the same way, so height and clock bias can't be separated, and VDOP (with the time DOP) gets very large. For six satellites within 25° of the zenith but spread in azimuth, VDOP is around 14 while HDOP is only about 2. The low satellites around the horizon are what separate the two.
+  When the satellites are all near the zenith, the "up" entries of the rows are all close to $-1$, almost exactly minus the clock column of ones. Moving the receiver down and advancing its clock then change every pseudorange in nearly the same way, so height and clock bias can't be separated, and VDOP (with the time DOP) gets very large. For six satellites within 25° of the zenith but spread in azimuth, VDOP is typically above 10 while HDOP is only 2 or 3. The low satellites around the horizon are what separate the two.
 ```
 
 ## Monte-Carlo, and ignoring the clock

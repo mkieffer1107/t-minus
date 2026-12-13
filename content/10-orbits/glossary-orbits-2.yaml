@@ -108,7 +108,7 @@
 
     $$\Delta v = \sqrt{v_1^2 + v_2^2 - 2v_1v_2\cos\Delta i}$$
 
-    The classic case is the GTO apogee burn: from Cape Canaveral (28.5°) it costs about 1.82 km/s, against 2.97 km/s for circularising and then rotating the plane separately.
+    The classic case is the GTO apogee burn: from Cape Canaveral (28.5°) it costs about 1.82 km/s, against 2.97 km/s for circularizing and then rotating the plane separately.
   see: [plane-change, apogee-kick, vector-delta-v]
 
 - id: geostationary-transfer-orbit
@@ -118,7 +118,7 @@
   short: |
     The elliptical orbit most geostationary satellites are launched into: perigee a few hundred kilometers up, apogee near 35,786 km altitude, inclination set by the launch site. The satellite completes the transfer with its own apogee burn.
   long: |
-    A GTO is the first half of a [[hohmann-transfer]] from low orbit to GEO, flown by the launch vehicle. The satellite's [[apogee-kick]] then circularises and removes the inclination in one [[combined-maneuver]], which costs about 1.5 km/s from a near-equatorial site such as Kourou and about 1.8 km/s from Cape Canaveral. Launch-vehicle providers often quote GTO capability "at 1,800 m/s to GEO" or similar, meaning the Δv the satellite still has to supply.
+    A GTO is the first half of a [[hohmann-transfer]] from low orbit to GEO, flown by the launch vehicle. The satellite's [[apogee-kick]] then circularizes and removes the inclination in one [[combined-maneuver]], which costs about 1.5 km/s from a near-equatorial site such as Kourou and about 1.8 km/s from Cape Canaveral. Launch-vehicle providers often quote GTO capability "at 1,800 m/s to GEO" or similar, meaning the Δv the satellite still has to supply.
   see: [hohmann-transfer, apogee-kick, combined-maneuver]
 
 - id: vector-delta-v

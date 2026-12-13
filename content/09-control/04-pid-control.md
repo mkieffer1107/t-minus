@@ -306,7 +306,7 @@ type: self
 level: 2
 prompts:
   - |
-    During a 30° pitch-over, the test rocket's gimbal sits at its 8° limit for two seconds, and its PID controller has no anti-windup. Describe what happens when the pitch reaches 30°, and why. Then say what anti-windup would change.
+    During a 30° pitch-over, the test rocket's gimbal sits at its 8° limit for the first half second, and its PID controller has no anti-windup. Describe what happens when the pitch reaches 30°, and why. Then say what anti-windup would change.
   - |
     Explain integral windup to a colleague: what causes it, what it looks like in a step response, and one standard fix.
 rubric:

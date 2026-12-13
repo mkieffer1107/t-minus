@@ -126,6 +126,7 @@ derived:
   Hs: 0.5 * u ^ 2 / g0
   ratio: H / Hs
   n: ceil(ratio)
+require: abs(ratio - round(ratio)) > 0.05
 prompt: |
   A hydrogen pump ($\rho = 71\,\text{kg/m}^3$) has to deliver a pressure rise of ${{dp}}\,\text{bar}$. Each impeller stage has a head coefficient $\psi = 0.5$, and its tip speed can't go above ${{u}}\,\text{m/s}$. How many stages does the pump need?
 answer: n
@@ -148,9 +149,9 @@ If the local pressure falls below the liquid's vapor pressure $p_v$, bubbles of 
 
 So what we need to know is how far above its vapor pressure the liquid is when it reaches the pump. That margin has a name, the [[net-positive-suction-head]], or NPSH: the amount by which the total pressure of the liquid at the pump inlet exceeds its vapor pressure, written as a head.
 
-Let's build it up one piece at a time. Take a tank whose liquid surface is a height $h$ above the pump, on a vehicle accelerating at $a$. Above the liquid there's a pocket of gas, the [[ullage]], at a pressure $p_{ull}$, and that presses on the surface. Below the surface there's a column of liquid of height $h$, which presses down on the inlet because the vehicle is accelerating: the hydrostatic $\rho g h$, with the acceleration $a$ in place of $g$, so $\rho a h$. People call that the "acceleration head". Then the feed line takes a little away in friction, $\Delta p_{loss}$. So the pressure arriving at the pump is $p_{ull} + \rho a h - \Delta p_{loss}$, and the margin is what's left when we subtract $p_v$ from it. The drawing shows the same stack.
+Let's build it up one piece at a time. Take a tank whose liquid surface is a height $h$ above the pump, on a vehicle whose thrust acceleration, its thrust divided by its mass, is $a$. Above the liquid there's a pocket of gas, the [[ullage]], at a pressure $p_{ull}$, and that presses on the surface. Below the surface there's a column of liquid of height $h$, which presses down on the inlet because the thrust is pushing the tank up underneath it: the hydrostatic $\rho g h$, with the acceleration $a$ in place of $g$, so $\rho a h$. People call that the "acceleration head". Then the feed line takes a little away in friction, $\Delta p_{loss}$. So the pressure arriving at the pump is $p_{ull} + \rho a h - \Delta p_{loss}$, and the margin is what's left when we subtract $p_v$ from it. The drawing shows the same stack.
 
-::figure[What presses the liquid into the pump. The ullage gas and the accelerated column of liquid add up, the line takes a little away, and whatever is left above the vapor pressure is the available NPSH, shown here as a pressure.]{src="figures/turbopumps-feed-npsh.svg" alt="Left: a propellant tank with ullage gas at pressure p_ull above the liquid, whose surface is a height h above the pump inlet; the vehicle accelerates upward at a, pressing the liquid down, and the feed line loses some pressure to friction. Right: the pressure at the pump inlet built up as a stack, the ullage pressure plus rho a h, less the line loss. The vapor pressure p_v is marked, and the margin between it and the inlet pressure is rho g0 times the available NPSH."}
+::figure[What presses the liquid into the pump. The ullage gas and the accelerated column of liquid add up, the line takes a little away, and whatever is left above the vapor pressure is the available NPSH, shown here as a pressure.]{src="figures/turbopumps-feed-npsh.svg" alt="Left: a propellant tank with ullage gas at pressure p_ull above the liquid, whose surface is a height h above the pump inlet; the engines push the vehicle with thrust acceleration a (thrust divided by mass), pressing the liquid down, and the feed line loses some pressure to friction. Right: the pressure at the pump inlet built up as a stack, the ullage pressure plus rho a h, less the line loss. The vapor pressure p_v is marked, and the margin between it and the inlet pressure is rho g0 times the available NPSH."}
 
 The last step is to divide by $\rho g_0$, which turns the margin from a pressure into a height of liquid, the same way we turned the pump's pressure rise into a head.
 
@@ -160,7 +161,7 @@ $$\text{NPSH}_a = \frac{p_{ull} + \rho\,a\,h - \Delta p_{loss} - p_v}{\rho\,g_0}
 Here $p_{ull}$ is the pressure of the ullage gas above the liquid, $\rho a h$ is the acceleration head of the liquid column, and $\Delta p_{loss}$ is the friction loss in the feed line. Each pump design has a *required* NPSH, and the available NPSH must exceed it with a margin.
 :::
 
-Let's try it with numbers. Say an oxygen tank ($\rho = 1{,}141\,\text{kg/m}^3$) has $3\,\text{bar}$ in its ullage and $10\,\text{m}$ of liquid above the pump, the vehicle is accelerating at $1.3\,g_0$, the line loses $0.3\,\text{bar}$, and the oxygen's vapor pressure is $1.0\,\text{bar}$. The acceleration head is $1141 \times 1.3 \times 9.81 \times 10 \approx 1.46\times10^5\,\text{Pa}$, about $1.5\,\text{bar}$. The margin is $3 + 1.46 - 0.3 - 1.0 = 3.16\,\text{bar}$, and dividing by $\rho g_0$ gives $3.16\times10^5/(1141 \times 9.81) \approx 28\,\text{m}$. Most of the pressure at the inlet was the ullage gas.
+Let's try it with numbers. Say an oxygen tank ($\rho = 1{,}141\,\text{kg/m}^3$) has $3\,\text{bar}$ in its ullage and $10\,\text{m}$ of liquid above the pump, the thrust acceleration is $1.3\,g_0$, the line loses $0.3\,\text{bar}$, and the oxygen's vapor pressure is $1.0\,\text{bar}$. The acceleration head is $1141 \times 1.3 \times 9.81 \times 10 \approx 1.46\times10^5\,\text{Pa}$, about $1.5\,\text{bar}$. The margin is $3 + 1.46 - 0.3 - 1.0 = 3.16\,\text{bar}$, and dividing by $\rho g_0$ gives $3.16\times10^5/(1141 \times 9.81) \approx 28\,\text{m}$. Most of the pressure at the inlet was the ullage gas.
 
 It's easy to put the wrong acceleration into $\rho a h$. What presses the column down is the vehicle's thrust acceleration, and gravity doesn't come into it: about $1.3\,g_0$ at liftoff, and perhaps $3$ to $4\,g_0$ near burnout. You might think that makes the end of the burn the safe part. But near burnout the tank is almost empty and $h$ is small, so the acceleration head is shrinking even as $a$ grows, and the most dangerous moment is often late in the burn.
 
@@ -179,7 +180,7 @@ derived:
   npsp: pu + acc - loss - 1.0
   H: npsp * 1e5 / (1141 * g0)
 prompt: |
-  The surface of the liquid oxygen ($\rho = 1{,}141\,\text{kg/m}^3$, vapor pressure $1.0\,\text{bar}$) is ${{h}}\,\text{m}$ above the pump inlet. The ullage pressure is ${{pu}}\,\text{bar}$, the vehicle is accelerating at ${{n}}\,g_0$, and the feed line loses ${{loss}}\,\text{bar}$. What is the available NPSH, in meters?
+  The surface of the liquid oxygen ($\rho = 1{,}141\,\text{kg/m}^3$, vapor pressure $1.0\,\text{bar}$) is ${{h}}\,\text{m}$ above the pump inlet. The ullage pressure is ${{pu}}\,\text{bar}$, the vehicle's thrust acceleration (thrust divided by mass) is ${{n}}\,g_0$, and the feed line loses ${{loss}}\,\text{bar}$. What is the available NPSH, in meters?
 answer: H
 unit: m
 hints:
@@ -207,7 +208,7 @@ derived:
   acc: 1141 * n * g0 * h / 1e5
   pu: need + 1.0 + loss - acc
 prompt: |
-  Near burnout only ${{h}}\,\text{m}$ of liquid oxygen ($\rho = 1{,}141\,\text{kg/m}^3$, vapor pressure $1.0\,\text{bar}$) is left above the pump, and the vehicle is accelerating at ${{n}}\,g_0$. The feed line loses ${{loss}}\,\text{bar}$, and the pump requires ${{Hreq}}\,\text{m}$ of NPSH. What is the lowest ullage pressure that will do, in bar?
+  Near burnout only ${{h}}\,\text{m}$ of liquid oxygen ($\rho = 1{,}141\,\text{kg/m}^3$, vapor pressure $1.0\,\text{bar}$) is left above the pump, and the vehicle's thrust acceleration (thrust divided by mass) is ${{n}}\,g_0$. The feed line loses ${{loss}}\,\text{bar}$, and the pump requires ${{Hreq}}\,\text{m}$ of NPSH. What is the lowest ullage pressure that will do, in bar?
 answer: pu
 unit: bar
 hints:

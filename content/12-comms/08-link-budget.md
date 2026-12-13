@@ -67,7 +67,7 @@ How small? Take an X-band link at 8.2 GHz, where the wavelength is $c/f = 3.66\,
 
 $$\frac{\lambda}{4\pi d} = \frac{0.0366\,\text{m}}{4\pi\times1.7\times10^{6}\,\text{m}} \approx 1.7\times10^{-9}$$
 
-The received power carries the square of that, about $3\times10^{-18}$. Notice how neatly the equation has sorted itself out: everything about the antennas is in the two gains, and everything about the geometry is in that one dimensionless bracket. This is the [[friis-equation|Friis transmission equation]], published in this form by Harald Friis of Bell Labs in 1946, and the inverse of the squared bracket, $(4\pi d/\lambda)^2$, is the [[free-space-path-loss]] $L_{fs}$.
+The received power carries the square of that, about $3\times10^{-18}$. Notice how neatly the equation has sorted itself out: everything about the antennas is in the two gains, and everything about the geometry is in that one dimensionless bracket. This is the [[friis-equation|Friis transmission equation]], published by Harald Friis of Bell Labs in 1946 (he wrote it with the two antennas' apertures where we have their gains, which comes to the same thing), and the inverse of the squared bracket, $(4\pi d/\lambda)^2$, is the [[free-space-path-loss]] $L_{fs}$.
 
 In practice link engineers work in decibels, with distances in kilometers and frequencies in gigahertz, so let's put the path loss in that form. Write $\lambda = c/f$:
 
@@ -209,7 +209,7 @@ derived:
   ptdb: 10 * log10(pt)
   eirp: ptdb + gt - lt
 prompt: |
-  A transmitter delivers ${{pt}}\,\text{W}$ to an antenna of gain ${{gt}}\,\text{dBi}$ through a feed with ${{lt}}\,\text{dB}$ of loss. What is the EIRP in dBW?
+  A ${{pt}}\,\text{W}$ transmitter feeds an antenna of gain ${{gt}}\,\text{dBi}$ through a line that loses ${{lt}}\,\text{dB}$ on the way. What is the EIRP in dBW?
 answer: eirp
 unit: dBW
 abs: 0.1

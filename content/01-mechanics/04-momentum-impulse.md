@@ -75,7 +75,7 @@ The curve is made of straight lines, so we don't have to integrate anything. Eac
 
 The total is $I_t = 9.85\,\text{N·s}$, right at the top of class C. The average thrust is the total impulse spread over the burn time, $9.85/1.85 \approx 5.3\,\text{N}$.
 
-The spike at the start comes from the igniter and the first burst of burning, and it's the part of the curve your eye goes to. But it's over in a third of a second, and the long, flat stretch at 5 N, which looks like nothing much, delivers most of the impulse.
+The spike at the start comes from the shape of the propellant. A small hollow pressed into its end gives the flame a large surface to burn on for the first moments, and that spike is the part of the curve your eye goes to. But it's over in a third of a second, and the long, flat stretch at 5 N, which looks like nothing much, delivers most of the impulse.
 :::
 
 Momentum also tells us where a full-size engine's thrust comes from, and it does it in a few lines. Every second, the engine takes $\dot m$ kilograms of gas that were riding along with it and throws them out the back at a speed $v_e$ relative to itself. Each of those kilograms leaves with $v_e$ of backward momentum, so every second the engine hands the gas $\dot m v_e$ of momentum. A force is a rate of change of momentum, so that's the force the engine is putting on the gas. And by the third law the gas pushes the engine forward just as hard, which is the thrust:
@@ -375,6 +375,7 @@ params:
 derived:
   x: m2 * d / (m1 + m2)
   y: d - x
+require: m1 != m2
 prompt: |
   Two astronauts of mass ${{m1}}\,\text{kg}$ and ${{m2}}\,\text{kg}$ float at rest ${{d}}\,\text{m}$ apart. They pull on a rope between them until they meet. How far, in meters, does the first astronaut (${{m1}}\,\text{kg}$) travel?
 answer: x

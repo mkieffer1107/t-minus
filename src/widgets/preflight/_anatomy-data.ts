@@ -130,7 +130,7 @@ export const PARTS: Part[] = [
     where: "Base of the first stage",
     does:
       "Each burns kerosene with oxygen and throws the exhaust out of its nozzle at close to 3 km/s. Every engine can swivel to steer and can throttle down to about 40%. Three of them relight to slow the booster on its way home, and one does the final landing burn.",
-    facts: ["9 × 845 kN = 7,607 kN at liftoff", "About 2.7 t of propellant burned every second"],
+    facts: ["9 × ≈845 kN = 7,607 kN at liftoff", "About 2.7 t of propellant burned every second"],
     taught: ["propulsion", "control"],
   },
   {

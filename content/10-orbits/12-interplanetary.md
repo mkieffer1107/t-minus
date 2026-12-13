@@ -132,7 +132,7 @@ $$v^2 = \mu\left(\frac{2}{r} - \frac{1}{a}\right)$$
 with the Sun's gravitational parameter, $\mu_\odot = 1.327\times10^{11}\,\text{km}^3/\text{s}^2$, in place of the Earth's. On a circle $r = a$ and it gives the circular speed $\sqrt{\mu/r}$, which is how we'll get the speeds of the planets themselves.
 
 :::example[Earth to Mars, seen from the Sun]
-We want the spacecraft's $v_\infty$ when it leaves the Earth and when it reaches Mars, and how long it spends in transit. Take $r_E = 1.496\times10^8\,\text{km}$ and $r_M = 1.524\,\text{AU} = 2.279\times10^8\,\text{km}$.
+We want the spacecraft's $v_\infty$ when it leaves the Earth and when it reaches Mars, and how long it spends in transit. Take $r_E = 1.496\times10^8\,\text{km}$ and $r_M = 1.5237\,\text{AU} = 2.2795\times10^8\,\text{km}$.
 
 ---
 
@@ -142,7 +142,7 @@ Now the Earth end, where the spacecraft is at perihelion. The Earth itself goes 
 
 $$v_p = \sqrt{\mu_\odot\left(\frac{2}{r_E} - \frac{1}{a_t}\right)} = 32.73\,\text{km/s}$$
 
-That's faster than the Earth, as it has to be, since the ellipse swings out wider than the Earth's circle. At perihelion the velocity is at right angles to the radius, and so is the Earth's on its circle, so the two point the same way and we can subtract the speeds: $v_\infty = 32.73 - 29.78 = 2.94\,\text{km/s}$.
+That's faster than the Earth, as it has to be, since the ellipse swings out wider than the Earth's circle. At perihelion the velocity is at right angles to the radius, and so is the Earth's on its circle, so the two point the same way and we can subtract the speeds. The two are close, so keep one more digit of each for the subtraction: $v_\infty = 32.728 - 29.783 = 2.945\,\text{km/s}$, which I'll quote as 2.94 from here on, since before rounding it's 2.9447.
 
 At the Mars end the spacecraft arrives at aphelion with $v_a = \sqrt{\mu_\odot(2/r_M - 1/a_t)} = 21.48\,\text{km/s}$. Mars goes round at $\sqrt{\mu_\odot/r_M} = 24.13\,\text{km/s}$. The two velocities again point the same way, and this time the spacecraft is the slower one: $v_\infty = 24.13 - 21.48 = 2.65\,\text{km/s}$.
 
@@ -213,7 +213,7 @@ At $r = 6378 + 400 = 6778\,\text{km}$, with $\mu = 398{,}600\,\text{km}^3/\text{
 
 Just after the burn the spacecraft needs
 
-$$v_p = \sqrt{2.94^2 + \frac{2 \times 398{,}600}{6778}} = \sqrt{8.67 + 117.62} = 11.24\,\text{km/s}$$
+$$v_p = \sqrt{2.945^2 + \frac{2 \times 398{,}600}{6778}} = \sqrt{8.67 + 117.62} = 11.24\,\text{km/s}$$
 
 and it already has the circular speed, so the burn is
 

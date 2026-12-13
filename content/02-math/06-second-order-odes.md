@@ -190,6 +190,7 @@ prompt: |
   A heavily damped system has $\omega_n = {{wn}}\,\text{rad/s}$ and $\zeta = {{zeta}}$. Once the fast transient has passed, it decays like a single exponential. What's the time constant of that slow decay?
 answer: tau
 unit: s
+tolerance: 0.03
 hints:
   - The roots are $s = -\omega_n\left(\zeta \mp \sqrt{\zeta^2 - 1}\right)$. Which one is closer to zero?
 solution: |
@@ -399,7 +400,7 @@ Now we can say what the landing leg was asking for. Here's the range a designer 
 | $0.01$–$0.05$ | oscillates for tens of cycles | metal structures and tanks |
 | $0.2$–$0.5$ | clearly oscillatory, a few cycles | a lightly damped mount |
 | $\approx 0.7$ | one small overshoot, then settled | the usual design target |
-| $1$ | fastest return without crossing | a common target for door closers and shock absorbers |
+| $1$ | fastest return without crossing | a common target for door closers and instrument needles |
 | $\gg 1$ | slow creep toward rest | over-stiff dampers |
 
 :::rule[Why 0.7?]

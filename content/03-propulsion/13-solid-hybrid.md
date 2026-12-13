@@ -264,9 +264,9 @@ In the figure, choose the tube grain and compare $n = 0.3$ with $n = 0.7$. The b
 
 ---
 
-The area curve is pure geometry, so $n$ can't touch it. The ratio of the final area to the initial area is about $75/28 \approx 2.7$ here, whatever the propellant. But the pressure follows $A_b^{1/(1-n)}$, and that exponent is $1/0.7 = 1.43$ at $n = 0.3$ and $1/0.3 = 3.3$ at $n = 0.7$. So the ratio of the final pressure to the initial pressure is $2.7^{1.43} \approx 4$ in the first case and $2.7^{3.3} \approx 26$ in the second. The same modest growth in area becomes a steep climb in thrust.
+The area curve is pure geometry, so $n$ can't touch it. The ratio of the final area to the initial area is about $754/283 \approx 2.7$ here, whatever the propellant. But the pressure follows $A_b^{1/(1-n)}$, and that exponent is $1/0.7 = 1.43$ at $n = 0.3$ and $1/0.3 = 3.3$ at $n = 0.7$. So the ratio of the final pressure to the initial pressure is $2.7^{1.43} \approx 4$ in the first case and $2.7^{3.3} \approx 26$ in the second. The same modest growth in area becomes a steep climb in thrust.
 
-The longer burn comes from how the figure sets things up: it sizes the throat to give the same average pressure in both cases. At high $n$ the pressure swings much further, so the early part of the burn runs at a much lower pressure. A lower pressure means a lower burn rate, and the flame front takes longer to get through the web. The total impulse hardly changes, though. It's roughly $m_p\,c^*C_F$, and that's fixed by the amount of propellant.
+The longer burn comes from how the figure sets things up: it sizes the throat so that the grain's average burning area gives the same pressure, 5 MPa, in both cases. At high $n$ the pressure swings much further to either side of that, so the early part of the burn runs at a much lower pressure. A lower pressure means a lower burn rate, and the flame front takes longer to get through the web. The total impulse hardly changes, though. It's roughly $m_p\,c^*C_F$, and that's fixed by the amount of propellant.
 :::
 
 :::rule[Designing a grain]

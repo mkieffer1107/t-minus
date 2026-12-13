@@ -210,7 +210,7 @@ Why atan2 and not an ordinary arctangent of the ratio? Because the ratio throws 
 
 And notice the condition we slipped past. Canceling $\cos\theta$ is allowed only while it isn't zero. At $\theta = \pm 90°$ all four of those entries vanish and the ratios become $0/0$, which is the first sign of the trouble in the last section.
 
-The figure below draws the angles the way an inertial platform of the 1960s realized them, as three nested gimbal rings, one for each angle. Move the sliders. Then keep the same angles, change the order, and watch the rocket end up somewhere else.
+The figure below draws the angles the way an inertial platform of the 1960s realized them, as three nested gimbals, one for each angle: two rings, and the rocket turning inside the inner one. Move the sliders. Then keep the same angles, change the order, and watch the rocket end up somewhere else.
 
 ::widget{name="euler-angles"}
 

@@ -110,6 +110,7 @@ params:
 derived:
   sigma: p * r * 100 / t
   axial: sigma / 2
+require: sigma <= 600
 prompts:
   - |
     A cylindrical tank of radius ${{r}}\,\text{m}$ with a wall ${{t}}\,\text{mm}$ thick holds a gauge pressure of ${{p}}\,\text{bar}$. What is the hoop stress in the wall?
@@ -292,7 +293,7 @@ Which pressure you get depends on how the propellant is pushed into the engine, 
 Tank mass goes as $p$, so the pump-fed tanks are several times lighter, and on any large stage that saving more than pays for the pumps. Pressure feeding keeps its place where simplicity matters more than mass, in small stages and spacecraft thrusters. (And I've been kind to the pressure-fed system. It also has to carry the gas that keeps the tanks pressurized, and the COPV bottle that gas is stored in.)
 
 :::example[The wall of a Falcon 9 first stage]
-The first stage carries about $411\,\text{t}$ of propellant, at an average density of roughly $1020\,\text{kg/m}^3$ (that's kerosene at about 810 and liquid oxygen at about 1,140, mixed about 1 to 2.6 by mass; chilling them below their usual temperatures, as Falcon 9 does, raises it a few percent). Estimate the mass of its cylindrical wall, taking $r = 1.83\,\text{m}$, $t = 4.7\,\text{mm}$ and $\rho = 2700\,\text{kg/m}^3$.
+The first stage carries about $411\,\text{t}$ of propellant, at an average density of roughly $1020\,\text{kg/m}^3$ (that's kerosene at about 810 and liquid oxygen at about 1,140, mixed about 1 to 2.4 by mass; chilling them below their usual temperatures, as Falcon 9 does, raises it a few percent). Estimate the mass of its cylindrical wall, taking $r = 1.83\,\text{m}$, $t = 4.7\,\text{mm}$ and $\rho = 2700\,\text{kg/m}^3$.
 
 ---
 

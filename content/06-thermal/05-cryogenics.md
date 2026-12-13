@@ -96,7 +96,7 @@ solution: |
 
 ## Keeping the heat out with foam
 
-[Thermal Circuits](lesson:thermal-circuits) already told us what to do about a heat flow we don't want, which is to put a [[thermal-resistance|resistance]] in its path. For a tank standing in air that's a thick layer of rigid or spray-on foam, with $k \approx 0.03\,\text{W/(m·K)}$, and large tanks launched from the ground are covered in it.
+[Thermal Circuits](lesson:thermal-circuits) already told us what to do about a heat flow we don't want, which is to put a [[thermal-resistance|resistance]] in its path. For a tank standing in air that's a thick layer of rigid or spray-on foam, with $k \approx 0.03\,\text{W/(m·K)}$, and many large tanks launched from the ground are covered in it, hydrogen tanks above all. (The orange of the Space Shuttle's external tank was its foam.)
 
 How well does it do? In that lesson, conduction through a slab of thickness $L$ and area $A$ was $\dot Q = kA\,\Delta T/L$. Divide by the area and we have the flux through each square meter, $q = k\,\Delta T/L$. Take a $50\,\text{mm}$ layer between air at $300\,\text{K}$ and liquid oxygen at $90\,\text{K}$:
 
@@ -185,7 +185,7 @@ That's roughly $200$ times better than the foam wall, from a blanket about a cen
 
 All of this holds only in vacuum. On the ground there's gas between the layers, the gas conducts heat straight past the shields, and the blanket's performance collapses. So a vehicle that launches from the Earth and wants MLI in orbit has to protect the blanket during the ascent, and on a tank full of cold propellant it also has to keep air from condensing inside the layers.
 
-Rocket stages whose short lives are spent in the atmosphere use foam. Propellant depots and long-duration upper stages use MLI, with sunshades or vapor-cooled shields added where direct sunlight is a large part of the load.
+Rocket stages whose short lives are spent in the atmosphere use foam, or leave an oxygen tank bare and let it frost over. Propellant depots and long-duration upper stages use MLI, with sunshades or vapor-cooled shields added where direct sunlight is a large part of the load.
 
 ```problem
 id: mli-flux
@@ -221,7 +221,7 @@ solution: |
 
 So far the propellant has been sitting right at its boiling point. It doesn't have to. A liquid chilled below its normal boiling point is a [[subcooled-propellant|subcooled propellant]]. It has to absorb heat and warm up before it can start to boil, and it's denser.
 
-Liquid oxygen at $66\,\text{K}$ has a density of roughly $1{,}240\,\text{kg/m}^3$, about $9\%$ more than the $1{,}141$ it has at its normal boiling point. SpaceX has publicly described chilling the Falcon 9's liquid oxygen to around $66\,\text{K}$ (and its kerosene to a low temperature as well), for a gain in oxidizer density of order $8$ to $10\%$. Take those figures as approximate.
+Liquid oxygen at $66\,\text{K}$ has a density of roughly $1{,}250\,\text{kg/m}^3$, about $10\%$ more than the $1{,}141$ it has at its normal boiling point. SpaceX has publicly described chilling the Falcon 9's liquid oxygen to around $66\,\text{K}$ (and its kerosene to a low temperature as well), for a gain in oxidizer density of order $8$ to $10\%$. Take those figures as approximate.
 
 Density matters because the volume of a rocket's tanks is fixed. Colder, denser propellant puts more mass into the same volume, so the same tank holds more propellant and the vehicle gets more $\Delta v$, or else a smaller tank does the same job.
 

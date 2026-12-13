@@ -39,7 +39,7 @@
   short: |
     A two-stage methane–oxygen launch system under development by SpaceX, designed to be fully reusable: the Super Heavy booster plus an upper stage, also called Starship or the ship, which reaches orbit and returns belly-first. Its design is still changing.
   long: |
-    Approximate public figures, revised often: stack about 5,000 t and 121 m tall, 9 m in diameter; booster about 3,400 t of propellant and 33 Raptors; ship about 1,200 to 1,500 t of propellant and six Raptors (three sea-level, three vacuum). The stated goal is of order 100 t to low orbit with both stages recovered.
+    Approximate public figures, revised often. For the first version, flown in 2023 and 2024: stack about 5,000 t and 121 m tall, 9 m in diameter; booster about 3,400 t of propellant and 33 Raptors; ship about 1,200 to 1,500 t of propellant and six Raptors (three sea-level, three vacuum). The third version, flown from May 2026, is about 124 m tall and carries roughly 3,650 t in the booster and 1,600 t in the ship. The stated goal is of order 100 t to low orbit with both stages recovered.
   see: [super-heavy-booster, raptor-engine, full-reusability]
 
 - id: super-heavy-booster

@@ -302,7 +302,7 @@ With zero roll-off the bandwidth equals the symbol rate, so an $M$-point constel
 
 Read down the third column. The step from QPSK to 16-QAM costs 3.8 dB, close to the 4.0 dB we got from spacing alone (the rest is the change in the factor in front of $Q$), and the next two cost 4.4 and 4.7 dB. So each additional two bits per symbol costs roughly another 4 to 5 dB of energy per bit. That's the trade of the Shannon limit from the previous lesson, showing up in hardware: the more bits you push through each hertz, the more energy each bit needs.
 
-The last column is the disappointing one. Uncoded, every scheme sits 7.5 to 9.6 dB above the limit, spending between about five and nine times the energy per bit that Shannon says is necessary. BPSK is the worst, because it needs the same 9.6 dB as QPSK at half the spectral efficiency, where Shannon's minimum is lower: it wastes the $Q$ axis. Closing that gap is the work of error-correcting codes, the subject of the [next lesson](lesson:error-correction).
+The last column is the disappointing one. Uncoded, every scheme sits 7.5 to 9.6 dB above the limit, spending between about six and nine times the energy per bit that Shannon says is necessary. BPSK is the worst, because it needs the same 9.6 dB as QPSK at half the spectral efficiency, where Shannon's minimum is lower: it wastes the $Q$ axis. Closing that gap is the work of error-correcting codes, the subject of the [next lesson](lesson:error-correction).
 
 ```problem
 id: shannon-gap

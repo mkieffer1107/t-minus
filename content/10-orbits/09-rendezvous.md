@@ -77,9 +77,9 @@ That's the 75 km we guessed. The chaser slowed down at the burn point, so that's
 
 Last, the burns. The speed at apoapsis comes from the [[vis-viva-equation|vis-viva equation]], $v^2 = \mu\,(2/r - 1/a)$ ([derived here](lesson:vis-viva)):
 
-$$v_a = \sqrt{398{,}600\left(\frac{2}{6778} - \frac{1}{6702.6}\right)} = 7.626\,\text{km/s}$$
+$$v_a = \sqrt{398{,}600\left(\frac{2}{6778} - \frac{1}{6702.6}\right)} = 7.6254\,\text{km/s}$$
 
-On the circle the chaser was doing 7.669 km/s, so each burn is $7.669 - 7.626 = 43\,\text{m/s}$, and the pair costs $87\,\text{m/s}$ (each is $43.3$ before rounding).
+I've kept an extra digit because we're about to subtract two nearly equal numbers. On the circle the chaser was doing 7.6686 km/s (the 7.669 above, to the same extra digit), so each burn is $7.6686 - 7.6254 = 0.0433\,\text{km/s}$, or $43\,\text{m/s}$, and the pair costs $87\,\text{m/s}$.
 
 If we allow more laps, the phasing orbit lies closer to the original circle, so the burns are cheaper and the periapsis safer, and we pay in time. Real missions take between a few hours and two days over this phase.
 :::
@@ -307,7 +307,7 @@ An astronaut's propulsion pack gives her a $1\,\text{m/s}$ push, starting at the
 
 Every distance in the answer is a multiple of one length, so work that out first: $\Delta v/n = 0.001\,\text{km/s} \,/\, 1.131\times10^{-3}\,\text{s}^{-1} = 0.884\,\text{km}$.
 
-Take the prograde push first. Half an orbit later, at $nt = \pi$, she's at the top of her swing, $x = 4\Delta v/n = 3.54\,\text{km}$ *above* the station. Along the track, the closed-form $y$ with only $\dot y_0 = \Delta v$ is $(\Delta v/n)(4\sin nt - 3nt)$, which at $nt = \pi$ is $-3\pi\Delta v/n = -8.3\,\text{km}$, behind it. After one orbit she's back at the station's altitude but $6\pi\Delta v/n = 16.7\,\text{km}$ behind, and still moving away.
+Take the prograde push first. Half an orbit later, at $nt = \pi$, she's at the top of her swing, $x = 4\Delta v/n = 3.54\,\text{km}$ *above* the station. Along the track, the closed-form $y$ with only $\dot y_0 = \Delta v$ is $(\Delta v/n)(4\sin nt - 3nt)$, which at $nt = \pi$ is $-3\pi\Delta v/n = -8.3\,\text{km}$, behind it. After one orbit she's back at the station's altitude but $6\pi\Delta v/n = 16.7\,\text{km}$ behind, and the next orbit will take her as far again.
 
 Now the radial push. Half an orbit later she's at $x = 0$, level with the station, and at $y = -4\Delta v/n = -3.5\,\text{km}$, behind it at the far end of her ellipse. After one orbit she's back where she started.
 

@@ -30,7 +30,7 @@ Follow the gas through a large rocket engine, from the combustion chamber to the
 |:--|:--:|:--:|
 | Temperature | about $3{,}500\,\text{K}$ | about half of that |
 | Pressure | about $100\,\text{bar}$ | about a hundredth of that |
-| Speed | a few tens of meters per second | nearly $3\,\text{km/s}$ |
+| Speed | a couple of hundred meters per second | nearly $3\,\text{km/s}$ |
 
 Between those two points nothing added energy to the gas and nothing took any out: there's no burner in the nozzle, no turbine, and the walls barely have time to take any heat. So the speed came from the gas itself, and the table says from where. The gas left a lot colder than it went in. Energy that was in the random jostling of the molecules in the chamber is now in all of them moving the same way, out of the back of the engine. Making that conversion is what a nozzle is for.
 

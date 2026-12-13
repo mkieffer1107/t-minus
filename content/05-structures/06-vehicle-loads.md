@@ -284,7 +284,7 @@ The radius is the same in every case, so work out the two geometric factors once
 | Max-$q\alpha$ | 2.30 | 200 | 171 | **371** |
 | Max axial | 5.10 | 444 | 0 | **444** |
 
-So the late-burn axial acceleration does govern at the interstage, though only by a modest margin over max-$q\alpha$, where bending nearly doubles a much smaller axial load. And notice how much this depends on where we cut. In a tank lower down at $3.5\,\text{bar}$ we'd subtract $320\,\text{kN/m}$ of pressure relief and the ranking would change. Each station has its own answer.
+So the late-burn axial acceleration does govern at the interstage, though only by a modest margin over max-$q\alpha$, where bending nearly doubles a much smaller axial load. And notice how much this depends on where we cut. In a tank lower down at $3.5\,\text{bar}$ we'd subtract $320\,\text{kN/m}$ of pressure relief from every row, and the mass above the cut would no longer be fixed, because the propellant above it drains away as the burn goes on. There the ranking can come out differently. Each station has its own answer.
 
 I should say that none of these three figures is what a real interstage is designed to. They'd also carry load uncertainty, dynamic amplification and factors of safety, so a real design is checked against the full envelope with margin.
 :::
@@ -332,6 +332,7 @@ params:
 derived:
   Ncr: 0.6 * gam * 76e9 * (t / 1000)^2 / 1.83 / 1000
   MS: Ncr / (1.4 * N) - 1
+require: abs(MS) > 0.1
 prompt: |
   A thin aluminum–lithium shell ($E = 76\,\text{GPa}$, $r = 1.83\,\text{m}$, wall ${{t}}\,\text{mm}$) has a buckling knockdown factor $\gamma = {{gam}}$, so its buckling stress is $\sigma_{cr} = 0.6\,\gamma\,E\,t/r$. The limit line load on it is ${{N}}\,\text{kN/m}$. With a factor of safety of 1.4, what is the margin of safety, $\text{MS} = N_{cr}/(FS\,N) - 1$?
 answer: MS

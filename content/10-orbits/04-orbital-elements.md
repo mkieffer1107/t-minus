@@ -29,7 +29,7 @@ notes: "Elements ↔ a 3-1-3 rotation sequence (callback to rotations-3d, includ
   r,v → elements in a :::derivation, with a worked numerical example."
 ---
 
-The International Space Station goes round the Earth on an orbit tilted at 51.6° to the equator, and nobody picked that number for scientific reasons. It's roughly the lowest inclination that Russian rockets launched from Baikonur, at 45.6° N, can reach while their spent stages still come down on Russian and Kazakh territory rather than on China. Yet a good deal follows from it. It decides which cities the station passes over, when a launch from Florida can reach it, and how much payload such a launch gives up by heading north-east instead of due east, which is the direction where the Earth's rotation helps most.
+The International Space Station goes round the Earth on an orbit tilted at 51.6° to the equator, and nobody picked that number for scientific reasons. It's roughly the lowest inclination that Russian rockets launched from Baikonur, at 45.9° N, can reach while their spent stages still come down on Russian and Kazakh territory rather than on China. Yet a good deal follows from it. It decides which cities the station passes over, when a launch from Florida can reach it, and how much payload such a launch gives up by heading north-east instead of due east, which is the direction where the Earth's rotation helps most.
 
 The inclination is one of six numbers that describe an orbit. Tracking networks publish orbits every day for tens of thousands of satellites and pieces of debris, and each entry comes down to six numbers and a time. From those six you can work out where the object will be at any moment, and which parts of the world it will pass over.
 
@@ -236,13 +236,13 @@ Its length is $|\mathbf{h}| = 56{,}186\,\text{km}^2/\text{s}$, and the inclinati
 
 Now the node. The node vector is $(-h_y,\ h_x,\ 0) = (12{,}353,\ 33{,}941,\ 0)$, with length $36{,}119$, so $\cos\Omega = 12{,}353/36{,}119 = 0.342$. Its $y$ component is positive, which puts the node in the first half of the circle, and the arccosine stands: $\Omega = 70.0°$.
 
-For the size we need the lengths of the two vectors, $r = 7{,}441\,\text{km}$ and $v = 7.570\,\text{km/s}$. With $\mu$ in km³/s² and lengths in km, the energy comes out in km²/s²:
+For the size we need the lengths of the two vectors, $r = 7{,}441.3\,\text{km}$ and $v = 7.5701\,\text{km/s}$. I'm keeping five figures here, because the eccentricity is about to come out of a small difference. With $\mu$ in km³/s² and lengths in km, the energy comes out in km²/s²:
 
-$$\varepsilon = \frac{v^2}{2} - \frac{\mu}{r} = \frac{7.570^2}{2} - \frac{398{,}600}{7{,}441} = 28.65 - 53.57 = -24.91\,\text{km}^2/\text{s}^2$$
+$$\varepsilon = \frac{v^2}{2} - \frac{\mu}{r} = \frac{7.5701^2}{2} - \frac{398{,}600}{7{,}441.3} = 28.653 - 53.566 = -24.913\,\text{km}^2/\text{s}^2$$
 
-and so $a = 398{,}600/(2 \times 24.91) = 8{,}000\,\text{km}$.
+and so $a = 398{,}600/(2 \times 24.913) = 8{,}000\,\text{km}$.
 
-For the shape, rather than build the whole eccentricity vector, use the formula from conic orbits with the $\varepsilon$ and $h$ we already have: $e = \sqrt{1 + 2\varepsilon h^2/\mu^2} = \sqrt{1 - 2 \times 24.91 \times 56{,}186^2/398{,}600^2} = 0.100$.
+For the shape, rather than build the whole eccentricity vector, use the formula from conic orbits with the $\varepsilon$ and $h$ we already have: $e = \sqrt{1 + 2\varepsilon h^2/\mu^2} = \sqrt{1 - 2 \times 24.913 \times 56{,}186^2/398{,}600^2} = 0.100$.
 
 The last two steps go the same way and give $\omega = 30.0°$ and $\nu = 50.0°$. So six numbers with no pattern you could see have turned into an orbit you can picture: an ellipse with $a = 8{,}000$ km and $e = 0.1$, inclined at 40°, whose ascending node lies 70° east of ♈. They come out that round because the state vector was built from round elements in the first place, which makes this a check in itself: the conversion forward and the conversion back agree.
 :::
@@ -368,7 +368,7 @@ The map shows that shift for two successive revolutions of the space station.
 1. Draw the latitude limits at $\pm i$ (or $\pm(180° - i)$ for a retrograde orbit).
 2. Start at the ascending node on the equator. The track reaches $+i$ a quarter of an orbit later, crosses the equator again after half an orbit, reaches $-i$, and comes back up.
 3. Shift each revolution westward from the one before by $\Delta\lambda = 360° \times T/T_\text{sid}$. For a 400 km orbit that's about 23°, which works out to roughly 15½ revolutions a day.
-4. On an eccentric orbit the spacecraft hurries through the part near periapsis and dawdles near apoapsis. So the track is compressed near periapsis, where the Earth hardly turns while the spacecraft goes by, and stretched near apoapsis, where it turns a long way. Far enough out, the spacecraft moves eastward more slowly than the ground beneath it and the track runs backward, which is why Molniya tracks form loops over their apogees.
+4. On an eccentric orbit the spacecraft hurries through the part near periapsis and dawdles near apoapsis. So the Earth's turning hardly shifts the track near periapsis, where the spacecraft is gone before the ground has moved much, and drags it a long way west near apoapsis, where the spacecraft lingers. Far enough out, the spacecraft moves eastward more slowly than the ground beneath it and the track runs backward, which is why Molniya tracks form loops over their apogees.
 :::
 
 Now suppose the period fits a whole number of times into a whole number of sidereal days. Then after that many days the shifts add up to whole turns of the Earth, the track lands back on itself, and from then on it repeats. Earth-observation satellites use repeating tracks like this to come back over the same places. In practice there's a complication: the Earth's equatorial bulge also shifts $\Omega$ a little every day, and the repeat condition has to allow for that ([perturbations](lesson:perturbations)).
@@ -468,7 +468,7 @@ solution: |
 :::recap
 - Six numbers describe an orbit: either the state vector $(\mathbf{r}, \mathbf{v})$ or the elements $a, e, i, \Omega, \omega, \nu$. On an unperturbed orbit only $\nu$ changes.
 - $a$ and $e$ set the size and shape. $i$ sets the tilt of the plane, $\Omega$ the direction of the tilt (from ♈ to the ascending node), and $\omega$ the position of periapsis within the plane.
-- The orbit is placed in space by the 3-1-3 rotation $R_z(\Omega)R_x(i)R_z(\omega)$. At $i = 0$ or $e = 0$ some elements become undefined, which is the orbital form of gimbal lock.
+- The orbit is placed in space by the 3-1-3 rotation $R_z(\Omega)R_x(i)R_z(\omega)$. At $i = 0$ or $e = 0$ some elements become undefined, and the $i = 0$ case is the orbital form of gimbal lock.
 - From a state vector: $\mathbf{h} = \mathbf{r}\times\mathbf{v}$ gives $i$, the node vector $\mathbf{n} = \hat{\mathbf{z}}\times\mathbf{h}$ gives $\Omega$, the eccentricity vector gives $e$ and $\omega$, and the energy gives $a$.
 - Ground tracks stay within $\pm i$ of latitude ($\sin\phi = \sin i\sin u$) and shift westward by $360° \times T/T_\text{sid}$ on each orbit.
 :::

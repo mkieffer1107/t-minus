@@ -217,14 +217,14 @@ solution: |
 
 A pressure vessel with a crack in its wall can end in two ways. The crack is growing in two directions, along the wall and through it. Suppose it gets through the wall while it's still shorter than $a_c$. Then gas escapes through it, the pressure drops, the stress in the wall drops with it, and the crack stops. The vessel leaks. Now suppose the crack reaches the critical length first. Then the wall tears open along it, and the vessel bursts.
 
-Designers want the leak, and they can arrange to get it. The criterion is called [[leak-before-break]]: choose the material and the working stress so that the critical length of a crack that goes through the wall is several times the wall thickness $t$. A crack that has only just broken through is about as long as the wall is thick, so it's still a long way short of critical, and a leak detector finds it before anything dangerous has happened.
+Designers want the leak, and they can arrange to get it. The criterion is called [[leak-before-break]]: choose the material and the working stress so that the critical length of a crack that goes through the wall is several times the wall thickness $t$. A crack that has only just broken through is about twice as long as the wall is thick (a crack that starts at the surface tends to grow as a half-disc, twice as long as it is deep), so it's still well short of critical, and a leak detector finds it before anything dangerous has happened.
 
 :::example[Leak or burst?]
-An aluminum–lithium tank wall ($K_{Ic} = 30$, $Y = 1.12$) of thickness $t = 4.7\,\text{mm}$ and radius $1.83\,\text{m}$ holds $3.5\,\text{bar}$. The [[hoop-stress|hoop stress]] in a thin-walled cylinder is $\sigma = pr/t$ ([derived here](lesson:pressure-vessels)), so with the pressure as $0.35\,\text{MPa}$ and the radius in millimeters to match the wall, it's $0.35\times1830/4.7 = 136\,\text{MPa}$. What is the critical crack length (the full length $2a_c$)?
+An aluminum–lithium tank wall ($K_{Ic} = 30\,\text{MPa}\sqrt{\text{m}}$) of thickness $t = 4.7\,\text{mm}$ and radius $1.83\,\text{m}$ holds $3.5\,\text{bar}$. The [[hoop-stress|hoop stress]] in a thin-walled cylinder is $\sigma = pr/t$ ([derived here](lesson:pressure-vessels)), so with the pressure as $0.35\,\text{MPa}$ and the radius in millimeters to match the wall, it's $0.35\times1830/4.7 = 136\,\text{MPa}$. What is the critical crack length (the full length $2a_c$)?
 
 ---
 
-First the half-length, $a_c = \dfrac{1}{\pi}\left(\dfrac{30}{1.12\times136}\right)^2 = 12.3\,\text{mm}$. A crack through the wall has two tips and a length of $2a$, so the full critical length is $2a_c = 24.6\,\text{mm}$. Divide by the wall, $24.6/4.7$, and that's $5.2\,t$. A crack that breaks through the wall has to open up to more than five wall thicknesses before it can run, so the leak gets noticed first.
+A crack through the wall has two tips and a length of $2a$. That's Griffith's own geometry, not an edge crack, so here $Y = 1$. First the half-length, $a_c = \dfrac{1}{\pi}\left(\dfrac{30}{136}\right)^2 = 15.5\,\text{mm}$, so the full critical length is $2a_c = 31.0\,\text{mm}$. Divide by the wall, $31.0/4.7$, and that's $6.6\,t$. A crack that breaks through the wall has to open up to more than six wall thicknesses before it can run, so the leak gets noticed first.
 
 This is a screening estimate and I wouldn't lean on its second digit. A real analysis corrects for the way a curved shell bulges outward around a crack, and uses a toughness measured at the actual thickness.
 :::
@@ -238,10 +238,10 @@ params:
   t: {range: [3, 6], step: 0.5}
 derived:
   hs: (p / 10) * r * 1000 / t
-  ac: (30 / (1.12 * hs))^2 / pi * 1000
+  ac: (30 / hs)^2 / pi * 1000
   ratio: 2 * ac / t
 prompt: |
-  A tank of radius ${{r}}\,\text{m}$ and wall ${{t}}\,\text{mm}$ holds ${{p}}\,\text{bar}$ (gauge). Its aluminum–lithium wall has $K_{Ic} = 30\,\text{MPa}\sqrt{\text{m}}$; take $Y = 1.12$. What is the full critical crack length $2a_c$, as a multiple of the wall thickness?
+  A tank of radius ${{r}}\,\text{m}$ and wall ${{t}}\,\text{mm}$ holds ${{p}}\,\text{bar}$ (gauge). Its aluminum–lithium wall has $K_{Ic} = 30\,\text{MPa}\sqrt{\text{m}}$; take $Y = 1$ for a crack through the wall. What is the full critical crack length $2a_c$, as a multiple of the wall thickness?
 answer: ratio
 tolerance: 0.03
 hints:
@@ -252,9 +252,9 @@ solution: |
 
   $$\sigma = \frac{p r}{t} = \frac{ ({{p}}/10)({{r}}\times1000) }{ {{t}} } = {{hs:3}}\ \text{MPa}$$
 
-  Now the critical half-length at that stress, and then the full length $2a_c$ compared with the wall:
+  Now the critical half-length at that stress, with $Y = 1$, and then the full length $2a_c$ compared with the wall:
 
-  $$a_c = \frac{1}{\pi}\left(\frac{30}{1.12\times{{hs:3}}}\right)^2 = {{ac:3}}\ \text{mm},\qquad \frac{2a_c}{t} = {{ratio:3}}$$
+  $$a_c = \frac{1}{\pi}\left(\frac{30}{ {{hs:3}} }\right)^2 = {{ac:3}}\ \text{mm},\qquad \frac{2a_c}{t} = {{ratio:3}}$$
 
   A ratio of a few or more favors leak-before-break. A ratio much below 2 would not.
 ```

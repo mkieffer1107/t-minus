@@ -254,9 +254,9 @@ The energy at the second point is the same, so set $v_2^2/2 - \mu/r_2$ equal to 
 
 $$v_2 = \sqrt{2\left(\varepsilon + \frac{\mu}{r_2}\right)} = \sqrt{2\,(-23.32 + 44.29)} = 6.48\,\text{km/s}$$
 
-The angular momentum gives us the direction. $h = 7{,}000 \times 8.20 \times \cos 10° = 56{,}530\,\text{km}^2/\text{s}$, and it's the same at the second point, so there the horizontal part of the velocity is $v_\perp = h/r_2 = 6.28\,\text{km/s}$. The horizontal part over the whole speed is the cosine of the flight-path angle:
+The angular momentum gives us the direction. $h = 7{,}000 \times 8.20 \times \cos 10° = 56{,}530\,\text{km}^2/\text{s}$, and it's the same at the second point, so there the horizontal part of the velocity is $v_\perp = h/r_2 = 6.28\,\text{km/s}$. The horizontal part over the whole speed is the cosine of the flight-path angle, and since a cosine this close to 1 is touchy, carry one more figure in each speed:
 
-$$\cos\gamma_2 = \frac{v_\perp}{v_2} = \frac{6.28}{6.48} = 0.970 \quad\Longrightarrow\quad \gamma_2 = 14.1°$$
+$$\cos\gamma_2 = \frac{v_\perp}{v_2} = \frac{6.281}{6.475} = 0.970 \quad\Longrightarrow\quad \gamma_2 = 14.1°$$
 
 The satellite has slowed while climbing, as we expected, and it's climbing more steeply than before. To keep $h$ fixed, the horizontal part of the velocity had to shrink in proportion to $1/r$, from $8.20\cos 10° = 8.08$ to 6.28 km/s, which is a little more than the speed itself shrank, so the velocity has tipped a little further upward. And we got all of this without following the satellite along its path at all: the two conservation laws took the speed and direction at one point straight to the speed and direction at the other.
 :::

@@ -56,7 +56,7 @@ Here are the numbers for the materials rockets are really built from.
 
 These are typical room-temperature values, the kind you find in a handbook. The real ones depend on the temper, the product form, the grain direction and the statistics used, so they're good to perhaps 10%. Notice the two stainless steels while you're there. They're close relatives, and nearly all of the difference between 210 and 965 MPa comes from rolling the 301 cold, which hardens it.
 
-Now run your eye down the last two columns. Specific strength is all over the place, from 27 to 375, a factor of 14. Specific stiffness hardly moves. Every metal lands between 24 and 28 MN m/kg, even though their densities differ by a factor of three. That isn't an accident. Stiffness comes from the bonds between atoms and density from the mass of the atoms, and across the metals the two track each other, so a metal that's three times as heavy is also about three times as stiff.
+Now run your eye down the last two columns. Specific strength is all over the place, from 27 to 375, a factor of 14. Specific stiffness hardly moves. Every metal lands between 24 and 28 MN m/kg, even though their densities differ by a factor of three. I don't know a deep reason for that, and it isn't a law of metals: copper comes out at about 13 and beryllium at over 150. But for the structural metals in this table the stiffness and the density happen to rise together, so the metal that's three times as heavy is also about three times as stiff.
 
 For a tie rod, then, it hardly matters which metal we pick.
 
@@ -344,7 +344,7 @@ solution: |
 ```
 
 :::recap
-- [[specific-strength]] ($\sigma/\rho$) sets the mass of strength-limited parts such as tank skins. [[specific-stiffness]] ($E/\rho$) is nearly the same for every metal ($\approx 24$–$28\,\text{MN\,m/kg}$). A buckling-limited shell carrying a given load has a mass that goes as $\rho/\sqrt{E}$, which still favors the lighter metals.
+- [[specific-strength]] ($\sigma/\rho$) sets the mass of strength-limited parts such as tank skins. [[specific-stiffness]] ($E/\rho$) is nearly the same for all the structural metals in the table ($\approx 24$–$28\,\text{MN\,m/kg}$). A buckling-limited shell carrying a given load has a mass that goes as $\rho/\sqrt{E}$, which still favors the lighter metals.
 - Temperature reorders the table. Many metals strengthen when cold. Aluminum loses its strength above about 150 to 200 °C and has little left by 500 °C, and the resin of a carbon-fiber composite softens at 120 to 180 °C, while stainless steel and superalloys keep their strength.
 - At room temperature stainless steel is the heavier structural choice, but it's better on strength when cold, strength when hot, cost and weldability. Starship's design wagers that this outweighs the mass penalty for a reusable ship.
 - Materials are chosen part by part: Al–Li tanks, composite fairings, titanium grid fins, superalloy hot sections.

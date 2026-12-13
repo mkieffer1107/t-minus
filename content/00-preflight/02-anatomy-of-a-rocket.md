@@ -45,7 +45,7 @@ At the bottom are the engines: nine Merlin 1D engines on the first stage, and on
 And spread through the whole stack are the [[avionics]]: flight computers, inertial sensors, GPS receivers, radios and batteries. They work out where the vehicle is, compare that with where it ought to be, and tell the engines and actuators how to close the difference. Nobody flies a launch vehicle by hand; these boxes do it.
 
 :::note
-These are public figures for a vehicle that keeps being revised, and sources disagree in the last digit. The figure's readouts and the tables in later lessons all use one consistent set, but the parts don't add up exactly to the whole. 549 t is a typical liftoff mass, while the payload, second stage and first stage listed separately come to a few metric tons more or less, depending on the mission. For estimates it doesn't matter.
+These are public figures for a vehicle that keeps being revised, and sources disagree in the last digit. The figure's readouts and the tables in later lessons all use one consistent set, but the parts don't add up exactly to the whole. 549 t is the published liftoff mass, while the first stage, the second stage and the payload listed separately come to more than that, by anything from a few metric tons to about twenty, depending on the payload. For estimates it doesn't matter.
 :::
 
 ## One launch, start to finish
@@ -69,11 +69,11 @@ About T+8:40 is SECO, second engine cutoff, at about 7.8 km/s. The payload is in
 Meanwhile the first stage is coming home. It turns around, relights some of its engines to slow down, steers through the lower atmosphere with lattice-shaped control surfaces called grid fins, and lights one engine for the final landing burn. It touches down on an uncrewed ship at sea about 8.5 minutes after launch, at about the time the second stage is shutting down.
 
 :::think
-Dynamic pressure is $q = \tfrac12\rho v^2$, and it peaks at about 70 seconds. It doesn't peak at MECO, when the vehicle is going fastest. Without calculating anything, why would the air load be at its worst so early?
+Dynamic pressure is $q = \tfrac12\rho v^2$, and it peaks at about 70 seconds. It doesn't peak at MECO, when the vehicle is going several times as fast. Without calculating anything, why would the air load be at its worst so early?
 
 ---
 
-Two things are changing at once. The speed $v$ keeps going up the whole way, but the air density $\rho$ falls off steeply with height, to roughly a tenth of its sea-level value by about 17 km. Early on the speed is growing faster than the air is thinning, so $\rho v^2$ climbs. Later the thinning wins, and it falls. The peak is where the two balance. Just when that is depends on the trajectory, and we'll calculate it in [Max-Q and the Ascent Environment](lesson:max-q).
+Two things are changing at once. The speed $v$ keeps going up the whole way, but the air density $\rho$ falls off steeply with height, to roughly a tenth of its sea-level value by about 18 km. Early on the speed is growing faster than the air is thinning, so $\rho v^2$ climbs. Later the thinning wins, and it falls. The peak is where the two balance. Just when that is depends on the trajectory, and we'll calculate it in [Max-Q and the Ascent Environment](lesson:max-q).
 :::
 
 Look at the shape of the ascent curve, too. You might expect a rocket to go up and then, once it's in space, to turn sideways. That isn't what happens. It goes straight up only at first, to get clear of the thick lower air, then tilts over and spends most of the flight speeding up sideways, because what an orbit needs is horizontal speed, far more than height. By SECO it's flying almost horizontally.
@@ -133,7 +133,7 @@ params:
   F: {range: [2000, 8000], step: 250}
   m: {range: [200, 600], step: 10}
 derived:
-  w: m * g0
+  w: m * 9.81
   tw: F / w
 require: tw > 1.1 && tw < 2.2
 prompts:
@@ -185,7 +185,7 @@ params:
   isp: {range: [270, 320], step: 2}
   mp: {range: [300, 450], step: 10}
 derived:
-  mdot: F * 1000 / (isp * g0)
+  mdot: F * 1000 / (isp * 9.81)
   tb: mp * 1000 / mdot
 prompt: |
   A first stage burns ${{mp}}\,\text{t}$ of propellant. Its engines give a constant ${{F}}\,\text{kN}$ with a specific impulse of ${{isp}}\,\text{s}$, so that the mass flow rate is $\dot m = F/(I_{sp}\,g_0)$. How long, in seconds, does the burn last?
@@ -203,7 +203,7 @@ solution: |
 
   $$t_b = \frac{m_p}{\dot m} = \frac{ {{mp}} \times 1000}{ {{mdot:4}} } = {{tb:3}}\,\text{s}$$
 
-  Try it with the real Falcon 9 figures (7,607 kN, 282 s, 411 t) and you get about 150 s, close to the 2.5 minutes to MECO. Some of the propellant is held back for the landing, so the real ascent burn is a little shorter.
+  Try it with the real Falcon 9 figures (7,607 kN, 282 s, 411 t) and you get about 150 s, close to the 2.5 minutes to MECO. The agreement is partly luck, though. Some of the propellant is held back for the landing, which shortens the real ascent burn, and the engines are throttled down for parts of it, which stretches it out again.
 ```
 
 ```problem
@@ -245,7 +245,7 @@ solution: |
 
   $$\frac{518.5}{ {{pl}} } = {{ratio:3}}\,\text{kg of propellant per kg of payload}$$
 
-  So it's a few dozen kilograms of propellant, and for a light payload as many as a hundred, for each kilogram that reaches orbit, and that's before you count the stages' structure. It goes some way to explaining why launches cost so much.
+  So it's a few dozen kilograms of propellant, and for a light payload as many as a hundred, for each kilogram that reaches orbit, and that's before you count the stages' structure. The propellant itself is cheap, well under 1% of the price of a launch. What costs so much is the machine that has to be big enough to hold it all.
 ```
 
 ## Where each piece is taught

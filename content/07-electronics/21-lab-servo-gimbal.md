@@ -70,7 +70,7 @@ The rig starts with $K_p = 0.9$, $K_d = 0$ and a 50 Hz loop. Press **Replay** an
 :::
 
 :::bench[Build it]
-You'll need an Arduino Uno or Nano (or any Arduino-class board), the MPU-6050-class IMU breakout from [the IMU lab](lesson:lab-imu), a micro servo (SG90 or MG90S class), a separate 4.8–6 V supply for the servo (four NiMH AA cells, or a 5 V supply rated for at least 1 A), a 470–1,000 µF electrolytic capacitor, jumper wires and some double-sided foam tape. Wire them up like this.
+You'll need an Arduino Uno or Nano (or any Arduino-class board), the MPU-6050-class IMU breakout from [the IMU lab](lesson:lab-imu), a micro servo (SG90 or MG90S class), a separate 4.8–6 V supply for the servo (four NiMH AA cells, or a 5 V supply rated for at least 1 A), a 470–1,000 µF electrolytic capacitor rated for 10 V or more, jumper wires and some double-sided foam tape. Wire them up like this.
 
 - Servo: the brown or black wire to **servo supply −**, red to **servo supply +**, and the signal wire, which is orange, yellow or white, to Arduino **pin 9**.
 - Join **servo supply −** to Arduino **GND**. The pulse on pin 9 is a voltage, and a voltage only means something measured from a reference, so the two circuits have to share one common ground.
@@ -380,7 +380,7 @@ solution: |
 
   $$K_d = \frac{2\zeta\omega_n}{\mu_c} = \frac{2 \times {{z}} \times {{wn}}}{10} = {{kd:3}}\,\text{s}, \qquad K_p = \frac{\omega_n^2}{\mu_c} = {{kp:3}}$$
 
-  Set both in the rig and step it. Expect a little more overshoot than the ideal response, because the servo's lag isn't in this calculation.
+  Set both in the rig and step it. Don't expect exactly the ideal overshoot, because the servo's lag isn't in this calculation. At $\zeta = 0.6$ and $0.7$ the simulator overshoots by more than the ideal figure, and at $\zeta = 0.8$, where there's only 1.5% to begin with, by a little less.
 ```
 
 ```problem
@@ -402,7 +402,7 @@ solution: |
 
   $$\sqrt{1 - {{z}}^2} = {{r:3}}, \qquad M_p = e^{-\pi \times {{z}} / {{r:3}} } = {{frac:3}} = {{os:3}}\,\%$$
 
-  The rig will overshoot by somewhat more. With $\zeta = 0.7$ and $\omega_n = 6$ the ideal 4.6% becomes about 5.6% in the simulator, because the servo's 40 ms lag eats into the phase margin. On the bench, expect more again, since the servo's pulse frame and dead band add lag that the model doesn't have.
+  The rig won't match this exactly, because the servo's 40 ms lag isn't in the formula. For $\zeta$ up to 0.7 the lag eats into the phase margin and the simulator overshoots by somewhat more: with $\zeta = 0.7$ and $\omega_n = 6$ the ideal 4.6% becomes about 5.6%. At $\zeta = 0.8$ it goes the other way. The lag hardly changes the damping there, it slows the last part of the approach a little, and the simulator comes in under the ideal 1.5%. On the bench, expect more than the simulator shows, since the servo's pulse frame and dead band add lag that the model doesn't have.
 ```
 
 ::::step[Add D and meet the spec]{auto="gimbal-tuned"}
@@ -539,7 +539,7 @@ Every part of the desk rig has a counterpart on a gimbaled engine.
 | `LINK = 3` lever | The actuator's attachment geometry on the gimbal |
 | Horn angle measured by the IMU | Actuator position sensors |
 | Simulated $\ddot\theta = \mu_c\delta$ | Vehicle pitch and yaw dynamics, $\mu_c = Fl/I$ |
-| Arduino at 100 Hz | Redundant flight computers at hundreds of hertz |
+| Arduino at 100 Hz | Redundant flight computers at tens to hundreds of hertz |
 | ±8° limit, servo slew rate | Gimbal limit, actuator rate and force limits |
 
 What the desk rig leaves out, though, is most of what makes the real problem hard.

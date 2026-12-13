@@ -258,11 +258,11 @@ Before calculating, what should we expect? Our model has perfect combustion and 
 
 **Merlin 1D, sea level.** $1{,}770 \times 1.63/9.807 \approx 295\,\text{s}$ (these rounded figures give 294, and one more digit of each gives 295). The published 282 s is again about 96%.
 
-**Merlin Vacuum.** $1{,}770 \times 1.98/9.807 \approx 358\,\text{s}$. The published 348 s is about 97%.
+**Merlin Vacuum.** $1{,}770 \times 1.98/9.807 \approx 359\,\text{s}$ (these rounded figures give 357, and one more digit of each gives 359). The published 348 s is about 97%.
 
 So the real engines fall 3 to 4% short of the ideal figures, about as we expected, and that gap is the loss of a real engine. Incomplete combustion lowers $c^*$. Friction, heat loss and the changing chemistry of the gas as it cools lower $C_F$.
 
-What the model gets right is the *difference* between the engines, and that's the opening puzzle answered. The larger bell adds about 33 s in the ideal model and 37 s in reality, and all of it comes through $C_F$, with $c^*$ unchanged. The drawing below puts the two nozzles side by side at the same scale. (I should say that the chamber values here are illustrative, and the published engine figures are themselves approximate.)
+What the model gets right is the *difference* between the engines, and that's the opening puzzle answered. The larger bell adds about 34 s in the ideal model and 37 s in reality, and all of it comes through $C_F$, with $c^*$ unchanged. The drawing below puts the two nozzles side by side at the same scale. (I should say that the chamber values here are illustrative, and the published engine figures are themselves approximate.)
 :::
 
 ::figure[One chamber, two nozzles, drawn at the same scale for the illustrative kerosene chamber with a 0.26 m throat. The chamber fixes $c^*$ for both, and the larger bell raises only $C_F$.]{src="figures/nozzle-performance-bells.svg" alt="Two engines drawn to the same scale with the same combustion chamber and a 0.26 meter throat. The upper one has an expansion ratio of 16 and an exit about 1 meter across; the lower one has an expansion ratio of 165 and an exit about 3.3 meters across. The chamber sets the characteristic velocity, about 1,770 m/s, for both; the nozzle sets the thrust coefficient, 1.80 against 1.98 in vacuum in the ideal model."}
@@ -344,12 +344,12 @@ Because overexpansion has a limit, and beyond it the nozzle stops behaving like 
 There's no clean formula for when it happens. The empirical rule is that separation begins once $p_e$ falls below roughly 25 to 40% of $p_a$, depending on the shape of the nozzle. And it isn't a gentle failure. Separation is often asymmetric and unsteady, with the flow letting go on one side and then another, and the large sideways forces that produces can crack a nozzle or break its actuators.
 
 :::rule[Why engines have the nozzles they have]
-- **Sea-level engines** are limited by separation at liftoff. With a chamber near 100 bar this allows $\varepsilon$ of roughly 10 to 25, and a higher chamber pressure allows more: the Space Shuttle's RS-25, at about 200 bar, used about 69. That's further than our rule of thumb allows, since its average exit pressure is well under 0.4 of an atmosphere. It got away with it because the bell was shaped to turn the flow in again near the exit, which raises the pressure at the wall there above the average. The rule of thumb is for the pressure at the wall.
+- **Sea-level engines** are limited by separation at liftoff. With a chamber near 100 bar this allows $\varepsilon$ up to roughly 25 to 35, and a higher chamber pressure allows more: the Space Shuttle's RS-25, at about 200 bar, used about 69. That's further than our rule of thumb allows, since its average exit pressure is well under 0.4 of an atmosphere. It got away with it because the bell was shaped to turn the flow in again near the exit, which raises the pressure at the wall there above the average. The rule of thumb is for the pressure at the wall.
 - **Vacuum engines** operate at $p_a = 0$, so a larger bell always helps, though with diminishing returns. In the ideal model, going from $\varepsilon = 16$ to 165 raises the vacuum $C_F$ by 10%, and going on to 285 adds only another 1.5%. The limit is set by the mass and length of the bell and by the interstage structure that has to enclose it. The Merlin Vacuum uses about 165, and the RL10B-2 deploys a nozzle extension in flight to reach about 285.
 - **Altitude compensation**, by extendable nozzles or aerospikes, tries to get both. Most engines that have flown accept a compromise suited to the stage they serve.
 :::
 
-So the first-stage Merlin has about the biggest bell it can light on the pad without the flow separating, and the Merlin Vacuum, which never sees any air, has about the biggest bell the stage can afford to carry.
+So the first-stage Merlin has a bell that stays clear of separation near the ground, with room to spare at full thrust, where its 0.66 bar at the exit is well above the limit. The room gets used when the engine throttles. At 40% of full chamber pressure the exit pressure is down to about 0.26 bar, which is right at the edge of the rule of thumb. The Merlin Vacuum, which never sees any air, has about the biggest bell the stage can afford to carry.
 
 ```problem
 id: diagnose-plume
@@ -357,7 +357,7 @@ type: self
 level: 2
 prompts:
   - |
-    Photographs of a launch show bright, regularly spaced diamond shapes in the exhaust just after liftoff, and a plume that spreads into a very wide glowing cone two minutes later. Explain both in terms of the exit and ambient pressures, and estimate the altitude at which the engine was ideally expanded.
+    Photographs of a Falcon 9 launch show bright, regularly spaced diamond shapes in the exhaust just after liftoff, and a plume that spreads into a very wide glowing cone two minutes later. Explain both in terms of the exit and ambient pressures, and estimate the altitude at which the engines (Merlin 1Ds, with an exit pressure of about 0.66 bar) were ideally expanded.
   - |
     An engineer proposes fitting the Merlin Vacuum's large nozzle ($\varepsilon \approx 165$) to the first-stage engines to gain 37 s of $I_{sp}$. Explain what would happen at liftoff, and why the second stage can use that nozzle safely.
 rubric:

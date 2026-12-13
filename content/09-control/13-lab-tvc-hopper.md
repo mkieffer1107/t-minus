@@ -257,7 +257,7 @@ derived:
   ex: aw / kpx
   lean: deg(aw / 9.80665)
 prompt: |
-  The test rocket ($m = {{m}}\,\text{kg}$, side area $9.6\,\text{m}^2$, $C_d = 0.8$, $\rho = 1.225\,\text{kg/m}^3$) hovers over a target in a steady ${{w}}\,\text{m/s}$ wind. Its position loop is PD with $K_{px} = {{kpx}}\,\text{s}^{-2}$ and no integral. How far downwind of the target does it settle?
+  The test rocket ($m = {{m}}\,\text{kg}$, side area $9.6\,\text{m}^2$, $C_d = 0.8$, $\rho = 1.225\,\text{kg/m}^3$) hovers over a target in a steady ${{w}}\,\text{m/s}$ wind. Its position loop is PD with $K_{px} = {{kpx}}\,\text{s}^{-2}$ and no integral. Treat the wind as a plain sideways push through the center of mass, and the attitude loop as holding exactly the lean it's asked for. How far downwind of the target does it settle?
 answer: ex
 unit: m
 hints:
@@ -267,6 +267,8 @@ solution: |
   First the side force, $F_w = \tfrac12 \times 1.225 \times 0.8 \times 9.6 \times {{w}}^2 = {{Fw:3}}\,\text{N}$, and the sideways acceleration it gives the rocket, $a_w = F_w/m = {{aw:3}}\,\text{m/s}^2$.
 
   Once the rocket has settled it isn't moving, so $\dot x = 0$ and the D term says nothing. The outer loop's command $K_{px}e$ alone has to cancel the wind's acceleration, and that takes an error $e = a_w/K_{px} = {{aw:3}}/{{kpx}} = {{ex:3}}\,\text{m}$, held by a lean of ${{lean:2}}^\circ$ into the wind. A stiffer position loop or an integral term would shrink the offset, and that matters when the landing pad is only 3 m wide.
+
+  In the lab the rocket sits about half as far again downwind as this. There the wind pushes 1 m above the center of mass, so the gimbal has to hold a small steady angle against the twist. Its side force adds to the wind's, and the PD attitude loop can only hold that angle with a standing tilt error. With $l_{cp}/l_{cg} = 1/3$ and $K_{p\theta} = 1.5$ the offset is $(1 + \tfrac13 + \tfrac{1}{3 \times 1.5}) \approx 1.56$ times $a_w/K_{px}$.
 ```
 
 ```problem
@@ -371,7 +373,7 @@ Stage 5 of the figure flies 256 hops at once, in jax-js. One compiled, vectorize
 Your delay and your gains apply to all of them.
 
 ::::step[Prove it is robust]{auto="robust"}
-Choose **Stage 5** and run the Monte-Carlo with the reference gains. Read the dispersion plot of miss distance against sideways speed. Where do the failures land, and which way was the wind blowing for them? Change one thing (the position loop, the attitude loop or the LQR weights) and run it again. The step is complete when at least 90% of the flights land within the specification. (If you're stuck, remember the steady-wind offset from step 4, $a_w/K_{px}$.)
+Choose **Stage 5** and run the Monte-Carlo with the reference gains. Read the dispersion plot of miss distance against sideways speed. Where do the failures land, and which way was the wind blowing for them? Change one thing (the position loop, the attitude loop or the LQR weights) and run it again. The step is complete when at least 90% of the flights land within the specification. (If you're stuck, remember the steady-wind offset from step 4, which goes as $a_w/K_{px}$.)
 
 :::sim[Stage 5]
 ::widget{name="hopper-lab" stage=5}

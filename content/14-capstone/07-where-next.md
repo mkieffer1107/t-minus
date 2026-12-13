@@ -91,7 +91,7 @@ with $\theta$ the pitch and $\alpha$ the angle of attack. The control effectiven
 
 So don't start by flying it. Start in simulation ([the thrust-vector-control lab](lesson:lab-tvc-hopper)) and on the bench, with the motor replaced by a fan or by nothing at all, and fly only when the loop has become reliably uneventful.
 
-Two more things shape the project. A solid motor can't be throttled, or stopped once it's lit, so the rocket can't hover or land on its engine like the test rocket of the control lessons. What you're building is attitude control, holding it pointed while the motor burns. And an actively controlled rocket may need extra review under your association's rules, while in some countries a detailed guidance design can fall under export-control law, so read up on both before publishing a design.
+Two more things shape the project. A solid motor can't be throttled, or stopped once it's lit, so the rocket can't hover or make a throttled landing like the test rocket of the control lessons. What you're building is attitude control, holding it pointed while the motor burns. And an actively controlled rocket may need extra review under your association's rules, while in some countries a detailed guidance design can fall under export-control law, so read up on both before publishing a design.
 
 ```problem
 id: first-project

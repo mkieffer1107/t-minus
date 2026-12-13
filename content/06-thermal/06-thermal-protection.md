@@ -106,9 +106,9 @@ solution: |
 id: flux-for-limit
 level: 2
 cases:
-  - {mat: "silica tile", T: 1500}
-  - {mat: "carbon-carbon", T: 1900}
-  - {mat: "a stainless-steel skin", T: 1100}
+  - {mat: "Silica tile", T: 1500}
+  - {mat: "Carbon-carbon", T: 1900}
+  - {mat: "A stainless-steel skin", T: 1100}
 params:
   eps: {range: [0.7, 0.95], step: 0.05}
 derived:

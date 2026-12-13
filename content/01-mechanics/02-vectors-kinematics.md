@@ -284,7 +284,7 @@ cases:
   - {site: Cape Canaveral, lat: 28.5}
   - {site: Starbase, lat: 26.0}
   - {site: Wallops Island, lat: 37.9}
-  - {site: Baikonur, lat: 45.6}
+  - {site: Baikonur, lat: 45.9}
 derived:
   vrot: 7.2921e-5 * 6378137 * cosd(lat)
 prompt: |

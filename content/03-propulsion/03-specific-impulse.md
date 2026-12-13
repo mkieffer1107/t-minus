@@ -36,7 +36,7 @@ Look up a rocket engine and near the top of its datasheet there's a number in se
 
 | Engine | Used on | Burns | The number (in vacuum) |
 |---|---|---|:--:|
-| RL10 | Centaur upper stage | hydrogen and oxygen | about 465 s |
+| RL10 | Centaur and Delta IV upper stages | hydrogen and oxygen | about 465 s |
 | RS-25 | Space Shuttle | hydrogen and oxygen | 452 s |
 | RD-180 | Atlas V first stage | kerosene and oxygen | 338 s |
 | Merlin 1D | Falcon 9 first stage | kerosene and oxygen | 311 s |
@@ -395,11 +395,11 @@ Electric thrusters are different in kind. Their energy doesn't come from the pro
 |---|:--:|:--:|:--:|---|
 | Cold gas (nitrogen) | n/a | ≈ 70 | low (compressed gas) | attitude thrusters |
 | Monopropellant (hydrazine) | n/a | 220–235 | ≈ 1,000 | satellites, Curiosity's descent stage |
-| Solid (aluminized composite) | 240–270 | 270–290 | ≈ 1,800 | Shuttle SRB (242 / 268) |
+| Solid (aluminized composite) | 240–270 | 265–290 | ≈ 1,800 | Shuttle SRB (242 / 268) |
 | Storable hypergolic | ≈ 290 | 310–330 | ≈ 1,200 | upper stages, spacecraft |
 | Kerosene / oxygen ("kerolox") | 280–310 | 310–350 | ≈ 1,020 | Merlin (282 / 311), RD-180 (311 / 338) |
 | Methane / oxygen ("methalox") | ≈ 330 | 350–380 | ≈ 830 | Raptor (≈ 327 / 350) |
-| Hydrogen / oxygen ("hydrolox") | 360–390 | 420–465 | ≈ 360 | RS-25 (366 / 452), RL10 (≈ 465) |
+| Hydrogen / oxygen ("hydrolox") | 310–370 | 420–465 | ≈ 360 | RS-25 (366 / 452), RL10 (≈ 465) |
 | Electric (ion, Hall) | n/a | 1,500–4,000 | n/a | spacecraft only |
 
 All of these figures are approximate, and the vacuum ones depend a lot on nozzle size. The column to watch is the density.

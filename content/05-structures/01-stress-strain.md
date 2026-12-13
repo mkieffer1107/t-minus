@@ -91,6 +91,7 @@ params:
 derived:
   A: pi * d^2 / 4
   sigma: F * 1000 / A
+require: sigma <= 600
 prompts:
   - |
     A round rod of diameter ${{d}}\,\text{mm}$ carries an axial tension of ${{F}}\,\text{kN}$. What is the stress in it?
@@ -164,6 +165,7 @@ derived:
   sigma: F * 1000 / A
   eps: sigma / (E * 1000)
   dL: eps * L * 1000
+require: sigma <= 250
 prompt: |
   A rod of {{mat}} ($E = {{E}}\,\text{GPa}$) is ${{L}}\,\text{m}$ long and ${{d}}\,\text{mm}$ in diameter. It carries a tension of ${{F}}\,\text{kN}$. By how much does it lengthen?
 answer: dL
@@ -369,6 +371,7 @@ derived:
   sa: 70 * 1000 * eps
   ss: 200 * 1000 * eps
   Fa: sa * Aa * 100 / 1000
+require: ss <= 400
 prompt: |
   A steel tube ($E = 200\,\text{GPa}$, area ${{As}}\,\text{cm}^2$) and an aluminum tube ($E = 70\,\text{GPa}$, area ${{Aa}}\,\text{cm}^2$) are bolted side by side between two rigid plates, so both lengthen by the same strain. The pair carries a total tension of ${{F}}\,\text{kN}$. What is the stress in the **aluminum** tube?
 answer: sa

@@ -30,7 +30,7 @@
     $$K = R^{-1}B^\mathsf{T}P, \qquad A^\mathsf{T}P + PA - PBR^{-1}B^\mathsf{T}P + Q = 0.$$
 
     In the scalar case $\dot x = ax + bu$, the gain is $k = \big(a + \sqrt{a^2 + b^2q/r}\big)/b$ and the closed-loop
-    pole is $-\sqrt{a^2 + b^2 q/r}$. The closed loop is always stable if the plant is controllable. With a perfect
+    pole is $-\sqrt{a^2 + b^2 q/r}$. The closed loop is always stable if the plant is controllable and every unstable mode shows up in the weighted states. With a perfect
     measurement of the state, single-input LQR has at least 60° of phase margin and a gain margin from ½ to ∞; these
     guarantees do not survive the addition of estimators and delays.
   see: [riccati-equation, state-weighting, control-weighting, brysons-rule, state-feedback]

@@ -20,7 +20,7 @@ interface Layer {
 const MATS: Record<MatId, { option: string; short: string; k: number; color: string }> = {
   al: { option: "Aluminum alloy · k ≈ 120", short: "Aluminum", k: 120, color: C.muted },
   steel: { option: "Stainless steel · k ≈ 15", short: "Steel", k: 15, color: C.s5 },
-  foam: { option: "Spray-on foam · k ≈ 0.025", short: "Foam", k: 0.025, color: C.s4 },
+  foam: { option: "Spray-on foam · k ≈ 0.03", short: "Foam", k: 0.03, color: C.s4 },
   cork: { option: "Cork · k ≈ 0.05", short: "Cork", k: 0.05, color: C.s1 },
   aerogel: { option: "Aerogel blanket · k ≈ 0.015", short: "Aerogel", k: 0.015, color: C.s3 },
   frost: { option: "Frost · k ≈ 0.2", short: "Frost", k: 0.2, color: C.fg },

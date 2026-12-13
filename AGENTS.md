@@ -55,12 +55,12 @@ prints concrete variants with answers and worked solutions (generation is determ
 
 ### The learning model in brief
 
-- **Mastery.** A lesson is mastered by scoring ≥ 80% on first exposures in its practice (5–7 problems, easiest first). Missed problems return once as a "second look" that does not count toward the score.
+- **Mastery.** A lesson is mastered by scoring ≥ 80% on first exposures in its practice (5–7 problems, in the order of the lesson's sections, the easier ones of each section first). Missed problems return once as a "second look" that does not count toward the score.
 - **Failure is spaced.** Under 80%, the lesson rests until the learner has finished two other tasks (or eight hours pass), then returns with new numbers.
 - **Prerequisites.** A lesson's practice unlocks when its `prereqs` are mastered (unless the learner switched on free-roam).
 - **Reviews.** Mastered lessons are reviewed at widening intervals (ladder of 1, 3, 7, 16, 35, 75 days, scaled by a per-lesson ease). One problem per review.
 - **Implicit repetition.** A lesson lists in `exercises` the earlier lessons its problems genuinely re-practise. Success on it gives those lessons fractional review credit; a miss pulls their reviews forward.
-- **Part reviews.** When all core lessons of a part are mastered, a mixed quiz (one problem per lesson) decides whether the part is complete (`GO`; the engine calls this review `frr`); misses go straight into the review queue.
+- **Part reviews.** When all core lessons of a part are mastered, a mixed quiz (one problem per lesson, from twelve lessons picked at random if the part has more) decides whether the part is complete (`GO`; the engine calls this review `frr`); misses go straight into the review queue.
 - **What is counted.** Lessons mastered and the hours of material they stand for (each lesson's `minutes`). There is no score.
 
 - **Mixed practice.** The Practice page (`#/practice`) draws ten questions from every section the learner has read, mastered or not: problems, and up to three multiple-choice questions on glossary terms, which are made from the glossary and are not authored. Each problem and term keeps its own streak and comes round at 1, 3, 7, 16, 35, 75 days; a miss comes straight back. Its attempts carry `ctx: "mix"` and its vocabulary answers are `recall` events. It changes neither mastery nor the lesson review schedule. Code: `src/core/engine/mix.ts`.

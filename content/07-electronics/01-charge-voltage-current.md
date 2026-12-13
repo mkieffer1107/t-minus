@@ -249,6 +249,7 @@ derived:
   PmW: 1000 * P
   P2mW: 2000 * P
   rating: if(2 * P <= 0.125, 0.125, if(2 * P <= 0.25, 0.25, if(2 * P <= 0.5, 0.5, if(2 * P <= 1, 1, if(2 * P <= 2, 2, 5)))))
+require: 2 * P <= 5
 prompt: |
   A ${{R}}\,\Omega$ resistor sits directly across a ${{V}}\,\text{V}$ supply. Resistors come in ratings of $\tfrac18$, $\tfrac14$, $\tfrac12$, 1, 2 and 5 W. Following the rule of derating by half, what's the smallest rating you should buy? Give it in watts (for example `0.25`).
 answer: rating
@@ -367,7 +368,7 @@ derived:
   k: if(m <= 1, 1, if(m <= 1.2, 1.2, if(m <= 1.5, 1.5, if(m <= 1.8, 1.8, if(m <= 2.2, 2.2, if(m <= 2.7, 2.7, if(m <= 3.3, 3.3, if(m <= 3.9, 3.9, if(m <= 4.7, 4.7, if(m <= 5.6, 5.6, if(m <= 6.8, 6.8, if(m <= 8.2, 8.2, 10))))))))))))
   Rbuy: k * 10^d
   Iact: 1000 * V / Rbuy
-require: abs(Rmin / 10^d - 1.2) > 0.01 && abs(Rmin / 10^d - 1.5) > 0.01 && abs(Rmin / 10^d - 2.2) > 0.01 && abs(Rmin / 10^d - 3.3) > 0.01 && abs(Rmin / 10^d - 4.7) > 0.01 && abs(Rmin / 10^d - 6.8) > 0.01
+require: abs(Rmin / 10^d - 1.2) > 0.01 && abs(Rmin / 10^d - 1.5) > 0.01 && abs(Rmin / 10^d - 2.2) > 0.01 && abs(Rmin / 10^d - 3.3) > 0.01 && abs(Rmin / 10^d - 4.7) > 0.01 && abs(Rmin / 10^d - 6.8) > 0.01 && abs(Rmin / 10^d - 1) > 0.01 && abs(Rmin / 10^d - 1.8) > 0.01 && abs(Rmin / 10^d - 2.7) > 0.01 && abs(Rmin / 10^d - 3.9) > 0.01 && abs(Rmin / 10^d - 5.6) > 0.01 && abs(Rmin / 10^d - 8.2) > 0.01 && Rmin / 10^d < 9.99
 prompt: |
   A part fed from ${{V}}\,\text{V}$ through a single resistor must never draw more than ${{ImA}}\,\text{mA}$. Your kit has the E12 values only (10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82 in every decade). Which resistor do you use? Give its value in ohms.
 answer: Rbuy

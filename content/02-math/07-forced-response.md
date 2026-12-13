@@ -276,7 +276,7 @@ For $\zeta \ge 0.707$ there's no peak at all, and the gain just falls steadily w
 
 ::widget{name="frequency-and-step-response"}
 
-A single slider, $\zeta$, shapes both plots. The step response on the right and the peak of the magnitude plot on the left are two views of the same pair of roots: when one oscillates, the other has a peak. Sweep the forcing frequency as well and watch the readouts of gain and phase.
+A single slider, $\zeta$, shapes both plots. The step response on the right and the peak of the magnitude plot on the left are two views of the same pair of roots: the longer one rings, the taller the other's peak. They don't vanish together, though. The peak is gone by $\zeta = 0.71$, while a little overshoot hangs on until $\zeta = 1$. Sweep the forcing frequency as well and watch the readouts of gain and phase.
 
 ```problem
 id: steady-amplitude

@@ -28,7 +28,7 @@
   aka: [MECO]
   kind: term
   short: |
-    The moment the first stage's engines shut down. On a Falcon 9 flight it comes a little over two minutes after liftoff, at about 70 km altitude and about 2 km/s, and stage separation follows a few seconds later.
+    The moment the first stage's engines shut down. On a Falcon 9 flight it comes about two and a half minutes after liftoff, at about 70 km altitude and about 2 km/s, and stage separation follows a few seconds later.
   see: [seco, stage]
 - id: seco
   term: second-engine cutoff

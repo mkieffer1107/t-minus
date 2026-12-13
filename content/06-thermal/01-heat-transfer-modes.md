@@ -29,7 +29,7 @@ In both places the thing we need to know is how fast heat gets from one place to
 
 ## Conduction through a solid
 
-Put one end of a metal spoon in hot tea and after a minute the handle is warm. Nothing has flowed along the spoon. The atoms at the hot end vibrate harder and jostle their neighbors, those jostle theirs, and the agitation works its way up the handle while the metal stays where it is. That's [[conduction]].
+Put one end of a metal spoon in hot tea and after a minute the handle is warm. Nothing has flowed along the spoon. The atoms at the hot end vibrate harder and jostle their neighbors, those jostle theirs, and the agitation works its way up the handle while the metal stays where it is. (In a metal most of the carrying is done by the free electrons, which is why good conductors of electricity are good conductors of heat, but it's the same handing-on from one neighbor to the next.) That's [[conduction]].
 
 Let's find the law for the simplest case we can think of, a flat wall with one face held at $T_1$ and the other at a lower $T_2$, after things have settled down so that nothing is changing any more. How many watts cross it?
 

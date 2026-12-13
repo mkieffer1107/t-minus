@@ -220,7 +220,7 @@ solution: |
 
   $$D = \frac{V_0^2 - V_f^2}{2s} = \frac{ {{V0}}^2 - {{Vf}}^2 }{2 \times {{R}} \times 10^3} = {{D:3}}\,\text{m/s}^2 \approx {{Dg:2}}\,g$$
 
-  Shuttle entries held drag decelerations of this order, from about a third of a $g$ to over one $g$, through much of the hypersonic phase. If the heating or $g$ limits forbid that much drag at these speeds, the range has to be flown at a different point in the profile.
+  For comparison, Shuttle entries held drag decelerations from about a third of a $g$ to about one $g$ through much of the hypersonic phase, so an answer well above $1\,g$ is more drag than the Shuttle held. If the heating or $g$ limits forbid that much drag at these speeds, the range has to be flown at a different point in the profile.
 ```
 
 ## Tracking a drag profile

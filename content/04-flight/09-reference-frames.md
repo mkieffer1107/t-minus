@@ -232,7 +232,7 @@ Three dimensions work the same way. Turn a frame about its $z$-axis by an angle 
 
 $$R_z(\theta) = \begin{pmatrix}\cos\theta & -\sin\theta & 0\\ \sin\theta & \cos\theta & 0\\ 0 & 0 & 1\end{pmatrix}$$
 
-The rotations $R_x$ and $R_y$ about the other two axes look much the same. A general change of frame is a product of several of these, and now the order matters, because rotations in three dimensions don't commute. Turn something $90^\circ$ about $x$ and then $90^\circ$ about $z$, and it ends up facing a different way than if you'd done the two turns in the other order. (Try it with a book.) The full story of three-dimensional attitude, with Euler angles and quaternions, comes in [the next part of the course](lesson:rotations-3d).
+The rotations $R_x$ and $R_y$ about the other two axes look much the same. A general change of frame is a product of several of these, and now the order matters, because rotations in three dimensions don't commute. Turn something $90^\circ$ about $x$ and then $90^\circ$ about $z$, and it ends up facing a different way than if you'd done the two turns in the other order. (Try it with a book.) The full story of three-dimensional attitude, with Euler angles and quaternions, comes in [the attitude part of the course](lesson:rotations-3d).
 
 ## A turning Earth
 

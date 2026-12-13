@@ -133,6 +133,8 @@ params:
 derived:
   I: pi * r^3 * t
   Pcr: pi^2 * 70000 * I / (K * L * 1000)^2 / 1000
+  scr: Pcr * 1000 / (2 * pi * r * t)
+require: scr <= 250
 prompt: |
   A thin-walled aluminum tube ($E = 70\,\text{GPa}$) of mean radius ${{r}}\,\text{mm}$ and wall ${{t}}\,\text{mm}$ is used as a column ${{L}}\,\text{m}$ long, {{ends}}. What is its Euler buckling load?
 answer: Pcr
@@ -148,6 +150,8 @@ solution: |
   A column {{ends}} has $K = {{K}}$, so the length that behaves as a pinned column is ${{K}} \times {{L}}\,\text{m}$. Put it in millimeters, with $E = 70{,}000\,\text{MPa}$, and the load comes out in newtons, which we divide by 1000 for kilonewtons:
 
   $$P_{cr} = \frac{\pi^2 E I}{(KL)^2} = \frac{\pi^2 \times 70{,}000 \times {{I:4}}}{({{K}} \times {{L}}\times1000)^2}\,\text{N} = {{Pcr:4}}\,\text{kN}$$
+
+  Spread over the wall's area $2\pi r t$, that load is a stress of ${{scr:3}}\,\text{MPa}$, which is below the yield strength of a structural aluminum alloy, so the tube does buckle before it crushes and the Euler formula applies.
 ```
 
 ```problem
@@ -442,7 +446,7 @@ rubric:
   - A stronger alloy with a similar or higher $E$ does not help (titanium is stiffer than aluminum but also much denser, so mass is not saved)
   - Effective changes are thicker or stiffened skin (stringers, isogrid), a smaller radius, or internal pressure
 solution: |
-  Look at what's in the formula, $\sigma_{cr} \approx 0.6\gamma E\,t/r$: the modulus $E$ and the ratio $t/r$, and no yield strength anywhere. Strength doesn't come into it because the shell fails by losing its stability, with the material nowhere near overloaded. So a stronger alloy of similar stiffness buckles at the same stress. Titanium is stiffer than aluminum, which does help, but it's also more than 60% denser, so it gains little buckling capacity per kilogram.
+  Look at what's in the formula, $\sigma_{cr} \approx 0.6\gamma E\,t/r$: the modulus $E$ and the ratio $t/r$, and no yield strength anywhere. Strength doesn't come into it because the shell fails by losing its stability, with the material nowhere near overloaded. So a stronger alloy of similar stiffness buckles at the same stress. Titanium is stiffer than aluminum, which does help a wall of the same thickness, but it's also more than 60% denser, so that wall is heavier. Per kilogram titanium does worse than aluminum, because the mass of a smooth shell carrying a given load goes as $\rho/\sqrt{E}$.
 
   What does work is a thicker wall or, better, stiffeners or isogrid, which add bending stiffness for little mass. A smaller radius helps, and so does keeping the shell pressurized.
 ```

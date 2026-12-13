@@ -325,7 +325,7 @@ derived:
   err: 100 * (r - sr) / sr
   rule: r^2 / 6
 prompt: |
-  The linear model replaces $\sin\theta$ by $\theta$. What is the percentage error in $\sin\theta$ at $\theta = {{th}}^\circ$?
+  The linear model replaces $\sin\theta$ by $\theta$. At $\theta = {{th}}^\circ$, how large is the error $\theta - \sin\theta$ as a percentage of the true value $\sin\theta$? Work it out exactly, without the $\theta^2/6$ estimate.
 answer: err
 unit: "%"
 solution: |
@@ -336,7 +336,7 @@ solution: |
 
 Being a few percent off is the mild way to go wrong. The ways that hurt are the ones where the linear model leaves out something the real system does, and there are four worth knowing.
 
-1. **The motion gets big.** The linear model of the inverted pendulum says any tilt grows exponentially for ever. The real one falls to $\theta = \pi$ and swings through the stable equilibrium.
+1. **The motion gets big.** The linear model of the inverted pendulum says any tilt grows exponentially for ever. The real one falls half a turn to the hanging position, a tilt of $\varphi = \pi$, and swings through that stable equilibrium.
 2. **Something saturates.** An engine gimbal can tilt only a few degrees, say $\pm 8^\circ$. A controller designed on the linear model assumes it can have as much $u$ as it asks for. A vehicle that has tilted further than the gimbal can correct is lost, though the linear model still says it can be recovered.
 3. **Behavior that linear systems don't have.** Several equilibria at once (the buckled strut has three), oscillations that settle to a fixed amplitude of their own, which are called limit cycles, and chaos never occur in a linear system. A linearization can't show them to you.
 4. **The operating point moves.** A rocket's mass, speed and dynamic pressure change by an order of magnitude during the ascent, so any one linear model is good only for a short stretch of the flight.

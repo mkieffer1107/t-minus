@@ -133,7 +133,7 @@ Now make the natural guess. A stoichiometric mixture releases the most energy pe
 
 The first is that we forgot about $M$. At the stoichiometric ratio, methane and oxygen burn to CO₂ (44 g/mol) and H₂O (18 g/mol), and CO₂ is a heavy molecule. Add a little more fuel and the oxygen runs short. Some of the carbon has to stop at CO (28 g/mol), and some of the hydrogen stays as H₂ (2 g/mol), which is as light as a molecule gets. So the mean molar mass of the products falls steadily as the mixture is made richer in fuel.
 
-That would be no help if the temperature fell just as fast. The second reason is that it doesn't, because the temperature has a flat peak. At around 3,600 K, water and carbon dioxide begin to break apart into OH, H, O and CO. Breaking a molecule apart absorbs energy, so near the stoichiometric ratio a good part of the heat the mixture releases goes into pulling the products to pieces, and the flame temperature hardly rises however much more oxygen we add. This is called dissociation, and it holds the flame of every chemical rocket to around 3,500 to 3,800 K.
+That would be no help if the temperature fell just as fast. The second reason is that it doesn't, because the temperature has a flat peak. Above about 3,000 K, water and carbon dioxide break apart in growing numbers into OH, H, O and CO. Breaking a molecule apart absorbs energy, so near the stoichiometric ratio a good part of the heat the mixture releases goes into pulling the products to pieces, and the flame temperature hardly rises however much more oxygen we add. This is called dissociation, and it holds the flame of every chemical rocket to around 3,500 to 3,800 K.
 
 So as we go rich from stoichiometric, $M$ drops and $T_c$ hardly moves. Let's see how much that's worth.
 
@@ -161,7 +161,7 @@ Here's where the figure's idealized model puts the peak, next to the stoichiomet
 | Kerosene | 3.42 | about 2.8 | Merlin 1D, 2.36 |
 | Hydrogen | 7.94 | about 4.8 | RS-25, 6.0 |
 
-All three peaks are well to the fuel-rich side, as we expected. But the real engines don't sit exactly on them. The peak is broad, so an engine can move a fair way off it and lose a percent of $I_{sp}$ or less, and engineers spend that percent on practical things. One is the size of the tanks, which we'll get to two sections from now. Another is a cooler chamber that lasts longer, and another is a gas that a turbine can survive.
+All three peaks are well to the fuel-rich side, as we expected. But the real engines don't sit exactly on them. The peak is broad, so an engine can move a fair way off it and lose only a percent or so of $I_{sp}$, and engineers spend that percent on practical things. One is the size of the tanks, which we'll get to two sections from now. Another is a cooler chamber that lasts longer, and another is a gas that a turbine can survive.
 
 :::rule[What a fuel-rich mixture buys]
 - A few percent more $I_{sp}$ than the stoichiometric mixture, from the lighter exhaust.
@@ -196,7 +196,7 @@ solution: |
 
   $$\frac{v_{e,2}}{v_{e,1}} = \sqrt{\frac{ {{q2:4}} }{ {{q1:4}} }} = {{ratio:4}}$$
 
-  So the exhaust is about ${{gain:2}}\,\%$ faster, and look at the temperatures: the richer flame is no hotter, or it's cooler. I've cheated a little by holding $\gamma$ fixed. In practice $\gamma$ changes as well and takes some of the gain back, but the sign and the rough size are right. Lighter products matter more than a hotter flame.
+  So the exhaust is about ${{gain:2}}\,\%$ faster, and look at the temperatures: the richer flame is no hotter, or it's cooler. I've cheated by holding $\gamma$ fixed. In practice $\gamma$ rises as the mixture gets richer, and that takes back a good part of this gain, from about a third of it to nearly all of it, depending on the propellant. The sign is right, though. Lighter products matter more than a hotter flame.
 ```
 
 ```problem

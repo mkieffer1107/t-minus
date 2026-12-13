@@ -20,7 +20,7 @@ terms: []
 notes: SIM LAB. Widget ascent-lab (src/widgets/labs/ascent-lab.tsx, model in _ascent-model.ts, jax-js sweep in _ascent-jax.ts). Planar point mass, round non-rotating Earth, tabulated 1976 standard atmosphere, Falcon-9-like stages from AUTHORING §9, thrust F = F_vac − p·A_e. Cutoff when the semi-major axis reaches that of a 400 km circular orbit; orbit means perigee ≥ 150 km. Default design 352 × 448 km, ideal Δv ≈ 9.79 km/s, losses ≈ 2.06 km/s; optimizer reaches ≈ 1.48 km/s losses at 15 t payload (151 × 649 km); it never returns a design worse than its start; low-losses goal is < 1.6 km/s with payload ≥ 15 t. The optimizer is Nelder-Mead (derivative-free), not gradient-based. The button in the widget is labeled "Optimize from here".
 ---
 
-Put a 15-metric-ton payload on a Falcon 9 and ask the [[rocket-equation|rocket equation]] what the two stages can do, and it says about 10.5 km/s of $\Delta v$. A low orbit needs a speed of 7.7 km/s. So on paper there are almost 3 km/s to spare, and yet in practice the rocket only just reaches orbit.
+Put a 15-metric-ton payload on a Falcon 9 and ask the [[rocket-equation|rocket equation]] what the two stages can do, and it says about 10.5 km/s of $\Delta v$. A low orbit needs a speed of 7.7 km/s. So on paper there are almost 3 km/s to spare, and yet in practice most of that is gone by the time the rocket gets there.
 
 The missing kilometers per second don't all go to one place. Gravity takes some during every second of the climb, the air takes a little, pointing the engine away from the direction of motion takes some, and the nozzle loses thrust to the atmosphere pressing on it. In [the Δv-budget lesson](lesson:delta-v-budgets) we estimated these losses with rules of thumb. In this lab you'll fly the rocket yourself and measure each of them to the meter per second.
 
@@ -139,9 +139,9 @@ When you have an orbit, move the mission time to the MECO line and read off the 
 With your orbit-reaching design on screen, read the ledger. It draws the two sides of our balance as two bars.
 
 - The **supplied** bar is the [[rocket-equation|rocket equation]], $v_e\ln(m_0/m_f)$, stage by stage, for the propellant actually burned. Its faint end is upper-stage propellant that was still in the tank at cutoff.
-- The **spent on** bar has the same length. Its last segment is your final speed, about 7.7 km/s, and everything before that is loss.
+- The **spent on** bar is as long as the first one without its faint end. Its last segment is your final speed, about 7.7 km/s, and everything before that is loss.
 
-Now compare your total with the course figure of about 9.4 km/s to low orbit. Your first orbit probably spent nearly 9.8 km/s. Most of the difference is that this Earth doesn't rotate, and a real eastward launch gets about 0.4 km/s from the rotation for nothing. The rest is in how the losses divide up: a lofted trajectory like your first one pays more in gravity loss than a well-shaped ascent does.
+Now compare your total with the course figure of about 9.4 km/s to low orbit. Your first orbit probably spent nearly 9.8 km/s. Most of the difference is that this Earth doesn't rotate. The course figure is for an orbit like the Space Station's, which gets about 0.3 km/s from the rotation for nothing (a launch due east from Florida would get 0.4). The rest is in how the losses divide up: a lofted trajectory like your first one pays more in gravity loss than a well-shaped ascent does.
 
 ::measure{id="ideal-dv" label="Ideal Δv spent (total)" unit="m/s"}
 ::measure{id="gravity-loss" label="Gravity loss (total)" unit="m/s"}

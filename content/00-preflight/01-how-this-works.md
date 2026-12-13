@@ -1,7 +1,7 @@
 ---
 id: how-this-works
 title: How T-Minus Works
-summary: How lessons, practice, reviews and the target date fit together, with one example of each kind of question.
+summary: How lessons, practice, reviews and the target date fit together, with one example of each kind of problem.
 minutes: 14
 prereqs: []
 objectives:
@@ -20,7 +20,7 @@ You've probably had this happen. You follow a derivation line by line, every ste
 
 Nothing went wrong with your reading. Following an argument and producing one are two different skills, and reading only trains the first. The trouble is that it's the second one you need, every time you actually want the result. Most textbooks quietly assume that a page you've read is a page you've learned, and I think most readers know from experience that it isn't so.
 
-So this course assumes the opposite. Nothing counts until you've used it, and then used it again a few days later, after you've had time to forget it. The rest of this page is how the course arranges that. Along the way you'll meet one of each kind of question, so that the answer boxes are familiar before the physics starts.
+So this course assumes the opposite. Nothing counts until you've used it, and then used it again a few days later, after you've had time to forget it. The rest of this page is how the course arranges that. Along the way you'll meet one of each kind of problem, so that the answer boxes are familiar before the physics starts.
 
 ## Read, stop, think
 
@@ -64,7 +64,7 @@ solution: |
 
 ## Practice until it sticks
 
-Getting to the end of the reading doesn't finish a lesson. Every lesson closes with a short **practice**: five to seven problems, easiest first, drawn from all of its sections. The numbers are different every time you see a problem, so there's no point memorizing an answer. The only thing you can carry from one attempt to the next is the method, which is the thing we wanted you to carry.
+Getting to the end of the reading doesn't finish a lesson. Every lesson closes with a short **practice**: five to seven problems, drawn from all of its sections and given in the order the sections came, with the easier problems of each section first. The numbers are different every time you see a problem, so there's no point memorizing an answer. The only thing you can carry from one attempt to the next is the method, which is the thing we wanted you to carry.
 
 You get two tries at each problem, and the credit goes like this.
 
@@ -78,7 +78,7 @@ If the app can't read what you typed, because of a slip of the finger or a stray
 
 Score **80%** on the problems as you first meet them and the lesson is mastered. The idea that you don't move on until you've shown you can do the thing has a name, [[mastery-learning|mastery learning]], and what it buys us is practical. A later lesson can lean on an earlier one without re-teaching it, because you didn't just read the earlier one, you showed that you can do it.
 
-The practice bends a little to how you're doing. Miss a problem, or need your second try for it, and it comes back a couple of problems later with new numbers, for a second look. Those repeats are there to teach, and they don't count toward the score either way. And if you get three in a row right on the first try, the practice skips whatever warm-up problems are left and goes on to the harder ones.
+The practice bends a little to how you're doing. Miss a problem, or need your second try for it, and it comes back a couple of problems later with new numbers, for a second look. Those repeats are there to teach, and they don't count toward the score either way. And if you get the first three right on the first try, the practice skips the warm-up problems that are left (though it never goes below four problems in all) and goes on to the harder ones.
 
 What if you score under 80%? Nothing is taken away. The lesson rests while you do a couple of other things (or for eight hours, if that comes first), and then it comes back with new numbers. I've made it wait on purpose. Try again straight away and you'd mostly be testing your short-term memory of the last ten minutes, but a retry after a break can only go well if you learned the method.
 
@@ -154,7 +154,7 @@ In this course a review is small: one fresh problem from a lesson you've mastere
 That would still add up to a lot of reviewing if every lesson had to be reviewed on its own, and it doesn't, because the lessons depend on one another. They form a [[knowledge-graph|knowledge graph]], in which each lesson lists the lessons it builds on. Think about what a problem in an advanced lesson asks of you. You can't solve it without also using the lessons underneath, so when you do solve it, the course gives those lessons partial review credit and pushes their own reviews back. If you keep working on new material, a good part of your reviewing gets done along the way, and you'll have fewer old lessons to go back over than you'd expect.
 
 :::key[What is counted]
-Progress is counted in lessons mastered and in hours of material completed, where each lesson's length is the time its reading and practice are expected to take. When every core lesson of a part has been mastered, the part ends with a **part review**: a mixed quiz with one problem from each lesson, whose misses go straight into your reviews.
+Progress is counted in lessons mastered and in hours of material completed, where each lesson's length is the time its reading and practice are expected to take. When every core lesson of a part has been mastered, the part ends with a **part review**: a mixed quiz with one problem from each lesson (from twelve of them, picked at random, if the part has more than twelve), whose misses go straight into your reviews.
 :::
 
 ```problem
@@ -183,6 +183,8 @@ That's how the course teaches. The rest is where things are in the app.
 **Home** is a picture: the Earth filling the window, a spacecraft drawn in ink in front of it, the name, and two buttons. One of the buttons takes you to the next thing to do, which is the reviews if any are due and otherwise the next lesson. The other opens **Contents**, which lists every part and every lesson, each marked with how far you've got, and tells you how you stand against your target date.
 
 **Map** shows the same lessons as a graph, with every lesson as a mark and a line for every prerequisite. You don't have to go in order. Any lesson that's unlocked is yours to take, and I'd encourage you to move between parts now and then, because it keeps the material fresh.
+
+**Practice** makes up a mixed session of ten questions from everything you've read so far, mastered or not. Most are problems with new numbers, and a few are multiple-choice questions on the vocabulary, which is the only multiple choice in the course. It changes neither what's mastered nor when your reviews come due.
 
 **Labs** holds the hands-on sessions. Some are experiments that you run in a simulator and then build on a real bench, and some are coding labs, where you write a function, run it, and the app checks it before the step is ticked off. **Figures** shows every drawing and interactive figure in the book on one page, and clicking one takes you to it in its lesson. **Glossary** has every term in full, **Progress** is your record of work, and **Settings** holds your preferences. Two shortcuts are handy: ⌘K (Ctrl+K on Windows and Linux) searches the whole course, and ⌘B (Ctrl+B) hides the sidebar.
 

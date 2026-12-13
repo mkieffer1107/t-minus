@@ -90,11 +90,11 @@ The mass dropped out: a heavier bob is pulled back harder but is also harder to 
 Why care about pendulums on a rocket? Because the propellant in a tank behaves like one.
 
 :::think
-For small motions, the propellant in a tank acts like a pendulum whose length is set by the tank's shape. During a burn, the vehicle's upward acceleration grows from $1\,g_0$ at liftoff to about $3\,g_0$ near burnout. What happens to the slosh frequency, and why might that be a problem?
+For small motions, the propellant in a tank acts like a pendulum whose length is set by the tank's shape. During a burn, the load factor $n$ grows from a little over 1 at liftoff to about 3 near burnout. What happens to the slosh frequency, and why might that be a problem?
 
 ---
 
-The pendulum frequency is $\omega_n = \sqrt{g_\text{eff}/L}$, so it goes as $\sqrt{n}$, and tripling the load factor raises it by $\sqrt3 \approx 1.7$. So the slosh frequency sweeps upward through a range during the burn. If the frequency of the flight-control loop, or of one of the structure's own modes, sits anywhere in that range, the slosh will cross it. The designer can't prevent the crossing, only make sure it's harmless.
+The pendulum frequency is $\omega_n = \sqrt{g_\text{eff}/L}$, so it goes as $\sqrt{n}$, and roughly tripling the load factor raises it by about $\sqrt3 \approx 1.7$. So the slosh frequency sweeps upward through a range during the burn. If the frequency of the flight-control loop, or of one of the structure's own modes, sits anywhere in that range, the slosh will cross it. The designer can't prevent the crossing, only make sure it's harmless.
 :::
 
 How long is the pendulum? For an upright cylindrical tank of radius $R$ filled to a depth $h$, there's a classical result for the first side-to-side slosh mode. It's linear, so it holds for small amplitudes, and it assumes a tank without baffles:

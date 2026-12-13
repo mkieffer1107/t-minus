@@ -134,7 +134,7 @@ $$a = \frac{6{,}621 + 42{,}164}{2} = 24{,}393\,\text{km}, \qquad \frac1a = 4.100
 
 At perigee the spacecraft is close in, where $2/r$ is large:
 
-$$v_p = \sqrt{398{,}600\left(\frac{2}{6{,}621} - \frac{1}{24{,}393}\right)} = \sqrt{398{,}600 \times 2.610\times10^{-4}} = 10.20\,\text{km/s}$$
+$$v_p = \sqrt{398{,}600\left(\frac{2}{6{,}621} - \frac{1}{24{,}393}\right)} = \sqrt{398{,}600 \times 2.611\times10^{-4}} = 10.20\,\text{km/s}$$
 
 At apogee it's the same formula with only $r$ changed:
 
@@ -245,7 +245,7 @@ $$T = 2\pi\sqrt{\frac{24{,}393^3}{398{,}600}} = 37{,}900\,\text{s} \approx 10.5\
 
 Perigee to apogee is half an orbit, a little over five and a quarter hours, and that's how long the satellite spent climbing.
 
-Kepler found $T^2 \propto a^3$ in 1619, by comparing the periods and distances of the planets. Newton's version supplies the constant, and it brings a small correction with it. The $\mu$ in [[keplers-third-law|Kepler's third law]] is, strictly, $G(m_1 + m_2)$, as we found in the two-body lesson, so the period depends slightly on the mass of the orbiting body too. For a spacecraft the effect is far too small to see. For Jupiter it's just there: Jupiter's own mass raises the Sun–Jupiter $\mu$ by 0.1%, and so shortens its period by 0.05%. Turned round, the same dependence is how astronomers measure the masses of binary stars. There the two masses are comparable, and timing the orbit and measuring its size gives their sum.
+Kepler published $T^2 \propto a^3$ in 1619, having found it by comparing the periods and distances of the planets. Newton's version supplies the constant, and it brings a small correction with it. The $\mu$ in [[keplers-third-law|Kepler's third law]] is, strictly, $G(m_1 + m_2)$, as we found in the two-body lesson, so the period depends slightly on the mass of the orbiting body too. For a spacecraft the effect is far too small to see. For Jupiter it's just there: Jupiter's own mass raises the Sun–Jupiter $\mu$ by 0.1%, and so shortens its period by 0.05%. Turned round, the same dependence is how astronomers measure the masses of binary stars. There the two masses are comparable, and timing the orbit and measuring its size gives their sum.
 
 :::rule[Reference orbits]
 | Orbit | $r$ (km) | $v$ (km/s) | $T$ |

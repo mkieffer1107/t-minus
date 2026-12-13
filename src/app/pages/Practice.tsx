@@ -168,7 +168,7 @@ function SessionRunner({ mode, title, subtitle, initialQueue, adaptive = false, 
         ) : (
           <ContentProvider value={ctx}>
             {fast && index === results.length && results.length === fastAt && (
-              <p className="session-line">Three right in a row, so the remaining warm-ups are skipped.</p>
+              <p className="session-line">The first three right first time, so the remaining warm-ups are skipped.</p>
             )}
             {struggling && lastMiss && (
               <p className="session-line">

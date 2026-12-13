@@ -212,6 +212,7 @@ params:
 derived:
   Rc: (Rpp * 1e-4) / (Acm2 * 1e-4)
   Tbox: Tplate + P * Rc
+require: P * Rc <= 100
 prompt: |
   A ${{P}}\,\text{W}$ box is bolted to a plate held at ${{Tplate}}\,^\circ\text{C}$. The joint has an effective contact area of ${{Acm2}}\,\text{cm}^2$ and a contact resistance of ${{Rpp}}\times10^{-4}\,\text{m}^2\text{K/W}$. The metal of the box and plate adds negligible resistance. What temperature does the box base reach, in $^\circ\text{C}$?
 answer: Tbox
@@ -307,7 +308,7 @@ derived:
   Lc: th / 2 / 1000
   Bi: h * Lc / k
 prompt: |
-  A {{mat}} plate ($k = {{k}}\,\text{W/(m·K)}$) is ${{th}}\,\text{mm}$ thick and cooled on both faces with $h = {{h}}\,\text{W/(m}^2\text{K)}$. Compute its Biot number, using half the thickness as the characteristic length.
+  A plate of {{mat}} ($k = {{k}}\,\text{W/(m·K)}$) is ${{th}}\,\text{mm}$ thick and cooled on both faces with $h = {{h}}\,\text{W/(m}^2\text{K)}$. Compute its Biot number, using half the thickness as the characteristic length.
 answer: Bi
 tolerance: 0.03
 hint: $\text{Bi} = hL_c/k$, with $L_c$ in meters.
@@ -403,7 +404,7 @@ solution: |
 
   The strut's share of the total is ${{Qs:3}}/({{Qm:3}} + {{Qs:3}}) = {{frac:3}}\%$.
 
-  Beside foam in air a strut like this would be negligible. Once the insulation is good, it's a noticeable part of the budget, and that's why cryogenic tanks are hung on long, thin supports of low conductivity.
+  Beside foam in air a strut like this would be negligible. Once the insulation is good it starts to count, the more so because a real tank has several supports and pipes like it, and that's why cryogenic tanks are hung on long, thin supports of low conductivity.
 ```
 
 ```problem

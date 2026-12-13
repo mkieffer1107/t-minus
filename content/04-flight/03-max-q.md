@@ -154,7 +154,7 @@ $$v^2 = 2\,a\,H$$
 
 In words, **Max-Q occurs when the square of the speed has grown to $2aH$**, where $a$ is the acceleration at that moment. Nothing was assumed about how $a$ got there, so this holds whatever $a(t)$ does. And it had better agree with what we found before. For constant acceleration $v^2 = 2ah$, and setting that equal to $2aH$ gives $h = H$. Good.
 
-What does a growing $a$ do to the peak? The target $2aH$ is now moving upward while $v^2$ chases it, so $v^2$ has to get bigger before it catches up. The rocket is going faster at Max-Q than the constant-acceleration model says, it has climbed past one scale height by then, and $q$ is larger. The figure has both models. In the constant-acceleration one, move the thrust-to-weight slider and watch the altitude of Max-Q stay put; then switch to the real rocket and watch the peak come later, higher and taller.
+What does a growing $a$ do to the peak? The target $2aH$ is now moving upward while $v^2$ chases it, so $v^2$ has to get bigger before it catches up. The rocket is going faster at Max-Q than the constant-acceleration model says, it has climbed past one scale height by then, and $q$ is larger. The figure has both models. In the constant-acceleration one, move the thrust-to-weight slider and watch the altitude of Max-Q stay put; then switch to the real rocket and watch the peak come a little sooner, higher up and taller.
 
 ::widget{name="max-q-ascent"}
 

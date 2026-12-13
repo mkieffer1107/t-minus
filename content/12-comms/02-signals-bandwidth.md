@@ -90,7 +90,7 @@ derived:
   B: 1 / tau
 prompts:
   - |
-    A rectangular pulse is ${{tau}}\,\mu\text{s}$ wide. At what frequency, in MHz, is the first null of its spectrum? (That's its null-to-null baseband bandwidth.)
+    A rectangular pulse is ${{tau}}\,\mu\text{s}$ wide. At what frequency, in MHz, is the first null of its spectrum? (That's its first-null baseband bandwidth.)
   - |
     A transmitter sends rectangular pulses ${{tau}}\,\mu\text{s}$ wide. What is the first-null bandwidth of one pulse, in MHz?
 answer: B

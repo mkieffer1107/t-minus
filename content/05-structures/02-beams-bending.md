@@ -327,7 +327,7 @@ Say it back in words. The tip moves in proportion to the load, which is no surpr
 Now we can try all of this on a rocket.
 
 :::example[A Falcon 9 on the pad in a 20 m/s wind]
-Let's model the vehicle, very roughly, as a uniform aluminum–lithium tube with $L = 70\,\text{m}$, $r = 1.83\,\text{m}$, $t = 4.7\,\text{mm}$ and $E = 76\,\text{GPa}$. A wind of $20\,\text{m/s}$ in air of density $1.2\,\text{kg/m}^3$ has a dynamic pressure $q = \tfrac12\rho v^2 = 240\,\text{Pa}$. For a cylinder standing across the flow, take a drag coefficient of about 1.2 on the frontal width of $3.66\,\text{m}$. Find the moment at the base, the peak stress and the deflection of the top.
+Let's model the vehicle, very roughly, as a uniform aluminum–lithium tube with $L = 70\,\text{m}$, $r = 1.83\,\text{m}$, $t = 4.7\,\text{mm}$ and $E = 76\,\text{GPa}$. A wind of $20\,\text{m/s}$ in air of density $1.2\,\text{kg/m}^3$ has a dynamic pressure $q = \tfrac12\rho v^2 = 240\,\text{Pa}$. For a cylinder standing across the flow, take a drag coefficient of about 1.2 on the frontal width of $3.66\,\text{m}$ (the textbook value, though a smooth cylinder this big measures nearer 0.7 in such a wind, so we're erring high). Find the moment at the base, the peak stress and the deflection of the top.
 
 ---
 
@@ -370,6 +370,8 @@ derived:
   I: pi * r^3 * t
   EI: E * 1000 * I
   dtip: P * 1000 * (L * 1000)^3 / (3 * EI)
+  smax: P * 1000 * L * 1000 * r / I
+require: smax <= 250
 prompt: |
   A thin-walled {{mat}} tube ($E = {{E}}\,\text{GPa}$) of mean radius ${{r}}\,\text{mm}$ and wall ${{t}}\,\text{mm}$ is used as a cantilever ${{L}}\,\text{m}$ long. A load of ${{P}}\,\text{kN}$ acts at the tip. How far does the tip deflect?
 answer: dtip

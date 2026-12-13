@@ -326,6 +326,7 @@ derived:
   If: rho * l / A
   Cg: V / (1.67 * p * 1e5)
   f: 1 / (2 * pi * sqrt(If * Cg))
+require: f < 3
 prompt: |
   A feedline ${{l}}\,\text{m}$ long and ${{d}}\,\text{m}$ in diameter carries {{fluid}} ($\rho = {{rho}}\,\text{kg/m}^3$). A helium accumulator ($\gamma = 1.67$) of volume ${{V}}\,\text{m}^3$ at ${{p}}\,\text{bar}$ is attached to it. Treat the liquid in the line as a mass on the gas spring. What is the natural frequency of that oscillation, in Hz?
 answer: f
@@ -347,7 +348,7 @@ solution: |
 
   $$f = \frac{1}{2\pi\sqrt{I_f C}} = {{f:3}}\ \text{Hz}$$
 
-  A feedline frequency of a hertz or two is well below the structure's axial modes at 5 to 20 Hz, and putting it there is what the accumulator is for.
+  That's below the structure's axial modes at 5 to 20 Hz, and putting the feedline's frequency there is what the accumulator is for.
 ```
 
 ## Noise and random vibration

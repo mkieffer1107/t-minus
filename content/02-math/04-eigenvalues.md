@@ -309,7 +309,7 @@ $$\lambda^2 - 2\cos\theta\,\lambda + 1 = 0$$
 and the quadratic formula gives $\lambda = \cos\theta \pm \sqrt{\cos^2\theta - 1} = \cos\theta \pm \sqrt{-\sin^2\theta}$, which is $\lambda = \cos\theta \pm j\sin\theta = e^{\pm j\theta}$. For the widget's $60^\circ$ that's $0.5 \pm 0.866j$. Both have size 1, so nothing grows or shrinks, and their angle is the angle of the turn: a pure turning, with no real eigenvector, which is why the arrows never lined up.
 
 :::rule[Stability test]
-$\dot{\mathbf x} = A\mathbf x$ returns to zero from any starting state if and only if **every eigenvalue has a negative real part**. For a $2\times2$ matrix this is equivalent to $\operatorname{tr}A < 0$ together with $\det A > 0$; if either condition fails, some mode grows. The eigenvalue whose real part is closest to zero belongs to the slowest mode, and it determines how long the system takes to settle.
+$\dot{\mathbf x} = A\mathbf x$ returns to zero from any starting state if and only if **every eigenvalue has a negative real part**. For a $2\times2$ matrix this is equivalent to $\operatorname{tr}A < 0$ together with $\det A > 0$; if either condition fails, some mode doesn't die away. The eigenvalue whose real part is closest to zero belongs to the slowest mode, and it determines how long the system takes to settle.
 :::
 
 The $2\times2$ form comes from the sum and product, $\lambda_1 + \lambda_2 = \operatorname{tr}A$ and $\lambda_1\lambda_2 = \det A$. If the eigenvalues are real, $\det A > 0$ says they have the same sign and $\operatorname{tr}A < 0$ says that sign is minus. If they're a complex pair $\sigma \pm j\omega$, their product $\sigma^2 + \omega^2$ is positive anyway, and their sum is $2\sigma$, so a negative trace is exactly a negative real part.
@@ -375,6 +375,8 @@ derived:
   half: (Ixx - Iyy) / 2
   big: mean + sqrt(half ^ 2 + P ^ 2)
   small: mean - sqrt(half ^ 2 + P ^ 2)
+require:
+  - small > 2
 prompt: |
   A component has the inertia matrix $I = \begin{bmatrix}{{Ixx}}&{{P}}\\{{P}}&{{Iyy}}\end{bmatrix}\ \text{kg\,m}^2$ in its body axes. What is its **largest principal moment** of inertia?
 answer: big

@@ -404,7 +404,7 @@ solution: |
 
   $$\Delta v_1 = {{dv1:4}}\,\text{km/s}, \quad \Delta v_2 = {{dv2:4}}\,\text{km/s}, \quad \Delta v = {{dv:4}}\,\text{km/s}$$
 
-  Now the rocket equation. The exhaust velocity, in km/s to match, is $v_e = {{isp}} \times 9.807 = {{ve:4}}\,\text{km/s}$, so
+  Now the rocket equation. The exhaust velocity, in km/s to match, is $v_e = {{isp}} \times 9.807\,\text{m/s} = {{ve:4}}\,\text{km/s}$, so
 
   $$\frac{m_0}{m_f} = e^{ {{dv:4}} / {{ve:4}} } = {{ratio:4}}$$
 

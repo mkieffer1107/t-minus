@@ -98,7 +98,7 @@ function nextStep(plan: Plan, fresh: boolean): NextStep | null {
     return {
       label: "Part review",
       title: `Part ${partNumber(p.id)} review: ${p.title}`,
-      sub: "Every core lesson in this part is mastered. One mixed problem per lesson decides whether the part is complete.",
+      sub: "Every core lesson in this part is mastered. A mixed quiz, one problem from each lesson (twelve at most), decides whether the part is complete.",
       to: `/part/${p.id}/review`,
       action: "Start part review",
     };

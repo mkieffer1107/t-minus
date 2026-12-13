@@ -313,12 +313,12 @@ params:
   Ri: {range: [10, 120], step: 5}
   RL: {choice: [0.5, 1, 2, 4.7]}
 derived:
-  I: E / (RL + Ri / 1000)
-  VL: I * RL
+  VL: round(E * RL / (RL + Ri / 1000), 3)
+  I: VL / RL
   Rint: RL * (E / VL - 1)
   mOhm: 1000 * Rint
 prompt: |
-  To measure a LiPo pack's internal resistance, you first read its voltage with no load, ${{E}}\,\text{V}$. Then you connect a ${{RL}}\,\Omega$ power resistor across it and, within a second, read ${{VL:4}}\,\text{V}$. What is the pack's internal resistance, in milliohms?
+  To measure a LiPo pack's internal resistance, you first read its voltage with no load, ${{E}}\,\text{V}$. Then you connect a ${{RL}}\,\Omega$ power resistor across it and, within a second, read ${{VL:.3f}}\,\text{V}$. What is the pack's internal resistance, in milliohms?
 answer: mOhm
 unit: mΩ
 tolerance: 0.03
@@ -326,7 +326,7 @@ hints:
   - The reading with no load is $V_{th}$. Under load, the pack's internal resistance and the resistor form a divider.
   - Find the load current first, $I = V_L/R_L$.
 solution: |
-  We know the voltage across the resistor and its resistance, so we know the current, $I = V_L/R_L = {{VL:4}}/{{RL}} = {{I:4}}\,\text{A}$. The same current flows inside the pack, and the voltage that went missing, ${{E}} - {{VL:4}}$, is what it drops across the internal resistance:
+  We know the voltage across the resistor and its resistance, so we know the current, $I = V_L/R_L = {{VL:.3f}}/{{RL}} = {{I:4}}\,\text{A}$. The same current flows inside the pack, and the voltage that went missing, ${{E}} - {{VL:.3f}}$, is what it drops across the internal resistance:
 
   $$R_{\text{int}} = \frac{E - V_L}{I} = R_L\left(\frac{E}{V_L} - 1\right) = {{mOhm:3}}\,\text{m}\Omega$$
 

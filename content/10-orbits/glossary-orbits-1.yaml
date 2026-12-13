@@ -107,7 +107,7 @@
 
     It comes from the radial equation of motion with the substitution $u = 1/r$ and angle as the independent variable, which gives an undamped harmonic oscillator, $u'' + u = \mu/h^2$. The solution is a constant plus a cosine; the constant gives $p$ and the cosine's amplitude gives $e$.
 
-    Because the oscillator's frequency is exactly 1, bound orbits close on themselves, a property peculiar to the inverse-square law. The curve is a [[conic-section]] with the central body at a focus.
+    Because the oscillator's frequency is exactly 1, bound orbits close on themselves, a property the inverse-square law shares only with the linear force of a spring. The curve is a [[conic-section]] with the central body at a focus.
   see: [eccentricity, semi-latus-rectum, true-anomaly, keplers-first-law]
 
 - id: conic-section
@@ -264,7 +264,7 @@
 
     It follows by dividing the area of the ellipse, $\pi a b$, by the constant areal rate $h/2$, with $b = a\sqrt{1-e^2}$ and $h = \sqrt{\mu a(1-e^2)}$; the eccentricity cancels.
 
-    Kepler found $T^2 \propto a^3$ for the planets in 1619. Newton's form shows a small dependence on the orbiting mass through $\mu$, which is negligible for spacecraft and is used to measure the masses of binary stars.
+    Kepler published $T^2 \propto a^3$ for the planets in 1619. Newton's form shows a small dependence on the orbiting mass through $\mu$, which is negligible for spacecraft and is used to measure the masses of binary stars.
   see: [orbital-period, keplers-second-law, semi-major-axis]
 
 - id: hyperbolic-excess-velocity

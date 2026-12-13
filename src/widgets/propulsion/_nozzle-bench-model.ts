@@ -186,7 +186,10 @@ export interface Performance {
   Me: number;
   pe: number;
   cfVac: number;
-  /** Divergence factor λ = (1 + cos α)/2 with α the mean of θn and θe (the usual approximation), and λ·C_F. */
+  /**
+   * Divergence factor λ = (1 + cos((α + θe)/2))/2, the usual correction for a bell: α is the half-angle of the cone
+   * through the throat and the exit, and θe the wall's angle at the exit. And λ·C_F.
+   */
   lambda: number;
   cfReal: number;
 }
@@ -198,8 +201,9 @@ export function performance(eps: number, pct: number, g = GAMMA): Performance {
   const tRatio = 1 / stagnationT(Me, g);
   // C_F,vac = Γ √(2γ/(γ−1) · (1 − (p_e/p_c)^((γ−1)/γ))) + (p_e/p_c) ε
   const cfVac = chokedGamma(g) * Math.sqrt(((2 * g) / (g - 1)) * (1 - tRatio)) + pe * eps;
-  const { thetaN, thetaE } = bellAngles(eps, pct);
-  const alpha = ((thetaN + thetaE) / 2) * DEG;
+  const { thetaE } = bellAngles(eps, pct);
+  const cone = Math.atan((Math.sqrt(eps) - 1) / contour(eps, pct).length);
+  const alpha = (cone + thetaE * DEG) / 2;
   const lambda = (1 + Math.cos(alpha)) / 2;
   return { Me, pe, cfVac, lambda, cfReal: lambda * cfVac };
 }

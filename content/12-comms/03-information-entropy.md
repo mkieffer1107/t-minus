@@ -237,7 +237,7 @@ Reading back down the tree, the symbol of probability 0.7 hangs one step below t
 
 $$L = 0.7(1) + 0.15(2) + 0.1(3) + 0.05(3) = 1.45\,\text{bits}$$
 
-That's above $H = 1.319$, as the theorem says it has to be, but well below the 2 bits of a fixed-length code, a saving of 27%. The difference, $L - H = 0.13$ bits, is the cost of making every codeword a whole number of bits long.
+That's above $H = 1.319$, as the theorem says it has to be, but well below the 2 bits of a fixed-length code, a saving of 27.5%. The difference, $L - H = 0.13$ bits, is the cost of making every codeword a whole number of bits long.
 :::
 
 ::figure[Huffman's construction for $p = (0.7, 0.15, 0.1, 0.05)$, built from the bottom up by merging the two least likely items. Read from the root down, the branch labels give each symbol its code word.]{src="figures/information-entropy-huffman.svg" alt="The Huffman tree for four symbols with probabilities 0.7, 0.15, 0.1 and 0.05. First the two least likely, 0.1 and 0.05, merge into a node of 0.15. Then that node and the symbol of 0.15 merge into 0.3. Finally 0.3 and 0.7 merge into the root. Labeling each left branch 0 and each right branch 1 and reading down from the root gives the code words 0, 10, 110 and 111, of lengths 1, 2, 3 and 3."}
