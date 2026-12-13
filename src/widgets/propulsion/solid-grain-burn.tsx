@@ -76,7 +76,8 @@ export default function SolidGrainBurn({ grain = "tube" }: { grain?: GrainKind }
           Pick a grain and drag <strong>burn progress</strong> to watch the flame front (the bright edge) eat into the propellant. The top plot is pure
           geometry; the bottom one is what the motor does. Then raise the pressure exponent <M>{"n"}</M>: the same area swings become much
           bigger pressure and thrust swings, because <M>{"p_c \\propto A_b^{1/(1-n)}"}</M>. Illustrative model: 80 mm case, throat sized for 5 MPa
-          at the grain's average burning area, constant <M>{"c^*"}</M> and <M>{"C_F"}</M>.
+          at the grain's average burning area, constant <M>{"c^*"}</M> and <M>{"C_F"}</M>. The side section is drawn shorter than
+          true scale.
         </>
       }
       readouts={
@@ -249,7 +250,7 @@ function GrainDrawing({ kind, w }: { kind: GrainKind; w: number }) {
         strokeWidth={2}
       />
       <Label x={xs + len / 2} y={H - 22} size={11} color={C.faint}>
-        {`side section, length compressed: ${sideNote}`}
+        {`side section: ${sideNote}`}
       </Label>
       <Label x={xs + len / 2} y={H - 6} size={11} color={C.faint}>
         {`${GRAINS[kind].label}: ${GRAINS[kind].note}`}

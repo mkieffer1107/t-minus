@@ -18,13 +18,32 @@ export function renderTex(tex: string, display: boolean): string {
   return html;
 }
 
+/**
+ * A formula in a sentence stays in one piece, so that "F = ma" is never split over two lines. One that is
+ * wider than the whole line (a long one, on a phone) would then run off the side of the page, so that one
+ * alone is allowed to break at its relations and operators.
+ */
+function InlineTex({ html }: { html: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const line = el?.closest<HTMLElement>("p, li, td, th, dd, figcaption, blockquote, div");
+    if (!el || !line) return;
+    const check = () => {
+      el.removeAttribute("data-wraps");
+      const room = line.clientWidth - 4;
+      if (room > 0 && el.getBoundingClientRect().width > room) el.setAttribute("data-wraps", "");
+    };
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, [html]);
+  return <span ref={ref} className="math-inline" dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
 export const Tex = memo(function Tex({ v, display = false }: { v: string; display?: boolean }) {
   const html = renderTex(v, display);
-  return display ? (
-    <div className="math-block" dangerouslySetInnerHTML={{ __html: html }} />
-  ) : (
-    <span className="math-inline" dangerouslySetInnerHTML={{ __html: html }} />
-  );
+  return display ? <div className="math-block" dangerouslySetInnerHTML={{ __html: html }} /> : <InlineTex html={html} />;
 });
 
 /**

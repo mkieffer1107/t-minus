@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from "react";
-import { C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, clamp, integrate, pathFrom, useSvgDrag } from "../lib";
+import { C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, clamp, integrate, pathFrom, useSvgDrag, labelSize } from "../lib";
 import { fx } from "./_mathb-util";
 
 /**
@@ -111,7 +111,7 @@ export default function PendulumLinearization({ c: c0 = 0.15 }: { c?: number }) 
             <circle cx={sx(e)} cy={sy(0)} r={4.5} fill={Math.abs(e / Math.PI) % 2 === 0 ? C.good : "none"} stroke={Math.abs(e / Math.PI) % 2 === 0 ? C.good : C.bad} strokeWidth={2} />
           </g>
         ))}
-        <text transform={`translate(13 ${BOX.y + BOX.h / 2}) rotate(-90)`} textAnchor="middle" className="w-svg-label" fill={C.muted} style={{ fontSize: 11.5 }}>
+        <text transform={`translate(13 ${BOX.y + BOX.h / 2}) rotate(-90)`} textAnchor="middle" className="w-svg-label" fill={C.muted} style={{ fontSize: labelSize(11.5) }}>
           angular velocity θ̇
         </text>
         <Label x={BOX.x + BOX.w / 2} y={H - 8} size={11.5}>

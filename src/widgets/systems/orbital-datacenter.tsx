@@ -44,7 +44,7 @@ const area = (a: number) => (a >= 1e6 ? `${(a / 1e6).toPrecision(3)} km²` : `${
 const tonnes = (kg: number) => (kg >= 1e6 ? `${Math.round(kg / 1000).toLocaleString("en-US")} t` : `${(kg / 1000).toPrecision(3)} t`);
 
 const W = 640;
-const H = 196;
+const H = 212;
 const X0 = 150;
 const BW = W - X0 - 80; // leave room for the total to the right of the longest bar
 
@@ -158,7 +158,10 @@ export default function OrbitalDatacenter({ power = 10 }: { power?: number }) {
           {money(GROUND)}
         </Label>
         <Label x={X0} y={176} anchor="start" size={11} color={C.faint}>
-          Orbit: launch + hardware over 5 years. Ground: facility share + electricity. Chips left out of both.
+          Orbit: launch + hardware over 5 years.
+        </Label>
+        <Label x={X0} y={193} anchor="start" size={11} color={C.faint}>
+          Ground: facility share + electricity. Chips left out of both.
         </Label>
       </Svg>
       <Plot

@@ -78,8 +78,12 @@
 /* A mouse click on a drawing should not leave a focus ring round the whole figure; keyboard focus still shows one. */
 .w-figure svg:focus:not(:focus-visible) { outline: none; }
 .w-figure :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The smallest a label may render on screen (see labelSize in svg.tsx). Drawings scale with the page, so on
+   a phone their lettering would otherwise fall to 5 or 6 px. */
+.w-svg { --w-floor: 7.6px; }
 .w-svg-label {
   font: 500 13px var(--font-ui);
+  font-size: max(13px, calc(var(--w-floor, 0px) * var(--w-k, 1)));
 }
 .w-svg-mono {
   font-family: var(--font-mono);
@@ -121,8 +125,10 @@
   font: 450 1.02rem/1.25 var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: var(--text);
-  white-space: nowrap;
+  /* A number and its unit fit on one line. A readout that is a sentence, wider than the figure, wraps. */
+  overflow-wrap: break-word;
 }
+.w-readout { max-width: 100%; box-sizing: border-box; }
 .w-readout[data-tone="accent"] .w-readout-value { color: var(--w-1); }
 .w-readout[data-tone="good"] .w-readout-value { color: var(--good); }
 .w-readout[data-tone="warn"] .w-readout-value { color: var(--warn); }

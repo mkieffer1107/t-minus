@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ControlRow, C, Figure, Label, M, Readout, Segmented, Svg, seriesColor } from "../lib";
+import { ControlRow, C, Figure, Label, M, Readout, Segmented, Svg, labelSize, seriesColor } from "../lib";
 import { MATERIALS, fx, type MaterialId } from "./_materials";
 import { CHART_IDS, TEMPS, YIELD_MPA, type Temp } from "./_struct2-temps";
 
@@ -80,7 +80,7 @@ export default function MaterialChart({ temp: temp0 = "room", material: mat0 = "
         ))}
         <rect x={PAD.l} y={PAD.t} width={W - PAD.l - PAD.r} height={H - PAD.t - PAD.b} fill="none" stroke={C.faint} strokeWidth={1} />
         <Label x={(PAD.l + W - PAD.r) / 2} y={H - 10} size={11.5}>Density (kg/m³)</Label>
-        <text transform={`translate(14 ${(PAD.t + H - PAD.b) / 2}) rotate(-90)`} textAnchor="middle" className="w-svg-label" fill="var(--text-2)" style={{ fontSize: 11.5 }}>
+        <text transform={`translate(14 ${(PAD.t + H - PAD.b) / 2}) rotate(-90)`} textAnchor="middle" className="w-svg-label" fill="var(--text-2)" style={{ fontSize: labelSize(11.5) }}>
           Strength (MPa)
         </text>
 
@@ -97,7 +97,7 @@ export default function MaterialChart({ temp: temp0 = "room", material: mat0 = "
             </g>
           );
         })}
-        <text x={W - 6} y={H - PAD.b + 28} textAnchor="end" className="w-svg-label" fill="var(--text-3)" style={{ fontSize: 10 }}>
+        <text x={W - 6} y={H - 6} textAnchor="end" className="w-svg-label" fill="var(--text-3)" style={{ fontSize: labelSize(10) }}>
           dashed: kN·m/kg
         </text>
 

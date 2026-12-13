@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from "react";
-import { C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, clamp, integrate, pathFrom, useSvgDrag } from "../lib";
+import { C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, clamp, integrate, pathFrom, useSvgDrag, labelSize } from "../lib";
 import { arrowheadsAlong, classify2, eig2, eigText, fx } from "./_mathb-util";
 
 /**
@@ -151,7 +151,7 @@ export default function StatePhasePortrait({ k: k0 = 2, c: c0 = 0.6, x0 = 1.5, v
         <Label x={BOX.x + BOX.w / 2} y={H - 9} size={11.5}>
           position x₁
         </Label>
-        <text transform={`translate(13 ${BOX.y + BOX.h / 2}) rotate(-90)`} textAnchor="middle" className="w-svg-label" fill={C.muted} style={{ fontSize: 11.5 }}>
+        <text transform={`translate(13 ${BOX.y + BOX.h / 2}) rotate(-90)`} textAnchor="middle" className="w-svg-label" fill={C.muted} style={{ fontSize: labelSize(11.5) }}>
           velocity x₂
         </text>
 

@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { formatNumber } from "../../core/format";
 import { useElementSize } from "./hooks";
 
@@ -135,14 +135,68 @@ function extent(series: readonly Series[], idx: 0 | 1, log: boolean): [number, n
  * A small, themeable SVG line plot: axes, grid, legend, hover read-out,
  * reference lines, shaded bands and labelled markers. Fills its container's width.
  */
+/**
+ * Move a plot's labels apart. Each label is drawn where its author asked for it; on a narrow screen two of
+ * them can then land on the same spot, or one can run off the side. After every draw this slides such a
+ * label back inside the drawing and, if it still sits on another, up or down by a line. Labels on points
+ * keep their places first, then those on reference lines, then those naming a shaded band.
+ */
+function spreadLabels(svg: SVGSVGElement, width: number, plot: { x: number; y: number; w: number; h: number }) {
+  const top = plot.y;
+  const bottom = plot.y + plot.h;
+  const texts = [
+    ...svg.querySelectorAll<SVGTextElement>("text.w-marker-label"),
+    ...svg.querySelectorAll<SVGTextElement>("text.w-line-note"),
+    ...svg.querySelectorAll<SVGTextElement>("text.w-band-note"),
+  ];
+  if (texts.length === 0 || typeof texts[0]!.getBBox !== "function") return;
+  const placed: { x: number; y: number; w: number; h: number }[] = [];
+  const hits = (b: { x: number; y: number; w: number; h: number }) =>
+    placed.some((p) => b.x < p.x + p.w - 1 && p.x < b.x + b.w - 1 && b.y < p.y + p.h - 2 && p.y < b.y + b.h - 2);
+  for (const t of texts) {
+    t.removeAttribute("transform");
+    let box: DOMRect;
+    try {
+      box = t.getBBox();
+    } catch {
+      continue;
+    }
+    if (box.width === 0) continue;
+    // Notes on lines and bands are drawn inside the plot area and are cut off at its edges; labels on points are not.
+    const onPoint = t.classList.contains("w-marker-label");
+    const lo = onPoint ? 2 : plot.x + 3;
+    const hi = onPoint ? width - 2 : plot.x + plot.w - 3;
+    let dx = 0;
+    if (box.x + box.width > hi) dx = hi - (box.x + box.width);
+    if (box.x + dx < lo) dx = lo - box.x;
+    const line = box.height + 1;
+    let dy = 0;
+    for (const step of [0, 1, -1, 2, -2, 3, -3]) {
+      const y = box.y + step * line;
+      if (y < top - 2 || y + box.height > bottom + 2) continue;
+      if (!hits({ x: box.x + dx, y, w: box.width, h: box.height })) {
+        dy = step * line;
+        break;
+      }
+    }
+    if (dx !== 0 || dy !== 0) t.setAttribute("transform", `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`);
+    placed.push({ x: box.x + dx, y: box.y + dy, w: box.width, h: box.height });
+  }
+}
+
 export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, bands, hover = true, legend, overlay }: PlotProps) {
   const [ref, size] = useElementSize<HTMLDivElement>({ width: 680, height });
+  const svgRef = useRef<SVGSVGElement | null>(null);
   const clipId = useId();
   const [hoverX, setHoverX] = useState<number | null>(null);
   const width = Math.max(220, size.width);
   const m = { l: y.label ? 62 : 48, r: 14, t: 10, b: x.label ? 44 : 28 };
   const pw = Math.max(10, width - m.l - m.r);
   const ph = Math.max(10, height - m.t - m.b);
+  // No dependency list: the labels move whenever the curves, the markers or the width do.
+  useEffect(() => {
+    if (svgRef.current) spreadLabels(svgRef.current, width, { x: m.l, y: m.t, w: pw, h: ph });
+  });
 
   const { xd, yd } = useMemo(() => {
     const xe = x.domain ?? extent(series, 0, !!x.log);
@@ -245,6 +299,7 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
         </div>
       )}
       <svg
+        ref={svgRef}
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
@@ -293,7 +348,7 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
             <g key={`b${i}`}>
               <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill={seriesColor(b.color, 3)} opacity={0.1} />
               {b.label && (
-                <text x={lx} y={ly} textAnchor={anchor} className="w-plot-note" fill={seriesColor(b.color, 3)}>
+                <text x={lx} y={ly} textAnchor={anchor} className="w-plot-note w-band-note" fill={seriesColor(b.color, 3)}>
                   {b.label}
                 </text>
               )}
@@ -374,7 +429,7 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
                       // Right of the line unless that would leave the plot (or the author asked for the left).
                       const left = l.labelAt === "start" || X + 5 + l.label.length * 6.3 > m.l + pw;
                       return (
-                        <text x={left ? X - 5 : X + 5} y={m.t + 13} textAnchor={left ? "end" : "start"} className="w-plot-note" fill={c}>
+                        <text x={left ? X - 5 : X + 5} y={m.t + 13} textAnchor={left ? "end" : "start"} className="w-plot-note w-line-note" fill={c}>
                           {l.label}
                         </text>
                       );
@@ -388,7 +443,7 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
                 <g key={`l${i}`}>
                   <line x1={m.l} x2={m.l + pw} y1={Y} y2={Y} stroke={c} strokeWidth={1.2} strokeDasharray={l.dashed === false ? undefined : "4 4"} />
                   {l.label && (
-                    <text x={l.labelAt === "start" ? m.l + 6 : m.l + pw - 6} y={Y - 5 < m.t + 10 ? Y + 13 : Y - 5} textAnchor={l.labelAt === "start" ? "start" : "end"} className="w-plot-note" fill={c}>
+                    <text x={l.labelAt === "start" ? m.l + 6 : m.l + pw - 6} y={Y - 5 < m.t + 10 ? Y + 13 : Y - 5} textAnchor={l.labelAt === "start" ? "start" : "end"} className="w-plot-note w-line-note" fill={c}>
                       {l.label}
                     </text>
                   )}

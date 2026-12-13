@@ -301,7 +301,7 @@ export default function LandingByHand() {
               <line key={z} x1={0} y1={yOf(z)} x2={panelW} y2={yOf(z)} stroke={C.grid} strokeDasharray="2 4" />
             ))}
             {Array.from({ length: tMax / 10 + 1 }, (_, i) => i * 10).map((t) => (
-              <Label key={t} x={tx(t)} y={BASE + 14} size={10} mono>
+              <Label key={t} x={t === tMax ? tx(t) + 4 : tx(t)} y={BASE + 14} size={10} mono anchor={t === tMax ? "end" : "middle"}>
                 {t === tMax ? `${t} s` : `${t}`}
               </Label>
             ))}

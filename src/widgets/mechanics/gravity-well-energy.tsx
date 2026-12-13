@@ -100,8 +100,9 @@ export default function GravityWellEnergy({ altitude: alt0 = 400, speed: speed0 
               ]
             : []),
         ]}
-        overlay={({ sx, sy }) => (
-          <Arrow x1={sx(x0)} y1={sy(pe)} x2={sx(x0)} y2={sy(eps)} color={1} width={2.4} label="kinetic" labelAt={0.5} labelOffset={-34} />
+        overlay={({ sx, sy, plot }) => (
+          // The label sits left of the arrow, unless the arrow is so near the axis that it would land on the tick numbers.
+          <Arrow x1={sx(x0)} y1={sy(pe)} x2={sx(x0)} y2={sy(eps)} color={1} width={2.4} label="kinetic" labelAt={0.5} labelOffset={sx(x0) - plot.x < 62 ? 34 : -34} />
         )}
       />
     </Figure>

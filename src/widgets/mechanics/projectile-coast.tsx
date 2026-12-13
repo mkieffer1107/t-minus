@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Arrow, C, DEG, Figure, Label, M, PlayControls, Readout, Slider, Svg, clamp, pathFrom, usePlayback, useSvgDrag } from "../lib";
+import { Arrow, C, DEG, Figure, Label, M, PlayControls, Readout, Slider, Svg, clamp, pathFrom, usePlayback, useSvgDrag, labelSize } from "../lib";
 
 /**
  * A booster coasting after engine cutoff, treated as a projectile:
@@ -33,7 +33,7 @@ const Yp = (km: number) => BASE - km * S;
 
 function Sub({ x, y, base, sub, color }: { x: number; y: number; base: string; sub: string; color: string }): ReactNode {
   return (
-    <text x={x} y={y} textAnchor="middle" dominantBaseline="middle" className="w-svg-label" fill={color} style={{ fontSize: 13, fontWeight: 600 }}>
+    <text x={x} y={y} textAnchor="middle" dominantBaseline="middle" className="w-svg-label" fill={color} style={{ fontSize: labelSize(13), fontWeight: 600 }}>
       {base}
       <tspan dy={3.5} style={{ fontSize: 9.5 }}>
         {sub}
@@ -153,7 +153,7 @@ export default function ProjectileCoast({ speed: speed0 = 2200, angle: angle0 = 
         <Label x={X(X_MAX / 2)} y={H - 9} size={11.5}>
           distance downrange from cutoff (km)
         </Label>
-        <text transform={`translate(13 ${(TOP + BASE) / 2}) rotate(-90)`} textAnchor="middle" className="w-svg-label" fill={C.muted} style={{ fontSize: 11.5 }}>
+        <text transform={`translate(13 ${(TOP + BASE) / 2}) rotate(-90)`} textAnchor="middle" className="w-svg-label" fill={C.muted} style={{ fontSize: labelSize(11.5) }}>
           altitude (km)
         </text>
 

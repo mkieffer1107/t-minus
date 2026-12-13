@@ -102,6 +102,8 @@
 /* ───────── maths ───────── */
 .katex { font-size: 1.04em; }
 .math-inline { white-space: nowrap; }
+/* Wider than its whole line (set in Tex.tsx): may break at its relations and operators. */
+.math-inline[data-wraps] { white-space: normal; }
 .math-block {
   margin: 1.6em auto;
   padding: 0.35em 0;

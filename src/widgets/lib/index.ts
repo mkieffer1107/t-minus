@@ -9,7 +9,7 @@ export { Button, ControlRow, Figure, M, PlayControls, Readout, Segmented, Select
 export type { FigureProps, ReadoutProps, SliderProps } from "./controls";
 export { Plot, seriesColor, tickLabel } from "./Plot";
 export type { Axis, Band, ColorRef, Marker, PlotProps, RefLine, Series } from "./Plot";
-export { Arrow, C, GridLines, Label, Svg, arcPath, pathFrom } from "./svg";
+export { Arrow, C, GridLines, Label, Svg, arcPath, labelSize, pathFrom } from "./svg";
 export type { ArrowProps, LabelProps, SvgProps } from "./svg";
 export { useAnimationFrame, useCanvas, useElementSize, usePlayback, useSvgDrag, useThemeColors } from "./hooks";
 export type { CanvasFrame, Playback, ThemeColors } from "./hooks";

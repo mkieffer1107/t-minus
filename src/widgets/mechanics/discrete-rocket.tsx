@@ -190,9 +190,12 @@ export default function DiscreteRocket({ pieces = 4, load: load0 = 3 }: { pieces
           {`v = ${vNow.toFixed(1)} m/s`}
         </Label>
         <Label x={8} y={14} anchor="start" size={10.5} color={C.faint}>
-          {`each piece leaves at u = ${U} m/s relative to you`}
+          {`each piece leaves at u = ${U} m/s`}
         </Label>
-        <Label x={8} y={30} anchor="start" size={10.5} color={C.faint} mono>
+        <Label x={8} y={30} anchor="start" size={10.5} color={C.faint}>
+          relative to you
+        </Label>
+        <Label x={8} y={47} anchor="start" size={10.5} color={C.faint} mono>
           {`thrown ${thrown} of ${n}`}
         </Label>
       </Svg>

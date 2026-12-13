@@ -106,7 +106,7 @@ export default function PowerSystemSizer({ load = 1000, altitude = 550 }: { load
         {sunArrows.map((dy) => (
           <path key={`h${dy}`} d={`M70,${CY + dy} l-8,-4 l0,8 z`} fill={C.warn} />
         ))}
-        <Label x={45} y={CY - 84} color={C.warn} size={12}>
+        <Label x={20} y={CY + 104} anchor="start" color={C.warn} size={12}>
           sunlight
         </Label>
         <path d={pathFrom(shadow, true)} fill={C.faint} opacity={0.22} />

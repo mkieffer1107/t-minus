@@ -120,14 +120,14 @@ export default function BeamDiagrams({ support: s0 = "cantilever", load: l0 = "p
 
         {/* moment panel */}
         <Label x={X0} y={272} anchor="start" size={12} bold>
-          Bending moment M (sagging +)
+          Moment M (sagging +)
         </Label>
         <line x1={sx(0)} x2={sx(1)} y1={yM} y2={yM} stroke={C.faint} strokeWidth={1} />
         <path d={area(mPts, yM)} fill={C.accent2} opacity={0.18} />
         <path d={pathFrom(mPts)} fill="none" stroke={C.accent2} strokeWidth={2.2} strokeLinejoin="round" />
         <circle cx={sx(pkM.x)} cy={yM - (ampM * pkM.v) / scale.M} r={4} fill={C.surface} stroke={C.fg} strokeWidth={1.6} />
         <Label x={sx(1)} y={272} anchor="end" size={11.5} mono color={C.fg}>
-          {`largest: M = ${fx(pkM.v, 3)} ${sym}·L at x = ${fx(pkM.x, 2)} L (dot)`}
+          {`largest: M = ${fx(pkM.v, 3)} ${sym}·L at x = ${fx(pkM.x, 2)} L`}
         </Label>
         <Label x={sx(0)} y={H - 10} size={11} color={C.faint}>
           x = 0

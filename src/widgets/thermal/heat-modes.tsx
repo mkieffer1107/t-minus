@@ -12,8 +12,8 @@ import { S_SUN, SIGMA, withPrefix } from "./_thermal";
  */
 
 const W = 640;
-const X0 = 182; // left end of the bars = 1 W/m²
-const X1 = 542; // 10⁹ W/m²
+const X0 = 198; // left end of the bars = 1 W/m²
+const X1 = 552; // 10⁹ W/m²
 const DECADES = 9;
 const PPD = (X1 - X0) / DECADES;
 const TOP = 30;
@@ -92,7 +92,7 @@ export default function HeatModes({ hot = 350, cold = 300 }: { hot?: number; col
     return { ...g, head, rows };
   });
   const bottom = y + 4;
-  const H = bottom + 32;
+  const H = bottom + 48;
   const xSun = xOf(S_SUN);
   const xThroat = xOf(1e8);
 
@@ -163,18 +163,19 @@ export default function HeatModes({ hot = 350, cold = 300 }: { hot?: number; col
         <Label x={xSun} y={bottom + 18} size={10.5} color={C.warn}>
           sunlight at Earth, 1.36 kW/m²
         </Label>
-        <line x1={xThroat} x2={xThroat} y1={TOP - 6} y2={bottom + 6} stroke={C.bad} strokeWidth={1.2} strokeDasharray="4 4" />
-        <Label x={xThroat} y={bottom + 18} size={10.5} color={C.bad}>
+        <line x1={xThroat} x2={xThroat} y1={TOP - 6} y2={bottom + 24} stroke={C.bad} strokeWidth={1.2} strokeDasharray="4 4" />
+        <Label x={Math.min(xThroat + 60, W - 4)} y={bottom + 36} anchor="end" size={10.5} color={C.bad}>
           rocket-engine throat, ~100 MW/m²
         </Label>
 
         {drawn.map((g) => (
           <g key={g.title}>
+            {/* One line of text, so the law follows its heading at any lettering size. */}
             <Label x={8} y={g.head + 11} anchor="start" size={10.5} color={g.color} bold>
               {g.title}
-            </Label>
-            <Label x={98} y={g.head + 11} anchor="start" size={10.5} color={C.faint}>
-              {g.law}
+              <tspan dx={10} fill={C.faint} fontWeight={500}>
+                {g.law}
+              </tspan>
             </Label>
             {g.rows.map((r) => {
               const x = xOf(r.q);

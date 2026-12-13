@@ -334,3 +334,17 @@ html[data-theme-switching] *::before,
 html[data-theme-switching] *::after {
   transition: none !important;
 }
+
+/* Text-sized buttons are about 20 px tall. Under a finger they answer over a taller area, without moving anything. */
+@media (pointer: coarse) {
+  .link-btn,
+  .notes-toggle,
+  .lab-check { position: relative; }
+  .link-btn::after,
+  .notes-toggle::after,
+  .lab-check::after {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -0.3rem;
+  }
+}

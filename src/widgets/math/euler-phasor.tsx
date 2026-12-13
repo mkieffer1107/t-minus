@@ -139,9 +139,9 @@ export default function EulerPhasor({ amplitude = 1, phase = 30 }: { amplitude?:
           <rect x={300} y={318} width={12} height={4} rx={2} fill={C.s1} />
           <Label x={320} y={320} anchor="start" size={12} color={C.fg}>z = A∠(ωt + φ), the spinning phasor</Label>
           <rect x={300} y={344} width={12} height={4} rx={2} fill={C.s2} />
-          <Label x={320} y={346} anchor="start" size={12} color={C.fg}>Re z = A cos(ωt + φ), shadow on the real axis</Label>
+          <Label x={320} y={346} anchor="start" size={12} color={C.fg}>Re z = A cos(ωt + φ), its shadow on Re</Label>
           <rect x={300} y={370} width={12} height={4} rx={2} fill={C.s3} />
-          <Label x={320} y={372} anchor="start" size={12} color={C.fg}>Im z = A sin(ωt + φ), shadow on the imaginary axis</Label>
+          <Label x={320} y={372} anchor="start" size={12} color={C.fg}>Im z = A sin(ωt + φ), its shadow on Im</Label>
           <Label x={320} y={398} anchor="start" size={11} color={C.faint}>One turn every 2 s (ω = π rad/s).</Label>
           <Label x={320} y={414} anchor="start" size={11} color={C.faint}>A real signal is the Re shadow.</Label>
         </g>

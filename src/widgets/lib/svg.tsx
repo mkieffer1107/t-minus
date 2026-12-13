@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { seriesColor, type ColorRef } from "./Plot";
 
 /** Theme colours as CSS variables, for use in SVG attributes: stroke={C.fg} */
@@ -42,10 +42,33 @@ export interface SvgProps {
   svgProps?: React.SVGProps<SVGSVGElement>;
 }
 
+/**
+ * A label's font size, in drawing units, that never renders smaller than the figure's smallest readable
+ * lettering (--w-floor in widgets.css). A drawing 680 units wide is shown at about half size on a phone,
+ * where 11-unit lettering would come out under 6 px; `Svg` keeps --w-k, the number of drawing units to a
+ * screen pixel, up to date, and this turns the floor into drawing units. Use it for any raw <text>.
+ */
+export const labelSize = (size: number): string => `max(${size}px, calc(var(--w-floor, 0px) * var(--w-k, 1)))`;
+
 /** Responsive SVG canvas: draw in a fixed coordinate system, it scales to fit. */
 export function Svg({ width, height, children, maxWidth, label, style, interactive, svgProps }: SvgProps) {
+  const ref = useRef<SVGSVGElement | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const measure = () => {
+      const shown = el.getBoundingClientRect().width;
+      // Only ever enlarges: at full size and above, k is 1 and every label keeps the size it was given.
+      el.style.setProperty("--w-k", shown > 0 ? String(Math.max(1, width / shown)) : "1");
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [width]);
   return (
     <svg
+      ref={ref}
       viewBox={`0 0 ${width} ${height}`}
       className="w-svg"
       role="img"
@@ -130,7 +153,7 @@ export function Label({ x, y, children, anchor = "middle", color, size = 13, mon
       dominantBaseline="middle"
       className={mono ? "w-svg-label w-svg-mono" : "w-svg-label"}
       fill={color === undefined ? "var(--text-2)" : seriesColor(color)}
-      style={{ fontSize: size, fontWeight: bold ? 650 : undefined, fontStyle: italic ? "italic" : undefined }}
+      style={{ fontSize: labelSize(size), fontWeight: bold ? 650 : undefined, fontStyle: italic ? "italic" : undefined }}
       opacity={opacity}
     >
       {children}
