@@ -56,9 +56,10 @@ export const CAST: Craft[] = [
     id: "starship",
     name: "Starship",
     caption: "A Starship upper stage, releasing Starlink satellites in orbit.",
-    wide: { x: 0.62, y: 0.6, w: 0.6, h: 0.7, rot: 0 },
-    tall: { x: 0.5, y: 0.6, w: 1.0, h: 0.5, rot: 0 },
-  },  {
+    wide: { x: 0.64, y: 0.63, w: 0.6, h: 0.72, rot: -26 },
+    tall: { x: 0.58, y: 0.6, w: 1.0, h: 0.52, rot: -12 },
+  },
+  {
     id: "orion",
     name: "Orion",
     caption: "An Orion spacecraft on its European Service Module, solar wings out.",

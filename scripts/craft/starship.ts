@@ -7,9 +7,11 @@
  *   bun scripts/craft/starship.ts --out x.svg        # a trial somewhere else (see the flags below)
  *
  * The model is in metres. x runs along the ship from the lower edge of the engine skirt (x = 0) to the nose;
- * the bare-steel (leeward) side faces +y and the tiled (windward) side −y. The view is the kit's standard one
- * (scripts/craft/README.md), which here looks from behind the ship: the open skirt and its six engines are
- * nearest the reader and the nose points away, up and to the left.
+ * the bare-steel (leeward) side faces +y and the tiled (windward) side −y. The ship stands on its tail in the
+ * kit's standard view (scripts/craft/README.md), so the reader looks down on it from the nose side: the slot is
+ * a level mouth in the hull and a satellite is a flat board sliding out of it, the way a drawer leaves a
+ * cabinet. (Lying along the page, as the first version had it, the same boards read as doors standing on end.)
+ * The engines are under the skirt, out of sight. Home leans the whole drawing (craft/index.ts, `rot`).
  *
  * Sizes (docs/handoff/craft-starship.md has the sources and how sure each one is): 9 m across; a cylinder of
  * 38.4 m and an ogive nose of 13.7 m; two aft flaps at the sides, two forward flaps hinged 70° round from the
@@ -18,13 +20,14 @@
  * 3.7 m below the nose's base.
  *
  * The motion (CSS in the file's own <style>, inside prefers-reduced-motion: no-preference): a satellite, a
- * folded slab 7 m long, 2.7 m wide and a quarter of a metre thick, slides out of the slot long edge first and
- * drifts straight away from the leeward side at a steady speed; the next follows ten seconds later. Four are in
+ * folded slab 6 m long, 2.5 m wide and a quarter of a metre thick, slides out of the slot long edge first and
+ * drifts straight away from the leeward side at a steady speed; the next follows a while later. A few are in
  * flight at once and the farthest fades. Under this parallel projection the slide is an exact 2D translation.
  *
- * The file is three layers, which is what makes that work with no clipping. Seen from behind, anything nearer
- * the tail is nearer the reader, and every satellite sits at the slot's station. So: first the ship forward of
- * the slot, then the satellites, then the ship aft of the slot, which the satellites come out from behind.
+ * The file is three layers, which is what makes that work with no clipping. Seen from the nose side, anything
+ * nearer the nose is nearer the reader, and every satellite sits at the slot's station. So: first the ship aft
+ * of the slot's upper edge (with the dark slot on it), then the satellites, then the ship forward of the slot,
+ * which hides the part of a satellite still inside the bay.
  *
  * Left out on purpose: lettering, the hexagons of the tiles, raceways and vents, the catch points, the docking
  * hardware of the latest ships, and the dispenser inside the bay.
@@ -46,14 +49,24 @@ const SCALE = flag("scale", 21);
 /** How far the flaps are folded toward the leeward side from straight out, degrees. */
 const FOLD = flag("fold", 0);
 /** Satellites in flight at once, seconds between them, and the speed they leave at (m/s of drawing time). */
-const SATS = flag("sats", 4);
-const EVERY = flag("every", 10);
-const SPEED = flag("speed", 0.6);
+const SATS = flag("sats", 3);
+const EVERY = flag("every", 14);
+const SPEED = flag("speed", 0.62);
 /** Where in its flight the first satellite stands in the still drawing, seconds. */
-const STILL = flag("still", 6.5);
+const STILL = flag("still", 9);
 const CUT = flag("cut", 1);
 const CONTOUR = flag("contour", 1);
 const NAMES = args.includes("--names");
+
+/**
+ * The kit's standard view of a ship standing on its tail: the ship's x is the world's up, its leeward side (y)
+ * the world's y, which runs down and to the left on the page.
+ */
+function shipCamera(scale: number): Camera {
+  const w = camera(45, 35.264, scale);
+  const m = (v: V3): V3 => [v[2], v[1], -v[0]];
+  return { ...w, R: m(w.R), U: m(w.U), V: m(w.V), L: m(w.L) };
+}
 
 const X: V3 = [1, 0, 0];
 const Y: V3 = [0, 1, 0];
@@ -73,7 +86,7 @@ const slope = (x: number): number => (x <= CYL ? 0 : (x - CYL) / Math.sqrt(RHO *
 const SLOT0 = 34.3;
 const SLOT1 = 35.1;
 const SLOT_HALF = 54;
-/** The forward layer runs this far under the aft one, so that no hairline shows where they meet. */
+/** The aft layer runs this far under the forward one, so that no hairline shows where they meet. */
 const LAP = 0.5;
 /** Angles round the hull, degrees: 0 is +z, and they run toward −y, so the leeward centreline is at −90. */
 const AXIS = frame([0, 0, 0], X, Z);
@@ -142,17 +155,31 @@ const flap = (cam: Camera, t: number, shape: V2[], lean = 0): Part => {
   return panel(cam, corners, { ghost: true, thick: 0.2 });
 };
 
-/** Everything forward of the slot: it lies behind the satellites. */
+/** Everything forward of the slot: it hides whatever of a satellite is still inside the bay. */
 function buildForward(cam: Camera): Scene {
   const scene = new Scene(cam);
   scene.cut = CUT > 0;
   scene.contour = CONTOUR > 0;
-  const from = SLOT0 - LAP;
+  const from = SLOT1;
   const profile: Array<[number, number]> = [[from, R], [CYL, R]];
   for (let i = 1; i <= 11; i++) profile.push([CYL + (i * 13.0) / 11, radius(CYL + (i * 13.0) / 11)]);
   profile.push([CYL + 13.4, 0]);
 
-  // The slot: a dark opening with rounded ends, as much of it as this side shows.
+  scene.add("hull", [
+    lathe(cam, AXIS, profile, { ghost: true, smooth: profile.map((_, i) => i).slice(1), rings: [{ s: CYL, line: "faint" }] }),
+    ...tiles(cam, from, CYL, 1),
+    ...tiles(cam, CYL, CYL + 13.3, 9),
+  ]);
+
+  // Forward flaps: root from 2.7 to 10 m above the nose's base, outer edge 7.6 m from the axis.
+  const shape: V2[] = [[41.1, radius(41.1)], [43.5, radius(43.5)], [46, radius(46)], [48.4, radius(48.4)], [42.6, 7.6], [40.4, 7.6]];
+  scene.add("flap-upper", flap(cam, LEE + 70, shape, FOLD * 0.5), { after: ["hull"] });
+  scene.add("flap-lower", flap(cam, LEE - 70, shape, FOLD * 0.5), { before: ["hull"] });
+  return scene;
+}
+
+/** The slot: a dark opening with rounded ends. */
+function slotOutline(): V3[] {
   const slot: V3[] = [];
   const mid = (SLOT0 + SLOT1) / 2;
   const h = (SLOT1 - SLOT0) / 2;
@@ -168,70 +195,53 @@ function buildForward(cam: Camera): Scene {
     slot.push(on(mid + h * Math.cos(a), bottom - endAngle * Math.sin(a), 0.006));
   }
   // Between the two ends the edges follow the hull round.
-  const edge = (x: number, t0: number, t1: number): V3[] => Array.from({ length: 9 }, (_, k) => on(x, t0 + ((t1 - t0) * (k + 1)) / 10, 0.006));
-  const outline = [...slot.slice(0, 9), ...edge(SLOT1, top, bottom), ...slot.slice(9), ...edge(SLOT0, bottom, top)];
-
-  scene.add("hull", [
-    lathe(cam, AXIS, profile, { ghost: true, smooth: profile.map((_, i) => i).slice(1), rings: [{ s: CYL, line: "faint" }] }),
-    ...tiles(cam, from, CYL, 1),
-    ...tiles(cam, CYL, CYL + 13.3, 9),
-    marks(cam, [{ n: Y, lines: [outline], fill: "solid", line: "thin", close: true }]),
-  ]);
-
-  // Forward flaps: root from 2.7 to 10 m above the nose's base, outer edge 7.6 m from the axis.
-  const shape: V2[] = [[41.1, radius(41.1)], [43.5, radius(43.5)], [46, radius(46)], [48.4, radius(48.4)], [42.6, 7.6], [40.4, 7.6]];
-  scene.add("flap-upper", flap(cam, LEE + 70, shape, FOLD * 0.5), { after: ["hull"] });
-  scene.add("flap-lower", flap(cam, LEE - 70, shape, FOLD * 0.5), { before: ["hull"] });
-  return scene;
+  const edge = (x: number, t0: number, t1: number): V3[] => Array.from({ length: 13 }, (_, k) => on(x, t0 + ((t1 - t0) * (k + 1)) / 14, 0.006));
+  return [...slot.slice(0, 9), ...edge(SLOT1, top, bottom), ...slot.slice(9), ...edge(SLOT0, bottom, top)];
 }
 
-/** Everything aft of the slot: the satellites come out from behind it. */
+/** Everything aft of the slot's upper edge, and the slot itself: the satellites are drawn over it. */
 function buildAft(cam: Camera): Scene {
   const scene = new Scene(cam);
   scene.cut = CUT > 0;
   scene.contour = CONTOUR > 0;
   scene.add("hull", [
-    lathe(cam, AXIS, [[0, R], [SLOT0, R]], {
+    lathe(cam, AXIS, [[0, R], [SLOT1 + LAP, R]], {
       ghost: true,
       rings: [{ s: 7.3, line: "faint" }, { s: 20.2, line: "faint" }, { s: 32.9, line: "faint" }],
-      cap: { bore: { r: R - 0.1, depth: 2.6, wall: "tone2", floor: "solid", line: "thin" } },
     }),
-    ...tiles(cam, 0, SLOT0, 1),
+    ...tiles(cam, 0, SLOT1 + LAP, 1),
+    marks(cam, [{ n: Y, lines: [slotOutline()], fill: "solid", line: "thin", close: true }]),
   ]);
-
-  // Six engines: three sea-level ones close round the centre, three vacuum ones between them further out.
-  const bell = (name: string, at: number, out: number, r: number) => {
-    const c = add([1.1, 0, 0], mul(radial(at), out));
-    scene.add(name, lathe(cam, frame(c, mul(X, -1), Z), [[0, r * 0.62], [0.6, r * 0.86], [1.25, r]], { smooth: [1], outline: "thin", crease: null, cap: { bore: { r: r - 0.07, depth: 0.9, wall: "tone2", floor: "solid", line: "thin" } } }), { after: ["hull"] });
-  };
-  for (let i = 0; i < 3; i++) {
-    bell(`vac${i}`, 30 + i * 120, 2.95, 1.18);
-    bell(`sea${i}`, 90 + i * 120, 0.92, 0.65);
-  }
 
   // Aft flaps: root 13.5 m along the hull, outer edge 7.4 m long and 3.6 m out, the forward edge raked.
   const shape: V2[] = [[1, R - 0.1], [14.5, R - 0.1], [8.4, R + 3.6], [1, R + 3.6]];
-  scene.add("flap-upper", flap(cam, LEE + 90, shape, FOLD), { after: ["hull", "vac*", "sea*"] });
+  scene.add("flap-upper", flap(cam, LEE + 90, shape, FOLD), { after: ["hull"] });
   scene.add("flap-lower", flap(cam, LEE - 90, shape, FOLD), { before: ["hull"] });
   return scene;
 }
 
-/** One satellite, folded, where it starts: wholly inside the bay, its leading edge just short of the skin. */
-const LEAD = 2.0;
+/**
+ * One satellite, folded, where it starts: wholly inside the bay, its leading edge just short of the skin.
+ * A flat bus with the folded solar array lying on it, which is all the detail a board this size will carry.
+ */
+const SAT = { long: 6.0, wide: 2.5, thick: 0.26 };
+const LEAD = 2.6;
 function buildSatellite(cam: Camera): Scene {
   const scene = new Scene(cam);
   scene.cut = CUT > 0;
   scene.contour = CONTOUR > 0;
   const x = (SLOT0 + SLOT1) / 2;
-  const c: V3 = [x, LEAD - 1.35, 0];
-  const face = (y: number, z: number): V3 => [x - 0.13, c[1] + y, z];
+  const hw = SAT.wide / 2;
+  const hl = SAT.long / 2;
+  const c: V3 = [x, LEAD - hw, 0];
+  const top = (y: number, z: number): V3 => [x + SAT.thick / 2 + 0.004, c[1] + y, z];
   scene.add(
     "sat",
-    box(cam, c, XYZ, [0.125, 1.35, 3.5], {
-      tone: (n) => (n[0] < -0.5 ? "tone1" : undefined),
+    box(cam, c, XYZ, [SAT.thick / 2, hw, hl], {
       decor: [
-        { n: mul(X, -1), lines: [[face(-1.0, -3.15), face(1.0, -3.15), face(1.0, 3.15), face(-1.0, 3.15)]], line: "thin", close: true },
-        { n: mul(X, -1), lines: [[face(-1.0, -1.05), face(1.0, -1.05)], [face(-1.0, 1.05), face(1.0, 1.05)]], line: "faint" },
+        // The folded array: a panel set in from the edges, leaving the bus's rim, and its one fold.
+        { n: X, lines: [[top(-hw + 0.3, -hl + 0.3), top(hw - 0.55, -hl + 0.3), top(hw - 0.55, hl - 0.3), top(-hw + 0.3, hl - 0.3)]], line: "faint", close: true },
+        { n: X, lines: [[top(-hw + 0.3, 0), top(hw - 0.55, 0)]], line: "faint" },
       ],
     }),
   );
@@ -255,7 +265,7 @@ function draw(): { svg: string; note: string; notes: string[] } {
   };
 
   // Once to find the extent of everything, wherever the satellites go; then again with the viewBox starting at 0 0.
-  const cam0 = camera(45, 35.264, SCALE);
+  const cam0 = shipCamera(SCALE);
   const first = build(cam0);
   const ext: [number, number, number, number] = first.forward.extent();
   const grow = (e: [number, number, number, number], by: V2 = [0, 0]) => {
@@ -267,7 +277,7 @@ function draw(): { svg: string; note: string; notes: string[] } {
   grow(first.aft.extent());
   grow(first.sat.extent(), slide(cam0, FAR));
   const PAD = 6;
-  const cam = camera(45, 35.264, SCALE);
+  const cam = shipCamera(SCALE);
   cam.shift = [PAD - ext[0], PAD - ext[1]];
   const { forward, aft, sat } = build(cam);
   const W = ext[2] - ext[0] + 2 * PAD;
@@ -297,10 +307,10 @@ function draw(): { svg: string; note: string; notes: string[] } {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n1(W)} ${n1(H)}">`,
     `<!-- A Starship upper stage releasing Starlink satellites. Drawn by scripts/craft/starship.ts: change the model there, not this file. -->`,
     `<style>\n${css}\n</style>`,
-    inner(forward),
-    // The farthest first, so that a nearer satellite is painted over one further out.
-    ...satellites.reverse(),
     inner(aft),
+    // The nearest to the ship first: one further out is nearer the reader, and is painted over it.
+    ...satellites,
+    inner(forward),
     `</svg>`,
     "",
   ].join("\n");

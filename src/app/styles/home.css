@@ -100,17 +100,6 @@ html.home-lock, html.home-lock body { overflow: hidden; overscroll-behavior: non
 }
 .stage-menu:hover { color: var(--ink-on-dark); border-color: var(--stage-line); }
 .stage-menu:focus-visible, .stage-go:focus-visible, .stage-contents:focus-visible { outline: 2px solid var(--ink-on-dark); outline-offset: 2px; }
-.stage-credit {
-  position: absolute;
-  top: 0.95rem;
-  right: 1rem;
-  max-width: min(22rem, calc(100vw - 5rem));
-  margin: 0;
-  text-align: right;
-  font: 400 0.7rem/1.45 var(--font-ui);
-  color: var(--ink-on-dark-2);
-  pointer-events: none;
-}
 /* The way in: a small group of plain buttons in the bottom-left corner. */
 .stage-actions {
   position: absolute;
@@ -160,10 +149,8 @@ html.home-lock, html.home-lock body { overflow: hidden; overscroll-behavior: non
 @media (max-height: 420px) {
   .stage-go { padding: 0.4rem 0.8rem 0.42rem; }
   .stage-go-where { font-size: 0.7rem; }
-  .stage-credit { max-width: 16rem; }
 }
 @media (max-width: 520px) {
-  .stage-credit { top: 0.85rem; max-width: calc(100vw - 4.2rem); font-size: 0.66rem; }
   .stage-go-where { max-width: calc(100vw - 9.5rem); }
 }
 

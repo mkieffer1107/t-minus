@@ -138,9 +138,6 @@ export function EarthStage({ actions }: { actions: ReactNode }) {
       <button type="button" className="stage-menu" onClick={openMenu} aria-label="Menu">
         <Icon name="menu" size={18} />
       </button>
-      <p className="stage-credit">
-        <span>{craft.caption}</span>
-      </p>
       <nav className="stage-actions" aria-label="Start">
         {actions}
       </nav>
@@ -186,14 +183,11 @@ function Name({ w, h, limb, straight, still }: { w: number; h: number; limb: [nu
   if (short) straight = true;
   const size = short ? Math.max(24, Math.min(w * 0.06, h * 0.085)) : Math.max(30, Math.min(w * (tall ? 0.13 : 0.068), h * 0.105, 112));
   const gap = size * 0.55;
-  // Centre the word over the crest of the limb, as lettering sits round a globe in an atlas; on a short
-  // window keep it clear of the credit in the top right corner (about 22rem wide, three lines).
+  // Centre the word over the crest of the limb, as lettering sits round a globe in an atlas.
   let crest = limb[0]!;
   for (const p of limb) if (p[1] < crest[1]) crest = p;
   let cx = tall ? w * 0.5 : Math.max(w * 0.3, Math.min(w * 0.68, crest[0]));
   const wordW = size * 4.8;
-  const creditW = Math.min(352, w - 70);
-  if (!tall && crest[1] - gap - size < 70) cx = Math.min(cx, w - creditW - 24 - wordW / 2);
   cx = Math.max(cx, wordW / 2 + 12);
   // The limb's height at cx, by interpolation.
   let ly = limb[0]![1];
@@ -201,7 +195,7 @@ function Name({ w, h, limb, straight, still }: { w: number; h: number; limb: [nu
     const [x0, y0] = limb[i]!, [x1, y1] = limb[i + 1]!;
     if (cx >= x0 && cx <= x1) ly = y0 + ((y1 - y0) * (cx - x0)) / (x1 - x0 || 1);
   }
-  // Keep the word clear of the menu button and the credit at the top (about 56 px).
+  // Keep the word clear of the menu button at the top (about 56 px).
   const baseline = Math.max(ly - gap, 56 + size * 0.75);
   if (straight) {
     return (
