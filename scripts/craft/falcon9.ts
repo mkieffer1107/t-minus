@@ -91,7 +91,11 @@ function half(cam: Camera, side: 1 | -1, off: number): Scene {
   const decor: Decor[] = [{ n: mul(N, -side), lines: [[...inner(-1), ...inner(1).reverse()]], fill: "tone2", line: "thin", close: true }];
   const tone = (n: V3, face: number): Tone => {
     if (face === cutFace) return "paper";
-    const l = dot(n, cam.L);
+    if (face > cutFace) return dot(n, cam.L) >= 0.3 ? "paper" : "tone1";
+    // By the way the skin faces round the axis only, so that the tones run in clean bands from base to tip
+    // (shaded facet by facet, the ogive's bands come out stepped).
+    const mid = phi((face % STEPS) + 0.5);
+    const l = dot(add(mul(N, Math.cos(mid)), mul(M, Math.sin(mid))), cam.L);
     return l >= 0.3 ? "paper" : l >= -0.22 ? "tone1" : "tone2";
   };
   scene.add(`half${side}`, merged(poly(cam, verts, faces, { crease: null, tone, decor })));

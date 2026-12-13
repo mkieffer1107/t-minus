@@ -34,7 +34,7 @@ const OUT = outFlag >= 0 ? resolve(args[outFlag + 1]!) : resolve(import.meta.dir
 const SCALE = flag("scale", 21);
 /** How far off the Apollo craft stands in the still drawing, and where the motion brings it in from, metres. */
 const STAND = flag("stand", 5);
-const FAR = flag("far", 26);
+const FAR = flag("far", 17);
 
 /** The station's axis (toward the docking port: down the page and to the left), the Sun's side, and across. */
 const A = unit([-0.08, 1, 0.04]);

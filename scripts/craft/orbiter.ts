@@ -31,7 +31,8 @@ interface Section {
   zb: number;
   zm: number;
 }
-const SIDES = 20;
+/** Facets round a section. Enough of them that the steps in a tone's edge are too small to see at Home's size. */
+const SIDES = 40;
 /** A point on a section's outline: t runs from starboard (0) over the top (90°) to port (180°) and under. */
 const onSection = (s: Section, t: number): V3 => {
   const c = Math.cos(t);
@@ -93,7 +94,7 @@ const CABIN: Section[] = [
   { x: 7.2, w: 2.63, zt: 2.6, zb: -3.15, zm: -0.58 },
   { x: 8.79, w: 2.67, zt: 2.67, zb: -3.15, zm: 0 },
 ];
-const NOSE: Section[] = [...[0.12, 0.5, 1.2, 2.2, 3.2].map(noseAt), CABIN[0]!];
+const NOSE: Section[] = [...[0.12, 0.3, 0.55, 0.9, 1.3, 1.8, 2.3, 2.8, 3.3].map(noseAt), CABIN[0]!];
 const cabinAt = (x: number): Section => {
   const i = Math.max(0, Math.min(CABIN.length - 2, CABIN.findIndex((s, k) => k < CABIN.length - 1 && x <= CABIN[k + 1]!.x)));
   return between(CABIN[i]!, CABIN[i + 1]!, x);
@@ -146,7 +147,9 @@ export function buildOrbiter(cam: Camera, at: Placement, options: { cut?: boolea
     for (const [t0, t1] of [[38, 57], [60, 76], [78, 89], [91, 102], [104, 120], [123, 142]] as const) pane(4.42, 5.5, t0, t1, "solid", "thin");
     for (const [t0, t1] of [[76, 87], [93, 104]] as const) pane(6.25, 6.85, t0, t1, "solid", "thin");
     pane(6.7, 7.7, 196, 212, undefined, "thin");
-    scene.add("cabin", loft(cam, CABIN, { decor }));
+    // Sections every 0.4 m or so, for the same reason as SIDES.
+    const fine = CABIN.flatMap((s, i) => (i === 0 ? [s] : [1, 2, 3].map((k) => between(CABIN[i - 1]!, s, CABIN[i - 1]!.x + ((s.x - CABIN[i - 1]!.x) * k) / 3))));
+    scene.add("cabin", loft(cam, fine, { decor }));
   }
 
   // Mid fuselage, with the open bay drawn into its top: of the inside, this view shows the far wall, the aft

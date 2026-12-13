@@ -3,7 +3,7 @@
 <style>
 @media (prefers-reduced-motion:no-preference){
 .skylab-csm{animation:skylab-dock 60s infinite,skylab-show 60s linear infinite}
-@keyframes skylab-dock{0%{transform:translate(-285.7px,179.3px);animation-timing-function:cubic-bezier(.15,.35,.35,1)}40%,63.33%{transform:translate(68.0px,-42.7px);animation-timing-function:cubic-bezier(.45,0,.85,.65)}93.33%,to{transform:translate(-285.7px,179.3px)}}
+@keyframes skylab-dock{0%{transform:translate(-163.3px,102.5px);animation-timing-function:cubic-bezier(.15,.35,.35,1)}40%,63.33%{transform:translate(68.0px,-42.7px);animation-timing-function:cubic-bezier(.45,0,.85,.65)}93.33%,to{transform:translate(-163.3px,102.5px)}}
 @keyframes skylab-show{0%{opacity:0}10%,83.33%{opacity:1}93.33%,to{opacity:0}}
 }
 </style>
