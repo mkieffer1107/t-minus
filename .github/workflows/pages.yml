@@ -25,6 +25,9 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Validate content
         run: bun run check
+      # The server, report and app tests read the built course (src/generated/course.json), which is not in git.
+      - name: Generate content
+        run: bun run content
       - name: Tests
         run: bun test
       - name: Build
