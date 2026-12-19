@@ -66,7 +66,8 @@ export function computePace(course: Course, state: LearnerState, now: number): P
   const today = midnight(now);
   let recent = 0;
   for (let i = 0; i < 7; i++) recent += state.days[dayKey(today - i * DAY + DAY / 2)]?.minutes ?? 0;
-  const activeSpan = state.firstAt ? Math.min(7, Math.floor((today - midnight(state.firstAt)) / DAY) + 1) : 0;
+  // Whole days between two midnights: round, since a day the clocks change is 23 or 25 hours long.
+  const activeSpan = state.firstAt ? Math.min(7, Math.round((today - midnight(state.firstAt)) / DAY) + 1) : 0;
   const recentPerDay = activeSpan > 0 ? recent / activeSpan : 0;
 
   const projected = recentPerDay > 0 && remainingMinutes > 0 ? dayKey(today + Math.ceil(remainingMinutes / recentPerDay) * DAY + DAY / 2) : null;

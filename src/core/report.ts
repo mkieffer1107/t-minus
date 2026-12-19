@@ -13,7 +13,7 @@
  */
 import { computePlan, partProgress, recentDays, type Pace } from "./engine/plan";
 import { intervalDays } from "./engine/srs";
-import { dayKey, liveStreak, reduce, type DayStats, type LearnerState } from "./engine/state";
+import { dayKey, liveStreak, readableEvent, reduce, type DayStats, type LearnerState } from "./engine/state";
 import { formatDuration, formatMinutes } from "./format";
 import type { Course, ProgressEvent } from "./types";
 
@@ -147,6 +147,7 @@ export function buildReport(course: Course, events: readonly ProgressEvent[], no
   const thinkJots: Report["thinkJots"] = [];
   const recent: Report["recent"] = [];
   for (const e of events) {
+    if (!readableEvent(e)) continue; // as the reducer does
     if (e.type === "think_reveal" && e.note) thinkJots.push({ lesson: e.lesson, block: e.block, text: e.note, when: iso(e.t)! });
     if (e.type === "practice_done") recent.push({ when: iso(e.t)!, what: e.mode, lesson: e.lesson, score: e.score, passed: e.passed });
     if (e.type === "review_done") recent.push({ when: iso(e.t)!, what: "review", lesson: e.lesson, score: e.score, passed: e.score >= 0.8 });
@@ -176,7 +177,8 @@ export function buildReport(course: Course, events: readonly ProgressEvent[], no
     };
   });
 
-  const activeDays = Object.values(state.days).filter((d) => d.pages + d.problems + d.reviews > 0).length;
+  // The same test of an active day as the streak's (state.ts), so the streak can never exceed the active days.
+  const activeDays = Object.values(state.days).filter((d) => d.pages + d.problems + d.reviews + d.lessons > 0).length;
 
   // Plain-language pointers for whoever is tutoring.
   const observations: string[] = [];

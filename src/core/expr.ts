@@ -44,7 +44,13 @@ type Fn = { min: number; max: number; fn: (...a: number[]) => number };
 const f1 = (fn: (x: number) => number): Fn => ({ min: 1, max: 1, fn });
 const f2 = (fn: (x: number, y: number) => number): Fn => ({ min: 2, max: 2, fn });
 
-export const FUNCTIONS: Record<string, Fn> = {
+/**
+ * An object without a prototype, so that a name such as `constructor` or `toString` is not found in it
+ * (on a plain object it would be: inherited from Object.prototype).
+ */
+const table = <T,>(entries: Record<string, T>): Record<string, T> => Object.assign(Object.create(null) as Record<string, T>, entries);
+
+export const FUNCTIONS: Record<string, Fn> = table<Fn>({
   sqrt: f1(Math.sqrt),
   cbrt: f1(Math.cbrt),
   abs: f1(Math.abs),
@@ -102,10 +108,10 @@ export const FUNCTIONS: Record<string, Fn> = {
   mod: f2((a, b) => ((a % b) + b) % b),
   clamp: { min: 3, max: 3, fn: (x, lo, hi) => Math.min(hi, Math.max(lo, x)) },
   if: { min: 3, max: 3, fn: (c, a, b) => (c ? a : b) },
-};
+});
 
 /** Constants available everywhere. Variables in scope shadow these. */
-export const CONSTANTS: Record<string, number> = {
+export const CONSTANTS: Record<string, number> = table<number>({
   pi: Math.PI,
   e: Math.E,
   // fundamental
@@ -135,7 +141,7 @@ export const CONSTANTS: Record<string, number> = {
   mu_mars: 4.282837e13,
   R_mars: 3.3895e6,
   S_sun: 1361,
-};
+});
 
 // ───────────────────────────── tokenizer ─────────────────────────────
 
@@ -152,18 +158,40 @@ const GREEK: Record<string, string> = {
   Γ: "Gamma", Δ: "Delta", Θ: "Theta", Λ: "Lambda", Π: "Pi", Σ: "Sigma", Φ: "Phi", Ψ: "Psi", Ω: "Omega",
 };
 
+const SUPERSCRIPT: Record<string, string> = {
+  "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁺": "+", "⁻": "-",
+};
+
+/**
+ * Is position `at` of `s` directly inside the argument list of a function that takes more than one
+ * argument? There a comma separates arguments: `hypot(300,400)` is not `hypot(300400)`.
+ */
+function inMultiArgCall(s: string, at: number): boolean {
+  const open: boolean[] = [];
+  for (let i = 0; i < at; i++) {
+    if (s[i] === "(") {
+      const name = /[A-Za-z_][A-Za-z0-9_]*$/.exec(s.slice(0, i).trimEnd())?.[0];
+      open.push(!!name && (FUNCTIONS[name]?.max ?? 0) > 1);
+    } else if (s[i] === ")") open.pop();
+  }
+  return open[open.length - 1] ?? false;
+}
+
 /** Make typed/pasted math friendlier: unicode operators, Greek letters, thousands separators. */
 export function normalizeInput(src: string): string {
   let s = src
     .replace(/[×·⋅∙]/g, "*")
     .replace(/÷/g, "/")
     .replace(/[−–—]/g, "-")
-    .replace(/²/g, "^2")
-    .replace(/³/g, "^3")
-    .replace(/√/g, "sqrt")
+    // x², 10⁻⁴, 3.986 × 10¹⁴ (as the app itself prints numbers)
+    .replace(/[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => `^${[...m].map((ch) => SUPERSCRIPT[ch]).join("")}`)
+    // √2, √x, √π → sqrt(2)…; √(…) → sqrt(…). (Plain "sqrt" glued "√2" into a name, "sqrt2".)
+    .replace(/√\s*(\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+|[A-Za-z_][A-Za-z0-9_]*|[α-ωΑ-Ωϕ])?/g, (_m, atom?: string) =>
+      !atom ? "sqrt" : FUNCTIONS[atom] ? `sqrt ${atom}` : `sqrt(${atom})`,
+    )
     .replace(/\*\*/g, "^");
-  // 12,345.6 → 12345.6 (only well-formed thousands groups)
-  s = s.replace(/\b\d{1,3}(?:,\d{3})+(?!\d)/g, (m) => m.replace(/,/g, ""));
+  // 12,345.6 → 12345.6 (only well-formed thousands groups, and not between the arguments of max(), hypot()…)
+  s = s.replace(/\b\d{1,3}(?:,\d{3})+(?!\d)/g, (m, at: number) => (inMultiArgCall(s, at) ? m : m.replace(/,/g, "")));
   let out = "";
   for (let i = 0; i < s.length; i++) {
     const name = GREEK[s[i]!];
@@ -320,8 +348,18 @@ export function parse(source: string, opts: ParseOptions = {}): Node {
       if (eat("*")) a = { k: "bin", op: "*", a, b: unary() };
       else if (eat("/")) a = { k: "bin", op: "/", a, b: unary() };
       else if (eat("%")) a = { k: "bin", op: "%", a, b: unary() };
-      else if (opts.implicit && startsPrimary()) a = { k: "bin", op: "*", a, b: pow(), implicit: true };
-      else return a;
+      else if (opts.implicit && startsPrimary()) {
+        // "1 234" or "1.2.3" is a slip, not a product: read as one it would be graded as 234 or 0.36.
+        const t = peek();
+        const before = toks[p - 1]!;
+        if (t.k === "num" && before.k === "num") {
+          throw new ExprError(
+            `Two numbers side by side ("${before.raw}" then "${t.raw}"). Leave out any space inside a number, and put * between numbers you mean to multiply.`,
+            t.pos,
+          );
+        }
+        a = { k: "bin", op: "*", a, b: pow(), implicit: true };
+      } else return a;
     }
   }
   function unary(): Node {

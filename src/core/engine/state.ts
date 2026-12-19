@@ -110,6 +110,25 @@ export function dayKey(t: number): string {
   return `${d.getFullYear()}-${m}-${dd}`;
 }
 
+/**
+ * `dayKey` that remembers the local day it last computed (from its midnight to the next): the reducer
+ * walks the log in time order, so nearly every event falls on the same day as the one before. Made
+ * fresh for each pass, so a change of time zone between passes is seen.
+ */
+function dayKeyCached(): (t: number) => string {
+  let from = Infinity;
+  let to = -Infinity;
+  let key = "";
+  return (t) => {
+    if (t >= from && t < to) return key;
+    const d = new Date(t);
+    from = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    to = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime();
+    key = dayKey(t);
+    return key;
+  };
+}
+
 export function emptyLesson(id: string): LessonState {
   return {
     id, sections: {}, readAt: null,
@@ -131,8 +150,39 @@ export function needsPractice(meta: LessonMeta): boolean {
   return meta.problems.length > 0;
 }
 
+const isText = (v: unknown): v is string => typeof v === "string";
+const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+/** A moment a Date can hold, after 1970. */
+const isTime = (v: unknown): v is number => isNum(v) && v > 0 && v <= 8.64e15;
+
+/**
+ * Does the event carry, with the right types, the fields the reducer reads? The log is append-only and
+ * may hold an event written by hand or imported from a file; one the reducer cannot read (an `frr_done`
+ * without `missed`, a `note` without `text`, an `attempt` whose credit is not a number) is skipped,
+ * rather than breaking every figure derived from the log. Every event the app writes passes.
+ */
+export function readableEvent(e: ProgressEvent): boolean {
+  if (!e || typeof e !== "object" || !isTime(e.t) || !isText(e.id)) return false;
+  switch (e.type) {
+    case "section_read": return isText(e.lesson) && isText(e.section);
+    case "think_reveal": return isText(e.lesson) && isText(e.block) && (e.note === undefined || e.note === null || isText(e.note));
+    case "attempt": return isText(e.lesson) && isText(e.problem) && isNum(e.credit);
+    case "recall": return isText(e.lesson) && isText(e.term);
+    case "practice_done": return isText(e.lesson) && isNum(e.score);
+    case "review_done": return isText(e.lesson) && isNum(e.score);
+    case "frr_done": return isText(e.part) && isNum(e.score) && Array.isArray(e.missed) && e.missed.every(isText);
+    case "lab_step": return isText(e.lesson) && isText(e.step);
+    case "lab_measure": return isText(e.lesson) && isText(e.measure);
+    case "lab_done": return isText(e.lesson);
+    case "time": return isNum(e.ms) && (e.lesson === undefined || e.lesson === null || isText(e.lesson));
+    case "note": return isText(e.lesson) && isText(e.text) && (e.ref === undefined || e.ref === null || isText(e.ref));
+    case "setting": return isText(e.key);
+    default: return isText(e.type);
+  }
+}
+
 export function reduce(course: Course, eventsIn: readonly ProgressEvent[]): LearnerState {
-  const events = eventsIn.slice().sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
+  const events = eventsIn.filter(readableEvent).sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
   let resetAt = -Infinity;
   for (const e of events) if (e.type === "reset") resetAt = e.t;
 
@@ -141,8 +191,12 @@ export function reduce(course: Course, eventsIn: readonly ProgressEvent[]): Lear
     totals: { mastered: 0, pages: 0, problems: 0, credit: 0, reviews: 0, ms: 0, minutes: 0 },
     streak: { current: 0, best: 0 }, firstAt: null, lastAt: null, events: 0,
   };
+  const dayOf = dayKeyCached();
   const L = (id: string) => (state.lessons[id] ??= emptyLesson(id));
-  const D = (t: number) => (state.days[dayKey(t)] ??= emptyDay(dayKey(t)));
+  const D = (t: number) => {
+    const k = dayOf(t);
+    return (state.days[k] ??= emptyDay(k));
+  };
   const P = (id: string) => (state.parts[id] ??= { frr: { tries: 0, lastScore: null, lastAt: null, passedAt: null, missed: [] } });
 
   /** Something was completed: it counts toward other lessons' retry cooldown. */
@@ -190,7 +244,7 @@ export function reduce(course: Course, eventsIn: readonly ProgressEvent[]): Lear
     state.totals.ms += ms;
   };
   const engage = (lesson: string, t: number) => {
-    const key = `${lesson}|${dayKey(t)}`;
+    const key = `${lesson}|${dayOf(t)}`;
     if (engaged.has(key)) return;
     engaged.add(key);
     const ms = held.get(key);
@@ -342,7 +396,7 @@ export function reduce(course: Course, eventsIn: readonly ProgressEvent[]): Lear
         break;
       }
       case "time": {
-        const key = `${e.lesson}|${dayKey(e.t)}`;
+        const key = `${e.lesson}|${dayOf(e.t)}`;
         const page = (e.scope === "read" || e.scope === "lab") && e.lesson && course.lessons[e.lesson];
         if (page && !engaged.has(key)) held.set(key, (held.get(key) ?? 0) + e.ms);
         else countTime(e.lesson, e.t, e.ms);
@@ -386,7 +440,9 @@ export function reduce(course: Course, eventsIn: readonly ProgressEvent[]): Lear
 /** The current streak only counts if it reaches today or yesterday. */
 export function liveStreak(state: LearnerState, now: number): number {
   const today = dayKey(now);
-  const yesterday = dayKey(now - DAY);
+  // Noon yesterday: 24 hours ago is not always yesterday, around a change of the clocks it can be today or the day before.
+  const at = new Date(now);
+  const yesterday = dayKey(new Date(at.getFullYear(), at.getMonth(), at.getDate() - 1, 12).getTime());
   const days = Object.values(state.days).filter((d) => d.pages + d.problems + d.reviews + d.lessons > 0).map((d) => d.day);
   if (!days.includes(today) && !days.includes(yesterday)) return 0;
   return state.streak.current;

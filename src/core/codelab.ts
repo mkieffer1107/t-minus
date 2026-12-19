@@ -437,9 +437,8 @@ export function resolveUses<S extends { id: string; solution: string; provides: 
 
 /** Identifiers a piece of code mentions (comments and strings removed). */
 export function referencedNames(code: string): Set<string> {
-  const stripped = code
-    .replace(/"""[\s\S]*?"""|'''[\s\S]*?'''/g, " ")
-    .replace(/#[^\n]*/g, " ")
-    .replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, " ");
+  // One pass, so whichever opens first wins: a # inside a string is not a comment (`f("#") + g(y)` mentions g),
+  // and a quote inside a comment opens no string.
+  const stripped = code.replace(/"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|#[^\n]*/g, " ");
   return new Set(stripped.match(/[A-Za-z_]\w*/g) ?? []);
 }

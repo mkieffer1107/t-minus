@@ -141,7 +141,8 @@ function describeError(e: unknown): string {
 export function evalLearnerNumber(input: string): number {
   const trimmed = input.trim();
   if (!trimmed) throw new ExprError("Type a number or an expression.");
-  const ast = parse(trimmed, { implicit: true });
+  // "3x10^8", "1.2 X 10^-3": in a box that takes only numbers, an x between two numbers can only mean times.
+  const ast = parse(trimmed.replace(/([\d)])\s*[xX]\s*(?=[\d(])/g, "$1*"), { implicit: true });
   for (const name of freeNames(ast)) {
     if (CONSTANTS[name] === undefined) {
       throw new ExprError(
@@ -270,7 +271,8 @@ export function answerText(inst: ProblemInstance): { tex: string; unit?: string 
 }
 
 const STRICT_PLACEHOLDER = new RegExp(`^${PLACEHOLDER.source}$`);
-const VALID_FORMAT = /^(\d+|\.\d+f|e\d+|int)$/;
+// Significant figures from 1: `{{x:0}}` (perhaps meant as "no decimals") cannot be formatted at all.
+const VALID_FORMAT = /^([1-9]\d*|\.\d+f|e\d+|int)$/;
 
 /**
  * `{{…}}` groups that would not be filled in the way the author meant (for validation).
