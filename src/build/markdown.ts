@@ -13,7 +13,7 @@
  * never ships a Markdown parser.
  */
 import { readFileSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import remarkDirective from "remark-directive";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
@@ -54,6 +54,10 @@ export interface MdContext {
   /** Raster assets to copy: absolute source → public path. */
   assets: Map<string, string>;
   assetPrefix: string;
+  /** The content folder: a figure must be inside it. */
+  contentDir?: string;
+  /** Every id in the drawings so far → the drawing's file (drawings share one page, so ids must be unique). */
+  figureIds: Map<string, string>;
 }
 
 export function newContext(init: Pick<MdContext, "file" | "diag" | "mode"> & Partial<MdContext>): MdContext {
@@ -69,6 +73,7 @@ export function newContext(init: Pick<MdContext, "file" | "diag" | "mode"> & Par
     codeSteps: [],
     assets: new Map(),
     assetPrefix: "",
+    figureIds: new Map(),
     ...init,
   };
 }
@@ -173,7 +178,43 @@ export function inlines(nodes: MdNode[], ctx: MdContext): Inline[] {
     if (i.t === "text" && prev?.t === "text") prev.v += i.v;
     else merged.push(i);
   }
-  return merged;
+  return joinTermRefs(merged, ctx, nodes[0]);
+}
+
+const OPEN_REF = /\[\[([a-z0-9][a-z0-9-]*)\|([^\]]*)$/;
+
+/**
+ * A reference whose shown text holds math or emphasis, `[[eb-n0|$E_b/N_0$]]`, arrives in pieces: text
+ * ending in "[[eb-n0|", the math, then text starting with "]]". Put it back together. Text that still
+ * holds "[[" afterwards is a reference the reader would see as typed.
+ */
+function joinTermRefs(list: Inline[], ctx: MdContext, at: MdNode): Inline[] {
+  const rest = list.slice();
+  const out: Inline[] = [];
+  while (rest.length) {
+    const n = rest.shift()!;
+    const open = n.t === "text" ? OPEN_REF.exec(n.v) : null;
+    const close = open ? rest.findIndex((m) => m.t === "text" && m.v.includes("]]")) : -1;
+    if (!open || close < 0 || n.t !== "text") {
+      if (n.t === "text" && n.v.includes("[[")) {
+        const shown = n.v.slice(n.v.indexOf("[["), n.v.indexOf("[[") + 40).split("\n")[0];
+        err(ctx, at, `"${shown}…" is not a glossary reference, so the reader would see it as typed. Write [[term-id]] or [[term-id|shown text]], with a lower-case id, closed with ]] on the same line.`);
+      }
+      out.push(n);
+      continue;
+    }
+    const end = rest[close] as Extract<Inline, { t: "text" }>;
+    const cut = end.v.indexOf("]]");
+    const c: Inline[] = [...rest.slice(0, close)];
+    if (open[2]) c.unshift({ t: "text", v: open[2] });
+    if (cut > 0) c.push({ t: "text", v: end.v.slice(0, cut) });
+    if (open.index > 0) out.push({ t: "text", v: n.v.slice(0, open.index) });
+    ctx.termRefs.add(open[1]!);
+    out.push({ t: "term", id: open[1]!, c });
+    rest.splice(0, close + 1);
+    if (end.v.length > cut + 2) rest.unshift({ t: "text", v: end.v.slice(cut + 2) });
+  }
+  return out;
 }
 
 export function plainText(nodes: Inline[]): string {
@@ -228,14 +269,59 @@ function paragraph(node: MdNode, ctx: MdContext): Block[] {
   return out;
 }
 
-function sanitizeSvg(svg: string): string {
+/** Elements that run code or hold a page of HTML inside a drawing. */
+const ACTIVE_ELEMENT = /<(script|foreignObject|iframe|embed|object)\b/gi;
+const TAG = /<[A-Za-z][^>]*>/g;
+/** An attribute in a tag: name, then the value double-quoted, single-quoted or bare. */
+const ATTR = /\s([^\s"'=<>/]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/g;
+
+/** True for a value that a browser would run as script when followed (entities and spaces do not hide it). */
+function scriptUrl(value: string): boolean {
+  const char = (n: number) => (n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : "");
+  const v = value
+    .replace(/&#x([0-9a-f]+);?/gi, (_, h: string) => char(parseInt(h, 16)))
+    .replace(/&#(\d+);?/g, (_, d: string) => char(Number(d)))
+    .replace(/&colon;?/gi, ":")
+    .replace(/[\s\x00-\x1f]+/g, "")
+    .toLowerCase();
+  return /^(javascript|vbscript):|^data:text\/html/.test(v);
+}
+
+/** What in a drawing could run code in the page (it is inserted as it is): none of it belongs in a figure. */
+export function svgDangers(svg: string): string[] {
+  const found = new Set<string>();
+  const s = svg.replace(/<!--[\s\S]*?-->/g, "");
+  for (const m of s.matchAll(ACTIVE_ELEMENT)) found.add(`a <${m[1]}> element`);
+  for (const [tag] of s.matchAll(TAG)) {
+    for (const [, name, dq, sq, bare] of tag.matchAll(ATTR)) {
+      if (/^on/i.test(name!)) found.add(`an event handler (${name}=…)`);
+      else if (scriptUrl(dq ?? sq ?? bare ?? "")) found.add(`a script link (${name}=…)`);
+    }
+  }
+  return [...found];
+}
+
+/** The ids a drawing defines, in order. */
+function svgIds(svg: string): string[] {
+  const ids: string[] = [];
+  for (const [tag] of svg.replace(/<!--[\s\S]*?-->/g, "").matchAll(TAG)) {
+    for (const [, name, dq, sq, bare] of tag.matchAll(ATTR)) if (name === "id") ids.push(dq ?? sq ?? bare ?? "");
+  }
+  return ids;
+}
+
+export function sanitizeSvg(svg: string): string {
   let s = svg
     .replace(/<\?xml[\s\S]*?\?>/g, "")
     .replace(/<!DOCTYPE[\s\S]*?>/gi, "")
     .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*')/gi, "")
-    .replace(/(href\s*=\s*["'])\s*javascript:[^"']*/gi, "$1#")
+    .replace(/<(script|foreignObject|iframe|embed|object)\b[\s\S]*?<\/\1\s*>/gi, "")
+    .replace(/<\/?(script|foreignObject|iframe|embed|object)\b[^>]*>/gi, "")
+    .replace(TAG, (tag) =>
+      tag.replace(ATTR, (whole, name: string, dq?: string, sq?: string, bare?: string) =>
+        /^on/i.test(name) ? "" : scriptUrl(dq ?? sq ?? bare ?? "") ? ` ${name}="#"` : whole,
+      ),
+    )
     .trim();
   // Let CSS size the figure: keep viewBox, drop fixed width/height on the root.
   s = s.replace(/<svg\b([^>]*)>/i, (_m, attrs: string) => {
@@ -251,12 +337,34 @@ function loadFigure(src: string, node: MdNode, ctx: MdContext): { svg?: string; 
     return {};
   }
   const abs = join(dirname(ctx.file), src);
+  // A path out of content/ would copy (or inline) a file from anywhere on the disk into the site.
+  if (ctx.contentDir && /^\.\.([/\\]|$)/.test(relative(ctx.contentDir, abs))) {
+    err(ctx, node, `Figure ${src} is outside the content folder; put it in this part's figures/ folder.`);
+    return {};
+  }
   if (!existsSync(abs)) {
     err(ctx, node, `Figure not found: ${src}`);
     return {};
   }
   const name = src.replace(/^.*\//, "").replace(/\.[a-z]+$/i, "");
-  if (src.toLowerCase().endsWith(".svg")) return { svg: sanitizeSvg(readFileSync(abs, "utf8")), name };
+  if (src.toLowerCase().endsWith(".svg")) {
+    const raw = readFileSync(abs, "utf8");
+    const dangers = svgDangers(raw);
+    if (dangers.length) {
+      err(ctx, node, `Figure ${src} holds ${dangers.join(", ")}. A drawing is put into the page as it is, so it must not run anything: take ${dangers.length > 1 ? "them" : "it"} out.`);
+    }
+    const seen = new Set<string>();
+    for (const id of svgIds(raw)) {
+      const other = ctx.figureIds.get(id);
+      if (seen.has(id)) err(ctx, node, `Figure ${src} uses the id "${id}" twice; ids must be unique.`);
+      else if (other && other !== abs) {
+        err(ctx, node, `Figure ${src} uses the id "${id}", which ${ctx.contentDir ? relative(ctx.contentDir, other) : other} also uses. Every drawing shares the page with others, so prefix its ids with a tag of its own (fbd-ah, not ah).`);
+      }
+      seen.add(id);
+      if (!other) ctx.figureIds.set(id, abs);
+    }
+    return { svg: sanitizeSvg(raw), name };
+  }
   const pub = `${ctx.assetPrefix}${src.replace(/^\.\//, "")}`;
   ctx.assets.set(abs, pub);
   return { src: pub, name };

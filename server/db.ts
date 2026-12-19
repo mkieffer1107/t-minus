@@ -3,6 +3,7 @@ import { Database } from "bun:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import type { ProgressEvent } from "../src/core/types";
+import { eventProblem } from "./events";
 
 export const DEFAULT_DB = resolve(import.meta.dirname, "../data/tminus.db");
 
@@ -27,11 +28,17 @@ export function openDb(path = process.env.TMINUS_DB ?? DEFAULT_DB) {
     let added = 0;
     const floor = erasedAt();
     for (const e of events) {
-      if (!e || typeof e.id !== "string" || typeof e.t !== "number" || typeof e.type !== "string") continue;
+      if (eventProblem(e)) continue;
       if (e.t <= floor) continue;
       added += insert.run(e.id, e.t, e.type, JSON.stringify(e)).changes;
     }
     return added;
+  });
+  // One transaction, so that an erase never leaves the events gone but the watermark unset (or the reverse).
+  const clear = db.transaction((before: number) => {
+    const at = Math.max(erasedAt(), before);
+    db.prepare("DELETE FROM events WHERE t <= ?").run(at);
+    db.prepare("INSERT INTO meta (key, value) VALUES ('erasedAt', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(String(at));
   });
 
   return {
@@ -47,9 +54,7 @@ export function openDb(path = process.env.TMINUS_DB ?? DEFAULT_DB) {
     },
     /** Erase every event at or before `before` (default: now) and remember that moment. */
     clear(before = Date.now()) {
-      const at = Math.max(erasedAt(), before);
-      db.prepare("DELETE FROM events WHERE t <= ?").run(at);
-      db.prepare("INSERT INTO meta (key, value) VALUES ('erasedAt', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(String(at));
+      clear(before);
     },
     erasedAt,
     close() {

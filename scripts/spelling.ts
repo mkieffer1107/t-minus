@@ -74,8 +74,30 @@ const ISE = [
   "moral", "natural", "urban", "verbal", "victim", "terror", "hospital", "fossil", "stigmat", "secular", "solemn",
 ];
 const ISE_PREFIX = "(?:un|re|de|dis|over|under|pre|mis|non-?|sub|hyper|super|semi-?|self-|de-|re-|un-)?";
+
+/**
+ * Words as one regex alternation, factored into a trie: `col(?:o(?:ur|r))` rather than `colour|color`.
+ * It matches the same text as the plain list sorted longest first (where one word is a prefix of
+ * another, the longer is tried first), and the regex engine scans it several times faster.
+ */
+function trie(words: string[]): string {
+  type Node = Map<string, Node>;
+  const root: Node = new Map();
+  for (const w of words) {
+    let n = root;
+    for (const ch of w) n = n.get(ch) ?? n.set(ch, new Map()).get(ch)!;
+    n.set("", new Map());
+  }
+  const emit = (n: Node): string => {
+    const alts = [...n].filter(([ch]) => ch).map(([ch, next]) => (/\s/.test(ch) ? "\\s" : ch) + emit(next));
+    if (n.has("")) alts.push("");
+    return alts.length === 1 ? alts[0]! : `(?:${alts.join("|")})`;
+  };
+  return emit(root);
+}
+
 const ISE_RE = new RegExp(
-  `\\b(${ISE_PREFIX}(?:${ISE.join("|")}))is(e|es|ed|ing|er|ers|able|ability|ation|ations|ational)\\b`,
+  `\\b(${ISE_PREFIX}${trie(ISE)})is(e|es|ed|ing|er|ers|able|ability|ation|ations|ational)\\b`,
   "gi",
 );
 /** -yse verbs. "analyses" is left alone: it is usually the plural noun. */
@@ -102,13 +124,7 @@ function matchCase(from: string, to: string): string {
   return to;
 }
 
-const WORD_RE = new RegExp(
-  `(?<![A-Za-z0-9_-])(${Object.keys(WORDS)
-    .sort((a, b) => b.length - a.length)
-    .map((w) => w.replace(/[-\s]/g, (c) => (c === " " ? "\\s" : "-")))
-    .join("|")})(?![A-Za-z0-9_])`,
-  "gi",
-);
+const WORD_RE = new RegExp(`(?<![A-Za-z0-9_-])(${trie(Object.keys(WORDS))})(?![A-Za-z0-9_])`, "gi");
 
 /** Americanize one stretch of prose. */
 export function americanize(text: string): string {
@@ -121,7 +137,8 @@ export function americanize(text: string): string {
   s = s.replace(YSE_RE, (m, stem: string, suf: string) => matchCase(m, `${stem.toLowerCase()}yz${suf.toLowerCase()}`));
   s = s.replace(LL_RE, (m, stem: string, suf: string) => matchCase(m, `${stem.toLowerCase()}${suf.toLowerCase()}`));
   s = s.replace(METRE_RE, (m, stem: string, plural: string) => matchCase(m, `${stem.toLowerCase()}er${plural}`));
-  s = s.replace(CENTRE_RE, (m, stem: string) => matchCase(m, `${stem.toLowerCase()}er`));
+  // Scanning for the lookbehind is slow and the word is rare: look for it first.
+  if (/centre/i.test(s)) s = s.replace(CENTRE_RE, (m, stem: string) => matchCase(m, `${stem.toLowerCase()}er`));
   s = s.replace(FIBRE_RE, (m) => matchCase(m, "fiber"));
   s = s.replace(TONNE_RE, (m, num: string | undefined, plural: string) => (num ? `${num}metric-ton` : matchCase(m, `metric ton${plural}`)));
   return s.replace(/\u0000(\d+)\u0000/g, (_, i: string) => held[Number(i)]!);

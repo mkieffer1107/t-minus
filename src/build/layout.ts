@@ -48,13 +48,43 @@ export function topoOrder(lessons: L[], parts: PartMeta[], diag: Diagnostics): s
     }
   }
   if (order.length !== lessons.length) {
-    const stuck = lessons.filter((l) => !order.includes(l.id));
-    for (const l of stuck.slice(0, 8)) {
-      diag.error(l.file, `prerequisite cycle: "${l.id}" depends (directly or indirectly) on itself. Cycle members: ${stuck.map((s) => s.id).slice(0, 8).join(", ")}`);
+    // The lessons left over are the cycles and everything that builds on them; name only the cycles.
+    const done = new Set(order);
+    const stuck = lessons.filter((l) => !done.has(l.id));
+    const named = new Set<string>();
+    for (const l of stuck) {
+      if (named.has(l.id)) continue;
+      const cycle = cycleThrough(l.id, byId);
+      if (!cycle) continue;
+      for (const id of cycle) named.add(id);
+      const path = [...cycle, cycle[0]].map((id) => `"${id}"`).join(" → ");
+      for (const id of cycle) diag.error(byId.get(id)!.file, `prerequisite cycle: ${path} (each needs the next as a prerequisite). Remove one of these prereqs.`);
     }
     return null;
   }
   return order;
+}
+
+/** The shortest chain of prerequisites from `start` back to itself, or null if it is not on a cycle. */
+function cycleThrough(start: string, byId: Map<string, L>): string[] | null {
+  const from = new Map<string, string>();
+  const queue = [start];
+  while (queue.length) {
+    const id = queue.shift()!;
+    for (const p of byId.get(id)?.prereqs ?? []) {
+      if (!byId.has(p) || p === id) continue;
+      if (p === start) {
+        const path = [id];
+        while (path[0] !== start) path.unshift(from.get(path[0]!)!);
+        return path;
+      }
+      if (!from.has(p)) {
+        from.set(p, id);
+        queue.push(p);
+      }
+    }
+  }
+  return null;
 }
 
 export const NODE_DX = 56;

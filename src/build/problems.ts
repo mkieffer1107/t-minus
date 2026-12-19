@@ -5,8 +5,8 @@
  * agent), and a typo in a template should fail the build with a precise
  * message rather than surface as a broken question a week into the course.
  */
-import { CONSTANTS, ExprError, FUNCTIONS, freeNames, parse } from "../core/expr";
-import { badPlaceholders, checkExpression, checkNumeric, instantiate, placeholdersIn } from "../core/problem";
+import { CONSTANTS, ExprError, FUNCTIONS, evalExpr, freeNames, parse } from "../core/expr";
+import { badPlaceholders, buildScope, checkExpression, checkNumeric, instantiate, placeholdersIn } from "../core/problem";
 import type { Block, ParamSpec, ProblemTemplate, ProblemType } from "../core/types";
 import type { Diagnostics } from "./diagnostics";
 import { fragmentBlocks, type MdContext } from "./markdown";
@@ -300,12 +300,65 @@ export function compileProblem(raw: unknown, o: Opts): ProblemTemplate | null {
     if (type === "numeric" && !params && !cases) {
       warn("no `params`: every attempt will see identical numbers. Add parameters so retries differ.");
     }
+    if (type === "numeric" && !failed) {
+      const bad = endpointFailure(tpl, o.lessonId);
+      if (bad) fail(`the answer is not a number when ${bad}, ends of their ranges that practice will sometimes draw (and then fail to show the problem). Rule them out with \`require\`, or change the ranges.`);
+    }
   } catch (e) {
     fail(`could not generate a variant: ${(e as Error).message}`);
     return null;
   }
 
   return failed ? null : tpl;
+}
+
+/** The values a discrete parameter can take at its ends (every value, for a short choice); null for a continuous one. */
+function ends(spec: ParamSpec): (number | string)[] | null {
+  if ("choice" in spec) return spec.choice.length <= 8 ? spec.choice : null;
+  if ("int" in spec) return [spec.int[0], spec.int[1]];
+  if ("range" in spec && spec.step) {
+    const n = Math.round((spec.range[1] - spec.range[0]) / spec.step);
+    return [spec.range[0], Number((spec.range[0] + n * spec.step).toPrecision(12))];
+  }
+  return null;
+}
+
+/**
+ * Random seeds rarely land on the corners of the parameter space, where answers tend to break (a
+ * difference that reaches zero, a root of a negative). Put the discrete parameters at their ends, in
+ * every combination and with every case row, the others as sampled, and evaluate the answer the way
+ * a variant would be made. Returns the first combination whose answer is not a finite number.
+ */
+function endpointFailure(tpl: ProblemTemplate, lessonId: string): string | null {
+  const names = Object.entries(tpl.params ?? {}).flatMap(([name, spec]) => (ends(spec) ? [name] : [])).slice(0, 8);
+  const rows: Record<string, number | string>[] = tpl.cases?.length ? tpl.cases : [{}];
+  if (!names.length && rows.length < 2) return null;
+  let budget = 2000;
+  for (let seed = 1; seed <= 2; seed++) {
+    const { scope: sampled } = buildScope(tpl, lessonId, seed * 7919);
+    for (const row of rows) {
+      for (let mask = 0; mask < 1 << names.length; mask++) {
+        if (--budget < 0) return null;
+        const scope: Record<string, number | string> = { ...sampled, ...row };
+        names.forEach((n, i) => {
+          const e = ends(tpl.params![n]!)!;
+          scope[n] = e[(mask >> i) & 1 ? e.length - 1 : 0]!;
+        });
+        let drawn = true;
+        for (const [name, expr] of tpl.derived ?? []) {
+          const v = evalExpr(expr, scope);
+          // buildScope draws again when a derived value is not finite, and so never shows this one.
+          if (!Number.isFinite(v)) drawn = false;
+          scope[name] = v;
+        }
+        if (!drawn || !(tpl.require ?? []).every((r) => evalExpr(r, scope))) continue;
+        if (!Number.isFinite(evalExpr(tpl.answer!, scope))) {
+          return [...names, ...Object.keys(row)].map((n) => `${n} = ${scope[n]}`).join(", ");
+        }
+      }
+    }
+  }
+  return null;
 }
 
 function paramSpec(spec: unknown): ParamSpec | string {

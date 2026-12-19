@@ -177,6 +177,28 @@ function hasBlock(node: unknown, type: string): boolean {
   return false;
 }
 
+/**
+ * KaTeX's verdict on each TeX string seen so far: null if it renders, else the error. Half the math in
+ * the book repeats (the same symbol in many places), and the verdict depends only on the string.
+ */
+const mathChecks = new Map<string, string | null>();
+
+function katexError(tex: string, displayMode: boolean): string | null {
+  const key = (displayMode ? "D" : "I") + tex;
+  let verdict = mathChecks.get(key);
+  if (verdict === undefined) {
+    try {
+      katex.renderToString(tex, { throwOnError: true, strict: false, displayMode });
+      verdict = null;
+    } catch (e) {
+      verdict = (e as Error).message.replace(/^KaTeX parse error: /, "");
+    }
+    if (mathChecks.size > 100_000) mathChecks.clear();
+    mathChecks.set(key, verdict);
+  }
+  return verdict;
+}
+
 /** Validate every TeX fragment with KaTeX so a typo fails the build, not the page. */
 function checkMath(node: unknown, file: string, where: string, diag: Diagnostics) {
   if (Array.isArray(node)) {
@@ -186,11 +208,8 @@ function checkMath(node: unknown, file: string, where: string, diag: Diagnostics
   if (!node || typeof node !== "object") return;
   const o = node as Record<string, unknown>;
   if (o.t === "math" && typeof o.v === "string") {
-    try {
-      katex.renderToString(o.v, { throwOnError: true, strict: false, displayMode: !("c" in o) });
-    } catch (e) {
-      diag.error(file, `${where}: LaTeX error in $${o.v.slice(0, 70)}${o.v.length > 70 ? "…" : ""}$ — ${(e as Error).message.replace(/^KaTeX parse error: /, "")}`);
-    }
+    const error = katexError(o.v, !("c" in o));
+    if (error !== null) diag.error(file, `${where}: LaTeX error in $${o.v.slice(0, 70)}${o.v.length > 70 ? "…" : ""}$ — ${error}`);
     const stripped = o.v
       .replace(/\\(text|mathrm|textbf|textit|operatorname|mathit|mathsf|texttt)\s*\{[^}]*\}/g, " ")
       .replace(/\\[a-zA-Z]+/g, " ");
@@ -247,6 +266,7 @@ export function buildContent(root: string): BuildResult {
   // ── lessons ──
   const lessons: LoadedLesson[] = [];
   const assets = new Map<string, string>();
+  const figureIds = new Map<string, string>();
   const widgetNames = listWidgets(root);
   const widgetInfos = widgetInfo(root);
 
@@ -280,7 +300,9 @@ export function buildContent(root: string): BuildResult {
       if (!["lesson", "lab", "project"].includes(kind)) diag.error(file, "`kind` must be lesson, lab or project.");
       const tier: LessonTier = front.tier ?? "core";
       if (!["core", "deep"].includes(tier)) diag.error(file, "`tier` must be core or deep.");
-      const minutes = typeof front.minutes === "number" ? front.minutes : 30;
+      const minutesOk = typeof front.minutes === "number" && Number.isFinite(front.minutes);
+      if (front.minutes !== undefined && !minutesOk) diag.error(file, "`minutes` must be a number, e.g. minutes: 30.");
+      const minutes = minutesOk ? (front.minutes as number) : 30;
       if (minutes < 5 || minutes > 240) diag.error(file, "`minutes` should be between 5 and 240.");
       const strList = (v: unknown, key: string): string[] => {
         if (v === undefined || v === null) return [];
@@ -291,6 +313,7 @@ export function buildContent(root: string): BuildResult {
         return v as string[];
       };
       const exercises: { id: string; w: number }[] = [];
+      if (front.exercises != null && !Array.isArray(front.exercises)) diag.error(file, "`exercises` must be a list, e.g. exercises: [rocket-equation].");
       for (const e of Array.isArray(front.exercises) ? front.exercises : []) {
         if (typeof e === "string") exercises.push({ id: e, w: 0.5 });
         else if (e && typeof e.id === "string") exercises.push({ id: e.id, w: typeof e.w === "number" ? Math.min(1, Math.max(0.05, e.w)) : 0.5 });
@@ -299,7 +322,7 @@ export function buildContent(root: string): BuildResult {
 
       const ctx: MdContext = newContext({
         file, diag, mode: "lesson", lessonId: id, lineOffset: fm.bodyLine, assets,
-        assetPrefix: `content/assets/${part.id}/`,
+        assetPrefix: `content/assets/${part.id}/`, contentDir, figureIds,
       });
       const objectivesRaw = strList(front.objectives, "objectives");
       const objectives = objectivesRaw.map((o) => fragmentInline(o, { ...ctx, lineOffset: 0 }));
@@ -348,7 +371,10 @@ export function buildContent(root: string): BuildResult {
       if (!byId.has(p)) diag.error(l.file, `prereq "${p}" is not a lesson id.`);
       if (p === l.id) diag.error(l.file, "a lesson cannot be its own prerequisite.");
     }
-    for (const e of l.exercises) if (!byId.has(e.id)) diag.error(l.file, `exercises: "${e.id}" is not a lesson id.`);
+    for (const e of l.exercises) {
+      if (!byId.has(e.id)) diag.error(l.file, `exercises: "${e.id}" is not a lesson id.`);
+      else if (e.id === l.id) diag.error(l.file, "exercises: a lesson cannot list itself (its own problems already practice it).");
+    }
     for (const r of l.lessonRefs) if (!byId.has(r)) diag.error(l.file, `link to unknown lesson "lesson:${r}".`);
   }
 
@@ -375,7 +401,7 @@ export function buildContent(root: string): BuildResult {
       diag.error(file, "a glossary file must be a list of entries.");
       continue;
     }
-    const ctx = newContext({ file, diag, mode: "fragment", assets });
+    const ctx = newContext({ file, diag, mode: "fragment", assets, contentDir, figureIds });
     for (const e of raw as Record<string, any>[]) {
       if (!e || typeof e.id !== "string" || !ID.test(e.id)) {
         diag.error(file, `glossary entry needs a kebab-case id (got ${JSON.stringify(e)?.slice(0, 60)}).`);
@@ -399,7 +425,9 @@ export function buildContent(root: string): BuildResult {
           diag.error(file, `${where}: \`${k}\` contains control characters — a LaTeX backslash was eaten by a double-quoted YAML string. Use a block scalar (|) or plain text.`);
         }
       }
-      const refsBefore = new Set(ctx.termRefs);
+      // This entry's own references (the terms become its `see`; lesson links are checked below).
+      ctx.termRefs = new Set();
+      ctx.lessonRefs = new Set();
       const short = fragmentBlocks(e.short, ctx, 1);
       const long = typeof e.long === "string" && e.long.trim() ? fragmentBlocks(e.long, ctx, 1) : undefined;
       if (countWords(short) > 70) diag.warn(file, `${where}: \`short\` is ${countWords(short)} words; keep the tooltip under ~50 and move detail to \`long\`.`);
@@ -412,8 +440,12 @@ export function buildContent(root: string): BuildResult {
       if (source === "missing" && FORMULA_KINDS.includes(kind)) {
         diag.warn(file, `${where}: this ${kind} shows no formula on hover. Add \`formula: <TeX>\`, put the math in \`short\`, or write \`formula: none\` if it has none.`);
       }
+      for (const k of ["see", "aka"]) {
+        if (e[k] != null && !Array.isArray(e[k])) diag.error(file, `${where}: \`${k}\` must be a list, e.g. ${k}: [${k === "see" ? "thrust" : "Isp"}].`);
+      }
+      for (const r of ctx.lessonRefs) if (!byId.has(r)) diag.error(file, `${where}: link to unknown lesson "lesson:${r}".`);
       const see: string[] = Array.isArray(e.see) ? e.see.map(String) : [];
-      for (const r of ctx.termRefs) if (!refsBefore.has(r)) see.includes(r) || see.push(r);
+      for (const r of ctx.termRefs) if (r !== e.id && !see.includes(r)) see.push(r);
       const entry: GlossaryEntry = {
         id: e.id, term: String(e.term ?? e.id), kind, aka: Array.isArray(e.aka) ? e.aka.map(String) : undefined,
         formula, short, long, see: see.length ? see : undefined, part: part.id, lesson: planned.get(e.id)?.id, usedIn: [],

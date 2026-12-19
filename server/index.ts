@@ -11,7 +11,8 @@
  *
  *   GET    /api/health         → { ok, app, events }
  *   GET    /api/events         → { events: [...], erasedAt }
- *   POST   /api/events         → { added }            body: { events: [...] }
+ *   POST   /api/events         → { added, rejected? } body: { events: [...] }, sent as application/json;
+ *                                 `rejected` lists events the engine could not read (server/events.ts), with why
  *   DELETE /api/events         → { ok, erasedAt }     erase all progress (optionally ?before=<ms>)
  *   GET    /api/export         → progress export file (same format as the in-app export)
  *   GET    /api/report         → Markdown progress report (for humans and agents)
@@ -22,6 +23,7 @@ import { join, normalize, resolve } from "node:path";
 import { buildReport, renderReport } from "../src/core/report";
 import type { Course, ProgressEvent, ProgressExport } from "../src/core/types";
 import { openDb } from "./db";
+import { eventProblem } from "./events";
 
 const root = resolve(import.meta.dirname, "..");
 const dist = join(root, "dist");
@@ -43,9 +45,18 @@ async function api(req: Request, path: string): Promise<Response> {
   if (path === "/api/events") {
     if (req.method === "GET") return json({ events: db.all(), erasedAt: db.erasedAt() });
     if (req.method === "POST") {
+      // Only a JSON body. Any web page can send a text/plain or form POST here without asking the
+      // browser first; a JSON one from another site needs a preflight, which this server never grants.
+      if (!/^application\/json\b/i.test(req.headers.get("content-type") ?? "")) {
+        return json({ error: "Send the events as JSON, with the header content-type: application/json." }, 415);
+      }
       const body = (await req.json().catch(() => null)) as { events?: ProgressEvent[] } | null;
       if (!body || !Array.isArray(body.events)) return json({ error: "Expected { events: [...] }" }, 400);
-      return json({ added: db.add(body.events) });
+      const rejected = body.events.flatMap((e) => {
+        const error = eventProblem(e);
+        return error ? [{ id: (e as { id?: unknown } | null)?.id ?? null, error }] : [];
+      });
+      return json({ added: db.add(body.events), ...(rejected.length ? { rejected } : {}) });
     }
     if (req.method === "DELETE") {
       // `?before=<ms>` erases up to that moment (an erase made while offline); the default is now.
@@ -70,7 +81,8 @@ async function api(req: Request, path: string): Promise<Response> {
   if (path === "/api/report" || path === "/api/report.json") {
     const course = await loadCourse();
     if (!course) return json({ error: "Course not built yet. Run `bun run content`." }, 503);
-    const report = buildReport(course, db.all(), Date.now());
+    // An unreadable event (stored before the server checked them) is left out rather than failing the whole report.
+    const report = buildReport(course, db.all().filter((e) => !eventProblem(e)), Date.now());
     if (path.endsWith(".json")) return json(report);
     return new Response(renderReport(report), { headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "no-store" } });
   }
@@ -79,10 +91,16 @@ async function api(req: Request, path: string): Promise<Response> {
 }
 
 async function serveStatic(pathname: string): Promise<Response> {
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    return new Response("Bad request: the address is not valid.\n", { status: 400 });
+  }
   if (!existsSync(dist)) {
     return new Response("The frontend has not been built. Run `bun run build`, or use `bun run dev`.\n", { status: 503 });
   }
-  const rel = normalize(decodeURIComponent(pathname)).replace(/^(\.\.[/\\])+/, "");
+  const rel = normalize(decoded).replace(/^(\.\.[/\\])+/, "");
   let file = Bun.file(join(dist, rel));
   if (rel.endsWith("/") || !(await file.exists())) file = Bun.file(join(dist, "index.html"));
   const immutable = /\/assets\//.test(pathname);
