@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { RETRY_MS, RETRY_TASKS, isDue, lessonStatus, missingPrereqs, needsLab, needsPractice, type LessonState } from "../../core/engine/state";
 import { formatMinutes } from "../../core/format";
 import { instantiate } from "../../core/problem";
@@ -7,7 +7,7 @@ import { figureName, figureNumber, lessonFigures } from "../../core/figures";
 import type { Block, LessonContent, LessonMeta, ProblemTemplate } from "../../core/types";
 import { BlockPath, Blocks, ContentProvider, Inlines, type ContentCtx } from "../content/Blocks";
 import { ProblemCard } from "../content/ProblemCard";
-import { course, getPart, lessonNumber, neighbours, partNumber, useLesson } from "../course";
+import { course, getLesson, getPart, lessonNumber, neighbours, partNumber, useLesson } from "../course";
 import { Link, useRoute } from "../router";
 import { isReturning, landOn, useHistoryState } from "../scrollMemory";
 import { landOnWords } from "../searchLanding";
@@ -25,6 +25,19 @@ function collectSteps(blocks: Block[], out: Extract<Block, { t: "step" }>[] = []
   return out;
 }
 
+/**
+ * A section's text and figures. Memoised: the lesson page re-renders on every progress event (a section
+ * read, an answer, the minute tick), and the blocks depend only on the content. Blocks that show progress
+ * (lab steps, figures) subscribe to the store themselves.
+ */
+const SectionBody = memo(function SectionBody({ id, blocks }: { id: string; blocks: Block[] }) {
+  return (
+    <BlockPath value={`s-${id}`}>
+      <Blocks blocks={blocks} />
+    </BlockPath>
+  );
+});
+
 /** "a", "a and b", "a, b and c" as React nodes. */
 function joinNodes(items: React.ReactNode[]) {
   return items.map((x, i) => (
@@ -36,7 +49,7 @@ function joinNodes(items: React.ReactNode[]) {
 }
 
 export function LessonPage({ id }: { id: string }) {
-  const meta = course.lessons[id];
+  const meta = getLesson(id);
   const content = useLesson(id);
   if (!meta) {
     return (
@@ -286,9 +299,7 @@ function LessonView({ meta, content }: { meta: LessonMeta; content: LessonConten
                       <span className="section-name">{s.title}</span>
                     </h2>
                   )}
-                  <BlockPath value={`s-${s.id}`}>
-                    <Blocks blocks={s.blocks} />
-                  </BlockPath>
+                  <SectionBody id={s.id} blocks={s.blocks} />
                   {isLastShown && (shown < total || !read) && (
                     <div className="continue">
                       {nextSec ? (

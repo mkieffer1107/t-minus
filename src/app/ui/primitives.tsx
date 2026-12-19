@@ -26,7 +26,15 @@ export function Button({
   );
   if (to !== undefined) {
     return (
-      <a className={cls} href={href(to)} title={rest.title} aria-disabled={rest.disabled || undefined}>
+      <a
+        className={cls}
+        href={href(to)}
+        title={rest.title}
+        aria-disabled={rest.disabled || undefined}
+        // Disabled: not reachable with Tab, and Enter or a click does not follow it (CSS only stops the pointer).
+        tabIndex={rest.disabled ? -1 : undefined}
+        onClick={rest.disabled ? (e) => e.preventDefault() : undefined}
+      >
         {inner}
       </a>
     );
@@ -115,11 +123,17 @@ export function Empty({ icon = "compass", title, children }: { icon?: IconName; 
 /** Modal dialog with focus return and Escape to close. */
 export function Modal({ open, onClose, title, children, wide }: { open: boolean; onClose: () => void; title?: ReactNode; children: ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
+  // The latest onClose, so that a re-render of the page underneath (a new onClose each time) does not
+  // re-run the effect, which would pull the focus back to the dialog from the button the reader is on.
+  const close = useRef(onClose);
+  useEffect(() => {
+    close.current = onClose;
+  });
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") close.current();
     };
     document.addEventListener("keydown", onKey);
     ref.current?.focus();
@@ -127,7 +141,7 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
       document.removeEventListener("keydown", onKey);
       prev?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
   if (!open) return null;
   return (
     <div className="modal-scrim" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>

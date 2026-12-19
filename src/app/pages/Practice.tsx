@@ -8,6 +8,7 @@ import {
   type ItemResult, type QueueItem, type SessionMode,
 } from "../../core/engine/practice";
 import { buildMixQueue, mixCounts, mixPool } from "../../core/engine/mix";
+import { partProgress } from "../../core/engine/plan";
 import { lessonStatus, prereqsMet } from "../../core/engine/state";
 import { instantiate } from "../../core/problem";
 import { makeRng, randomSeed, uid } from "../../core/rng";
@@ -16,7 +17,7 @@ import { ContentProvider, type ContentCtx } from "../content/Blocks";
 import { ProblemCard, type ProblemOutcome } from "../content/ProblemCard";
 import { capitalize } from "../content/Term";
 import { makeTermCard, TermChoice } from "../content/TermChoice";
-import { course, getPart, lessonNumber, loadLesson, loadTermIndex, partNumber } from "../course";
+import { course, getPart, lessonNumber, loadLesson, loadTermIndex, partNumber, getLesson } from "../course";
 import { Link, navigate, useRoute } from "../router";
 import { store, useActiveTime, useLearner, usePlan } from "../store";
 import { Icon } from "../ui/Icon";
@@ -104,9 +105,12 @@ function SessionRunner({ mode, title, subtitle, initialQueue, adaptive = false, 
     onAnswer?.(result, next);
     let q = queue;
     if (adaptive) {
-      const adv = advanceQueue(queue, index, next, rng, course, { adaptive: true, alreadyFast: fast });
+      // Fast-tracking skips the rest of a lesson practice's warm-ups. A review has none: each item is a lesson
+      // that is due, and skipping it would leave it due.
+      const canFast = mode !== "review";
+      const adv = advanceQueue(queue, index, next, rng, course, { adaptive: true, alreadyFast: fast || !canFast });
       q = adv.queue;
-      if (adv.fastTracked && !fast) {
+      if (canFast && adv.fastTracked && !fast) {
         setFast(true);
         setFastAt(next.length);
       }
@@ -371,7 +375,7 @@ function PracticeSummary({ lessonId, results, mode, wasMastered }: { lessonId: s
 export function PracticePage({ id }: { id: string }) {
   const route = useRoute();
   const learner = useLearner();
-  const meta = course.lessons[id];
+  const meta = getLesson(id);
   const start = useRef<{ queue: QueueItem[]; mode: SessionMode; wasMastered: boolean } | null>(null);
   if (!meta) return <div className="page"><Empty title="No such lesson" /></div>;
   const status = lessonStatus(course, learner, id, Date.now());
@@ -580,7 +584,7 @@ function ReviewSummary({ results, onAgain }: { results: ItemResult[]; onAgain: (
 }
 
 export function DrillPage({ id }: { id: string }) {
-  const meta = course.lessons[id];
+  const meta = getLesson(id);
   const rng = useRef(makeRng(randomSeed())).current;
   const first = useRef<QueueItem | null>(null);
   if (!meta || !meta.problems.length) return <div className="page"><Empty title="Nothing to drill here" icon="compass" /></div>;
@@ -615,8 +619,23 @@ export function DrillPage({ id }: { id: string }) {
 
 export function FrrPage({ id }: { id: string }) {
   const part = getPart(id);
+  const learner = useLearner();
   const queue = useRef<QueueItem[] | null>(null);
   if (!part) return <div className="page"><Empty title="No such part" /></div>;
+  if (!queue.current) {
+    // Open once every core lesson is mastered (as on the part's page); a pass taken earlier would complete the part.
+    const poll = partProgress(course, learner, id, Date.now()).poll;
+    if (poll !== "FRR" && poll !== "GO") {
+      return (
+        <div className="page page-narrow">
+          <Empty title="The part review is locked" icon="lock">
+            It opens once every core lesson in this part is mastered.
+            <div style={{ marginTop: "1rem" }}><Button to={`/part/${id}`}>Back to the part</Button></div>
+          </Empty>
+        </div>
+      );
+    }
+  }
   queue.current ??= buildFrrQueue(course, id, makeRng(randomSeed()));
   return (
     <SessionRunner

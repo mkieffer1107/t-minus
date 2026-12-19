@@ -18,25 +18,103 @@ export function renderTex(tex: string, display: boolean): string {
   return html;
 }
 
+// ───────────────────────────── inline formulas wider than their line ─────────────────────────────
+//
+// A formula in a sentence stays in one piece, so that "F = ma" is never split over two lines. One that is
+// wider than the whole line (a long one, on a phone) would then run off the side of the page, so that one
+// alone is allowed to break at its relations and operators (`data-wraps`, see prose.css).
+//
+// A lesson has hundreds of formulas, so they share one check. It runs in a ResizeObserver callback, which
+// comes after the browser has laid the page out and before it paints: the widths it reads are already
+// known (no extra layout), and a formula that has to wrap is drawn wrapped in the very first frame (no
+// flicker). Each line (the paragraph, list item… a formula sits in) is observed only until it has been
+// checked, since wrapping changes its height. It is checked again when the window changes width, and when
+// fonts finish loading: until KaTeX's fonts arrive every formula is measured in a stand-in font. A line
+// that is not displayed (in a closed derivation, in Safari) has no width; it is checked once it appears.
+
+const LINE = "p, li, td, th, dd, figcaption, blockquote, div";
+/** Each observed line, with the formulas in it. */
+const lines = new Map<Element, Set<HTMLElement>>();
+let observer: ResizeObserver | null = null;
+let windowWidth = -1;
+
 /**
- * A formula in a sentence stays in one piece, so that "F = ma" is never split over two lines. One that is
- * wider than the whole line (a long one, on a phone) would then run off the side of the page, so that one
- * alone is allowed to break at its relations and operators.
+ * Whether a formula `width` px wide on one line may break, in a line `room` px wide. The few pixels spare
+ * are for punctuation that sticks to the formula ("$…$." cannot break before the full stop).
  */
+export function formulaWraps(width: number, room: number): boolean {
+  return room > 0 && width > room - 4;
+}
+
+/** A formula's width set on one line, whether or not it is wrapped now: the sum of its unbreakable pieces. */
+function oneLineWidth(el: HTMLElement): number {
+  const html = el.querySelector(".katex-html");
+  if (!html) return el.hasAttribute("data-wraps") ? Infinity : el.getBoundingClientRect().width;
+  let width = 0;
+  for (const part of html.children) if (part.classList.contains("katex-base")) width += part.getBoundingClientRect().width;
+  return width;
+}
+
+function checkLines(entries: ResizeObserverEntry[]) {
+  // Read everything first, then write, so that the reads never wait on a layout.
+  const changes: [HTMLElement, boolean][] = [];
+  for (const entry of entries) {
+    // The width inside the line's borders: a table cell's padding counts as room, so a formula that sets
+    // the width of its cell never wraps (which would narrow the cell, and so on).
+    const room = (entry.target as HTMLElement).clientWidth;
+    if (room <= 0) continue; // not displayed: still observed, so checked when it appears
+    observer?.unobserve(entry.target);
+    for (const el of lines.get(entry.target) ?? []) {
+      const wraps = formulaWraps(oneLineWidth(el), room);
+      if (wraps !== el.hasAttribute("data-wraps")) changes.push([el, wraps]);
+    }
+  }
+  for (const [el, wraps] of changes) el.toggleAttribute("data-wraps", wraps);
+}
+
+/** Check every line again after the next layout. */
+function recheckAll() {
+  for (const line of lines.keys()) {
+    // observe() does nothing for a line already observed; unobserving first makes it report afresh.
+    observer?.unobserve(line);
+    observer?.observe(line);
+  }
+}
+
+function watchFormula(el: HTMLElement): () => void {
+  const line = el.parentElement?.closest(LINE);
+  if (!line || typeof ResizeObserver === "undefined") return () => {};
+  if (!observer) {
+    observer = new ResizeObserver(checkLines);
+    windowWidth = window.innerWidth;
+    // Only a change of width matters: on a phone the height changes whenever the address bar or the keyboard comes and goes.
+    window.addEventListener("resize", () => {
+      if (window.innerWidth === windowWidth) return;
+      windowWidth = window.innerWidth;
+      recheckAll();
+    });
+    document.fonts?.addEventListener?.("loadingdone", recheckAll);
+  }
+  let set = lines.get(line);
+  if (!set) lines.set(line, (set = new Set()));
+  set.add(el);
+  observer.unobserve(line);
+  observer.observe(line);
+  return () => {
+    set.delete(el);
+    if (set.size) return;
+    lines.delete(line);
+    observer?.unobserve(line);
+  };
+}
+
 function InlineTex({ html }: { html: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     const el = ref.current;
-    const line = el?.closest<HTMLElement>("p, li, td, th, dd, figcaption, blockquote, div");
-    if (!el || !line) return;
-    const check = () => {
-      el.removeAttribute("data-wraps");
-      const room = line.clientWidth - 4;
-      if (room > 0 && el.getBoundingClientRect().width > room) el.setAttribute("data-wraps", "");
-    };
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
+    if (!el) return;
+    el.removeAttribute("data-wraps"); // new html: measured afresh
+    return watchFormula(el);
   }, [html]);
   return <span ref={ref} className="math-inline" dangerouslySetInnerHTML={{ __html: html }} />;
 }

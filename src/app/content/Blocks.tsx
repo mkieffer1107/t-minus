@@ -1,12 +1,13 @@
 /** Renders the content AST produced by the build pipeline (see src/build/markdown.ts). */
-import { Component, Suspense, createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { Component, Suspense, createContext, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import type { LearnerState } from "../../core/engine/state";
 import type { Block, CalloutKind, Inline, TermShort } from "../../core/types";
 import { LabContext, type Lab } from "../../widgets/lib/lab";
 import { widgets } from "../../widgets/registry";
 import { course } from "../course";
 import { href } from "../router";
 import { useHistoryState } from "../scrollMemory";
-import { store, useLearner } from "../store";
+import { store } from "../store";
 import { Icon } from "../ui/Icon";
 import { useSeen } from "../ui/primitives";
 import { CodeStep } from "./CodeStep";
@@ -88,6 +89,15 @@ export function Inlines({ nodes }: { nodes: Inline[] }) {
 }
 
 // ───────────────────────────── blocks ─────────────────────────────
+
+/**
+ * One value from the learner's state. The component re-renders when that value changes, not on every
+ * event the learner records (a figure would otherwise redraw each time anything on the page is logged).
+ * `read` must return a plain value (string, number, boolean), compared with Object.is.
+ */
+function useLearnerValue<T extends string | number | boolean>(read: (s: LearnerState) => T): T {
+  return useSyncExternalStore(store.subscribe, () => read(store.getSnapshot().state));
+}
 
 const CALLOUT: Record<CalloutKind, string> = {
   key: "Key idea",
@@ -362,16 +372,22 @@ export function WidgetHost({
   name, props, eager, label,
 }: { name: string; props: Record<string, string | number | boolean>; eager?: boolean; label?: string }) {
   const ctx = useContent();
-  const learner = useLearner();
   const [ref, onScreen] = useSeen<HTMLDivElement>();
   // Figures normally load when scrolled into view; `eager` loads at once.
   const seen = onScreen || !!eager;
   const W = widgets[name];
   const lessonId = ctx.lessonId;
   const onLabReport = ctx.onLabReport;
-  const steps = lessonId ? learner.lessons[lessonId]?.steps : undefined;
-  const lab = useMemo<Lab>(
-    () => ({
+  // The lab achievements already recorded in this lesson, one per line.
+  const achieved = useLearnerValue((s) => {
+    const steps = lessonId ? s.lessons[lessonId]?.steps : undefined;
+    let keys = "";
+    if (steps) for (const k in steps) if (steps[k] && k.startsWith("auto:")) keys += `${k.slice(5)}\n`;
+    return keys;
+  });
+  const lab = useMemo<Lab>(() => {
+    const got = new Set(achieved.split("\n"));
+    return {
       report: (key) => {
         if (!lessonId) {
           onLabReport?.(name, key);
@@ -380,10 +396,9 @@ export function WidgetHost({
         const done = store.getSnapshot().state.lessons[lessonId]?.steps[`auto:${key}`];
         if (!done) store.log({ type: "lab_step", lesson: lessonId, step: `auto:${key}`, done: true });
       },
-      done: (key) => !!steps?.[`auto:${key}`],
-    }),
-    [lessonId, steps, onLabReport, name],
-  );
+      done: (key) => !!key && got.has(key),
+    };
+  }, [lessonId, achieved, onLabReport, name]);
   if (!W) {
     return (
       <div className="widget-error">
@@ -414,10 +429,14 @@ export function WidgetHost({
 
 function LabStep({ b }: { b: Extract<Block, { t: "step" }> }) {
   const ctx = useContent();
-  const learner = useLearner();
-  const steps = ctx.lessonId ? learner.lessons[ctx.lessonId]?.steps : undefined;
-  const auto = b.auto ? !!steps?.[`auto:${b.auto}`] : false;
-  const manual = !!steps?.[b.id];
+  const lessonId = ctx.lessonId;
+  // 1: checked off by the simulator or the code's checks, 2: ticked by hand.
+  const ticks = useLearnerValue((s) => {
+    const steps = lessonId ? s.lessons[lessonId]?.steps : undefined;
+    return (b.auto && steps?.[`auto:${b.auto}`] ? 1 : 0) + (steps?.[b.id] ? 2 : 0);
+  });
+  const auto = (ticks & 1) !== 0;
+  const manual = (ticks & 2) !== 0;
   const done = auto || manual;
   const number = Number(b.id.replace("step-", ""));
   const coding = b.c.some((x) => x.t === "code-step");
@@ -457,8 +476,8 @@ function LabStep({ b }: { b: Extract<Block, { t: "step" }> }) {
 
 function Measure({ b }: { b: Extract<Block, { t: "measure" }> }) {
   const ctx = useContent();
-  const learner = useLearner();
-  const saved = ctx.lessonId ? (learner.lessons[ctx.lessonId]?.measures[b.id] ?? "") : "";
+  const lessonId = ctx.lessonId;
+  const saved = useLearnerValue((s) => (lessonId ? (s.lessons[lessonId]?.measures[b.id] ?? "") : ""));
   const [value, setValue] = useState(saved);
   const dirty = value !== saved;
   const save = () => {

@@ -111,6 +111,18 @@ const memoryBackend = (): Backend => ({ load: async () => [], put: async () => {
 const api = (path: string) => `${import.meta.env.BASE_URL}api/${path}`;
 
 /**
+ * Whether a progress server may be behind this page. GitHub Pages never has one: asking there costs every
+ * page load a 404 page and a console error, so the static site does not ask.
+ */
+function serverPossible(): boolean {
+  try {
+    return !/(^|\.)github\.io$/i.test(location.hostname);
+  } catch {
+    return true;
+  }
+}
+
+/**
  * When progress was last erased (ms). Events at or before this moment are gone for good: they are
  * dropped wherever they are found, so an erase cannot be undone by another tab or a stale copy.
  */
@@ -140,13 +152,18 @@ function scratchMode(): boolean {
   }
 }
 
-class ProgressStore {
+/** Exported for tests; the app uses the one `store` below. */
+export class ProgressStore {
   private events: ProgressEvent[] = [];
   private ids = new Set<string>();
   private backend: Backend = memoryBackend();
   private listeners = new Set<() => void>();
   private unsynced: ProgressEvent[] = [];
   private flushing = false;
+  /** A `?scratch` tab: memory only, and nothing shared with the real profile (storage, other tabs, the server). */
+  private scratch = false;
+  /** The other tabs of this browser on the real profile: each tells the others what it records. */
+  private channel: BroadcastChannel | null = null;
   private snapshot: Snapshot = {
     ready: false, state: reduce(course, []), version: 0, sync: { mode: "local", pending: 0, lastSync: null }, eventCount: 0,
   };
@@ -158,15 +175,44 @@ class ProgressStore {
   getSnapshot = () => this.snapshot;
 
   private emit(patch: Partial<Snapshot> = {}, recompute = true) {
+    const state = recompute ? this.derive() : this.snapshot.state;
     this.snapshot = {
       ...this.snapshot,
       ...patch,
-      state: recompute ? reduce(course, this.events) : this.snapshot.state,
+      state,
       version: this.snapshot.version + 1,
       eventCount: this.events.length,
       sync: { ...(patch.sync ?? this.snapshot.sync), pending: this.unsynced.length },
     };
     for (const fn of this.listeners) fn();
+  }
+
+  /**
+   * The learner's state from the log. An event the engine cannot read (from a hand-edited export, or a
+   * server log written before the server checked events) would otherwise stop the app for good, here and
+   * after every reload: such events are left out (they stay in storage, untouched) and the rest is used.
+   */
+  private derive(): LearnerState {
+    try {
+      return reduce(course, this.events);
+    } catch {
+      const unreadable = new Set<string>();
+      for (const e of this.events) {
+        try {
+          reduce(course, [e]);
+        } catch {
+          unreadable.add(e.id);
+        }
+      }
+      // Their ids stay in `ids`, so they are not taken in again from a server or another copy.
+      this.events = this.events.filter((e) => !unreadable.has(e.id));
+      this.unsynced = this.unsynced.filter((e) => !unreadable.has(e.id));
+      try {
+        return reduce(course, this.events);
+      } catch {
+        return this.snapshot.state;
+      }
+    }
   }
 
   private absorb(events: ProgressEvent[]): ProgressEvent[] {
@@ -185,6 +231,7 @@ class ProgressStore {
     // Scratch mode, for reviewing and testing the app: open any page as `/?scratch#/…` and that tab keeps
     // its progress in memory only — nothing is saved in the browser or sent to the server.
     if (scratchMode()) {
+      this.scratch = true;
       this.backend = memoryBackend();
       this.emit({ ready: true });
       return;
@@ -198,6 +245,20 @@ class ProgressStore {
         this.backend = lsBackend();
       } catch {
         this.backend = memoryBackend();
+      }
+    }
+    // What another tab records shows here at once (it has already saved it, and sends it to the server).
+    // Listening before the saved log is read, so that nothing recorded meanwhile is missed.
+    if (typeof BroadcastChannel !== "undefined") {
+      try {
+        this.channel = new BroadcastChannel("tminus.events");
+        this.channel.onmessage = (m: MessageEvent<{ events?: ProgressEvent[] }>) => {
+          const floor = erasedAt();
+          const events = Array.isArray(m.data?.events) ? m.data.events.filter((e) => e && e.t > floor) : [];
+          if (this.absorb(events).length) this.emit();
+        };
+      } catch {
+        this.channel = null;
       }
     }
     try {
@@ -221,6 +282,7 @@ class ProgressStore {
 
   /** Probe for the optional backend and reconcile both ways. */
   private async connect() {
+    if (!serverPossible()) return;
     try {
       const health = await fetch(api("health"), { signal: AbortSignal.timeout(2500) });
       if (!health.ok) throw new Error("no backend");
@@ -260,7 +322,9 @@ class ProgressStore {
           body: JSON.stringify({ events: batch }),
         });
         if (!res.ok) throw new Error(`sync failed: ${res.status}`);
-        this.unsynced = this.unsynced.slice(batch.length);
+        // Drop what was sent by id, not by position: a reconnect meanwhile may have rebuilt the queue.
+        const sent = new Set(batch.map((e) => e.id));
+        this.unsynced = this.unsynced.filter((e) => !sent.has(e.id));
       }
       this.emit({ sync: { mode: "server", pending: 0, lastSync: Date.now() } }, false);
     } catch {
@@ -279,8 +343,18 @@ class ProgressStore {
       this.unsynced.push(event);
       void this.flush();
     }
+    this.share([event]);
     this.emit();
     return event;
+  }
+
+  /** Tell this browser's other tabs (none from a scratch tab, which has no channel). */
+  private share(events: ProgressEvent[]) {
+    try {
+      this.channel?.postMessage({ events });
+    } catch {
+      /* ignore */
+    }
   }
 
   setSetting(key: string, value: unknown) {
@@ -305,12 +379,25 @@ class ProgressStore {
     }
     const fresh = this.absorb(d.events);
     if (fresh.length) {
+      // A copy brought back after an erase ("Export a copy first if you might want it back"): what it holds
+      // from before the erase stays back after a reload too. (A server keeps its own erase mark.)
+      if (!this.scratch) {
+        let oldest = Infinity;
+        for (const e of fresh) if (e.t < oldest) oldest = e.t;
+        if (oldest <= erasedAt()) setErasedAt(oldest - 1);
+      }
       await this.backend.put(fresh);
       if (this.snapshot.sync.mode !== "local") {
         this.unsynced.push(...fresh);
         void this.flush();
       }
+      this.share(fresh);
       this.emit();
+      // Count only what the engine could read (see derive).
+      if (this.events.length < this.ids.size) {
+        const kept = new Set(this.events.map((e) => e.id));
+        return fresh.filter((e) => kept.has(e.id)).length;
+      }
     }
     return fresh.length;
   }
@@ -318,7 +405,8 @@ class ProgressStore {
   /** Delete all progress on this device (and on the local server, if connected). */
   async eraseAll() {
     const at = Date.now();
-    setErasedAt(at);
+    // The erase mark is shared by every tab of this browser: a scratch tab's erase is its own.
+    if (!this.scratch) setErasedAt(at);
     this.events = [];
     this.ids.clear();
     this.unsynced = [];
@@ -368,6 +456,12 @@ export function useProgress(): Snapshot {
 
 export function useLearner(): LearnerState {
   return useProgress().state;
+}
+
+const getReady = () => store.getSnapshot().ready;
+/** Whether the saved progress has loaded. Re-renders only when that changes, not on every event. */
+export function useReady(): boolean {
+  return useSyncExternalStore(store.subscribe, getReady);
 }
 
 /** Current time, re-read every `ms` so due reviews and countdowns stay fresh. */

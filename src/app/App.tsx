@@ -3,7 +3,7 @@ import { HomePage } from "./pages/Home";
 import { Link, useRoute } from "./router";
 import { pageRendered } from "./scrollMemory";
 import { Shell } from "./Shell";
-import { useProgress } from "./store";
+import { useReady } from "./store";
 import { CommandPalette } from "./ui/CommandPalette";
 import { Empty, Spinner } from "./ui/primitives";
 
@@ -60,7 +60,9 @@ class PageBoundary extends Component<{ resetKey: string; children: ReactNode }, 
 
 export function App() {
   const route = useRoute();
-  const { ready } = useProgress();
+  // Only whether progress has loaded: the App (and so the page element it creates) does not re-render on
+  // every event. Pages that show progress subscribe to it themselves.
+  const ready = useReady();
   // From here on the page on screen is this route's: its place may be saved to this history entry.
   useLayoutEffect(() => {
     if (ready) pageRendered();

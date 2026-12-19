@@ -30,6 +30,9 @@ function spawn(): Worker {
   w.onmessage = (e: MessageEvent<RunMessage>) => handlers.get(e.data.id)?.(e.data);
   w.onerror = (e) => {
     e.preventDefault();
+    // A worker that failed (its script did not load, say, on a dropped connection) takes no more
+    // messages: drop it, so that the next run starts a new one instead of waiting out the load limit.
+    if (worker === w) kill();
     current?.finish({ ok: false, plots: [], axes: {}, crashed: e.message || "the Python worker failed to start", ms: 0 });
   };
   return w;

@@ -8,7 +8,8 @@ export const course = courseJson as unknown as Course;
 const partById = new Map(course.parts.map((p) => [p.id, p]));
 export const partOf = (lessonId: string): PartMeta | undefined => partById.get(course.lessons[lessonId]?.part ?? "");
 export const getPart = (id: string) => partById.get(id);
-export const getLesson = (id: string): LessonMeta | undefined => course.lessons[id];
+// Own keys only: an address such as #/lesson/constructor must find no lesson, not Object.prototype.constructor.
+export const getLesson = (id: string): LessonMeta | undefined => (Object.hasOwn(course.lessons, id) ? course.lessons[id] : undefined);
 
 /** A part's number in the book, from 1. */
 export const partNumber = (partId: string): number => course.parts.findIndex((p) => p.id === partId) + 1;
@@ -62,12 +63,22 @@ export function loadLesson(id: string): Promise<LessonContent> {
 let glossaryCache: Promise<GlossaryEntry[]> | null = null;
 let glossaryData: GlossaryEntry[] | undefined;
 export function loadGlossary(): Promise<GlossaryEntry[]> {
-  return (glossaryCache ??= getJson<GlossaryEntry[]>("glossary.json").then((d) => (glossaryData = d)));
+  // A failed load (offline for a moment) is not kept: the next visit tries again.
+  return (glossaryCache ??= getJson<GlossaryEntry[]>("glossary.json").then(
+    (d) => (glossaryData = d),
+    (e) => {
+      glossaryCache = null;
+      throw e;
+    },
+  ));
 }
 
 let searchCache: Promise<SearchItem[]> | null = null;
 export function loadSearch(): Promise<SearchItem[]> {
-  return (searchCache ??= getJson<SearchItem[]>("search.json"));
+  return (searchCache ??= getJson<SearchItem[]>("search.json").catch((e) => {
+    searchCache = null;
+    throw e;
+  }));
 }
 
 let termIndexCache: Promise<TermIndex> | null = null;

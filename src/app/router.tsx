@@ -32,7 +32,16 @@ const TABLE = [
 
 export type RouteName = (typeof TABLE)[number][0] | "notfound";
 
-function parse(hash: string): Route {
+/** A path segment, unescaped; a malformed escape (a mistyped or cut-off link) is kept as written rather than stopping the app. */
+function decode(s: string): string {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+}
+
+export function parse(hash: string): Route {
   const raw = hash.replace(/^#/, "") || "/";
   const [path = "/", qs = ""] = raw.split("?");
   const query = new URLSearchParams(qs);
@@ -40,7 +49,7 @@ function parse(hash: string): Route {
     const m = re.exec(path);
     if (!m) continue;
     const id = m[1] ?? m[2];
-    return { name, params: id ? { id: decodeURIComponent(id) } : {}, query, path };
+    return { name, params: id ? { id: decode(id) } : {}, query, path };
   }
   return { name: "notfound", params: {}, query, path };
 }

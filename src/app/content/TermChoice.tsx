@@ -79,6 +79,9 @@ export function TermChoice({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (done || e.metaKey || e.ctrlKey || e.altKey) return;
+      // Letters typed into a field (the search box, a note) are not answers.
+      const t = e.target as HTMLElement | null;
+      if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
       const i = "abcd".indexOf(e.key.toLowerCase()) >= 0 ? "abcd".indexOf(e.key.toLowerCase()) : "1234".indexOf(e.key);
       if (i >= 0 && i < card.options.length) {
         e.preventDefault();

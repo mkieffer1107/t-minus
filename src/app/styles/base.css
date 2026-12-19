@@ -348,3 +348,17 @@ html[data-theme-switching] *::after {
     inset: -0.5rem -0.3rem;
   }
 }
+
+/* iOS zooms the whole page into a text field whose lettering is under 16 px, and stays zoomed. Under a finger,
+   the fields drawn smaller than that (notes, jots, measurements, search, the code editor) are set at 16 px. */
+@media (pointer: coarse) {
+  .input,
+  .think-jot,
+  .selfgrade-text,
+  .notes-body .think-jot,
+  .measure-field input,
+  .fig-search input,
+  .glossary-search input,
+  .palette-input input,
+  .cl-editor .cm-editor { font-size: 16px; }
+}

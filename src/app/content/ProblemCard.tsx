@@ -5,7 +5,8 @@
  *  - Symbolic answers are compared with the reference at random points.
  *  - Self-graded answers reveal a model answer with a checklist.
  *  - Two tries. First-try right = full credit, second try = half, otherwise none.
- *    Input that cannot be parsed never costs a try.
+ *    Input that cannot be parsed never costs a try, nor does checking the same wrong answer again
+ *    (Enter pressed twice).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatNumber } from "../../core/format";
@@ -23,7 +24,7 @@ export interface ProblemOutcome {
 }
 
 type Phase =
-  | { k: "answering"; tries: number; feedback?: string; error?: string }
+  | { k: "answering"; tries: number; feedback?: string; error?: string; /** the answer just marked wrong */ last?: string }
   | { k: "revealed" } // self-graded: model answer shown, waiting for the self-rating
   | { k: "done"; credit: number; how: "right" | "wrong" | "gave-up" | "self" };
 
@@ -59,6 +60,10 @@ export function ProblemCard({
 
   const submit = () => {
     if (phase.k !== "answering") return;
+    if (phase.last !== undefined && value.trim() === phase.last) {
+      setPhase({ ...phase, error: "That is the answer you just tried. Change it, then check again." });
+      return;
+    }
     const r = check(value, inst);
     if (r.error) {
       setPhase({ ...phase, error: r.error });
@@ -68,7 +73,7 @@ export function ProblemCard({
     if (r.ok) finish(tries === 1 ? 1 : 0.5, "right", tries);
     else if (tries >= 2) finish(0, "wrong", tries);
     else {
-      setPhase({ k: "answering", tries, feedback: r.feedback ?? "Not quite. Check your setup and try once more." });
+      setPhase({ k: "answering", tries, feedback: r.feedback ?? "Not quite. Check your setup and try once more.", last: value.trim() });
       input.current?.select();
     }
   };

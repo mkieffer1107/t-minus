@@ -23,6 +23,8 @@ export function Term({ entry, children, currentLesson }: { entry: TermShort; chi
   const [pinned, setPinned] = useState(false);
   const [pos, setPos] = useState<{ left: number; top: number; above: boolean } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // What pressed the term last: a mouse click pins the popover that hovering opened; a tap opens and closes it.
+  const pointer = useRef({ type: "mouse", shown: false });
   // Ties the popover (portalled to <body>) to its term: Back returns to the term whose link was followed.
   const popId = `term-pop${useId()}`;
 
@@ -38,7 +40,8 @@ export function Term({ entry, children, currentLesson }: { entry: TermShort; chi
     if (!shown || !anchor.current) return;
     const place = () => {
       const a = anchor.current!.getBoundingClientRect();
-      const w = Math.min(380, window.innerWidth - 24);
+      // The popover's own width (prose.css), so that it is centred under the term and kept 12 px inside the window.
+      const w = pop.current?.offsetWidth || Math.min(360, window.innerWidth - 24);
       const h = pop.current?.offsetHeight ?? 160;
       const above = a.bottom + h + 16 > window.innerHeight && a.top - h - 12 > 0;
       setPos({
@@ -98,7 +101,15 @@ export function Term({ entry, children, currentLesson }: { entry: TermShort; chi
         onPointerLeave={(e) => e.pointerType === "mouse" && schedule(false, 220)}
         onFocus={() => schedule(true, 0)}
         onBlur={() => !pinned && schedule(false, 150)}
-        onClick={() => setPinned((p) => !p)}
+        onPointerDown={(e) => (pointer.current = { type: e.pointerType, shown })}
+        onClick={() => {
+          // A tap focuses the term, which opens the popover too: a second tap on it has to close both.
+          if (pointer.current.type !== "mouse" && pointer.current.shown) {
+            if (timer.current) clearTimeout(timer.current);
+            setPinned(false);
+            setOpen(false);
+          } else setPinned((p) => !p);
+        }}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
