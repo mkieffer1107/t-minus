@@ -111,7 +111,7 @@ export default function FilterResponse({
           <Readout label={<>Corner <M>{"f_c = 1/2\\pi RC"}</M></>} value={eng(fc, "Hz")} tone="accent" />
           <Readout label={<>Gain at <M>{"f"}</M></>} value={signed(dB(here.mag), 1, " dB")} />
           <Readout label={<>Amplitude ratio <M>{"|H|"}</M></>} value={here.mag < 0.001 ? here.mag.toExponential(1) : here.mag.toFixed(3)} />
-          <Readout label={<>Phase at <M>{"f"}</M></>} value={`${here.phase >= 0 ? "+" : "−"}${Math.abs(here.phase).toFixed(1)}°`} />
+          <Readout label={<>Phase at <M>{"f"}</M></>} value={`${Number(Math.abs(here.phase).toFixed(1)) !== 0 && here.phase > 0 ? "+" : ""}${signed(here.phase, 1, "°")}`} />
         </>
       }
       controls={

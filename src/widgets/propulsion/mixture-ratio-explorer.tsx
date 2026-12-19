@@ -100,7 +100,7 @@ export default function MixtureRatioExplorer({ family: family0 = "methalox" }: {
         height={128}
         hover={false}
         x={{ domain }}
-        y={{ label: "Flame temp. (K)", domain: [2300, 4100], ticks: 4 }}
+        y={{ label: "Flame temp. (K)", domain: [2300, 4400], ticks: 4 }}
         series={[{ points: curves.T, color: 1 }]}
         markers={[{ x: r, y: gas.Tc, label: `${Math.round(gas.Tc)} K`, color: 1 }]}
         lines={[{ ...stoichLine, label: `stoich. ${p.stoich.toFixed(1)}` }]}
@@ -154,11 +154,15 @@ function TankBar({ p, of, rho }: { p: Propellant; of: number; rho: number }) {
       <Label x={x0} y={42} anchor="start" size={10.5} color={C.faint}>
         tank volume per metric ton of propellant
       </Label>
+      {/* Two short pairs, not one long one: on a phone the lettering is drawn about half as large again. */}
       <Label x={x0 + full} y={42} anchor="end" size={10.5} color={C.faint} mono>
-        {`${(vFuel + vOx).toFixed(2)} m³/t  ·  bulk density ${Math.round(rho)} kg/m³`}
+        {`${(vFuel + vOx).toFixed(2)} m³/t`}
       </Label>
       <Label x={x0} y={56} anchor="start" size={10.5} color={C.faint} mono>
         {`fuel ${((100 * vFuel) / (vFuel + vOx)).toFixed(0)}% of the volume, ${(100 / (1 + of)).toFixed(0)}% of the mass`}
+      </Label>
+      <Label x={x0 + full} y={56} anchor="end" size={10.5} color={C.faint} mono>
+        {`bulk density ${Math.round(rho)} kg/m³`}
       </Label>
     </Svg>
   );

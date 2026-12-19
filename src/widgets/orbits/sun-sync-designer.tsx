@@ -108,10 +108,17 @@ export default function SunSyncDesigner({ z: z0 = 700, i: i0 = 90 }: { z?: numbe
           );
         })}
         <Label x={14} y={18} anchor="start" size={12} color={C.muted}>{`z = ${z} km, i = ${inc.toFixed(2)}°`}</Label>
-        <Label x={14} y={36} anchor="start" size={11} color={C.faint}>each orbit seen from above; the line across it is its node line</Label>
-        <Label x={W - 14} y={18} anchor="end" size={12} color={isSso ? C.good : C.faint}>
+        {/* Corner notes stay short (two lines where needed) so they clear the orbits at twelve and six o'clock on a phone. */}
+        <Label x={14} y={H - 30} anchor="start" size={11} color={C.faint}>each orbit seen from above;</Label>
+        <Label x={14} y={H - 14} anchor="start" size={11} color={C.faint}>the line across it is its node line</Label>
+        {isSso && (
+          <Label x={W - 14} y={18} anchor="end" size={12} color={C.good}>
+            Sun-synchronous:
+          </Label>
+        )}
+        <Label x={W - 14} y={isSso ? 34 : 18} anchor="end" size={12} color={isSso ? C.good : C.faint}>
           {isSso
-            ? "Sun-synchronous: plane keeps its angle to the Sun"
+            ? "plane keeps its angle to the Sun"
             : Math.abs(rateDeg) < 0.005
               ? "plane stays fixed in space"
               : rateDeg < 0

@@ -21,9 +21,12 @@ export default function LandingByGuidance({ tgo: tgo0 = 15 }: { tgo?: number }) 
   const run = useMemo(() => flyGuidance(H1, s0, T, true), [s0, T]);
   const plan = useMemo(() => flyGuidance(H1, s0, T, false), [s0, T]);
   const ok = landed2D(run);
+  // The lab step asks for a t_go that lands from the Divert start; the other starts land at the opening
+  // t_go of 15 s, so picking one of them would tick the step without any searching.
+  const earned = ok && pid === "divert";
   useEffect(() => {
-    if (ok) lab.report("landed-by-guidance");
-  }, [ok, lab]);
+    if (earned) lab.report("landed-by-guidance");
+  }, [earned, lab]);
 
   const pb = usePlayback({ duration: run.tEnd, speed: 2 });
   const tNow = pb.t > 0 ? pb.t : run.tEnd;

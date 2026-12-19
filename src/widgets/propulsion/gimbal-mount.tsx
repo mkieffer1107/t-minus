@@ -87,6 +87,10 @@ export default function GimbalMount() {
   const announceTimer = useRef(0);
   const drag = useRef<{ id: number; dx: number; dy: number; ox: number; oy: number } | null>(null);
   const visible = useInView(stage);
+  // On a phone the sliders can be on screen while the drawing is not: a command still settles the drawing (and its
+  // read-outs), but the endless tour runs only while the drawing can be seen.
+  const shown = useRef(visible);
+  shown.current = visible;
   const cost = useRef(0);
   const skip = useRef(false);
   const drawn = useRef<[number, number]>([0, 0]);
@@ -178,7 +182,7 @@ export default function GimbalMount() {
           setCmd([Math.round(s.tp * 2) / 2, Math.round(s.ty * 2) / 2]);
         }
       }
-      return (touring.current && !calm) || s.pitch !== s.tp || s.yaw !== s.ty || drawn.current[0] !== s.pitch || drawn.current[1] !== s.yaw;
+      return (touring.current && !calm && shown.current) || s.pitch !== s.tp || s.yaw !== s.ty || drawn.current[0] !== s.pitch || drawn.current[1] !== s.yaw;
     },
     [draw],
   );
@@ -192,7 +196,8 @@ export default function GimbalMount() {
       if (drag.current) return;
       clock.current = 0;
       touring.current = !asksForStillness();
-      kick();
+      // The tour never comes to rest: start it only where it can be seen (useLoop starts it when the drawing comes into view).
+      if (shown.current) kick();
     }, TOUR_BACK);
   }, [kick]);
 

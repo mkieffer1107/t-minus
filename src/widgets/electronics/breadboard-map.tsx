@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { C, Figure, Readout, Segmented, Svg, useLab } from "../lib";
+import { C, Figure, labelSize, Readout, Segmented, Svg, useLab } from "../lib";
 
 /**
  * A half-size solderless breadboard. Hover (or tap) a hole and every hole
@@ -172,10 +172,10 @@ export default function BreadboardMap({ mode: mode0 = "bare" }: { mode?: Mode })
         {RAILS.map((r) => (
           <g key={r.id}>
             <line x1={X0 - 10} x2={cx(COLS) + 10} y1={r.y + (r.id.endsWith("+") ? -11 : 11)} y2={r.y + (r.id.endsWith("+") ? -11 : 11)} stroke={r.color} strokeWidth={2} opacity={0.7} />
-            <text x={24} y={r.y + 4} fontSize={14} fill={r.color} textAnchor="middle" fontWeight={700}>
+            <text x={24} y={r.y + 4} style={{ fontSize: labelSize(14) }} fill={r.color} textAnchor="middle" fontWeight={700}>
               {r.sign}
             </text>
-            <text x={W - 24} y={r.y + 4} fontSize={14} fill={r.color} textAnchor="middle" fontWeight={700}>
+            <text x={W - 24} y={r.y + 4} style={{ fontSize: labelSize(14) }} fill={r.color} textAnchor="middle" fontWeight={700}>
               {r.sign}
             </text>
           </g>
@@ -183,20 +183,20 @@ export default function BreadboardMap({ mode: mode0 = "bare" }: { mode?: Mode })
         {/* row letters and column numbers */}
         {[...ROWS_TOP, ...ROWS_BOT].map((r) => (
           <g key={r}>
-            <text x={X0 - 22} y={ROW_Y[r]! + 4} fontSize={11} fill={C.faint} textAnchor="middle">
+            <text x={X0 - 22} y={ROW_Y[r]! + 4} style={{ fontSize: labelSize(11) }} fill={C.faint} textAnchor="middle">
               {r}
             </text>
-            <text x={cx(COLS) + 22} y={ROW_Y[r]! + 4} fontSize={11} fill={C.faint} textAnchor="middle">
+            <text x={cx(COLS) + 22} y={ROW_Y[r]! + 4} style={{ fontSize: labelSize(11) }} fill={C.faint} textAnchor="middle">
               {r}
             </text>
           </g>
         ))}
         {[1, 5, 10, 15, 20, 25, 30].map((c) => (
           <g key={c}>
-            <text x={cx(c)} y={76} fontSize={10} fill={C.faint} textAnchor="middle">
+            <text x={cx(c)} y={76} style={{ fontSize: labelSize(10) }} fill={C.faint} textAnchor="middle">
               {c}
             </text>
-            <text x={cx(c)} y={314} fontSize={10} fill={C.faint} textAnchor="middle">
+            <text x={cx(c)} y={314} style={{ fontSize: labelSize(10) }} fill={C.faint} textAnchor="middle">
               {c}
             </text>
           </g>

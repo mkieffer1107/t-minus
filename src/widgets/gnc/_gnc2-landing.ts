@@ -52,7 +52,8 @@ export interface GuidedRun {
 
 /**
  * Fly the polynomial law in closed loop from (x0, z0, vx0, vz0) to the origin at rest,
- * re-solving every step with t_go = T − t (held for the last 0.4 s, where the gains blow up).
+ * re-solving every step with t_go = T − t. For the last 0.4 s, where the gains blow up, the law is no
+ * longer re-solved: the vehicle flies out the constant-jerk plan made at that moment, open loop.
  * With `saturate`, thrust magnitude is clamped to the vehicle's throttle range, so you see
  * what really happens; without it, you see what the law asks for.
  */
@@ -68,19 +69,24 @@ export function flyPolynomial(
   let m = veh.m0;
   const out: GuidedRun = { t: [], x: [], z: [], vx: [], vz: [], throttle: [], tilt: [], m: [], prop: 0, zEnd: z, vEnd: 0, xEnd: x, zMin: z };
   const steps = Math.min(20_000, Math.ceil(T / dt));
-  let held: [number, number] | null = null;
+  // The plan frozen for the last 0.4 s: acceleration a + j·(t − t0). It is solved with the true time-to-go of
+  // the step that freezes it; solving it with 0.4 s when only 0.38 s were left asked for the wrong acceleration,
+  // a jump of up to a fifth of full throttle in one step.
+  let held: { ax: number; az: number; jx: number; jz: number; t0: number } | null = null;
   for (let i = 0; i <= steps; i++) {
     const t = i * dt;
     const tgo = T - t;
     let ax: number;
     let az: number;
     if (tgo > 0.4 || held === null) {
-      const tg = Math.max(tgo, 0.4);
+      const tg = tgo > 0.4 ? tgo : Math.max(tgo, 0.2);
       ax = (6 * (0 - x)) / (tg * tg) - (4 * vx) / tg;
       az = (6 * (0 - z)) / (tg * tg) - (4 * vz) / tg;
-      if (tgo <= 0.4) held = [ax, az];
+      // the jerk of the same cubic, which brings velocity and position to zero together at t + tg
+      if (tgo <= 0.4) held = { ax, az, jx: (12 * x) / tg ** 3 + (6 * vx) / (tg * tg), jz: (12 * z) / tg ** 3 + (6 * vz) / (tg * tg), t0: t };
     } else {
-      [ax, az] = held;
+      ax = held.ax + held.jx * (t - held.t0);
+      az = held.az + held.jz * (t - held.t0);
     }
     // thrust acceleration = kinematic − gravity vector (gravity is −GRAV in z)
     let tx = ax;
@@ -108,11 +114,12 @@ export function flyPolynomial(
     out.tilt.push(tilt);
     out.m.push(m);
     if (i === steps) break;
-    // semi-implicit Euler is plenty at dt = 0.02 s for a profile that is linear in time
+    // Exact for an acceleration held over the step. (Semi-implicit Euler, x += v_new·dt, overshoots by ½a·dt² every
+    // step; the re-solved law keeps correcting that, and the correction bent the last second of the profile.)
+    x += vx * dt + 0.5 * tx * dt * dt;
+    z += vz * dt + 0.5 * (tz - GRAV) * dt * dt;
     vx += tx * dt;
     vz += (tz - GRAV) * dt;
-    x += vx * dt;
-    z += vz * dt;
     const dm = (f / ve) * dt;
     m -= dm;
     out.prop += dm;

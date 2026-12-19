@@ -102,13 +102,14 @@ export default function CoolingWallTemperature({ material: mat0 = "copper" }: { 
         <Label x={115} y={y(T_AW) - 10} size={11} color={C.muted}>
           hot gas ≈ 3400 K
         </Label>
-        <Label x={(x1 + x2) / 2} y={236} size={10.5} color={C.muted}>
+        {/* Held to either side of the wall, so a thin wall on a phone (larger lettering) cannot run the two into each other. */}
+        <Label x={x2 - 3} y={236} anchor="end" size={10.5} color={C.muted}>
           gas film
         </Label>
         <Label x={x2 + wallPx / 2} y={248} size={10.5} color={C.muted}>
           {`wall ${tMm.toFixed(1)} mm`}
         </Label>
-        <Label x={(x3 + x4) / 2 + 8} y={236} size={10.5} color={C.muted}>
+        <Label x={x3 + 3} y={236} anchor="start" size={10.5} color={C.muted}>
           coolant film
         </Label>
         <Label x={(x4 + 620) / 2} y={y(T_COOL) - 10} size={11} color={C.s2}>

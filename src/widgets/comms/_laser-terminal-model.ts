@@ -101,20 +101,25 @@ export function linkState(d: number, link: Link, residual: number): LinkState {
   };
 }
 
-/** A length in m, written the way the lesson writes it. */
+/**
+ * A length in m, written the way the lesson writes it. The unit and the number of decimals are chosen on the
+ * value as it will be printed, so 999.7 m reads "1.00 km" (not "1000 m") and 9.996 m reads "10.0 m".
+ */
 export function lengthText(m: number) {
-  if (m >= 1000) {
+  if (m >= 999.5) {
     const km = m / 1000;
-    return `${km >= 100 ? Math.round(km).toLocaleString("en-US") : km.toFixed(km >= 10 ? 1 : 2)} km`;
+    return `${km >= 99.95 ? Math.round(km).toLocaleString("en-US") : km.toFixed(km >= 9.995 ? 1 : 2)} km`;
   }
-  return `${m >= 100 ? Math.round(m) : m.toFixed(m >= 10 ? 1 : 2)} m`;
+  return `${m >= 99.95 ? Math.round(m) : m.toFixed(m >= 9.995 ? 1 : 2)} m`;
 }
 
 /** A small fraction as "5.6 × 10⁻⁹". */
 export function fractionText(f: number) {
   if (!(f > 0)) return "0";
-  if (f >= 0.01) return f.toFixed(2);
-  const e = Math.floor(Math.log10(f));
+  if (f >= 0.00995) return f.toFixed(2);
+  let e = Math.floor(Math.log10(f));
+  // 9.97 × 10⁻⁹ would print as "10.0 × 10⁻⁹": carry it to "1.0 × 10⁻⁸".
+  if (f / 10 ** e >= 9.95) e += 1;
   const m = f / 10 ** e;
   const sup = String(e)
     .replace("-", "⁻")

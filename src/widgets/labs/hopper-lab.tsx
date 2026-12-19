@@ -119,7 +119,10 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
   }
   const reset = (st: Stage = stage) => {
     sim.current = newSim(st, nd);
+    acc.current = 0;
     setRunning(false);
+    // Paused or after the flight is over, setRunning changes nothing: redraw so the reset shows.
+    setTick((k) => (k + 1) % 1e6);
   };
   const setStage = (st: Stage) => {
     setStageRaw(st);

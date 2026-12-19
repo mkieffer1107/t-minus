@@ -149,7 +149,9 @@ export default function EnginePlumbing({ cycle: cycle0 = "gg" }: { cycle?: Cycle
   }, []);
   const kick = useLoop(tick, visible);
   useEffect(() => {
-    if (!asksForStillness()) kick();
+    // The flow marks never stop, so start the loop only where the drawing can be seen: useLoop stops it
+    // when the drawing leaves the screen, and kicking it here then would start it again for nothing.
+    if (visible && !asksForStillness()) kick();
   }, [kick, visible]);
   useEffect(() => {
     live.current.clock = 0;

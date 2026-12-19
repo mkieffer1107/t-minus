@@ -90,7 +90,7 @@ export default function BeamDiagrams({ support: s0 = "cantilever", load: l0 = "p
         )}
         <path d={pathFrom(deflected)} fill="none" stroke={C.accent} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
         {load === "point" ? (
-          <Arrow x1={sx(a)} y1={yBeam - 50} x2={sx(a)} y2={yBeam + dpx(curves.y[Math.round(a * 160)]) - 6} color="var(--warn)" width={2.6} label="P" labelOffset={13} />
+          <Arrow x1={sx(a)} y1={yBeam - 50} x2={sx(a)} y2={yBeam + dpx(curves.y[Math.round(a * 160)]) - 6} color="var(--warn)" width={2.6} label="P" labelAt={0} labelOffset={13} />
         ) : (
           <g>
             {Array.from({ length: 11 }, (_, i) => (i + 0.5) / 11).map((x) => {

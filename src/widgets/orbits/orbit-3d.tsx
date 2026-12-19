@@ -110,6 +110,19 @@ export default function Orbit3D({
   const east: Vec3 = [-Math.sin(raan), Math.cos(raan), 0];
   const incArc = arc3(AN, east, Z_HAT, 0.2 * reach, 0, inc, 32);
   const mid = (pts: Vec3[]) => P(pts[Math.floor(pts.length / 2)]!);
+  // At i = 0 (or 180°) the orbit lies in the equator: there is no line of nodes, Ω and ω are undefined,
+  // and only their sum, which still places periapsis, means anything.
+  const noNode = Math.abs(Math.sin(inc)) < 0.009;
+  // The node's name goes on the far side of the node from the Earth's centre, clear of the Ω arc inside it.
+  const anLabel = (() => {
+    const q = P(AN);
+    const dx = q.x - cam.cx;
+    const dy = q.y - cam.cy;
+    const l = Math.hypot(dx, dy) || 1;
+    const ux = dx / l;
+    const uy = dy / l;
+    return { x: q.x + 10 * ux, y: q.y + 12 * uy + 4, anchor: (ux > 0.35 ? "start" : ux < -0.35 ? "end" : "middle") as "start" | "end" | "middle" };
+  })();
 
   // The spacecraft now.
   const n = TAU / T;
@@ -223,15 +236,19 @@ export default function Orbit3D({
 
           {/* near side */}
           <path d={orbitNear} fill="none" stroke={C.accent} strokeWidth={2.4} />
-          <line x1={P(DN).x} y1={P(DN).y} x2={P(AN).x} y2={P(AN).y} stroke={C.s3} strokeWidth={1.2} strokeDasharray="5 4" />
+          {!noNode && <line x1={P(DN).x} y1={P(DN).y} x2={P(AN).x} y2={P(AN).y} stroke={C.s3} strokeWidth={1.2} strokeDasharray="5 4" />}
           <path d={arcPathOf(raanArc)} fill="none" stroke={C.s3} strokeWidth={2} />
           <path d={arcPathOf(argpArc)} fill="none" stroke={C.s4} strokeWidth={2} />
           <path d={arcPathOf(incArc)} fill="none" stroke={C.s5} strokeWidth={2} />
           {raan > 0.15 && <Label x={mid(raanArc).x} y={mid(raanArc).y + 12} color={C.s3} size={13} bold>Ω</Label>}
           {argp > 0.15 && <Label x={mid(argpArc).x} y={mid(argpArc).y - 10} color={C.s4} size={13} bold>ω</Label>}
           {inc > 0.08 && <Label x={mid(incArc).x + 10} y={mid(incArc).y - 4} color={C.s5} size={13} bold anchor="start">i</Label>}
-          <circle cx={P(AN).x} cy={P(AN).y} r={4.5} fill={C.s3} />
-          {lbl(AN, "ascending node", C.s3, 0, 15)}
+          {!noNode && (
+            <>
+              <circle cx={P(AN).x} cy={P(AN).y} r={4.5} fill={C.s3} />
+              <Label x={anLabel.x} y={anLabel.y} color={C.s3} size={12} anchor={anLabel.anchor}>ascending node</Label>
+            </>
+          )}
           <circle cx={P(peri).x} cy={P(peri).y} r={4.5} fill={C.s4} />
           {lbl(peri, "periapsis", C.s4)}
           {lbl(scale3(X_HAT, axisLen), "♈\uFE0E x", C.muted, 4, 0, "start")}
@@ -243,6 +260,9 @@ export default function Orbit3D({
             </>
           )}
           <Label x={12} y={18} anchor="start" size={11} color={C.faint}>drag to rotate the view</Label>
+          {noNode && (
+            <Label x={12} y={36} anchor="start" size={11} color={C.s3}>{`i = ${fx(incDeg, 0)}°: no node, so only Ω + ω means anything`}</Label>
+          )}
         </g>
 
         {/* ground-track map */}

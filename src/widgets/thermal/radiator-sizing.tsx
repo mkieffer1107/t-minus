@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { M, Figure, Plot, Readout, Segmented, Slider, logspace } from "../lib";
+import { M, Figure, Plot, Readout, Segmented, Slider, formatNumber, logspace } from "../lib";
 import { SIGMA, withPrefix } from "./_thermal";
 
 /**
@@ -8,12 +8,12 @@ import { SIGMA, withPrefix } from "./_thermal";
  */
 const flux = (T: number, eps: number, sink: number) => eps * SIGMA * Math.max(0, T ** 4 - sink ** 4);
 
-export default function RadiatorSizing({ power = 100, temperature = 300 }: { power?: number; temperature?: number }) {
+export default function RadiatorSizing({ power = 100, temperature = 300, sink: sink0 = 3 }: { power?: number; temperature?: number; sink?: number }) {
   const [Q, setQ] = useState(Math.min(10000, Math.max(1, power))); // kW
   const [T, setT] = useState(Math.min(450, Math.max(250, temperature)));
   const [eps, setEps] = useState(0.85);
   const [sides, setSides] = useState<1 | 2>(2);
-  const [sink, setSink] = useState(3);
+  const [sink, setSink] = useState([3, 200, 250].includes(sink0) ? sink0 : 3);
 
   const perSide = flux(T, eps, sink);
   const perPanel = perSide * sides;
@@ -43,7 +43,7 @@ export default function RadiatorSizing({ power = 100, temperature = 300 }: { pow
         <>
           <Readout label="Heat rejected per m² of panel" value={withPrefix(perPanel, "W/m²")} tone="accent" />
           <Readout label="Panel area needed" value={areaOk ? `${area < 100 ? area.toFixed(1) : Math.round(area).toLocaleString("en-US")} m²` : "—"} tone={areaOk && area > 1000 ? "warn" : "default"} />
-          <Readout label="Radiator mass at 5 kg/m²" value={areaOk ? (mass >= 1000 ? `${(mass / 1000).toPrecision(3)} t` : `${Math.round(mass)} kg`) : "—"} />
+          <Readout label="Radiator mass at 5 kg/m²" value={areaOk ? (mass >= 1000 ? `${formatNumber(mass / 1000, "3")} t` : `${Math.round(mass)} kg`) : "—"} />
         </>
       }
       controls={

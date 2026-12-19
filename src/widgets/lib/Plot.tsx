@@ -89,7 +89,11 @@ function linearTicks(lo: number, hi: number, count: number): number[] {
   if (!(hi > lo)) return [lo];
   const step = niceStep(hi - lo, count);
   const out: number[] = [];
-  for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-9; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : Number(v.toPrecision(12)));
+  // A span of a few rounding errors gives a step too small to move v at all: stop rather than loop for ever.
+  for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-9 && out.length < 200; v += step) {
+    out.push(Math.abs(v) < step * 1e-9 ? 0 : Number(v.toPrecision(12)));
+    if (v + step === v) break;
+  }
   return out;
 }
 
@@ -127,7 +131,8 @@ function extent(series: readonly Series[], idx: 0 | 1, log: boolean): [number, n
     if (v > hi) hi = v;
   }
   if (lo === Infinity) return log ? [1, 10] : [0, 1];
-  if (lo === hi) return log ? [lo / 2, hi * 2] : [lo - 1, hi + 1];
+  // A quantity that is constant up to rounding (an orbit's energy, say) is drawn flat, not as magnified noise.
+  if (hi - lo <= Math.max(Math.abs(lo), Math.abs(hi)) * 1e-12) return log ? [lo / 2, hi * 2] : [lo - 1, hi + 1];
   return [lo, hi];
 }
 
@@ -141,14 +146,27 @@ function extent(series: readonly Series[], idx: 0 | 1, log: boolean): [number, n
  * label back inside the drawing and, if it still sits on another, up or down by a line. Labels on points
  * keep their places first, then those on reference lines, then those naming a shaded band.
  */
-function spreadLabels(svg: SVGSVGElement, width: number, plot: { x: number; y: number; w: number; h: number }) {
-  const top = plot.y;
-  const bottom = plot.y + plot.h;
-  const texts = [
+function plotLabels(svg: SVGSVGElement): SVGTextElement[] {
+  return [
     ...svg.querySelectorAll<SVGTextElement>("text.w-marker-label"),
     ...svg.querySelectorAll<SVGTextElement>("text.w-line-note"),
     ...svg.querySelectorAll<SVGTextElement>("text.w-band-note"),
   ];
+}
+
+/**
+ * Everything the label boxes depend on, read from attributes alone (no layout): where each label was drawn,
+ * how it is anchored, what it says, and the plot area. Equal keys give equal results, so the measuring can be skipped.
+ */
+function labelKey(texts: readonly SVGTextElement[], width: number, plot: { x: number; y: number; w: number; h: number }): string {
+  let key = `${width} ${plot.x} ${plot.y} ${plot.w} ${plot.h}`;
+  for (const t of texts) key += `|${t.getAttribute("class")} ${t.getAttribute("x")} ${t.getAttribute("y")} ${t.getAttribute("text-anchor")} ${t.textContent}`;
+  return key;
+}
+
+function spreadLabels(texts: readonly SVGTextElement[], width: number, plot: { x: number; y: number; w: number; h: number }) {
+  const top = plot.y;
+  const bottom = plot.y + plot.h;
   if (texts.length === 0 || typeof texts[0]!.getBBox !== "function") return;
   const placed: { x: number; y: number; w: number; h: number }[] = [];
   const hits = (b: { x: number; y: number; w: number; h: number }) =>
@@ -193,10 +211,37 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
   const m = { l: y.label ? 62 : 48, r: 14, t: 10, b: x.label ? 44 : 28 };
   const pw = Math.max(10, width - m.l - m.r);
   const ph = Math.max(10, height - m.t - m.b);
-  // No dependency list: the labels move whenever the curves, the markers or the width do.
+  // No dependency list: the labels move whenever the curves, the markers or the width do. Measuring them forces a
+  // layout, so it is done only when a label, its place or the plot area has changed (not on every hover move or
+  // animation frame), or when the labels' DOM nodes are new; once more when the web fonts finish loading.
+  const spread = useRef<{ key: string; texts: SVGTextElement[] } | null>(null);
+  const placeLabels = () => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const plot = { x: m.l, y: m.t, w: pw, h: ph };
+    const texts = plotLabels(svg);
+    const key = labelKey(texts, width, plot);
+    const last = spread.current;
+    if (last && last.key === key && last.texts.length === texts.length && last.texts.every((t, i) => t === texts[i])) return;
+    spreadLabels(texts, width, plot);
+    spread.current = { key, texts };
+  };
+  const placeRef = useRef(placeLabels);
+  placeRef.current = placeLabels;
+  useEffect(placeLabels);
   useEffect(() => {
-    if (svgRef.current) spreadLabels(svgRef.current, width, { x: m.l, y: m.t, w: pw, h: ph });
-  });
+    const fonts = typeof document === "undefined" ? undefined : document.fonts;
+    if (!fonts || fonts.status === "loaded") return;
+    let live = true;
+    fonts.ready.then(() => {
+      if (!live) return;
+      spread.current = null;
+      placeRef.current();
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const { xd, yd } = useMemo(() => {
     const xe = x.domain ?? extent(series, 0, !!x.log);
@@ -263,7 +308,8 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
         let best: readonly [number, number] | null = null;
         let bestD = Infinity;
         for (const p of s.points) {
-          if (!Number.isFinite(p[1])) continue;
+          // Skip what the curve skips: a point a log axis cannot show would put the dot at NaN.
+          if (!Number.isFinite(p[1]) || (y.log && p[1] <= 0)) continue;
           const d = Math.abs((x.log ? Math.log(p[0]) : p[0]) - (x.log ? Math.log(hoverX) : hoverX));
           if (d < bestD) {
             bestD = d;
@@ -274,7 +320,7 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
       })
       .filter((r): r is NonNullable<typeof r> => r !== null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hoverX, series, x.log]);
+  }, [hoverX, series, x.log, y.log]);
 
   return (
     <div className="w-plot" ref={ref}>
@@ -394,9 +440,11 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
             if (s.scatter) {
               return (
                 <g key={i}>
-                  {s.points.map(([px, py], k) =>
-                    Number.isFinite(py) ? <circle key={k} cx={sx(px)} cy={sy(py)} r={s.width ?? 3} fill={c} opacity={0.85} /> : null,
-                  )}
+                  {s.points.map(([px, py], k) => {
+                    const X = sx(px);
+                    const Y = sy(py);
+                    return Number.isFinite(X) && Number.isFinite(Y) ? <circle key={k} cx={X} cy={Y} r={s.width ?? 3} fill={c} opacity={0.85} /> : null;
+                  })}
                 </g>
               );
             }
@@ -421,6 +469,7 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
             const c = seriesColor(l.color ?? "var(--text-3)");
             if (l.x !== undefined) {
               const X = sx(l.x);
+              if (!Number.isFinite(X)) return null;
               return (
                 <g key={`l${i}`}>
                   <line x1={X} x2={X} y1={m.t} y2={m.t + ph} stroke={c} strokeWidth={1.2} strokeDasharray={l.dashed === false ? undefined : "4 4"} />
@@ -439,6 +488,7 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
             }
             if (l.y !== undefined) {
               const Y = sy(l.y);
+              if (!Number.isFinite(Y)) return null;
               return (
                 <g key={`l${i}`}>
                   <line x1={m.l} x2={m.l + pw} y1={Y} y2={Y} stroke={c} strokeWidth={1.2} strokeDasharray={l.dashed === false ? undefined : "4 4"} />

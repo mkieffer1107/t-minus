@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+/** A layout effect in the browser (it runs before the first paint), a plain effect on the server. */
+export const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** Observe an element's content box. Returns a sensible default during SSR/tests. */
 export function useElementSize<T extends HTMLElement = HTMLDivElement>(fallback = { width: 680, height: 320 }) {
@@ -55,6 +56,11 @@ export interface Playback {
   /** Back to t = 0 (keeps playing state unless `stop`). */
   reset(stop?: boolean): void;
   setT(t: number): void;
+  /**
+   * Whether the figure is on screen; `PlayControls` reports it. The clock does not tick while the figure is
+   * scrolled out of view (`playing` stays as it was), so a looping animation left running costs nothing there.
+   */
+  setVisible?(visible: boolean): void;
 }
 
 /**
@@ -65,6 +71,7 @@ export function usePlayback(opts: { duration?: number; loop?: boolean; speed?: n
   const { duration, loop = false, speed = 1, autoplay = false } = opts;
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(autoplay);
+  const [visible, setVisible] = useState(true);
   useAnimationFrame((dt) => {
     setT((prev) => {
       let next = prev + dt * speed;
@@ -77,7 +84,7 @@ export function usePlayback(opts: { duration?: number; loop?: boolean; speed?: n
       }
       return next;
     });
-  }, playing);
+  }, playing && visible);
   const play = useCallback(() => {
     setT((prev) => (duration !== undefined && prev >= duration ? 0 : prev));
     setPlaying(true);
@@ -88,7 +95,7 @@ export function usePlayback(opts: { duration?: number; loop?: boolean; speed?: n
     setT(0);
     if (stop) setPlaying(false);
   }, []);
-  return { t, playing, play, pause, toggle, reset, setT };
+  return { t, playing, play, pause, toggle, reset, setT, setVisible };
 }
 
 /** Resolved theme colours for <canvas> drawing (SVG can use the CSS variables directly). */

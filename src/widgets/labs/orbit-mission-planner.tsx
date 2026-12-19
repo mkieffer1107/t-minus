@@ -189,7 +189,15 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
             />
           </ControlRow>
           <ControlRow>
-            <Button variant="primary" onClick={() => (pb.playing ? pb.pause() : pb.play())}>
+            <Button
+              variant="primary"
+              onClick={() => {
+                if (pb.playing) return pb.pause();
+                // "Fly again" starts the clock from day 0: the last flight's arrival is not this one's.
+                if (tau >= flightDays) setArrived(false);
+                pb.play();
+              }}
+            >
               {pb.playing ? "❚❚ Pause" : launched ? (tau >= flightDays ? "▶ Fly again" : "▶ Resume") : "▶ Launch"}
             </Button>
             <Button variant="ghost" onClick={resetFlight} disabled={!launched}>↺ Back to the pad</Button>

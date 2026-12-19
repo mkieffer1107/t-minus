@@ -12,13 +12,18 @@ export function modeFreq(n: 1 | 2 | 3, EI: number, mass: number, L: number): num
   return ((lam * lam) / (2 * Math.PI)) * Math.sqrt(EI / (mass * L ** 3));
 }
 
-/** Mode shape at ξ = x/L in [0, 1], normalised to a peak magnitude of 1. */
-export function modeShape(n: 1 | 2 | 3, xi: number): number {
-  const lam = LAMBDA[n - 1];
+/** Unnormalised shape of mode n, and its peak magnitude on a 201-point grid (found once per mode, not per call). */
+const RAW = LAMBDA.map((lam) => {
   const sig = (Math.cosh(lam) - Math.cos(lam)) / (Math.sinh(lam) - Math.sin(lam));
   const raw = (u: number) => Math.cosh(lam * u) + Math.cos(lam * u) - sig * (Math.sinh(lam * u) + Math.sin(lam * u));
   let peak = 0;
   for (let i = 0; i <= 200; i++) peak = Math.max(peak, Math.abs(raw(i / 200)));
+  return { raw, peak };
+});
+
+/** Mode shape at ξ = x/L in [0, 1], normalised to a peak magnitude of 1. */
+export function modeShape(n: 1 | 2 | 3, xi: number): number {
+  const { raw, peak } = RAW[n - 1]!;
   return raw(xi) / peak;
 }
 

@@ -7,7 +7,7 @@
  * Lines are chopped into short pieces so that they sort correctly against faces.
  */
 import { useRef, useState, type ReactNode } from "react";
-import { C, clamp, useElementSize, useSvgDrag } from "../lib";
+import { C, clamp, labelSize, useElementSize, useSvgDrag } from "../lib";
 import { add, cross, dot, mv, norm, scale, sub, unit, type M3, type V3 } from "./_rot3d";
 
 // ───────────────────────────── camera ─────────────────────────────
@@ -274,7 +274,7 @@ export function renderScene(view: View, items: readonly Item[]): ReactNode[] {
             className="w-svg-label"
             fill={it.color ?? C.muted}
             opacity={it.opacity}
-            style={{ fontSize: it.size ?? 12, fontWeight: it.bold ? 650 : undefined, paintOrder: "stroke", stroke: C.surface, strokeWidth: 3, strokeLinejoin: "round" }}
+            style={{ fontSize: labelSize(it.size ?? 12), fontWeight: it.bold ? 650 : undefined, paintOrder: "stroke", stroke: C.surface, strokeWidth: 3, strokeLinejoin: "round" }}
           >
             {it.text}
           </text>

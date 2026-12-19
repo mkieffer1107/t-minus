@@ -57,6 +57,16 @@ export default function KeplerAnomalies({ e: e0 = 0.6 }: { e?: number }) {
   const P = { x: view.sx(px), y: view.sy(py) };
   const Q = { x: cx + R * Math.cos(E), y: cy - R * Math.sin(E) };
   const Mbar = { x: cx + R * Math.cos(Mrad), y: cy - R * Math.sin(Mrad) };
+  // Labels. M and E coincide at both apses, so each letter is pushed 9 px along the circle: the one whose point
+  // is ahead (E on the way out, M on the way back) goes ahead of it, the other behind. ν sits just inside the
+  // ellipse, so the three letters stay apart when all three points meet at periapsis or apoapsis.
+  const tagM = Math.sin(E) >= 0 ? -9 : 9;
+  const nOut = (() => {
+    const gx = b * Math.cos(E);
+    const gy = -A * Math.sin(E);
+    const l = Math.hypot(gx, gy) || 1;
+    return { x: gx / l, y: gy / l };
+  })();
 
   const curve = useMemo(() => {
     const pts: [number, number][] = [];
@@ -106,20 +116,21 @@ export default function KeplerAnomalies({ e: e0 = 0.6 }: { e?: number }) {
         <line x1={cx} y1={cy} x2={Mbar.x} y2={Mbar.y} stroke={C.s3} strokeWidth={1.4} strokeDasharray="4 3" />
         {Mrad > 0.02 && <path d={arcPath(cx, cy, 0.17 * R, 0, Mrad)} fill="none" stroke={C.s3} strokeWidth={2} />}
         <circle cx={Mbar.x} cy={Mbar.y} r={4.5} fill={C.s3} />
-        <Label x={Mbar.x + 12 * Math.cos(Mrad)} y={Mbar.y - 12 * Math.sin(Mrad)} color={C.s3} size={12} bold>M</Label>
+        <Label x={Mbar.x + 12 * Math.cos(Mrad) - tagM * Math.sin(Mrad)} y={Mbar.y - 12 * Math.sin(Mrad) - tagM * Math.cos(Mrad)} color={C.s3} size={12} bold>M</Label>
 
         {/* E: centre → circle point above the spacecraft */}
         <line x1={cx} y1={cy} x2={Q.x} y2={Q.y} stroke={C.s4} strokeWidth={1.6} />
         {E > 0.02 && <path d={arcPath(cx, cy, 0.27 * R, 0, E)} fill="none" stroke={C.s4} strokeWidth={2} />}
         <line x1={Q.x} y1={Q.y} x2={Q.x} y2={cy} stroke={C.s4} strokeWidth={1} strokeDasharray="2 3" />
         <circle cx={Q.x} cy={Q.y} r={4} fill={C.surface} stroke={C.s4} strokeWidth={2} />
-        <Label x={Q.x + 13 * Math.cos(E)} y={Q.y - 13 * Math.sin(E)} color={C.s4} size={12} bold>E</Label>
+        <Label x={Q.x + 12 * Math.cos(E) + tagM * Math.sin(E)} y={Q.y - 12 * Math.sin(E) + tagM * Math.cos(E)} color={C.s4} size={12} bold>E</Label>
 
         {/* ν: focus → spacecraft */}
         <line x1={fx0} y1={cy} x2={P.x} y2={P.y} stroke={C.accent2} strokeWidth={1.8} />
         {nu > 0.02 && <path d={arcPath(fx0, cy, 0.12 * R, 0, nu)} fill="none" stroke={C.accent2} strokeWidth={2} />}
         <circle cx={fx0} cy={cy} r={5} fill={C.s2} />
-        <Label x={fx0 + 4} y={cy + 14} anchor="start" size={11} color={C.muted}>focus</Label>
+        {/* On a long ellipse the focus is close to periapsis, where the letters gather: label it on its other side. */}
+        <Label x={e < 0.62 ? fx0 + 4 : fx0 - 4} y={cy + 14} anchor={e < 0.62 ? "start" : "end"} size={11} color={C.muted}>focus</Label>
         {e > 0.08 && (
           <>
             <circle cx={cx} cy={cy} r={2.5} fill={C.muted} />
@@ -127,8 +138,8 @@ export default function KeplerAnomalies({ e: e0 = 0.6 }: { e?: number }) {
           </>
         )}
         <circle cx={P.x} cy={P.y} r={6} fill={C.accent2} stroke={C.surface} strokeWidth={2} />
-        <Label x={P.x + 14} y={P.y + (py >= 0 ? 12 : -12)} anchor="start" color={C.accent2} size={12} bold>ν</Label>
-        <Label x={view.sx(A * (1 - e)) + 6} y={cy - 10} anchor="start" size={11} color={C.muted}>periapsis</Label>
+        <Label x={P.x - 14 * nOut.x - 11 * Math.sin(E)} y={P.y - 14 * nOut.y - 11 * Math.cos(E)} color={C.accent2} size={12} bold>ν</Label>
+        <Label x={view.sx(A * (1 - e)) + 24} y={cy} anchor="start" size={11} color={C.muted}>periapsis</Label>
         <Label x={W - 12} y={H - 10} anchor="end" size={11} color={C.faint}>b/a = {b.toFixed(3)}</Label>
       </Svg>
       <Plot

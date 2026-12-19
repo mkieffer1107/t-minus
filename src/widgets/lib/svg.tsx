@@ -1,4 +1,5 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
+import { useIsoLayoutEffect } from "./hooks";
 import { seriesColor, type ColorRef } from "./Plot";
 
 /** Theme colours as CSS variables, for use in SVG attributes: stroke={C.fg} */
@@ -53,7 +54,8 @@ export const labelSize = (size: number): string => `max(${size}px, calc(var(--w-
 /** Responsive SVG canvas: draw in a fixed coordinate system, it scales to fit. */
 export function Svg({ width, height, children, maxWidth, label, style, interactive, svgProps }: SvgProps) {
   const ref = useRef<SVGSVGElement | null>(null);
-  useEffect(() => {
+  // Before the first paint, so a phone never shows a frame of lettering at the drawing's own (too small) size.
+  useIsoLayoutEffect(() => {
     const el = ref.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     const measure = () => {

@@ -1,5 +1,5 @@
 import katex from "katex";
-import { isValidElement, useId, useMemo, type CSSProperties, type ReactNode } from "react";
+import { isValidElement, useEffect, useId, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
 import { formatNumber } from "../../core/format";
 import type { Playback } from "./hooks";
 
@@ -77,7 +77,9 @@ const withoutTex = (text: string) => text.replace(/\\(?:text|mathrm|,|;|!)?/g, "
 export function Slider({ label, value, onChange, min, max, step, unit, log, format, disabled }: SliderProps) {
   const id = useId();
   const toPos = (v: number) => (log ? Math.log(v / min) / Math.log(max / min) : (v - min) / (max - min));
-  const pos = Math.min(1, Math.max(0, toPos(value)));
+  // A value a log scale cannot place (≤ 0, or NaN) sits at the start rather than giving the thumb a NaN position.
+  const at = toPos(value);
+  const pos = Number.isNaN(at) ? 0 : Math.min(1, Math.max(0, at));
   const shown = format ? format(value) : formatNumber(value, undefined, { sig: 3 });
   return (
     <div className="w-slider" data-disabled={disabled || undefined}>
@@ -222,8 +224,24 @@ export function Button({
 
 /** Play / pause / reset buttons wired to `usePlayback()`. */
 export function PlayControls({ playback, label }: { playback: Playback; label?: string }) {
+  // Tell the clock whether its figure (the whole frame, not just these buttons) is on screen.
+  const ref = useRef<HTMLDivElement | null>(null);
+  const setVisible = playback.setVisible;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !setVisible || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((entries) => {
+      const e = entries[entries.length - 1];
+      if (e) setVisible(e.isIntersecting);
+    });
+    io.observe(el.closest(".w-figure") ?? el);
+    return () => {
+      io.disconnect();
+      setVisible(true);
+    };
+  }, [setVisible]);
   return (
-    <div className="w-play">
+    <div className="w-play" ref={ref}>
       <Button variant="primary" onClick={playback.toggle}>
         {playback.playing ? "❚❚ Pause" : `▶ ${label ?? (playback.t > 0 ? "Resume" : "Play")}`}
       </Button>

@@ -38,9 +38,32 @@ function Targets({ items }: { items: { label: ReactNode; ok: boolean; done: bool
   );
 }
 
+/** Is the figure that holds `ref` on screen? True until it is known (and during SSR/tests). */
+function useFigureOnScreen() {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [onScreen, setOnScreen] = useState(true);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((entries) => {
+      const e = entries[entries.length - 1];
+      if (e) setOnScreen(e.isIntersecting);
+    });
+    io.observe(el.closest(".w-figure") ?? el);
+    return () => io.disconnect();
+  }, []);
+  return [ref, onScreen] as const;
+}
+
+/**
+ * Steps the simulation in real time while `running`, and holds it while the figure is scrolled out of view
+ * (a rig left running would otherwise redraw at 60 frames a second for as long as the page is open).
+ * Returns the ref for an element inside the figure, and a function that redraws (after a reset while paused).
+ */
 function useRunner(step: (n: number) => void, running: boolean, speed = 1) {
   const acc = useRef(0);
   const [, setTick] = useState(0);
+  const [ref, onScreen] = useFigureOnScreen();
   useAnimationFrame((dt) => {
     acc.current += dt * speed;
     const n = Math.min(40, Math.floor(acc.current / TS));
@@ -49,7 +72,12 @@ function useRunner(step: (n: number) => void, running: boolean, speed = 1) {
       step(n);
       setTick((k) => (k + 1) % 1e6);
     }
-  }, running);
+  }, running && onScreen);
+  const redraw = () => {
+    acc.current = 0;
+    setTick((k) => (k + 1) % 1e6);
+  };
+  return [ref, redraw] as const;
 }
 
 // ─────────────────────────────── Hover rig ───────────────────────────────
@@ -105,7 +133,7 @@ function HoverRig({ picker }: { picker: ReactNode }) {
     }
   };
 
-  useRunner((n) => {
+  const [runnerRef, redraw] = useRunner((n) => {
     for (let i = 0; i < n; i++) {
       const gust = S.s.t < S.gustUntil;
       hoverStep(S.s, gains, opts, S.r, gust ? GUST_FORCE : 0);
@@ -146,6 +174,8 @@ function HoverRig({ picker }: { picker: ReactNode }) {
   const reset = () => {
     sim.current = { s: fresh(), r: BASE, gustUntil: -1, hist: [[0, BASE, BASE, (HOVER.m * G) / HOVER.fMax]], step: null };
     setRunning(false);
+    // Already paused, setRunning changes nothing: redraw so the reset shows.
+    redraw();
   };
 
   const t = S.s.t;
@@ -210,7 +240,7 @@ function HoverRig({ picker }: { picker: ReactNode }) {
         </>
       }
     >
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "stretch" }}>
+      <div ref={runnerRef} style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "stretch" }}>
         <div style={{ flex: "0 0 150px", minWidth: 130 }}>
           <Svg width={W} height={Hh} label="The hovering rocket, its altitude and the set-point">
             <line x1={0} x2={W} y1={ground} y2={ground} stroke={C.muted} strokeWidth={2} />
@@ -283,7 +313,7 @@ function BroomRig({ picker }: { picker: ReactNode }) {
   const S = sim.current;
   const reported = useRef(false);
 
-  useRunner((n) => {
+  const [runnerRef, redraw] = useRunner((n) => {
     for (let i = 0; i < n; i++) {
       broomStep(S.s, gains, lag);
       if (Math.round(S.s.t / TS) % 2 === 0) S.hist.push([S.s.t, (S.s.th * 180) / Math.PI]);
@@ -311,6 +341,8 @@ function BroomRig({ picker }: { picker: ReactNode }) {
   const reset = () => {
     sim.current = { s: broomInit(0), hist: [[0, 0]], poke: -1, worstLate: 0 };
     setRunning(false);
+    // After a fall the rig is already stopped, so setRunning changes nothing: redraw so the reset shows.
+    redraw();
   };
 
   const roots = polyRoots(broomCharPoly(gains));
@@ -364,7 +396,7 @@ function BroomRig({ picker }: { picker: ReactNode }) {
         </>
       }
     >
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+      <div ref={runnerRef} style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
         <div style={{ flex: "1 1 300px", minWidth: 0 }}>
           <Svg
             width={W}

@@ -63,7 +63,9 @@ export function SPlaneFrame({
   const innerW = W - pad.l - pad.r;
   const innerH = H - pad.t - pad.b;
   return (
-    <Svg width={W} height={H} maxWidth={maxWidth} label={label}>
+    // Both figures that use this frame let the reader drag a pole. `interactive` stops a finger's drag from
+    // scrolling the page; without it a phone scrolls and cancels the pointer, so the pole cannot be moved.
+    <Svg interactive width={W} height={H} maxWidth={maxWidth} label={label}>
       <defs>
         <clipPath id={clipId}>
           <rect x={pad.l} y={pad.t} width={innerW} height={innerH} />

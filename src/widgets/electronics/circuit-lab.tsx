@@ -171,6 +171,8 @@ export default function CircuitLab({
   const accRef = useRef(0);
   const holdRef = useRef(new Map<string, number>());
   const visibleRef = useRef(true);
+  /** Whether the figure is on screen: the animation loop runs only while it is. */
+  const [visible, setVisible] = useState(true);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const dragRef = useRef<
     | { kind: "part"; id: string; ox: number; oy: number; sx: number; sy: number; ends: { index: number; end: 0 | 1; x: number; y: number }[] }
@@ -605,7 +607,10 @@ export default function CircuitLab({
     const el = wrapRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver((entries) => {
-      for (const en of entries) visibleRef.current = en.isIntersecting;
+      for (const en of entries) {
+        visibleRef.current = en.isIntersecting;
+        setVisible(en.isIntersecting);
+      }
     });
     io.observe(el);
     return () => io.disconnect();
@@ -625,7 +630,8 @@ export default function CircuitLab({
   }, []);
 
   useEffect(() => {
-    if (!running) return;
+    // Off screen there is nothing to animate: stop asking for frames at all, and start again when it comes back.
+    if (!running || !visible) return;
     let raf = 0;
     let last = performance.now();
     const tick = (now: number) => {
@@ -639,7 +645,7 @@ export default function CircuitLab({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [running]);
+  }, [running, visible]);
 
   // ── layout ──
   let maxX = 4;

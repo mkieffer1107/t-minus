@@ -82,7 +82,15 @@ export default function EngineWorkbook({ thrust: thrust0 = 1000, pc: pc0 = 100, 
   );
 }
 
-/** Thrust-chamber outline to scale (contraction ratio 3, 80% bell), with a 1 m scale bar. */
+/**
+ * Length of the sketch's scale bar, in meters, for a drawing scale of `pxPerM`. The same bars as before for
+ * ordinary engines (25 cm, 50 cm, 1 m), with shorter and longer ones at the ends of the sliders' range.
+ */
+function scaleBarLength(pxPerM: number): number {
+  return pxPerM > 2000 ? 0.05 : pxPerM > 800 ? 0.1 : pxPerM > 400 ? 0.25 : pxPerM > 160 ? 0.5 : pxPerM > 40 ? 1 : pxPerM > 16 ? 2 : 5;
+}
+
+/** Thrust-chamber outline to scale (contraction ratio 3, 80% bell), with a scale bar. */
 function NozzleSketch({ d, sepTone, noSize = false }: { d: EngineDesign; sepTone: string; noSize?: boolean }) {
   const W = 640;
   const H = 230;
@@ -105,7 +113,9 @@ function NozzleSketch({ d, sepTone, noSize = false }: { d: EngineDesign; sepTone
     `M${X(0)},${Y(Rc)} L${X(Lc)},${Y(Rc)} L${X(xt)},${Y(Rt)} Q${X(ctrl[0])},${Y(ctrl[1])} ${X(xt + Ldiv)},${Y(Re)}`;
   const outline = `${wall(up)} L${X(xt + Ldiv)},${dn(Re)} Q${X(ctrl[0])},${dn(ctrl[1])} ${X(xt)},${dn(Rt)} L${X(Lc)},${dn(Rc)} L${X(0)},${dn(Rc)} Z`;
   const bar = s; // px per metre
-  const barLen = bar > 400 ? 0.25 : bar > 160 ? 0.5 : 1;
+  // A bar between about 40 and 200 px: a small, high-pressure engine is drawn at well over 1000 px per metre,
+  // where even 25 cm would run off the drawing; a big, low-pressure one at a few tens.
+  const barLen = scaleBarLength(bar);
   const sepColor = sepTone === "bad" ? C.bad : C.warn;
   const xe = X(xt + Ldiv);
   return (
@@ -129,7 +139,8 @@ function NozzleSketch({ d, sepTone, noSize = false }: { d: EngineDesign; sepTone
           </Label>
           <line x1={xe + 6} x2={xe + 6} y1={up(Re)} y2={dn(Re)} stroke={C.accent} strokeWidth={1.5} />
           <Label x={Math.min(xe + 8, W - 4)} y={dn(Re) + 14} size={11} color={C.accent} mono anchor="end">
-            {`Dₑ ${d.De.toFixed(2)} m`}
+            {/* Under 10 cm, meters to two places would leave a single figure ("0.07 m"): give it in centimeters, as the throat is. */}
+            {d.De < 0.1 ? `Dₑ ${(d.De * 100).toFixed(1)} cm` : `Dₑ ${d.De.toFixed(2)} m`}
           </Label>
         </>
       )}
@@ -155,7 +166,7 @@ function NozzleSketch({ d, sepTone, noSize = false }: { d: EngineDesign; sepTone
         <>
           <line x1={40} x2={40 + barLen * bar} y1={H - 12} y2={H - 12} stroke={C.fg} strokeWidth={3} />
           <Label x={46 + barLen * bar} y={H - 8} size={11} anchor="start" color={C.muted}>
-            {barLen === 1 ? "1 m" : `${barLen * 100} cm`}
+            {barLen >= 1 ? `${barLen} m` : `${Math.round(barLen * 100)} cm`}
           </Label>
         </>
       )}

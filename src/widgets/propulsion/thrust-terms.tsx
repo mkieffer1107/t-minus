@@ -45,7 +45,7 @@ export default function ThrustTerms({ altitude = 0 }: { altitude?: number }) {
           <Readout label={<>Ambient <M>{"p_a"}</M></>} value={`${(pa / 1000).toFixed(pa < 10_000 ? 2 : 1)}`} unit="kPa" />
           <Readout
             label="Pressure thrust"
-            value={`${pressure >= 0 ? "+" : "−"}${Math.abs(pressure / 1000).toFixed(1)}`}
+            value={Math.abs(pressure / 1000) < 0.05 ? "0.0" : `${pressure >= 0 ? "+" : "−"}${Math.abs(pressure / 1000).toFixed(1)}`}
             unit="kN"
             tone={pressure >= 0 ? "good" : "bad"}
           />

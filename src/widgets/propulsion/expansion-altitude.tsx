@@ -67,7 +67,7 @@ export default function ExpansionAltitude({ eps: eps0 = 16, altitude = 0 }: { ep
         <>
           <Readout label={<>Exit <M>{"p_e"}</M></>} value={fmtKPa(pe)} unit="kPa" />
           <Readout label={<>Ambient <M>{"p_a"}</M></>} value={fmtKPa(pa)} unit="kPa" />
-          <Readout label={<M>{"C_F"}</M>} value={cf.toFixed(3)} tone={separated ? "bad" : "accent"} />
+          <Readout label={<M>{"C_F"}</M>} value={cf.toFixed(3).replace("-", "−")} tone={separated ? "bad" : "accent"} />
           <Readout
             label={separated ? <><M>{"I_{sp}"}</M> if it flowed full</> : <>Ideal <M>{"I_{sp}"}</M>, {state}</>}
             value={isp > 0 ? Math.round(isp).toString() : "—"}
@@ -101,7 +101,7 @@ export default function ExpansionAltitude({ eps: eps0 = 16, altitude = 0 }: { ep
           { points: curve, color: 1, label: `ε = ${eps.toFixed(eps < 10 ? 1 : 0)}` },
         ]}
         bands={sepTop >= 0 ? [{ x0: 0, x1: Math.max(sepTop, 0.5), color: C.bad, label: "separation likely" }] : []}
-        markers={[{ x: alt, y: cf, label: cf.toFixed(2), color: 1 }]}
+        markers={[{ x: alt, y: cf, label: cf.toFixed(2).replace("-", "−"), color: 1 }]}
       />
     </Figure>
   );

@@ -147,8 +147,10 @@ export default function TurbopumpCutaway() {
       const t = target.current;
       Object.assign(s, { rpm: t.rpm, inlet: t.inlet, discharge: t.discharge, severity: t.severity, apart: t.apart });
       draw();
-    } else kick();
-  }, [rpm, inlet, apart, draw, kick]);
+      // The rotor never comes to rest, so the loop never stops by itself: start it only where it can be seen
+      // (useLoop starts it when the drawing comes into view, and stops it when the drawing leaves).
+    } else if (visible) kick();
+  }, [rpm, inlet, apart, draw, kick, visible]);
   useEffect(() => draw(), [draw]);
 
   const announce = (id: PartId | null) => {
