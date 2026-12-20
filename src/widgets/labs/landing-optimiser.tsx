@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Arrow, Button, C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, Toggle, useAnimationFrame, useLab } from "../lib";
+import { Arrow, Button, C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, Toggle, formatNumber, useAnimationFrame, useLab } from "../lib";
 import { bestGuidance, flyGuidance, H1, preset, rolloutTS, START_PRESETS, type PresetId, type Start2D } from "./_landing-model";
 import { createOptimiser, initialGuess, isConverged, type Optimiser, type OptSettings } from "./_landing-opt";
 import { Booster, Overlay, PlotGrid, PlotTitle, Stage, useJaxStatus } from "./_landing-ui";
@@ -181,7 +181,7 @@ export default function LandingOptimiser() {
     : error
       ? `Optimizer error: ${error}`
       : !jax
-        ? "loading numerical engine…"
+        ? "Loading numerical engine…"
         : null;
 
   return (
@@ -200,9 +200,9 @@ export default function LandingOptimiser() {
       readouts={
         <>
           <Readout label="Iteration" value={view.iter} sig={5} />
-          <Readout label="Touchdown miss / speed" value={`${miss.toFixed(2)} m · ${view.vEnd.toFixed(2)} m/s`} tone={view.converged ? "good" : "default"} />
+          <Readout label="Touchdown miss / speed" value={`${formatNumber(miss, ".2f")} m · ${formatNumber(view.vEnd, ".2f")} m/s`} tone={view.converged ? "good" : "default"} />
           <Readout label="Propellant" value={view.prop} unit="kg" sig={4} tone="accent" />
-          <Readout label={<>Best stage-3 guidance (<M>{"t_{go}"}</M>)</>} value={best ? `${best.prop.toFixed(1)} kg (${best.T} s)` : "no landing"} />
+          <Readout label={<>Best stage-3 guidance (<M>{"t_{go}"}</M>)</>} value={best ? `${formatNumber(best.prop, ".1f")} kg (${formatNumber(best.T)} s)` : "no landing"} />
           <Readout label={<M>{"t_f"}</M>} value={view.tf} unit="s" sig={3} />
           <Readout
             label="Status"
@@ -232,7 +232,7 @@ export default function LandingOptimiser() {
             </Button>
           </div>
           <Segmented label="Start" value={pid} onChange={(v) => setPid(v)} options={START_PRESETS.map((p) => ({ value: p.id, label: p.label }))} />
-          <Segmented label={<>Fuel weight <M>{"w_{fuel}"}</M></>} value={wFuel} onChange={setWFuel} options={FUEL_WEIGHTS.map((w) => ({ value: w, label: w.toLocaleString("en-US") }))} />
+          <Segmented label={<>Fuel weight <M>{"w_{fuel}"}</M></>} value={wFuel} onChange={setWFuel} options={FUEL_WEIGHTS.map((w) => ({ value: w, label: formatNumber(w, "int") }))} />
           <Slider label={free ? <>First guess for <M>{"t_f"}</M></> : <M>{"t_f"}</M>} value={tf} onChange={setTf} min={10} max={30} step={0.5} unit="s" />
           <Toggle label={<>Let the optimizer choose <M>{"t_f"}</M></>} checked={free} onChange={setFree} />
         </>
@@ -248,7 +248,7 @@ export default function LandingOptimiser() {
           {arrows}
           <Booster x={X(view.x[0]!)} y={Z(view.z[0]!)} h={20} tilt={view.th[0]!} flame={view.u[0]! * 0.8} />
           <Label x={12} y={16} anchor="start" size={11}>
-            {`Test rocket · ${N} knots · loss ${Number.isFinite(view.loss) ? view.loss.toPrecision(3) : "—"}`}
+            {`Test rocket · ${N} knots · loss ${Number.isFinite(view.loss) ? formatNumber(view.loss, "3") : "—"}`}
           </Label>
         </Svg>
         {status && <Overlay tone={failed || error ? "bad" : "muted"}>{status}</Overlay>}

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Arrow, C, Figure, Label, M, Plot, PlayControls, Readout, Segmented, Slider, Svg, Toggle, usePlayback, useLab } from "../lib";
+import { Arrow, C, Figure, Label, M, Plot, PlayControls, Readout, Segmented, Slider, Svg, Toggle, formatNumber, usePlayback, useLab } from "../lib";
 import { flyGuidance, H1, LAND_2D, landed2D, preset, START_PRESETS, type PresetId } from "./_landing-model";
 import { Booster, PlotGrid, PlotTitle } from "./_landing-ui";
 
@@ -72,9 +72,9 @@ export default function LandingByGuidance({ tgo: tgo0 = 15 }: { tgo?: number }) 
   const miss = Math.abs(run.xEnd);
   const spd = Math.hypot(run.vxEnd, run.vzEnd);
   const verdict = ok
-    ? { text: `Landed ${miss.toFixed(1)} m off at ${spd.toFixed(1)} m/s`, tone: "good" as const }
+    ? { text: `Landed ${formatNumber(miss, ".1f")} m off at ${formatNumber(spd, ".1f")} m/s`, tone: "good" as const }
     : run.touched
-      ? { text: `Hit ${miss.toFixed(0)} m off at ${spd.toFixed(1)} m/s`, tone: "bad" as const }
+      ? { text: `Hit ${formatNumber(miss, "int")} m off at ${formatNumber(spd, ".1f")} m/s`, tone: "bad" as const }
       : { text: "Never reached the ground", tone: "bad" as const };
   const tiltNow = (run.tilt[iNow]! * Math.PI) / 180;
 
@@ -85,7 +85,7 @@ export default function LandingByGuidance({ tgo: tgo0 = 15 }: { tgo?: number }) 
         <>
           The law <M>{"\\mathbf a = 6(\\mathbf r_t-\\mathbf r)/t_{go}^2-(4\\mathbf v+2\\mathbf v_t)/t_{go}-\\mathbf g"}</M> is recomputed every
           step from the real state. The dashed path is what it would fly with no engine limits; in the plots the dashed line is what it asks for
-          along the real flight. Red segments and arrows mark where the test rocket's 40–100 % throttle or 30° tilt limit clips the command. Shorten <M>{"t_{go}"}</M> until it fails, lengthen it until the plan dives below the ground, and find
+          along the real flight. Red segments and arrows mark where the test rocket's 40–100 % throttle or 30° tilt limit clips the command. Shorten <M>{"t_{go}"}</M> until it fails; from the Late divert start, lengthen it until the plan dives below the ground, and find
           the window in between. Landing: within {LAND_2D.miss} m at under {LAND_2D.speed} m/s.
         </>
       }
@@ -126,7 +126,7 @@ export default function LandingByGuidance({ tgo: tgo0 = 15 }: { tgo?: number }) 
         )}
         <Booster x={X(run.x[iNow]!)} y={Z(run.z[iNow]!)} h={22} tilt={tiltNow} flame={run.throttle[iNow]! * 0.8} />
         <Label x={12} y={16} anchor="start" size={11}>
-          {`Test rocket · start ${Math.abs(s0.x)} m off, ${s0.z} m up · t = ${run.t[iNow]!.toFixed(1)} s`}
+          {`Test rocket · start ${formatNumber(Math.abs(s0.x), "int")} m off, ${formatNumber(s0.z, "int")} m up · t = ${formatNumber(run.t[iNow]!, ".1f")} s`}
         </Label>
       </Svg>
       <PlotGrid>

@@ -172,7 +172,7 @@ export default function PitchPlane({
         <>
           The test rocket climbs straight up, so its angle of attack equals its tilt. With the center of pressure <strong>ahead</strong> of the CG the
           aerodynamic moment pushes the nose further over. <strong>Find the gimbal angle that makes the net moment zero</strong>, then nudge the tilt:
-          the balance does not hold, and the plot shows how fast it runs away. Drag the CP behind the CG, or set the speed to zero, and compare.
+          the balance does not hold, and the plot shows how fast it runs away. Move the CP behind the CG, or set the speed to zero, and compare.
         </>
       }
       readouts={

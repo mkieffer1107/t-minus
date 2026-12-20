@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Button, C, Figure, Label, M, Plot, Readout, Slider, Svg, clamp } from "../lib";
+import { Button, C, Figure, Label, M, Plot, Readout, Slider, Svg, clamp, formatNumber } from "../lib";
 import { J2_EARTH, MU2, RE2, SSO_RATE } from "./_orbits2-util";
 
 /**
@@ -24,6 +24,9 @@ function ssoInclination(z: number) {
   const c = -SSO_RATE / (1.5 * J2_EARTH * (RE2 / a) ** 2 * n);
   return (Math.acos(clamp(c, -1, 1)) * 180) / Math.PI;
 }
+
+/** Fixed decimals with a real minus sign, a plus sign when positive, and "0.0" (not "−0.0") for what rounds to zero. */
+const signed = (x: number, decimals: number) => `${Number(x.toFixed(decimals)) > 0 ? "+" : ""}${formatNumber(x, `.${decimals}f`)}`;
 
 const W = 640;
 const H = 330;
@@ -75,9 +78,9 @@ export default function SunSyncDesigner({ z: z0 = 700, i: i0 = 90 }: { z?: numbe
       }
       readouts={
         <>
-          <Readout label={<M>{"\\dot\\Omega"}</M>} value={(Math.abs(rateDeg) < 0.0005 ? 0 : rateDeg).toFixed(3)} unit="°/day" tone={isSso ? "good" : "accent"} />
+          <Readout label={<M>{"\\dot\\Omega"}</M>} value={formatNumber(rateDeg, ".3f")} unit="°/day" tone={isSso ? "good" : "accent"} />
           <Readout label="Sun-sync inclination here" value={iSso.toFixed(2)} unit="°" />
-          <Readout label="Node vs Sun after 90 days" value={`${drift90 >= 0 ? "+" : ""}${drift90.toFixed(1)}`} unit="°" tone={isSso ? "good" : "default"} />
+          <Readout label="Node vs Sun after 90 days" value={signed(drift90, 1)} unit="°" tone={isSso ? "good" : "default"} />
         </>
       }
       controls={
@@ -132,7 +135,7 @@ export default function SunSyncDesigner({ z: z0 = 700, i: i0 = 90 }: { z?: numbe
         y={{ label: "dΩ/dt (°/day)" }}
         series={[{ points: curve, color: 1 }]}
         lines={[{ y: SSO_DEG_DAY, label: "Sun-synchronous +0.9856°/day", color: C.good, dashed: true }, { y: 0 }]}
-        markers={[{ x: inc, y: rateDeg, label: `${(Math.abs(rateDeg) < 0.005 ? 0 : rateDeg).toFixed(2)}°/day`, color: 1 }]}
+        markers={[{ x: inc, y: rateDeg, label: `${formatNumber(rateDeg, ".2f")}°/day`, color: 1 }]}
       />
     </Figure>
   );

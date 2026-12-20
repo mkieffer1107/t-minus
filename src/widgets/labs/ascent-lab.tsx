@@ -13,6 +13,7 @@ import {
   Slider,
   Svg,
   Toggle,
+  formatNumber,
   loadJax,
   orbitPoints,
   pathFrom,
@@ -190,10 +191,10 @@ export default function AscentLab({
       <ControlRow>
         <PlayControls playback={playback} label="Replay" />
         <div style={{ flex: "1 1 260px" }}>
-          <Slider label="Mission time" value={tNow} onChange={(v) => playback.setT(Math.max(0.01, v))} min={0} max={Math.max(1, flight.tEnd)} step={0.5} unit="s" format={(v) => v.toFixed(0)} />
+          <Slider label="Mission time" value={tNow} onChange={(v) => playback.setT(Math.max(0.01, v))} min={0} max={Math.max(1, flight.tEnd)} step={0.5} unit="s" format={(v) => formatNumber(v, ".0f")} />
         </div>
         <span style={{ fontSize: 13, color: C.muted }}>
-          {`h ${(now.h / 1000).toFixed(0)} km · v ${(now.v / 1000).toFixed(2)} km/s · γ ${fix1((now.gamma * 180) / Math.PI)}° · ${now.gload.toFixed(1)} g`}
+          {`h ${commas(now.h / 1000)} km · v ${formatNumber(now.v / 1000, ".2f")} km/s · γ ${fix1((now.gamma * 180) / Math.PI)}° · ${formatNumber(now.gload, ".1f")} g`}
         </span>
       </ControlRow>
       {/* The design panel sits between the picture and the ledger, so both stay in view while you steer. */}
@@ -206,14 +207,14 @@ export default function AscentLab({
       <div className="w-controls" style={{ margin: "0 calc(-1 * var(--w-stage-x, 1.1rem))", borderBottom: `1px solid var(--border)` }}>
           <ControlRow>
             <Slider label="Vertical rise" value={P.tVertical} onChange={(v) => set({ tVertical: v })} min={RANGES.tVertical[0]} max={RANGES.tVertical[1]} step={0.5} unit="s" />
-            <Slider label="Pitch kick" value={P.kick} onChange={(v) => set({ kick: v })} min={RANGES.kick[0]} max={RANGES.kick[1]} step={0.05} unit="°" format={(v) => v.toFixed(2)} />
+            <Slider label="Pitch kick" value={P.kick} onChange={(v) => set({ kick: v })} min={RANGES.kick[0]} max={RANGES.kick[1]} step={0.05} unit="°" format={(v) => formatNumber(v, ".2f")} />
           </ControlRow>
           <ControlRow>
-            <Slider label={<>Upper-stage pitch <M>{"\\theta_2"}</M></>} value={P.pitch2} onChange={(v) => set({ pitch2: v })} min={RANGES.pitch2[0]} max={RANGES.pitch2[1]} step={0.5} unit="°" format={(v) => v.toFixed(1)} />
-            <Slider label="Level-off time" value={P.levelTime} onChange={(v) => set({ levelTime: v })} min={RANGES.levelTime[0]} max={RANGES.levelTime[1]} step={5} unit="s" format={(v) => v.toFixed(0)} />
+            <Slider label={<>Upper-stage pitch <M>{"\\theta_2"}</M></>} value={P.pitch2} onChange={(v) => set({ pitch2: v })} min={RANGES.pitch2[0]} max={RANGES.pitch2[1]} step={0.5} unit="°" format={(v) => formatNumber(v, ".1f")} />
+            <Slider label="Level-off time" value={P.levelTime} onChange={(v) => set({ levelTime: v })} min={RANGES.levelTime[0]} max={RANGES.levelTime[1]} step={5} unit="s" format={(v) => formatNumber(v, ".0f")} />
           </ControlRow>
           <ControlRow>
-            <Slider label="Payload" value={P.payload / 1000} onChange={(v) => set({ payload: v * 1000 })} min={RANGES.payload[0] / 1000} max={RANGES.payload[1] / 1000} step={0.5} unit="t" format={(v) => v.toFixed(1)} />
+            <Slider label="Payload" value={P.payload / 1000} onChange={(v) => set({ payload: v * 1000 })} min={RANGES.payload[0] / 1000} max={RANGES.payload[1] / 1000} step={0.5} unit="t" format={(v) => formatNumber(v, ".1f")} />
             <Toggle label="Throttle down through Max-Q" checked={P.throttleQ} onChange={(v) => set({ throttleQ: v })} />
           </ControlRow>
           <ControlRow>
@@ -245,15 +246,15 @@ export default function AscentLab({
 // ───────────────────────────── helpers ─────────────────────────────
 
 const km = (m: number) => m / 1000;
-const commas = (v: number) => Math.round(v).toLocaleString("en-US");
-/** One decimal, without a "-0.0". */
-const fix1 = (v: number) => (Math.abs(v) < 0.05 ? "0.0" : v.toFixed(1));
+/** A whole number with thousands separators and a real minus sign: "−2,741". */
+const commas = (v: number) => formatNumber(v, "int");
+/** One decimal, with a real minus sign and without a "−0.0". */
+const fix1 = (v: number) => formatNumber(v, ".1f");
 
 function orbitText(f: Flight): string {
   if (f.end === "crash") return "impact";
-  const p = Math.round(km(f.perigee));
-  const a = Number.isFinite(f.apogee) ? Math.round(km(f.apogee)).toLocaleString("en-US") : "∞";
-  return `${p.toLocaleString("en-US")} × ${a}`;
+  const a = Number.isFinite(f.apogee) ? commas(km(f.apogee)) : "∞";
+  return `${commas(km(f.perigee))} × ${a}`;
 }
 
 function verdictOf(f: Flight): { text: string; tone: "good" | "warn" | "bad" | "default" } {
@@ -278,7 +279,7 @@ function sampleAt(s: readonly Sample[], t: number): Sample {
 const GOALS: { key: string; label: string }[] = [
   { key: "reached-space", label: "Space" },
   { key: "orbit-reached", label: "Orbit" },
-  { key: "low-losses", label: `Losses < ${(LOW_LOSS_TARGET / 1000).toFixed(1)} km/s` },
+  { key: "low-losses", label: `Losses < ${formatNumber(LOW_LOSS_TARGET / 1000, ".1f")} km/s` },
   { key: "optimised", label: "Optimized" },
 ];
 
@@ -558,7 +559,7 @@ function LedgerTable({ flight }: { flight: Flight }) {
   ];
   const cell: CSSProperties = { padding: "3px 10px", textAlign: "right", fontVariantNumeric: "tabular-nums", borderBottom: `1px solid ${C.grid}` };
   const head: CSSProperties = { ...cell, color: C.muted, fontWeight: 600 };
-  const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
+  const fmt = commas;
   const mecoT = flight.events.find((e) => e.key === "meco")?.t;
   const meco = mecoT === undefined ? null : sampleAt(flight.samples, mecoT);
   return (
@@ -585,8 +586,8 @@ function LedgerTable({ flight }: { flight: Flight }) {
       </table>
       <div style={{ fontSize: 12, color: C.faint, textAlign: "center", marginTop: 4 }}>
         {meco &&
-          `MECO at ${Math.round(meco.t)} s: ${Math.round(meco.h / 1000)} km, ${(meco.v / 1000).toFixed(2)} km/s, γ ${fix1((meco.gamma * 180) / Math.PI)}°. `}
-        {`Stage 2 column includes the ${VEHICLE.coast}-s coast after MECO. Unused upper-stage propellant: ${(flight.propLeft / 1000).toFixed(1)} t (≈ ${fmt(flight.marginDv)} m/s more).`}
+          `MECO at ${commas(meco.t)} s: ${commas(meco.h / 1000)} km, ${formatNumber(meco.v / 1000, ".2f")} km/s, γ ${fix1((meco.gamma * 180) / Math.PI)}°. `}
+        {`Stage 2 column includes the ${VEHICLE.coast} s coast after MECO. Unused upper-stage propellant: ${formatNumber(flight.propLeft / 1000, ".1f")} t (≈ ${fmt(flight.marginDv)} m/s more).`}
       </div>
     </div>
   );
@@ -708,8 +709,8 @@ function SweepView({ params, onPick }: { params: AscentParams; onPick: (kick: nu
               const { fill, opacity } = fillOf(c);
               const title =
                 c.end === "crash"
-                  ? `kick ${c.kick}°, θ₂ ${c.pitch2}°: hits the ground`
-                  : `kick ${c.kick}°, θ₂ ${c.pitch2}°: perigee ${Math.round(c.perigee / 1000)} km, losses ${Math.round(c.loss)} m/s`;
+                  ? `kick ${formatNumber(c.kick)}°, θ₂ ${formatNumber(c.pitch2)}°: hits the ground`
+                  : `kick ${formatNumber(c.kick)}°, θ₂ ${formatNumber(c.pitch2)}°: perigee ${commas(c.perigee / 1000)} km, losses ${commas(c.loss)} m/s`;
               return (
                 <rect
                   key={i}
@@ -733,12 +734,12 @@ function SweepView({ params, onPick }: { params: AscentParams; onPick: (kick: nu
         {inside && <circle cx={px(params.kick)} cy={py(params.pitch2)} r={7} fill="none" stroke={C.fg} strokeWidth={2} pointerEvents="none" />}
         {kicks.filter((_, i) => i % 2 === 0).map((k) => (
           <Label key={k} x={px(k)} y={H - m.b + 12} size={10} color={C.faint} mono>
-            {k.toFixed(1)}
+            {formatNumber(k, ".1f")}
           </Label>
         ))}
         {pitches.filter((_, i) => i % 2 === 0).map((p) => (
           <Label key={p} x={m.l - 6} y={py(p)} anchor="end" size={10} color={C.faint} mono>
-            {`${p}°`}
+            {`${formatNumber(p)}°`}
           </Label>
         ))}
         <Label x={m.l + (W - m.l - m.r) / 2} y={H - 8} size={11.5}>
@@ -751,8 +752,8 @@ function SweepView({ params, onPick }: { params: AscentParams; onPick: (kick: nu
       <div style={{ fontSize: 12, color: C.faint, textAlign: "center" }}>
         {mode === "perigee"
           ? "green: orbit (perigee ≥ 150 km, stronger = higher) · amber: perigee above ground but too low · red: falls back · gray: hits the ground"
-          : `orbits only, stronger color = fewer losses (${Math.round(lossLo)}–${Math.round(lossHi)} m/s) · ring: your design`}
-        {` · other controls held at your values (payload ${(params.payload / 1000).toFixed(1)} t)`}
+          : `orbits only, stronger color = fewer losses (${commas(lossLo)}–${commas(lossHi)} m/s) · ring: your design`}
+        {` · other controls held at your values (payload ${formatNumber(params.payload / 1000, ".1f")} t)`}
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { Button, C, ControlRow, Figure, Label, M, MU_SUN, Plot, Readout, Segmented, Slider, Svg, Toggle, arcPath, pathFrom, useLab, usePlayback } from "../lib";
+import { Button, C, ControlRow, Figure, Label, M, MU_SUN, Plot, Readout, Segmented, Slider, Svg, Toggle, arcPath, formatNumber, pathFrom, useLab, usePlayback } from "../lib";
 import {
   A_E, A_M, DAY, MARS_SOI, N_E, N_M, closestApproach, departureState, marsHohmann, phaseOnDay, windowScan,
 } from "./_orbit-helio";
@@ -131,14 +131,14 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
   const marsLeadDeg = deg360(phi);
   const caKm = ca.dist / 1000;
 
-  const fmtMkm = (km: number) => (km >= 1e6 ? `${(km / 1e6).toFixed(2)} million km` : `${Math.round(km).toLocaleString("en-US")} km`);
+  const fmtMkm = (km: number) => (km >= 1e6 ? `${formatNumber(km / 1e6, ".2f")} million km` : `${formatNumber(km, "int")} km`);
   const status = arrived
     ? { text: `✓ Arrived: passed ${fmtMkm(caKm)} from Mars after ${Math.round(ca.tau / DAY)} days`, color: C.good }
     : launched && !hit && tau * DAY >= ca.tau
       ? {
           text: atEdge
             ? `Missed: no pass near Mars within ${TAU_MAX_DAYS} days. Adjust the day or v∞ and try again.`
-            : `Missed: closest pass ${fmtMkm(caKm)} from Mars on day ${Math.round(ca.tau / DAY)}. Adjust the day or v∞ and try again.`,
+            : `Missed: closest pass ${fmtMkm(caKm)} from Mars on day ${Math.round(ca.tau / DAY)} of the transfer. Adjust the day or v∞ and try again.`,
           color: C.warn,
         }
       : launched
@@ -150,7 +150,7 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
       title="Mission planner: Earth → Mars"
       caption={
         <>
-          Sun-centred view, with Earth and Mars on circular, coplanar orbits and planetary gravity ignored (patched conics: it
+          Sun-centered view, with Earth and Mars on circular, coplanar orbits and planetary gravity ignored (patched conics: it
           only matters inside each planet's sphere of influence). You leave Earth along its direction of motion with the{" "}
           <M>{"v_\\infty"}</M> you choose. Slide the departure day to change how far Mars leads Earth, then launch. Reaching Mars means
           passing within {fmtMkm(arriveM / 1000)} of it{Math.abs(arriveM - MARS_SOI) < 2e6 ? " (its sphere of influence)" : ""}.
@@ -159,10 +159,10 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
       }
       readouts={
         <>
-          <Readout label="Mars leads Earth by" value={`${marsLeadDeg.toFixed(1)}°`} />
+          <Readout label="Mars leads Earth by" value={`${formatNumber(marsLeadDeg, ".1f")}°`} />
           <Readout label="Closest approach" value={fmtMkm(caKm)} tone={hit ? "good" : "default"} />
           <Readout label="Time of flight" value={atEdge ? "—" : `${Math.round(ca.tau / DAY)} days`} />
-          <Readout label={<>Arrival <M>{"v_\\infty"}</M></>} value={atEdge ? "—" : (ca.vinfArr / 1000).toFixed(2)} unit={atEdge ? undefined : "km/s"} tone={hit ? "accent" : "default"} />
+          <Readout label={<>Arrival <M>{"v_\\infty"}</M></>} value={atEdge ? "—" : formatNumber(ca.vinfArr / 1000, ".2f")} unit={atEdge ? undefined : "km/s"} tone={hit ? "accent" : "default"} />
         </>
       }
       controls={
@@ -175,7 +175,7 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
               min={0}
               max={DAY_MAX}
               step={0.5}
-              format={(d) => `day ${Number.isInteger(d) ? d : d.toFixed(1)} · φ ${deg360(phaseOnDay(PHI0, d)).toFixed(1)}°`}
+              format={(d) => `day ${formatNumber(d, Number.isInteger(d) ? undefined : ".1f")} · φ ${formatNumber(deg360(phaseOnDay(PHI0, d)), ".1f")}°`}
             />
             <Slider
               label={<>Departure <M>{"v_\\infty"}</M></>}
@@ -185,7 +185,7 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
               max={6}
               step={0.01}
               unit="km/s"
-              format={(v) => v.toFixed(2)}
+              format={(v) => formatNumber(v, ".2f")}
             />
           </ControlRow>
           <ControlRow>
@@ -212,7 +212,7 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
         </>
       }
     >
-      <Svg width={W} height={H} label="Sun-centred view of Earth's and Mars's orbits with the spacecraft's transfer orbit">
+      <Svg width={W} height={H} label="Sun-centered view of Earth's and Mars's orbits with the spacecraft's transfer orbit">
         <defs>
           <clipPath id={`${uid}-clip`}>
             <rect x={0} y={0} width={W} height={H} />
@@ -238,7 +238,7 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
             <line x1={CX} y1={CY} x2={X(mars[0])} y2={Y(mars[1])} stroke={C.grid} />
             <path d={arcPath(CX, CY, 46, lamE0, lamE0 + ((phi % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI))} fill="none" stroke={C.muted} strokeWidth={1.2} />
             <Label x={CX + 62 * Math.cos(lamE0 + (((phi % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / 2)} y={CY - 62 * Math.sin(lamE0 + (((phi % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / 2)} size={11} color={C.muted} mono>
-              {`φ ${marsLeadDeg.toFixed(0)}°`}
+              {`φ ${formatNumber(marsLeadDeg, ".0f")}°`}
             </Label>
           </g>
         )}
@@ -263,7 +263,7 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
         <Label x={12} y={16} anchor="start" size={12} color={status.color}>{status.text}</Label>
         <Label x={12} y={H - 30} anchor="start" size={11} color={C.faint}>Ideal Hohmann, for comparison:</Label>
         <Label x={12} y={H - 14} anchor="start" size={11} mono color={C.faint}>
-          {`v∞ ${(HOH.vinfDep / 1000).toFixed(2)} km/s · ${Math.round(HOH.tof / DAY)} days · φ ${(HOH.phase * DEG).toFixed(1)}° · arrival v∞ ${(HOH.vinfArr / 1000).toFixed(2)} km/s`}
+          {`v∞ ${formatNumber(HOH.vinfDep / 1000, ".2f")} km/s · ${Math.round(HOH.tof / DAY)} days · φ ${formatNumber(HOH.phase * DEG, ".1f")}° · arrival v∞ ${formatNumber(HOH.vinfArr / 1000, ".2f")} km/s`}
         </Label>
         <Label x={W - 12} y={16} anchor="end" size={11} mono color={C.faint}>{`day ${Math.round(day + (launched ? tau : 0))}`}</Label>
       </Svg>

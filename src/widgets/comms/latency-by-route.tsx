@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
-import { C_LIGHT, Figure, Plot, Readout, Slider } from "../lib";
+import { C_LIGHT, Figure, M, Plot, Readout, Slider } from "../lib";
 
 /**
  * One-way propagation delay between two ground points a given great-circle distance apart.
  *  fibre:      route factor × distance at 0.67 c (glass, refractive index ≈ 1.5; real routes are not straight)
  *  LEO lasers: up-leg + along the shell (arc scaled by (R+h)/R) via inter-satellite links + down-leg,
- *              each ground leg taken as ≈ 2h (a slant at roughly 30° elevation). Ignores switching and zig-zag routing.
+ *              each ground leg taken as h (straight up to a satellite overhead, straight down from one at the far end).
+ *              Ignores slanted legs, switching and zig-zag routing.
  *  GEO:        bent pipe, user → satellite → gateway, both directly beneath (the minimum possible).
  */
 const R_E = 6371;
@@ -18,7 +19,7 @@ export default function LatencyByRoute() {
   const [fac, setFac] = useState(1.3);
 
   const fibre = (d: number) => (d * fac) / (0.67 * C_KM_S) * 1000;
-  const leo = (d: number) => ((d * (R_E + alt)) / R_E + 4 * alt) / C_KM_S * 1000;
+  const leo = (d: number) => ((d * (R_E + alt)) / R_E + 2 * alt) / C_KM_S * 1000;
   const geo = (2 * GEO_H) / C_KM_S * 1000;
 
   const curves = useMemo(() => {
@@ -35,7 +36,7 @@ export default function LatencyByRoute() {
   }, [alt, fac]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const denom = fac / 0.67 - (R_E + alt) / R_E;
-  const cross = denom > 0 ? (4 * alt) / denom : Infinity;
+  const cross = denom > 0 ? (2 * alt) / denom : Infinity;
   const tf = fibre(dist), tl = leo(dist);
 
   return (
@@ -43,7 +44,7 @@ export default function LatencyByRoute() {
       title="One-way latency: fiber, LEO lasers, GEO"
       caption={
         <>
-          Fiber pays 1.5× in speed and a detour; LEO lasers pay a fixed 4h of climbing and descending. Slide the route length
+          Fiber pays 1.5× in speed and a detour; LEO lasers pay a fixed <M>{"2h"}</M> of climbing and descending. Slide the ground distance
           and find where the lines cross, then raise the fiber route factor (real cables are not straight) and watch the
           crossover move. GEO is a flat 239 ms floor for any pair of points under one satellite.
         </>

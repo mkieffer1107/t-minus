@@ -289,7 +289,8 @@ export default function LagrangePoints({ system: sys0 = "em" }: { system?: strin
   };
 
   const L1dist = 1 - mu - lp.L[0]![0];
-  const hill = Math.cbrt(mu / 3);
+  // The lesson's estimate r/a ≈ (m/3M)^(1/3), with m/M = μ/(1 − μ).
+  const hill = Math.cbrt(mu / (3 * (1 - mu)));
   const stable = mu < ROUTH;
   const status = iNow + 1 >= run.t.length && run.end ? run.end : `t = ${(run.t[iNow]! / (2 * Math.PI)).toFixed(1)} rev`;
 
@@ -307,7 +308,7 @@ export default function LagrangePoints({ system: sys0 = "em" }: { system?: strin
         <>
           <Readout label={<M>{"\\mu = m/(M+m)"}</M>} value={mu} sig={3} />
           <Readout label="L4 / L5" value={stable ? "stable (μ < 0.0385)" : "unstable (μ > 0.0385)"} tone={stable ? "good" : "bad"} />
-          <Readout label="L1 to small body (Hill estimate)" value={`${L1dist.toFixed(3)} (${hill.toFixed(3)})`} />
+          <Readout label={<>L1 to small body, <M>{"r/a"}</M> (Hill estimate)</>} value={`${L1dist.toFixed(3)} (${hill.toFixed(3)})`} />
           <Readout label="Particle" value={status} />
         </>
       }

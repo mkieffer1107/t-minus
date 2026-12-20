@@ -1,0 +1,135 @@
+/**
+ * Regression tests from the editor's pass over the proofreader's report on the flight, structures and capstone
+ * figures. Each test names the symptom it guards against.
+ */
+import { describe, expect, test } from "bun:test";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
+
+const render = (component: (props: any) => any, props: Record<string, unknown> = {}) => renderToString(createElement(component, props));
+/** The text a reader sees: the markup stripped (KaTeX's MathML copy too), with ¦ between text nodes. */
+const text = (html: string) =>
+  html
+    .replace(/<span class="katex-mathml">[\s\S]*?<\/math><\/span>/g, "")
+    .replace(/<[^>]+>/g, "¦")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/¦+/g, "¦");
+/** A readout's value as shown, from its label. */
+const readout = (t: string, label: string) => t.split(`${label}¦`)[1]?.split("¦")[0];
+/** A number as shown (true minus, thousands commas) back to a number. */
+const num = (s: string) => Number(s.replace("\u2212", "-").replace(/,/g, ""));
+/** Every readout value and every slider value, as shown. */
+const shownValues = (html: string) => [
+  ...[...html.matchAll(/<span class="w-readout-value">([\s\S]*?)<\/span><\/div>/g)].map((m) => text(m[1]!).replace(/¦/g, "")),
+  ...[...html.matchAll(/aria-valuetext="([^"]*)"/g)].map((m) => m[1]!),
+];
+
+describe("stress-strain-curve", () => {
+  test("the state agrees with the stretch kept: elastic keeps nothing, yielded keeps at least the 0.2% offset", async () => {
+    const { default: StressStrain } = await import("../src/widgets/structures/stress-strain-curve");
+    for (const material of ["alli", "ss-soft", "ss-hard", "ti", "cfrp"]) {
+      for (let i = 0; i <= 80; i++) {
+        const t = text(render(StressStrain, { material, strain: i / 50 }));
+        const state = readout(t, "State")!;
+        const kept = readout(t, "Stretch kept if released")!;
+        if (state.startsWith("Elastic")) expect(kept).toBe("0.00");
+        if (state.startsWith("Starting to yield")) {
+          expect(num(kept)).toBeGreaterThan(0);
+          expect(num(kept)).toBeLessThan(0.2);
+        }
+        if (state.startsWith("Yielded")) expect(num(kept)).toBeGreaterThanOrEqual(0.2);
+      }
+    }
+  });
+
+  test("Al–Li at 0.68% keeps 0.01% and says so (it used to say “Elastic: springs back”); it has yielded at σy", async () => {
+    const { default: StressStrain } = await import("../src/widgets/structures/stress-strain-curve");
+    const before = text(render(StressStrain, { material: "alli", strain: 0.68 }));
+    expect(readout(before, "Stretch kept if released")).toBe("0.01");
+    expect(readout(before, "State")).toBe("Starting to yield: keeps a little");
+    // The 0.2% offset is where σ reaches the yield line: the lesson's definition of σy.
+    const at = text(render(StressStrain, { material: "alli", strain: 0.92 }));
+    expect(readout(at, "Stretch kept if released")).toBe("0.20");
+    expect(readout(at, "State")).toBe("Yielded: stretched for good");
+    expect(at).toContain("¦550¦ ¦MPa¦");
+    expect(at).toContain("yield 550 MPa");
+  });
+});
+
+describe("gravity-turn-ascent", () => {
+  test("each result is true for its perigee: no “skims the air” for a perigee under the ground or deep in the air", async () => {
+    const { default: GravityTurn } = await import("../src/widgets/flight/gravity-turn-ascent");
+    // 16 t with a 0.8° kick ends the burn at 195 km and 7.73 km/s with its perigee 12 km under the ground.
+    const t = text(render(GravityTurn, { payload: 16, kick: 0.8 }));
+    expect(readout(t, "Perigee")).toBe("\u221212");
+    expect(readout(t, "Result")).toBe("suborbital");
+    for (let payload = 2; payload <= 18; payload += 2) {
+      for (let k = 0; k <= 50; k++) {
+        const t = text(render(GravityTurn, { payload, kick: k / 10 }));
+        const result = readout(t, "Result")!;
+        const shown = readout(t, "Perigee")!;
+        const perigee = shown === "underground" ? -Infinity : num(shown);
+        if (result === "orbit") expect(perigee).toBeGreaterThanOrEqual(100);
+        if (result === "skims the air") {
+          expect(perigee).toBeGreaterThanOrEqual(80);
+          expect(perigee).toBeLessThanOrEqual(100);
+        }
+        if (result === "suborbital") expect(perigee).toBeLessThanOrEqual(80);
+      }
+    }
+  });
+
+  test("no readout shows a negative zero (10 t with a 2.5° kick reached cutoff at a path angle of “−0°”)", async () => {
+    const { default: GravityTurn } = await import("../src/widgets/flight/gravity-turn-ascent");
+    for (const [payload, kick] of [[10, 2.5], [2, 3], [5, 2.8], [7, 2.7], [12, 2.4], [17, 2.1]] as const) {
+      const html = render(GravityTurn, { payload, kick });
+      expect(readout(text(html), "Path angle at cutoff")).toBe("0");
+      for (const v of shownValues(html)) expect(v).not.toMatch(/[−-]0(?![.\d])/);
+    }
+  });
+});
+
+describe("bending-modes", () => {
+  test("the figure does not promise slow motion, which is false once mode 1 is below the 0.5 Hz it is shown at", async () => {
+    const { default: BendingModes } = await import("../src/widgets/structures/bending-modes");
+    const t = text(render(BendingModes, { length: 120 }));
+    const f1 = Number(t.match(/Mode 1\s+·\s+([\d.]+) Hz/)![1]);
+    expect(f1).toBeLessThan(0.5);
+    expect(render(BendingModes, { length: 120 })).not.toContain("slow motion");
+  });
+});
+
+describe("thousands separators", () => {
+  test("readouts and sliders group numbers of four digits or more, as the lessons do", async () => {
+    const cases: [string, Record<string, unknown>][] = [
+      ["structures/tank-sizing", {}],
+      ["structures/tank-sizing", { pressure: 1, volume: 1200 }],
+      ["structures/material-chart", { temp: "cryo", material: "ti" }],
+      ["structures/stress-strain-curve", { material: "ss-hard", strain: 1.2 }],
+      ["capstone/tanker-campaign", {}],
+      ["capstone/tanker-campaign", { target: 1600, perTanker: 30, boil: 0, cadence: 30 }],
+      ["capstone/falcon9-dv-workbook", {}],
+      ["capstone/starship-payload-sensitivity", {}],
+      ["capstone/vehicle-workbook", { payload: 150 }],
+      ["flight/terminal-fall", { beta: 10000, speed: 2000 }],
+      ["flight/ballistic-entry", { beta: 1200 }],
+    ];
+    for (const [name, props] of cases) {
+      const { default: Fig } = await import(`../src/widgets/${name}`);
+      const html = render(Fig, props);
+      for (const v of shownValues(html)) expect(`${name}: ${v}`).not.toMatch(/\d{4}/);
+    }
+    const { default: Workbook } = await import("../src/widgets/capstone/vehicle-workbook");
+    expect(text(render(Workbook, { payload: 150 }))).toMatch(/stage 1 · \d{1,3},\d{3} t prop/);
+  });
+});
+
+describe("cp-cg-stability", () => {
+  test("a margin that rounds to zero reads 0.00, not −0.00", async () => {
+    const { default: CpCg } = await import("../src/widgets/flight/cp-cg-stability");
+    // The center of pressure is 0.0006 cal ahead of the center of gravity here.
+    expect(readout(text(render(CpCg, { cg: 11.65, span: 1.4 })), "Static margin")).toBe("0.00");
+  });
+});

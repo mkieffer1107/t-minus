@@ -26,7 +26,7 @@ const circuit: CircuitSpec = {
     { id: "vin", label: "Vin", at: [1, 3] },
     { id: "vout", label: "Vout", at: [7, 1] },
     { id: "avg", label: "Average Vout", at: [7, 1], stat: "mean" },
-    { id: "ripple", label: "Ripple (p-p)", at: [7, 1], stat: "pp" },
+    { id: "ripple", label: "Ripple (peak-to-peak)", at: [7, 1], stat: "pp" },
   ],
   scope: { traces: ["vin", "vout"] },
   controls: [

@@ -121,7 +121,7 @@ export default function WallProfile({ inside = "lox", insulated = false }: { ins
         <>
           <Readout label="Heat flux into the tank" value={withPrefix(q, "W/m²")} tone="accent" />
           <Readout
-            label={status === "clear" ? "Outer surface · no frost" : status === "frost" ? "Outer surface · frost" : "Outer surface · liquid air!"}
+            label={status === "clear" ? "Outer surface · no frost" : status === "frost" ? "Outer surface · frost" : "Outer surface · liquid air"}
             value={kelvinAndCelsius(tSurf)}
             tone={status === "clear" ? "good" : status === "frost" ? "warn" : "bad"}
           />

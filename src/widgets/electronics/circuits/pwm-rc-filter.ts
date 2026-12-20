@@ -26,7 +26,7 @@ const circuit: CircuitSpec = {
     { id: "vin", label: "PWM", at: [1, 2] },
     { id: "vout", label: "Vout", at: [7, 1] },
     { id: "mean", label: "Average Vout", at: [7, 1], stat: "mean" },
-    { id: "ripple", label: "Ripple (pk–pk)", at: [7, 1], stat: "pp" },
+    { id: "ripple", label: "Ripple (peak-to-peak)", at: [7, 1], stat: "pp" },
   ],
   scope: { traces: ["vin", "vout"], window: 0.01 },
   controls: [
@@ -37,7 +37,7 @@ const circuit: CircuitSpec = {
   goals: [
     {
       key: "pwm-ripple-low",
-      label: "Get the ripple below 50 mV peak-to-peak (duty between 20 % and 80 %)",
+      label: "Get the ripple below 50 mV peak-to-peak (duty between 20% and 80%)",
       test: (s) => {
         const d = s.param("V1", "duty");
         return d >= 0.2 && d <= 0.8 && s.probe("mean") > 0.5 && s.probe("ripple") < 0.05;

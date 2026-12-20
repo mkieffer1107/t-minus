@@ -50,7 +50,18 @@ const FUNCS: Record<FnKey, Fn> = {
   },
 };
 
-const ORDER_NAME = ["", "tangent line (1st order)", "parabola (2nd order)", "cubic (3rd order)"];
+const ORDINAL = ["", "1st", "2nd", "3rd"];
+const SHAPE = ["", "tangent line", "parabola", "cubic"];
+
+/**
+ * The approximation's name in the legend. Its shape is set by the last term that is not zero: sin x about 0
+ * has no x² term, so its 2nd order is still the tangent line (and cos x about 0 has no x³ term).
+ */
+function orderName(fn: Fn, a: number, order: number): string {
+  let shape = order;
+  while (shape > 1 && Math.abs(fn.d[shape]!(a)) < 1e-9) shape--;
+  return shape === order ? `${SHAPE[order]} (${ORDINAL[order]} order)` : `${ORDINAL[order]} order: still the ${SHAPE[shape]}`;
+}
 
 /** Taylor polynomial of `order` about `a`, evaluated at x. */
 function taylor(fn: Fn, a: number, order: number, x: number): number {
@@ -116,8 +127,9 @@ export default function TaylorApproximation({ fn: fn0 = "sin", order: order0 = 1
         <>
           Drag <strong>Step away</strong> outward: the red gap between the curve and its approximation opens slowly at
           first, then much faster than the step itself grows. Raise the <strong>order</strong> and the green band (within
-          1%) widens. Then try <M>{"\\cos x"}</M> about <M>{"a = 0"}</M> at first order: the tangent is flat, so the
-          approximation says nothing changes at all.
+          1%) usually widens, but not when the new term is zero: <M>{"\\sin x"}</M> about 0 has no <M>{"x^2"}</M> term,
+          so its second-order approximation is still the tangent line. Then try <M>{"\\cos x"}</M> about{" "}
+          <M>{"a = 0"}</M> at first order: the tangent is flat, so the approximation says nothing changes at all.
         </>
       }
       readouts={
@@ -153,7 +165,7 @@ export default function TaylorApproximation({ fn: fn0 = "sin", order: order0 = 1
         y={{ domain: fn.y }}
         series={[
           { points: exactCurve, label: `exact ${fn.label}`, color: 1, width: 2.6 },
-          { points: approxCurve, label: ORDER_NAME[order], color: 2, dashed: true },
+          { points: approxCurve, label: orderName(fn, aa, order), color: 2, dashed: true },
         ]}
         bands={[{ x0: band[0], x1: band[1], color: C.good, label: "within 1%" }]}
         markers={[

@@ -5,7 +5,7 @@
  *
  *  - circular orbit at h = 550 km, R_E = 6371 km, mu = 398,600 km^3/s^2, so T = 95.5 min;
  *  - a terminal may use a satellite only above the elevation mask of 25 deg, which gives a footprint
- *    half-angle lambda_c = arccos(R cos e / (R + h)) - e = 8.4 deg and a 270 s overhead pass;
+ *    half-angle lambda_c = arccos(R cos e / (R + h)) - e = 8.5 deg and a 270 s overhead pass;
  *  - slant range d = sqrt((R+h)^2 - R^2 cos^2 e) - R sin e, and each segment's delay is d / c in vacuum;
  *  - light in fiber travels at 0.67 c.
  *
@@ -13,7 +13,8 @@
  * with the Earth's rotation ignored. Angles along the orbit are central angles in degrees, measured from the
  * terminal's zenith and positive toward the gateway. Satellites in one plane are evenly spaced; 22 to a plane
  * (about 16.4 deg apart) is the spacing publicly described for Starlink's first shell, and it is just closer
- * than the 16.8 deg window a terminal sees, so one satellite is always usable.
+ * than the 16.9 deg window a terminal sees, so one satellite is always usable: the next one rises about 9 s
+ * before the old one sets, and the terminal hands over every 260 s.
  */
 
 export const R_E = 6371;
@@ -27,7 +28,7 @@ export const PER_PLANE = 22;
 const RAD = Math.PI / 180;
 const RS = R_E + ALT;
 
-/** Footprint half-angle at the Earth's center for the elevation mask, in degrees (8.42). */
+/** Footprint half-angle at the Earth's center for the elevation mask, in degrees (8.46). */
 export const LAMBDA_C = Math.acos((R_E * Math.cos(MASK_DEG * RAD)) / RS) / RAD - MASK_DEG;
 /** Orbital period in seconds (5,730). */
 export const PERIOD = 2 * Math.PI * Math.sqrt(RS ** 3 / MU);
@@ -37,6 +38,8 @@ export const RATE = 360 / PERIOD;
 export const PASS = ((2 * LAMBDA_C) / 360) * PERIOD;
 /** Spacing between neighbors in the plane, degrees. */
 export const SPACING = 360 / PER_PLANE;
+/** Seconds between handovers: the next satellite reaches the serving one's place one spacing later (260). */
+export const HANDOVER = SPACING / RATE;
 /** One laser crosslink between neighbors: the chord of the shell, km. */
 export const CROSSLINK_KM = 2 * RS * Math.sin((SPACING / 2) * RAD);
 
@@ -66,7 +69,7 @@ export const GATEWAYS = { near: 667, far: 2224 } as const;
 export type GatewayKey = keyof typeof GATEWAYS;
 
 export interface Route {
-  /** Orbit angle of the satellite serving the terminal (-8.0 to +8.4 deg). */
+  /** Orbit angle of the satellite serving the terminal (-7.9 to +8.5 deg). */
   serving: number;
   /** Orbit angle of the satellite that sends the packet down to the gateway. */
   down: number;

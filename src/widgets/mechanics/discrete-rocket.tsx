@@ -91,7 +91,7 @@ export default function DiscreteRocket({ pieces = 4, load: load0 = 3 }: { pieces
           You are on a sled on frictionless ice with a crate of propellant. Press <strong>Throw</strong>: each kick is bigger than
           the one before, because the sled is lighter every time. Then cut the same propellant into <strong>more, smaller
           pieces</strong> and watch the staircase climb toward the dashed curve. Finally <strong>carry more propellant</strong>:
-          the final speed grows, but each extra crate adds less than the last. Pieces drawn in yellow are moving <em>forwards</em>{" "}
+          the final speed grows, but each extra crate adds less than the last. Pieces drawn in yellow are moving <em>forward</em>{" "}
           over the ice: by then you have outrun your own exhaust.
         </>
       }

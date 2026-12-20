@@ -36,7 +36,7 @@ const circuit: CircuitSpec = {
   goals: [
     {
       key: "rlc-critical",
-      label: "Find critical damping: R within 10 % of 2√(L/C)",
+      label: "Find critical damping: R within 10% of 2√(L/C)",
       test: (s) => {
         const rc = 2 * Math.sqrt(s.param("L1") / s.param("C1"));
         return Math.abs(s.param("R1") - rc) < 0.1 * rc;

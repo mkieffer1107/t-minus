@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { AU, C, Figure, Label, M, Readout, Segmented, Slider, Svg, useElementSize } from "../lib";
-import { PRESETS, budget, fmtRate, fmtTime, type LinkInputs, type PresetId } from "./_comms2-link";
+import { AU, C, Figure, Label, M, Readout, Segmented, Slider, Svg, formatNumber, useElementSize } from "../lib";
+import { PRESETS, budget, fmtDb, fmtRate, fmtTime, type LinkInputs, type PresetId } from "./_comms2-link";
 
 interface Step {
   label: string;
@@ -70,28 +70,25 @@ export default function LinkBudgetCalculator({ preset = "voyager" }: { preset?: 
   const sx = (v: number) => labelW + ((v - lo) / Math.max(hi - lo, 1)) * (NW - labelW - valW);
   const barColour = (b: { label: string; from: number; to: number; total: boolean }) =>
     b.label.startsWith("Margin") ? (b.to >= 0 ? C.good : C.bad) : b.total ? C.s2 : b.to >= b.from ? C.good : C.bad;
-  const valText = (b: { from: number; to: number; total: boolean }) => {
-    const val = b.total ? b.to : b.to - b.from;
-    return `${val > 0 && !b.total ? "+" : ""}${val.toFixed(1)}`;
-  };
+  const valText = (b: { from: number; to: number; total: boolean }) => fmtDb(b.total ? b.to : b.to - b.from, !b.total);
 
   return (
     <Figure
-      title="A link budget, add by add"
+      title="A link budget, line by line"
       caption={
         <>
-          Every bar is one line of the budget, in dB. Gains (green) point up, losses (red) point down, and the running totals (blue) start from zero. Pick a
-          preset, then change one slider and follow the change down the waterfall to the margin at the end. The path-loss bar
-          usually dwarfs everything else, which is why distance dominates.
+          Every bar is one line of the budget, in dB. Gains (green) add, losses (red) subtract, and the running totals (blue) start from zero. Pick a
+          preset, then change one slider and follow the change down the waterfall to the margin at the end. Of the losses, the
+          path loss is always by far the largest, which is why distance dominates.
         </>
       }
       readouts={
         <>
-          <Readout label="EIRP" value={r.eirp.toFixed(1)} unit="dBW" />
-          <Readout label="Path loss" value={r.fspl.toFixed(1)} unit="dB" />
-          <Readout label={<><M>{"G/T"}</M></>} value={r.gOverT.toFixed(1)} unit="dB/K" />
-          <Readout label={<><M>{"C/N_0"}</M></>} value={r.cn0.toFixed(1)} unit="dB-Hz" />
-          <Readout label="Margin" value={r.margin.toFixed(1)} unit="dB" tone={tone} />
+          <Readout label="EIRP before line loss" value={fmtDb(r.eirp)} unit="dBW" />
+          <Readout label="Path loss" value={fmtDb(r.fspl)} unit="dB" />
+          <Readout label={<><M>{"G/T"}</M></>} value={fmtDb(r.gOverT)} unit="dB/K" />
+          <Readout label={<><M>{"C/N_0"}</M></>} value={fmtDb(r.cn0)} unit="dB-Hz" />
+          <Readout label="Margin" value={fmtDb(r.margin)} unit="dB" tone={tone} />
           <Readout label="Rate at 0 dB margin" value={fmtRate(r.rmax)} tone="accent" />
           <Readout label="Light time, one way" value={fmtTime(r.lightTime)} />
         </>
@@ -106,10 +103,10 @@ export default function LinkBudgetCalculator({ preset = "voyager" }: { preset?: 
           />
           <Slider label="Distance" value={l.d} onChange={(v) => set("d", v)} min={300} max={4e10} log format={(v) => (v >= 1e7 ? `${((v * 1e3) / AU).toPrecision(3)} AU` : `${Math.round(v).toLocaleString("en-US")} km`)} />
           <Slider label="Frequency" value={l.f} onChange={(v) => set("f", v)} min={1} max={40} log unit="GHz" format={(v) => v.toPrecision(3)} />
-          <Slider label="Transmitter power" value={l.pt} onChange={(v) => set("pt", v)} min={0.1} max={1000} log unit="W" format={(v) => v.toPrecision(3)} />
-          <Slider label="Tx antenna gain" value={l.gt} onChange={(v) => set("gt", v)} min={0} max={60} step={0.5} unit="dBi" />
-          <Slider label="Rx antenna gain" value={l.gr} onChange={(v) => set("gr", v)} min={10} max={85} step={0.5} unit="dBi" />
-          <Slider label={<>System noise temp <M>{"T_s"}</M></>} value={l.ts} onChange={(v) => set("ts", v)} min={15} max={600} log unit="K" format={(v) => v.toPrecision(3)} />
+          <Slider label="Transmitter power" value={l.pt} onChange={(v) => set("pt", v)} min={0.1} max={1000} log unit="W" format={(v) => formatNumber(v, "3")} />
+          <Slider label="Transmit antenna gain" value={l.gt} onChange={(v) => set("gt", v)} min={0} max={60} step={0.5} unit="dBi" />
+          <Slider label="Receive antenna gain" value={l.gr} onChange={(v) => set("gr", v)} min={10} max={85} step={0.5} unit="dBi" />
+          <Slider label={<>System noise temperature <M>{"T_{\\text{sys}}"}</M></>} value={l.ts} onChange={(v) => set("ts", v)} min={15} max={600} log unit="K" format={(v) => v.toPrecision(3)} />
           <Slider label="Other losses" value={l.loss} onChange={(v) => set("loss", v)} min={0} max={12} step={0.5} unit="dB" />
           <Slider label="Data rate" value={l.rb} onChange={(v) => set("rb", v)} min={10} max={1e9} log format={fmtRate} />
           <Slider label={<>Required <M>{"E_b/N_0"}</M></>} value={l.req} onChange={(v) => set("req", v)} min={0} max={14} step={0.1} unit="dB" />
@@ -143,12 +140,11 @@ export default function LinkBudgetCalculator({ preset = "voyager" }: { preset?: 
             const fill = b.total ? C.s2 : gain ? C.good : C.bad;
             const isMargin = b.label.startsWith("Margin");
             const fin = isMargin ? (b.to >= 0 ? C.good : C.bad) : fill;
-            const val = b.total ? b.to : b.to - b.from;
             return (
               <g key={b.label}>
                 <rect x={i * bw + 5} y={y1} width={bw - 10} height={Math.max(y2 - y1, 1.5)} rx={3} fill={fin} opacity={b.total ? 0.95 : 0.75} />
                 <Label x={i * bw + bw / 2} y={gain || b.total ? y1 - 9 : y2 + 11} size={11} mono bold color={C.fg}>
-                  {`${val > 0 && !b.total ? "+" : ""}${val.toFixed(1)}`}
+                  {valText(b)}
                 </Label>
                 <Label x={i * bw + bw / 2} y={H - 38} size={10} color={C.muted}>{b.label.split(" (")[0]}</Label>
                 {b.label.includes("(") && (

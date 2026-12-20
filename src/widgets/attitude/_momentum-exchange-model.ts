@@ -32,7 +32,7 @@ export const WARP = 10;
 const ALPHA = TAU_MAX / I_BODY; // rad/s², the body's largest angular acceleration
 const PROFILE = 0.96; // the braking curve uses a little less than full torque, so the rate loop can follow it
 const KP = 1; // 1/s, near the target the rate command is proportional to the error
-const LOOP = 0.25; // s, time constant of the rate loop
+const LOOP = 0.05; // s, time constant of the rate loop: fast enough to stay on the braking curve to the end, so the slew takes the lesson's time
 const SUB = 0.02; // s, integration step
 const QUIET = 1e-4; // |H| below this ends a dump
 

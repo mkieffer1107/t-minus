@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "Inductive kick and the flyback diode",
   description:
-    "The coil (100 mH, 100 Ω) carries 120 mA. Open switch S1 and the coil forces its current on through the only path left (the 10 kΩ insulation/meter resistance), so the switch node jumps to about a kilovolt. Now close S2 to add the flyback diode and open S1 again: the spike is clamped to about 0.7 V above the supply and the current dies away gently.",
+    "The coil (100 mH, 100 Ω) carries 120 mA. Open switch S1 and the coil forces its current on through the only path left (the 10 kΩ leakage path across the switch), so the switch node jumps to about a kilovolt. Now close S2 to add the flyback diode, then close S1 and open it again: the spike is clamped to about 0.8 V above the supply and the current dies away gently.",
   width: 10,
   height: 9,
   timeScale: 0.005,

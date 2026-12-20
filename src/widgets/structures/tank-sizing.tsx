@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ControlRow, Figure, M, Plot, Readout, Segmented, Slider, logspace } from "../lib";
+import { ControlRow, Figure, M, Plot, Readout, Segmented, Slider, formatNumber, logspace } from "../lib";
 import { MATERIALS, fx, type MaterialId } from "./_materials";
 import { massPerPV, sizeCylinder, workingStress } from "./_struct1-tank";
 
@@ -40,7 +40,7 @@ export default function TankSizing({ material = "alli", pressure = 3.5, radius =
           Start at the Falcon 9 numbers (about 3.5 bar is an illustrative guess, not a published figure). Drag the <strong>radius</strong>: the wall
           thickness changes but the mass does not. Drag the <strong>pressure</strong> up to pressure-fed levels and watch the tank grow from a fraction
           of a percent of its propellant to several percent. Wall only: domes, stiffeners and welds are ignored, and the real wall must also survive
-          the loads of the next two lessons, so it is thicker than pressure alone demands.
+          the loads of later lessons, so it is thicker than pressure alone demands.
         </>
       }
       readouts={
@@ -48,7 +48,7 @@ export default function TankSizing({ material = "alli", pressure = 3.5, radius =
           <Readout label="Wall thickness t" value={fx(res.t * 1000, res.t < 0.01 ? 2 : 1)} unit="mm" tone="accent" />
           <Readout label="Wall mass (cylinder)" value={Math.round(res.mass).toLocaleString("en-US")} unit="kg" tone="accent" />
           <Readout label="Mass as % of propellant" value={fx(pct, pct < 10 ? 2 : 1)} unit="%" />
-          <Readout label={<><M>{"r/t"}</M> (thin-wall needs ≥ 10)</>} value={fx(res.slenderness, 0)} tone={thin ? "good" : "warn"} />
+          <Readout label={<><M>{"r/t"}</M> (thin-wall needs ≥ 10)</>} value={formatNumber(res.slenderness, "int")} tone={thin ? "good" : "warn"} />
         </>
       }
       controls={
@@ -61,9 +61,10 @@ export default function TankSizing({ material = "alli", pressure = 3.5, radius =
           </ControlRow>
           <Slider label="Tank pressure (gauge)" value={p} onChange={setP} min={1} max={400} step={0.1} unit="bar" log format={(x) => x.toFixed(x < 10 ? 1 : 0)} />
           <Slider label="Tank radius" value={r} onChange={setR} min={0.2} max={4.5} step={0.01} unit="m" format={(x) => x.toFixed(2)} />
-          <Slider label="Tank volume" value={v} onChange={setV} min={1} max={2000} step={1} unit="m³" log format={(x) => String(Math.round(x))} />
+          <Slider label="Tank volume" value={v} onChange={setV} min={1} max={2000} step={1} unit="m³" log format={(x) => formatNumber(x, "int")} />
           <div style={{ fontSize: 12.5, color: "var(--text-2)" }}>
-            Working stress {fx(sigma / 1e6, 0)} MPa (yield ÷ 1.25 or ultimate ÷ 1.4, whichever is lower), density {m.rho} kg/m³.
+            Working stress {fx(sigma / 1e6, 0)} MPa (yield ÷ 1.25 or ultimate ÷ 1.4, whichever is lower), wall density {formatNumber(m.rho, "int")} kg/m³,
+            propellant {formatNumber(RHO_PROP, "int")} kg/m³.
           </div>
         </>
       }

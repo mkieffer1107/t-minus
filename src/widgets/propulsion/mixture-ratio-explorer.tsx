@@ -74,15 +74,15 @@ export default function MixtureRatioExplorer({ family: family0 = "methalox" }: {
       caption={
         <>
           Start at the <strong>stoichiometric</strong> line and drag O/F to the left. The flame temperature barely moves at first,
-          but the molar mass keeps falling, so <M>{"c^* \\propto \\sqrt{T_c/M}"}</M> climbs. Then switch propellant: hydrogen's exhaust
-          is far lighter (about 14 g/mol against 22), which is its whole advantage. Curves are ideal equilibrium values at about 150 bar (vacuum <M>{"I_{sp}"}</M> for a 40:1 nozzle); real
+          but the molar mass keeps falling, so <M>{"c^* \\propto \\sqrt{T_c/\\mathcal{M}}"}</M> climbs. Then switch propellant: hydrogen's exhaust
+          is far lighter (12 to 14 g/mol against 22 to 23), which is its whole advantage. Curves are ideal equilibrium values at about 150 bar (vacuum <M>{"I_{sp}"}</M> for a 40:1 nozzle); real
           engines deliver a few percent less.
         </>
       }
       readouts={
         <>
           <Readout label={<M>{"T_c"}</M>} value={Math.round(gas.Tc)} unit="K" />
-          <Readout label={<M>{"M"}</M>} value={gas.M.toFixed(1)} unit="g/mol" />
+          <Readout label={<M>{"\\mathcal{M}"}</M>} value={gas.M.toFixed(1)} unit="g/mol" />
           <Readout label={<M>{"c^*"}</M>} value={Math.round(gas.cStar)} unit="m/s" tone="accent" />
           <Readout label={<>Ideal vacuum <M>{"I_{sp}"}</M></>} value={Math.round(isp)} unit="s" />
           <Readout label="Mixture is" value={rich ? "fuel-rich" : lean ? "oxidizer-rich" : "stoichiometric"} tone={rich ? "good" : lean ? "warn" : "default"} />
@@ -122,7 +122,7 @@ export default function MixtureRatioExplorer({ family: family0 = "methalox" }: {
         y={{ label: "c* (m/s)", domain: curves.csDomain, ticks: 4 }}
         series={[{ points: curves.cs, color: 3, fill: false }]}
         markers={[{ x: r, y: gas.cStar, label: `${Math.round(gas.cStar)} m/s`, color: 3 }]}
-        lines={[stoichLine, { x: curves.best, label: `best ideal Isp ≈ ${curves.best.toFixed(2)}`, color: C.accent }]}
+        lines={[stoichLine, { x: curves.best, label: `best Isp at O/F ≈ ${curves.best.toFixed(2)}`, color: C.accent }]}
       />
       <TankBar p={p} of={r} rho={rho} />
     </Figure>

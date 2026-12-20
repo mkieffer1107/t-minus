@@ -286,7 +286,8 @@ export function fmtDuration(sec: number): string {
   if (!Number.isFinite(sec)) return "∞";
   const s = Math.max(0, sec);
   if (s < 90) return `${Math.round(s)} s`;
-  if (s < 3600) return `${Math.round(s / 60)} min`;
+  // 3,570 s and up rounds to 60 min, so those fall through and print as "1 h 0 min".
+  if (s < 3570) return `${Math.round(s / 60)} min`;
   if (s < 86400 * 2) {
     const h = Math.floor(s / 3600);
     const m = Math.round((s - h * 3600) / 60);

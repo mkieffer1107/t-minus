@@ -44,7 +44,7 @@ function fmtLen(km: number, sig = 3): string {
 }
 
 /** Log-axis labels for the error plot (metres): one per factor of 1000, in readable units. */
-const errTick = (m: number) => ({ "-3": "1 mm", "0": "1 m", "3": "1 km", "6": "1000 km" })[String(Math.round(Math.log10(m)))] ?? "";
+const errTick = (m: number) => ({ "-3": "1 mm", "0": "1 m", "3": "1 km", "6": "1,000 km" })[String(Math.round(Math.log10(m)))] ?? "";
 
 /** 1-2-5 rounding upwards. */
 function niceUp(v: number): number {
@@ -116,6 +116,12 @@ function SkyPlot({ sky, onDrag }: { sky: readonly SkySat[]; onDrag: (i: number, 
 
 // ───────────────────────────── pieces ─────────────────────────────
 
+/** A matrix entry to three decimals with its sign ("+0.354", "−0.612"); one that rounds to zero is "0.000", not "−0.000". */
+function signed3(v: number): string {
+  const s = formatNumber(v, ".3f");
+  return s.startsWith("−") || Number(s) === 0 ? s : `+${s}`;
+}
+
 function MatrixTable({ H, caption }: { H: readonly (readonly number[])[]; caption: ReactNode }) {
   const n = H[0]?.length ?? 0;
   const heads = ["∂/∂x (E)", "∂/∂y (N)", "∂/∂z (U)", "∂/∂(c·b)"].slice(0, n);
@@ -139,7 +145,7 @@ function MatrixTable({ H, caption }: { H: readonly (readonly number[])[]; captio
               <td style={{ ...td, color: satColor(i), fontWeight: 600 }}>{`G${i + 1}`}</td>
               {r.map((v, j) => (
                 <td key={j} style={{ ...td, color: j === 3 ? "var(--w-1)" : "var(--text)" }}>
-                  {Number.isFinite(v) ? (v < 0 ? "−" : "+") + Math.abs(v).toFixed(3) : "—"}
+                  {Number.isFinite(v) ? signed3(v) : "—"}
                 </td>
               ))}
             </tr>
@@ -375,7 +381,7 @@ export default function GpsSolver({ view = "all", sats: n0 = 6, noise: noise0 = 
     : "Solve a GPS fix";
 
   const caption = view === "iterate"
-    ? <>Press <b>Step</b> to take one Gauss–Newton update from the center of the Earth. Watch the residuals and the position error collapse by orders of magnitude, then switch off <b>solve for clock</b> and solve again.</>
+    ? <>Press <b>Step</b> to take one Gauss–Newton update from the center of the Earth. Watch the residuals and the position error collapse by orders of magnitude, then switch off <b>Solve for clock bias</b> and solve again.</>
     : view === "geometry"
     ? <>Drag satellites on the sky plot. Spread them out (some low all round, one high) to push GDOP below {LOW_DOP}; bunch them into one patch of sky to push it above {HIGH_DOP} (with four satellites that takes only three drags). Each matrix row is minus the unit vector to a satellite, then a 1 for the clock.</>
     : view === "montecarlo"

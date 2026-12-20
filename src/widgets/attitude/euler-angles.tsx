@@ -69,7 +69,8 @@ export default function EulerAngles({
 
   // Angle between the first and last rotation axes: 90° when healthy, 0° at gimbal lock.
   const spread = Math.acos(clamp(Math.abs(dot(e1, e3)), 0, 1)) / DEG;
-  const locked = spread < 7.5;
+  // Locked only when the axes coincide (middle angle ±90°); one slider step short of that, three rotations remain.
+  const locked = spread < 0.01;
   const near = !locked && spread < 25;
   const c1 = AXIS_COLOR[axes[0]];
   const c2 = AXIS_COLOR[axes[1]];

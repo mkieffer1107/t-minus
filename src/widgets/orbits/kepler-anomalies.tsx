@@ -9,14 +9,17 @@ const H = 330;
 const LOOP = 10;
 const A = 1;
 
-/** Newton iterations on Kepler's equation, started the way keplerE starts, until the step is below tol. */
-function newtonSteps(Mrad: number, e: number, tol = 1e-10): number {
+/**
+ * Newton steps on Kepler's equation from the lesson's starting guess E₀ = M + e sin M, counted until E is
+ * within tol of the root `Eroot` (keplerE's answer, good to machine precision). A start that is already
+ * that close (a circle, or either apse) counts 0.
+ */
+export function newtonSteps(Mrad: number, e: number, Eroot: number, tol = 1e-10): number {
   const m = wrap(Mrad);
-  let E = e < 0.8 ? m : Math.PI;
-  for (let k = 1; k <= 50; k++) {
-    const d = (E - e * Math.sin(E) - m) / (1 - e * Math.cos(E));
-    E -= d;
-    if (Math.abs(d) < tol) return k;
+  let E = m + e * Math.sin(m);
+  for (let k = 0; k < 50; k++) {
+    if (Math.abs(E - Eroot) < tol) return k;
+    E -= (E - e * Math.sin(E) - m) / (1 - e * Math.cos(E));
   }
   return 50;
 }
@@ -35,7 +38,7 @@ export default function KeplerAnomalies({ e: e0 = 0.6 }: { e?: number }) {
   const Mrad = TAU * frac;
   const E = keplerE(Mrad, e);
   const nu = wrap(trueFromEccentric(E, e));
-  const steps = newtonSteps(Mrad, e);
+  const steps = newtonSteps(Mrad, e, E);
 
   const view = useMemo(() => fitBox(-A * (1 + e), A * (1 - e), -A, A, 30, 14, W - 60, H - 28), [e]);
   const b = A * Math.sqrt(1 - e * e);
@@ -85,8 +88,8 @@ export default function KeplerAnomalies({ e: e0 = 0.6 }: { e?: number }) {
         <>
           Press play, or drag the time. The shaded area grows at a steady rate, and so does the mean anomaly{" "}
           <M>{"M"}</M>: a make-believe satellite going round the dashed circle at constant speed. Kepler's equation turns{" "}
-          <M>{"M"}</M> into <M>{"E"}</M>, the angle to the circle point directly above the real spacecraft, and <M>{"E"}</M> gives
-          the true angle <M>{"\\nu"}</M> at the focus. Raise <M>{"e"}</M> and watch the curve below: <M>{"\\nu"}</M> races through
+          <M>{"M"}</M> into <M>{"E"}</M>, the angle to the circle point directly above or below the real spacecraft, and{" "}
+          <M>{"E"}</M> gives the true angle <M>{"\\nu"}</M> at the focus. Raise <M>{"e"}</M> and watch the curve below: <M>{"\\nu"}</M> races through
           periapsis and barely creeps round apoapsis.
         </>
       }

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { C, Figure, Label, M, Readout, Slider, Svg, clamp, useElementSize } from "../lib";
+import { C, Figure, Label, M, Readout, Slider, Svg, clamp, formatNumber, useElementSize } from "../lib";
 import { F9_NEEDED, FALCON9, payloadFor, split } from "./_cap1-model";
 
 /**
@@ -76,9 +76,9 @@ export default function Falcon9DvWorkbook({ payload: p0 = 22.8 }: { payload?: nu
       }
       readouts={
         <>
-          <Readout label={<>Stage 1 <M>{"\\Delta v"}</M></>} value={Math.round(s.dv1)} unit="m/s" />
-          <Readout label={<>Stage 2 <M>{"\\Delta v"}</M></>} value={Math.round(s.dv2)} unit="m/s" />
-          <Readout label="Margin over the line" value={Math.round(margin)} unit="m/s" tone={margin >= 0 ? "good" : "bad"} />
+          <Readout label={<>Stage 1 <M>{"\\Delta v"}</M></>} value={formatNumber(s.dv1, "int")} unit="m/s" />
+          <Readout label={<>Stage 2 <M>{"\\Delta v"}</M></>} value={formatNumber(s.dv2, "int")} unit="m/s" />
+          <Readout label="Margin over the line" value={formatNumber(margin, "int")} unit="m/s" tone={margin >= 0 ? "good" : "bad"} />
           <Readout
             label="Payload that just reaches the line"
             value={maxPayload > 0 ? maxPayload.toFixed(1) : "none"}

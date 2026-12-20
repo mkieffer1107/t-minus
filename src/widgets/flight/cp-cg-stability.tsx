@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Arrow, C, Figure, Label, M, Readout, Slider, Svg, arcPath, clamp, useSvgDrag } from "../lib";
+import { Arrow, C, Figure, Label, M, Readout, Slider, Svg, arcPath, clamp, formatNumber, useSvgDrag } from "../lib";
 
 /**
  * Static stability of a slender rocket: where the centre of pressure sits relative to the centre of gravity.
@@ -91,7 +91,7 @@ export default function CpCgStability({ cg: cg0 = 8, span: span0 = 1 }: { cg?: n
         <>
           <Readout label="Center of pressure" value={cp.toFixed(2)} unit="cal" />
           <Readout label="Center of gravity" value={cg.toFixed(2)} unit="cal" />
-          <Readout label="Static margin" value={margin.toFixed(2)} unit="cal" tone={tone} />
+          <Readout label="Static margin" value={formatNumber(margin, ".2f")} unit="cal" tone={tone} />
           <Readout label="Verdict" value={verdict} tone={tone} />
         </>
       }

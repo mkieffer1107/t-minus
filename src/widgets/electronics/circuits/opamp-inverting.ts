@@ -41,7 +41,7 @@ const circuit: CircuitSpec = {
   goals: [
     {
       key: "opamp-inverting-gain-10",
-      label: "Set an inverting gain of 10 (output amplitude 10× the input, ±5 %)",
+      label: "Set an inverting gain of 10 (output amplitude 10× the input, ±5%)",
       test: (s) => {
         const a = s.probe("ain");
         const g = a > 0.01 ? s.probe("aout") / a : 0;

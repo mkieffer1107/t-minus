@@ -1,14 +1,14 @@
 import { useMemo, useState } from "react";
 import {
   Arrow, C, ControlRow, Figure, Label, M, PlayControls, Readout, Segmented, Slider, Svg,
-  arcPath, clamp, circularSpeed, hohmann, orbitPoints, orbitPosition, pathFrom, usePlayback,
+  arcPath, clamp, circularSpeed, formatNumber, hohmann, orbitPoints, orbitPosition, pathFrom, usePlayback,
 } from "../lib";
 import { MU2, RE2, fmtDuration } from "./_orbits2-util";
 
 /**
  * Interactive Hohmann transfer between two coplanar circular orbits around Earth.
  * Choose the two altitudes; see both burns, the total Δv, the time of flight, and the
- * lead angle the target must have at the first burn so that the two meet at the far apsis.
+ * phase angle the target must have at the first burn so that the two meet at the far apsis.
  * Units: km, km/s, s.
  */
 const PRESETS = [
@@ -36,7 +36,7 @@ export default function HohmannTransfer({ z1: z10 = 400, z2: z20 = 35786 }: { z1
   const v1 = circularSpeed(MU2, r1);
   const v2 = circularSpeed(MU2, r2);
   const e = Math.abs(r2 - r1) / (r1 + r2);
-  // Target's mean motion and the lead angle it needs at burn 1 (wrapped to (−180°, 180°]).
+  // Target's mean motion and the phase angle it needs at burn 1 (wrapped to (−180°, 180°]).
   const n2 = Math.sqrt(MU2 / (r2 * r2 * r2));
   const leadRaw = Math.PI - n2 * tr.tof;
   const lead = Math.atan2(Math.sin(leadRaw), Math.cos(leadRaw));
@@ -86,8 +86,8 @@ export default function HohmannTransfer({ z1: z10 = 400, z2: z20 = 35786 }: { z1
       caption={
         <>
           Pick two circular orbits and press play. Both burns point <em>along</em> the motion when you go up, even though you
-          arrive moving slower (the climb pays for it). Watch the hollow target: it must start ahead of you by the lead angle so
-          that you meet at the far side. Then push the outer orbit past about 15 times the inner radius and see the total{" "}
+          arrive moving slower (the climb pays for it). Watch the hollow target: it must start ahead of you by the phase angle so
+          that you meet at the far side. Then push the outer orbit past about 15.6 times the inner radius and see the total{" "}
           <M>{"\\Delta v"}</M> start to <em>fall</em>.
         </>
       }
@@ -132,12 +132,12 @@ export default function HohmannTransfer({ z1: z10 = 400, z2: z20 = 35786 }: { z1
         <circle cx={CX} cy={CY} r={Math.max(3, RE2 * s)} fill={C.surface2} stroke={C.faint} strokeWidth={1} />
         {/* apse line */}
         <line x1={X(-r2)} y1={CY} x2={X(r1)} y2={CY} stroke={C.grid} strokeWidth={1} />
-        {/* lead angle arc */}
+        {/* phase angle arc */}
         {Math.abs(lead) > 0.02 && !arrived && f === 0 && (
           <g>
             <path d={arcPath(CX, CY, Math.min(r2 * s, 150) * 0.75, 0, lead)} fill="none" stroke={C.s3} strokeWidth={1.2} />
             <Label x={CX + Math.min(r2 * s, 150) * 0.86 * Math.cos(lead / 2)} y={CY - Math.min(r2 * s, 150) * 0.86 * Math.sin(lead / 2)} size={11} color={C.s3} mono>
-              {`${(lead / (Math.PI / 180)).toFixed(0)}°`}
+              {`${formatNumber(lead / (Math.PI / 180), ".0f")}°`}
             </Label>
           </g>
         )}
@@ -153,7 +153,7 @@ export default function HohmannTransfer({ z1: z10 = 400, z2: z20 = 35786 }: { z1
         <Label x={14} y={54} anchor="start" size={12} color={C.faint}>{`transfer: a = ${Math.round(tr.a).toLocaleString("en-US")} km, e = ${e.toFixed(3)}`}</Label>
         <Label x={W - 14} y={18} anchor="end" size={12} mono color={C.muted}>{`t = ${fmtDuration(tau)}`}</Label>
         <Label x={W - 14} y={36} anchor="end" size={11} color={C.faint}>{raising ? "both burns prograde" : "both burns retrograde"}</Label>
-        <Label x={W - 14} y={H - 14} anchor="end" size={11} color={C.faint}>{`target lead at burn 1: ${(lead / (Math.PI / 180)).toFixed(1)}°`}</Label>
+        <Label x={W - 14} y={H - 14} anchor="end" size={11} color={C.faint}>{`phase angle at burn 1: ${formatNumber(lead / (Math.PI / 180), ".1f")}°`}</Label>
         <Label x={14} y={H - 14} anchor="start" size={11} color={C.faint}>Earth and orbits to scale</Label>
       </Svg>
     </Figure>

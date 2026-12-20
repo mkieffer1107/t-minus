@@ -12,8 +12,8 @@ const GOAL_ISP_SL = 330;
 
 function sepStatus(d: EngineDesign): { text: string; tone: "good" | "warn" | "bad" | "default" } {
   const r = d.peOverPa;
-  if (r < SEP_BAD) return { text: `separates (pₑ = ${r.toFixed(2)} pₐ)`, tone: "bad" };
-  if (r < SEP_WARN) return { text: `risk of separation (pₑ = ${r.toFixed(2)} pₐ)`, tone: "warn" };
+  if (r < SEP_BAD) return { text: `separated (pₑ = ${r.toFixed(2)} pₐ)`, tone: "bad" };
+  if (r < SEP_WARN) return { text: `at risk of separating (pₑ = ${r.toFixed(2)} pₐ)`, tone: "warn" };
   if (r > 1.5) return { text: `attached, underexpanded (pₑ = ${r.toFixed(2)} pₐ)`, tone: "good" };
   return { text: `attached (pₑ = ${r.toFixed(2)} pₐ)`, tone: "good" };
 }
@@ -50,7 +50,7 @@ export default function EngineWorkbook({ thrust: thrust0 = 1000, pc: pc0 = 100, 
         <>
           Set the thrust you need and where it is quoted, then choose <M>{"p_c"}</M>, O/F and <M>{"\\varepsilon"}</M>. The mixture ratio sets the gas
           (<M>{"c^*"}</M>); the nozzle sets <M>{"C_F"}</M>; together they fix <M>{"I_{sp} = c^* C_F / g_0"}</M>, the mass flow and the throat. Watch the
-          separation check as you enlarge <M>{"\\varepsilon"}</M> or lower <M>{"p_c"}</M>. Ideal values (constant effective γ, equilibrium T and M at about
+          separation check as you enlarge <M>{"\\varepsilon"}</M> or lower <M>{"p_c"}</M>. Ideal values (constant effective γ, equilibrium <M>{"T_c"}</M> and <M>{"\\mathcal{M}"}</M> at about
           150 bar, full-flowing nozzle): real engines deliver roughly 92–98% of the <M>{"I_{sp}"}</M>.
         </>
       }
@@ -59,7 +59,7 @@ export default function EngineWorkbook({ thrust: thrust0 = 1000, pc: pc0 = 100, 
           <Readout label="Chamber gas" value={`${Math.round(d.gas.Tc)} K · ${d.gas.M.toFixed(1)} g/mol · γ ${d.gas.gamma.toFixed(3)}`} />
           <Readout label={<M>{"c^*"}</M>} value={Math.round(d.gas.cStar)} unit="m/s" />
           <Readout label={<><M>{"C_F"}</M> SL / vac</>} value={`${slOk ? d.cfSl.toFixed(3) : "< 0"} / ${d.cfVac.toFixed(3)}`} />
-          <Readout label={<><M>{"I_{sp}"}</M> SL / vac</>} value={`${slOk ? Math.round(d.ispSl) : "–"} / ${Math.round(d.ispVac)}`} unit="s" tone="accent" />
+          <Readout label={<><M>{"I_{sp}"}</M> SL / vac</>} value={`${slOk ? Math.round(d.ispSl) : "—"} / ${Math.round(d.ispVac)}`} unit="s" tone="accent" />
           <Readout label={<M>{"\\dot m"}</M>} value={noSize ? "—" : d.mdot} unit="kg/s" sig={3} />
           <Readout label={<>Throat <M>{"D_t"}</M></>} value={noSize ? "—" : d.Dt * 100} unit="cm" sig={3} />
           <Readout label={<>Exit <M>{"D_e"}</M></>} value={noSize ? "—" : d.De} unit="m" sig={3} />
@@ -154,7 +154,7 @@ function NozzleSketch({ d, sepTone, noSize = false }: { d: EngineDesign; sepTone
             fill="none"
           />
           <Label x={X(xt + 0.6 * Ldiv)} y={cy - 6} size={11} color={sepColor}>
-            flow detaches at sea level
+            {sepTone === "bad" ? "flow detaches at sea level" : "flow may detach at sea level"}
           </Label>
         </>
       )}

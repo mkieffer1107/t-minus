@@ -36,7 +36,8 @@ export default function OscillatorResonance({ zeta: zeta0 = 0.1 }: { zeta?: numb
     };
     return { x: sample(f, 0, 8, 600), env: sample((t) => Math.exp(-zeta * w * t), 0, 8, 100), envN: sample((t) => -Math.exp(-zeta * w * t), 0, 8, 100) };
   }, [zeta, wd]);
-  const cycles10 = zeta < 1 ? Math.log(10) / (2 * Math.PI * zeta) : Infinity; // periods for envelope to drop to 10%
+  // Cycles of the ringing (each 2π/ωd long) for the envelope to drop to 10%: each one keeps e^(−2πζ/√(1−ζ²)) of the amplitude.
+  const cycles10 = zeta < 1 ? (Math.log(10) * wd) / (2 * Math.PI * zeta) : Infinity;
 
   return (
     <Figure
@@ -45,8 +46,8 @@ export default function OscillatorResonance({ zeta: zeta0 = 0.1 }: { zeta?: numb
         mode === "driven" ? (
           <>
             Sweep the <strong>drive frequency</strong> across the natural frequency (ratio 1). The response peaks sharply
-            where they match, and the lighter damping is, the taller and narrower the peak. The dashed curve is a heavily
-            damped reference (<M>{"\\zeta = 0.5"}</M>).
+            where they match, and the lighter damping is, the taller and narrower the peak. The dashed curve is a well-damped
+            reference (<M>{"\\zeta = 0.5"}</M>).
           </>
         ) : (
           <>

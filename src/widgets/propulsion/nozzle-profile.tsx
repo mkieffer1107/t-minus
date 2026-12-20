@@ -31,14 +31,14 @@ export default function NozzleProfile({ eps: eps0 = 16, gamma: gamma0 = 1.2 }: {
           The gas enters from the chamber on the left almost at rest, reaches exactly Mach 1 at the throat, and keeps
           accelerating in the widening bell. Drag the <strong>expansion ratio</strong>: the throat flow never changes, but a
           bigger exit means a faster, colder, lower-pressure exhaust. Then switch <M>{"\\gamma"}</M> between 1.4 (air) and
-          1.2 (hot combustion gas): at the same <M>{"\\varepsilon"}</M> the combustion gas leaves at a lower Mach number:
-          it needs far more expansion to get as fast.
+          1.2 (hot combustion gas): at the same <M>{"\\varepsilon"}</M> the combustion gas leaves at a lower Mach number.
+          It needs far more expansion to get as fast.
         </>
       }
       readouts={
         <>
           <Readout label={<>Exit <M>{"M_e"}</M></>} value={exit.M.toFixed(2)} tone="accent" />
-          <Readout label={<M>{"p_e/p_c"}</M>} value={exit.p < 0.01 ? exit.p.toExponential(2) : exit.p.toFixed(3)} />
+          <Readout label={<M>{"p_e/p_c"}</M>} value={exit.p} sig={3} />
           <Readout label={<M>{"T_e/T_c"}</M>} value={exit.T.toFixed(3)} />
           <Readout
             label={<><M>{"p_e"}</M> at 97 bar</>}

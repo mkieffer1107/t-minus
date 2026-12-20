@@ -119,7 +119,7 @@ export default function InsDriftGrowth({ grade: grade0 = "tactical" }: { grade?:
         <>
           Both axes are logarithmic, so a power law is a straight line: the accelerometer-bias error grows as{" "}
           <M>{"t^2"}</M> (slope 2), the gyro-bias error as <M>{"t^3"}</M> (slope 3), so the gyro wins eventually. Compare the grades, then turn on GPS: a Kalman filter fed one 5 m-accurate fix a second keeps the
-          error at a few meters whatever the grade. One horizontal channel of a level, non-accelerating INS over 10 minutes;
+          error within a few meters whatever the grade. One horizontal channel of a level, non-accelerating INS over 10 minutes;
           the Schuler effect and scale-factor errors are left out.
         </>
       }

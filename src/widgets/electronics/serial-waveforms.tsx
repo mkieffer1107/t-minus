@@ -17,6 +17,9 @@ const TOP = 40; // room for slot labels
 const ROW = 64;
 const AMP = 34;
 const C_BUS = 200e-12; // assumed I²C bus capacitance, F
+// One I²C write, counted as the lesson counts it: 9 clocks for the address, 9 for the data byte, about 1 each for START and STOP.
+// (frame.t1 also takes in the idle half-periods drawn at both ends.)
+const I2C_WRITE_CLOCKS = 9 + 9 + 2;
 
 export default function SerialWaveforms({ bus: bus0 = "uart", byte: byte0 = 0x4b }: { bus?: Bus; byte?: number }) {
   const [bus, setBus] = useState<Bus>(bus0 === "i2c" || bus0 === "spi" ? bus0 : "uart");
@@ -69,9 +72,9 @@ export default function SerialWaveforms({ bus: bus0 = "uart", byte: byte0 = 0x4b
       </>
     ) : bus === "i2c" ? (
       <>
-        <Readout label="Rise time 0.85 RC (30→70 %)" value={tRise * 1e9} unit="ns" sig={3} tone={tRise <= tRiseMax ? "good" : "bad"} />
+        <Readout label="Rise time 0.85 RC (30→70%)" value={tRise * 1e9} unit="ns" sig={3} tone={tRise <= tRiseMax ? "good" : "bad"} />
         <Readout label="Allowed at this speed" value={tRiseMax * 1e9} unit="ns" sig={4} />
-        <Readout label="Time for this write" value={frame.t1 * bitTime * 1e6} unit="µs" sig={3} tone="accent" />
+        <Readout label="Time for this write" value={I2C_WRITE_CLOCKS * bitTime * 1e6} unit="µs" sig={3} tone="accent" />
       </>
     ) : (
       <>

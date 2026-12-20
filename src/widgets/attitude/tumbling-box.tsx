@@ -63,7 +63,7 @@ export default function TumblingBox({ axis: axis0 = 1, nudge: nudge0 = 1 }: { ax
       label: `ω${"₁₂₃"[k]} (axis of ${AXIS_NAME[k]} inertia)`,
       width: k === axis ? 2.4 : 1.6,
     }));
-    // Times at which the spin-axis component changes sign: each one is half a flip.
+    // Times at which the spin-axis component changes sign: each one is a flip, the box turning over through half a turn.
     const flips: number[] = [];
     for (let f = 1; f < frames.length; f++) {
       if (Math.sign(frames[f]!.w[axis]) !== Math.sign(frames[f - 1]!.w[axis])) flips.push(f / FPS);
@@ -106,7 +106,7 @@ export default function TumblingBox({ axis: axis0 = 1, nudge: nudge0 = 1 }: { ax
         <>
           The box is thrown spinning about one principal axis, tilted off it by the nudge. <strong>Press play for each axis in turn.</strong> About
           the axes of least and greatest inertia the spin only wobbles. About the middle one, <M>{"\\omega_2"}</M> (green) collapses and reverses:
-          the box flips, then flips back, for ever, while <M>{"\\mathbf L"}</M> never moves. Make the nudge smaller: the flip is delayed, not
+          the box flips, then flips back, forever, while <M>{"\\mathbf L"}</M> never moves. Make the nudge smaller: the flip is delayed, not
           prevented.
         </>
       }
@@ -117,7 +117,7 @@ export default function TumblingBox({ axis: axis0 = 1, nudge: nudge0 = 1 }: { ax
             value={stable ? `stable: wobbles at ${Math.sqrt(s).toFixed(2)} Ω` : `unstable: grows as exp(${Math.sqrt(-s).toFixed(2)} Ωt)`}
             tone={stable ? "good" : "bad"}
           />
-          <Readout label="Half-flips so far" value={`${flipsSoFar}`} tone={flipsSoFar > 0 ? "warn" : "default"} />
+          <Readout label="Flips so far" value={`${flipsSoFar}`} tone={flipsSoFar > 0 ? "warn" : "default"} />
           <Readout label="Kinetic energy" value={`${((100 * energy) / sim.T0).toFixed(2)} %`} />
           <Readout label={<M>{"|\\mathbf L|"}</M>} value={`${((100 * Lmag) / sim.L0).toFixed(2)} %`} />
         </>

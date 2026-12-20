@@ -301,7 +301,7 @@ export default function LogicPlayground({ mode: mode0 = "adder" }: { mode?: Mode
     note = osc
             ? "Released together, both gates flip at once every delay: the loop never settles."
             : invalid
-            ? "S = R = 1 is the 'forbidden' input: both outputs are forced to 0. Release both at once and see."
+            ? "S = R = 1 is the “forbidden” input: both outputs are forced to 0. Release both at once and see."
             : s
               ? "S = 1 sets Q to 1."
               : r

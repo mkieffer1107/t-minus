@@ -425,12 +425,12 @@ export type PartId = "stand" | "exhaust" | "turbine" | "bearingT" | "fuel" | "se
 
 export const PARTS: { id: PartId; name: string; about: string }[] = [
   { id: "exhaust", name: "Turbine exhaust duct", about: "carries the spent turbine gas away" },
-  { id: "turbine", name: "Turbine", about: "hot gas expands through the nozzle ring and drives the bladed wheel: all the shaft power comes from here" },
+  { id: "turbine", name: "Turbine", about: "hot gas expands through the nozzle ring and drives the bladed wheel; all the shaft power comes from here" },
   { id: "bearingT", name: "Turbine-end bearing", about: "a ball bearing that carries the shaft beside the turbine" },
-  { id: "fuel", name: "Fuel pump", about: "an impeller and volute that raise the kerosene by 330 bar; it is larger than the oxygen impeller because kerosene needs more head" },
+  { id: "fuel", name: "Fuel pump", about: "an impeller and volute that raise the kerosene by 330 bar; its impeller is larger than the oxygen one because kerosene needs more head" },
   { id: "seal", name: "Seal package", about: "labyrinth seals with a purge between them keep the kerosene and the oxygen apart; the toothed wheel here passes the speed pickup" },
   { id: "bearingP", name: "Pump-end bearing", about: "a ball bearing between the two pumps, cooled by the propellant" },
-  { id: "oxygen", name: "Oxygen pump", about: "the centrifugal impeller flings the oxygen into the volute, which collects it and slows it to pressure" },
+  { id: "oxygen", name: "Oxygen pump", about: "the centrifugal impeller flings the oxygen into the volute, which collects it and slows it, turning its speed into pressure" },
   { id: "inducer", name: "Inducer", about: "an axial screw ahead of the impeller that tolerates some cavitation and raises the pressure enough for the impeller" },
   { id: "inlet", name: "Inlet housing", about: "the bore that guides the oxygen onto the inducer, with the inlet flange and its bolt circle" },
   { id: "line", name: "Inlet line and gauges", about: "the feed from the tank, with the inlet pressure gauge; the discharge gauge sits on the oxygen pump's outlet" },

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Figure, M, Plot, Readout, Slider, clamp, type Series } from "../lib";
+import { Figure, M, Plot, Readout, Slider, clamp, formatNumber, type Series } from "../lib";
 import { payloadFor, split, starship } from "./_cap1-model";
 
 /**
@@ -53,8 +53,8 @@ export default function StarshipPayloadSensitivity({ dry: dry0 = 120, isp: isp0 
       readouts={
         <>
           <Readout label="Payload to orbit" value={payload > 0 ? payload.toFixed(0) : "none: Δv short"} unit={payload > 0 ? "t" : undefined} tone={payload > 0 ? "accent" : "bad"} />
-          <Readout label={<>Booster <M>{"\\Delta v"}</M></>} value={Math.round(s.dv1)} unit="m/s" />
-          <Readout label={<>Ship <M>{"\\Delta v"}</M></>} value={Math.round(s.dv2)} unit="m/s" />
+          <Readout label={<>Booster <M>{"\\Delta v"}</M></>} value={formatNumber(s.dv1, "int")} unit="m/s" />
+          <Readout label={<>Ship <M>{"\\Delta v"}</M></>} value={formatNumber(s.dv2, "int")} unit="m/s" />
           <Readout label="Payload lost per metric ton added to the booster" value={payload > 0 ? boosterCost / 10 : "—"} unit={payload > 0 ? "t" : undefined} sig={2} />
         </>
       }

@@ -40,7 +40,7 @@ const circuit: CircuitSpec = {
   goals: [
     {
       key: "opamp-gain-5",
-      label: "Set a gain of 5 (output amplitude 5× the input, ±5 %)",
+      label: "Set a gain of 5 (output amplitude 5× the input, ±5%)",
       test: (s) => {
         const a = s.probe("ain");
         const g = a > 0.01 ? s.probe("aout") / a : 0;

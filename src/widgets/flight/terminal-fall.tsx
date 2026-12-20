@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { C, Figure, G0, M, Plot, Readout, Slider, clamp, linspace } from "../lib";
+import { C, Figure, G0, M, Plot, Readout, Slider, clamp, formatNumber, linspace } from "../lib";
 import { RHO0, stdAir } from "./_atmo";
 
 const H0 = 60_000;
@@ -79,7 +79,7 @@ export default function TerminalFall({ beta: beta0 = 2700, speed = 1200 }: { bet
       }
       readouts={
         <>
-          <Readout label="Speed at the ground" value={run.vGround} unit="m/s" sig={3} tone="accent" />
+          <Readout label="Speed at the ground" value={formatNumber(run.vGround, run.vGround >= 999.5 ? "int" : "3")} unit="m/s" tone="accent" />
           <Readout label="Sea-level terminal velocity" value={vtSea} unit="m/s" sig={3} />
           <Readout label="Peak drag deceleration" value={`${run.peakG.toFixed(run.peakG < 10 ? 1 : 0)} g at ${(run.peakGAlt / 1000).toFixed(0)} km`} />
           <Readout label="Time to fall" value={run.time < 600 ? `${run.time.toFixed(0)} s` : `${(run.time / 60).toFixed(0)} min`} />
@@ -97,7 +97,7 @@ export default function TerminalFall({ beta: beta0 = 2700, speed = 1200 }: { bet
             unit="kg/m²"
             format={(v) => (v >= 1000 ? Math.round(v).toLocaleString("en-US") : String(Number(v.toPrecision(3))))}
           />
-          <Slider label="Speed at 60 km" value={v0} onChange={setV0} min={0} max={2000} step={50} unit="m/s" format={(v) => v.toFixed(0)} />
+          <Slider label="Speed at 60 km" value={v0} onChange={setV0} min={0} max={2000} step={50} unit="m/s" format={(v) => formatNumber(v, "int")} />
         </>
       }
     >
@@ -111,7 +111,7 @@ export default function TerminalFall({ beta: beta0 = 2700, speed = 1200 }: { bet
         ]}
         markers={[
           ...(speedsUp ? [{ x: run.vMax, y: run.vMaxAlt / 1000, color: C.accent2, label: "fastest: drag = weight" }] : []),
-          { x: run.vGround, y: 0, color: 1, label: `${Math.round(run.vGround)} m/s` },
+          { x: run.vGround, y: 0, color: 1, label: `${formatNumber(run.vGround, "int")} m/s` },
         ]}
       />
     </Figure>

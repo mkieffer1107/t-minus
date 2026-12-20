@@ -49,7 +49,7 @@ const Drawing = memo(function Drawing({ nodes }: { nodes: MutableRefObject<Nodes
       className="iso-svg"
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       role="img"
-      aria-label="A laser communication terminal with its cover off on an optical breadboard: a sectioned telescope on a two-axis gimbal, a fast steering mirror, a dichroic cube, a beam-splitter cube feeding a quad-cell tracking detector and a receive fiber, and the transmit laser. Across the bench a target card on a rail shows the beam's spot around a small ring that stands for the receiving telescope."
+      aria-label="A laser communication terminal with its cover off on an optical breadboard: a sectioned telescope on a two-axis gimbal, a fast steering mirror, a dichroic cube, a beam-splitter cube feeding a quadrant tracking detector and a receive fiber, and the transmit laser. Across the bench a target card on a rail shows the beam's spot around a small ring that stands for the receiving telescope."
       focusable="false"
     >
       <defs>
@@ -195,7 +195,7 @@ export default function LaserTerminal() {
         <>
           <Readout label="Divergence θ" value={shown.theta} />
           <Readout label="Spot diameter at range" value={shown.spot} />
-          <Readout label="Power on a 40 cm receiver" value={shown.fraction} tone="accent" />
+          <Readout label="Fraction of the beam on a 40 cm receiver" value={shown.fraction} tone="accent" />
           <Readout label={`Point-ahead, ${LINKS[link].vPerp.toFixed(1)} km/s`} value={shown.pointAhead} />
         </>
       }
@@ -216,11 +216,11 @@ export default function LaserTerminal() {
         <>
           A 1550 nm terminal with its cover off. Light from the partner enters the sectioned telescope, reflects from the
           primary and secondary mirrors, and leaves through the relay lens to the fast steering mirror; a beam-splitter cube
-          sends part of it to the quad-cell detector and the rest to the receive fiber, while the transmit laser joins the
+          sends part of it to the quadrant detector and the rest to the receive fiber, while the transmit laser joins the
           same path through the dichroic cube. The outgoing beam spreads at θ = λ/πw₀, with w₀ half the aperture, so the spot
           on the card shows its size against the small ring of a 40 cm receiving telescope (drawn far larger than to scale; the
           card's place on the rail stands for the range). A pointing error moves the spot by δ and costs 8.7(δ/θ)² dB; with
-          tracking on, the quad cell sees the error and the mirror tilts to remove it (both tilts greatly exaggerated). The
+          tracking on, the quadrant detector sees the error and the mirror tilts to remove it (both tilts greatly exaggerated). The
           point-ahead angle 2v⊥/c here uses v⊥ = {LINKS[link].vPerp.toFixed(1)} km/s, {LINKS[link].why}.
         </>
       }

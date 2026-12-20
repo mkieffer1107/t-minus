@@ -28,7 +28,7 @@ const circuit: CircuitSpec = {
   goals: [
     {
       key: "one-milliamp",
-      label: "Make exactly 1 mA flow (±5 %)",
+      label: "Make exactly 1 mA flow (±5%)",
       test: (s) => Math.abs(s.i("R1") - 1e-3) < 0.05e-3,
     },
   ],

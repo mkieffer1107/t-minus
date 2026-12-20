@@ -187,10 +187,11 @@ export default function Orbit3D({
       title="Six numbers, one orbit"
       caption={
         <>
-          <M>{"a"}</M> and <M>{"e"}</M> set the size and shape. The other three are rotations: <M>{"\\Omega"}</M> swings the
+          <M>{"a"}</M> and <M>{"e"}</M> set the size and shape. Three more are rotations: <M>{"\\Omega"}</M> swings the
           ascending node round the equator from the ♈︎ direction, <M>{"i"}</M> tilts the plane about the node line, and{" "}
           <M>{"\\omega"}</M> turns the ellipse within its plane. Drag the picture to look from another side, press play, and
-          watch the ground track: its highest latitude is the inclination, and each lap lands further west as the Earth turns.
+          watch the ground track: its highest latitude is the inclination (<M>{"180^\\circ - i"}</M> for a retrograde orbit),
+          and each lap lands further west as the Earth turns.
         </>
       }
       readouts={
@@ -274,10 +275,10 @@ export default function Orbit3D({
           <line key={`p${lat}`} x1={MAP.x} y1={my(lat * D2R)} x2={MAP.x + MAP.w} y2={my(lat * D2R)} stroke={C.grid} strokeWidth={lat === 0 ? 1.4 : 0.7} />
         ))}
         {[-60, -30, 0, 30, 60].map((lat) => (
-          <Label key={`l${lat}`} x={MAP.x - 6} y={my(lat * D2R)} anchor="end" size={10} color={C.faint}>{`${lat}°`}</Label>
+          <Label key={`l${lat}`} x={MAP.x - 6} y={my(lat * D2R)} anchor="end" size={10} color={C.faint}>{`${fx(lat, 0)}°`}</Label>
         ))}
         {[-180, -90, 0, 90, 180].map((lon) => (
-          <Label key={`o${lon}`} x={mx(lon * D2R)} y={MAP.y + MAP.h + 12} size={10} color={C.faint}>{`${lon}°`}</Label>
+          <Label key={`o${lon}`} x={mx(lon * D2R)} y={MAP.y + MAP.h + 12} size={10} color={C.faint}>{`${fx(lon, 0)}°`}</Label>
         ))}
         {maxLat > 0.5 && (
           <>

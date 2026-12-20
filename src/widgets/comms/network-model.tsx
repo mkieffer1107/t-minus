@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useRef, useState, type KeyboardEvent, type MutableRefObject, type PointerEvent as ReactPointerEvent } from "react";
-import { Button, Figure, Readout, Segmented, Slider } from "../lib";
+import { Button, Figure, Readout, Segmented, Slider, formatNumber } from "../lib";
 import { G, follow, useInView, useLoop, useStillness, type Flat, type Point3 } from "../lib/iso";
 import {
   ART,
@@ -32,7 +32,7 @@ import {
   subPath,
   vertexOf,
 } from "./_network-model-geometry";
-import { GATEWAYS, LAMBDA_C, PASS, RATE, SPACING, routeOf, servingOf, wrapPhase, type GatewayKey, type Route } from "./_network-model-truth";
+import { GATEWAYS, HANDOVER, LAMBDA_C, PASS, RATE, SPACING, routeOf, servingOf, wrapPhase, type GatewayKey, type Route } from "./_network-model-truth";
 
 /**
  * A satellite internet system as a tabletop model: a house with a flat user terminal, satellites hanging from an
@@ -64,7 +64,8 @@ const fade = (th: number) => {
   return u * u * (3 - 2 * u);
 };
 const satPoint = (theta: number, local: Point3) => add(satPin(theta), local);
-const fmt = (v: number, digits = 1) => v.toFixed(digits).replace("-", "−");
+/** Fixed decimals with a real minus sign, and never "−0.0". */
+const fmt = (v: number, digits = 1) => formatNumber(v, `.${digits}f`);
 
 interface Leg {
   points: Flat[];
@@ -475,9 +476,10 @@ export default function NetworkModel() {
       caption={
         <>
           A museum model of one orbital plane passing straight over the terminal at 550 km (heights are not to scale, and the
-          satellites run {SPEED} times faster than the sky). The two stops on the rail mark the 25° elevation mask, so each
-          satellite serves the house for about {Math.round(PASS / 10) * 10} s before a handover. Drag the satellites or step them
-          with the arrow keys and follow the lit packet: with the gateway near it usually goes up and straight down, and with the
+          satellites run {SPEED} times faster than the sky). The two stops on the rail mark the 25° elevation mask. Each satellite
+          stays above it for about {Math.round(PASS / 10) * 10} s, and the next one follows {Math.round(HANDOVER / 10) * 10} s
+          behind, so it has already risen when the old one sets and the terminal hands over. Drag the satellites or step them
+          with the arrow keys and follow the lit packet: with the gateway near, it usually goes up and straight down, and with the
           gateway at {GATEWAYS.far.toLocaleString("en-US")} km it must first cross one or two laser links. The same ground
           distance by fiber (a cable 1.3 times the straight line, light at 0.67c) would take {shown.fiber}.
         </>

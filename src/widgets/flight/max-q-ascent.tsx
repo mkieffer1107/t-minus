@@ -80,7 +80,7 @@ export default function MaxQAscent({ tw: tw0 = 1.4 }: { tw?: number }) {
           The rocket climbs straight up through an exponential atmosphere (<M>{"H = 8.5\\,\\text{km}"}</M>). With{" "}
           <strong>constant acceleration</strong>, change the thrust-to-weight ratio and watch the altitude of Max-Q: it does not move.
           Switch to a <strong>real rocket</strong>, whose acceleration grows as it burns propellant, and the peak comes higher and
-          harder. Then throttle down through the bucket and see how much of the peak a small thrust cut removes.
+          harder. Then throttle down between 4 and 15 km and see how much of the peak a small thrust cut removes.
         </>
       }
       readouts={
@@ -122,7 +122,7 @@ export default function MaxQAscent({ tw: tw0 = 1.4 }: { tw?: number }) {
         x={{ domain: [0, T_END] }}
         y={{ label: "Dynamic pressure q (kPa)", domain: [0, 60] }}
         series={[
-          { points: run.q, color: 1, fill: true, label: bucketOn ? "with the throttle bucket" : "dynamic pressure" },
+          { points: run.q, color: 1, fill: true, label: bucketOn ? "throttled from 4 to 15 km" : "dynamic pressure" },
           ...(full ? [{ points: full.q, color: C.faint, dashed: true, label: "full throttle" }] : []),
         ]}
         bands={run.bucket ? [{ x0: run.bucket[0], x1: run.bucket[1], color: 2, label: "throttled" }] : undefined}

@@ -51,7 +51,8 @@ export default function SuicideBurnLander({ vehicle = "falcon" }: { vehicle?: Wh
   const run = useMemo(() => land(L, hIgn, p), [L, hIgn, p]);
   const idealRun = useMemo(() => (Number.isFinite(ideal.d) ? land(L, ideal.d, p) : null), [L, ideal.d, p]);
   const tw = (L.Fmax * p) / (L.mIgn * G0);
-  const twMinLand = (L.Fmax * L.minThrottle) / (L.mDry * G0);
+  // The caption's sentence is about the Falcon 9 stage whichever vehicle is selected.
+  const twMinLand = (FALCON.Fmax * FALCON.minThrottle) / (FALCON.mDry * G0);
   const verdict = describe(run, L, tw);
   // Fit the altitude axis to the burn being shown, in coarse steps so it does not twitch while dragging.
   const hTop = Math.min(cfg.hMax * 1.15, niceCeil(1.2 * Math.max(hIgn, Number.isFinite(ideal.d) ? ideal.d : 0)));
@@ -66,7 +67,7 @@ export default function SuicideBurnLander({ vehicle = "falcon" }: { vehicle?: Wh
           Then lower the throttle: the ideal altitude rises and the burn costs more propellant. The Falcon 9 stage cannot hover
           even at minimum throttle (<M>{`F_{min}/W = ${twMinLand.toFixed(2)}`}</M> near empty), so stopping high is fatal; the
           test rocket (here {HOPPER.mIgn.toLocaleString("en-US")} kg at ignition, {HOPPER.mIgn - HOPPER.mDry} kg of propellant left)
-          can hover, so stopping high only wastes propellant.
+          can hover, so stopping high wastes propellant, and stopping too high runs its tanks dry before it gets down.
         </>
       }
       readouts={

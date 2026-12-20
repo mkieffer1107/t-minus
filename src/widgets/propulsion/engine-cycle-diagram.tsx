@@ -157,10 +157,10 @@ const CYCLES: Record<CycleId, Cycle> = {
     engine: "RS-25 (hydrolox)",
     pcBar: 206,
     pcText: "≈ 206 bar",
-    drive: "fuel-rich preburner (all the fuel)",
+    drive: "fuel-rich preburner (most of the fuel)",
     exhaust: "into the main chamber",
     closed: "closed",
-    note: "Nearly all the fuel and a little oxygen burn in the preburner; the turbine exhaust is still fuel, so it is injected and burned. RS-25 has two preburners, one per turbopump.",
+    note: "Most of the fuel and a little oxygen burn in the preburner; the turbine exhaust is still fuel-rich, so it is injected and burned. RS-25 has two preburners, one per high-pressure turbopump.",
     pumps: true,
     shaft: "single",
     burners: [{ x: 320, label: "PB", kind: "fgas" }],
@@ -210,7 +210,7 @@ const CYCLES: Record<CycleId, Cycle> = {
     drive: "two preburners: fuel-rich and oxygen-rich",
     exhaust: "both into the main chamber, as gas",
     closed: "closed",
-    note: "All the fuel drives the fuel turbopump, all the oxygen drives the oxygen turbopump. Huge turbine flow means cooler turbines; both propellants arrive as hot gas. Routing simplified.",
+    note: "Nearly all the fuel drives the fuel turbopump and nearly all the oxygen drives the oxygen turbopump; the little left of each burns in the other preburner. With all the propellant passing through a turbine, the turbines run cooler, and both propellants arrive as hot gas. Routing simplified.",
     pumps: true,
     shaft: "split",
     burners: [
@@ -241,7 +241,7 @@ const CYCLES: Record<CycleId, Cycle> = {
     drive: "hydrogen heated in the cooling jacket",
     exhaust: "into the main chamber",
     closed: "closed",
-    note: "No preburner at all: waste heat from the chamber boils and warms the hydrogen, which spins the turbine before being injected. Limited by how much heat the walls can pick up.",
+    note: "No preburner at all: waste heat from the chamber turns the hydrogen into a warm gas, which spins the turbine before being injected. Limited by how much heat the walls can pick up.",
     pumps: true,
     shaft: "single",
     burners: [],
@@ -262,7 +262,7 @@ const CYCLES: Record<CycleId, Cycle> = {
     engine: "Rutherford (kerolox)",
     pcBar: null,
     pcText: "not widely published",
-    drive: "battery-powered electric motors",
+    drive: "no turbine: battery-powered motors",
     exhaust: "no turbine",
     closed: "n/a",
     note: "Batteries drive brushless motors on each pump. Simple and easy to control, but battery mass grows with power × burn time, so it only pays off for small engines.",
@@ -335,7 +335,7 @@ function Turbine({ x, y = 150 }: { x: number; y?: number }) {
 function Diagram({ c }: { c: Cycle }) {
   const kinds = Array.from(new Set(c.flows.map((f) => f.kind)));
   return (
-    <Svg width={640} height={400} label={`Schematic flow diagram of a ${c.label.toLowerCase()} engine cycle`}>
+    <Svg width={640} height={400} label={`Schematic flow diagram of the ${c.label.toLowerCase()} engine cycle`}>
       {/* tanks */}
       <rect x={60} y={20} width={90} height={70} rx={10} fill={C.surface2} stroke={C.s1} strokeWidth={1.8} />
       <Label x={105} y={59} size={12} bold color={C.s1}>
@@ -452,7 +452,7 @@ function Diagram({ c }: { c: Cycle }) {
         {c.shaft === "motor" ? "FP/OP pumps · M motors" : c.pumps ? "FP/OP pumps · T turbine" : ""}
       </Label>
       <Label x={470} y={282 + kinds.length * 18} anchor="start" size={10} color={C.faint}>
-        {c.burners.length > 0 ? (c.label === "Gas generator" ? "GG gas generator" : "PB preburner") : ""}
+        {c.burners.length > 1 ? "FPB/OPB preburners" : c.burners.length > 0 ? (c.label === "Gas generator" ? "GG gas generator" : "PB preburner") : ""}
       </Label>
     </Svg>
   );

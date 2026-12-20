@@ -6,6 +6,8 @@
  * Pure functions only: the drawing and the read-outs both come from here.
  */
 
+import { ALT, CROSSLINK_KM, MU, PER_PLANE, R_E } from "./_network-model-truth";
+
 export const LAMBDA = 1.55e-6;
 export const C = 299_792_458;
 /** The receiving telescope of the lesson's lunar example, 40 cm across. */
@@ -24,16 +26,25 @@ export interface Link {
   why: string;
 }
 
-/** Neighbours in one plane of the lesson's shell: 550 km, 22 satellites per plane. */
-const R_SHELL = 6378.137 + 550;
-const V_SHELL = Math.sqrt(398_600.4418 / R_SHELL);
-const PHI = (2 * Math.PI) / 22;
+/**
+ * Neighbours in one plane of the satellite-networks lesson's shell, the same shell as the network-model figure:
+ * 550 km, 22 satellites per plane. The crosslink is the straight chord between them, which is the path the light takes.
+ */
+const R_SHELL = R_E + ALT;
+const V_SHELL = Math.sqrt(MU / R_SHELL);
+const PHI = (2 * Math.PI) / PER_PLANE;
 /** Two satellites on one circular orbit: their relative velocity is perpendicular to the chord, 2 v sin(phi/2). */
 const ISL_V = 2 * V_SHELL * Math.sin(PHI / 2);
 
 export const LINKS: Record<LinkKey, Link> = {
   leo: { key: "leo", label: "Ground to LEO", km: 1_000, vPerp: 7.6, why: "a low satellite crossing the sky" },
-  isl: { key: "isl", label: "LEO crosslink", km: 1_977, vPerp: ISL_V, why: "two neighbors in one orbital plane, 2v sin(φ/2)" },
+  isl: {
+    key: "isl",
+    label: "LEO crosslink",
+    km: CROSSLINK_KM,
+    vPerp: ISL_V,
+    why: `2v sin(φ/2) for two neighbors φ = ${((PHI * 180) / Math.PI).toFixed(1)}° apart in one orbital plane, each moving at v = ${V_SHELL.toFixed(1)} km/s`,
+  },
   geo: { key: "geo", label: "Ground to GEO", km: 40_000, vPerp: 2.6, why: "a geostationary relay's 3.07 km/s less the ground's 0.46 km/s" },
   moon: { key: "moon", label: "Earth to Moon", km: 384_400, vPerp: 1.0, why: "about the Moon's orbital speed" },
 };

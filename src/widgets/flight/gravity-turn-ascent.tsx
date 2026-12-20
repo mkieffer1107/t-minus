@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { C, Figure, M, Plot, Readout, Slider } from "../lib";
+import { C, Figure, M, Plot, Readout, Slider, formatNumber } from "../lib";
 import { T_KICK, simulateAscent } from "./_flight2-ascent";
 
 /**
@@ -22,7 +22,10 @@ export default function GravityTurnAscent({ kick: kick0 = 1.0, payload: payload0
   const crashed = run.end.h < 30;
   const mecoReached = run.meco !== run.end;
   const km = (h: number) => Math.max(0, h).toFixed(0);
-  const verdict = crashed ? "falls back" : run.perigee > 100 ? "orbit" : run.perigee > -50 ? "skims the air" : "suborbital";
+  // A perigee between 80 and 100 km only skims the thin top of the air. Below 80 km a body at orbital speed is in the
+  // hottest part of a reentry (at 40 km the dynamic pressure is several times Max-Q), and under the ground it hits:
+  // either way it comes down on its first pass, so it is suborbital.
+  const verdict = crashed ? "falls back" : run.perigee > 100 ? "orbit" : run.perigee > 80 ? "skims the air" : "suborbital";
   const tone = crashed ? "bad" : run.perigee > 100 ? "good" : "warn";
   const maxH = Math.max(150, ...run.path.map((p) => p.h)) * 1.05;
 
@@ -40,9 +43,9 @@ export default function GravityTurnAscent({ kick: kick0 = 1.0, payload: payload0
       readouts={
         <>
           <Readout label="Stage 1 cutoff" value={mecoReached ? `${km(run.meco.h)} km · ${(run.meco.v / 1000).toFixed(2)} km/s` : "never: hits the ground"} tone={mecoReached ? "default" : "bad"} />
-          <Readout label={<>Path angle at cutoff</>} value={mecoReached ? run.meco.gamma.toFixed(0) : "—"} unit={mecoReached ? "°" : undefined} />
+          <Readout label={<>Path angle at cutoff</>} value={mecoReached ? formatNumber(run.meco.gamma, ".0f") : "—"} unit={mecoReached ? "°" : undefined} />
           <Readout label="End of burn" value={`${km(run.end.h)} km · ${(run.end.v / 1000).toFixed(2)} km/s`} />
-          <Readout label="Perigee" value={run.perigee > -100 ? run.perigee.toFixed(0) : "underground"} unit={run.perigee > -100 ? "km" : undefined} tone={tone} />
+          <Readout label="Perigee" value={run.perigee > -100 ? formatNumber(run.perigee, ".0f") : "underground"} unit={run.perigee > -100 ? "km" : undefined} tone={tone} />
           <Readout label="Result" value={verdict} tone={tone} />
         </>
       }

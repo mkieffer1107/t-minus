@@ -42,7 +42,7 @@ export default function AtmosphereProfile({ altitude = 12, scaleHeight = 7 }: { 
       caption={
         <>
           Slide the <strong>altitude</strong> to read off the standard atmosphere. Then tune the <strong>scale height</strong>:
-          about 8.5 km hugs the density curve through the lowest 15 km, about 7 km is the best single number up to 80 km. No one
+          about 8.5 km hugs the density curve through the lowest 15 km, and about 7 km is the best single number up to 80 km. No one
           value fits everywhere, because the temperature on the right is not constant.
         </>
       }

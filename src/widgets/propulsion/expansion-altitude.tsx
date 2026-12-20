@@ -12,6 +12,12 @@ const SEP = 0.35;
 
 const fmtKPa = (p: number) => (p >= 10_000 ? (p / 1000).toFixed(0) : p >= 1000 ? (p / 1000).toFixed(1) : (p / 1000).toFixed(2));
 
+/** Ideally expanded while pₑ is within about 10% of pₐ (|ln(pₑ/pₐ)| < 0.1). The read-out and the drawing's note both use this. */
+function expansionOf(pe: number, pa: number): "ideally expanded" | "underexpanded" | "overexpanded" {
+  const ratio = pe / Math.max(pa, 1e-6);
+  return Math.abs(Math.log(ratio)) < 0.1 ? "ideally expanded" : ratio > 1 ? "underexpanded" : "overexpanded";
+}
+
 /**
  * One nozzle, many altitudes: the expansion ratio fixes the exit pressure, the altitude fixes the
  * ambient pressure, and the mismatch sets the thrust coefficient and the shape of the plume.
@@ -26,14 +32,7 @@ export default function ExpansionAltitude({ eps: eps0 = 16, altitude = 0 }: { ep
   const cf = thrustCoefficient(noz, eps, pa / PC);
   const isp = (CSTAR * cf) / G0;
   const separated = pe < SEP * pa;
-  const ratio = pe / Math.max(pa, 1e-6);
-  const state = separated
-    ? "separated"
-    : Math.abs(Math.log(ratio)) < 0.1
-      ? "ideal"
-      : ratio > 1
-        ? "underexpanded"
-        : "overexpanded";
+  const state = separated ? "separated" : expansionOf(pe, pa);
 
   const { curve, envelope, sepTop } = useMemo(() => {
     const hs = linspace(0, 80, 161);
@@ -72,7 +71,7 @@ export default function ExpansionAltitude({ eps: eps0 = 16, altitude = 0 }: { ep
             label={separated ? <><M>{"I_{sp}"}</M> if it flowed full</> : <>Ideal <M>{"I_{sp}"}</M>, {state}</>}
             value={isp > 0 ? Math.round(isp).toString() : "—"}
             unit="s"
-            tone={separated ? "bad" : state === "ideal" ? "good" : "default"}
+            tone={separated ? "bad" : state === "ideally expanded" ? "good" : "default"}
           />
         </>
       }
@@ -154,6 +153,7 @@ function PlumeView({ eps, pe, pa }: { eps: number; pe: number; pa: number }) {
   }
   const plume = `M${top.join(" L")} L${bot.join(" L")} Z`;
   const diamonds = q < -0.05 || (q > 0.05 && q < 1.6) ? Math.floor(Lp / lam) : 0;
+  const expansion = expansionOf(pe, pa);
 
   return (
     <Svg width={W} height={H} label="Rocket nozzle with a schematic exhaust plume whose shape depends on exit and ambient pressure">
@@ -186,7 +186,7 @@ function PlumeView({ eps, pe, pa }: { eps: number; pe: number; pa: number }) {
         </>
       )}
       <Label x={W - 6} y={14} anchor="end" size={11.5} color={C.muted}>
-        {pe > pa * 1.1 ? "pₑ > pₐ: underexpanded" : pe < pa * 0.9 ? "pₑ < pₐ: overexpanded" : "pₑ ≈ pₐ: ideally expanded"}
+        {expansion === "underexpanded" ? "pₑ > pₐ: underexpanded" : expansion === "overexpanded" ? "pₑ < pₐ: overexpanded" : "pₑ ≈ pₐ: ideally expanded"}
       </Label>
     </Svg>
   );

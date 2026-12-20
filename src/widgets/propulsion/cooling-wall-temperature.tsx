@@ -78,7 +78,7 @@ export default function CoolingWallTemperature({ material: mat0 = "copper" }: { 
           <Readout label={<>Heat flux <M>{"q"}</M></>} value={(s.q / 1e6).toFixed(1)} unit="MW/m²" tone="accent" />
           <Readout label="Gas-side wall" value={Math.round(s.Twg)} unit="K" tone={over ? "bad" : "good"} />
           <Readout label="Coolant-side wall" value={Math.round(s.Twc)} unit="K" />
-          <Readout label="ΔT across gas film" value={`${Math.round(100 * s.shareGas)}%`} />
+          <Readout label="Gas film's share of the drop" value={`${Math.round(100 * s.shareGas)}%`} />
         </>
       }
       controls={

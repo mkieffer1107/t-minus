@@ -141,7 +141,7 @@ export default function LqrPitchDesigner({
       <Plot
         height={170}
         x={{ label: "real part (1/s)", domain: [xLo, 4] }}
-        y={{ label: "imag (1/s)", domain: [-yHi, yHi] }}
+        y={{ label: "imaginary part (1/s)", domain: [-yHi, yHi] }}
         series={[
           { points: openDots, scatter: true, color: C.faint, width: 5, label: "open-loop poles ±√μα" },
           { points: poleDots, scatter: true, color: 1, width: 5, label: "closed-loop poles" },

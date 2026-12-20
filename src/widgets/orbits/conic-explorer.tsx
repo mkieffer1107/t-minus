@@ -134,7 +134,7 @@ export default function ConicExplorer({ e: e0 = 0.5, rp: rp0 = 8000, mode = "sha
         </>
       }
     >
-      <Svg width={W} height={H} label={`A ${kind} orbit around the Earth with eccentricity ${e.toFixed(2)}`}>
+      <Svg width={W} height={H} label={`An orbit around the Earth with eccentricity ${e.toFixed(2)} (${kind})`}>
         <defs>
           <clipPath id={clipId}>
             <rect x={0} y={0} width={W} height={H} />

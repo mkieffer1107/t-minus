@@ -506,7 +506,7 @@ export function simulate(P: AscentParams, opt: PhysicsOptions = {}): Flight {
     const out = (f.phase === 3 && s[IX.p2]! <= 0) || (opt.firstStageOnly && f.phase !== 1);
     if (out) {
       end = "burnout";
-      events.push({ key: "burnout", label: opt.firstStageOnly ? "Burnout" : "S2 burnout", t });
+      events.push({ key: "burnout", label: opt.firstStageOnly ? "Burnout" : "Stage 2 burnout", t });
       break;
     }
     if (t > 1500) break;

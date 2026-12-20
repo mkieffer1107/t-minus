@@ -55,16 +55,16 @@ export function uartFrame(byte: number): Frame {
   changes.push([10, 1]);
   const slots: Slot[] = [
     { t0: 0, t1: 1, label: "idle", desc: "Idle: with nothing to send, the line rests high (logic 1)." },
-    { t0: 1, t1: 2, label: "S", bit: 0, desc: "Start bit: the falling edge tells the receiver a byte is coming and starts its bit timer." },
+    { t0: 1, t1: 2, label: "S", bit: 0, desc: "Start bit: the falling edge tells the receiver a byte is coming and starts its bit timer. Most receivers look again half a bit later, to check that the line is still low and the edge wasn't a glitch." },
   ];
   for (let i = 0; i < 8; i++) {
     slots.push({
-      t0: 2 + i, t1: 3 + i, label: `b${i}`, bit: bitOf(byte, i),
+      t0: 2 + i, t1: 3 + i, label: `D${i}`, bit: bitOf(byte, i),
       desc: `Data bit ${i}${i === 0 ? " (least significant, sent first)" : i === 7 ? " (most significant, sent last)" : ""} = ${bitOf(byte, i)}. The receiver samples it in the middle of the bit, timed from the start edge.`,
     });
   }
   slots.push({ t0: 10, t1: 11, label: "P", bit: 1, desc: "Stop bit: the line goes back high for at least one bit, so the next start edge can be seen." });
-  slots.push({ t0: 11, t1: 12, label: "idle", desc: "Idle again. 10 bit periods carried 8 bits of data: 80 % efficiency." });
+  slots.push({ t0: 11, t1: 12, label: "idle", desc: "Idle again. 10 bit periods carried 8 bits of data: 80% efficiency." });
   return {
     lines: [{ name: "TX → RX", segs: toSegments(changes, 12), samples: [1.5, ...Array.from({ length: 8 }, (_, i) => 2.5 + i), 10.5] }],
     slots,
@@ -108,7 +108,7 @@ export function i2cFrame(byte: number, address = 0x68): Frame {
   sda.push([e + 0.08, 0], [e + 0.75, 1]);
   scl.push([e + 0.5, 1]);
   slots.push({ t0: e, t1: e + 1, label: "P", desc: "STOP: SDA rises while SCL is high. The bus is free again." });
-  slots.push({ t0: e + 1, t1: e + 1.5, label: "", desc: "Idle. 20 clock periods moved one byte of data: 9 clocks of address, 9 of data, plus START and STOP." });
+  slots.push({ t0: e + 1, t1: e + 1.5, label: "", desc: "Idle. About 20 clock periods moved one byte of data: 9 clocks for the address, 9 for the data, and about one each for START and STOP." });
   return {
     lines: [
       { name: "SCL", segs: toSegments(scl, e + 1.5), openDrain: true },

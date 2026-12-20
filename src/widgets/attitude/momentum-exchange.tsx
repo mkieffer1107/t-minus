@@ -96,7 +96,7 @@ function readings(s: State) {
   else
     slew = `${Math.min(s.t - s.slewFrom, 999).toFixed(0)} of ${s.slewPredicted.toFixed(1)} s`;
   return {
-    body: `${deg.toFixed(1)}° · ${signed(Math.abs(rate) < 0.005 ? 0 : rate, 2)}°/s`,
+    body: `${deg.toFixed(1).replace("-", "−")}° · ${signed(Math.abs(rate) < 0.005 ? 0 : rate, 2)}°/s`,
     wheel: `${Math.abs(rpm) < 5 ? "0" : signed(Math.round(rpm / 10) * 10, 0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")} rpm · ${pct}%`,
     momentum: `${n2(s.h)} ${I_BODY * s.omega < -0.005 ? "−" : "+"} ${n2(Math.abs(I_BODY * s.omega))} = ${n2(totalOf(s))}`,
     slew,
@@ -396,7 +396,7 @@ export default function MomentumExchange() {
         max={180}
         step={5}
         unit="°"
-        format={(v) => v.toFixed(0)}
+        format={(v) => v.toFixed(0).replace("-", "−")}
       />
       <div style={BUTTONS}>
         <Button

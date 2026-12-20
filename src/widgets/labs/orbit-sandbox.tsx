@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   Arrow, Button, C, ControlRow, DEG, Figure, Label, M, Readout, Segmented, Slider, Svg, Toggle,
-  hohmann, pathFrom, useAnimationFrame, useLab,
+  formatNumber, hohmann, pathFrom, useAnimationFrame, useLab,
 } from "../lib";
 import { applyBurn, burnVector, conicPath, elements, fmtDuration, fmtInt, lvlh, radius, speed, type BurnDir } from "./_orbit-core";
 import {
@@ -237,7 +237,7 @@ export default function OrbitSandbox({
           text: `✓ Circular at ${fmtInt(zT)} km. Your Δv ${fmtDv(done.dvAtDone)} m/s vs ideal ${fmtDv(ideal.total)} m/s (${
             Math.abs(done.dvAtDone / ideal.total - 1) < 0.0005
               ? "a match"
-              : `${done.dvAtDone >= ideal.total ? "+" : "−"}${(Math.abs(done.dvAtDone / ideal.total - 1) * 100).toFixed(1)}%`
+              : `${done.dvAtDone >= ideal.total ? "+" : "−"}${formatNumber(Math.abs(done.dvAtDone / ideal.total - 1) * 100, ".1f")}%`
           })`,
           color: done.eff ? C.good : C.warn,
         }
@@ -301,7 +301,7 @@ export default function OrbitSandbox({
         <Label x={IW / 2 + 8} y={12} anchor="start" size={11} color={C.faint}>R-bar · up (away from Earth)</Label>
         <Label x={10} y={14} anchor="start" size={11} color={C.muted}>Seen from the target</Label>
         <Label x={10} y={IH - 14} anchor="start" size={11} color={C.muted} mono>
-          {`range ${fmtKm(rel.range)} · relative speed ${rel.speed < 100 ? rel.speed.toFixed(2) : fmtInt(rel.speed)} m/s`}
+          {`range ${fmtKm(rel.range)} · relative speed ${rel.speed < 100 ? formatNumber(rel.speed, ".2f") : fmtInt(rel.speed)} m/s`}
         </Label>
         <line x1={IW - 14 - bar * kk} y1={IH - 14} x2={IW - 14} y2={IH - 14} stroke={C.muted} strokeWidth={1.5} />
         <Label x={IW - 14 - (bar * kk) / 2} y={IH - 26} size={10} color={C.muted} mono>{fmtKm(bar)}</Label>
@@ -310,7 +310,7 @@ export default function OrbitSandbox({
   }
 
   const zpTone = zp < 150e3 ? "bad" : "default";
-  const energyText = `${el.energy < 0 ? "−" : ""}${Math.abs(el.energy / 1e6).toFixed(4)}`;
+  const energyText = formatNumber(el.energy / 1e6, ".4f");
 
   return (
     <Figure
@@ -321,7 +321,7 @@ export default function OrbitSandbox({
           <Readout label={<>Periapsis <M>{"z_p"}</M></>} value={fmtKm(zp)} tone={zpTone} />
           <Readout label={<>Apoapsis <M>{"z_a"}</M></>} value={Number.isFinite(za) ? fmtKm(za) : "escape"} />
           <Readout label="Period" value={fmtDuration(el.period)} />
-          <Readout label="Speed" value={(speed(s) / 1000).toFixed(3)} unit="km/s" />
+          <Readout label="Speed" value={formatNumber(speed(s) / 1000, ".3f")} unit="km/s" />
           <Readout label={<>Energy <M>{"\\varepsilon"}</M></>} value={energyText} unit="MJ/kg" />
           <Readout label="Δv used" value={fmtDv(sim.dvUsed)} unit="m/s" tone="accent" />
           {mission === "hohmann" && <Readout label="Ideal Hohmann" value={fmtDv(ideal.total)} unit="m/s" tone={done.hoh ? (done.eff ? "good" : "warn") : "default"} />}
@@ -474,7 +474,7 @@ export default function OrbitSandbox({
             {`h = ${fmtInt(el.h / 1e6)} km²/s`}
           </Label>
           <Label x={W - 12} y={H - 14} anchor="end" size={11} mono color={drift > 1e-6 ? C.warn : C.faint}>
-            {`energy drift since last burn: ${drift < 1e-12 ? "< 1e-12" : drift.toExponential(1)}`}
+            {`energy drift since last burn: ${drift < 1e-12 ? "< 10⁻¹²" : formatNumber(drift, "e1")}`}
           </Label>
           <Label x={12} y={H - 14} anchor="start" size={11} mono color={C.faint}>
             {`t = ${fmtDuration(sim.t)} · ${warp === 0 ? "paused" : `${warp}×`}`}

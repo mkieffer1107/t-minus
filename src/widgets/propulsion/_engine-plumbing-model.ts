@@ -8,7 +8,10 @@
 
 export type CycleId = "pressure" | "gg" | "expander" | "orsc" | "frsc" | "ffsc";
 
-/** What is in a pipe. Hot gas is named by the propellant it carries in excess. */
+/**
+ * What is in a pipe. `fuelGas` is fuel that has cooled the chamber on its way out of the jacket, no longer the cold
+ * liquid that went in. Hot gas is named by the propellant it carries in excess.
+ */
 export type Fluid = "fuel" | "ox" | "fuelGas" | "fuelRich" | "oxRich" | "helium";
 
 /** Places propellant can be: the flow graph's nodes. */
@@ -177,7 +180,7 @@ export const CYCLES: Record<CycleId, Cycle> = {
     steps: [
       [[0], ["fuelTank", "fuelPump"], "Kerosene runs from a tank at a few bar into the fuel pump."],
       [[1, 2], ["fuelPump", "mainFuelValve", "jacket", "injector"], "The pump raises it to well above the chamber pressure. It passes the main fuel valve, enters the cooling jacket at the bottom of the nozzle, climbs the wall and reaches the injector."],
-      [[3, 4], ["oxTank", "oxPump", "mainOxValve", "injector"], "Liquid oxygen goes from its tank through the oxygen pump and the main oxygen valve straight to the injector."],
+      [[3, 4], ["oxTank", "oxPump", "mainOxValve", "injector"], "Liquid oxygen goes from its tank through the oxygen pump and the main oxidizer valve straight to the injector."],
       [[5, 6], ["fuelPump", "oxPump", "gasGenerator"], "Two small taps take a few percent of both propellants to the gas generator, which burns them very fuel-rich so the gas stays cool enough for the turbine blades."],
       [[7], ["gasGenerator", "turbine", "shaft"], "The gas spins the turbine, and one shaft turns both pumps."],
       [[8], ["turbine"], "Its pressure spent, the turbine gas cannot enter the chamber. It is thrown overboard through the duct beside the nozzle, at a poor specific impulse: an open cycle."],
@@ -211,7 +214,7 @@ export const CYCLES: Record<CycleId, Cycle> = {
       [[2], ["jacket"], "The heat the wall would otherwise suffer turns the hydrogen into a warm gas at high pressure, which rises to the turbine. There is no combustion before the main chamber."],
       [[3], ["turbine", "shaft", "injector"], "The gas spins the turbine, which drives both pumps, and then goes on into the injector. Nothing is thrown away: a closed cycle."],
       [[4, 5], ["oxTank", "oxPump", "mainOxValve", "injector"], "Liquid oxygen is pumped straight to the injector."],
-      [[6], ["injector", "chamber", "nozzle"], "The turbine power is set by the heat the walls pick up, which grows more slowly than the engine: closed expanders stay near 100 to 200 kN."],
+      [[6], ["injector", "chamber", "nozzle"], "The turbine power is set by the heat the walls pick up, which grows more slowly than the engine: closed expanders stay small, at most about 100 to 200 kN."],
     ],
     caption: "No preburner at all: the hydrogen is warmed by the chamber wall, drives the turbine and is then burned.",
   }),
@@ -245,7 +248,7 @@ export const CYCLES: Record<CycleId, Cycle> = {
       [[6, 7], ["preburner", "turbine", "shaft", "injector"], "The gas spins the turbine and then flows down into the injector, still mostly oxygen."],
       [[8], ["injector", "chamber", "nozzle"], "It burns with the rest of the kerosene at about 260 bar (RD-180). Nothing is dumped: a closed cycle."],
     ],
-    caption: "All the oxygen passes through the preburner and the turbine on its way to the chamber; the fuel only cools the wall.",
+    caption: "All the oxygen passes through the preburner and the turbine on its way to the chamber; most of the fuel goes through the cooling jacket instead.",
   }),
   frsc: cycle({
     id: "frsc",
@@ -262,7 +265,7 @@ export const CYCLES: Record<CycleId, Cycle> = {
     links: [
       { from: "fuelTank", to: "fuelPump", fluid: "fuel", pipe: "feed-fuel" },
       { from: "fuelPump", to: "jacket", fluid: "fuel", pipe: "fuel-down", via: ["mainFuelValve"] },
-      { from: "jacket", to: "preburner", fluid: "fuel", pipe: "riser-pb" },
+      { from: "jacket", to: "preburner", fluid: "fuelGas", pipe: "riser-pb" },
       { from: "oxTank", to: "oxPump", fluid: "ox", pipe: "feed-ox" },
       { from: "oxPump", to: "injector", fluid: "ox", pipe: "ox-down", via: ["mainOxValve"] },
       { from: "oxPump", to: "preburner", fluid: "ox", pipe: "tap-ox-pb" },
@@ -272,13 +275,13 @@ export const CYCLES: Record<CycleId, Cycle> = {
     ],
     steps: [
       [[0, 1], ["fuelTank", "fuelPump", "mainFuelValve", "jacket"], "Liquid hydrogen is pumped down to the cooling jacket and climbs the wall."],
-      [[2], ["jacket", "preburner"], "From the top of the jacket it rises to the preburner: nearly all of the fuel goes this way."],
+      [[2], ["jacket", "preburner"], "From the top of the jacket it rises to the preburner: most of the fuel goes this way."],
       [[5], ["oxPump", "preburner"], "A small tap of oxygen burns with it. The gas is steam with a great deal of hydrogen in it: clean, and able to carry much energy at a temperature the turbine survives."],
       [[6, 7], ["preburner", "turbine", "shaft", "injector"], "It spins the turbine and flows down into the injector, still mostly hydrogen."],
       [[3, 4], ["oxTank", "oxPump", "mainOxValve", "injector"], "The rest of the oxygen goes from its pump straight to the injector."],
       [[8], ["injector", "chamber", "nozzle"], "Everything burns in the chamber at about 200 bar (RS-25). The real RS-25 has two fuel-rich preburners, one for each high-pressure turbopump."],
     ],
-    caption: "Nearly all the hydrogen burns a little oxygen in the preburner, drives the turbine and is then burned in the chamber.",
+    caption: "Most of the hydrogen burns with a little oxygen in the preburner, drives the turbine and is then burned in the chamber.",
   }),
   ffsc: cycle({
     id: "ffsc",
@@ -295,7 +298,7 @@ export const CYCLES: Record<CycleId, Cycle> = {
     links: [
       { from: "fuelTank", to: "fuelPump", fluid: "fuel", pipe: "feed-fuel" },
       { from: "fuelPump", to: "jacket", fluid: "fuel", pipe: "fuel-down", via: ["mainFuelValve"] },
-      { from: "jacket", to: "fuelPreburner", fluid: "fuel", pipe: "riser-ff" },
+      { from: "jacket", to: "fuelPreburner", fluid: "fuelGas", pipe: "riser-ff" },
       { from: "oxPump", to: "fuelPreburner", fluid: "ox", pipe: "tap-ox-ff" },
       { from: "fuelPreburner", to: "fuelTurbine", fluid: "fuelRich", pipe: null },
       { from: "fuelTurbine", to: "injector", fluid: "fuelRich", pipe: "hot-down-f" },
@@ -307,14 +310,14 @@ export const CYCLES: Record<CycleId, Cycle> = {
       { from: "injector", to: "chamber", fluid: "fuel", pipe: null },
     ],
     steps: [
-      [[0, 1, 2], ["fuelTank", "fuelPump", "mainFuelValve", "jacket", "fuelPreburner"], "Liquid methane is pumped through the cooling jacket and then, all of it, to the fuel-rich preburner."],
+      [[0, 1, 2], ["fuelTank", "fuelPump", "mainFuelValve", "jacket", "fuelPreburner"], "Nearly all of the liquid methane is pumped through the cooling jacket and on to the fuel-rich preburner."],
       [[3, 4], ["oxPump", "fuelPreburner", "fuelTurbine"], "A little oxygen burns with it, and the fuel-rich gas drives the turbine of the fuel pump alone."],
-      [[6, 7], ["oxTank", "oxPump", "mainOxValve", "oxPreburner"], "All of the oxygen goes up to the oxygen-rich preburner."],
+      [[6, 7], ["oxTank", "oxPump", "mainOxValve", "oxPreburner"], "Nearly all of the oxygen goes up to the oxygen-rich preburner."],
       [[8, 9], ["fuelPump", "oxPreburner", "oxTurbine"], "A little methane burns with it, and the oxygen-rich gas drives the turbine of the oxygen pump alone. No turbopump handles both propellants, so no seal stands between hot fuel-rich gas and oxygen."],
       [[5, 10], ["fuelTurbine", "oxTurbine", "injector"], "Both turbine exhausts flow into the injector as hot gas, which mixes and burns quickly."],
       [[11], ["injector", "chamber", "nozzle"], "With all the propellant through a turbine, each kilogram gives up less energy and the turbines run cooler. Raptor's chamber runs at about 300 bar."],
     ],
-    caption: "Two preburners and two turbopumps: all the fuel drives the fuel pump, all the oxygen drives the oxygen pump, and both arrive at the injector as gas.",
+    caption: "Two preburners and two turbopumps: nearly all the fuel drives the fuel pump, nearly all the oxygen drives the oxygen pump, and both arrive at the injector as gas.",
   }),
 };
 
@@ -393,19 +396,19 @@ export function aboutPart(part: PartId, id: CycleId): { name: string; about: str
             ? { name: "Turbine", about: "spun by hot oxygen-rich gas, which needs special alloys and coatings; exhausts into the injector" }
             : { name: "Turbine", about: "spun by hot hydrogen-rich gas; exhausts into the injector" };
     case "fuelTurbine":
-      return { name: "Fuel turbine", about: "spun by all of the fuel, burned fuel-rich; drives the fuel pump and exhausts into the injector" };
+      return { name: "Fuel turbine", about: "spun by nearly all of the fuel, burned fuel-rich; drives the fuel pump and exhausts into the injector" };
     case "oxTurbine":
-      return { name: "Oxygen turbine", about: "spun by all of the oxygen, burned oxygen-rich; drives the oxygen pump and exhausts into the injector" };
+      return { name: "Oxygen turbine", about: "spun by nearly all of the oxygen, burned oxygen-rich; drives the oxygen pump and exhausts into the injector" };
     case "gasGenerator":
       return { name: "Gas generator", about: "burns a few percent of the propellant very fuel-rich, cool enough for the turbine blades" };
     case "preburner":
       return id === "orsc"
         ? { name: "Oxygen-rich preburner", about: "burns all the oxygen with a little kerosene; oxygen-rich gas makes no soot" }
-        : { name: "Fuel-rich preburner", about: "burns nearly all the hydrogen with a little oxygen; the gas is clean and carries much energy" };
+        : { name: "Fuel-rich preburner", about: "burns most of the hydrogen with a little oxygen; the gas is clean and carries much energy" };
     case "fuelPreburner":
-      return { name: "Fuel-rich preburner", about: "burns all of the methane with a little oxygen" };
+      return { name: "Fuel-rich preburner", about: "burns nearly all of the methane with a little oxygen" };
     case "oxPreburner":
-      return { name: "Oxygen-rich preburner", about: "burns all of the oxygen with a little methane" };
+      return { name: "Oxygen-rich preburner", about: "burns nearly all of the oxygen with a little methane" };
     case "mainFuelValve":
       return { name: "Main fuel valve", about: id === "pressure" ? "starts and stops the fuel on its way from the tank to the injector" : "starts, stops and meters the fuel leaving the pump" };
     case "mainOxValve":
@@ -426,7 +429,7 @@ export function aboutPart(part: PartId, id: CycleId): { name: string; about: str
     case "chamber":
       return { name: "Combustion chamber", about: `the main burn, at ${c.pc}` };
     case "nozzle":
-      return { name: "Nozzle", about: "expands the gas to high speed; its wall is cooled like the chamber's" };
+      return { name: "Nozzle", about: id === "pressure" ? "expands the gas to high speed; like the chamber, it has no cooling jacket" : "expands the gas to high speed; its wall is cooled like the chamber's" };
     case "pipe":
       return { name: "Pipe", about: "" };
   }
@@ -441,7 +444,9 @@ export function fluidName(fluid: Fluid, id: CycleId): string {
     case "ox":
       return c.oxName;
     case "fuelGas":
-      return "hydrogen, warmed to a gas";
+      // Hydrogen leaves the jacket far above its critical temperature (33 K): a gas. Methane warms by only about 90 K
+      // (lesson 12's example), to around its own (191 K), so the figure does not call it a gas.
+      return c.fuelName === "liquid hydrogen" ? "hydrogen, warmed to a gas" : `${c.fuelName.replace(/^liquid /, "")}, warmed in the jacket`;
     case "fuelRich":
       return "fuel-rich hot gas";
     case "oxRich":

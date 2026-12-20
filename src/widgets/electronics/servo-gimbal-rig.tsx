@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Button, C, Figure, Label, M, PlayControls, Plot, Readout, Segmented, Slider, Svg, clamp, useLab, usePlayback } from "../lib";
+import { Button, C, Figure, Label, M, PlayControls, Plot, Readout, Segmented, Slider, Svg, clamp, formatNumber, useLab, usePlayback } from "../lib";
 import { DEG, RIG_DEFAULTS, phaseMargin, simulateRig, type RigResult, type RigTest } from "./_e6-gimbal-sim";
 
 /**
@@ -14,7 +14,8 @@ import { DEG, RIG_DEFAULTS, phaseMargin, simulateRig, type RigResult, type RigTe
  *   gimbal-bump          a bump is rejected: back within 0.25° and settled
  */
 
-const fmt = (v: number, d = 1) => (Number.isFinite(v) ? v.toFixed(d) : "—");
+/** Fixed decimals, with a real minus sign, and "0.0" rather than "-0.0". */
+const fmt = (v: number, d = 1) => (Number.isFinite(v) ? formatNumber(v, `.${d}f`) : "—");
 
 function statusTone(r: RigResult) {
   return r.status === "settled" ? "good" : r.status === "ringing" ? "warn" : "bad";

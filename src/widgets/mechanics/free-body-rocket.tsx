@@ -46,10 +46,14 @@ export default function FreeBodyRocket({
   const cos = Math.cos(angle * DEG);
   const gravityAlong = weight * sin; // kN of weight pulling back along the path
   const netAlong = thrust - drag - gravityAlong; // kN
-  const aAlong = netAlong / mass; // m/s² (kN / t)
-  const aAcross = Math.abs(cos) < 1e-9 ? 0 : G0 * cos; // m/s², towards the ground (exactly 0 when vertical)
+  const short = netAlong < 0;
+  // Nothing burned, no drag, pointing up: the rocket is still on the pad. If its thrust cannot lift it, the pad
+  // holds it up, so it does not move and the crew feel the 1 g of sitting on the ground.
+  const held = short && angle > 87 && burned === 0 && drag === 0;
+  const aAlong = held ? 0 : netAlong / mass; // m/s² (kN / t)
+  const aAcross = held || Math.abs(cos) < 1e-9 ? 0 : G0 * cos; // m/s², towards the ground (exactly 0 when vertical)
   const tw = thrust / weight;
-  const gLoad = (thrust - drag) / weight;
+  const gLoad = held ? 1 : (thrust - drag) / weight;
 
   // unit vectors in screen coordinates: along the body, and across it (towards the ground side)
   const ax = cos;
@@ -81,7 +85,6 @@ export default function FreeBodyRocket({
   // Put the magnitude under the origin, unless the arrow itself points down there.
   const ly = accY * aScale > 24 ? AY - 30 : AY + 46;
 
-  const short = netAlong < 0;
   const share = (v: number) => `${Math.round((v / thrust) * 100)}%`;
 
   return (
@@ -198,10 +201,16 @@ export default function FreeBodyRocket({
             arrow shortened to fit
           </Label>
         )}
+        {/* On the pad the rocket cannot lift off; in flight (some propellant burned, or moving fast enough to feel drag) it slows down. */}
         {short && angle > 87 && (
-          <Label x={AX} y={AY + 76} size={10.5} color={C.bad}>
-            thrust &lt; weight: no liftoff
-          </Label>
+          <>
+            <Label x={AX} y={AY + 76} size={10.5} color={C.bad}>
+              {`${drag > 0 ? "thrust − drag" : "thrust"} < weight:`}
+            </Label>
+            <Label x={AX} y={AY + 90} size={10.5} color={C.bad}>
+              {held ? "no liftoff" : "slowing down"}
+            </Label>
+          </>
         )}
 
         {/* where the thrust goes, along the flight path */}

@@ -204,7 +204,10 @@ export default function EnginePlumbing({ cycle: cycle0 = "gg" }: { cycle?: Cycle
       if (hover) announce(null);
       return;
     }
-    const target = { part: pipe && !["mainFuelValve", "mainOxValve"].includes(part) ? "pipe" : part, pipe: part === "pipe" ? pipe : undefined } as { part: PartId; pipe?: PipeId };
+    // Anything drawn with a pipe (its ports and pads too, such as the riser's port on the expander's turbine) names that
+    // pipe; the two main valves, drawn by their pipes, name themselves.
+    const onPipe = !!pipe && part !== "mainFuelValve" && part !== "mainOxValve";
+    const target = { part: onPipe ? "pipe" : part, pipe: onPipe ? pipe : undefined } as { part: PartId; pipe?: PipeId };
     if (target.part !== hover?.part || target.pipe !== hover?.pipe) announce(target);
   };
   const onKey = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -271,8 +274,8 @@ export default function EnginePlumbing({ cycle: cycle0 = "gg" }: { cycle?: Cycle
       caption={
         <>
           Choose a cycle and the engine re-plumbs itself. The tint of each pipe says what it carries, and the marks inside move with the flow. For each cycle ask
-          what spins the turbine and where its gas goes afterward: thrown overboard, or burned in the chamber. Step through to follow one propellant from tank to
-          chamber; point at a part, or focus the drawing and use the arrow keys, to name it. The real engines differ in detail (the RS-25 has two preburners and
+          what spins the turbine and where its gas goes afterward: thrown overboard, or burned in the chamber. Step through, or focus the drawing and use the arrow keys,
+          to follow each propellant from tank to chamber; point at a part to name it. The real engines differ in detail (the RS-25 has two preburners and
           four turbopumps, the RD-180 two chambers), and the pressures are approximate public figures.
         </>
       }

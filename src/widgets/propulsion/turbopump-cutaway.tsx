@@ -210,7 +210,7 @@ export default function TurbopumpCutaway() {
           <Readout label="Shaft speed" value={formatNumber(rpm, undefined, { sig: 3 })} unit="rpm" />
           <Readout label={<>Pressure rise, O<sub>2</sub></>} value={reading.dpOx} sig={3} unit="bar" tone="accent" />
           <Readout label="Shaft power" value={reading.power / 1e6} sig={3} unit="MW" />
-          <Readout label="Suction margin" value={reading.cavitating ? `${formatNumber(margin, "1")} (cavitating)` : `+${formatNumber(margin, "1")}`} unit="m" tone={reading.cavitating ? "bad" : margin < 3 ? "warn" : "good"} />
+          <Readout label="Suction margin" value={reading.cavitating ? `${formatNumber(margin, "2")} (cavitating)` : `+${formatNumber(margin, "2")}`} unit="m" tone={reading.cavitating ? "bad" : margin < 3 ? "warn" : "good"} />
         </>
       }
       controls={

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { C, Figure, M, Plot, Readout, Slider, clamp } from "../lib";
+import { C, Figure, M, Plot, Readout, Slider, clamp, formatNumber } from "../lib";
 import { HOPPER, optimal1D, polynomial1D } from "./_gnc2-landing";
 
 /**
@@ -44,7 +44,7 @@ export default function BangBangLanding({ v0: v00 = 30, tgo: tgo0 = 20 }: { v0?:
 
   const extra = res.opt.ok ? (100 * (res.poly.prop - res.opt.prop)) / res.opt.prop : NaN;
   const tEnd = Math.max(tgo, res.opt.t[res.opt.t.length - 1] ?? 0);
-  const pctText = (f: number) => `${Math.round(f * 100)}`.replace("-", "−");
+  const pctText = (f: number) => formatNumber(f * 100, "int");
   // Room for what the law asks, in steps of 50 %, so the axis does not twitch with every slider step.
   const yLo = res.low < 0 ? Math.max(-150, Math.floor((res.low * 100) / 50) * 50) : 0;
   const yHi = Math.max(150, Math.min(250, Math.ceil((res.peak * 100) / 50) * 50));
@@ -70,7 +70,7 @@ export default function BangBangLanding({ v0: v00 = 30, tgo: tgo0 = 20 }: { v0?:
         <>
           <Readout label="Fuel-optimal propellant" value={res.opt.ok ? res.opt.prop : "no solution"} unit={res.opt.ok ? "kg" : undefined} sig={3} tone="good" />
           <Readout label="Polynomial propellant" value={res.poly.prop} unit="kg" sig={3} tone={res.feasible ? "default" : "bad"} />
-          <Readout label="Polynomial extra" value={Number.isFinite(extra) ? `${extra >= 0 ? "+" : "−"}${Math.abs(Math.round(extra))}` : "—"} unit="%" tone={res.feasible ? "default" : "bad"} />
+          <Readout label="Polynomial extra" value={Number.isFinite(extra) ? `${Math.round(extra) > 0 ? "+" : ""}${formatNumber(extra, "int")}` : "—"} unit="%" tone={res.feasible ? "default" : "bad"} />
           <Readout label="Polynomial throttle range" value={`${pctText(res.low)} to ${pctText(res.peak)}`} unit="%" tone={res.feasible ? "default" : "bad"} />
         </>
       }

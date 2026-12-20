@@ -469,7 +469,7 @@ function actuator(m: (typeof MOUNTS)[number], pitch: number, yaw: number, out: I
   const eyeU = S(disc(-2.3, 2.3, 4.2, frame(U, m.pin, d), P), "hi");
   out.push({ id: `${m.name}-eye-u`, key: depth(U) + 0.1, svg: eyeU });
   out.push({ id: `${m.name}-barrel`, key: depth(U) + 0.15, svg: S(barrel, "hi", { inner: seams }) + port(13) + port(43) });
-  // The rod, with its scale: a ring every 5 mm, a stronger one every 20 mm, the zero at the gland when centered.
+  // The rod, with its scale: a ring every 20 mm (5 drawing units), the zero ring stronger and at the gland when centered.
   const glandS = 54;
   const rodEnd = len - 6.8;
   let scale = "";
@@ -607,7 +607,7 @@ export function movingItems(pitch: number, yaw: number): Item[] {
     out.push({ id: `ycap${sy}`, key: depth(mul(yc, sy * 17.5)) + 0.5 * sy, svg: cap });
   }
 
-  // The protractor: a sector plate on the journal's end, turning with the cross; ticks every degree.
+  // The protractor: a sector plate on the journal's end, turning with the cross; ticks every 2°, longer at 0 and ±10°.
   {
     const FP: Frame = { o: [PLUMB.journal, 0, 0], a: [1, 0, 0], u: rotateCross([0, 1, 0], pitch), v: rotateCross([0, 0, -1], pitch) };
     const sector: [number, number][] = [];

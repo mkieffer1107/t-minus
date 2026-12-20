@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { C, Figure, Label, M, Readout, Segmented, Slider, Svg, clamp, useElementSize, useLab } from "../lib";
+import { C, Figure, Label, M, Readout, Segmented, Slider, Svg, clamp, formatNumber, useElementSize, useLab } from "../lib";
 import { DEFAULT_DESIGN, ENGINE_TW, MATERIALS, PROPELLANTS, designVehicle, type DesignInput, type DesignResult, type MatId, type PropId } from "./_cap2-vehicle";
 
 type Tab = "mission" | "split" | "engines" | "tanks" | "control";
@@ -38,7 +38,7 @@ function checks(d: DesignInput, r: DesignResult): { text: string; tone: Tone }[]
   if (r.tw1 < 1) out.push({ text: `Liftoff T/W ${r.tw1.toFixed(2)}: it does not leave the pad. Add stage-1 engines or thrust (Engines)`, tone: "bad" });
   else if (r.tw1 < TW1_MIN) out.push({ text: `Liftoff T/W ${r.tw1.toFixed(2)} < ${TW1_MIN}: huge gravity loss, no engine-out margin. Add stage-1 engines or thrust (Engines)`, tone: "bad" });
   else out.push({ text: `Liftoff T/W ${r.tw1.toFixed(2)}`, tone: "good" });
-  if (r.tw1 > TW1_HIGH) out.push({ text: `Liftoff T/W ${r.tw1.toFixed(2)} is far above 1.3–1.5: heavy engines and hard max-q loads. Remove stage-1 engines or thrust (Engines)`, tone: "warn" });
+  if (r.tw1 > TW1_HIGH) out.push({ text: `Liftoff T/W ${r.tw1.toFixed(2)} is far above 1.3–1.5: heavy engines and hard Max-Q loads. Remove stage-1 engines or thrust (Engines)`, tone: "warn" });
   if (r.tw2 > TW2_HIGH) out.push({ text: `Stage-2 ignition T/W ${r.tw2.toFixed(2)}: an oversized upper-stage engine, and every metric ton of it costs payload. Reduce stage-2 thrust (Engines)`, tone: "warn" });
   if (r.tw2 < TW2_MIN) out.push({ text: `Stage-2 ignition T/W ${r.tw2.toFixed(2)} < ${TW2_MIN}: expect large gravity losses. Add stage-2 thrust (Engines)`, tone: "bad" });
   if (r.fineness > FINENESS_MAX) out.push({ text: `Length/diameter ${r.fineness.toFixed(1)} > ${FINENESS_MAX}: slender, with low bending frequencies`, tone: "warn" });
@@ -100,8 +100,8 @@ export default function VehicleWorkbook({ payload: payload0 = DEFAULT_DESIGN.pay
       <>
         <Slider label={<>Stage-1 <M>{"I_{sp}"}</M> (ascent average)</>} value={d.isp1} onChange={set("isp1")} min={250} max={420} step={1} unit="s" />
         <Slider label={<>Stage-2 <M>{"I_{sp}"}</M> (vacuum)</>} value={d.isp2} onChange={set("isp2")} min={300} max={470} step={1} unit="s" />
-        <Slider label="Stage-1 engine thrust (sea level)" value={d.f1} onChange={set("f1")} min={100} max={2500} step={10} unit="kN" />
-        <Slider label="Stage-2 engine thrust (vacuum)" value={d.f2} onChange={set("f2")} min={50} max={2500} step={10} unit="kN" />
+        <Slider label="Stage-1 engine thrust (sea level)" value={d.f1} onChange={set("f1")} min={100} max={2500} step={10} unit="kN" format={(v) => formatNumber(v, "int")} />
+        <Slider label="Stage-2 engine thrust (vacuum)" value={d.f2} onChange={set("f2")} min={50} max={2500} step={10} unit="kN" format={(v) => formatNumber(v, "int")} />
         <Slider label="Stage-1 engines" value={d.n1} onChange={set("n1")} min={1} max={40} step={1} />
         <Slider label="Stage-2 engines" value={d.n2} onChange={set("n2")} min={1} max={9} step={1} />
       </>
@@ -162,7 +162,7 @@ export default function VehicleWorkbook({ payload: payload0 = DEFAULT_DESIGN.pay
       title="Design a two-stage launch vehicle"
       caption={
         <>
-          Work through the tabs in order; every value carries over. The workbook sizes stage 2 for its share of the design{" "}
+          Work through the pages in order; every value carries over. The workbook sizes stage 2 for its share of the design{" "}
           <M>{"\\Delta v"}</M> with your payload on top, then stage 1 with all of stage 2 on top. Dry mass = tank walls (hoop-stress wall × 3) + 3% of
           propellant for everything else + engines at a thrust-to-weight of {ENGINE_TW}. Length ≈ 1.2 × tank volume / area + 4 diameters; the TVC check
           treats the vehicle as a uniform rod gimbaled at its base. Watch the check list: ✓ passes, ! is a warning, ✗ must be fixed before the design closes.
@@ -215,7 +215,7 @@ export default function VehicleWorkbook({ payload: payload0 = DEFAULT_DESIGN.pay
         ))}
       </ul>
       <div style={{ fontSize: 12, color: C.muted, marginTop: 4 }}>
-        {prop.label}: bulk density ≈ {prop.rho} kg/m³ · {MATERIALS[d.mat].label}: allowable {Math.round(MATERIALS[d.mat].sigma / 1e6)} MPa
+        {prop.label}: bulk density ≈ {formatNumber(prop.rho, "int")} kg/m³ · {MATERIALS[d.mat].label}: allowable {Math.round(MATERIALS[d.mat].sigma / 1e6)} MPa
       </div>
     </Figure>
   );
@@ -272,10 +272,10 @@ function VehicleSketch({ d, r }: { d: DesignInput; r: DesignResult }) {
         <path d={`M${x2},${cy - h / 2} L${x2 + 0.45 * (x3 - x2)},${cy - h / 2} Q${x3},${cy - h / 2} ${x3},${cy} Q${x3},${cy + h / 2} ${x2 + 0.45 * (x3 - x2)},${cy + h / 2} L${x2},${cy + h / 2} Z`} fill={C.surface} stroke={C.fg} strokeWidth={1.5} />
         <path d={`M${x0},${cy - h / 3} L${x0 - 10},${cy - h / 2.2} L${x0 - 10},${cy + h / 2.2} L${x0},${cy + h / 3}`} fill="none" stroke={C.muted} strokeWidth={1.5} />
         <Label x={lx((x0 + x1) / 2)} y={cy + hl + 16} size={11} color={C.muted}>
-          {`stage 1 · ${Math.round(r.s1.mp)} t prop`}
+          {`stage 1 · ${formatNumber(r.s1.mp, "int")} t prop`}
         </Label>
         <Label x={lx((x1 + x2) / 2)} y={cy - hl - 8} size={11} color={C.muted}>
-          {`stage 2 · ${Math.round(r.s2.mp)} t prop`}
+          {`stage 2 · ${formatNumber(r.s2.mp, "int")} t prop`}
         </Label>
         <Label x={Math.min((x2 + x3) / 2, W - 20)} y={cy + hl + 16} size={11} color={C.accent}>
           {`${d.payload.toFixed(d.payload < 10 ? 1 : 0)} t`}

@@ -77,7 +77,7 @@ const sameSel = (a: Sel, b: Sel) =>
 
 function fmtParam(def: ParamDef | undefined, v: number): string {
   if (!def) return formatValue(v, "");
-  if (def.key === "duty") return `${Math.round(v * 100)} %`;
+  if (def.key === "duty") return `${Math.round(v * 100)}%`;
   if (def.key === "phase") return `${Math.round(v)}°`;
   if (def.key === "gain") return formatValue(v, "");
   return formatValue(v, def.unit);
@@ -1120,7 +1120,7 @@ export default function CircuitLab({
             ? "Start by picking a part above (a Battery, say), then click on the grid to place it."
             : tool === "select" || tool === "wire" || tool === "probe"
               ? TOOL_HINT[tool]
-              : `Click on the grid to place a ${PARTS[tool].name.toLowerCase()} (its first terminal goes where you click). Esc cancels.`}
+              : `${PARTS[tool].name}: click on the grid to place it (its first terminal goes where you click). Esc cancels.`}
         </div>
       </div>
     ) : null;

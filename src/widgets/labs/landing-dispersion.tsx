@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Button, C, Figure, Label, Readout, Segmented, Slider, Svg, useAnimationFrame, useLab, type Jax } from "../lib";
+import { Button, C, Figure, Label, Readout, Segmented, Slider, Svg, formatNumber, useAnimationFrame, useLab, type Jax } from "../lib";
 import { DEFAULT_DISP, DT_DISP, ellipse, makeStep, nominalSchedule, readTouchdown, sampleBatch, type Touchdown } from "./_landing-disp";
 import { LAND_2D, START_2D } from "./_landing-model";
 import { Overlay, Stage, useJaxStatus } from "./_landing-ui";
@@ -152,14 +152,14 @@ export default function LandingDispersion() {
     );
   };
 
-  const status = failed ? "Numerical engine failed to load. Stages 1–3 do not need it." : error ? `Error: ${error}` : !jax ? "loading numerical engine…" : !pts ? "Press ▶ Fly 300 landings" : null;
+  const status = failed ? "Numerical engine failed to load. Stages 1–3 do not need it." : error ? `Error: ${error}` : !jax ? "Loading numerical engine…" : !pts ? "Press ▶ Fly 300 landings" : null;
 
   return (
     <Figure
       title="Stage 5: three hundred landings"
       caption={
         <>
-          Every booster starts a little off the nominal divert (±15 m, ±2 m/s), has its own wind (σ set below), a ±2 % thrust error and a
+          Every vehicle starts a little off the nominal divert (±15 m, ±2 m/s), has its own wind (σ set below), a ±2 % thrust error and a
           ±0.5 m navigation bias, and flies the stage-3 law with <i>t</i>
           <sub>go</sub> = {T} s. The cloud is the top view of where they are; at the end each dot is a touchdown (green: under {LAND_2D.speed} m/s
           and within {LAND_2D.miss} m) with the 1-σ (solid) and 3-σ (dashed) ellipses. Fly a batch closed loop, then one open loop, which
@@ -169,7 +169,7 @@ export default function LandingDispersion() {
       readouts={
         <>
           <Readout label="Progress" value={`${Math.round(progress * 100)} %`} />
-          <Readout label="1-σ ellipse" value={stats ? `${stats.e.a.toFixed(2)} × ${stats.e.b.toFixed(2)} m` : "—"} tone="accent" />
+          <Readout label="1-σ ellipse" value={stats ? `${formatNumber(stats.e.a, ".2f")} × ${formatNumber(stats.e.b, ".2f")} m` : "—"} tone="accent" />
           <Readout label="3-σ semi-major" value={stats ? 3 * stats.e.a : "—"} unit={stats ? "m" : undefined} sig={3} />
           <Readout label="Landed (≤ 3 m, ≤ 2 m/s)" value={stats ? `${Math.round(stats.soft * 100)} %` : "—"} tone={stats ? (stats.soft > 0.9 ? "good" : "warn") : "default"} />
         </>
@@ -191,7 +191,7 @@ export default function LandingDispersion() {
           <circle cx={cx} cy={cy} r={Math.max(1.5, LAND_2D.miss * sc)} fill={C.accent2} opacity={0.25} />
           <circle cx={cx} cy={cy} r={H / 2 - 24} fill="none" stroke={C.grid} />
           <Label x={cx + H / 2 - 20} y={cy - 8} anchor="start" size={11} mono>
-            {`r = ${view} m`}
+            {`r = ${formatNumber(view, "int")} m`}
           </Label>
           {(td ?? pts) &&
             Array.from((td ?? pts)!.x, (x, i) => {

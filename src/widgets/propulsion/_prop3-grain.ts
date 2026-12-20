@@ -261,7 +261,7 @@ export function simulateBurn(kind: GrainKind, n: number): BurnTrace {
 
 /** Motor class letter for a total impulse in N·s (A = 1.26–2.5 N·s, each letter doubles). */
 export function motorClass(It: number): string {
-  if (!(It > 0)) return "–";
+  if (!(It > 0)) return "—";
   if (It <= 0.625) return "¼A";
   if (It <= 1.25) return "½A";
   const k = Math.ceil(Math.log2(It / 2.5) - 1e-9);

@@ -60,8 +60,11 @@ interface Run {
   err: [number, number][];
   worst: number;
   end: [number, number] | null;
-  /** Why the run was stopped early: flung out past r = 12, or fallen into the central body. */
-  lost: false | "escaped" | "fell in";
+  /**
+   * Why the run was stopped early: flung out past r = 12 ("escaped" only if its energy is no longer negative;
+   * a coarse step can throw it that far while it is still bound), or fallen into the central body.
+   */
+  lost: false | "escaped" | "flung out" | "fell in";
 }
 
 function simulate(step: (s: S4, h: number) => S4, s0: S4, n: number, h: number): Run {
@@ -76,7 +79,7 @@ function simulate(step: (s: S4, h: number) => S4, s0: S4, n: number, h: number):
     s = step(s, h);
     const r = Math.hypot(s[0], s[1]);
     if (!Number.isFinite(r) || r > 12 || r < 0.03) {
-      lost = r < 0.03 ? "fell in" : "escaped";
+      lost = r < 0.03 ? "fell in" : energy(s) >= 0 ? "escaped" : "flung out";
       break;
     }
     const de = Math.abs((energy(s) - e0) / e0);

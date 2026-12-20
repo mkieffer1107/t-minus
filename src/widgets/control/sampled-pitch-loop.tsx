@@ -135,7 +135,7 @@ export default function SampledPitchLoop({
       title="Continuous versus sampled control"
       caption={
         <>
-          The same PD gains, run continuously (dashed) and on a computer that updates the gimbal {fx(fs, 0)} times a second (solid).
+          The same PD gains, run continuously (dashed) and on a computer that updates the gimbal {fx(fs, fs < 10 ? 1 : 0)} times a second (solid).
           Slide the rate down and watch the staircase coarsen, the overshoot grow and, below a few times the crossover frequency,
           the loop fall over. Then make the computer late by one sample: the safe rate roughly triples.
         </>

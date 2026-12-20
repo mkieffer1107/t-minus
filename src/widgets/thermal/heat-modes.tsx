@@ -94,7 +94,8 @@ export default function HeatModes({ hot = 350, cold = 300 }: { hot?: number; col
   const bottom = y + 4;
   const H = bottom + 48;
   const xSun = xOf(S_SUN);
-  const xThroat = xOf(1e8);
+  // Tens of MW/m² at a large engine's throat, as the lessons say (engine-cooling works one out at 40 MW/m²).
+  const xThroat = xOf(5e7);
 
   return (
     <Figure
@@ -111,7 +112,7 @@ export default function HeatModes({ hot = 350, cold = 300 }: { hot?: number; col
         <>
           <Readout label={<M>{"\\Delta T"}</M>} value={dT} unit="K" />
           <Readout label="Radiation, black surface" value={withPrefix(qBlack, "W/m²")} tone="accent" />
-          <Readout label={<>Radiation as an <M>{"h"}</M></>} value={hRad} sig={3} unit="W/m²·K" />
+          <Readout label={<>Radiation as an <M>{"h"}</M></>} value={hRad} sig={3} unit="W/(m²·K)" />
           <Readout label="Radiation ÷ still air" value={`${(qBlack / qStill).toPrecision(qBlack / qStill >= 100 ? 3 : 2)}×`} />
         </>
       }
@@ -165,7 +166,7 @@ export default function HeatModes({ hot = 350, cold = 300 }: { hot?: number; col
         </Label>
         <line x1={xThroat} x2={xThroat} y1={TOP - 6} y2={bottom + 24} stroke={C.bad} strokeWidth={1.2} strokeDasharray="4 4" />
         <Label x={Math.min(xThroat + 60, W - 4)} y={bottom + 36} anchor="end" size={10.5} color={C.bad}>
-          rocket-engine throat, ~100 MW/m²
+          rocket-engine throat, ~50 MW/m²
         </Label>
 
         {drawn.map((g) => (

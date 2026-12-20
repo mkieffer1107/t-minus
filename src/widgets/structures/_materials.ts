@@ -36,7 +36,7 @@ const GPa = 1e9;
 const MPa = 1e6;
 
 export const MATERIALS: Record<MaterialId, Material> = {
-  alli: { id: "alli", name: "Aluminum–lithium 2195", short: "Al-Li", rho: 2700, E: 76 * GPa, sy: 550 * MPa, su: 590 * MPa, eu: 0.07, ef: 0.1, drop: 0.94, color: 2 },
+  alli: { id: "alli", name: "Aluminum–lithium 2195", short: "Al–Li", rho: 2700, E: 76 * GPa, sy: 550 * MPa, su: 590 * MPa, eu: 0.07, ef: 0.1, drop: 0.94, color: 2 },
   "ss-soft": { id: "ss-soft", name: "Stainless 304L, annealed", short: "Stainless, soft", rho: 7900, E: 195 * GPa, sy: 210 * MPa, su: 560 * MPa, eu: 0.4, ef: 0.55, drop: 0.8, color: 3 },
   "ss-hard": { id: "ss-hard", name: "Stainless 301, cold-rolled", short: "Stainless, cold-rolled", rho: 7900, E: 193 * GPa, sy: 965 * MPa, su: 1275 * MPa, eu: 0.06, ef: 0.09, drop: 0.93, color: 4 },
   ti: { id: "ti", name: "Titanium Ti-6Al-4V", short: "Titanium", rho: 4430, E: 114 * GPa, sy: 880 * MPa, su: 950 * MPa, eu: 0.08, ef: 0.14, drop: 0.88, color: 5 },

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Figure, Plot, Readout, Slider, clamp } from "../lib";
+import { Figure, Plot, Readout, Slider, clamp, formatNumber } from "../lib";
 import { campaignHistory, tankerCampaign } from "./_cap2-tanker";
 
 /** Shown-but-fixed transfer loss: chill-down of lines, venting and residuals, per delivery. */
@@ -25,7 +25,7 @@ export default function TankerCampaign({ target: target0 = 1200, perTanker: p0 =
   const yMax = Math.max(target * 1.15, ...pts.map((p) => p[1])) * 1.05;
   // Labels sit at the left, where the stored mass is still low, so the rising sawtooth never covers them.
   const lines: { y: number; label: string; dashed?: boolean; color?: number | string; labelAt?: "start" | "end" }[] = [
-    { y: target, label: `needed ${Math.round(target)} t`, color: 2, labelAt: "start" },
+    { y: target, label: `needed ${formatNumber(target, "int")} t`, color: 2, labelAt: "start" },
   ];
   if (Number.isFinite(c.ceiling) && c.ceiling < yMax) lines.push({ y: c.ceiling, label: "boil-off ceiling", dashed: true, color: "var(--bad)", labelAt: "start" });
 
@@ -42,15 +42,15 @@ export default function TankerCampaign({ target: target0 = 1200, perTanker: p0 =
       }
       readouts={
         <>
-          <Readout label="Tanker flights" value={finite ? String(c.flights) : "never fills"} tone={finite ? "accent" : "bad"} />
-          <Readout label="Campaign length" value={finite ? String(Math.round(c.days)) : "—"} unit={finite ? "days" : ""} />
+          <Readout label="Tanker flights" value={finite ? formatNumber(c.flights, "int") : "never fills"} tone={finite ? "accent" : "bad"} />
+          <Readout label="Campaign length" value={finite ? formatNumber(c.days, "int") : "—"} unit={finite ? "days" : ""} />
           <Readout label="With no losses" value={String(c.ideal)} unit="flights" />
-          <Readout label="Boil-off ceiling" value={Number.isFinite(c.ceiling) ? String(Math.round(c.ceiling)) : "none"} unit={Number.isFinite(c.ceiling) ? "t" : ""} tone={Number.isFinite(c.ceiling) && c.ceiling < target ? "bad" : "default"} />
+          <Readout label="Boil-off ceiling" value={Number.isFinite(c.ceiling) ? formatNumber(c.ceiling, "int") : "none"} unit={Number.isFinite(c.ceiling) ? "t" : ""} tone={Number.isFinite(c.ceiling) && c.ceiling < target ? "bad" : "default"} />
         </>
       }
       controls={
         <>
-          <Slider label="Propellant needed in orbit" value={target} onChange={setTarget} min={200} max={1600} step={50} unit="t" />
+          <Slider label="Propellant needed in orbit" value={target} onChange={setTarget} min={200} max={1600} step={50} unit="t" format={(v) => formatNumber(v, "int")} />
           <Slider label="Propellant per tanker" value={per} onChange={setPer} min={30} max={200} step={5} unit="t" />
           <Slider label="Boil-off" value={boil} onChange={setBoil} min={0} max={3} step={0.05} unit="%/day" format={(v) => v.toFixed(2)} />
           <Slider label="Days between tanker launches" value={cad} onChange={setCad} min={1} max={30} step={1} unit="days" />

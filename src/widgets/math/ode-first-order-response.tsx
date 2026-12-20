@@ -29,7 +29,7 @@ export default function OdeFirstOrderResponse({ tau: tau0 = 1.5, start = 20, tar
       caption={
         <>
           Change the <strong>start</strong> and the <strong>steady state</strong>: the curve stretches vertically but its
-          shape never changes: it always covers 63% of the gap in one <M>{"\\tau"}</M> and 95% in three. Change{" "}
+          shape never changes. It always covers 63% of the gap in one <M>{"\\tau"}</M> and 95% in three. Change{" "}
           <M>{"\\tau"}</M> and the same shape stretches in time. The dashed tangent is the initial slope: it aims straight
           at the steady state and would get there in exactly one <M>{"\\tau"}</M>.
         </>

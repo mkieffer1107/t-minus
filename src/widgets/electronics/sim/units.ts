@@ -36,10 +36,12 @@ export function engParts(x: number, sig = 3, trim = false): EngParts {
   if (ax < 1e-18) return { text: "0", prefix: "" };
   let idx = PREFIXES.findIndex(([m]) => ax >= m);
   if (idx < 0) idx = PREFIXES.length - 1;
+  const digits = (v: number) => (v >= 100 ? 3 : v >= 10 ? 2 : 1);
   const render = (i: number) => {
     const m = ax / PREFIXES[i]![0];
-    const before = m >= 100 ? 3 : m >= 10 ? 2 : 1;
-    return m.toFixed(Math.max(0, sig - before));
+    const s = m.toFixed(Math.max(0, sig - digits(m)));
+    // Rounding can carry into a new digit (9.996 → "10.00"): keep `sig` figures ("10.0").
+    return digits(Number(s)) > digits(m) ? m.toFixed(Math.max(0, sig - digits(Number(s)))) : s;
   };
   let s = render(idx);
   // Rounding can push 999.6 up to "1000": move to the next prefix.

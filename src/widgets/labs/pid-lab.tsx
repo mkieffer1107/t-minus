@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Button, C, ControlRow, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, Toggle, useAnimationFrame, useLab } from "../lib";
+import { Button, C, ControlRow, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, Toggle, formatNumber, useAnimationFrame, useLab } from "../lib";
 import {
   BROOM_DEFAULT_GAINS, G, HOVER, HOVER_SPEC, PLACEMENT_SPEC, PLACEMENT_TARGET, TS,
   broomCharPoly, broomInit, broomStep, hoverInit, hoverStep, pdGainsFor, stepMetrics,
@@ -21,7 +21,8 @@ export default function PidLab({ rig: rig0 = "hover" }: { rig?: Rig }) {
 
 // ───────────────────────────── shared bits ─────────────────────────────
 
-const fmt = (v: number, d = 1) => (Number.isFinite(v) ? v.toFixed(d) : "—");
+/** Fixed decimals with a real minus sign and no "−0.0". */
+const fmt = (v: number, d = 1) => (Number.isFinite(v) ? formatNumber(v, `.${d}f`) : "—");
 
 function Targets({ items }: { items: { label: ReactNode; ok: boolean; done: boolean }[] }) {
   return (
@@ -203,7 +204,7 @@ function HoverRig({ picker }: { picker: ReactNode }) {
       caption={
         <>
           The test rocket in one dimension: <M>{"\\ddot z = F/m - g"}</M>, thrust 40–100 % of 30 kN, controller at 50 Hz with the D term on the measured
-          altitude. Press <b>Run</b>, then <b>Step set-point</b>, and watch overshoot and settling. Change one thing at a time.
+          altitude. Press <b>Run</b>, then <b>Step setpoint</b>, and watch overshoot and settling. Change one thing at a time.
         </>
       }
       readouts={
@@ -220,7 +221,7 @@ function HoverRig({ picker }: { picker: ReactNode }) {
           <ControlRow>{picker}</ControlRow>
           <ControlRow>
             <Button variant="primary" onClick={() => setRunning(!running)}>{running ? "❚❚ Pause" : "▶ Run"}</Button>
-            <Button onClick={doStep}>Step set-point {Math.abs(S.r - BASE) < 1e-6 ? `↑ ${size} m` : "↓ back"}</Button>
+            <Button onClick={doStep}>Step setpoint {Math.abs(S.r - BASE) < 1e-6 ? `↑ ${size} m` : "↓ back"}</Button>
             <Button onClick={() => { S.gustUntil = S.s.t + 1.5; setRunning(true); }}>Gust ↓</Button>
             <Button variant="ghost" onClick={reset}>↺ Reset</Button>
             <Segmented label="Step size" value={size} onChange={setSize} options={[{ value: 2, label: "2 m" }, { value: 5, label: "5 m" }, { value: 20, label: "20 m" }]} />
@@ -242,7 +243,7 @@ function HoverRig({ picker }: { picker: ReactNode }) {
     >
       <div ref={runnerRef} style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "stretch" }}>
         <div style={{ flex: "0 0 150px", minWidth: 130 }}>
-          <Svg width={W} height={Hh} label="The hovering rocket, its altitude and the set-point">
+          <Svg width={W} height={Hh} label="The hovering rocket, its altitude and the setpoint">
             <line x1={0} x2={W} y1={ground} y2={ground} stroke={C.muted} strokeWidth={2} />
             {[0, 10, 20, 30, 40, 50].filter((z) => z <= zMax).map((z) => (
               <g key={z}>
@@ -251,7 +252,7 @@ function HoverRig({ picker }: { picker: ReactNode }) {
               </g>
             ))}
             <line x1={30} x2={W} y1={sy(S.r)} y2={sy(S.r)} stroke={C.accent2} strokeDasharray="5 4" />
-            <Label x={W - 4} y={sy(S.r) - 9} anchor="end" size={10} color={C.accent2}>set-point</Label>
+            <Label x={W - 4} y={sy(S.r) - 9} anchor="end" size={10} color={C.accent2}>setpoint</Label>
             <g transform={`translate(${W / 2 + 10}, ${zr})`}>
               <path d={`M -5 0 L 0 ${plume} L 5 0 Z`} fill={C.accent} opacity={0.85} />
               <path d={`M -2.5 0 L 0 ${plume * 0.6} L 2.5 0 Z`} fill={C.warn} opacity={0.9} />
@@ -269,7 +270,7 @@ function HoverRig({ picker }: { picker: ReactNode }) {
             x={{ label: "t (s)", domain: xDom }}
             y={{ label: "altitude (m)", domain: [0, zMax] }}
             series={[
-              { points: rSeries, label: "set-point", color: 2, dashed: true },
+              { points: rSeries, label: "setpoint", color: 2, dashed: true },
               { points: zSeries, label: "altitude", color: 1 },
             ]}
             legend
@@ -422,7 +423,7 @@ function BroomRig({ picker }: { picker: ReactNode }) {
               <rect x={-22} y={-24} width={44} height={20} rx={3} fill={S.s.fallen ? C.bad : C.accent} />
             </g>
             <Label x={14} y={18} anchor="start" size={S.s.fallen ? 14 : 12} color={S.s.fallen ? C.bad : C.muted} bold={S.s.fallen}>
-              {S.s.fallen ? "The broom fell. Press Reset" : running ? `t = ${t.toFixed(1)} s` : t > 0 ? "Paused" : "Press Run, then poke the broom"}
+              {S.s.fallen ? "The broom fell. Press Reset" : running ? `t = ${fmt(t)} s` : t > 0 ? "Paused" : "Press Run, then poke the broom"}
             </Label>
           </Svg>
         </div>

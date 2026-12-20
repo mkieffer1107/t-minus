@@ -97,7 +97,7 @@ export default function ProjectileCoast({ speed: speed0 = 2200, angle: angle0 = 
       title="Coasting after cutoff: a booster as a projectile"
       caption={
         <>
-          Drag the tip of the velocity arrow (or use the sliders) to set the booster's velocity at engine cutoff, then press play.
+          Drag the tip of the velocity arrow (or use the sliders) to set the booster's velocity at engine cutoff, then press <strong>Coast</strong>.
           The blue arrow <M>{"v_x"}</M> never changes; the green arrow <M>{"v_y"}</M> loses <M>{"9.81\\,\\text{m/s}"}</M> every
           second. The dots are 20 s apart: evenly spaced sideways, bunched at the top. Model: cutoff at 70 km, flat Earth,
           constant <M>{"g"}</M>, no air. The <strong>dashed line</strong> is where the sea really is once the Earth's curve is

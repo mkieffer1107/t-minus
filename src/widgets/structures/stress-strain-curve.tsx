@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ControlRow, C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, Toggle, pathFrom, seriesColor } from "../lib";
+import { ControlRow, C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, Toggle, formatNumber, pathFrom, seriesColor } from "../lib";
 import { MATERIALS, fx, stressAt, stressStrainCurve, type Material, type MaterialId } from "./_materials";
 
 /**
@@ -13,18 +13,24 @@ const ORDER: MaterialId[] = ["alli", "ss-soft", "ss-hard", "ti", "cfrp"];
 const ZOOM_MAX = 1.6; // % strain shown in the zoomed (elastic) view
 const FULL_MAX = 60; // % strain shown in the full view
 
-type Phase = "elastic" | "plastic" | "necking" | "broken";
+type Phase = "elastic" | "yielding" | "plastic" | "necking" | "broken";
 
-function phaseOf(m: Material, eps: number, sigma: number): Phase {
+/**
+ * `keptPct` is the stretch kept on release, in percent, as the readout shows it, so the state and the readout
+ * always agree. The curve bends over gradually, so the bar keeps a little before it reaches σy, which is by
+ * definition the stress that leaves 0.2 % behind.
+ */
+function phaseOf(m: Material, eps: number, keptPct: number): Phase {
   if (eps > m.ef) return "broken";
   if (m.sy === null) return "elastic";
   if (eps >= m.eu) return "necking";
-  return sigma >= m.sy ? "plastic" : "elastic";
+  return keptPct === 0 ? "elastic" : keptPct < 0.2 ? "yielding" : "plastic";
 }
 
 const PHASE_TEXT: Record<Phase, { text: string; tone: "good" | "warn" | "bad" }> = {
   elastic: { text: "Elastic: springs back", tone: "good" },
-  plastic: { text: "Yielded: bent for good", tone: "warn" },
+  yielding: { text: "Starting to yield: keeps a little", tone: "warn" },
+  plastic: { text: "Yielded: stretched for good", tone: "warn" },
   necking: { text: "Necking: about to break", tone: "warn" },
   broken: { text: "Broken", tone: "bad" },
 };
@@ -39,9 +45,10 @@ export default function StressStrainCurve({ material = "alli", strain = 0.5 }: {
   const pct = Math.min(Math.max(0, pull), maxPct);
   const eps = pct / 100;
   const sigma = stressAt(m, eps);
-  const phase = phaseOf(m, eps, sigma);
-  // Unloading follows a line parallel to the elastic slope, so this is what stays behind.
-  const permanent = phase === "broken" ? NaN : Math.max(0, eps - sigma / m.E);
+  // Unloading follows a line parallel to the elastic slope, so this is what stays behind (nothing is left to unload once broken).
+  const permanent = eps > m.ef ? NaN : Math.max(0, eps - sigma / m.E);
+  const kept = Number.isFinite(permanent) ? fx(permanent * 100, permanent < 0.02 ? 2 : 1) : "—";
+  const phase = phaseOf(m, eps, Number(kept));
 
   const curves = useMemo(
     () => ORDER.map((k) => ({ k, pts: stressStrainCurve(MATERIALS[k]).map(([e, s]) => [e * 100, s] as [number, number]) })),
@@ -60,9 +67,9 @@ export default function StressStrainCurve({ material = "alli", strain = 0.5 }: {
       }
       readouts={
         <>
-          <Readout label={<>Stress <M>{"\\sigma"}</M></>} value={phase === "broken" ? "0" : fx(sigma / 1e6, 0)} unit="MPa" tone="accent" />
+          <Readout label={<>Stress <M>{"\\sigma"}</M></>} value={phase === "broken" ? "0" : formatNumber(sigma / 1e6, "int")} unit="MPa" tone="accent" />
           <Readout label={<>Strain <M>{"\\varepsilon"}</M></>} value={fx(pct, pct < 2 ? 2 : 1)} unit="%" />
-          <Readout label="Stretch kept if released" value={Number.isFinite(permanent) ? fx(permanent * 100, permanent < 0.02 ? 2 : 1) : "—"} unit={Number.isFinite(permanent) ? "%" : undefined} />
+          <Readout label="Stretch kept if released" value={kept} unit={Number.isFinite(permanent) ? "%" : undefined} />
           <Readout label="State" value={PHASE_TEXT[phase].text} tone={PHASE_TEXT[phase].tone} />
         </>
       }
@@ -98,7 +105,7 @@ export default function StressStrainCurve({ material = "alli", strain = 0.5 }: {
           color: MATERIALS[k].color,
           width: k === id ? 3.2 : 1.3,
         }))}
-        markers={phase === "broken" ? [] : [{ x: pct, y: sigma / 1e6, label: `${fx(sigma / 1e6, 0)} MPa`, color: m.color }]}
+        markers={phase === "broken" ? [] : [{ x: pct, y: sigma / 1e6, label: `${formatNumber(sigma / 1e6, "int")} MPa`, color: m.color }]}
         overlay={({ sx, sy, plot }) => {
           const col = seriesColor(m.color);
           const right = plot.x + plot.w - 6;
@@ -110,13 +117,13 @@ export default function StressStrainCurve({ material = "alli", strain = 0.5 }: {
                 <g>
                   <line x1={plot.x} x2={plot.x + plot.w} y1={sy(m.sy / 1e6)} y2={sy(m.sy / 1e6)} stroke={col} strokeWidth={1} strokeDasharray="2 4" opacity={0.8} />
                   <text x={right} y={sy(m.sy / 1e6) + 13} textAnchor="end" className="w-plot-note" fill={col}>
-                    {`yield ${fx(m.sy / 1e6, 0)} MPa`}
+                    {`yield ${formatNumber(m.sy / 1e6, "int")} MPa`}
                   </text>
                 </g>
               )}
               <line x1={plot.x} x2={plot.x + plot.w} y1={sy(m.su / 1e6)} y2={sy(m.su / 1e6)} stroke={col} strokeWidth={1} strokeDasharray="2 4" opacity={0.8} />
               <text x={right} y={sy(m.su / 1e6) - 5} textAnchor="end" className="w-plot-note" fill={col}>
-                {`ultimate ${fx(m.su / 1e6, 0)} MPa`}
+                {`ultimate ${formatNumber(m.su / 1e6, "int")} MPa`}
               </text>
               {/* fracture cross */}
               <path d={`M${fracX - 5},${fracY - 5}L${fracX + 5},${fracY + 5}M${fracX - 5},${fracY + 5}L${fracX + 5},${fracY - 5}`} stroke={col} strokeWidth={2.2} strokeLinecap="round" />

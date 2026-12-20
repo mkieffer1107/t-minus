@@ -1,4 +1,4 @@
-import { AU, C_LIGHT, K_BOLTZMANN } from "../lib";
+import { AU, C_LIGHT, K_BOLTZMANN, formatNumber, roundSig } from "../lib";
 
 /** Inputs of a one-way radio link. */
 export interface LinkInputs {
@@ -24,6 +24,7 @@ export interface LinkInputs {
 
 export interface LinkResult {
   ptdb: number;
+  /** P_t + G_t, dBW: the EIRP before any line loss, which is counted in `loss` with the others. */
   eirp: number;
   fspl: number;
   c: number;
@@ -87,13 +88,23 @@ export const PRESETS: Record<PresetId, { name: string; link: LinkInputs }> = {
   },
 };
 
-/** Round-number formatting for rates and times used in the widgets. */
+/** A line of the budget in dB to one decimal: a real minus sign, a plus on a gain if `plus`, and never "−0.0" or "+0.0". */
+export function fmtDb(v: number, plus = false): string {
+  const s = formatNumber(v, ".1f");
+  return plus && v > 0 && s !== "0.0" ? `+${s}` : s;
+}
+
+/**
+ * Round-number formatting for rates and times used in the widgets. A rate is rounded to three figures before its
+ * unit is chosen, so 999,700 bit/s reads "1.00 Mbit/s", and a very small one reads "1.07 × 10⁻¹³ bit/s", never "1.07e-13".
+ */
 export function fmtRate(r: number): string {
   if (!Number.isFinite(r)) return "—";
-  if (r >= 1e9) return `${(r / 1e9).toPrecision(3)} Gbit/s`;
-  if (r >= 1e6) return `${(r / 1e6).toPrecision(3)} Mbit/s`;
-  if (r >= 1e3) return `${(r / 1e3).toPrecision(3)} kbit/s`;
-  return `${r.toPrecision(3)} bit/s`;
+  const x = roundSig(r, 3);
+  if (x >= 1e9) return `${formatNumber(x / 1e9, "3")} Gbit/s`;
+  if (x >= 1e6) return `${formatNumber(x / 1e6, "3")} Mbit/s`;
+  if (x >= 1e3) return `${formatNumber(x / 1e3, "3")} kbit/s`;
+  return `${formatNumber(x, "3")} bit/s`;
 }
 
 export function fmtTime(s: number): string {

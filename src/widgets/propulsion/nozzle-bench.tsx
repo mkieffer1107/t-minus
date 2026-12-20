@@ -18,7 +18,7 @@ import {
   sliderLift,
 } from "./_nozzle-bench-art";
 import { CAPTURE, beamMarkup, buildPart, ticksMarkup, wheelMarkup } from "./_nozzle-bench-draw";
-import { DEFAULTS, RANGES, contour, performance, readings, type Params } from "./_nozzle-bench-model";
+import { CONE, DEFAULTS, RANGES, contour, performance, readings, type Params } from "./_nozzle-bench-model";
 
 /**
  * A thrust chamber and bell nozzle, turned from one piece, being dimensioned on a surface plate: parametric
@@ -34,9 +34,14 @@ export default function NozzleBench({ Dt: Dt0 = DEFAULTS.Dt, eps: eps0 = DEFAULT
   const [view, setView] = React.useState<"cut" | "whole">("cut");
   const params: Params = { Dt, eps, pct: pct / 100 };
   const r = readings(params);
-  const twice = Math.min(RANGES.eps[1], eps * 2);
-  const gainCf = (performance(twice, pct / 100).cfVac / r.cfVac - 1) * 100;
-  const gainLength = (contour(twice, pct / 100).length / contour(eps, pct / 100).length - 1) * 100;
+  // The caption doubles ε from the setting, or, where twice the setting is off the slider, from half of it up to it.
+  const from = eps * 2 <= RANGES.eps[1] ? eps : eps / 2;
+  const twice = from * 2;
+  const gainCf = (performance(twice, pct / 100).cfVac / performance(from, pct / 100).cfVac - 1) * 100;
+  const gainLength = (contour(twice, pct / 100).length / contour(from, pct / 100).length - 1) * 100;
+  // Share of the thrust lost because the flow leaves at an angle to the axis: 1 − λ, for the bell and for a 15° cone.
+  const lossBell = (1 - r.lambda) * 100;
+  const lossCone = ((1 - Math.cos(CONE)) / 2) * 100;
   const m = (v: number) => (v >= 10 ? v.toFixed(1) : v.toFixed(2));
 
   return (
@@ -45,9 +50,10 @@ export default function NozzleBench({ Dt: Dt0 = DEFAULTS.Dt, eps: eps0 = DEFAULT
       caption={
         <>
           The whole contour follows from three driving dimensions. Turn the area ratio and watch the caliper and the
-          rule: doubling <M>{"\\varepsilon"}</M> from {fmtEps(eps)} to {fmtEps(twice)} raises the vacuum <M>{"C_F"}</M> by
+          rule: doubling <M>{"\\varepsilon"}</M> from {fmtEps(from)} to {fmtEps(twice)} raises the vacuum <M>{"C_F"}</M> by
           only {gainCf.toFixed(1)}% but makes the bell {gainLength.toFixed(0)}% longer. A shorter bell turns more sharply
-          out of the throat and leaves at a wider angle. The throat diameter only sets the size: the drawing keeps the
+          out of the throat and leaves at a wider angle, so it loses more of its thrust to divergence (a 15° cone loses{" "}
+          {lossCone.toFixed(1)}%). The throat diameter only sets the size: the drawing keeps the
           throat one size, so the graduations on the rule and the caliper close up as it grows, and <M>{"M_e"}</M> and{" "}
           <M>{"C_F"}</M> do not change.
         </>
@@ -57,7 +63,7 @@ export default function NozzleBench({ Dt: Dt0 = DEFAULTS.Dt, eps: eps0 = DEFAULT
           <Readout label={<>Exit diameter <M>{"D_e"}</M></>} value={m(r.De)} unit="m" />
           <Readout label="Bell length, and the 15° cone" value={`${m(r.length)} of ${m(r.cone)}`} unit="m" />
           <Readout label={<>Exit Mach <M>{"M_e"}</M></>} value={r.Me.toFixed(2)} />
-          <Readout label={<>Vacuum <M>{"C_F"}</M>, ideal</>} value={r.cfVac.toFixed(3)} unit={`· λ ${r.lambda.toFixed(3)}`} tone="accent" />
+          <Readout label={<>Vacuum <M>{"C_F"}</M>, ideal</>} value={r.cfVac.toFixed(3)} unit={`· divergence loss ${lossBell.toFixed(1)}%`} tone="accent" />
         </>
       }
       controls={

@@ -301,15 +301,15 @@ export class Simulation {
         messages.push({
           level: isSource ? "error" : "info",
           text: isSource
-            ? `${p.spec.id} is short-circuited: a wire (or a closed switch) joins its two terminals directly. Make the current go through a part, such as a resistor.`
-            : `${p.spec.id} (${def.name.toLowerCase()}) is shorted out: both its ends are joined by a wire, so no current goes through it.`,
+            ? `${p.spec.id} is short-circuited: its two terminals are connected directly, with no part between them. Make the current go through a part, such as a resistor.`
+            : `${def.name} ${p.spec.id} is shorted out: its terminals are connected to each other, so there's no voltage across it.`,
         });
         continue;
       }
       if (p.nodes.some((n) => n !== 0 && (count[n] ?? 0) < 2)) dangling.push(p.spec.id);
     }
     if (dangling.length) {
-      messages.push({ level: "info", text: `Not connected at one end: ${dangling.slice(0, 6).join(", ")}${dangling.length > 6 ? " …" : ""}. Current only flows round a closed loop: in Edit mode, draw a wire from each red ring to another terminal.` });
+      messages.push({ level: "info", text: `Not connected at one or more terminals: ${dangling.slice(0, 6).join(", ")}${dangling.length > 6 ? " …" : ""}. Current only flows round a closed loop: in Edit mode, draw a wire from each red ring to another terminal.` });
     }
     // Islands not connected to ground through any part.
     if (this.hasGround || this.nodeCount > 1) {
@@ -329,7 +329,7 @@ export class Simulation {
       if (floating.length) {
         messages.push({
           level: "warn",
-          text: `${floating.slice(0, 6).join(", ")}${floating.length > 6 ? " …" : ""} ${floating.length === 1 ? "is" : "are"} not connected to ground through any part, so ${floating.length === 1 ? "its" : "their"} voltages are not defined (they read about 0 V). Wire ${floating.length === 1 ? "it" : "them"} into the circuit that has the ground.`,
+          text: `${floating.slice(0, 6).join(", ")}${floating.length > 6 ? " …" : ""} ${floating.length === 1 ? "is" : "are"} not connected to ground through any part, so ${floating.length === 1 ? "its" : "their"} voltages are not defined and the readings there mean nothing. Wire ${floating.length === 1 ? "it" : "them"} into the circuit that has the ground.`,
         });
       }
     }

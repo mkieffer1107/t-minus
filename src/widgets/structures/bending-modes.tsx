@@ -4,9 +4,10 @@ import { fx } from "./_materials";
 import { modeFreq, modeShape, nodes } from "./_struct2-modes";
 
 /**
- * The first three bending modes of a free-free tube, in slow motion, with their
- * frequencies. The tube is uniform (skin stiffness only, mass smeared evenly), so
- * numbers are illustrative: they show how f scales, not what a real vehicle does.
+ * The first three bending modes of a free-free tube, animated with mode 1 always at SHOWN_HZ on
+ * screen (faster or slower than the real one), and their real frequencies. The tube is uniform (skin
+ * stiffness only, mass smeared evenly), so numbers are illustrative: they show how f scales, not what
+ * a real vehicle does.
  */
 
 const W = 680;
@@ -38,9 +39,9 @@ export default function BendingModes({ length = 70, mass = 549, skin = 5 }: { le
       title="How a rocket rings"
       caption={
         <>
-          Press play to watch the three lowest bending modes in slow motion (mode 1 is slowed to 0.5 Hz on screen; the real frequencies are in the
-          readouts). Open circles are nodes, points that stay still. Try cutting the mass to mimic a burned-out stage: every frequency rises as the
-          square root. Stretch the vehicle and they fall as <M>{"L^{-3/2}"}</M>. The tube is uniform, so this is a model of scaling, not of a real vehicle.
+          Press play to watch the three lowest bending modes, with mode 1 always at 0.5 Hz on screen (the real frequencies are in the readouts).
+          Open circles are nodes, points that stay still. Try cutting the mass to mimic a burned-out stage: every frequency rises as{" "}
+          <M>{"m^{-1/2}"}</M>. Stretch the vehicle and they fall as <M>{"L^{-3/2}"}</M>. The tube is uniform, so this is a model of scaling, not of a real vehicle.
         </>
       }
       readouts={
@@ -60,7 +61,7 @@ export default function BendingModes({ length = 70, mass = 549, skin = 5 }: { le
         </>
       }
     >
-      <Svg width={W} height={H} label="First three free-free bending mode shapes of a tube, animated in slow motion">
+      <Svg width={W} height={H} label="First three free–free bending mode shapes of a tube, animated with mode 1 at 0.5 Hz">
         {shapes.map(({ n, pts, nodes: nd }, i) => {
           const yc = PANEL * i + PANEL / 2 + 10;
           const amp = PANEL * 0.32;

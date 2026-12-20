@@ -114,11 +114,14 @@ function logTicks(lo: number, hi: number): number[] {
 export function tickLabel(v: number): string {
   const a = Math.abs(v);
   if (a === 0) return "0";
-  if (a >= 1e9) return `${Number((v / 1e9).toPrecision(3))}G`;
-  if (a >= 1e6) return `${Number((v / 1e6).toPrecision(3))}M`;
-  if (a >= 1e4) return `${Number((v / 1e3).toPrecision(3))}k`;
   if (a < 1e-3) return formatNumber(v, "2");
-  return String(Number(v.toPrecision(4)));
+  const s =
+    a >= 1e9 ? `${Number((v / 1e9).toPrecision(3))}G`
+    : a >= 1e6 ? `${Number((v / 1e6).toPrecision(3))}M`
+    : a >= 1e4 ? `${Number((v / 1e3).toPrecision(3))}k`
+    : String(Number(v.toPrecision(4)));
+  // A real minus sign, as in the text and the readouts: "−40", not "-40".
+  return s.replace("-", "\u2212");
 }
 
 function extent(series: readonly Series[], idx: 0 | 1, log: boolean): [number, number] {

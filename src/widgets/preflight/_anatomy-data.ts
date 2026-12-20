@@ -50,7 +50,7 @@ export const PARTS: Part[] = [
     where: "Inside the fairing",
     does:
       "The reason for everything below it: satellites, cargo or a crew capsule, bolted to an adapter on top of the second stage. Of all the mass on the pad, this is the only part the customer wanted in orbit.",
-    facts: ["Up to ≈ 22.8 t to low orbit (rocket expended)", "≈ 17.5 t if the booster lands on a droneship", "About 3–4% of liftoff mass"],
+    facts: ["Up to ≈ 22.8 t to low orbit (rocket expended)", "≈ 17.5 t if the booster lands on a ship at sea", "About 3–4% of liftoff mass"],
     taught: ["orbits", "comms", "systems"],
   },
   {
@@ -99,7 +99,7 @@ export const PARTS: Part[] = [
     short: "Grid fins",
     where: "Folded against the interstage",
     does:
-      "Four lattice fins that lie flat during the climb and swing out once the booster is on its own. On the way down they steer it through the air toward a landing deck smaller than a football pitch.",
+      "Four lattice fins that lie flat during the climb and swing out once the booster is on its own. On the way down they steer it through the air toward a landing deck about the size of a football field.",
     facts: ["4 fins, used only on the descent"],
     taught: ["gnc", "flight"],
   },
@@ -130,7 +130,7 @@ export const PARTS: Part[] = [
     where: "Base of the first stage",
     does:
       "Each burns kerosene with oxygen and throws the exhaust out of its nozzle at close to 3 km/s. Every engine can swivel to steer and can throttle down to about 40%. Three of them relight to slow the booster on its way home, and one does the final landing burn.",
-    facts: ["9 × ≈845 kN = 7,607 kN at liftoff", "About 2.7 t of propellant burned every second"],
+    facts: ["9 × ≈845 kN = 7,607 kN at liftoff", "About 2.8 t of propellant burned every second"],
     taught: ["propulsion", "control"],
   },
   {

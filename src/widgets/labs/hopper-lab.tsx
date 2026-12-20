@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Arrow, Button, C, ControlRow, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, Toggle, loadJax, useAnimationFrame, useElementSize, useLab, type Jax } from "../lib";
+import { Arrow, Button, C, ControlRow, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, Toggle, formatNumber, loadJax, useAnimationFrame, useElementSize, useLab, type Jax } from "../lib";
 import {
   DEFAULT_GAINS, DEFAULT_WEIGHTS, DEG, H1, LANDING_SPEC, NS_BASE, S, TS,
   cascadeAsK, closedLoop, delaySteps, eigenvalues, hopperStep, initState, judge, kAsCascade, lateralModel, lqrLateral, makeParams, muC,
@@ -22,7 +22,10 @@ const STAGES: { value: Stage; label: string }[] = [
 const PAD_X = 20;
 const HOP_Z = 10;
 const KICK = 0.4; // rad/s
-const fmt = (v: number, d = 1) => (Number.isFinite(v) ? v.toFixed(d) : "—");
+/** Fixed decimals with a real minus sign and no "−0.0". */
+const fmt = (v: number, d = 1) => (Number.isFinite(v) ? formatNumber(v, `.${d}f`) : "—");
+/** A whole number with thousands separators ("2,000"), as the lessons write it. */
+const int = (v: number) => formatNumber(v, "int");
 const poleText = (ps: Complex[]) =>
   ps
     .slice()
@@ -34,7 +37,9 @@ const poleText = (ps: Complex[]) =>
 /** Why a touchdown failed the landing spec, in a few words (the first reason that applies). */
 function landingVerdict(td: Touchdown, onPadStage: boolean): string {
   if (td.vz <= -LANDING_SPEC.vz) return `Crashed at ${fmt(-td.vz, 1)} m/s`;
-  if (Math.abs(td.tilt) >= LANDING_SPEC.tilt || td.maxTilt >= LANDING_SPEC.maxTilt) return `Landed tilted ${fmt(Math.abs(td.tilt) / DEG, 0)}° and tipped over`;
+  if (Math.abs(td.tilt) >= LANDING_SPEC.tilt) return `Landed tilted ${fmt(Math.abs(td.tilt) / DEG, 0)}° and tipped over`;
+  // Upright at touchdown, but it swung past the in-flight limit on the way: say that, not a touchdown tilt.
+  if (td.maxTilt >= LANDING_SPEC.maxTilt) return `Landed, but tilted past ${int(LANDING_SPEC.maxTilt / DEG)}° in flight`;
   if (!onPadStage) return "Landed";
   if (Math.abs(td.dx) >= LANDING_SPEC.dx) return `Missed the pad by ${fmt(Math.abs(td.dx), 1)} m`;
   if (Math.abs(td.vx) >= LANDING_SPEC.vx) return `Touched down sliding at ${fmt(Math.abs(td.vx), 1)} m/s`;
@@ -315,7 +320,7 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
   const gainTable: ReactNode = (
     <div style={{ overflowX: "auto", margin: "10px 0 4px" }}>
       <div style={{ fontSize: 13, color: "var(--text-2)", marginBottom: 4 }}>
-        Both designs as one gain row, <M>{"\\delta = -K\\,[x - x_\\text{ref},\\ \\dot x,\\ \\theta,\\ \\omega]"}</M>, with the closed-loop poles of the linear model at {mKey} kg:
+        Both designs as one gain row, <M>{"\\delta = -K\\,[x - x_\\text{ref},\\ \\dot x,\\ \\theta,\\ \\omega]"}</M>, with the closed-loop poles of the linear model at {int(mKey)} kg:
       </div>
       <table style={{ borderCollapse: "collapse", fontSize: 13, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
         <thead>
@@ -418,7 +423,7 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
   const goals: { key: string; label: ReactNode; stage: Stage[] }[] = [
     { key: "attitude-held", label: <>Attitude held: after the start or a kick, within ±1° from 3 s to 8 s later</>, stage: [1] },
     { key: "hover-held", label: <>Hover held: 10 m ± 0.25 m, tilt under 2°, for 10 s</>, stage: [2] },
-    { key: "hop-complete", label: <>Hop complete: land upright within {LANDING_SPEC.dx} m of the pad 20 m away, with a sink rate under {LANDING_SPEC.vz} m/s</>, stage: [3, 4, 5] },
+    { key: "hop-complete", label: <>Hop complete: land upright within {LANDING_SPEC.dx} m of the pad 20 m away, with a sink rate under {LANDING_SPEC.vz} m/s and a sideways speed under {LANDING_SPEC.vx} m/s</>, stage: [3, 4, 5] },
     { key: "gust-survived", label: <>Gust survived: complete the hop through a gust of 8 m/s or more</>, stage: [3, 4, 5] },
     { key: "robust", label: <>Robust: ≥ 90 % of 256 randomized flights land on the pad</>, stage: [5] },
   ];
@@ -436,7 +441,7 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
       readouts={
         <>
           <Readout label="t" value={fmt(t, 1)} unit="s" />
-          <Readout label="Mass (burning)" value={fmt(mass, 0)} unit="kg" />
+          <Readout label="Mass (burning)" value={int(mass)} unit="kg" />
           <Readout label={<><M>{"\\mu_c"}</M> now</>} value={F < 100 ? "engine off" : fmt(muNow, 2)} unit={F < 100 ? undefined : "s⁻²"} />
           <Readout label="Tilt θ" value={fmt(th / DEG, 1)} unit="°" tone={Math.abs(th) > 15 * DEG ? "bad" : "default"} />
           <Readout label="Gimbal δ" value={fmt(s[S.d]! / DEG, 1)} unit="°" tone={Math.abs(s[S.d]!) > 7.9 * DEG ? "warn" : "default"} />
@@ -458,7 +463,7 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
           <ControlRow>
             <Slider label="Steady wind" value={wind} onChange={setWind} min={-12} max={12} step={0.5} unit="m/s" />
             <Slider label="Gust size" value={gustAmp} onChange={setGustAmp} min={0} max={20} step={1} unit="m/s" />
-            <Button onClick={() => { const X = sim.current!; X.gusts.push({ t0: X.t, amp: X.gustSign * gustAmp }); X.gustSign = -X.gustSign; }}>Gust!</Button>
+            <Button onClick={() => { const X = sim.current!; X.gusts.push({ t0: X.t, amp: X.gustSign * gustAmp }); X.gustSign = -X.gustSign; }}>Gust</Button>
             <Toggle label="Random gusts" checked={randomGusts} onChange={setRandomGusts} />
           </ControlRow>
           <ControlRow>
@@ -470,11 +475,11 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
       }
     >
       <div ref={sceneRef}>
-      <Svg width={W} height={Hh} label="The hopper, its plume, the ground, the landing pad and the wind">
+      <Svg width={W} height={Hh} label="The test rocket, its plume, the ground, the landing pad and the wind">
         {gridXs.filter((gx) => sx(gx) > 12 && sx(gx) < W - 12).map((gx) => (
           <g key={gx}>
             <line x1={sx(gx)} x2={sx(gx)} y1={ground} y2={ground + 6} stroke={C.faint} />
-            <Label x={sx(gx)} y={ground + 12} size={9} color={C.faint}>{`${gx} m`}</Label>
+            <Label x={sx(gx)} y={ground + 12} size={9} color={C.faint}>{`${int(gx)} m`}</Label>
           </g>
         ))}
         {[5, 10, 15].map((h) => (
@@ -568,7 +573,7 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
               <div style={{ flex: "0 1 260px", fontSize: 13, color: "var(--text-2)", display: "grid", gap: 6 }}>
                 <Button variant="primary" onClick={runMc} disabled={mc.running}>{mc.running ? `Running… ${Math.round(mc.progress * 100)} %` : "Run 256 flights"}</Button>
                 <span>
-                  Each flight starts hovering 10 m over the start point with its own tilt (σ {MC_SPREAD.tiltSigma}°), mass ({MC_SPREAD.mass[0]}–{MC_SPREAD.mass[1]} kg), steady wind (±{MC_SPREAD.wind} m/s),
+                  Each flight starts hovering 10 m over the start point with its own tilt (σ {MC_SPREAD.tiltSigma}°) and tilt rate (σ {MC_SPREAD.rateSigma}°/s), mass ({int(MC_SPREAD.mass[0])}–{int(MC_SPREAD.mass[1])} kg), steady wind (±{MC_SPREAD.wind} m/s),
                   one gust (±{MC_SPREAD.gust} m/s), actuator bandwidth ({MC_SPREAD.bw[0]}–{MC_SPREAD.bw[1]} × yours) and IMU noise seed, then flies to the pad with your current gains and delay.
                 </span>
                 {mc.result && (

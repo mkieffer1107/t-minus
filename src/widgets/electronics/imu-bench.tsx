@@ -51,7 +51,11 @@ interface Sim {
 
 /** Right-hand edges of the serial monitor's six columns (ax ay az gx gy gz). */
 const COLS = [408, 452, 496, 540, 584, 626];
-const fmt = (v: number, d: number) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(d);
+/** Always signed, with a real minus sign; a value that rounds to zero reads "+0.0", not "−0.0". */
+const fmt = (v: number, d: number) => {
+  const a = Math.abs(v).toFixed(d);
+  return (v < 0 && Number(a) !== 0 ? "−" : "+") + a;
+};
 
 function advance(sim: Sim, report: (k: string) => void) {
   const smp = step(sim.s, sim.r);

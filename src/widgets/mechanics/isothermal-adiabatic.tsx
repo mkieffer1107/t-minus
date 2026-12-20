@@ -26,9 +26,9 @@ export default function IsothermalAdiabatic({ gamma: gamma0 = 1.4 }: { gamma?: n
       caption={
         <>
           Both gases start at the point (1, 1) and expand to the chosen volume ratio. The area under each curve is the work
-          the gas does. Heat flowing in keeps the isothermal gas hot; the adiabatic gas pays for its work out of its own
-          internal energy, so its pressure falls faster, it cools, and it does less work. Raise <M>{"\\gamma"}</M> and the
-          gap widens.
+          the gas does. Heat flowing in keeps the isothermal gas at its starting temperature; the adiabatic gas pays for its
+          work out of its own internal energy, so its pressure falls faster, it cools, and it does less work. Raise{" "}
+          <M>{"\\gamma"}</M> and the gap widens.
         </>
       }
       readouts={

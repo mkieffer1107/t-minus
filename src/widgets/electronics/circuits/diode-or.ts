@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "Diode OR-ing two supplies",
   description:
-    "A 7.4 V battery (B1) and a 5 V bench or USB supply (B2) both feed the load through their own diode. Watch the diode currents: only the higher source conducts, and D2 is reverse biased, so the battery cannot push current back into B2. Open S1 (unplug the battery) and B2 takes over without a gap; the load loses one diode drop either way.",
+    "A 7.4 V battery (B1) and a 5 V bench or USB supply (B2) both feed the load, each through its own diode. Watch the diode currents: only the higher source conducts, and D2 is reverse biased, so the battery cannot push current back into B2. Open S1 (unplug the battery) and B2 takes over without a gap; the load loses one diode drop either way.",
   width: 11,
   height: 9,
   components: [

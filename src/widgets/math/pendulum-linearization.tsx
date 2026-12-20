@@ -70,7 +70,8 @@ export default function PendulumLinearization({ c: c0 = 0.15 }: { c?: number }) 
       }
       readouts={
         <>
-          <Readout label="Eigenvalues at this equilibrium" value={eigText} tone={about === "hang" && c > 0 ? "good" : "bad"} />
+          {/* Hanging with no damping, the pair is purely imaginary: the swing neither dies away nor grows (marginal, not unstable). */}
+          <Readout label="Eigenvalues at this equilibrium" value={eigText} tone={about === "hang" ? (c > 0 ? "good" : "warn") : "bad"} />
           <Readout label="Largest angle error, linear vs real" value={dev >= 10 ? "> 10" : fx(dev, 2)} unit="rad" tone={dev < 0.1 ? "good" : dev < 0.5 ? "warn" : "bad"} />
         </>
       }
@@ -129,7 +130,7 @@ export default function PendulumLinearization({ c: c0 = 0.15 }: { c?: number }) 
       </Svg>
       <Plot
         height={140}
-        x={{ label: "time (scaled by √(L/g))", domain: [0, T_END] }}
+        x={{ label: "time (in units of √(L/g))", domain: [0, T_END] }}
         y={{ label: "θ (rad)", domain: [-6.5, 6.5], ticks: 4 }}
         series={[
           { points: run.th, color: 1, label: "real pendulum" },

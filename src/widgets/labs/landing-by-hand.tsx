@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button, C, Figure, Label, Readout, Segmented, Slider, Svg, useAnimationFrame, useElementSize, useLab } from "../lib";
+import { Button, C, Figure, Label, Readout, Segmented, Slider, Svg, formatNumber, useAnimationFrame, useElementSize, useLab } from "../lib";
 import { correctedIgnition, F9, SOFT_1D, start1D, START_1D, step1D, type State1D } from "./_landing-model";
 import { Booster, Overlay, Stage } from "./_landing-ui";
 
@@ -32,6 +32,8 @@ const SPAN = 290;
 /** Square-root altitude scale: the last 100 m take a fifth of the height. */
 const yOf = (z: number) => BASE - Math.sqrt(Math.max(0, z) / TOP) * SPAN + (z < 0 ? Math.min(20, -z) : 0);
 const TICKS = [0, 25, 100, 250, 500, 1000, 1500, 2000, 2500];
+/** A whole number with thousands separators and a real minus sign. */
+const int = (v: number) => formatNumber(v, "int");
 
 type Sim = {
   s: State1D;
@@ -158,8 +160,8 @@ export default function LandingByHand() {
       if (phase === "flying") return { text: lit ? "Burning" : "Falling", tone: lit ? ("accent" as const) : ("default" as const) };
       return { text: "Ready", tone: "default" as const };
     }
-    const v = result.v.toFixed(result.v < 10 ? 1 : 0);
-    const km = (z: number) => `${Math.round(z).toLocaleString("en-US")} m`;
+    const v = formatNumber(result.v, result.v < 10 ? ".1f" : ".0f");
+    const km = (z: number) => `${int(z)} m`;
     switch (result.kind) {
       case "soft":
         return { text: `Landed at ${v} m/s`, tone: "good" as const };
@@ -182,21 +184,21 @@ export default function LandingByHand() {
     const pct = Math.round(result.throttle * 100);
     switch (result.kind) {
       case "soft":
-        return `${(result.prop / 1000).toFixed(2)} t of propellant used.`;
+        return `${formatNumber(result.prop / 1000, ".2f")} t of propellant used.`;
       case "never":
         return "Hold Fire or Space to light the engine.";
       case "late":
         return Number.isNaN(result.zLight)
           ? null
           : latest
-            ? `First lit at ${Math.round(result.zLight).toLocaleString("en-US")} m. A single burn at ${pct} % must start by about ${(Math.round(latest / 50) * 50).toLocaleString("en-US")} m.`
+            ? `First lit at ${int(result.zLight)} m. A single burn at ${pct} % must start by about ${int(Math.round(latest / 50) * 50)} m.`
             : `At ${pct} % the engine cannot stop the booster in time from this start: use more throttle.`;
       case "dry":
         return result.rose
-          ? "It stopped in mid-air and climbed. Let go as the speed nears zero, then use short bursts."
+          ? "It stopped in midair and climbed. Let go as the speed nears zero, then use short bursts."
           : "Long gentle burns spend propellant fighting gravity. Brake hard, then feather.";
       case "coast":
-        return `From ${Math.round(result.zCut)} m a free fall ends at ${Math.sqrt(2 * 9.81 * Math.max(0, result.zCut)).toFixed(0)} m/s or more. Relight before it builds up.`;
+        return `From ${int(result.zCut)} m a free fall ends at ${int(Math.sqrt(2 * 9.81 * Math.max(0, result.zCut)))} m/s or more. Relight before it builds up.`;
     }
   })();
 
@@ -216,7 +218,7 @@ export default function LandingByHand() {
       caption={
         <>
           Press <b>Drop</b>, then hold <b>Fire</b>, the space bar or the drawing itself to light the engine; ↑ and ↓ change the throttle in flight. You start{" "}
-          {START_1D.z.toLocaleString("en-US")} m up, falling at {-START_1D.v} m/s, with 4.4 t of propellant. Under {SOFT_1D} m/s at
+          {int(START_1D.z)} m up, falling at {int(-START_1D.v)} m/s, with 4.4 t of propellant. Under {SOFT_1D} m/s at
           touchdown counts as a landing. Thrust-to-weight never drops below 1, so the booster cannot hover: brake hard, then feather the last
           few meters with short bursts. The altitude scale is stretched near the ground so you can see them.
         </>
@@ -254,7 +256,7 @@ export default function LandingByHand() {
               aria-pressed={lit}
               style={{ touchAction: "none", userSelect: "none", WebkitUserSelect: "none", minWidth: 140 }}
             >
-              🔥 Fire (hold)
+              Fire (hold)
             </button>
           </div>
         </>

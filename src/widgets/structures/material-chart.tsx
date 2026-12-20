@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ControlRow, C, Figure, Label, M, Readout, Segmented, Svg, labelSize, seriesColor } from "../lib";
+import { ControlRow, C, Figure, Label, M, Readout, Segmented, Svg, formatNumber, labelSize, seriesColor } from "../lib";
 import { MATERIALS, fx, type MaterialId } from "./_materials";
 import { CHART_IDS, TEMPS, YIELD_MPA, type Temp } from "./_struct2-temps";
 
@@ -47,7 +47,7 @@ export default function MaterialChart({ temp: temp0 = "room", material: mat0 = "
       }
       readouts={
         <>
-          <Readout label={`Strength, ${tinfo.short}`} value={sMpa === null ? "unusable" : fx(sMpa, 0)} unit={sMpa === null ? undefined : "MPa"} tone={sMpa === null ? "bad" : "accent"} />
+          <Readout label={`Strength, ${tinfo.short}`} value={sMpa === null ? "unusable" : formatNumber(sMpa, "int")} unit={sMpa === null ? undefined : "MPa"} tone={sMpa === null ? "bad" : "accent"} />
           <Readout label={<>Specific strength <M>{"\\sigma/\\rho"}</M></>} value={spec === null ? "—" : fx(spec, 0)} unit="kN·m/kg" />
           <Readout label={<>Specific stiffness <M>{"E/\\rho"}</M></>} value={fx(stiff, 1)} unit="MN·m/kg" />
         </>
@@ -64,7 +64,7 @@ export default function MaterialChart({ temp: temp0 = "room", material: mat0 = "
         </>
       }
     >
-      <Svg width={W} height={H} label={`Yield strength against density for six rocket materials at ${tinfo.label}`}>
+      <Svg width={W} height={H} label={`Strength against density for six rocket materials at ${tinfo.short}`}>
         {/* grid */}
         {XT.map((v) => (
           <g key={`x${v}`}>

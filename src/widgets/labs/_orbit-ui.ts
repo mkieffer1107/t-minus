@@ -42,7 +42,8 @@ export function niceCeil(x: number): number {
 export function fmtKm(m: number): string {
   if (!Number.isFinite(m)) return "—";
   const a = Math.abs(m);
-  const sign = m < 0 ? "−" : "";
+  // No sign on a value that rounds to zero: "0 m", never "−0 m".
+  const sign = m < 0 && Math.round(a) > 0 ? "−" : "";
   if (a < 1000) return `${sign}${Math.round(a)} m`;
   if (a < 10e3) return `${sign}${(a / 1000).toFixed(2)} km`;
   if (a < 100e3) return `${sign}${(a / 1000).toFixed(1)} km`;

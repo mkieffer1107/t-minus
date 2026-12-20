@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "Two sources, one node",
   description:
-    "B1 and B2 both push current into the middle node X through R1 and R2; R3 carries it to ground. Read VX with both on. Turn B2 down to 0 V (a 0 V battery is a plain wire) and read it again; then put B2 back to 5 V and turn B1 down to 0. The two single-source readings add up to the first one.",
+    "B1 feeds the middle node X through R1, B2 feeds it through R2, and R3 runs from X to ground. Read VX with both on. Turn B2 down to 0 V (a 0 V battery is a plain wire) and read it again; then put B2 back to 5 V and turn B1 down to 0. The two single-source readings add up to the first one.",
   width: 13,
   height: 7,
   components: [

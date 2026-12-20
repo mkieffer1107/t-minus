@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { Button, Figure, M, Slider } from "../lib";
+import { Button, Figure, M, Slider, formatNumber } from "../lib";
 import { asksForStillness, axisVector, follow, useInView, useLoop } from "../lib/iso";
 import { BACK, EXIT_REACH, FRONT, HEIGHT, MIDDLE, MOUNTS, P, WIDTH, at, movingItems, type Item } from "./_gimbal-mount-art";
 import { LEVER, LIMIT, MM_PER_UNIT, THRUST, anglesForOffset, clampAngles, forcesOf, rotate, strokeOf } from "./_gimbal-mount-model";
@@ -53,7 +53,7 @@ function readings(pitch: number, yaw: number) {
 function spoken(pitch: number, yaw: number) {
   const f = forcesOf(pitch, yaw);
   const strokes = MOUNTS.map((m) => `${m.name} actuator ${strokeOf(m.mount, pitch, yaw) * MM_PER_UNIT >= 0 ? "extended" : "retracted"} ${Math.abs(strokeOf(m.mount, pitch, yaw) * MM_PER_UNIT).toFixed(0)} mm`).join(", ");
-  return `Gimbal angle ${f.delta.toFixed(1)} degrees (pitch ${pitch.toFixed(1)}, yaw ${yaw.toFixed(1)}): side force ${n0(f.side)} newtons, torque ${n0(f.torque)} newton meters, axial loss ${n0(f.loss)} newtons; ${strokes}.`;
+  return `Gimbal angle ${f.delta.toFixed(1)} degrees (pitch ${formatNumber(pitch, ".1f")}, yaw ${formatNumber(yaw, ".1f")}): side force ${n0(f.side)} newtons, torque ${n0(f.torque)} newton meters, axial loss ${n0(f.loss)} newtons; ${strokes}.`;
 }
 
 const READOUTS = [
@@ -290,8 +290,8 @@ export default function GimbalMount() {
 
   const controls = (
     <>
-      <Slider label="Pitch" value={cmd[0]} onChange={(v) => command(v, pose.current.ty)} min={-LIMIT} max={LIMIT} step={0.5} unit="°" format={(v) => v.toFixed(1)} />
-      <Slider label="Yaw" value={cmd[1]} onChange={(v) => command(pose.current.tp, v)} min={-LIMIT} max={LIMIT} step={0.5} unit="°" format={(v) => v.toFixed(1)} />
+      <Slider label="Pitch" value={cmd[0]} onChange={(v) => command(v, pose.current.ty)} min={-LIMIT} max={LIMIT} step={0.5} unit="°" format={(v) => formatNumber(v, ".1f")} />
+      <Slider label="Yaw" value={cmd[1]} onChange={(v) => command(pose.current.tp, v)} min={-LIMIT} max={LIMIT} step={0.5} unit="°" format={(v) => formatNumber(v, ".1f")} />
       <Button onClick={() => command(0, 0)}>Center</Button>
     </>
   );

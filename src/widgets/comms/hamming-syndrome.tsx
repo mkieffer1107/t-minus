@@ -94,7 +94,7 @@ export default function HammingSyndrome({ message = "1011" }: { message?: string
           <Readout label="Flipped bits" value={nErr} tone={nErr > 1 ? "warn" : "default"} />
           <Readout label={<>Syndrome <M>{"s_4 s_2 s_1"}</M></>} value={`${checkVals[2]}${checkVals[1]}${checkVals[0]}`} tone="accent" />
           <Readout label="Located at position" value={syndrome === 0 ? "none" : syndrome} />
-          <Readout label="Decoded message" value={ok ? "correct" : "WRONG"} tone={ok ? "good" : "bad"} />
+          <Readout label="Decoded message" value={ok ? "correct" : "wrong"} tone={ok ? "good" : "bad"} />
         </>
       }
       controls={<Button variant="ghost" onClick={() => setFlips(new Array(7).fill(false))} disabled={nErr === 0}>Clear all flips</Button>}
@@ -141,7 +141,7 @@ export default function HammingSyndrome({ message = "1011" }: { message?: string
           <g key={`c${k}`}>
             {narrow ? (
               <Label x={G.x0} y={G.chk(k) - 14} anchor="start" size={12} color={checkVals[k] ? C.bad : C.good}>
-                {`check ${ch.name}  →  s${[1, 2, 4][k]} = ${checkVals[k]}`}
+                {`check ${ch.name}  →  s${["₁", "₂", "₄"][k]} = ${checkVals[k]}`}
               </Label>
             ) : (
               <>
@@ -149,7 +149,7 @@ export default function HammingSyndrome({ message = "1011" }: { message?: string
                   {`check ${ch.name}`}
                 </Label>
                 <Label x={W - 40} y={G.chk(k)} mono bold color={checkVals[k] ? C.bad : C.good}>
-                  {`s${[1, 2, 4][k]} = ${checkVals[k]}`}
+                  {`s${["₁", "₂", "₄"][k]} = ${checkVals[k]}`}
                 </Label>
               </>
             )}

@@ -36,7 +36,8 @@ export default function RadiatorSizing({ power = 100, temperature = 300, sink: s
         <>
           Set 100 kW at 300 K and read the area, then raise the temperature to 350 K. The area falls by far more than the 17% increase in{" "}
           <M>{"T"}</M> suggests, because the flux goes as <M>{"T^4"}</M>. Now set the sink to 250 K, as if the panel were looking at a warm
-          Earth, and the benefit of a hot radiator gets smaller. The ISS line is a rough public figure (about 450 m² of radiator for about 70 kW).
+          Earth. Every area grows, and the cooler the panel the more it grows, so running hot pays off even more. The ISS line is a rough
+          public figure (about 450 m² of radiator for about 70 kW).
         </>
       }
       readouts={

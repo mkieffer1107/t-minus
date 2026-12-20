@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
-import { Figure, M, Plot, Readout, Slider, Toggle } from "../lib";
+import { Figure, M, Plot, Readout, Slider, Toggle, formatNumber } from "../lib";
 import { UPPER, circularTarget, fly, startState } from "./_gnc1-ascent";
 
 const TARGET_ALT = 200e3;
 const S0 = startState(80e3, 2400, 20, UPPER.m0);
 const TARGET = circularTarget(TARGET_ALT);
 
-const km = (m: number) => (Number.isFinite(m) ? `${Math.round(m / 1000)} km` : "escape");
+const km = (m: number) => (Number.isFinite(m) ? `${formatNumber(m / 1000, "int")} km` : "escape");
 
 /**
  * An upper stage steering to a 200 km circular orbit with linear-tangent steering.
@@ -24,7 +24,7 @@ export default function UpperStageGuidance({ closed = true }: { closed?: boolean
   const inOrbit = !run.outOfPropellant && !run.fellBack && run.perigee > 150e3;
   // Below zero the perigee says how far inside the Earth the orbit would reach (the osculating apogee
   // of a stage already falling at cutoff lies behind it, so it is not quoted).
-  const conic = run.perigee >= 0 ? `${km(run.perigee)} × ${km(run.apogee)}` : `suborbital (perigee ${km(run.perigee).replace("-", "−")})`;
+  const conic = run.perigee >= 0 ? `${km(run.perigee)} × ${km(run.apogee)}` : `suborbital (perigee ${km(run.perigee)})`;
   const orbitText = run.fellBack
     ? "fell back into the atmosphere"
     : run.outOfPropellant
@@ -43,7 +43,7 @@ export default function UpperStageGuidance({ closed = true }: { closed?: boolean
       }
       readouts={
         <>
-          <Readout label="Orbit achieved" value={orbitText} tone={inOrbit ? "good" : "bad"} />
+          <Readout label="Outcome" value={orbitText} tone={inOrbit ? "good" : "bad"} />
           <Readout label="Burn time" value={run.tCut} unit="s" sig={3} />
           <Readout label="Nominal burn time" value={nominal.tCut} unit="s" sig={3} />
           <Readout label="Propellant left" value={Math.max(0, run.propLeft / 1000)} unit="t" sig={2} />

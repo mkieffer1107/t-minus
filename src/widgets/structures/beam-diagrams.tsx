@@ -49,8 +49,8 @@ export default function BeamDiagrams({ support: s0 = "cantilever", load: l0 = "p
       caption={
         <>
           Slide the load along the beam. Notice that the shear diagram is flat between loads and steps by the size of the load where it sits, that the
-          moment diagram is the running total of the shear (its slope at any point is the shear there), and that the beam bends most where the moment
-          is largest. A cantilever is worst at the wall; a simply supported beam is worst under the load. Moment is plotted positive when the beam sags.
+          moment diagram is the running total of the shear (its slope at any point is the shear there), and that the beam is bent most tightly where the
+          moment is largest. A cantilever is worst at the wall; a simply supported beam is worst under the load. Moment is plotted positive when the beam sags.
           Deflection is exaggerated.
         </>
       }

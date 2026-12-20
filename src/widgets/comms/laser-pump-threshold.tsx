@@ -40,8 +40,8 @@ export default function LaserPumpThreshold({ pump: pump0 = 0.5 }: { pump?: numbe
       title="Pump a four-level laser through threshold"
       caption={
         <>
-          Raise the pump. The upper laser level fills until the gain just beats the cavity loss (the tick on the bar), then it
-          stops rising: the population is <em>clamped</em> and all the extra pump power leaves as laser light. Below threshold
+          Raise the pump. The upper laser level fills until the gain just matches the cavity loss (the tick on the bar), then it
+          stops rising: the population is <em>clamped</em> and all the extra pumping goes into laser light. Below threshold
           the output is a faint, incoherent glow.
         </>
       }

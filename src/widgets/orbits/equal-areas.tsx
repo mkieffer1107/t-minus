@@ -70,7 +70,7 @@ export default function EqualAreas({ e: e0 = 0.6, slices: n0 = 8 }: { e?: number
         <>
           Press play. Each shaded slice is the region the radius vector sweeps in the same time, 1/{n} of a period.
           Near perigee the slices are short and fat, near apogee long and thin, but their areas are equal. Watch the
-          readout <M>{"h = r\\,v_\\perp"}</M>: speed and distance trade off so their product never changes. Push the
+          readout <M>{"h = r\\,v_\\perp"}</M>: distance and horizontal speed trade off so their product never changes. Push the
           eccentricity up and see how much of the period is spent far from the Earth.
         </>
       }

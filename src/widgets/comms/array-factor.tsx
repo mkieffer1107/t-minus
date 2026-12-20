@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Figure, M, Plot, Readout, Slider, clamp, linspace } from "../lib";
+import { Figure, M, Plot, Readout, Slider, clamp, formatNumber, linspace } from "../lib";
 
 const FLOOR = -40;
 
@@ -62,10 +62,10 @@ export default function ArrayFactor({ n: n0 = 8, spacing: d0 = 0.5, steer: s0 = 
       }
       readouts={
         <>
-          <Readout label="Phase step per element" value={beta.toFixed(0)} unit="°" tone="accent" />
+          <Readout label="Phase step per element" value={formatNumber(beta, "int")} unit="°" tone="accent" />
           <Readout label="Beamwidth (−3 dB)" value={`${hpbw.open ? "> " : ""}${hpbw.w.toFixed(1)}`} unit="°" />
           <Readout label="Full-strength beams" value={beams.length} tone={grating.length ? "bad" : "good"} />
-          <Readout label="Grating lobes at" value={grating.length ? grating.map((g) => `${g.th.toFixed(0)}°`).join(", ") : "none"} tone={grating.length ? "bad" : "good"} />
+          <Readout label="Grating lobes at" value={grating.length ? grating.map((g) => `${formatNumber(g.th, "int")}°`).join(", ") : "none"} tone={grating.length ? "bad" : "good"} />
         </>
       }
       controls={

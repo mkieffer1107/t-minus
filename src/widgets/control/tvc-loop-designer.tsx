@@ -208,7 +208,7 @@ export default function TvcLoopDesigner({
           color={C.bad}
           anchor={limitsClose ? (wLow <= wHigh ? "start" : "end") : rx(wHigh) > RX1 - 40 ? "end" : "middle"}
         >
-          {`0.5/τ = ${fx(wHigh, 1)}`}
+          {`0.5/(τa+τ) = ${fx(wHigh, 1)}`}
         </Label>
         {/* crossover marker */}
         {Number.isFinite(m.wc) && (

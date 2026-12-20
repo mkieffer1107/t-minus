@@ -37,7 +37,7 @@ export default function ThrustTerms({ altitude = 0 }: { altitude?: number }) {
         <>
           Drag the <strong>altitude</strong> up from the pad. The air's squeeze on the box (blue) fades away; the exhaust's own
           pressure at the exit plane (orange) and the momentum it carries do not change. Thrust climbs although the engine is
-          doing nothing different. Find the altitude where the pressure thrust is exactly zero.
+          doing nothing different. Find the altitude where the pressure thrust crosses zero.
         </>
       }
       readouts={

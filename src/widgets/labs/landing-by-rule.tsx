@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Button, Figure, M, Plot, Readout, Slider, Toggle, useLab } from "../lib";
+import { Button, Figure, M, Plot, Readout, Slider, Toggle, formatNumber, useLab } from "../lib";
 import { correctedIgnition, F9, flyRule, formulaIgnition, G, START_1D } from "./_landing-model";
 import { PlotGrid, PlotTitle } from "./_landing-ui";
 
@@ -55,12 +55,12 @@ export default function LandingByRule({ deplete: deplete0 = false }: { deplete?:
 
   const outcome =
     run.outcome === "soft"
-      ? { text: `Landed, ${run.vTouch.toFixed(1)} m/s`, tone: "good" as const }
+      ? { text: `Landed, ${formatNumber(run.vTouch, ".1f")} m/s`, tone: "good" as const }
       : run.outcome === "stopped-high"
-        ? { text: `Stopped ${run.zStop.toFixed(0)} m up, fell: ${run.vTouch.toFixed(0)} m/s`, tone: "bad" as const }
+        ? { text: `Stopped ${formatNumber(run.zStop, "int")} m up, fell: ${formatNumber(run.vTouch, "int")} m/s`, tone: "bad" as const }
         : run.outcome === "dry"
-          ? { text: `Ran dry, hit at ${run.vTouch.toFixed(0)} m/s`, tone: "bad" as const }
-          : { text: `Hit at ${run.vTouch.toFixed(0)} m/s`, tone: "bad" as const };
+          ? { text: `Ran dry, hit at ${formatNumber(run.vTouch, "int")} m/s`, tone: "bad" as const }
+          : { text: `Hit at ${formatNumber(run.vTouch, "int")} m/s`, tone: "bad" as const };
 
   const nudge = (d: number) => setHIgn((h) => Math.min(START_1D.z, Math.max(300, Math.round(h + d))));
 
@@ -86,7 +86,7 @@ export default function LandingByRule({ deplete: deplete0 = false }: { deplete?:
             tone={deplete && corrected && (soft || solved) ? "good" : "default"}
           />
           <Readout label="Outcome" value={outcome.text} tone={outcome.tone} />
-          <Readout label="Burn / propellant" value={run.tBurn > 0 ? `${run.tBurn.toFixed(1)} s · ${(run.prop / 1000).toFixed(2)} t` : "—"} />
+          <Readout label="Burn / propellant" value={run.tBurn > 0 ? `${formatNumber(run.tBurn, ".1f")} s · ${formatNumber(run.prop / 1000, ".2f")} t` : "—"} />
         </>
       }
       controls={
@@ -95,7 +95,7 @@ export default function LandingByRule({ deplete: deplete0 = false }: { deplete?:
           <div className="w-play" style={{ flexWrap: "wrap" }}>
             {[-10, -1, 1, 10].map((d) => (
               <Button key={d} variant="ghost" onClick={() => nudge(d)}>
-                {d > 0 ? `+${d}` : d} m
+                {d > 0 ? `+${d}` : `−${-d}`} m
               </Button>
             ))}
             <Button onClick={() => formula && setHIgn(formula)} disabled={!formula}>

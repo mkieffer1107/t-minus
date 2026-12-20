@@ -46,9 +46,10 @@ export default function GravityWellEnergy({ altitude: alt0 = 400, speed: speed0 
       title="Earth's gravity well"
       caption={
         <>
-          Raise the <strong>speed</strong> from zero. The orange level is the craft's total energy per kilogram; the gap
-          between it and the blue well is the kinetic energy it has left at each distance, and where the two meet it can
-          climb no further. Try the two buttons: at circular speed the level sits exactly halfway up the well, and at{" "}
+          Press <strong>Drop from rest</strong>, then raise the <strong>speed</strong> from zero. The orange level is the
+          craft's total energy per kilogram; the gap between it and the blue well is the kinetic energy it has left at each
+          distance, and where the two meet it can climb no further. Try the other two buttons: at circular speed the level
+          sits exactly halfway up the well, and at{" "}
           <M>{"\\sqrt{2}"}</M> times that it reaches zero and never comes back down. (The peak altitude is the most that
           energy can buy, by coasting straight up. Aim sideways and the same energy buys an orbit instead.)
         </>

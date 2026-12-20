@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Figure, M, PlayControls, Readout, Segmented, Slider, useCanvas, usePlayback } from "../lib";
+import { Figure, M, PlayControls, Readout, Segmented, Slider, formatNumber, useCanvas, usePlayback } from "../lib";
 import { MU_KM, RE_KM, W_EARTH, footprintAngle } from "./_orbits3-shared";
 
 /**
@@ -206,7 +206,7 @@ export default function ConstellationViewer({ preset: preset0 = "starlink" }: { 
       ctx.stroke();
       ctx.fillStyle = colors.faint;
       ctx.font = "11px ui-monospace, monospace";
-      for (const lat of [60, 30, 0, -30, -60]) ctx.fillText(`${lat}°`, 4, Y(lat * D2R) - 3);
+      for (const lat of [60, 30, 0, -30, -60]) ctx.fillText(`${formatNumber(lat)}°`, 4, Y(lat * D2R) - 3);
       // ground track (break the line where it wraps)
       ctx.strokeStyle = colors.accent;
       ctx.lineWidth = 1.6;
