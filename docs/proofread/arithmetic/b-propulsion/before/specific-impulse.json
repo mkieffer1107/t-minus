@@ -1,0 +1,193 @@
+[
+ {
+  "id": "isp-to-ve",
+  "combos": 241,
+  "sampled": false,
+  "total": 241,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "isp-from-test-stand",
+  "combos": 17765,
+  "sampled": true,
+  "total": 165627,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "isp-solid-motor",
+  "combos": 51565,
+  "sampled": true,
+  "total": 1301776,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "isp-second-worth",
+  "combos": 1111,
+  "sampled": false,
+  "total": 1111,
+  "badVariants": 46,
+  "hits": [
+   {
+    "n": 46,
+    "ex": "\\delta(\\Delta v) = \\delta I_{sp}\\,g_0 \\ln\\frac{m_0}{m_f} = 9 \\times 9.80665 \\times 1.131 = 99.9\\,\\text{m/s}   [from shown: 99.82189]",
+    "maxOff": 0.7810965000000181,
+    "gross": 0,
+    "tpl": "\\delta(\\Delta v) = \\delta I_{sp}\\,g_0 \\ln\\frac{m_0}{m_f} = {{k}} \\times 9.80665 \\times {{lnR:4}} = {{ddv:3}}\\,\\text{m/s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "sea-level-isp",
+  "combos": 42456,
+  "sampled": false,
+  "total": 42517,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "energy-ceiling",
+  "combos": 131,
+  "sampled": false,
+  "total": 131,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "compare-engines",
+  "combos": 43758,
+  "sampled": false,
+  "total": 43758,
+  "badVariants": 26743,
+  "hits": [
+   {
+    "n": 12132,
+    "ex": "m_p = 10 \\times (10.38 - 1) = 93.85\\,\\text{t}   [from shown: 93.8]",
+    "maxOff": 4.999999999998295,
+    "gross": 630,
+    "tpl": "m_p = {{mf}} \\times ({{r1:4}} - 1) = {{mp1:4}}\\,\\text{t}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 3432,
+    "ex": "35.02 - 25.72 = 9.29\\,\\text{t}   [from shown: 9.3]",
+    "maxOff": 1.0000000000005116,
+    "gross": 0,
+    "tpl": "{{mp1:4}} - {{mp2:4}} = {{saved:3}}\\,\\text{t}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 18018,
+    "ex": "m_0/m_f = e^{ 7000/3334 } = 8.161   [from shown: 8.1627415]",
+    "maxOff": 1.741526892887535,
+    "gross": 936,
+    "tpl": "m_0/m_f = e^{ {{dv}}/{{v1:4}} } = {{r1:4}}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "tank-volume",
+  "combos": 117,
+  "sampled": false,
+  "total": 117,
+  "badVariants": 72,
+  "hits": [
+   {
+    "n": 117,
+    "ex": "20\\,\\text{t} \\times \\tfrac{ 2.4 }{1 + 2.4 } = 14{,}120\\,\\text{kg}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "{{mp}}\\,\\text{t} \\times \\tfrac{ {{of}} }{1 + {{of}} } = {{mox:4}}\\,\\text{kg}",
+    "where": "solution",
+    "kind": "scaled x1e3 [t → kg]"
+   },
+   {
+    "n": 26,
+    "ex": "101{,}700 / 1{,}141 = 89.17\\,\\text{m}^3   [from shown: 89.13234]",
+    "maxOff": 3.7659947414553585,
+    "gross": 5,
+    "tpl": "{{mox:4}} / 1{,}141 = {{vox:4}}\\,\\text{m}^3",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 46,
+    "ex": "20\\,\\text{t} / 24.00\\,\\text{m}^3 = 833.5\\,\\text{kg/m}^3   [from shown: 833.33333]",
+    "maxOff": 1.6666666666662877,
+    "gross": 21,
+    "tpl": "{{mp}}\\,\\text{t} / {{V:4}}\\,\\text{m}^3 = {{rb:4}}\\,\\text{kg/m}^3",
+    "where": "solution",
+    "kind": "MISMATCH (x1e3)"
+   },
+   {
+    "n": 71,
+    "ex": "30\\,\\text{t} / 29.45\\,\\text{m}^3 = 1019\\,\\text{kg/m}^3",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "{{mp}}\\,\\text{t} / {{V:4}}\\,\\text{m}^3 = {{rb:4}}\\,\\text{kg/m}^3",
+    "where": "solution",
+    "kind": "scaled x1e3 [t m → kg/m]"
+   },
+   {
+    "n": 28,
+    "ex": "19{,}570 / 423 = 46.25\\,\\text{m}^3   [from shown: 46.264775]",
+    "maxOff": 1.477541371158253,
+    "gross": 0,
+    "tpl": "{{mfu:4}} / {{rf}} = {{vfu:4}}\\,\\text{m}^3",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "fixed-volume",
+  "combos": 3757,
+  "sampled": false,
+  "total": 3757,
+  "badVariants": 1735,
+  "hits": [
+   {
+    "n": 1002,
+    "ex": "\\Delta v = 450 \\times 9.807 \\times \\ln\\dfrac{ 50.40 + 4 + 4 }{ 4 + 4 } = 8772\\,\\text{m/s}   [from shown: 8772.7877]",
+    "maxOff": 0.7876795573502022,
+    "gross": 0,
+    "tpl": "\\Delta v = 450 \\times 9.807 \\times \\ln\\dfrac{ {{mh:4}} + {{ms}} + {{ml}} }{ {{ms}} + {{ml}} } = {{dvh:4}}\\,\\text{m/s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 979,
+    "ex": "\\Delta v = 340 \\times 9.807 \\times \\ln\\dfrac{ 132.6 + 4 + 5 }{ 4 + 5 } = 9188\\,\\text{m/s}   [from shown: 9188.8231]",
+    "maxOff": 0.8230644901068445,
+    "gross": 0,
+    "tpl": "\\Delta v = 340 \\times 9.807 \\times \\ln\\dfrac{ {{mk:4}} + {{ms}} + {{ml}} }{ {{ms}} + {{ml}} } = {{dvk:4}}\\,\\text{m/s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "jet-power",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "why-not-ion",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ }
+]

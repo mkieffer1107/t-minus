@@ -1,0 +1,63 @@
+[
+ {
+  "id": "dv-from-masses",
+  "combos": 4641,
+  "sampled": false,
+  "total": 4641,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "propellant-for-dv",
+  "combos": 9367,
+  "sampled": false,
+  "total": 9367,
+  "badVariants": 13,
+  "hits": [
+   {
+    "n": 13,
+    "ex": "m_0 = 4.87117 \\times 30 = 146.13\\,\\text{t}   [from shown: 146.1351]",
+    "maxOff": 0.5099999999998772,
+    "gross": 0,
+    "tpl": "m_0 = {{ratio:6}} \\times {{mf}} = {{m0:.2f}}\\,\\text{t}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "half-dv-propellant",
+  "combos": 9,
+  "sampled": false,
+  "total": 9,
+  "badVariants": 0,
+  "hits": [
+   {
+    "n": 9,
+    "ex": "\\frac{\\text{burned}}{\\text{total}} = \\frac{1 - 0.5000}{1 - 1/4} = 0.667 \\approx 66.7\\,\\%",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "\\frac{\\text{burned}}{\\text{total}} = \\frac{1 - {{mid:4}}}{1 - 1/{{r}}} = {{frac:3}} \\approx {{pct:3}}\\,\\%",
+    "where": "solution",
+    "kind": "PARSEFAIL"
+   },
+   {
+    "n": 9,
+    "ex": "\\frac{\\text{burned}}{\\text{total}} = \\frac{1 - 0.5000}{1 - 1/4} = 0.667 \\approx 66.7\\,\\%",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "\\frac{\\text{burned}}{\\text{total}} = \\frac{1 - {{mid:4}}}{1 - 1/{{r}}} = {{frac:3}} \\approx {{pct:3}}\\,\\%",
+    "where": "solution",
+    "kind": "scaled x1e2 [ → %]"
+   }
+  ]
+ },
+ {
+  "id": "stage-with-payload",
+  "combos": 60000,
+  "sampled": true,
+  "total": 100464,
+  "badVariants": 0,
+  "hits": []
+ }
+]

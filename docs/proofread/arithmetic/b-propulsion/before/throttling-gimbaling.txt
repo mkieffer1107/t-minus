@@ -1,0 +1,84 @@
+
+== injector-stiffness  [numeric]  154 variants  wrong variants: 0  ok
+  cover @solution: x = {{thr}}/100
+      1.1 sym = expr
+  cover @solution: \frac{\Delta p_{inj}}{p_c} = {{dp0}}\% \times \frac{ {{thr}} }{100} = {{ratio:3}}\%
+      1.1 sym = expr · 1.2 expr = num
+
+== hover-check  [numeric]  21 variants  wrong variants: 10
+  MISMATCH  10/21  maxOff=35.41ulp gross=6  @solution
+      tpl: a = \frac{F_{min} - W}{m} = \frac{ {{Fmin:4}} - {{W:4}} }{ {{mkg}} } = {{acc:3}}\,\text{m/s}^2
+      e.g. a = \frac{F_{min} - W}{m} = \frac{ 12{,}000 - 11{,}890 }{ 1212 } = 0.0943\,\text{m/s}^2   [from shown: 0.090759076]
+  MISMATCH  1/21  maxOff=0.52ulp gross=0  @solution
+      tpl: W = {{mkg}} \times 9.807 = {{W:4}}\,\text{N}
+      e.g. W = 1320 \times 9.807 = 12{,}940\,\text{N}   [from shown: 12945.24]
+  cover @solution: F_{min} = {{thr}}\% \times {{Fmax}}\,\text{kN} = {{Fmin:4}}\,\text{N}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: W = {{mkg}} \times 9.807 = {{W:4}}\,\text{N}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: a = \frac{F_{min} - W}{m} = \frac{ {{Fmin:4}} - {{W:4}} }{ {{mkg}} } = {{acc:3}}\,\text{m/s}^2
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== gimbal-torque  [numeric]  105 variants  wrong variants: 43
+  MISMATCH  43/105  maxOff=1.00ulp gross=0  @solution
+      tpl: \tau = F\,l\sin\delta = {{Fs:4}} \times {{l}} = {{tau:4}}\,\text{N·m}
+      e.g. \tau = F\,l\sin\delta = 1254 \times 3 = 3763\,\text{N·m}   [from shown: 3762]
+  cover @solution: F = {{thr}}\% \times 30\,\text{kN} = {{F}}\,\text{N}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: F\sin\delta = {{F}} \times \sin {{d}}° = {{Fs:4}}\,\text{N}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: \tau = F\,l\sin\delta = {{Fs:4}} \times {{l}} = {{tau:4}}\,\text{N·m}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== gimbal-pitch-accel  [numeric]  504 variants  wrong variants: 7
+  PARSEFAIL  504/504  maxOff=0.00ulp gross=0  @solution
+      tpl: \ddot\theta = \frac{\tau}{I} = \frac{ {{tau:4}} }{ {{I}} } = {{alpha:3}}\,\text{rad/s}^2 = {{adeg:3}}\,°/\text{s}^2
+      e.g. \ddot\theta = \frac{\tau}{I} = \frac{ 314.2 }{ 7000 } = 0.0449\,\text{rad/s}^2 = 2.57\,°/\text{s}^2
+  MISMATCH  7/504  maxOff=0.53ulp gross=0  @solution
+      tpl: \ddot\theta = \frac{\tau}{I} = \frac{ {{tau:4}} }{ {{I}} } = {{alpha:3}}\,\text{rad/s}^2 = {{adeg:3}}\,°/\text{s}^2
+      e.g. \ddot\theta = \frac{\tau}{I} = \frac{ 1256 }{ 7500 } = 0.168\,\text{rad/s}^2 = 9.60\,°/\text{s}^2   [from shown: 0.16746667]
+  cover @hint1: \ddot\theta = \tau / I
+      1.1 sym = sym
+  cover @solution: \tau = F\,l\sin\delta = {{F}} \times 3.0 \times \sin {{d}}° = {{tau:4}}\,\text{N·m}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: \ddot\theta = \frac{\tau}{I} = \frac{ {{tau:4}} }{ {{I}} } = {{alpha:3}}\,\text{rad/s}^2 = {{adeg:3}}\,°/\text{s}^2
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num · 1.4 num = FAIL:end
+
+== gimbal-axial-loss  [expression]  1 variants  wrong variants: 0  ok
+  cover @solution: F - F\cos\delta = F(1 - \cos\delta) \approx \tfrac12 F\delta^2
+      1.1 sym = sym · 1.2 sym ≈ sym
+  cover @solution: \cos\delta \approx 1 - \delta^2/2
+      1.1 sym ≈ sym
+
+== differential-equivalent  [numeric]  1330 variants  wrong variants: 1330
+  MISMATCH num=num (x1e-2)  1330/1330  maxOff=373.00ulp gross=1330  @solution
+      tpl: \delta = {{d}}° = {{dr:3}}\,\text{rad}
+      e.g. \delta = 0.5° = 0.00873\,\text{rad}
+  MISMATCH  426/1330  maxOff=2.67ulp gross=53  @solution
+      tpl: \frac{\Delta F}{F} = \frac{2\delta l}{y} = \frac{2 \times {{dr:3}} \times {{l}} }{ {{y}} } = {{frac:3}}
+      e.g. \frac{\Delta F}{F} = \frac{2\delta l}{y} = \frac{2 \times 0.0175 \times 28 }{ 1.2 } = 0.814   [from shown: 0.81666667]
+  cover @hint1: \tau = 2F l\sin\delta \approx 2F\delta l
+      1.1 sym = sym · 1.2 sym ≈ sym
+  cover @hint2: \tau = \Delta F\,y
+      1.1 sym = sym
+  cover @solution: \Delta F\,y = 2F\delta l
+      1.1 sym = sym
+  cover @solution: \delta = {{d}}° = {{dr:3}}\,\text{rad}
+      1.1 sym = num · 1.2 num = num
+  cover @solution: \frac{\Delta F}{F} = \frac{2\delta l}{y} = \frac{2 \times {{dr:3}} \times {{l}} }{ {{y}} } = {{frac:3}}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== ullage-settling-time  [numeric]  8073 variants  wrong variants: 795
+  MISMATCH  795/8073  maxOff=2.36ulp gross=53  @solution
+      tpl: t = \sqrt{\frac{2L}{a}} = \sqrt{\frac{2 \times {{L}} }{ {{a:3}} }} = {{t:3}}\,\text{s}
+      e.g. t = \sqrt{\frac{2L}{a}} = \sqrt{\frac{2 \times 5.5 }{ 0.113 }} = 9.89\,\text{s}   [from shown: 9.8663637]
+  cover @hint1: a = F/m
+      1.1 sym = sym
+  cover @solution: a = \frac{ {{n}} \times {{Ft}} }{ {{m}}\times10^3 } = {{a:3}}\,\text{m/s}^2
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: L = \tfrac12 a t^2
+      1.1 sym = sym
+  cover @solution: t = \sqrt{\frac{2L}{a}} = \sqrt{\frac{2 \times {{L}} }{ {{a:3}} }} = {{t:3}}\,\text{s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== landing-engine-demands  [self]  1 variants  wrong variants: 0  ok

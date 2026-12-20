@@ -1,0 +1,84 @@
+=== how-this-works
+body: ok
+=== anatomy-of-a-rocket
+body [expr] §Two numbers that size everything: \frac { 7607 } { 549000 * 9.81 }  =  \frac { 7607 } { 5386 }   [from shown: 0.0014124467]
+        raw: \frac{F}{m_0 g_0} = \frac{7{,}607\,\text{kN}}{549{,}000\,\text{kg} \times 9.81\,\text{m/s}^2} = \frac{7{,}607}{5{,}386} \approx 1.41
+body: 1 findings
+=== rotational-dynamics
+body: ok
+=== oscillations
+body: ok
+=== fluids
+body [scaled(1e-1)] §Pressure and hydrostatics: 14.7  =  1   [from shown: 14.7]
+        raw: 14.7\,\text{psi} = 1\,\text{atm}
+body [scaled(1e-5)] §The tank in flight: 5.04 * 10 ^ 5  =  5.04   [from shown: 504000]
+        raw: \rho\,(n g_0)\,h = 1141\times3\times9.807\times15 = 5.04\times10^5\,\text{Pa} = 5.04\,\text{bar}
+body: 2 findings
+=== thermo-gases
+body [scaled(1e-6)] §Enthalpy: the energy of a flowing gas: 2268 * 3500  =  7.9   [from shown: 7938000]
+        raw: h = c_p T = 2{,}268 \times 3{,}500 = 7.9\,\text{MJ/kg}
+body [scaled(1e-3)] §Enthalpy: the energy of a flowing gas: \sqrt { 2 * 7.9 * 10 ^ 6 }  ~  4   [from shown: 3974.9214]
+        raw: v = \sqrt{2h} = \sqrt{2 \times 7.9\times10^6} \approx 4\,\text{km/s}
+body: 2 findings
+=== thermo-processes
+body: ok
+=== approximations
+body: ok
+=== complex-numbers
+body: ok
+=== linear-algebra
+body [conv] §Inverses and linear systems: 80  =  126.6   [from shown: 80]
+        raw: \begin{bmatrix}F_1\\F_2\end{bmatrix} = \begin{bmatrix}0.866 & 0.5 \\ -0.5 & 0.866\end{bmatrix}\begin{bmatrix}100\\80\end{bmatrix} = \begin{bmatrix}126.6\\19.3\end{bmatrix}\,\text{N}
+body: 1 findings
+=== eigenvalues
+body: ok
+=== first-order-odes
+body [conv] §Reading the response: 441  ~  7.3   [from shown: 441]
+        raw: t = \tau\ln\frac{580}{40} = 165\times2.674 = 441\,\text{s} \approx 7.3\,\text{min}
+body: 1 findings
+=== second-order-odes
+body: ok
+=== forced-response
+body [scaled(1e3)] §Resonance and the role of damping: 2000 / ( 4 * 10 ^ 7 )  =  0.05   [from shown: 0.00005]
+        raw: U = F_0/k = 2000/(4\times10^7) = 0.05\,\text{mm}
+body: 1 findings
+=== state-space
+body [scaled(1e-15)+off] §Building the solution from modes: - 2  =  1   [from shown: -2]
+        raw: c_1\begin{bmatrix} 1 \\ -1 \end{bmatrix} + c_2\begin{bmatrix} 1 \\ -2 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix} \qquad\Longrightarrow\qquad c_1 + c_2 = 1, \quad -c_1 - 2c_2 = 0
+body: 1 findings
+=== numerical-integration
+body [scaled(1e3)] §Stability and the largest usable step: \frac { 1 } { 2 \pi * 10 }  ~  16   [from shown: 0.015915494]
+        raw: \tau = \frac{1}{2\pi f} = \frac{1}{2\pi \times 10} \approx 16\,\text{ms}
+body: 1 findings
+=== lab-code-integrators
+body: ok
+=== laplace-transform
+body: ok
+=== fourier
+body: ok
+=== nonlinear-linearization
+body [off] §The slope at the equilibrium: - 2 ( 0.0032 ) ( 55.4 )  =  - 0.354   [from shown: -0.35456]
+        raw: v^* = \sqrt{9.81/0.0032} = 55.4\,\text{m/s}, \qquad f' = -2(0.0032)(55.4) = -0.354\,\text{s}^{-1}, \qquad \tau = 2.8\,\text{s}
+body: 1 findings
+=== probability-noise
+body: ok
+=== optimization
+body: ok
+=== space-environment
+body [scaled(1e1)] §Dose, upsets and shielding: 1  =  10   [from shown: 1]
+        raw: 1\,\text{krad} = 10\,\text{Gy} = 10\,\text{J/kg}
+body [scaled(1e1)] §Dose, upsets and shielding: 0.37  =  3.7   [from shown: 0.37]
+        raw: t = \frac{1\,\text{g/cm}^2}{2.7\,\text{g/cm}^3} = 0.37\,\text{cm} = 3.7\,\text{mm}
+body: 2 findings
+=== space-power
+body [conv] §Batteries, and the array to recharge them: 5730  =  95.5   [from shown: 5730]
+        raw: T = 2\pi\sqrt{r^3/\mu} = 5{,}730\,\text{s} = 95.5\,\text{min}
+body [expr] §Batteries, and the array to recharge them: 1000 ( 1 + \frac { 35.5 } { 0.85 * 60.0 } )  =  1000 * 1.70   [from shown: 1696.0784]
+        raw: P_\text{array} = 1000\left(1 + \frac{35.5}{0.85 \times 60.0}\right) = 1000 \times 1.70 = 1{,}700\,\text{W}
+body: 2 findings
+=== orbital-data-centers
+body [scaled(1e-3)] §Mass and launches: 11000  =  11.0   [from shown: 11000]
+        raw: m_\text{arr} = \frac{1.1\times10^6\,\text{W}}{100\,\text{W/kg}} = 11{,}000\,\text{kg} = 11.0\,\text{t}
+body: 1 findings
+=== systems-engineering
+body: ok

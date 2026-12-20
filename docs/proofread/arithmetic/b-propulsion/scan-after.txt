@@ -1,0 +1,51 @@
+=== thrust
+momentum-thrust: ok (1425 combos)
+thrust-equation: ok (394485 combos)
+exit-diameter-from-ratings: ok (643 combos)
+throttled-at-sea-level: ok (33957 combos)
+effective-exhaust-velocity: ok (5879 combos)
+burn-duration: 32/41528  e.g. \frac{ 60 \times 1000 }{ 290.909 } = 206.2   [from shown: 206.25006]
+burn-duration: 237/41528  e.g. \frac{ 100 \times 1000 }{ 290.909 } = 343.7   [from shown: 343.75011]
+burn-duration: 6/41528  e.g. \frac{ 50 \times 1000 }{ 592.593 } = 84.38   [from shown: 84.374942]
+burn-duration: 51/41528  e.g. \frac{ 110 \times 1000 }{ 1107.14 } = 99.35   [from shown: 99.355095]
+burn-duration: 13/41528  e.g. \frac{ 90 \times 1000 }{ 1050.85 } = 85.65   [from shown: 85.644954]
+burn-duration: 232/41528  e.g. \frac{ 120 \times 1000 }{ 1185.19 } = 101.3   [from shown: 101.24959]
+=== rocket-equation
+dv-from-masses: ok (4641 combos)
+mass-remaining: ok (1 combos)
+doubling-dv: ok (18 combos)
+thrust-does-not-matter: ok (1 combos)
+propellant-for-dv: 10/9367  e.g. 1.67315 \times 27 = 45.17   [from shown: 45.17505]
+propellant-for-dv: 3/9367  e.g. 4.87117 \times 30 = 146.13   [from shown: 146.1351]
+mass-ratio-symbolic: ok (1 combos)
+half-dv-propellant: ok (9 combos)
+stage-with-payload: 14464/100464  e.g. 2 + 1 = 23   [from shown: 3]
+stage-with-payload: 10233/100464  e.g. \frac{ 23 }{ 3 } = 5907   [from shown: 7.6666667]
+stage-with-payload: 14512/100464  e.g. 2 + 1.5 = 23.5   [from shown: 3.5]
+stage-with-payload: 11712/100464  e.g. \frac{ 23.5 }{ 3.5 } = 5522   [from shown: 6.7142857]
+stage-with-payload: 22027/100464  e.g. \frac{ 30 }{ 10 } = 3186   [from shown: 3]
+stage-with-payload: 20566/100464  e.g. \frac{ 30.5 }{ 10.5 } = 3092   [from shown: 2.9047619]
+stage-with-payload: 4448/100464  e.g. 2 + 10 = 32   [from shown: 12]
+stage-with-payload: 2992/100464  e.g. 2 + 10.5 = 32.5   [from shown: 12.5]
+stage-with-payload: 12528/100464  e.g. 2.5 + 1 = 23.5   [from shown: 3.5]
+stage-with-payload: 12320/100464  e.g. 2.5 + 1.5 = 24   [from shown: 4]
+stage-with-payload: 3840/100464  e.g. 2.5 + 10 = 32.5   [from shown: 12.5]
+stage-with-payload: 2544/100464  e.g. 2.5 + 10.5 = 33   [from shown: 13]
+stage-with-payload: 1579/100464  e.g. \frac{ 33 }{ 3 } = 10{,}070   [from shown: 11]
+stage-with-payload: 1553/100464  e.g. \frac{ 38.5 }{ 3.5 } = 10{,}070   [from shown: 11]
+stage-with-payload: 2560/100464  e.g. 8 + 12 = 100   [from shown: 20]
+stage-with-payload: 11274/100464  e.g. \frac{ 100 }{ 20 } = 4667   [from shown: 5]
+stage-with-payload: 2208/100464  e.g. 3.5 + 12 = 100.5   [from shown: 15.5]
+stage-with-payload: 10579/100464  e.g. \frac{ 100.5 }{ 15.5 } = 5421   [from shown: 6.483871]
+stage-with-payload: 1712/100464  e.g. 4 + 11.5 = 100.5   [from shown: 15.5]
+stage-with-payload: 1456/100464  e.g. 4.5 + 11.5 = 101   [from shown: 16]
+stage-with-payload: 6656/100464  e.g. 6 + 9.5 = 100.5   [from shown: 15.5]
+stage-with-payload: 5616/100464  e.g. 6.5 + 9 = 100.5   [from shown: 15.5]
+stage-with-payload: 5616/100464  e.g. 6.5 + 9.5 = 101   [from shown: 16]
+stage-with-payload: 6448/100464  e.g. 7 + 9 = 101   [from shown: 16]
+stage-with-payload: 572/100464  e.g. \frac{ 100 }{ 10 } = 10{,}130   [from shown: 10]
+stage-with-payload: 2195/100464  e.g. \frac{ 100 }{ 5 } = 8688   [from shown: 20]
+stage-with-payload: 2445/100464  e.g. \frac{ 100 }{ 5 } = 10{,}190   [from shown: 20]
+stage-with-payload: 2608/100464  e.g. \frac{ 100.5 }{ 5.5 } = 8426   [from shown: 18.272727]
+stage-with-payload: 2576/100464  e.g. \frac{ 100.5 }{ 5.5 } = 10{,}170   [from shown: 18.272727]
+stage-with-payload: 429/100464  e.g. \frac{ 105.5 }{ 10.5 } = 10{,}150   [from shown: 10.047619]

@@ -1,0 +1,108 @@
+
+== sound-speed  [numeric]  6 variants  wrong variants: 0  ok
+  cover @prompt1: T = {{T}}\,\text{K}
+      1.1 sym = num
+  cover @prompt1: \gamma = {{g}}
+      1.1 sym = num
+  cover @prompt1: R_u = 8{,}314.5\,\text{J/(kmol·K)}
+      1.1 sym = num
+  cover @prompt2: \gamma = {{g}}
+      1.1 sym = num
+  cover @prompt2: \mathcal{M} = {{mm}}\,\text{g/mol}
+      1.1 sym = num
+  cover @hint1: R = R_u/\mathcal{M}
+      1.1 sym = sym
+  cover @hint1: a = \sqrt{\gamma R T}
+      1.1 sym = sym
+  cover @solution: R = \frac{8{,}314.5}{ {{mm}} } = {{R:4}}\,\text{J/(kg·K)}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: a = \sqrt{\gamma R T} = \sqrt{ {{g}} \times {{R:4}} \times {{T}} } = {{a:4}}\,\text{m/s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== stagnation-temperature  [numeric]  159 variants  wrong variants: 0  ok
+  cover @prompt1: \gamma = 1.4
+      1.1 sym = num
+  cover @prompt2: \gamma = 1.4
+      1.1 sym = num
+  cover @hint1: T_0/T = 1 + \tfrac{\gamma - 1}{2}M^2
+      1.1 sym = sym
+  cover @hint1: \tfrac{\gamma-1}{2} = 0.2
+      1.1 sym = num
+  cover @solution: T_0 = T\left(1 + 0.2 M^2\right) = {{T:5}} \times (1 + 0.2 \times {{M}}^2) = {{T0:4}}\,\text{K}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== speed-from-enthalpy  [expression]  1 variants  wrong variants: 0  ok
+  cover @solution: h + v^2/2 = h_0
+      1.1 sym = sym
+  cover @solution: h = c_p T
+      1.1 sym = sym
+  cover @solution: h_0 = c_pT_0
+      1.1 sym = sym
+  cover @solution: \frac{v^2}{2} = c_p (T_0 - T) \qquad\Longrightarrow\qquad v = \sqrt{2 c_p (T_0 - T)}
+      1.1 sym = sym · 2.1 sym = sym
+
+== maximum-exhaust-speed  [numeric]  4 variants  wrong variants: 4
+  MISMATCH  2/4  maxOff=0.60ulp gross=0  @solution
+      tpl: R = \frac{8{,}314.5}{ {{mm}} } = {{R:4}}\,\text{J/(kg·K)}, \qquad c_p = \frac{ {{g}} \times {{R:4}} }{ {{g}} - 1} = {{cp:4}}\,\text{J/(kg·K)}
+      e.g. R = \frac{8{,}314.5}{ 13 } = 639.6\,\text{J/(kg·K)}, \qquad c_p = \frac{ 1.2 \times 639.6 }{ 1.2 - 1} = 3837\,\text{J/(kg·K)}   [from shown: 3837.6]
+  MISMATCH  3/4  maxOff=1.66ulp gross=1  @solution
+      tpl: v_\text{max} = \sqrt{2 \times {{cp:4}} \times {{T0}}} = {{vmax:4}}\,\text{m/s}
+      e.g. v_\text{max} = \sqrt{2 \times 14{,}430 \times 2700} = 8829\,\text{m/s}   [from shown: 8827.3439]
+  cover @prompt: T_0 = {{T0}}\,\text{K}
+      1.1 sym = num
+  cover @prompt: \gamma = {{g}}
+      1.1 sym = num
+  cover @hint2: c_p = \gamma R/(\gamma - 1)
+      1.1 sym = sym
+  cover @hint2: R = 8{,}314.5/\mathcal{M}
+      1.1 sym = sym
+  cover @solution: v = \sqrt{2c_p(T_0 - T)}
+      1.1 sym = sym
+  cover @solution: T = 0
+      1.1 sym = num
+  cover @solution: v_\text{max} = \sqrt{2 c_p T_0}
+      1.1 sym = sym
+  cover @solution: R = \frac{8{,}314.5}{ {{mm}} } = {{R:4}}\,\text{J/(kg·K)}, \qquad c_p = \frac{ {{g}} \times {{R:4}} }{ {{g}} - 1} = {{cp:4}}\,\text{J/(kg·K)}
+      1.1 sym = expr · 1.2 expr = num · 2.1 sym = expr · 2.2 expr = num
+  cover @solution: v_\text{max} = \sqrt{2 \times {{cp:4}} \times {{T0}}} = {{vmax:4}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: I_{sp} = {{isp:3}}\,\text{s}
+      1.1 sym = num
+
+== chamber-pressure-for-mach  [numeric]  1033 variants  wrong variants: 533
+  MISMATCH (x1e-2)  268/1033  maxOff=4.00ulp gross=77  @solution
+      tpl: p_c = {{pe}}\,\text{kPa} \times {{pr:4}} = {{pc:4}}\,\text{bar}
+      e.g. p_c = 80\,\text{kPa} \times 123.5 = 98.76\,\text{bar}   [from shown: 98.8]
+  MISMATCH  349/1033  maxOff=7.46ulp gross=196  @solution
+      tpl: \frac{p_0}{p} = {{tr:4}}^{\,{{g}}/({{g}} - 1)} = {{pr:4}}
+      e.g. \frac{p_0}{p} = 2.838^{\,1.3/(1.3 - 1)} = 91.77   [from shown: 91.844614]
+  cover @prompt: \gamma = {{g}}
+      1.1 sym = num
+  cover @prompt: 1\,\text{bar} = 100\,\text{kPa}
+      1.1 num = num
+  cover @solution: \frac{T_0}{T} = 1 + \frac{ {{g}} - 1}{2} \times {{M}}^2 = {{tr:4}}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: \frac{p_0}{p} = {{tr:4}}^{\,{{g}}/({{g}} - 1)} = {{pr:4}}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: p_c = {{pe}}\,\text{kPa} \times {{pr:4}} = {{pc:4}}\,\text{bar}
+      1.1 sym = expr · 1.2 expr = num
+
+== why-bernoulli-fails  [self]  1 variants  wrong variants: 0  ok
+  cover @solution: h + v^2/2 = h_0
+      1.1 sym = sym
+  cover @solution: \gamma = 1.2
+      1.1 sym = num
+  cover @rubric2: h + v^2/2 = h_0
+      1.1 sym = sym
+
+== compressibility-error  [numeric]  15 variants  wrong variants: 0  ok
+  cover @prompt: \gamma = 1.4
+      1.1 sym = num
+  cover @hint1: \rho_0/\rho = (1 + 0.2 M^2)^{2.5}
+      1.1 sym = sym
+  cover @solution: (\gamma-1)/2 = 0.2
+      1.1 sym = num
+  cover @solution: 1/(\gamma-1) = 2.5
+      1.1 sym = num
+  cover @solution: \frac{\rho_0}{\rho} = \left(1 + 0.2 \times {{M}}^2\right)^{2.5} = {{ratio:4}}
+      1.1 sym = expr · 1.2 expr = num

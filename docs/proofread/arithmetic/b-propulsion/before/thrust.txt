@@ -1,0 +1,102 @@
+
+== momentum-thrust  [numeric]  1425 variants  wrong variants: 0  ok
+  cover @solution: F = \dot m\,v_\text{exit} = {{mdot}} \times {{v}} = {{FN}}\,\text{N} = {{F}}\,\text{kN}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num · 1.4 num = num
+
+== thrust-equation  [numeric]  60000 variants (sampled from 394485)  wrong variants: 2007
+  MISMATCH  2007/60000  maxOff=1.00ulp gross=0  @solution
+      tpl: F = {{Fm}} + ({{Fp:.1f}}) = {{F}}\,\text{kN}
+      e.g. F = 885 + (40.9) = 926\,\text{kN}   [from shown: 925.9]
+  cover @prompt2: \dot m = {{mdot}}\,\text{kg/s}
+      1.1 sym = num
+  cover @prompt2: v_\text{exit} = {{v}}\,\text{m/s}
+      1.1 sym = num
+  cover @prompt2: p_e = {{pe}}\,\text{kPa}
+      1.1 sym = num
+  cover @prompt2: A_e = {{Ae}}\,\text{m}^2
+      1.1 sym = num
+  cover @prompt2: p_a = {{pa}}\,\text{kPa}
+      1.1 sym = num
+  cover @solution: F = \dot m\,v_\text{exit} + (p_e - p_a)A_e
+      1.1 sym = sym
+  cover @solution: \dot m\,v_\text{exit} = {{mdot}} \times {{v}} / 1000 = {{Fm}}\,\text{kN}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: {{pe}} - {{pa}} = {{dp}}\,\text{kPa}
+      1.1 expr = num
+  cover @solution: (p_e - p_a)\,A_e = {{dp}} \times {{Ae}} = {{Fp:.1f}}\,\text{kN}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: F = {{Fm}} + ({{Fp:.1f}}) = {{F}}\,\text{kN}
+      1.1 sym = expr · 1.2 expr = num
+
+== pushes-against  [self]  1 variants  wrong variants: 0  ok
+  cover @solution: F = \dot m\,v_\text{exit} + (p_e - p_a)A_e
+      1.1 sym = sym
+
+== exit-diameter-from-ratings  [numeric]  643 variants  wrong variants: 0  ok
+  cover @hint2: F_\text{vac} - F_\text{SL} = p_a A_e
+      1.1 sym = sym
+  cover @solution: F = \dot m\,v_\text{exit} + (p_e - p_a)A_e
+      1.1 sym = sym
+  cover @solution: F_\text{vac} - F_\text{SL} = p_a A_e \qquad\Longrightarrow\qquad A_e = \frac{ {{Fvac}} - {{Fsl}} }{101.325} = \frac{ {{dF}} }{101.325} = {{Ae:3}}\,\text{m}^2
+      1.1 sym = sym · 2.1 sym = expr · 2.2 expr = expr · 2.3 expr = num
+  cover @solution: A_e = \pi D^2/4
+      1.1 sym = sym
+  cover @solution: D = \sqrt{\frac{4 A_e}{\pi}} = {{D:3}}\,\text{m}
+      1.1 sym = sym · 1.2 sym = num
+
+== thrust-vs-ambient  [expression]  1 variants  wrong variants: 0  ok
+  cover @solution: F_\text{vac} = \dot m\,v_\text{exit} + p_e A_e
+      1.1 sym = sym
+  cover @solution: F = \dot m\,v_\text{exit} + (p_e - p_a)A_e = F_\text{vac} - p_a A_e
+      1.1 sym = sym · 1.2 sym = sym
+
+== throttled-at-sea-level  [numeric]  33957 variants  wrong variants: 2926
+  MISMATCH (x1e2)  1698/33957  maxOff=0.81ulp gross=0  @solution
+      tpl: \frac{F_\text{throttled}}{F_\text{full}} = \frac{ {{Fthr}} }{ {{Ffull}} } = {{pct:3}}\,\%
+      e.g. \frac{F_\text{throttled}}{F_\text{full}} = \frac{ 732.3 }{ 1014 } = 72.3\,\%   [from shown: 72.218935]
+  MISMATCH  1300/33957  maxOff=0.95ulp gross=0  @solution
+      tpl: F = {{Fmt}} + ({{pet}} - 101.3) \times {{Ae}} = {{Fthr}}\,\text{kN}
+      e.g. F = 728.7 + (48.75 - 101.3) \times 1.1 = 670.8\,\text{kN}   [from shown: 670.895]
+  cover @prompt: \dot m = {{mdot}}\,\text{kg/s}
+      1.1 sym = num
+  cover @prompt: v_\text{exit} = {{v}}\,\text{m/s}
+      1.1 sym = num
+  cover @prompt: p_e = {{pe}}\,\text{kPa}
+      1.1 sym = num
+  cover @prompt: A_e = {{Ae}}\,\text{m}^2
+      1.1 sym = num
+  cover @prompt: p_a = 101.3\,\text{kPa}
+      1.1 sym = num
+  cover @solution: F = \dot m\,v_\text{exit} + (p_e - p_a)A_e
+      1.1 sym = sym
+  cover @solution: F = {{mdot}} \times {{v}}/1000 + ({{pe}} - 101.3) \times {{Ae}} = {{Fm}} + ({{pe}} - 101.3) \times {{Ae}} = {{Ffull}}\,\text{kN}
+      1.1 sym = expr · 1.2 expr = expr · 1.3 expr = num
+  cover @solution: {{f}} \times {{Fm}} = {{Fmt}}\,\text{kN}
+      1.1 expr = num
+  cover @solution: {{f}} \times {{pe}} = {{pet}}\,\text{kPa}
+      1.1 expr = num
+  cover @solution: F = {{Fmt}} + ({{pet}} - 101.3) \times {{Ae}} = {{Fthr}}\,\text{kN}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: \frac{F_\text{throttled}}{F_\text{full}} = \frac{ {{Fthr}} }{ {{Ffull}} } = {{pct:3}}\,\%
+      1.1 sym = expr · 1.2 expr = num
+
+== effective-exhaust-velocity  [numeric]  5879 variants  wrong variants: 0  ok
+  cover @solution: v_e = \frac{F}{\dot m} = \frac{ {{F}} \times 1000\,\text{N} }{ {{mdot}}\,\text{kg/s} } = {{ve}}\,\text{m/s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== burn-duration  [numeric]  41528 variants  wrong variants: 13129
+  MISMATCH  13129/41528  maxOff=4.93ulp gross=1953  @solution
+      tpl: t = \frac{m_p}{\dot m} = \frac{ {{mp}} \times 1000 }{ {{mdot}} } = {{t}}\,\text{s}
+      e.g. t = \frac{m_p}{\dot m} = \frac{ 100 \times 1000 }{ 1014 } = 98.57\,\text{s}   [from shown: 98.619329]
+  cover @hint1: F = \dot m\,v_e
+      1.1 sym = sym
+  cover @solution: F = \dot m\,v_e
+      1.1 sym = sym
+  cover @solution: \dot m = \frac{F}{v_e} = \frac{ {{F}} \times 1000 }{ {{ve}} } = {{mdot}}\,\text{kg/s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: {{mp}}\,\text{t} = {{mp}} \times 1000\,\text{kg}
+      1.1 num = expr
+  cover @solution: t = \frac{m_p}{\dot m} = \frac{ {{mp}} \times 1000 }{ {{mdot}} } = {{t}}\,\text{s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: F\,t = m_p v_e = {{Itot}}\,\text{MN·s}
+      1.1 sym = sym · 1.2 sym = num

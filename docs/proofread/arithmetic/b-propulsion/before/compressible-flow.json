@@ -1,0 +1,114 @@
+[
+ {
+  "id": "sound-speed",
+  "combos": 6,
+  "sampled": false,
+  "total": 6,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "stagnation-temperature",
+  "combos": 159,
+  "sampled": false,
+  "total": 159,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "speed-from-enthalpy",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "maximum-exhaust-speed",
+  "combos": 4,
+  "sampled": false,
+  "total": 4,
+  "badVariants": 4,
+  "hits": [
+   {
+    "n": 2,
+    "ex": "R = \\frac{8{,}314.5}{ 13 } = 639.6\\,\\text{J/(kg·K)}, \\qquad c_p = \\frac{ 1.2 \\times 639.6 }{ 1.2 - 1} = 3837\\,\\text{J/(kg·K)}   [from shown: 3837.6]",
+    "maxOff": 0.6000000000008185,
+    "gross": 0,
+    "tpl": "R = \\frac{8{,}314.5}{ {{mm}} } = {{R:4}}\\,\\text{J/(kg·K)}, \\qquad c_p = \\frac{ {{g}} \\times {{R:4}} }{ {{g}} - 1} = {{cp:4}}\\,\\text{J/(kg·K)}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 3,
+    "ex": "v_\\text{max} = \\sqrt{2 \\times 14{,}430 \\times 2700} = 8829\\,\\text{m/s}   [from shown: 8827.3439]",
+    "maxOff": 1.656118627755859,
+    "gross": 1,
+    "tpl": "v_\\text{max} = \\sqrt{2 \\times {{cp:4}} \\times {{T0}}} = {{vmax:4}}\\,\\text{m/s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "chamber-pressure-for-mach",
+  "combos": 1033,
+  "sampled": false,
+  "total": 1071,
+  "badVariants": 533,
+  "hits": [
+   {
+    "n": 1,
+    "ex": "1\\,\\text{bar} = 100\\,\\text{kPa}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "1\\,\\text{bar} = 100\\,\\text{kPa}",
+    "where": "prompt",
+    "kind": "scaled x1e2 [bar → kPa]"
+   },
+   {
+    "n": 268,
+    "ex": "p_c = 80\\,\\text{kPa} \\times 123.5 = 98.76\\,\\text{bar}   [from shown: 98.8]",
+    "maxOff": 3.999999999999204,
+    "gross": 77,
+    "tpl": "p_c = {{pe}}\\,\\text{kPa} \\times {{pr:4}} = {{pc:4}}\\,\\text{bar}",
+    "where": "solution",
+    "kind": "MISMATCH (x1e-2)"
+   },
+   {
+    "n": 765,
+    "ex": "p_c = 25\\,\\text{kPa} \\times 18.41 = 4.603\\,\\text{bar}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "p_c = {{pe}}\\,\\text{kPa} \\times {{pr:4}} = {{pc:4}}\\,\\text{bar}",
+    "where": "solution",
+    "kind": "scaled x1e-2 [kPa → bar]"
+   },
+   {
+    "n": 349,
+    "ex": "\\frac{p_0}{p} = 2.838^{\\,1.3/(1.3 - 1)} = 91.77   [from shown: 91.844614]",
+    "maxOff": 7.461433746983914,
+    "gross": 196,
+    "tpl": "\\frac{p_0}{p} = {{tr:4}}^{\\,{{g}}/({{g}} - 1)} = {{pr:4}}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "why-bernoulli-fails",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "compressibility-error",
+  "combos": 15,
+  "sampled": false,
+  "total": 15,
+  "badVariants": 0,
+  "hits": []
+ }
+]

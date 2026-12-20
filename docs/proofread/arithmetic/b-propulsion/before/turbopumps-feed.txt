@@ -1,0 +1,84 @@
+
+== pump-head  [numeric]  60 variants  wrong variants: 1
+  MISMATCH  1/60  maxOff=0.51ulp gross=0  @solution
+      tpl: H = \frac{\Delta p}{\rho g_0} = \frac{ {{dp}}\times10^5}{ {{rho}} \times 9.807} = {{H:3}}\,\text{m}
+      e.g. H = \frac{\Delta p}{\rho g_0} = \frac{ 450\times10^5}{ 810 \times 9.807} = 5670\,\text{m}   [from shown: 5664.8879]
+  cover @prompt1: \rho = {{rho}}\,\text{kg/m}^3
+      1.1 sym = num
+  cover @prompt2: \rho = {{rho}}\,\text{kg/m}^3
+      1.1 sym = num
+  cover @solution: 1\,\text{bar} = 10^5\,\text{Pa}
+      1.1 num = expr
+  cover @solution: H = \frac{\Delta p}{\rho g_0} = \frac{ {{dp}}\times10^5}{ {{rho}} \times 9.807} = {{H:3}}\,\text{m}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== pump-stages  [numeric]  73 variants  wrong variants: 0  ok
+  cover @prompt: \rho = 71\,\text{kg/m}^3
+      1.1 sym = num
+  cover @prompt: \psi = 0.5
+      1.1 sym = num
+  cover @hint1: H_s = \psi u^2/g_0
+      1.1 sym = sym
+  cover @solution: H = {{dp}}\times10^5/(71 \times 9.807) = {{H:3}}\,\text{m}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: H_s = 0.5 \times {{u}}^2/9.807 = {{Hs:3}}\,\text{m}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: H/H_s = {{ratio:3}}
+      1.1 sym = num
+
+== npsh-available  [numeric]  31320 variants  wrong variants: 8351
+  MISMATCH  8351/31320  maxOff=4.91ulp gross=999  @solution
+      tpl: \text{NPSH}_a = \frac{ {{npsp:3}}\times10^5}{1141 \times 9.807} = {{H:3}}\,\text{m}
+      e.g. \text{NPSH}_a = \frac{ 11.2\times10^5}{1141 \times 9.807} = 99.6\,\text{m}   [from shown: 100.09127]
+  cover @prompt: \rho = 1{,}141\,\text{kg/m}^3
+      1.1 sym = num
+  cover @solution: \rho a h = 1141 \times {{n}} \times 9.807 \times {{h}}
+      1.1 sym = expr
+  cover @solution: {{pu}} + {{acc:3}} - {{loss}} - 1.0 = {{npsp:3}}\,\text{bar}
+      1.1 expr = num
+  cover @solution: \text{NPSH}_a = \frac{ {{npsp:3}}\times10^5}{1141 \times 9.807} = {{H:3}}\,\text{m}
+      1.1 sym = expr · 1.2 expr = num
+
+== min-ullage  [numeric]  1680 variants  wrong variants: 284
+  MISMATCH  284/1680  maxOff=1.00ulp gross=0  @solution
+      tpl: p_{ull} = {{need:3}} + p_v + \Delta p_{loss} - \rho a h = {{need:3}} + 1.0 + {{loss}} - {{acc:3}} = {{pu:3}}\,\text{bar}
+      e.g. p_{ull} = 2.01 + p_v + \Delta p_{loss} - \rho a h = 2.01 + 1.0 + 0.4 - 1.05 = 2.37\,\text{bar}   [from shown: 2.36]
+  cover @prompt: \rho = 1{,}141\,\text{kg/m}^3
+      1.1 sym = num
+  cover @solution: \rho g_0 H = 1141 \times 9.807 \times {{Hreq}}
+      1.1 sym = expr
+  cover @solution: p_{ull} = {{need:3}} + p_v + \Delta p_{loss} - \rho a h = {{need:3}} + 1.0 + {{loss}} - {{acc:3}} = {{pu:3}}\,\text{bar}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== pressurant-mass  [numeric]  2475 variants  wrong variants: 33
+  MISMATCH  33/2475  maxOff=0.53ulp gross=0  @solution
+      tpl: m = \frac{pV\mathcal{M}}{R_u T} = \frac{ {{p}}\times10^5 \times {{V}} \times {{Mg}}\times10^{-3}}{8.314 \times {{T}}} = {{m:3}}\,\text{kg}
+      e.g. m = \frac{pV\mathcal{M}}{R_u T} = \frac{ 2.5\times10^5 \times 550 \times 16\times10^{-3}}{8.314 \times 400} = 661\,\text{kg}   [from shown: 661.53476]
+  cover @solution: m = \frac{pV\mathcal{M}}{R_u T} = \frac{ {{p}}\times10^5 \times {{V}} \times {{Mg}}\times10^{-3}}{8.314 \times {{T}}} = {{m:3}}\,\text{kg}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== why-pressurize  [self]  1 variants  wrong variants: 0  ok
+
+== injector-stiffness  [expression]  1 variants  wrong variants: 0  ok
+  cover @solution: \delta\dot m/\dot m = \tfrac12\,\delta(\Delta p_{inj})/\Delta p_{inj} = -\delta p_c/(2\Delta p_{inj})
+      1.1 sym = sym · 1.2 sym = sym
+  cover @solution: \left|\frac{\delta\dot m}{\dot m}\right| = \frac{\delta p_c}{2\,\Delta p_{inj}}
+      1.1 sym = sym
+
+== tangential-mode  [numeric]  4860 variants  wrong variants: 551
+  MISMATCH  335/4860  maxOff=0.87ulp gross=0  @solution
+      tpl: f \approx \frac{1.841 \times {{a:4}} }{\pi \times {{D}} } = {{f:3}}\,\text{Hz}
+      e.g. f \approx \frac{1.841 \times 1240 }{\pi \times 0.75 } = 968\,\text{Hz}   [from shown: 968.86739]
+  MISMATCH  240/4860  maxOff=0.53ulp gross=0  @solution
+      tpl: a = \sqrt{\frac{ {{gam}} \times 8.314 \times {{T}} }{ {{M}}\times10^{-3} }} = {{a:4}}\,\text{m/s}
+      e.g. a = \sqrt{\frac{ 1.15 \times 8.314 \times 3250 }{ 20\times10^{-3} }} = 1247\,\text{m/s}   [from shown: 1246.4665]
+  cover @prompt: \gamma = {{gam}}
+      1.1 sym = num
+  cover @prompt: f \approx 1.84\,a/(\pi D)
+      1.1 sym ≈ sym
+  cover @hint1: a = \sqrt{\gamma R_u T/\mathcal{M}}
+      1.1 sym = sym
+  cover @solution: a = \sqrt{\frac{ {{gam}} \times 8.314 \times {{T}} }{ {{M}}\times10^{-3} }} = {{a:4}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: f \approx \frac{1.841 \times {{a:4}} }{\pi \times {{D}} } = {{f:3}}\,\text{Hz}
+      1.1 sym ≈ expr · 1.2 expr = num

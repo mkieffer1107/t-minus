@@ -1,0 +1,117 @@
+
+== propellant-saving  [numeric]  7488 variants  wrong variants: 1972
+  MISMATCH  1972/7488  maxOff=1.00ulp gross=0  @solution
+      tpl: {{mpc:.1f}} - {{mpe:.1f}} = {{saved:.1f}}\,\text{kg}
+      e.g. 834.4 - 158.3 = 676.2\,\text{kg}   [from shown: 676.1]
+  cover @prompt: I_{sp} = {{isp}}\,\text{s}
+      1.1 sym = num
+  cover @prompt: I_{sp} = {{ichem}}\,\text{s}
+      1.1 sym = num
+  cover @solution: m_p = m_0(1 - e^{-\Delta v/v_e})
+      1.1 sym = sym
+  cover @solution: v_e = {{ichem}} \times 9.807
+      1.1 sym = expr
+  cover @solution: m_p = {{mpc:.1f}}\,\text{kg}
+      1.1 sym = num
+  cover @solution: v_e = {{isp}} \times 9.807
+      1.1 sym = expr
+  cover @solution: m_p = {{mpe:.1f}}\,\text{kg}
+      1.1 sym = num
+  cover @solution: {{mpc:.1f}} - {{mpe:.1f}} = {{saved:.1f}}\,\text{kg}
+      1.1 expr = num
+
+== ion-exhaust-velocity  [numeric]  39 variants  wrong variants: 0  ok
+  cover @prompt2: m = {{A}}\,\text{u}
+      1.1 sym = num
+  cover @hint1: 1\,\text{u} = 1.661\times10^{-27}\,\text{kg}
+      1.1 num = num
+  cover @hint1: e = 1.602\times10^{-19}\,\text{C}
+      1.1 sym = num
+  cover @solution: m = {{A}} \times 1.661\times10^{-27} = {{m:e3}}\,\text{kg}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: qV = \tfrac12 m v^2
+      1.1 sym = sym
+  cover @solution: v = \sqrt{\frac{2qV}{m}} = \sqrt{\frac{2 \times 1.602\times10^{-19} \times {{V}} }{ {{m:e3}} }} = {{vk:3}}\,\text{km/s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== ion-velocity-form  [expression]  1 variants  wrong variants: 0  ok
+  cover @solution: qV = \tfrac12 m v^2 \qquad\Longrightarrow\qquad v = \sqrt{\frac{2qV}{m}}
+      1.1 sym = sym · 2.1 sym = sym
+
+== thrust-from-power  [numeric]  2964 variants  wrong variants: 404
+  MISMATCH  342/2964  maxOff=0.59ulp gross=0  @solution
+      tpl: v_e = I_{sp} g_0 = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}
+      e.g. v_e = I_{sp} g_0 = 3700 \times 9.807 = 36{,}280\,\text{m/s}   [from shown: 36285.9]
+  MISMATCH  76/2964  maxOff=0.66ulp gross=0  @solution
+      tpl: F = \frac{2\eta P}{v_e} = \frac{2 \times {{eta}} \times {{P}}\times10^3}{ {{ve:4}} } = {{F:3}}\,\text{N} = {{FmN:3}}\,\text{mN}
+      e.g. F = \frac{2\eta P}{v_e} = \frac{2 \times 0.45 \times 2.5\times10^3}{ 22{,}560 } = 0.0998\,\text{N} = 99.8\,\text{mN}   [from shown: 0.099734043]
+  cover @prompt2: \eta = {{eta}}
+      1.1 sym = num
+  cover @prompt2: I_{sp} = {{isp}}\,\text{s}
+      1.1 sym = num
+  cover @solution: v_e = I_{sp} g_0 = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: F = \frac{2\eta P}{v_e} = \frac{2 \times {{eta}} \times {{P}}\times10^3}{ {{ve:4}} } = {{F:3}}\,\text{N} = {{FmN:3}}\,\text{mN}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num · 1.4 num = num
+
+== optimal-isp  [numeric]  912 variants  wrong variants: 0  ok
+  cover @hint1: v_e^* = \sqrt{2\eta t/\alpha}
+      1.1 sym = sym
+  cover @solution: t = {{days}} \times 86{,}400 = {{t:4}}\,\text{s}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: \alpha = {{a}}\,\text{kg/W}
+      1.1 sym = num
+  cover @solution: v_e^* = \sqrt{\frac{2\eta t}{\alpha}} = \sqrt{\frac{2 \times {{eta}} \times {{t:4}} }{ {{a}} }} = {{v:4}}\,\text{m/s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: I_{sp}^* = \frac{v_e^*}{g_0} = {{isp:3}}\,\text{s}
+      1.1 sym = sym · 1.2 sym = num
+
+== burn-duration  [numeric]  60000 variants (sampled from 150176)  wrong variants: 60000
+  MISMATCH  19420/60000  maxOff=4.93ulp gross=2048  @solution
+      tpl: t = \frac{m_p}{\dot m} = \frac{m_p v_e}{F} = \frac{ {{mp:3}} \times {{ve:4}} }{ {{FmN}}\times10^{-3} } = {{t:3}}\,\text{s} \approx {{d:3}}\,\text{days}
+      e.g. t = \frac{m_p}{\dot m} = \frac{m_p v_e}{F} = \frac{ 103 \times 20{,}590 }{ 230\times10^{-3} } = 9{,}270{,}000\,\text{s} \approx 107\,\text{days}   [from shown: 9220739.1]
+  MISMATCH num=num (x1e-5)  60000/60000  maxOff=136.00ulp gross=60000  @solution
+      tpl: t = \frac{m_p}{\dot m} = \frac{m_p v_e}{F} = \frac{ {{mp:3}} \times {{ve:4}} }{ {{FmN}}\times10^{-3} } = {{t:3}}\,\text{s} \approx {{d:3}}\,\text{days}
+      e.g. t = \frac{m_p}{\dot m} = \frac{m_p v_e}{F} = \frac{ 280 \times 21{,}570 }{ 70\times10^{-3} } = 8.62 \times 10^{7}\,\text{s} \approx 998\,\text{days}
+  MISMATCH  3719/60000  maxOff=0.54ulp gross=0  @solution
+      tpl: v_e = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}
+      e.g. v_e = 2200 \times 9.807 = 21{,}570\,\text{m/s}   [from shown: 21575.4]
+  MISMATCH  1996/60000  maxOff=0.66ulp gross=0  @solution
+      tpl: m_p = m_0\left(1 - e^{-\Delta v/v_e}\right) = {{m0}}\left(1 - e^{- {{dv}} / {{ve:4}} }\right) = {{mp:3}}\,\text{kg}
+      e.g. m_p = m_0\left(1 - e^{-\Delta v/v_e}\right) = 1000\left(1 - e^{- 2000 / 20{,}590 }\right) = 92.5\,\text{kg}   [from shown: 92.56608]
+  cover @prompt: I_{sp} = {{isp}}\,\text{s}
+      1.1 sym = num
+  cover @hint2: \dot m = F/v_e
+      1.1 sym = sym
+  cover @solution: v_e = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: \Delta v = v_e \ln(m_0/m_f)
+      1.1 sym = sym
+  cover @solution: m_f = m_0 e^{-\Delta v/v_e}
+      1.1 sym = sym
+  cover @solution: m_p = m_0\left(1 - e^{-\Delta v/v_e}\right) = {{m0}}\left(1 - e^{- {{dv}} / {{ve:4}} }\right) = {{mp:3}}\,\text{kg}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: \dot m = F/v_e
+      1.1 sym = sym
+  cover @solution: t = \frac{m_p}{\dot m} = \frac{m_p v_e}{F} = \frac{ {{mp:3}} \times {{ve:4}} }{ {{FmN}}\times10^{-3} } = {{t:3}}\,\text{s} \approx {{d:3}}\,\text{days}
+      1.1 sym = sym · 1.2 sym = sym · 1.3 sym = expr · 1.4 expr = num · 1.5 num ≈ num
+
+== spiral-dv  [numeric]  525 variants  wrong variants: 0  ok
+  cover @prompt: \mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2
+      1.1 sym = num
+  cover @prompt: R = 6371\,\text{km}
+      1.1 sym = num
+  cover @solution: v = \sqrt{\mu/r}
+      1.1 sym = sym
+  cover @solution: v_1 = \sqrt{\frac{3.986\times10^{14}}{({{h1}} + 6371)\times10^3}} = {{v1:4}}\,\text{m/s}, \qquad v_2 = {{v2:4}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num · 2.1 sym = num
+  cover @solution: \Delta v \approx v_1 - v_2 = {{dv:3}}\,\text{km/s}
+      1.1 sym ≈ sym · 1.2 sym = num
+
+== why-not-launch-electric  [self]  1 variants  wrong variants: 0  ok
+  cover @solution: F = 2\eta P/v_e
+      1.1 sym = sym
+  cover @solution: v_e = 30\,\text{km/s}
+      1.1 sym = num
+  cover @rubric2: F = 2\eta P/v_e
+      1.1 sym = sym

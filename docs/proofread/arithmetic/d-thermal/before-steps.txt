@@ -1,0 +1,24 @@
+== heat-transfer-modes (before)
+conduction-wall: ok (15200 combos)
+convection-surface-temp: ok (429 combos)
+radiated-power:
+  eps sigma A (T^4-300^4): 2357/9500  e.g. 0.05 x 5.67\times10^{-8} x 0.4 x (320^4 - 300^4) = 2.706   [from shown: 2.70545184]
+you-radiate:
+  0.98 sigma A (Ts^4-Troom^4): 25/180  e.g. 0.98 x 5.67\times10^{-8} x 1.6 x (303^4 - 298^4) = 48.26   [from shown: 48.2528089]
+radiation-vs-conduction:
+  ratio from the two shown fluxes: 35/90  e.g. 228/315 = 0.723   [from shown: 0.723809524]
+== thermal-circuits (before)
+parallel-paths:
+  share from shown: 668/3087  e.g. 1.58/(15.0 + 1.58) % = 9.50   [from shown: 9.52955368]
+layered-wall-flux:
+  q: 26/108  e.g. (300 - 90)/0.358 = 586   [from shown: 586.592179]
+  sum of the three shown: 6/108  e.g. 3.33 \times 10^{-5} + 1.17 + 0.0250 = 1.19   [from shown: 1.1950333]
+outer-surface-temp:
+  q: 6/24  e.g. 210/(3.33 \times 10^{-5} + 0.167 + 0.200) = 573   [from shown: 572.15517]
+  Ts from shown q and R: 4/24  e.g. 300 - 573 x 0.200 = 185.5   [from shown: 185.4]
+box-on-plate:
+  Tplate + P x Rc: 1495/13746  e.g. 0 + 20 x 0.333 = 6.67   [from shown: 6.66]
+cooldown-time:
+  t from shown tau: 2284/13230  e.g. 256.7 x ln((100 - 20)/10) = 533.7   [from shown: 533.792644]
+biot-check: ok (228 combos)
+10 line(s) reported

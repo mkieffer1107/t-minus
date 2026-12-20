@@ -1,0 +1,120 @@
+
+== stay-time  [numeric]  45 variants  wrong variants: 2
+  MISMATCH (x1e3)  2/45  maxOff=0.53ulp gross=0  @solution
+      tpl: t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ {{Ls}} }{ 0.4212 \times {{cs}} } = \frac{ {{Ls}} }{ {{den:4}} }\,\text{s} = {{ts:3}}\,\text{ms}
+      e.g. t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ 0.75 }{ 0.4212 \times 1850 } = \frac{ 0.75 }{ 779.2 }\,\text{s} = 0.962\,\text{ms}   [from shown: 0.96252567]
+  cover @prompt1: L^* = {{Ls}}\,\text{m}
+      1.1 sym = num
+  cover @prompt1: c^* = {{cs}}\,\text{m/s}
+      1.1 sym = num
+  cover @prompt1: \Gamma = 0.649
+      1.1 sym = num
+  cover @prompt1: \gamma = 1.2
+      1.1 sym = num
+  cover @prompt2: c^* = {{cs}}\,\text{m/s}
+      1.1 sym = num
+  cover @prompt2: \Gamma = 0.649
+      1.1 sym = num
+  cover @hint1: t_s = L^*/(\Gamma^2 c^*)
+      1.1 sym = sym
+  cover @solution: t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ {{Ls}} }{ 0.4212 \times {{cs}} } = \frac{ {{Ls}} }{ {{den:4}} }\,\text{s} = {{ts:3}}\,\text{ms}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = expr · 1.4 expr = num
+
+== chamber-length  [numeric]  18008 variants (sampled from 321165)  wrong variants: 4392
+  MISMATCH  3542/18008  maxOff=4.50ulp gross=107  @solution
+      tpl: V_c = L^* A_t = {{Ls}} \times {{At:4}} = {{V:4}}\,\text{m}^3
+      e.g. V_c = L^* A_t = 0.95 \times 0.1011 = 0.09609\,\text{m}^3   [from shown: 0.096045]
+  MISMATCH  1065/18008  maxOff=0.82ulp gross=0  @solution
+      tpl: \ell = \frac{V_c}{A_c} = \frac{ {{V:4}} }{ {{Ac:4}} } = {{len:3}}\,\text{m}
+      e.g. \ell = \frac{V_c}{A_c} = \frac{ 0.1095 }{ 0.1963 } = 0.557\,\text{m}   [from shown: 0.55781966]
+  cover @prompt: c^* = 1{,}770\,\text{m/s}
+      1.1 sym = num
+  cover @prompt: L^* = {{Ls}}\,\text{m}
+      1.1 sym = num
+  cover @hint1: c^* = p_c A_t/\dot m
+      1.1 sym = sym
+  cover @solution: A_t = \frac{\dot m\,c^*}{p_c} = \frac{ {{mdot}} \times 1{,}770 }{ {{pc}} \times 10^5 } = {{At:4}}\,\text{m}^2
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: V_c = L^* A_t = {{Ls}} \times {{At:4}} = {{V:4}}\,\text{m}^3
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: \pi \times {{Dc}}^2/4 = {{Ac:4}}\,\text{m}^2
+      1.1 expr = num
+  cover @solution: \ell = \frac{V_c}{A_c} = \frac{ {{V:4}} }{ {{Ac:4}} } = {{len:3}}\,\text{m}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== doublet-angle  [numeric]  10 variants  wrong variants: 1
+  MISMATCH  1/10  maxOff=0.63ulp gross=0  @solution
+      tpl: \sin\alpha_o = \frac{ {{sq:4}} }{ {{r}} }\,\sin {{af}}^\circ = {{k:4}} \times {{sf:4}} = {{so:4}}, \qquad \alpha_o = {{ao:3}}^\circ
+      e.g. \sin\alpha_o = \frac{ 1.279 }{ 1.65 }\,\sin 40^\circ = 0.7753 \times 0.6428 = 0.4983, \qquad \alpha_o = 29.9^\circ   [from shown: 0.49836284]
+  cover @prompt: r = {{r}}
+      1.1 sym = num
+  cover @hint1: \dot m_f v_f\sin\alpha_f = \dot m_o v_o\sin\alpha_o
+      1.1 sym = sym
+  cover @hint1: \dot m_o = r\,\dot m_f
+      1.1 sym = sym
+  cover @hint2: v = \sqrt{2\Delta p/\rho}
+      1.1 sym = sym
+  cover @hint2: v_f/v_o = \sqrt{\rho_o/\rho_f}
+      1.1 sym = sym
+  cover @solution: \sin\alpha_o = (\dot m_f v_f)/(\dot m_o v_o)\,\sin\alpha_f
+      1.1 sym = sym
+  cover @solution: \sqrt{\rho_o/\rho_f} = \sqrt{ {{rho_o}}/{{rho_f}} } = {{sq:4}}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: \sin\alpha_o = \frac{ {{sq:4}} }{ {{r}} }\,\sin {{af}}^\circ = {{k:4}} \times {{sf:4}} = {{so:4}}, \qquad \alpha_o = {{ao:3}}^\circ
+      1.1 sym = expr · 1.2 expr = expr · 1.3 expr = num · 2.1 sym = num
+
+== breakup-size  [numeric]  48405 variants (sampled from 69888)  wrong variants: 1106
+  MISMATCH  1106/48405  maxOff=0.55ulp gross=0  @solution
+      tpl: \rho_g = \frac{p\mathcal{M}}{R_u T} = \frac{ {{p}}\times10^5 \times {{M}}\times10^{-3} }{8.314 \times {{T}} } = {{rho:3}}\,\text{kg/m}^3
+      e.g. \rho_g = \frac{p\mathcal{M}}{R_u T} = \frac{ 60\times10^5 \times 26\times10^{-3} }{8.314 \times 1900 } = 9.87\,\text{kg/m}^3   [from shown: 9.8755428]
+  cover @hint1: \rho_g = p\mathcal{M}/(R_u T)
+      1.1 sym = sym
+  cover @hint2: d_{max} = 12\,\sigma/(\rho_g u^2)
+      1.1 sym = sym
+  cover @solution: \rho_g = \frac{p\mathcal{M}}{R_u T} = \frac{ {{p}}\times10^5 \times {{M}}\times10^{-3} }{8.314 \times {{T}} } = {{rho:3}}\,\text{kg/m}^3
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: d_{max} = \frac{12\,\sigma}{\rho_g u^2} = \frac{12 \times {{sg}} }{ {{rho:3}} \times {{u}}^2 } = {{dmax:3}}\,\mu\text{m}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = sym
+
+== droplet-lifetime  [numeric]  92 variants  wrong variants: 11
+  MISMATCH (x1e3)  11/92  maxOff=3.00ulp gross=6  @solution
+      tpl: t = \frac{d_0^2}{K} = \frac{ {{d2:3}} }{ {{K}} }\,\text{s} = {{t:3}}\,\text{ms}
+      e.g. t = \frac{d_0^2}{K} = \frac{ 0.00123 }{ 1.5 }\,\text{s} = 0.817\,\text{ms}   [from shown: 0.82]
+  cover @prompt1: K = {{K}}\,\text{mm}^2/\text{s}
+      1.1 sym = num
+  cover @prompt2: d^2 = d_0^2 - Kt
+      1.1 sym = sym
+  cover @prompt2: K = {{K}}\,\text{mm}^2/\text{s}
+      1.1 sym = num
+  cover @solution: d_0 = {{d0}}\,\mu\text{m} = {{d0}}\times10^{-3}\,\text{mm}
+      1.1 sym = sym · 1.2 sym = expr
+  cover @solution: d_0^2 = {{d2:3}}\,\text{mm}^2
+      1.1 sym = num
+  cover @solution: t = \frac{d_0^2}{K} = \frac{ {{d2:3}} }{ {{K}} }\,\text{s} = {{t:3}}\,\text{ms}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== film-core-ratio  [numeric]  39 variants  wrong variants: 0  ok
+  cover @solution: r_\text{core} = \frac{r}{1 - f} = \frac{ {{r}} }{ 1 - {{f}} } = {{rc:3}}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== hard-start-spike  [numeric]  4637 variants  wrong variants: 2200
+  MISMATCH  2185/4637  maxOff=4.52ulp gross=369  @solution
+      tpl: \frac{\Delta p}{p_c} \approx \frac{f\tau}{t_s} = \frac{ {{f}} \times {{tau}} }{ {{ts:3}} } = {{ratio:3}}
+      e.g. \frac{\Delta p}{p_c} \approx \frac{f\tau}{t_s} = \frac{ 0.11 \times 10 }{ 1.15 } = 0.952   [from shown: 0.95652174]
+  MISMATCH (x1e3)  136/4637  maxOff=0.50ulp gross=0  @solution
+      tpl: t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ {{Ls}} }{0.4212 \times {{cs}} }\,\text{s} = {{ts:3}}\,\text{ms}
+      e.g. t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ 0.9 }{0.4212 \times 1850 }\,\text{s} = 1.15\,\text{ms}   [from shown: 1.1550012]
+  cover @prompt: L^* = {{Ls}}\,\text{m}
+      1.1 sym = num
+  cover @prompt: c^* = {{cs}}\,\text{m/s}
+      1.1 sym = num
+  cover @prompt: \Gamma = 0.649
+      1.1 sym = num
+  cover @hint2: t_s = L^*/(\Gamma^2 c^*)
+      1.1 sym = sym
+  cover @solution: t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ {{Ls}} }{0.4212 \times {{cs}} }\,\text{s} = {{ts:3}}\,\text{ms}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: \frac{\Delta p}{p_c} \approx \frac{f\tau}{t_s} = \frac{ {{f}} \times {{tau}} }{ {{ts:3}} } = {{ratio:3}}
+      1.1 sym ≈ sym · 1.2 sym = expr · 1.3 expr = num
+
+== green-flame  [self]  1 variants  wrong variants: 0  ok

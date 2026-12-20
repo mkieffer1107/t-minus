@@ -1,0 +1,127 @@
+
+== isp-to-ve  [numeric]  241 variants  wrong variants: 0  ok
+  cover @prompt2: I_{sp} = {{isp}}\,\text{s}
+      1.1 sym = num
+  cover @hint1: g_0 = 9.80665\,\text{m/s}^2
+      1.1 sym = num
+  cover @solution: v_e = I_{sp}\,g_0 = {{isp}} \times 9.80665 = {{ve}}\,\text{m/s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== isp-from-test-stand  [numeric]  17765 variants (sampled from 165627)  wrong variants: 0  ok
+  cover @hint1: I_{sp} = F/(\dot m\,g_0)
+      1.1 sym = sym
+  cover @solution: I_{sp} = \frac{F}{\dot m\,g_0} = \frac{ {{F}} \times 1000 }{ {{mdot}} \times 9.80665 } = {{isp:4}}\,\text{s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== isp-solid-motor  [numeric]  51565 variants (sampled from 1301776)  wrong variants: 0  ok
+  cover @solution: m_p = {{mb}} - {{mc}} = {{mp}}\,\text{kg}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: I_{sp} = \frac{\int F\,dt}{m_p\,g_0} = \frac{ {{It}} \times 1000 }{ {{mp}} \times 9.80665 } = {{isp:4}}\,\text{s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== isp-second-worth  [numeric]  1111 variants  wrong variants: 46
+  MISMATCH  46/1111  maxOff=0.78ulp gross=0  @solution
+      tpl: \delta(\Delta v) = \delta I_{sp}\,g_0 \ln\frac{m_0}{m_f} = {{k}} \times 9.80665 \times {{lnR:4}} = {{ddv:3}}\,\text{m/s}
+      e.g. \delta(\Delta v) = \delta I_{sp}\,g_0 \ln\frac{m_0}{m_f} = 9 \times 9.80665 \times 1.131 = 99.9\,\text{m/s}   [from shown: 99.82189]
+  cover @prompt2: m_0/m_f = {{R}}
+      1.1 sym = num
+  cover @hint1: \Delta v = I_{sp}\,g_0 \ln(m_0/m_f)
+      1.1 sym = sym
+  cover @solution: \delta(\Delta v) = \delta I_{sp}\,g_0 \ln\frac{m_0}{m_f} = {{k}} \times 9.80665 \times {{lnR:4}} = {{ddv:3}}\,\text{m/s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== sea-level-isp  [numeric]  42456 variants  wrong variants: 0  ok
+  cover @prompt: p_a = 101{,}325\,\text{Pa}
+      1.1 sym = num
+  cover @solution: \Delta I_{sp} = \frac{p_a A_e}{\dot m\,g_0} = \frac{101{,}325 \times {{Ae}} }{ {{mdot}} \times 9.80665} = {{loss:3}}\,\text{s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: I_{sp,\text{SL}} = {{ispv}} - {{loss:3}} = {{isl:4}}\,\text{s}
+      1.1 sym = expr · 1.2 expr = num
+
+== energy-ceiling  [numeric]  131 variants  wrong variants: 0  ok
+  cover @solution: \tfrac12 v^2 = q
+      1.1 sym = sym
+  cover @solution: v = \sqrt{2q} = \sqrt{2 \times {{q}} \times 10^6} = {{v:4}}\,\text{m/s}, \qquad I_{sp} = \frac{v}{g_0} = {{isp:3}}\,\text{s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num · 2.1 sym = sym · 2.2 sym = num
+
+== compare-engines  [numeric]  43758 variants  wrong variants: 26743
+  MISMATCH  12132/43758  maxOff=5.00ulp gross=630  @solution
+      tpl: m_p = {{mf}} \times ({{r1:4}} - 1) = {{mp1:4}}\,\text{t}
+      e.g. m_p = 10 \times (10.38 - 1) = 93.85\,\text{t}   [from shown: 93.8]
+  MISMATCH  3432/43758  maxOff=1.00ulp gross=0  @solution
+      tpl: {{mp1:4}} - {{mp2:4}} = {{saved:3}}\,\text{t}
+      e.g. 35.02 - 25.72 = 9.29\,\text{t}   [from shown: 9.3]
+  MISMATCH  18018/43758  maxOff=1.74ulp gross=936  @solution
+      tpl: m_0/m_f = e^{ {{dv}}/{{v1:4}} } = {{r1:4}}
+      e.g. m_0/m_f = e^{ 7000/3334 } = 8.161   [from shown: 8.1627415]
+  cover @prompt: \Delta v = {{dv}}\,\text{m/s}
+      1.1 sym = num
+  cover @prompt: I_{sp} = {{i1}}\,\text{s}
+      1.1 sym = num
+  cover @prompt: I_{sp} = {{i2}}\,\text{s}
+      1.1 sym = num
+  cover @solution: v_e = {{i1}} \times 9.80665 = {{v1:4}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: m_0/m_f = e^{ {{dv}}/{{v1:4}} } = {{r1:4}}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: m_p = {{mf}} \times ({{r1:4}} - 1) = {{mp1:4}}\,\text{t}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: v_e = {{v2:4}}\,\text{m/s}
+      1.1 sym = num
+  cover @solution: m_0/m_f = {{r2:4}}
+      1.1 sym = num
+  cover @solution: m_p = {{mp2:4}}\,\text{t}
+      1.1 sym = num
+  cover @solution: {{mp1:4}} - {{mp2:4}} = {{saved:3}}\,\text{t}
+      1.1 expr = num
+
+== tank-volume  [numeric]  117 variants  wrong variants: 72
+  MISMATCH  26/117  maxOff=3.77ulp gross=5  @solution
+      tpl: {{mox:4}} / 1{,}141 = {{vox:4}}\,\text{m}^3
+      e.g. 101{,}700 / 1{,}141 = 89.17\,\text{m}^3   [from shown: 89.13234]
+  MISMATCH (x1e3)  46/117  maxOff=1.67ulp gross=21  @solution
+      tpl: {{mp}}\,\text{t} / {{V:4}}\,\text{m}^3 = {{rb:4}}\,\text{kg/m}^3
+      e.g. 20\,\text{t} / 24.00\,\text{m}^3 = 833.5\,\text{kg/m}^3   [from shown: 833.33333]
+  MISMATCH  28/117  maxOff=1.48ulp gross=0  @solution
+      tpl: {{mfu:4}} / {{rf}} = {{vfu:4}}\,\text{m}^3
+      e.g. 19{,}570 / 423 = 46.25\,\text{m}^3   [from shown: 46.264775]
+  cover @solution: {{mp}}\,\text{t} \times \tfrac{ {{of}} }{1 + {{of}} } = {{mox:4}}\,\text{kg}
+      1.1 expr = num
+  cover @solution: {{mox:4}} / 1{,}141 = {{vox:4}}\,\text{m}^3
+      1.1 expr = num
+  cover @solution: {{mfu:4}} / {{rf}} = {{vfu:4}}\,\text{m}^3
+      1.1 expr = num
+  cover @solution: V = {{V:4}}\,\text{m}^3
+      1.1 sym = num
+  cover @solution: {{mp}}\,\text{t} / {{V:4}}\,\text{m}^3 = {{rb:4}}\,\text{kg/m}^3
+      1.1 expr = num
+
+== fixed-volume  [numeric]  3757 variants  wrong variants: 1735
+  MISMATCH  1002/3757  maxOff=0.79ulp gross=0  @solution
+      tpl: \Delta v = 450 \times 9.807 \times \ln\dfrac{ {{mh:4}} + {{ms}} + {{ml}} }{ {{ms}} + {{ml}} } = {{dvh:4}}\,\text{m/s}
+      e.g. \Delta v = 450 \times 9.807 \times \ln\dfrac{ 50.40 + 4 + 4 }{ 4 + 4 } = 8772\,\text{m/s}   [from shown: 8772.7877]
+  MISMATCH  979/3757  maxOff=0.82ulp gross=0  @solution
+      tpl: \Delta v = 340 \times 9.807 \times \ln\dfrac{ {{mk:4}} + {{ms}} + {{ml}} }{ {{ms}} + {{ml}} } = {{dvk:4}}\,\text{m/s}
+      e.g. \Delta v = 340 \times 9.807 \times \ln\dfrac{ 132.6 + 4 + 5 }{ 4 + 5 } = 9188\,\text{m/s}   [from shown: 9188.8231]
+  cover @prompt: I_{sp} = 340\,\text{s}
+      1.1 sym = num
+  cover @prompt: I_{sp} = 450\,\text{s}
+      1.1 sym = num
+  cover @solution: 1.02 \times {{V}} = {{mk:4}}\,\text{t}
+      1.1 expr = num
+  cover @solution: 0.36 \times {{V}} = {{mh:4}}\,\text{t}
+      1.1 expr = num
+  cover @solution: \Delta v = 340 \times 9.807 \times \ln\dfrac{ {{mk:4}} + {{ms}} + {{ml}} }{ {{ms}} + {{ml}} } = {{dvk:4}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: \Delta v = 450 \times 9.807 \times \ln\dfrac{ {{mh:4}} + {{ms}} + {{ml}} }{ {{ms}} + {{ml}} } = {{dvh:4}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num
+
+== jet-power  [expression]  1 variants  wrong variants: 0  ok
+  cover @solution: P_\text{jet} = \tfrac12 (\dot m\,v_e)\,v_e = \tfrac12 F\,v_e = \tfrac12 F\,I_{sp}\,g_0
+      1.1 sym = sym · 1.2 sym = sym · 1.3 sym = sym
+
+== why-not-ion  [self]  1 variants  wrong variants: 0  ok
+  cover @solution: v_e \approx 30\,\text{km/s}
+      1.1 sym ≈ num
+  cover @rubric1: F = 2P/v_e
+      1.1 sym = sym

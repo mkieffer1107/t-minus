@@ -1,0 +1,96 @@
+=== approximations
+percent-sensitivity: ok (20 combos)
+linearize-drag: ok (1 combos)
+taylor-small-burn: ok (1 combos)
+small-angle-limit: ok (5 combos)
+gimbal-side-force: 21/135  e.g. 14 \times 0.0175 = 0.244   [from shown: 0.245]
+gimbal-side-force: 30/135  e.g. 14 \times 0.113 = 1.59   [from shown: 1.582]
+gimbal-side-force: 2/135  e.g. 24 \times 0.0873 = 2.09   [from shown: 2.0952]
+period-change: 45/285  e.g. \frac{ 2 }{ 6700 } = 4.48 \times 10^{-4}   [from shown: 0.00029850746]
+period-change: 75/285  e.g. \frac{ 5 }{ 6700 } = 0.00112   [from shown: 0.00074626866]
+period-change: 165/285  e.g. \frac{ 10 }{ 6700 } = 0.00224   [from shown: 0.0014925373]
+steering-is-cheap: ok (1 combos)
+small-burn-error: 8/195  e.g. \frac{ 0.0192 }{2} = 0.00962   [from shown: 0.0096]
+small-burn-error: 44/195  e.g. \frac{ 0.102 }{2} = 0.0511   [from shown: 0.051]
+=== complex-numbers
+polar-magnitude: ok (121 combos)
+second-quadrant-angle: ok (81 combos)
+product-angle: ok (6561 combos)
+phasor-real-part: ok (1 combos)
+phasor-sum: ok (1815 combos)
+lag-magnitude: ok (378 combos)
+vibration-acceleration: ok (190 combos)
+why-complex: ok (1 combos)
+=== linear-algebra
+=== eigenvalues
+eigen-trace-det: ok (4614 combos)
+eigenvector-slope: ok (1441 combos)
+char-poly: ok (1 combos)
+matrix-power: ok (24 combos)
+slowest-mode: ok (18 combos)
+oscillation-frequency: ok (448 combos)
+complex-eigen-meaning: ok (1 combos)
+principal-moment: ok (572 combos)
+=== first-order-odes
+actuator-step: ok (468 combos)
+first-order-solution: ok (1 combos)
+read-from-ode: ok (1955 combos)
+settling-time: ok (240 combos)
+cooling-part: 1690/2536  e.g. \frac{ 380 }{ 40 } = 225.1   [from shown: 9.5]
+cooling-part: 837/2536  e.g. \frac{ 380 }{ 40 } = 1013   [from shown: 9.5]
+five-tau: ok (1 combos)
+thrust-buildup: ok (4116 combos)
+ramp-lag-error: ok (630 combos)
+=== second-order-odes
+zeta-from-mck: 48/32969  e.g. \frac{ 50 }{ 109.5 } = 0.456   [from shown: 0.456621]
+zeta-from-mck: 103/32969  e.g. \frac{ 190 }{ 109.5 } = 1.73   [from shown: 1.7351598]
+zeta-from-mck: 598/32969  e.g. \frac{ 130 }{ 148.3 } = 0.876   [from shown: 0.87660148]
+zeta-from-mck: 81/32969  e.g. \frac{ 380 }{ 1012 } = 0.376   [from shown: 0.37549407]
+ccrit-expression: ok (1 combos)
+slow-time-constant: 5/152  e.g. \frac{1}{ 0.3431 } = 2.914   [from shown: 2.9146022]
+slow-time-constant: 63/152  e.g. \frac{1}{ 1.146 } = 0.8727   [from shown: 0.87260035]
+wd-from-coefficients: ok (96 combos)
+overdamped-release: ok (120 combos)
+underdamped-release: ok (12150 combos)
+log-decrement: ok (121 combos)
+door-closer: ok (1 combos)
+=== forced-response
+overshoot-from-zeta: ok (15 combos)
+zeta-from-overshoot: ok (8 combos)
+spec-to-omega: 2/44  e.g. \frac{4}{ 0.517\times2.5 } = 3.10   [from shown: 3.0947776]
+steady-amplitude: ok (29760 combos)
+gain-expression: ok (1 combos)
+peak-gain-to-zeta: ok (28 combos)
+pogo-detune: ok (1 combos)
+=== state-space
+stiffness-entry: ok (1000 combos)
+third-order-entry: ok (8160 combos)
+pitch-state-equation: ok (1 combos)
+slowest-mode: ok (24 combos)
+oscillation-period: ok (625 combos)
+critical-gain: ok (77 combos)
+read-the-portrait: ok (12 combos)
+mode-weights: ok (2160 combos)
+ 63/152  e.g. \frac{1}{ 1.146 } = 0.8727   [from shown: 0.87260035]
+wd-from-coefficients: ok (96 combos)
+overdamped-release: ok (120 combos)
+underdamped-release: ok (12150 combos)
+log-decrement: ok (121 combos)
+door-closer: ok (1 combos)
+=== forced-response
+overshoot-from-zeta: ok (15 combos)
+zeta-from-overshoot: ok (8 combos)
+spec-to-omega: 2/44  e.g. \frac{4}{ 0.517\times2.5 } = 3.10   [from shown: 3.0947776]
+steady-amplitude: ok (29760 combos)
+gain-expression: ok (1 combos)
+peak-gain-to-zeta: ok (28 combos)
+pogo-detune: ok (1 combos)
+=== state-space
+stiffness-entry: ok (1000 combos)
+third-order-entry: ok (8160 combos)
+pitch-state-equation: ok (1 combos)
+slowest-mode: ok (24 combos)
+oscillation-period: ok (625 combos)
+critical-gain: ok (77 combos)
+read-the-portrait: ok (12 combos)
+mode-weights: ok (2160 combos)

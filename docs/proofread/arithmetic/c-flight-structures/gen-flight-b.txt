@@ -1,0 +1,80 @@
+=== ascent-trajectories
+effective-gravity: 76 variants
+  SCALED                76/76  [solution] factor 1e3  units ["km","km"] → ["m"]
+        tpl: r = 6{,}371\,\text{km} + {{z}}\,\text{km} = {{r:6}}\,\text{m}
+        e.g. 6371 [km] + 100 [km]  =  6471000 [m]   [from shown: 6471]
+gamma-dot-expression: 1 variants  ok
+turn-rate: 2990 variants  ok
+kick-growth: 484 variants
+  MISMATCH             291/484  [solution] units [] → []
+        tpl: \varepsilon = \varepsilon_0\,(t/t_0)^{g/a} = {{eps0}} \times {{ratio}}^{ {{p:3}} } = {{eps:3}}^\circ
+        e.g. 0.5 * 2.5 ^ { 1.96 }  =  3.02 °   [from shown: 3.01253722]
+        worst (4.88 ulp over): 1.2 * 3.5 ^ { 1.64 }  =  9.31 °   [from shown: 9.3638153]
+loss-estimate: 72 variants  ok
+trajectory-self: 1 variants  ok
+=== lab-ascent-sim
+vertical-gravity-loss: 4000 variants (sample of 20336)
+  MISMATCH             943/4000  [solution] units [] → ["m/s"]
+        tpl: g_0 t_b = 9.807 \times {{tb}} = {{loss}}\,\text{m/s}
+        e.g. 9.807 * 139.1  =  1365 [m/s]   [from shown: 1364.1537]
+        worst (4.20 ulp over): 9.807 * 101.4  =  994.9 [m/s]   [from shown: 994.4298]
+  MISMATCH             588/4000  [solution] units [] → ["s"]
+        tpl: t_b = \dfrac{ {{mp}} \times 10^3}{ {{mdot}} } = {{tb}}\,\text{s}
+        e.g. \frac { 340 * 10 ^ 3 } { 2443 }  =  139.1 [s]   [from shown: 139.173148]
+        worst (1.24 ulp over): \frac { 310 * 10 ^ 3 } { 3193 }  =  97.07 [s]   [from shown: 97.0873786]
+  MISMATCH             319/4000  [solution] units [] → ["kg/s"]
+        tpl: \dot m = \dfrac{F}{I_{sp} g_0} = \dfrac{ {{F}} \times 10^3}{ {{isp}} \times 9.807} = {{mdot}}\,\text{kg/s}
+        e.g. \frac { 8500 * 10 ^ 3 } { 281 * 9.807 }  =  3085 [kg/s]   [from shown: 3084.44074]
+        worst (0.10 ulp over): \frac { 8300 * 10 ^ 3 } { 292 * 9.807 }  =  2899 [kg/s]   [from shown: 2898.40497]
+stage1-ideal-dv: 5 variants
+  MISMATCH               1/5  [solution] units [] → ["m/s"]
+        tpl: \Delta v_1 = 311 \times 9.807 \times \ln\frac{ {{m0}} }{ {{mf}} } = 3050 \times \ln({{ratio:4}}) = {{dv}}\,\text{m/s}
+        e.g. 3050 * \ln ( 3.535 )  =  3852 [m/s]   [from shown: 3851.27556]
+        (0.22 ulp over at worst)
+  EXPR≠EXPR              5/5  [solution] 
+        tpl: \Delta v_1 = 311 \times 9.807 \times \ln\frac{ {{m0}} }{ {{mf}} } = 3050 \times \ln({{ratio:4}}) = {{dv}}\,\text{m/s}
+        e.g. 311 * 9.807 * \ln \frac { 553.1 } { 142.1 }  =  3050 * \ln ( 3.892 )   [from shown: 4144.94248]
+        worst (0.00 ulp over): 311 * 9.807 * \ln \frac { 573.1 } { 162.1 }  =  3050 * \ln ( 3.535 )   [from shown: 3851.65367]
+upper-stage-gravity-loss: 1584 variants
+  MISMATCH             149/1584  [solution] units [] → ["m/s"]
+        tpl: \Delta v_{grav} \approx g\,t \sin\bar\gamma = {{g:3}} \times {{t}} \times \sin {{gam}}° = {{loss:3}}\,\text{m/s}
+        e.g. 9.37 * 310 * \sin 5.5 °  =  279 [m/s]   [from shown: 278.403157]
+        worst (0.24 ulp over): 9.34 * 380 * \sin 7.5 °  =  464 [m/s]   [from shown: 463.263561]
+payload-trade: 9 variants
+  MISMATCH               9/9  [solution] units [] → ["m/s"]
+        tpl: \Delta v = 3050\ln\frac{ {{a1}} }{ {{b1}} } + 3413\ln\frac{ {{a2}} }{ {{b2}} } = {{dvA:int}}\,\text{m/s}
+        e.g. 3050 \ln \frac { 553.1 } { 142.1 } + 3413 \ln \frac { 116.5 } { 9 }  =  12884 [m/s]   [from shown: 12884.5292]
+        worst (0.45 ulp over): 3050 \ln \frac { 558.1 } { 147.1 } + 3413 \ln \frac { 121.5 } { 14 }  =  11441 [m/s]   [from shown: 11441.9526]
+  MISMATCH               8/9  [solution] units [] → ["m/s"]
+        tpl: \Delta v' = 3050\ln\frac{ {{a1n}} }{ {{b1n}} } + 3413\ln\frac{ {{a2n}} }{ {{b2n}} } = {{dvB:int}}\,\text{m/s}
+        e.g. 3050 \ln \frac { 555.1 } { 144.1 } + 3413 \ln \frac { 118.5 } { 11 }  =  12225 [m/s]   [from shown: 12226.1157]
+        (0.62 ulp over at worst)
+optimiser-orbit: 1 variants  ok
+=== reentry
+entry-energy: 11 variants
+  SCALED                11/11  [solution] factor 1e-6  units [] → ["MJ/kg"]
+        tpl: e = \tfrac12 v^2 = \tfrac12 \times {{v}}^2 = {{ke:3}}\,\text{MJ/kg}
+        e.g. \frac 12 * 7000 ^ 2  =  24.5 [MJ/kg]   [from shown: 24500000]
+allen-eggers-expression: 1 variants  ok
+peak-g: 270 variants  ok
+peak-altitude: 2896 variants
+  MISMATCH             212/2896  [solution] units [] → ["km"]
+        tpl: h^* = H\ln\frac{\rho_0}{\rho^*} = {{Hkm}} \times \ln\frac{1.225}{ {{rhoStar:3}} } = {{h:3}}\,\text{km}
+        e.g. 7.5 * \ln \frac { 1.225 } { 5.93 * 10 ^ { - 4 } }  =  57.3 [km]   [from shown: 57.2494275]
+        worst (0.28 ulp over): 7.5 * \ln \frac { 1.225 } { 0.0111 }  =  35.2 [km]   [from shown: 35.2781326]
+corridor-angle: 28 variants  ok
+heat-flux: 275 variants  ok
+wall-temp: 57 variants
+  SCALED-lit            57/57  [solution] factor 1e4  units ["W/cm^2"] → ["W/m^2"]
+        tpl: {{q}}\,\text{W/cm}^2 = {{q}}\times10^4\,\text{W/m}^2
+        e.g. 20 [W/cm] ^ 2  =  20 * 10 ^ 4 [W/m] ^ 2   [from shown: 20]
+reentry-self: 1 variants  ok
+=== reference-frames
+surface-speed: 6 variants  ok
+ecef-x: 16 variants  ok
+rotate-2d: 4000 variants (sample of 12615)  ok
+spin-angle: 18 variants  ok
+eci-expression: 1 variants  ok
+inclination-from-azimuth: 40 variants  ok
+azimuth-for-inclination: 39 variants  ok
+frames-self: 1 variants  ok

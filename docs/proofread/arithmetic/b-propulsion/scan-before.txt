@@ -1,0 +1,101 @@
+=== thrust
+momentum-thrust: ok (1425 combos)
+thrust-equation: ok (394485 combos)
+pushes-against: ok (1 combos)
+exit-diameter-from-ratings: ok (643 combos)
+thrust-vs-ambient: ok (1 combos)
+throttled-at-sea-level: 481/33957  e.g. \frac{ 405.4 }{ 519.4 } = 78.0   [from shown: 0.78051598 (x1e2) MISMATCH]
+throttled-at-sea-level: 59/33957  e.g. \frac{ 303.8 }{ 511 } = 59.4   [from shown: 0.59452055 (x1e2) MISMATCH]
+throttled-at-sea-level: 19/33957  e.g. \frac{ 396 }{ 555 } = 71.3   [from shown: 0.71351351 (x1e2) MISMATCH]
+throttled-at-sea-level: 39/33957  e.g. \frac{ 360 }{ 562.1 } = 64.1   [from shown: 0.64045543 (x1e2) MISMATCH]
+throttled-at-sea-level: 995/33957  e.g. \frac{ 635.1 }{ 1004 } = 63.2   [from shown: 0.63256972 (x1e2) MISMATCH]
+throttled-at-sea-level: 105/33957  e.g. \frac{ 564 }{ 1001 } = 56.4   [from shown: 0.56343656 (x1e2) MISMATCH]
+effective-exhaust-velocity: ok (5879 combos)
+burn-duration: 116/41528  e.g. \frac{ 50 \times 1000 }{ 218.2 } = 229.2   [from shown: 229.14757]
+burn-duration: 1201/41528  e.g. \frac{ 110 \times 1000 }{ 218.2 } = 504.2   [from shown: 504.12466]
+burn-duration: 12/41528  e.g. \frac{ 50 \times 1000 }{ 209 } = 239.3   [from shown: 239.23445]
+burn-duration: 71/41528  e.g. \frac{ 100 \times 1000 }{ 209 } = 478.6   [from shown: 478.4689]
+burn-duration: 137/41528  e.g. \frac{ 50 \times 1000 }{ 545.5 } = 91.67   [from shown: 91.659028]
+burn-duration: 6/41528  e.g. \frac{ 60 \times 1000 }{ 623 } = 96.32   [from shown: 96.308186]
+burn-duration: 364/41528  e.g. \frac{ 80 \times 1000 }{ 1037 } = 77.14   [from shown: 77.145612]
+burn-duration: 6116/41528  e.g. \frac{ 220 \times 1000 }{ 1037 } = 212.1   [from shown: 212.15043]
+burn-duration: 3410/41528  e.g. \frac{ 100 \times 1000 }{ 1018 } = 98.21   [from shown: 98.231827]
+=== rocket-equation
+dv-from-masses: ok (4641 combos)
+mass-remaining: ok (1 combos)
+doubling-dv: ok (18 combos)
+thrust-does-not-matter: ok (1 combos)
+propellant-for-dv: 383/9367  e.g. 1.709 \times 2 = 3.417   [from shown: 3.418]
+propellant-for-dv: 552/9367  e.g. 10.25 - 6 = 4.252   [from shown: 4.25]
+propellant-for-dv: 321/9367  e.g. 17.09 - 10 = 7.087   [from shown: 7.09]
+propellant-for-dv: 33/9367  e.g. 18.8 - 11 = 7.795   [from shown: 7.8]
+propellant-for-dv: 1845/9367  e.g. 1.709 \times 13 = 22.21   [from shown: 22.217]
+propellant-for-dv: 63/9367  e.g. 15.1 - 9 = 6.097   [from shown: 6.1]
+propellant-for-dv: 197/9367  e.g. 1.622 \times 7 = 11.36   [from shown: 11.354]
+propellant-for-dv: 1/9367  e.g. 3 - 2 = 0.9998   [from shown: 1]
+propellant-for-dv: 1/9367  e.g. 1.5 \times 6 = 8.999   [from shown: 9]
+propellant-for-dv: 9/9367  e.g. 12 - 8 = 3.999   [from shown: 4]
+propellant-for-dv: 9/9367  e.g. 15 - 10 = 4.999   [from shown: 5]
+propellant-for-dv: 6/9367  e.g. 2.938 - 2 = 0.9381   [from shown: 0.938]
+propellant-for-dv: 30/9367  e.g. 2.67 \times 3 = 8.011   [from shown: 8.01]
+propellant-for-dv: 304/9367  e.g. 2.67 \times 30 = 80.11   [from shown: 80.1]
+propellant-for-dv: 419/9367  e.g. 101.2 - 29 = 72.22   [from shown: 72.2]
+propellant-for-dv: 51/9367  e.g. 103 - 27 = 76.04   [from shown: 76]
+propellant-for-dv: 49/9367  e.g. 3.816 \times 28 = 106.9   [from shown: 106.848]
+propellant-for-dv: 1/9367  e.g. 4.72 \times 28 = 132.1   [from shown: 132.16]
+mass-ratio-symbolic: ok (1 combos)
+half-dv-propellant: ok (9 combos)
+stage-with-payload: 14464/100464  e.g. 2 + 1 = 23   [from shown: 3]
+stage-with-payload: 14512/100464  e.g. 2 + 1.5 = 23.5   [from shown: 3.5]
+stage-with-payload: 4448/100464  e.g. 2 + 10 = 32   [from shown: 12]
+stage-with-payload: 2992/100464  e.g. 2 + 10.5 = 32.5   [from shown: 12.5]
+stage-with-payload: 12528/100464  e.g. 2.5 + 1 = 23.5   [from shown: 3.5]
+stage-with-payload: 12320/100464  e.g. 2.5 + 1.5 = 24   [from shown: 4]
+stage-with-payload: 3840/100464  e.g. 2.5 + 10 = 32.5   [from shown: 12.5]
+stage-with-payload: 2544/100464  e.g. 2.5 + 10.5 = 33   [from shown: 13]
+stage-with-payload: 2560/100464  e.g. 8 + 12 = 100   [from shown: 20]
+stage-with-payload: 2208/100464  e.g. 3.5 + 12 = 100.5   [from shown: 15.5]
+stage-with-payload: 1712/100464  e.g. 4 + 11.5 = 100.5   [from shown: 15.5]
+stage-with-payload: 1456/100464  e.g. 4.5 + 11.5 = 101   [from shown: 16]
+stage-with-payload: 6656/100464  e.g. 6 + 9.5 = 100.5   [from shown: 15.5]
+stage-with-payload: 5616/100464  e.g. 6.5 + 9 = 100.5   [from shown: 15.5]
+stage-with-payload: 5616/100464  e.g. 6.5 + 9.5 = 101   [from shown: 16]
+stage-with-payload: 6448/100464  e.g. 7 + 9 = 101   [from shown: 16]
+=== specific-impulse
+isp-to-ve: ok (241 combos)
+isp-from-test-stand: ok (49016 combos)
+isp-solid-motor: ok (1119832 combos)
+isp-second-worth: 74/1111  e.g. 9.80665 \times 0.6931 = 13.6   [from shown: 6.7969891]
+isp-second-worth: 6/1111  e.g. 9.80665 \times 0.8755 = 103   [from shown: 8.5857221]
+isp-second-worth: 382/1111  e.g. 9.80665 \times 1.030 = 20.2   [from shown: 10.100849]
+isp-second-worth: 544/1111  e.g. 9.80665 \times 1.030 = 111   [from shown: 10.100849]
+sea-level-isp: ok (42456 combos)
+energy-ceiling: ok (131 combos)
+compare-engines: 300/43758  e.g. 10.63 - 5.667 = 4.97   [from shown: 4.963]
+compare-engines: 1099/43758  e.g. 17.72 - 10.72 = 7.01   [from shown: 7]
+compare-engines: 1864/43758  e.g. 101.3 - 54.43 = 46.8   [from shown: 46.87]
+compare-engines: 16/43758  e.g. 173.8 - 72.31 = 102   [from shown: 101.49]
+compare-engines: 152/43758  e.g. 190.3 - 103.3 = 87.1   [from shown: 87]
+tank-volume: ok (117 combos)
+fixed-volume: ok (3757 combos)
+jet-power: ok (1 combos)
+why-not-ion: ok (1 combos)
+=== delta-v-budgets
+vertical-burn: 977/11452  e.g. 1631 - 588.6 = 1043   [from shown: 1042.4]
+vertical-burn: 70/11452  e.g. 1631 - 637.7 = 993.7   [from shown: 993.3]
+vertical-burn: 108/11452  e.g. 1856 - 1030 = 825.7   [from shown: 826]
+vertical-burn: 1609/11452  e.g. 2157 - 1079 = 1077   [from shown: 1078]
+hover-time: 21/21  e.g. \frac{ 2000 }{ 1200 } = 127.7   [from shown: 1.6666667]
+gravity-loss-symbolic: ok (1 combos)
+why-not-high-twr: ok (1 combos)
+rotation-gain: ok (6 combos)
+leo-budget: ok (56628 combos)
+map-to-propellant: 12/124  e.g. 365 \times 9.807 = 3579   [from shown: 3579.555]
+=== staging
+structural-coefficient: ok (1653 combos)
+ssto-limit: 150/527  e.g. \frac{1}{ 0.04 } = 9.47   [from shown: 25]
+ssto-limit: 97/527  e.g. \frac{1}{ 0.04 } = 10.1   [from shown: 25]
+ssto-limit: 162/527  e.g. \frac{1}{ 0.045 } = 9.12   [from shown: 22.222222]
+ssto-limit: 85/527  e.g. \frac{1}{ 0.045 } = 10.0   [from shown: 22.222222]
+ssto-limit: 29/527  e.g. \frac{1}{ 0.1 } = 6.77   [from shown: 10]
+ssto-limit: 1/527  e.g. \frac{1}{ 0.1 } = 10.2   [from shown: 10]

@@ -1,0 +1,64 @@
+=== how-this-works
+weight-expression: ok (84 combos)
+why-answer-first: ok (1 combos)
+kinetic-energy-expression: ok (1 combos)
+practice-score: ok (32 combos)
+review-day: ok (3 combos)
+daily-pace: ok (176 combos)
+=== anatomy-of-a-rocket
+narrate-flight: ok (1 combos)
+tw-liftoff: 5/483  e.g. \frac{ 3250 }{ 2453 } = 1.33   [from shown: 1.3249083]
+propellant-fraction: ok (972 combos)
+burn-time: 236/17056  e.g. \frac{ 370 \times 1000}{ 1758 } = 211   [from shown: 210.46644]
+burn-time: 15/17056  e.g. \frac{ 300 \times 1000}{ 3029 } = 99.1   [from shown: 99.042588]
+stage2-tw: ok (21 combos)
+propellant-per-payload: ok (35 combos)
+=== rotational-dynamics
+gimbal-torque: ok (19980 combos)
+steering-with-thrust: ok (1 combos)
+hinge-inertia: ok (1089 combos)
+pitch-time: ok (990 combos)
+hinge-release: ok (1 combos)
+spin-after-deploy: 214/702  e.g. \frac{ 200 }{ 300 } = 13.3   [from shown: 0.66666667]
+spin-after-deploy: 20/702  e.g. \frac{ 200 }{ 500 } = 8.00   [from shown: 0.4]
+spin-after-deploy: 110/702  e.g. \frac{ 250 }{ 1000 } = 5.00   [from shown: 0.25]
+spin-after-deploy: 358/702  e.g. \frac{ 250 }{ 1000 } = 10.0   [from shown: 0.25]
+apogee-speed: 9/45  e.g. \frac{ 6571 }{ 8371 } = 6.47   [from shown: 0.78497193]
+apogee-speed: 34/45  e.g. \frac{ 6571 }{ 11{,}371 } = 5.07   [from shown: 0.57787354]
+deployment-energy: ok (702 combos)
+=== oscillations
+spring-frequency: ok (1376 combos)
+slosh-pendulum: ok (112 combos)
+slosh-cylinder: ok (9 combos)
+decay-cycles: ok (81 combos)
+resonant-amplification: 12/180  e.g. 0.2\times33.3 = 6.67   [from shown: 6.66]
+resonant-amplification: 13/180  e.g. 0.8\times33.3 = 26.7   [from shown: 26.64]
+resonant-amplification: 2/180  e.g. 2\times33.3 = 66.7   [from shown: 66.6]
+gain-expression: ok (1 combos)
+pogo-sweep: ok (175 combos)
+resonance-explain: ok (1 combos)
+=== fluids
+hydrostatic-head: ok (152 combos)
+psi-to-bar: ok (211 combos)
+tank-head-at-g: ok (1260 combos)
+feedline-speed: ok (912 combos)
+injector-speed: ok (192 combos)
+drain-speed: ok (1 combos)
+injector-sizing: ok (1680 combos)
+bernoulli-limits: ok (1 combos)
+=== thermo-gases
+specific-r: 1/5  e.g. \frac{8.314}{ 16.04\times10^{-3} } = 518.4   [from shown: 518.32918]
+tank-gas-mass: ok (14400 combos)
+heat-rigid-tank: ok (7040 combos)
+cv-expression: ok (1 combos)
+enthalpy-of-exhaust: ok (189 combos)
+find-molar-mass: ok (51 combos)
+why-light-gas: ok (1 combos)
+=== thermo-processes
+isentropic-temperature: ok (378 combos)
+isentropic-symbolic: ok (1 combos)
+carnot: 20/186  e.g. \frac{ 250 }{ 600 } = 58.3   [from shown: 0.41666667]
+carnot: 160/186  e.g. \frac{ 250 }{ 1000 } = 75.0   [from shown: 0.25]
+why-not-all: ok (1 combos)
+exit-velocity: ok (5670 combos)
+chamber-pressure-gain: ok (27 combos)

@@ -1,0 +1,133 @@
+[
+ {
+  "id": "momentum-thrust",
+  "combos": 1425,
+  "sampled": false,
+  "total": 1425,
+  "badVariants": 0,
+  "hits": [
+   {
+    "n": 1425,
+    "ex": "F = \\dot m\\,v_\\text{exit} = 40 \\times 2200 = 88{,}000\\,\\text{N} = 88\\,\\text{kN}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "F = \\dot m\\,v_\\text{exit} = {{mdot}} \\times {{v}} = {{FN}}\\,\\text{N} = {{F}}\\,\\text{kN}",
+    "where": "solution",
+    "kind": "scaled x1e-3 [N → kN]"
+   }
+  ]
+ },
+ {
+  "id": "thrust-equation",
+  "combos": 60000,
+  "sampled": true,
+  "total": 394485,
+  "badVariants": 2007,
+  "hits": [
+   {
+    "n": 2007,
+    "ex": "F = 885 + (40.9) = 926\\,\\text{kN}   [from shown: 925.9]",
+    "maxOff": 1.0000000000002274,
+    "gross": 0,
+    "tpl": "F = {{Fm}} + ({{Fp:.1f}}) = {{F}}\\,\\text{kN}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "pushes-against",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "exit-diameter-from-ratings",
+  "combos": 643,
+  "sampled": false,
+  "total": 779,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "thrust-vs-ambient",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "throttled-at-sea-level",
+  "combos": 33957,
+  "sampled": false,
+  "total": 33957,
+  "badVariants": 2926,
+  "hits": [
+   {
+    "n": 32259,
+    "ex": "\\frac{F_\\text{throttled}}{F_\\text{full}} = \\frac{ 234.4 }{ 519.4 } = 45.1\\,\\%",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "\\frac{F_\\text{throttled}}{F_\\text{full}} = \\frac{ {{Fthr}} }{ {{Ffull}} } = {{pct:3}}\\,\\%",
+    "where": "solution",
+    "kind": "scaled x1e2 [ → %]"
+   },
+   {
+    "n": 1698,
+    "ex": "\\frac{F_\\text{throttled}}{F_\\text{full}} = \\frac{ 732.3 }{ 1014 } = 72.3\\,\\%   [from shown: 72.218935]",
+    "maxOff": 0.8106508875739848,
+    "gross": 0,
+    "tpl": "\\frac{F_\\text{throttled}}{F_\\text{full}} = \\frac{ {{Fthr}} }{ {{Ffull}} } = {{pct:3}}\\,\\%",
+    "where": "solution",
+    "kind": "MISMATCH (x1e2)"
+   },
+   {
+    "n": 1300,
+    "ex": "F = 728.7 + (48.75 - 101.3) \\times 1.1 = 670.8\\,\\text{kN}   [from shown: 670.895]",
+    "maxOff": 0.9500000000014097,
+    "gross": 0,
+    "tpl": "F = {{Fmt}} + ({{pet}} - 101.3) \\times {{Ae}} = {{Fthr}}\\,\\text{kN}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "effective-exhaust-velocity",
+  "combos": 5879,
+  "sampled": false,
+  "total": 18759,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "burn-duration",
+  "combos": 41528,
+  "sampled": false,
+  "total": 52972,
+  "badVariants": 13129,
+  "hits": [
+   {
+    "n": 41528,
+    "ex": "50\\,\\text{t} = 50 \\times 1000\\,\\text{kg}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "{{mp}}\\,\\text{t} = {{mp}} \\times 1000\\,\\text{kg}",
+    "where": "solution",
+    "kind": "scaled x1e-3 [t → kg]"
+   },
+   {
+    "n": 13129,
+    "ex": "t = \\frac{m_p}{\\dot m} = \\frac{ 100 \\times 1000 }{ 1014 } = 98.57\\,\\text{s}   [from shown: 98.619329]",
+    "maxOff": 4.932938856016733,
+    "gross": 1953,
+    "tpl": "t = \\frac{m_p}{\\dot m} = \\frac{ {{mp}} \\times 1000 }{ {{mdot}} } = {{t}}\\,\\text{s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ }
+]

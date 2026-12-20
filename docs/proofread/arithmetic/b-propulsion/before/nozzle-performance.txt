@@ -1,0 +1,119 @@
+
+== ideal-exhaust-velocity  [numeric]  1500 variants  wrong variants: 808
+  MISMATCH  711/1500  maxOff=3.11ulp gross=84  @solution
+      tpl: 1 - {{pr:3}}^{1/6} = {{br:4}}
+      e.g. 1 - 0.0113^{1/6} = 0.5266   [from shown: 0.52628943]
+  MISMATCH  181/1500  maxOff=0.74ulp gross=0  @solution
+      tpl: v_\text{exit} = \sqrt{12 \times {{R:4}} \times {{Tc}} \times {{br:4}}} = {{v:4}}\,\text{m/s}
+      e.g. v_\text{exit} = \sqrt{12 \times 377.9 \times 3500 \times 0.5645} = 2994\,\text{m/s}   [from shown: 2993.2643]
+  cover @prompt: T_c = {{Tc}}\,\text{K}
+      1.1 sym = num
+  cover @prompt: \gamma = 1.2
+      1.1 sym = num
+  cover @hint1: \gamma = 1.2
+      1.1 sym = num
+  cover @hint1: 2\gamma/(\gamma - 1) = 12
+      1.1 sym = num
+  cover @hint1: (\gamma - 1)/\gamma = 1/6
+      1.1 sym = expr
+  cover @hint2: 1\,\text{bar} = 100\,\text{kPa}
+      1.1 num = num
+  cover @solution: p_e/p_c = {{pe}}/({{pc}} \times 100) = {{pr:3}}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: 1 - {{pr:3}}^{1/6} = {{br:4}}
+      1.1 expr = num
+  cover @solution: R = 8{,}314.5/{{mm}} = {{R:4}}\,\text{J/(kg·K)}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: 2\gamma/(\gamma-1) = 12
+      1.1 sym = num
+  cover @solution: v_\text{exit} = \sqrt{12 \times {{R:4}} \times {{Tc}} \times {{br:4}}} = {{v:4}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num
+
+== exhaust-velocity-symbolic  [expression]  1 variants  wrong variants: 0  ok
+  cover @solution: v^2/2 = c_p(T_c - T_e)
+      1.1 sym = sym
+  cover @solution: c_p = \gamma R/(\gamma-1)
+      1.1 sym = sym
+  cover @solution: T_e/T_c = (p_e/p_c)^{(\gamma-1)/\gamma}
+      1.1 sym = sym
+  cover @solution: v_\text{exit} = \sqrt{\frac{2\gamma}{\gamma-1} R T_c\left[1 - \left(\frac{p_e}{p_c}\right)^{\frac{\gamma-1}{\gamma}}\right]}
+      1.1 sym = sym
+
+== cstar-test-stand  [numeric]  60000 variants (sampled from 93654)  wrong variants: 10798
+  MISMATCH  10798/60000  maxOff=1.28ulp gross=0  @solution
+      tpl: c^* = \frac{p_c A_t}{\dot m} = \frac{ {{pc}} \times 10^5 \times {{At:4}} }{ {{mdot}} } = {{csm:4}}\,\text{m/s}
+      e.g. c^* = \frac{p_c A_t}{\dot m} = \frac{ 235 \times 10^5 \times 0.1195 }{ 1231 } = 2280\,\text{m/s}   [from shown: 2281.2754]
+  cover @hint1: c^* = p_c A_t/\dot m
+      1.1 sym = sym
+  cover @solution: A_t = \frac{\pi \times {{Dt}}^2}{4} = {{At:4}}\,\text{m}^2
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: 1\,\text{bar} = 10^5\,\text{Pa}
+      1.1 num = expr
+  cover @solution: c^* = \frac{p_c A_t}{\dot m} = \frac{ {{pc}} \times 10^5 \times {{At:4}} }{ {{mdot}} } = {{csm:4}}\,\text{m/s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== cf-at-altitude  [numeric]  60000 variants (sampled from 1137948)  wrong variants: 0  ok
+  cover @hint2: 1\,\text{bar} = 100\,\text{kPa}
+      1.1 num = num
+  cover @solution: C_F = C_{F,\text{vac}} - \frac{p_a}{p_c}\,\varepsilon = {{cfv}} - \frac{ {{pa}} }{ {{pc}} \times 100} \times {{eps}} = {{cf:4}}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: F = F_\text{vac} - p_a A_e
+      1.1 sym = sym
+
+== isp-from-cstar  [numeric]  5551 variants  wrong variants: 652
+  MISMATCH  652/5551  maxOff=0.67ulp gross=0  @solution
+      tpl: I_{sp} = \frac{c^* C_F}{g_0} = \frac{ {{cs}} \times {{cf}} }{9.807} = {{isp:4}}\,\text{s}
+      e.g. I_{sp} = \frac{c^* C_F}{g_0} = \frac{ 2390 \times 1.98 }{9.807} = 482.6\,\text{s}   [from shown: 482.53288]
+  cover @prompt2: c^* = {{cs}}\,\text{m/s}
+      1.1 sym = num
+  cover @prompt2: C_F = {{cf}}
+      1.1 sym = num
+  cover @hint1: v_e = c^* C_F
+      1.1 sym = sym
+  cover @solution: I_{sp} = \frac{c^* C_F}{g_0} = \frac{ {{cs}} \times {{cf}} }{9.807} = {{isp:4}}\,\text{s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== diagnose-plume  [self]  1 variants  wrong variants: 0  ok
+  cover @prompt2: \varepsilon \approx 165
+      1.1 sym ≈ num
+  cover @solution: \varepsilon \approx 165
+      1.1 sym ≈ num
+  cover @rubric3: p_a = p_e
+      1.1 sym = sym
+  cover @rubric4: p_a = 0
+      1.1 sym = num
+
+== max-sea-level-expansion  [numeric]  75 variants  wrong variants: 63
+  MISMATCH  50/75  maxOff=1.00ulp gross=0  @solution
+      tpl: p_e = {{k}} \times 101.3 = {{pe:4}}\,\text{kPa}
+      e.g. p_e = 0.3 \times 101.3 = 30.40\,\text{kPa}   [from shown: 30.39]
+  MISMATCH  7/75  maxOff=0.53ulp gross=0  @solution
+      tpl: 1 + 0.1M_e^2 = {{ratio:4}}^{1/6} = {{tr:4}}
+      e.g. 1 + 0.1M_e^2 = 526.4^{1/6} = 2.841   [from shown: 2.8415326]
+  MISMATCH  15/75  maxOff=0.86ulp gross=0  @solution
+      tpl: M_e = \sqrt{10 \times ({{tr:4}} - 1)} = {{Me:4}}
+      e.g. M_e = \sqrt{10 \times (2.467 - 1)} = 3.831   [from shown: 3.8301436]
+  MISMATCH  20/75  maxOff=1.24ulp gross=0  @solution
+      tpl: p_c/p_e = {{pc}} \times 100/{{pe:4}} = {{ratio:4}}
+      e.g. p_c/p_e = 300 \times 100/35.46 = 845.9   [from shown: 846.02369]
+  MISMATCH  15/75  maxOff=1.24ulp gross=0  @solution
+      tpl: \varepsilon = \frac{1}{M_e}\left[\frac{2}{2.2} \times {{tr:4}}\right]^{5.5} = \frac{ {{base:4}}^{5.5} }{ {{Me:4}} } = {{eps:3}}
+      e.g. \varepsilon = \frac{1}{M_e}\left[\frac{2}{2.2} \times 3.155\right]^{5.5} = \frac{ 2.868^{5.5} }{ 4.643 } = 70.9   [from shown: 70.776099]
+  cover @prompt: \gamma = 1.2
+      1.1 sym = num
+  cover @hint2: p_c/p_e = (1 + 0.1M^2)^6
+      1.1 sym = sym
+  cover @hint3: \gamma = 1.2
+      1.1 sym = num
+  cover @solution: p_e = {{k}} \times 101.3 = {{pe:4}}\,\text{kPa}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: p_c/p_e = {{pc}} \times 100/{{pe:4}} = {{ratio:4}}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: p_c/p_e = (1 + 0.1M_e^2)^6
+      1.1 sym = sym
+  cover @solution: 1 + 0.1M_e^2 = {{ratio:4}}^{1/6} = {{tr:4}}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: M_e = \sqrt{10 \times ({{tr:4}} - 1)} = {{Me:4}}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: \varepsilon = \frac{1}{M_e}\left[\frac{2}{2.2} \times {{tr:4}}\right]^{5.5} = \frac{ {{base:4}}^{5.5} }{ {{Me:4}} } = {{eps:3}}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num

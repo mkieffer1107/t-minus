@@ -1,0 +1,109 @@
+=== aero-forces
+dynamic-pressure: 483 variants
+  SCALED               483/483  [solution] factor 1e-3  units [] → ["kPa"]
+        tpl: q = \tfrac12 \rho v^2 = \tfrac12 \times {{rho}} \times {{v}}^2 = {{q:3}}\,\text{kPa}
+        e.g. \frac 12 * 0.1 * 100 ^ 2  =  0.500 [kPa]   [from shown: 500]
+drag-force: 1248 variants
+  MISMATCH              27/1248  [solution] units [] → ["kN"]
+        tpl: D = C_D\,q\,A = {{Cd}} \times {{q}} \times {{A:4}} = {{D:3}}\,\text{kN}
+        e.g. 0.35 * 15 * 21.24  =  111 [kN]   [from shown: 111.51]
+        worst (0.10 ulp over): 0.25 * 16 * 21.24  =  84.9 [kN]   [from shown: 84.96]
+reynolds-number: 1188 variants  ok
+coefficient-comparison: 1 variants  ok
+terminal-velocity: 20 variants  ok
+drag-deceleration: 4000 variants (sample of 11648)
+  MISMATCH             245/4000  [solution] units [] → ["kg/m^2"]
+        tpl: \beta = \frac{m}{C_D A} = \frac{ {{m}}{,}000 }{ {{Cd}} \times {{A:4}} } = {{beta:3}}\,\text{kg/m}^2
+        e.g. \frac { 13000 } { 1.5 * 19.63 }  =  441 [kg/m] ^ 2   [from shown: 441.501104]
+        worst (0.19 ulp over): \frac { 25000 } { 1.4 * 19.63 }  =  909 [kg/m] ^ 2   [from shown: 909.68634]
+  MISMATCH             183/4000  [solution] units [] → ["m/s^2"]
+        tpl: a_{\text{drag}} = \frac{q}{\beta} = \frac{ {{q}}{,}000 }{ {{beta:4}} } = {{a:3}}\,\text{m/s}^2 = {{ag:3}}\,g
+        e.g. \frac { 28000 } { 4857 }  =  5.77 [m/s] ^ 2   [from shown: 5.76487544]
+        worst (0.27 ulp over): \frac { 12000 } { 1251 }  =  9.60 [m/s] ^ 2   [from shown: 9.59232614]
+terminal-velocity-expression: 1 variants  ok
+subsonic-altitude: 99 variants
+  MISMATCH               3/99  [solution] units [] → ["km"]
+        tpl: h = H \ln\frac{\rho_0}{\rho} = {{H}} \times \ln\frac{1.225}{ {{rho:4}} } = {{h:3}}\,\text{km}
+        e.g. 7 * \ln \frac { 1.225 } { 0.4667 }  =  6.75 [km]   [from shown: 6.75506629]
+        (0.01 ulp over at worst)
+=== max-q
+toy-peak-q: 52 variants
+  MISMATCH(scaled)       1/52  [solution] factor 1e-3  units [] → ["kPa"]
+        tpl: q_{max} = \frac{\rho_0\,a\,H}{e} = \frac{1.225 \times {{a}} \times {{Hm}}}{2.718} = {{q:3}}\,\text{kPa}
+        e.g. \frac { 1.225 * 7.5 * 7500 } { 2.718 }  =  25.3 [kPa]   [from shown: 25351.8212]
+        (0.02 ulp over at worst)
+  SCALED                51/52  [solution] factor 1e-3  units [] → ["kPa"]
+        tpl: q_{max} = \frac{\rho_0\,a\,H}{e} = \frac{1.225 \times {{a}} \times {{Hm}}}{2.718} = {{q:3}}\,\text{kPa}
+        e.g. \frac { 1.225 * 2 * 7000 } { 2.718 }  =  6.31 [kPa]   [from shown: 6309.78661]
+toy-time: 68 variants  ok
+maxq-expression: 1 variants  ok
+accel-at-maxq: 72 variants  ok
+gust-load: 3003 variants
+  MISMATCH(scaled)     183/3003  [solution] factor 1e-3  units [] → ["kN"]
+        tpl: N = 2 \times {{alpha:4}} \times {{q:4}} \times {{A:4}} = {{N:3}}\,\text{kN}
+        e.g. 2 * 0.1333 * 9000 * 10.52  =  25.3 [kN]   [from shown: 25241.688]
+        worst (0.33 ulp over): 2 * 0.04286 * 13480 * 7.069  =  8.16 [kN]   [from shown: 8168.26909]
+  SCALED              2820/3003  [solution] factor 1e-3  units [] → ["kN"]
+        tpl: N = 2 \times {{alpha:4}} \times {{q:4}} \times {{A:4}} = {{N:3}}\,\text{kN}
+        e.g. 2 * 0.03333 * 9000 * 7.069  =  4.24 [kN]   [from shown: 4240.97586]
+design-limit: 48 variants
+  MISMATCH               3/48  [solution] units [] → ["m/s^2"]
+        tpl: a = \frac{e\,q_{max}}{\rho_0 H} = \frac{2.718 \times {{qlim}}{,}000}{1.225 \times {{Hm}}} = {{a:3}}\,\text{m/s}^2
+        e.g. \frac { 2.718 * 15000 } { 1.225 * 7000 }  =  4.76 [m/s] ^ 2   [from shown: 4.75451895]
+        worst (0.08 ulp over): \frac { 2.718 * 25000 } { 1.225 * 7000 }  =  7.93 [m/s] ^ 2   [from shown: 7.92419825]
+loadrelief-self: 1 variants  ok
+=== supersonic-shocks
+mach-angle: 7 variants
+  SCALED                 7/7  [solution] factor rad→deg  units [](angle) → []°
+        tpl: \mu = \arcsin\frac{1}{M} = \arcsin\frac{1}{ {{M}} } = {{mu:3}}^\circ
+        e.g. \asin \frac { 1 } { 1.2 }  =  56.4 °   [from shown: 0.985110783]
+shock-pressure: 1288 variants
+  MISMATCH              27/1288  [solution] units [] → ["kPa"]
+        tpl: p_2 = {{ratio:4}} \times {{p1}} = {{p2:3}}\,\text{kPa}
+        e.g. 2.458 * 6  =  14.8 [kPa]   [from shown: 14.748]
+        worst (0.19 ulp over): 15.81 * 49  =  774 [kPa]   [from shown: 774.69]
+shock-mach: 39 variants
+  EXPR≠EXPR             24/39  [solution] 
+        tpl: M_2^2 = \frac{0.4 \times {{M1}}^2 + 2}{2.8 \times {{M1}}^2 - 0.4} = \frac{ {{num:4}} }{ {{den:4}} }
+        e.g. \frac { 0.4 * 2.1 ^ 2 + 2 } { 2.8 * 2.1 ^ 2 - 0.4 }  =  \frac { 3.764 } { 11.95 }   [from shown: 0.315031804]
+        worst (0.00 ulp over): \frac { 0.4 * 4.6 ^ 2 + 2 } { 2.8 * 4.6 ^ 2 - 0.4 }  =  \frac { 10.46 } { 58.85 }   [from shown: 0.177814029]
+shock-temperature: 99 variants
+  MISMATCH               9/99  [solution] units [] → ["K"]
+        tpl: T_2 = T_1\,\frac{p_2/p_1}{\rho_2/\rho_1} = {{T1}} \times \frac{ {{pr:4}} }{ {{rr:4}} } = {{T2:3}}\,\text{K}
+        e.g. 280 * \frac { 4.500 } { 2.667 }  =  473 [K]   [from shown: 472.440945]
+        worst (0.21 ulp over): 230 * \frac { 14.13 } { 4.261 }  =  762 [K]   [from shown: 762.708284]
+density-ratio-expression: 1 variants  ok
+oblique-pressure: 78 variants  ok
+newtonian-nose: 864 variants
+  MISMATCH              52/864  [solution] units [] → ["kN"]
+        tpl: D = C_D\,q\,A = {{cd:4}} \times {{q}} \times {{A:4}} = {{D:3}}\,\text{kN}
+        e.g. 0.06031 * 12 * 1.131  =  0.818 [kN]   [from shown: 0.81852732]
+        worst (0.41 ulp over): 0.1171 * 32 * 21.24  =  79.5 [kN]   [from shown: 79.590528]
+nose-self: 1 variants  ok
+=== rocket-stability
+static-margin: 2704 variants  ok
+restoring-moment: 1 variants  ok
+cp-weighted: 864 variants  ok
+ballast: 63 variants  ok
+gimbal-angle: 4000 variants (sample of 551124)
+  MISMATCH             147/4000  [solution] units [] → ["rad"]
+        tpl: \delta = \frac{M_{aero}}{F\,\ell} = \frac{ {{Mom:4}}\times10^6 }{ {{F}}\times10^6 \times {{l}} } = {{drad:3}}\,\text{rad} = {{delta:3}}^\circ
+        e.g. \frac { 0.1686 * 10 ^ 6 } { 8 * 10 ^ 6 * 26 }  =  8.10 * 10 ^ { - 4 } [rad]   [from shown: 0.000810576923]
+        worst (0.31 ulp over): \frac { 1.133 * 10 ^ 6 } { 8 * 10 ^ 6 * 18 }  =  0.00786 [rad]   [from shown: 0.00786805556]
+  FINER-lit           1309/4000  [solution] factor rad→deg  units ["rad"] → []°
+        tpl: \delta = \frac{M_{aero}}{F\,\ell} = \frac{ {{Mom:4}}\times10^6 }{ {{F}}\times10^6 \times {{l}} } = {{drad:3}}\,\text{rad} = {{delta:3}}^\circ
+        e.g. 0.0151 [rad]  =  0.864 °   [from shown: 0.0151]
+        worst (2.76 ulp over): 0.0123 [rad]  =  0.708 °   [from shown: 0.0123]
+  SCALED-lit          2691/4000  [solution] factor rad→deg  units ["rad"] → []°
+        tpl: \delta = \frac{M_{aero}}{F\,\ell} = \frac{ {{Mom:4}}\times10^6 }{ {{F}}\times10^6 \times {{l}} } = {{drad:3}}\,\text{rad} = {{delta:3}}^\circ
+        e.g. 0.00535 [rad]  =  0.307 °   [from shown: 0.00535]
+divergence-time: 4000 variants (sample of 9639)
+  MISMATCH             539/4000  [solution] units [] → ["s^-1"]
+        tpl: \lambda = \sqrt{\frac{k}{I}} = \sqrt{\frac{ {{k:3}} }{ {{I8}}\times10^8 }} = {{lam:3}}\,\text{s}^{-1}, \qquad t_{double} = \frac{\ln 2}{\lambda} = {{t2:3}}\,\text{s}
+        e.g. \sqrt { \frac { 1.48 * 10 ^ { 7 } } { 2.6 * 10 ^ 8 } }  =  0.238 [s] ^ { - 1 }   [from shown: 0.238585576]
+        worst (1.18 ulp over): \sqrt { \frac { 1520000 } { 1.6 * 10 ^ 8 } }  =  0.0973 [s] ^ { - 1 }   [from shown: 0.0974679434]
+  MISMATCH             269/4000  [solution] units [] → ["N\\times m/rad"]
+        tpl: k = C_{N\alpha}\,q\,A\,\Delta x = 2 \times {{q}}{,}000 \times {{A:4}} \times {{dx}} = {{k:3}}\,\text{N·m/rad}
+        e.g. 2 * 30000 * 10.52 * 4  =  2530000 [N\times m/rad]   [from shown: 2524800]
+        worst (0.11 ulp over): 2 * 28000 * 21.24 * 7  =  8320000 [N\times m/rad]   [from shown: 8326080]
+fins-self: 1 variants  ok

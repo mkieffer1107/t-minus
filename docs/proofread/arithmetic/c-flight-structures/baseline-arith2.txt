@@ -1,0 +1,274 @@
+=== atmosphere
+pressure-at-altitude: 2/84  e.g. 101.3 \times 0.08208 = 8.32   [from shown: 8.314704]
+isothermal-expression: ok (1 combos)
+ambient-pressure-time: 18/54  e.g. \frac{100}{ 10 } = 35.00   [from shown: 10]
+ambient-pressure-time: 3/54  e.g. 37.50 \times 2.303 = 86.3   [from shown: 86.3625]
+ambient-pressure-time: 35/54  e.g. \frac{100}{ 5 } = 35.00   [from shown: 20]
+scale-height-worlds: ok (25 combos)
+fraction-below: 2/12  e.g. \frac{1}{ 0.5 } = 7   [from shown: 2]
+fraction-below: 2/12  e.g. \frac{1}{ 0.5 } = 7.5   [from shown: 2]
+fraction-below: 3/12  e.g. \frac{1}{ 0.25 } = 7   [from shown: 4]
+fraction-below: 3/12  e.g. \frac{1}{ 0.25 } = 7.5   [from shown: 4]
+fraction-below: 1/12  e.g. \frac{1}{ 1 \times 10^{-3} } = 7   [from shown: 1000]
+fraction-below: 1/12  e.g. \frac{1}{ 1 \times 10^{-3} } = 7.5   [from shown: 1000]
+density-two-step: 1/49  e.g. \frac{ 5818 }{287 \times 216 } = 0.0938   [from shown: 0.093850819]
+coast-to-altitude: ok (4 combos)
+karman-meaning: ok (1 combos)
+=== aero-forces
+dynamic-pressure: ok (483 combos)
+drag-force: 65/1248  e.g. 15 \times 1.131 = 4.24   [from shown: 16.965]
+drag-force: 497/1248  e.g. 15 \times 4.524 = 17.0   [from shown: 67.86]
+drag-force: 84/1248  e.g. 15 \times 10.52 = 39.5   [from shown: 157.8]
+drag-force: 498/1248  e.g. 15 \times 63.62 = 239   [from shown: 954.3]
+drag-force: 62/1248  e.g. 24 \times 7.069 = 102   [from shown: 169.656]
+drag-force: 42/1248  e.g. 27 \times 63.62 = 1030   [from shown: 1717.74]
+reynolds-number: ok (1188 combos)
+coefficient-comparison: ok (1 combos)
+terminal-velocity: ok (20 combos)
+drag-deceleration: 39/9247  e.g. \frac{ 3{,}000 }{ 0.8 \times 3.801 } = 986   [from shown: 986.58248]
+drag-deceleration: 111/9247  e.g. \frac{ 26{,}000 }{ 356.4 } = 72.9   [from shown: 72.95174]
+drag-deceleration: 8/9247  e.g. \frac{ 8{,}000 }{ 717.5 } = 11.2   [from shown: 11.149826]
+drag-deceleration: 64/9247  e.g. \frac{ 3{,}000 }{ 1.4 \times 12.57 } = 171   [from shown: 170.47392]
+drag-deceleration: 174/9247  e.g. \frac{ 12{,}000 }{ 1315 } = 9.12   [from shown: 9.1254753]
+drag-deceleration: 85/9247  e.g. \frac{ 24{,}000 }{ 1315 } = 18.2   [from shown: 18.250951]
+drag-deceleration: 29/9247  e.g. \frac{ 8{,}000 }{ 1461 } = 5.47   [from shown: 5.4757016]
+drag-deceleration: 17/9247  e.g. \frac{ 8{,}000 }{ 939.5 } = 8.51   [from shown: 8.5151676]
+drag-deceleration: 12/9247  e.g. \frac{ 6{,}000 }{ 1.1 \times 3.801 } = 1430   [from shown: 1435.0291]
+drag-deceleration: 39/9247  e.g. \frac{ 8{,}000 }{ 1 \times 12.57 } = 637   [from shown: 636.43596]
+drag-deceleration: 299/9247  e.g. \frac{ 10{,}000 }{ 0.8 \times 12.57 } = 995   [from shown: 994.43119]
+drag-deceleration: 21/9247  e.g. \frac{ 12{,}000 }{ 1.4 \times 3.801 } = 2250   [from shown: 2255.0457]
+drag-deceleration: 126/9247  e.g. \frac{ 15{,}000 }{ 1.1 \times 12.57 } = 1090   [from shown: 1084.834]
+terminal-velocity-expression: ok (1 combos)
+subsonic-altitude: 88/99  e.g. \frac{1.225}{ 0.3270 } = 9.25   [from shown: 3.7461774]
+subsonic-altitude: 11/99  e.g. \frac{1.225}{ 0.3270 } = 10.6   [from shown: 3.7461774]
+=== max-q
+toy-peak-q: ok (52 combos)
+toy-time: ok (68 combos)
+maxq-expression: ok (1 combos)
+accel-at-maxq: ok (72 combos)
+gust-load: 4/3003  e.g. 9000 \times 7.069 = 4.24   [from shown: 63621]
+gust-load: 2/3003  e.g. 9000 \times 10.52 = 6.31   [from shown: 94680]
+gust-load: 22/3003  e.g. 9000 \times 21.24 = 12.7   [from shown: 191160]
+gust-load: 8/3003  e.g. 9000 \times 7.069 = 10.6   [from shown: 63621]
+gust-load: 102/3003  e.g. 10{,}800 \times 7.069 = 5.09   [from shown: 76345.2]
+gust-load: 22/3003  e.g. 10{,}800 \times 10.52 = 7.58   [from shown: 113616]
+gust-load: 1668/3003  e.g. 10{,}800 \times 21.24 = 15.3   [from shown: 229392]
+gust-load: 844/3003  e.g. 10{,}800 \times 7.069 = 10.2   [from shown: 76345.2]
+gust-load: 202/3003  e.g. 18{,}000 \times 21.24 = 102   [from shown: 382320]
+design-limit: ok (48 combos)
+loadrelief-self: ok (1 combos)
+=== supersonic-shocks
+mach-angle: ok (7 combos)
+shock-pressure: 1/1288  e.g. 2.458 \times 6 = 14.8   [from shown: 14.748]
+shock-pressure: 5/1288  e.g. 2.458 \times 18 = 44.3   [from shown: 44.244]
+shock-pressure: 2/1288  e.g. 4.978 \times 23 = 115   [from shown: 114.494]
+shock-pressure: 2/1288  e.g. 10.33 \times 8 = 82.7   [from shown: 82.64]
+shock-pressure: 17/1288  e.g. 11.05 \times 11 = 121   [from shown: 121.55]
+shock-mach: ok (39 combos)
+shock-temperature: 54/99  e.g. \frac{ 2.458 }{ 1.862 } = 277   [from shown: 1.3200859]
+shock-temperature: 38/99  e.g. \frac{ 10.33 }{ 3.857 } = 563   [from shown: 2.6782473]
+shock-temperature: 7/99  e.g. \frac{ 16.24 }{ 4.426 } = 1030   [from shown: 3.6692273]
+density-ratio-expression: ok (1 combos)
+oblique-pressure: ok (78 combos)
+newtonian-nose: 18/864  e.g. 10 \times 1.131 = 0.438   [from shown: 11.31]
+newtonian-nose: 21/864  e.g. 10 \times 10.52 = 4.08   [from shown: 105.2]
+newtonian-nose: 426/864  e.g. 14 \times 21.24 = 11.5   [from shown: 297.36]
+newtonian-nose: 239/864  e.g. 24 \times 1.131 = 1.05   [from shown: 27.144]
+newtonian-nose: 129/864  e.g. 36 \times 21.24 = 102   [from shown: 764.64]
+newtonian-nose: 31/864  e.g. 38 \times 1.131 = 10.1   [from shown: 42.978]
+nose-self: ok (1 combos)
+=== rocket-stability
+static-margin: ok (2704 combos)
+restoring-moment: ok (1 combos)
+cp-weighted: ok (864 combos)
+ballast: 63/63  e.g. 1.5 \times 5 = 44.50   [from shown: 7.5]
+gimbal-angle: 107/519351  e.g. \frac{ 0.05509\times10^6 }{ 6.5\times10^6 \times 30 } = 2.82 \times 10^{-4}   [from shown: 0.00028251282]
+gimbal-angle: 45/519351  e.g. \frac{ 0.06610\times10^6 }{ 7\times10^6 \times 38 } = 2.49 \times 10^{-4}   [from shown: 0.00024849624]
+gimbal-angle: 2335/519351  e.g. \frac{ 0.1102\times10^6 }{ 4.5\times10^6 \times 28 } = 8.74 \times 10^{-4}   [from shown: 0.00087460317]
+gimbal-angle: 2760/519351  e.g. \frac{ 0.1102\times10^6 }{ 5\times10^6 \times 26 } = 8.47 \times 10^{-4}   [from shown: 0.00084769231]
+gimbal-angle: 1150/519351  e.g. \frac{ 0.2002\times10^6 }{ 4\times10^6 \times 24 } = 0.00208   [from shown: 0.0020854167]
+gimbal-angle: 1857/519351  e.g. \frac{ 0.2446\times10^6 }{ 4.5\times10^6 \times 24 } = 0.00227   [from shown: 0.0022648148]
+gimbal-angle: 237/519351  e.g. \frac{ 1.099\times10^6 }{ 4\times10^6 \times 24 } = 0.0115   [from shown: 0.011447917]
+gimbal-angle: 3840/519351  e.g. \frac{ 1.099\times10^6 }{ 4.5\times10^6 \times 26 } = 0.00940   [from shown: 0.0093931624]
+gimbal-angle: 4307/519351  e.g. \frac{ 1.099\times10^6 }{ 5\times10^6 \times 26 } = 0.00846   [from shown: 0.0084538462]
+gimbal-angle: 333/519351  e.g. \frac{ 1.282\times10^6 }{ 4.5\times10^6 \times 22 } = 0.0130   [from shown: 0.012949495]
+divergence-time: 4097/9639  e.g. 10.52 \times 4 = 1{,}260{,}000   [from shown: 42.08]
+divergence-time: 1428/9639  e.g. 10.52 \times 10 = 3{,}160{,}000   [from shown: 105.2]
+divergence-time: 2329/9639  e.g. 63.62 \times 6 = 1.15 \times 10^{7}   [from shown: 381.72]
+divergence-time: 1785/9639  e.g. 63.62 \times 10 = 1.91 \times 10^{7}   [from shown: 636.2]
+fins-self: ok (1 combos)
+=== ascent-trajectories
+effective-gravity: ok (76 combos)
+gamma-dot-expression: ok (1 combos)
+turn-rate: ok (2990 combos)
+kick-growth: ok (484 combos)
+loss-estimate: ok (72 combos)
+trajectory-self: ok (1 combos)
+=== lab-ascent-sim
+vertical-gravity-loss: 4002/20336  e.g. 9.807 \times 137.3 = 1346   [from shown: 1346.5011]
+vertical-gravity-loss: 443/20336  e.g. 9.807 \times 137 = 1343   [from shown: 1343.559]
+vertical-gravity-loss: 82/20336  e.g. 9.807 \times 101.7 = 997.3   [from shown: 997.3719]
+vertical-gravity-loss: 63/20336  e.g. 9.807 \times 99.96 = 980.2   [from shown: 980.30772]
+vertical-gravity-loss: 9/20336  e.g. 9.807 \times 101 = 990.7   [from shown: 990.507]
+vertical-gravity-loss: 4/20336  e.g. 9.807 \times 97.5 = 956.1   [from shown: 956.1825]
+stage1-ideal-dv: 1/5  e.g. 4 + 5 = 553.1   [from shown: 9]
+stage1-ideal-dv: 5/5  e.g. \frac{ 553.1 }{ 142.1 } = 3050   [from shown: 3.8923293]
+stage1-ideal-dv: 4/5  e.g. 4 + 10 = 558.1   [from shown: 14]
+upper-stage-gravity-loss: ok (1584 combos)
+payload-trade: 3/9  e.g. \frac{ 116.5 }{ 9 } = 12{,}884   [from shown: 12.944444 (x1e3) MISMATCH]
+payload-trade: 9/9  e.g. \frac{ 118.5 }{ 11 } = 12{,}225   [from shown: 10.772727]
+payload-trade: 2/9  e.g. \frac{ 130.5 }{ 23 } = 9{,}859   [from shown: 5.673913]
+optimiser-orbit: 1/1  e.g. 400 - 150 = 650   [from shown: 250]
+=== reentry
+entry-energy: ok (11 combos)
+allen-eggers-expression: ok (1 combos)
+peak-g: ok (270 combos)
+peak-altitude: 343/2896  e.g. \frac{1.225}{ 3.74 \times 10^{-4} } = 56.7   [from shown: 3275.4011]
+peak-altitude: 1418/2896  e.g. \frac{1.225}{ 0.00112 } = 49.0   [from shown: 1093.75]
+peak-altitude: 1107/2896  e.g. \frac{1.225}{ 0.0102 } = 33.5   [from shown: 120.09804]
+peak-altitude: 26/2896  e.g. \frac{1.225}{ 0.102 } = 17.4   [from shown: 12.009804]
+corridor-angle: ok (28 combos)
+heat-flux: ok (275 combos)
+wall-temp: ok (57 combos)
+reentry-self: ok (1 combos)
+=== reference-frames
+surface-speed: ok (6 combos)
+ecef-x: ok (16 combos)
+rotate-2d: ok (12615 combos)
+spin-angle: ok (18 combos)
+eci-expression: ok (1 combos)
+inclination-from-azimuth: ok (40 combos)
+azimuth-for-inclination: ok (39 combos)
+frames-self: ok (1 combos)
+=== stress-strain
+axial-stress: ok (264 combos)
+stiffness-symbolic: ok (1 combos)
+rod-stretch: ok (1998 combos)
+governing-margin: ok (32 combos)
+design-factor-reasoning: ok (1 combos)
+parallel-load-share: 582/2014  e.g. 70{,}000 \times 0.00133 = 93.33   [from shown: 93.1]
+parallel-load-share: 574/2014  e.g. 70{,}000 \times 9.71 \times 10^{-4} = 67.96   [from shown: 67.97]
+parallel-load-share: 624/2014  e.g. 70{,}000 \times 0.00176 = 123.5   [from shown: 123.2]
+=== beams-bending
+cantilever-moment: ok (319 combos)
+ss-moment: ok (756 combos)
+rect-stress: ok (539 combos)
+tube-moment-of-area: ok (1 combos)
+tube-stress: ok (420 combos)
+tip-deflection: 57/6126  e.g. 70{,}000 \times 804{,}200 = 5.630 \times 10^{10}   [from shown: 56294000000]
+tip-deflection: 310/6126  e.g. 70{,}000 \times 1{,}005{,}000 = 7.037 \times 10^{10}   [from shown: 70350000000]
+tip-deflection: 250/6126  e.g. 70{,}000 \times 1.031 \times 10^{7} = 7.214 \times 10^{11}   [from shown: 721700000000]
+tip-deflection: 881/6126  e.g. 200{,}000 \times 1{,}005{,}000 = 2.011 \times 10^{11}   [from shown: 201000000000]
+tip-deflection: 250/6126  e.g. 200{,}000 \times 1.031 \times 10^{7} = 2.061 \times 10^{12}   [from shown: 2062000000000]
+tip-deflection: 17/6126  e.g. 114{,}000 \times 502{,}700 = 5.730 \times 10^{10}   [from shown: 57307800000]
+wind-base-stress: ok (6237 combos)
+fatter-or-thicker: ok (1 combos)
+=== pressure-vessels
+hoop-stress: ok (5001 combos)
+wall-thickness: ok (2496 combos)
+burst-pressure: ok (585 combos)
+tank-mass-expr: ok (1 combos)
+sphere-tank-mass: ok (1740 combos)
+pressure-fed-penalty: ok (1 combos)
+pressure-fed-dv-loss: ok (1470 combos)
+=== buckling
+euler-load: ok (440 combos)
+euler-symbolic: ok (1 combos)
+buckle-or-crush: ok (270 combos)
+shell-buckling-stress: 255/2340  e.g. \frac{ 2 }{ 1 \times 1000 } = 18.24   [from shown: 0.002]
+shell-buckling-stress: 221/2340  e.g. \frac{ 2.5 }{ 1 \times 1000 } = 22.80   [from shown: 0.0025]
+shell-buckling-stress: 62/2340  e.g. \frac{ 4.5 }{ 1 \times 1000 } = 102.6   [from shown: 0.0045]
+shell-buckling-stress: 70/2340  e.g. \frac{ 5 }{ 1 \times 1000 } = 114.0   [from shown: 0.005]
+shell-buckling-stress: 477/2340  e.g. \frac{ 2 }{ 1.25 \times 1000 } = 14.59   [from shown: 0.0016]
+shell-buckling-stress: 422/2340  e.g. \frac{ 2.5 }{ 1.25 \times 1000 } = 18.24   [from shown: 0.002]
+shell-buckling-stress: 70/2340  e.g. \frac{ 5.5 }{ 1.25 \times 1000 } = 100.3   [from shown: 0.0044]
+shell-buckling-stress: 87/2340  e.g. \frac{ 6 }{ 1.25 \times 1000 } = 109.4   [from shown: 0.0048]
+shell-buckling-stress: 281/2340  e.g. \frac{ 2 }{ 1.5 \times 1000 } = 12.16   [from shown: 0.0013333333]
+shell-buckling-stress: 241/2340  e.g. \frac{ 2.5 }{ 1.5 \times 1000 } = 15.20   [from shown: 0.0016666667]
+shell-buckling-stress: 41/2340  e.g. \frac{ 7 }{ 1.5 \times 1000 } = 106.4   [from shown: 0.0046666667]
+shell-buckling-stress: 37/2340  e.g. \frac{ 7.5 }{ 1.5 \times 1000 } = 114.0   [from shown: 0.005]
+shell-buckling-stress: 11/2340  e.g. \frac{ 2 }{ 2 \times 1000 } = 9.120   [from shown: 0.001]
+shell-buckling-stress: 24/2340  e.g. \frac{ 2 }{ 2.25 \times 1000 } = 8.107   [from shown: 0.00088888889]
+shell-buckling-stress: 14/2340  e.g. \frac{ 2 }{ 2.5 \times 1000 } = 7.296   [from shown: 0.0008]
+shell-buckling-stress: 10/2340  e.g. \frac{ 2.5 }{ 2.5 \times 1000 } = 9.120   [from shown: 0.001]
+shell-buckling-stress: 12/2340  e.g. \frac{ 2.5 }{ 2.75 \times 1000 } = 8.291   [from shown: 0.00090909091]
+shell-buckling-stress: 5/2340  e.g. \frac{ 2.5 }{ 3 \times 1000 } = 7.600   [from shown: 0.00083333333]
+thickness-for-buckling: ok (273 combos)
+pressure-net-stress: ok (1809 combos)
+why-strong-alloy-fails: ok (1 combos)
+=== materials
+specific-strength: ok (4 combos)
+specific-stiffness: ok (4 combos)
+buckling-skin-mass: ok (1 combos)
+cryo-thickness: 31/792  e.g. 1.19 - 0.676 = 0.515   [from shown: 0.514]
+cryo-thickness: 18/792  e.g. 1.79 - 1.07 = 0.714   [from shown: 0.72]
+cryo-thickness: 168/792  e.g. 2.38 - 1.32 = 1.07   [from shown: 1.06]
+cryo-thickness: 115/792  e.g. 10.7 - 6.43 = 4.29   [from shown: 4.27]
+why-steel: ok (1 combos)
+skin-mass-area: 78/288  e.g. 2700\times 1.14\times10^{-3} = 3.07   [from shown: 3.078]
+skin-mass-area: 13/288  e.g. 4430\times 0.852\times10^{-3} = 3.78   [from shown: 3.77436]
+skin-mass-area: 21/288  e.g. 4430\times 2.88\times10^{-3} = 12.7   [from shown: 12.7584]
+skin-mass-area: 6/288  e.g. 7900\times 10.7\times10^{-3} = 84.6   [from shown: 84.53]
+breakeven-steel: 15/15  e.g. \frac{ 7800 }{2700} = 1156   [from shown: 2.8888889]
+=== vehicle-loads
+axial-line-load: ok (2448 combos)
+equivalent-load: 104/616  e.g. 159.2 + 159.2 = 318.3   [from shown: 318.4]
+equivalent-load: 1/616  e.g. 63.66 + 25.46 = 89.13   [from shown: 89.12]
+equivalent-load: 6/616  e.g. 79.58 + 119.4 = 198.9   [from shown: 198.98]
+equivalent-load: 24/616  e.g. 119.4 + 79.58 = 198.9   [from shown: 198.98]
+equivalent-load: 2/616  e.g. 318.3 + 1273 = 1592   [from shown: 1591.3]
+nx-expression: ok (1 combos)
+pressure-relief: 63/1350  e.g. 713.0 - 156.3 = 556.8   [from shown: 556.7]
+pressure-relief: 2/1350  e.g. 397.9 - 300.0 = 97.89   [from shown: 97.9]
+pressure-relief: 81/1350  e.g. 1114 - 125.0 = 989.1   [from shown: 989]
+pressure-relief: 18/1350  e.g. 1019 - 62.50 = 956.1   [from shown: 956.5]
+pressure-relief: 7/1350  e.g. 1120 - 93.75 = 1027   [from shown: 1026.25]
+pressure-relief: 6/1350  e.g. 1210 - 156.3 = 1053   [from shown: 1053.7]
+wind-alpha: 1600/19404  e.g. 10.8\times15 = 0.161   [from shown: 162 (x1e-3) MISMATCH]
+wind-alpha: 8624/19404  e.g. \frac{ 20 }{ 425 } = 0.0470   [from shown: 0.047058824]
+wind-alpha: 1734/19404  e.g. 101\times20 = 2.01   [from shown: 2020 (x1e-3) MISMATCH]
+wind-alpha: 4620/19404  e.g. \frac{ 40 }{ 375 } = 0.106   [from shown: 0.10666667]
+wind-alpha: 20/19404  e.g. 85.7\times15 = 1.28   [from shown: 1285.5 (x1e-3) MISMATCH]
+governing-case: ok (317520 combos)
+loads-margin: ok (285 combos)
+loads-design-self: ok (1 combos)
+=== vibrations-modes
+mode-n-freq: ok (52 combos)
+stretch-scaling: ok (1 combos)
+f1-bending: ok (11340 combos)
+f1-flight: 157/1584  e.g. 0.5\times1.91 = 0.953   [from shown: 0.955]
+f1-flight: 242/1584  e.g. 0.6\times1.91 = 1.14   [from shown: 1.146]
+slosh-freq: ok (520 combos)
+pogo-self: ok (1 combos)
+accumulator-freq: ok (16279 combos)
+grms-flat: ok (450 combos)
+=== fatigue-fracture
+basquin-life: ok (30 combos)
+kt-life: ok (8 combos)
+critical-crack: ok (33 combos)
+crack-expression: ok (1 combos)
+lbb-ratio: ok (245 combos)
+flights-allowed: ok (540 combos)
+fatigue-self: ok (1 combos)
+=== mechanisms
+mech-self: ok (1 combos)
+sep-velocity: ok (1639 combos)
+pusher-force: 28/46200  e.g. \frac{ 4.29 }{ 6 } = 0.714   [from shown: 0.715]
+pusher-force: 3090/46200  e.g. \frac{ 33.8 }{ 4 } = 8.44   [from shown: 8.45]
+pusher-force: 304/46200  e.g. \frac{ 3.38 }{ 0.35 } = 9.64   [from shown: 9.6571429]
+pusher-force: 408/46200  e.g. \frac{ 3.38 }{ 0.4 } = 8.44   [from shown: 8.45]
+pusher-force: 8806/46200  e.g. \frac{ 184 }{ 2 } = 91.9   [from shown: 92]
+pusher-force: 2560/46200  e.g. \frac{ 18.4 }{ 0.2 } = 91.9   [from shown: 92]
+pusher-force: 2372/46200  e.g. \frac{ 18.4 }{ 0.25 } = 73.5   [from shown: 73.6]
+pusher-force: 372/46200  e.g. \frac{ 3.47 }{ 0.15 } = 23.2   [from shown: 23.133333]
+pusher-force: 916/46200  e.g. \frac{ 31.3 }{ 0.15 } = 208   [from shown: 208.66667]
+pusher-force: 696/46200  e.g. \frac{ 1010 }{ 2 } = 506   [from shown: 505]
+pusher-force: 1900/46200  e.g. \frac{ 101 }{ 0.15 } = 675   [from shown: 673.33333]
+pusher-force: 1848/46200  e.g. \frac{ 101 }{ 0.2 } = 506   [from shown: 505]
+pusher-force: 36/46200  e.g. \frac{ 163 }{ 0.15 } = 1080   [from shown: 1086.6667]
+pusher-force: 1/46200  e.g. \frac{ 34.7 }{ 3 } = 11.5   [from shown: 11.566667]
+pusher-force: 4/46200  e.g. \frac{ 34.7 }{ 0.1 } = 346   [from shown: 347]
+pusher-energy-expr: ok (1 combos)
+leg-force: ok (693 combos)
+leg-stroke: ok (88 combos)
+grid-fin-moment: ok (21600 combos)

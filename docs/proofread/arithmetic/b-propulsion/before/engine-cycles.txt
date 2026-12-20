@@ -1,0 +1,55 @@
+
+== tank-mass  [numeric]  66 variants  wrong variants: 0  ok
+  cover @prompt: \rho_w = 2{,}800\,\text{kg/m}^3
+      1.1 sym = num
+  cover @hint1: m = \tfrac32\,pV\rho_w/\sigma
+      1.1 sym = sym
+  cover @solution: 1\,\text{bar} = 10^5\,\text{Pa}
+      1.1 num = expr
+  cover @solution: m = \frac32\,pV\,\frac{\rho_w}{\sigma} = 1.5 \times {{p}}\times10^5 \times {{V}} \times \frac{2800}{2.5\times10^8} = {{m:3}}\,\text{kg}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== pump-power  [numeric]  8280 variants  wrong variants: 0  ok
+  cover @prompt1: \rho = {{rho}}\,\text{kg/m}^3
+      1.1 sym = num
+  cover @prompt2: \rho = {{rho}}\,\text{kg/m}^3
+      1.1 sym = num
+  cover @solution: 1\,\text{bar} = 10^5\,\text{Pa}
+      1.1 num = expr
+  cover @solution: P = \frac{\dot m\,\Delta p}{\rho\,\eta} = \frac{ {{mdot}} \times {{dp}}\times10^5}{ {{rho}} \times {{eta}} } = {{P:3}}\,\text{MW}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== gg-penalty  [numeric]  770 variants  wrong variants: 0  ok
+  cover @solution: I_{sp} = (1-f)\,I_{main} + f\,I_{gg} = (1-{{f}})\times{{Imain}} + {{f}}\times{{Igg}} = {{Ieff:4}}\,\text{s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== expander-scaling  [expression]  1 variants  wrong variants: 0  ok
+  cover @solution: \frac{n^{2/3}}{n} = n^{-1/3}
+      1.1 sym = sym
+  cover @solution: 10^{-1/3} \approx 0.46
+      1.1 expr ≈ num
+
+== electric-battery  [numeric]  208 variants  wrong variants: 66
+  MISMATCH  66/208  maxOff=2.00ulp gross=5  @solution
+      tpl: E = \frac{P\,t}{0.9} = \frac{ {{P:3}} \times {{t}} }{0.9} = {{E:3}}\,\text{J}
+      e.g. E = \frac{P\,t}{0.9} = \frac{ 1{,}380{,}000 \times 300 }{0.9} = 4.62 \times 10^{8}\,\text{J}   [from shown: 460000000]
+  cover @hint1: P = \dot m\,\Delta p/(\rho\eta)
+      1.1 sym = sym
+  cover @solution: 150\,\text{bar} = 1.5\times10^7\,\text{Pa}
+      1.1 num = num
+  cover @solution: P = \frac{\dot m\,\Delta p}{\rho\,\eta} = \frac{ {{mdot}} \times 1.5\times10^7}{1000 \times 0.65} = {{P:3}}\,\text{W}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: E = \frac{P\,t}{0.9} = \frac{ {{P:3}} \times {{t}} }{0.9} = {{E:3}}\,\text{J}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: \frac{E}{0.2 \times 3.6\times10^6\,\text{J/kg}} = {{mbat:3}}\,\text{kg}
+      1.1 sym = num
+
+== rich-choice  [self]  1 variants  wrong variants: 0  ok
+
+== turbine-drop  [numeric]  297 variants  wrong variants: 0  ok
+  cover @prompt: c_p \approx 1.1\,\text{kJ/(kg·K)}
+      1.1 sym ≈ num
+  cover @solution: P = \dot m\,c_p\,\Delta T
+      1.1 sym = sym
+  cover @solution: \Delta T = \frac{P}{\dot m\,c_p} = \frac{ {{P}}\times10^6}{ {{mt}} \times 1100} = {{dT:3}}\,\text{K}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num

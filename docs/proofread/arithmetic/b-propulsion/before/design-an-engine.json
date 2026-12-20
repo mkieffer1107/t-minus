@@ -1,0 +1,126 @@
+[
+ {
+  "id": "cstar-from-gas",
+  "combos": 3,
+  "sampled": false,
+  "total": 3,
+  "badVariants": 1,
+  "hits": [
+   {
+    "n": 1,
+    "ex": "\\Gamma = \\sqrt{ 1.128 } \\times \\left(\\frac{2}{ 1.128 + 1}\\right)^{ 8.313 } = 0.6342   [from shown: 0.63414533]",
+    "maxOff": 0.5467284818672091,
+    "gross": 0,
+    "tpl": "\\Gamma = \\sqrt{ {{g}} } \\times \\left(\\frac{2}{ {{g}} + 1}\\right)^{ {{ex:4}} } = {{Gam:4}}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "isp-from-cstar-cf",
+  "combos": 506,
+  "sampled": false,
+  "total": 506,
+  "badVariants": 70,
+  "hits": [
+   {
+    "n": 70,
+    "ex": "I_{sp} = \\frac{c^* C_F}{g_0} = \\frac{ 1830 \\times 1.99 }{9.807} = 371.4\\,\\text{s}   [from shown: 371.3368]",
+    "maxOff": 0.6319975527685529,
+    "gross": 0,
+    "tpl": "I_{sp} = \\frac{c^* C_F}{g_0} = \\frac{ {{cs}} \\times {{cf}} }{9.807} = {{isp:4}}\\,\\text{s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "exit-diameter",
+  "combos": 899,
+  "sampled": false,
+  "total": 899,
+  "badVariants": 0,
+  "hits": [
+   {
+    "n": 899,
+    "ex": "D_e = D_t\\sqrt{\\varepsilon} = 10\\,\\text{cm} \\times \\sqrt{ 10 } = 0.316\\,\\text{m}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "D_e = D_t\\sqrt{\\varepsilon} = {{Dt}}\\,\\text{cm} \\times \\sqrt{ {{eps}} } = {{De:3}}\\,\\text{m}",
+    "where": "solution",
+    "kind": "scaled x1e-2 [cm → m]"
+   }
+  ]
+ },
+ {
+  "id": "throat-size",
+  "combos": 60000,
+  "sampled": true,
+  "total": 158907,
+  "badVariants": 0,
+  "hits": [
+   {
+    "n": 1,
+    "ex": "1\\,\\text{bar} = 10^5\\,\\text{Pa}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "1\\,\\text{bar} = 10^5\\,\\text{Pa}",
+    "where": "hint1",
+    "kind": "scaled x1e-5 [bar → Pa]"
+   },
+   {
+    "n": 60000,
+    "ex": "D_t = \\sqrt{\\frac{4 A_t}{\\pi}} = 0.0846\\,\\text{m} = 8.46\\,\\text{cm}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "D_t = \\sqrt{\\frac{4 A_t}{\\pi}} = {{Dt:3}}\\,\\text{m} = {{Dtcm:3}}\\,\\text{cm}",
+    "where": "solution",
+    "kind": "scaled x1e2 [m → cm]"
+   }
+  ]
+ },
+ {
+  "id": "sea-level-isp-calc",
+  "combos": 92,
+  "sampled": false,
+  "total": 95,
+  "badVariants": 44,
+  "hits": [
+   {
+    "n": 42,
+    "ex": "I_{sp,SL} = \\frac{ 1842 \\times 1.819 }{9.807} = 341.8\\,\\text{s}   [from shown: 341.65372]",
+    "maxOff": 1.4628326705417294,
+    "gross": 0,
+    "tpl": "I_{sp,SL} = \\frac{ {{cs}} \\times {{cfs:4}} }{9.807} = {{isps:4}}\\,\\text{s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 5,
+    "ex": "\\varepsilon\\,p_a/p_c = 20 \\times 1.013/300 = 0.0676   [from shown: 0.067533333]",
+    "maxOff": 0.666666666666732,
+    "gross": 0,
+    "tpl": "\\varepsilon\\,p_a/p_c = {{eps}} \\times 1.013/{{pc}} = {{pen:3}}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "min-pc-for-attached",
+  "combos": 5,
+  "sampled": false,
+  "total": 5,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "design-review",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ }
+]

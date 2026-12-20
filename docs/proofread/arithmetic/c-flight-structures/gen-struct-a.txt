@@ -1,0 +1,176 @@
+=== stress-strain
+axial-stress: 264 variants
+  MISMATCH              99/264  [solution] units ["N","mm^2"] → ["MPa"]
+        tpl: \sigma = \frac{F}{A} = \frac{ {{F}} \times 1000\,\text{N} }{ {{A:4}}\,\text{mm}^2 } = {{sigma:4}}\,\text{MPa}
+        e.g. \frac { 10 * 1000 [N] } { 153.9 [mm] ^ 2 }  =  64.96 [MPa]   [from shown: 64.977258]
+        worst (2.51 ulp over): \frac { 110 * 1000 [N] } { 1257 [mm] ^ 2 }  =  87.54 [MPa]   [from shown: 87.5099443]
+stiffness-symbolic: 1 variants  ok
+rod-stretch: 1998 variants
+  MISMATCH             648/1998  [solution] units [] → ["MPa"]
+        tpl: \sigma = \dfrac{ {{F}} \times 1000}{ {{A:4}} } = {{sigma:4}}\,\text{MPa}
+        e.g. \frac { 5 * 1000 } { 50.27 }  =  99.47 [MPa]   [from shown: 99.4629003]
+        worst (2.09 ulp over): \frac { 15 * 1000 } { 153.9 }  =  97.44 [MPa]   [from shown: 97.4658869]
+  MISMATCH              48/1998  [solution] units [] → []
+        tpl: \varepsilon = \sigma / E = {{sigma:4}} / {{E}}{,}000 = {{eps:3}}
+        e.g. 11.05 / 114000  =  9.70 * 10 ^ { - 5 }   [from shown: 0.0000969298246]
+        (0.20 ulp over at worst)
+  MISMATCH(scaled)     470/1998  [solution] factor 1e3  units ["m"] → ["mm"]
+        tpl: \Delta L = \varepsilon L = {{eps:3}} \times {{L}}\,\text{m} = {{dL:3}}\,\text{mm}
+        e.g. 0.00142 * 0.5 [m]  =  0.711 [mm]   [from shown: 0.00071]
+        worst (1.50 ulp over): 0.00103 * 0.5 [m]  =  0.517 [mm]   [from shown: 0.000515]
+  SCALED              1528/1998  [solution] factor 1e3  units ["m"] → ["mm"]
+        tpl: \Delta L = \varepsilon L = {{eps:3}} \times {{L}}\,\text{m} = {{dL:3}}\,\text{mm}
+        e.g. 9.09 * 10 ^ { - 4 } * 0.5 [m]  =  0.455 [mm]   [from shown: 0.0004545]
+  SCALED-lit          1998/1998  [hint2] factor 1e3  units ["GPa"] → ["MPa"]
+        tpl: 1\,\text{GPa} = 1000\,\text{MPa}
+        e.g. 1 [GPa]  =  1000 [MPa]   [from shown: 1]
+governing-margin: 32 variants  ok
+design-factor-reasoning: 1 variants  ok
+parallel-load-share: 2014 variants
+  MISMATCH            1780/2014  [solution] units [] → ["MPa"]
+        tpl: \sigma_a = E_a\,\varepsilon = 70{,}000 \times {{eps:3}} = {{sa:4}}\,\text{MPa}
+        e.g. 70000 * 0.00133  =  93.33 [MPa]   [from shown: 93.1]
+        worst (34.50 ulp over): 70000 * 0.00101  =  70.35 [MPa]   [from shown: 70.7]
+  SCALED-lit          2014/2014  [hint2] factor 1e2  units ["cm^2"] → ["mm^2"]
+        tpl: 1\,\text{cm}^2 = 100\,\text{mm}^2
+        e.g. 1 [cm] ^ 2  =  100 [mm] ^ 2   [from shown: 1]
+=== beams-bending
+cantilever-moment: 319 variants  ok
+ss-moment: 756 variants  ok
+rect-stress: 539 variants
+  MISMATCH             132/539  [solution] units [] → ["MPa"]
+        tpl: \sigma_{max} = \frac{M\,(h/2)}{I} = \frac{ {{M}}\times10^6 \times {{h:3}}/2 }{ {{I:4}} } = {{sigma:4}}\,\text{MPa}
+        e.g. \frac { 2 * 10 ^ 6 * 90.0 / 2 } { 1823000 }  =  49.38 [MPa]   [from shown: 49.3691717]
+        worst (3.14 ulp over): \frac { 12 * 10 ^ 6 * 130 / 2 } { 1.099 * 10 ^ { 7 } }  =  71.01 [MPa]   [from shown: 70.9736124]
+  SCALED-lit           539/539  [hint1] factor 1e6  units ["kN\\times m"] → ["N\\times mm"]
+        tpl: 1\,\text{kN·m} = 10^6\,\text{N·mm}
+        e.g. 1 [kN\times m]  =  10 ^ 6 [N\times mm]   [from shown: 1]
+tube-moment-of-area: 1 variants  ok
+tube-stress: 420 variants  ok
+tip-deflection: 4000 variants (sample of 7350)
+  MISMATCH            1309/4000  [solution] units [] → ["mm"]
+        tpl: \delta = \frac{P L^3}{3EI} = \frac{ {{P}}\times1000 \times ({{L}}\times1000)^3}{3 \times {{EI:4}}} = {{dtip:4}}\,\text{mm}
+        e.g. \frac { 0.5 * 1000 * ( 2.5 * 1000 ) ^ 3 } { 3 * 2.827 * 10 ^ { 12 } }  =  0.9210 [mm]   [from shown: 0.921176748]
+        worst (3.82 ulp over): \frac { 3 * 1000 * ( 1 * 1000 ) ^ 3 } { 3 * 1.031 * 10 ^ { 11 } }  =  9.695 [mm]   [from shown: 9.69932105]
+  MISMATCH            1156/4000  [solution] units [] → ["N\\times mm^2"]
+        tpl: EI = {{E}}{,}000 \times {{I:4}} = {{EI:4}}\,\text{N·mm}^2
+        e.g. 200000 * 1.414 * 10 ^ { 7 }  =  2.827 * 10 ^ { 12 } [N\times mm] ^ 2   [from shown: 2828000000000]
+        worst (2.50 ulp over): 70000 * 1.031 * 10 ^ { 7 }  =  7.214 * 10 ^ { 11 } [N\times mm] ^ 2   [from shown: 721700000000]
+wind-base-stress: 4000 variants (sample of 6237)
+  MISMATCH(scaled)     847/4000  [solution] factor 1e-6  units [] → ["MPa"]
+        tpl: \sigma_{max} = \frac{M}{\pi r^2 t} = \frac{ {{M:4}} }{ \pi \times {{r}}^2 \times {{t}}\times10^{-3} } = {{sigma:4}}\,\text{MPa}
+        e.g. \frac { 3169000 } { \pi * 2 ^ 2 * 5 * 10 ^ { - 3 } }  =  50.43 [MPa]   [from shown: 50436201.5]
+        worst (4.59 ulp over): \frac { 1013000 } { \pi * 2.4 ^ 2 * 6 * 10 ^ { - 3 } }  =  9.325 [MPa]   [from shown: 9330090.12]
+  SCALED              3153/4000  [solution] factor 1e-6  units [] → ["MPa"]
+        tpl: \sigma_{max} = \frac{M}{\pi r^2 t} = \frac{ {{M:4}} }{ \pi \times {{r}}^2 \times {{t}}\times10^{-3} } = {{sigma:4}}\,\text{MPa}
+        e.g. \frac { 1250000 } { \pi * 2.3 ^ 2 * 6 * 10 ^ { - 3 } }  =  12.54 [MPa]   [from shown: 12535833.6]
+fatter-or-thicker: 1 variants  ok
+=== pressure-vessels
+hoop-stress: 4000 variants (sample of 5187)
+  SCALED              4000/4000  [solution] factor 1e-6  units ["Pa","m","m"] → ["MPa"]
+        tpl: \sigma_{hoop} = \frac{p\,r}{t} = \frac{ {{p}}\times10^5\,\text{Pa} \times {{r}}\,\text{m} }{ {{t}}\times10^{-3}\,\text{m} } = {{sigma:4}}\,\text{MPa}
+        e.g. \frac { 3.5 * 10 ^ 5 [Pa] * 1.5 [m] } { 7 * 10 ^ { - 3 } [m] }  =  75.00 [MPa]   [from shown: 75000000]
+  SCALED-lit          4000/4000  [hint1] factor 1e5  units ["bar"] → ["Pa"]
+        tpl: 1\,\text{bar} = 10^5\,\text{Pa}
+        e.g. 1 [bar]  =  10 ^ 5 [Pa]   [from shown: 1]
+wall-thickness: 2496 variants
+  MISMATCH(scaled)      26/2496  [solution] factor 1e3  units ["m"] → ["mm"]
+        tpl: t = \frac{p\,r}{\sigma_{allow}} = \frac{ {{p}}\times10^5 \times {{r}} }{ {{sw:4}}\times10^6 }\,\text{m} = {{t:3}}\,\text{mm}
+        e.g. \frac { 2 * 10 ^ 5 * 1.2 } { 421.4 * 10 ^ 6 } [m]  =  0.569 [mm]   [from shown: 0.000569530138]
+        worst (0.04 ulp over): \frac { 23 * 10 ^ 5 * 1.3 } { 421.4 * 10 ^ 6 } [m]  =  7.09 [mm]   [from shown: 0.0070953963]
+  SCALED              2470/2496  [solution] factor 1e3  units ["m"] → ["mm"]
+        tpl: t = \frac{p\,r}{\sigma_{allow}} = \frac{ {{p}}\times10^5 \times {{r}} }{ {{sw:4}}\times10^6 }\,\text{m} = {{t:3}}\,\text{mm}
+        e.g. \frac { 2 * 10 ^ 5 * 0.5 } { 421.4 * 10 ^ 6 } [m]  =  0.237 [mm]   [from shown: 0.000237304224]
+burst-pressure: 585 variants
+  SCALED-lit           585/585  [solution] factor 1e-5  units ["Pa"] → ["bar"]
+        tpl: p_{burst} = \frac{\sigma_u\,t}{r} = \frac{ {{su}}\times10^6 \times {{t}}\times10^{-3} }{ {{r}} } = {{pb:4}}\times10^{5}\,\text{Pa} = {{pb:4}}\,\text{bar}
+        e.g. 11.80 * 10 ^ { 5 } [Pa]  =  11.80 [bar]   [from shown: 1180000]
+tank-mass-expr: 1 variants  ok
+sphere-tank-mass: 1740 variants  ok
+pressure-fed-penalty: 1 variants  ok
+pressure-fed-dv-loss: 1470 variants
+  SCALED              1470/1470  [solution] factor 1e-3  units ["kg"] → ["t"]
+        tpl: m_{t,3} = \frac{2 \times 3\times10^5 \times {{mp}} \times 2700}{421\times10^6}\,\text{kg} = {{mt1:3}}\,\text{t}\qquad m_{t,p} = {{mt2:3}}\,\text{t}
+        e.g. \frac { 2 * 3 * 10 ^ 5 * 10 * 2700 } { 421 * 10 ^ 6 } [kg]  =  0.0385 [t]   [from shown: 38.47981]
+=== buckling
+euler-load: 440 variants
+  MISMATCH(scaled)     155/440  [solution] factor 1e-3  units ["N"] → ["kN"]
+        tpl: P_{cr} = \frac{\pi^2 E I}{(KL)^2} = \frac{\pi^2 \times 70{,}000 \times {{I:4}}}{({{K}} \times {{L}}\times1000)^2}\,\text{N} = {{Pcr:4}}\,\text{kN}
+        e.g. \frac { \pi ^ 2 * 70000 * 49090 } { ( 1 * 2 * 1000 ) ^ 2 } [N]  =  8.478 [kN]   [from shown: 8478.7304]
+        worst (2.70 ulp over): \frac { \pi ^ 2 * 70000 * 1045000 } { ( 1 * 3 * 1000 ) ^ 2 } [N]  =  80.25 [kN]   [from shown: 80217.9513]
+  SCALED               285/440  [solution] factor 1e-3  units ["N"] → ["kN"]
+        tpl: P_{cr} = \frac{\pi^2 E I}{(KL)^2} = \frac{\pi^2 \times 70{,}000 \times {{I:4}}}{({{K}} \times {{L}}\times1000)^2}\,\text{N} = {{Pcr:4}}\,\text{kN}
+        e.g. \frac { \pi ^ 2 * 70000 * 49090 } { ( 1 * 1 * 1000 ) ^ 2 } [N]  =  33.91 [kN]   [from shown: 33914.9216]
+euler-symbolic: 1 variants  ok
+buckle-or-crush: 270 variants
+  MISMATCH(scaled)      90/270  [solution] factor 1e-3  units ["N"] → ["kN"]
+        tpl: P_y = 275 \times {{A:4}}\,\text{N} = {{Py:4}}\,\text{kN}
+        e.g. 275 * 125.7 [N]  =  34.56 [kN]   [from shown: 34567.5]
+        worst (1.00 ulp over): 275 * 314.2 [N]  =  86.39 [kN]   [from shown: 86405]
+  MISMATCH(scaled)      87/270  [solution] factor 1e-3  units ["N"] → ["kN"]
+        tpl: P_{cr} = \dfrac{\pi^2 \times 69{,}000 \times {{I:4}}}{({{L}}\times1000)^2}\,\text{N} = {{Pcr:4}}\,\text{kN}
+        e.g. \frac { \pi ^ 2 * 69000 * 25130 } { ( 0.5 * 1000 ) ^ 2 } [N]  =  68.46 [kN]   [from shown: 68454.3918]
+        worst (2.30 ulp over): \frac { \pi ^ 2 * 69000 * 1045000 } { ( 3 * 1000 ) ^ 2 } [N]  =  79.10 [kN]   [from shown: 79071.9806]
+  SCALED               183/270  [solution] factor 1e-3  units ["N"] → ["kN"]
+        tpl: P_{cr} = \dfrac{\pi^2 \times 69{,}000 \times {{I:4}}}{({{L}}\times1000)^2}\,\text{N} = {{Pcr:4}}\,\text{kN}
+        e.g. \frac { \pi ^ 2 * 69000 * 25130 } { ( 2.5 * 1000 ) ^ 2 } [N]  =  2.738 [kN]   [from shown: 2738.17567]
+  SCALED               180/270  [solution] factor 1e-3  units ["N"] → ["kN"]
+        tpl: P_y = 275 \times {{A:4}}\,\text{N} = {{Py:4}}\,\text{kN}
+        e.g. 275 * 188.5 [N]  =  51.84 [kN]   [from shown: 51837.5]
+shell-buckling-stress: 2340 variants  ok
+thickness-for-buckling: 273 variants
+  SCALED               273/273  [solution] factor 1e3  units ["m"] → ["mm"]
+        tpl: t_y = \frac{1.25 \times {{N}}\times10^3}{550\times10^6}\,\text{m} = {{ty:3}}\,\text{mm}
+        e.g. \frac { 1.25 * 200 * 10 ^ 3 } { 550 * 10 ^ 6 } [m]  =  0.455 [mm]   [from shown: 0.000454545455]
+  SCALED               273/273  [solution] factor 1e3  units ["m"] → ["mm"]
+        tpl: t_b = \sqrt{\frac{1.4 \times {{N}}\times10^3 \times {{r}}}{0.6 \times {{g}} \times 76\times10^9}}\,\text{m} = {{tb:3}}\,\text{mm}
+        e.g. \sqrt { \frac { 1.4 * 200 * 10 ^ 3 * 1.5 } { 0.6 * 0.25 * 76 * 10 ^ 9 } } [m]  =  6.07 [mm]   [from shown: 0.00606976979]
+pressure-net-stress: 1809 variants
+  MISMATCH(scaled)    1726/1809  [solution] factor 1e-6  units [] → ["MPa"]
+        tpl: \sigma_{net} = \frac{P - p\pi r^2}{2\pi r t} = \frac{ ({{P}} - {{rel:3}})\times10^6 }{ 2\pi \times {{r}} \times {{t}}\times10^{-3} } = {{sn:4}}\,\text{MPa}
+        e.g. \frac { ( 3 - 1.41 ) * 10 ^ 6 } { 2 \pi * 1.5 * 4 * 10 ^ { - 3 } }  =  42.08 [MPa]   [from shown: 42176059.9]
+        worst (69.96 ulp over): \frac { ( 3 - 2.47 ) * 10 ^ 6 } { 2 \pi * 1.5 * 6 * 10 ^ { - 3 } }  =  9.302 [MPa]   [from shown: 9372457.76]
+  SCALED              1809/1809  [solution] factor 1e-6  units [] → ["MN"]
+        tpl: p\,\pi r^2 = {{p}}\times10^5 \times \pi \times {{r}}^2 = {{rel:3}}\,\text{MN}
+        e.g. 2 * 10 ^ 5 * \pi * 1.5 ^ 2  =  1.41 [MN]   [from shown: 1413716.69]
+  SCALED                83/1809  [solution] factor 1e-6  units [] → ["MPa"]
+        tpl: \sigma_{net} = \frac{P - p\pi r^2}{2\pi r t} = \frac{ ({{P}} - {{rel:3}})\times10^6 }{ 2\pi \times {{r}} \times {{t}}\times10^{-3} } = {{sn:4}}\,\text{MPa}
+        e.g. \frac { ( 3 - 2.12 ) * 10 ^ 6 } { 2 \pi * 1.5 * 6.5 * 10 ^ { - 3 } }  =  14.36 [MPa]   [from shown: 14364753.8]
+  SCALED-lit          1809/1809  [solution] factor 1e5  units ["bar"] → ["Pa"]
+        tpl: 1\,\text{bar} = 10^5\,\text{Pa}
+        e.g. 1 [bar]  =  10 ^ 5 [Pa]   [from shown: 1]
+why-strong-alloy-fails: 1 variants  ok
+=== materials
+specific-strength: 4 variants
+  SCALED-lit             4/4  [hint1] factor 1e6  units ["MPa"] → ["Pa"]
+        tpl: 1\,\text{MPa} = 10^6\,\text{Pa}
+        e.g. 1 [MPa]  =  10 ^ 6 [Pa]   [from shown: 1]
+  SCALED-lit             4/4  [solution] factor 1e-3  units ["J/kg"] → ["kN\\,m/kg"]
+        tpl: \frac{\sigma_y}{\rho} = \frac{ {{sy}}\times10^{6} }{ {{rho}} } = {{ssJ:4}}\ \text{J/kg} = {{ss:4}}\,\text{kN\,m/kg}
+        e.g. 203700 [J/kg]  =  203.7 [kN\,m/kg]   [from shown: 203700]
+specific-stiffness: 4 variants
+  SCALED-lit             4/4  [solution] factor 1e-6  units ["J/kg"] → ["MN\\,m/kg"]
+        tpl: \frac{E}{\rho} = \frac{ {{E}}\times10^{9} }{ {{rho}} } = {{se:4}}\times10^{6}\ \text{J/kg} = {{se:4}}\,\text{MN\,m/kg}
+        e.g. 28.15 * 10 ^ { 6 } [J/kg]  =  28.15 [MN\,m/kg]   [from shown: 28150000]
+buckling-skin-mass: 1 variants  ok
+cryo-thickness: 792 variants
+  MISMATCH             332/792  [solution] units [] → ["mm"]
+        tpl: {{troom:3}} - {{tcold:3}} = {{saved:3}}\,\text{mm}
+        e.g. 1.19 - 0.676  =  0.515 [mm]   [from shown: 0.514]
+        worst (7.50 ulp over): 1.79 - 1.01  =  0.772 [mm]   [from shown: 0.78]
+  SCALED               792/792  [solution] factor 1e1  units ["bar"] → ["MPa"]
+        tpl: p = {{p}}\,\text{bar} = {{p}}/10\,\text{MPa}
+        e.g. 2 [bar]  =  2 / 10 [MPa]   [from shown: 2]
+  SCALED               792/792  [solution] factor 1e-3  units ["m"] → ["mm"]
+        tpl: r = {{r}}\,\text{m} = {{r}}\times 1000\,\text{mm}
+        e.g. 1 [m]  =  1 * 1000 [mm]   [from shown: 1]
+  SCALED-lit           792/792  [hint2] factor 1e-1  units ["bar"] → ["MPa"]
+        tpl: 1\,\text{bar} = 0.1\,\text{MPa}
+        e.g. 1 [bar]  =  0.1 [MPa]   [from shown: 1]
+why-steel: 1 variants  ok
+skin-mass-area: 288 variants
+  MISMATCH             118/288  [solution] units [] → ["kg/m^2"]
+        tpl: \frac{m}{A} = \rho\,t = {{rho}}\times {{t:3}}\times10^{-3} = {{ma:3}}\,\text{kg/m}^2
+        e.g. 2700 * 1.14 * 10 ^ { - 3 }  =  3.07 [kg/m] ^ 2   [from shown: 3.078]
+        worst (3.40 ulp over): 7900 * 12.1 * 10 ^ { - 3 }  =  95.2 [kg/m] ^ 2   [from shown: 95.59]
+breakeven-steel: 15 variants  ok

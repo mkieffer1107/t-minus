@@ -1,0 +1,33 @@
+=== anatomy-of-a-rocket (arith2)
+burn-time: 1/17056  e.g. \frac{ 350 \times 1000}{ 2140.67 } = 163   [from shown: 163.50021]
+--- anatomy-of-a-rocket (chain)
+burn-time: 1/17056  [off] solution  e.g. \frac { 350 * 1000 } { 2140.67 }  =  163   [from shown: 163.50021]
+=== rotational-dynamics (arith2)
+spin-after-deploy: 214/702  e.g. \frac{ 200 }{ 300 } = 13.3   [from shown: 0.66666667]
+spin-after-deploy: 20/702  e.g. \frac{ 200 }{ 500 } = 8.00   [from shown: 0.4]
+spin-after-deploy: 110/702  e.g. \frac{ 250 }{ 1000 } = 5.00   [from shown: 0.25]
+spin-after-deploy: 358/702  e.g. \frac{ 250 }{ 1000 } = 10.0   [from shown: 0.25]
+apogee-speed: 9/45  e.g. \frac{ 6571 }{ 8371 } = 6.47   [from shown: 0.78497193]
+apogee-speed: 34/45  e.g. \frac{ 6571 }{ 11{,}371 } = 5.07   [from shown: 0.57787354]
+--- rotational-dynamics (chain)
+pitch-time: 6/990  [off] solution  e.g. \sqrt { \frac { 2 * 0.034907 } { 0.34862 } }  =  0.447   [from shown: 0.44750213]
+deployment-energy: 702/702  [scaled(1e1)] hint1  e.g. 1  =  2 \pi / 60   [from shown: 0.10471976]
+        raw: 1\,\text{rpm} = 2\pi/60\,\text{rad/s}
+deployment-energy: 8/702  [off] solution  e.g. \frac 12 * 800 * 1.04720 ^ 2  =  438.6   [from shown: 438.65114]
+deployment-energy: 6/702  [off] solution  e.g. \frac 12 * 200 * 2.09440 ^ 2  =  438.6   [from shown: 438.65114]
+=== oscillations (arith2)
+--- oscillations (chain)
+=== fluids (arith2)
+--- fluids (chain)
+hydrostatic-head: 152/152  [scaled(1e-5)] solution  e.g. 0.336 * 10 ^ 5  =  0.336   [from shown: 33600]
+        raw: \Delta p = \rho g h = (1141)(9.80665)(3) = 0.336\times10^5\,\text{Pa} = 0.336\,\text{bar}
+psi-to-bar: 211/211  [scaled(1e4)] prompt  e.g. 1  =  6894.76   [from shown: 1]
+        raw: 1\,\text{psi} = 6{,}894.76\,\text{Pa}
+psi-to-bar: 211/211  [scaled(1e-5)] solution  e.g. 2.068 * 10 ^ 5  =  2.068   [from shown: 206800]
+        raw: 30\times6{,}894.76 = 2.068\times10^5\,\text{Pa} = 2.068\,\text{bar}
+tank-head-at-g: 1260/1260  [scaled(1e-5)] solution  e.g. 0.448 * 10 ^ 5  =  0.448   [from shown: 44800]
+        raw: \rho (n g_0) h = (1141)(1\times9.80665)(4) = 0.448\times10^5\,\text{Pa} = 0.448\,\text{bar}
+feedline-speed: 2/912  [off] solution  e.g. \frac { 170 } { ( 1141 ) ( 0.025447 ) }  =  5.86   [from shown: 5.8549971]
+injector-sizing: 1680/1680  [scaled(1e-5)] solution  e.g. 19.3 * 10 ^ 5  =  19.3   [from shown: 1930000]
+        raw: \Delta p = \frac{1}{2\rho}\left(\frac{\dot m_i}{C_d A}\right)^2 = \frac{1}{2(1141)}\left(\frac{ 0.50000 }{ (0.6)(1.25664 \times 10^{-5}) }\right)^2 = 19.3\times10^5\,\text{Pa} = 19.3\,\text{bar}
+injector-sizing: 15/1680  [off] solution  e.g. \frac { 1 } { 2 ( 1141 ) } ( \frac { 0.35556 } { ( 0.6 ) ( 1.25664 * 10 ^ { - 5 } ) } ) ^ 2  =  9.74 * 10 ^ 5   [from shown: 974509.09]

@@ -1,0 +1,133 @@
+[
+ {
+  "id": "dv-from-masses",
+  "combos": 4641,
+  "sampled": false,
+  "total": 4641,
+  "badVariants": 3024,
+  "hits": [
+   {
+    "n": 3024,
+    "ex": "\\frac{m_0}{m_f} = \\frac{ 140 }{ 15.6 } = 9   [from shown: 8.974359]",
+    "maxOff": 25.64102564102555,
+    "gross": 2625,
+    "tpl": "\\frac{m_0}{m_f} = \\frac{ {{m0}} }{ {{mf:3}} } = {{ratio}}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "mass-remaining",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "doubling-dv",
+  "combos": 18,
+  "sampled": false,
+  "total": 18,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "thrust-does-not-matter",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "propellant-for-dv",
+  "combos": 9367,
+  "sampled": false,
+  "total": 9367,
+  "badVariants": 4304,
+  "hits": [
+   {
+    "n": 3041,
+    "ex": "m_0 = 1.575 \\times 6 = 9.453\\,\\text{t}   [from shown: 9.45]",
+    "maxOff": 3.0000000000001137,
+    "gross": 144,
+    "tpl": "m_0 = {{ratio}} \\times {{mf}} = {{m0}}\\,\\text{t}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 1464,
+    "ex": "m_p = m_0 - m_f = 28.83 - 20 = 8.835\\,\\text{t}   [from shown: 8.83]",
+    "maxOff": 5.000000000002558,
+    "gross": 1107,
+    "tpl": "m_p = m_0 - m_f = {{m0}} - {{mf}} = {{mp}}\\,\\text{t}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "mass-ratio-symbolic",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "half-dv-propellant",
+  "combos": 9,
+  "sampled": false,
+  "total": 9,
+  "badVariants": 1,
+  "hits": [
+   {
+    "n": 9,
+    "ex": "\\frac{\\text{burned}}{\\text{total}} = \\frac{1 - 0.500}{1 - 1/4} = 0.667 \\approx 66.7\\,\\%",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "\\frac{\\text{burned}}{\\text{total}} = \\frac{1 - {{mid:3}}}{1 - 1/{{r}}} = {{frac:3}} \\approx {{pct:3}}\\,\\%",
+    "where": "solution",
+    "kind": "PARSEFAIL"
+   },
+   {
+    "n": 9,
+    "ex": "\\frac{\\text{burned}}{\\text{total}} = \\frac{1 - 0.500}{1 - 1/4} = 0.667 \\approx 66.7\\,\\%",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "\\frac{\\text{burned}}{\\text{total}} = \\frac{1 - {{mid:3}}}{1 - 1/{{r}}} = {{frac:3}} \\approx {{pct:3}}\\,\\%",
+    "where": "solution",
+    "kind": "scaled x1e2 [ → %]"
+   },
+   {
+    "n": 1,
+    "ex": "\\frac{\\text{burned}}{\\text{total}} = \\frac{1 - 0.354}{1 - 1/8} = 0.739 \\approx 73.9\\,\\%   [from shown: 0.73828571]",
+    "maxOff": 0.7142857142856673,
+    "gross": 0,
+    "tpl": "\\frac{\\text{burned}}{\\text{total}} = \\frac{1 - {{mid:3}}}{1 - 1/{{r}}} = {{frac:3}} \\approx {{pct:3}}\\,\\%",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "stage-with-payload",
+  "combos": 60000,
+  "sampled": true,
+  "total": 100464,
+  "badVariants": 42485,
+  "hits": [
+   {
+    "n": 42485,
+    "ex": "\\frac{m_0}{m_f} = 10.0 \\qquad\\Longrightarrow\\qquad \\Delta v = 4300 \\times \\ln(10.0) = 9922\\,\\text{m/s}   [from shown: 9901.1159]",
+    "maxOff": 20.884100125602345,
+    "gross": 28114,
+    "tpl": "\\frac{m_0}{m_f} = {{ratio:3}} \\qquad\\Longrightarrow\\qquad \\Delta v = {{ve}} \\times \\ln({{ratio:3}}) = {{dv}}\\,\\text{m/s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ }
+]

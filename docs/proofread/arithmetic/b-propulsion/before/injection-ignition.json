@@ -1,0 +1,171 @@
+[
+ {
+  "id": "stay-time",
+  "combos": 45,
+  "sampled": false,
+  "total": 45,
+  "badVariants": 2,
+  "hits": [
+   {
+    "n": 43,
+    "ex": "t_s = \\frac{L^*}{\\Gamma^2 c^*} = \\frac{ 0.6 }{ 0.4212 \\times 1770 } = \\frac{ 0.6 }{ 745.5 }\\,\\text{s} = 0.805\\,\\text{ms}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "t_s = \\frac{L^*}{\\Gamma^2 c^*} = \\frac{ {{Ls}} }{ 0.4212 \\times {{cs}} } = \\frac{ {{Ls}} }{ {{den:4}} }\\,\\text{s} = {{ts:3}}\\,\\text{ms}",
+    "where": "solution",
+    "kind": "scaled x1e3 [s → ms]"
+   },
+   {
+    "n": 2,
+    "ex": "t_s = \\frac{L^*}{\\Gamma^2 c^*} = \\frac{ 0.75 }{ 0.4212 \\times 1850 } = \\frac{ 0.75 }{ 779.2 }\\,\\text{s} = 0.962\\,\\text{ms}   [from shown: 0.96252567]",
+    "maxOff": 0.5256673511293553,
+    "gross": 0,
+    "tpl": "t_s = \\frac{L^*}{\\Gamma^2 c^*} = \\frac{ {{Ls}} }{ 0.4212 \\times {{cs}} } = \\frac{ {{Ls}} }{ {{den:4}} }\\,\\text{s} = {{ts:3}}\\,\\text{ms}",
+    "where": "solution",
+    "kind": "MISMATCH (x1e3)"
+   }
+  ]
+ },
+ {
+  "id": "chamber-length",
+  "combos": 18008,
+  "sampled": true,
+  "total": 321165,
+  "badVariants": 4392,
+  "hits": [
+   {
+    "n": 3542,
+    "ex": "V_c = L^* A_t = 0.95 \\times 0.1011 = 0.09609\\,\\text{m}^3   [from shown: 0.096045]",
+    "maxOff": 4.500000000000337,
+    "gross": 107,
+    "tpl": "V_c = L^* A_t = {{Ls}} \\times {{At:4}} = {{V:4}}\\,\\text{m}^3",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 1065,
+    "ex": "\\ell = \\frac{V_c}{A_c} = \\frac{ 0.1095 }{ 0.1963 } = 0.557\\,\\text{m}   [from shown: 0.55781966]",
+    "maxOff": 0.8196637799285922,
+    "gross": 0,
+    "tpl": "\\ell = \\frac{V_c}{A_c} = \\frac{ {{V:4}} }{ {{Ac:4}} } = {{len:3}}\\,\\text{m}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "doublet-angle",
+  "combos": 10,
+  "sampled": false,
+  "total": 10,
+  "badVariants": 1,
+  "hits": [
+   {
+    "n": 1,
+    "ex": "\\sin\\alpha_o = \\frac{ 1.279 }{ 1.65 }\\,\\sin 40^\\circ = 0.7753 \\times 0.6428 = 0.4983, \\qquad \\alpha_o = 29.9^\\circ   [from shown: 0.49836284]",
+    "maxOff": 0.6284000000000844,
+    "gross": 0,
+    "tpl": "\\sin\\alpha_o = \\frac{ {{sq:4}} }{ {{r}} }\\,\\sin {{af}}^\\circ = {{k:4}} \\times {{sf:4}} = {{so:4}}, \\qquad \\alpha_o = {{ao:3}}^\\circ",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "breakup-size",
+  "combos": 48405,
+  "sampled": true,
+  "total": 69888,
+  "badVariants": 1106,
+  "hits": [
+   {
+    "n": 1106,
+    "ex": "\\rho_g = \\frac{p\\mathcal{M}}{R_u T} = \\frac{ 60\\times10^5 \\times 26\\times10^{-3} }{8.314 \\times 1900 } = 9.87\\,\\text{kg/m}^3   [from shown: 9.8755428]",
+    "maxOff": 0.5542838332299738,
+    "gross": 0,
+    "tpl": "\\rho_g = \\frac{p\\mathcal{M}}{R_u T} = \\frac{ {{p}}\\times10^5 \\times {{M}}\\times10^{-3} }{8.314 \\times {{T}} } = {{rho:3}}\\,\\text{kg/m}^3",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "droplet-lifetime",
+  "combos": 92,
+  "sampled": false,
+  "total": 92,
+  "badVariants": 11,
+  "hits": [
+   {
+    "n": 81,
+    "ex": "t = \\frac{d_0^2}{K} = \\frac{ 1.00 \\times 10^{-4} }{ 1 }\\,\\text{s} = 0.100\\,\\text{ms}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "t = \\frac{d_0^2}{K} = \\frac{ {{d2:3}} }{ {{K}} }\\,\\text{s} = {{t:3}}\\,\\text{ms}",
+    "where": "solution",
+    "kind": "scaled x1e3 [s → ms]"
+   },
+   {
+    "n": 11,
+    "ex": "t = \\frac{d_0^2}{K} = \\frac{ 0.00123 }{ 1.5 }\\,\\text{s} = 0.817\\,\\text{ms}   [from shown: 0.82]",
+    "maxOff": 3.0000000000000027,
+    "gross": 6,
+    "tpl": "t = \\frac{d_0^2}{K} = \\frac{ {{d2:3}} }{ {{K}} }\\,\\text{s} = {{t:3}}\\,\\text{ms}",
+    "where": "solution",
+    "kind": "MISMATCH (x1e3)"
+   }
+  ]
+ },
+ {
+  "id": "film-core-ratio",
+  "combos": 39,
+  "sampled": false,
+  "total": 39,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "hard-start-spike",
+  "combos": 4637,
+  "sampled": false,
+  "total": 5808,
+  "badVariants": 2200,
+  "hits": [
+   {
+    "n": 4501,
+    "ex": "t_s = \\frac{L^*}{\\Gamma^2 c^*} = \\frac{ 0.8 }{0.4212 \\times 1770 }\\,\\text{s} = 1.07\\,\\text{ms}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "t_s = \\frac{L^*}{\\Gamma^2 c^*} = \\frac{ {{Ls}} }{0.4212 \\times {{cs}} }\\,\\text{s} = {{ts:3}}\\,\\text{ms}",
+    "where": "solution",
+    "kind": "scaled x1e3 [s → ms]"
+   },
+   {
+    "n": 2185,
+    "ex": "\\frac{\\Delta p}{p_c} \\approx \\frac{f\\tau}{t_s} = \\frac{ 0.11 \\times 10 }{ 1.15 } = 0.952   [from shown: 0.95652174]",
+    "maxOff": 4.521739130434965,
+    "gross": 369,
+    "tpl": "\\frac{\\Delta p}{p_c} \\approx \\frac{f\\tau}{t_s} = \\frac{ {{f}} \\times {{tau}} }{ {{ts:3}} } = {{ratio:3}}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 136,
+    "ex": "t_s = \\frac{L^*}{\\Gamma^2 c^*} = \\frac{ 0.9 }{0.4212 \\times 1850 }\\,\\text{s} = 1.15\\,\\text{ms}   [from shown: 1.1550012]",
+    "maxOff": 0.5001155001155055,
+    "gross": 0,
+    "tpl": "t_s = \\frac{L^*}{\\Gamma^2 c^*} = \\frac{ {{Ls}} }{0.4212 \\times {{cs}} }\\,\\text{s} = {{ts:3}}\\,\\text{ms}",
+    "where": "solution",
+    "kind": "MISMATCH (x1e3)"
+   }
+  ]
+ },
+ {
+  "id": "green-flame",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ }
+]

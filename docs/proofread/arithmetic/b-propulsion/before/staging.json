@@ -1,0 +1,206 @@
+[
+ {
+  "id": "structural-coefficient",
+  "combos": 1653,
+  "sampled": false,
+  "total": 1653,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "ssto-limit",
+  "combos": 527,
+  "sampled": false,
+  "total": 527,
+  "badVariants": 14,
+  "hits": [
+   {
+    "n": 513,
+    "ex": "\\Delta v_\\text{max} = v_e \\ln\\frac{1}{\\varepsilon} = 300 \\times 9.807 \\times \\ln\\frac{1}{ 0.04 } = 9.47\\,\\text{km/s}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "\\Delta v_\\text{max} = v_e \\ln\\frac{1}{\\varepsilon} = {{isp}} \\times 9.807 \\times \\ln\\frac{1}{ {{eps}} } = {{dv:3}}\\,\\text{km/s}",
+    "where": "solution",
+    "kind": "scaled x1e-3 [ → km/s]"
+   },
+   {
+    "n": 14,
+    "ex": "\\Delta v_\\text{max} = v_e \\ln\\frac{1}{\\varepsilon} = 440 \\times 9.807 \\times \\ln\\frac{1}{ 0.105 } = 9.72\\,\\text{km/s}   [from shown: 9.7253054]",
+    "maxOff": 0.5305421472513672,
+    "gross": 0,
+    "tpl": "\\Delta v_\\text{max} = v_e \\ln\\frac{1}{\\varepsilon} = {{isp}} \\times 9.807 \\times \\ln\\frac{1}{ {{eps}} } = {{dv:3}}\\,\\text{km/s}",
+    "where": "solution",
+    "kind": "MISMATCH (x1e-3)"
+   }
+  ]
+ },
+ {
+  "id": "two-stage-dv",
+  "combos": 60000,
+  "sampled": true,
+  "total": 128136330,
+  "badVariants": 20139,
+  "hits": [
+   {
+    "n": 13476,
+    "ex": "\\Delta v_2 = 370 \\times 9.807 \\times \\ln\\frac{ 97 }{ 7 } = 9538\\,\\text{m/s}   [from shown: 9538.8404]",
+    "maxOff": 0.8404017269695032,
+    "gross": 0,
+    "tpl": "\\Delta v_2 = {{isp2}} \\times 9.807 \\times \\ln\\frac{ {{m02}} }{ {{mf2}} } = {{dv2:4}}\\,\\text{m/s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 8505,
+    "ex": "\\Delta v_1 = 320 \\times 9.807 \\times \\ln\\frac{ 433.6 }{ 53.60 } = 6560\\,\\text{m/s}   [from shown: 6560.721]",
+    "maxOff": 0.7210104804507864,
+    "gross": 0,
+    "tpl": "\\Delta v_1 = {{isp1}} \\times 9.807 \\times \\ln\\frac{ {{m01:4}} }{ {{mf1:4}} } = {{dv1:4}}\\,\\text{m/s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "payload-fraction-symbolic",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "equal-stages",
+  "combos": 7722,
+  "sampled": false,
+  "total": 7722,
+  "badVariants": 7722,
+  "hits": [
+   {
+    "n": 7722,
+    "ex": "\\pi = 0.08146^{ 2 } = 0.664\\,\\%   [from shown: 0.0066357316]",
+    "maxOff": 498.9438905148289,
+    "gross": 7722,
+    "tpl": "\\pi = {{per:4}}^{ {{n}} } = {{pi:3}}\\,\\%",
+    "where": "solution",
+    "kind": "EXPR≠EXPR"
+   },
+   {
+    "n": 6995,
+    "ex": "\\pi = 0.2416^{ 2 } = 5.84\\,\\%",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "\\pi = {{per:4}}^{ {{n}} } = {{pi:3}}\\,\\%",
+    "where": "solution",
+    "kind": "scaled x1e2 [ → %]"
+   },
+   {
+    "n": 2162,
+    "ex": "\\pi_i = \\frac{ 0.1781 - 0.095 }{1 - 0.095 } = 0.09177   [from shown: 0.091823204]",
+    "maxOff": 5.320441988949931,
+    "gross": 16,
+    "tpl": "\\pi_i = \\frac{ {{inv:4}} - {{eps}} }{1 - {{eps}} } = {{per:4}}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 2189,
+    "ex": "\\frac{1}{R} = e^{-9000/(2 \\times 3677)} = 0.2942   [from shown: 0.29410343]",
+    "maxOff": 0.9656958436571328,
+    "gross": 0,
+    "tpl": "\\frac{1}{R} = e^{-{{dv}}/({{n}} \\times {{ve:4}})} = {{inv:4}}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 727,
+    "ex": "\\pi = 0.4552^{ 3 } = 9.44\\,\\%   [from shown: 9.4320645]",
+    "maxOff": 0.7935539200000008,
+    "gross": 0,
+    "tpl": "\\pi = {{per:4}}^{ {{n}} } = {{pi:3}}\\,\\%",
+    "where": "solution",
+    "kind": "MISMATCH (x1e2)"
+   },
+   {
+    "n": 1144,
+    "ex": "v_e = 375 \\times 9.807 = 3677\\,\\text{m/s}   [from shown: 3677.625]",
+    "maxOff": 0.625,
+    "gross": 0,
+    "tpl": "v_e = {{isp}} \\times 9.807 = {{ve:4}}\\,\\text{m/s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "one-versus-two",
+  "combos": 831,
+  "sampled": false,
+  "total": 833,
+  "badVariants": 269,
+  "hits": [
+   {
+    "n": 108,
+    "ex": "\\pi_1 = \\dfrac{e^{-9750/3776 } - 0.07}{1 - 0.07} = 0.00601   [from shown: 0.0060378901]",
+    "maxOff": 2.789013017878098,
+    "gross": 12,
+    "tpl": "\\pi_1 = \\dfrac{e^{-{{dv}}/{{ve:4}} } - {{eps}}}{1 - {{eps}}} = {{p1:3}}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 96,
+    "ex": "\\pi_2 = \\left(\\dfrac{e^{-9250/(2 \\times 3727)} - 0.055}{1 - 0.055}\\right)^2 = 0.0613   [from shown: 0.061373396]",
+    "maxOff": 0.7339589040067374,
+    "gross": 0,
+    "tpl": "\\pi_2 = \\left(\\dfrac{e^{-{{dv}}/(2 \\times {{ve:4}})} - {{eps}}}{1 - {{eps}}}\\right)^2 = {{p2:3}}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 136,
+    "ex": "0.0526 / 0.0141 = 3.75   [from shown: 3.7304965]",
+    "maxOff": 1.9503546099290503,
+    "gross": 4,
+    "tpl": "{{p2:3}} / {{p1:3}} = {{gain:3}}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "who-gets-more",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "parallel-ve",
+  "combos": 57422,
+  "sampled": true,
+  "total": 1183490,
+  "badVariants": 20932,
+  "hits": [
+   {
+    "n": 13378,
+    "ex": "v_{e,\\text{eff}} = \\frac{ (800 + 2600) \\times 1000 }{ 217.5 + 1000 } = 2791\\,\\text{m/s}   [from shown: 2792.6078]",
+    "maxOff": 1.6078028747433564,
+    "gross": 3,
+    "tpl": "v_{e,\\text{eff}} = \\frac{ ({{Fc}} + {{Fb}}) \\times 1000 }{ {{mc:4}} + {{mb:4}} } = {{ve:4}}\\,\\text{m/s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 9888,
+    "ex": "2500 \\times 1000 / (310 \\times 9.807) = 822.4\\,\\text{kg/s}   [from shown: 822.32244]",
+    "maxOff": 0.7756408358739009,
+    "gross": 0,
+    "tpl": "{{Fc}} \\times 1000 / ({{ic}} \\times 9.807) = {{mc:4}}\\,\\text{kg/s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ }
+]

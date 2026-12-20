@@ -1,0 +1,145 @@
+=== vehicle-loads
+axial-line-load: 2448 variants
+  MISMATCH             630/2448  [solution] units [] → ["kN/m"]
+        tpl: N = \frac{P}{2\pi r} = \frac{ {{P:4}} }{2\pi({{r}})} = {{N:4}}\ \text{kN/m}
+        e.g. \frac { 490.3 } { 2 \pi ( 1 ) }  =  78.04 [kN/m]   [from shown: 78.0336686]
+        worst (2.35 ulp over): \frac { 1348 } { 2 \pi ( 2.25 ) }  =  95.38 [kN/m]   [from shown: 95.3514948]
+  MISMATCH(scaled)     297/2448  [solution] factor 1e-3  units [] → ["kN"]
+        tpl: P = m_{above}\,n\,g_0 = ({{m}}\times10^3)({{n}})(9.807) = {{P:4}}\ \text{kN}
+        e.g. ( 50 * 10 ^ 3 ) ( 4.5 ) ( 9.807 )  =  2206 [kN]   [from shown: 2206575]
+        worst (0.22 ulp over): ( 150 * 10 ^ 3 ) ( 4.5 ) ( 9.807 )  =  6619 [kN]   [from shown: 6619725]
+  SCALED              2151/2448  [solution] factor 1e-3  units [] → ["kN"]
+        tpl: P = m_{above}\,n\,g_0 = ({{m}}\times10^3)({{n}})(9.807) = {{P:4}}\ \text{kN}
+        e.g. ( 50 * 10 ^ 3 ) ( 1 ) ( 9.807 )  =  490.3 [kN]   [from shown: 490350]
+equivalent-load: 616 variants
+  MISMATCH             137/616  [solution] units [] → ["kN/m"]
+        tpl: N_x = {{Na:4}} + {{Nb:4}} = {{N:4}}\ \text{kN/m}
+        e.g. 159.2 + 159.2  =  318.3 [kN/m]   [from shown: 318.4]
+        worst (0.50 ulp over): 119.4 + 119.4  =  238.7 [kN/m]   [from shown: 238.8]
+  SCALED               616/616  [solution] factor 1e-3  units [] → ["kN/m"]
+        tpl: \dfrac{ {{P}}\times10^6 }{2\pi({{r}})} = {{Na:4}}\ \text{kN/m}
+        e.g. \frac { 1 * 10 ^ 6 } { 2 \pi ( 1 ) }  =  159.2 [kN/m]   [from shown: 159154.943]
+  SCALED               616/616  [solution] factor 1e-3  units [] → ["kN/m"]
+        tpl: \dfrac{ {{M}}\times10^6 }{\pi({{r}})^2} = {{Nb:4}}\ \text{kN/m}
+        e.g. \frac { 0.5 * 10 ^ 6 } { \pi ( 1 ) ^ 2 }  =  159.2 [kN/m]   [from shown: 159154.943]
+nx-expression: 1 variants  ok
+pressure-relief: 1350 variants
+  MISMATCH             177/1350  [solution] units [] → ["kN/m"]
+        tpl: {{Nraw:4}} - {{relief:4}} = {{net:4}}\ \text{kN/m}
+        e.g. 713.0 - 156.3  =  556.8 [kN/m]   [from shown: 556.7]
+        worst (4.50 ulp over): 1070 - 187.5  =  882.0 [kN/m]   [from shown: 882.5]
+  SCALED              1350/1350  [solution] factor 1e-3  units [] → ["kN/m"]
+        tpl: N_x = \dfrac{ {{P}}\times10^6 }{2\pi({{r}})} + \dfrac{ {{M}}\times10^6 }{\pi({{r}})^2} = {{Nraw:4}}\ \text{kN/m}
+        e.g. \frac { 4 * 10 ^ 6 } { 2 \pi ( 1 ) } + \frac { 0.5 * 10 ^ 6 } { \pi ( 1 ) ^ 2 }  =  795.8 [kN/m]   [from shown: 795774.715]
+  SCALED              1350/1350  [solution] factor 1e-3  units [] → ["kN/m"]
+        tpl: \dfrac{p\,r}{2} = \dfrac{ ({{p}}\times10^5)({{r}}) }{2} = {{relief:4}}\ \text{kN/m}
+        e.g. \frac { ( 1 * 10 ^ 5 ) ( 1 ) } { 2 }  =  50.00 [kN/m]   [from shown: 50000]
+  SCALED-lit          1350/1350  [hint1] factor 1e5  units ["bar"] → ["Pa"]
+        tpl: 1\,\text{bar} = 10^5\,\text{Pa}
+        e.g. 1 [bar]  =  10 ^ 5 [Pa]   [from shown: 1]
+wind-alpha: 4000 variants (sample of 19404)
+  MISMATCH(scaled)    1260/4000  [solution] factor 1e-3  units [] → ["kN"]
+        tpl: N_a = ({{q}}\times10^3)(\pi\times{{r}}^2)(3)({{alpha:3}}) = {{Na:3}}\ \text{kN}
+        e.g. ( 40 * 10 ^ 3 ) ( \pi * 1.75 ^ 2 ) ( 3 ) ( 0.119 )  =  138 [kN]   [from shown: 137389.701]
+        worst (3.92 ulp over): ( 28 * 10 ^ 3 ) ( \pi * 1.75 ^ 2 ) ( 3 ) ( 0.105 )  =  85.3 [kN]   [from shown: 84858.3446]
+  MISMATCH(scaled)     655/4000  [solution] factor 1e-3  units [] → ["MN\\,m"]
+        tpl: M \approx N_a\,\ell = {{Na:3}}\times{{ell}} = {{M:3}}\ \text{MN\,m}\quad(\text{kN\,m} \div 1000)
+        e.g. 63.0 * 15  =  0.946 [MN\,m]   [from shown: 945]
+        worst (1.00 ulp over): 101 * 25  =  2.51 [MN\,m]   [from shown: 2525]
+  SCALED              3345/4000  [solution] factor 1e-3  units [] → ["MN\\,m"]
+        tpl: M \approx N_a\,\ell = {{Na:3}}\times{{ell}} = {{M:3}}\ \text{MN\,m}\quad(\text{kN\,m} \div 1000)
+        e.g. 138 * 15  =  2.07 [MN\,m]   [from shown: 2070]
+  SCALED              2740/4000  [solution] factor 1e-3  units [] → ["kN"]
+        tpl: N_a = ({{q}}\times10^3)(\pi\times{{r}}^2)(3)({{alpha:3}}) = {{Na:3}}\ \text{kN}
+        e.g. ( 26 * 10 ^ 3 ) ( \pi * 1.75 ^ 2 ) ( 3 ) ( 0.0840 )  =  63.0 [kN]   [from shown: 63037.6274]
+governing-case: 4000 variants (sample of 317520)  ok
+loads-margin: 285 variants
+  MISMATCH              17/285  [solution] units [] → []
+        tpl: \text{MS} = \frac{ {{Ncr:4}} }{1.4\times{{N}}} - 1 = {{MS:3}}
+        e.g. \frac { 305.2 } { 1.4 * 150 } - 1  =  0.454   [from shown: 0.453333333]
+        worst (0.56 ulp over): \frac { 1076 } { 1.4 * 450 } - 1  =  0.709   [from shown: 0.707936508]
+  SCALED               285/285  [solution] factor 1e-3  units [] → ["kN/m"]
+        tpl: N_{cr} = \frac{0.6\,\gamma\,E\,t^2}{r} = \frac{0.6({{gam}})(76\times10^9)({{t}}\times10^{-3})^2}{1.83} = {{Ncr:4}}\ \text{kN/m}
+        e.g. \frac { 0.6 ( 0.25 ) ( 76 * 10 ^ 9 ) ( 7 * 10 ^ { - 3 } ) ^ 2 } { 1.83 }  =  305.2 [kN/m]   [from shown: 305245.902]
+loads-design-self: 1 variants  ok
+=== vibrations-modes
+mode-n-freq: 52 variants
+  MISMATCH               1/52  [solution] units [] → ["Hz"]
+        tpl: f_{ {{n}} } = f_1\left(\frac{\beta_{ {{n}} }L}{\beta_1 L}\right)^2 = {{f1}}\times\left(\frac{ {{lam:.3f}} }{4.730}\right)^2 = {{fn:3}}\ \text{Hz}
+        e.g. 1.2 * ( \frac { 10.996 } { 4.730 } ) ^ 2  =  6.48 [Hz]   [from shown: 6.48527545]
+        (0.03 ulp over at worst)
+stretch-scaling: 1 variants  ok
+f1-bending: 4000 variants (sample of 11340)
+  MISMATCH             372/4000  [solution] units [] → ["Hz"]
+        tpl: f_1 = 3.56\sqrt{\frac{ {{EI}}\times10^9 }{ ({{m}}\times10^3)({{L}})^3 }} = {{f1:3}}\ \text{Hz}
+        e.g. 3.56 \sqrt { \frac { 22 * 10 ^ 9 } { ( 500 * 10 ^ 3 ) ( 30 ) ^ 3 } }  =  4.55 [Hz]   [from shown: 4.54458734]
+        worst (0.23 ulp over): 3.56 \sqrt { \frac { 24 * 10 ^ 9 } { ( 500 * 10 ^ 3 ) ( 85 ) ^ 3 } }  =  0.996 [Hz]   [from shown: 0.995273013]
+f1-flight: 1584 variants
+  MISMATCH             399/1584  [solution] units [] → ["Hz"]
+        tpl: f_f = {{f0}}\times{{ratio:3}} = {{ff:3}}\ \text{Hz}
+        e.g. 0.5 * 1.91  =  0.953 [Hz]   [from shown: 0.955]
+        worst (2.50 ulp over): 0.6 * 1.26  =  0.759 [Hz]   [from shown: 0.756]
+slosh-freq: 520 variants
+  MISMATCH              41/520  [solution] units [] → ["s^-2"]
+        tpl: \omega^2 = \frac{1.841\,({{n}})(9.807)}{ {{R}} } = {{w2:4}}\ \text{s}^{-2},\qquad \omega = {{w:3}}\ \text{rad/s}
+        e.g. \frac { 1.841 ( 2.25 ) ( 9.807 ) } { 0.6 }  =  67.70 [s] ^ { - 2 }   [from shown: 67.7050763]
+        worst (0.31 ulp over): \frac { 1.841 ( 2 ) ( 9.807 ) } { 3.9 }  =  9.258 [s] ^ { - 2 }   [from shown: 9.25881385]
+pogo-self: 1 variants  ok
+accumulator-freq: 4000 variants (sample of 17496)
+  MISMATCH            1021/4000  [solution] units [] → ["kg/m^4"]
+        tpl: A = \frac{\pi({{d}})^2}{4} = {{A:4}}\ \text{m}^2,\qquad I_f = \frac{ ({{rho}})({{l}}) }{ {{A:4}} } = {{If:4}}\ \text{kg/m}^4
+        e.g. \frac { ( 422 ) ( 7 ) } { 0.03142 }  =  94030 [kg/m] ^ 4   [from shown: 94016.55]
+        worst (0.89 ulp over): \frac { ( 422 ) ( 5 ) } { 0.02405 }  =  87720 [kg/m] ^ 4   [from shown: 87733.8877]
+grms-flat: 450 variants  ok
+=== fatigue-fracture
+basquin-life: 30 variants  ok
+kt-life: 8 variants  ok
+critical-crack: 33 variants
+  SCALED                33/33  [solution] factor 1e3  units [] → ["mm"]
+        tpl: a_c = \frac{1}{\pi}\left(\frac{ {{K}} }{1.12\times{{s}}}\right)^2 = {{ac:3}}\ \text{mm}
+        e.g. \frac { 1 } { \pi } ( \frac { 30 } { 1.12 * 100 } ) ^ 2  =  22.8 [mm]   [from shown: 0.0228379223]
+crack-expression: 1 variants  ok
+lbb-ratio: 245 variants
+  MISMATCH(scaled)      94/245  [solution] factor 1e3  units [] → ["mm"]
+        tpl: a_c = \frac{1}{\pi}\left(\frac{30}{ {{hs:3}} }\right)^2 = {{ac:3}}\ \text{mm},\qquad \frac{2a_c}{t} = {{ratio:3}}
+        e.g. \frac { 1 } { \pi } ( \frac { 30 } { 66.7 } ) ^ 2  =  64.5 [mm]   [from shown: 0.0643933425]
+        worst (4.22 ulp over): \frac { 1 } { \pi } ( \frac { 30 } { 171 } ) ^ 2  =  9.75 [mm]   [from shown: 0.00979716486]
+  SCALED               151/245  [solution] factor 1e3  units [] → ["mm"]
+        tpl: a_c = \frac{1}{\pi}\left(\frac{30}{ {{hs:3}} }\right)^2 = {{ac:3}}\ \text{mm},\qquad \frac{2a_c}{t} = {{ratio:3}}
+        e.g. \frac { 1 } { \pi } ( \frac { 30 } { 50.0 } ) ^ 2  =  115 [mm]   [from shown: 0.114591559]
+flights-allowed: 540 variants  ok
+fatigue-self: 1 variants  ok
+=== mechanisms
+mech-self: 1 variants  ok
+sep-velocity: 1639 variants  ok
+pusher-force: 4000 variants (sample of 46200)
+  MISMATCH            1067/4000  [solution] units [] → ["kN"]
+        tpl: F_{total} = \frac{E}{s} = \frac{ {{E:3}} }{ {{s}} } = {{Ft:3}}\ \text{kN},\qquad F_{each} = \frac{ {{Ft:3}} }{ {{n}} } = {{F:3}}\ \text{kN}
+        e.g. \frac { 18.6 } { 2 }  =  9.32 [kN]   [from shown: 9.3]
+        worst (1.50 ulp over): \frac { 123 } { 3 }  =  40.8 [kN]   [from shown: 41]
+  MISMATCH             964/4000  [solution] units [] → ["kN"]
+        tpl: F_{total} = \frac{E}{s} = \frac{ {{E:3}} }{ {{s}} } = {{Ft:3}}\ \text{kN},\qquad F_{each} = \frac{ {{Ft:3}} }{ {{n}} } = {{F:3}}\ \text{kN}
+        e.g. \frac { 151 } { 0.25 }  =  605 [kN]   [from shown: 604]
+        worst (2.83 ulp over): \frac { 10.0 } { 0.15 }  =  67.0 [kN]   [from shown: 66.6666667]
+  MISMATCH(scaled)    1162/4000  [solution] factor 1e-3  units [] → ["kJ"]
+        tpl: \mu = \frac{ {{m1}}\times{{m2}} }{ {{m1}} + {{m2}} } = {{mu:3}}\ \text{t},\qquad E = \tfrac12({{mu:3}}\times10^3)({{v}})^2 = {{E:3}}\ \text{kJ}
+        e.g. \frac 12 ( 13.0 * 10 ^ 3 ) ( 1 ) ^ 2  =  6.52 [kJ]   [from shown: 6500]
+        worst (3.25 ulp over): \frac 12 ( 12.4 * 10 ^ 3 ) ( 1.25 ) ^ 2  =  9.65 [kJ]   [from shown: 9687.5]
+  SCALED              2838/4000  [solution] factor 1e-3  units [] → ["kJ"]
+        tpl: \mu = \frac{ {{m1}}\times{{m2}} }{ {{m1}} + {{m2}} } = {{mu:3}}\ \text{t},\qquad E = \tfrac12({{mu:3}}\times10^3)({{v}})^2 = {{E:3}}\ \text{kJ}
+        e.g. \frac 12 ( 24.4 * 10 ^ 3 ) ( 2.5 ) ^ 2  =  76.2 [kJ]   [from shown: 76250]
+pusher-energy-expr: 1 variants  ok
+leg-force: 693 variants
+  MISMATCH(scaled)     149/693  [solution] factor 1e-3  units [] → ["kN"]
+        tpl: F = m(a+g) = ({{m}}\times10^3)({{an:3}} + 9.807) = {{F:3}}\ \text{kN}
+        e.g. ( 20 * 10 ^ 3 ) ( 6.67 + 9.807 )  =  329 [kN]   [from shown: 329540]
+        worst (1.78 ulp over): ( 40 * 10 ^ 3 ) ( 11.3 + 9.807 )  =  842 [kN]   [from shown: 844280]
+  SCALED               544/693  [solution] factor 1e-3  units [] → ["kN"]
+        tpl: F = m(a+g) = ({{m}}\times10^3)({{an:3}} + 9.807) = {{F:3}}\ \text{kN}
+        e.g. ( 20 * 10 ^ 3 ) ( 5.00 + 9.807 )  =  296 [kN]   [from shown: 296140]
+leg-stroke: 88 variants  ok
+grid-fin-moment: 4000 variants (sample of 21600)
+  MISMATCH             757/4000  [solution] units [] → ["kN per fin"]
+        tpl: C_N = 3\times{{d}}^\circ\times\frac{\pi}{180} = {{CN:3}},\qquad F = qAC_N = ({{q}})({{A}})({{CN:3}}) = {{F:3}}\ \text{kN per fin}
+        e.g. ( 4 ) ( 2.1 ) ( 1.05 )  =  8.80 [kN per fin]   [from shown: 8.82]
+        worst (2.50 ulp over): ( 10 ) ( 0.9 ) ( 1.05 )  =  9.42 [kN per fin]   [from shown: 9.45]

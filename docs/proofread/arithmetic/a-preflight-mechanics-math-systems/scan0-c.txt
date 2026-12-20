@@ -1,0 +1,131 @@
+=== numerical-integration
+euler-two-steps: 24/42  e.g. 0.2 \times 10 = 7.81   [from shown: 2]
+euler-two-steps: 24/42  e.g. 0.2 \times 13.91 = 7.029   [from shown: 2.782]
+euler-two-steps: 16/42  e.g. 0.4 \times 25 = -0.19   [from shown: 10]
+euler-two-steps: 17/42  e.g. 0.4 \times 24.91 = -0.152   [from shown: 9.964]
+euler-two-steps: 1/42  e.g. 0.5 \times 19.91 = -0.1425   [from shown: 9.955]
+euler-two-steps: 2/42  e.g. 0.5 \times 40 = -10.19   [from shown: 20]
+euler-n-steps: ok (1 combos)
+step-for-accuracy: 3/108  e.g. \frac{ 0.1 }{ 3.162 } = 0.03162   [from shown: 0.031625553]
+euler-versus-rk4-cost: 2/4  e.g. 4 \times 13.5 = 53.9   [from shown: 54]
+stiff-step-count: ok (12 combos)
+euler-oscillator-growth: ok (16 combos)
+rk4-one-step: ok (30 combos)
+choose-an-integrator: ok (1 combos)
+=== lab-code-integrators
+explain-energy-drift: ok (1 combos)
+order-from-two-runs: 10/36  e.g. \frac{ 0.02 }{ 0.00930 } = 1.10   [from shown: 2.1505376]
+order-from-two-runs: 2/36  e.g. \frac{ 0.02 }{ 0.0103 } = 0.957   [from shown: 1.9417476]
+order-from-two-runs: 6/36  e.g. \frac{ 0.005 }{ 0.00233 } = 1.10   [from shown: 2.1459227]
+order-from-two-runs: 2/36  e.g. \frac{ 0.005 }{ 0.00258 } = 0.957   [from shown: 1.9379845]
+order-from-two-runs: 10/36  e.g. \frac{ 4 \times 10^{-4} }{ 1.86 \times 10^{-4} } = 1.10   [from shown: 2.1505376]
+order-from-two-runs: 2/36  e.g. \frac{ 4 \times 10^{-4} }{ 2.06 \times 10^{-4} } = 0.957   [from shown: 1.9417476]
+order-from-two-runs: 4/36  e.g. \frac{ 0.005 }{ 2.91 \times 10^{-4} } = 4.10   [from shown: 17.182131]
+rk4-drift-smaller-step: ok (4 combos)
+=== laplace-transform
+transform-of-exponential: ok (1 combos)
+derivative-rule: ok (1 combos)
+cover-up-coefficient: ok (200 combos)
+sensor-step-value: ok (260 combos)
+step-response-overdamped: ok (36 combos)
+transfer-function-from-ode: ok (1 combos)
+pole-oscillation-frequency: ok (100 combos)
+read-the-poles: ok (27 combos)
+=== fourier
+square-amplitude: ok (95 combos)
+power-fraction: ok (4 combos)
+shaft-harmonic: ok (16 combos)
+alias: ok (5 combos)
+pulse-bandwidth: ok (40 combos)
+lowpass-harmonic: 13/729  e.g. 0.4244\times0.9578 = 0.407   [from shown: 0.40649032]
+lowpass-harmonic: 4/729  e.g. 0.2546\times0.2873 = 0.0732   [from shown: 0.07314658]
+lowpass-harmonic: 15/729  e.g. 1.061\times0.3162 = 0.336   [from shown: 0.3354882]
+lowpass-harmonic: 4/729  e.g. 1.273\times0.9701 = 1.24   [from shown: 1.2349373]
+sharp-edges: ok (1 combos)
+=== nonlinear-linearization
+terminal-speed: ok (9 combos)
+terminal-expression: ok (1 combos)
+settling-time-constant: ok (9 combos)
+pendulum-period: ok (49 combos)
+bistable: ok (105 combos)
+broom-growth: ok (8 combos)
+long-broom: ok (1 combos)
+small-angle-error: ok (5 combos)
+=== probability-noise
+gaussian-rules: 269/561  e.g. 1\times1 = 21   [from shown: 1]
+gaussian-rules: 151/561  e.g. 1\times1.5 = 21.5   [from shown: 1.5]
+gaussian-rules: 19/561  e.g. 1\times5.5 = 100.5   [from shown: 5.5]
+gaussian-rules: 33/561  e.g. 1\times6 = 101   [from shown: 6]
+gaussian-rules: 74/561  e.g. 2\times1.5 = 23   [from shown: 3]
+gaussian-rules: 9/561  e.g. 2\times5.5 = 101   [from shown: 11]
+rss-budget: ok (216 combos)
+samples-needed: ok (153 combos)
+averaging-bias: ok (1 combos)
+propagate-q: 1/567  e.g. 200\times2 = 80   [from shown: 400]
+propagate-q: 336/567  e.g. 200\times3 = 120   [from shown: 600]
+propagate-q: 17/567  e.g. 200\times10 = 400   [from shown: 2000]
+propagate-q: 32/567  e.g. 250\times3 = 187.5   [from shown: 750]
+propagate-q: 45/567  e.g. 400\times10 = 1000   [from shown: 4000 (x1e-1) MISMATCH]
+propagate-q: 134/567  e.g. 450\times9 = 1013   [from shown: 4050]
+differential-error: ok (36 combos)
+three-point-fit: ok (2816 combos)
+fuse-sensors: ok (56 combos)
+=== optimization
+tank-radius: ok (19 combos)
+tank-slope: ok (1 combos)
+quadratic-min: ok (8 combos)
+thruster-split: ok (441 combos)
+tank-price: ok (52 combos)
+descent-steps: ok (288 combos)
+condition-steps: ok (4 combos)
+formulate-landing: ok (1 combos)
+=== space-environment
+mission-dose: ok (156 combos)
+shield-mass: ok (48 combos)
+upset-rate: 3/45  e.g. 1.3 \times 10^{11} \times 1\times10^{-9} = 128   [from shown: 130]
+upset-rate: 3/45  e.g. 1.3 \times 10^{11} \times 1\times10^{-10} = 12.8   [from shown: 13]
+upset-rate: 3/45  e.g. 1.3 \times 10^{11} \times 1\times10^{-11} = 1.28   [from shown: 1.3]
+kapton-erosion: ok (24 combos)
+debris-energy: ok (40 combos)
+collision-probability: 14/624  e.g. 5 \times 3 = 3.00 \times 10^{-5}   [from shown: 15]
+collision-probability: 12/624  e.g. 5 \times 10 = 1.00 \times 10^{-4}   [from shown: 50]
+collision-probability: 154/624  e.g. 10 \times 3 = 6.00 \times 10^{-5}   [from shown: 30]
+collision-probability: 132/624  e.g. 10 \times 10 = 2.00 \times 10^{-4}   [from shown: 100]
+hazards-by-orbit: ok (1 combos)
+=== space-power
+array-area: ok (1488 combos)
+power-at-distance: ok (95 combos)
+eclipse-time: 2/25  e.g. 0.372 \times 95.50 = 35.6   [from shown: 35.526]
+eclipse-time: 3/25  e.g. 0.348 \times 100.7 = 35.1   [from shown: 35.0436]
+eclipse-fraction-expression: ok (1 combos)
+battery-capacity: ok (5292 combos)
+array-with-recharge: 270/4050  e.g. 500 \times 1.54 = 767.9   [from shown: 770]
+array-with-recharge: 315/4050  e.g. 93 - 32.6 = 60.5   [from shown: 60.4]
+array-with-recharge: 234/4050  e.g. 750 \times 1.54 = 1152   [from shown: 1155]
+array-with-recharge: 3348/4050  e.g. 1000 \times 1.54 = 1536   [from shown: 1540]
+why-shallow-discharge: ok (1 combos)
+rtg-decay: ok (390 combos)
+=== orbital-data-centers
+radiator-for-compute: 8/800  e.g. \frac{ 1\times10^6 }{ 1070 } = 934.4   [from shown: 934.57944]
+radiator-for-compute: 40/800  e.g. \frac{ 2\times10^6 }{ 1210 } = 1652   [from shown: 1652.8926]
+radiator-for-compute: 5/800  e.g. \frac{ 4\times10^6 }{ 826.7 } = 4838   [from shown: 4838.5146]
+radiator-for-compute: 23/800  e.g. \frac{ 10\times10^6 }{ 1070 } = 9344   [from shown: 9345.7944]
+radiator-for-compute: 23/800  e.g. \frac{ 12\times10^6 }{ 826.7 } = 14{,}510   [from shown: 14515.544]
+radiator-for-compute: 150/800  e.g. \frac{ 13\times10^6 }{ 1047 } = 12{,}410   [from shown: 12416.428]
+array-for-compute: ok (200 combos)
+area-ratio: ok (1 combos)
+eclipse-free-altitude: ok (4 combos)
+orbit-mass: ok (320 combos)
+cost-per-kw-year: ok (780 combos)
+breakeven-launch-price: ok (12 combos)
+critique-the-pitch: ok (1 combos)
+=== systems-engineering
+mass-margin: 12/704  e.g. 1100 - 1018 = 82.50   [from shown: 82]
+mass-margin: 161/704  e.g. 1200 - 1037 = 163.2   [from shown: 163]
+rss-reserve: 5683/9826  e.g. 2 \times 10.6 = 21.3   [from shown: 21.2]
+series-reliability: ok (144 combos)
+parallel-expression: ok (1 combos)
+units-needed: ok (12 combos)
+fault-tree: ok (27 combos)
+demonstration-flights: ok (12 combos)
+development-philosophy: ok (1 combos)

@@ -1,0 +1,144 @@
+[
+ {
+  "id": "area-velocity",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "critical-back-pressure",
+  "combos": 1196,
+  "sampled": false,
+  "total": 1196,
+  "badVariants": 153,
+  "hits": [
+   {
+    "n": 153,
+    "ex": "p^* = 162 \\times 0.5645 = 91.44\\,\\text{bar}   [from shown: 91.449]",
+    "maxOff": 0.9000000000000341,
+    "gross": 0,
+    "tpl": "p^* = {{p0}} \\times {{ratio:4}} = {{pstar:4}}\\,\\text{bar}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "choked-mass-flow",
+  "combos": 60000,
+  "sampled": true,
+  "total": 1011636,
+  "badVariants": 58064,
+  "hits": [
+   {
+    "n": 1,
+    "ex": "1\\,\\text{bar} = 10^5\\,\\text{Pa}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "1\\,\\text{bar} = 10^5\\,\\text{Pa}",
+    "where": "hint2",
+    "kind": "scaled x1e-5 [bar → Pa]"
+   },
+   {
+    "n": 58064,
+    "ex": "\\dot m = \\Gamma\\,\\frac{p_0 A_t}{\\sqrt{R T_0}} = 0.649 \\times \\frac{ 130 \\times 10^5 \\times 0.1195 }{\\sqrt{ 369.5 \\times 2800 }} = 990.1\\,\\text{kg/s}   [from shown: 991.21923]",
+    "maxOff": 11.192264398209772,
+    "gross": 41130,
+    "tpl": "\\dot m = \\Gamma\\,\\frac{p_0 A_t}{\\sqrt{R T_0}} = {{Gam:3}} \\times \\frac{ {{pc}} \\times 10^5 \\times {{At:4}} }{\\sqrt{ {{R:4}} \\times {{Tc}} }} = {{mdot:4}}\\,\\text{kg/s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "throat-size",
+  "combos": 19500,
+  "sampled": false,
+  "total": 19500,
+  "badVariants": 9123,
+  "hits": [
+   {
+    "n": 6641,
+    "ex": "A_t = \\frac{\\dot m\\sqrt{R T_0}}{\\Gamma\\,p_c} = \\frac{ 103.4 \\times 1{,}150}{0.649 \\times 190 \\times 10^5} = 0.00966\\,\\text{m}^2   [from shown: 0.0096431757]",
+    "maxOff": 1.6824264049955864,
+    "gross": 4,
+    "tpl": "A_t = \\frac{\\dot m\\sqrt{R T_0}}{\\Gamma\\,p_c} = \\frac{ {{mdot:4}} \\times 1{,}150}{0.649 \\times {{pc}} \\times 10^5} = {{At:3}}\\,\\text{m}^2",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 3640,
+    "ex": "\\dot m = \\dfrac{ 250 \\times 1000}{ 310 \\times 9.807} = 82.24\\,\\text{kg/s}   [from shown: 82.232244]",
+    "maxOff": 0.7756408358744693,
+    "gross": 0,
+    "tpl": "\\dot m = \\dfrac{ {{F}} \\times 1000}{ {{isp}} \\times 9.807} = {{mdot:4}}\\,\\text{kg/s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "why-the-throat",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "area-ratio-for-mach",
+  "combos": 108,
+  "sampled": false,
+  "total": 108,
+  "badVariants": 63,
+  "hits": [
+   {
+    "n": 63,
+    "ex": "\\frac{A_e}{A_t} = \\frac{ 2.173^{\\,4.500} }{ 3.4 } = 9.674   [from shown: 9.6669584]",
+    "maxOff": 7.041561923028183,
+    "gross": 37,
+    "tpl": "\\frac{A_e}{A_t} = \\frac{ {{base:4}}^{\\,{{ex:4}}} }{ {{M}} } = {{ar:4}}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "chamber-pressure-and-exit",
+  "combos": 3300,
+  "sampled": false,
+  "total": 3300,
+  "badVariants": 964,
+  "hits": [
+   {
+    "n": 906,
+    "ex": "p_e = 85\\,\\% \\times 107 = 91.4\\,\\text{kPa}   [from shown: 90.95]",
+    "maxOff": 4.500000000000028,
+    "gross": 316,
+    "tpl": "p_e = {{f}}\\,\\% \\times {{pe:3}} = {{pe2:3}}\\,\\text{kPa}",
+    "where": "solution",
+    "kind": "MISMATCH (x1e-2)"
+   },
+   {
+    "n": 2394,
+    "ex": "p_e = 80\\,\\% \\times 128 = 102\\,\\text{kPa}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "p_e = {{f}}\\,\\% \\times {{pe:3}} = {{pe2:3}}\\,\\text{kPa}",
+    "where": "solution",
+    "kind": "scaled x1e-2 [% → kPa]"
+   },
+   {
+    "n": 99,
+    "ex": "p_e = 60 \\times 100\\,\\text{kPa} / 100.4 = 59.7\\,\\text{kPa}   [from shown: 59.760956]",
+    "maxOff": 0.609561752987986,
+    "gross": 0,
+    "tpl": "p_e = {{pc}} \\times 100\\,\\text{kPa} / {{pr:4}} = {{pe:3}}\\,\\text{kPa}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ }
+]

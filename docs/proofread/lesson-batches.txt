@@ -1,0 +1,229 @@
+# mechanics-1: 7 lessons, 31426 words
+mechanics-1 lesson units-estimation content/01-mechanics/01-units-estimation.md
+mechanics-1 lesson vectors-kinematics content/01-mechanics/02-vectors-kinematics.md
+mechanics-1 lesson newtons-laws content/01-mechanics/03-newtons-laws.md
+mechanics-1 lesson momentum-impulse content/01-mechanics/04-momentum-impulse.md
+mechanics-1 lesson work-energy content/01-mechanics/05-work-energy.md
+mechanics-1 lesson circular-motion content/01-mechanics/06-circular-motion.md
+mechanics-1 lesson gravitation content/01-mechanics/07-gravitation.md
+mechanics-1 glossary content/01-mechanics/glossary-mech-1.yaml
+mechanics-1 glossary content/01-mechanics/glossary-mech-2.yaml
+# mechanics-2: 5 lessons, 24189 words
+mechanics-2 lesson rotational-dynamics content/01-mechanics/08-rotational-dynamics.md
+mechanics-2 lesson oscillations content/01-mechanics/09-oscillations.md
+mechanics-2 lesson fluids content/01-mechanics/10-fluids.md
+mechanics-2 lesson thermo-gases content/01-mechanics/11-thermo-gases.md
+mechanics-2 lesson thermo-processes content/01-mechanics/12-thermo-processes.md
+mechanics-2 glossary content/01-mechanics/glossary-mechanics-b.yaml
+# math-1: 8 lessons, 45031 words
+math-1 lesson approximations content/02-math/01-approximations.md
+math-1 lesson complex-numbers content/02-math/02-complex-numbers.md
+math-1 lesson linear-algebra content/02-math/03-linear-algebra.md
+math-1 lesson eigenvalues content/02-math/04-eigenvalues.md
+math-1 lesson first-order-odes content/02-math/05-first-order-odes.md
+math-1 lesson second-order-odes content/02-math/06-second-order-odes.md
+math-1 lesson forced-response content/02-math/07-forced-response.md
+math-1 lesson state-space content/02-math/08-state-space.md
+math-1 glossary content/02-math/glossary-math-1.yaml
+math-1 glossary content/02-math/glossary-math-2.yaml
+# math-2: 7 lessons, 38978 words
+math-2 lesson numerical-integration content/02-math/09-numerical-integration.md
+math-2 lesson lab-code-integrators content/02-math/09b-lab-code-integrators.md
+math-2 lesson laplace-transform content/02-math/10-laplace-transform.md
+math-2 lesson fourier content/02-math/11-fourier.md
+math-2 lesson nonlinear-linearization content/02-math/12-nonlinear-linearization.md
+math-2 lesson probability-noise content/02-math/13-probability-noise.md
+math-2 lesson optimization content/02-math/14-optimization.md
+math-2 glossary content/02-math/glossary-math-a.yaml
+math-2 glossary content/02-math/glossary-math-b.yaml
+# propulsion-1: 6 lessons, 34291 words
+propulsion-1 lesson thrust content/03-propulsion/01-thrust.md
+propulsion-1 lesson rocket-equation content/03-propulsion/02-rocket-equation.md
+propulsion-1 lesson specific-impulse content/03-propulsion/03-specific-impulse.md
+propulsion-1 lesson delta-v-budgets content/03-propulsion/04-delta-v-budgets.md
+propulsion-1 lesson staging content/03-propulsion/05-staging.md
+propulsion-1 lesson compressible-flow content/03-propulsion/06-compressible-flow.md
+propulsion-1 glossary content/03-propulsion/glossary-prop-1.yaml
+propulsion-1 glossary content/03-propulsion/glossary-prop-2.yaml
+# propulsion-2: 6 lessons, 37513 words
+propulsion-2 lesson nozzle-flow content/03-propulsion/07-nozzle-flow.md
+propulsion-2 lesson nozzle-performance content/03-propulsion/08-nozzle-performance.md
+propulsion-2 lesson combustion content/03-propulsion/09-combustion.md
+propulsion-2 lesson engine-cycles content/03-propulsion/10-engine-cycles.md
+propulsion-2 lesson turbopumps-feed content/03-propulsion/11-turbopumps-feed.md
+propulsion-2 lesson injection-ignition content/03-propulsion/11b-injection-ignition.md
+propulsion-2 glossary content/03-propulsion/glossary-prop-3.yaml
+propulsion-2 glossary content/03-propulsion/glossary-prop-inj.yaml
+# propulsion-3: 5 lessons, 25182 words
+propulsion-3 lesson engine-cooling content/03-propulsion/12-engine-cooling.md
+propulsion-3 lesson solid-hybrid content/03-propulsion/13-solid-hybrid.md
+propulsion-3 lesson electric-propulsion content/03-propulsion/14-electric-propulsion.md
+propulsion-3 lesson throttling-gimbaling content/03-propulsion/15-throttling-gimbaling.md
+propulsion-3 lesson design-an-engine content/03-propulsion/16-design-an-engine.md
+propulsion-3 glossary content/03-propulsion/glossary.yaml
+# flight-1: 5 lessons, 28410 words
+flight-1 lesson atmosphere content/04-flight/01-atmosphere.md
+flight-1 lesson aero-forces content/04-flight/02-aero-forces.md
+flight-1 lesson max-q content/04-flight/03-max-q.md
+flight-1 lesson supersonic-shocks content/04-flight/04-supersonic-shocks.md
+flight-1 lesson rocket-stability content/04-flight/05-rocket-stability.md
+flight-1 glossary content/04-flight/glossary-flight-2.yaml
+# flight-2: 4 lessons, 21946 words
+flight-2 lesson ascent-trajectories content/04-flight/06-ascent-trajectories.md
+flight-2 lesson lab-ascent-sim content/04-flight/07-lab-ascent-sim.md
+flight-2 lesson reentry content/04-flight/08-reentry.md
+flight-2 lesson reference-frames content/04-flight/09-reference-frames.md
+flight-2 glossary content/04-flight/glossary-flight.yaml
+# structures-1: 5 lessons, 28397 words
+structures-1 lesson stress-strain content/05-structures/01-stress-strain.md
+structures-1 lesson beams-bending content/05-structures/02-beams-bending.md
+structures-1 lesson pressure-vessels content/05-structures/03-pressure-vessels.md
+structures-1 lesson buckling content/05-structures/04-buckling.md
+structures-1 lesson materials content/05-structures/05-materials.md
+structures-1 glossary content/05-structures/glossary-struct-1.yaml
+# structures-2: 4 lessons, 19662 words
+structures-2 lesson vehicle-loads content/05-structures/06-vehicle-loads.md
+structures-2 lesson vibrations-modes content/05-structures/07-vibrations-modes.md
+structures-2 lesson fatigue-fracture content/05-structures/08-fatigue-fracture.md
+structures-2 lesson mechanisms content/05-structures/09-mechanisms.md
+structures-2 glossary content/05-structures/glossary-struct-2.yaml
+# thermal: 6 lessons, 28976 words
+thermal lesson heat-transfer-modes content/06-thermal/01-heat-transfer-modes.md
+thermal lesson thermal-circuits content/06-thermal/02-thermal-circuits.md
+thermal lesson radiation-space content/06-thermal/03-radiation-space.md
+thermal lesson radiators-heat-rejection content/06-thermal/04-radiators-heat-rejection.md
+thermal lesson cryogenics content/06-thermal/05-cryogenics.md
+thermal lesson thermal-protection content/06-thermal/06-thermal-protection.md
+thermal glossary content/06-thermal/glossary-thermal.yaml
+# electronics-1: 8 lessons, 41373 words
+electronics-1 lesson charge-voltage-current content/07-electronics/01-charge-voltage-current.md
+electronics-1 lesson lab-bench-basics content/07-electronics/02-lab-bench-basics.md
+electronics-1 lesson kirchhoff-dividers content/07-electronics/03-kirchhoff-dividers.md
+electronics-1 lesson circuit-analysis content/07-electronics/04-circuit-analysis.md
+electronics-1 lesson capacitors-rc content/07-electronics/05-capacitors-rc.md
+electronics-1 lesson inductors-rlc content/07-electronics/06-inductors-rlc.md
+electronics-1 lesson ac-impedance-filters content/07-electronics/07-ac-impedance-filters.md
+electronics-1 lesson lab-rc-filters content/07-electronics/08-lab-rc-filters.md
+electronics-1 glossary content/07-electronics/glossary-e1.yaml
+electronics-1 glossary content/07-electronics/glossary-e2.yaml
+# electronics-2: 7 lessons, 38101 words
+electronics-2 lesson diodes content/07-electronics/09-diodes.md
+electronics-2 lesson transistors-bjt content/07-electronics/10-transistors-bjt.md
+electronics-2 lesson transistors-mosfet content/07-electronics/11-transistors-mosfet.md
+electronics-2 lesson lab-transistor-switch content/07-electronics/12-lab-transistor-switch.md
+electronics-2 lesson opamps content/07-electronics/13-opamps.md
+electronics-2 lesson digital-logic content/07-electronics/14-digital-logic.md
+electronics-2 lesson microcontrollers content/07-electronics/15-microcontrollers.md
+electronics-2 glossary content/07-electronics/glossary-e3.yaml
+electronics-2 glossary content/07-electronics/glossary-e4.yaml
+# electronics-3: 6 lessons, 36715 words
+electronics-3 lesson serial-buses content/07-electronics/16-serial-buses.md
+electronics-3 lesson sensors content/07-electronics/17-sensors.md
+electronics-3 lesson lab-imu content/07-electronics/18-lab-imu.md
+electronics-3 lesson actuators-power content/07-electronics/19-actuators-power.md
+electronics-3 lesson flight-computers content/07-electronics/20-flight-computers.md
+electronics-3 lesson lab-servo-gimbal content/07-electronics/21-lab-servo-gimbal.md
+electronics-3 glossary content/07-electronics/glossary-e5.yaml
+electronics-3 glossary content/07-electronics/glossary-e6.yaml
+# attitude: 7 lessons, 37157 words
+attitude lesson rotations-3d content/08-attitude/01-rotations-3d.md
+attitude lesson quaternions content/08-attitude/02-quaternions.md
+attitude lesson angular-velocity-kinematics content/08-attitude/03-angular-velocity-kinematics.md
+attitude lesson inertia-tensor content/08-attitude/04-inertia-tensor.md
+attitude lesson eulers-equations content/08-attitude/05-eulers-equations.md
+attitude lesson rocket-6dof content/08-attitude/06-rocket-6dof.md
+attitude lesson attitude-actuators content/08-attitude/07-attitude-actuators.md
+attitude glossary content/08-attitude/glossary-attitude.yaml
+# control-1: 7 lessons, 37324 words
+control-1 lesson feedback content/09-control/01-feedback.md
+control-1 lesson transfer-functions content/09-control/02-transfer-functions.md
+control-1 lesson stability-poles content/09-control/03-stability-poles.md
+control-1 lesson pid-control content/09-control/04-pid-control.md
+control-1 lesson lab-pid-tuning content/09-control/05-lab-pid-tuning.md
+control-1 lesson frequency-domain content/09-control/06-frequency-domain.md
+control-1 lesson state-feedback content/09-control/07-state-feedback.md
+control-1 glossary content/09-control/glossary-ctrl-1.yaml
+# control-2: 6 lessons, 32888 words
+control-2 lesson lqr content/09-control/08-lqr.md
+control-2 lesson digital-control content/09-control/09-digital-control.md
+control-2 lesson estimation-filters content/09-control/10-estimation-filters.md
+control-2 lesson kalman-filter content/09-control/11-kalman-filter.md
+control-2 lesson tvc-control content/09-control/12-tvc-control.md
+control-2 lesson lab-tvc-hopper content/09-control/13-lab-tvc-hopper.md
+control-2 glossary content/09-control/glossary-ctrl-2.yaml
+# orbits-1: 8 lessons, 44164 words
+orbits-1 lesson two-body-problem content/10-orbits/01-two-body-problem.md
+orbits-1 lesson conic-orbits content/10-orbits/02-conic-orbits.md
+orbits-1 lesson vis-viva content/10-orbits/03-vis-viva.md
+orbits-1 lesson orbital-elements content/10-orbits/04-orbital-elements.md
+orbits-1 lesson keplers-equation content/10-orbits/05-keplers-equation.md
+orbits-1 lesson orbital-maneuvers content/10-orbits/06-orbital-maneuvers.md
+orbits-1 lesson oberth-plane-changes content/10-orbits/07-oberth-plane-changes.md
+orbits-1 lesson launch-windows content/10-orbits/08-launch-windows.md
+orbits-1 glossary content/10-orbits/glossary-lab-orbits.yaml
+orbits-1 glossary content/10-orbits/glossary-orbits-1.yaml
+# orbits-2: 8 lessons, 43398 words
+orbits-2 lesson rendezvous content/10-orbits/09-rendezvous.md
+orbits-2 lesson perturbations content/10-orbits/10-perturbations.md
+orbits-2 lesson orbit-zoo content/10-orbits/11-orbit-zoo.md
+orbits-2 lesson interplanetary content/10-orbits/12-interplanetary.md
+orbits-2 lesson lamberts-porkchop content/10-orbits/13-lamberts-porkchop.md
+orbits-2 lesson gravity-assist content/10-orbits/14-gravity-assist.md
+orbits-2 lesson three-body content/10-orbits/15-three-body.md
+orbits-2 lesson lab-orbit-sandbox content/10-orbits/16-lab-orbit-sandbox.md
+orbits-2 glossary content/10-orbits/glossary-orbits-2.yaml
+orbits-2 glossary content/10-orbits/glossary-orbits-3.yaml
+# gnc-1: 5 lessons, 29366 words
+gnc-1 lesson gnc-architecture content/11-gnc/01-gnc-architecture.md
+gnc-1 lesson inertial-navigation content/11-gnc/02-inertial-navigation.md
+gnc-1 lesson ascent-guidance content/11-gnc/03-ascent-guidance.md
+gnc-1 lesson powered-descent content/11-gnc/04-powered-descent.md
+gnc-1 lesson landing-guidance content/11-gnc/05-landing-guidance.md
+gnc-1 glossary content/11-gnc/glossary-gnc-1.yaml
+gnc-1 glossary content/11-gnc/glossary-gnc-2.yaml
+# gnc-2: 4 lessons, 22417 words
+gnc-2 lesson convex-landing content/11-gnc/06-convex-landing.md
+gnc-2 lesson lab-landing content/11-gnc/07-lab-landing.md
+gnc-2 lesson booster-recovery content/11-gnc/08-booster-recovery.md
+gnc-2 lesson entry-guidance content/11-gnc/09-entry-guidance.md
+gnc-2 glossary content/11-gnc/glossary-lab-landing.yaml
+# comms-1: 8 lessons, 42363 words
+comms-1 lesson em-waves content/12-comms/01-em-waves.md
+comms-1 lesson signals-bandwidth content/12-comms/02-signals-bandwidth.md
+comms-1 lesson information-entropy content/12-comms/03-information-entropy.md
+comms-1 lesson channel-capacity content/12-comms/04-channel-capacity.md
+comms-1 lesson modulation content/12-comms/05-modulation.md
+comms-1 lesson error-correction content/12-comms/06-error-correction.md
+comms-1 lesson antennas content/12-comms/07-antennas.md
+comms-1 lesson link-budget content/12-comms/08-link-budget.md
+comms-1 glossary content/12-comms/glossary-comms-1.yaml
+comms-1 glossary content/12-comms/glossary-comms-2.yaml
+# comms-2: 6 lessons, 35210 words
+comms-2 lesson deep-space-network content/12-comms/09-deep-space-network.md
+comms-2 lesson laser-physics content/12-comms/10-laser-physics.md
+comms-2 lesson optical-comms content/12-comms/11-optical-comms.md
+comms-2 lesson gnss content/12-comms/12-gnss.md
+comms-2 lesson lab-gps-solver content/12-comms/13-lab-gps-solver.md
+comms-2 lesson satellite-networks content/12-comms/14-satellite-networks.md
+comms-2 glossary content/12-comms/glossary-comms-3.yaml
+comms-2 glossary content/12-comms/glossary-lab-gps.yaml
+# capstone: 7 lessons, 39403 words
+capstone lesson falcon9-case-study content/14-capstone/01-falcon9-case-study.md
+capstone lesson starship-architecture content/14-capstone/02-starship-architecture.md
+capstone lesson starship-flight content/14-capstone/03-starship-flight.md
+capstone lesson orbital-refilling content/14-capstone/04-orbital-refilling.md
+capstone lesson mars-mission content/14-capstone/05-mars-mission.md
+capstone lesson capstone-design content/14-capstone/06-capstone-design.md
+capstone lesson where-next content/14-capstone/07-where-next.md
+capstone glossary content/14-capstone/glossary-capstone-1.yaml
+capstone glossary content/14-capstone/glossary-capstone-2.yaml
+# preflight+systems: 6 lessons, 28097 words
+preflight+systems lesson how-this-works content/00-preflight/01-how-this-works.md
+preflight+systems lesson anatomy-of-a-rocket content/00-preflight/02-anatomy-of-a-rocket.md
+preflight+systems lesson space-environment content/13-systems/01-space-environment.md
+preflight+systems lesson space-power content/13-systems/02-space-power.md
+preflight+systems lesson orbital-data-centers content/13-systems/03-orbital-data-centers.md
+preflight+systems lesson systems-engineering content/13-systems/04-systems-engineering.md
+preflight+systems glossary content/00-preflight/glossary-anatomy.yaml
+preflight+systems glossary content/00-preflight/glossary-howto.yaml
+preflight+systems glossary content/13-systems/glossary-systems.yaml

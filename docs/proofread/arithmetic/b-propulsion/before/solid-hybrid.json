@@ -1,0 +1,96 @@
+[
+ {
+  "id": "burn-rate",
+  "combos": 990,
+  "sampled": false,
+  "total": 990,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "equilibrium-pressure",
+  "combos": 1320,
+  "sampled": false,
+  "total": 1575,
+  "badVariants": 68,
+  "hits": [
+   {
+    "n": 68,
+    "ex": "p_c = 3.413^{1/(1-0.4)} = 7.73\\,\\text{MPa}   [from shown: 7.7367841]",
+    "maxOff": 0.6784148244035393,
+    "gross": 0,
+    "tpl": "p_c = {{C:4}}^{1/(1-{{n}})} = {{p:3}}\\,\\text{MPa}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "pressure-exponent-form",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "area-sensitivity",
+  "combos": 54,
+  "sampled": false,
+  "total": 54,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "tube-progressivity",
+  "combos": 455,
+  "sampled": false,
+  "total": 480,
+  "badVariants": 205,
+  "hits": [
+   {
+    "n": 205,
+    "ex": "\\frac{F_{end}}{F_{start}} = 2.89^{1/(1-0.5)} = 8.38   [from shown: 8.3521]",
+    "maxOff": 2.79000000000007,
+    "gross": 40,
+    "tpl": "\\frac{F_{end}}{F_{start}} = {{ar:3}}^{1/(1-{{n}})} = {{fr:3}}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "burn-time-from-code",
+  "combos": 48,
+  "sampled": false,
+  "total": 48,
+  "badVariants": 2,
+  "hits": [
+   {
+    "n": 2,
+    "ex": "t_b \\approx \\frac{I_t}{\\bar F} = \\frac{ 1020 }{ 350 } = 2.93\\,\\text{s}   [from shown: 2.9142857]",
+    "maxOff": 1.5714285714286014,
+    "gross": 2,
+    "tpl": "t_b \\approx \\frac{I_t}{\\bar F} = \\frac{ {{I:3}} }{ {{F}} } = {{tb:3}}\\,\\text{s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "propellant-for-class",
+  "combos": 35,
+  "sampled": false,
+  "total": 35,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "choose-propulsion",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ }
+]

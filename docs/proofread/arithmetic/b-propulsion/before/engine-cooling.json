@@ -1,0 +1,133 @@
+[
+ {
+  "id": "flux-pressure-scaling",
+  "combos": 1458,
+  "sampled": false,
+  "total": 1458,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "flux-area-scaling",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "wall-temperature",
+  "combos": 53890,
+  "sampled": true,
+  "total": 359370,
+  "badVariants": 52082,
+  "hits": [
+   {
+    "n": 51957,
+    "ex": "T_{wg} = 3350 - \\frac{ 2.28 \\times 10^{7} }{ 8000 } = 493.8\\,\\text{K}   [from shown: 500]",
+    "maxOff": 62.000000000004434,
+    "gross": 48377,
+    "tpl": "T_{wg} = {{Taw}} - \\frac{ {{q:3}} }{ {{hg}} } = {{Twg:4}}\\,\\text{K}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 13853,
+    "ex": "q = \\frac{ 3500 - 220 }{ 1.00 \\times 10^{-4} } = 3.26 \\times 10^{7}\\,\\text{W/m}^2   [from shown: 32800000]",
+    "maxOff": 2.0000000000000373,
+    "gross": 221,
+    "tpl": "q = \\frac{ {{Taw}} - {{Tc}} }{ {{R:3}} } = {{q:3}}\\,\\text{W/m}^2",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "hc-required",
+  "combos": 4801,
+  "sampled": false,
+  "total": 4802,
+  "badVariants": 1923,
+  "hits": [
+   {
+    "n": 4041,
+    "ex": "h_c = \\frac{q}{T_{wc} - T_{cool}} = \\frac{ 3.24 \\times 10^{7} }{ 639.3 - 150 } = 66.2\\,\\text{kW/(m}^2\\text{K)}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "h_c = \\frac{q}{T_{wc} - T_{cool}} = \\frac{ {{q:3}} }{ {{Twc:4}} - {{Tc}} } = {{hck:3}}\\,\\text{kW/(m}^2\\text{K)}",
+    "where": "solution",
+    "kind": "scaled x1e-3 [ → kW/(m K)]"
+   },
+   {
+    "n": 760,
+    "ex": "h_c = \\frac{q}{T_{wc} - T_{cool}} = \\frac{ 3.44 \\times 10^{7} }{ 653.1 - 300 } = 97.6\\,\\text{kW/(m}^2\\text{K)}   [from shown: 97.422826]",
+    "maxOff": 1.7717360521098158,
+    "gross": 32,
+    "tpl": "h_c = \\frac{q}{T_{wc} - T_{cool}} = \\frac{ {{q:3}} }{ {{Twc:4}} - {{Tc}} } = {{hck:3}}\\,\\text{kW/(m}^2\\text{K)}",
+    "where": "solution",
+    "kind": "MISMATCH (x1e-3)"
+   },
+   {
+    "n": 1778,
+    "ex": "T_{wc} = 725 - 3.75 \\times 10^{7} \\times \\frac{ 1.2\\times10^{-3} }{320} = 584.6\\,\\text{K}   [from shown: 584.375]",
+    "maxOff": 2.2500000000002274,
+    "gross": 406,
+    "tpl": "T_{wc} = {{Tmax}} - {{q:3}} \\times \\frac{ {{tmm}}\\times10^{-3} }{320} = {{Twc:4}}\\,\\text{K}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "coolant-rise",
+  "combos": 852,
+  "sampled": false,
+  "total": 972,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "fuel-as-coolant",
+  "combos": 441,
+  "sampled": false,
+  "total": 441,
+  "badVariants": 135,
+  "hits": [
+   {
+    "n": 135,
+    "ex": "\\Delta T = \\frac{\\dot Q}{\\dot m_f c_p} = \\frac{ 21.3\\times10^6}{ 126 \\times 2.1\\times10^3} = 80.0\\,\\text{K}   [from shown: 80.498866]",
+    "maxOff": 4.988662131519277,
+    "gross": 48,
+    "tpl": "\\Delta T = \\frac{\\dot Q}{\\dot m_f c_p} = \\frac{ {{Q:3}}\\times10^6}{ {{mf:3}} \\times {{cp}}\\times10^3} = {{dT:3}}\\,\\text{K}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "radiative-wall",
+  "combos": 76,
+  "sampled": false,
+  "total": 76,
+  "badVariants": 4,
+  "hits": [
+   {
+    "n": 4,
+    "ex": "T = \\left(\\frac{ 0.9\\times10^6}{ 0.8 \\times 5.67\\times10^{-8} }\\right)^{1/4} = 2110\\,\\text{K}   [from shown: 2110.5341]",
+    "maxOff": 0.5340631872632002,
+    "gross": 0,
+    "tpl": "T = \\left(\\frac{ {{q}}\\times10^6}{ {{eps}} \\times 5.67\\times10^{-8} }\\right)^{1/4} = {{T:4}}\\,\\text{K}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "pick-cooling",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ }
+]

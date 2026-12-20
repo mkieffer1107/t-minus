@@ -1,0 +1,125 @@
+
+== area-velocity  [expression]  1 variants  wrong variants: 0  ok
+  cover @solution: d\rho/\rho + dv/v + dA/A = 0
+      1.1 sym = num
+  cover @solution: d\rho/\rho = -M^2\,dv/v
+      1.1 sym = sym
+  cover @solution: \frac{dA}{A} = (M^2 - 1)\,\frac{dv}{v}
+      1.1 sym = sym
+
+== critical-back-pressure  [numeric]  1196 variants  wrong variants: 153
+  MISMATCH  153/1196  maxOff=0.90ulp gross=0  @solution
+      tpl: p^* = {{p0}} \times {{ratio:4}} = {{pstar:4}}\,\text{bar}
+      e.g. p^* = 162 \times 0.5645 = 91.44\,\text{bar}   [from shown: 91.449]
+  cover @prompt1: A tank of {{gas}} at 
+      1.1 sym = num
+  cover @prompt2: Gas ({{gas}}) flows from a reservoir at 
+      1.1 sym = num
+  cover @hint1: p^*/p_0 = \left(2/(\gamma + 1)\right)^{\gamma/(\gamma - 1)}
+      1.1 sym = sym
+  cover @solution: \gamma = {{g}}
+      1.1 sym = num
+  cover @solution: \frac{p^*}{p_0} = \left(\frac{2}{ {{g}} + 1}\right)^{ {{g}}/({{g}} - 1)} = {{ratio:4}}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: p^* = {{p0}} \times {{ratio:4}} = {{pstar:4}}\,\text{bar}
+      1.1 sym = expr · 1.2 expr = num
+
+== choked-mass-flow  [numeric]  60000 variants (sampled from 1011636)  wrong variants: 58064
+  MISMATCH  58064/60000  maxOff=11.19ulp gross=41130  @solution
+      tpl: \dot m = \Gamma\,\frac{p_0 A_t}{\sqrt{R T_0}} = {{Gam:3}} \times \frac{ {{pc}} \times 10^5 \times {{At:4}} }{\sqrt{ {{R:4}} \times {{Tc}} }} = {{mdot:4}}\,\text{kg/s}
+      e.g. \dot m = \Gamma\,\frac{p_0 A_t}{\sqrt{R T_0}} = 0.649 \times \frac{ 130 \times 10^5 \times 0.1195 }{\sqrt{ 369.5 \times 2800 }} = 990.1\,\text{kg/s}   [from shown: 991.21923]
+  cover @prompt: \gamma = 1.2
+      1.1 sym = num
+  cover @hint1: \Gamma(1.2) \approx 0.649
+      1.1 sym ≈ num
+  cover @hint1: R = 8{,}314.5/\mathcal{M}
+      1.1 sym = sym
+  cover @hint2: 1\,\text{bar} = 10^5\,\text{Pa}
+      1.1 num = expr
+  cover @solution: A_t = \pi \times {{Dt}}^2/4 = {{At:4}}\,\text{m}^2
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: R = 8{,}314.5/{{mm}} = {{R:4}}\,\text{J/(kg·K)}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: \dot m = \Gamma\,\frac{p_0 A_t}{\sqrt{R T_0}} = {{Gam:3}} \times \frac{ {{pc}} \times 10^5 \times {{At:4}} }{\sqrt{ {{R:4}} \times {{Tc}} }} = {{mdot:4}}\,\text
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== throat-size  [numeric]  19500 variants  wrong variants: 9123
+  MISMATCH  6641/19500  maxOff=1.68ulp gross=4  @solution
+      tpl: A_t = \frac{\dot m\sqrt{R T_0}}{\Gamma\,p_c} = \frac{ {{mdot:4}} \times 1{,}150}{0.649 \times {{pc}} \times 10^5} = {{At:3}}\,\text{m}^2
+      e.g. A_t = \frac{\dot m\sqrt{R T_0}}{\Gamma\,p_c} = \frac{ 103.4 \times 1{,}150}{0.649 \times 190 \times 10^5} = 0.00966\,\text{m}^2   [from shown: 0.0096431757]
+  MISMATCH  3640/19500  maxOff=0.78ulp gross=0  @solution
+      tpl: \dot m = \dfrac{ {{F}} \times 1000}{ {{isp}} \times 9.807} = {{mdot:4}}\,\text{kg/s}
+      e.g. \dot m = \dfrac{ 250 \times 1000}{ 310 \times 9.807} = 82.24\,\text{kg/s}   [from shown: 82.232244]
+  cover @prompt: I_{sp} = {{isp}}\,\text{s}
+      1.1 sym = num
+  cover @prompt: T_c = 3{,}500\,\text{K}
+      1.1 sym = num
+  cover @prompt: \mathcal{M} = 22\,\text{g/mol}
+      1.1 sym = num
+  cover @prompt: \gamma = 1.2
+      1.1 sym = num
+  cover @prompt: \Gamma = 0.649
+      1.1 sym = num
+  cover @hint1: \dot m = F/(I_{sp} g_0)
+      1.1 sym = sym
+  cover @solution: \dot m = \dfrac{ {{F}} \times 1000}{ {{isp}} \times 9.807} = {{mdot:4}}\,\text{kg/s}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: \dot m = \Gamma\,p_c A_t/\sqrt{R T_0}
+      1.1 sym = sym
+  cover @solution: R = 8{,}314.5/22 = 378\,\text{J/(kg·K)}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: \sqrt{R T_0} = \sqrt{378 \times 3{,}500} = 1{,}150\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: A_t = \frac{\dot m\sqrt{R T_0}}{\Gamma\,p_c} = \frac{ {{mdot:4}} \times 1{,}150}{0.649 \times {{pc}} \times 10^5} = {{At:3}}\,\text{m}^2
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: D_t = \sqrt{4A_t/\pi} = {{Dcm:3}}\,\text{cm}
+      1.1 sym = sym · 1.2 sym = num
+
+== why-the-throat  [self]  1 variants  wrong variants: 0  ok
+  cover @solution: dA/A = (M^2 - 1)\,dv/v
+      1.1 sym = sym
+  cover @solution: \dot m = \Gamma p_0 A_t/\sqrt{R T_0}
+      1.1 sym = sym
+  cover @rubric2: \dot m = \Gamma p_0 A_t/\sqrt{R T_0}
+      1.1 sym = sym
+  cover @rubric3: dA/A = (M^2 - 1)dv/v
+      1.1 sym = sym
+
+== area-ratio-for-mach  [numeric]  108 variants  wrong variants: 63
+  MISMATCH  63/108  maxOff=7.04ulp gross=37  @solution
+      tpl: \frac{A_e}{A_t} = \frac{ {{base:4}}^{\,{{ex:4}}} }{ {{M}} } = {{ar:4}}
+      e.g. \frac{A_e}{A_t} = \frac{ 2.173^{\,4.500} }{ 3.4 } = 9.674   [from shown: 9.6669584]
+  cover @prompt1: \gamma = {{g}}
+      1.1 sym = num
+  cover @prompt2: \gamma = {{g}}
+      1.1 sym = num
+  cover @solution: \dfrac{2}{ {{g}} + 1}\left(1 + \dfrac{ {{g}} - 1}{2} \times {{M}}^2\right) = {{base:4}}
+      1.1 expr = num
+  cover @solution: \dfrac{ {{g}} + 1}{2({{g}} - 1)} = {{ex:4}}
+      1.1 expr = num
+  cover @solution: \frac{A_e}{A_t} = \frac{ {{base:4}}^{\,{{ex:4}}} }{ {{M}} } = {{ar:4}}
+      1.1 sym = expr · 1.2 expr = num
+
+== chamber-pressure-and-exit  [numeric]  3300 variants  wrong variants: 964
+  MISMATCH (x1e-2)  906/3300  maxOff=4.50ulp gross=316  @solution
+      tpl: p_e = {{f}}\,\% \times {{pe:3}} = {{pe2:3}}\,\text{kPa}
+      e.g. p_e = 85\,\% \times 107 = 91.4\,\text{kPa}   [from shown: 90.95]
+  MISMATCH  99/3300  maxOff=0.61ulp gross=0  @solution
+      tpl: p_e = {{pc}} \times 100\,\text{kPa} / {{pr:4}} = {{pe:3}}\,\text{kPa}
+      e.g. p_e = 60 \times 100\,\text{kPa} / 100.4 = 59.7\,\text{kPa}   [from shown: 59.760956]
+  cover @prompt: \gamma = 1.2
+      1.1 sym = num
+  cover @solution: p_0/p = \left(1 + \tfrac{\gamma-1}{2}M^2\right)^{\gamma/(\gamma-1)}
+      1.1 sym = sym
+  cover @solution: (\gamma-1)/2 = 0.1
+      1.1 sym = num
+  cover @solution: \gamma/(\gamma-1) = 6
+      1.1 sym = num
+  cover @solution: \gamma = 1.2
+      1.1 sym = num
+  cover @solution: \frac{p_c}{p_e} = \left(1 + 0.1 \times {{Me}}^2\right)^6 = {{tr:4}}^6 = {{pr:4}}
+      1.1 sym = expr · 1.2 expr = expr · 1.3 expr = num
+  cover @solution: p_e = {{pc}} \times 100\,\text{kPa} / {{pr:4}} = {{pe:3}}\,\text{kPa}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: p_e = {{f}}\,\% \times {{pe:3}} = {{pe2:3}}\,\text{kPa}
+      1.1 sym = expr · 1.2 expr = num

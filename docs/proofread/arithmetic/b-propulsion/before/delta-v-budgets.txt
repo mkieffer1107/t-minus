@@ -1,0 +1,119 @@
+
+== vertical-burn  [numeric]  11452 variants  wrong variants: 3066
+  MISMATCH  3066/11452  maxOff=8.00ulp gross=142  @solution
+      tpl: v_\text{burnout} = {{ideal:4}} - {{loss:4}} = {{net:4}}\,\text{m/s}
+      e.g. v_\text{burnout} = 2256 - 1275 = 980.2\,\text{m/s}   [from shown: 981]
+  cover @prompt1: I_{sp} = {{isp}}\,\text{s}
+      1.1 sym = num
+  cover @prompt1: g = 9.81\,\text{m/s}^2
+      1.1 sym = num
+  cover @prompt2: I_{sp} = {{isp}}\,\text{s}
+      1.1 sym = num
+  cover @hint1: v_e = I_{sp}\,g_0
+      1.1 sym = sym
+  cover @solution: v_e = I_{sp}\,g_0 = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: v_e \ln({{ratio}}) = {{ideal:4}}\,\text{m/s}
+      1.1 sym = num
+  cover @solution: g\,t_b = 9.81 \times {{tb}} = {{loss:4}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: v_\text{burnout} = {{ideal:4}} - {{loss:4}} = {{net:4}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num
+
+== hover-time  [numeric]  21 variants  wrong variants: 1
+  MISMATCH  1/21  maxOff=0.55ulp gross=0  @solution
+      tpl: t = \frac{v_e}{g}\ln\frac{m_0}{m_f} = \frac{250 \times 9.807}{ {{g}} } \ln\frac{ {{m0}} }{ {{mf}} } = {{t:4}}\,\text{s}
+      e.g. t = \frac{v_e}{g}\ln\frac{m_0}{m_f} = \frac{250 \times 9.807}{ 3.71 } \ln\frac{ 2250 }{ 1450 } = 290.3\,\text{s}   [from shown: 290.35504]
+  cover @prompt: I_{sp} = 250\,\text{s}
+      1.1 sym = num
+  cover @prompt: g = {{g}}\,\text{m/s}^2
+      1.1 sym = num
+  cover @hint1: \dot m\,v_e = m g
+      1.1 sym = sym
+  cover @hint1: dm/dt = -m g / v_e
+      1.1 sym = sym
+  cover @solution: \dot m = -dm/dt
+      1.1 sym = sym
+  cover @solution: -\frac{dm}{dt}\,v_e = m g \qquad\Longrightarrow\qquad m(t) = m_0\,e^{-g t / v_e}
+      1.1 sym = sym · 2.1 sym = sym
+  cover @solution: dm/dt = -m/\tau
+      1.1 sym = sym
+  cover @solution: \tau = v_e/g
+      1.1 sym = sym
+  cover @solution: m = m_f
+      1.1 sym = sym
+  cover @solution: m_f = m_0\,e^{-gt/v_e}
+      1.1 sym = sym
+  cover @solution: t = \frac{v_e}{g}\ln\frac{m_0}{m_f} = \frac{250 \times 9.807}{ {{g}} } \ln\frac{ {{m0}} }{ {{mf}} } = {{t:4}}\,\text{s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: g = g_0
+      1.1 sym = sym
+
+== gravity-loss-symbolic  [expression]  1 variants  wrong variants: 0  ok
+  cover @prompt: g = g_0
+      1.1 sym = sym
+  cover @hint1: \dot m = F/v_e
+      1.1 sym = sym
+  cover @hint2: F = \psi\,m_0 g_0
+      1.1 sym = sym
+  cover @hint2: m_f = m_0/R
+      1.1 sym = sym
+  cover @solution: \dot m = F/v_e
+      1.1 sym = sym
+  cover @solution: m_f = m_0/R
+      1.1 sym = sym
+  cover @solution: F = \psi\,m_0 g_0
+      1.1 sym = sym
+  cover @solution: t_b = \frac{m_0 - m_f}{F/v_e} = \frac{m_0 (1 - 1/R)\,v_e}{\psi\,m_0 g_0} = \frac{v_e(1 - 1/R)}{\psi\,g_0}
+      1.1 sym = sym · 1.2 sym = sym · 1.3 sym = sym
+  cover @solution: g_0\,t_b = \frac{v_e\,(1 - 1/R)}{\psi}
+      1.1 sym = sym
+  cover @solution: \psi = 1
+      1.1 sym = num
+
+== why-not-high-twr  [self]  1 variants  wrong variants: 0  ok
+
+== rotation-gain  [numeric]  6 variants  wrong variants: 0  ok
+  cover @solution: v = 465.1 \times \cos({{lat}}°) = {{v:4}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num
+
+== leo-budget  [numeric]  56628 variants  wrong variants: 0  ok
+  cover @prompt: R_\oplus = 6{,}371\,\text{km}
+      1.1 sym = num
+  cover @prompt: \mu = 3.986 \times 10^{14}\,\text{m}^3/\text{s}^2
+      1.1 sym = num
+  cover @hint1: r = R_\oplus + z
+      1.1 sym = sym
+  cover @solution: v_\text{circ} = \sqrt{\mu/r}
+      1.1 sym = sym
+  cover @solution: r = (6{,}371 + {{z}})\,\text{km}
+      1.1 sym = expr
+  cover @solution: v = \sqrt{\frac{3.986\times10^{14}}{ ({{z}} + 6{,}371) \times 10^3 }} = {{vorb:4}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: 465.1\cos({{lat}}°) = {{rot:3}}\,\text{m/s}
+      1.1 expr = num
+  cover @solution: \Delta v = ({{vorb:4}} + {{grav}} + {{drag}} + {{steer}} - {{rot:3}})\,\text{m/s} = {{total:3}}\,\text{km/s}
+      1.1 sym = expr · 1.2 expr = num
+
+== map-to-propellant  [numeric]  124 variants  wrong variants: 38
+  MISMATCH  24/124  maxOff=0.89ulp gross=0  @solution
+      tpl: \frac{m_0}{m_f} = e^{ {{dv}}/{{ve:4}} } = {{ratio:4}}
+      e.g. \frac{m_0}{m_f} = e^{ 4200/3727 } = 3.087   [from shown: 3.086111]
+  MISMATCH  16/124  maxOff=0.63ulp gross=0  @solution
+      tpl: v_e = I_{sp}\,g_0 = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}
+      e.g. v_e = I_{sp}\,g_0 = 375 \times 9.807 = 3677\,\text{m/s}   [from shown: 3677.625]
+  MISMATCH (x1e2)  5/124  maxOff=0.53ulp gross=0  @solution
+      tpl: 1 - 1/{{ratio:4}} = {{frac:3}}\,\%
+      e.g. 1 - 1/2.472 = 59.6\,\%   [from shown: 59.546926]
+  cover @prompt: I_{sp} = {{isp}}\,\text{s}
+      1.1 sym = num
+  cover @hint2: 1 - m_f/m_0 = 1 - e^{-\Delta v/v_e}
+      1.1 sym = sym
+  cover @solution: v_e = I_{sp}\,g_0 = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: \Delta v = v_e\ln(m_0/m_f)
+      1.1 sym = sym
+  cover @solution: \frac{m_0}{m_f} = e^{ {{dv}}/{{ve:4}} } = {{ratio:4}}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: 1 - 1/{{ratio:4}} = {{frac:3}}\,\%
+      1.1 expr = num

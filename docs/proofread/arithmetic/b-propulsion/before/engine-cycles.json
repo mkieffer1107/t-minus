@@ -1,0 +1,106 @@
+[
+ {
+  "id": "tank-mass",
+  "combos": 66,
+  "sampled": false,
+  "total": 66,
+  "badVariants": 0,
+  "hits": [
+   {
+    "n": 1,
+    "ex": "1\\,\\text{bar} = 10^5\\,\\text{Pa}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "1\\,\\text{bar} = 10^5\\,\\text{Pa}",
+    "where": "solution",
+    "kind": "scaled x1e-5 [bar → Pa]"
+   }
+  ]
+ },
+ {
+  "id": "pump-power",
+  "combos": 8280,
+  "sampled": false,
+  "total": 8280,
+  "badVariants": 0,
+  "hits": [
+   {
+    "n": 1,
+    "ex": "1\\,\\text{bar} = 10^5\\,\\text{Pa}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "1\\,\\text{bar} = 10^5\\,\\text{Pa}",
+    "where": "solution",
+    "kind": "scaled x1e-5 [bar → Pa]"
+   },
+   {
+    "n": 8280,
+    "ex": "P = \\frac{\\dot m\\,\\Delta p}{\\rho\\,\\eta} = \\frac{ 50 \\times 100\\times10^5}{ 1141 \\times 0.65 } = 0.674\\,\\text{MW}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "P = \\frac{\\dot m\\,\\Delta p}{\\rho\\,\\eta} = \\frac{ {{mdot}} \\times {{dp}}\\times10^5}{ {{rho}} \\times {{eta}} } = {{P:3}}\\,\\text{MW}",
+    "where": "solution",
+    "kind": "scaled x1e-6 [ → MW]"
+   }
+  ]
+ },
+ {
+  "id": "gg-penalty",
+  "combos": 770,
+  "sampled": false,
+  "total": 770,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "expander-scaling",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "electric-battery",
+  "combos": 208,
+  "sampled": false,
+  "total": 208,
+  "badVariants": 66,
+  "hits": [
+   {
+    "n": 1,
+    "ex": "150\\,\\text{bar} = 1.5\\times10^7\\,\\text{Pa}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "150\\,\\text{bar} = 1.5\\times10^7\\,\\text{Pa}",
+    "where": "solution",
+    "kind": "scaled x1e5 [bar → Pa]"
+   },
+   {
+    "n": 66,
+    "ex": "E = \\frac{P\\,t}{0.9} = \\frac{ 1{,}380{,}000 \\times 300 }{0.9} = 4.62 \\times 10^{8}\\,\\text{J}   [from shown: 460000000]",
+    "maxOff": 2,
+    "gross": 5,
+    "tpl": "E = \\frac{P\\,t}{0.9} = \\frac{ {{P:3}} \\times {{t}} }{0.9} = {{E:3}}\\,\\text{J}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "rich-choice",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "turbine-drop",
+  "combos": 297,
+  "sampled": false,
+  "total": 297,
+  "badVariants": 0,
+  "hits": []
+ }
+]

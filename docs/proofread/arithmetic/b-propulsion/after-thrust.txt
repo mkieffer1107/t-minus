@@ -1,0 +1,19 @@
+
+== momentum-thrust  [numeric]  1425 variants  wrong variants: 0  ok
+
+== thrust-equation  [numeric]  60000 variants (sampled from 394485)  wrong variants: 0  ok
+
+== pushes-against  [self]  1 variants  wrong variants: 0  ok
+
+== exit-diameter-from-ratings  [numeric]  643 variants  wrong variants: 0  ok
+
+== thrust-vs-ambient  [expression]  1 variants  wrong variants: 0  ok
+
+== throttled-at-sea-level  [numeric]  33957 variants  wrong variants: 0  ok
+
+== effective-exhaust-velocity  [numeric]  5879 variants  wrong variants: 0  ok
+
+== burn-duration  [numeric]  41528 variants  wrong variants: 573
+  MISMATCH  573/41528  maxOff=0.53ulp gross=0  @solution
+      tpl: t = \frac{m_p}{\dot m} = \frac{ {{mp}} \times 1000 }{ {{mdot:6}} } = {{t}}\,\text{s}
+      e.g. t = \frac{m_p}{\dot m} = \frac{ 130 \times 1000 }{ 1311.48 } = 99.13\,\text{s}   [from shown: 99.124653]

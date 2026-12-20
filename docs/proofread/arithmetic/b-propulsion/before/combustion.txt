@@ -1,0 +1,85 @@
+
+== stoich-hydrocarbon  [numeric]  5 variants  wrong variants: 0  ok
+  cover @solution: n + m/4 = {{n}} + {{m}}/4 = {{nO2}}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: {{nO2}} \times 32.00 = {{mox}}\,\text{g}
+      1.1 expr = num
+  cover @solution: 12.01 \times {{n}} + 1.008 \times {{m}} = {{mfu}}\,\text{g}
+      1.1 expr = num
+  cover @solution: r_{st} = \frac{ {{mox}} }{ {{mfu}} } = {{rst:3}}
+      1.1 sym = expr · 1.2 expr = num
+
+== flow-split  [numeric]  3 variants  wrong variants: 0  ok
+  cover @solution: \dot m = (1+r)\,\dot m_f
+      1.1 sym = sym
+  cover @solution: \dot m_f = \frac{ {{mdot}} }{1 + {{r}}} = {{mf:3}}\,\text{kg/s}
+      1.1 sym = expr · 1.2 expr = num
+
+== rich-gain  [numeric]  3 variants  wrong variants: 1
+  MISMATCH  1/3  maxOff=0.52ulp gross=0  @solution
+      tpl: \frac{v_{e,2}}{v_{e,1}} = \sqrt{\frac{ {{q2:4}} }{ {{q1:4}} }} = {{ratio:4}}
+      e.g. \frac{v_{e,2}}{v_{e,1}} = \sqrt{\frac{ 162.7 }{ 146.6 }} = 1.054   [from shown: 1.0534812]
+  cover @prompt: T_c = {{T1}}\,\text{K}
+      1.1 sym = num
+  cover @prompt: \mathcal{M} = {{M1}}\,\text{g/mol}
+      1.1 sym = num
+  cover @prompt: T_c = {{T2}}\,\text{K}
+      1.1 sym = num
+  cover @prompt: \mathcal{M} = {{M2}}\,\text{g/mol}
+      1.1 sym = num
+  cover @solution: \frac{T_c}{\mathcal{M}}\bigg|_{st} = \frac{ {{T1}} }{ {{M1}} } = {{q1:4}}, \qquad \frac{T_c}{\mathcal{M}}\bigg|_{ {{r2}} } = \frac{ {{T2}} }{ {{M2}} } = {{q2:4}
+      1.1 sym = expr · 1.2 expr = num · 2.1 sym = expr · 2.2 expr = num
+  cover @solution: \frac{v_{e,2}}{v_{e,1}} = \sqrt{\frac{ {{q2:4}} }{ {{q1:4}} }} = {{ratio:4}}
+      1.1 sym = expr · 1.2 expr = num
+
+== why-not-stoich  [self]  1 variants  wrong variants: 0  ok
+
+== volume-ratio  [expression]  1 variants  wrong variants: 0  ok
+  cover @solution: V_f = m_p/\big((1+r)\,\rho_f\big)
+      1.1 sym = sym
+  cover @solution: V_{ox} = r\,m_p/\big((1+r)\,\rho_{ox}\big)
+      1.1 sym = sym
+  cover @solution: \frac{V_f}{V_{ox}} = \frac{1/\rho_f}{r/\rho_{ox}} = \frac{\rho_{ox}}{r\,\rho_f}
+      1.1 sym = sym · 1.2 sym = sym
+
+== tank-volume  [numeric]  108 variants  wrong variants: 48
+  MISMATCH  31/108  maxOff=1.48ulp gross=0  @solution
+      tpl: V_f = {{mfu:4}}/{{rf}} = {{vf:4}}\,\text{m}^3
+      e.g. V_f = 19{,}570/423 = 46.25\,\text{m}^3   [from shown: 46.264775]
+  MISMATCH  26/108  maxOff=3.77ulp gross=6  @solution
+      tpl: V_{ox} = {{mox:4}}/1141 = {{vox:4}}\,\text{m}^3
+      e.g. V_{ox} = 101{,}700/1141 = 89.17\,\text{m}^3   [from shown: 89.13234]
+  cover @solution: {{mp}}\,\text{t}/(1+{{r}}) = {{mfu:4}}\,\text{kg}
+      1.1 expr = num
+  cover @solution: V_f = {{mfu:4}}/{{rf}} = {{vf:4}}\,\text{m}^3
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: V_{ox} = {{mox:4}}/1141 = {{vox:4}}\,\text{m}^3
+      1.1 sym = expr · 1.2 expr = num
+
+== fixed-volume-dv  [numeric]  221 variants  wrong variants: 221
+  MISMATCH  186/221  maxOff=12.47ulp gross=155  @solution
+      tpl: \Delta v_5 = 456 \times 9.807 \times \ln\frac{ {{mf}} + {{mp5:4}} }{ {{mf}} } = {{dv5:5}}\,\text{m/s}
+      e.g. \Delta v_5 = 456 \times 9.807 \times \ln\frac{ 4 + 16.25 }{ 4 } = 7251.7\,\text{m/s}   [from shown: 7252.9469]
+  MISMATCH  204/221  maxOff=13.30ulp gross=165  @solution
+      tpl: \Delta v_6 = 453 \times 9.807 \times \ln\frac{ {{mf}} + {{mp6:4}} }{ {{mf}} } = {{dv6:5}}\,\text{m/s}
+      e.g. \Delta v_6 = 453 \times 9.807 \times \ln\frac{ 4.5 + 14.48 }{ 4.5 } = 6392.9\,\text{m/s}   [from shown: 6394.2297]
+  cover @prompt: I_{sp} = 456\,\text{s}
+      1.1 sym = num
+  cover @prompt: g_0 = 9.807\,\text{m/s}^2
+      1.1 sym = num
+  cover @hint2: \Delta v = I_{sp}\,g_0 \ln\big((m_f + m_p)/m_f\big)
+      1.1 sym = sym
+  cover @solution: \rho_{bulk} = (1+r)/(r/\rho_{ox} + 1/\rho_f)
+      1.1 sym = sym
+  cover @solution: \rho_5 = \frac{6}{5/1141 + 1/71} = {{rho5:4}}\,\text{kg/m}^3, \qquad \rho_6 = \frac{7}{6/1141 + 1/71} = {{rho6:4}}\,\text{kg/m}^3
+      1.1 sym = expr · 1.2 expr = num · 2.1 sym = expr · 2.2 expr = num
+  cover @solution: m_{p,5} = {{mp5:4}}\,\text{t}
+      1.1 sym = num
+  cover @solution: m_{p,6} = {{mp6:4}}\,\text{t}
+      1.1 sym = num
+  cover @solution: \Delta v = I_{sp}\,g_0 \ln(m_0/m_f)
+      1.1 sym = sym
+  cover @solution: \Delta v_5 = 456 \times 9.807 \times \ln\frac{ {{mf}} + {{mp5:4}} }{ {{mf}} } = {{dv5:5}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: \Delta v_6 = 453 \times 9.807 \times \ln\frac{ {{mf}} + {{mp6:4}} }{ {{mf}} } = {{dv6:5}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num

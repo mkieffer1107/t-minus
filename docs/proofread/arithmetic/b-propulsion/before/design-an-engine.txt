@@ -1,0 +1,122 @@
+
+== cstar-from-gas  [numeric]  3 variants  wrong variants: 1
+  MISMATCH  1/3  maxOff=0.55ulp gross=0  @solution
+      tpl: \Gamma = \sqrt{ {{g}} } \times \left(\frac{2}{ {{g}} + 1}\right)^{ {{ex:4}} } = {{Gam:4}}
+      e.g. \Gamma = \sqrt{ 1.128 } \times \left(\frac{2}{ 1.128 + 1}\right)^{ 8.313 } = 0.6342   [from shown: 0.63414533]
+  cover @prompt: = {{of}}
+      1.1 sym = num
+  cover @prompt: T_c = {{T}}\,\text{K}
+      1.1 sym = num
+  cover @prompt: \mathcal{M} = {{Mw}}\,\text{g/mol}
+      1.1 sym = num
+  cover @prompt: \gamma = {{g}}
+      1.1 sym = num
+  cover @hint1: R = 8314.5/\mathcal{M}
+      1.1 sym = sym
+  cover @hint2: \Gamma = \sqrt{\gamma}\,\big(2/(\gamma+1)\big)^{(\gamma+1)/(2(\gamma-1))}
+      1.1 sym = sym
+  cover @solution: c^* = \sqrt{R\,T_c}/\Gamma
+      1.1 sym = sym
+  cover @solution: R = 8314.5/{{Mw}} = {{R:4}}\,\text{J/(kg·K)}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: (\gamma+1)/(2(\gamma-1)) = {{ex:4}}
+      1.1 sym = num
+  cover @solution: \Gamma = \sqrt{ {{g}} } \times \left(\frac{2}{ {{g}} + 1}\right)^{ {{ex:4}} } = {{Gam:4}}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: c^* = \frac{\sqrt{ {{R:4}} \times {{T}} }}{ {{Gam:4}} } = {{cs:4}}\,\text{m/s}
+      1.1 sym = expr · 1.2 expr = num
+
+== isp-from-cstar-cf  [numeric]  506 variants  wrong variants: 70
+  MISMATCH  70/506  maxOff=0.63ulp gross=0  @solution
+      tpl: I_{sp} = \frac{c^* C_F}{g_0} = \frac{ {{cs}} \times {{cf}} }{9.807} = {{isp:4}}\,\text{s}
+      e.g. I_{sp} = \frac{c^* C_F}{g_0} = \frac{ 1830 \times 1.99 }{9.807} = 371.4\,\text{s}   [from shown: 371.3368]
+  cover @prompt1: c^* = {{cs}}\,\text{m/s}
+      1.1 sym = num
+  cover @prompt1: C_F = {{cf}}
+      1.1 sym = num
+  cover @prompt2: c^* = {{cs}}\,\text{m/s}
+      1.1 sym = num
+  cover @prompt2: C_F = {{cf}}
+      1.1 sym = num
+  cover @solution: I_{sp} = \frac{c^* C_F}{g_0} = \frac{ {{cs}} \times {{cf}} }{9.807} = {{isp:4}}\,\text{s}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== exit-diameter  [numeric]  899 variants  wrong variants: 0  ok
+  cover @solution: A_e = \varepsilon A_t
+      1.1 sym = sym
+  cover @solution: D_e = D_t\sqrt{\varepsilon} = {{Dt}}\,\text{cm} \times \sqrt{ {{eps}} } = {{De:3}}\,\text{m}
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+
+== throat-size  [numeric]  60000 variants (sampled from 158907)  wrong variants: 0  ok
+  cover @prompt: p_c = {{pc}}\,\text{bar}
+      1.1 sym = num
+  cover @prompt: C_F = {{cf}}
+      1.1 sym = num
+  cover @prompt: c^* = {{cs}}\,\text{m/s}
+      1.1 sym = num
+  cover @hint1: F = C_F\,p_c\,A_t
+      1.1 sym = sym
+  cover @hint1: 1\,\text{bar} = 10^5\,\text{Pa}
+      1.1 num = expr
+  cover @hint2: D_t = \sqrt{4A_t/\pi}
+      1.1 sym = sym
+  cover @solution: F = C_F\,p_c\,A_t
+      1.1 sym = sym
+  cover @solution: A_t = \frac{F}{C_F\,p_c} = \frac{ {{F}}\times10^3 }{ {{cf}} \times {{pc}}\times10^5 } = {{At:4}}\,\text{m}^2
+      1.1 sym = sym · 1.2 sym = expr · 1.3 expr = num
+  cover @solution: D_t = \sqrt{\frac{4 A_t}{\pi}} = {{Dt:3}}\,\text{m} = {{Dtcm:3}}\,\text{cm}
+      1.1 sym = sym · 1.2 sym = num · 1.3 num = num
+  cover @solution: \dot m = p_c A_t / c^* = {{mdot:4}}\,\text{kg/s}
+      1.1 sym = sym · 1.2 sym = num
+
+== sea-level-isp-calc  [numeric]  92 variants  wrong variants: 44
+  MISMATCH  42/92  maxOff=1.46ulp gross=0  @solution
+      tpl: I_{sp,SL} = \frac{ {{cs}} \times {{cfs:4}} }{9.807} = {{isps:4}}\,\text{s}
+      e.g. I_{sp,SL} = \frac{ 1842 \times 1.819 }{9.807} = 341.8\,\text{s}   [from shown: 341.65372]
+  MISMATCH  5/92  maxOff=0.67ulp gross=0  @solution
+      tpl: \varepsilon\,p_a/p_c = {{eps}} \times 1.013/{{pc}} = {{pen:3}}
+      e.g. \varepsilon\,p_a/p_c = 20 \times 1.013/300 = 0.0676   [from shown: 0.067533333]
+  cover @prompt: c^* = {{cs}}\,\text{m/s}
+      1.1 sym = num
+  cover @prompt: \varepsilon = {{eps}}
+      1.1 sym = num
+  cover @prompt: p_c = {{pc}}\,\text{bar}
+      1.1 sym = num
+  cover @hint1: C_{F,SL} = C_{F,vac} - \varepsilon\,p_a/p_c
+      1.1 sym = sym
+  cover @hint1: p_a = 1.013\,\text{bar}
+      1.1 sym = num
+  cover @solution: \varepsilon\,p_a/p_c = {{eps}} \times 1.013/{{pc}} = {{pen:3}}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: C_{F,SL} = {{cfv}} - {{pen:3}} = {{cfs:4}}
+      1.1 sym = expr · 1.2 expr = num
+  cover @solution: I_{sp,SL} = \frac{ {{cs}} \times {{cfs:4}} }{9.807} = {{isps:4}}\,\text{s}
+      1.1 sym = expr · 1.2 expr = num
+
+== min-pc-for-attached  [numeric]  5 variants  wrong variants: 0  ok
+  cover @prompt: \gamma = 1.128
+      1.1 sym = num
+  cover @prompt: \varepsilon = {{eps}}
+      1.1 sym = num
+  cover @prompt: p_e/p_c = {{pr}}
+      1.1 sym = num
+  cover @prompt: p_a = 1.013\,\text{bar}
+      1.1 sym = num
+  cover @solution: p_e = {{pr}}\,p_c
+      1.1 sym = sym
+  cover @solution: p_c \geq \frac{0.4 \times 1.013}{ {{pr}} } = {{pmin:3}}\,\text{bar}
+      1.2 expr = num
+
+== design-review  [self]  1 variants  wrong variants: 0  ok
+  cover @solution: p_c = 250\,\text{bar}
+      1.1 sym = num
+  cover @solution: \varepsilon = 29
+      1.1 sym = num
+  cover @solution: p_e \approx p_a
+      1.1 sym ≈ sym
+  cover @solution: \varepsilon = 60
+      1.1 sym = num
+  cover @solution: \varepsilon = 43
+      1.1 sym = num
+  cover @rubric3: p_e = p_a
+      1.1 sym = sym

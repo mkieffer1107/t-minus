@@ -1,0 +1,161 @@
+[
+ {
+  "id": "injector-stiffness",
+  "combos": 154,
+  "sampled": false,
+  "total": 154,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "hover-check",
+  "combos": 21,
+  "sampled": false,
+  "total": 22,
+  "badVariants": 10,
+  "hits": [
+   {
+    "n": 21,
+    "ex": "F_{min} = 40\\% \\times 845\\,\\text{kN} = 338{,}000\\,\\text{N}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "F_{min} = {{thr}}\\% \\times {{Fmax}}\\,\\text{kN} = {{Fmin:4}}\\,\\text{N}",
+    "where": "solution",
+    "kind": "scaled x1e1 [% kN → N]"
+   },
+   {
+    "n": 10,
+    "ex": "a = \\frac{F_{min} - W}{m} = \\frac{ 12{,}000 - 11{,}890 }{ 1212 } = 0.0943\\,\\text{m/s}^2   [from shown: 0.090759076]",
+    "maxOff": 35.40924092409234,
+    "gross": 6,
+    "tpl": "a = \\frac{F_{min} - W}{m} = \\frac{ {{Fmin:4}} - {{W:4}} }{ {{mkg}} } = {{acc:3}}\\,\\text{m/s}^2",
+    "where": "solution",
+    "kind": "MISMATCH"
+   },
+   {
+    "n": 1,
+    "ex": "W = 1320 \\times 9.807 = 12{,}940\\,\\text{N}   [from shown: 12945.24]",
+    "maxOff": 0.5239999999999781,
+    "gross": 0,
+    "tpl": "W = {{mkg}} \\times 9.807 = {{W:4}}\\,\\text{N}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "gimbal-torque",
+  "combos": 105,
+  "sampled": false,
+  "total": 105,
+  "badVariants": 43,
+  "hits": [
+   {
+    "n": 105,
+    "ex": "F = 40\\% \\times 30\\,\\text{kN} = 12{,}000\\,\\text{N}",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "F = {{thr}}\\% \\times 30\\,\\text{kN} = {{F}}\\,\\text{N}",
+    "where": "solution",
+    "kind": "scaled x1e1 [% kN → N]"
+   },
+   {
+    "n": 43,
+    "ex": "\\tau = F\\,l\\sin\\delta = 1254 \\times 3 = 3763\\,\\text{N·m}   [from shown: 3762]",
+    "maxOff": 1,
+    "gross": 0,
+    "tpl": "\\tau = F\\,l\\sin\\delta = {{Fs:4}} \\times {{l}} = {{tau:4}}\\,\\text{N·m}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "gimbal-pitch-accel",
+  "combos": 504,
+  "sampled": false,
+  "total": 504,
+  "badVariants": 7,
+  "hits": [
+   {
+    "n": 504,
+    "ex": "\\ddot\\theta = \\frac{\\tau}{I} = \\frac{ 314.2 }{ 7000 } = 0.0449\\,\\text{rad/s}^2 = 2.57\\,°/\\text{s}^2",
+    "maxOff": 0,
+    "gross": 0,
+    "tpl": "\\ddot\\theta = \\frac{\\tau}{I} = \\frac{ {{tau:4}} }{ {{I}} } = {{alpha:3}}\\,\\text{rad/s}^2 = {{adeg:3}}\\,°/\\text{s}^2",
+    "where": "solution",
+    "kind": "PARSEFAIL"
+   },
+   {
+    "n": 7,
+    "ex": "\\ddot\\theta = \\frac{\\tau}{I} = \\frac{ 1256 }{ 7500 } = 0.168\\,\\text{rad/s}^2 = 9.60\\,°/\\text{s}^2   [from shown: 0.16746667]",
+    "maxOff": 0.5333333333333301,
+    "gross": 0,
+    "tpl": "\\ddot\\theta = \\frac{\\tau}{I} = \\frac{ {{tau:4}} }{ {{I}} } = {{alpha:3}}\\,\\text{rad/s}^2 = {{adeg:3}}\\,°/\\text{s}^2",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "gimbal-axial-loss",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ },
+ {
+  "id": "differential-equivalent",
+  "combos": 1330,
+  "sampled": false,
+  "total": 1656,
+  "badVariants": 1330,
+  "hits": [
+   {
+    "n": 1330,
+    "ex": "\\delta = 0.5° = 0.00873\\,\\text{rad}",
+    "maxOff": 372.99999999999994,
+    "gross": 1330,
+    "tpl": "\\delta = {{d}}° = {{dr:3}}\\,\\text{rad}",
+    "where": "solution",
+    "kind": "MISMATCH num=num (x1e-2)"
+   },
+   {
+    "n": 426,
+    "ex": "\\frac{\\Delta F}{F} = \\frac{2\\delta l}{y} = \\frac{2 \\times 0.0175 \\times 28 }{ 1.2 } = 0.814   [from shown: 0.81666667]",
+    "maxOff": 2.666666666666817,
+    "gross": 53,
+    "tpl": "\\frac{\\Delta F}{F} = \\frac{2\\delta l}{y} = \\frac{2 \\times {{dr:3}} \\times {{l}} }{ {{y}} } = {{frac:3}}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "ullage-settling-time",
+  "combos": 8073,
+  "sampled": false,
+  "total": 8073,
+  "badVariants": 795,
+  "hits": [
+   {
+    "n": 795,
+    "ex": "t = \\sqrt{\\frac{2L}{a}} = \\sqrt{\\frac{2 \\times 5.5 }{ 0.113 }} = 9.89\\,\\text{s}   [from shown: 9.8663637]",
+    "maxOff": 2.3636295809746244,
+    "gross": 53,
+    "tpl": "t = \\sqrt{\\frac{2L}{a}} = \\sqrt{\\frac{2 \\times {{L}} }{ {{a:3}} }} = {{t:3}}\\,\\text{s}",
+    "where": "solution",
+    "kind": "MISMATCH"
+   }
+  ]
+ },
+ {
+  "id": "landing-engine-demands",
+  "combos": 1,
+  "sampled": false,
+  "total": 1,
+  "badVariants": 0,
+  "hits": []
+ }
+]

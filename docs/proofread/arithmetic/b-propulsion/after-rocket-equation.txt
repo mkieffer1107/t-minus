@@ -1,0 +1,14 @@
+
+== dv-from-masses  [numeric]  4641 variants  wrong variants: 0  ok
+
+== propellant-for-dv  [numeric]  9367 variants  wrong variants: 13
+  MISMATCH  13/9367  maxOff=0.51ulp gross=0  @solution
+      tpl: m_0 = {{ratio:6}} \times {{mf}} = {{m0:.2f}}\,\text{t}
+      e.g. m_0 = 4.87117 \times 30 = 146.13\,\text{t}   [from shown: 146.1351]
+
+== half-dv-propellant  [numeric]  9 variants  wrong variants: 0  ok
+  PARSEFAIL  9/9  maxOff=0.00ulp gross=0  @solution
+      tpl: \frac{\text{burned}}{\text{total}} = \frac{1 - {{mid:4}}}{1 - 1/{{r}}} = {{frac:3}} \approx {{pct:3}}\,\%
+      e.g. \frac{\text{burned}}{\text{total}} = \frac{1 - 0.5000}{1 - 1/4} = 0.667 \approx 66.7\,\%
+
+== stage-with-payload  [numeric]  60000 variants (sampled from 100464)  wrong variants: 0  ok

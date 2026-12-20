@@ -1,0 +1,132 @@
+== heat-transfer-modes
+conduction-wall: 781/15200  e.g. \frac{ 20 }{ 0.005 } = 80{,}000   [from shown: 4000]
+conduction-wall: 840/15200  e.g. \frac{ 20 }{ 0.01 } = 40{,}000   [from shown: 2000]
+conduction-wall: 261/15200  e.g. \frac{ 20 }{ 0.045 } = 8889   [from shown: 444.44444]
+conduction-wall: 315/15200  e.g. \frac{ 20 }{ 0.05 } = 8000   [from shown: 400]
+conduction-wall: 1045/15200  e.g. \frac{ 30 }{ 0.005 } = 120{,}000   [from shown: 6000]
+conduction-wall: 1043/15200  e.g. \frac{ 60 }{ 0.01 } = 120{,}000   [from shown: 6000]
+conduction-wall: 1362/15200  e.g. \frac{ 100 }{ 0.005 } = 400{,}000   [from shown: 20000]
+conduction-wall: 1419/15200  e.g. \frac{ 100 }{ 0.01 } = 200{,}000   [from shown: 10000]
+conduction-wall: 845/15200  e.g. \frac{ 100 }{ 0.025 } = 80{,}000   [from shown: 4000]
+conduction-wall: 950/15200  e.g. \frac{ 100 }{ 0.03 } = 66{,}670   [from shown: 3333.3333]
+conduction-wall: 885/15200  e.g. \frac{ 130 }{ 0.005 } = 1{,}040{,}000   [from shown: 26000]
+conduction-wall: 245/15200  e.g. \frac{ 90 }{ 0.005 } = 1{,}080{,}000   [from shown: 18000]
+conduction-wall: 738/15200  e.g. \frac{ 170 }{ 0.01 } = 1{,}020{,}000   [from shown: 17000]
+conduction-wall: 128/15200  e.g. \frac{ 90 }{ 0.01 } = 1{,}080{,}000   [from shown: 9000]
+conduction-wall: 18/15200  e.g. \frac{ 200 }{ 0.005 } = 1.04 \times 10^{7}   [from shown: 40000]
+conduction-wall: 20/15200  e.g. \frac{ 180 }{ 0.005 } = 1.008 \times 10^{7}   [from shown: 36000]
+conduction-wall: 3/15200  e.g. \frac{ 200 }{ 0.005 } = 1.2 \times 10^{7}   [from shown: 40000]
+conduction-wall: 63/15200  e.g. \frac{ 20 }{ 0.02 } = 750   [from shown: 1000]
+conduction-wall: 135/15200  e.g. \frac{ 20 }{ 0.025 } = 600   [from shown: 800]
+conduction-wall: 9/15200  e.g. \frac{ 20 }{ 0.035 } = 428.6   [from shown: 571.42857]
+conduction-wall: 20/15200  e.g. \frac{ 30 }{ 0.04 } = 562.5   [from shown: 750]
+conduction-wall: 125/15200  e.g. \frac{ 100 }{ 0.01 } = 7500   [from shown: 10000]
+conduction-wall: 109/15200  e.g. \frac{ 100 }{ 0.015 } = 5000   [from shown: 6666.6667]
+conduction-wall: 46/15200  e.g. \frac{ 20 }{ 0.005 } = 6   [from shown: 4000]
+conduction-wall: 57/15200  e.g. \frac{ 20 }{ 0.01 } = 3   [from shown: 2000]
+conduction-wall: 72/15200  e.g. \frac{ 20 }{ 0.02 } = 1.5   [from shown: 1000]
+conduction-wall: 22/15200  e.g. \frac{ 20 }{ 0.025 } = 1.2   [from shown: 800]
+conduction-wall: 2/15200  e.g. \frac{ 20 }{ 0.035 } = 0.8571   [from shown: 571.42857]
+conduction-wall: 19/15200  e.g. \frac{ 20 }{ 0.04 } = 0.75   [from shown: 500]
+conduction-wall: 54/15200  e.g. \frac{ 30 }{ 0.035 } = 1.286   [from shown: 857.14286]
+conduction-wall: 10/15200  e.g. \frac{ 30 }{ 0.04 } = 1.125   [from shown: 750]
+conduction-wall: 304/15200  e.g. \frac{ 40 }{ 0.005 } = 12   [from shown: 8000]
+conduction-wall: 193/15200  e.g. \frac{ 70 }{ 0.01 } = 10.5   [from shown: 7000]
+conduction-wall: 288/15200  e.g. \frac{ 80 }{ 0.01 } = 12   [from shown: 8000]
+conduction-wall: 257/15200  e.g. \frac{ 100 }{ 0.005 } = 30   [from shown: 20000]
+conduction-wall: 296/15200  e.g. \frac{ 100 }{ 0.01 } = 15   [from shown: 10000]
+conduction-wall: 24/15200  e.g. \frac{ 100 }{ 0.02 } = 7.5   [from shown: 5000]
+conduction-wall: 7/15200  e.g. \frac{ 100 }{ 0.025 } = 6   [from shown: 4000]
+conduction-wall: 13/15200  e.g. \frac{ 100 }{ 0.03 } = 5   [from shown: 3333.3333]
+conduction-wall: 24/15200  e.g. \frac{ 100 }{ 0.035 } = 4.286   [from shown: 2857.1429]
+conduction-wall: 7/15200  e.g. \frac{ 100 }{ 0.04 } = 3.75   [from shown: 2500]
+conduction-wall: 237/15200  e.g. \frac{ 110 }{ 0.01 } = 16.5   [from shown: 11000]
+conduction-wall: 5/15200  e.g. \frac{ 110 }{ 0.025 } = 6.6   [from shown: 4400]
+conduction-wall: 5/15200  e.g. \frac{ 110 }{ 0.04 } = 4.125   [from shown: 2750]
+conduction-wall: 104/15200  e.g. \frac{ 150 }{ 0.02 } = 11.25   [from shown: 7500]
+conduction-wall: 68/15200  e.g. \frac{ 170 }{ 0.025 } = 10.2   [from shown: 6800]
+conduction-wall: 89/15200  e.g. \frac{ 90 }{ 0.025 } = 10.8   [from shown: 3600]
+conduction-wall: 213/15200  e.g. \frac{ 120 }{ 0.035 } = 10.29   [from shown: 3428.5714]
+conduction-wall: 397/15200  e.g. \frac{ 170 }{ 0.005 } = 102   [from shown: 34000]
+conduction-wall: 88/15200  e.g. \frac{ 50 }{ 0.02 } = 11.25   [from shown: 2500]
+conduction-wall: 140/15200  e.g. \frac{ 80 }{ 0.035 } = 10.29   [from shown: 2285.7143]
+conduction-wall: 280/15200  e.g. \frac{ 170 }{ 0.01 } = 102   [from shown: 17000]
+conduction-wall: 129/15200  e.g. \frac{ 150 }{ 0.01 } = 112.5   [from shown: 15000]
+conduction-wall: 110/15200  e.g. \frac{ 190 }{ 0.025 } = 102.6   [from shown: 7600]
+convection-surface-temp: ok (429 combos)
+radiated-power: ok (9500 combos)
+h-radiation: ok (1 combos)
+you-radiate: ok (180 combos)
+mode-comparison: ok (1 combos)
+radiation-vs-conduction: ok (90 combos)
+== thermal-circuits
+parallel-paths: ok (3087 combos)
+layered-wall-flux: ok (108 combos)
+outer-surface-temp: ok (24 combos)
+box-on-plate: 8809/13746  e.g. 20\times0.500 = 15.0   [from shown: 10]
+box-on-plate: 250/13746  e.g. 20\times0.333 = 6.67   [from shown: 6.66]
+box-on-plate: 121/13746  e.g. 20\times0.0909 = 6.82   [from shown: 1.818]
+box-on-plate: 535/13746  e.g. 20\times0.0909 = 11.8   [from shown: 1.818]
+box-on-plate: 1758/13746  e.g. 20\times1.00 = 25.0   [from shown: 20]
+box-on-plate: 317/13746  e.g. 20\times4.00 = 105   [from shown: 80]
+tau-expression: ok (1 combos)
+cooldown-time: ok (13230 combos)
+analogy-self: ok (1 combos)
+biot-check: ok (228 combos)
+== radiation-space
+coating-self: ok (1 combos)
+sphere-equilibrium: ok (1024 combos)
+sphere-expression: ok (1 combos)
+shape-equilibrium: ok (1024 combos)
+how-far-out: ok (27 combos)
+alpha-over-eps: ok (24 combos)
+planet-albedo: ok (3 combos)
+== radiators-heat-rejection
+radiator-area: 12/8640  e.g. \frac{ 5\times10^3 }{ 180.5 } = 27.71   [from shown: 27.700831]
+radiator-area: 23/8640  e.g. \frac{ 5\times10^3 }{ 557.7 } = 8.966   [from shown: 8.9653936]
+radiator-area: 33/8640  e.g. \frac{ 5\times10^3 }{ 1011 } = 4.947   [from shown: 4.9455984]
+radiator-area: 357/8640  e.g. \frac{ 10\times10^3 }{ 244.0 } = 40.99   [from shown: 40.983607]
+radiator-area: 48/8640  e.g. \frac{ 10\times10^3 }{ 1011 } = 9.893   [from shown: 9.8911968]
+radiator-area: 550/8640  e.g. \frac{ 15\times10^3 }{ 1130 } = 13.28   [from shown: 13.274336]
+radiator-area: 185/8640  e.g. \frac{ 25\times10^3 }{ 232.0 } = 107.7   [from shown: 107.75862]
+radiator-area: 668/8640  e.g. \frac{ 100\times10^3 }{ 244.0 } = 409.9   [from shown: 409.83607]
+radiator-area: 259/8640  e.g. \frac{ 100\times10^3 }{ 1011 } = 98.93   [from shown: 98.911968]
+radiator-area: 218/8640  e.g. \frac{ 110\times10^3 }{ 1009 } = 109.1   [from shown: 109.01883]
+radiator-area: 2/8640  e.g. \frac{ 195\times10^3 }{ 180.5 } = 1081   [from shown: 1080.3324]
+temperature-leverage: ok (104 combos)
+radiator-temperature: ok (180 combos)
+warm-sink-penalty: ok (21 combos)
+loop-flow: ok (50 combos)
+datacentre-radiator: ok (560 combos)
+radiator-vs-array: ok (24 combos)
+orbit-cooling-self: ok (1 combos)
+== cryogenics
+boiloff-rate: ok (60 combos)
+foam-ground-boiloff: ok (456 combos)
+mli-flux: ok (216 combos)
+subcool-gain: ok (80 combos)
+chilldown-propellant: ok (20 combos)
+fraction-per-day: ok (189 combos)
+zbo-power: 14/120  e.g. \frac{ 20 }{ 0.0429 } = 466.7   [from shown: 466.20047]
+zbo-power: 12/120  e.g. \frac{ 20 }{ 0.107 } = 186.7   [from shown: 186.91589]
+zbo-power: 8/120  e.g. \frac{ 80 }{ 0.0429 } = 1867   [from shown: 1864.8019]
+zbo-power: 24/120  e.g. \frac{ 100 }{ 0.0429 } = 2333   [from shown: 2331.0023]
+zbo-power: 5/120  e.g. \frac{ 100 }{ 0.107 } = 933.3   [from shown: 934.57944]
+zbo-power: 10/120  e.g. \frac{ 140 }{ 0.107 } = 1307   [from shown: 1308.4112]
+zbo-power: 4/120  e.g. \frac{ 140 }{ 0.0107 } = 13{,}070   [from shown: 13084.112]
+cryo-self: ok (1 combos)
+== thermal-protection
+wall-temperature: ok (290 combos)
+wall-temperature-expr: ok (1 combos)
+flux-for-limit: ok (18 combos)
+flux-scaling: ok (28 combos)
+ablator-thickness: ok (405 combos)
+ablator-mass: 54/2106  e.g. 200\times10^3 \times 60 = 6.00   [from shown: 12000000]
+ablator-mass: 1440/2106  e.g. 200\times10^3 \times 100 = 10.0   [from shown: 20000000]
+ablator-mass: 234/2106  e.g. 300\times10^3 \times 80 = 12.0   [from shown: 24000000]
+ablator-mass: 144/2106  e.g. 700\times10^3 \times 300 = 105   [from shown: 210000000]
+ablator-mass: 36/2106  e.g. 1000\times10^3 \times 60 = 30.0   [from shown: 60000000]
+ablator-mass: 90/2106  e.g. 1000\times10^3 \times 100 = 50.0   [from shown: 100000000]
+ablator-mass: 108/2106  e.g. 1000\times10^3 \times 200 = 100   [from shown: 200000000]
+heat-soak-depth: ok (198 combos)
+tps-self: ok (1 combos)
