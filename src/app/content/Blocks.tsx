@@ -13,6 +13,7 @@ import { useSeen } from "../ui/primitives";
 import { CodeStep } from "./CodeStep";
 import { Term } from "./Term";
 import { Tex } from "./Tex";
+import { opensSentence, sentenceCase } from "./sentence";
 
 export interface ContentCtx {
   lessonId?: string;
@@ -31,8 +32,13 @@ export const useContent = () => useContext(Ctx);
 
 // ───────────────────────────── inline ─────────────────────────────
 
-export function Inlines({ nodes }: { nodes: Inline[] }) {
+/**
+ * `lead`: the run begins where a sentence begins (a paragraph, a caption), the usual case. See sentence.ts.
+ * A table cell is a label, not a sentence, and many tables write their labels small, so cells pass `false`.
+ */
+export function Inlines({ nodes, lead = true }: { nodes: Inline[]; lead?: boolean }) {
   const ctx = useContent();
+  const opens = (i: number) => opensSentence(nodes, i, lead);
   return (
     <>
       {nodes.map((n, i) => {
@@ -40,11 +46,11 @@ export function Inlines({ nodes }: { nodes: Inline[] }) {
           case "text":
             return n.v;
           case "em":
-            return <em key={i}><Inlines nodes={n.c} /></em>;
+            return <em key={i}><Inlines nodes={n.c} lead={opens(i)} /></em>;
           case "strong":
-            return <strong key={i}><Inlines nodes={n.c} /></strong>;
+            return <strong key={i}><Inlines nodes={n.c} lead={opens(i)} /></strong>;
           case "del":
-            return <del key={i}><Inlines nodes={n.c} /></del>;
+            return <del key={i}><Inlines nodes={n.c} lead={opens(i)} /></del>;
           case "code":
             return <code key={i}>{n.v}</code>;
           case "math":
@@ -54,20 +60,21 @@ export function Inlines({ nodes }: { nodes: Inline[] }) {
           case "link":
             return (
               <a key={i} href={n.href} target="_blank" rel="noreferrer noopener" className="ext-link">
-                <Inlines nodes={n.c} />
+                <Inlines nodes={n.c} lead={opens(i)} />
               </a>
             );
           case "lesson": {
             const meta = course.lessons[n.id];
             return (
               <a key={i} href={href(`/lesson/${n.id}`)} className="lesson-link" title={meta ? meta.title : undefined}>
-                <Inlines nodes={n.c} />
+                <Inlines nodes={n.c} lead={opens(i)} />
               </a>
             );
           }
           case "term": {
             const entry = ctx.terms[n.id];
-            const label = n.c.length ? <Inlines nodes={n.c} /> : (entry?.term ?? n.id.replace(/-/g, " "));
+            const name = entry?.term ?? n.id.replace(/-/g, " ");
+            const label = n.c.length ? <Inlines nodes={n.c} lead={opens(i)} /> : opens(i) ? sentenceCase(name) : name;
             if (!entry || ctx.termMode === "plain") return <span key={i}>{label}</span>;
             if (ctx.termMode === "link") {
               return (
@@ -197,7 +204,7 @@ function BlockView({ b }: { b: Block }) {
               {b.rows.map((r, i) => (
                 <tr key={i}>
                   {r.map((c, j) => (
-                    <td key={j} style={{ textAlign: b.align[j] ?? undefined }}><Inlines nodes={c} /></td>
+                    <td key={j} style={{ textAlign: b.align[j] ?? undefined }}><Inlines nodes={c} lead={false} /></td>
                   ))}
                 </tr>
               ))}

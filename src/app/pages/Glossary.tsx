@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import type { GlossaryEntry, TermKind, TermShort } from "../../core/types";
 import { BlockPath, Blocks, ContentProvider, type ContentCtx } from "../content/Blocks";
 import { capitalize } from "../content/Term";
-import { FormulaLine } from "../content/Tex";
+import { Aliases, FormulaLine } from "../content/Tex";
 import { course, lessonNumber, useGlossary } from "../course";
 import { Link } from "../router";
 import { isReturning, useHistoryState } from "../scrollMemory";
@@ -128,7 +128,7 @@ function Entry({ entry, open, terms }: { entry: GlossaryEntry; open: boolean; te
     <article ref={ref} id={`g-${entry.id}`} className="entry" data-open={expanded || undefined} data-target={open || undefined} data-more={hasMore || undefined}>
       <button className="entry-head" onClick={() => hasMore && setExpanded(!expanded)} aria-expanded={hasMore ? expanded : undefined} disabled={!hasMore}>
         <span className="entry-name">{capitalize(entry.term)}</span>
-        {entry.aka?.length ? <span className="entry-aka">{entry.aka.join(", ")}</span> : null}
+        {entry.aka?.length ? <span className="entry-aka"><Aliases aka={entry.aka} /></span> : null}
         <span className="entry-side">
           {entry.kind !== "term" && <span className="tag">{entry.kind}</span>}
           {hasMore && <Icon name="chevron-down" size={13} className="entry-chevron" />}

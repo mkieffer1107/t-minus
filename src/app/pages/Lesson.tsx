@@ -7,6 +7,7 @@ import { figureName, figureNumber, lessonFigures } from "../../core/figures";
 import type { Block, LessonContent, LessonMeta, ProblemTemplate } from "../../core/types";
 import { BlockPath, Blocks, ContentProvider, Inlines, type ContentCtx } from "../content/Blocks";
 import { ProblemCard } from "../content/ProblemCard";
+import { SectionTitle } from "../content/Tex";
 import { course, getLesson, getPart, lessonNumber, neighbours, partNumber, useLesson } from "../course";
 import { Link, useRoute } from "../router";
 import { isReturning, landOn, useHistoryState } from "../scrollMemory";
@@ -296,7 +297,7 @@ function LessonView({ meta, content }: { meta: LessonMeta; content: LessonConten
                   {n !== null && (
                     <h2 className="section-title">
                       <span className="section-num">{n}</span>
-                      <span className="section-name">{s.title}</span>
+                      <span className="section-name"><SectionTitle s={s} /></span>
                     </h2>
                   )}
                   <SectionBody id={s.id} blocks={s.blocks} />
@@ -307,7 +308,7 @@ function LessonView({ meta, content }: { meta: LessonMeta; content: LessonConten
                           <span className="continue-label">Continue</span>
                           <span className="continue-target">
                             <span className="continue-num">{secNum(i + 1)}</span>
-                            <span className="continue-title">{nextSec.title}</span>
+                            <span className="continue-title"><SectionTitle s={nextSec} /></span>
                           </span>
                           <Icon name="arrow-right" size={16} />
                         </button>
@@ -369,7 +370,7 @@ function LessonView({ meta, content }: { meta: LessonMeta; content: LessonConten
                         }}
                       >
                         <span className="outline-num">{n ?? ""}</span>
-                        <span className="outline-title">{n === null && s.id === "intro" ? "Introduction" : s.title}</span>
+                        <span className="outline-title">{n === null && s.id === "intro" ? "Introduction" : <SectionTitle s={s} />}</span>
                         {read && <Icon name="check" size={11} strokeWidth={2.4} className="outline-check" />}
                       </button>
                     </li>

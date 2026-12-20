@@ -84,6 +84,9 @@ function err(ctx: MdContext, node: MdNode, message: string) {
   ctx.diag.error(ctx.file, message, line(node, ctx));
 }
 
+const BAR_IN_TABLE =
+  "This table's rows do not have the same number of cells, so it will print wrong. A `|` inside a formula ends the cell: in a table, write \\lvert x \\rvert, not |x|.";
+
 // ───────────────────────────── inline ─────────────────────────────
 
 function textWithTerms(value: string, ctx: MdContext): Inline[] {
@@ -515,9 +518,14 @@ export function blocks(nodes: MdNode[], ctx: MdContext): Block[] {
   const out: Block[] = [];
   for (const n of nodes) {
     switch (n.type) {
-      case "paragraph":
+      case "paragraph": {
+        // A table whose header and rule disagree on the number of columns is not a table to the parser: it
+        // comes out as a paragraph of bars. The usual cause is a `|` inside a formula in the header.
+        const raw = n.children.map((c: MdNode) => (typeof c.value === "string" ? c.value : "")).join("");
+        if (/^\s*\|/.test(raw) && /\n\s*\|?\s*:?-{2,}/.test(raw)) err(ctx, n, BAR_IN_TABLE);
         out.push(...paragraph(n, ctx));
         break;
+      }
       case "heading":
         if (n.depth <= 2) {
           err(
@@ -570,6 +578,8 @@ export function blocks(nodes: MdNode[], ctx: MdContext): Block[] {
         break;
       case "table": {
         const rows: MdNode[] = n.children;
+        const wide = rows.find((r) => r.children.length !== rows[0].children.length);
+        if (wide) err(ctx, wide, BAR_IN_TABLE);
         const cells = (row: MdNode) => row.children.map((c: MdNode) => trimInline(inlines(c.children, ctx)));
         out.push({ t: "table", align: n.align ?? [], head: cells(rows[0]), rows: rows.slice(1).map(cells) });
         break;
@@ -708,7 +718,14 @@ export function fragmentBlocks(text: string, ctx: MdContext, lineHint: number): 
 export interface ParsedSection {
   id: string;
   title: string;
+  /** The title with each formula kept between dollar signs, when it has any: the app typesets these. */
+  titleTex?: string;
   blocks: Block[];
+}
+
+/** A heading as plain text, but with each formula kept between dollar signs. */
+function markedTitle(nodes: Inline[]): string {
+  return nodes.map((n) => (n.t === "math" ? "$" + n.v + "$" : plainText([n]))).join("");
 }
 
 export function slugify(s: string): string {
@@ -726,10 +743,12 @@ export function slugify(s: string): string {
 export function lessonBody(source: string, ctx: MdContext, introTitle: string): ParsedSection[] {
   ctx.source = source;
   const tree = processor.parse(source) as MdNode;
-  const groups: { title: string; node?: MdNode; kids: MdNode[] }[] = [{ title: introTitle, kids: [] }];
+  const groups: { title: string; tex?: string; node?: MdNode; kids: MdNode[] }[] = [{ title: introTitle, kids: [] }];
   for (const n of tree.children as MdNode[]) {
     if (n.type === "heading" && n.depth === 2) {
-      groups.push({ title: plainText(inlines(n.children, ctx)), node: n, kids: [] });
+      // The id comes from the plain title, as it always has: the learner's reading record is stored against it.
+      const heading = inlines(n.children, ctx);
+      groups.push({ title: plainText(heading), tex: markedTitle(heading), node: n, kids: [] });
     } else groups[groups.length - 1]!.kids.push(n);
   }
   const sections: ParsedSection[] = [];
@@ -740,7 +759,7 @@ export function lessonBody(source: string, ctx: MdContext, introTitle: string): 
     for (let k = 2; used.has(id); k++) id = `${slugify(g.title)}-${k}`;
     used.add(id);
     ctx.section = id;
-    sections.push({ id, title: g.title, blocks: blocks(g.kids, ctx) });
+    sections.push({ id, title: g.title, ...(g.tex && g.tex !== g.title ? { titleTex: g.tex } : {}), blocks: blocks(g.kids, ctx) });
   }
   return sections;
 }

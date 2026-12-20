@@ -4,7 +4,7 @@ import type { TermShort } from "../../core/types";
 import { course } from "../course";
 import { href } from "../router";
 import { Blocks } from "./Blocks";
-import { FormulaLine } from "./Tex";
+import { Aliases, FormulaLine } from "./Tex";
 
 const KIND_LABEL: Record<string, string> = {
   term: "Term", law: "Law", theorem: "Theorem", equation: "Equation", unit: "Unit", method: "Method", device: "Device",
@@ -135,7 +135,7 @@ export function Term({ entry, children, currentLesson }: { entry: TermShort; chi
               <span className="term-pop-name">{capitalize(entry.term)}</span>
               <span className="term-pop-kind">{KIND_LABEL[entry.kind] ?? entry.kind}</span>
             </div>
-            {entry.aka?.length ? <div className="term-pop-aka">also: {entry.aka.join(", ")}</div> : null}
+            {entry.aka?.length ? <div className="term-pop-aka">also: <Aliases aka={entry.aka} /></div> : null}
             {entry.formula ? (
               <FormulaLine v={entry.formula} className="term-pop-formula" />
             ) : null}

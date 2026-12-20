@@ -150,6 +150,8 @@ export type LessonTier = "core" | "deep";
 export interface SectionMeta {
   id: string;
   title: string;
+  /** The title with each formula between dollar signs, when it has any (shown typeset; `title` is the plain form). */
+  titleTex?: string;
 }
 
 export interface ProblemMeta {
@@ -244,7 +246,7 @@ export interface LessonContent {
   tier: LessonTier;
   minutes: number;
   objectives: Inline[][];
-  sections: { id: string; title: string; blocks: Block[] }[];
+  sections: { id: string; title: string; titleTex?: string; blocks: Block[] }[];
   problems: ProblemTemplate[];
   terms: Record<string, TermShort>;
 }

@@ -1,5 +1,5 @@
 import katex from "katex";
-import { memo, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, memo, useLayoutEffect, useRef, useState } from "react";
 
 const cache = new Map<string, string>();
 
@@ -123,6 +123,40 @@ export const Tex = memo(function Tex({ v, display = false }: { v: string; displa
   const html = renderTex(v, display);
   return display ? <div className="math-block" dangerouslySetInnerHTML={{ __html: html }} /> : <InlineTex html={html} />;
 });
+
+/**
+ * A section's title. A heading with a formula in it ("Choosing ζ") carries `titleTex`, the title with each
+ * formula between dollar signs; those are typeset, where the plain `title` would print the formula's code.
+ */
+export function SectionTitle({ s }: { s: { title: string; titleTex?: string } }) {
+  if (!s.titleTex) return <>{s.title}</>;
+  return <>{s.titleTex.split(/(\$[^$]+\$)/).map((part, i) => (part.startsWith("$") && part.length > 2 ? <Tex key={i} v={part.slice(1, -1)} /> : part))}</>;
+}
+
+const GREEK_NAME = /(?<![A-Za-z\\])(alpha|beta|gamma|delta|epsilon|zeta|eta|theta|lambda|mu|nu|rho|sigma|tau|phi|psi|omega)(?![A-Za-z])/g;
+
+/**
+ * A glossary alias that is a symbol typed as plain text ("I_sp", "A_e/A_t", "omega_n"), as a formula; null for
+ * an ordinary name. Aliases stay plain in the glossary files so that typing "I_sp" in the search box finds them.
+ */
+export function aliasTex(alias: string): string | null {
+  if (!/[_^]/.test(alias) || alias.includes("$")) return null;
+  return alias
+    .replace(GREEK_NAME, "\\$1")
+    .replace(/([_^])([A-Za-z0-9α-ωΑ-Ω(),]+)/g, (_m, op: string, sub: string) => `${op}{${/^[a-z]{3,}$/.test(sub) ? `\\text{${sub}}` : sub}}`);
+}
+
+/** A glossary entry's other names, with the ones that are symbols typeset. */
+export function Aliases({ aka }: { aka: string[] }) {
+  return (
+    <>
+      {aka.map((a, i) => {
+        const tex = aliasTex(a);
+        return <Fragment key={i}>{i ? ", " : ""}{tex ? <Tex v={tex} /> : a}</Fragment>;
+      })}
+    </>
+  );
+}
 
 /**
  * A glossary entry's formula on its own line (hover popover and glossary page).

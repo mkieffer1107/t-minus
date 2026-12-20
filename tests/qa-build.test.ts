@@ -186,6 +186,65 @@ describe("content pipeline: problems", () => {
   });
 });
 
+describe("content pipeline: tables", () => {
+  const tableErrors = (r: BuildResult) => errors(r).filter((m) => m.includes("rows do not have the same number of cells"));
+
+  test("a bar inside a formula in the header, which turns the whole table into a paragraph of bars, is an error", () => {
+    const r = build({
+      "content/p/01-a.md": lesson("a", "", "Intro.\n\n| Pole | Settling time $4/|\\sigma|$ |\n|---|---|\n| $-1$ | 4 s |"),
+    });
+    expect(tableErrors(r)).toHaveLength(1);
+  });
+
+  test("a bar inside a formula in one row, which splits its cell in two, is an error", () => {
+    const r = build({
+      "content/p/01-a.md": lesson("a", "", "Intro.\n\n| Pole | Settling time |\n|---|---|\n| $-1$ | $4/|\\sigma|$ = 4 s |"),
+    });
+    expect(tableErrors(r)).toHaveLength(1);
+  });
+
+  test("the same table written with \\lvert and \\rvert builds, with every row as wide as the header", () => {
+    const r = build({
+      "content/p/01-a.md": lesson(
+        "a",
+        "",
+        "Intro.\n\n| Pole | Settling time $4/\\lvert\\sigma\\rvert$ |\n|---|---|\n| $-1$ | 4 s |\n| $-2$ | 2 s |\n\nA line with a bar in it: $|x|$ is a size.",
+      ),
+    });
+    expect(errors(r)).toEqual([]);
+    const table = r.contents.get("a")!.sections[0]!.blocks.find((b) => b.t === "table") as { head: unknown[]; rows: unknown[][] };
+    expect(table.head).toHaveLength(2);
+    expect(table.rows.map((row) => row.length)).toEqual([2, 2]);
+  });
+});
+
+describe("content pipeline: formulas in section headings", () => {
+  const body = "Intro.\n\n## Choosing $\\zeta$\n\nSome text.\n\n## A plain heading\n\nMore text.";
+
+  test("a heading keeps its formula for the page, while its id comes from the plain words", () => {
+    const r = build({ "content/p/01-a.md": lesson("a", "", body) });
+    expect(errors(r)).toEqual([]);
+    const withMath = r.contents.get("a")!.sections.find((s) => s.title.startsWith("Choosing"))!;
+    expect(withMath.titleTex).toBe("Choosing $\\zeta$");
+    expect(withMath.title).not.toContain("$");
+    expect(withMath.id).toMatch(/^choosing/);
+    expect(withMath.id).not.toContain("$");
+    // The id must be what it was before headings were typeset: progress is stored against it.
+    const plain = build({ "content/p/01-a.md": lesson("a", "", body.replace("$\\zeta$", "ζ")) });
+    const before = plain.contents.get("a")!.sections.find((s) => s.title.startsWith("Choosing"))!;
+    expect(before.title).toBe(withMath.title.replace("\\zeta", "ζ"));
+  });
+
+  test("a heading with no formula carries nothing extra, in the lesson or in the course index", () => {
+    const r = build({ "content/p/01-a.md": lesson("a", "", body) });
+    const plain = r.contents.get("a")!.sections.find((s) => s.title === "A plain heading")!;
+    expect("titleTex" in plain).toBe(false);
+    const meta = r.course!.lessons["a"]!.sections;
+    expect(meta.find((s) => s.title === "A plain heading")).toEqual({ id: plain.id, title: "A plain heading" });
+    expect(meta.find((s) => s.title.startsWith("Choosing"))!.titleTex).toBe("Choosing $\\zeta$");
+  });
+});
+
 describe("content pipeline: prerequisite cycles", () => {
   test("only the lessons on the cycle are named, with the cycle spelled out", () => {
     const r = build({

@@ -51,7 +51,7 @@ export interface LoadedLesson {
   objectivesPlain: string[];
   /** Glossary terms this lesson introduces. */
   terms: string[];
-  sections: { id: string; title: string; blocks: Block[] }[];
+  sections: { id: string; title: string; titleTex?: string; blocks: Block[] }[];
   problems: ProblemTemplate[];
   termRefs: Set<string>;
   lessonRefs: Set<string>;
@@ -519,7 +519,7 @@ export function buildContent(root: string): BuildResult {
     metas[l.id] = {
       id: l.id, title: l.title, summary: l.summary, part: l.partId, kind: l.kind, tier: l.tier, minutes: l.minutes,
       prereqs: l.prereqs, exercises: l.exercises, dependents: dependents.get(l.id) ?? [],
-      sections: l.sections.map((s) => ({ id: s.id, title: s.title })),
+      sections: l.sections.map((s) => ({ id: s.id, title: s.title, ...(s.titleTex ? { titleTex: s.titleTex } : {}) })),
       problems: l.problems.map((p) => ({ id: p.id, level: p.level, section: p.section, type: p.type, quick: p.quick })),
       ready: l.ready, order: order.indexOf(l.id), x: pos.x, y: pos.y, layer: pos.layer,
     };

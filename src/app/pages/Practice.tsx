@@ -16,6 +16,7 @@ import type { AttemptContext, LessonContent, ProblemInstance, TermIndex } from "
 import { ContentProvider, type ContentCtx } from "../content/Blocks";
 import { ProblemCard, type ProblemOutcome } from "../content/ProblemCard";
 import { capitalize } from "../content/Term";
+import { SectionTitle } from "../content/Tex";
 import { makeTermCard, TermChoice } from "../content/TermChoice";
 import { course, getPart, lessonNumber, loadLesson, loadTermIndex, partNumber, getLesson } from "../course";
 import { Link, navigate, useRoute } from "../router";
@@ -138,7 +139,7 @@ function SessionRunner({ mode, title, subtitle, initialQueue, adaptive = false, 
 
   const struggling = adaptive && isStruggling(results) && !answered;
   const lastMiss = results[results.length - 1];
-  const sectionTitle = (lesson: string, section: string) => course.lessons[lesson]?.sections.find((s) => s.id === section)?.title;
+  const sectionOf = (lesson: string, section: string) => course.lessons[lesson]?.sections.find((s) => s.id === section);
 
   return (
     <div className="session">
@@ -178,7 +179,7 @@ function SessionRunner({ mode, title, subtitle, initialQueue, adaptive = false, 
               <p className="session-line">
                 Two misses in a row. It may be worth re-reading{" "}
                 <a className="lesson-link" href={`#/lesson/${lastMiss.item.lesson}?s=${lastMiss.item.section}`} target="_blank" rel="noreferrer">
-                  {sectionTitle(lastMiss.item.lesson, lastMiss.item.section) ?? "the section"}
+                  {(() => { const sec = sectionOf(lastMiss.item.lesson, lastMiss.item.section); return sec ? <SectionTitle s={sec} /> : "the section"; })()}
                 </a>{" "}
                 (opens in a new tab) before going on.
               </p>
@@ -333,7 +334,7 @@ function PracticeSummary({ lessonId, results, mode, wasMastered }: { lessonId: s
           <ul className="summary-lessons">
             {weak.map((s) => (
               <li key={s}>
-                <Link to={`/lesson/${lessonId}?s=${s}`} className="lesson-link">{meta.sections.find((x) => x.id === s)?.title ?? s}</Link>
+                <Link to={`/lesson/${lessonId}?s=${s}`} className="lesson-link">{(() => { const sec = meta.sections.find((x) => x.id === s); return sec ? <SectionTitle s={sec} /> : s; })()}</Link>
               </li>
             ))}
           </ul>
