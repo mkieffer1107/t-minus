@@ -9,7 +9,7 @@ exercises:
   - second-order-odes
 objectives:
   - Find particular solutions for constant and sinusoidal forcing
-  - Predict overshoot, rise time and settling time from ζ and ω_n
+  - Predict overshoot, rise time and settling time from $\zeta$ and $\omega_n$
   - Compute the steady-state amplitude and phase as functions of the forcing frequency
   - Explain resonance and what damping does to it
 terms:
@@ -254,30 +254,6 @@ where the middle steps put in $c = 2\zeta m\omega_n$ and then $k = m\omega_n^2$.
 
 ::figure[The force balance of a driven mass, drawn with phasors for $\zeta = 0.2$. Below resonance (left) the spring force $kX$ outweighs the inertial term and the applied force $F_0$ leads the displacement by only $21^\circ$. At resonance (right) the spring and inertial terms cancel, so the damper force alone balances $F_0$, which leads the displacement by $90^\circ$.]{src="figures/forced-response-force-phasors.svg" alt="Two phasor diagrams side by side. In each, the displacement phasor X points to the right. The spring force k X points the same way, the inertial term minus m Omega squared X points back to the left, and the damper force j Omega c X points straight up; placed head to tail they add to the applied force F0. On the left, at 0.6 of the natural frequency, F0 points slightly above the horizontal. On the right, at the natural frequency, the spring and inertial arrows are equal and opposite, and F0 points straight up, equal to the damper force."}
 
-## Three regimes and the resonant peak
-
-The response falls into three regimes, depending on how fast we push compared with $\omega_n$.
-
-Push slowly, $r \ll 1$, and the gain is close to 1 and the phase close to 0. The system follows the force quasi-statically, the way a spring does when you lean on it gently: at every moment it's simply deflected by however much force there is at that moment.
-
-Push near the natural frequency, $r \approx 1$, and the gain is about $1/(2\zeta)$, with the phase at $90^\circ$. For a lightly damped system that gain is large.
-
-Push fast, $r \gg 1$, and the $r^4$ inside the square root wins, so the gain falls off as about $1/r^2$, and the phase heads for $180^\circ$. The mass can't keep up with the rapid oscillation, so it hardly moves. This is how a soft mount isolates whatever it carries: any forcing above about $\sqrt2$ times the mount's natural frequency is reduced. You can see where the $\sqrt2$ comes from. At $r = \sqrt2$ the term $(1 - r^2)^2$ alone is already 1, so the square root is at least 1 and the gain can't exceed 1 there or beyond, whatever the damping.
-
-Where exactly is the peak? It isn't quite at $r = 1$. The gain is largest where the quantity under the square root,
-
-$$D = (1 - r^2)^2 + 4\zeta^2r^2$$
-
-is smallest. $D$ depends on $r$ only through $r^2$, so let's write $q = r^2$ and make it a function of $q$: $D = (1 - q)^2 + 4\zeta^2q$. Its derivative with respect to $q$ is $-2(1 - q) + 4\zeta^2$, which vanishes at $q = 1 - 2\zeta^2$. That's a real frequency only if it's positive, which needs $\zeta < 1/\sqrt2$. Put it back into $D$: the first term is $(2\zeta^2)^2 = 4\zeta^4$, the second is $4\zeta^2(1 - 2\zeta^2)$, and together they make $D_\text{min} = 4\zeta^2 - 4\zeta^4 = 4\zeta^2(1 - \zeta^2)$. The gain is one over the square root of that. So for $\zeta < 1/\sqrt2 = 0.707$ the gain has a peak slightly *below* $\omega_n$, at $r_\text{pk} = \sqrt{1 - 2\zeta^2}$, of height
-
-$$M_r = \frac{1}{2\zeta\sqrt{1 - \zeta^2}} \approx \frac{1}{2\zeta}$$
-
-For $\zeta \ge 0.707$ there's no peak at all, and the gain just falls steadily with frequency. For light damping the $\sqrt{1 - \zeta^2}$ is nearly 1, and the peak height is the number $Q = 1/(2\zeta)$, the amplification at resonance, which the oscillations lesson called the quality factor. It's the same "quality factor" used in circuits and optics.
-
-::widget{name="frequency-and-step-response"}
-
-A single slider, $\zeta$, shapes both plots. The step response on the right and the peak of the magnitude plot on the left are two views of the same pair of roots: the longer one rings, the taller the other's peak. They don't vanish together, though. The peak is gone by $\zeta = 0.71$, while a little overshoot hangs on until $\zeta = 1$. Sweep the forcing frequency as well and watch the readouts of gain and phase.
-
 ```problem
 id: steady-amplitude
 level: 2
@@ -327,6 +303,30 @@ solution: |
   Check it on the cases you know: $r = 0$ gives 1 (the static case), $r = 1$ gives $1/(2\zeta)$ (resonance), and $r \gg 1$ gives about $1/r^2$.
 ```
 
+## Three regimes and the resonant peak
+
+The response falls into three regimes, depending on how fast we push compared with $\omega_n$.
+
+Push slowly, $r \ll 1$, and the gain is close to 1 and the phase close to 0. The system follows the force quasi-statically, the way a spring does when you lean on it gently: at every moment it's simply deflected by however much force there is at that moment.
+
+Push near the natural frequency, $r \approx 1$, and the gain is about $1/(2\zeta)$, with the phase at $90^\circ$. For a lightly damped system that gain is large.
+
+Push fast, $r \gg 1$, and the $r^4$ inside the square root wins, so the gain falls off as about $1/r^2$, and the phase heads for $180^\circ$. The mass can't keep up with the rapid oscillation, so it hardly moves. This is how a soft mount isolates whatever it carries: any forcing above about $\sqrt2$ times the mount's natural frequency is reduced. You can see where the $\sqrt2$ comes from. At $r = \sqrt2$ the term $(1 - r^2)^2$ alone is already 1, so the square root is at least 1 and the gain can't exceed 1 there or beyond, whatever the damping.
+
+Where exactly is the peak? It isn't quite at $r = 1$. The gain is largest where the quantity under the square root,
+
+$$D = (1 - r^2)^2 + 4\zeta^2r^2$$
+
+is smallest. $D$ depends on $r$ only through $r^2$, so let's write $q = r^2$ and make it a function of $q$: $D = (1 - q)^2 + 4\zeta^2q$. Its derivative with respect to $q$ is $-2(1 - q) + 4\zeta^2$, which vanishes at $q = 1 - 2\zeta^2$. That's a real frequency only if it's positive, which needs $\zeta < 1/\sqrt2$. Put it back into $D$: the first term is $(2\zeta^2)^2 = 4\zeta^4$, the second is $4\zeta^2(1 - 2\zeta^2)$, and together they make $D_\text{min} = 4\zeta^2 - 4\zeta^4 = 4\zeta^2(1 - \zeta^2)$. The gain is one over the square root of that. So for $\zeta < 1/\sqrt2 = 0.707$ the gain has a peak slightly *below* $\omega_n$, at $r_\text{pk} = \sqrt{1 - 2\zeta^2}$, of height
+
+$$M_r = \frac{1}{2\zeta\sqrt{1 - \zeta^2}} \approx \frac{1}{2\zeta}$$
+
+For $\zeta \ge 0.707$ there's no peak at all, and the gain just falls steadily with frequency. For light damping the $\sqrt{1 - \zeta^2}$ is nearly 1, and the peak height is the number $Q = 1/(2\zeta)$, the amplification at resonance, which the oscillations lesson called the quality factor. It's the same "quality factor" used in circuits and optics.
+
+::widget{name="frequency-and-step-response"}
+
+A single slider, $\zeta$, shapes both plots. The step response and the peak of the magnitude plot are two views of the same pair of roots: the longer one rings, the taller the other's peak. They don't vanish together, though. The peak is gone by $\zeta = 0.71$, while a little overshoot hangs on until $\zeta = 1$. Sweep the forcing frequency as well and watch the readouts of gain and phase.
+
 ## Resonance and the role of damping
 
 The height of the resonant peak is $1/(2\zeta)$, so everything turns on how small $\zeta$ is, and in real structures it's *very* small: of order $0.5$–$2\%$ for welded or bolted metal structures. Measured values vary a lot, so take that as an order of magnitude. It puts $Q$ between roughly 25 and 100. A force of any size, arriving at the right frequency, gets multiplied by that much.
@@ -336,7 +336,7 @@ This is an illustrative model, not a particular vehicle. A structure's first axi
 
 ---
 
-Start with what the force would do if it were applied slowly. The static deflection is $U = F_0/k = 2000/(4\times10^7) = 0.05\,\text{mm}$, which nobody would notice.
+Start with what the force would do if it were applied slowly. The static deflection is $U = F_0/k = 2000/(4\times10^7) = 5\times10^{-5}\,\text{m} = 0.05\,\text{mm}$, which nobody would notice.
 
 But the drive is right on the natural frequency, so $r = 1$ and the gain is $1/(2\zeta) = 50$. The amplitude is fifty times the static deflection, $X = 50\times0.05 = 2.5\,\text{mm}$.
 
@@ -395,14 +395,16 @@ prompts:
   - |
     Why can a force that's very small compared with an engine's thrust still damage a structure? Answer in terms of the resonance gain and the width of the peak, and say what you would do about it as a designer.
 rubric:
-  - The gain must be computed at the actual frequency ratio, not at the peak; at $r = 1.04$ it is about 12
-  - Doubling $\zeta$ hardly changes the gain this close to, but off, the peak (about 11), whereas moving the mode to 6.5 Hz gives $r = 0.8$ and a gain of about 2.8
-  - Stiffening may shift other modes onto other forcing frequencies, and pogo is a closed loop in which the force depends on the motion
-  - For the small-force question, a force at a lightly damped mode's frequency is multiplied by about $1/(2\zeta)$ (50 at $\zeta = 0.01$), the peak is narrow (a few percent of the frequency), so the remedies are to keep forcing frequencies away from the modes and to add damping
+  - A force at the frequency of a lightly damped mode is multiplied by about $1/(2\zeta)$, which is 50 at $\zeta = 0.01$, so a small force can move the structure as much as a large steady one
+  - The peak is only a few percent of the frequency wide, so the gain has to be worked out at the actual frequency ratio (for a 5 Hz mode driven at 5.2 Hz, about 12 rather than 50), and just off the peak extra damping changes it little
+  - Keeping the mode and the forcing frequency apart cuts the gain sharply (moving that mode to 6.5 Hz gives a gain of about 2.8); damping is the remedy where they can't be kept apart
+  - Moving a mode can bring it onto another forcing frequency, and in pogo the force depends on the motion, so a loop analysis is needed as well
 solution: |
-  Take the two proposals first. The drive is at $r = 5.2/5 = 1.04$, not exactly on the peak, so work out the gain there: $1/\sqrt{(1 - 1.04^2)^2 + (2\times0.01\times1.04)^2} \approx 12$. The peak itself would be $1/(2\zeta) = 50$. Doubling the damping to $\zeta = 0.02$ gives about $11$, only 8% better, because off the peak the gain is set by the frequency mismatch $1 - r^2$ rather than by the damping. Stiffening the structure to 6.5 Hz gives $r = 0.8$ and a gain of $1/\sqrt{(1 - 0.64)^2 + 0.016^2} \approx 2.8$, four times lower. So detuning is the better remedy here, but it adds mass, and it has to be checked against the other modes and the other forcing frequencies. Damping matters most when the peak can't be avoided. And in pogo the driving force also depends on the motion of the structure, so a loop analysis is needed as well as the forced-response estimate.
+  What matters about an oscillating force is its frequency as well as its size. A steady force a hundredth of the thrust deflects the structure by a hundredth of what the thrust does. The same force oscillating at the frequency of a mode with $\zeta = 0.01$ is multiplied by the resonance gain, $1/(2\zeta) = 50$, and so it moves the structure half as far as the full thrust would, over and over, for as long as it lasts. The peak is narrow, only a few percent of the frequency wide, so the danger is there only when the two frequencies nearly coincide, and the gain has to be worked out at the actual frequency ratio, not taken from the peak.
 
-  As for why a small force can do damage at all: what matters is its frequency as well as its size. A steady force a hundredth of the thrust deflects the structure by a hundredth of what the thrust does. The same force oscillating at the frequency of a mode with $\zeta = 0.01$ is multiplied by the resonance gain, $1/(2\zeta) = 50$, and so it moves the structure half as far as the full thrust would, over and over, for as long as it lasts. The peak is narrow, only a few percent of the frequency wide, so the danger is there only when the two frequencies nearly coincide. A designer keeps the forcing frequencies and the modes apart, by stiffening the structure or by retuning the source, and adds damping for the cases where they can't be kept apart.
+  Take a launch vehicle whose first axial mode is at 5 Hz with $\zeta \approx 0.01$, driven by a thrust oscillation near 5.2 Hz, and two proposed fixes: doubling the damping, or stiffening the structure to move the mode to 6.5 Hz. The drive is at $r = 5.2/5 = 1.04$, not exactly on the peak, so work out the gain there: $1/\sqrt{(1 - 1.04^2)^2 + (2\times0.01\times1.04)^2} \approx 12$. The peak itself would be $1/(2\zeta) = 50$. Doubling the damping to $\zeta = 0.02$ gives about $11$, only 8% better, because off the peak the gain is set by the frequency mismatch $1 - r^2$ rather than by the damping. Stiffening the structure to 6.5 Hz gives $r = 0.8$ and a gain of $1/\sqrt{(1 - 0.64)^2 + 0.016^2} \approx 2.8$, four times lower. So detuning is the better remedy here, but it adds mass, and it has to be checked against the other modes and the other forcing frequencies. And in pogo the driving force also depends on the motion of the structure, so a loop analysis is needed as well as the forced-response estimate.
+
+  A designer, then, keeps the forcing frequencies and the modes apart, by stiffening the structure or by retuning the source, and adds damping for the cases where they can't be kept apart, since damping matters most when the peak can't be avoided.
 ```
 
 :::recap

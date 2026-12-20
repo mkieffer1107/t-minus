@@ -116,20 +116,37 @@ derived:
   dv: ve * ln(m0 / mf)
 prompts:
   - |
-    A stage starts its burn at ${{m0}}\,\text{t}$ and ends it at ${{mf:3}}\,\text{t}$. Its effective exhaust velocity is ${{ve}}\,\text{m/s}$. What $\Delta v$ does the burn deliver?
+    A stage starts its burn at ${{m0}}\,\text{t}$ and ends it at ${{mf:5}}\,\text{t}$. Its effective exhaust velocity is ${{ve}}\,\text{m/s}$. What $\Delta v$ does the burn deliver?
   - |
-    An engine with $v_e = {{ve}}\,\text{m/s}$ burns until the vehicle's mass has dropped from ${{m0}}\,\text{t}$ to ${{mf:3}}\,\text{t}$. Find the $\Delta v$.
+    An engine with $v_e = {{ve}}\,\text{m/s}$ burns until the vehicle's mass has dropped from ${{m0}}\,\text{t}$ to ${{mf:5}}\,\text{t}$. Find the $\Delta v$.
 answer: dv
 unit: m/s
 hint: Only the *ratio* of the two masses matters, so the units of mass cancel and you can leave them in metric tons.
 solution: |
   The equation only wants the ratio of the two masses, so get that first. Both are in metric tons and the units cancel:
 
-  $$\frac{m_0}{m_f} = \frac{ {{m0}} }{ {{mf:3}} } = {{ratio}}$$
+  $$\frac{m_0}{m_f} = \frac{ {{m0}} }{ {{mf:5}} } = {{ratio}}$$
 
   Then take its logarithm and multiply by the exhaust velocity:
 
   $$\Delta v = v_e \ln\frac{m_0}{m_f} = {{ve}} \times \ln({{ratio}}) = {{dv}}\,\text{m/s}$$
+```
+
+```problem
+id: mass-remaining
+type: expression
+level: 3
+vars: {m0: [50, 500], dv: [500, 6000], ve: [2500, 4500]}
+prompt: |
+  A vehicle starts a burn with mass `m0`. Write its mass at the moment it has gained a velocity change `dv`, for an engine with exhaust velocity `ve`.
+answer: m0 * exp(-dv / ve)
+answerTex: m_0\,e^{-\Delta v / v_e}
+solution: |
+  The rocket equation holds at every moment of the burn, with the present mass $m$ in place of $m_f$. So start from $\Delta v = v_e \ln(m_0/m)$, divide by $v_e$, take the exponential of both sides, and then solve for $m$:
+
+  $$\frac{m_0}{m} = e^{\Delta v/v_e} \qquad\Longrightarrow\qquad m = m_0\,e^{-\Delta v / v_e}$$
+
+  The mass decays exponentially as the $\Delta v$ accumulates, with $v_e$ in the role of the time constant.
 ```
 
 ## Reading the equation
@@ -157,6 +174,47 @@ We need 16. The engine is the same, so $v_e$ is the same, and the only way to do
 
 Now look at what that does to the vehicle. A mass ratio of 4 means that 75% of the initial mass is propellant. A mass ratio of 16 means that 93.75% is. And we can't get there by adding propellant to the first design, because the tanks would have to grow as well. The whole vehicle has to be designed again so that structure, engines and payload together fit into the remaining 6.25%.
 :::
+
+```problem
+id: doubling-dv
+level: 2
+params:
+  r: {range: [2, 6], step: 0.5}
+  k: {choice: [2, 3]}
+derived:
+  rnew: r ^ k
+  fold: rnew / r
+prompt: |
+  A stage with mass ratio ${{r}}$ delivers a certain $\Delta v$. Using the same engine, what mass ratio would deliver ${{k}}$ times that $\Delta v$?
+answer: rnew
+tolerance: 0.01
+hint: Multiplying a logarithm by ${{k}}$ is the same as raising its argument to the power ${{k}}$.
+solution: |
+  The engine hasn't changed, so $v_e$ hasn't, and $\Delta v \propto \ln(m_0/m_f)$. To get ${{k}}$ times the $\Delta v$ we need a new ratio $R'$ whose logarithm is ${{k}}$ times as big: $\ln R' = {{k}} \ln {{r}} = \ln\!\left({{r}}^{ {{k}} }\right)$.
+
+  $$R' = {{r}}^{ {{k}} } = {{rnew}}$$
+
+  The mass ratio had to grow by a factor of ${{fold:3}}$ to get ${{k}}$ times the $\Delta v$.
+```
+
+```problem
+id: thrust-does-not-matter
+type: self
+level: 1
+prompts:
+  - |
+    A friend says: "A bigger engine burns the propellant faster, so it must give the rocket more $\Delta v$." You are both talking about a burn in empty space. In two or three sentences, explain what the rocket equation says about this.
+  - |
+    Two identical spacecraft in deep space carry the same propellant load and have engines with the same exhaust velocity, but one engine has ten times the thrust. Which gains more speed by the time its tanks are empty, and why?
+rubric:
+  - The rocket equation contains only exhaust velocity and mass ratio, not thrust or burn time
+  - A high-thrust burn and a low-thrust burn therefore give the same $\Delta v$; the high-thrust one just finishes sooner
+  - (Bonus) Thrust starts to matter once another force such as gravity acts during the burn
+solution: |
+  In free space the $\Delta v$ is $v_e \ln(m_0/m_f)$, and neither thrust nor burn time is anywhere in it. Each kilogram of propellant hands over the same momentum whether it leaves quickly or slowly, so a big engine and a small one with the same exhaust velocity give the same change in velocity, as long as they use up the same fraction of the vehicle. The high-thrust one just gets there sooner.
+
+  Thrust only starts to matter when something else is acting on the vehicle during the burn. Gravity during a launch, for instance, steals speed for every second the burn lasts. That's the subject of [the Δv budgets lesson](lesson:delta-v-budgets).
+```
 
 ## What the logarithm costs
 
@@ -187,6 +245,84 @@ So where does the Earth put us? The best chemical engines, burning hydrogen and 
 :::intuition[How little is left over]
 The last column of the table has to hold the tanks, the engines, the structure, the guidance equipment and the payload. For comparison, a full soda can is about 95% drink by mass. So an orbital rocket has to be built about as lightly as a soda can, and it still has to survive several $g$ of acceleration, cryogenic propellants and supersonic airflow. If the Earth had the same density and twice the diameter, orbital speed would be twice as great, $\Delta v/v_e$ would exceed 4, and a chemical rocket to orbit would be very nearly impossible to build.
 :::
+
+```problem
+id: propellant-for-dv
+level: 2
+params:
+  dv: {range: [1500, 6000], step: 250}
+  ve: {range: [2800, 4400], step: 100}
+  mf: {range: [2, 30], step: 1}
+derived:
+  ratio: exp(dv / ve)
+  m0: mf * ratio
+  mp: m0 - mf
+prompts:
+  - |
+    A spacecraft must end a maneuver with a mass of ${{mf}}\,\text{t}$ (dry mass plus payload). The maneuver requires $\Delta v = {{dv}}\,\text{m/s}$ and the engine's exhaust velocity is ${{ve}}\,\text{m/s}$. How much propellant must it burn?
+  - |
+    How many metric tons of propellant does a vehicle with a burnout mass of ${{mf}}\,\text{t}$ need to make a ${{dv}}\,\text{m/s}$ burn with an engine whose $v_e$ is ${{ve}}\,\text{m/s}$?
+answer: mp
+unit: t
+hints:
+  - Find the mass ratio first, from $m_0/m_f = e^{\Delta v/v_e}$.
+  - The propellant is the difference between the starting mass and the burnout mass.
+solution: |
+  We know the mass at the end of the burn and want the mass at the start, so turn the rocket equation around to give the mass ratio:
+
+  $$\frac{m_0}{m_f} = e^{\Delta v / v_e} = e^{ {{dv}} / {{ve}} } = {{ratio:6}}$$
+
+  The vehicle has to start the burn that many times heavier than it ends it:
+
+  $$m_0 = {{ratio:6}} \times {{mf}} = {{m0:.2f}}\,\text{t}$$
+
+  and the propellant is whatever was there at the start and isn't at the end:
+
+  $$m_p = m_0 - m_f = {{m0:.2f}} - {{mf}} = {{mp:.2f}}\,\text{t}$$
+```
+
+```problem
+id: mass-ratio-symbolic
+type: expression
+level: 1
+vars: {dv: [500, 9000], ve: [2500, 4500]}
+prompt: |
+  Solve the rocket equation for the mass ratio $m_0/m_f$ in terms of the required $\Delta v$ (write it `dv`) and the exhaust velocity (write it `ve`).
+answer: exp(dv / ve)
+answerTex: e^{\Delta v / v_e}
+solution: |
+  Start from $\Delta v = v_e \ln(m_0/m_f)$. Divide both sides by $v_e$ to leave the logarithm on its own, then take the exponential of both sides to undo it:
+
+  $$\ln\frac{m_0}{m_f} = \frac{\Delta v}{v_e} \qquad\Longrightarrow\qquad \frac{m_0}{m_f} = e^{\Delta v / v_e}$$
+```
+
+```problem
+id: half-dv-propellant
+level: 3
+params:
+  r: {range: [4, 12], step: 1}
+derived:
+  mid: 1 / sqrt(r)
+  frac: (1 - mid) / (1 - 1 / r)
+  pct: 100 * frac
+prompt: |
+  A stage has mass ratio ${{r}}$. At the moment it has gained exactly **half** of its total $\Delta v$, what percentage of its propellant has it burned?
+answer: pct
+unit: "%"
+hints:
+  - Half the $\Delta v$ means half the logarithm. What mass ratio has been reached at that moment?
+  - Express both the propellant burned so far and the total propellant as fractions of $m_0$.
+solution: |
+  Half the $\Delta v$ means half the logarithm: $\ln(m_0/m) = \tfrac12 \ln({{r}})$. Halving a logarithm takes the square root of its argument, so at that moment $m_0/m = \sqrt{ {{r}} }$, which is to say $m = {{mid:4}}\,m_0$.
+
+  Now write both amounts of propellant as fractions of $m_0$. Burned so far: $m_0 - m = (1 - {{mid:4}})\,m_0$.
+
+  Total, over the whole burn: $m_0 - m_f = \left(1 - \tfrac{1}{ {{r}} }\right) m_0$.
+
+  $$\frac{\text{burned}}{\text{total}} = \frac{1 - {{mid:4}}}{1 - 1/{{r}}} = {{frac:3}} \approx {{pct:3}}\,\%$$
+
+  More than half the propellant goes into the first half of the $\Delta v$. Late in the burn the vehicle is light, so each kilogram of propellant buys more speed, and that's also why the acceleration climbs steeply just before engine cutoff.
+```
 
 ## A real stage
 
@@ -236,56 +372,6 @@ The table leaves us with a question. A mass ratio of 20 would reach orbit in one
 :::
 
 ```problem
-id: propellant-for-dv
-level: 2
-params:
-  dv: {range: [1500, 6000], step: 250}
-  ve: {range: [2800, 4400], step: 100}
-  mf: {range: [2, 30], step: 1}
-derived:
-  ratio: exp(dv / ve)
-  m0: mf * ratio
-  mp: m0 - mf
-prompts:
-  - |
-    A spacecraft must end a maneuver with a mass of ${{mf}}\,\text{t}$ (dry mass plus payload). The maneuver requires $\Delta v = {{dv}}\,\text{m/s}$ and the engine's exhaust velocity is ${{ve}}\,\text{m/s}$. How much propellant must it burn?
-  - |
-    How many metric tons of propellant does a ${{mf}}\,\text{t}$ (burnout mass) vehicle need to make a ${{dv}}\,\text{m/s}$ burn with an engine whose $v_e$ is ${{ve}}\,\text{m/s}$?
-answer: mp
-unit: t
-hints:
-  - Find the mass ratio first, from $m_0/m_f = e^{\Delta v/v_e}$.
-  - The propellant is the difference between the starting mass and the burnout mass.
-solution: |
-  We know the mass at the end of the burn and want the mass at the start, so turn the rocket equation around to give the mass ratio:
-
-  $$\frac{m_0}{m_f} = e^{\Delta v / v_e} = e^{ {{dv}} / {{ve}} } = {{ratio}}$$
-
-  The vehicle has to start the burn that many times heavier than it ends it:
-
-  $$m_0 = {{ratio}} \times {{mf}} = {{m0}}\,\text{t}$$
-
-  and the propellant is whatever was there at the start and isn't at the end:
-
-  $$m_p = m_0 - m_f = {{m0}} - {{mf}} = {{mp}}\,\text{t}$$
-```
-
-```problem
-id: mass-ratio-symbolic
-type: expression
-level: 1
-vars: {dv: [500, 9000], ve: [2500, 4500]}
-prompt: |
-  Solve the rocket equation for the mass ratio $m_0/m_f$ in terms of the required $\Delta v$ (write it `dv`) and the exhaust velocity (write it `ve`).
-answer: exp(dv / ve)
-answerTex: e^{\Delta v / v_e}
-solution: |
-  Start from $\Delta v = v_e \ln(m_0/m_f)$. Divide both sides by $v_e$ to leave the logarithm on its own, then take the exponential of both sides to undo it:
-
-  $$\ln\frac{m_0}{m_f} = \frac{\Delta v}{v_e} \qquad\Longrightarrow\qquad \frac{m_0}{m_f} = e^{\Delta v / v_e}$$
-```
-
-```problem
 id: stage-with-payload
 level: 2
 params:
@@ -299,7 +385,7 @@ derived:
   ratio: m0 / mf
   dv: ve * ln(ratio)
 prompt: |
-  A stage carries ${{mp}}\,\text{t}$ of propellant. Its dry mass (tanks, engine, structure) is ${{ms}}\,\text{t}$ and it carries a ${{ml}}\,\text{t}$ payload. With $v_e = {{ve}}\,\text{m/s}$, what $\Delta v$ can it give the payload?
+  A stage carries ${{mp}}\,\text{t}$ of propellant. Its dry mass (tanks, engine, structure) is ${{ms}}\,\text{t}$ and it carries a payload of ${{ml}}\,\text{t}$. With $v_e = {{ve}}\,\text{m/s}$, what $\Delta v$ can it give the payload?
 answer: dv
 unit: m/s
 hint: The payload rides along for the whole burn, so it belongs in both $m_0$ and $m_f$.
@@ -310,91 +396,5 @@ solution: |
 
   Take the ratio of the two, and then the rocket equation gives the $\Delta v$:
 
-  $$\frac{m_0}{m_f} = {{ratio:3}} \qquad\Longrightarrow\qquad \Delta v = {{ve}} \times \ln({{ratio:3}}) = {{dv}}\,\text{m/s}$$
-```
-
-```problem
-id: doubling-dv
-level: 2
-params:
-  r: {range: [2, 6], step: 0.5}
-  k: {choice: [2, 3]}
-derived:
-  rnew: r ^ k
-  fold: rnew / r
-prompt: |
-  A stage with mass ratio ${{r}}$ delivers a certain $\Delta v$. Using the same engine, what mass ratio would deliver ${{k}}$ times that $\Delta v$?
-answer: rnew
-tolerance: 0.01
-hint: Multiplying a logarithm by ${{k}}$ is the same as raising its argument to the power ${{k}}$.
-solution: |
-  The engine hasn't changed, so $v_e$ hasn't, and $\Delta v \propto \ln(m_0/m_f)$. To get ${{k}}$ times the $\Delta v$ we need a new ratio $R'$ whose logarithm is ${{k}}$ times as big: $\ln R' = {{k}} \ln {{r}} = \ln\!\left({{r}}^{ {{k}} }\right)$.
-
-  $$R' = {{r}}^{ {{k}} } = {{rnew}}$$
-
-  The mass ratio had to grow by a factor of ${{fold:3}}$ to get ${{k}}$ times the $\Delta v$.
-```
-
-```problem
-id: thrust-does-not-matter
-type: self
-level: 1
-prompts:
-  - |
-    A friend says: "A bigger engine burns the propellant faster, so it must give the rocket more $\Delta v$." You are both talking about a burn in empty space. In two or three sentences, explain what the rocket equation says about this.
-  - |
-    Two identical spacecraft in deep space carry the same propellant load and have engines with the same exhaust velocity, but one engine has ten times the thrust. Which gains more speed by the time its tanks are empty, and why?
-rubric:
-  - The rocket equation contains only exhaust velocity and mass ratio, not thrust or burn time
-  - Both burns therefore give the same $\Delta v$; the high-thrust one just finishes sooner
-  - (Bonus) Thrust starts to matter once another force such as gravity acts during the burn
-solution: |
-  In free space the $\Delta v$ is $v_e \ln(m_0/m_f)$, and neither thrust nor burn time is anywhere in it. Each kilogram of propellant hands over the same momentum whether it leaves quickly or slowly, so both spacecraft end up with the same change in velocity. The high-thrust one just gets there sooner.
-
-  Thrust only starts to matter when something else is acting on the vehicle during the burn. Gravity during a launch, for instance, steals speed for every second the burn lasts. That's the subject of [the Δv budgets lesson](lesson:delta-v-budgets).
-```
-
-```problem
-id: half-dv-propellant
-level: 3
-params:
-  r: {range: [4, 12], step: 1}
-derived:
-  mid: 1 / sqrt(r)
-  frac: (1 - mid) / (1 - 1 / r)
-  pct: 100 * frac
-prompt: |
-  A stage has mass ratio ${{r}}$. At the moment it has gained exactly **half** of its total $\Delta v$, what percentage of its propellant has it burned?
-answer: pct
-unit: "%"
-hints:
-  - Half the $\Delta v$ means half the logarithm. What mass ratio has been reached at that moment?
-  - Express both the propellant burned so far and the total propellant as fractions of $m_0$.
-solution: |
-  Half the $\Delta v$ means half the logarithm: $\ln(m_0/m) = \tfrac12 \ln({{r}})$. Halving a logarithm takes the square root of its argument, so at that moment $m_0/m = \sqrt{ {{r}} }$, which is to say $m = {{mid:3}}\,m_0$.
-
-  Now write both amounts of propellant as fractions of $m_0$. Burned so far: $m_0 - m = (1 - {{mid:3}})\,m_0$.
-
-  Total, over the whole burn: $m_0 - m_f = \left(1 - \tfrac{1}{ {{r}} }\right) m_0$.
-
-  $$\frac{\text{burned}}{\text{total}} = \frac{1 - {{mid:3}}}{1 - 1/{{r}}} = {{frac:3}} \approx {{pct:3}}\,\%$$
-
-  More than half the propellant goes into the first half of the $\Delta v$. Late in the burn the vehicle is light, so each kilogram of propellant buys more speed, and that's also why the acceleration climbs steeply just before engine cutoff.
-```
-
-```problem
-id: mass-remaining
-type: expression
-level: 3
-vars: {m0: [50, 500], dv: [500, 6000], ve: [2500, 4500]}
-prompt: |
-  A vehicle starts a burn with mass `m0`. Write its mass at the moment it has gained a velocity change `dv`, for an engine with exhaust velocity `ve`.
-answer: m0 * exp(-dv / ve)
-answerTex: m_0\,e^{-\Delta v / v_e}
-solution: |
-  The rocket equation holds at every moment of the burn, with the present mass $m$ in place of $m_f$. So start from $\Delta v = v_e \ln(m_0/m)$, divide by $v_e$, take the exponential of both sides, and then solve for $m$:
-
-  $$\frac{m_0}{m} = e^{\Delta v/v_e} \qquad\Longrightarrow\qquad m = m_0\,e^{-\Delta v / v_e}$$
-
-  The mass decays exponentially as the $\Delta v$ accumulates, with $v_e$ as the "decay constant".
+  $$\frac{m_0}{m_f} = \frac{ {{m0}} }{ {{mf}} } = {{ratio}} \qquad\Longrightarrow\qquad \Delta v = {{ve}} \times \ln\!\left(\frac{ {{m0}} }{ {{mf}} }\right) = {{dv}}\,\text{m/s}$$
 ```

@@ -48,7 +48,7 @@ Draw the auxiliary circle: the circle of radius $a$ about the ellipse's center, 
 
 An angle measured from the center, to a point that isn't even on the orbit, looks like a step backward. But in terms of $E$ the spacecraft's position is easy to write down, and its distance from the planet comes out simpler than anything we've had.
 
-Start with $Q$. It sits on a circle of radius $a$ at the angle $E$, so measured from the center it's at $(a\cos E,\ a\sin E)$. The spacecraft is straight below it, at the same horizontal position, and its height is $Q$'s height squashed by $b/a$, which is $b\sin E$. We want everything measured from the planet, though, and the focus is $ae$ from the center, toward periapsis, as we found in [conic orbits](lesson:conic-orbits). So move the origin there by taking $ae$ off the horizontal coordinate:
+Start with $Q$. It sits on a circle of radius $a$ at the angle $E$, so measured from the center it's at $(a\cos E,\ a\sin E)$. The spacecraft is on the same vertical line, between it and the axis, and its height is $Q$'s height squashed by $b/a$, which is $b\sin E$. We want everything measured from the planet, though, and the focus is $ae$ from the center, toward periapsis, as we found in [conic orbits](lesson:conic-orbits). So move the origin there by taking $ae$ off the horizontal coordinate:
 
 $$x = a(\cos E - e), \qquad y = b\sin E$$
 
@@ -183,7 +183,7 @@ For Kepler's equation, $f(E) = E - e\sin E - M$, which is zero exactly when $E$ 
 $$E_{k+1} = E_k - \frac{E_k - e\sin E_k - M}{1 - e\cos E_k}, \qquad E_0 = M + e\sin M$$
 :::
 
-It closes in very fast. Near the answer the tangent line misses the curve only by the second-order term of the Taylor series, the one that goes as the square of the step. So the error after each step is roughly proportional to the square of the error before it, and the number of correct digits roughly doubles every time. Three or four steps reach machine precision on any ordinary orbit. For very eccentric orbits ($e \gtrsim 0.9$) it's safer to start from $E_0 = \pi$.
+It closes in very fast. Near the answer the tangent line misses the curve only by the second-order term of the Taylor series, the one that goes as the square of the step. So the error after each step is roughly proportional to the square of the error before it, and the number of correct digits roughly doubles every time. On any ordinary orbit, with $e$ up to about 0.75, no more than four steps from that start bring $E$ within $10^{-10}$ of the answer (the figure in the previous section counts them as it plays), and one more reaches the limit of the computer's arithmetic. For very eccentric orbits ($e \gtrsim 0.9$) it's safer to start from $E_0 = \pi$.
 
 :::example[Where is the transfer satellite after two hours?]
 A satellite on the geostationary transfer orbit from [conic orbits](lesson:conic-orbits), with $a = 24{,}393\,\text{km}$ and $e = 0.7286$, passed perigee two hours ago. Where is it now?
@@ -254,7 +254,7 @@ solution: |
 
   $$E_1 = E_0 - \frac{f}{f'} = {{M:4}} - \frac{ {{f:4}} }{ {{fp:4}} } = {{E1:4}}\,\text{rad}$$
 
-  The better starting value, $E_0 = M + e\sin M$, would already have been within a few hundredths of the answer, and from there each Newton step doubles the number of correct digits.
+  The better starting value, $E_0 = M + e\sin M$, would have been closer to begin with, and from there each Newton step roughly doubles the number of correct digits.
 ```
 
 ```problem
@@ -478,8 +478,8 @@ solution: |
 
 :::recap
 - By the law of equal areas, elapsed time is proportional to swept area. With the auxiliary circle that area is $\tfrac12 ab(E - e\sin E)$, which gives Kepler's equation $M = E - e\sin E$.
-- $M = n(t - t_p)$, with $n = \sqrt{\mu/a^3}$, is elapsed time written as an angle. $E$ is the angle at the center to the point on the circle straight above the spacecraft. $\tan(\nu/2) = \sqrt{(1+e)/(1-e)}\,\tan(E/2)$ and $r = a(1 - e\cos E)$.
-- Position to time is a direct calculation. Time to position needs Newton's method, $E_{k+1} = E_k - (E_k - e\sin E_k - M)/(1 - e\cos E_k)$, starting from $E_0 = M + e\sin M$. The number of correct digits doubles at every step. All angles are in radians.
+- $M = n(t - t_p)$, with $n = \sqrt{\mu/a^3}$, is elapsed time written as an angle. $E$ is the angle at the center to the point on the circle straight above or below the spacecraft. $\tan(\nu/2) = \sqrt{(1+e)/(1-e)}\,\tan(E/2)$ and $r = a(1 - e\cos E)$.
+- Position to time is a direct calculation. Time to position needs Newton's method, $E_{k+1} = E_k - (E_k - e\sin E_k - M)/(1 - e\cos E_k)$, starting from $E_0 = M + e\sin M$. The number of correct digits roughly doubles at every step. All angles are in radians.
 - The time of flight between two points is $(M_2 - M_1)/n$.
 - A spacecraft spends most of its time far out: $\dot\nu \propto 1/r^2$, and the far half of the ellipse takes $\tfrac12 + e/\pi$ of the period.
 :::

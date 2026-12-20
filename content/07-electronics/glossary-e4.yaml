@@ -71,7 +71,7 @@
   short: |
     A circuit whose output swings to its high rail when one input is above the other and to its low rail otherwise. It turns an analog level into a logic signal.
   long: |
-    An op-amp with no feedback acts as a comparator, because its huge gain drives the output to a rail for any input difference larger than microvolts. Dedicated comparator chips switch faster and often have open-drain outputs. A little positive feedback gives hysteresis (a Schmitt trigger), so that a noisy input near the threshold does not make the output chatter. Typical uses are brown-out detectors, over-temperature trips and zero-crossing detection.
+    An op-amp with no feedback acts as a comparator, because its huge gain drives the output to a rail for any input difference larger than a few tens of microvolts. Dedicated comparator chips switch faster and often have open-drain outputs. A little positive feedback gives hysteresis (a Schmitt trigger), so that a noisy input near the threshold does not make the output chatter. Typical uses are brown-out detectors, over-temperature trips and zero-crossing detection.
   see: [operational-amplifier, logic-level]
 
 - id: instrumentation-amplifier

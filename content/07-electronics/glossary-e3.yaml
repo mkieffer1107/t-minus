@@ -247,7 +247,7 @@
   term: H-bridge
   kind: device
   short: |
-    Four switches arranged so that a load, usually a DC motor, can be connected across the supply either way round. It controls the direction of the motor and, with PWM, its speed.
+    Four switches arranged so that a load, usually a DC motor, can be connected across the supply either way around. It controls the direction of the motor and, with PWM, its speed.
   long: |
     Two high-side and two low-side switches have the load across the middle, like the bar of an H. Closing one high-side switch and the opposite low-side switch drives current one way, and the other pair drives it the other way. The two switches on the same side must never be on together, since this **shoot-through** short-circuits the supply, so drivers insert a short dead time during which the MOSFET body diodes carry the motor's current. Integrated H-bridge chips handle this for small motors.
   see: [low-side-switch, high-side-switch, body-diode, pulse-width-modulation]

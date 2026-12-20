@@ -46,7 +46,7 @@
 
     $$\Delta v_1 = \sqrt{\frac{\mu}{r_1}}\left(\sqrt{\frac{2 r_2}{r_1 + r_2}} - 1\right), \qquad \Delta v_2 = \sqrt{\frac{\mu}{r_2}}\left(1 - \sqrt{\frac{2 r_1}{r_1 + r_2}}\right), \qquad t = \pi\sqrt{\frac{a_t^3}{\mu}}$$
 
-    Both burns are [[prograde]] when going up and [[retrograde]] when going down. From a 400 km orbit to geostationary radius it costs about $2.40 + 1.46 = 3.85\,\text{km/s}$ and takes 5.3 hours. Walter Hohmann published it in 1925. For radius ratios above about 12–16 a [[bi-elliptic-transfer]] is slightly cheaper.
+    Both burns are [[prograde]] when going up and [[retrograde]] when going down. From a 400 km orbit to geostationary radius it costs about $2.40 + 1.46 \approx 3.85\,\text{km/s}$ and takes 5.3 hours. Walter Hohmann published it in 1925. For radius ratios above about 12–16 a [[bi-elliptic-transfer]] is slightly cheaper.
   see: [transfer-orbit, bi-elliptic-transfer, vis-viva-equation]
 
 - id: bi-elliptic-transfer
@@ -55,7 +55,7 @@
   short: |
     A three-burn transfer between circular orbits that first overshoots to a distant apoapsis, adjusts there cheaply, and falls back to the target. It costs less than a Hohmann transfer only when the target radius exceeds about 12–16 times the starting radius, and takes much longer.
   long: |
-    Burn 1 raises apoapsis to $r_b > r_2$; burn 2, at $r_b$, raises periapsis to $r_2$; burn 3, at $r_2$, is retrograde and circularizes. It is cheaper than a [[hohmann-transfer]] for any $r_b > r_2$ once $r_2/r_1 > 15.58$, and for large enough $r_b$ once $r_2/r_1 > 11.94$. The saving is a few percent at most.
+    Burn 1 raises apoapsis to $r_b > r_2$; burn 2, at $r_b$, raises periapsis to $r_2$; burn 3, at $r_2$, is retrograde and circularizes. It is cheaper than a [[hohmann-transfer]] for any $r_b > r_2$ once $r_2/r_1 > 15.58$, and for large enough $r_b$ once $r_2/r_1 > 11.94$. The saving is a few percent, never more than about 8%.
   see: [hohmann-transfer]
 
 - id: apogee-kick

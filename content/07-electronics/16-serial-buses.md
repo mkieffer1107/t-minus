@@ -44,6 +44,8 @@ The receiver does its half like this. When it sees the falling edge, it starts i
 
 ::figure[One 8N1 frame. The receiver starts its own clock at the falling edge of the start bit and samples every later bit in its middle (dots in color); the last sample, in the stop bit, comes 9.5 bit times after that edge.]{src="figures/serial-buses-uart-frame.svg" alt="A UART frame: idle high, a low start bit, eight data bits D0 to D7, a high stop bit; sample points in the middle of each bit, the first 1.5 bit times and the last 9.5 bit times after the start edge."}
 
+In the figure below you can type any byte, a letter or a number, and step through its frame one bit at a time to see what each bit is for.
+
 ::widget{name="serial-waveforms"}
 
 Now count what a byte costs. It takes up ten bit times on the wire: the start bit, eight data bits and the stop bit. Only eight of those carry data, but all ten have to go by before the next byte can start. The baud rate is the number of bit times in a second, so
@@ -102,7 +104,7 @@ solution: |
 
   $$\frac{ {{chars}} }{ {{cap}} } \times 100\,\% = {{util:3}}\,\%$$
 
-  GPS modules ship set to 9,600 baud, and turning up the update rate without turning up the baud rate is a common cause of garbled or stale fixes.
+  Many GPS modules ship set to 9,600 baud, and turning up the update rate without turning up the baud rate is a common cause of garbled or stale fixes.
 ```
 
 ## How well the clocks have to agree
@@ -156,6 +158,8 @@ Here's how the controller writes a byte to one chip. This time there is a clock 
 
 Now the controller does something a UART never does. It lets go of SDA and gives one more clock, a ninth, and during that clock the chip that recognized its own address pulls SDA low. That's the *acknowledge* (ACK), and it tells the controller that somebody is really there. If no chip has that address, nobody pulls the line down and the controller knows at once. Data bytes follow, most significant bit first, each with its own ninth clock and its own ACK, and at the end a STOP (SDA rising while SCL is high) frees the bus. A read goes the same way, except that after the address the chip drives the data bits and the controller does the acknowledging.
 
+Here's the figure from the UART section again, switched to I²C and writing one byte to a chip at address 0x68: step through it and count the clocks each byte takes.
+
 ::widget{name="serial-waveforms" bus="i2c"}
 
 So every byte on an I²C bus, whether it's an address or data, costs nine clocks.
@@ -168,7 +172,7 @@ Both lines are shared, and the ACK means that a chip sometimes has to drive SDA 
 Sooner or later one chip drives a line high while another drives it low. That's a short circuit from the supply to ground through two output transistors, which gives wrong data at best and damaged pins at worst. I²C gets out of this by never driving a line high at all.
 :::
 
-Every I²C pin is [[open-drain]]: it has a transistor that can pull the line down to ground, and nothing at all that can push it up. What makes the line high, then? A resistor from the line to the supply, the [[pull-up-resistor]], which holds it high whenever no chip is pulling it low. Now any chip can pull low and nothing is harmed, because the worst that happens is that two of them pull low together. And the line reads high only when *all* of them have let go, which is just what the ACK and START need.
+Every I²C pin is [[open-drain|open-drain]]: it has a transistor that can pull the line down to ground, and nothing at all that can push it up. What makes the line high, then? A resistor from the line to the supply, the [[pull-up-resistor]], which holds it high whenever no chip is pulling it low. Now any chip can pull low and nothing is harmed, because the worst that happens is that two of them pull low together. And the line reads high only when *all* of them have let go, which is just what the ACK and START need.
 
 ```problem
 id: i2c-imu-burst
@@ -202,7 +206,7 @@ solution: |
 
 ## What the pull-up costs
 
-The pull-up makes sharing safe, and we pay for it in speed. Pulling the line low is quick, because a transistor does it. But when a chip lets go, only the resistor $R$ is there to bring the line back up, and before the voltage can rise the resistor has to charge the capacitance of all the wires and pins hanging on the line, $C_{bus}$. That's the RC charge from [the lesson on capacitors and RC circuits](lesson:capacitors-rc), with [[rc-time-constant]] $RC$. Starting from 0 V, the line climbs toward the supply $V_{DD}$ as
+The pull-up makes sharing safe, and we pay for it in speed. Pulling the line low is quick, because a transistor does it. But when a chip lets go, only the resistor $R$ is there to bring the line back up, and before the voltage can rise the resistor has to charge the capacitance of all the wires and pins hanging on the line, $C_{bus}$. That's the RC charge from [the lesson on capacitors and RC circuits](lesson:capacitors-rc), with [[rc-time-constant|time constant]] $RC$. Starting from 0 V, the line climbs toward the supply $V_{DD}$ as
 
 $$V(t) = V_{DD}\left(1 - e^{-t/RC}\right)$$
 
@@ -380,7 +384,7 @@ prompts:
   - |
     Choose a bus for each of these and give one reason: (a) an IMU read 1,000 times a second, on the same board as the flight computer; (b) a pressure transducer interface board in the engine bay, 20 m of harness from the flight computer; (c) a barometer and a magnetometer, read 50 times a second, on the flight computer board.
   - |
-    A hobby rocket's flight computer has to read an IMU at 1 kHz on its own board, a barometer at 50 Hz on the same board, and a servo controller in the tail 1.5 m away beside a motor. Which bus would you use for each, and why?
+    A hobby rocket's flight computer has to read an IMU at 1 kHz on its own board, a barometer and a magnetometer at 50 Hz on the same board, and a servo controller in the tail 1.5 m away beside a motor. Which bus would you use for each, and why?
 rubric:
   - Fast on-board IMU → SPI (I²C at 400 kHz spends a large fraction of each millisecond on one read)
   - Slow on-board sensors → I²C, sharing two wires with addresses

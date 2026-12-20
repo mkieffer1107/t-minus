@@ -33,7 +33,7 @@ Now look at what's standing in the way. The wall is usually a copper alloy, whic
 
 ## Where the heat goes
 
-Heat gets into the wall mostly by forced [[convection]]: hot gas sweeping along a cooler surface. We met the law for this in [the heat transfer lesson](lesson:heat-transfer-modes), where the heat a surface takes from a moving fluid was $\dot Q = hA\,(T_s - T_\infty)$. Divide by the area and we have the heat per second per square meter, the [[heat-flux]], and in an engine's notation it reads
+Heat gets into the wall mostly by forced [[convection]]: hot gas sweeping along a cooler surface. We met the law for this in [the heat transfer lesson](lesson:heat-transfer-modes), where the heat a surface exchanges with a moving fluid was $\dot Q = hA\,(T_s - T_\infty)$. Divide by the area and we have the heat per second per square meter, the [[heat-flux]], and in an engine's notation it reads
 
 $$q = h_g\,(T_{aw} - T_{wg})$$
 
@@ -99,7 +99,7 @@ prompts:
 answer: q2
 unit: MW/m²
 solution: |
-  The flux is $q = h_g\,(T_{aw} - T_{wg})$. The gas and wall temperatures haven't changed, so the flux just follows $h_g$, and $h_g$ goes as $p_c^{0.8}$. We only need the ratio of the pressures:
+  The flux is $q = h_g\,(T_{aw} - T_{wg})$. If the gas and wall temperatures stay the same, the flux just follows $h_g$, and $h_g$ goes as $p_c^{0.8}$. We only need the ratio of the pressures:
 
   $$q_2 = {{q1}} \times \left(\frac{ {{p2}} }{ {{p1}} }\right)^{0.8} = {{q2:3}}\,\text{MW/m}^2$$
 ```
@@ -179,7 +179,7 @@ The drawing shows the temperature through the wall for the numbers of this examp
 
 ::widget{name="cooling-wall-temperature"}
 
-Two things for the designer come out of this, and you can try both in the widget.
+Two things for the designer come out of this, and you can try both with the sliders in the figure above.
 
 The first is that more coolant flow helps, but less than you'd hope. Pushing the coolant faster raises $h_c$, by the same kind of 0.8-power law as on the gas side, so doubling the flow multiplies $h_c$ by about 1.7. In the example that lowers $T_{wg}$ by only about 150 K, because the coolant's boundary layer was never the main resistance. We're shrinking a term that was an eighth of the total to begin with.
 
@@ -279,7 +279,7 @@ It's also worth seeing how small 20 MW is next to what the engine is doing. The 
 - **A high $c_p$.** Hydrogen ($\approx 14\,\text{kJ/(kg·K)}$) is an excellent coolant, which is why hydrogen engines such as the RS-25 and RL10 are easy to cool and why the [expander cycle](lesson:engine-cycles) works.
 - **A large flow.** The fuel flow is $\dot m/(1+r)$, where $r$ is the mixture ratio O/F, so a high mixture ratio leaves less coolant.
 - **Chemical stability when hot.** Kerosene [[coking|cokes]] in the channels, which limits the wall temperature on the coolant side to a few hundred °C. Methane behaves far better.
-- Oxygen is rarely used as a coolant, because a leak of hot oxygen into a copper wall can set the wall burning.
+- Oxygen is rarely used as a coolant, because a crack that lets it leak through the wall into the hot gas can set the wall burning.
 :::
 
 ```problem

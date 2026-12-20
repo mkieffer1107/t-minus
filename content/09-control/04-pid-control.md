@@ -173,7 +173,7 @@ which is inside the $\pm 8°$ limit. A $20°$ command would ask for $18°$, and 
 Why $\omega_n = 3$? A faster loop needs more gimbal for the same maneuver and runs closer to the actuator's own lag and the flight computer's delay, and a slower one responds sluggishly to gusts. [Frequency-domain design](lesson:frequency-domain) makes that trade precise.
 :::
 
-There's a catch: the broom changes its mass while you balance it. Both gains were divided by $\mu_c = Fl_{cg}/I$, and the test rocket throttles between 40% and 100%, so thrust alone moves $\mu_c$ over a factor of 2.5 (and $I$ changes as propellant burns). With fixed gains, $\omega_n = \sqrt{\mu_c K_p}$ goes as $\sqrt{\mu_c}$, and so does $\zeta$, as one of the problems below asks you to show. At 40% thrust, with $I$ unchanged, $\mu_c$ falls to $4\,\text{s}^{-2}$, and our $\omega_n = 3\,\text{rad/s}$ and $\zeta = 0.7$ become about $1.9\,\text{rad/s}$ and $0.44$: slower, and noticeably less damped. Flight software rescales the gains as the vehicle changes, which is called [gain scheduling](lesson:lqr).
+There's a catch: the broom changes its mass while you balance it. Both gains were divided by $\mu_c = Fl_{cg}/I$, and the test rocket throttles between 40% and 100%, so thrust alone moves $\mu_c$ over a factor of 2.5 (and $I$ changes as propellant burns). With fixed gains, $\omega_n = \sqrt{\mu_c K_p}$ goes as $\sqrt{\mu_c}$, and so does $\zeta$, as one of the problems in this lesson's practice asks you to show. At 40% thrust, with $I$ unchanged, $\mu_c$ falls to $4\,\text{s}^{-2}$, and our $\omega_n = 3\,\text{rad/s}$ and $\zeta = 0.7$ become about $1.9\,\text{rad/s}$ and $0.44$: slower, and noticeably less damped. Flight software rescales the gains as the vehicle changes, which is called [gain scheduling](lesson:lqr).
 
 ::widget{name="pid-step-explorer"}
 
@@ -314,7 +314,7 @@ rubric:
   - At the setpoint the large stored integral keeps the actuator pushing, so the output overshoots far, until opposite error unwinds the integral
   - Anti-windup stops (or bleeds back) integration while the actuator is saturated, so the integral holds only what the actuator can use
 solution: |
-  While the gimbal is pinned, the pitch error stays large and the integral term keeps adding it up. None of that does anything, because the gimbal can't deflect any further, so the extra command is simply stored. When the pitch reaches 30° the error is zero, but the stored integral still asks for a large gimbal angle, so the gimbal stays hard over and the rocket overshoots the target. It only comes back once an error of the opposite sign has lasted long enough to unwind the integral, so the response has a large overshoot and a slow, lurching recovery.
+  While the actuator, here the rocket's gimbal, is pinned at its limit, the pitch error stays large and the integral term keeps adding it up. None of that does anything, because the gimbal can't deflect any further, so the extra command is simply stored. When the pitch reaches its target the error is zero, but the stored integral still asks for a large gimbal angle, so the gimbal stays hard over and the rocket overshoots the target. It only comes back once an error of the opposite sign has lasted long enough to unwind the integral, so the response has a large overshoot and a slow, lurching recovery.
 
   Anti-windup stops integrating while the actuator is saturated and the error would drive it further into the limit (or it feeds the difference between the commanded and the achieved actuator output back to drain the integrator). Then the integral only ever holds what the actuator could actually use, and most of the overshoot goes away.
 ```
@@ -393,7 +393,7 @@ derived:
   Pu: 2 * pi / wu
   Kd: 0.075 * Ku * Pu
 prompt: |
-  A stable plant $G = \dfrac{1}{(s + {{a}})^3}$ is to be tuned by Ziegler–Nichols. We found in [the stability lesson](lesson:stability-poles) that under P control it oscillates steadily at $K_u = 8a^3$, with frequency $\omega_u = \sqrt3\,a$. What derivative gain $K_d = 0.075\,K_uP_u$ does the recipe give?
+  A stable plant $G = \dfrac{1}{(s + a)^3}$ with $a = {{a}}$ is to be tuned by Ziegler–Nichols. We found in [the stability lesson](lesson:stability-poles) that under P control it oscillates steadily at $K_u = 8a^3$, with frequency $\omega_u = \sqrt3\,a$. What derivative gain $K_d = 0.075\,K_uP_u$ does the recipe give?
 answer: Kd
 unit: s
 hints:
@@ -417,5 +417,5 @@ That's everything you need to tune a loop by hand. [The PID tuning lab](lesson:l
 - On a double integrator $\mu_c/s^2$, PD gives $s^2 + \mu_c K_d s + \mu_c K_p$, so choose $K_p = \omega_n^2/\mu_c$ and $K_d = 2\zeta\omega_n/\mu_c$. P alone only oscillates.
 - The gains scale with $1/\mu_c$, so as thrust or inertia change the poles move: the broom that changes its mass. Flight software schedules the gains to follow it.
 - Integral action removes the offset a constant disturbance leaves, but must satisfy $K_i < \mu_c K_p K_d$. It winds up when the actuator saturates, and anti-windup prevents that.
-- D amplifies noise in proportion to frequency: filter it, apply it to the measurement, or measure the rate directly.
+- D amplifies noise in proportion to frequency: filter it or measure the rate directly. Applied to the measurement instead of the error, it gives no kick when the setpoint steps.
 :::

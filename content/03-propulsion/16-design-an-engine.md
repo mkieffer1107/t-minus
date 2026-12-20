@@ -14,7 +14,7 @@ exercises:
   - combustion
 objectives:
   - Go from a thrust requirement to the mass flow, throat area and exit area
-  - Predict the sea-level and vacuum I_sp for a chosen expansion ratio
+  - Predict the sea-level and vacuum $I_{sp}$ for a chosen expansion ratio
   - Check the design against flow separation and limits on size
   - Explain each design choice and what it cost
 terms:
@@ -180,29 +180,6 @@ solution: |
   $$D_e = D_t\sqrt{\varepsilon} = {{Dt}}\,\text{cm} \times \sqrt{ {{eps}} } = {{De:3}}\,\text{m}$$
 ```
 
-## Your sea-level engine
-
-Here's the requirement. We want a first-stage engine that gives **1,000 kN at sea level**, for a booster that clusters nine of them inside a diameter of roughly 4 m. Nine engines in that circle, with room left between them for gimbaling and plumbing, means the exit of each one can be about **1.1 m** across and no more. (Change the requirement if you'd like a different engine, but write down what you chose.)
-
-::widget{name="engine-workbook"}
-
-::::step[Write down the requirement]
-Set the workbook's thrust to your requirement, and make sure it's quoted at **sea level**. The condition an engine is designed for is called its [[design-point]], and for a first-stage engine that's the launch pad. The engine has to work there, and it spends its whole working life climbing out of the dense lower atmosphere.
-
-::measure{id="thrust" label="Design thrust (sea level)" unit="kN"}
-::::
-
-::::step[Choose the mixture ratio]
-Move O/F between 2.8 and 4.2 and watch what $c^*$ and the vacuum $I_{sp}$ do. They don't peak in the same place. In this model $c^*$ is highest near O/F 3.0 and the $I_{sp}$ near 3.4 to 3.5, because the nozzle's $C_F$ depends on the gas too, and both peaks sit well short of the stoichiometric ratio, which is about 4.0.
-
-Now choose a value, and notice that you're pulled two ways. A higher O/F means denser propellant and smaller tanks. A lower one means a cooler, more fuel-rich chamber that's easier on hot metal. Real methane engines run at around 3.5 to 3.8.
-
-Before you move on, check one value by hand with the problem below.
-
-::measure{id="of" label="Chosen O/F" unit=""}
-::measure{id="cstar" label="c* at your O/F" unit="m/s"}
-::::
-
 ```problem
 id: throat-size
 level: 2
@@ -234,6 +211,64 @@ solution: |
 
   We didn't need $c^*$ for the throat. It's what gives the mass flow through it, $\dot m = p_c A_t / c^* = {{mdot:4}}\,\text{kg/s}$.
 ```
+
+```problem
+id: sea-level-isp-calc
+level: 2
+cases:
+  - {eps: 15, cfv: 1.848}
+  - {eps: 20, cfv: 1.887}
+  - {eps: 25, cfv: 1.915}
+  - {eps: 30, cfv: 1.937}
+  - {eps: 40, cfv: 1.970}
+params:
+  pc: {range: [120, 300], step: 10}
+  cs: 1842
+derived:
+  pen: eps * 1.01325 / pc
+  cfs: cfv - pen
+  isps: cs * cfs / g0
+  ispv: cs * cfv / g0
+require: eps < 40 || pc >= 150
+prompt: |
+  A methane–oxygen engine with $c^* = {{cs}}\,\text{m/s}$ has a nozzle with $\varepsilon = {{eps}}$, whose vacuum thrust coefficient is ${{cfv}}$. It runs at $p_c = {{pc}}\,\text{bar}$. What is its sea-level [[sea-level-isp|specific impulse]]?
+answer: isps
+unit: s
+hint: $C_{F,SL} = C_{F,vac} - \varepsilon\,p_a/p_c$, with $p_a = 1.013\,\text{bar}$.
+solution: |
+  First find what the air takes off the thrust coefficient. The penalty is $\varepsilon\,p_a/p_c = {{eps}} \times 1.013/{{pc}} = {{pen:3}}$, so at sea level
+
+  $$C_{F,SL} = {{cfv}} - {{pen:3}} = {{cfs:4}}$$
+
+  and the specific impulse is $c^*$ times that, over $g_0$:
+
+  $$I_{sp,SL} = \frac{ {{cs}} \times {{cfs:4}} }{9.807} = {{isps:4}}\,\text{s}$$
+
+  In vacuum the same engine gives ${{ispv:4}}\,\text{s}$. The difference is what it costs to have the atmosphere pressing on the exit area.
+```
+
+## Your sea-level engine
+
+Here's the requirement. We want a first-stage engine that gives **1,000 kN at sea level**, for a booster that clusters nine of them inside a diameter of roughly 4.5 m. Nine engines in that circle, with room left between them for gimbaling and plumbing, means the exit of each one can be about **1.1 m** across and no more. (Change the requirement if you'd like a different engine, but write down what you chose.)
+
+::widget{name="engine-workbook"}
+
+::::step[Write down the requirement]
+Set the workbook's thrust to your requirement, and make sure it's quoted at **sea level**. The condition an engine is designed for is called its [[design-point]], and for a first-stage engine that's the launch pad. The engine has to work there, and it spends its whole working life climbing out of the dense lower atmosphere.
+
+::measure{id="thrust" label="Design thrust (sea level)" unit="kN"}
+::::
+
+::::step[Choose the mixture ratio]
+Move O/F between 2.8 and 4.2 and watch what $c^*$ and the vacuum $I_{sp}$ do. They don't peak in the same place. In this model $c^*$ is highest near O/F 3.0 and the $I_{sp}$ near 3.4 to 3.5, because the nozzle's $C_F$ depends on the gas too, and both peaks sit well short of the stoichiometric ratio, which is about 4.0.
+
+Now choose a value, and notice that you're pulled two ways. A higher O/F means denser propellant and smaller tanks. A lower one means a cooler, more fuel-rich chamber that's easier on hot metal. Real methane engines run at around 3.5 to 3.8.
+
+Before you move on, check one value by hand. Take the $T_c$, $\mathcal{M}$ and $\gamma$ the workbook shows at your O/F, work out $c^*$ from them the way the example did, and see that it comes out within a few meters per second of the workbook's (the workbook shows rounded values).
+
+::measure{id="of" label="Chosen O/F" unit=""}
+::measure{id="cstar" label="c* at your O/F" unit="m/s"}
+::::
 
 ::::step[Choose the chamber pressure]
 Raise $p_c$ from 100 to 300 bar and leave everything else alone. The throat shrinks and the sea-level $I_{sp}$ climbs, while the vacuum $I_{sp}$ hardly changes, just as we worked out earlier. On this screen pressure looks free, and it isn't. What the workbook does *not* show you is the cost. The pump power grows with $\dot m\,\Delta p$ ([engine cycles](lesson:engine-cycles)), and the heat flux into the throat wall grows nearly as fast as $p_c$ does, as $p_c^{0.8}$ ([cooling](lesson:engine-cooling)).
@@ -283,41 +318,6 @@ solution: |
   $$p_c \geq \frac{0.4 \times 1.013}{ {{pr}} } = {{pmin:3}}\,\text{bar}$$
 
   The larger the nozzle, the higher the chamber pressure it demands. It's also why a sea-level engine can't be throttled too deeply ([throttling](lesson:throttling-gimbaling)): throttling down lowers $p_c$, and $p_e$ goes down with it.
-```
-
-```problem
-id: sea-level-isp-calc
-level: 2
-cases:
-  - {eps: 15, cfv: 1.848}
-  - {eps: 20, cfv: 1.887}
-  - {eps: 25, cfv: 1.915}
-  - {eps: 30, cfv: 1.937}
-  - {eps: 40, cfv: 1.970}
-params:
-  pc: {range: [120, 300], step: 10}
-  cs: 1842
-derived:
-  pen: eps * 1.01325 / pc
-  cfs: cfv - pen
-  isps: cs * cfs / g0
-  ispv: cs * cfv / g0
-require: eps < 40 || pc >= 150
-prompt: |
-  A methane–oxygen engine with $c^* = {{cs}}\,\text{m/s}$ has a nozzle with $\varepsilon = {{eps}}$, whose vacuum thrust coefficient is ${{cfv}}$. It runs at $p_c = {{pc}}\,\text{bar}$. What is its sea-level [[sea-level-isp|specific impulse]]?
-answer: isps
-unit: s
-hint: $C_{F,SL} = C_{F,vac} - \varepsilon\,p_a/p_c$, with $p_a = 1.013\,\text{bar}$.
-solution: |
-  First find what the air takes off the thrust coefficient. The penalty is $\varepsilon\,p_a/p_c = {{eps}} \times 1.013/{{pc}} = {{pen:3}}$, so at sea level
-
-  $$C_{F,SL} = {{cfv}} - {{pen:3}} = {{cfs:4}}$$
-
-  and the specific impulse is $c^*$ times that, over $g_0$:
-
-  $$I_{sp,SL} = \frac{ {{cs}} \times {{cfs:4}} }{9.807} = {{isps:4}}\,\text{s}$$
-
-  In vacuum the same engine gives ${{ispv:4}}\,\text{s}$. The difference is what it costs to have the atmosphere pressing on the exit area.
 ```
 
 ::::step[Size the hardware]
@@ -371,7 +371,7 @@ Switch "thrust is quoted at" to **vacuum**, keep your chamber pressure and O/F, 
 ::::
 
 ::::step[Defend your design]
-Write three or four sentences that explain your choices of $p_c$, O/F and $\varepsilon$ for the sea-level engine, and what each one cost you. Then compare what you wrote with the model answer in the problem below.
+Write three or four sentences that explain your choices of $p_c$, O/F and $\varepsilon$ for the sea-level engine, and what each one cost you. Then compare what you wrote with the model answer to a problem in this lesson's practice that asks for the same summary.
 ::::
 
 ```problem
@@ -381,14 +381,14 @@ level: 3
 prompt: |
   Summarize your sea-level engine: give its $p_c$, O/F and $\varepsilon$, its ideal sea-level and vacuum $I_{sp}$, and its exit diameter. Then explain, in three or four sentences, what limited each choice and what you would need to know to improve it.
 rubric:
-  - States the design numbers and checks them against the 1.1 m exit and p_e ≥ 0.4 p_a constraints
-  - Justifies p_c by sea-level performance and compactness, and names its cost (pump power, cooling)
-  - Justifies ε by sea-level performance (best where p_e = p_a) and the separation limit (and size), not by vacuum I_sp alone
-  - Justifies O/F by c* against density and hardware temperature, and notes that the model is ideal
+  - States the design numbers and checks them against the 1.1 m exit and $p_e \geq 0.4\,p_a$ constraints
+  - Justifies $p_c$ by sea-level performance and compactness, and names its cost (pump power, cooling)
+  - Justifies $\varepsilon$ by sea-level performance (best where $p_e = p_a$) and the separation limit (and size), not by vacuum $I_{sp}$ alone
+  - Justifies O/F by $c^*$ against density and hardware temperature, and notes that the model is ideal
 solution: |
   Here's one sound answer. Take $p_c = 250\,\text{bar}$, O/F $3.6$ and $\varepsilon = 29$. That gives about 341 s at sea level and 363 s in vacuum (ideal), with a throat of about 17 cm and an exit of about 0.9 m, and $p_e \approx p_a$, so the exit fits and the flow is nowhere near separating.
 
-  The high $p_c$ makes the engine smaller and raises the sea-level $I_{sp}$, because a larger nozzle can be used before its exit pressure falls to the air's. Its cost is pump power and a much harder cooling problem at the throat. The expansion ratio is the one that matches the exit pressure to sea level, which is where the sea-level $I_{sp}$ is highest. The vacuum $I_{sp}$ would keep rising with a larger bell, and an engine meant to burn all the way up through the atmosphere could reasonably go larger, as far as about $\varepsilon = 60$ at this pressure, where the separation rule stops it. That would cost about 10 s on the pad. O/F 3.6 is fuel-rich of stoichiometric but just beyond the $I_{sp}$ peak (about 3.4 to 3.5 here). It gives up less than 1 s of $I_{sp}$ in exchange for denser propellant and smaller tanks, and the chamber still runs cooler and less oxidizing than it would on a stoichiometric mixture.
+  The high $p_c$ makes the engine smaller and raises the sea-level $I_{sp}$, because a larger nozzle can be used before its exit pressure falls to the air's. Its cost is pump power and a much harder cooling problem at the throat. The expansion ratio is the one that matches the exit pressure to sea level, which is where the sea-level $I_{sp}$ is highest. The vacuum $I_{sp}$ would keep rising with a larger bell, and an engine meant to burn all the way up through the atmosphere could reasonably go larger. The separation rule would allow about $\varepsilon = 60$ at this pressure, at a cost of about 10 s on the pad, but the 1.1 m exit stops us sooner, at about $\varepsilon = 43$, where the cost is only about 2 s. O/F 3.6 is fuel-rich of stoichiometric but just beyond the $I_{sp}$ peak (about 3.4 to 3.5 here). It gives up less than 1 s of $I_{sp}$ in exchange for denser propellant and smaller tanks, and the chamber still runs cooler and less oxidizing than it would on a stoichiometric mixture.
 
   To do better we'd need a real engine cycle (to know how much pressure the pumps can deliver), a cooling analysis and the real losses. Expect 92 to 98% of these ideal values of $I_{sp}$.
 ```

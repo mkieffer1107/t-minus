@@ -199,7 +199,7 @@ The matrix the solver builds at every step is $H$, the [[geometry-matrix]]. Its 
 ::::step[Read the geometry matrix]
 In the solver from the last section, look at the matrix after the fix has converged. The frame has $x$ east, $y$ north and $z$ up at the receiver.
 
-1. Find the satellite highest in the sky. Its row should have a third entry, the one under "up", close to $-1$.
+1. Find the satellite highest in the sky. Its row should have a third entry, the one in the U (up) column, close to $-1$.
 2. For any row, square the first three entries and add them. The sum should be 1.
 3. The last column is all ones. That column belongs to the clock.
 4. Restart and look at the matrix at iteration 0, from the center of the Earth. The rows are different, but they're still unit vectors (with a minus sign), now the directions from the center instead of from the receiver.
@@ -345,7 +345,7 @@ rubric:
 solution: |
   Each row of $H$ is minus the unit vector toward a satellite, followed by a 1. If the satellites sit close together, the rows are nearly the same, so the measurements can barely tell a move in one direction from a move in another, or from a change in the clock bias. $H^\mathsf{T}H$ is then close to singular, and its inverse, the matrix $Q$ the DOPs come from, has large entries. The same meter of pseudorange noise becomes many meters of position error.
 
-  When the satellites are all near the zenith, the "up" entries of the rows are all close to $-1$, almost exactly minus the clock column of ones. Moving the receiver down and advancing its clock then change every pseudorange in nearly the same way, so height and clock bias can't be separated, and VDOP (with the time DOP) gets very large. For six satellites within 25° of the zenith but spread in azimuth, VDOP is typically above 10 while HDOP is only 2 or 3. The low satellites around the horizon are what separate the two.
+  When the satellites are all near the zenith, the "up" entries of the rows are all close to $-1$, almost exactly minus the clock column of ones. Moving the receiver down and advancing its clock then change every pseudorange in nearly the same way, so height and clock bias can't be separated, and VDOP (with the time DOP) gets very large. For six satellites within 25° of the zenith but spread in azimuth, VDOP is typically above 10 while HDOP is around 3 to 5. The low satellites around the horizon are what separate the two.
 ```
 
 ## Monte-Carlo, and ignoring the clock
@@ -399,5 +399,5 @@ The procedure you just ran (linearize, form $H$, weight by the noise, update) al
 - Gauss–Newton linearizes with the Jacobian $H$, solves $H^\mathsf{T}H\,\Delta\mathbf{p} = H^\mathsf{T}\mathbf{r}$, and repeats. From the center of the Earth it converges in about five steps, the last few roughly squaring the error.
 - Each row of the geometry matrix is minus the unit vector to a satellite, followed by a 1 for the clock.
 - The covariance of the fix is $\sigma^2(H^\mathsf{T}H)^{-1}$, so the position error is ≈ σ × DOP. Satellites spread across the sky give a small DOP; bunched ones make $H^\mathsf{T}H$ nearly singular.
-- Leaving the clock out puts the fix nearly 100 km away, mostly downward, and leaves residuals that no position can explain.
+- Leaving the clock out puts the fix about 90 km away, mostly downward, and leaves residuals that no position can explain.
 :::

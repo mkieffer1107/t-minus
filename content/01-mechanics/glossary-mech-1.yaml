@@ -32,7 +32,7 @@
   aka: [lbf]
   kind: unit
   short: |
-    The US unit of force, defined as the weight of one pound-mass at standard gravity: exactly 4.4482216 N. Rocket thrust is often quoted in lbf. It should not be confused with the pound-mass (lbm), which is a unit of mass.
+    The US unit of force, defined as the weight of one pound-mass at standard gravity: 4.4482216 N to eight figures. Rocket thrust is often quoted in lbf. It should not be confused with the pound-mass (lbm), which is a unit of mass.
   long: |
     1 lbf = 0.45359237 kg × 9.80665 m/s² ≈ 4.448 N. The slug (14.594 kg) is the mass that accelerates at 1 ft/s² under 1 lbf. Because 1 lbf is the weight of 1 lbm, specific impulse in seconds equals thrust in lbf divided by flow in lbm/s.
   see: [si-units]

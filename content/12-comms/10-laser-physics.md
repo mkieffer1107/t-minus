@@ -76,7 +76,6 @@ That last ratio deserves a number. A photon at 1550 nm, the wavelength of teleco
 ```problem
 id: photon-energy
 level: 1
-quick: true
 params:
   lam: {choice: [532, 808, 850, 1064, 1550]}
   cl: 299792458
@@ -156,11 +155,28 @@ A *four-level* laser adds one more level, $E_1$, a little above the ground state
 
 Semiconductor lasers, which include the diodes near 1550 nm that carry telecom traffic, reach inversion differently, with a current that drives electrons and holes into a junction. The principle is the same, though: the pump fills a state, and the light drains it.
 
-::figure[Three-level and four-level lasers. Red is the laser transition, blue the pump, and the dashed arrows are fast decays that give off no light. Ending the laser transition on an empty level $E_1$ instead of the full ground level is what lowers the threshold.]{src="figures/laser-physics-levels.svg" alt="Energy-level diagrams of a three-level and a four-level laser. In both, a pump lifts atoms from the ground level E0 to a broad band E3, from which they drop quickly without emitting light to a long-lived level E2. In the three-level laser the laser transition ends on the ground level, so more than half the atoms must be lifted before E2 holds more than E0. In the four-level laser it ends on E1, which drains at once to the ground and stays empty, so a few atoms in E2 already make an inversion."}
+::figure[Three-level and four-level lasers. Orange is the laser transition, blue the pump, and the dashed arrows are fast decays that give off no light. Ending the laser transition on an empty level $E_1$ instead of the full ground level is what lowers the threshold.]{src="figures/laser-physics-levels.svg" alt="Energy-level diagrams of a three-level and a four-level laser. In both, a pump lifts atoms from the ground level E0 to a broad band E3, from which they drop quickly without emitting light to a long-lived level E2. In the three-level laser the laser transition ends on the ground level, so more than half the atoms must be lifted before E2 holds more than E0. In the four-level laser it ends on E1, which drains at once to the ground and stays empty, so a few atoms in E2 already make an inversion."}
 
-Here's a four-level laser you can pump yourself. As you turn the pump up, the upper laser level fills in step with it, and all that comes out is a faint glow. Then, at one particular pump rate, it stops filling, and every extra bit of pump comes out as laser light instead. That pump rate is the threshold, and the mirrors, which come next, are what set it.
+Here's a four-level laser you can pump yourself. As you turn the pump up, the upper laser level fills in step with it, and all that comes out is a faint glow. Then, at one particular pump rate, it stops filling, and every extra bit of pumping goes into laser light instead. That pump rate is the threshold, and the mirrors, which come next, are what set it.
 
 ::widget{name="laser-pump-threshold"}
+
+```problem
+id: two-level-self
+type: self
+level: 2
+quick: true
+prompt: |
+  In two or three sentences, explain why a two-level atomic system can never act as a laser medium when it is pumped by light at the transition frequency, and what a four-level scheme changes.
+rubric:
+  - Absorption and stimulated emission are equally strong, so pumping can at best equalize the two populations
+  - Without a population inversion there is no net gain, only transparency
+  - A four-level scheme empties the lower laser level quickly, so any population in the upper level is an inversion
+solution: |
+  Light at frequency $\nu$ drives absorption and stimulated emission equally hard; that's Einstein's result, $g_1B_{12} = g_2B_{21}$. So pumping that way can at best bring the populations per state level with each other, $N_2/g_2 = N_1/g_1$, and there it stops. The medium is transparent, but it has no gain.
+
+  A third level lets the pump work on a *different* transition from the laser transition. In a four-level system the lower laser level drains almost at once into the ground state and stays empty, so even a small population in the upper level is an inversion, and the threshold is low to match.
+```
 
 ## The cavity and the threshold
 
@@ -170,7 +186,7 @@ Light running exactly along the axis bounces back and forth, through the [[gain-
 
 It keeps only certain frequencies, too. After a round trip a wave is back where it started, and it adds to itself only if it comes back in step, which needs a whole number of half-wavelengths to fit between the mirrors, $L = q\lambda/2$ with $q$ a whole number. A wave that doesn't fit comes back out of step and, over many trips, cancels itself. Put $\lambda = c/\nu$ and solve for the frequency, $\nu_q = qc/2L$. Neighboring values of $q$ differ by one, so these allowed frequencies, the *longitudinal modes*, are evenly spaced by
 
-$$\Delta\nu = \frac{c}{2L}$$
+$$\nu_{q+1} - \nu_q = \frac{c}{2L}$$
 
 for an empty cavity of length $L$. For a 10 cm cavity that's $3\times10^8/0.2$, or 1.5 GHz between modes. Depending on the medium, its band of gain covers a few of them or a great many.
 
@@ -189,7 +205,7 @@ $$\gamma_{th} = \frac{1}{2L}\ln\frac{1}{R_1R_2}$$
 
 If the medium also scatters or absorbs a little light, with a loss coefficient $\alpha$ per meter, the gain has to cover that as well, and the threshold becomes $\gamma_{th} = \alpha + \tfrac{1}{2L}\ln\tfrac{1}{R_1R_2}$.
 
-Below $\gamma_{th}$ every round trip loses a little, and any light dies away. Above it every round trip gains, and the light would grow without limit, except that it can't. Strong light stimulates atoms down faster than the pump can lift them back up, so it eats into the inversion, and the gain, which is proportional to the inversion, falls. It falls until it's back at exactly $\gamma_{th}$, where the light neither grows nor shrinks. So a laser running steadily sits right at threshold gain, however hard it's pumped. That's the clamping you saw in the widget, where the upper level stopped filling.
+Below $\gamma_{th}$ every round trip loses a little, and any light dies away. Above it every round trip gains, and the light would grow without limit, except that it can't. Strong light stimulates atoms down faster than the pump can lift them back up, so it eats into the inversion, and the gain, which is proportional to the inversion, falls. It falls until it's back at exactly $\gamma_{th}$, where the light neither grows nor shrinks. So a laser running steadily sits right at threshold gain, however hard it's pumped. That's the clamping you saw when you pumped the laser in the figure, where the upper level stopped filling.
 :::
 
 Look at what's in that threshold. The logarithm is there because the gain compounds along the path, multiplying as it goes, while each mirror takes away a fixed fraction. Mirrors that hold on to more of the light, with $R_1R_2$ closer to 1, need less gain, and a longer medium spreads the same mirror loss over more meters. With good mirrors it isn't much: for $R_1 = 0.999$, $R_2 = 0.95$ and $L = 0.1\,\text{m}$, $\gamma_{th} = \ln(1/0.949)/0.2\,\text{m} = 0.26\,\text{m}^{-1}$, so the light only has to grow by about 2.6% on each pass through the 10 cm of medium.
@@ -222,23 +238,6 @@ solution: |
   $$\gamma_{th} = \frac{1}{2\times{{Lm}}}\ln\frac{1}{ {{R1}}\times{{R2}} } = {{g:3}}\,\text{m}^{-1}$$
 
   A shorter cavity or a leakier output mirror would raise this. The shorter cavity has less gain medium to make up the same mirror loss, and the leakier mirror loses more on every round trip.
-```
-
-```problem
-id: two-level-self
-type: self
-level: 2
-quick: true
-prompt: |
-  In two or three sentences, explain why a two-level atomic system can never act as a laser medium when it is pumped by light at the transition frequency, and what a four-level scheme changes.
-rubric:
-  - Absorption and stimulated emission are equally strong, so pumping can at best equalize the two populations
-  - Without a population inversion there is no net gain, only transparency
-  - A four-level scheme empties the lower laser level quickly, so any population in the upper level is an inversion
-solution: |
-  Light at frequency $\nu$ drives absorption and stimulated emission equally hard; that's Einstein's result, $g_1B_{12} = g_2B_{21}$. So pumping that way can at best bring the populations per state level with each other, $N_2/g_2 = N_1/g_1$, and there it stops. The medium is transparent, but it has no gain.
-
-  A third level lets the pump work on a *different* transition from the laser transition. In a four-level system the lower laser level drains almost at once into the ground state and stays empty, so even a small population in the upper level is an inversion, and the threshold is low to match.
 ```
 
 ## Light that remembers its phase
@@ -280,6 +279,23 @@ The distance $z_R$ is called the *Rayleigh range*, and it's how far the beam sta
 ::figure[The outline of a Gaussian beam. Within a Rayleigh range of the waist it is nearly parallel; far away it spreads along straight lines through the waist at the half-angle $\theta = \lambda/\pi w_0$.]{src="figures/laser-physics-gaussian-beam.svg" alt="The outline of a Gaussian beam along its axis. At the waist its radius is w0. Within a Rayleigh range z_R of the waist it stays nearly parallel, and at z_R its radius has grown to the square root of 2 times w0. Far away the outline follows two straight lines through the waist, at the half-angle theta equal to lambda over pi w0, so the radius grows as theta z."}
 
 That angle is the [[diffraction-limit]]. No beam of that wavelength and waist can spread less, and a real one, from imperfect optics, spreads more. If it puts you in mind of the uncertainty principle, it should, because the spread of directions in a beam is the Fourier transform of its field across the waist. The field (the square root of the intensity) goes as $e^{-x^2/w_0^2}$, so its transform goes as $e^{-k_x^2w_0^2/4}$, and the intensity at each angle, its square, as $e^{-k_x^2w_0^2/2}$. That falls to $1/e^2$ at $k_x = 2/w_0$, and a sideways wavenumber out of a total $k = 2\pi/\lambda$ is an angle $k_x/k = (2/w_0)(\lambda/2\pi) = \lambda/\pi w_0$, exactly the divergence. So a beam squeezed into a smaller space spreads over more directions, and turned round, that's the rule an engineer uses: to make a beam spread less, make it wider where it leaves, which means a bigger telescope.
+
+```problem
+id: rayleigh-range
+type: expression
+level: 1
+vars: {w0: [0.005, 0.1], lam: [5.0e-7, 2.0e-6]}
+prompt: |
+  Write the Rayleigh range $z_R$ of a Gaussian beam in terms of its waist radius `w0` and wavelength `lam`.
+answer: pi * w0^2 / lam
+answerTex: \frac{\pi w_0^2}{\lambda}
+solution: |
+  The Rayleigh range is where the diffraction spread $\theta z$ catches up with the waist, $z_R = w_0/\theta$, and it's the distance over which the area of the beam doubles. Put in $\theta = \lambda/\pi w_0$:
+
+  $$z_R = \frac{\pi w_0^2}{\lambda}$$
+
+  It goes as the *square* of the waist, so a beam 10 cm wide stays collimated 100 times farther than one 1 cm wide.
+```
 
 ## The size-angle trade
 
@@ -328,7 +344,7 @@ prompts:
   - |
     A diffraction-limited Gaussian beam at ${{lam}}\,\text{nm}$ leaves a transmitter with a waist radius of ${{w0}}\,\text{cm}$. What is its half-angle divergence in microradians?
   - |
-    Find the far-field divergence angle $\theta = \lambda/\pi w_0$, in $\mu\text{rad}$, for a ${{lam}}\,\text{nm}$ beam with $w_0 = {{w0}}\,\text{cm}$.
+    Find the far-field divergence angle $\theta = \lambda/\pi w_0$, in $\mu\text{rad}$, for a beam at ${{lam}}\,\text{nm}$ with $w_0 = {{w0}}\,\text{cm}$.
 answer: th
 unit: µrad
 hint: Put both lengths in meters first; the wavelength is in nanometers and $w_0$ in centimeters.
@@ -368,23 +384,6 @@ solution: |
   The Rayleigh range of a telescope this size is tens of kilometers at most, and this distance is far beyond it, so the beam has long since settled into spreading along straight lines. Its radius is the angle times the distance:
 
   $$w = \theta R = {{th:3}} \times {{R}}\,\text{km} = {{w:3}}\,\text{km}$$
-```
-
-```problem
-id: rayleigh-range
-type: expression
-level: 1
-vars: {w0: [0.005, 0.1], lam: [5.0e-7, 2.0e-6]}
-prompt: |
-  Write the Rayleigh range $z_R$ of a Gaussian beam in terms of its waist radius `w0` and wavelength `lam`.
-answer: pi * w0^2 / lam
-answerTex: \frac{\pi w_0^2}{\lambda}
-solution: |
-  The Rayleigh range is where the diffraction spread $\theta z$ catches up with the waist, $z_R = w_0/\theta$, and it's the distance over which the area of the beam doubles. Put in $\theta = \lambda/\pi w_0$:
-
-  $$z_R = \frac{\pi w_0^2}{\lambda}$$
-
-  It goes as the *square* of the waist, so a beam 10 cm wide stays collimated 100 times farther than one 1 cm wide.
 ```
 
 ```problem

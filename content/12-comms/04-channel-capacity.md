@@ -13,7 +13,7 @@ objectives:
   - Compute thermal noise power from temperature and bandwidth
   - Apply the Shannon–Hartley theorem
   - Distinguish power-limited from bandwidth-limited links
-  - Use E_b/N_0 and state the Shannon limit
+  - Use $E_b/N_0$ and state the Shannon limit
 terms:
   - channel-capacity
   - shannon-hartley-theorem
@@ -285,6 +285,55 @@ solution: |
   So the link reaches ${{pct:3}}\%$ of it. A bandwidth far below $P/N_0$ captures little of the ceiling, and one far above it captures almost all of it.
 ```
 
+```problem
+id: capacity-meaning
+type: self
+level: 2
+prompts:
+  - |
+    A deep-space mission has a data rate set by its received power. An engineer proposes "give the downlink ten times the bandwidth". Explain, using the Shannon–Hartley theorem, why this will not help much, and name two things that would.
+  - |
+    Explain what is meant by the "power-limited regime" and why bandwidth stops helping in it.
+rubric:
+  - In the power-limited regime $S/N \ll 1$, so $C \approx 1.443\,P/N_0$, independent of bandwidth
+  - More bandwidth admits proportionally more noise, which cancels the benefit
+  - Capacity rises in proportion to received power, so the remedy is to raise $P/N_0$ (larger antennas, lower noise temperature, more transmit power, shorter distance, higher frequency, an optical link)
+solution: |
+  Start from the regime. A link is power-limited when $S/N \ll 1$ in its band, as a deep-space downlink is, and then the approximation $\ln(1+x)\approx x$ turns the Shannon–Hartley theorem into $C \approx 1.443\,P/N_0$, and the bandwidth has dropped out of it. The reason is that the noise is $N = N_0B$: widening the channel lets in more noise in exact proportion to the extra spectrum, so ten times the bandwidth gives about a tenth of the SNR, and the two cancel. Widening the band gains very little.
+
+  What helps is raising $P/N_0$, because in this regime the capacity is directly proportional to it. That means larger antennas at either end (more gain), a colder receiver (a lower $N_0$), more transmit power, a shorter distance, or a move to a higher frequency or to an optical link, where an aperture of a given size makes a much narrower beam.
+```
+
+```problem
+id: ultimate-ceiling
+level: 3
+params:
+  P: {range: [-195, -180], step: 1}
+  T: {choice: [15, 20, 25, 30, 40]}
+derived:
+  N0: -228.6 + 10 * log10(T)
+  cn0: P - N0
+  Cinf: 10 ^ (cn0 / 10) / ln(2)
+prompt: |
+  A probe's signal arrives at a ground station with a received power of ${{P}}\,\text{dBW}$. The receiver has a system noise temperature of ${{T}}\,\text{K}$. Whatever bandwidth and modulation are used, what is the largest data rate, in bit/s, that can ever be sent reliably?
+answer: Cinf
+unit: bit/s
+tolerance: 0.05
+hints:
+  - First find $N_0$ in dBW/Hz, then $P/N_0$ in dB-Hz.
+  - With no limit on bandwidth, the capacity tends to $1.443\,P/N_0$.
+solution: |
+  Whatever we do with the bandwidth, the most we can get is the power-limited ceiling, so what we need is $P/N_0$. Start with the noise density, from Boltzmann's constant in decibels and the temperature:
+
+  $N_0 = -228.6 + 10\log_{10}({{T}}) = {{N0:4}}\,\text{dBW/Hz}$.
+
+  The ratio is a subtraction in decibels: $P/N_0 = {{P}} - ({{N0:4}}) = {{cn0:4}}\,\text{dB-Hz}$, that is, $10^{ {{cn0:4}}/10 }$ Hz.
+
+  $$C_\infty = 1.443\,\frac{P}{N_0} = {{Cinf:4}}\,\text{bit/s}$$
+
+  That's an absolute ceiling, reached only by an ideal code at vanishing spectral efficiency. Real systems get a fraction of it, and keep a margin besides.
+```
+
 ## Energy per bit and the Shannon limit
 
 Comparing two links by their received power isn't quite fair, because a link that sends ten times as many bits per second needs more power just to keep up. What matters to each bit is how much signal energy it gets to fight the noise with. So engineers divide the received power by the information rate: if bits go out at $R_b$ per second, each one gets an energy $E_b = P/R_b$ (watts are joules per second, and dividing by bits per second leaves joules per bit). The noise density $N_0$ is in watts per hertz, which is joules too, so the ratio of the two is a pure number:
@@ -364,55 +413,6 @@ solution: |
   $$\left.\frac{E_b}{N_0}\right|_{\min} = \frac{2^{\eta} - 1}{\eta} = \frac{2^{ {{eta}} } - 1}{ {{eta}} } = {{v:4}} \;\Rightarrow\; {{dB:3}}\,\text{dB}$$
 
   Even a perfect code needs this much energy per bit at this spectral efficiency. As $\eta\to0$ it falls toward $-1.59\,\text{dB}$.
-```
-
-```problem
-id: capacity-meaning
-type: self
-level: 2
-prompts:
-  - |
-    A deep-space mission has a data rate set by its received power. An engineer proposes "give the downlink ten times the bandwidth". Explain, using the Shannon–Hartley theorem, why this will not help much, and name two things that would.
-  - |
-    Explain what is meant by the "power-limited regime" and why bandwidth stops helping in it.
-rubric:
-  - In the power-limited regime $S/N \ll 1$, so $C \approx 1.443\,P/N_0$, independent of bandwidth
-  - More bandwidth admits proportionally more noise, which cancels the benefit
-  - Capacity rises in proportion to received power, so the remedy is to raise $P/N_0$ (larger antennas, lower noise temperature, more transmit power, shorter distance, higher frequency, an optical link)
-solution: |
-  Start from the regime the link is in. When $S/N \ll 1$, the approximation $\ln(1+x)\approx x$ turns the Shannon–Hartley theorem into $C \approx 1.443\,P/N_0$, and the bandwidth has dropped out of it. The reason is that the noise is $N = N_0B$: widening the channel lets in more noise in exact proportion to the extra spectrum, so ten times the bandwidth gives about a tenth of the SNR, and the two cancel. Widening the downlink gains very little.
-
-  What helps is raising $P/N_0$, because in this regime the capacity is directly proportional to it. That means larger antennas at either end (more gain), a colder receiver (a lower $N_0$), more transmit power, a shorter distance, or a move to a higher frequency or to an optical link, where an aperture of a given size makes a much narrower beam.
-```
-
-```problem
-id: ultimate-ceiling
-level: 3
-params:
-  P: {range: [-195, -180], step: 1}
-  T: {choice: [15, 20, 25, 30, 40]}
-derived:
-  N0: -228.6 + 10 * log10(T)
-  cn0: P - N0
-  Cinf: 10 ^ (cn0 / 10) / ln(2)
-prompt: |
-  A probe's signal arrives at a ground station with a received power of ${{P}}\,\text{dBW}$. The receiver has a system noise temperature of ${{T}}\,\text{K}$. Whatever bandwidth and modulation are used, what is the largest data rate, in bit/s, that can ever be sent reliably?
-answer: Cinf
-unit: bit/s
-tolerance: 0.05
-hints:
-  - First find $N_0$ in dBW/Hz, then $P/N_0$ in dB-Hz.
-  - With no limit on bandwidth, the capacity tends to $1.443\,P/N_0$.
-solution: |
-  Whatever we do with the bandwidth, the most we can get is the power-limited ceiling, so what we need is $P/N_0$. Start with the noise density, from Boltzmann's constant in decibels and the temperature:
-
-  $N_0 = -228.6 + 10\log_{10}({{T}}) = {{N0:4}}\,\text{dBW/Hz}$.
-
-  The ratio is a subtraction in decibels: $P/N_0 = {{P}} - ({{N0:4}}) = {{cn0:4}}\,\text{dB-Hz}$, that is, $10^{ {{cn0:4}}/10 }$ Hz.
-
-  $$C_\infty = 1.443\,\frac{P}{N_0} = {{Cinf:4}}\,\text{bit/s}$$
-
-  That's an absolute ceiling, reached only by an ideal code at vanishing spectral efficiency. Real systems get a fraction of it, and keep a margin besides.
 ```
 
 :::recap

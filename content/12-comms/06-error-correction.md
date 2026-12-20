@@ -382,13 +382,13 @@ prompts:
     A designer proposes saving the overhead of a code on a Mars relay link by "just asking for any bad packets again". Explain what is wrong with the plan, and where retransmission would still be a sensible tool.
 rubric:
   - FEC is preferred when the round trip is long or the raw error rate is high (Mars, and anywhere near the capacity limit); it needs no return channel
-  - ARQ is efficient when errors are rare and the round trip is short, since redundancy is paid for only on a loss (fiber)
-  - Practical links combine the two (hybrid ARQ, a code plus retransmission), especially when the link quality varies, as for LEO
-  - Retransmission can still be used at the level of whole files over long delays, but not as the primary error control
+  - (For the three links) ARQ is efficient when errors are rare and the round trip is short, since redundancy is paid for only on a loss (fiber)
+  - (For the three links) Practical links combine the two (hybrid ARQ, a code plus retransmission), especially when the link quality varies, as for LEO
+  - (For the Mars relay plan) Retransmission can still be used at the level of whole files over long delays, but not as the primary error control
 solution: |
-  (a) FEC. The round trip is 6 to 44 minutes, so waiting for a repeat stalls the link, and the signal is weak enough that errors are routine. (b) ARQ, or at most a light code. Errors are so rare that redundancy paid on every bit would mostly be wasted. (c) Both. The round trip is only a few milliseconds, so a retransmission is cheap, but a code keeps the average error rate down and can be adjusted as the link quality changes.
+  **If you were asked about the three links.** (a) The Mars orbiter: FEC. The round trip is 6 to 44 minutes, so waiting for a repeat stalls the link, and the signal is weak enough that errors are routine. (b) The fiber backbone: ARQ, or at most a light code. Errors are so rare that redundancy paid on every bit would mostly be wasted. (c) The phone and the LEO satellite: both. The round trip is only a few milliseconds, so a retransmission is cheap, but a code keeps the average error rate down and can be adjusted as the link quality changes.
 
-  The plan to "just ask again" on a Mars relay fails for two reasons: each loss costs three light times, and at the link's operating point errors aren't exceptional, so it would be asking again constantly. Retransmission is still useful one layer up, for whole files, where the delay can be tolerated.
+  **If you were asked about the Mars relay plan.** A plan to "just ask again" on a Mars relay fails for two reasons: each loss costs three light times, and at the link's operating point errors aren't exceptional, so it would be asking again constantly. Retransmission is still useful one layer up, for whole files, where the delay can be tolerated.
 ```
 
 :::recap

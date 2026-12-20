@@ -262,8 +262,8 @@
     A Kalman filter for nonlinear models: it propagates the state with the nonlinear equations but computes covariance
     and gain with Jacobians linearized about the current estimate, at every step.
   long: |
-    With $\mathbf{x}_{k+1} = f(\mathbf{x}_k, \mathbf{u}_k)$ and $\mathbf{z} = h(\mathbf{x})$, the EKF uses
-    $F = \partial f/\partial\mathbf{x}$ and $H = \partial h/\partial\mathbf{x}$ evaluated at the estimate. It is the
+    With $\mathbf{x}_{k+1} = f(\mathbf{x}_k, \mathbf{u}_k)$ and $\mathbf{z} = c(\mathbf{x})$, the EKF uses
+    $F = \partial f/\partial\mathbf{x}$ and $H = \partial c/\partial\mathbf{x}$ evaluated at the estimate. It is the
     standard filter of spacecraft and rocket navigation (Apollo used an early form). It can diverge if the estimate is
     far from the truth or the filter is overconfident, because the linearization is then poor.
   see: [kalman-filter, jacobian, linearization]
@@ -282,7 +282,7 @@
   aka: [observation model, H matrix]
   kind: term
   short: |
-    The relation $\mathbf{z} = H\mathbf{x} + \mathbf{n}$ (or $h(\mathbf{x}) + \mathbf{n}$) between a sensor's reading
+    The relation $\mathbf{z} = H\mathbf{x} + \mathbf{n}$ (or $c(\mathbf{x}) + \mathbf{n}$) between a sensor's reading
     and the state, including its noise. A barometer used for altitude has $H = [1\ 0]$ on the state $[h,\ v]$.
   see: [kalman-filter, measurement-noise]
 

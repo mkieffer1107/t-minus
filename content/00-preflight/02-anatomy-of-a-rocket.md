@@ -52,7 +52,7 @@ These are public figures for a vehicle that keeps being revised, and sources dis
 
 Here's a whole flight on one page. It isn't to scale, and the times are only approximate, because they change from mission to mission.
 
-::figure[A Falcon 9 mission: the ascent to orbit (solid lines) and the return of the first stage (dashed).]{src="figures/flight-profile.svg"}
+::figure[A Falcon 9 mission: the ascent to orbit (solid lines) and the return of the first stage (dashed).]{src="figures/flight-profile.svg" alt="A curve of altitude against distance downrange for a Falcon 9 flight, marked at liftoff, Max-Q about 70 seconds in, engine cutoff and separation at about two and a half minutes, and second-stage cutoff at about 8 minutes 40 seconds. A dashed line shows the first stage coasting on, falling back, doing an entry burn and landing."}
 
 Almost every orbital launch goes through much the same events, so let's walk along the curve.
 
@@ -140,17 +140,17 @@ prompts:
   - |
     A launch vehicle has a liftoff mass of ${{m}}\,\text{t}$ and its engines give ${{F}}\,\text{kN}$ at sea level. What is its thrust-to-weight ratio at liftoff?
   - |
-    The first stage of a rocket has a mass of ${{m}}\,\text{t}$ when fully fueled and produces ${{F}}\,\text{kN}$ of thrust at liftoff. Find $F/W$.
+    A rocket has a mass of ${{m}}\,\text{t}$ on the pad, fully fueled, and its first stage produces ${{F}}\,\text{kN}$ of thrust at liftoff. Find $F/W$.
 answer: tw
 hint: Weight is mass times $g_0 = 9.81\,\text{m/s}^2$. If you keep the mass in metric tons, the weight comes out in kN.
 solution: |
   First the weight. With the mass in metric tons, multiplying by $g_0$ gives kN:
 
-  $$W = m g_0 = {{m}} \times 9.81 = {{w:4}}\,\text{kN}$$
+  $$W = m g_0 = {{m}} \times 9.81 = {{w:5}}\,\text{kN}$$
 
   Then divide the thrust by it:
 
-  $$\frac{F}{W} = \frac{ {{F}} }{ {{w:4}} } = {{tw:3}}$$
+  $$\frac{F}{W} = \frac{ {{F}} }{ {{w:5}} } = {{tw:3}}$$
 
   It's above 1, so this vehicle can leave the pad.
 ```
@@ -197,11 +197,11 @@ hints:
 solution: |
   First, how fast the engines use propellant. Put the thrust in newtons:
 
-  $$\dot m = \frac{F}{I_{sp}\,g_0} = \frac{ {{F}} \times 1000}{ {{isp}} \times 9.81} = {{mdot:4}}\,\text{kg/s}$$
+  $$\dot m = \frac{F}{I_{sp}\,g_0} = \frac{ {{F}} \times 1000}{ {{isp}} \times 9.81} = {{mdot:6}}\,\text{kg/s}$$
 
   The burn lasts as long as it takes to use up the load at that rate, with the propellant in kilograms:
 
-  $$t_b = \frac{m_p}{\dot m} = \frac{ {{mp}} \times 1000}{ {{mdot:4}} } = {{tb:3}}\,\text{s}$$
+  $$t_b = \frac{m_p}{\dot m} = \frac{ {{mp}} \times 1000}{ {{mdot:6}} } = {{tb:3}}\,\text{s}$$
 
   Try it with the real Falcon 9 figures (7,607 kN, 282 s, 411 t) and you get about 150 s, close to the 2.5 minutes to MECO. The agreement is partly luck, though. Some of the propellant is held back for the landing, which shortens the real ascent burn, and the engines are throttled down for parts of it, which stretches it out again.
 ```
@@ -270,7 +270,7 @@ The rocket we've just taken apart is also the syllabus. Each part of the course 
 | **Capstone** | All of it at once, applied to reusable launch vehicles. |
 
 :::think
-Pick any three of the eleven numbered parts in the figure and decide, before you look at the table, which part of the course teaches each one. Then check. Where you and the table disagreed, was the table wrong, or was your split too neat?
+Pick any three of the eleven numbered parts in the figure and decide, without looking back at the table, which part of the course teaches each one. Then check. Where you and the table disagreed, was the table wrong, or was your split too neat?
 
 ---
 

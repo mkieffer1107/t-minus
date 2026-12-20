@@ -1,7 +1,7 @@
 ---
 id: laplace-transform
 title: The Laplace Transform
-summary: Why multiplying by e^(-st) and integrating turns a derivative into a factor of s, how that solves linear ODEs by algebra, and what a transfer function's poles tell you.
+summary: Why multiplying by e to the −st and integrating turns a derivative into a factor of s, how that solves linear ODEs by algebra, and what a transfer function's poles tell you.
 minutes: 44
 prereqs:
   - second-order-odes
@@ -373,6 +373,29 @@ $$G(s) = \frac{X(s)}{F(s)} = \frac{1}{ms^2 + cs + k}$$
 
 There's nothing in $G$ that wasn't in the differential equation. It's the same equation rewritten as a ratio, and its denominator is the characteristic polynomial. And now you can see what the fractions inside the boxes of the opening figure are. Each one is the transfer function of the equation written under its box.
 
+```problem
+id: transfer-function-from-ode
+type: expression
+level: 2
+vars: {I: [1, 10], c: [1, 10], k: [1, 50], b: [1, 20], s: [0.5, 5]}
+prompt: |
+  A finned rocket's pitch angle responds to gimbal angle according to
+
+  $$I\ddot\theta + c\,\dot\theta + k\,\theta = b\,\delta$$
+
+  With zero initial conditions, write the transfer function $G(s) = \Theta(s)/\Delta(s)$ in terms of `I`, `c`, `k`, `b` and `s`.
+answer: b/(I*s^2 + c*s + k)
+answerTex: \frac{b}{I s^2 + c s + k}
+hints:
+  - With zero initial conditions each time derivative becomes one factor of $s$.
+solution: |
+  With zero initial conditions the derivative rule has no extra terms, so $\ddot\theta \to s^2\Theta$ and $\dot\theta \to s\Theta$. Transform both sides and divide:
+
+  $$(Is^2 + cs + k)\,\Theta(s) = b\,\Delta(s) \qquad\Longrightarrow\qquad G(s) = \frac{\Theta(s)}{\Delta(s)} = \frac{b}{Is^2 + cs + k}$$
+
+  The denominator is the characteristic polynomial of the ODE, and its roots are the poles. And $G(0) = b/k$ is the steady pitch angle you get per unit of steady gimbal angle.
+```
+
 ## Poles and zeros
 
 A fraction made of two polynomials is known, up to a constant factor, once you know where its top is zero and where its bottom is zero. Those two sets of numbers carry nearly everything there is to know about the system, and they have names.
@@ -387,7 +410,7 @@ You've met the poles twice already. They're the characteristic roots of [the sec
 
 Why do they matter so much? Think about what partial fractions do. Every pole $p$ becomes a term $\dfrac{c}{s - p}$ in the split, and by the exponential row of the table that transforms back to $c\,e^{pt}$. So the poles alone tell us which shapes will appear in the response, before we've inverted anything. It's what we noticed with the very first transform, where $1/(s+a)$ blew up at the exponent of $e^{-at}$.
 
-::figure[The position of a pole fixes the shape of its term in the response. Complex poles come in conjugate pairs, and each pair gives one real oscillation.]{src="figures/s-plane-poles.svg"}
+::figure[The position of a pole fixes the shape of its term in the response. Complex poles come in conjugate pairs, and each pair gives one real oscillation.]{src="figures/s-plane-poles.svg" alt="The complex s-plane, real part across and imaginary part up, with the right half-plane shaded. Poles are marked with crosses, each beside a small sketch of the term it gives. On the real axis, a pole far to the left gives a fast decay, one nearer the origin a slow decay, one at the origin a constant, and one in the right half-plane a runaway. Conjugate pairs, one cross above the axis and one below, give a decaying oscillation in the left half-plane, a steady oscillation on the imaginary axis and a growing oscillation in the right half-plane. Arrows note that farther left means faster decay and higher means faster oscillation."}
 
 So you can read a response off a map of the poles in the complex plane. Write a pole as $p = \sigma + j\omega$, and its term is $e^{pt} = e^{\sigma t}\,e^{j\omega t}$, an envelope times an oscillation.
 
@@ -501,26 +524,3 @@ From here the Control part takes over. [Transfer functions and block diagrams](l
 - Poles (roots of the denominator) are the characteristic roots and the eigenvalues of $A$. Each pole $p$ contributes $e^{pt}$, which decays in the left half-plane, grows in the right half-plane and oscillates if $p$ has an imaginary part.
 - Zeros (roots of the numerator) set how strongly each of those terms appears.
 :::
-
-```problem
-id: transfer-function-from-ode
-type: expression
-level: 2
-vars: {I: [1, 10], c: [1, 10], k: [1, 50], b: [1, 20], s: [0.5, 5]}
-prompt: |
-  A finned rocket's pitch angle responds to gimbal angle according to
-
-  $$I\ddot\theta + c\,\dot\theta + k\,\theta = b\,\delta$$
-
-  With zero initial conditions, write the transfer function $G(s) = \Theta(s)/\Delta(s)$ in terms of `I`, `c`, `k`, `b` and `s`.
-answer: b/(I*s^2 + c*s + k)
-answerTex: \frac{b}{I s^2 + c s + k}
-hints:
-  - With zero initial conditions each time derivative becomes one factor of $s$.
-solution: |
-  With zero initial conditions the derivative rule has no extra terms, so $\ddot\theta \to s^2\Theta$ and $\dot\theta \to s\Theta$. Transform both sides and divide:
-
-  $$(Is^2 + cs + k)\,\Theta(s) = b\,\Delta(s) \qquad\Longrightarrow\qquad G(s) = \frac{\Theta(s)}{\Delta(s)} = \frac{b}{Is^2 + cs + k}$$
-
-  The denominator is the characteristic polynomial of the ODE, and its roots are the poles. And $G(0) = b/k$ is the steady pitch angle you get per unit of steady gimbal angle.
-```

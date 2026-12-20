@@ -1,5 +1,6 @@
 # Glossary entries for the second half of The Engineer's Mathematics
-# (state-space … optimization). See AUTHORING.md → Glossary.
+# (state-space, numerical-integration, laplace-transform; the later lessons' terms are in
+# glossary-math-2.yaml). See AUTHORING.md → Glossary.
 
 # ───────────────────────────── state-space ─────────────────────────────
 
@@ -103,7 +104,7 @@
 
     - if $\operatorname{Re}\lambda < 0$ for all eigenvalues, every solution decays to zero (asymptotic stability);
     - if any $\operatorname{Re}\lambda > 0$, almost every solution grows without limit (instability);
-    - if some eigenvalues lie on the imaginary axis and none to the right of it, the system is on the borderline: an undamped oscillator rings for ever, and a double zero eigenvalue drifts.
+    - if some eigenvalues lie on the imaginary axis and none to the right of it, the system is on the borderline: an undamped oscillator rings forever, and a double zero eigenvalue drifts.
 
     **2×2 test.** Both real parts are negative exactly when $\operatorname{tr}A < 0$ and $\det A > 0$.
 

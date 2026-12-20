@@ -182,7 +182,7 @@ rubric:
   - Bits per second also depend on how many bits each symbol carries, which is a choice of modulation
   - Bandwidth limits the symbol rate (about $B$ complex symbols per second in a passband), so together with the bits per symbol it sets the ceiling on the bit rate
 solution: |
-  Bandwidth is a width in frequency, measured in hertz. What it limits is how many symbols per second you can send, because shorter pulses have proportionally wider spectra, and a 100 MHz passband carries at most about 100 million symbols a second. So the bandwidth does set a ceiling on the rate. But the bit rate is the symbol rate multiplied by the number of bits each symbol carries, so a 100 MHz link might carry anything from tens of megabits per second to several hundred, depending on the modulation and the noise. "100 MHz means 100 Mbit/s" mixes up a width with a rate.
+  Bandwidth is a width in frequency, measured in hertz. What it limits is how many symbols per second you can send, because a faster signal is made of shorter pulses, and shorter pulses have proportionally wider spectra. A 100 MHz passband, for example, carries at most about 100 million symbols a second. So the bandwidth does set a ceiling on the rate. But the bit rate is the symbol rate multiplied by the number of bits each symbol carries, so a 100 MHz link might carry anything from tens of megabits per second to several hundred, depending on the modulation and the noise. The everyday shorthand "100 MHz means 100 Mbit/s" mixes up a width with a rate.
 ```
 
 ## Sampling: how often to look
@@ -313,7 +313,7 @@ derived:
   W: 2 * B
   frac: 100 * (W * 1e6) / (fc * 1e9)
 prompt: |
-  A baseband signal of bandwidth ${{B}}\,\text{MHz}$ is multiplied by a ${{fc}}\,\text{GHz}$ carrier (double-sideband, as in the identity above), so the passband it occupies is $2B$ wide. What percentage of the carrier frequency is that?
+  A baseband signal of bandwidth ${{B}}\,\text{MHz}$ is multiplied by a carrier at ${{fc}}\,\text{GHz}$ (double-sideband, as in the product-to-sum identity), so the passband it occupies is $2B$ wide. What percentage of the carrier frequency is that?
 answer: frac
 unit: "%"
 tolerance: 0.03

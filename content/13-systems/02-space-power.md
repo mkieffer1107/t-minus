@@ -48,7 +48,7 @@ A [[solar-array]] turns some of that light into electricity, and three things ta
 
 The first is the cell. A [[photovoltaic-cell]] is a large, thin diode. A photon with enough energy lifts an electron across its junction, and the junction's built-in field sweeps the electron out into the wires as current. The trouble is in the word "enough." A photon with too little energy does nothing useful, and one with more than enough still frees only one electron, so its extra energy ends up as heat. Sunlight is a broad spread of photon energies, so a cell with a single junction wastes some of almost every photon, and even in theory it can't do better than a little over 30%. Silicon cells get about 20–24%.
 
-Cells built for spaceflight get further by stacking three junctions, each tuned to a different part of the spectrum. The top one takes the energetic photons and passes the rest down to the ones below, so less of each photon is wasted, and in practice they reach about 30%, where a practical single-junction cell stops in the low twenties, at many times the price of silicon. Whatever the cell, the fraction of the sunlight it turns into electricity is its efficiency, $\eta$.
+Cells built for spaceflight get further by stacking three junctions, each tuned to a different part of the spectrum. The top one takes the energetic photons and passes the rest down to the ones below, so less of each photon is wasted, and in practice they reach about 30%, at many times the price of silicon, where a practical single-junction cell stops in the low twenties. Whatever the cell, the fraction of the sunlight it turns into electricity is its efficiency, $\eta$.
 
 The second is the angle. The Sun sees a panel tilted by $\theta$ from face-on as smaller by a factor $\cos\theta$, so the panel catches $\cos\theta$ as much light, and thirty degrees off already costs 13%. So arrays sit on rotating joints that keep turning them to face the Sun.
 
@@ -127,7 +127,7 @@ A satellite in low orbit spends a good part of every revolution in the Earth's s
 
 The Sun is so far away that its rays arrive parallel, so I'll treat the Earth's shadow as a cylinder of the Earth's radius $R$, reaching away from the Sun. (The real shadow tapers very slowly and has a blurred edge, but at the height of a low orbit the cylinder is a good model.) Take the worst case first, with the Sun in the plane of the orbit, so that the satellite goes through the middle of the shadow.
 
-The drawing looks down on that plane. The edges of the shadow are the two rays that just graze the Earth, each a distance $R$ from the anti-Sun line, the line from the Earth's center straight away from the Sun. A satellite at radius $r$, an angle $\theta$ round from that line, is $r\sin\theta$ from it, and on the night side it's in the dark while that distance is less than $R$. So it goes into the shadow at an angle $\rho$ before the anti-Sun point and comes out $\rho$ after it, where
+The drawing looks down on that plane. The edges of the shadow are the two rays that just graze the Earth, each a distance $R$ from the anti-Sun line, the line from the Earth's center straight away from the Sun. A satellite at radius $r$, an angle $u$ round from that line, is $r\sin u$ from it, and on the night side it's in the dark while that distance is less than $R$. So it goes into the shadow at an angle $\rho$ before the anti-Sun point and comes out $\rho$ after it, where
 
 $$\sin\rho = \frac{R}{r}$$
 
@@ -352,6 +352,25 @@ solution: |
   $$P_\text{array} = P_\text{load}\left(1 + \frac{t_e}{\eta_b\,t_s}\right) = {{P}}\left(1 + \frac{ {{te:3}} }{ {{etab}} \times {{ts:3}} }\right) = {{P}} \times {{factor:3}} = {{Pa:4}}\,\text{W}$$
 ```
 
+```problem
+id: why-shallow-discharge
+type: self
+level: 2
+prompts:
+  - |
+    A geostationary satellite routinely discharges its battery to 80% depth, while a low-orbit satellite with the same cells is limited to 30%. Explain why, and say what the low-orbit limit costs.
+  - |
+    A colleague proposes saving mass on a low-orbit satellite by using a battery one third the size and discharging it to 90% in every eclipse. What happens, and when?
+rubric:
+  - Cycle life falls steeply as depth of discharge rises
+  - Low orbit means about 16 eclipses a day, so tens of thousands of cycles over a mission; geostationary sees fewer than a hundred a year
+  - The cost of shallow cycling is carrying several times more battery mass than the energy actually used
+solution: |
+  A lithium-ion cell survives far more cycles when each one is shallow, so what decides the depth is how many cycles the battery has to live through. In low orbit it cycles on every revolution, about 16 times a day and roughly 30,000 times in five years, and the depth has to be kept low if it's to last the mission. A geostationary satellite is eclipsed only during two short seasons a year, fewer than a hundred cycles annually, and it can afford deep ones.
+
+  The price in low orbit is mass. At 30% depth, the battery's capacity is more than three times the energy it actually delivers. A small battery cycled deeply on every orbit would work at first and wear out within months.
+```
+
 ## When sunlight is not enough
 
 Sometimes there isn't enough sunlight to work with. Beyond Jupiter it's too weak (at Saturn, 9.58 AU out, it's down to $1361/9.58^2 \approx 15\,\text{W/m}^2$), on the night side of a slowly rotating world it's gone for days at a time, and on Mars the dust settles on the panels and darkens the sky.
@@ -394,25 +413,6 @@ solution: |
   $$P = P_0\left(\tfrac12\right)^{t/87.7} = {{P0}} \times 0.5^{ {{t}}/87.7 } = {{P:4}}\,\text{W}$$
 
   That's ${{pct:3}}\%$ of the value at launch. Planners of outer-planet missions schedule their instruments around this curve, switching instruments off for good as the power available declines.
-```
-
-```problem
-id: why-shallow-discharge
-type: self
-level: 2
-prompts:
-  - |
-    A geostationary satellite routinely discharges its battery to 80% depth, while a low-orbit satellite with the same cells is limited to 30%. Explain why, and say what the low-orbit limit costs.
-  - |
-    A colleague proposes saving mass on a low-orbit satellite by using a battery one third the size and discharging it to 90% in every eclipse. What happens, and when?
-rubric:
-  - Cycle life falls steeply as depth of discharge rises
-  - Low orbit means about 16 eclipses a day, so tens of thousands of cycles over a mission; geostationary sees fewer than a hundred a year
-  - The cost of shallow cycling is carrying several times more battery mass than the energy actually used
-solution: |
-  A lithium-ion cell survives far more cycles when each one is shallow, so what decides the depth is how many cycles the battery has to live through. In low orbit it cycles on every revolution, about 16 times a day and roughly 30,000 times in five years, and the depth has to be kept low if it's to last the mission. A geostationary satellite is eclipsed only during two short seasons a year, fewer than a hundred cycles annually, and it can afford deep ones.
-
-  The price in low orbit is mass. At 30% depth, the battery's capacity is more than three times the energy it actually delivers. A small battery cycled deeply on every orbit would work at first and wear out within months.
 ```
 
 :::recap

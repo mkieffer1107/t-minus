@@ -108,7 +108,7 @@ When is the output low? The path to ground runs through both N-MOSFETs, so it's 
 
 ::figure[A CMOS NAND gate drawn as switches. With both inputs high, the two N-MOSFETs in series connect the output to ground and both P-MOSFETs are off. With one input low, its P-MOSFET connects the output to the supply and the series path to ground is broken.]{src="figures/digital-logic-nand.svg" alt="Two copies of a CMOS NAND gate drawn as switches: two P-MOSFETs in parallel between the supply and the output, and two N-MOSFETs in series between the output and ground. A = 1 and B = 1: both P switches open, both N switches closed, output 0. A = 1 and B = 0: the P switch for B is closed, connecting the output to the supply; the N switch for B is open, breaking the path to ground; output 1."}
 
-There's a general pattern in this. Switches in series make AND, because all of them have to be closed, and switches in parallel make OR, because any one will do. And because each P-MOSFET conducts when its input is *low*, the two networks always disagree: whenever the path to ground is complete, the path to the supply is broken, and the other way round. So the NAND keeps the inverter's best property, that there's never a path straight through from supply to ground.
+There's a general pattern in this. Switches in series make AND, because all of them have to be closed, and switches in parallel make OR, because any one will do. And because each P-MOSFET conducts when its input is *low*, the two networks always disagree: whenever the path to ground is complete, the path to the supply is broken, and the other way around. So the NAND keeps the inverter's best property, that there's never a path straight through from supply to ground.
 
 ::widget{name="circuit-lab" circuit="cmos-nand"}
 
@@ -125,7 +125,7 @@ What we just did with the NAND, trying every combination of inputs and noting th
 | 1 | 0 | 0 | 0 | 1 | 1 | 1 |
 | 1 | 1 | 0 | 1 | 1 | 0 | 0 |
 
-Tables get long, so there's an algebra for the same thing. [[boolean-algebra]] writes AND as a product, $A \cdot B$, OR as a sum, $A + B$, and NOT as a bar, $\overline{A}$, which is how the firing rule at the top was written. Most of its identities look like ordinary algebra and you can guess them. Two don't, and you do have to learn them. They're De Morgan's laws:
+Tables get long, so there's an algebra for the same thing. [[boolean-algebra]] writes AND as a product, $A \cdot B$, OR as a sum, $A + B$, and NOT as a bar, $\overline{A}$, which is how the firing rule at the top was written. Most of its identities look like ordinary algebra and you can guess them. Two that don't, and that you do have to learn, are De Morgan's laws:
 
 $$\overline{A \cdot B} = \overline{A} + \overline{B}, \qquad \overline{A + B} = \overline{A} \cdot \overline{B}$$
 
@@ -134,7 +134,7 @@ You don't have to take either on trust, because a truth table settles any identi
 The second law doesn't need a table of its own. Apply the first law to $\overline{A}$ and $\overline{B}$ in place of $A$ and $B$, and it says $\overline{\overline{A} \cdot \overline{B}} = A + B$, since two bars cancel. Put a bar over both sides and you have the second law. In words, "not both" means "at least one isn't", and "neither" means "not this and not that".
 
 :::think
-Chip makers build almost everything out of NAND gates, and they can because NAND is *universal*: any logic function can be made from it. Using only two-input NAND gates, make a NOT, then an AND, then an OR.
+You could build a whole chip out of NAND gates and nothing else, because NAND is *universal*: any logic function can be made from it. Using only two-input NAND gates, make a NOT, then an AND, then an OR.
 
 ---
 
@@ -260,7 +260,7 @@ hints:
   - Convert the hexadecimal to an unsigned number first. It's ${{raw}}$.
   - If that's 32,768 (0x8000) or more, subtract 65,536 to get the signed value.
 solution: |
-  Read as an unsigned number, 0x{{hex}} is ${{raw}}$. Values from 32,768 up are negative in two's complement, and you get them by subtracting 65,536, so the signed value here is ${{signed}}$. Divide by the sensitivity to turn counts into g:
+  Read as an unsigned number, 0x{{hex}} is ${{raw}}$. Values from 32,768 up are negative in two's complement, and you get them by subtracting 65,536, while values below that stand as they are. So the signed value here is ${{signed}}$. Divide by the sensitivity to turn counts into g:
 
   $$a = \frac{ {{signed}} }{ {{sens}} } = {{acc:4}}\,\text{g}$$
 ```
@@ -275,7 +275,7 @@ Pulse S to 1 for a moment and Q goes to 1, and it stays at 1 after S has gone ba
 
 ::widget{name="logic-playground" mode="latch"}
 
-Pulse **S** and **R** and watch Q hold its value. The trace shows the outputs after each gate delay, and you can see a change ripple round the loop in one or two delays and then stop.
+Pulse **S** and **R** and watch Q hold its value. The trace shows the outputs after each gate delay, and you can see a change ripple around the loop in one or two delays and then stop.
 
 Now set both S and R to 1, which you're not supposed to do. Both outputs are forced to 0, which isn't a valid pair of "Q and not-Q". Then press **Release S and R together**. In this model, where every gate has exactly the same delay, the loop oscillates indefinitely. A real latch has gates that aren't perfectly matched, so it eventually falls one way or the other, and you can't predict which. That's why S = R = 1 is the forbidden input.
 
@@ -284,7 +284,7 @@ A bare latch responds the moment its inputs change, and in a big circuit that's 
 The clock is what makes a chip move in step. Between one edge and the next, the gates between the registers work on the registers' outputs and settle to an answer. At the edge, every register takes its settled result at once, and the next round begins. That also sets the speed limit: the clock period has to be longer than the delay of the slowest path through the logic, plus a short *setup time* just before the edge during which D mustn't change.
 
 :::think
-A 16-bit counter is a register whose input is its own output plus one, clocked at 16 MHz. How long does it take to count all the way round, from 0 up to 65,535 and back to 0?
+A 16-bit counter is a register whose input is its own output plus one, clocked at 16 MHz. How long does it take to count all the way around, from 0 up to 65,535 and back to 0?
 
 ---
 
@@ -338,7 +338,7 @@ solution: |
 
   $$NM_H = V_{OH} - V_{IH} = {{voh}} - {{vih}} = {{nm:2}}\,\text{V}$$
 
-  If it's positive, that's how much noise the line can pick up before a 1 might be misread. If it's negative, the receiver isn't guaranteed to see a 1 at all, and you need a level shifter.
+  If it's positive, that's how much noise the line can pick up before a 1 might be misread. If it's zero, there's no room for noise at all. If it's negative, the receiver isn't guaranteed to see a 1 at all, and you need a level shifter.
 ```
 
 ## Floating inputs and pull-ups
@@ -405,9 +405,9 @@ type: self
 level: 1
 prompts:
   - |
-    In two or three sentences, explain why a CMOS gate with its inputs at valid logic levels draws almost no current from the supply, and why a floating input can make it draw current.
+    In two or three sentences, explain why a CMOS gate with its inputs at valid logic levels draws almost no current from the supply, what it does spend power on, and why a floating input can make it draw current.
   - |
-    A friend says that a chip with a billion transistors must draw a billion times the current of one transistor. Using the CMOS inverter, explain in two or three sentences why idle CMOS logic draws almost nothing, and what the power is actually spent on.
+    A friend says that a chip with a billion transistors must draw a billion times the current of one transistor. Using the CMOS inverter, explain in two or three sentences why idle CMOS logic draws almost nothing, what the power is actually spent on, and what a floating input does to this.
 rubric:
   - In each CMOS gate a P-network and an N-network are in series between supply and ground, and at valid input levels one of them is off
   - There is therefore no static path; power goes into charging and discharging capacitance on transitions ($CV^2f$), plus brief shoot-through

@@ -91,9 +91,9 @@ hints:
 solution: |
   The top-right entry is in row 1, column 2, so we need row 1 of $A$, which is $({{a}}, {{b}})$, dotted with column 2 of $B$, which is $({{f}}, {{h}})^T$. Multiply the matching entries and add:
 
-  $$(AB)_{12} = {{a}}\cdot({{f}}) + {{b}}\cdot({{h}}) = {{top_right}}$$
+  $$(AB)_{12} = ({{a}})\cdot({{f}}) + ({{b}})\cdot({{h}}) = {{top_right}}$$
 
-  For comparison, the bottom-left entry, row 2 of $A$ with column 1 of $B$, is ${{bottom_left}}$. There's no reason for the two to be related, and in general $AB \neq BA$.
+  For comparison, the bottom-left entry, row 2 of $A$ with column 1 of $B$, is ${{bottom_left}}$. There's no reason for the two to be related.
 ```
 
 ## Rotations: from body axes to world axes
@@ -166,7 +166,7 @@ solution: |
 
   $$x' = {{x}}\cos {{th}}^\circ - {{y}}\sin {{th}}^\circ = {{rx:4}}$$
 
-  The second row gives the other component, $y' = {{ry:4}}$. A good check is that the length hasn't changed, since a rotation only turns things: $\sqrt{ {{rx:4}}^2 + {{ry:4}}^2 } = \sqrt{ {{x}}^2 + {{y}}^2 }$.
+  The second row gives the other component, $y' = {{ry:4}}$. A good check is that the length hasn't changed, since a rotation only turns things: $\sqrt{ ({{rx:4}})^2 + ({{ry:4}})^2 } = \sqrt{ {{x}}^2 + {{y}}^2 }$.
 ```
 
 ```problem
@@ -190,7 +190,7 @@ solution: |
 
   $$\mathbf F_w = R(\theta)\begin{bmatrix}F\cos\delta\\F\sin\delta\end{bmatrix} = F\begin{bmatrix}\cos(\theta+\delta)\\\sin(\theta+\delta)\end{bmatrix}$$
 
-  so the thrust simply points at $\theta + \delta$ above the horizontal, and its vertical part is $F_y = {{F}}\sin({{th}}^\circ + {{dl}}^\circ) = {{F}}\sin({{th:.0f}} + {{dl:.0f}})^\circ = {{fy:4}}\,\text{kN}$. The horizontal part is $F_x = {{fx:4}}\,\text{kN}$.
+  so the thrust simply points at $\theta + \delta$ above the horizontal, and its vertical part is $F_y = {{F}}\sin({{th}}^\circ + {{dl}}^\circ) = {{fy:4}}\,\text{kN}$. The horizontal part is $F_x = {{fx:4}}\,\text{kN}$.
 ```
 
 ## Determinants: the scaling of area
@@ -271,7 +271,7 @@ hints:
 solution: |
   Expand along the first row. Each entry multiplies the $2\times2$ determinant left over when its row and column are struck out: $ei - fh = {{m1}}$ for the first, $di - fg = {{m2}}$ for the second and $dh - eg = {{m3}}$ for the third. With the signs plus, minus, plus,
 
-  $$\det = {{a}}\,({{m1}}) - ({{b}})\,({{m2}}) + ({{c}})\,({{m3}}) = {{det}}$$
+  $$\det = ({{a}})\,({{m1}}) - ({{b}})\,({{m2}}) + ({{c}})\,({{m3}}) = {{det}}$$
 ```
 
 ## Inverses and linear systems
@@ -299,7 +299,7 @@ Each thruster contributes its own magnitude times a unit vector in its direction
 
 $$\begin{bmatrix}\cos30^\circ & \cos120^\circ \\ \sin30^\circ & \sin120^\circ\end{bmatrix}\begin{bmatrix}F_1\\F_2\end{bmatrix} = \begin{bmatrix}100\\80\end{bmatrix}, \qquad A = \begin{bmatrix}0.866 & -0.5 \\ 0.5 & 0.866\end{bmatrix}$$
 
-Before inverting anything, look at the determinant: $\det A = 0.866\cdot0.866 - (-0.5)(0.5) = 0.866\cdot0.866 + 0.5\cdot0.5 = 1$. That's no accident. The two thrusters are $90^\circ$ apart, so the columns are perpendicular unit vectors, and $A$ is itself a rotation, $R(30^\circ)$. We showed in the last section that a rotation's inverse is its transpose, so we don't even need the inverse formula: $A^{-1} = A^T$, the same matrix with its rows and columns swapped. Then
+Before inverting anything, look at the determinant: $\det A = 0.866\cdot0.866 - (-0.5)(0.5) = 0.866\cdot0.866 + 0.5\cdot0.5 = 1$. That's no accident. The two thrusters are $90^\circ$ apart, so the columns are perpendicular unit vectors, and $A$ is itself a rotation, $R(30^\circ)$. We showed in the section on rotations that a rotation's inverse is its transpose, so we don't even need the inverse formula: $A^{-1} = A^T$, the same matrix with its rows and columns swapped. Then
 
 $$\begin{bmatrix}F_1\\F_2\end{bmatrix} = \begin{bmatrix}0.866 & 0.5 \\ -0.5 & 0.866\end{bmatrix}\begin{bmatrix}100\\80\end{bmatrix} = \begin{bmatrix}126.6\\19.3\end{bmatrix}\,\text{N}$$
 
@@ -344,7 +344,7 @@ solution: |
 
   $$A = \begin{bmatrix}\cos {{a1}}^\circ & \cos {{a2}}^\circ\\ \sin {{a1}}^\circ & \sin {{a2}}^\circ\end{bmatrix}, \qquad \det A = \cos{{a1}}^\circ \sin{{a2}}^\circ - \cos{{a2}}^\circ\sin{{a1}}^\circ = \sin({{a2}}^\circ - {{a1}}^\circ) = {{det:4}}$$
 
-  The thrusters aren't perpendicular this time, so we need the general inverse. $F_1$ is the first row of $A^{-1}$, which is $(d, -b)/\det A$, dotted with the required force:
+  The thrusters needn't be perpendicular this time, so we use the general inverse. $F_1$ is the first row of $A^{-1}$, which is $(d, -b)/\det A$, dotted with the required force:
 
   $$F_1 = \frac{ {{Fx}}\sin {{a2}}^\circ - {{Fy}}\cos {{a2}}^\circ }{\det A} = {{F1:4}}\,\text{N}$$
 
@@ -382,7 +382,7 @@ rubric:
   - The matrix flattens the plane onto a line, so only targets on that line can be reached
   - No inverse exists; for targets on the line there are infinitely many solutions, for others none
 solution: |
-  With parallel thrusters the two columns of $A$ lie along one line, so $\det A = 0$. Whatever thrusts we choose, the net force lies along that line, so a target off the line has no solution at all. For a target on the line there's more than one way to split it between the two thrusters, in fact infinitely many. The same is true of any singular matrix: it flattens the plane onto a line, many inputs land on the same output, and so there's no way to run the transformation backward.
+  A matrix with $\det A = 0$ has its two columns along one line, and two thrusters pointing the same way give exactly that: both columns are the same unit vector, so $\det A = 0$. Whatever $\mathbf x$ we choose (whatever thrusts), $A\mathbf x$ is a combination of the columns and lies along that line, so the matrix flattens the plane onto it. A target $\mathbf b$ off the line has no solution at all. For a target on the line there's more than one solution, in fact infinitely many (for the thrusters, infinitely many ways to split the force between them). Many inputs land on the same output, and so there's no way to run the transformation backward.
 ```
 
 :::recap

@@ -165,7 +165,7 @@
   term: heat rejection
   kind: term
   short: |
-    Removing a spacecraft's waste heat from the vehicle. In vacuum this can be done only by radiating the heat to space, so nearly every watt consumed must eventually leave as infrared (the exception is power beamed away, such as an antenna's radio waves).
+    Removing a spacecraft's waste heat from the vehicle. In vacuum this can be done only by radiating the heat to space, so nearly every watt consumed must eventually leave as infrared (the exception is power sent away from the vehicle, such as an antenna's radio waves or an electric thruster's exhaust).
   see: [radiator]
 
 - id: radiator
@@ -174,7 +174,7 @@
   short: |
     A surface that rejects heat to space by thermal radiation. For a panel with $n$ radiating faces its area is $A = \dot Q/[n\varepsilon\sigma(T^4 - T_{\text{sink}}^4)]$.
   long: |
-    A two-sided panel at 300 K with $\varepsilon \approx 0.85$–$0.9$ facing deep space rejects roughly 0.8–0.9 kW per square meter. Because the flux scales as $T^4$, a hotter radiator is much smaller; how hot it can run is limited by what the payload tolerates.
+    A two-sided panel at 300 K with $\varepsilon \approx 0.85$–$0.9$ facing deep space rejects roughly 0.8 kW per square meter. Because the flux scales as $T^4$, a hotter radiator is much smaller; how hot it can run is limited by what the payload tolerates.
   see: [sink-temperature, heat-rejection, radiator-areal-density]
 
 - id: sink-temperature

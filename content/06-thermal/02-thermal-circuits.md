@@ -54,7 +54,7 @@ Once that's defined, nearly all of circuit theory comes across, and the dictiona
 | Current source | A component dissipating power | W |
 | Time constant $RC$ | Time constant $R_{th}C_{th}$ | s |
 
-The capacitance and the time constant we'll get to later in the lesson. For now we need resistors, and each of the three modes of heat transfer gives us one. Take the mode's law, write it as $\Delta T = \dot Q \times (\text{something})$, and the something is the resistance. Conduction we've done. Convection is $\dot Q = hA\,\Delta T$, so its resistance is $1/(hA)$. Radiation between surfaces at nearly the same temperature can be written the same way with the equivalent coefficient $h_{\text{rad}} \approx 4\varepsilon\sigma T^3$ from last lesson:
+The capacitance and the time constant we'll get to later in the lesson. For now we need resistors, and each of the three modes of heat transfer gives us one. Take the mode's law, write it as $\Delta T = \dot Q \times (\text{something})$, and the something is the resistance. Conduction we've done. Convection is $\dot Q = hA\,\Delta T$, so its resistance is $1/(hA)$. Radiation between surfaces at nearly the same temperature can be written the same way with the equivalent coefficient $h_{\text{rad}} \approx 4\varepsilon\sigma T^3$ from the last lesson:
 
 $$R_{\text{cond}} = \frac{L}{kA}, \qquad R_{\text{conv}} = \frac{1}{hA}, \qquad R_{\text{rad}} \approx \frac{1}{h_{\text{rad}}A}$$
 
@@ -76,7 +76,40 @@ The path with the lower resistance carries more of the heat. And at any junction
 In a series chain the same $\dot Q$ crosses every element, so each one takes a drop $\Delta T_i = \dot Q\,R_i$, just as each resistor in a voltage divider takes its share of the voltage. The biggest resistance takes the biggest drop. So if you want to cool something, you don't have to improve the whole chain. Find the element with the most kelvin across it and improve that one.
 :::
 
-I should say where the analogy stops working. Radiation isn't linear. Its heat flow goes as $T^4$, so $R_{\text{rad}}$ changes with temperature, and a radiative "resistor" isn't a resistor in the way a slab of metal is. The convection coefficient $h$ often depends on $\Delta T$ as well. So the circuit picture is exact for conduction, and for the other two modes it's good as long as you put in a sensible value of $h$ for the temperatures you actually have. The same mathematics comes back in [Charge, Voltage and Current](lesson:charge-voltage-current) and [Capacitors and RC Circuits](lesson:capacitors-rc).
+I should say where the analogy stops working. Radiation isn't linear. Its heat flow goes as $T^4$, so $R_{\text{rad}}$ changes with temperature, and a radiative "resistor" isn't a resistor in the way a slab of metal is. The convection coefficient $h$ often depends on $\Delta T$ as well. So the circuit picture is exact for conduction, and for the other two modes it's good as long as you put in a sensible value of $h$ for the temperatures you actually have. The same mathematics comes back in [Voltage, Current, Resistance and Power](lesson:charge-voltage-current) and [Capacitors and RC Circuits](lesson:capacitors-rc).
+
+```problem
+id: parallel-paths
+level: 3
+params:
+  L: {range: [20, 60], step: 5}
+  As: {range: [1, 4], step: 0.5}
+  Atank: {range: [10, 40], step: 5}
+  qm: {range: [1, 4], step: 0.5}
+derived:
+  dT: 210
+  Qm: qm * Atank
+  Qs: 15 * (As * 1e-4) * dT / (L / 100)
+  frac: 100 * Qs / (Qm + Qs)
+prompt: |
+  A LOX tank ($90\,\text{K}$) in a $300\,\text{K}$ environment has ${{Atank}}\,\text{m}^2$ of surface under multilayer insulation, leaking ${{qm}}\,\text{W/m}^2$. It's also held by a stainless strut ($k = 15\,\text{W/(m·K)}$) of cross-section ${{As}}\,\text{cm}^2$ and length ${{L}}\,\text{cm}$, running from the tank to the warm structure. What percentage of the total heat leak passes through the strut?
+answer: frac
+unit: "%"
+tolerance: 0.04
+hints:
+  - The two leak paths are in parallel between the same two temperatures, so their heat rates add.
+  - The strut carries $kA_s\,\Delta T / L$.
+solution: |
+  The blanket and the strut are two parallel paths between the same two temperatures, so work out the heat through each and add.
+
+  The blanket leaks a known flux over a known area: $\dot Q_m = {{qm}} \times {{Atank}} = {{Qm}}\,\text{W}$.
+
+  The strut is a conducting bar with $\Delta T = 300 - 90 = 210\,\text{K}$ along it. In meters and square meters, $\dot Q_s = k A_s \Delta T/L = 15 \times {{As}}\times10^{-4} \times 210/({{L}}/100) = {{Qs:5}}\,\text{W}$.
+
+  The strut's share of the total is ${{Qs:5}}/({{Qm}} + {{Qs:5}}) = {{frac:3}}\%$.
+
+  Beside foam in air a strut like this would be negligible. Once the insulation is good it starts to count, the more so because a real tank has several supports and pipes like it, and that's why cryogenic tanks are hung on long, thin supports of low conductivity.
+```
 
 ## Layers and the temperature profile
 
@@ -130,11 +163,11 @@ unit: W/m²
 tolerance: 0.03
 hint: Add up the three resistances per unit area, then divide the temperature difference by the total.
 solution: |
-  Work per square meter. The aluminum has $R'' = 0.004/120 = {{Ra:3}}$, the foam $R'' = {{Lf}}\times10^{-3}/0.03 = {{Rf:3}}$, and the air film $R'' = 1/{{hout}} = {{Ro:3}}$, all in $\text{m}^2\text{K/W}$.
+  Work per square meter. The aluminum has $R'' = 0.004/120 = {{Ra:3}}$, the foam $R'' = {{Lf}}\times10^{-3}/0.03 = {{Rf:5}}$, and the air film $R'' = 1/{{hout}} = {{Ro:3}}$, all in $\text{m}^2\text{K/W}$.
 
-  They're in series, so they add to $R'' = {{Rtot:3}}\,\text{m}^2\text{K/W}$, and the flux is the temperature difference over that:
+  They're in series, so they add to $R'' = {{Rtot:3}}\,\text{m}^2\text{K/W}$, and the flux is the temperature difference over that sum, taken before any rounding:
 
-  $$q = \frac{300 - {{Tl}}}{ {{Rtot:3}} } = {{q:3}}\,\text{W/m}^2$$
+  $$q = \frac{300 - {{Tl}}}{0.004/120 + {{Lf}}\times10^{-3}/0.03 + 1/{{hout}}} = {{q:3}}\,\text{W/m}^2$$
 
   Look at the three numbers you added. Nearly all of the resistance is the foam, and the aluminum contributes almost nothing.
 ```
@@ -159,9 +192,9 @@ unit: K
 tolerance: 0.01
 hint: Find the heat flux first. The air film then takes a drop of $q/h$ out of the total difference.
 solution: |
-  The resistances per unit area are ${{Ra:3}}$ for the aluminum, ${{Rf:3}}$ for the foam and ${{Ro:3}}$ for the air, in $\text{m}^2\text{K/W}$. The total difference is $300 - 90 = 210\,\text{K}$, so the flux is $q = 210/({{Ra:3}} + {{Rf:3}} + {{Ro:3}}) = {{q:3}}\,\text{W/m}^2$.
+  The resistances per unit area are ${{Ra:3}}$ for the aluminum, ${{Rf:5}}$ for the foam and ${{Ro:3}}$ for the air, in $\text{m}^2\text{K/W}$. The total difference is $300 - 90 = 210\,\text{K}$, so the flux is $q = 210/({{Ra:3}} + {{Rf:5}} + {{Ro:3}}) = {{q:4}}\,\text{W/m}^2$.
 
-  That same flux crosses the air film, which takes a drop of $q R''_{\text{air}} = {{q:3}} \times {{Ro:3}}$ kelvin. Start from the air at $300\,\text{K}$ and come down by that much to reach the foam surface:
+  That same flux crosses the air film, which takes a drop of $q R''_{\text{air}} = {{q:4}} \times {{Ro:3}}$ kelvin. Start from the air at $300\,\text{K}$ and come down by that much to reach the foam surface:
 
   $$T_s = 300 - q/h = {{Ts:4}}\,\text{K}$$
 
@@ -179,7 +212,7 @@ Where two solids meet, even polished ones, they touch only at the microscopic hi
 This is the [[contact-resistance]]. It's usually quoted per unit area, $R''_c$, in the same $\text{m}^2\text{K/W}$ as a wall layer, so a joint with contact area $A$ has $R_c = R''_c/A$. For a bare bolted metal joint $R''_c$ is of order $10^{-4}$ to $10^{-3}\,\text{m}^2\text{K/W}$, and thermal grease or a soft gasket brings it down several times by filling the gaps. Take these as rough figures. The real value depends strongly on surface finish, on how hard the joint is clamped and on temperature.
 
 :::example[The box on the cold plate]
-A $40\,\text{W}$ box is bolted to a cold plate at $15\,^\circ\text{C}$. Its base is $3\,\text{mm}$ of aluminum ($k = 150$) with an area of $0.01\,\text{m}^2$. The joint makes contact over only $4\,\text{cm}^2$, with $R''_c = 5\times10^{-4}\,\text{m}^2\text{K/W}$. Find the temperature of the base. Then do it again with a gasket that brings $R''_c$ down to $1\times10^{-4}$.
+A $40\,\text{W}$ box is bolted to a cold plate at $15\,^\circ\text{C}$. Its base is $3\,\text{mm}$ of aluminum ($k = 150\,\text{W/(m·K)}$) with an area of $0.01\,\text{m}^2$. The joint makes contact over only $4\,\text{cm}^2$, with $R''_c = 5\times10^{-4}\,\text{m}^2\text{K/W}$. Find the temperature of the base. Then do it again with a gasket that brings $R''_c$ down to $1\times10^{-4}$.
 
 ---
 The heat goes through the base of the box, across the joint and into the plate, so the circuit is two resistors in series with 40 W through both. The base is a slab, and its resistance is
@@ -220,16 +253,16 @@ unit: °C
 solution: |
   The contact resistance is given per unit area, so first turn it into a resistance for the whole joint, with the area in square meters: $R_c = R''_c/A = {{Rpp}}\times10^{-4}/({{Acm2}}\times10^{-4}) = {{Rc:3}}\,\text{K/W}$.
 
-  All ${{P}}\,\text{W}$ cross it, so the temperature rise across the joint is $\dot Q\,R_c = {{P}} \times {{Rc:3}}$ kelvin. Add that to the plate temperature:
+  All ${{P}}\,\text{W}$ cross it, so the temperature rise across the joint is $\dot Q\,R_c = {{P}} \times {{Rc:3}}$ kelvin. Add that to the plate temperature, with $R_c$ left as the unrounded fraction:
 
-  $$T_{\text{box}} = {{Tplate}} + {{P}}\times{{Rc:3}} = {{Tbox:3}}\,^\circ\text{C}$$
+  $$T_{\text{box}} = {{Tplate}} + {{P}} \times {{Rpp}}/{{Acm2}} = {{Tbox:3}}\,^\circ\text{C}$$
 
   Only the joint appears in the answer, so doubling its contact area would halve the rise.
 ```
 
 ## Thermal mass and time
 
-The steady state tells us where a design ends up. It doesn't tell us how long it takes to get there, and often that's the question. A feed line isn't cold the instant liquid oxygen enters it, and a satellite coming out of eclipse isn't warm the instant the sun hits it. Something stores heat and has to be filled or emptied first, and in the circuit picture a thing that stores is a capacitor.
+The steady state tells us where a design ends up. It doesn't tell us how long it takes to get there, and often that's the question. A feed line isn't cold the instant liquid oxygen enters it, and a satellite coming out of eclipse isn't warm the instant the Sun hits it. Something stores heat and has to be filled or emptied first, and in the circuit picture a thing that stores is a capacitor.
 
 To raise the temperature of a body you have to put energy into it, and how much per degree depends on how much material there is and what it's made of. For a lump of mass $m$ and [[specific-heat]] $c$, one kelvin of warming takes
 
@@ -250,7 +283,7 @@ Now connect the capacitor to a resistor. Put a lump of capacitance $C_{th}$ at t
 
 $$C_{th}\frac{dT}{dt} = -\frac{T - T_\infty}{R_{th}}$$
 
-You've seen this before. Multiply both sides by $R_{th}$ and it reads $R_{th}C_{th}\,\dot T = -(T - T_\infty)$, a rate of change proportional to the gap still to be closed. That's the first-order equation we solved in [Differential Equations I](lesson:first-order-odes), $\tau\dot x = x_{ss} - x$, whose solution is $x = x_{ss} + (x_0 - x_{ss})e^{-t/\tau}$. Here $x$ is $T$, the [[steady-state|steady state]] is $T_\infty$, and whatever multiplies the derivative is the [[time-constant|time constant]]. So we can write the answer down:
+You've seen this before. Multiply both sides by $R_{th}$ and it reads $R_{th}C_{th}\,\dot T = -(T - T_\infty)$, a rate of change proportional to the gap still to be closed. That's the first-order equation we solved in [First-Order Differential Equations](lesson:first-order-odes), $\tau\dot x = x_{ss} - x$, whose solution is $x = x_{ss} + (x_0 - x_{ss})e^{-t/\tau}$. Here $x$ is $T$, the [[steady-state|steady state]] is $T_\infty$, and whatever multiplies the derivative is the [[time-constant|time constant]]. So we can write the answer down:
 
 $$T(t) = T_\infty + (T_0 - T_\infty)\,e^{-t/\tau}, \qquad \tau = R_{th}C_{th}$$
 
@@ -277,47 +310,6 @@ answer: m * c / (h * A)
 answerTex: \frac{m c}{h A}
 solution: |
   The capacitance is $C_{th} = mc$ and the resistance of the convecting surface is $R_{th} = 1/(hA)$. The time constant is their product, $\tau = R_{th}C_{th} = \dfrac{mc}{hA}$.
-```
-
-## When a body is one lump
-
-I slipped an assumption into that model: the whole lump is at one temperature $T$. When are we allowed to say that?
-
-It's fine if heat can move around inside the body much more easily than it can get out through the surface. Then the inside keeps up with the outside and the whole thing cools together. If it's the other way round, the surface cools and the middle stays warm, and no single $T$ describes the body.
-
-We can put a number on "much more easily" with the circuit picture. Heat leaving from deep inside crosses two resistances in series. First it conducts through the solid, over some typical distance $L_c$, and that's a conduction resistance $L_c/(kA_s)$. Then it crosses the surface film, $1/(hA_s)$. The same heat crosses both, so the temperature drops across them are in the ratio of the resistances. The lump is nearly uniform when the drop inside is small next to the drop across the film, which is to say when this ratio is small:
-
-$$\text{Bi} = \frac{L_c/(kA_s)}{1/(hA_s)} = \frac{h L_c}{k}, \qquad L_c = \frac{V}{A_s}$$
-
-It's called the [[biot-number]]. Here $V$ is the body's volume and $A_s$ its cooled surface area, and you can see the area cancel in the ratio. Volume over surface is a reasonable measure of how far the heat has to travel to get out. For a plate cooled on both faces it comes to half the thickness, as it should, since the middle of the plate is half a thickness from either face.
-
-The [[lumped-capacitance-model]] is accurate to a few percent when $\text{Bi} < 0.1$, that is, when the inside drop is under a tenth of the film drop. A copper bar in air has $\text{Bi} \sim 10^{-3}$ and is one lump without question. A block of foam in air isn't (its $k$ is tiny), and neither is any solid cooled by a boiling liquid (the $h$ is huge).
-
-```problem
-id: biot-check
-level: 1
-quick: true
-cases:
-  - {mat: "stainless steel", k: 15}
-  - {mat: "aluminum", k: 170}
-  - {mat: "titanium", k: 7}
-params:
-  th: {range: [2, 20], step: 1}
-  h: {choice: [25, 100, 500, 2000]}
-derived:
-  Lc: th / 2 / 1000
-  Bi: h * Lc / k
-prompt: |
-  A plate of {{mat}} ($k = {{k}}\,\text{W/(m·K)}$) is ${{th}}\,\text{mm}$ thick and cooled on both faces with $h = {{h}}\,\text{W/(m}^2\text{K)}$. Compute its Biot number, using half the thickness as the characteristic length.
-answer: Bi
-tolerance: 0.03
-hint: $\text{Bi} = hL_c/k$, with $L_c$ in meters.
-solution: |
-  The plate is cooled on both faces, so the characteristic length is half the thickness: $L_c = {{th}}/2\ \text{mm} = {{Lc}}\,\text{m}$. Then
-
-  $$\text{Bi} = \frac{h L_c}{k} = \frac{ {{h}} \times {{Lc}} }{ {{k}} } = {{Bi:3}}$$
-
-  Compare it with $0.1$. If $\text{Bi}$ is smaller, it's fine to treat the plate as being at one temperature. If it's larger, the surface cools ahead of the interior, and a lumped model overstates how fast the whole plate cools.
 ```
 
 ```problem
@@ -348,9 +340,67 @@ solution: |
 
   $$\tau = \frac{mc}{hA} = \frac{ {{m}} \times {{c}} }{ {{h}} \times {{A}} } = {{tau:4}}\,\text{s}$$
 
-  The gap starts at ${{T0}} - 20$ kelvin and shrinks as $e^{-t/\tau}$. Being within $10\,\text{K}$ means the gap is down to 10, so $e^{-t/\tau} = 10/({{T0}} - 20)$. Take the logarithm of both sides and solve for $t$:
+  The gap starts at ${{T0}} - 20$ kelvin and shrinks as $e^{-t/\tau}$. Being within $10\,\text{K}$ means the gap is down to 10, so $e^{-t/\tau} = 10/({{T0}} - 20)$. Take the logarithm of both sides and solve for $t$, with $\tau$ left unrounded:
 
-  $$t = \tau \ln\frac{ {{T0}} - 20 }{10} = {{t:4}}\,\text{s} = {{tmin:3}}\,\text{min}$$
+  $$t = \tau \ln\frac{ {{T0}} - 20 }{10} = \frac{ {{m}} \times {{c}} }{ {{h}} \times {{A}} }\,\ln\frac{ {{T0}} - 20 }{10} = {{t:4}}\,\text{s} = {{tmin:3}}\,\text{min}$$
+```
+
+```problem
+id: analogy-self
+type: self
+level: 2
+prompts:
+  - |
+    A colleague says "a bigger heat sink is just a bigger capacitor". Use the electrical analogy to say what a larger thermal mass does, and doesn't do, for a component that dissipates a steady $50\,\text{W}$.
+  - |
+    Two thermal designs have the same resistance to the environment, but one has ten times the thermal mass. Compare their steady-state temperatures and their warm-up behavior, in electrical terms, and say when the extra mass is worth having.
+rubric:
+  - The final steady state is set by resistance ($\Delta T = \dot Q R_{th}$), not capacitance
+  - More thermal capacitance only slows the approach, since $\tau = R_{th}C_{th}$ grows in proportion to it (ten times the mass, ten times longer)
+  - Mass helps for short bursts or intermittent duty, not for a continuous heat load
+solution: |
+  In electrical terms the steady state is a DC solution. Nothing is changing, so no current flows into the capacitors, only the resistances matter, and $\Delta T = \dot Q R_{th}$. The extra thermal mass leaves the final temperature exactly where it was. What it changes is the approach: with $\tau = R_{th}C_{th}$, the time constant grows in proportion to the mass, so ten times the mass stretches the exponential by a factor of ten. So mass is useful when the load is a short pulse that's over before the temperature has risen far, and it's no use against a continuous load. For a steady load you have to lower the resistance.
+```
+
+## When a body is one lump
+
+I slipped an assumption into that model: the whole lump is at one temperature $T$. When are we allowed to say that?
+
+It's fine if heat can move around inside the body much more easily than it can get out through the surface. Then the inside keeps up with the outside and the whole thing cools together. If it's the other way round, the surface cools and the middle stays warm, and no single $T$ describes the body.
+
+We can put a number on "much more easily" with the circuit picture. Heat leaving from deep inside crosses two resistances in series. First it conducts through the solid, over some typical distance $L_c$, and that's a conduction resistance $L_c/(kA_s)$. Then it crosses the surface film, $1/(hA_s)$. The same heat crosses both, so the temperature drops across them are in the ratio of the resistances. The lump is nearly uniform when the drop inside is small next to the drop across the film, which is to say when this ratio is small:
+
+$$\text{Bi} = \frac{L_c/(kA_s)}{1/(hA_s)} = \frac{h L_c}{k}, \qquad L_c = \frac{V}{A_s}$$
+
+It's called the [[biot-number]]. Here $V$ is the body's volume and $A_s$ its cooled surface area, and you can see the area cancel in the ratio. Volume over surface is a reasonable measure of how far the heat has to travel to get out. For a plate cooled on both faces it comes to half the thickness, as it should, since the middle of the plate is half a thickness from either face.
+
+The [[lumped-capacitance-model]] is accurate to a few percent when $\text{Bi} < 0.1$, that is, when the inside drop is under a tenth of the film drop. A copper bar in air has $\text{Bi} \sim 10^{-3}$ and is one lump without question. A block of foam in air isn't (its $k$ is tiny), and a solid cooled by a boiling liquid often isn't either (the $h$ can be huge).
+
+```problem
+id: biot-check
+level: 1
+quick: true
+cases:
+  - {mat: "stainless steel", k: 15}
+  - {mat: "aluminum", k: 170}
+  - {mat: "titanium", k: 7}
+params:
+  th: {range: [2, 20], step: 1}
+  h: {choice: [25, 100, 500, 2000]}
+derived:
+  Lc: th / 2 / 1000
+  Bi: h * Lc / k
+prompt: |
+  A plate of {{mat}} ($k = {{k}}\,\text{W/(m·K)}$) is ${{th}}\,\text{mm}$ thick and cooled on both faces with $h = {{h}}\,\text{W/(m}^2\text{K)}$. Compute its Biot number, using half the thickness as the characteristic length.
+answer: Bi
+tolerance: 0.03
+hint: $\text{Bi} = hL_c/k$, with $L_c$ in meters.
+solution: |
+  The plate is cooled on both faces, so the characteristic length is half the thickness: $L_c = {{th}}/2\ \text{mm} = {{Lc}}\,\text{m}$. Then
+
+  $$\text{Bi} = \frac{h L_c}{k} = \frac{ {{h}} \times {{Lc}} }{ {{k}} } = {{Bi:3}}$$
+
+  Compare it with $0.1$. If $\text{Bi}$ is smaller, it's fine to treat the plate as being at one temperature. If it's larger, the surface cools ahead of the interior, and a lumped model overstates how fast the whole plate cools.
 ```
 
 :::example[Chill-down of a LOX feed line]
@@ -373,56 +423,6 @@ $$t = \tau\ln\frac{293 - 90}{10} = 49 \times 3.0 \approx 150\,\text{s}$$
 
 About two and a half minutes, and that's for a pipe of modest size. Don't trust it past an order of magnitude, though. The boiling coefficient changes sharply once the wall is cold enough for liquid to wet it, so the real chill-down is a good deal less tidy than one exponential. And all of the heat that came out of the steel went into the propellant and boiled some of it off. We count that cost in [Cryogenic Propellants](lesson:cryogenics).
 :::
-
-```problem
-id: parallel-paths
-level: 3
-params:
-  L: {range: [20, 60], step: 5}
-  As: {range: [1, 4], step: 0.5}
-  Atank: {range: [10, 40], step: 5}
-  qm: {range: [1, 4], step: 0.5}
-derived:
-  dT: 210
-  Qm: qm * Atank
-  Qs: 15 * (As * 1e-4) * dT / (L / 100)
-  frac: 100 * Qs / (Qm + Qs)
-prompt: |
-  A LOX tank ($90\,\text{K}$) in a $300\,\text{K}$ environment has ${{Atank}}\,\text{m}^2$ of surface under multilayer insulation, leaking ${{qm}}\,\text{W/m}^2$. It's also held by a stainless strut ($k = 15\,\text{W/(m·K)}$) of cross-section ${{As}}\,\text{cm}^2$ and length ${{L}}\,\text{cm}$, running from the tank to the warm structure. What percentage of the total heat leak passes through the strut?
-answer: frac
-unit: "%"
-tolerance: 0.04
-hints:
-  - The two leak paths are in parallel between the same two temperatures, so their heat rates add.
-  - The strut carries $kA_s\,\Delta T / L$.
-solution: |
-  The blanket and the strut are two parallel paths between the same two temperatures, so work out the heat through each and add.
-
-  The blanket leaks a known flux over a known area: $\dot Q_m = {{qm}} \times {{Atank}} = {{Qm:3}}\,\text{W}$.
-
-  The strut is a conducting bar with $\Delta T = 300 - 90 = 210\,\text{K}$ along it. In meters and square meters, $\dot Q_s = k A_s \Delta T/L = 15 \times {{As}}\times10^{-4} \times 210/({{L}}/100) = {{Qs:3}}\,\text{W}$.
-
-  The strut's share of the total is ${{Qs:3}}/({{Qm:3}} + {{Qs:3}}) = {{frac:3}}\%$.
-
-  Beside foam in air a strut like this would be negligible. Once the insulation is good it starts to count, the more so because a real tank has several supports and pipes like it, and that's why cryogenic tanks are hung on long, thin supports of low conductivity.
-```
-
-```problem
-id: analogy-self
-type: self
-level: 2
-prompts:
-  - |
-    A colleague says "a bigger heat sink is just a bigger capacitor". Use the electrical analogy to say what a larger thermal mass does, and doesn't do, for a component that dissipates a steady $50\,\text{W}$.
-  - |
-    Two thermal designs have the same resistance to the environment, but one has ten times the thermal mass. Compare their steady-state temperatures and their warm-up behavior, in electrical terms.
-rubric:
-  - The final steady state is set by resistance ($\Delta T = \dot Q R_{th}$), not capacitance
-  - More thermal capacitance only slows the approach, with $\tau = R_{th}C_{th}$ ten times longer
-  - Mass helps for short bursts or intermittent duty, not for a continuous heat load
-solution: |
-  In electrical terms the steady state is a DC solution. Nothing is changing, so no current flows into the capacitors, only the resistances matter, and $\Delta T = \dot Q R_{th}$. The extra thermal mass leaves the final temperature exactly where it was. What it changes is the approach: with $\tau = R_{th}C_{th}$, ten times the mass stretches the exponential by a factor of ten. So mass is useful when the load is a short pulse that's over before the temperature has risen far, and it's no use against a continuous load. For a steady load you have to lower the resistance.
-```
 
 :::recap
 - Thermal resistance $R_{th} = \Delta T/\dot Q$ (K/W) is Ohm's law for heat, with $\Delta T \leftrightarrow V$, $\dot Q \leftrightarrow I$, $R_{th} \leftrightarrow R$ and $C_{th} \leftrightarrow C$.

@@ -347,7 +347,7 @@ hints:
 ```
 ::::
 
-Now RK4, the classical fourth-order [[runge-kutta|Runge-Kutta]] method. Where Euler looks at the slope once, RK4 samples it four times in a step: at the start, twice at the midpoint, and at the end. Each sample is taken at a state reached by following the sample before it:
+Now RK4, the classical fourth-order [[runge-kutta|Runge–Kutta]] method. Where Euler looks at the slope once, RK4 samples it four times in a step: at the start, twice at the midpoint, and at the end. Each sample is taken at a state reached by following the sample before it:
 
 $$
 \begin{aligned}
@@ -590,9 +590,31 @@ hints:
 
 There are the lesson's numbers, from your own code. Euler's altitude climbs on every orbit, by roughly 900 km in the first and by less in each one after (about 800 km in the second and 300 km in the third), as the growing orbit slows the satellite down. RK4 at 10 s prints a radius change of a fraction of a millimeter. At 60 s its energy falls by almost exactly the same amount on every orbit, and that steady drift is what matters over months of simulated time.
 
+```problem
+id: explain-energy-drift
+type: self
+level: 2
+prompts:
+  - |
+    In step 6, Euler with a 10 s step gained energy on every orbit, while RK4 with a 60 s step lost a small, nearly constant amount per orbit. Explain in three or four sentences where each of these comes from, and what halving the step would do to each.
+  - |
+    A colleague's orbit simulator uses forward Euler, and the satellite climbs by hundreds of kilometers per orbit with no thrust in the model. Another colleague's uses RK4, and it loses a meter or two per orbit with no drag in the model. Explain both, and say what one test would show that neither effect is physical.
+rubric:
+  - An orbit is an undamped oscillation; each Euler step multiplies its amplitude by $\sqrt{1 + \omega^2\Delta t^2} > 1$, so energy is added on every step
+  - RK4's per-step factor is slightly below 1, so it loses a little energy on every step, always with the same sign, and the loss accumulates in proportion to the number of orbits
+  - Halving the step roughly halves Euler's gain (first order) and divides RK4's loss per orbit by about 32 (it scales as $\Delta t^5$)
+  - A physical effect would not depend on the step, so the halving test separates it from integrator error
+solution: |
+  An orbit is an oscillation with no damping. One Euler step follows the tangent to the true path and lands slightly outside it. In the lesson's language, the step multiplies each oscillating mode by a factor of magnitude $\sqrt{1 + \omega^2\Delta t^2}$, which is greater than one. So every step adds energy and the satellite spirals outward.
+
+  RK4's factor is very slightly less than one, about $1 - (\omega\Delta t)^6/144$, so it takes a tiny amount of energy away on every step. The sign never changes, so the loss piles up steadily, orbit after orbit.
+
+  Halving the step halves Euler's gain, since Euler is first order, and it divides RK4's loss per orbit by about $2^5 = 32$. A real force like thrust or drag wouldn't change when the step is halved. So the halving test shows at once that both effects belong to the integrators.
+```
+
 ## Measuring the order of accuracy
 
-The last step turns the lesson's error tables into a measurement. A method's [[order-of-accuracy|order of accuracy]] is the $p$ in an error that behaves like $C\,\Delta t^p$: 1 for Euler, 4 for RK4. Suppose you're handed a stepper and don't know its $p$. Can you measure it?
+The last step turns the lesson's error table into a measurement. A method's [[order-of-accuracy|order of accuracy]] is the $p$ in an error that behaves like $C\,\Delta t^p$: 1 for Euler, 4 for RK4. Suppose you're handed a stepper and don't know its $p$. Can you measure it?
 
 The awkward part is $C$, which you don't know either. But run the same problem twice, once with $\Delta t$ and once with half of it, and look at the two errors:
 
@@ -703,9 +725,9 @@ derived:
   pm: log2(e1 / e2)
 prompts:
   - |
-    A new integrator is tested on $\dot x = -x$ up to $t = 1$. With $\Delta t = 0.1$ its error is ${{e1}}$, and with $\Delta t = 0.05$ it's ${{e2:3}}$. What order of accuracy do these two runs measure?
+    A new integrator is tested on $\dot x = -x$ up to $t = 1$. With $\Delta t = 0.1$ its error is ${{e1}}$, and with $\Delta t = 0.05$ it's ${{e2:3}}$. What order of accuracy do these two runs measure? Give the measured value to two decimal places, not the nearest whole number.
   - |
-    Two runs of a simulation, on a problem with a known answer, give errors of ${{e1}}$ at $\Delta t = 0.2$ and ${{e2:3}}$ at $\Delta t = 0.1$. Estimate the method's order of accuracy.
+    Two runs of a simulation, on a problem with a known answer, give errors of ${{e1}}$ at $\Delta t = 0.2$ and ${{e2:3}}$ at $\Delta t = 0.1$. What order of accuracy do the two runs measure? Give the measured value to two decimal places, not the nearest whole number.
 answer: pm
 tolerance: 0.03
 hints:
@@ -741,26 +763,4 @@ solution: |
   and that gives $1.7\,\text{m} / {{ratio:4}} = {{lossmm:3}}\,\text{mm}$ per orbit. With a 10 s step it comes to about $0.2\,\text{mm}$, which is what step 6 printed.
 
   Halve the step on this simulation and the drift falls by a factor of 32 each time, which is how you'd recognize it as the integrator's doing and not physics.
-```
-
-```problem
-id: explain-energy-drift
-type: self
-level: 2
-prompts:
-  - |
-    In step 6, Euler with a 10 s step gained energy on every orbit, while RK4 with a 60 s step lost a small, nearly constant amount per orbit. Explain in three or four sentences where each of these comes from, and what halving the step would do to each.
-  - |
-    A colleague's orbit simulator uses forward Euler, and the satellite climbs by hundreds of kilometers per orbit with no thrust in the model. Another colleague's uses RK4, and it loses a meter or two per orbit with no drag in the model. Explain both, and say what one test would show that neither effect is physical.
-rubric:
-  - An orbit is an undamped oscillation; each Euler step multiplies its amplitude by $\sqrt{1 + \omega^2\Delta t^2} > 1$, so energy is added on every step
-  - RK4's per-step factor is slightly below 1, so it loses a little energy on every step, always with the same sign, and the loss accumulates in proportion to the number of orbits
-  - Halving the step roughly halves Euler's gain (first order) and divides RK4's loss per orbit by about 32 (it scales as $\Delta t^5$)
-  - A physical effect would not depend on the step, so the halving test separates it from integrator error
-solution: |
-  An orbit is an oscillation with no damping. One Euler step follows the tangent to the true path and lands slightly outside it. In the lesson's language, the step multiplies each oscillating mode by a factor of magnitude $\sqrt{1 + \omega^2\Delta t^2}$, which is greater than one. So every step adds energy and the satellite spirals outward.
-
-  RK4's factor is very slightly less than one, about $1 - (\omega\Delta t)^6/144$, so it takes a tiny amount of energy away on every step. The sign never changes, so the loss piles up steadily, orbit after orbit.
-
-  Halving the step halves Euler's gain, since Euler is first order, and it divides RK4's loss per orbit by about $2^5 = 32$. A real force like thrust or drag wouldn't change when the step is halved. So the halving test shows at once that both effects belong to the integrators.
 ```

@@ -100,7 +100,7 @@ In parallel, two boxes see the same input and their outputs are added. Since $G_
 
 The third way is feedback, where a signal comes back around to where it started, and that takes a short calculation.
 
-::figure[The standard loop. From here on the controller is $C(s)$ and the plant $G(s)$.]{src="figures/feedback-block-diagram.svg"}
+::figure[The standard loop. From here on the controller is $C(s)$ and the plant $G(s)$.]{src="figures/feedback-block-diagram.svg" alt="A block diagram in one row: the setpoint r enters a summing junction, the controller C turns the error e into a command u, a second junction adds the disturbance d coming in from above, and the plant G turns the result into the output y, which runs back along the bottom through a sensor to the first junction, where it is subtracted."}
 
 The product of the controller and the plant,
 
@@ -276,7 +276,7 @@ At $s = 0$ the $s^2$ underneath makes $L(0)$ infinite, so $e_\infty = 1/(1 + \in
 The argument breaks because the two plants need different things to stay put. The car needs throttle to hold its speed against drag, and a proportional controller gives throttle only while there's an error, so some error has to remain. The rocket, once it's at the right pitch and has stopped turning, needs no gimbal at all, because nothing in vacuum turns it any further. So the controller can rest at zero command with zero error, and it's the rocket's own double integrator, the $1/s^2$, that allows it.
 :::
 
-None of that was special to the rocket. Any integrator in the loop gain makes $L(0)$ infinite and the step error zero, whether it sits in the plant, as here, or in the controller, where it's called [[integral-action|integral action]]. For a push the rocket didn't ask for, though, it matters where the integrator sits, as one of the problems below shows.
+None of that was special to the rocket. Any integrator in the loop gain makes $L(0)$ infinite and the step error zero, whether it sits in the plant, as here, or in the controller, where it's called [[integral-action|integral action]]. For a push the rocket didn't ask for, though, it matters where the integrator sits, as one of the problems in this lesson's practice shows.
 
 :::warning[Check stability first]
 The theorem assumes the limit exists, and it will hand you a number whether it does or not. Take $Y = \dfrac{1}{s(s - 2)}$. Then $sY = 1/(s - 2)$, which is $-\tfrac12$ at $s = 0$, yet partial fractions give $y(t) = \tfrac12(e^{2t} - 1)$, which grows without bound. Use the theorem only when every pole of $sY(s)$ lies in the left half-plane, and how to check that is the subject of [the next lesson](lesson:stability-poles).

@@ -134,8 +134,8 @@ level: 1
 cases:
   - {z2: 1000, name: a 1000 km circular orbit}
   - {z2: 5000, name: a 5000 km circular orbit}
-  - {z2: 20200, name: the GPS altitude of 20 200 km}
-  - {z2: 35786, name: geostationary altitude (35 786 km)}
+  - {z2: 20200, name: "the GPS altitude of 20,200 km"}
+  - {z2: 35786, name: "geostationary altitude (35,786 km)"}
 derived:
   mu: 398600
   r1: 6371 + 400
@@ -193,7 +193,7 @@ Mission B puts a target in your own 400 km orbit, a few degrees ahead of you. Mc
 
 The way out, from [rendezvous](lesson:rendezvous), is a [[phasing-orbit]], and it works backward from instinct. You make a small retrograde burn, which drops you into a slightly lower orbit. A lower orbit has a shorter period, so you come back round to the burn point a little early, and if you've picked the burn right, "a little early" is exactly when the target, still on its old period, arrives at that same point. Then a prograde burn of the same size puts you back in the circular orbit, right beside it.
 
-The strip below the main view shows where you are as seen from the target, in its [[lvlh-frame]]. Along-track runs horizontally, with the direction of flight to the right, and "up" runs vertically. The curves are the [[clohessy-wiltshire-equations]] solved live, the same loops and drifts as in the rendezvous lesson, only now they're driven by your own burns.
+The strip below the main view shows where you are as seen from the target, in its [[lvlh-frame]]. Along-track runs horizontally, with the direction of flight to the right, and "up" runs vertically. The curves are the same loops and drifts that the [[clohessy-wiltshire-equations]] gave in the rendezvous lesson, only now they're driven by your own burns.
 
 How big should the burn be? The trick is to ask how long the phasing lap must take, and work back from that. The lap time fixes the size of the phasing orbit, because by Kepler's third law, $T = 2\pi\sqrt{a^3/\mu}$, the period depends on nothing but the semi-major axis. The size then fixes the speed the phasing orbit has at your position, by vis-viva, $v^2 = \mu(2/r - 1/a)$, and the burn is the difference between that speed and the one you have now.
 
@@ -229,7 +229,7 @@ solution: |
 
 ::::step[Catch the target]{auto="rendezvous-done"}
 :::sim[Mission B]
-Keep the target 3° ahead. Work out the phasing burn, make it retrograde with **Burn now**, then schedule the same Δv prograde **At apoapsis**, one lap later. Watch the strip: you drop below the target, slide ahead of where you were relative to it, and come back up beside it. The step is done when you're within 2 km of the target and moving at less than 2 m/s relative to it. If the first pass leaves you a few kilometers short, repeat the maneuver with a burn of a few tenths of a m/s; the trimming problem below tells you how much.
+Keep the target 3° ahead. Work out the phasing burn, make it retrograde with **Burn now**, then schedule the same Δv prograde **At apoapsis**, one lap later. Watch the strip: you drop below the target, slide ahead of where you were relative to it, and come back up beside it. The step is done when you're within 2 km of the target and moving at less than 2 m/s relative to it. If the first pass leaves you a few kilometers short, repeat the maneuver with a burn of a few tenths of a m/s; the shortcut just after this step tells you how much.
 :::
 
 ::widget{name="orbit-sandbox" mission="rendezvous"}
@@ -243,7 +243,7 @@ For the first few moments you're simply slower than the target, so the gap opens
 :::
 ::::
 
-Suppose the first pass leaves you a few kilometers behind. You could work out a fresh phasing orbit from scratch, but for a gap this small there's a shortcut, and it explains why rendezvous thrusters are so feeble.
+Suppose the first pass leaves you a few kilometers behind. You could work out a fresh phasing orbit from scratch, but for a gap this small there's a shortcut. A retrograde burn of $\delta v = d/(3T)$, where $T$ is the period, undone by the same burn prograde one lap later, closes a gap $d$. At 400 km that's only 0.6 m/s for a 10 km gap, which is why rendezvous thrusters are so feeble.
 
 ```problem
 id: trim-drift

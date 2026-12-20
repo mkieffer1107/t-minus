@@ -13,7 +13,7 @@ exercises:
   - booster-recovery
   - delta-v-budgets
 objectives:
-  - Compute each stage's Δv and the vehicle's payload capability from mass and I_sp data
+  - Compute each stage's Δv and the vehicle's payload capability from mass and $I_{sp}$ data
   - Compute thrust-to-weight, burn times and acceleration limits
   - Estimate the payload cost of recovery and compare it with published numbers
   - Identify which assumptions drive the result, and how sensitive the payload is to each
@@ -208,7 +208,7 @@ Start on the pad. With the 22.8 t payload the stack is about 571 t (plus a fairi
 
 $$\frac{F}{mg} = \frac{7{,}607\,\text{kN}}{570.9\,\text{t} \times 9.807} = 1.36$$
 
-Here's the first place the public numbers fail to add up. The published liftoff mass, 549 t, would give 1.41. But that figure can't include a full payload, because the four stage masses alone come to $411 + 25.6 + 107.5 + 4.0 = 548.1\,\text{t}$, which leaves less than a metric ton for the payload, the fairing and everything else. Published figures get rounded, they're quoted for different configurations, and they're sometimes years apart. So treat them as estimates, and add them up before you trust a third decimal place.
+Here's the first place the public numbers fail to add up. The published liftoff mass, 549 t, would give 1.41. But that figure can't include a full payload, because the four stage masses alone come to $411 + 25.6 + 107.5 + 4.0 = 548.1\,\text{t}$, which leaves less than a metric ton for the payload, the fairing and everything else. Published figures get rounded, they're quoted for different configurations, and they're sometimes years apart. So treat them as estimates, and add them up before you trust a third significant figure.
 
 For the burn times, recall from [thrust](lesson:thrust) that an engine's thrust is its mass flow times its effective exhaust velocity, $F = \dot m\,v_e$. Turned around, the mass flow is $\dot m = F/v_e$, and at full thrust a load of propellant $m_p$ lasts $t = m_p/\dot m$. For the first stage we can do this twice, with its sea-level figures and with its vacuum ones:
 
@@ -367,7 +367,7 @@ solution: |
 
   $$R = e^{({{dv2e:4}} + {{dvl:3}})/3413} = {{R:4}}, \qquad P = \frac{111.5 - 4R}{R - 1} = {{P:3}}\,\text{t}$$
 
-  So the payload lost is $22.8 - {{P:3}} = {{loss:2}}\,\text{t}$, or ${{per:2}}$ t for every metric ton of reserve, close to the rule of 1/7 to 1/8 from booster recovery. The published difference is 5.3 t, more than this for every reasonable recovery Δv.
+  So the payload lost is $22.8 - {{P:3}} = {{loss:2}}\,\text{t}$, or ${{per:2}}$ t for every metric ton of reserve. That's a little more than the 1/7 to 1/8 of booster recovery, which was worked out for a reserve of about 40 t, and the first metric tons of a reserve cost the most. The published difference is 5.3 t, more than this for every reasonable recovery Δv.
 ```
 
 ## Where the model falls short

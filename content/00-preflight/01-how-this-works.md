@@ -62,6 +62,21 @@ solution: |
   A numeric box takes expressions, not only numbers. You can use `+ - * / ^`, parentheses, `sqrt()`, `ln()`, `exp()`, `sin()`, `pi`, and scientific notation such as `3.2e5`. The line under the box shows how your input was read, so you can see what the app thinks you typed. Anything within about 2% of the answer is accepted, which means you can round the intermediate steps the way you normally would.
 ```
 
+```problem
+id: why-answer-first
+type: self
+level: 1
+prompt: |
+  The third kind of question has no single right answer, so you grade yourself against a model answer and a short checklist.
+
+  In two or three sentences, explain why this course asks questions *before* it explains the answer.
+rubric:
+  - Recalling or generating an answer strengthens memory more than re-reading
+  - Even a wrong attempt helps, because it exposes the gap the explanation then fills
+solution: |
+  Pulling an answer out of memory, or working one out, strengthens that memory far more than reading does. Even an attempt that fails is useful, because it shows you exactly what you don't yet know, and then the explanation that follows has something to attach to.
+```
+
 ## Practice until it sticks
 
 Getting to the end of the reading doesn't finish a lesson. Every lesson closes with a short **practice**: five to seven problems, drawn from all of its sections and given in the order the sections came, with the easier problems of each section first. The numbers are different every time you see a problem, so there's no point memorizing an answer. The only thing you can carry from one attempt to the next is the method, which is the thing we wanted you to carry.
@@ -84,7 +99,7 @@ What if you score under 80%? Nothing is taken away. The lesson rests while you d
 
 It works the other way too. If you already know a topic, you can skip the reading with **Test out** at the top of the lesson, and if you pass the practice the lesson is mastered. With a physics degree you should expect to do exactly that for most of the mechanics refresher, which is meant to be tested out of.
 
-There are three kinds of answer box. You've used the numeric one. Here are the other two, and then a problem on the scoring itself.
+There are three kinds of answer box. You've used the numeric one. Here's the second, and the third is waiting in this lesson's practice, along with a problem on the scoring itself.
 
 ```problem
 id: kinetic-energy-expression
@@ -103,21 +118,6 @@ solution: |
 ```
 
 ```problem
-id: why-answer-first
-type: self
-level: 1
-prompt: |
-  The third kind of question has no single right answer, so you grade yourself against a model answer and a short checklist.
-
-  In two or three sentences, explain why this course asks questions *before* it explains the answer.
-rubric:
-  - Recalling or generating an answer strengthens memory more than re-reading
-  - Even a wrong attempt helps, because it exposes the gap the explanation then fills
-solution: |
-  Pulling an answer out of memory, or working one out, strengthens that memory far more than reading does. Even an attempt that fails is useful, because it shows you exactly what you don't yet know, and then the explanation that follows has something to attach to.
-```
-
-```problem
 id: practice-score
 level: 1
 params:
@@ -129,7 +129,7 @@ derived:
   score: 100 * (first + 0.5 * second) / n
   missed: n - first - second
 prompt: |
-  A practice has ${{n}}$ problems. You get ${{first}}$ right on the first try, ${{second}}$ right on the second try, and miss the rest. What is your score, in percent?
+  A practice has ${{n}}$ problems. You get ${{first}}$ right on the first try, ${{second}}$ right on the second try, and miss any that are left. What is your score, in percent?
 answer: score
 unit: "%"
 abs: 0.6
@@ -188,7 +188,7 @@ That's how the course teaches. The rest is where things are in the app.
 
 **Labs** holds the hands-on sessions. Some are experiments that you run in a simulator and then build on a real bench, and some are coding labs, where you write a function, run it, and the app checks it before the step is ticked off. **Figures** shows every drawing and interactive figure in the book on one page, and clicking one takes you to it in its lesson. **Glossary** has every term in full, **Progress** is your record of work, and **Settings** holds your preferences. Two shortcuts are handy: ⌘K (Ctrl+K on Windows and Linux) searches the whole course, and ⌘B (Ctrl+B) hides the sidebar.
 
-You can set a **target date** on the Contents page. Once you have, the page works out how many minutes of new material a day will keep you on schedule, and there's a problem below on how it does that.
+You can set a **target date** on the Contents page. Once you have, the page works out how many minutes of new material a day will keep you on schedule, and there's a problem in this lesson's practice on how it does that.
 
 **Notes and questions** can be attached to any lesson. Questions are saved along with your progress, and that's where a tutor, or an AI agent you ask for help, can find them and answer them.
 

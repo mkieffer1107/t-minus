@@ -51,6 +51,30 @@ The thrust does work $Fh$ and gravity does work $-mgh$. The speed is constant, s
 The engine's chemical energy is a separate question, and we'll come back to it. Most of it went into the exhaust.
 :::
 
+```problem
+id: kinetic-per-kg
+level: 1
+quick: true
+params:
+  v: {range: [1.0, 8.0], step: 0.5}
+derived:
+  e: 0.5 * (v * 1000) ^ 2 / 1e6
+prompts:
+  - |
+    How much kinetic energy per kilogram does a body moving at ${{v}}\,\text{km/s}$ carry? Answer in MJ/kg.
+  - |
+    A satellite travels at ${{v}}\,\text{km/s}$. What is its kinetic energy per unit mass, in MJ/kg?
+answer: e
+unit: MJ/kg
+hint: Convert the speed to m/s first. Then $\tfrac12 v^2$ comes out in J/kg.
+solution: |
+  Per kilogram, the kinetic energy is just $\tfrac12 v^2$. Put the speed in meters per second so the answer comes out in joules per kilogram, then divide by a million to get megajoules:
+
+  $$\frac{E_k}{m} = \tfrac12 v^2 = \tfrac12 ({{v}}\times10^3)^2 = {{e}}\times10^{6}\,\text{J/kg} = {{e}}\,\text{MJ/kg}$$
+
+  At orbital speed, $7.67\,\text{km/s}$, the same sum gives $29.4\,\text{MJ/kg}$, which is most of the 33 MJ/kg it takes to reach low Earth orbit.
+```
+
 ## Potential energy, conservative forces and the energy ledger
 
 Some forces have a special property: the work they do between two points doesn't depend on the path you take between them. Gravity is like this. Lift a box onto a shelf straight up or by a long zigzag, and gravity does the same work on it either way. A force like that is called [[conservative-force|conservative]], and for such a force we can define a potential energy $U(\mathbf{r})$ with $\mathbf{F} = -\nabla U$. Then the work done between two points is just a difference of $U$ at the two ends, and the path stops mattering.
@@ -82,30 +106,6 @@ Notice that the final $100\,\text{m/s}$ hardly counts. Its square is ten thousan
 
 Divide by $4.184\,\text{GJ}$ per ton, and that's the energy of about $33$ metric tons of TNT, carried by a vehicle the size of a small room. Almost all of it has to end up as heat in the air around the capsule rather than in the capsule itself, and arranging that is the central design problem of [reentry](lesson:reentry).
 :::
-
-```problem
-id: kinetic-per-kg
-level: 1
-quick: true
-params:
-  v: {range: [1.0, 8.0], step: 0.5}
-derived:
-  e: 0.5 * (v * 1000) ^ 2 / 1e6
-prompts:
-  - |
-    How much kinetic energy per kilogram does a body moving at ${{v}}\,\text{km/s}$ carry? Answer in MJ/kg.
-  - |
-    A satellite travels at ${{v}}\,\text{km/s}$. What is its kinetic energy per unit mass, in MJ/kg?
-answer: e
-unit: MJ/kg
-hint: Convert the speed to m/s first. Then $\tfrac12 v^2$ comes out in J/kg.
-solution: |
-  Per kilogram, the kinetic energy is just $\tfrac12 v^2$. Put the speed in meters per second so the answer comes out in joules per kilogram, then divide by a million to get megajoules:
-
-  $$\frac{E_k}{m} = \tfrac12 v^2 = \tfrac12 ({{v}}\times10^3)^2 = {{e}}\times10^{6}\,\text{J/kg} = {{e}}\,\text{MJ/kg}$$
-
-  At orbital speed, $7.67\,\text{km/s}$, the same sum gives $29.4\,\text{MJ/kg}$, which is most of the 33 MJ/kg it takes to reach low Earth orbit.
-```
 
 ```problem
 id: reentry-energy
@@ -177,7 +177,7 @@ hints:
   - Get the exhaust speed $v_e$ from $I_{sp}$ first.
   - Then use $P = \tfrac12 F v_e$.
 solution: |
-  First the exhaust speed, $v_e = I_{sp}\,g_0 = {{isp}}\times9.807 = {{ve:4}}\,\text{m/s}$. Then the jet power is half the thrust times that speed, with the thrust in newtons:
+  First the exhaust speed, $v_e = I_{sp}\,g_0 = {{isp}}\times9.80665 = {{ve:4}}\,\text{m/s}$. Then the jet power is half the thrust times that speed, with the thrust in newtons:
 
   $$P = \tfrac12 F v_e = \tfrac12\,({{F}}\times10^3)({{ve:4}}) = {{P:4}}\,\text{MW}$$
 
@@ -229,6 +229,27 @@ Something here should bother you. At $v = v_e$ the vehicle gets $Fv = \dot m v_e
 
 So a rocket is most efficient when it moves as fast as its own exhaust. That's part of the reason why, for a given $\Delta v$, the best exhaust speed isn't simply the highest one available when the energy has to be paid for, as it is in electric propulsion (see [in-space propulsion](lesson:electric-propulsion)).
 
+```problem
+id: propulsive-efficiency
+level: 3
+params:
+  x: {choice: [0.1, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0]}
+derived:
+  eta: 100 * 2 * x / (1 + x ^ 2)
+prompt: |
+  A rocket in space moves at $v = {{x}}\,v_e$ relative to a fixed inertial frame, where $v_e$ is its exhaust speed relative to the vehicle. Using $\eta = Fv\big/\big(Fv + \tfrac12\dot m(v_e - v)^2\big)$, what is the propulsive efficiency, in percent?
+answer: eta
+unit: "%"
+hints:
+  - Put $F = \dot m v_e$ and divide top and bottom by $\dot m v_e^2$. Everything then becomes a function of $x = v/v_e$.
+solution: |
+  Put in $F = \dot m v_e$, divide top and bottom by $\dot m v_e^2$, and write $x = v/v_e$. Multiplying top and bottom by 2 then tidies it up:
+
+  $$\eta = \frac{x}{x + \tfrac12(1-x)^2} = \frac{2x}{1 + x^2}$$
+
+  For $x = {{x}}$ this gives $\eta = {{eta:4}}\,\%$. The efficiency is 100% only at $x = 1$ and falls off on either side, so an engine whose $v_e$ is far below or far above the vehicle's speed wastes a lot of its energy.
+```
+
 ## Energy per kilogram: why the mass ratio is large
 
 Now we can go back to the puzzle we started with. Orbit takes $33\,\text{MJ}$ per kilogram of payload. The propellants offer about $10\,\text{MJ}$ per kilogram of mixture for kerosene or methane with oxygen, and about $13\,\text{MJ/kg}$ for hydrogen with oxygen, counting the oxygen in the mass.
@@ -256,27 +277,6 @@ Kinetic energy isn't the same in every frame. A satellite in orbit has $29\,\tex
 - Orbit costs about $33\,\text{MJ/kg}$, of which about 30 is kinetic energy, while propellant offers about 10. The exhaust and heat carry away most of the energy released.
 - Energy accounting must be done in a single inertial frame.
 :::
-
-```problem
-id: propulsive-efficiency
-level: 3
-params:
-  x: {choice: [0.1, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0]}
-derived:
-  eta: 100 * 2 * x / (1 + x ^ 2)
-prompt: |
-  A rocket in space moves at $v = {{x}}\,v_e$ relative to a fixed inertial frame, where $v_e$ is its exhaust speed relative to the vehicle. Using $\eta = Fv\big/\big(Fv + \tfrac12\dot m(v_e - v)^2\big)$, what is the propulsive efficiency, in percent?
-answer: eta
-unit: "%"
-hints:
-  - Put $F = \dot m v_e$ and divide top and bottom by $\dot m v_e^2$. Everything then becomes a function of $x = v/v_e$.
-solution: |
-  Put in $F = \dot m v_e$, divide top and bottom by $\dot m v_e^2$, and write $x = v/v_e$. Multiplying top and bottom by 2 then tidies it up:
-
-  $$\eta = \frac{x}{x + \tfrac12(1-x)^2} = \frac{2x}{1 + x^2}$$
-
-  For $x = {{x}}$ this gives $\eta = {{eta:4}}\,\%$. The efficiency is 100% only at $x = 1$ and falls off on either side, so an engine whose $v_e$ is far below or far above the vehicle's speed wastes a lot of its energy.
-```
 
 ```problem
 id: ledger-explain

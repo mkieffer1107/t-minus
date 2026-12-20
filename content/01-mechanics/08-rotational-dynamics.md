@@ -99,7 +99,7 @@ solution: |
 
   $$\tau = F\,\ell\,\sin\delta = {{F}} \times {{l}} \times \sin({{d}}^\circ) = {{tau:4}}\,\text{kN·m}$$
 
-  As a check, put the angle in radians, $\delta = {{drad:3}}$, and use the small-angle form $F\ell\delta$ instead. It gives ${{approx:4}}\,\text{kN·m}$, the same to well within 1%.
+  As a check, put the angle in radians, $\delta = {{drad:6}}$, and use the small-angle form $F\ell\delta$ instead. It gives ${{approx:4}}\,\text{kN·m}$, the same to well within 1%.
 ```
 
 ```problem
@@ -214,7 +214,7 @@ $$t = \sqrt{\frac{2\theta}{\alpha}} = \sqrt{\frac{2 \times 0.0873}{0.349}} = 0.7
 
 The rate at that moment is $\omega = \alpha t$, the twin of $v = at$: $\omega = 0.349 \times 0.71 = 0.25\,\text{rad/s}$, about $14^\circ$ per second.
 
-That last number is the one to look at. The rocket has reached 5°, but it's turning at 14°/s, and putting the engine back to center won't stop it. Zero torque means zero angular acceleration, which means a *constant* rate of rotation, just as a body with no force on it keeps moving. To end at 5° and stay there, the engine has to swing the other way for about as long again. Doing that correctly, many times a second, is the job of [thrust vector control](lesson:tvc-control).
+That last number is the one to look at. The rocket has reached 5°, but it's turning at 14°/s, and putting the engine back to center won't stop it. Zero torque means zero angular acceleration, which means a *constant* rate of rotation, just as a body with no force on it keeps moving. To end at 5° and stay there, the engine has to swing the other way when the rocket is halfway there, at 2.5°, and push back for as long as it pushed. Doing that correctly, many times a second, is the job of [thrust vector control](lesson:tvc-control).
 :::
 
 The opening's numbers come from the same three steps. The engine carries the weight, $1{,}600 \times 9.81 \approx 15{,}700\,\text{N}$, tilted 1°: $\tau \approx 820\,\text{N·m}$ and $\alpha = 820/9{,}000 = 0.091\,\text{rad/s}^2$, or 5.2°/s². After one second the rocket turns at 5.2°/s and has leaned $\tfrac12 \times 5.2 \times 1^2 = 2.6^\circ$.
@@ -246,11 +246,11 @@ solution: |
 
   $$I_\text{cm} = \tfrac{1}{12}mL^2 = \tfrac{1}{12} \times {{mkg}} \times {{L}}^2 = {{Icm:e3}}\,\text{kg·m}^2$$
 
-  The hinge is ${{d}}\,\text{m}$ from the center of mass, so the parallel-axis theorem adds
+  The pivot is ${{d}}\,\text{m}$ from the center of mass, so the parallel-axis theorem adds
 
   $$m d^2 = {{mkg}} \times {{d}}^2 = {{shift:e3}}\,\text{kg·m}^2$$
 
-  and the total about the hinge is
+  and the total about the pivot is
 
   $$I = I_\text{cm} + m d^2 = {{I:e3}}\,\text{kg·m}^2$$
 ```
@@ -280,15 +280,15 @@ hints:
 solution: |
   First the torque, from the thrust and the lever arm $\ell\sin\delta$:
 
-  $$\tau = F\,\ell\,\sin\delta = {{FN}} \times 3.0 \times \sin({{d}}^\circ) = {{tau:4}}\,\text{N·m}$$
+  $$\tau = F\,\ell\,\sin\delta = {{FN}} \times 3.0 \times \sin({{d}}^\circ) = {{tau:6}}\,\text{N·m}$$
 
   Dividing by the moment of inertia gives the angular acceleration:
 
-  $$\alpha = \frac{\tau}{I} = \frac{ {{tau:4}} }{9{,}000} = {{alpha:3}}\,\text{rad/s}^2 \quad ({{alphadeg:3}}^\circ/\text{s}^2)$$
+  $$\alpha = \frac{\tau}{I} = \frac{ {{tau:6}} }{9{,}000} = {{alpha:5}}\,\text{rad/s}^2 \quad ({{alphadeg:3}}^\circ/\text{s}^2)$$
 
-  The torque is constant, so starting from rest the angle grows as $\theta = \tfrac12\alpha t^2$. Put the angle in radians, $\theta = {{th}}^\circ = {{thrad:3}}\,\text{rad}$, and solve for $t$:
+  The torque is constant, so starting from rest the angle grows as $\theta = \tfrac12\alpha t^2$. Put the angle in radians, $\theta = {{th}}^\circ = {{thrad:5}}\,\text{rad}$, and solve for $t$:
 
-  $$t = \sqrt{\frac{2\theta}{\alpha}} = \sqrt{\frac{2 \times {{thrad:3}}}{ {{alpha:3}} }} = {{t:3}}\,\text{s}$$
+  $$t = \sqrt{\frac{2\theta}{\alpha}} = \sqrt{\frac{2 \times {{thrad:5}}}{ {{alpha:5}} }} = {{t:3}}\,\text{s}$$
 
   At that moment the vehicle is still turning at ${{wdeg:3}}^\circ/\text{s}$, and it'll keep turning until the engine is swung the other way.
 ```
@@ -299,7 +299,7 @@ type: expression
 level: 3
 vars: {g: [1, 20], d: [0.5, 5], L: [2, 20]}
 prompt: |
-  A strongback, the frame that cradles a rocket on the pad, is modeled as a uniform rod of length `L`. It's hinged a distance `d` from its center and held horizontal by a latch. If the latch releases, what is the arm's angular acceleration at that instant? Give an expression in `g`, `d` and `L`.
+  A strongback, the frame that cradles a rocket on the pad, is modeled as a uniform rod of length `L`. It's hinged a distance `d` from its center and held horizontal by a latch. If the latch releases, what is its angular acceleration at that instant? Give an expression in `g`, `d` and `L`.
 answer: g*d/(L^2/12 + d^2)
 answerTex: \frac{g\,d}{\tfrac{1}{12}L^2 + d^2}
 hints:
@@ -308,13 +308,13 @@ hints:
 solution: |
   The weight $mg$ acts at the center of mass, which is a horizontal distance $d$ from the hinge, so the torque about the hinge is $\tau = mgd$.
 
-  The arm turns about the hinge, so the parallel-axis theorem gives its moment of inertia, $I = \tfrac{1}{12}mL^2 + md^2$.
+  The strongback turns about the hinge, so the parallel-axis theorem gives its moment of inertia, $I = \tfrac{1}{12}mL^2 + md^2$.
 
   Then the angular acceleration is
 
   $$\alpha = \frac{\tau}{I} = \frac{mgd}{\tfrac{1}{12}mL^2 + md^2} = \frac{g\,d}{\tfrac{1}{12}L^2 + d^2}$$
 
-  The mass canceled, just as it does in free fall. Two limits are worth trying. With the hinge at the center ($d = 0$) the arm is balanced and $\alpha = 0$. With the hinge at one end ($d = L/2$) we get $\alpha = 3g/2L$, so the far tip starts off accelerating at $\alpha L = 1.5\,g$, faster than a dropped stone.
+  The mass canceled, just as it does in free fall. Two limits are worth trying. With the hinge at the center ($d = 0$) the strongback is balanced and $\alpha = 0$. With the hinge at one end ($d = L/2$) we get $\alpha = 3g/2L$, so the far tip starts off accelerating at $\alpha L = 1.5\,g$, faster than a dropped stone.
 ```
 
 ## Angular momentum
@@ -366,7 +366,7 @@ Cancel $\tfrac12\omega_0^2$ and one factor of $J$ from both sides, which leaves 
 
 $$\ell^2 = \frac{J}{m} = \frac{I}{m} + R^2$$
 
-The spin rate canceled, as the note promised. With 3 kg of weights, a radius of about 1 m and 12 m of cable, $I = m(\ell^2 - R^2) \approx 3\times(144 - 1) \approx 430\,\text{kg·m}^2$, the size we found there.
+The spin rate canceled, as the note promised. With 3 kg of weights, a radius of about 1 m and 12 m of cable, $I = m(\ell^2 - R^2) \approx 3\times(144 - 1) \approx 430\,\text{kg·m}^2$, the size we found in the puzzle.
 :::
 
 The third is the orbit. Gravity pulls a satellite straight toward the center of its planet, along $\mathbf r$. A force along $\mathbf r$ has no lever arm about that center, so it exerts no torque, and $m\,r\,v_\perp$ stays the same all the way around. Where $r$ is small, $v_\perp$ has to be large, and where $r$ is large it has to be small, so the satellite moves fast close to the planet and slowly far from it. That's [[keplers-second-law|Kepler's second law]], and it's the starting point of [the two-body problem](lesson:two-body-problem).
@@ -488,13 +488,13 @@ hints:
   - Convert the spin rate to rad/s first, using $1\,\text{rpm} = 2\pi/60\,\text{rad/s}$.
   - Angular momentum is conserved, which gives the new spin rate. Then compare $\tfrac12 I\omega^2$ before and after.
 solution: |
-  The energy needs the spin rate in rad/s, so convert first: $\omega_1 = {{n1}} \times 2\pi/60 = {{w1:4}}\,\text{rad/s}$. Before deployment the energy is
+  The energy needs the spin rate in rad/s, so convert first: $\omega_1 = {{n1}} \times 2\pi/60 = {{w1:6}}\,\text{rad/s}$. Before deployment the energy is
 
-  $$K_1 = \tfrac12 I_1\omega_1^2 = \tfrac12 \times {{I1}} \times {{w1:4}}^2 = {{K1:4}}\,\text{J}$$
+  $$K_1 = \tfrac12 I_1\omega_1^2 = \tfrac12 \times {{I1}} \times {{w1:6}}^2 = {{K1:4}}\,\text{J}$$
 
-  Angular momentum is conserved, so the spin rate falls in proportion, $\omega_2 = \omega_1 I_1/I_2 = {{w2:4}}\,\text{rad/s}$, and afterward the energy is
+  Angular momentum is conserved, so the spin rate falls in proportion, $\omega_2 = \omega_1 I_1/I_2 = {{w2:6}}\,\text{rad/s}$, and afterward the energy is
 
-  $$K_2 = \tfrac12 I_2\omega_2^2 = \tfrac12 \times {{I2}} \times {{w2:4}}^2 = {{K2:4}}\,\text{J}$$
+  $$K_2 = \tfrac12 I_2\omega_2^2 = \tfrac12 \times {{I2}} \times {{w2:6}}^2 = {{K2:4}}\,\text{J}$$
 
   The difference, $K_1 - K_2 = {{lost:4}}\,\text{J}$, is what was lost, ${{pct:3}}\%$ of the energy we started with.
 

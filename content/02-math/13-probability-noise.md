@@ -58,7 +58,7 @@ A pressure sensor reads $100\,\text{kPa}$ with $\sigma = 2\,\text{kPa}$. A fligh
 
 ---
 
-A reading of 106 is $+3\sigma$. The table says 0.3% of readings fall outside $\pm3\sigma$, but that counts both sides and the rule only cares about the high one, so halve it: about 0.13%, or 1 reading in 740.
+A reading of 106 is $+3\sigma$. The table says 0.3% of readings fall outside $\pm3\sigma$ (0.27%, to one more digit), but that counts both sides and the rule only cares about the high one, so halve it: about 0.13%, or 1 reading in 740.
 
 That sounds rare until you count the readings. If the sensor reports 100 times a second, a healthy sensor trips the rule about once every 7 seconds. So a threshold needs more margin than $3\sigma$, or logic that waits for several readings in a row before it acts. And real noise often has heavier tails than a Gaussian, so the $3\sigma$ figure is a property of the model and no guarantee about the sensor.
 :::
@@ -153,7 +153,7 @@ answer: N
 abs: 1
 hint: The average of $N$ independent readings has standard deviation $\sigma/\sqrt N$.
 solution: |
-  The average has standard deviation $\sigma/\sqrt N$, and we need that to be no more than ${{t}}$. Solve $\sigma/\sqrt N \le {{t}}$ for $N$ by multiplying across and squaring: $N \ge (\sigma/{{t}})^2 = ({{s}}/{{t}})^2 = {{nraw:4}}$. You can't take a fraction of a reading, so round up to $N = {{N}}$.
+  The average has standard deviation $\sigma/\sqrt N$, and we need that to be no more than ${{t}}$. Solve $\sigma/\sqrt N \le {{t}}$ for $N$ by multiplying across and squaring: $N \ge (\sigma/{{t}})^2 = ({{s}}/{{t}})^2 = {{nraw:4}}$. You can't take a fraction of a reading, so $N$ is the smallest whole number at least that big: $N = {{N}}$.
 ```
 
 ```problem
@@ -198,14 +198,14 @@ The [rocket equation](lesson:rocket-equation) gives a stage's velocity change fr
 | Quantity | Value | Known to ($1\sigma$) |
 |:--|:--:|:--:|
 | $v_e$ | $3{,}413\,\text{m/s}$ | exact |
-| $m_0$ | $126{,}500\,\text{kg}$ | $\sigma_0 = 500\,\text{kg}$ |
-| $m_f$ | $19{,}000\,\text{kg}$ | $\sigma_f = 100\,\text{kg}$ |
+| $m_0$ | $126{,}500\,\text{kg}$ | $\sigma_{m_0} = 500\,\text{kg}$ |
+| $m_f$ | $19{,}000\,\text{kg}$ | $\sigma_{m_f} = 100\,\text{kg}$ |
 
 ---
 
 We need the two partial derivatives, and they're easier to take if the logarithm of the ratio is split into a difference, $\Delta v = v_e(\ln m_0 - \ln m_f)$. The derivative of $\ln m$ is $1/m$, so $\partial\Delta v/\partial m_0 = v_e/m_0$ and $\partial\Delta v/\partial m_f = -v_e/m_f$. The minus sign goes away when we square, and $v_e$ comes out of the root:
 
-$$\sigma_{\Delta v} = v_e\sqrt{\left(\frac{\sigma_0}{m_0}\right)^2 + \left(\frac{\sigma_f}{m_f}\right)^2} = 3413\sqrt{(0.00395)^2 + (0.00526)^2} = 3413\times0.00658 = 22\,\text{m/s}$$
+$$\sigma_{\Delta v} = v_e\sqrt{\left(\frac{\sigma_{m_0}}{m_0}\right)^2 + \left(\frac{\sigma_{m_f}}{m_f}\right)^2} = 3413\sqrt{(0.00395)^2 + (0.00526)^2} = 3413\times0.00658 = 22\,\text{m/s}$$
 
 So it's the burnout mass that dominates, even though its error is the smaller one in kilograms. What enters under the root is each mass's *relative* error, and 100 kg out of 19,000 is a bigger fraction than 500 out of 126,500. Weighing the dry stage more carefully would help more than metering the propellant more carefully.
 :::

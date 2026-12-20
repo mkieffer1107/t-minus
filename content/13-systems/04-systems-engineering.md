@@ -81,7 +81,7 @@ How big should the reserve be? One way to size it is from how uncertain the esti
 
 $$\sigma_\text{total} = \sqrt{\sigma_1^2 + \sigma_2^2 + \sigma_3^2 + \dots}$$
 
-and a project can hold a reserve of two or three times that. It's less than the sum of everyone's worst case, and the second problem below shows by how much, and when it can't be trusted.
+and a project can hold a reserve of two or three times that. It's less than the sum of everyone's worst case, and one of this lesson's practice problems shows by how much, and when it can't be trusted.
 
 ```problem
 id: mass-margin
@@ -213,7 +213,7 @@ solution: |
 
   $$R = {{R}}^{ {{n}} } = {{Rs:4}} \quad ({{pct:4}}\%)$$
 
-  Engine-out capability, the ability to finish the mission with one engine shut down, turns this series system into a partly redundant one, and that's a large part of the reason multi-engine first stages are designed for it.
+  For a stage of engines, engine-out capability, the ability to finish the mission with one engine shut down, turns a series system like this into a partly redundant one, and that's a large part of the reason multi-engine first stages are designed for it.
 ```
 
 ```problem
@@ -275,7 +275,7 @@ An AND gate needs all of its inputs to happen. For independent inputs that's a s
 
 $$P_\text{AND} = \prod_i p_i$$
 
-Once the tree is drawn you can read the weak spots straight off it. Wherever one failure can climb to the top through OR gates alone, it's a single point of failure. Wherever redundancy has been added, there's an AND gate in the way. The drawing shows a small tree for an engine start, the same one you'll work in the problem below.
+Once the tree is drawn you can read the weak spots straight off it. Wherever one failure can climb to the top through OR gates alone, it's a single point of failure. Wherever redundancy has been added, there's an AND gate in the way. The drawing shows a small tree for an engine start, the same one you'll work in this lesson's practice.
 
 ::figure[A fault tree for an engine that fails to start. The main valve and the controller each reach the top event through the OR gate alone, so each is a single point of failure. The two igniters must both fail, so they sit under an AND gate.]{src="figures/systems-engineering-fault-tree.svg" alt="A fault tree. The top event, no thrust at ignition, sits above an OR gate with three inputs: main valve fails to open; engine controller fails; and an AND gate whose two inputs are igniter A fails and igniter B fails."}
 
@@ -283,7 +283,7 @@ Before any of this can be estimated, though, the hardware has to exist, and earl
 
 | TRL | What has been shown |
 |:--:|:--|
-| 1 | a principle observed in a laboratory |
+| 1 | a basic principle observed and reported |
 | 4 | a component working on a bench |
 | 6 | a prototype tested in a relevant environment |
 | 9 | a system proven in flight |
@@ -381,12 +381,12 @@ prompts:
 rubric:
   - Iteration suits cheap, quickly built, uncrewed articles where failures cost a vehicle rather than the program; qualification suits unique, expensive or crewed articles where the first flight must work
   - Notes that a failed uncrewed test is information bought deliberately, not necessarily a program failure
-  - Notes that qualification only covers failures someone anticipated, and that the Shuttle losses came from accepted anomalies rather than untested designs
+  - Notes that qualification only covers failures someone anticipated (the Shuttle's losses came from accepted anomalies, not untested designs)
   - Mentions that demonstrating high reliability by flight needs many flights, which only high-rate or reusable programs can achieve
 solution: |
-  The telescope is unique and can't be replaced, so its first flight is its only flight, and it has to work. That calls for qualification-heavy development: a dedicated qualification model, protoflight or acceptance testing of the flight unit, and careful test-like-you-fly campaigns. The reusable stage is a different case. It will be built many times, the early units are cheap compared with the whole program, and every flight teaches something, so a hardware-rich approach that flies early and fixes things quickly reaches high reliability sooner, as long as nobody rides on the early flights.
+  First the two programs, a one-off telescope and a reusable stage. The telescope is unique and can't be replaced, so its first flight is its only flight, and it has to work. That calls for qualification-heavy development: a dedicated qualification model, protoflight or acceptance testing of the flight unit, and careful test-like-you-fly campaigns. The reusable stage is a different case. It will be built many times, the early units are cheap compared with the whole program, and every flight teaches something, so a hardware-rich approach that flies early and fixes things quickly reaches high reliability sooner, as long as nobody rides on the early flights.
 
-  To the first critic: losing an uncrewed prototype is a trade made on purpose. Each loss is a test result, bought faster and more cheaply than analysis could have supplied it, and that holds as long as the vehicles are cheap and nobody is aboard. To the second: the Shuttle's losses don't show that qualification fails. Both came from anomalies that were already known, O-ring erosion and foam strikes, and that had been accepted because earlier flights survived them. Each approach works when its assumptions hold, and neither survives a culture that treats anomalies as normal.
+  Now the two critics, one of Starship and one of the Shuttle. To the first: losing an uncrewed prototype is a trade made on purpose. Each loss is a test result, bought faster and more cheaply than analysis could have supplied it, and that holds as long as the vehicles are cheap and nobody is aboard. To the second: the Shuttle's losses don't show that qualification fails. Both came from anomalies that were already known, O-ring erosion and foam strikes, and that had been accepted because earlier flights survived them. Each approach works when its assumptions hold, and neither survives a culture that treats anomalies as normal.
 ```
 
 :::recap

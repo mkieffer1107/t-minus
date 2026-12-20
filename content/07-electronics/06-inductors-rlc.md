@@ -48,7 +48,7 @@ For one shape of coil we can write $L$ down. Take a long solenoid of $N$ turns, 
 
 $$L = \frac{\mu_0 N^2 A}{\ell}$$
 
-The $N$ is squared because each turn does two jobs: it helps make the field, and it feels the field. Put in some numbers. A coil of 1,000 turns, 5 cm long and 1 cm² in cross-section has $L = 4\pi\times10^{-7} \times 10^6 \times 10^{-4}/0.05 \approx 2.5\,\text{mH}$ with nothing but air inside. The iron in a real solenoid valve raises that many times over, which is why the coils later in this lesson are around 100 mH.
+The $N$ is squared because each turn does two jobs: it helps make the field, and it feels the field. Put in some numbers. A coil of 1,000 turns, 5 cm long and 1 cm² in cross-section has $L = 4\pi\times10^{-7}\,\text{H/m} \times 10^6 \times 10^{-4}\,\text{m}^2/0.05\,\text{m} \approx 2.5\,\text{mH}$ with nothing but air inside. The iron in a real solenoid valve raises that many times over, which is why the coils later in this lesson are around 100 mH.
 
 So for an ideal coil the voltage is proportional to how fast the current is changing, and to nothing else:
 
@@ -138,7 +138,7 @@ $$i(t) = \frac{V}{R}\left(1 - e^{-tR/L}\right)$$
 
 So the current climbs toward its Ohm's-law value along the capacitor's curve, 63 % of the way after one $\tau$ and as good as there after $5\tau$. A larger $L$ means more inertia and a slower climb. A larger $R$ does two things at once: the final current is smaller, and it's reached sooner.
 
-Try it on a coil of 100 mH with 100 Ω of winding, on 12 V. The time constant is $L/R = 0.1/100 = 1\,\text{ms}$ and the final current is $12/100 = 120\,\text{mA}$, so the current is at about 76 mA after a millisecond and has settled after five. A valve's plunger doesn't move until the current is big enough to pull it, so this lag is part of every opening.
+Try it on a coil of 100 mH with 100 Ω of winding, on 12 V. The time constant is $L/R = 0.1\,\text{H}/100\,\Omega = 1\,\text{ms}$ and the final current is $12\,\text{V}/100\,\Omega = 120\,\text{mA}$, so the current is at about 76 mA after a millisecond and has settled after five. A valve's plunger doesn't move until the current is big enough to pull it, so this lag is part of every opening.
 
 ```problem
 id: rl-current-after-t
@@ -165,7 +165,7 @@ solution: |
 
   $$\tau = \frac{L}{R} = \frac{ {{L}}\,\text{mH} }{ {{R}}\,\Omega } = {{tau:3}}\,\text{ms}, \qquad \frac{t}{\tau} = {{k}}$$
 
-  The current is heading for $V/R = {{V}}/{{R}} = {{ifin:4}}\,\text{mA}$, and it starts from zero, so
+  The current is heading for $V/R = {{V}}\,\text{V}/{{R}}\,\Omega = {{ifin:4}}\,\text{mA}$, and it starts from zero, so
 
   $$i = \frac{V}{R}\left(1 - e^{-t/\tau}\right) = {{ifin:4}} \times \left(1 - e^{-{{k}}}\right) = {{i:4}}\,\text{mA}$$
 
@@ -184,7 +184,7 @@ The supply voltage isn't in that formula at all. A modest current through a poor
 
 ::widget{name="circuit-lab" circuit="rl-kick"}
 
-Here's the coil from a moment ago. L1 is 100 mH, with R1 = 100 Ω of winding resistance, and it's carrying $12\,\text{V}/100\,\Omega = 120\,\text{mA}$. R2 = 10 kΩ stands for the leakage path across the switch. Before you touch anything, what should the kick be? The 120 mA has to go through R2, so the switch node should jump to $0.12 \times 10{,}000 = 1.2\,\text{kV}$.
+Here's the coil from a moment ago. L1 is 100 mH, with R1 = 100 Ω of winding resistance, and it's carrying $12\,\text{V}/100\,\Omega = 120\,\text{mA}$. R2 = 10 kΩ stands for the leakage path across the switch. Before you touch anything, what should the kick be? The 120 mA has to go through R2, so the switch node should jump to $0.12\,\text{A} \times 10{,}000\,\Omega = 1.2\,\text{kV}$.
 
 Click S1 to open it, and watch the **Peak voltage** read-out and the scope. You'll see about 1 kV, a little short of our figure, and the shortfall is the simulator's doing. It samples every 2 µs, and the spike dies with $\tau = L/(R_1 + R_2) \approx 10\,\mu\text{s}$, so the very top is gone before the first sample. (The switch-node read-out itself settles within about 50 µs at 11.9 V, which is the supply shared between R2 and the coil's 100 Ω.)
 
@@ -251,9 +251,9 @@ rubric:
   - The diode across the coil, cathode to the positive supply, gives the current a loop to decay in and clamps the spike near the supply voltage
   - A resistor stores no energy, so its current stops at once
 solution: |
-  The coil stores energy $\tfrac12 LI^2$ in its field, and its current can't change instantly. When the transistor turns off, the coil keeps pushing current into the transistor's node, and the voltage there rises until something conducts. That's often far beyond the transistor's rating, and the transistor breaks down.
+  The coil stores energy $\tfrac12 LI^2$ in its field, and its current can't change instantly. When the transistor that switches it turns off, the coil keeps pushing current into the transistor's node, and the voltage there rises until something conducts. That's often far beyond the transistor's rating, and the transistor breaks down.
 
-  A diode across the coil, cathode to the positive supply and anode to the transistor side, is reverse biased in normal operation and does nothing. At switch-off it conducts, the current circulates around the coil and the diode and decays with time constant $L/R$, and the transistor sees only about the supply plus a diode drop. A heater is a pure resistance that stores no energy, so its current just stops.
+  A diode across the coil, cathode to the positive supply and anode to the transistor side, is reverse biased in normal operation and does nothing. At switch-off it conducts, the current circulates around the coil and the diode and decays with time constant $L/R$, and the transistor sees only about the supply plus a diode drop. A resistive load such as a heater stores no energy, so its current just stops when it's switched off, and there's no spike to clamp.
 ```
 
 ## The RLC circuit as a mass on a spring
@@ -365,11 +365,11 @@ For the simulator's starting values, $R = 20\,\Omega$, $L = 10\,\text{mH}$, $C =
 
 ---
 
-Start with the natural frequency, $\omega_n = 1/\sqrt{LC}$. The product is $LC = 10^{-2} \times 10^{-6} = 10^{-8}\,\text{s}^2$, so $\omega_n = 10^4\,\text{rad/s}$ and $f_0 = 10^4/2\pi \approx 1.59\,\text{kHz}$.
+Start with the natural frequency, $\omega_n = 1/\sqrt{LC}$. The product is $LC = 10^{-2} \times 10^{-6} = 10^{-8}\,\text{s}^2$, so $\omega_n = 10^4\,\text{rad/s}$ and $f_0 = (10^4\,\text{rad/s})/2\pi \approx 1.59\,\text{kHz}$.
 
 For the damping we need $\zeta = \tfrac{R}{2}\sqrt{C/L}$. The square root is $\sqrt{10^{-6}/10^{-2}} = 0.01\,\text{S}$, so $\zeta = \tfrac{20}{2} \times 0.01 = 0.1$ and $Q = 1/(2\zeta) = 5$. A damping ratio that small promises a big overshoot.
 
-How big? From the step response of a second-order system in [second-order ODEs](lesson:second-order-odes), the first peak overshoots by a fraction $e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ of the step. Here that's $e^{-0.316} = 0.73$, so $V_C$ peaks near $5 + 0.73 \times 5 \approx 8.6\,\text{V}$. A capacitor rated for 6.3 V in a "5 V" circuit would be overstressed by its own ringing.
+How big? From the step response of a second-order system in [the forced-response lesson](lesson:forced-response), the first peak overshoots by a fraction $e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ of the step. Here that's $e^{-0.316} = 0.73$, so $V_C$ peaks near $5 + 0.73 \times 5 \approx 8.6\,\text{V}$. A capacitor rated for 6.3 V in a "5 V" circuit would be overstressed by its own ringing.
 
 Critical damping needs $R = 2\sqrt{L/C} = 2 \times 100 = 200\,\Omega$, ten times what's there.
 
@@ -456,7 +456,7 @@ hints:
 solution: |
   The envelope is $e^{-\zeta\omega_n t}$ with $\zeta\omega_n = \dfrac{R}{2L}$, so it falls to $1/e$ after
 
-  $$t_e = \frac{2L}{R} = \frac{2 \times {{L}}\times10^{-3}}{ {{R}} } = {{Tems:3}}\,\text{ms}$$
+  $$t_e = \frac{2L}{R} = \frac{2 \times {{L}}\times10^{-3}\,\text{H}}{ {{R}}\,\Omega } = {{Tems:3}}\,\text{ms}$$
 
   For the ringing frequency, $\omega_n = 1/\sqrt{LC} = {{wn:4}}\,\text{rad/s}$ and $\zeta = {{zeta:3}}$, so $f_d = \omega_n\sqrt{1-\zeta^2}/2\pi = {{fd:4}}\,\text{Hz}$. The number of cycles is the frequency times the time:
 

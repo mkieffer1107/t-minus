@@ -11,7 +11,7 @@ exercises:
   - diodes
 objectives:
   - Explain how a gate voltage creates a conducting channel, and why the gate draws no steady current
-  - Choose a MOSFET by threshold voltage, R_DS(on) at the available gate voltage, and ratings
+  - Choose a MOSFET by threshold voltage, $R_{DS(on)}$ at the available gate voltage, and ratings
   - Design low-side and high-side switches with a gate resistor and a pull-down
   - Compute conduction loss and estimate switching loss
   - Use PWM to control the average current in an inductive load, and explain the body diode and the H-bridge
@@ -42,7 +42,7 @@ The transistor in this channel is a different kind. It's controlled by *voltage*
 
 Start with a piece of p-type silicon and put two n-type islands into it, a little way apart. One island is the **source** and the other is the **drain**. Over the gap between them goes a very thin layer of oxide, which is an insulator, and on top of the oxide sits a conductor called the **gate**. That's an N-channel [[mosfet]].
 
-What does the path from source to drain look like with the gate at 0 V? It goes n, then p, then n, so it's two PN junctions back to back. Whichever way round you put a voltage across the pair, one of them is reverse biased, and no current flows.
+What does the path from source to drain look like with the gate at 0 V? It goes n, then p, then n, so it's two PN junctions back to back. Whichever way around you put a voltage across the pair, one of them is reverse biased, and no current flows.
 
 Now raise the gate above the source. The gate, the oxide and the silicon under it make a capacitor, and a positive gate draws electrons up to the surface just beneath the oxide. Once the gate is above a certain voltage, the [[threshold-voltage]] $V_{th}$, there are enough electrons there to turn a thin layer of the surface n-type. That layer is the **channel**, and it joins the n-type source to the n-type drain, so now there's a way through. Push the gate further past threshold and more electrons collect, and the channel's resistance goes down.
 
@@ -126,7 +126,7 @@ The simplest place to put the MOSFET is between the load and ground, which is ca
 
 ::widget{name="circuit-lab" circuit="valve-driver"}
 
-Close S1 (FIRE). The coil is an inductance in series with a resistance, so its current doesn't jump. It rises to 0.49 A with the [time constant](lesson:inductors-rlc) $L/R = 50\,\text{mH}/24\,\Omega \approx 2.1\,\text{ms}$. Open S1 and the coil's current goes round through D1. The drain stops at 12.8 V, one diode drop above the bus, and the current is below 50 mA after about 4 ms.
+Close S1 (FIRE). The coil is an inductance in series with a resistance, so its current doesn't jump. It rises to 0.49 A with the [time constant](lesson:inductors-rlc) $L/R = 50\,\text{mH}/24\,\Omega \approx 2.1\,\text{ms}$. Open S1 and the coil's current goes around through D1. The drain stops at 12.8 V, one diode drop above the bus, and the current is below 50 mA after about 4 ms.
 
 Now the other parts, one at a time. D1 is the [flyback diode](lesson:diodes). A coil won't let its current stop suddenly, and without the diode the drain voltage would climb until the MOSFET broke down.
 
@@ -247,54 +247,6 @@ The total is about 27 mW. A small surface-mount package can typically shed a few
 The two losses came out about equal here. At 200 kHz the switching loss would be ten times bigger and would dominate.
 :::
 
-## PWM and inductive loads
-
-Suppose we want less than full current in a coil, to hold a valve open on less power or to run a motor at part speed. [[pulse-width-modulation|PWM]] gets it using only the switch's two cheap states, fully on and fully off, in which we've just seen it wastes almost nothing. The switch is fully on for a fraction $D$ of each period, called the [[duty-cycle]], and fully off for the rest, and the cycle repeats quickly enough that a slowly responding load only sees the average.
-
-What is that average, for a coil of resistance $R$ and inductance $L$? Take the voltage first. With the switch on, the coil has the supply $V$ across it. With the switch off, the coil's current goes round through the diode, and the voltage across the coil is nearly zero. So the coil's voltage is $V$ for a fraction $D$ of the time and about zero for the rest, and it averages $DV$.
-
-Now, that voltage is shared between the resistance, which takes $iR$, and the inductance, which takes $L\,di/dt$. Once things have settled, the current ends each period at the value it began with. So over a period $di/dt$ has averaged zero, and the inductance has taken no voltage on average. The whole of the average voltage falls across the resistance, and the current settles at about
-
-$$\bar I = \frac{DV}{R}$$
-
-:::think
-Suppose we want the 24 Ω valve coil on 12 V to carry half its full current, 0.25 A. Compare holding the MOSFET half on, or switching it fully on and off at 50% duty. How much does the MOSFET dissipate in each case? (Take $R_{DS(on)} = 50\,\text{m}\Omega$ and ignore switching loss.)
-
----
-
-Held half on, the coil takes $0.25 \times 24 = 6\,\text{V}$ of the 12, so the MOSFET is left holding the other 6 V while it passes 0.25 A. It dissipates $P = 6 \times 0.25 = 1.5\,\text{W}$. That's the middle of the load line, the worst place to be.
-
-With PWM, the coil's inductance keeps the current near 0.25 A all the time. While the MOSFET is on it drops $0.25 \times 0.05 = 12.5\,\text{mV}$, and it's on half the time, so $P \approx 0.5 \times 0.25^2 \times 0.05 = 1.6\,\text{mW}$. While it's off it carries nothing, because the diode has the current. The same average current costs about a thousand times less heat.
-:::
-
-## Ripple and the body diode
-
-The current isn't perfectly steady. It climbs a little while the switch is on and sags a little while it's off, and the size of that ripple comes out of the same picture, which the figure below shows.
-
-::figure[One PWM period in a valve or motor channel. While the MOSFET is on, the supply drives a rising current through the coil. While it's off, the coil keeps the current flowing round through the diode, and it decays slowly.]{src="figures/transistors-mosfet-pwm-paths.svg" alt="A low-side switch drawn twice: a 12 V supply, a coil (inductance L in series with resistance R) with a diode across it, and a MOSFET to ground. MOSFET on: current flows from the supply through the coil and the MOSFET, and rises. MOSFET off: current circulates round the coil and the diode, and falls."}
-
-I'll assume the period is short compared with $L/R$, so the current never gets far from $\bar I = DV/R$. An inductance obeys $v = L\,di/dt$, so its current changes at a rate $v/L$, and all we need is the voltage across the inductance in each half of the period.
-
-While the switch is on, the coil has $V$ across it, and the resistance takes $\bar I R$ of that. Put in $\bar I = DV/R$ and the inductance is left with $V - \bar I R = V - DV = V(1 - D)$. So the current climbs at $V(1-D)/L$, and it does so for the on-time, which is the fraction $D$ of the period $1/f$, or $D/f$. Rate times time gives a rise of $V D(1-D)/(Lf)$.
-
-While the switch is off, the coil has nothing across it (I'm ignoring the diode drop), so the inductance sees $-\bar I R = -DV$. The current falls at $DV/L$ for the off-time $(1-D)/f$, and that's a fall of $VD(1-D)/(Lf)$, the same amount. It had to be, if the current is to come back each period to where it started.
-
-::widget{name="circuit-lab" circuit="mosfet-pwm"}
-
-Try it on the simulator's motor, which is 10 Ω and 10 mH on 12 V. At 25% duty the average motor current is 0.24 A. Set 75% and it reads 0.87 A, a little under the ideal $0.75 \times 12/10 = 0.9\,\text{A}$. The shortfall is the two things we ignored: during the off-time the current flows round through D1 and loses a diode drop, and $R_{on}$ takes a little more. The scope shows the current ramping up and down by about 0.23 A at 1 kHz. Move the frequency to 5 kHz and the ripple shrinks to about 0.05 A while the average stays put.
-
-:::key[PWM ripple in an inductive load]
-When the period is short compared with $\tau = L/R$, the current ramps at about $(V - \bar I R)/L$ while the switch is on, so the peak-to-peak ripple is
-
-$$\Delta I \approx \frac{V\,D(1-D)}{L\,f}$$
-
-It's largest at $D = 0.5$ and inversely proportional to the frequency. For the simulator's motor, 10 mH on 12 V at 75% duty and 1 kHz, it gives $12 \times 0.75 \times 0.25/(0.01 \times 1000) = 0.23\,\text{A}$, and at 5 kHz 0.045 A, as the scope showed.
-:::
-
-Every power MOSFET also contains a diode that nobody asked for, the [[body-diode]]. It's formed by the device's own structure, and in an N-channel part it points from source to drain. So a MOSFET that's off blocks current in one direction only. Push current the other way and the body diode conducts.
-
-An [[h-bridge]] puts that diode to work. It's four switches arranged so that they can connect a motor across the supply either way round. Each side of the bridge has two switches in series from the supply to ground, and turning both on at once short-circuits the supply. So the controller leaves a brief dead time at each changeover when all the switches are off. The motor's inductance still insists on its current during that time, and the body diodes carry it.
-
 ```problem
 id: conduction-loss
 level: 1
@@ -321,6 +273,49 @@ solution: |
 ```
 
 ```problem
+id: switching-loss
+level: 2
+params:
+  v: {choice: [12, 24]}
+  i: {range: [1, 5], step: 0.5}
+  tsw: {choice: [50, 100, 200]}
+  f: {choice: [1, 20, 50]}
+derived:
+  p: 0.5 * v * i * (2 * tsw * 1e-9) * f * 1000 * 1000
+prompt: |
+  A MOSFET switches ${{i}}\,\text{A}$ from a ${{v}}\,\text{V}$ bus at ${{f}}\,\text{kHz}$. Its rise and fall times are each ${{tsw}}\,\text{ns}$. Estimate the switching loss in mW.
+answer: p
+unit: mW
+hint: Use $P_\text{sw} \approx \tfrac12 V I (t_r + t_f) f$.
+solution: |
+  Each edge costs about $\tfrac12 VI$ for as long as it lasts, and there are two edges of ${{tsw}}\,\text{ns}$ in every period:
+
+  $$P_\text{sw} \approx \tfrac12 \times {{v}} \times {{i}} \times (2 \times {{tsw}}\,\text{ns}) \times {{f}}\,\text{kHz} = {{p:3}}\,\text{mW}$$
+
+  Compare it with the conduction loss. At low frequencies conduction dominates, and the switching loss grows in proportion to $f$.
+```
+
+## PWM and inductive loads
+
+Suppose we want less than full current in a coil, to hold a valve open on less power or to run a motor at part speed. [[pulse-width-modulation|PWM]] gets it using only the switch's two cheap states, fully on and fully off, in which we've just seen it wastes almost nothing. The switch is fully on for a fraction $D$ of each period, called the [[duty-cycle]], and fully off for the rest, and the cycle repeats quickly enough that a slowly responding load only sees the average.
+
+What is that average, for a coil of resistance $R$ and inductance $L$? Take the voltage first. With the switch on, the coil has the supply $V$ across it. With the switch off, the coil's current goes around through the diode, and the voltage across the coil is nearly zero. So the coil's voltage is $V$ for a fraction $D$ of the time and about zero for the rest, and it averages $DV$.
+
+Now, that voltage is shared between the resistance, which takes $iR$, and the inductance, which takes $L\,di/dt$. Once things have settled, the current ends each period at the value it began with. So over a period $di/dt$ has averaged zero, and the inductance has taken no voltage on average. The whole of the average voltage falls across the resistance, and the current settles at about
+
+$$\bar I = \frac{DV}{R}$$
+
+:::think
+Suppose we want the 24 Ω valve coil on 12 V to carry half its full current, 0.25 A. Compare holding the MOSFET half on, or switching it fully on and off at 50% duty. How much does the MOSFET dissipate in each case? (Take $R_{DS(on)} = 50\,\text{m}\Omega$ and ignore switching loss.)
+
+---
+
+Held half on, the coil takes $0.25 \times 24 = 6\,\text{V}$ of the 12, so the MOSFET is left holding the other 6 V while it passes 0.25 A. It dissipates $P = 6 \times 0.25 = 1.5\,\text{W}$. That's the middle of the load line, the worst place to be.
+
+With PWM, the coil's inductance keeps the current near 0.25 A all the time. While the MOSFET is on it drops $0.25 \times 0.05 = 12.5\,\text{mV}$, and it's on half the time, so $P \approx 0.5 \times 0.25^2 \times 0.05 = 1.6\,\text{mW}$. While it's off it carries nothing, because the diode has the current. The same average current costs about a thousand times less heat.
+:::
+
+```problem
 id: pwm-average-current
 level: 2
 params:
@@ -342,6 +337,34 @@ solution: |
 
   In practice it comes out a little lower. During the off-time the freewheeling current loses a diode drop, and while the MOSFET is on its resistance takes a share.
 ```
+
+## Ripple and the body diode
+
+The current isn't perfectly steady. It climbs a little while the switch is on and sags a little while it's off, and the size of that ripple comes out of the same picture, which the figure below shows.
+
+::figure[One PWM period in a valve or motor channel. While the MOSFET is on, the supply drives a rising current through the coil. While it's off, the coil keeps the current flowing around through the diode, and it decays slowly.]{src="figures/transistors-mosfet-pwm-paths.svg" alt="A low-side switch drawn twice: a 12 V supply, a coil (inductance L in series with resistance R) with a diode across it, and a MOSFET to ground. MOSFET on: current flows from the supply through the coil and the MOSFET, and rises. MOSFET off: current circulates around the coil and the diode, and falls."}
+
+I'll assume the period is short compared with $L/R$, so the current never gets far from $\bar I = DV/R$. An inductance obeys $v = L\,di/dt$, so its current changes at a rate $v/L$, and all we need is the voltage across the inductance in each half of the period.
+
+While the switch is on, the coil has $V$ across it, and the resistance takes $\bar I R$ of that. Put in $\bar I = DV/R$ and the inductance is left with $V - \bar I R = V - DV = V(1 - D)$. So the current climbs at $V(1-D)/L$, and it does so for the on-time, which is the fraction $D$ of the period $1/f$, or $D/f$. Rate times time gives a rise of $V D(1-D)/(Lf)$.
+
+While the switch is off, the coil has nothing across it (I'm ignoring the diode drop), so the inductance sees $-\bar I R = -DV$. The current falls at $DV/L$ for the off-time $(1-D)/f$, and that's a fall of $VD(1-D)/(Lf)$, the same amount. It had to be, if the current is to come back each period to where it started.
+
+::widget{name="circuit-lab" circuit="mosfet-pwm"}
+
+Try it on the simulator's motor, which is 10 Ω and 10 mH on 12 V. At 25% duty the average motor current is 0.24 A. Set 75% and it reads 0.87 A, a little under the ideal $0.75 \times 12/10 = 0.9\,\text{A}$. The shortfall is the two things we ignored: during the off-time the current flows around through D1 and loses a diode drop, and $R_{on}$ takes a little more. The scope shows the current ramping up and down by about 0.23 A at 1 kHz. Move the frequency to 5 kHz and the ripple shrinks to about 0.05 A while the average stays put.
+
+:::key[PWM ripple in an inductive load]
+When the period is short compared with $\tau = L/R$, the current ramps at about $(V - \bar I R)/L$ while the switch is on, so the peak-to-peak ripple is
+
+$$\Delta I \approx \frac{V\,D(1-D)}{L\,f}$$
+
+It's largest at $D = 0.5$ and inversely proportional to the frequency. For the simulator's motor, 10 mH on 12 V at 75% duty and 1 kHz, it gives $12 \times 0.75 \times 0.25/(0.01 \times 1000) = 0.23\,\text{A}$, and at 5 kHz 0.045 A, as the scope showed.
+:::
+
+Every power MOSFET also contains a diode that nobody asked for, the [[body-diode]]. It's formed by the device's own structure, and in an N-channel part it points from source to drain. So a MOSFET that's off blocks current in one direction only. Push current the other way and the body diode conducts.
+
+An [[h-bridge]] puts that diode to work. It's four switches arranged so that they can connect a motor across the supply either way around. Each side of the bridge has two switches in series from the supply to ground, and turning both on at once short-circuits the supply. So the controller leaves a brief dead time at each changeover when both switches on that side are off. The motor's inductance still insists on its current during that time, and the body diodes carry it.
 
 ```problem
 id: pwm-ripple
@@ -365,29 +388,6 @@ solution: |
   $$\Delta I = \frac{V(1-D)}{L}\cdot\frac{D}{f} = \frac{ {{v}} \times {{d}} \times (1 - {{d}}) }{ {{l}}\times10^{-3} \times {{f}}\times10^{3} } = {{di:3}}\,\text{A}$$
 
   Raising the frequency reduces the ripple in proportion, until the switching loss sets a limit.
-```
-
-```problem
-id: switching-loss
-level: 2
-params:
-  v: {choice: [12, 24]}
-  i: {range: [1, 5], step: 0.5}
-  tsw: {choice: [50, 100, 200]}
-  f: {choice: [1, 20, 50]}
-derived:
-  p: 0.5 * v * i * (2 * tsw * 1e-9) * f * 1000 * 1000
-prompt: |
-  A MOSFET switches ${{i}}\,\text{A}$ from a ${{v}}\,\text{V}$ bus at ${{f}}\,\text{kHz}$. Its rise and fall times are each ${{tsw}}\,\text{ns}$. Estimate the switching loss in mW.
-answer: p
-unit: mW
-hint: Use $P_\text{sw} \approx \tfrac12 V I (t_r + t_f) f$.
-solution: |
-  Each edge costs about $\tfrac12 VI$ for as long as it lasts, and there are two edges of ${{tsw}}\,\text{ns}$ in every period:
-
-  $$P_\text{sw} \approx \tfrac12 \times {{v}} \times {{i}} \times (2 \times {{tsw}}\,\text{ns}) \times {{f}}\,\text{kHz} = {{p:3}}\,\text{mW}$$
-
-  Compare it with the conduction loss. At low frequencies conduction dominates, and the switching loss grows in proportion to $f$.
 ```
 
 :::recap

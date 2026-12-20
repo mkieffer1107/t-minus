@@ -74,7 +74,7 @@
   short: |
     The angle by which a beam spreads in the far field, usually quoted as the half-angle at the $1/e^2$ intensity points. For a diffraction-limited Gaussian beam it is $\lambda/\pi w_0$.
   long: |
-    At range $R$ the beam radius is $w \approx \theta R$. A 10 cm aperture at 1550 nm gives $\theta \approx 10\,\mu\text{rad}$, a spot of about 3.8 km radius at the Moon. Radio beams from similar apertures are thousands of times wider.
+    At range $R$ the beam radius is $w \approx \theta R$. A 10 cm aperture at 1550 nm gives $\theta \approx 10\,\mu\text{rad}$, a spot of about 3.8 km radius at the Moon. Radio beams from similar apertures are thousands to tens of thousands of times wider, depending on the band.
   see: [gaussian-beam, diffraction-limit]
 
 - id: gain-medium

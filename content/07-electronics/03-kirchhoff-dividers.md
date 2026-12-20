@@ -29,7 +29,7 @@ notes: "KCL/KVL from conservation; series/parallel; divider; loading (first appe
 
 A rocket sits on the pad with nothing armed yet, and its flight computer wants to know whether each igniter is really connected. The obvious test is to fire one and see, and that's the one test it can't run. So it does something gentler. It pushes a third of a milliamp through the igniter, far too little to heat the bridge wire, and reads one voltage. If the reading is near zero the igniter is there. If it's three volts, the wire is broken or the clip has fallen off.
 
-The whole check is three resistors and one voltage reading. So is the flight computer's battery monitor, and so are its tank-temperature input and the position sensor on a valve. Every one of them is a [[voltage-divider|voltage divider]], and to understand it we need only two rules. Both are conservation laws you already know.
+The whole check is three resistors and one voltage reading. The flight computer's battery monitor is the same idea, and so are its tank-temperature input and the position sensor on a valve. Every one of them is a [[voltage-divider|voltage divider]], and to understand it we need only two rules. Both are conservation laws you already know.
 
 ## Kirchhoff's two laws
 
@@ -163,7 +163,7 @@ solution: |
 
   Now the supply sees a single resistor, and Ohm's law gives the current. Volts over ohms is amps, so multiply by 1,000 for milliamps:
 
-  $$I = \frac{V}{R_{\text{eq}}} = \frac{ {{V}} }{ {{Req:4}} } = {{I:3}}\,\text{mA}$$
+  $$I = \frac{V}{R_{\text{eq}}} = \frac{ {{V}}\,\text{V} }{ {{Req:4}}\,\Omega } = {{I:3}}\,\text{mA}$$
 ```
 
 ## The voltage divider
@@ -217,7 +217,7 @@ Why tens of kilohms? Because of the wasted current. This divider draws $8.4\,\te
 
 **(b)** This one doesn't look like a divider until you see that the igniter and the pull-down both run from the same node to ground, so they're in parallel, and together they're the bottom resistor. The 10 kΩ sense resistor is the top. With the igniter connected, the bottom is $2 \parallel 100\,\text{k} \approx 2\,\Omega$ (the small one wins), so
 
-$$V = 3.3 \times \frac{2}{10{,}000 + 2} \approx 0.66\,\text{mV}$$
+$$V = 3.3\,\text{V} \times \frac{2}{10{,}000 + 2} \approx 0.66\,\text{mV}$$
 
 which to the ADC is zero. Nearly all of the 3.3 V is dropped across the sense resistor, so the test current is $3.3\,\text{V}/10\,\text{k}\Omega = 0.33\,\text{mA}$, the third of a milliamp from the opening.
 
@@ -230,7 +230,7 @@ So a reading near 0 means "connected" and one near 3 V means "open".
 One number still has to be checked, and it's the one that matters for safety. The 0.33 mA has to stay far below the igniter's no-fire current, the largest current it's guaranteed not to fire on. For commercial electric matches that's typically hundreds of milliamps, but look it up in the datasheet of the igniter you're actually using.
 :::
 
-A thermistor, in the next problem, is a resistor whose resistance changes with temperature. It goes in a divider as one of the two resistors.
+A thermistor, which you'll meet in this lesson's practice, is a resistor whose resistance changes with temperature. It goes in a divider as one of the two resistors.
 
 ```problem
 id: thermistor-divider
@@ -329,14 +329,6 @@ Check it on the simulator's numbers. For 10 kΩ over 10 kΩ the parallel combina
 
 This $R_1 \parallel R_2$ is called the divider's *output resistance*, and it measures how stiff the divider is, meaning how well it holds its voltage when something leans on it. Every source has one. [The next lesson](lesson:circuit-analysis) shows that any network of sources and resistors, however complicated, can be reduced to exactly this picture of one voltage behind one resistance.
 
-## What a divider is for
-
-The second factor, $R_L/(R_L + R_{\text{out}})$ with $R_{\text{out}} = R_1 \parallel R_2$, tells us how big a load has to be. With $R_L = 10\,R_{\text{out}}$ it's $10/11$, so the output is 9% low. Ten times is where engineers usually draw the line.
-
-:::rule[The ×10 rule]
-Keep the load at least ten times the source's output resistance, and the sag stays under about 10%. That makes a divider fine for feeding a high-resistance input (an ADC, a meter, an op-amp) and useless for powering anything. A divider stiff enough to hold its voltage under a real load would waste more current than the load uses. A load that needs power is fed from a regulator.
-:::
-
 ```problem
 id: loaded-output
 level: 2
@@ -362,6 +354,14 @@ solution: |
 
   $$V_{\text{out}} = {{Vin}} \times \frac{ {{Rp:4}} }{ {{R1}} + {{Rp:4}} } = {{VL:3}}\,\text{V}$$
 ```
+
+## What a divider is for
+
+The second factor, $R_L/(R_L + R_{\text{out}})$ with $R_{\text{out}} = R_1 \parallel R_2$, tells us how big a load has to be. With $R_L = 10\,R_{\text{out}}$ it's $10/11$, so the output is 9% low. Ten times is where engineers usually draw the line.
+
+:::rule[The ×10 rule]
+Keep the load at least ten times the source's output resistance, and the sag stays under about 10%. That makes a divider fine for feeding a high-resistance input (an ADC, a meter, an op-amp) and useless for powering anything. A divider stiff enough to hold its voltage under a real load would waste more current than the load uses. A load that needs power is fed from a regulator.
+:::
 
 ```problem
 id: adc-loading-error

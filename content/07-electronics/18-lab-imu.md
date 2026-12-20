@@ -40,7 +40,7 @@ That depends on the range the chip is set to, because the chip stretches whateve
 
 ::::step[Wire the breakout]
 :::sim[In the simulator]
-The virtual board below is already wired, so there's nothing to connect. The serial monitor beside it shows what a sketch would print ten times a second, which is the six raw readings $a_x, a_y, a_z, g_x, g_y, g_z$ in counts, and below that you'll find the same six numbers converted to $g$ and $^\circ/\text{s}$. Leave the board level for now and just watch. The numbers won't hold still, even though the board does, and that flicker is the sensor's noise.
+The virtual board below is already wired, so there's nothing to connect. The serial monitor beside it shows what a sketch would print ten times a second, which is the six raw readings $a_x, a_y, a_z, g_x, g_y, g_z$ in counts, and below that you'll find three of them, $a_x$, $a_z$ and $g_y$, converted to $g$ and $^\circ/\text{s}$. Leave the board level for now and just watch. The numbers won't hold still, even though the board does, and that flicker is the sensor's noise.
 
 ::widget{name="imu-bench"}
 :::
@@ -125,7 +125,7 @@ The first line it prints should be `WHO_AM_I = 0x68`, which is the chip telling 
 
 After that come the readings. With the board flat and still, $a_z$ should be near $+16{,}384$ and $a_x$ and $a_y$ near zero, each within a few hundred counts of where it ought to be (the datasheet allows an offset of up to about $\pm 50\,\text{m}g$, which is roughly $\pm 800$ counts). The gyro readings sit near zero too, but not at it. They're typically a few hundred counts off, and that offset is going to matter a great deal later on.
 
-::measure{id="az-flat" label="a_z with the board flat and still" unit="counts"}
+::measure{id="az-flat" label="az with the board flat and still" unit="counts"}
 :::
 
 One thing about how that sketch reads. It doesn't ask for the six values one at a time. It names register 0x3B once and then asks for 14 bytes in a single I²C transaction, and the chip steps through its registers by itself as the bytes go out: three accelerometer values, the temperature, three gyro values, two bytes each. That's the burst read we timed in [the serial buses lesson](lesson:serial-buses).
@@ -188,6 +188,7 @@ There's something neat in that division. When $g$ canceled, the scale factor wen
 ```problem
 id: predict-counts-at-tilt
 level: 2
+quick: true
 params:
   th: {range: [10, 80], step: 5}
 derived:
@@ -209,7 +210,7 @@ solution: |
 
 ::::step[Tilt to 30°]{auto="imu-tilt-30"}
 :::sim[In the simulator]
-Drag either end of the board, or use the slider, until it's tilted to about $30^\circ$, then let go and keep it still for a second. The step checks itself off when the *accelerometer's* tilt reads $30 \pm 1.5^\circ$ (in either direction). Now look at the serial monitor and see how close the counts come to what you predicted in the problem above.
+Drag either end of the board, or use the slider, until it's tilted to about $30^\circ$, then let go and keep it still for a second. The step checks itself off when the *accelerometer's* tilt reads $30 \pm 1.5^\circ$ (in either direction). Now look at the serial monitor and see how close the counts come to what $a_x = g\sin\theta$ and $a_z = g\cos\theta$ predict at $30^\circ$: $8{,}192$ and about $14{,}190$.
 
 Then compare the accelerometer's tilt with the true tilt, which is printed under the board. The jitter averages away over a second or so, and if a steady difference is left after that, it's the accelerometer's own bias showing up as an angle. How big it is depends on where the board is pointing. With this board level it's about $0.7^\circ$, and at $30^\circ$ it's almost nothing, because there the offsets on $x$ and $z$ happen to cancel.
 :::
@@ -263,9 +264,9 @@ hints:
 solution: |
   The axis has a gain $k$, in counts per $g$, and a bias $b$, in counts, and each reading is $k \cdot (\pm 1\,g) + b$. So pointing up it reads $r_+ = k + b$ and pointing down it reads $r_- = -k + b$. Subtract the second from the first and the bias cancels, leaving $2k$:
 
-  $$k = \frac{r_+ - r_-}{2} = \frac{ {{rp}} - ({{rm}}) }{2} = {{half}}\ \text{counts per } g$$
+  $$k = \frac{r_+ - r_-}{2} = \frac{ {{rp}} - ({{rm}}) }{2} = {{half:.1f}}\ \text{counts per } g$$
 
-  The nominal figure is 16,384, so the scale-factor error is $({{half}}/16{,}384 - 1) \times 100\% = {{sfe:2}}\%$.
+  The nominal figure is 16,384, so the scale-factor error is $({{half:.1f}}/16{,}384 - 1) \times 100\% = {{sfe:2}}\%$.
 
   If we add the two readings instead, it's the gain that cancels, and the bias is $(r_+ + r_-)/2$ counts, which comes to ${{bias:3}}\,\text{m}g$. That's why the flip is worth the trouble. Two orientations give us two equations for the two unknowns, so we get both of them, and a sensor sitting still in one orientation can't tell a bias from a gain error.
 ```
@@ -296,9 +297,9 @@ That's the algebra, and on a real board I wouldn't trust it over a test. Tilt th
 
 ::::step[Measure the gyro bias]{auto="imu-bias"}
 :::sim[In the simulator]
-A board that isn't turning should give a gyro reading of zero, and you've already seen that it doesn't. Let's find out how far off it is. Set the board level (or at any angle, since it makes no difference to a gyro) and keep it perfectly still for 5 s. The readout **Measured gyro bias** fills in with the average of $g_y$ over that still period. The panel under the serial monitor shows something else, the standard deviation of the gyro and accelerometer readings, which is how much they scatter about their averages. That's their noise. The board is given a new bias every time you visit, so these numbers are your own.
+A board that isn't turning should give a gyro reading of zero, and you've already seen that it doesn't. Let's find out how far off it is. Set the board level (or at any angle, since it makes no difference to a gyro) and keep it perfectly still for 5 s. The readout **Measured gyro bias** fills in with the average of $g_y$ over that still period. The panel under the serial monitor shows something else, the standard deviation of the gyro and accelerometer readings, which is how much they scatter about their averages. That's their noise, and you can predict its size from the datasheet with the rule from [Flight Sensors](lesson:sensors): the rms noise is the noise density times the square root of the bandwidth. The board is given a new bias every time you visit, so these numbers are your own.
 
-::measure{id="gyro-bias" label="Measured gyro bias (g_y, still)" unit="°/s"}
+::measure{id="gyro-bias" label="Measured gyro bias (gy, still)" unit="°/s"}
 
 ::measure{id="gyro-noise" label="Gyro noise σ (still)" unit="°/s"}
 :::
@@ -313,11 +314,11 @@ biasGy = sum / 500.0 / 131.0;            // °/s, on the ±250 °/s range
 Serial.print("gyro y bias = "); Serial.println(biasGy, 3);
 ```
 
-On a consumer part the bias comes out somewhere from about $0.1$ to a few $^\circ/\text{s}$ (the MPU-6050 datasheet allows up to $\pm 20\,^\circ/\text{s}$). It's different on each axis, and it's slightly different each time you power the chip up, which is why we measure it at every start and don't just type a number into the code. For the noise, copy a few hundred still $g_y$ readings from the Serial Monitor into a spreadsheet and take their standard deviation.
+On a consumer part the bias comes out somewhere from about $0.1$ to a few $^\circ/\text{s}$ (the MPU-6050 datasheet allows up to $\pm 20\,^\circ/\text{s}$). It's different on each axis, and it's slightly different each time you power the chip up, which is why we measure it at every start and don't just type a number into the code. For the noise, have `loop()` print `az` instead of the tilt for a moment, copy a few hundred still $a_z$ readings from the Serial Monitor into a spreadsheet and take their standard deviation.
 
 ::measure{id="gyro-bias-bench" label="Bench: gyro y bias" unit="°/s"}
 
-::measure{id="accel-noise-bench" label="Bench: σ of a_z, still" unit="counts"}
+::measure{id="accel-noise-bench" label="Bench: σ of az, still" unit="counts"}
 :::
 ::::
 

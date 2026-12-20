@@ -108,7 +108,7 @@
   term: rotation matrix
   kind: term
   short: |
-    The matrix $R(\theta) = \begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}$ that turns vectors by $\theta$ counter-clockwise. It preserves lengths and has $R^{-1} = R^T$ and $\det R = 1$.
+    The matrix $R(\theta) = \begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}$ that turns vectors by $\theta$ counterclockwise. It preserves lengths and has $R^{-1} = R^T$ and $\det R = 1$.
   long: |
     The same matrix converts the components of a vector from a frame rotated by $\theta$ into the original frame, which is how a thrust vector is carried from body axes to inertial axes. In three dimensions there is one such matrix for each axis; they compose by multiplication, and the order of multiplication matters.
   see: [matrix, linear-transformation]

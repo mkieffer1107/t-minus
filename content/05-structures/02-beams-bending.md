@@ -339,19 +339,19 @@ $$w = q\,C_D\,D = 240 \times 1.2 \times 3.66 \approx 1{,}050\,\text{N/m}$$
 
 With about 1,050 N on every meter, the table's result for a uniform load on a cantilever gives the moment at the base:
 
-$$M = \frac{wL^2}{2} = \frac{1050 \times 70^2}{2} \approx 2.6\,\text{MN·m}$$
+$$M = \frac{wL^2}{2} = \frac{1050 \times 70^2}{2} \approx 2.57\,\text{MN·m}$$
 
 For the stress and the deflection we need the section's second moment of area, $I = \pi r^3 t = \pi \times 1.83^3 \times 0.0047 = 0.0905\,\text{m}^4$. The peak stress is the thin-tube result from the rule above,
 
-$$\sigma = \frac{M}{\pi r^2 t} = \frac{2.6\times10^6}{\pi \times 1.83^2 \times 0.0047} \approx 52\,\text{MPa}$$
+$$\sigma = \frac{M}{\pi r^2 t} = \frac{2.57\times10^6}{\pi \times 1.83^2 \times 0.0047} \approx 52\,\text{MPa}$$
 
-and 52 MPa is less than a tenth of the alloy's yield strength. The base moment of 2.6 MN·m sounds enormous, but a tube this wide carries it easily. The deflection at the top, from the second row of the table, is
+and 52 MPa is less than a tenth of the alloy's yield strength. The base moment of 2.57 MN·m sounds enormous, but a tube this wide carries it easily. The deflection at the top, from the second row of the table, is
 
 $$\delta = \frac{wL^4}{8EI} = \frac{1050 \times 70^4}{8 \times 76\times10^9 \times 0.0905} \approx 0.46\,\text{m}$$
 
 So both guesses hold up. The rocket is strong enough for this wind with a wide margin, and yet its top sways by 0.46 m, about half a meter.
 
-These numbers are an order-of-magnitude estimate and no better, since the real vehicle isn't a uniform tube. But they do show the character of the problem, which is that stress is rarely what limits a tall rocket in bending. Two other things usually become limiting first. One is stiffness, the vehicle flexing against its own control system, which is the subject of [vibrations](lesson:vibrations-modes). The other is local buckling of the side that's in compression, which is the subject of the [next lessons](lesson:buckling).
+These numbers are an order-of-magnitude estimate and no better, since the real vehicle isn't a uniform tube. But they do show the character of the problem, which is that stress is rarely what limits a tall rocket in bending. Two other things usually become limiting first. One is stiffness, the vehicle flexing against its own control system, which is the subject of [vibrations](lesson:vibrations-modes). The other is local buckling of the side that's in compression, which is the subject of the [buckling lesson](lesson:buckling).
 :::
 
 ```problem
@@ -434,7 +434,7 @@ prompts:
 rubric:
   - $I \propto r^3 t$, so doubling $t$ doubles $I$ but doubling $r$ multiplies it by 8
   - Both options double the mass (mass $\propto r t$), so widening is four times better per kilogram
-  - The catch is that a very thin, wide wall will buckle locally before the beam carries its bending load (next lessons)
+  - The catch is that a very thin, wide wall will buckle locally before the beam carries its bending load (the buckling lesson)
 solution: |
   Check the mass first. It's proportional to the tube's cross-sectional area times its length, $2\pi r t L$, so doubling either $r$ or $t$ doubles it, and the two options cost the same.
 

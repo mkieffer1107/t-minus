@@ -79,8 +79,8 @@ level: 1
 quick: true
 cases:
   - {body: Earth, mu: 398600, R: 6378}
-  - {body: the Moon, mu: 4903, R: 1737}
-  - {body: Mars, mu: 42828, R: 3390}
+  - {body: the Moon, mu: 4905, R: 1737}
+  - {body: Mars, mu: 42830, R: 3390}
 params:
   z1: {range: [150, 500], step: 50}
   z2: {range: [1000, 5000], step: 250}
@@ -126,7 +126,7 @@ prompts:
     A satellite on an elliptical orbit needs to raise its periapsis without changing its apoapsis much. Where should it burn, and in which direction? Why is a radial burn a poor way to do it?
 rubric:
   - A prograde burn at apoapsis raises the opposite point (periapsis) and a retrograde burn lowers it; the burn point itself stays on the orbit
-  - Along-track burns change the energy and so the semi-major axis, and the best place to change the far apsis is at the near one
+  - Along-track burns change the energy and so the semi-major axis, and the best place to change one apsis is at the other
   - A radial burn leaves the angular momentum unchanged, barely changes the energy, and mainly rotates the line of apsides and changes the eccentricity
 solution: |
   Start from the rule: the burn point stays on the new orbit, so whatever changes has to change somewhere else. At apoapsis a **prograde** burn adds energy and makes $a$ bigger. The apoapsis radius can't move, because that's where the spacecraft is, so the extra length goes to the far end and the periapsis rises. A **retrograde** burn does the opposite and lowers the periapsis, which is how a spacecraft sets itself up for reentry.
@@ -183,6 +183,27 @@ A transfer downward is the mirror image, with the same two burns made retrograde
 :::
 
 Going up, then, both burns are prograde: speed up at the bottom to climb, and speed up again at the top to stay there. The first burn always comes out the bigger of the two, though its bracket is actually the smaller fraction. What decides it is the circular speed in front, which is a lot bigger down low than up high, and that wins every time. And the time of flight depends on nothing but the size of the ellipse.
+
+```problem
+id: dv1-formula
+type: expression
+level: 2
+vars: {mu: [100000, 500000], r1: [6500, 8000], r2: [9000, 50000]}
+prompt: |
+  Starting from the vis-viva equation, write the first Hohmann burn $\Delta v_1$ for a transfer from a circular orbit of radius `r1` to one of radius `r2 > r1`, around a body with gravitational parameter `mu`.
+answer: sqrt(mu / r1) * (sqrt(2 * r2 / (r1 + r2)) - 1)
+answerTex: \sqrt{\mu/r_1}\left(\sqrt{2r_2/(r_1+r_2)} - 1\right)
+solution: |
+  The transfer ellipse reaches from $r_1$ to $r_2$, so $a_t = (r_1 + r_2)/2$ and $1/a_t = 2/(r_1 + r_2)$. Put that into the vis-viva equation at $r_1$, take $2\mu/r_1$ out of the bracket, and put what's left over a common denominator:
+
+  $$v_p^2 = \mu\left(\frac{2}{r_1} - \frac{2}{r_1 + r_2}\right) = \frac{2\mu}{r_1}\cdot\frac{(r_1 + r_2) - r_1}{r_1 + r_2} = \frac{\mu}{r_1}\cdot\frac{2 r_2}{r_1 + r_2}$$
+
+  The spacecraft already has the circular speed $\sqrt{\mu/r_1}$, so the burn is $v_p$ minus that. Take the square root and pull $\sqrt{\mu/r_1}$ out in front:
+
+  $$\Delta v_1 = \sqrt{\frac{\mu}{r_1}}\left(\sqrt{\frac{2r_2}{r_1 + r_2}} - 1\right)$$
+
+  As a check, let $r_2$ shrink to $r_1$. The bracket goes to $\sqrt{1} - 1 = 0$, and it costs nothing to go nowhere, as it should.
+```
 
 ## Planning a transfer
 
@@ -246,8 +267,8 @@ id: hohmann-total
 level: 2
 cases:
   - {body: Earth, mu: 398600, R: 6378}
-  - {body: the Moon, mu: 4903, R: 1737}
-  - {body: Mars, mu: 42828, R: 3390}
+  - {body: the Moon, mu: 4905, R: 1737}
+  - {body: Mars, mu: 42830, R: 3390}
 params:
   z1: {range: [200, 600], step: 50}
   z2: {range: [2000, 12000], step: 500}
@@ -294,7 +315,7 @@ id: hohmann-time
 level: 1
 cases:
   - {body: Earth, mu: 398600, R: 6378}
-  - {body: Mars, mu: 42828, R: 3390}
+  - {body: Mars, mu: 42830, R: 3390}
 params:
   z1: {range: [200, 800], step: 50}
   z2: {range: [5000, 40000], step: 1000}
@@ -334,27 +355,6 @@ solution: |
   Speed isn't conserved between the burns, but energy is. After the first burn the satellite coasts upward for five hours, and as it climbs its kinetic energy turns into potential energy, so its speed falls from $10.07$ to $1.62\,\text{km/s}$. The second burn brings the speed back up, but only to the circular speed at the new height.
 
   What the burns paid for was total energy: $\varepsilon = -\mu/2a$ rises from $-29.4\,\text{MJ/kg}$ in LEO to $-4.7\,\text{MJ/kg}$ in GEO. And on a circular orbit the kinetic energy per kilogram is $-\varepsilon$ and the potential energy is $2\varepsilon$, so raising the total energy *lowers* the speed. A higher orbit is slower and has more energy, both at once.
-```
-
-```problem
-id: dv1-formula
-type: expression
-level: 2
-vars: {mu: [100000, 500000], r1: [6500, 8000], r2: [9000, 50000]}
-prompt: |
-  Starting from the vis-viva equation, write the first Hohmann burn $\Delta v_1$ for a transfer from a circular orbit of radius `r1` to one of radius `r2 > r1`, around a body with gravitational parameter `mu`.
-answer: sqrt(mu / r1) * (sqrt(2 * r2 / (r1 + r2)) - 1)
-answerTex: \sqrt{\mu/r_1}\left(\sqrt{2r_2/(r_1+r_2)} - 1\right)
-solution: |
-  The transfer ellipse reaches from $r_1$ to $r_2$, so $a_t = (r_1 + r_2)/2$ and $1/a_t = 2/(r_1 + r_2)$. Put that into the vis-viva equation at $r_1$, take $2\mu/r_1$ out of the bracket, and put what's left over a common denominator:
-
-  $$v_p^2 = \mu\left(\frac{2}{r_1} - \frac{2}{r_1 + r_2}\right) = \frac{2\mu}{r_1}\cdot\frac{(r_1 + r_2) - r_1}{r_1 + r_2} = \frac{\mu}{r_1}\cdot\frac{2 r_2}{r_1 + r_2}$$
-
-  The spacecraft already has the circular speed $\sqrt{\mu/r_1}$, so the burn is $v_p$ minus that. Take the square root and pull $\sqrt{\mu/r_1}$ out in front:
-
-  $$\Delta v_1 = \sqrt{\frac{\mu}{r_1}}\left(\sqrt{\frac{2r_2}{r_1 + r_2}} - 1\right)$$
-
-  As a check, let $r_2$ shrink to $r_1$. The bracket goes to $\sqrt{1} - 1 = 0$, and it costs nothing to go nowhere, as it should.
 ```
 
 ## The cost in propellant
@@ -404,7 +404,7 @@ solution: |
 
   $$\Delta v_1 = {{dv1:4}}\,\text{km/s}, \quad \Delta v_2 = {{dv2:4}}\,\text{km/s}, \quad \Delta v = {{dv:4}}\,\text{km/s}$$
 
-  Now the rocket equation. The exhaust velocity, in km/s to match, is $v_e = {{isp}} \times 9.807\,\text{m/s} = {{ve:4}}\,\text{km/s}$, so
+  Now the rocket equation. The exhaust velocity, in km/s to match, is $v_e = {{isp}}\,\text{s} \times 9.807\,\text{m/s}^2 = {{ve:4}}\,\text{km/s}$, so
 
   $$\frac{m_0}{m_f} = e^{ {{dv:4}} / {{ve:4}} } = {{ratio:4}}$$
 

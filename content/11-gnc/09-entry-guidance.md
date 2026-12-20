@@ -115,24 +115,6 @@ solution: |
   As the vehicle slows, $V^2/r$ shrinks, so it needs more vertical lift, and $\varphi$ has to come down toward zero.
 ```
 
-## Bank reversals and cross-range
-
-The sideways push in the example, $6.9\,\text{m/s}^2$, lasts as long as the bank does. In one minute it moves the vehicle roughly $\tfrac12 \times 6.9 \times 60^2 \approx 12\,\text{km}$ off its ground track, and the drift grows as the square of the time. But guidance can put it to use, because the sign of the bank is free: since $\cos\varphi = \cos(-\varphi)$, banking left or right by the same angle gives the same vertical lift and opposite sideways pushes.
-
-:::think
-Say the guidance has picked $|\varphi|$ to get the range right. How should it pick the sign, so that it also ends up on target sideways?
-
----
-
-It banks toward the side the target is on and lets the drift build up. The drift carries the vehicle over the target's ground track and past it, and when the [[cross-range]] error on the far side passes a threshold, the vehicle rolls through wings-level to the same bank on the other side, a [[bank-reversal]], and drifts back. The threshold, called a deadband, is made narrower as the vehicle slows, so the zigzag closes in on the target's ground track as the energy runs out.
-
-Each reversal costs something. The roll passes through $\varphi \approx 0$ (or is flown the other way round, through $180°$), so for some seconds the vertical lift isn't what the range needs, and guidance keeps the number of reversals small.
-:::
-
-The Space Shuttle's entries show this plainly: a handful of large S-turns, typically about four reversals, each a roll from a steep bank on one side to a steep bank on the other. The steep banks do a second job, too. With less of its lift holding it up, the vehicle sinks into denser air and brakes harder, so the S-turns also get rid of energy a winged vehicle doesn't need.
-
-How far sideways a vehicle can reach depends steeply on $L/D$. A capsule can steer a few tens of kilometers. The Shuttle was designed for about 2,000 km, so that it could return to its launch site after one orbit from a polar launch, and that requirement shaped its large delta wing. The number is easy to check. A polar launch would have left from Vandenberg, at about $35°$ north. During one orbit, about 90 minutes, the Earth turns $22.5°$ under the orbit, and at that latitude $22.5°$ of longitude is about 2,000 km of ground between the track and the launch site.
-
 ```problem
 id: lateral-accel
 level: 1
@@ -152,11 +134,49 @@ answer: lat
 unit: m/s²
 hint: The lift per kilogram is $L/D$ times the drag deceleration, and the sideways part of it is that times $\sin\varphi$.
 solution: |
-  The lift per kilogram is $L/D$ times the drag deceleration, $(L/D)\,D$. At a bank of ${{phi}}°$ the sideways share of it is the sine:
+  The lift per kilogram is $L/D$ times the drag deceleration, $(L/D)(D/m)$. At a bank of ${{phi}}°$ the sideways share of it is the sine:
 
-  $$a_{side} = (L/D)\,D\sin\varphi = {{ld}} \times {{D}} \times \sin {{phi}}° = {{lat:3}}\,\text{m/s}^2$$
+  $$a_{side} = \frac{L}{D}\cdot\frac{D}{m}\sin\varphi = {{ld}} \times {{D}} \times \sin {{phi}}° = {{lat:3}}\,\text{m/s}^2$$
 
   The vertical part is ${{vert:3}}\,\text{m/s}^2$. Rolling moves lift from one part to the other and never changes the total.
+```
+
+## Bank reversals and cross-range
+
+The sideways push in the example, $6.9\,\text{m/s}^2$, lasts as long as the bank does. In one minute it moves the vehicle roughly $\tfrac12 \times 6.9 \times 60^2 \approx 12\,\text{km}$ off its ground track, and the drift grows as the square of the time. But guidance can put it to use, because the sign of the bank is free: since $\cos\varphi = \cos(-\varphi)$, banking left or right by the same angle gives the same vertical lift and opposite sideways pushes.
+
+:::think
+Say the guidance has picked $|\varphi|$ to get the range right. How should it pick the sign, so that it also ends up on target sideways?
+
+---
+
+It banks toward the side the target is on and lets the drift build up. The drift carries the vehicle over the target's ground track and past it, and when the [[cross-range]] error on the far side passes a threshold, the vehicle rolls through wings-level to the same bank on the other side, a [[bank-reversal]], and drifts back. The threshold, called a deadband, is made narrower as the vehicle slows, so the zigzag closes in on the target's ground track as the energy runs out.
+
+Each reversal costs something. The roll passes through $\varphi \approx 0$ (or is flown the other way round, through $180°$), so for some seconds the vertical lift isn't what the range needs, and guidance keeps the number of reversals small.
+:::
+
+The Space Shuttle's entries show this plainly: a handful of large S-turns, typically about four reversals, each a roll from a steep bank on one side to a steep bank on the other. The steep banks do a second job, too. With less of its lift holding it up, the vehicle sinks into denser air and brakes harder, so the S-turns also get rid of energy a winged vehicle doesn't need.
+
+How far sideways a vehicle can reach depends steeply on $L/D$. A capsule can steer a few tens of kilometers. The Shuttle was designed for about 2,000 km, so that it could return to its launch site after one orbit from a polar launch, and that requirement shaped its large delta wing. The number is easy to check. A polar launch would have left from Vandenberg, at about $35°$ north. During one orbit, about 90 minutes, the Earth turns $22.5°$ under the orbit, and at that latitude $22.5°$ of longitude is about 2,000 km of ground between the track and the launch site.
+
+```problem
+id: why-reverse
+type: self
+level: 2
+prompts:
+  - |
+    A student proposes flying the entry at zero bank angle all the way down, "so all the lift is used to stay up". Explain what goes wrong with range control, and how real entry guidance uses the bank angle instead.
+  - |
+    Explain why entry guidance flies bank *reversals* instead of holding a constant bank angle, and what decides when a reversal happens.
+rubric:
+  - The lift magnitude is fixed by the trim angle of attack; the bank angle sets only its direction, with L cos φ vertical (range) and L sin φ lateral (cross-range)
+  - Flying at φ = 0 gives maximum vertical lift and so a fixed (maximum) range, with no way to shorten it to reach the target
+  - Any φ ≠ 0 produces sideways drift; the sign of φ is free since cos φ = cos(−φ), so guidance reverses the bank when the cross-range error leaves a deadband that narrows as the speed falls
+  - (Bonus) Drag-profile tracking chooses |φ| to hold the drag that gives the right range
+solution: |
+  At a fixed trim angle of attack the vehicle can't change how much lift it has, only which way it points. Flying at $\varphi = 0$ puts all of it into the vertical, which gives the longest possible glide. But that pins the range at its maximum and leaves nothing to correct it with. Real guidance chooses $|\varphi|$ so that the *vertical* part, $L\cos\varphi$, gives the right range, for example by tracking a drag profile.
+
+  Any bank other than zero also pushes sideways with $L\sin\varphi$, so the vehicle drifts off its track. Since $\cos\varphi$ is the same for $+\varphi$ and $-\varphi$, guidance is free to flip the sign without touching the range. It does so whenever the cross-range error leaves a deadband that narrows as the vehicle slows, and that produces the Shuttle's S-turns and brings the vehicle onto the target's ground track.
 ```
 
 ## Choosing the drag chooses the range
@@ -278,26 +298,6 @@ Pitch comes from the balance between the ends, because whichever end has more dr
 Roll and yaw come from left against right. Setting the left flaps differently from the right makes the drag lopsided, which rolls or yaws the vehicle, and that gives it the authority to bank its small lift vector and trim out disturbances.
 
 So Starship's entry is steered by changing its drag and its attitude, without a large lift vector to swing around. The bank-angle ideas still apply to the lift it has, and the same corridor of heating, load and range still applies. Its entry guidance hasn't been published, so how it trades these off on board isn't publicly known. What you can see, on the flights that have come all the way down, is the end of it: a subsonic fall, belly-first, to a precise point, then a flip and a [landing burn](lesson:booster-recovery), handing over to powered-landing guidance of the kind in the [convex landing](lesson:convex-landing) lesson.
-
-```problem
-id: why-reverse
-type: self
-level: 2
-prompts:
-  - |
-    A student proposes flying the entry at zero bank angle all the way down, "so all the lift is used to stay up". Explain what goes wrong with range control, and how real entry guidance uses the bank angle instead.
-  - |
-    Explain why entry guidance flies bank *reversals* instead of holding a constant bank angle, and what decides when a reversal happens.
-rubric:
-  - The lift magnitude is fixed by the trim angle of attack; the bank angle sets only its direction, with L cos φ vertical (range) and L sin φ lateral (cross-range)
-  - Flying at φ = 0 gives maximum vertical lift and so a fixed (maximum) range, with no way to shorten it to reach the target
-  - Any φ ≠ 0 produces sideways drift; the sign of φ is free since cos φ = cos(−φ), so guidance reverses the bank when the cross-range error leaves a deadband that narrows as the speed falls
-  - (Bonus) Drag-profile tracking chooses |φ| to hold the drag that gives the right range
-solution: |
-  At a fixed trim angle of attack the vehicle can't change how much lift it has, only which way it points. Flying at $\varphi = 0$ puts all of it into the vertical, which gives the longest possible glide. But that pins the range at its maximum and leaves nothing to correct it with. Real guidance chooses $|\varphi|$ so that the *vertical* part, $L\cos\varphi$, gives the right range, for example by tracking a drag profile.
-
-  Any bank other than zero also pushes sideways with $L\sin\varphi$, so the vehicle drifts off its track. Since $\cos\varphi$ is the same for $+\varphi$ and $-\varphi$, guidance is free to flip the sign without touching the range. It does so whenever the cross-range error leaves a deadband that narrows as the vehicle slows, and that produces the Shuttle's S-turns and brings the vehicle onto the target's ground track.
-```
 
 :::recap
 - At a fixed trim angle, an entry vehicle steers by rolling its lift: the vertical part $L\cos\varphi$ sets the range and the sideways part $L\sin\varphi$ sets the cross-range.

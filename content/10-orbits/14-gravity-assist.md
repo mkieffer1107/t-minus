@@ -177,7 +177,7 @@ derived:
   e: 1 / sind(delta / 2)
   rp: (e - 1) * mu / vinf^2
   z: rp - R
-require: z > 200
+require: z > 200 && rp < 1e7
 prompt: |
   A mission plan calls for a flyby of {{planet}} ($\mu = {{mu}}\,\text{km}^3/\text{s}^2$, radius ${{R}}\,\text{km}$) that turns $v_\infty = {{vinf}}\,\text{km/s}$ through ${{delta}}°$. At what altitude above the surface, in km, must the spacecraft pass?
 answer: z
@@ -191,7 +191,7 @@ solution: |
 
   Then $e = 1 + r_p v_\infty^2/\mu$, solved for $r_p$, gives the periapsis radius:
 
-  $$r_p = \frac{(e - 1)\,\mu}{v_\infty^2} = \frac{ {{e:4}} - 1}{ {{vinf}}^2} \times {{mu}} = {{rp:4}}\,\text{km}$$
+  $$r_p = \frac{(e - 1)\,\mu}{v_\infty^2} = \frac{ {{e:4}} - 1}{ {{vinf}}^2} \times {{mu}} = {{rp:5}}\,\text{km}$$
 
   That's measured from the center, so the altitude is $r_p - R = {{z:4}}\,\text{km}$. Navigators have to hit this aim point to within a few kilometers, because missing it changes the outgoing direction.
 ```
@@ -201,7 +201,7 @@ solution: |
 Let's do a real one, and the natural place to start is the end of a trip we already know how to plan: a [Hohmann transfer](lesson:interplanetary) from the Earth out to Jupiter.
 
 :::example[A flyby of Jupiter]
-A probe arrives at Jupiter on a Hohmann transfer from the Earth. Jupiter moves at $V_J = 13.06\,\text{km/s}$ and the probe at only $7.41\,\text{km/s}$ in the same direction, so Jupiter is catching up with it from behind, and relative to Jupiter the probe's $v_\infty = 5.64\,\text{km/s}$ points backward. It passes at $r_p = 10\,R_J = 714{,}900\,\text{km}$ ($\mu_J = 1.267\times10^8\,\text{km}^3/\text{s}^2$), on the side that swings it forward. What is its heliocentric speed afterward?
+A probe arrives at Jupiter on a Hohmann transfer from the Earth. Jupiter moves at $V_J = 13.057\,\text{km/s}$ and the probe at only $7.414\,\text{km/s}$ in the same direction, so Jupiter is catching up with it from behind, and relative to Jupiter the probe's $v_\infty = 5.643\,\text{km/s}$ points backward. It passes at $r_p = 10\,R_J = 714{,}900\,\text{km}$ ($\mu_J = 1.267\times10^8\,\text{km}^3/\text{s}^2$), on the side that swings it forward. What is its heliocentric speed afterward?
 
 ---
 
@@ -209,7 +209,7 @@ Before calculating, what should we expect? The probe can't leave Jupiter faster 
 
 First the turning angle. The pure number $r_p v_\infty^2/\mu$ comes out near 0.18, small, so this pass should bend the path a lot:
 
-$$e = 1 + \frac{714{,}900 \times 5.64^2}{1.267\times10^8} = 1.180, \qquad \delta = 2\arcsin\frac{1}{1.180} = 115.9°$$
+$$e = 1 + \frac{714{,}900 \times 5.643^2}{1.267\times10^8} = 1.180, \qquad \delta = 2\arcsin\frac{1}{1.180} = 115.9°$$
 
 Now the triangle. The incoming $\mathbf v_\infty$ points straight backward, at 180° from $\mathbf V_J$. Swing it forward by 115.9° and the outgoing $\mathbf v_\infty$ is $180° - 115.9° = 64.1°$ from $\mathbf V_J$. To add two vectors at an angle $\theta$ to each other we use the law of cosines, $|\mathbf A + \mathbf B|^2 = A^2 + B^2 + 2AB\cos\theta$:
 
@@ -283,6 +283,21 @@ solution: |
   Compare that with the speed before the flyby, $13.06 - {{vinf}} = {{vin:4}}\,\text{km/s}$.
 ```
 
+```problem
+id: why-venus-to-the-sun
+type: self
+level: 2
+prompt: |
+  Parker Solar Probe flew past Venus seven times to get closer to the Sun. Explain in three or four sentences why a flyby can *reduce* a spacecraft's heliocentric energy, on which side of Venus it must pass, and why the mission did not use a larger rocket instead.
+rubric:
+  - In the frame of Venus $v_\infty$ is unchanged and only its direction rotates; the heliocentric speed depends on how $\mathbf v_\infty$ adds to the velocity of Venus
+  - Passing in front of Venus (ahead of it in its orbit) turns $\mathbf v_\infty$ backward, lowering the heliocentric speed and energy
+  - Reaching a perihelion near the Sun means canceling most of the Earth's 29.8 km/s, far beyond any practical launch
+  - (Bonus) Each flyby lowers the perihelion a little; the energy goes into the orbit of Venus, which changes by an immeasurably small amount
+solution: |
+  Relative to Venus the probe leaves at the speed it arrived with; all the flyby does is rotate $\mathbf v_\infty$. When the probe passes in front of Venus, the planet's gravity pulls it backward against the planet's motion, so once the velocity of Venus is added back on, the probe is moving more slowly around the Sun and its perihelion drops. Getting close to the Sun means getting rid of most of the 29.8 km/s the probe inherits from the Earth, tens of km/s that no rocket could take off directly. Each of the seven flybys removed a few km/s without propellant, and Venus paid for it with a change in its orbit far too small to measure.
+```
+
 ## What limits a single flyby
 
 A flyby costs nothing, but there's only so much it can do, and the limits come straight out of what we've derived.
@@ -315,7 +330,7 @@ That's the speed of a circular orbit at the periapsis radius, both for the best 
 
 Since $|\Delta\mathbf v|_\text{max} = \sqrt{\mu/r_p}$ grows as $r_p$ shrinks, the closest pass there could possibly be sets the most a body could ever give, and that makes a handy yardstick:
 
-| Body | Largest $|\Delta\mathbf v|$, grazing pass (km/s) |
+| Body | Largest $\lvert\Delta\mathbf v\rvert$, grazing pass (km/s) |
 |---|:--:|
 | Jupiter | 42 |
 | Earth | 7.9 |
@@ -346,21 +361,6 @@ solution: |
   $$\frac{2(1 + r_p v_\infty^2/\mu) - 2v_\infty \cdot 2r_p v_\infty/\mu}{(\ldots)^2} = 0 \quad\Longrightarrow\quad v_\infty^2 = \frac{\mu}{r_p}$$
 
   With that arrival speed $r_p v_\infty^2/\mu = 1$, so $e = 2$, $\delta = 60°$, $\sin(\delta/2) = \tfrac12$, and $|\Delta\mathbf v| = 2v_\infty \times \tfrac12 = \sqrt{\mu/r_p}$, the circular speed at $r_p$.
-```
-
-```problem
-id: why-venus-to-the-sun
-type: self
-level: 2
-prompt: |
-  Parker Solar Probe flew past Venus seven times to get closer to the Sun. Explain in three or four sentences why a flyby can *reduce* a spacecraft's heliocentric energy, on which side of Venus it must pass, and why the mission did not use a larger rocket instead.
-rubric:
-  - In the frame of Venus $v_\infty$ is unchanged and only its direction rotates; the heliocentric speed depends on how $\mathbf v_\infty$ adds to the velocity of Venus
-  - Passing in front of Venus (ahead of it in its orbit) turns $\mathbf v_\infty$ backward, lowering the heliocentric speed and energy
-  - Reaching a perihelion near the Sun means canceling most of the Earth's 29.8 km/s, far beyond any practical launch
-  - (Bonus) Each flyby lowers the perihelion a little; the energy goes into the orbit of Venus, which changes by an immeasurably small amount
-solution: |
-  Relative to Venus the probe leaves at the speed it arrived with; all the flyby does is rotate $\mathbf v_\infty$. When the probe passes in front of Venus, the planet's gravity pulls it backward against the planet's motion, so once the velocity of Venus is added back on, the probe is moving more slowly around the Sun and its perihelion drops. Getting close to the Sun means getting rid of most of the 29.8 km/s the probe inherits from the Earth, tens of km/s that no rocket could take off directly. Each of the seven flybys removed a few km/s without propellant, and Venus paid for it with a change in its orbit far too small to measure.
 ```
 
 :::recap

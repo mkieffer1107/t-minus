@@ -139,6 +139,23 @@ solution: |
   Notice that $t$ is exactly ${{k}}$ time constants, so the nozzle has covered a fraction $1 - e^{-{{k}}}$ of the way.
 ```
 
+```problem
+id: first-order-solution
+type: expression
+level: 2
+vars: {xs: [1, 10], x0: [0, 10], t: [0, 5], tau: [0.5, 3]}
+prompt: |
+  Write the solution $x(t)$ of $\tau\dot x = x_{ss} - x$ with $x(0) = x_0$. Use `xs` for $x_{ss}$, and `x0`, `t` and `tau`.
+answer: xs + (x0 - xs) * exp(-t / tau)
+answerTex: x_{ss} + (x_0 - x_{ss})e^{-t/\tau}
+solution: |
+  Measure from the steady state: with $y = x - x_{ss}$, and $x_{ss}$ constant, the equation becomes $\tau\dot y = -y$. Separate and integrate to get $y = y_0e^{-t/\tau}$, with $y_0 = x_0 - x_{ss}$ from the initial condition. Then add $x_{ss}$ back:
+
+  $$x = x_{ss} + (x_0 - x_{ss})e^{-t/\tau}$$
+
+  Check the ends: at $t = 0$ it gives $x_0$, and as $t \to \infty$ it goes to $x_{ss}$.
+```
+
 ## Reading the response
 
 Everything about that curve comes from three numbers: where it starts, where it ends, and $\tau$. Once you can read those off an equation, you can draw the response without solving anything.
@@ -153,7 +170,7 @@ We've seen that one time constant leaves $e^{-1}$, about 37%, of the gap, so 63%
 | $4\tau$ | 1.8% | 98.2% |
 | $5\tau$ | 0.67% | 99.3% |
 
-The time constant can also be seen on the graph, at the very start. Put $x = x_0$ into the equation $\dot x = (x_{ss} - x)/\tau$ and you get the initial slope, $(x_{ss} - x_0)/\tau$. Suppose the system kept going at that first rate in a straight line. To cross the whole gap $x_{ss} - x_0$ at a rate of $(x_{ss} - x_0)/\tau$ takes exactly one $\tau$. So the tangent at the start points at the steady state and would get there in one time constant. The real curve doesn't keep that pace, because it slows as the gap closes, and that's why it has only covered 63% when the straight line would have arrived. (The line is the dashed one in the figure.)
+The time constant can also be seen on the graph, at the very start. Put $x = x_0$ into the equation $\dot x = (x_{ss} - x)/\tau$ and you get the initial slope, $(x_{ss} - x_0)/\tau$. Suppose the system kept going at that first rate in a straight line. To cross the whole gap $x_{ss} - x_0$ at a rate of $(x_{ss} - x_0)/\tau$ takes exactly one $\tau$. So the tangent at the start points at the steady state and would get there in one time constant. The real curve doesn't keep that pace, because it slows as the gap closes, and that's why it has only covered 63% when the straight line would have arrived. (The line is the dashed one in the interactive figure of the last section.)
 
 Often we want the question the other way round: how long until a fraction $f$ of the gap is covered? The fraction covered is $1 - e^{-t/\tau}$, so we set that equal to $f$ and solve for $t$. Move things around so the exponential is alone, $e^{-t/\tau} = 1 - f$, which says the fraction still remaining is $1 - f$. Take the natural logarithm of both sides, $-t/\tau = \ln(1 - f)$, and multiply by $-\tau$:
 
@@ -192,7 +209,7 @@ $$\frac{280}{580} = e^{-120/\tau} \quad\Rightarrow\quad \tau = \frac{120}{\ln(58
 
 Then the time required. We want the gap to fall from $580$ to $40$, so $40/580 = e^{-t/\tau}$, and solving for $t$ the same way,
 
-$$t = \tau\ln\frac{580}{40} = 165\times2.674 = 441\,\text{s} \approx 7.3\,\text{min}$$
+$$t = \tau\ln\frac{580}{40} = 165\times2.674 = 441\,\text{s} \approx 7.4\,\text{min}$$
 
 That's close to the guess. Besides the two end temperatures, the whole calculation took one measurement, because we knew the *shape* of the curve before we started. That's what recognizing the form of the equation is good for.
 :::
@@ -236,6 +253,7 @@ params:
 derived:
   q: 1 - p / 100
   tt: -tau * ln(q)
+  ntau: -ln(q)
 prompt: |
   A first-order system with time constant $\tau = {{tau}}\,\text{s}$ responds to a step. How long does it take to cover ${{p}}\%$ of the way to its final value?
 answer: tt
@@ -247,7 +265,7 @@ solution: |
 
   $$t = -\tau\ln\!\left(1 - \frac{ {{p}} }{100}\right) = -{{tau}}\times\ln({{q}}) = {{tt:4}}\,\text{s}$$
 
-  In time constants that's $-\ln({{q}}) = {{tt:4}}/{{tau}}$, which you can compare with the table.
+  In time constants that's $-\ln({{q}}) = {{ntau:3}}$, which you can compare with the table.
 ```
 
 ```problem
@@ -264,6 +282,8 @@ derived:
   g1: T1 - 20
   g2: T2 - 20
   t2: tau * ln((T0 - 20) / (T2 - 20))
+require:
+  - T1 > T2 + 20
 prompt: |
   A part leaves a furnace at ${{T0}}\,^\circ\text{C}$ into $20\,^\circ\text{C}$ air and cools according to Newton's law. After ${{t1}}\,\text{s}$ it reads ${{T1:.1f}}\,^\circ\text{C}$. How many seconds after leaving the furnace does it reach ${{T2}}\,^\circ\text{C}$?
 answer: t2
@@ -273,11 +293,30 @@ hints:
 solution: |
   Work with the excess over the air, since that's what decays as $e^{-t/\tau}$. It starts at ${{g0}}\,\text{K}$, and after ${{t1}}\,\text{s}$ it's ${{g1:.1f}}\,\text{K}$. Setting the ratio of the two equal to $e^{-t_1/\tau}$ and solving for $\tau$,
 
-  $$\tau = \frac{t_1}{\ln(g_0/g_1)} = \frac{ {{t1}} }{\ln({{g0}}/{{g1:.1f}})} \approx {{tau:3}}\,\text{s}$$
+  $$\tau = \frac{t_1}{\ln\big[(T_0 - 20)/(T_1 - 20)\big]} = \frac{ {{t1}} }{\ln({{g0}}/{{g1:.1f}})} \approx {{tau:3}}\,\text{s}$$
 
   A temperature of ${{T2}}\,^\circ\text{C}$ is an excess of ${{g2}}\,\text{K}$. The excess gets there when $e^{-t_2/\tau} = {{g2}}/{{g0}}$, so
 
   $$t_2 = \tau\ln\frac{ {{g0}} }{ {{g2}} } = {{t2:4}}\,\text{s}$$
+```
+
+```problem
+id: five-tau
+type: self
+level: 2
+prompts:
+  - |
+    A first-order system never quite reaches its steady state, yet engineers say that it has settled after about $4\tau$ to $5\tau$. In a few sentences, explain what this means and what would lead you to choose $3\tau$ or $7\tau$ instead.
+  - |
+    A heater is said to take "about five time constants" to warm a tank. Explain what fraction of the temperature rise has happened by then, and how you would judge whether that's enough.
+rubric:
+  - The gap shrinks by a factor $e$ per $\tau$, so 63% is covered by $\tau$, 95% by $3\tau$ and 99.3% by $5\tau$
+  - Settling means coming within a tolerance chosen by the application (5%, 2%, 1%), not a mathematical property
+  - A tighter tolerance needs more time constants, since $t = -\tau\ln(\text{tolerance})$
+solution: |
+  Mathematically the exponential never gets there, but in practice the gap that's left soon becomes smaller than anything we care about. After $5\tau$ it's $e^{-5} = 0.67\%$ of what it was at the start.
+
+  How many time constants count as "settled" depends on how close is close enough, since the time to get within a tolerance is $t = -\tau\ln(\text{tolerance})$. A 5% band needs $3\tau$, 2% needs $3.9\tau$, and 0.1% needs $6.9\tau$. So the choice comes from the application: how close to its final temperature a test article has to be, for instance, before the test can start.
 ```
 
 ## The same equation in different systems
@@ -357,7 +396,7 @@ where the last step uses $\sqrt{2g}/2 = \sqrt{g/2}$. A constant rate integrates 
 
 $$\sqrt{h} = \sqrt{h_0} - \frac{a}{A}\sqrt{\frac g2}\;t$$
 
-So the tank empties in a finite time. Set $\sqrt h = 0$ and solve for $t$: $T = \sqrt{h_0}\,\big/\,\big[(a/A)\sqrt{g/2}\big] = (A/a)\sqrt{2h_0/g}$. The exponential never quite arrives, and the difference is all in the outflow. It goes as $\sqrt h$, so near the bottom, where $h$ is small, it doesn't fall off as fast as $h$ does, and the tank finishes. An outflow proportional to $h$ itself would have given an exponential, the level dawdling toward zero forever.
+So the tank empties in a finite time. Set $\sqrt h = 0$ and solve for $t$: $t_\text{empty} = \sqrt{h_0}\,\big/\,\big[(a/A)\sqrt{g/2}\big] = (A/a)\sqrt{2h_0/g}$. The exponential never quite arrives, and the difference is all in the outflow. It goes as $\sqrt h$, so near the bottom, where $h$ is small, it doesn't fall off as fast as $h$ does, and the tank finishes. An outflow proportional to $h$ itself would have given an exponential, the level dawdling toward zero forever.
 
 :::think
 A pressurized propellant tank vents gas through a small orifice. For small pressure differences the flow is roughly proportional to the pressure excess $p - p_a$, and the gas volume of the tank acts as the store. How will the pressure excess change with time, and how could you double its time constant?
@@ -368,23 +407,6 @@ An outflow proportional to the excess is exactly our case, so $p - p_a$ dies awa
 
 This only holds for small departures from ambient pressure. When the tank pressure is high enough, the flow through the orifice chokes, and then it isn't proportional to $p - p_a$ at all.
 :::
-
-```problem
-id: first-order-solution
-type: expression
-level: 2
-vars: {xs: [1, 10], x0: [0, 10], t: [0, 5], tau: [0.5, 3]}
-prompt: |
-  Write the solution $x(t)$ of $\tau\dot x = x_{ss} - x$ with $x(0) = x_0$. Use `xs` for $x_{ss}$, and `x0`, `t` and `tau`.
-answer: xs + (x0 - xs) * exp(-t / tau)
-answerTex: x_{ss} + (x_0 - x_{ss})e^{-t/\tau}
-solution: |
-  Measure from the steady state: with $y = x - x_{ss}$, and $x_{ss}$ constant, the equation becomes $\tau\dot y = -y$. Separate and integrate to get $y = y_0e^{-t/\tau}$, with $y_0 = x_0 - x_{ss}$ from the initial condition. Then add $x_{ss}$ back:
-
-  $$x = x_{ss} + (x_0 - x_{ss})e^{-t/\tau}$$
-
-  Check the ends: at $t = 0$ it gives $x_0$, and as $t \to \infty$ it goes to $x_{ss}$.
-```
 
 ## Inputs that change with time
 
@@ -472,25 +494,6 @@ solution: |
   At $t = {{t:3}}\,\text{s}$, which is ${{k}}\tau$, the exponential is $e^{-{{k}}}$. The limiting error is $r\tau = {{r}}\times{{tau}} = {{rt:3}}\,\text{K}$, and multiplying by $(1 - e^{-{{k}}})$ gives ${{err:4}}\,\text{K}$.
 
   So the error starts at zero and grows toward $r\tau$ as the transient dies away.
-```
-
-```problem
-id: five-tau
-type: self
-level: 2
-prompts:
-  - |
-    A first-order system never quite reaches its steady state, yet engineers say that it has settled after about $4\tau$ to $5\tau$. In a few sentences, explain what this means and what would lead you to choose $3\tau$ or $7\tau$ instead.
-  - |
-    A heater is said to take "about five time constants" to warm a tank. Explain what fraction of the temperature rise has happened by then, and how you would judge whether that's enough.
-rubric:
-  - The gap shrinks by a factor $e$ per $\tau$, so 63% is covered by $\tau$, 95% by $3\tau$ and 99.3% by $5\tau$
-  - Settling means coming within a tolerance chosen by the application (5%, 2%, 1%), not a mathematical property
-  - A tighter tolerance needs more time constants, since $t = -\tau\ln(\text{tolerance})$
-solution: |
-  Mathematically the exponential never gets there, but in practice the gap that's left soon becomes smaller than anything we care about. After $5\tau$ it's $e^{-5} = 0.67\%$ of what it was at the start.
-
-  How many time constants count as "settled" depends on how close is close enough, since the time to get within a tolerance is $t = -\tau\ln(\text{tolerance})$. A 5% band needs $3\tau$, 2% needs $3.9\tau$, and 0.1% needs $6.9\tau$. So the choice comes from the application: how close to its final temperature a test article has to be, for instance, before the test can start.
 ```
 
 :::recap

@@ -134,7 +134,7 @@ level: 2
 cases:
   - {where: a lunar orbiter and Earth, R: 384400, rate: 0.622}
   - {where: a LEO satellite and a geostationary relay, R: 40000, rate: 1}
-  - {where: two LEO satellites in the same orbital plane, R: 1977, rate: 100}
+  - {where: two LEO satellites in the same orbital plane, R: 1970, rate: 100}
 params:
   Pt: {range: [0.5, 4], step: 0.5}
   Dt: {range: [5, 15], step: 1}
@@ -148,7 +148,7 @@ derived:
   Eph: h_planck * 299792458 / 1.55e-6
   nb: Pr / (Eph * rate * 1e9)
 prompt: |
-  A 1550 nm optical link between {{where}} spans ${{R}}\,\text{km}$. The transmitter sends ${{Pt}}\,\text{W}$ through a ${{Dt}}\,\text{cm}$ telescope (waist radius equal to half the diameter), and the receiving telescope is ${{Dr}}\,\text{cm}$ across. All other losses together give $\eta = 0.3$. How many photons arrive per bit at ${{rate}}\,\text{Gbit/s}$?
+  A 1550 nm optical link between {{where}} spans ${{R}}\,\text{km}$. The transmitter sends ${{Pt}}\,\text{W}$ through a telescope ${{Dt}}\,\text{cm}$ across (waist radius equal to half the diameter), and the receiving telescope is ${{Dr}}\,\text{cm}$ across. All other losses together give $\eta = 0.3$. How many photons arrive per bit at ${{rate}}\,\text{Gbit/s}$?
 answer: nb
 unit: photons/bit
 hints:
@@ -165,7 +165,40 @@ solution: |
 
   $$n_b = \frac{ {{Pr:3}} }{ {{Eph:3}} \times {{rate}}\times10^{9}} = {{nb:3}}\ \text{photons per bit}.$$
 
-  A practical receiver needs 5 to 10 photons per bit. If your answer is much bigger than that, the link has margin to spend on pointing error and weather.
+  A practical receiver needs 5 to 10 photons per bit. If your answer is much bigger than that, the link has margin to spend on pointing error, and on weather if it passes through the air.
+```
+
+```problem
+id: deep-space-rate
+level: 3
+params:
+  Rm: {range: [10, 100], step: 10}
+  nreq: {choice: [3, 6, 10]}
+derived:
+  w0: 0.11
+  th: 1.55e-6 / (pi * w0)
+  w: th * Rm * 1e9
+  Ar: pi * 2.5 ^ 2
+  Pr: 0.1 * 4 * 2 * Ar / (pi * w ^ 2)
+  Eph: h_planck * 299792458 / 1.55e-6
+  rate: Pr / (Eph * nreq) / 1e6
+prompt: |
+  A deep-space terminal sends $P_t = 4\,\text{W}$ at 1550 nm through a 22 cm telescope (waist 11 cm) to a ground telescope 5 m in diameter. Assume $\eta = 0.1$ for all other losses and that the receiver needs ${{nreq}}$ photons per bit. What is the highest bit rate, in Mbit/s, at a range of ${{Rm}}$ million km? (The parameters are illustrative, in the spirit of the publicly described demonstration.)
+answer: rate
+unit: Mbit/s
+hints:
+  - Find the received power from $P_r = \eta P_t\,2A_r/\pi w^2$ with $w = \theta R$.
+  - The photon rate is $P_r/h\nu$; divide it by the required photons per bit.
+solution: |
+  Start with the beam. The divergence is $\theta = \lambda/\pi w_0 = {{th:3}}\,\text{rad}$, so at ${{Rm}}\times10^9\,\text{m}$ the spot radius is $w = \theta R = {{w:3}}\,\text{m}$.
+
+  The 5 m telescope has $A_r = \pi(2.5)^2 = {{Ar:3}}\,\text{m}^2$ and sits in the middle of that spot, so $P_r = 0.1\times4\times2A_r/(\pi w^2) = {{Pr:3}}\,\text{W}$.
+
+  Dividing by the photon energy gives the photon rate, $P_r/h\nu = {{Pr:3}}/{{Eph:3}}$ photons per second, and each bit needs ${{nreq}}$ of them, so the most bits per second the link can carry is
+
+  $$R_b = {{rate:3}}\,\text{Mbit/s}.$$
+
+  Double the distance and the rate falls by four; double the transmitting telescope and it goes up by four.
 ```
 
 ## Pointing, acquisition and tracking
@@ -213,7 +246,7 @@ Acquisition is how the two terminals find each other anyway, and the trick is to
 
 Then comes tracking, which goes on for as long as the link does. The spacecraft is still vibrating, and the beam has to stay within a few microradians of its partner through all of it. So the light passes over a fast steering mirror, a small mirror that can be tilted very quickly, and a quadrant detector (four light sensors in a square, which read the same when a spot is centered on them) or a small camera watches where the partner's incoming beam lands. When the spot starts to drift off center, the mirror tilts to bring it back. The loop runs at hundreds of hertz to a few kilohertz, fast enough to hold the line of sight steady against the vibration, and it's a feedback control loop of the kind in the [control part](lesson:pid-control) of the course, with a very small error budget. Because the outgoing beam leaves by the same mirror and the same telescope, holding the incoming light steady also keeps the outgoing beam pointed straight back along the line the light came in on.
 
-Here's such a terminal with its cover off. Change the telescope's aperture and the link, and watch the size of the spot on the card at the far end; then add a pointing error, and switch on tracking to watch the steering mirror take it out.
+Here's such a terminal with its cover off. Change the telescope's aperture and the link, and watch the size of the spot on the card at the far end; then raise the pointing error, and switch on tracking to watch the steering mirror take it out.
 
 ::widget{name="laser-terminal"}
 
@@ -375,42 +408,9 @@ solution: |
   The first few extra stations give most of the availability. Reaching "five nines" takes many more, and real correlation in the weather makes it harder still.
 ```
 
-Above the atmosphere none of this applies. An [[inter-satellite-link]] has no clouds and no turbulence in the way, only vacuum and geometry, and that's where lasers have become routine. As publicly described, the satellites of the largest low-orbit broadband constellation carry optical terminals linking each one to its neighbors, at rates of the order of 100 Gbit/s per link in the newer designs and over distances of a few thousand kilometers. Take one shell of such a constellation: 72 orbital planes with 22 satellites in each, at 550 km. Each orbit has a circumference of $2\pi \times (6{,}371 + 550)\,\text{km} \approx 43{,}500\,\text{km}$, and shared among 22 satellites that puts neighbors in the same plane about 1,980 km apart. Run the budget from the start of the lesson for 0.5 W and 10 cm telescopes at that range, and the spot is only about 40 m across when it arrives, and the receiver gets about 500 photons per bit at 100 Gbit/s before other losses. That's many times what a receiver needs, so margin isn't the difficulty here. Pointing is: thousands of terminals, holding on to partners that, in neighboring planes, move at kilometers per second relative to them, for years on end.
+Above the atmosphere none of this applies. An [[inter-satellite-link]] has no clouds and no turbulence in the way, only vacuum and geometry, and that's where lasers have become routine. As publicly described, the satellites of the largest low-orbit broadband constellation carry optical terminals linking each one to its neighbors, at rates of the order of 100 Gbit/s per link in the newer designs and over distances of a few thousand kilometers. Take one shell of such a constellation: 72 orbital planes with 22 satellites in each, at 550 km. Each orbit has a circumference of $2\pi \times (6{,}371 + 550)\,\text{km} \approx 43{,}500\,\text{km}$, and shared among 22 satellites that puts neighbors in the same plane about 1,980 km apart along the orbit, or 1,970 km in the straight line the laser crosses. Run the budget from the start of the lesson for 0.5 W and 10 cm telescopes at that range, and the spot is only about 40 m across when it arrives, and the receiver gets about 500 photons per bit at 100 Gbit/s before other losses. That's many times what a receiver needs, so margin isn't the difficulty here. Pointing is: thousands of terminals, holding on to partners that, in neighboring planes, move at kilometers per second relative to them, for years on end.
 
 In deep space the photons are scarce again. NASA's Deep Space Optical Communications experiment (DSOC), flown on the Psyche spacecraft, publicly reported laser downlinks of hundreds of Mbit/s from tens of millions of kilometers, with a flight telescope of roughly 20 cm and the 5 m Palomar telescope as the receiver, and lower rates at greater distances. The scaling that matters comes straight out of our budget: the received power goes as $1/w^2 = 1/(\theta R)^2$, and at a fixed number of photons per bit the rate follows the power, so $R_b \propto 1/R^2$. NASA described the goal as roughly ten to a hundred times the data rate of radio for comparable mass and power.
-
-```problem
-id: deep-space-rate
-level: 3
-params:
-  Rm: {range: [10, 100], step: 10}
-  nreq: {choice: [3, 6, 10]}
-derived:
-  w0: 0.11
-  th: 1.55e-6 / (pi * w0)
-  w: th * Rm * 1e9
-  Ar: pi * 2.5 ^ 2
-  Pr: 0.1 * 4 * 2 * Ar / (pi * w ^ 2)
-  Eph: h_planck * 299792458 / 1.55e-6
-  rate: Pr / (Eph * nreq) / 1e6
-prompt: |
-  A deep-space terminal sends $P_t = 4\,\text{W}$ at 1550 nm through a 22 cm telescope (waist 11 cm) to a ground telescope 5 m in diameter. Assume $\eta = 0.1$ for all other losses and that the receiver needs ${{nreq}}$ photons per bit. What is the highest bit rate, in Mbit/s, at a range of ${{Rm}}$ million km? (The parameters are illustrative, in the spirit of the publicly described demonstration.)
-answer: rate
-unit: Mbit/s
-hints:
-  - Find the received power from $P_r = \eta P_t\,2A_r/\pi w^2$ with $w = \theta R$.
-  - The photon rate is $P_r/h\nu$; divide it by the required photons per bit.
-solution: |
-  Start with the beam. The divergence is $\theta = \lambda/\pi w_0 = {{th:3}}\,\text{rad}$, so at ${{Rm}}\times10^9\,\text{m}$ the spot radius is $w = \theta R = {{w:3}}\,\text{m}$.
-
-  The 5 m telescope has $A_r = \pi(2.5)^2 = {{Ar:3}}\,\text{m}^2$ and sits in the middle of that spot, so $P_r = 0.1\times4\times2A_r/(\pi w^2) = {{Pr:3}}\,\text{W}$.
-
-  Dividing by the photon energy gives the photon rate, $P_r/h\nu = {{Pr:3}}/{{Eph:3}}$ photons per second, and each bit needs ${{nreq}}$ of them, so the most bits per second the link can carry is
-
-  $$R_b = {{rate:3}}\,\text{Mbit/s}.$$
-
-  Double the distance and the rate falls by four; double the transmitting telescope and it goes up by four.
-```
 
 ```problem
 id: optical-vs-radio-self
@@ -423,7 +423,7 @@ rubric:
   - Difficulties include pointing a beam of microradians, point-ahead, and clouds and turbulence in the atmosphere
   - The narrow beam explains both the gain advantage and the pointing difficulty, which are consequences of the same fact
 solution: |
-  The advantages are gain and bandwidth. Because $\theta \propto \lambda$, an aperture of the same size makes a beam tens of thousands of times narrower, and the gain goes as $1/\theta^2$, so it's larger by the square of that: about 90 dB at X-band, nearly a factor of a billion. Optical carriers also have an enormous usable bandwidth, so the terminals can be smaller and lighter for a given rate.
+  The advantages are gain and bandwidth. Because $\theta \propto \lambda$, an aperture of the same size makes a beam tens of thousands of times narrower, and the gain goes as $1/\theta^2$, so it's larger by the square of that: about 90 dB at X-band, nearly a factor of a billion. Optical carriers also have an enormous usable bandwidth, and the extra gain lets the terminals be smaller and lighter for a given rate.
 
   The difficulties are pointing, point-ahead and weather. A beam a few microradians wide has to be held on a moving partner and aimed ahead of where that partner appears to be, and the atmosphere can block it entirely.
 

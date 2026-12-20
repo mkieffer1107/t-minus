@@ -73,7 +73,7 @@ The figure shows why. The three axes about which the Euler angles turn aren't pe
 
 ::figure[The three axes about which the Euler angles turn. The yaw axis is the vertical, the pitch axis is horizontal, and the roll axis is the nose. The vertical and the nose are $90° - \theta$ apart, so they aren't perpendicular, and at $\theta = 90°$ they coincide.]{src="figures/angular-velocity-kinematics-euler-axes.svg" alt="A rocket pitched nose-up. Three axes are drawn through it: the vertical, about which the yaw angle turns; a horizontal axis across the rocket, about which the pitch angle turns; and the rocket's nose axis, about which the roll angle turns. The angle between the vertical and the nose is marked 90 degrees minus theta."}
 
-The gyros give us body rates, so to integrate Euler angles we'd need the relation the other way round. The second and third rows contain only $\dot\theta$ and $\dot\psi$, so they can be solved for those two (a problem below does it), and then the first row gives $\dot\phi$:
+The gyros give us body rates, so to integrate Euler angles we'd need the relation the other way round. The second and third rows contain only $\dot\theta$ and $\dot\psi$, so they can be solved for those two (one of this lesson's practice problems does it), and then the first row gives $\dot\phi$:
 
 $$\dot\phi = \omega_x + (\omega_y\sin\phi + \omega_z\cos\phi)\tan\theta, \quad \dot\theta = \omega_y\cos\phi - \omega_z\sin\phi, \quad \dot\psi = \frac{\omega_y\sin\phi + \omega_z\cos\phi}{\cos\theta}$$
 
@@ -221,7 +221,40 @@ $$q_{k+1} = q_k \otimes \big[\cos\tfrac{|\Delta\boldsymbol\theta|}{2},\ \sin\tfr
 
 The renormalizing is the single division from the quaternion lesson, which puts back the length that rounding error slowly takes away.
 
-This is exact if the rotation axis didn't move during the interval, because then $\Delta\boldsymbol\theta$ is just that axis times the angle turned. If the axis wandered, $\Delta\boldsymbol\theta$ is still the integral of the rate, but it's no longer the rotation that happened, and how far off it can be is the subject of the last section.
+This is exact if the rotation axis didn't move during the interval, because then $\Delta\boldsymbol\theta$ is just that axis times the angle turned. If the axis wandered, $\Delta\boldsymbol\theta$ is still the integral of the rate, but it's no longer the rotation that happened, and how far off it can be is the subject of the final section.
+
+```problem
+id: first-order-under-rotation
+level: 3
+params:
+  w: {range: [100, 400], step: 50}
+  dt: {choice: [0.02, 0.05, 0.1]}
+derived:
+  beta: rad(w * dt)
+  wq: 1 / sqrt(1 + beta ^ 2 / 4)
+  ang: 2 * atan(beta / 2)
+  bdeg: w * dt
+  errrad: beta - ang
+  errdeg: deg(beta - ang)
+prompt: |
+  A crude flight program propagates attitude with one explicit Euler step of $\dot q = \tfrac12 q\otimes[0,\boldsymbol\omega]$ and then renormalizes. Starting from $q = [1, 0, 0, 0]$, the vehicle rolls at a constant ${{w}}\,°/\text{s}$ for one step of ${{dt}}\,\text{s}$. By how many degrees does the propagated attitude fall short of the true roll angle?
+answer: errdeg
+unit: °
+tolerance: 0.03
+hints:
+  - |
+    One Euler step adds $\Delta t$ times the rate, so $q_1 = q_0 + \tfrac12 q_0\otimes[0,\boldsymbol\omega]\,\Delta t = [1,\ \tfrac12\beta,\ 0,\ 0]$, with $\beta = \omega\Delta t$ in radians.
+  - |
+    Renormalizing doesn't change the ratio of the vector part to the scalar part, and that ratio is $\tan(\text{angle}/2)$.
+solution: |
+  First, what should have happened. The vehicle rolls at ${{w}}\,°/\text{s}$ for ${{dt}}\,\text{s}$, so the true roll in one step is $\beta = {{w}}\times{{dt}} = {{bdeg}}° = {{beta:6}}\,\text{rad}$. (We're about to subtract two nearly equal angles, so keep plenty of digits.)
+
+  Now what the program does. One [Euler step](lesson:numerical-integration) from the identity adds $\Delta t$ times the rate there, $\tfrac12[1, \mathbf 0]\otimes[0, \boldsymbol\omega] = [0, \tfrac12\boldsymbol\omega]$, so $q_1 = [1,\ \tfrac12\beta,\ 0,\ 0]$. That isn't a unit quaternion. Renormalizing divides both parts by the same number, which leaves their ratio alone, and for a turn by $\alpha$ that ratio is $\sin(\alpha/2)/\cos(\alpha/2) = \tan(\alpha/2)$. So the angle the program ends up storing satisfies $\tan(\alpha/2) = \beta/2$:
+
+  $$\alpha = 2\arctan({{beta:6}}/2) = {{ang:7}}\,\text{rad}$$
+
+  The shortfall is $\beta - \alpha = {{errrad:3}}\,\text{rad} = {{errdeg:3}}°$ per step. To see how it scales, expand the arctangent for a small argument, $\arctan x \approx x - x^3/3$, which gives $\alpha \approx \beta - \beta^3/12$. So the shortfall is about $\beta^3/12$, and halving the step cuts it eightfold on each step (and fourfold over a fixed stretch of flight, which then takes twice as many steps). That's why flight software uses the exact, trigonometric increment, or a fast update rate.
+```
 
 ## Two kinds of error
 
@@ -312,39 +345,6 @@ The cure is to put the cross term back. The standard correction in the rule belo
 - Renormalize the quaternion at every update.
 - Bound whatever drift is left with an outside fix, from stars, the Sun or GPS, through an estimator such as the [Kalman filter](lesson:kalman-filter).
 :::
-
-```problem
-id: first-order-under-rotation
-level: 3
-params:
-  w: {range: [100, 400], step: 50}
-  dt: {choice: [0.02, 0.05, 0.1]}
-derived:
-  beta: rad(w * dt)
-  wq: 1 / sqrt(1 + beta ^ 2 / 4)
-  ang: 2 * atan(beta / 2)
-  bdeg: w * dt
-  errrad: beta - ang
-  errdeg: deg(beta - ang)
-prompt: |
-  A crude flight program propagates attitude with one explicit Euler step of $\dot q = \tfrac12 q\otimes[0,\boldsymbol\omega]$ and then renormalizes. Starting from $q = [1, 0, 0, 0]$, the vehicle rolls at a constant ${{w}}\,°/\text{s}$ for one step of ${{dt}}\,\text{s}$. By how many degrees does the propagated attitude fall short of the true roll angle?
-answer: errdeg
-unit: °
-tolerance: 0.03
-hints:
-  - |
-    One Euler step adds $\Delta t$ times the rate, so $q_1 = q_0 + \tfrac12 q_0\otimes[0,\boldsymbol\omega]\,\Delta t = [1,\ \tfrac12\beta,\ 0,\ 0]$, with $\beta = \omega\Delta t$ in radians.
-  - |
-    Renormalizing doesn't change the ratio of the vector part to the scalar part, and that ratio is $\tan(\text{angle}/2)$.
-solution: |
-  First, what should have happened. The vehicle rolls at ${{w}}\,°/\text{s}$ for ${{dt}}\,\text{s}$, so the true roll in one step is $\beta = {{w}}\times{{dt}} = {{bdeg}}° = {{beta:6}}\,\text{rad}$. (We're about to subtract two nearly equal angles, so keep plenty of digits.)
-
-  Now what the program does. One [Euler step](lesson:numerical-integration) from the identity adds $\Delta t$ times the rate there, $\tfrac12[1, \mathbf 0]\otimes[0, \boldsymbol\omega] = [0, \tfrac12\boldsymbol\omega]$, so $q_1 = [1,\ \tfrac12\beta,\ 0,\ 0]$. That isn't a unit quaternion. Renormalizing divides both parts by the same number, which leaves their ratio alone, and for a turn by $\alpha$ that ratio is $\sin(\alpha/2)/\cos(\alpha/2) = \tan(\alpha/2)$. So the angle the program ends up storing satisfies $\tan(\alpha/2) = \beta/2$:
-
-  $$\alpha = 2\arctan({{beta:6}}/2) = {{ang:7}}\,\text{rad}$$
-
-  The shortfall is $\beta - \alpha = {{errrad:3}}\,\text{rad} = {{errdeg:3}}°$ per step. To see how it scales, expand the arctangent for a small argument, $\arctan x \approx x - x^3/3$, which gives $\alpha \approx \beta - \beta^3/12$. So the shortfall is about $\beta^3/12$, and halving the step cuts it eightfold on each step (and fourfold over a fixed stretch of flight, which then takes twice as many steps). That's why flight software uses the exact, trigonometric increment, or a fast update rate.
-```
 
 ```problem
 id: coning-explain

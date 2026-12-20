@@ -52,14 +52,14 @@ Now for what goes on the right-hand sides. Three forces act on the rocket, and e
 
 The thrust $F$ acts along the engine's axis, through the gimbal pivot, which is a distance $l_{cg}$ behind the CG.
 
-The aerodynamic force is spread over the whole skin, but for a slender body at a small angle of attack it's mostly a *normal force* $N$, pushing across the body, and it acts as if it were applied at one point, the [[center-of-pressure]].
+The aerodynamic force is spread over the whole skin. At a small angle of attack most of it is usually drag, pushing back along the body's axis, but a force along the axis passes through the CG and can't turn the rocket. What turns it is a *normal force* $N$, pushing across the body, and for a slender body it acts as if it were applied at one point, the [[center-of-pressure]].
 
 Gravity acts at the [[center-of-gravity]].
 
 To turn a force into a moment we multiply it by its [[moment-arm]], the perpendicular distance from the point we're taking moments about to the force's line of action. And we take moments about the CG, for a good reason. Gravity acts there, so its arm is zero and it drops out of the rotation problem completely. That leaves two forces that can turn the rocket, the thrust and the air.
 
 :::think
-Gravity pulls the rocket's CG down and the thrust pushes from below, so a vertical rocket looks like a pendulum hanging from its engine. Is it stable for that reason?
+Gravity pulls the rocket's CG down. Put the engine at the top, above the tanks, and the thrust pulls from above, so the rocket looks like a pendulum hanging from its engine. Is it stable for that reason?
 
 ---
 
@@ -67,7 +67,7 @@ No, and the reason is in what each force is attached to.
 
 A pendulum's pivot is fixed in space. When the bob swings aside, its weight acts at an arm from that pivot and swings it back. A rocket has no fixed point anywhere. All that matters for its attitude is its motion about the CG, and the weight acts at the CG, so the weight has no arm. The thrust is bolted to the body. When the rocket tilts, the thrust tilts with it and still points through the CG, so it has no arm either, and nothing is pulling the rocket back upright.
 
-The belief that thrust "from below" (or from above) steadies a rocket is called the *pendulum-rocket fallacy*, and it has caught good people. Robert Goddard's first liquid-fueled rocket (1926) had its engine at the top in the hope of stability, and later designs moved it back to the bottom. The only moments on a rocket come from deflecting the thrust and from the air.
+The belief that thrust "from above" (or from below) steadies a rocket is called the *pendulum-rocket fallacy*, and it has caught good people. Robert Goddard's first liquid-fueled rocket (1926) had its engine at the top in the hope of stability, and later designs moved it back to the bottom. The only moments on a rocket come from deflecting the thrust and from the air.
 :::
 
 The drawing puts the pendulum and the rocket next to each other. Look for the fixed pivot on the left, and notice that there's nothing like it on the right.
@@ -141,7 +141,7 @@ With the CP ahead of the CG, the force is pushing on the nose end, toward the si
 If the CP is behind the CG we don't need a new formula. $l_{cp}$ is negative, and the same expression gives a moment against $\alpha$. The air is now pushing on the tail end, and the rocket [[weathercocking|weathercocks]] back into the wind, like an arrow with feathers.
 :::
 
-Let's see how big this is next to the gimbal. Take the test rocket at $50\,\text{m/s}$ in sea-level air, with the CP $2\,\text{m}$ ahead of the CG. (The second problem below works out $N_\alpha$ for this case, about $3{,}460\,\text{N/rad}$.) At the $4°$ lean of the opening, which is $0.070\,\text{rad}$, the normal force is about $240\,\text{N}$ and its moment is about $480\,\text{N·m}$. One degree of gimbal gives $1{,}570\,\text{N·m}$. So a third of a degree of gimbal would hold this tilt, which is not much to ask. The trouble is that the air's moment grows with the tilt all by itself, while the gimbal's only changes when somebody moves it.
+Let's see how big this is next to the gimbal. Take the test rocket at $50\,\text{m/s}$ in sea-level air, with the CP $2\,\text{m}$ ahead of the CG. (One of this lesson's practice problems works out $N_\alpha$ for this case, about $3{,}460\,\text{N/rad}$.) At the $4°$ lean of the opening, which is $0.070\,\text{rad}$, the normal force is about $240\,\text{N}$ and its moment is about $480\,\text{N·m}$. One degree of gimbal gives $1{,}570\,\text{N·m}$. So a third of a degree of gimbal would hold this tilt, which is not much to ask. The trouble is that the air's moment grows with the tilt all by itself, while the gimbal's only changes when somebody moves it.
 
 The figure collects the three forces and their arms.
 
@@ -273,6 +273,37 @@ solution: |
   (From rest the tilt follows a $\cosh$, which takes a little longer for the first doubling. After that, the exponential dominates.)
 ```
 
+```problem
+id: stuck-gimbal
+level: 3
+params:
+  mua: {range: [0.3, 1.2], step: 0.1}
+  d: {range: [0.2, 1], step: 0.1}
+  th: {range: [10, 30], step: 5}
+derived:
+  ratio: th * mua / (10 * d)
+  c: 1 + ratio
+  t: ln(c + sqrt(c ^ 2 - 1)) / sqrt(mua)
+require: ratio > 0.2
+prompt: |
+  The test rocket is flying vertically and perfectly upright ($\theta = 0$, $\dot\theta = 0$) with $\mu_c = 10\,\text{s}^{-2}$ and $\mu_\alpha = {{mua}}\,\text{s}^{-2}$, when its gimbal actuator jams at $\delta = {{d}}^\circ$. Take $\alpha = \theta$. How long does it take to pitch over by ${{th}}^\circ$, where the flight-termination system will act?
+answer: t
+unit: s
+hints:
+  - The equation is $\ddot\theta - \mu_\alpha\theta = \mu_c\delta$ with $\delta$ constant. Try a constant for the particular solution.
+  - With zero initial conditions, $\theta(t) = \frac{\mu_c\delta}{\mu_\alpha}\big(\cosh(\sqrt{\mu_\alpha}\,t) - 1\big)$. You can leave the angles in degrees, since $\delta$ and $\theta$ appear linearly.
+solution: |
+  The equation is $\ddot\theta - \mu_\alpha\theta = \mu_c\delta$, and the right-hand side is now a constant. Try a constant for the particular solution. Its second derivative is zero, so $-\mu_\alpha\theta_p = \mu_c\delta$ and $\theta_p = -\mu_c\delta/\mu_\alpha$. To that we add the homogeneous solution. The rocket starts with no pitch rate, so it's a $\cosh$ with no $\sinh$, and its size is whatever makes $\theta(0) = 0$:
+
+  $$\theta(t) = \frac{\mu_c\,\delta}{\mu_\alpha}\big(\cosh(\sqrt{\mu_\alpha}\,t) - 1\big)$$
+
+  Now set $\theta = {{th}}^\circ$ and solve for the $\cosh$. Degrees are fine on both sides because the angles appear linearly. We get $\cosh(\sqrt{\mu_\alpha}\,t) = 1 + \dfrac{ {{th}}\times{{mua}} }{10\times{{d}}} = 1 + {{ratio:4}}$, and the inverse hyperbolic cosine gives the time:
+
+  $$t = \frac{\operatorname{arcosh}(1 + {{ratio:4}})}{\sqrt{ {{mua}} }} = {{t:3}}\,\text{s}$$
+
+  A gimbal stuck a degree or less off center tips the vehicle over in a few seconds. That's why gimbal actuators are among the most carefully protected parts of a launch vehicle, often with redundant channels.
+```
+
 ## A big rocket, and how to read the two numbers
 
 The test rocket is small and quick. A real launch vehicle is a few hundred times heavier and far longer, and you might guess it's either much harder or much easier to hold upright. Let's put numbers in and find out which.
@@ -313,7 +344,7 @@ So which is it, harder or easier? Slower, for one thing. The big vehicle diverge
 
 Those two coefficients are what a control engineer looks at first, and here's what they're read for.
 
-:::rule[Reading μ_α and μ_c]
+:::rule[Reading $\mu_\alpha$ and $\mu_c$]
 - $\mu_\alpha > 0$ means the vehicle is aerodynamically unstable. The controller must respond well within $t_2$, so its bandwidth must be several times $\sqrt{\mu_\alpha}$.
 - $\mu_\alpha$ peaks near max-q and vanishes at zero airspeed (a hovering test rocket) or in vacuum, because $N_\alpha = q\,S\,C_{N\alpha}$ goes to zero with $q$.
 - The trim gimbal angle against a wind-induced $\alpha_w$ is $|\delta| = (\mu_\alpha/\mu_c)\,\alpha_w$. If it approaches the gimbal limit, the vehicle cannot fly through that wind.
@@ -348,38 +379,7 @@ solution: |
 
   $$\delta = -\frac{\mu_\alpha}{\mu_c}\,\alpha_w = -\frac{ {{mua:3}} }{10}\times{{aw:3}}^\circ = {{d:3}}^\circ$$
 
-  That's a small fraction of the $\pm8°$ limit. The minus sign means that the engine must push the nose back *into* the wind, because the unstable aerodynamics would otherwise turn it downwind.
-```
-
-```problem
-id: stuck-gimbal
-level: 3
-params:
-  mua: {range: [0.3, 1.2], step: 0.1}
-  d: {range: [0.2, 1], step: 0.1}
-  th: {range: [10, 30], step: 5}
-derived:
-  ratio: th * mua / (10 * d)
-  c: 1 + ratio
-  t: ln(c + sqrt(c ^ 2 - 1)) / sqrt(mua)
-require: ratio > 0.2
-prompt: |
-  The test rocket is flying vertically and perfectly upright ($\theta = 0$, $\dot\theta = 0$) with $\mu_c = 10\,\text{s}^{-2}$ and $\mu_\alpha = {{mua}}\,\text{s}^{-2}$, when its gimbal actuator jams at $\delta = {{d}}^\circ$. Take $\alpha = \theta$. How long does it take to pitch over by ${{th}}^\circ$, where the flight-termination system will act?
-answer: t
-unit: s
-hints:
-  - The equation is $\ddot\theta - \mu_\alpha\theta = \mu_c\delta$ with $\delta$ constant. Try a constant for the particular solution.
-  - With zero initial conditions, $\theta(t) = \frac{\mu_c\delta}{\mu_\alpha}\big(\cosh(\sqrt{\mu_\alpha}\,t) - 1\big)$. You can leave the angles in degrees, since $\delta$ and $\theta$ appear linearly.
-solution: |
-  The equation is $\ddot\theta - \mu_\alpha\theta = \mu_c\delta$, and the right-hand side is now a constant. Try a constant for the particular solution. Its second derivative is zero, so $-\mu_\alpha\theta_p = \mu_c\delta$ and $\theta_p = -\mu_c\delta/\mu_\alpha$. To that we add the homogeneous solution. The rocket starts with no pitch rate, so it's a $\cosh$ with no $\sinh$, and its size is whatever makes $\theta(0) = 0$:
-
-  $$\theta(t) = \frac{\mu_c\,\delta}{\mu_\alpha}\big(\cosh(\sqrt{\mu_\alpha}\,t) - 1\big)$$
-
-  Now set $\theta = {{th}}^\circ$ and solve for the $\cosh$. Degrees are fine on both sides because the angles appear linearly. We get $\cosh(\sqrt{\mu_\alpha}\,t) = 1 + \dfrac{ {{th}}\times{{mua}} }{10\times{{d}}} = 1 + {{ratio:4}}$, and the inverse hyperbolic cosine gives the time:
-
-  $$t = \frac{\operatorname{arcosh}(1 + {{ratio:4}})}{\sqrt{ {{mua}} }} = {{t:3}}\,\text{s}$$
-
-  A gimbal stuck a degree or less off center tips the vehicle over in a few seconds. That's why gimbal actuators are among the most carefully protected parts of a launch vehicle, often with redundant channels.
+  That's well inside the $\pm8°$ limit. The minus sign means that the engine must push the nose back *into* the wind, because the unstable aerodynamics would otherwise turn it downwind.
 ```
 
 ```problem
@@ -391,7 +391,7 @@ prompt: |
 rubric:
   - The thrust is fixed to the body and passes through the CG whatever the rocket's attitude, so it produces no restoring moment wherever the motor is mounted (the pendulum-rocket fallacy)
   - Gravity acts at the CG and gives no moment either; a pendulum is stable only because its pivot is fixed in space, which a rocket's is not
-  - Stability is decided by the aerodynamic moment (CP behind the CG, μ_α < 0) or by active control of the thrust direction (gimbal, μ_c δ)
+  - Stability is decided by the aerodynamic moment (CP behind the CG, $\mu_\alpha < 0$) or by active control of the thrust direction (gimbal, $\mu_c\delta$)
 solution: |
   It doesn't help. A pendulum is stable because its pivot is fixed and the support force doesn't turn with the bob. A rocket's thrust is fixed to the body. When the body tilts, the thrust tilts too and still points through the CG (as long as the engine isn't gimbaled), so its moment about the CG is zero whether the motor is at the top or the bottom. Gravity acts at the CG and contributes no moment either. This is the pendulum-rocket fallacy. Goddard's first liquid-fueled rocket of 1926 had its motor at the top and was no more stable for it.
 

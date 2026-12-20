@@ -75,9 +75,9 @@ rubric:
   - Two circuits with no connection between them have no common reference, so the voltage between them is undefined (floating)
   - The fix is a shared reference (the two grounds connected), or a measurement between two points of the same circuit
 solution: |
-  A voltage is a difference between two points. "12 volts on this wire" means 12 V relative to the circuit's chosen reference, its ground. If the igniter battery's negative isn't connected to the flight computer's ground, the two circuits have no point in common, so nothing fixes the voltage between a node in one and a node in the other. It floats, set by whatever stray leakage there happens to be, and the meter reads noise.
+  A voltage is a difference between two points. "The voltage on this wire" means the voltage relative to the circuit's chosen reference, its ground. If two circuits aren't connected anywhere, as with an igniter battery whose negative isn't tied to the flight computer's ground, they have no point in common, so nothing fixes the voltage between a node in one and a node in the other. It floats, set by whatever stray leakage there happens to be, and a meter across the two reads noise.
 
-  For the statement to mean something, both points have to belong to one connected circuit with an agreed reference. So either measure between the igniter wire and the igniter battery's own negative, or tie the two grounds together. A flight computer that has to *sense* the igniter circuit must do the second.
+  For a voltage on a wire to mean something, both points have to belong to one connected circuit with an agreed reference, so the first thing to check is what it was measured against. Then either measure between the wire and its own circuit's ground (for the igniter, the igniter battery's own negative), or tie the two grounds together. A flight computer that has to *sense* the igniter circuit must do the second.
 ```
 
 ## Resistance and Ohm's law
@@ -221,6 +221,8 @@ Where does it go? The same current runs through both resistances, so by $P = I^2
 And your fingers? Skin has a resistance of many thousands of ohms, so the same 3.7 V drives almost no current through it.
 :::
 
+A LiPo pack has one more number printed on it, its capacity in milliamp-hours (mAh). A current multiplied by a time is a charge, so the capacity is the charge the pack can deliver from full to empty: $1\,\text{mAh} = 10^{-3}\,\text{A} \times 3600\,\text{s} = 3.6\,\text{C}$. Divide it by the current a load draws and you have how long the pack can run that load.
+
 ```problem
 id: power-forms
 type: expression
@@ -260,7 +262,7 @@ hints:
 solution: |
   We know the voltage and the resistance, so the dissipation is
 
-  $$P = \frac{V^2}{R} = \frac{ {{V}}^2 }{ {{R}} } = {{PmW:3}}\,\text{mW}$$
+  $$P = \frac{V^2}{R} = \frac{ ({{V}}\,\text{V})^2 }{ {{R}}\,\Omega } = {{PmW:3}}\,\text{mW}$$
 
   The rule asks for a rating of at least twice that, which is ${{P2mW:3}}\,\text{mW}$. The smallest standard rating that covers it is **${{rating}}\,\text{W}$**.
 ```
@@ -382,7 +384,7 @@ solution: |
 
   $$R_{\min} = \frac{V}{I_{\max}} = \frac{ {{V}} }{ {{ImA}} \times 10^{-3} } = {{Rmin:4}}\,\Omega$$
 
-  You can't buy that value. Rounding *down* would let the current go over the limit, so we take the next E12 value up, which is **${{Rbuy}}\,\Omega$**. The current is then ${{V}}/{{Rbuy}} = {{Iact:3}}\,\text{mA}$, safely under ${{ImA}}\,\text{mA}$.
+  You can't buy that value. Rounding *down* would let the current go over the limit, so we take the next E12 value up, which is **${{Rbuy}}\,\Omega$**. The current is then ${{V}}\,\text{V}/{{Rbuy}}\,\Omega = {{Iact:3}}\,\text{mA}$, safely under ${{ImA}}\,\text{mA}$.
 ```
 
 :::recap

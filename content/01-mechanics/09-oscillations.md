@@ -22,7 +22,7 @@ notes: "Keep ODE solving light (the math part does it properly); here build phys
   resonance peak."
 ---
 
-On Apollo 13, a few minutes into the second-stage burn of the Saturn V, the center engine of that stage shut itself down early. Nothing was wrong with the engine. The whole stack had started to vibrate along its length, the vibration made the pressure in the propellant lines pulse, the pulsing pressure made the thrust pulse, and the pulsing thrust shook the stack harder. Engineers call this **pogo**, after the pogo stick, and it has damaged rockets and put crewed flights in danger.
+On Apollo 13, a few minutes into the second-stage burn of the Saturn V, the center engine of that stage shut itself down early. Nothing was wrong with the engine. The beam it was mounted on had started to vibrate along the rocket's length, the vibration made the pressure in the propellant lines pulse, the pulsing pressure made the thrust pulse, and the pulsing thrust shook the beam harder. Engineers call this **pogo**, after the pogo stick, and it has damaged rockets and put crewed flights in danger.
 
 The same mathematics covers a spring on a bench, a pendulum, propellant sloshing in a tank, a wing in flutter and the feedback loops in a flight computer, so once you understand one of them you have the pattern for all of them. I'm after the physical picture here; the mathematics part does the solving properly in [second-order ODEs](lesson:second-order-odes) and [forced response](lesson:forced-response).
 
@@ -72,7 +72,7 @@ hint: |
 solution: |
   The stiffness and the mass give the natural frequency in radians per second, and dividing by $2\pi$ (one cycle is $2\pi$ radians) turns that into hertz:
 
-  $$\omega_n = \sqrt{\frac{k}{m}} = \sqrt{\frac{ {{k}} }{ {{m}} }} = {{w:4}}\,\text{rad/s}\qquad f_n = \frac{\omega_n}{2\pi} = {{f:4}}\,\text{Hz}$$
+  $$\omega_n = \sqrt{\frac{k}{m}} = \sqrt{\frac{ {{k}} }{ {{m}} }} = {{w:6}}\,\text{rad/s}\qquad f_n = \frac{\omega_n}{2\pi} = {{f:4}}\,\text{Hz}$$
 ```
 
 ## Pendulums and sloshing propellant
@@ -94,7 +94,7 @@ For small motions, the propellant in a tank acts like a pendulum whose length is
 
 ---
 
-The pendulum frequency is $\omega_n = \sqrt{g_\text{eff}/L}$, so it goes as $\sqrt{n}$, and roughly tripling the load factor raises it by about $\sqrt3 \approx 1.7$. So the slosh frequency sweeps upward through a range during the burn. If the frequency of the flight-control loop, or of one of the structure's own modes, sits anywhere in that range, the slosh will cross it. The designer can't prevent the crossing, only make sure it's harmless.
+The pendulum frequency is $\omega_n = \sqrt{g_\text{eff}/L}$, so it goes as $\sqrt{n}$, and roughly tripling the load factor raises it by a factor of about $\sqrt3 \approx 1.7$. So the slosh frequency sweeps upward through a range during the burn. If the frequency of the flight-control loop, or of one of the structure's own modes, sits anywhere in that range, the slosh will cross it. The designer can't prevent the crossing, only make sure it's harmless.
 :::
 
 How long is the pendulum? For an upright cylindrical tank of radius $R$ filled to a depth $h$, there's a classical result for the first side-to-side slosh mode. It's linear, so it holds for small amplitudes, and it assumes a tank without baffles:
@@ -139,6 +139,32 @@ solution: |
   Notice that doubling $n$ multiplies the frequency by $\sqrt2$, not by 2, because $n$ sits under the square root.
 ```
 
+```problem
+id: slosh-cylinder
+level: 2
+cases:
+  - {tank: small upper-stage tank, R: 1.0, h: 1.5}
+  - {tank: mid-size tank, R: 1.83, h: 3.0}
+  - {tank: wide tank, R: 2.5, h: 1.0}
+params:
+  n: {choice: [1, 2, 3]}
+derived:
+  k: 1.841
+  arg: k * h / R
+  w2: k * n * g0 / R * tanh(arg)
+  f: sqrt(w2) / (2 * pi)
+prompt: |
+  Use $\omega_n^2 = \dfrac{1.841\,g_\text{eff}}{R}\tanh\!\dfrac{1.841\,h}{R}$ for the {{tank}}, with radius ${{R}}\,\text{m}$ and liquid depth ${{h}}\,\text{m}$, at an effective gravity of ${{n}}\,g_0$. What is the first slosh frequency in Hz?
+answer: f
+unit: Hz
+solution: |
+  Start with the depth correction, since it's a single number: $\tanh(1.841\times{{h}}/{{R}}) = \tanh({{arg:4}})$. Then put it and $g_\text{eff} = n g_0$ into the formula:
+
+  $$\omega_n^2 = \frac{1.841\,({{n}})(9.80665)}{ {{R}} }\tanh(\cdot) = {{w2:4}}\,\text{s}^{-2}\quad\Rightarrow\quad f = {{f:3}}\,\text{Hz}$$
+
+  The last step takes the square root to get $\omega_n$ in rad/s and divides by $2\pi$ for hertz.
+```
+
 ## Damping
 
 An ideal oscillator would go on forever. Real ones don't, because friction, air drag, losses inside the flexing material and sloshing liquid all take energy out. The simplest model of all that is a force $-c\,\dot x$, proportional to the velocity and opposing it:
@@ -161,7 +187,7 @@ $$s^2 + 2\zeta\omega_n s + \omega_n^2 = 0 \qquad\Longrightarrow\qquad s = -\zeta
 
 Everything now depends on the sign of $\zeta^2 - 1$, and there are three cases.
 
-With $\zeta < 1$ the system is **underdamped**. The root is $\pm i\,\omega_n\sqrt{1-\zeta^2}$, so the motion is a sinusoid at $\omega_d = \omega_n\sqrt{1-\zeta^2}$, slightly slower than the undamped frequency, inside a shrinking envelope $e^{-\zeta\omega_n t}$. It rings and dies away.
+With $\zeta < 1$ the system is **underdamped**. The root is $\pm j\,\omega_n\sqrt{1-\zeta^2}$ (this book writes $j$ for $\sqrt{-1}$, as engineers do, because $i$ is their letter for current), so the motion is a sinusoid at $\omega_d = \omega_n\sqrt{1-\zeta^2}$, slightly slower than the undamped frequency, inside a shrinking envelope $e^{-\zeta\omega_n t}$. It rings and dies away.
 
 With $\zeta = 1$ it's **critically damped**. It returns to rest as fast as it possibly can without overshooting.
 
@@ -199,11 +225,11 @@ hints:
 solution: |
   Over one cycle the decaying envelope multiplies the amplitude by
 
-  $$e^{-2\pi({{z}})/\sqrt{1-{{z}}^2}} = {{per:4}}$$
+  $$e^{-2\pi({{z}})/\sqrt{1-{{z}}^2}} = {{per:6}}$$
 
   Every cycle does the same, so after ${{N}}$ cycles that factor has been applied ${{N}}$ times:
 
-  $$({{per:4}})^{ {{N}} } = {{left:3}}\,\%$$
+  $$({{per:6}})^{ {{N}} } = {{left:3}}\,\%$$
 
   of the initial amplitude is left.
 ```
@@ -270,7 +296,7 @@ unit: mm
 solution: |
   At resonance the amplitude is the static deflection multiplied by the quality factor, $X = x_s/(2\zeta)$. The quality factor here is $Q = 1/(2\times{{z}}) = {{Q:3}}$, so
 
-  $$X = {{xs}}\times{{Q:3}} = {{X:3}}\,\text{mm}$$
+  $$X = x_s Q = \frac{ {{xs}} }{ 2\times{{z}} } = {{X:3}}\,\text{mm}$$
 ```
 
 ```problem
@@ -307,32 +333,6 @@ The loop only closes strongly when the structure and the feed line resonate near
 :::rule[Design practice]
 Keep frequencies apart. A vehicle's structural and feed-system modes should be separated from each other and from the sources of forcing (engine, aerodynamics, control) by a factor of order 1.3 or more where possible, with damping added where separation is not possible. Frequencies move as mass and stiffness change during flight, so the check has to cover the whole burn and not one instant.
 :::
-
-```problem
-id: slosh-cylinder
-level: 2
-cases:
-  - {tank: small upper-stage tank, R: 1.0, h: 1.5}
-  - {tank: mid-size tank, R: 1.83, h: 3.0}
-  - {tank: wide tank, R: 2.5, h: 1.0}
-params:
-  n: {choice: [1, 2, 3]}
-derived:
-  k: 1.841
-  arg: k * h / R
-  w2: k * n * g0 / R * tanh(arg)
-  f: sqrt(w2) / (2 * pi)
-prompt: |
-  Use $\omega_n^2 = \dfrac{1.841\,g_\text{eff}}{R}\tanh\!\dfrac{1.841\,h}{R}$ for the {{tank}}, with radius ${{R}}\,\text{m}$ and liquid depth ${{h}}\,\text{m}$, at an effective gravity of ${{n}}\,g_0$. What is the first slosh frequency in Hz?
-answer: f
-unit: Hz
-solution: |
-  Start with the depth correction, since it's a single number: $\tanh(1.841\times{{h}}/{{R}}) = \tanh({{arg:4}})$. Then put it and $g_\text{eff} = n g_0$ into the formula:
-
-  $$\omega_n^2 = \frac{1.841\,({{n}})(9.807)}{ {{R}} }\tanh(\cdot) = {{w2:4}}\,\text{s}^{-2}\quad\Rightarrow\quad f = {{f:3}}\,\text{Hz}$$
-
-  The last step takes the square root to get $\omega_n$ in rad/s and divides by $2\pi$ for hertz.
-```
 
 ```problem
 id: pogo-sweep

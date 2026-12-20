@@ -175,17 +175,17 @@ $$q = \frac{1}{N+1}\cdot\frac{\varepsilon}{2-\varepsilon}\,\sigma\,\big(T_{\text
 So $N$ floating shields, which make $N+1$ gaps, cut the flux of a single gap by a factor of $N+1$. It's the series circuit again: each shield we slip in adds one more resistor to the radiative chain.
 
 :::think
-With $\varepsilon = 0.05$ (aluminized film) between $300\,\text{K}$ and $90\,\text{K}$, the factor $\sigma(T_h^4 - T_c^4)$ is $455\,\text{W/m}^2$. What flux does a single gap carry, and what do $20$ shields achieve?
+With $\varepsilon = 0.05$ (aluminized film) between $300\,\text{K}$ and $90\,\text{K}$, the factor $\sigma(T_h^4 - T_c^4)$ is $456\,\text{W/m}^2$. What flux does a single gap carry, and what do $20$ shields achieve?
 
 ---
-One gap carries $\dfrac{0.05}{1.95} \times 455 \approx 11.7\,\text{W/m}^2$. With $N = 20$ we divide by $21$ and get about $0.56\,\text{W/m}^2$.
+One gap carries $\dfrac{0.05}{1.95} \times 456 \approx 11.7\,\text{W/m}^2$. With $N = 20$ we divide by $21$ and get about $0.56\,\text{W/m}^2$.
 
 That's roughly $200$ times better than the foam wall, from a blanket about a centimeter thick. I should say that real blankets don't reach the ideal figure. Seams, fasteners, supports, penetrations, layers squeezed together and gas trapped between them all raise the heat that gets through by a factor of several, so real tank blankets are typically quoted at a few watts per square meter or below. That number depends on the design, and it should be checked against measured data.
 :::
 
 All of this holds only in vacuum. On the ground there's gas between the layers, the gas conducts heat straight past the shields, and the blanket's performance collapses. So a vehicle that launches from the Earth and wants MLI in orbit has to protect the blanket during the ascent, and on a tank full of cold propellant it also has to keep air from condensing inside the layers.
 
-Rocket stages whose short lives are spent in the atmosphere use foam, or leave an oxygen tank bare and let it frost over. Propellant depots and long-duration upper stages use MLI, with sunshades or vapor-cooled shields added where direct sunlight is a large part of the load.
+Rocket stages whose short lives are spent in the atmosphere use foam, or leave an oxygen tank bare and let it frost over. Propellant depots and long-duration upper stages use MLI, with sunshades added where direct sunlight is a large part of the load, and sometimes vapor-cooled shields, which use the cold boil-off gas to catch part of the leak on its way in.
 
 ```problem
 id: mli-flux
@@ -225,7 +225,7 @@ Liquid oxygen at $66\,\text{K}$ has a density of roughly $1{,}250\,\text{kg/m}^3
 
 Density matters because the volume of a rocket's tanks is fixed. Colder, denser propellant puts more mass into the same volume, so the same tank holds more propellant and the vehicle gets more $\Delta v$, or else a smaller tank does the same job.
 
-There's a price. The propellant now sits further below the temperature of its surroundings, so heat leaks in faster. And it warms up all through the countdown, so it has to be loaded as late as possible and kept topped up. Subcooling also adds margin against the liquid boiling at the pump inlet, which we'll come back to in [Turbopumps and Feed Systems](lesson:turbopumps-feed).
+There's a price. The propellant now sits further below the temperature of its surroundings, so heat leaks in faster. And it warms up all through the countdown, so it has to be loaded as late as possible and kept topped up. Subcooling also adds margin against the liquid boiling at the pump inlet, which is the cavitation we met in [Turbopumps, Tanks and Feed Systems](lesson:turbopumps-feed).
 
 ```problem
 id: subcool-gain
@@ -304,7 +304,7 @@ Thermodynamics sets the least it can cost. A refrigerator that lifts heat $\dot 
 
 $$W_{\min} = \dot Q\,\frac{T_h - T_c}{T_c}$$
 
-of work (the Carnot limit, from [Thermodynamic Processes](lesson:thermo-processes)). Put numbers in with $T_h = 300\,\text{K}$. For oxygen at $90\,\text{K}$ the ratio is $210/90$, about $2.3\,\text{W}$ of work for every watt lifted. For hydrogen at $20\,\text{K}$ it's $280/20$, which is $14\,\text{W}$ for every watt, and that's the ideal. Real cryocoolers reach perhaps $10$ to $20\%$ of the ideal, so they need five to ten times as much. The work, together with the heat that was lifted, still has to be rejected by a [radiator](lesson:radiators-heat-rejection).
+of work (the Carnot limit, from [the lesson on heat engines](lesson:thermo-processes)). Put numbers in with $T_h = 300\,\text{K}$. For oxygen at $90\,\text{K}$ the ratio is $210/90$, about $2.3\,\text{W}$ of work for every watt lifted. For hydrogen at $20\,\text{K}$ it's $280/20$, which is $14\,\text{W}$ for every watt, and that's the ideal. Real cryocoolers reach perhaps $10$ to $20\%$ of the ideal, so they need five to ten times as much. The work, together with the heat that was lifted, still has to be rejected by a [radiator](lesson:radiators-heat-rejection).
 
 ```problem
 id: fraction-per-day
@@ -378,14 +378,14 @@ type: self
 level: 2
 prompts:
   - |
-    Methane is often described as a good intermediate propellant for long-duration storage, between oxygen and hydrogen. Using the table of boiling points, densities and latent heats, say why hydrogen is the hardest of the three to store in orbit and why methane is easier.
+    Methane is often described as a good intermediate propellant for long-duration storage, between oxygen and hydrogen. Using the table of boiling points, densities and latent heats, say why hydrogen is the hardest of the three to store in orbit and why methane is easier. Then give two passive ways and one active way to reduce hydrogen's boil-off, and say what each one costs.
   - |
-    A mission planner must hold LH₂ in orbit for months. Give two passive ways and one active way to reduce the boil-off, and say what each one costs.
+    A mission planner must hold LH₂ in orbit for months. Using the boiling points, densities and latent heats of the three propellants, say why hydrogen is harder to store than oxygen or methane. Then give two passive ways and one active way to reduce the boil-off, and say what each one costs.
 rubric:
   - Hydrogen boils at only $20\,\text{K}$, so the temperature difference to the environment, and the leak, is largest
   - Its density is very low, so a given leak removes a much larger fraction of the mass, and tank area per kilogram is large
   - Methane boils at $112\,\text{K}$, has a high latent heat and is dense, so it loses far less per day
-  - (For the second prompt) MLI and sunshades are passive (mass, seams); a cryocooler is active (power and radiator mass)
+  - MLI and sunshades are passive (mass, seams); a cryocooler is active (power and radiator mass)
 solution: |
   Hydrogen boils at $20\,\text{K}$, so heat leaks in across a larger temperature difference than for the other two. Its density is only $71\,\text{kg/m}^3$, so the same leak takes a much larger fraction of the load, and it needs big tanks with a great deal of surface area for each kilogram they hold. Methane is warmer ($112\,\text{K}$), absorbs more energy per kilogram before it boils ($510\,\text{kJ/kg}$) and is six times denser than hydrogen, so a day's leak is a far smaller fraction of what's stored.
 

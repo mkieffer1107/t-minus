@@ -209,6 +209,25 @@ solution: |
   The first stage recoils backward at ${{v1:3}}\,\text{m/s}$. As you'd expect, the heavier stage gets the smaller change in speed.
 ```
 
+```problem
+id: push-on-exhaust
+type: self
+level: 2
+prompts:
+  - |
+    A critic says that a rocket can't work in the vacuum of space "because there is nothing to push against". Using momentum, explain how it does work, and say what, if anything, the air contributes.
+  - |
+    Explain, in terms of momentum and the third law, how a rocket accelerates in empty space, and why its exhaust has to leave in the opposite direction.
+rubric:
+  - The rocket ejects mass backward. The exhaust gains backward momentum, so by conservation the rocket gains an equal forward momentum.
+  - Equivalently, the engine pushes the exhaust backward and by the third law the exhaust pushes the engine forward; the force pair acts between the rocket and its exhaust.
+  - Nothing outside the rocket is needed. Air plays no part in the thrust. It only adds drag, so a rocket works better (and the engine more efficiently) in vacuum.
+solution: |
+  Before the burn, the rocket and its propellant are at rest together, and their total momentum is zero. The engine throws mass out the back at high speed, which gives the exhaust backward momentum. The total is still zero, so the rocket must have gained exactly as much momentum the other way, forward. Said with forces: the engine pushes the gas backward, and the gas pushes the engine forward. That third-law pair acts between the rocket and its own exhaust.
+
+  Nothing else is needed. The air adds nothing to the thrust, only drag. That's why a rocket works in vacuum.
+```
+
 ## A rocket, one throw at a time
 
 Now let's turn the astronaut into a proper rocket. Give her a crate of identical wrenches, and have her throw them one after another, always in the same direction. Each throw makes her a little faster, and the obvious guess is that identical wrenches thrown the same way add identical amounts of speed. It's worth checking, though, because the answer leads to the [[rocket-equation|rocket equation]].
@@ -389,25 +408,6 @@ solution: |
   $$x_{cm} = \frac{ {{m1}}(0) + {{m2}}({{d}}) }{ {{m1}} + {{m2}} } = {{x:3}}\,\text{m}$$
 
   So the first astronaut travels ${{x:3}}\,\text{m}$ and the second ${{y:3}}\,\text{m}$. The lighter one moves farther.
-```
-
-```problem
-id: push-on-exhaust
-type: self
-level: 2
-prompts:
-  - |
-    A critic says that a rocket can't work in the vacuum of space "because there is nothing to push against". Using momentum, explain how it does work, and say what, if anything, the air contributes.
-  - |
-    Explain, in terms of momentum and the third law, how a rocket accelerates in empty space, and why its exhaust has to leave in the opposite direction.
-rubric:
-  - The rocket ejects mass backward. The exhaust gains backward momentum, so by conservation the rocket gains an equal forward momentum.
-  - Equivalently, the engine pushes the exhaust backward and by the third law the exhaust pushes the engine forward; the force pair acts between the rocket and its exhaust.
-  - Air plays no part in the thrust. It only adds drag, so a rocket works better (and the engine more efficiently) in vacuum.
-solution: |
-  Before the burn, the rocket and its propellant are at rest together, and their total momentum is zero. The engine throws mass out the back at high speed, which gives the exhaust backward momentum. The total is still zero, so the rocket must have gained exactly as much momentum forward. Said with forces: the engine pushes the gas backward, and the gas pushes the engine forward. That third-law pair acts between the rocket and its own exhaust.
-
-  Nothing else is needed. The air adds nothing to the thrust, only drag. That's why a rocket works in vacuum.
 ```
 
 :::recap

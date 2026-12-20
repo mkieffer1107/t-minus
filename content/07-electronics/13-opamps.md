@@ -70,7 +70,7 @@ In this form the gain is the ideal $1/\beta$, spoiled only by the small correcti
 
 The product $A\beta$ is what a signal gets multiplied by in going once around the loop, and it's called the loop gain. You'll meet it again in the feedback lesson as $L_0$, with the same factor $1 + L_0$ turning up everywhere for the same reason.
 
-Letting $A$ go to infinity leaves us with two rules, and with those two rules you can analyze almost any op-amp circuit in a line or two. The first comes from turning the gain around. If $V_\text{out} = A(V_+ - V_-)$, then the difference between the inputs is $V_\text{out}/A$, and with the output at a few volts and $A$ near $10^5$ that's tens of microvolts. The figure shows it for our gain-of-11 amplifier with half a volt going in.
+Two rules, one from that huge gain and one from the chip itself, let you analyze almost any op-amp circuit in a line or two. The first comes from turning the gain around. If $V_\text{out} = A(V_+ - V_-)$, then the difference between the inputs is $V_\text{out}/A$, and with the output at a few volts and $A$ near $10^5$ that's tens of microvolts. The figure shows it for our gain-of-11 amplifier with half a volt going in.
 
 ::figure[The non-inverting amplifier with 0.5 V in. Feedback holds the − input within 55 µV of the + input, so for any practical purpose the two inputs sit at the same voltage, and no current flows into either.]{src="figures/opamps-virtual-short.svg" alt="A non-inverting amplifier: 0.5 V on the + input, a divider of 10 kilohms from the output to the − input and 1 kilohm from the − input to ground. With an open-loop gain of 100,000 the output is 5.4994 V, the − input sits at 0.499945 V, and the difference between the inputs is only 55 microvolts, the output divided by the gain. No current enters either input."}
 
@@ -106,7 +106,7 @@ The circuit we've just worked through is the [[non-inverting-amplifier]], and wi
 
 ::widget{name="circuit-lab" circuit="opamp-noninverting"}
 
-The preset starts with $R_f = 10\,\text{k}\Omega$ and $R_g = 1\,\text{k}\Omega$, a gain of 11, so the 0.5 V sine comes out with an amplitude of 5.5 V. Drag **Rf** and **Rg** until the gain is 5, and the goal is checked off. Then raise **Input amplitude** and watch the tops of the output flatten at ±12 V. Those are the op-amp's supply rails, and no amount of feedback can push the output past them, because the chip has nothing higher to connect it to. While the output is stuck there the loop has lost control, and rule 1 doesn't hold.
+The preset starts with $R_f = 10\,\text{k}\Omega$ and $R_g = 1\,\text{k}\Omega$, a gain of 11, so the 0.5 V sine comes out with an amplitude of 5.5 V. Drag **Rf** and **Rg** until the gain is 5, and the goal is checked off. Then put the gain back up to 11, raise **Input amplitude**, and watch the tops of the output flatten at ±12 V. Those are the op-amp's supply rails, and no amount of feedback can push the output past them, because the chip has nothing higher to connect it to. While the output is stuck there the loop has lost control, and rule 1 doesn't hold.
 
 Now let's turn the circuit around. Ground $V_+$, feed the signal through a resistor $R_\text{in}$ into $V_-$, and connect $R_f$ from the output back to $V_-$. This is the [[inverting-amplifier]].
 
@@ -128,7 +128,7 @@ There's a picture of this that I find easier to hold on to than the algebra. The
 
 ::widget{name="circuit-lab" circuit="opamp-inverting"}
 
-With **Rin** = 10 kΩ and **Rf** = 22 kΩ the scope shows the output 2.2 times larger than the input and upside down. Set a gain of 10 (Rf = 100 kΩ) to check off the goal. Then hover over the − input of U1, and you'll see it stay at 0 V while the input swings back and forth.
+With **Rin** = 10 kΩ and **Rf** = 22 kΩ the scope shows the output 2.2 times larger than the input and upside down. Set a gain of 10 (Rf = 100 kΩ) to check off the goal. Then hover over the − input of U1, and you'll see it stay within 50 µV of 0 V while the input swings back and forth. That's $V_\text{out}/A$ again.
 
 The inverting circuit has a cost, and it's the input resistance. The far end of $R_\text{in}$ is held at (virtual) ground, so the source is driving a resistor $R_\text{in}$ to ground and has to supply $V_\text{in}/R_\text{in}$ of current. The non-inverting circuit asked its source for nothing.
 
@@ -192,7 +192,7 @@ solution: |
 
   $$-{{g:4}} \times {{vin}} = {{ideal:4}}\,\text{V}$$
 
-  The output can only reach $\pm{{vr}}\,\text{V}$, so $V_\text{out} = {{vout:4}}\,\text{V}$. Whenever the ideal value lies beyond the rail, the op-amp is saturated. Feedback has lost control, and the − input is no longer at virtual ground.
+  The output can only reach $\pm{{vr}}\,\text{V}$, so it gives the ideal value if that lies between the rails and stops at the rail if it doesn't: $V_\text{out} = {{vout:4}}\,\text{V}$. Whenever the ideal value lies beyond the rail, the op-amp is saturated. Feedback has lost control, and the − input is no longer at virtual ground.
 ```
 
 ## Buffers
@@ -203,7 +203,7 @@ An amplifier with a gain of one sounds pointless. But think back to the [[loadin
 
 ::widget{name="circuit-lab" circuit="opamp-buffer"}
 
-This is the 9 V divider of two 10 kΩ resistors from the `loaded-divider` preset, with a follower put in after it. Close **S1** and turn **RL** down to 1 kΩ, or even 100 Ω. Vout stays at 4.50 V in the simulation. Without the buffer, a 10 kΩ load pulls the same divider down to 3.0 V.
+This is the same 9 V divider of two 10 kΩ resistors as in the divider lesson, with a follower put in after it. Close S1 with **Connect the load**, and turn **Load RL** down to 1 kΩ, or even 100 Ω. Vout stays at 4.50 V in the simulation. Without the buffer, a 10 kΩ load pulls the same divider down to 3.0 V.
 
 The load current hasn't gone away, of course. It now comes out of the op-amp's output, and a real part can only give a few tens of milliamps (the datasheet has the figure), so a real buffer may not manage 100 Ω the way the simulated one does.
 
@@ -270,7 +270,7 @@ Look at what made that cancellation work. It needed the $R_f/R_a$ on the + side 
 
 ::widget{name="circuit-lab" circuit="bridge-difference-amp"}
 
-Here $R_f/R_a = 1\,\text{M}\Omega/10\,\text{k}\Omega = 100$ and $V_\text{ref} = 2.5\,\text{V}$, so with the bridge balanced the output sits in the middle of a 0 to 5 V ADC range, and it moves up as the gauge stretches. Drag **ΔR**. At 10 Ω the bridge output reads 11.8 mV and V_out is 3.68 V. Strain the gauge until V_out reaches 3.5 V to check off the goal.
+Here $R_f/R_a = 1\,\text{M}\Omega/10\,\text{k}\Omega = 100$ and $V_\text{ref} = 2.5\,\text{V}$, so with the bridge balanced the output sits in the middle of a 0 to 5 V ADC range, and it moves up as the gauge stretches. Drag **ΔR**. At 10 Ω the bridge output reads 11.8 mV and $V_\text{out}$ is 3.68 V. Strain the gauge until $V_\text{out}$ reaches 3.5 V to check off the goal.
 
 Did you catch that 11.8? We worked out 12.4 mV a minute ago.
 
@@ -280,7 +280,7 @@ An unloaded bridge with ΔR = 10 Ω gives 12.4 mV, not 11.8 mV. The amplifier is
 
 ## The thrust-stand amplifier
 
-So the difference amplifier has two problems, it loads the bridge and it needs its resistors matched better than you can buy them loose, and both have the same cure. Put a buffer in front of each input, so the bridge feeds op-amp inputs that draw nothing, and have the resistors made on the chip and trimmed by laser until they match. Sold as one part, that's an [[instrumentation-amplifier]] (the INA and AD62x families are common ones). Its inputs draw almost nothing, it rejects the common-mode voltage very well, and you set its gain with a single external resistor, by a formula given on the datasheet.
+So the difference amplifier has two problems. It loads the bridge, and it needs its resistors matched better than you can buy them loose. Both have the same cure. Put a buffer in front of each input, so the bridge feeds op-amp inputs that draw nothing, and have the resistors made on the chip and trimmed by laser until they match. Sold as one part, that's an [[instrumentation-amplifier]] (the INA and AD62x families are common ones). Its inputs draw almost nothing, it rejects the common-mode voltage very well, and you set its gain with a single external resistor, by a formula given on the datasheet.
 
 That's the part for the thrust stand. All that's left is to choose the gain.
 
@@ -342,7 +342,7 @@ The 2 V sine goes to the + input, and **B1**, the threshold, to the − input. T
 On a flight computer this circuit is a **brown-out detector**. A divider scales the battery voltage down, a reference sets the trip point, and the comparator's output warns the processor (or cuts the pyrotechnic arming circuit) before the supply sags too low for things to work reliably. Microcontrollers have one built in to watch their own supply.
 
 :::warning[Noise and chatter]
-A noisy signal hovering near the threshold crosses it over and over, and a plain comparator toggles every time. Practical designs add a little *positive* feedback, called hysteresis (the circuit is a "Schmitt trigger"), so that the trip point on the way up is higher than the one on the way down, and the noise has to be bigger than the gap to cause a second toggle. Dedicated comparator chips also switch faster than op-amps and recover from saturation better. An op-amp used as a comparator is fine for slow signals such as a battery voltage.
+A noisy signal hovering near the threshold crosses it over and over, and a plain comparator toggles every time. Practical designs add a little *positive* feedback, which gives the comparator hysteresis (the circuit is a "Schmitt trigger"), so that the trip point on the way up is higher than the one on the way down, and the noise has to be bigger than the gap to cause a second toggle. Dedicated comparator chips also switch faster than op-amps and recover from saturation better. An op-amp used as a comparator is fine for slow signals such as a battery voltage.
 :::
 
 ```problem
@@ -370,9 +370,26 @@ solution: |
   In practice we'd pick the nearest standard value and, ideally, add some hysteresis.
 ```
 
+```problem
+id: why-rules-fail
+type: self
+level: 1
+prompts:
+  - |
+    A classmate applies "the two inputs are at the same voltage" to an op-amp comparator with no feedback, and gets nonsense. In two or three sentences, say which golden rule failed, why it failed, and which one still holds.
+  - |
+    An inverting amplifier's output is stuck at the −12 V rail. Is its − input still at virtual ground, and do its inputs still draw no current? Explain in two or three sentences.
+rubric:
+  - Rule 1 ($V_+ = V_-$) comes from negative feedback with a huge gain; it holds only while feedback is in control and the output is not at a rail
+  - Without feedback, or with the output saturated, the input difference can be anything, and the output sits at a rail
+  - Rule 2 (no input current) is a property of the chip and still holds
+solution: |
+  Rule 1 isn't a property of the op-amp. It's what negative feedback does when it acts through a huge gain. With no feedback, as in a comparator, or with the output pinned at a rail, nothing is forcing the inputs together. They can differ by volts, and the output just sits at whichever rail the sign of the difference picks. Rule 2, no current into the inputs, is a property of the input transistors, and it holds regardless, as long as the inputs stay within their allowed range.
+```
+
 ## What a real op-amp will not do
 
-The op-amp in the simulator is ideal apart from its output rails. It has no bandwidth limit, no slew-rate limit and no input offset. Real ones have all of these, and three figures on the datasheet decide whether our thrust-stand amplifier works.
+The op-amp in the simulator is ideal apart from its finite gain, $A = 10^5$, and its output rails. It has no bandwidth limit, no slew-rate limit and no input offset. Real ones have all of these, and three figures on the datasheet decide whether our thrust-stand amplifier works.
 
 The first is the **gain–bandwidth product**. I've been writing $A$ as if it were one number, and it's only that huge at low frequency. Above a few hertz it falls off as $1/f$, so gain times frequency stays roughly constant. That constant is the [[gain-bandwidth-product]], GBW, and $A(f) \approx \text{GBW}/f$.
 
@@ -411,27 +428,10 @@ solution: |
   $$f_{-3\,\text{dB}} \approx \frac{\text{GBW}}{G} = \frac{ {{gbw}}\,\text{MHz} }{ {{g}} } = {{bw:3}}\,\text{kHz}$$
 ```
 
-```problem
-id: why-rules-fail
-type: self
-level: 1
-prompts:
-  - |
-    A classmate applies "the two inputs are at the same voltage" to an op-amp comparator with no feedback, and gets nonsense. In two or three sentences, say which golden rule failed, why it failed, and which one still holds.
-  - |
-    An inverting amplifier's output is stuck at the −12 V rail. Is its − input still at virtual ground? Explain in two or three sentences.
-rubric:
-  - Rule 1 ($V_+ = V_-$) comes from negative feedback with a huge gain; it holds only while feedback is in control and the output is not at a rail
-  - Without feedback, or with the output saturated, the input difference can be anything, and the output sits at a rail
-  - Rule 2 (no input current) is a property of the chip and still holds
-solution: |
-  Rule 1 isn't a property of the op-amp. It's what negative feedback does when it acts through a huge gain. With no feedback, as in a comparator, or with the output pinned at a rail, nothing is forcing the inputs together. They can differ by volts, and the output just sits at whichever rail the sign of the difference picks. Rule 2, no current into the inputs, is a property of the input transistors, and it holds regardless, as long as the inputs stay within their allowed range.
-```
-
 :::recap
 - An op-amp amplifies $V_+ - V_-$ by a huge, poorly controlled gain $A$. Negative feedback of a fraction $\beta$ gives $G = A/(1 + A\beta) \to 1/\beta$, so resistors set the gain.
 - The golden rules: the inputs sit at equal voltages (only while feedback is in control), and no current flows into them (always).
 - The non-inverting amplifier has gain $1 + R_f/R_g$ and a very high input resistance. The inverting amplifier has gain $-R_f/R_\text{in}$ and input resistance $R_\text{in}$. A buffer has gain 1 and removes loading. A difference or instrumentation amplifier reads a bridge's millivolts on top of volts of common-mode voltage.
 - Without feedback the op-amp is a comparator. Outputs clip at the rails, and many parts can't reach them.
-- Real op-amps are limited in bandwidth (about GBW divided by the gain), add their offset times the gain to the output, and may or may not swing rail to rail. The simulator models only the rails.
+- Real op-amps are limited in bandwidth (about GBW divided by the gain), add their offset times the gain to the output, and may or may not swing rail to rail. The simulator models only the rails and a gain of $10^5$.
 :::

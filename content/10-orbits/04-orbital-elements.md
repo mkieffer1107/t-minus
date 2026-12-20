@@ -97,7 +97,7 @@ rubric:
   - $\omega$ is measured from the node, so it swings by the opposite amount; their sum, the direction of periapsis, has hardly moved
   - Monitor quantities that remain defined, for example $\Omega + \omega$ (the longitude of periapsis), $\Omega + \omega + \nu$, or the components of the inclination vector, $i\cos\Omega$ and $i\sin\Omega$
 solution: |
-  Almost nothing has happened to the orbit. What has jumped is the way we describe it. A geostationary satellite's inclination is a few hundredths of a degree. The ascending node is where the orbit crosses the equator going north, and when the orbit lies that close to the equator, the crossing point is extremely sensitive to small perturbations: a change of a thousandth of a degree in the direction of the tilt can move it most of the way round the equator. So $\Omega$ swings wildly. And since $\omega$ is measured *from* the node, it swings back by nearly the same amount. Their sum $\Omega + \omega$, which gives the actual direction of periapsis, has hardly moved.
+  Almost nothing has happened to the orbit. What has jumped is the way we describe it. A geostationary satellite's inclination is a few hundredths of a degree or less. The ascending node is where the orbit crosses the equator going north, and when the orbit lies that close to the equator, the crossing point is extremely sensitive to small perturbations: when the tilt itself is down to a thousandth of a degree or so, tipping the plane by another thousandth can move the node most of the way round the equator. So $\Omega$ swings wildly. And since $\omega$ is measured *from* the node, it swings back by nearly the same amount. Their sum $\Omega + \omega$, which gives the actual direction of periapsis, has hardly moved.
 
   So the people who fly nearly equatorial, nearly circular orbits watch quantities that stay well defined: the longitude of periapsis $\Omega + \omega$, the true longitude $\Omega + \omega + \nu$, or the inclination vector $(i\cos\Omega,\ i\sin\Omega)$. The trouble is the orbital counterpart of [[gimbal-lock]].
 ```
@@ -180,6 +180,35 @@ The latitude oscillates between $\pm i$ (or $\pm(180° - i)$ for retrograde orbi
 :::
 
 The radius has dropped out, so the latitude depends only on how far round the orbit the spacecraft has gone and on how steeply the plane is tilted. Try it on the station. Thirty degrees past its ascending node, $\sin\phi = \sin 51.6° \times \sin 30° = 0.784 \times 0.5 = 0.392$, a latitude of 23°. A quarter of the way round, $\sin u = 1$ and the latitude is the full 51.6°.
+
+```problem
+id: latitude-on-orbit
+level: 1
+quick: true
+params:
+  inc: {range: [20, 120], step: 1}
+  u: {range: [20, 160], step: 5}
+derived:
+  s: sind(inc) * sind(u)
+  phi: asind(s)
+  lim: if(inc <= 90, inc, 180 - inc)
+prompts:
+  - |
+    A satellite on an orbit inclined at ${{inc}}°$ is ${{u}}°$ past its ascending node (argument of latitude $u = {{u}}°$). What is its geocentric latitude, in degrees?
+  - |
+    Find the latitude of the point beneath a spacecraft whose orbit has $i = {{inc}}°$, at the moment when its argument of latitude is ${{u}}°$.
+answer: phi
+unit: °
+abs: 0.3
+hints:
+  - $\sin\phi = \sin i \sin u$.
+solution: |
+  The latitude depends only on the tilt of the orbit and on how far round from the node the satellite has gone:
+
+  $$\sin\phi = \sin {{inc}}° \times \sin {{u}}° = {{s:4}} \quad\Longrightarrow\quad \phi = {{phi:3}}°$$
+
+  The track never goes beyond $\pm{{lim}}°$, which it reaches at $u = 90°$, a quarter of the way round from the node.
+```
 
 ## From a state vector to elements
 
@@ -372,35 +401,6 @@ The map shows that shift for two successive revolutions of the space station.
 :::
 
 Now suppose the period fits a whole number of times into a whole number of sidereal days. Then after that many days the shifts add up to whole turns of the Earth, the track lands back on itself, and from then on it repeats. Earth-observation satellites use repeating tracks like this to come back over the same places. In practice there's a complication: the Earth's equatorial bulge also shifts $\Omega$ a little every day, and the repeat condition has to allow for that ([perturbations](lesson:perturbations)).
-
-```problem
-id: latitude-on-orbit
-level: 1
-quick: true
-params:
-  inc: {range: [20, 120], step: 1}
-  u: {range: [20, 160], step: 5}
-derived:
-  s: sind(inc) * sind(u)
-  phi: asind(s)
-  lim: if(inc <= 90, inc, 180 - inc)
-prompts:
-  - |
-    A satellite on an orbit inclined at ${{inc}}°$ is ${{u}}°$ past its ascending node (argument of latitude $u = {{u}}°$). What is its geocentric latitude, in degrees?
-  - |
-    Find the latitude of the point beneath a spacecraft whose orbit has $i = {{inc}}°$, at the moment when its argument of latitude is ${{u}}°$.
-answer: phi
-unit: °
-abs: 0.3
-hints:
-  - $\sin\phi = \sin i \sin u$.
-solution: |
-  The latitude depends only on the tilt of the orbit and on how far round from the node the satellite has gone:
-
-  $$\sin\phi = \sin {{inc}}° \times \sin {{u}}° = {{s:4}} \quad\Longrightarrow\quad \phi = {{phi:3}}°$$
-
-  The track never goes beyond $\pm{{lim}}°$, which it reaches at $u = 90°$, a quarter of the way round from the node.
-```
 
 ```problem
 id: track-shift

@@ -209,7 +209,7 @@ solution: |
 
   $$\Delta\phi = \arctan\frac{f_o}{f_i} = \arctan\frac{ {{fo:2}} }{ {{fi:3}} } = \arctan({{k}}^{-1}) = {{lag:3}}^\circ$$
 
-  So a separation of ${{k}}\times$ costs ${{lag:2}}^\circ$ of the outer loop's phase margin.
+  So a separation of ${{k}}\times$ costs ${{lag:3}}^\circ$ of the outer loop's phase margin.
 ```
 
 ```problem
@@ -254,6 +254,38 @@ solution: |
   The software then has to sample ${{n}}$ times faster than that: ${{n}} \times {{fi:3}} = {{rate:3}}\,\text{Hz}$.
 
   Every rung multiplies the rate, and that's why attitude software runs at tens to hundreds of hertz while guidance gets by with a few hertz or less.
+```
+
+```problem
+id: margin-after-nesting
+level: 3
+params:
+  pm: {range: [50, 65], step: 5}
+  wo: {range: [0.5, 1.5], step: 0.1}
+  k: {choice: [3, 4, 5, 6]}
+  td: {range: [0.05, 0.25], step: 0.05}
+derived:
+  wi: k * wo
+  lag1: atand(wo / wi)
+  lag2: deg(wo * td)
+  left: pm - lag1 - lag2
+prompt: |
+  The test rocket's position loop was designed for a phase margin of ${{pm}}^\circ$ at a crossover of $\omega_o = {{wo:2}}\,\text{rad/s}$, assuming a perfect attitude loop and no delay. In reality the attitude loop is a first-order lag with bandwidth $\omega_i = {{wi:3}}\,\text{rad/s}$, and the guidance computer adds a pure delay of ${{td:2}}\,\text{s}$. What phase margin, in degrees, is actually left?
+answer: left
+unit: °
+hints:
+  - The attitude loop costs $\arctan(\omega_o/\omega_i)$ at crossover.
+  - A delay $\tau$ costs $\omega\tau$ radians of phase at frequency $\omega$ (see the [frequency-domain lesson](lesson:frequency-domain)). The delay doesn't change the gain at all and the lag changes it only slightly, so take the crossover to stay where it was.
+solution: |
+  The delay doesn't touch the gain at all, and the lag lowers it by only a few percent at this separation, so the crossover stays at $\omega_o$, near enough, and all we have to do is add up the phase each one takes there. The attitude loop costs $\arctan({{wo:2}}/{{wi:3}}) = {{lag1:3}}^\circ$.
+
+  The delay costs $\omega_o\tau = {{wo:2}} \times {{td:2}}\,\text{rad} = {{lag2:3}}^\circ$.
+
+  Subtract both from the margin the design started with:
+
+  $$\text{PM} = {{pm}} - {{lag1:3}} - {{lag2:3}} = {{left:3}}^\circ$$
+
+  The ideal design quietly assumed an infinitely fast inner loop. Checking what the real inner loop and the computing delay cost is part of every cascade design.
 ```
 
 ## Modes through a mission
@@ -302,38 +334,6 @@ Nothing in physics guarantees time-scale separation. It's a choice the designer 
 :::
 
 ```problem
-id: margin-after-nesting
-level: 3
-params:
-  pm: {range: [50, 65], step: 5}
-  wo: {range: [0.5, 1.5], step: 0.1}
-  k: {choice: [3, 4, 5, 6]}
-  td: {range: [0.05, 0.25], step: 0.05}
-derived:
-  wi: k * wo
-  lag1: atand(wo / wi)
-  lag2: deg(wo * td)
-  left: pm - lag1 - lag2
-prompt: |
-  The test rocket's position loop was designed for a phase margin of ${{pm}}^\circ$ at a crossover of $\omega_o = {{wo:2}}\,\text{rad/s}$, assuming a perfect attitude loop and no delay. In reality the attitude loop is a first-order lag with bandwidth $\omega_i = {{wi:3}}\,\text{rad/s}$, and the guidance computer adds a pure delay of ${{td:2}}\,\text{s}$. What phase margin, in degrees, is actually left?
-answer: left
-unit: °
-hints:
-  - The attitude loop costs $\arctan(\omega_o/\omega_i)$ at crossover.
-  - A delay $\tau$ costs $\omega\tau$ radians of phase at frequency $\omega$ (see the [frequency-domain lesson](lesson:frequency-domain)). The delay doesn't change the gain at all and the lag changes it only slightly, so take the crossover to stay where it was.
-solution: |
-  The delay doesn't touch the gain at all, and the lag lowers it by only a few percent at this separation, so the crossover stays at $\omega_o$, near enough, and all we have to do is add up the phase each one takes there. The attitude loop costs $\arctan({{wo:2}}/{{wi:3}}) = {{lag1:3}}^\circ$.
-
-  The delay costs $\omega_o\tau = {{wo:2}} \times {{td:2}}\,\text{rad} = {{lag2:3}}^\circ$.
-
-  Subtract both from the margin the design started with:
-
-  $$\text{PM} = {{pm}} - {{lag1:3}} - {{lag2:3}} = {{left:3}}^\circ$$
-
-  The ideal design quietly assumed an infinitely fast inner loop. Checking what the real inner loop and the computing delay cost is part of every cascade design.
-```
-
-```problem
 id: trace-an-engine-out
 type: self
 level: 2
@@ -349,5 +349,5 @@ solution: |
 
   Navigation responds continuously. The accelerometers report less acceleration than planned, and the navigation estimate stays accurate, because navigation measures what happens instead of predicting it. So the state it hands to guidance is still right.
 
-  Guidance responds over seconds to tens of seconds. In the atmosphere the open-loop program carries on, perhaps switched to an engine-out version. Once closed-loop guidance is active, it solves again from the true state with the lower thrust, which gives a longer burn and a different steering history, and it reaches the same orbit if the propellant margin allows. The state machine may also switch to an engine-out mode with revised targets. The [ascent-guidance lesson](lesson:ascent-guidance) has a figure where you can watch this happen.
+  Guidance responds over seconds to tens of seconds. In the atmosphere the open-loop program carries on, perhaps switched to an engine-out version. Once closed-loop guidance is active, it solves again from the true state with the lower thrust, which gives a longer burn and a different steering history, and it reaches the same orbit if the propellant margin allows. The state machine may also switch to an engine-out mode with revised targets. The figure in the [ascent-guidance lesson](lesson:ascent-guidance) shows the same solving again, for an upper stage that loses thrust.
 ```

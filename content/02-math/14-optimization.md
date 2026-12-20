@@ -244,7 +244,7 @@ derived:
 prompt: |
   The closed cylinder of volume $V$ with the least area has a Lagrange multiplier $\lambda = 2/r$ on its volume constraint (area per unit volume). For $V = {{V}}\,\text{m}^3$, use $\lambda$ to estimate how much the minimum surface area grows if the required volume goes up by ${{dV}}\,\text{m}^3$. Give the answer in m$^2$.
 answer: dA
-unit: m^2
+unit: m²
 hints:
   - The multiplier is the price of volume, so $\Delta A^* \approx \lambda\,\Delta V$.
   - You need $r$ to get $\lambda$, so find the optimal radius first.

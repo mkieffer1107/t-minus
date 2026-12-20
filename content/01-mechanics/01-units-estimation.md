@@ -149,7 +149,7 @@ hint: Multiply by the number of newtons in a pound-force to get newtons, then di
 solution: |
   Multiply by a fraction equal to 1 so that the lbf cancels:
 
-  $${{F}}\,\text{lbf} \times \frac{4.448\,\text{N}}{1\,\text{lbf}} = {{N:4}}\,\text{N} = {{kN:4}}\,\text{kN}$$
+  $${{F}}\,\text{lbf} \times \frac{4.44822\,\text{N}}{1\,\text{lbf}} = {{N:4}}\,\text{N} = {{kN:4}}\,\text{kN}$$
 ```
 
 ```problem
@@ -190,9 +190,9 @@ hints:
   - 1 lbm = 0.4536 kg and 1 lbf = 4.448 N. Convert both before you divide.
   - Then compare your answer with $F/\dot m$ worked out from the data-sheet numbers just as they are.
 solution: |
-  Convert both first. The thrust is ${{F}} \times 4.448 = {{Fn:4}}\,\text{N}$ and the flow is ${{mdot}} \times 0.4536 = {{mn:4}}\,\text{kg/s}$. Then
+  Convert both first. The thrust is ${{F}} \times 4.4482216 = {{Fn:.0f}}\,\text{N}$ and the flow is ${{mdot}} \times 0.45359237 = {{mn:.3f}}\,\text{kg/s}$. Then
 
-  $$I_{sp} = \frac{ {{Fn:4}} }{ {{mn:4}} \times 9.807} = {{isp:4}}\,\text{s}$$
+  $$I_{sp} = \frac{ {{Fn:.0f}} }{ {{mn:.3f}} \times 9.80665} = {{ratio:4}}\,\text{s}$$
 
   Now divide the data-sheet numbers as they stand: ${{F}}/{{mdot}} = {{ratio:4}}$. It's the same answer, because 1 lbf is the weight of 1 lbm and the conversion constants cancel. In US units, $I_{sp}$ is just the thrust in lbf divided by the flow in lbm/s.
 ```
@@ -212,9 +212,9 @@ answer: missing
 unit: N·s
 hint: Convert the true impulse to N·s first, then subtract the value the software assumed.
 solution: |
-  The true impulse is ${{J}} \times 4.448 = {{true:4}}\,\text{N·s}$, and the software wrote down ${{J}}\,\text{N·s}$, so
+  The true impulse is ${{J}} \times 4.44822 = {{true:.1f}}\,\text{N·s}$, and the software wrote down ${{J}}\,\text{N·s}$, so
 
-  $$\text{missing} = {{true:4}} - {{J}} = {{missing:4}}\,\text{N·s}$$
+  $$\text{missing} = {{true:.1f}} - {{J}} = {{missing:.1f}}\,\text{N·s}$$
 
   The logged value is too small by a factor of ${{factor:3}}$ every single time, and the error always has the same sign, so it never averages out. That's the Mars Climate Orbiter in miniature, and a unit check at the interface between two pieces of software is there to catch exactly this kind of systematic error.
 ```
@@ -240,11 +240,11 @@ Then the exhaust speed. Engines burning kerosene and oxygen get a specific impul
 
 Now the flow rate, which is what we're after. Each second the engines throw $\dot m$ kilograms of gas backward at $v_e$, giving it a momentum $\dot m v_e$, and the reaction to that push is the thrust. The [momentum lesson](lesson:momentum-impulse) makes the argument properly. So $F = \dot m v_e$, and a quick dimension check agrees: kg/s times m/s is kg·m/s², a newton. Turn it around for $\dot m$:
 
-$$\dot m = \frac{F}{v_e} \approx \frac{7.7\times10^{6}}{2.8\times10^{3}} \approx 2.7\times10^{3}\,\text{kg/s}$$
+$$\dot m = \frac{F}{v_e} \approx \frac{7.7\times10^{6}}{2.8\times10^{3}} \approx 2.8\times10^{3}\,\text{kg/s}$$
 
-That's about 2.7 metric tons every second, or 300 kg/s for each of the nine engines.
+That's about 2.8 metric tons every second, or 300 kg/s for each of the nine engines.
 
-Last, the check. At that rate the first stage's 411 t of propellant lasts about $411 / 2.7 \approx 150\,\text{s}$, and that's the two and a half minutes to MECO we saw in the [anatomy of a rocket](lesson:anatomy-of-a-rocket). Each input was good to perhaps 20%, so the answer is good to perhaps 30%, which is a long way better than a guess.
+Last, the check. At that rate the first stage's 411 t of propellant lasts about $411 / 2.8 \approx 150\,\text{s}$, and that's the two and a half minutes to MECO we saw in the [anatomy of a rocket](lesson:anatomy-of-a-rocket). Each input was good to perhaps 20%, so the answer is good to perhaps 30%, which is a long way better than a guess.
 :::
 
 That was a few lines of arithmetic, and it gave us the flow rate, its order of magnitude, and a check against the burn time. I'd do this on a whiteboard before opening a spreadsheet, every time, because once the spreadsheet gives you a number it's hard to doubt it.
@@ -280,18 +280,18 @@ hint: The volume is the mass divided by the density, and the length is that volu
 solution: |
   First the volume: ${{mp}} \times 1000\,\text{kg} / 1000\,\text{kg/m}^3 = {{V}}\,\text{m}^3$.
 
-  Then the area of the circle: $\pi ({{d}})^2/4 = {{area:3}}\,\text{m}^2$.
+  Then the area of the circle: $\pi ({{d}})^2/4 = {{area:5}}\,\text{m}^2$.
 
   The length is the volume spread over that area:
 
-  $$L = \frac{ {{V}} }{ {{area:3}} } = {{L:3}}\,\text{m}$$
+  $$L = \frac{ {{V}} }{ {{area:5}} } = {{L:3}}\,\text{m}$$
 ```
 
 ## How many figures to quote
 
 An estimate is honest about how precise it is, and a calculated result should be too. A number should carry the precision of the quantities it came from and no more, and the count of [[significant-figures]] is how we say what that precision is. If the thrust is known to three figures (845 kN) and the specific impulse to three (282 s), the flow rate is good to about three figures, not the eight a calculator will happily show you.
 
-In practice, carry two or three extra digits through the intermediate steps and round once, at the end. Quote an estimate to one or two figures: "about 2.7 t/s" is an honest statement, and "2,751.3 kg/s" isn't. Exact quantities don't limit the precision of a result at all. Those are the conversions that are definitions (1 inch is exactly 25.4 mm) and counts (nine engines).
+In practice, carry two or three extra digits through the intermediate steps and round once, at the end. Quote an estimate to one or two figures: "about 2.8 t/s" is an honest statement, and "2,751.3 kg/s" isn't. Exact quantities don't limit the precision of a result at all. Those are the conversions that are definitions (1 inch is exactly 25.4 mm) and counts (nine engines).
 
 Why fuss over this? Because a result that looks more precise than its inputs misleads whoever reads it, and they're likely to believe it.
 
@@ -306,7 +306,7 @@ rubric:
   - Does not quote the long string of digits from the spreadsheet.
   - The check uses round numbers, for example $\dot m \approx 1000\,\text{kN}/3.4\,\text{km/s} \approx 300\,\text{kg/s}$ and $108\,\text{t}/0.3\,\text{t/s} \approx 360\,\text{s}$.
 solution: |
-  The inputs have three significant figures each, so the answer deserves three: about $374\,\text{s}$, or roughly six minutes if you're saying it out loud. Printing every digit the spreadsheet produced claims a precision that nothing upstream supports.
+  The thrust and the specific impulse have three significant figures each (the propellant load has four, which doesn't help), so the answer deserves three: about $374\,\text{s}$, or roughly six minutes if you're saying it out loud. Printing every digit the spreadsheet produced claims a precision that nothing upstream supports.
 
   For the check, round everything. The exhaust speed is $v_e \approx 348 \times 9.8 \approx 3.4\,\text{km/s}$, so the flow is $\dot m \approx 981\,\text{kN} / 3.4\,\text{km/s} \approx 290\,\text{kg/s}$, and the propellant lasts $107{,}500/290 \approx 370\,\text{s}$. A result of 3,700 s or 37 s would fail that at once.
 ```

@@ -58,7 +58,7 @@ $$V = IR + k\omega$$
 
 Is it a coincidence that the same $k$ turned up in both facts? It isn't, and energy conservation shows why. The electrical power that flows into the back-EMF is the voltage times the current, $k\omega \cdot I$. It doesn't heat anything (the heating is the $I^2R$ in the resistance), so it has to come out as mechanical power, which is $\tau\omega$. Put $\tau = kI$ in and the two are the same thing, $kI\omega$. If the two constants were different, the motor would be making or losing energy from nowhere. In SI units, $k$ in V·s/rad is the same number as $k$ in N·m/A.
 
-I've left out the winding's inductance. It matters when we switch the motor on and off quickly, which we'll come to in the next section, but at a steady speed the current isn't changing and the inductance drops out.
+I've left out the winding's inductance. It matters when we switch the motor on and off quickly, which we'll come to when we get to drivers, but at a steady speed the current isn't changing and the inductance drops out.
 
 :::think
 At the instant a motor is connected, before it has started to turn, $\omega = 0$. What current does it draw? Why does that matter more than the current printed as "running current"?
@@ -330,7 +330,7 @@ id: brownout-diagnosis
 type: self
 level: 2
 prompt: |
-  A flight computer and a TVC servo run from the same pack of four AA cells. The computer resets every time the servo makes a large, fast move, but never while the servo sits still. Explain what is happening electrically, and give two changes that would fix it.
+  A flight computer and a gimbal servo run from the same pack of four AA cells. The computer resets every time the servo makes a large, fast move, but never while the servo sits still. Explain what is happening electrically, and give two changes that would fix it.
 rubric:
   - A large fast move draws close to stall current, because the motor starts from rest with little back-EMF
   - That current through the pack's internal resistance and the wiring makes the shared supply dip

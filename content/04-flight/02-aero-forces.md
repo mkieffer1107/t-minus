@@ -95,6 +95,7 @@ params:
   v: {range: [100, 600], step: 25}
 derived:
   q: 0.5 * rho * v^2 / 1000
+  qPa: 0.5 * rho * v^2
 prompts:
   - |
     A rocket is moving at ${{v}}\,\text{m/s}$ through air of density ${{rho}}\,\text{kg/m}^3$. What is the dynamic pressure?
@@ -106,7 +107,7 @@ hint: $q = \tfrac12\rho v^2$ comes out in pascals. Divide by 1000 to get kilopas
 solution: |
   Half the density times the speed squared gives pascals, and dividing by 1000 turns them into kilopascals:
 
-  $$q = \tfrac12 \rho v^2 = \tfrac12 \times {{rho}} \times {{v}}^2 = {{q:3}}\,\text{kPa}$$
+  $$q = \tfrac12 \rho v^2 = \tfrac12 \times {{rho}} \times {{v}}^2 = {{qPa}}\,\text{Pa} = {{q:3}}\,\text{kPa}$$
 ```
 
 ## Drag and lift
@@ -172,9 +173,9 @@ answer: D
 unit: kN
 hint: The reference area is the circle $\pi d^2/4$. With $q$ in kPa and the area in m², the force comes out in kN.
 solution: |
-  The coefficient is referred to the body cross-section, so the reference area is the circle $A = \pi d^2/4 = \pi \times {{d}}^2/4 = {{A:3}}\,\text{m}^2$. Leave $q$ in kilopascals and the force comes out in kilonewtons:
+  The coefficient is referred to the body cross-section, so the reference area is the circle $A = \pi d^2/4 = \pi \times {{d}}^2/4 = {{A:5}}\,\text{m}^2$. Leave $q$ in kilopascals and the force comes out in kilonewtons:
 
-  $$D = C_D\,q\,A = {{Cd}} \times {{q}} \times {{A:3}} = {{D:3}}\,\text{kN}$$
+  $$D = C_D\,q\,A = {{Cd}} \times {{q}} \times {{A:5}} = {{D:3}}\,\text{kN}$$
 ```
 
 ## What the coefficients conceal
@@ -239,7 +240,7 @@ rubric:
   - The force is $C_D\,q\,A$, so the areas (and the dynamic pressure) are needed to compare actual drag
   - $C_D$ is not a constant. It depends on Mach number, angle of attack and (weakly, for rockets) Reynolds number, so the flight condition it was quoted for must be known
 solution: |
-  A drag coefficient means something only together with its reference area. The rocket's was divided by its body cross-section (about 10 m² for a Falcon 9), and the airliner's by its wing area (several hundred square meters). The force is $C_D\,q\,A$, so at the same $q$ it's the airliner, with thirty or forty times the reference area, that has the larger drag.
+  A drag coefficient means something only together with its reference area, so the first thing to ask of any $C_D$ is which area it was divided by. A rocket's is divided by its body cross-section (about 10 m² for a Falcon 9), and an airliner's by its wing area (several hundred square meters). The force is $C_D\,q\,A$, so to get a drag we need that area and the dynamic pressure too. Set a rocket with $C_D = 0.30$ beside an airliner with $C_D = 0.03$ at the same $q$, and it's the airliner, with thirty or forty times the reference area, that has the larger drag.
 
   We'd also want to know the flight condition. $C_D$ changes with Mach number (for a rocket it roughly doubles near Mach 1) and with angle of attack, so a single value is good only near the speed and attitude at which it was measured.
 ```
@@ -396,13 +397,13 @@ hints:
   - $\beta = m/(C_D A)$ with $m$ in kilograms and $A = \pi d^2/4$.
   - The deceleration is $q/\beta$, with $q$ in pascals. Divide by 9.81 to get it in $g$.
 solution: |
-  Start with the cross-section, $A = \pi \times {{d}}^2/4 = {{A:3}}\,\text{m}^2$. The ballistic coefficient is the mass, in kilograms, over $C_D A$:
+  Start with the cross-section, $A = \pi \times {{d}}^2/4 = {{A:6}}\,\text{m}^2$. The ballistic coefficient is the mass, in kilograms, over $C_D A$:
 
-  $$\beta = \frac{m}{C_D A} = \frac{ {{m}}{,}000 }{ {{Cd}} \times {{A:3}} } = {{beta:3}}\,\text{kg/m}^2$$
+  $$\beta = \frac{m}{C_D A} = \frac{ {{m}}{,}000 }{ {{Cd}} \times {{A:6}} } = {{beta:4}}\,\text{kg/m}^2$$
 
   The drag deceleration is the dynamic pressure, in pascals, over $\beta$, and dividing by 9.81 puts it in $g$:
 
-  $$a_{\text{drag}} = \frac{q}{\beta} = \frac{ {{q}}{,}000 }{ {{beta:3}} } = {{a:3}}\,\text{m/s}^2 = {{ag:3}}\,g$$
+  $$a_{\text{drag}} = \frac{q}{\beta} = \frac{ {{q}}{,}000 }{ {{beta:6}} } = {{a:4}}\,\text{m/s}^2 = {{ag:3}}\,g$$
 ```
 
 ```problem
@@ -444,11 +445,11 @@ hints:
 solution: |
   We want the air density at which the terminal velocity is ${{vs}}\,\text{m/s}$. From $\tfrac12\rho v_t^2 = \beta g$,
 
-  $$\rho = \frac{2\beta g}{v_t^2} = \frac{2 \times {{beta}} \times 9.81}{ {{vs}}^2 } = {{rho:3}}\,\text{kg/m}^3$$
+  $$\rho = \frac{2\beta g}{v_t^2} = \frac{2 \times {{beta}} \times 9.81}{ {{vs}}^2 } = {{rho:5}}\,\text{kg/m}^3$$
 
   Now find the altitude where the air is that dense. Divide $\rho = \rho_0 e^{-h/H}$ by $\rho_0$, take the logarithm, and solve for $h$:
 
-  $$h = H \ln\frac{\rho_0}{\rho} = {{H}} \times \ln\frac{1.225}{ {{rho:3}} } = {{h:3}}\,\text{km}$$
+  $$h = H \ln\frac{\rho_0}{\rho} = {{H}} \times \ln\frac{1.225}{ {{rho:5}} } = {{h:3}}\,\text{km}$$
 
   Above this altitude the air is too thin to hold the stage below the speed of sound. So a returning booster stays supersonic until it's deep in the lower atmosphere, and its grid fins have to work on both sides of Mach 1.
 ```

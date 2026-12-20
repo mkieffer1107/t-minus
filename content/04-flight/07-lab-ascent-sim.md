@@ -28,7 +28,7 @@ The missing kilometers per second don't all go to one place. Gravity takes some 
 
 The rocket in the lab is a two-stage vehicle modeled on the Falcon 9, with the course's reference figures for its masses and engines. I've kept the physics as small as I could while still getting the losses right. The rocket is a point mass moving in a vertical plane, over a round Earth that doesn't rotate. The air is the standard atmosphere of [the atmosphere lesson](lesson:atmosphere), and the drag coefficient rises through Mach 1 and falls again, as a real one does.
 
-The engines feel the air too. The first stage's thrust is its vacuum thrust less the [[pressure-thrust]] deficit, $F = F_{vac} - p\,A_e$, where $p$ is the air pressure outside and $A_e$ is the nozzle's exit area. So the thrust grows as the rocket climbs out of the atmosphere, from 7.6 MN on the pad to 8.2 MN in vacuum, as we saw in [the thrust lesson](lesson:thrust).
+The engines feel the air too. The first stage's thrust is its vacuum thrust less the [[pressure-thrust]] deficit, $F = F_{vac} - p\,A_e$, where $p$ is the air pressure outside and $A_e$ is the nozzle's exit area. So the thrust grows as the rocket climbs out of the atmosphere, as we saw for a single Merlin (845 kN to 914 kN) in [the thrust lesson](lesson:thrust). For the nine engines together it goes from 7.6 MN on the pad to 8.2 MN in vacuum.
 
 You don't fly the rocket by hand. What you do is design a steering program, a handful of numbers that say where the rocket points and when, and the whole flight is recomputed every time you change one of them. These are the controls:
 
@@ -97,7 +97,7 @@ derived:
   tb: mp * 1000 / mdot
   loss: g0 * tb
 prompt: |
-  A first stage carries ${{mp}}\,\text{t}$ of propellant, and its engines give ${{F}}\,\text{kN}$ of vacuum thrust at $I_{sp} = {{isp}}\,\text{s}$, at full throttle throughout. Predict its gravity loss if it flew straight up for the whole burn, taking $g = g_0$. (For the lab's rocket, you can check the method against the stage-1 gravity column with the pitch kick at 0°.)
+  A first stage carries ${{mp}}\,\text{t}$ of propellant, and its engines give ${{F}}\,\text{kN}$ of vacuum thrust at $I_{sp} = {{isp}}\,\text{s}$, at full throttle throughout. Predict its gravity loss if it flew straight up for the whole burn, taking $g = g_0$. (For the lab's rocket, you can check the method against the ledger's stage-1 gravity loss with the pitch kick at 0°.)
 answer: loss
 unit: m/s
 hints:
@@ -187,9 +187,9 @@ That isn't free. The rocket spends more time in denser air, which means a little
 ::::step[Cut the losses]{auto="low-losses"}
 Bring the total losses below **1,600 m/s** while still reaching orbit with a payload of at least 15 t.
 
-Change one control at a time, so you can see what each one does. Start with a slightly larger kick, around $3°$. The perigee drops below the ground, so that alone won't do. You have to recover the height with the upper stage, by making it hold its nose up for longer. Either lengthen the level-off time to about 400 s and leave $\theta_2$ near $28°$, or lengthen it to about 350 s and raise $\theta_2$ to between $31°$ and $35°$. The window is narrow either way: at 400 s a $\theta_2$ above about $30°$ overshoots, and the perigee drops again. Raising $\theta_2$ on its own does recover the perigee, but it doesn't quite bring the losses under 1,600 m/s. As you go, watch the gravity column fall and the steering column rise.
+Change one control at a time, so you can see what each one does. Start with a slightly larger kick, around $3°$. The perigee drops below the ground, so that alone won't do. You have to recover the height with the upper stage, by making it hold its nose up for longer. Either lengthen the level-off time to about 400 s and leave $\theta_2$ near $28°$, or lengthen it to about 350 s and raise $\theta_2$ to between $31°$ and $35°$. The window is narrow either way: at 400 s a $\theta_2$ of about $30°$ or more overshoots, and the perigee drops again. Raising $\theta_2$ on its own does recover the perigee, but it doesn't quite bring the losses under 1,600 m/s. As you go, watch the gravity loss fall and the steering loss rise.
 
-Try the Max-Q throttle-down as well. It lowers the peak dynamic pressure by about 2 kPa, but the first stage then burns for longer. Guess which way the gravity loss will go, and then see whether it does.
+Try the Max-Q throttle-down as well. It lowers the peak dynamic pressure by 2 to 5 kPa, depending on the design, but the first stage then burns for longer. Guess which way the gravity loss will go, and then see whether it does. It will probably also cost your design its orbit, so switch it off again before you go on.
 ::::
 
 ```problem
@@ -215,7 +215,7 @@ solution: |
 
   $$\Delta v_{grav} \approx g\,t \sin\bar\gamma = {{g:3}} \times {{t}} \times \sin {{gam}}° = {{loss:3}}\,\text{m/s}$$
 
-  Compare that with the first stage's loss of roughly 1 km/s. The upper stage burns more than twice as long, but it's flying nearly level, so it pays far less. This is why a good ascent does most of its climbing early, while the speed is still low.
+  Compare that with the first stage's loss of roughly 1 km/s. The upper stage burns about twice as long or more, but it's flying nearly level, so it pays far less. This is why a good ascent does most of its climbing early, while the speed is still low.
 ```
 
 ## Look at every design at once
@@ -225,7 +225,7 @@ So far you've tried designs one at a time. Below the ledger, the lab flies all 3
 
 First find the green band of orbits. It's a narrow diagonal, and you already know why from the last step: a larger kick needs a steeper upper stage to recover the height it didn't gain. Then switch the coloring to **Losses** and find the cheapest corner of the band.
 
-Now change the payload to 5 t and then to 20 t, and watch the band move and shrink. At 20 t only a handful of cells still reach orbit, and by 22 t (with the level-off at 300 s) none do. That's this rocket's capacity to this orbit without help from the Earth's rotation. Notice also that a design tuned for one payload misses orbit with another, which is one reason real rockets use closed-loop guidance ([ascent guidance](lesson:ascent-guidance)).
+Now change the payload to 5 t and then to 20 t, and watch the band move and shrink. With the level-off at 300 s, only a handful of cells still reach orbit at 20 t, and by 22 t none do. That's this rocket's capacity to this orbit without help from the Earth's rotation. Notice also that a design tuned for one payload misses orbit with another, which is one reason real rockets use closed-loop guidance ([ascent guidance](lesson:ascent-guidance)).
 
 Click a cell to fly that design. Check off this step when you've found the low-loss edge of the band.
 ::::
@@ -249,7 +249,7 @@ derived:
   dvB: 311 * g0 * ln(a1n / b1n) + 348 * g0 * ln(a2n / b2n)
   lost: dvA - dvB
 prompt: |
-  The lab's rocket carries ${{ml}}\,\text{t}$ of payload. By how much does its total ideal $\Delta v$ (both stages burned to depletion) fall if ${{dm}}\,\text{t}$ more is added? Stage 1: 411 t propellant, 25.6 t dry, 311 s. Stage 2: 107.5 t propellant, 4 t dry, 348 s. (In the lab, "ideal + unused" in the ledger is this total.)
+  The lab's rocket carries ${{ml}}\,\text{t}$ of payload. By how much does its total ideal $\Delta v$ (both stages burned to depletion) fall if ${{dm}}\,\text{t}$ more is added? Stage 1: 411 t propellant, 25.6 t dry, 311 s. Stage 2: 107.5 t propellant, 4 t dry, 348 s. (In the lab this total is the whole of the ledger's "supplied" bar, faint end included. In numbers, it's the Total of the table's "Ideal Δv" row plus the "m/s more" that the note under the table gives for the unused upper-stage propellant.)
 answer: lost
 unit: m/s
 hints:
@@ -258,17 +258,17 @@ hints:
 solution: |
   The total is the rocket equation applied to each stage and added up, $\Delta v = v_{e1}\ln(m_0/m_f)_1 + v_{e2}\ln(m_0/m_f)_2$, with exhaust velocities $311 \times 9.807 = 3050\,\text{m/s}$ and $348 \times 9.807 = 3413\,\text{m/s}$. Before the change, stage 1 runs from ${{a1}}$ to ${{b1}}\,\text{t}$ and stage 2 from ${{a2}}$ to ${{b2}}\,\text{t}$:
 
-  $$\Delta v = 3050\ln\frac{ {{a1}} }{ {{b1}} } + 3413\ln\frac{ {{a2}} }{ {{b2}} } = {{dvA}}\,\text{m/s}$$
+  $$\Delta v = 3050\ln\frac{ {{a1}} }{ {{b1}} } + 3413\ln\frac{ {{a2}} }{ {{b2}} } = {{dvA:int}}\,\text{m/s}$$
 
   The extra payload rides the whole way, so it adds ${{dm}}\,\text{t}$ to every one of those four masses:
 
-  $$\Delta v' = 3050\ln\frac{ {{a1n}} }{ {{b1n}} } + 3413\ln\frac{ {{a2n}} }{ {{b2n}} } = {{dvB}}\,\text{m/s}$$
+  $$\Delta v' = 3050\ln\frac{ {{a1n}} }{ {{b1n}} } + 3413\ln\frac{ {{a2n}} }{ {{b2n}} } = {{dvB:int}}\,\text{m/s}$$
 
-  The rocket loses ${{lost}}\,\text{m/s}$. Look at where it loses it. A metric ton added at the top costs far more Δv than a metric ton added to the first stage would, because it sits in the small burnout mass of the upper stage, where it changes the mass ratio a lot. This is the leverage that [staging](lesson:staging) provides, working in reverse for payload.
+  The rocket loses ${{lost:int}}\,\text{m/s}$. Look at where it loses it. A metric ton added at the top costs far more Δv than a metric ton added to the first stage would, because it sits in the small burnout mass of the upper stage, where it changes the mass ratio a lot. This is the leverage that [staging](lesson:staging) provides, working in reverse for payload.
 ```
 
 ::::step[Let the optimizer try]{auto="optimised"}
-Start from your best design and press **Optimize from here**. The optimizer is a Nelder-Mead search. It flies a few hundred variations of your four steering controls (it leaves the payload and the throttle alone), always moving toward lower total losses while keeping the perigee above 150 km. It never computes a derivative. All it does is compare one flight with another.
+Start from your best design and press **Optimize from here**. The optimizer is a Nelder–Mead search. It flies a few hundred variations of your four steering controls (it leaves the payload and the throttle alone), always moving toward lower total losses while keeping the perigee above 150 km. It never computes a derivative. All it does is compare one flight with another.
 
 Compare its answer with yours. For a 15 t payload it finds total losses of about 1.48 km/s, and so a total ideal Δv of about 9.44 km/s, which looks very close to the course figure. Remember, though, that the course's 9.4 km/s already has the Earth's rotation taken off and this one doesn't, so like for like the optimizer is doing about 0.3 km/s better than the budget. (If your design already sits at that minimum, it says so and leaves the design unchanged.) Before you take its answer, though, look closely at the orbit it ends in.
 ::::

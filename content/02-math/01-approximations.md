@@ -21,7 +21,7 @@ notes: "Opening: g(h) ~ g0 (1 - 2h/R); a gimbal angle of 5°, where sin δ ≈ �
   problems for linearizations."
 ---
 
-A small rocket can steer by swiveling its engine. Tilt a $30\,\text{kN}$ engine through an angle $\delta$ and its thrust picks up a sideways component, $F\sin\delta$, and that sideways push is what turns the vehicle. But look at the equations of the control engineer who designs the steering and you won't find a sine anywhere. They'll have written $F\delta$. At $\delta = 5^\circ$ the two differ by 0.13%, and the engineer knows that. Ask the same person how gravity weakens as you climb to an altitude $h$ and you won't get the inverse-square law either. You'll get $g \approx g_0\,(1 - 2h/R)$, which is a straight line.
+A small rocket can steer by swiveling its engine. Tilt a $30\,\text{kN}$ engine through an angle $\delta$ and its thrust picks up a sideways component, $F\sin\delta$, and that sideways push is what turns the vehicle. But look at the equations of the control engineer who designs the steering and you won't find a sine anywhere. They'll have written $F\delta$. At $\delta = 5^\circ$ the two differ by 0.13%, and the engineer knows that. Ask the same person how gravity weakens as you climb to an altitude $h$ and you won't get the inverse-square law either. You'll get $g \approx g_\text{surface}\,(1 - 2h/R)$, which is a straight line.
 
 Nobody is being sloppy. Each of these swaps gives up a fraction of a percent of accuracy, and in return a problem you couldn't do with a pencil becomes one you can. A great many of the formulas engineers design with, in control, in structures, in orbits, started out as an awkward curve that somebody replaced by a straight line near the point they cared about. And notice that the engineer could put a number on the price, 0.13%. That number comes out of the same mathematics that justifies the swap, and by the middle of this lesson you'll be able to get it in your head.
 
@@ -44,20 +44,20 @@ Gravity at altitude $h$ above a planet of radius $R$ is
 
 $$g(h) = \frac{\mu}{(R+h)^2}$$
 
-where $\mu$ is a constant of the planet, its [[gravitational-parameter|gravitational parameter]], and $g_0 = \mu/R^2$ is the value at the surface (both from [the gravitation lesson](lesson:gravitation)). Linearize $g(h)$ about the surface, $h = 0$. The tangent-line formula wants two things from you: $g(0)$ and $g'(0)$.
+where $\mu$ is a constant of the planet, its [[gravitational-parameter|gravitational parameter]], and $g_\text{surface} = \mu/R^2$ is the value at the surface (both from [the gravitation lesson](lesson:gravitation)). Linearize $g(h)$ about the surface, $h = 0$. The tangent-line formula wants two things from you: $g(0)$ and $g'(0)$.
 
 ---
 
-The first is just $g_0$. For the slope, differentiate, bringing the power of $-2$ down in front: $g'(h) = -2\mu/(R+h)^3$. At the surface that's $g'(0) = -2\mu/R^3$, and since $\mu/R^2$ is $g_0$ with one factor of $R$ left over, $g'(0) = -2g_0/R$. Put both into the tangent line:
+The first is just $g_\text{surface}$. For the slope, differentiate, bringing the power of $-2$ down in front: $g'(h) = -2\mu/(R+h)^3$. At the surface that's $g'(0) = -2\mu/R^3$, and since $\mu/R^2$ is $g_\text{surface}$ with one factor of $R$ left over, $g'(0) = -2g_\text{surface}/R$. Put both into the tangent line:
 
-$$g(h) \approx g_0 - \frac{2g_0}{R}\,h = g_0\left(1 - \frac{2h}{R}\right)$$
+$$g(h) \approx g_\text{surface} - \frac{2g_\text{surface}}{R}\,h = g_\text{surface}\left(1 - \frac{2h}{R}\right)$$
 
 That's the engineer's formula. In words, climb by 1% of the planet's radius and gravity drops by 2%. For the Earth, 1% of the radius is 64 km.
 :::
 
 How good is the line? Here it is against the exact inverse-square value for the Earth ($R = 6{,}371\,\text{km}$):
 
-| Altitude $h$ | Exact $g/g_0$ | Linear $1 - 2h/R$ | Error |
+| Altitude $h$ | Exact $g/g_\text{surface}$ | Linear $1 - 2h/R$ | Error |
 |---|:--:|:--:|:--:|
 | 10 km (airliner) | 0.99687 | 0.99686 | −0.001% |
 | 100 km (edge of space) | 0.9693 | 0.9686 | −0.07% |
@@ -177,15 +177,15 @@ $$\text{error} \approx \tfrac12 f''(a)\,(x-a)^2$$
 The error grows with the **square** of the distance from the operating point, so halving the distance divides the error by four. It's also proportional to the curvature $f''(a)$: a nearly straight function is well approximated over a wide range, a sharply curved one only over a narrow range.
 :::
 
-We can test this on the gravity line, because we've already compared that against the truth. The line was $g \approx g_0\,(1 - 2h/R)$, which came from the slope $g'(h) = -2\mu/(R+h)^3$. Differentiate once more, bringing the $-3$ down:
+We can test this on the gravity line, because we've already compared that against the truth. The line was $g \approx g_\text{surface}\,(1 - 2h/R)$, which came from the slope $g'(h) = -2\mu/(R+h)^3$. Differentiate once more, bringing the $-3$ down:
 
-$$g''(h) = \frac{6\mu}{(R+h)^4} \qquad\Longrightarrow\qquad g''(0) = \frac{6\mu}{R^4} = \frac{6g_0}{R^2}$$
+$$g''(h) = \frac{6\mu}{(R+h)^4} \qquad\Longrightarrow\qquad g''(0) = \frac{6\mu}{R^4} = \frac{6g_\text{surface}}{R^2}$$
 
 So the predicted error of the straight line is
 
-$$\tfrac12 \cdot \frac{6g_0}{R^2} \cdot h^2 = 3g_0\left(\frac{h}{R}\right)^2$$
+$$\tfrac12 \cdot \frac{6g_\text{surface}}{R^2} \cdot h^2 = 3g_\text{surface}\left(\frac{h}{R}\right)^2$$
 
-At 400 km, $h/R = 0.063$, and $3 \times 0.063^2$ is about $0.012$, so the line should be low by about $0.012\,g_0$. In the table the exact value was 0.8853 and the line gave 0.8744, a gap of $0.011\,g_0$. We predicted that from one extra derivative, without ever working out the exact value. The small bit left over is the next term of the series, smaller again by a factor of about $h/R$.
+At 400 km, $h/R = 0.063$, and $3 \times 0.063^2$ is about $0.012$, so the line should be low by about $0.012\,g_\text{surface}$. In the table the exact value was 0.8853 and the line gave 0.8744, a gap of $0.011\,g_\text{surface}$. We predicted that from one extra derivative, without ever working out the exact value. The small bit left over is the next term of the series, smaller again by a factor of about $h/R$.
 
 Even the sign comes out right. $g''$ is positive, so the inverse-square curve bends upward and lies above its tangent everywhere, and that's why every error in the table is negative.
 
@@ -249,6 +249,31 @@ solution: |
   To first order the velocity change is $v_e x$, the exhaust velocity times the fraction of the mass thrown away. The second-order term says the true value is a little bigger than that, by a relative amount $x/2$.
 ```
 
+```problem
+id: small-angle-limit
+level: 2
+params:
+  p: {choice: [0.1, 0.2, 0.5, 1, 2]}
+derived:
+  trad: sqrt(6 * p / 100)
+  ang: deg(trad)
+prompt: |
+  We're willing to accept an error of ${{p}}\,\%$ in $\sin\theta \approx \theta$. Using the first neglected term of the series, up to what angle (in degrees) can the approximation be used?
+answer: ang
+unit: "°"
+hints:
+  - The series is $\sin\theta = \theta - \theta^3/6 + \dots$, so keeping only $\theta$ makes a relative error of about $\theta^2/6$.
+  - Solve $\theta^2/6 = {{p}}/100$ for $\theta$ in radians, then convert to degrees.
+solution: |
+  Keeping only the first term of $\sin\theta = \theta - \theta^3/6 + \dots$ leaves out $\theta^3/6$, which is a fraction $\theta^2/6$ of the $\theta$ we kept. Set that fraction equal to the error we're willing to accept and solve for $\theta$:
+
+  $$\frac{\theta^2}{6} = \frac{ {{p}} }{100} \qquad\Longrightarrow\qquad \theta = \sqrt{\frac{6 \times {{p}} }{100}} = {{trad:3}}\,\text{rad}$$
+
+  In degrees, $\theta = {{trad:3}} \times 180^\circ/\pi = {{ang:3}}^\circ$.
+
+  Because of the square root, tightening the tolerance tenfold shrinks the usable angle only by a factor of about three.
+```
+
 ## Standard small-quantity approximations
 
 Most of the time we don't build a series from scratch. We reach for one of a few standard results, each good when its small quantity, $\theta$ or $x$, is much less than 1. The last column is what each one throws away, and by the rule of the last section that's also roughly its error.
@@ -283,21 +308,21 @@ Sine leaves zero with a slope of 1, and cosine leaves it with a slope of zero. S
 :::
 
 :::example[One kilometer higher]
-A satellite is in a circular orbit 400 km up. The orbit's radius is about $a = 6{,}780\,\text{km}$ and its period about $T = 5{,}556\,\text{s}$ (92.6 minutes). The period depends on the radius as $T = 2\pi\sqrt{a^3/\mu}$.
+A satellite is in a circular orbit 400 km up. The orbit's radius is $a = 6{,}371 + 400 = 6{,}771\,\text{km}$ and its period about $T = 5{,}545\,\text{s}$ (92.4 minutes). The period depends on the radius as $T = 2\pi\sqrt{a^3/\mu}$.
 
 By how much does the period change if the orbit is raised by 1 km? Find it without evaluating the square root a second time.
 
 ---
 
-You could work out $T$ again for 6,781 km and subtract. But the change is going to be tiny next to $T$ itself, and subtracting two nearly equal numbers is the quickest way to lose all your digits. This is just what the percentage rule is for.
+You could work out $T$ again for 6,772 km and subtract. But the change is going to be tiny next to $T$ itself, and subtracting two nearly equal numbers is the quickest way to lose all your digits. This is just what the percentage rule is for.
 
 Everything in the formula except $a$ is a constant, so $T \propto a^{3/2}$, a power law with $n = 3/2$. The rule says the fractional change in $T$ is $3/2$ times the fractional change in $a$:
 
-$$\frac{\Delta T}{T} \approx \frac32\,\frac{\Delta a}{a} = \frac32 \times \frac{1}{6{,}780} = 2.21\times10^{-4}$$
+$$\frac{\Delta T}{T} \approx \frac32\,\frac{\Delta a}{a} = \frac32 \times \frac{1}{6{,}771} = 2.22\times10^{-4}$$
 
 To turn that fraction into seconds, multiply by the period:
 
-$$\Delta T \approx 2.21\times10^{-4} \times 5{,}556\,\text{s} = 1.23\,\text{s}$$
+$$\Delta T \approx 2.22\times10^{-4} \times 5{,}545\,\text{s} = 1.23\,\text{s}$$
 
 How much did the approximation cost us? The small quantity is $\Delta a/a = 1.5\times10^{-4}$, and the neglected term is of the order of its square, about $10^{-8}$, far below anything that matters. Had we computed $T$ twice and subtracted, we'd have needed eight-digit arithmetic to find the same 1.23 s.
 
@@ -364,6 +389,25 @@ solution: |
   That's between 1.2 and 1.3 s for every kilometer, anywhere in low Earth orbit.
 ```
 
+```problem
+id: steering-is-cheap
+type: self
+level: 2
+prompts:
+  - |
+    A colleague is worried that gimbaling the engine by $6^\circ$ to steer "throws away thrust". Using the first terms of the series for $\sin\delta$ and $\cos\delta$, explain in a few sentences, with rough numbers, why steering at small angles costs almost nothing.
+  - |
+    At a gimbal angle of $6^\circ$, roughly what fraction of the thrust acts sideways, and roughly what fraction of the axial thrust is lost? Explain, using the series for sine and cosine, why the two numbers are so different.
+rubric:
+  - The sideways force is first order in the angle, $F\sin\delta \approx F\delta$, about 10% of $F$ at $6^\circ \approx 0.105\,\text{rad}$
+  - The axial loss is second order, $F(1-\cos\delta) \approx F\delta^2/2$, about 0.5% of $F$
+  - The reason is that cosine has zero slope at $\delta = 0$ while sine has slope 1
+solution: |
+  First the angle in radians: $6^\circ = 0.105$. The steering force is $F\sin\delta \approx F\delta = 0.105\,F$, about 10% of the thrust. The axial thrust is $F\cos\delta \approx F\,(1 - \delta^2/2)$, so what's lost is $\delta^2/2 = 0.0055$, about half a percent.
+
+  The two numbers are of different orders. Sine leaves zero with slope 1, so the side force grows in proportion to the angle. Cosine has zero slope at zero, so its first-order term vanishes and the loss only shows up at second order, as the square of a number that was already small. So a small gimbal angle gives a useful steering force for a negligible loss of forward thrust.
+```
+
 ## When an approximation can be trusted
 
 An approximation is a tool with a tolerance, and before you lean on one there are three things to ask of it.
@@ -387,7 +431,7 @@ We linearized $g(h)$ about the surface, and the table showed an error of 1.2% at
 
 The error grows as the square of the distance from the operating point, and nothing else in that term changes. Half the distance should give a quarter of the error, about 0.3%.
 
-Now check it directly. At 200 km the exact ratio $g/g_0$ is 0.9401 and the straight line gives 0.9372, which is low by 0.30%.
+Now check it directly. At 200 km the exact ratio $g/g_\text{surface}$ is 0.9401 and the straight line gives 0.9372, which is low by 0.30%.
 :::
 
 Engineers put up with these errors because linear problems can be solved. Solutions of linear equations can be added together, scaled, and taken apart into simple pieces, and the lessons that follow, on [differential equations](lesson:first-order-odes), [eigenvalues](lesson:eigenvalues) and later transfer functions, are the methods for doing that. So the usual routine runs like this: linearize about an operating point, design with the linear tools, and then test the design against the full nonlinear model in a [simulation](lesson:numerical-integration), to make sure nothing was lost in the swap. We'll do exactly that to a whole rocket in [Linearizing Nonlinear Systems](lesson:nonlinear-linearization).
@@ -399,50 +443,6 @@ Engineers put up with these errors because linear problems can be solved. Soluti
 - The standard approximations, with angles in radians: $\sin\theta \approx \theta$, $\cos\theta \approx 1 - \theta^2/2$, $(1+x)^n \approx 1 + nx$, $e^x \approx 1 + x$, $\ln(1+x) \approx x$.
 - A first-order approximation can be trusted when its neglected term is small compared with the other uncertainties. It fails far from the operating point, where the slope is zero, and at kinks and limits.
 :::
-
-```problem
-id: small-angle-limit
-level: 2
-params:
-  p: {choice: [0.1, 0.2, 0.5, 1, 2]}
-derived:
-  trad: sqrt(6 * p / 100)
-  ang: deg(trad)
-prompt: |
-  We're willing to accept an error of ${{p}}\,\%$ in $\sin\theta \approx \theta$. Using the first neglected term of the series, up to what angle (in degrees) can the approximation be used?
-answer: ang
-unit: "°"
-hints:
-  - The series is $\sin\theta = \theta - \theta^3/6 + \dots$, so keeping only $\theta$ makes a relative error of about $\theta^2/6$.
-  - Solve $\theta^2/6 = {{p}}/100$ for $\theta$ in radians, then convert to degrees.
-solution: |
-  Keeping only the first term of $\sin\theta = \theta - \theta^3/6 + \dots$ leaves out $\theta^3/6$, which is a fraction $\theta^2/6$ of the $\theta$ we kept. Set that fraction equal to the error we're willing to accept and solve for $\theta$:
-
-  $$\frac{\theta^2}{6} = \frac{ {{p}} }{100} \qquad\Longrightarrow\qquad \theta = \sqrt{\frac{6 \times {{p}} }{100}} = {{trad:3}}\,\text{rad}$$
-
-  In degrees, $\theta = {{trad:3}} \times 180^\circ/\pi = {{ang:3}}^\circ$.
-
-  Because of the square root, tightening the tolerance tenfold shrinks the usable angle only by a factor of about three.
-```
-
-```problem
-id: steering-is-cheap
-type: self
-level: 2
-prompts:
-  - |
-    A colleague is worried that gimbaling the engine by $6^\circ$ to steer "throws away thrust". Using the first terms of the series for $\sin\delta$ and $\cos\delta$, explain in a few sentences, with rough numbers, why steering at small angles costs almost nothing.
-  - |
-    At a gimbal angle of $6^\circ$, roughly what fraction of the thrust acts sideways, and roughly what fraction of the axial thrust is lost? Explain, using the series for sine and cosine, why the two numbers are so different.
-rubric:
-  - The sideways force is first order in the angle, $F\sin\delta \approx F\delta$, about 10% of $F$ at $6^\circ \approx 0.105\,\text{rad}$
-  - The axial loss is second order, $F(1-\cos\delta) \approx F\delta^2/2$, about 0.5% of $F$
-  - The reason is that cosine has zero slope at $\delta = 0$ while sine has slope 1
-solution: |
-  First the angle in radians: $6^\circ = 0.105$. The steering force is $F\sin\delta \approx F\delta = 0.105\,F$, about 10% of the thrust. The axial thrust is $F\cos\delta \approx F\,(1 - \delta^2/2)$, so what's lost is $\delta^2/2 = 0.0055$, about half a percent.
-
-  The two numbers are of different orders. Sine leaves zero with slope 1, so the side force grows in proportion to the angle. Cosine has zero slope at zero, so its first-order term vanishes and the loss only shows up at second order, as the square of a number that was already small. So a small gimbal angle gives a useful steering force for a negligible loss of forward thrust.
-```
 
 ```problem
 id: small-burn-error

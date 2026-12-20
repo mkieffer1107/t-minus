@@ -143,7 +143,7 @@
   long: |
     $$\Delta v = \sqrt{v_\infty^2 + \frac{2\mu}{r_p}} - v_\text{orbit}(r_p)$$
 
-    where $v_\text{orbit}(r_p)$ is the periapsis speed of the desired capture orbit. At Mars with $v_\infty = 2.65$ km/s, capture into a 400 km circular orbit costs ≈ 2.1 km/s, and into a loose ellipse under 1 km/s. [[aerocapture]] and aerobraking use the atmosphere in place of propellant.
+    where $v_\text{orbit}(r_p)$ is the periapsis speed of the desired capture orbit. At Mars with $v_\infty = 2.65$ km/s, capture into a 400 km circular orbit costs ≈ 2.1 km/s, and into a loose ellipse under 1 km/s. [[aerocapture|Aerocapture]] and aerobraking use the atmosphere in place of propellant.
   see: [departure-hyperbola, trans-mars-injection]
 
 - id: departure-hyperbola

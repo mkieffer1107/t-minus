@@ -28,7 +28,7 @@ notes: 'Intuition first; readers are comfortable with math, but this must stay d
   max–min–max needs a horizontal component, said explicitly in the text.'
 ---
 
-In the summer of 2013 a small rocket called Xombie, built by Masten Space Systems, flew a series of test hops in the Mojave Desert. On one of them it climbed, and started down toward a landing point that was deliberately wrong. Then its flight computer was switched over to a new algorithm. In about a tenth of a second the algorithm worked out a fuel-optimal path to the real target, about 750 meters away, one that kept within every limit on the engine's thrust and pointing, and the rocket flew that path to a soft landing.
+In the summer of 2013 a small rocket called Xombie, built by Masten Space Systems, flew a series of test hops in the Mojave Desert. On one of them it climbed, and started down toward a landing point that was deliberately wrong. Then its flight computer was switched over to a new algorithm. In a fraction of a second the algorithm worked out a fuel-optimal path to the real target, about 750 meters away, one that kept within every limit on the engine's thrust and pointing, and the rocket flew that path to a soft landing.
 
 The algorithm was G-FOLD, developed at JPL for landing on Mars. Its central idea was published by Behçet Açıkmeşe and Scott Ploen in 2007, and when you first hear it, it sounds as if it can't work. You take an optimization problem that's hard to solve reliably, swap it for an easier one, and then prove that the easier one has exactly the same answer.
 
@@ -85,7 +85,7 @@ Why nothing in between? On minimum thrust the vehicle gains speed toward the gro
 A control that only ever sits at one of its limits is called [[bang-bang-control|bang-bang]], and the landing isn't a special case. When the cost and the dynamics are both linear in the thrust magnitude, the optimizer is doing the same small thing at every instant: choosing a number between $\rho_1$ and $\rho_2$ to make a straight-line function of it as small as possible. A straight line on an interval is lowest at one end. Which end can change as the flight goes on, and that's a switch. Pontryagin's principle, the central result of optimal control, makes this precise and lets us count the switches.
 
 :::derivation[Where max–min–max comes from]
-I'll hold the mass constant to keep the algebra short. Pontryagin's principle works much like the [[lagrange-multiplier|Lagrange multipliers]] of the optimization lesson, except that the constraints are now equations of motion that hold at every instant, so each gets a multiplier that varies with time, called a costate: $\boldsymbol\lambda_r(t)$ for $\dot{\mathbf r} = \mathbf v$ and $\boldsymbol\lambda_v(t)$ for $\dot{\mathbf v} = \mathbf T/m + \mathbf g$. The rate at which cost piles up, plus each costate times its rate of change, makes the Hamiltonian,
+I'll hold the mass constant to keep the algebra short. Pontryagin's principle works much like the [[lagrange-multiplier|Lagrange multipliers]] of the optimization lesson, except that the constraints are now equations of motion that hold at every instant, so each gets a multiplier that varies with time, called a costate: $\boldsymbol\lambda_r(t)$ for $\dot{\mathbf r} = \mathbf v$ and $\boldsymbol\lambda_v(t)$ for $\dot{\mathbf v} = \mathbf T/m + \mathbf g$. The rate at which cost piles up, plus each costate times the rate of change of its state, makes the Hamiltonian,
 
 $$H = \lVert\mathbf{T}\rVert + \boldsymbol\lambda_r\cdot\mathbf{v} + \boldsymbol\lambda_v\cdot(\mathbf{T}/m + \mathbf{g})$$
 
@@ -93,11 +93,11 @@ and the principle says two things: the optimal $\mathbf{T}$ minimizes $H$ at eac
 
 The costates come first. $H$ doesn't contain $\mathbf r$, so $\dot{\boldsymbol\lambda}_r = -\partial H/\partial\mathbf{r} = 0$ and $\boldsymbol\lambda_r$ is constant. $H$ contains $\mathbf v$ only in $\boldsymbol\lambda_r\cdot\mathbf v$, so $\dot{\boldsymbol\lambda}_v = -\partial H/\partial\mathbf{v} = -\boldsymbol\lambda_r$, also constant, which makes $\boldsymbol\lambda_v(t) = \boldsymbol\lambda_v(0) - \boldsymbol\lambda_r\,t$ a **linear function of time**.
 
-Now minimize $H$ over the thrust, split into a magnitude $\Gamma = \lVert\mathbf{T}\rVert$ and a direction. The direction appears only in $\boldsymbol\lambda_v\cdot\mathbf T$, which for a given length is most negative when $\mathbf T$ points opposite to $\boldsymbol\lambda_v$ (that direction is Lawden's primer vector). Then $\boldsymbol\lambda_v\cdot\mathbf T = -\Gamma\lVert\boldsymbol\lambda_v\rVert$, and
+Now minimize $H$ over the thrust, split into its magnitude $\lVert\mathbf{T}\rVert$ and a direction. The direction appears only in $\boldsymbol\lambda_v\cdot\mathbf T$, which for a given length is most negative when $\mathbf T$ points opposite to $\boldsymbol\lambda_v$ (that direction is Lawden's primer vector). Then $\boldsymbol\lambda_v\cdot\mathbf T = -\lVert\mathbf{T}\rVert\,\lVert\boldsymbol\lambda_v\rVert$, and
 
-$$H = \Gamma\left(1 - \frac{\lVert\boldsymbol\lambda_v(t)\rVert}{m}\right) + \ldots$$
+$$H = \lVert\mathbf{T}\rVert\left(1 - \frac{\lVert\boldsymbol\lambda_v(t)\rVert}{m}\right) + \ldots$$
 
-where the dots are terms without $\Gamma$. That's linear in $\Gamma$, the straight line from before: we use $\rho_2$ when the bracket is negative, $\lVert\boldsymbol\lambda_v\rVert > m$, and $\rho_1$ when it's positive, $\lVert\boldsymbol\lambda_v\rVert < m$.
+where the dots are terms without $\lVert\mathbf{T}\rVert$. That's linear in $\lVert\mathbf{T}\rVert$, the straight line from before: we use $\rho_2$ when the bracket is negative, $\lVert\boldsymbol\lambda_v\rVert > m$, and $\rho_1$ when it's positive, $\lVert\boldsymbol\lambda_v\rVert < m$.
 
 So everything turns on when the length of $\boldsymbol\lambda_v$ is above $m$. The length of a vector that varies linearly in time is the square root of a quadratic in $t$, and that's a convex function: its graph is a single valley. A single valley can dip below a horizontal line over at most one stretch of time. The thrust is at minimum during that stretch and at maximum on either side of it, so the profile is **max, then min, then max**, where any of the arcs may have zero length.
 
@@ -216,12 +216,12 @@ derived:
   extra: pcd - popt
 require: Fcd < 30000
 prompt: |
-  The same test rocket (constant mass ${{m}}\,\text{kg}$, thrust $12$–$30\,\text{kN}$, $I_{sp} = 250\,\text{s}$, $g = 9.81\,\text{m/s}^2$) is ${{h}}\,\text{m}$ up and descending at ${{vd}}\,\text{m/s}$. How many kilograms **more** propellant does a constant-deceleration landing (polynomial guidance with zero jerk) use than the fuel-optimal min→max profile?
+  The test rocket (constant mass ${{m}}\,\text{kg}$, thrust $12$–$30\,\text{kN}$, $I_{sp} = 250\,\text{s}$, $g = 9.81\,\text{m/s}^2$) is ${{h}}\,\text{m}$ up and descending at ${{vd}}\,\text{m/s}$. How many kilograms **more** propellant does a constant-deceleration landing (polynomial guidance with zero jerk) use than the fuel-optimal min→max profile?
 answer: extra
 unit: kg
 tolerance: 0.04
 hints:
-  - For the optimum, find $t_1$ and $t_2$ as in the previous problem. The propellant is $(\rho_1t_1 + \rho_2t_2)/v_e$.
+  - For the optimum, find the time on minimum thrust, $t_1$, and the time on full thrust, $t_2$, as in the worked example. The propellant is $(\rho_1t_1 + \rho_2t_2)/v_e$.
   - The constant deceleration is $v_d^2/(2h)$, held for a time $2h/v_d$, with a thrust of $m(g + v_d^2/2h)$.
 solution: |
   The optimum first. The accelerations are $a_1 = {{a1:3}}$ and $a_2 = {{a2:3}}\,\text{m/s}^2$, the speed at the switch is $v_1 = {{v1:3}}\,\text{m/s}$, and so the two arcs last $t_1 = {{t1:3}}\,\text{s}$ and $t_2 = {{t2:3}}\,\text{s}$. The impulse of each arc divided by $v_e$ gives the propellant:
@@ -232,14 +232,14 @@ solution: |
 
   $$m_{p,cd} = \frac{ {{Fcd:4}} \times {{tcd:3}} }{ {{ve:4}} } = {{pcd:3}}\,\text{kg}$$
 
-  So the gentle landing costs ${{extra:3}}\,\text{kg}$ more, and nearly all of it is gravity loss from flying longer.
+  So the gentle landing costs ${{extra:3}}\,\text{kg}$ more, and all of it is gravity loss from flying longer.
 ```
 
 ## The obstacle: a ring of allowed thrust
 
 The problem as we've written it has a flaw that matters a great deal to flight software: it isn't convex.
 
-Remember the picture from [the optimization lesson](lesson:optimization). A [[convex-function|convex]] function has a single valley: the straight line between any two points on its graph never passes below the graph. A convex problem, a convex cost over a convex region of allowed points, has only that one valley, so every path that keeps going downhill ends at the same bottom. A non-convex problem can have several, and a solver that starts in the wrong one may report a "minimum" that isn't the best, or wander and never converge at all. On a booster falling at 200 m/s, a solver that hasn't converged isn't an answer anyone can use.
+Remember the picture from [the optimization lesson](lesson:optimization). A [[convex-function|convex]] function has a single valley: the straight line between any two points on its graph never passes below the graph. A convex problem, a convex cost over a convex region of allowed points, has only that one valley, so every path that keeps going downhill ends at the same bottom. A non-convex problem can have several, and a solver that starts in the wrong one may report a "minimum" that isn't the best, or wander and never converge at all. On a booster falling at 200 m/s, a solver that hasn't converged hasn't given an answer anyone can use.
 
 The culprit is the lower bound on thrust. Draw all the allowed thrust vectors in two dimensions, every $\mathbf T$ with $\rho_1 \le \lVert\mathbf{T}\rVert \le \rho_2$. The upper bound alone would give a filled disk, which is convex. The lower bound punches a hole in the middle, leaving an **annulus**, a ring. (In three dimensions it's a thick spherical shell, with the same trouble.)
 
@@ -311,7 +311,7 @@ prompts:
   - |
     In two or three sentences, explain why relaxing $\rho_1 \le \lVert\mathbf{T}\rVert$ to $\lVert\mathbf{T}\rVert \le \Gamma,\ \rho_1 \le \Gamma$ makes the problem convex, and why the relaxed solution still obeys the real engine's limits.
   - |
-    A colleague objects that the slack-variable relaxation "lets the engine produce less than its minimum thrust". Explain why that does not happen at the optimum.
+    A colleague objects that the slack-variable relaxation "lets the engine produce less than its minimum thrust". Explain what the relaxation is for, and why that does not happen at the optimum.
 rubric:
   - The annulus (a hole in the middle) is non-convex; in (T, Γ) space the cone ‖T‖ ≤ Γ between two heights is convex
   - The relaxation admits points with ‖T‖ < Γ, which pay for thrust that is not produced
@@ -354,7 +354,7 @@ rubric:
   - Infeasibility is detected and certified, allowing a safe abort or retarget
   - (Bonus) The constraints are satisfied by construction, unlike clipping a polynomial-guidance command
 solution: |
-  Start with what can go wrong with the first design. A general nonlinear optimizer on a non-convex problem can settle into a poor local minimum, give different answers from different starting guesses, or fail to converge at all, and there's no bound on how long it will take. In a loop that has to deliver an answer every cycle, each of those is unacceptable.
+  Start with what can go wrong without convexity. A general nonlinear optimizer on a non-convex problem can settle into a poor local minimum, give different answers from different starting guesses, or fail to converge at all, and there's no bound on how long it will take. In a loop that has to deliver an answer every cycle, each of those is unacceptable.
 
   The convex version has a single global optimum, so the starting point doesn't matter. Interior-point methods reach it in a predictable number of iterations, so the worst-case timing can be tested before flight. If no feasible landing exists, the solver says so with a certificate, and the vehicle can abort or choose a new target at once. And every constraint (thrust bounds, tilt, glideslope) holds by construction, instead of by clipping afterward.
 ```

@@ -17,7 +17,7 @@
   short: |
     A single-error-correcting block code whose parity bits sit at power-of-two positions; the pattern of failed checks spells the position of the flipped bit in binary.
   long: |
-    Hamming(7,4) turns 4 data bits into 7 code bits (rate 4/7, minimum distance 3). Parity bit $p_i$ checks the positions whose binary address has bit $i$ set. The three check results form the [[syndrome]], which equals the position of a single error (0 for none). The general family is $(2^m - 1,\; 2^m - 1 - m)$.
+    Hamming(7,4) turns 4 data bits into 7 code bits (rate 4/7, minimum distance 3). Parity bit $p_i$ checks the positions whose binary address has a 1 in the place worth $i$. The three check results form the [[syndrome]], which equals the position of a single error (0 for none). The general family is $(2^m - 1,\; 2^m - 1 - m)$.
   see: [syndrome, parity-bit, hamming-distance]
 
 - id: code-rate
@@ -234,7 +234,7 @@
   short: |
     A receiving station's figure of merit: antenna gain divided by system noise temperature, in dB/K. Higher means more sensitive.
   long: |
-    $G/T = G_r\,[\text{dBi}] - 10\log_{10}T_s\,[\text{K}]$. A 70 m DSN dish at X-band has about 61 dB/K; a home satellite-TV dish about 15 dB/K.
+    $G/T = G_r\,[\text{dBi}] - 10\log_{10}T_{\text{sys}}\,[\text{K}]$. A 70 m DSN dish at X-band has about 61 dB/K; a home satellite-TV dish about 15 dB/K.
   see: [link-budget, noise-temperature]
 
 - id: link-margin
@@ -261,7 +261,7 @@
   short: |
     NASA's worldwide set of large radio antennas, at Goldstone (California), near Madrid and near Canberra, used to communicate with and track spacecraft beyond Earth orbit.
   long: |
-    Operated by the Jet Propulsion Laboratory, the DSN has complexes roughly a third of the way around the Earth from each other, so a distant spacecraft is almost always visible from one of them. Its antennas include 70 m and 34 m dishes with cryogenically cooled receivers ($T_s \approx 20$ K at X-band for the largest).
+    Operated by the Jet Propulsion Laboratory, the DSN has complexes roughly a third of the way around the Earth from each other, so a distant spacecraft is almost always visible from one of them. Its antennas include 70 m and 34 m dishes with cryogenically cooled receivers ($T_{\text{sys}} \approx 20$ K at X-band for the largest).
   see: [low-noise-amplifier, antenna-arraying, doppler-tracking]
 
 - id: low-noise-amplifier

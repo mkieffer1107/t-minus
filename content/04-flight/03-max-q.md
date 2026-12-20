@@ -44,7 +44,7 @@ To do better than a guess we need a model of the climb, and I'm going to take th
 
 $$\rho = \rho_0\,e^{-h/H}$$
 
-with $\rho_0$ the density at sea level and $H$ the scale height, 7 to 8.5 km on Earth. Neither assumption is right for a real launcher, and we'll put that straight in the next section.
+with $\rho_0$ the density at sea level and $H$ the scale height, 6 to 8.5 km on Earth. Neither assumption is right for a real launcher, and we'll put that straight in the next section.
 
 :::think
 At constant acceleration from rest, the speed is $v = at$ and the height is $h = \tfrac12 a t^2$. Get rid of the time between those two, so that you have $v^2$ in terms of $h$. Then write $q$ as a function of altitude alone, and find the altitude where it's largest. Does that altitude depend on $a$?
@@ -82,7 +82,7 @@ $$h_{maxq} = H, \qquad t_{maxq} = \sqrt{\frac{2H}{a}}, \qquad v_{maxq} = \sqrt{2
 
 Say these back in words. Max-Q comes at the same height for a gentle rocket and for a fierce one. The fierce one gets there sooner, it's going faster when it arrives, and the load on it is bigger. And the peak load is simply proportional to the acceleration, so a designer who wants a smaller peak has an obvious thing to try. We'll come back to that.
 
-How does it do against the Falcon 9 we began with? The model puts Max-Q one scale height up, 7 to 8.5 km, and the real thing is at about 12 km. That's the right order, but it's low, and the next section finds out why.
+How does it do against the Falcon 9 we began with? The model puts Max-Q one scale height up, 6 to 8.5 km, and the real thing is at about 12 km. That's the right order, but it's low, and the next section finds out why.
 
 ```problem
 id: toy-peak-q
@@ -98,7 +98,7 @@ prompts:
   - |
     A rocket climbs straight up at a constant acceleration of ${{a}}\,\text{m/s}^2$. The atmosphere has $\rho_0 = 1.225\,\text{kg/m}^3$ and a scale height $H = {{Hkm}}\,\text{km}$. What is the peak dynamic pressure?
   - |
-    In the constant-acceleration model, with $a = {{a}}\,\text{m/s}^2$ and $H = {{Hkm}}\,\text{km}$, find $q_{max}$.
+    In the constant-acceleration model, with $a = {{a}}\,\text{m/s}^2$, $H = {{Hkm}}\,\text{km}$ and $\rho_0 = 1.225\,\text{kg/m}^3$, find $q_{max}$.
 answer: q
 unit: kPa
 hint: Use $q_{max} = \rho_0 a H / e$. Put $H$ in meters, and remember the answer comes out in pascals.
@@ -132,6 +132,23 @@ solution: |
   $$t = \sqrt{\frac{2H}{a}} = \sqrt{\frac{2 \times {{Hm}}}{ {{a}} }} = {{t:3}}\,\text{s}$$
 
   By then the rocket is moving at $v = at = {{v:3}}\,\text{m/s}$.
+```
+
+```problem
+id: maxq-expression
+type: expression
+level: 2
+vars: {rho0: [1, 1.3], a: [2, 12], H: [6000, 9000]}
+prompt: |
+  A rocket climbs straight up at constant acceleration. Give its peak dynamic pressure in terms of the sea-level density `rho0`, the acceleration `a` and the scale height `H`.
+answer: rho0 * a * H / exp(1)
+answerTex: \rho_0\,a\,H/e
+hints:
+  - Write $q$ as a function of altitude using $v^2 = 2ah$, then set $dq/dh = 0$.
+solution: |
+  With $v^2 = 2ah$ the dynamic pressure is $q(h) = \rho_0\,a\,h\,e^{-h/H}$. Its slope is zero at $h = H$, and there $q = \rho_0 a H e^{-1}$.
+
+  It's worth checking the units: $\text{(kg/m}^3)(\text{m/s}^2)(\text{m}) = \text{kg/(m·s}^2)$, and that's a pascal.
 ```
 
 ## A real rocket: the general condition
@@ -200,23 +217,6 @@ solution: |
   $$a = \frac{v^2}{2H} = \frac{ {{v}}^2 }{2 \times {{Hm}}} = {{a:3}}\,\text{m/s}^2 = {{ag:3}}\,g_0$$
 ```
 
-```problem
-id: maxq-expression
-type: expression
-level: 2
-vars: {rho0: [1, 1.3], a: [2, 12], H: [6000, 9000]}
-prompt: |
-  A rocket climbs straight up at constant acceleration. Give its peak dynamic pressure in terms of the sea-level density `rho0`, the acceleration `a` and the scale height `H`.
-answer: rho0 * a * H / exp(1)
-answerTex: \rho_0\,a\,H/e
-hints:
-  - Write $q$ as a function of altitude using $v^2 = 2ah$, then set $dq/dh = 0$.
-solution: |
-  With $v^2 = 2ah$ the dynamic pressure is $q(h) = \rho_0\,a\,h\,e^{-h/H}$. Its slope is zero at $h = H$, and there $q = \rho_0 a H e^{-1}$.
-
-  It's worth checking the units: $\text{(kg/m}^3)(\text{m/s}^2)(\text{m}) = \text{kg/(m·s}^2)$, and that's a pascal.
-```
-
 ## What Max-Q does to the airframe
 
 So far $q$ has been a number on a plot. What does the structure actually feel at 33 kPa?
@@ -242,15 +242,15 @@ A rocket whose velocity points along its own axis has $\alpha = 0$, or it would 
 And here the atmosphere is unkind. The strongest winds aloft are the jet streams, and they blow at around 10 to 12 km, which is just where Max-Q is. So the largest $\alpha$ the wind can produce tends to turn up at the same moment as the largest $q$.
 
 :::example[A gust at Max-Q]
-At Max-Q a vehicle of diameter 3.66 m has $v = 460\,\text{m/s}$ and $q = 32\,\text{kPa}$. It meets a 25 m/s crosswind. Estimate the sideways aerodynamic force, with $C_{N\alpha} = 2$ per radian on the body cross-section.
+At Max-Q a vehicle of diameter 3.66 m has $v = 460\,\text{m/s}$ and $q = 33\,\text{kPa}$. It meets a 25 m/s crosswind. Estimate the sideways aerodynamic force, with $C_{N\alpha} = 2$ per radian on the body cross-section.
 
 ---
 
 We need three things for $N = C_{N\alpha}\,\alpha\,q\,A$, and we've been given $q$. The angle of attack comes from the wind triangle, $\alpha \approx w/v = 25/460 = 0.054\,\text{rad} = 3.1^\circ$. Three degrees, and you wouldn't see it. The reference area is the circle of the body's cross-section, $A = \pi \times 3.66^2/4 = 10.5\,\text{m}^2$. With $q$ in pascals, the force is
 
-$$N = 2 \times 0.054 \times 32{,}000 \times 10.5 \approx 36\,\text{kN}$$
+$$N = 2 \times 0.054 \times 33{,}000 \times 10.5 \approx 37\,\text{kN}$$
 
-Beside the thrust that's nothing, about half a percent. But it doesn't act along the rocket. It acts across it, near the nose of a long thin tube, and what the tube feels is the force times the lever arm. If the force acts 15 m from the section we're worried about, the bending moment there is $36\,\text{kN} \times 15\,\text{m}$, about $0.5\,\text{MN·m}$.
+Beside the thrust that's nothing, about half a percent. But it doesn't act along the rocket. It acts across it, near the nose of a long thin tube, and what the tube feels is the force times the lever arm. If the force acts 15 m from the section we're worried about, the bending moment there is $37\,\text{kN} \times 15\,\text{m}$, about $0.56\,\text{MN·m}$.
 
 Now suppose the rocket met the same gust at half the speed, with a quarter of the $q$. Is the force a quarter as well? No, because $\alpha = w/v$ doubles when $v$ halves, and a quarter of the $q$ times twice the angle is half the force. The load needs both $q$ and $\alpha$, and the structure is sized for the worst combination of the two.
 :::
@@ -276,9 +276,9 @@ hints:
   - Find $q = \tfrac12\rho v^2$ first, then the angle of attack $\alpha = w/v$, in radians.
   - The force is $N = C_{N\alpha}\,\alpha\,q\,A$, and $A$ is the circle $\pi d^2/4$.
 solution: |
-  The force is $N = C_{N\alpha}\,\alpha\,q\,A$, so we need the three pieces. The dynamic pressure is $q = \tfrac12 \times {{rho}} \times {{v}}^2 = {{q:3}}\,\text{Pa}$, the angle of attack is $\alpha = {{w}}/{{v}} = {{alpha:3}}\,\text{rad}$, and the reference area is $A = \pi {{d}}^2/4 = {{A:3}}\,\text{m}^2$. Multiply them together with the slope of 2, and divide by 1,000 to go from newtons to kilonewtons:
+  The force is $N = C_{N\alpha}\,\alpha\,q\,A$, so we need the three pieces. The dynamic pressure is $q = \tfrac12 \times {{rho}} \times {{v}}^2 = {{q:4}}\,\text{Pa}$, the angle of attack is $\alpha = {{w}}/{{v}} = {{alpha:4}}\,\text{rad}$, and the reference area is $A = \pi \times {{d}}^2/4 = {{A:4}}\,\text{m}^2$. Multiply them together with the slope of 2, and divide by 1,000 to go from newtons to kilonewtons:
 
-  $$N = 2 \times {{alpha:3}} \times {{q:3}} \times {{A:3}} = {{N:3}}\,\text{kN}$$
+  $$N = 2 \times {{alpha:4}} \times {{q:4}} \times {{A:4}} = {{N:3}}\,\text{kN}$$
 ```
 
 ## Relieving the load
@@ -337,9 +337,9 @@ rubric:
   - Names concrete measures, such as a throttle bucket or lower acceleration, a wind-biased trajectory, load-relief steering into the wind, or a lofted or shallower profile
   - States a cost (extra gravity loss, trajectory error or propellant) and notes that it is small compared with the structural saving
 solution: |
-  The sideways load is proportional to $q\alpha$, so the team wants to bring down $\alpha$ or $q$ at the moment the other one is large. One thing they can do is bias the steering program using the balloon wind data. That keeps $\alpha$ small, though it may cost some trajectory accuracy. Another is load relief, where the vehicle steers partly into the relative wind. That cuts the bending moment, and the price is that the vehicle drifts off its planned path.
+  The sideways load is proportional to $q\alpha$, so the aim is to bring down $q$ or $\alpha$ at the moment the other one is large. Throttling down near Max-Q goes after $q$. It lowers the acceleration, and in the simple model the peak $q$ is proportional to the acceleration, so the peak comes down with it. It costs some tens of m/s of extra gravity loss. That's small beside the mass saved by a structure that doesn't have to survive the higher load.
 
-  Throttling down near Max-Q lowers the acceleration, and in the simple model the peak $q$ is proportional to the acceleration, so the peak comes down with it. It costs some tens of m/s of extra gravity loss. That's small beside the mass saved by a structure that doesn't have to survive the higher load.
+  The other two measures go after $\alpha$. One is to bias the steering program using the balloon wind data. That keeps $\alpha$ small, though it may cost some trajectory accuracy. The other is load relief, where the vehicle steers partly into the relative wind. That cuts the bending moment, and the price is that the vehicle drifts off its planned path.
 ```
 
 :::recap

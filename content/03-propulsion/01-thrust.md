@@ -58,7 +58,7 @@ $$F \approx 300\,\text{kg/s} \times 2{,}900\,\text{m/s} = 870{,}000\,\text{N} = 
 
 Divide by $g_0 \approx 9.8\,\text{m/s}^2$ and that's the weight of about 89 metric tons, from an engine whose own mass is roughly half a metric ton.
 
-Now look back at the table. Our estimate lands between the two published figures, 845 and 914 kN, so one line of physics has got us to within a few percent. The rest of the lesson is about those few percent.
+Now look back at the table. Our estimate lands between the two published figures, 845 and 914 kN, so one line of physics has gotten us to within a few percent. The rest of the lesson is about those few percent.
 :::
 
 We can already answer the editorial. The engine pushes on the exhaust and the exhaust pushes back on the engine, and that's the whole transaction. Nothing outside the vehicle has to take part in it.
@@ -109,7 +109,7 @@ The first comes from the stand. The engine pushes forward on the stand with the 
 
 The second is pressure. The surrounding air presses inward on the box with the ambient pressure $p_a$ everywhere except on the exit plane. There the box's surface runs through the exhaust, and the exhaust has a pressure of its own, the [[exit-pressure]] $p_e$, which needn't be the same as the air's.
 
-::figure[The control volume wraps the engine and cuts across the nozzle exit. The stand pushes the engine backward with $F$, the air presses inward on every face, the exhaust presses on the exit plane with $p_e$, and momentum leaves through that plane at the rate $\dot m\,v_\text{exit}$.]{src="figures/thrust-control-volume.svg" alt="A rocket engine bolted to a test stand, with a dashed control volume drawn around it that cuts straight across the nozzle exit. Ambient pressure presses inward on every face except the exit plane, where the exhaust pressure acts; the stand pushes the engine backward with the thrust F; the exhaust carries momentum out through the exit plane."}
+::figure[The control volume wraps the engine and cuts across the nozzle exit. The stand pushes the engine backward with $F$, the air presses inward on every face except the exit plane, the exhaust presses on the exit plane with $p_e$, and momentum leaves through that plane at the rate $\dot m\,v_\text{exit}$.]{src="figures/thrust-control-volume.svg" alt="A rocket engine bolted to a test stand, with a dashed control volume drawn around it that cuts straight across the nozzle exit. Ambient pressure presses inward on every face except the exit plane, where the exhaust pressure acts; the stand pushes the engine backward with the thrust F; the exhaust carries momentum out through the exit plane."}
 
 Everything we need is in that figure. Whatever happens inside the dashed line, the combustion included, stays out of the bookkeeping, and only the arrows that cross the line or press on it count. The stand's arrow is simple. The pressure arrows look like a nuisance, because there's one on every face, and adding them up is the one step in this derivation that takes some thought.
 
@@ -187,11 +187,11 @@ solution: |
 
   For the pressure thrust we need the difference between the exhaust pressure and the ambient pressure, which is ${{pe}} - {{pa}} = {{dp}}\,\text{kPa}$. It acts on the exit area of ${{Ae}}\,\text{m}^2$, and kilopascals times square meters gives kilonewtons directly:
 
-  $$(p_e - p_a)\,A_e = {{dp}} \times {{Ae}} = {{Fp:.1f}}\,\text{kN}$$
+  $$(p_e - p_a)\,A_e = {{dp}} \times {{Ae}} = {{Fp:.2f}}\,\text{kN}$$
 
   Now add the two:
 
-  $$F = {{Fm}} + ({{Fp:.1f}}) = {{F}}\,\text{kN}$$
+  $$F = {{Fm}} + ({{Fp:.2f}}) = {{F}}\,\text{kN}$$
 
   The pressure term is the smaller of the two, often only a few percent of the total, and it's negative whenever the exhaust leaves at less than ambient pressure.
 ```
@@ -259,7 +259,7 @@ Here is the same engine, with the same numbers, and a slider that takes it up fr
 
 ::widget{name="thrust-terms"}
 
-Nothing in Step 1 was special to the Merlin. It works for any engine whose nozzle flows full, and the argument is the same subtraction. Write the thrust equation once at an ambient pressure $p_a$ and once in vacuum, where $p_a = 0$. The terms $\dot m\,v_\text{exit}$ and $p_e A_e$ are the same in both, and the difference between the two thrusts is $p_a A_e$.
+Nothing in Step 1 was special to the Merlin. It works for any engine whose nozzle flows full (the exhaust fills it all the way to the exit plane), and the argument is the same subtraction. Write the thrust equation once at an ambient pressure $p_a$ and once in vacuum, where $p_a = 0$. The terms $\dot m\,v_\text{exit}$ and $p_e A_e$ are the same in both, and the difference between the two thrusts is $p_a A_e$.
 
 :::rule[From sea level to vacuum]
 $$F(p_a) = F_\text{vac} - p_a A_e$$
@@ -345,15 +345,15 @@ solution: |
 
   **Full throttle.** The momentum thrust is $\dot m\,v_\text{exit}$, divided by 1,000 to put it in kilonewtons, and the pressure term is in kilonewtons already:
 
-  $$F = {{mdot}} \times {{v}}/1000 + ({{pe}} - 101.3) \times {{Ae}} = {{Fm}} + ({{pe}} - 101.3) \times {{Ae}} = {{Ffull}}\,\text{kN}$$
+  $$F = {{mdot}} \times {{v}}/1000 + ({{pe}} - 101.3) \times {{Ae}} = {{Fm}} + ({{pe}} - 101.3) \times {{Ae}} = {{Ffull:.2f}}\,\text{kN}$$
 
-  **Throttled to ${{x}}\,\%$.** The exit speed stays put and the mass flow drops, so the momentum thrust scales down to ${{f}} \times {{Fm}} = {{Fmt}}\,\text{kN}$. The exit pressure scales down with it, to ${{f}} \times {{pe}} = {{pet}}\,\text{kPa}$. But the air outside hasn't changed, so the ambient pressure is still 101.3 kPa:
+  **Throttled to ${{x}}\,\%$.** The exit speed stays put and the mass flow drops, so the momentum thrust scales down to ${{f}} \times {{Fm}} = {{Fmt:.2f}}\,\text{kN}$. The exit pressure scales down with it, to ${{f}} \times {{pe}} = {{pet}}\,\text{kPa}$. But the air outside hasn't changed, so the ambient pressure is still 101.3 kPa:
 
-  $$F = {{Fmt}} + ({{pet}} - 101.3) \times {{Ae}} = {{Fthr}}\,\text{kN}$$
+  $$F = {{Fmt:.2f}} + ({{pet}} - 101.3) \times {{Ae}} = {{Fthr:.3f}}\,\text{kN}$$
 
   Now divide one by the other:
 
-  $$\frac{F_\text{throttled}}{F_\text{full}} = \frac{ {{Fthr}} }{ {{Ffull}} } = {{pct:3}}\,\%$$
+  $$\frac{F_\text{throttled}}{F_\text{full}} = \frac{ {{Fthr:.3f}} }{ {{Ffull:.2f}} } = {{pct:3}}\,\%$$
 
   So the thrust falls further than the throttle setting. The reason is that the atmosphere's penalty $p_a A_e$ doesn't throttle down with the engine. That makes deep throttling near the ground expensive, which matters for landing burns.
 ```
@@ -383,7 +383,7 @@ So why prefer a made-up speed to the real one? Because $v_e$ is the one we can m
 Published figures for a single engine rarely agree to better than a couple of percent, because thrust, flow and efficiency are quoted for different versions and throttle settings. Treat the last digit of every engine figure in this lesson as uncertain.
 :::
 
-With the equation in the form $F = \dot m\,v_e$, you can see that an engineer who wants more thrust has two things to turn up. Raising $v_e$ is hard. It's set by the chemistry of the propellants and the design of the nozzle, and those two subjects take up half of this part of the course. Raising $\dot m$ is more a matter of size, and it means larger pumps or more engines. The first stage of the Saturn V reached about 35 MN this way with five F-1 engines, and a Falcon 9 leaves the pad on nine Merlins that together get through about 2.7 metric tons of propellant every second.
+With the equation in the form $F = \dot m\,v_e$, you can see that an engineer who wants more thrust has two things to turn up. Raising $v_e$ is hard. It's set by the chemistry of the propellants and the design of the nozzle, and those two subjects take up several lessons later in this part of the course. Raising $\dot m$ is more a matter of size, and it means larger pumps or more engines. The first stage of the Saturn V reached about 35 MN this way with five F-1 engines, and a Falcon 9 leaves the pad on nine Merlins that together get through about 2.8 metric tons of propellant every second.
 
 :::think
 Those nine engines give $7{,}607\,\text{kN}$ at liftoff, and the rocket has a mass of about 549 metric tons. Is that enough?
@@ -450,11 +450,11 @@ hints:
 solution: |
   The burn ends when the tanks are empty, so we need to know how fast they're emptying. That's the mass flow, and $F = \dot m\,v_e$ gives it to us once we divide both sides by $v_e$ (with the thrust in newtons):
 
-  $$\dot m = \frac{F}{v_e} = \frac{ {{F}} \times 1000 }{ {{ve}} } = {{mdot}}\,\text{kg/s}$$
+  $$\dot m = \frac{F}{v_e} = \frac{ {{F}} \times 1000 }{ {{ve}} } = {{mdot:6}}\,\text{kg/s}$$
 
   The tanks hold ${{mp}}\,\text{t} = {{mp}} \times 1000\,\text{kg}$, and at that rate they last
 
-  $$t = \frac{m_p}{\dot m} = \frac{ {{mp}} \times 1000 }{ {{mdot}} } = {{t}}\,\text{s}$$
+  $$t = \frac{m_p}{\dot m} = \frac{ {{mp}} \times 1000 }{ {{mdot:6}} } = {{t}}\,\text{s}$$
 
   As a check, the [[total-impulse]] is $F\,t = m_p v_e = {{Itot}}\,\text{MN·s}$, and it comes out the same computed either way. Each kilogram of propellant is worth $v_e$ newton-seconds, however quickly it's spent.
 ```

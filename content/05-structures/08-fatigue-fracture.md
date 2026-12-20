@@ -296,17 +296,17 @@ type: self
 level: 2
 prompts:
   - |
-    Why was a square window a poor choice on the Comet, and what does the same lesson say about a hole or a sharp notch cut into the skin of a rocket tank?
+    Why was a square window a poor choice on the Comet, and what does the same lesson say about a hole or a sharp notch cut into the skin of a rocket tank? If that tank flies again and again, why does it need inspecting even when it shows no visible damage, and what does the inspection look for?
   - |
-    A booster has flown ten times and shows no visible damage. Explain why it still needs inspection before an eleventh flight, and what the inspection looks for.
+    A booster has flown ten times and shows no visible damage. Explain why it still needs inspection before an eleventh flight and what the inspection looks for, and why the holes and sharp corners of its tanks are where cracks are most likely to start.
 rubric:
   - A stress concentration raises the local stress by a factor $K_t$ at corners and holes (about 3 for a round hole, more for a sharp corner)
-  - Life scales as $\sigma^{-m}$ with $m$ around 10, so a modest concentration cuts fatigue life by orders of magnitude, and repeated pressurization grew cracks from the corners
-  - Fatigue cracks grow invisibly each cycle; inspections look for cracks below the critical size $a_c$, sized so none can reach it before the next check
+  - Life scales as $\sigma^{-m}$ with $m$ around 10, so a modest concentration cuts fatigue life by orders of magnitude, and repeated pressurization grows cracks from the corners
+  - Fatigue cracks grow invisibly each cycle; inspections look for cracks below the critical size $a_c$, and are timed so none can reach it before the next check
 solution: |
-  A square corner concentrates stress strongly, and at the Comet's window corners the local stress was many times the nominal stress in the skin. Fatigue life depends on the stress raised to a power near ten, so that local stress cut the life from effectively unlimited to a few thousand pressurizations, and cracks grew from the corners until the skin tore. The same goes for any hole or notch in a pressurized tank: it should be rounded, reinforced with a doubler, and inspected.
+  Holes and corners concentrate stress, a square corner most of all, and at the Comet's window corners the local stress was many times the nominal stress in the skin. Fatigue life depends on the stress raised to a power near ten, so that local stress cut the life from effectively unlimited to a few thousand pressurizations, and cracks grew from the corners until the skin tore. The same goes for any hole or notch in a pressurized tank: it should be rounded, reinforced with a doubler, and inspected.
 
-  A fatigue crack grows a little on every cycle, and you can't see it by eye until it's long. So "no visible damage" doesn't tell us much. The inspection finds cracks above the detectable size, and if the interval is set so that a crack just below that size can't reach the critical size $a_c$ by the next inspection, the booster is safe to fly.
+  A fatigue crack grows a little on every cycle, and you can't see it by eye until it's long. So a tank that shows no visible damage after many flights can still have cracks in it. The inspection finds cracks above the detectable size, and if the interval is set so that a crack just below that size can't reach the critical size $a_c$ by the next inspection, the booster is safe to fly.
 ```
 
 :::recap

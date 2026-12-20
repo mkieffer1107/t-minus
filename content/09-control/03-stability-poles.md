@@ -119,7 +119,7 @@ The $\omega_n$ has dropped out, so the overshoot depends on $\zeta$ alone, which
 | Specification | Set by | Formula |
 |---|---|---|
 | [Overshoot](term:overshoot) of a step | angle ($\zeta$) | $M_p = e^{\pi\sigma/\omega_d} = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ |
-| 2% [settling time](term:settling-time) | real part | $t_s \approx 4/|\sigma|$ |
+| 2% [settling time](term:settling-time) | real part | $t_s \approx 4/\lvert\sigma\rvert$ |
 | Time of the first peak | imaginary part | $t_p = \pi/\omega_d$ |
 | Time to double (unstable, $\sigma > 0$) | real part | $t_2 = \ln 2/\sigma$ |
 
@@ -168,6 +168,28 @@ solution: |
   Now the triangle does the rest. The size of the real part is $\zeta\omega_n$, so $\omega_n = |\sigma|/\zeta = {{sg:3}}/{{zeta:3}} = {{wn:3}}\,\text{rad/s}$, and the poles are at $-{{sg:3}} \pm {{wd:3}}j$.
 ```
 
+```problem
+id: doubling-time
+level: 1
+params:
+  a: {range: [0.5, 6], step: 0.25}
+derived:
+  t2: 1000 * ln(2) / a
+prompts:
+  - |
+    A rocket's linearized pitch dynamics have a pole at $s = +{{a}}\,\text{s}^{-1}$. How long, in milliseconds, does an uncorrected pitch error take to double?
+  - |
+    An unstable plant has a real pole at $+{{a}}\,\text{s}^{-1}$. Find its time to double, in ms.
+answer: t2
+unit: ms
+solution: |
+  The pole puts $e^{at}$ into the response, and that doubles when $e^{at} = 2$, that is, when $at = \ln 2$:
+
+  $$t_2 = \frac{\ln 2}{a} = \frac{0.693}{ {{a}}\,\text{s}^{-1} } = {{t2:3}}\,\text{ms}$$
+
+  The controller has to act well within this time. In [thrust vector control](lesson:tvc-control) we'll turn that requirement into a minimum loop bandwidth.
+```
+
 ## Stable, marginal, unstable
 
 Of all the lines on this map, the imaginary axis is the one that matters most: an exponential from a pole on its left dies away, and one from a pole on its right grows. Before we lean on that, we should say exactly what we mean by stable.
@@ -199,28 +221,6 @@ No. Feed the integrator a constant, which is certainly bounded, and it produces 
 :::warning[An unstable pole cannot be canceled]
 If a plant has a pole at $+a$, it's tempting to put a controller zero at $+a$ to cancel it. On paper the pole then disappears from $T(s)$. In the hardware it's still there. The cancellation is never exact, and even if it were, the signals inside the loop would still contain $e^{at}$ and grow until something saturates. An unstable pole has to be *moved* by feedback, not hidden.
 :::
-
-```problem
-id: doubling-time
-level: 1
-params:
-  a: {range: [0.5, 6], step: 0.25}
-derived:
-  t2: 1000 * ln(2) / a
-prompts:
-  - |
-    A rocket's linearized pitch dynamics have a pole at $s = +{{a}}\,\text{s}^{-1}$. How long, in milliseconds, does an uncorrected pitch error take to double?
-  - |
-    An unstable plant has a real pole at $+{{a}}\,\text{s}^{-1}$. Find its time to double, in ms.
-answer: t2
-unit: ms
-solution: |
-  The pole puts $e^{at}$ into the response, and that doubles when $e^{at} = 2$, that is, when $at = \ln 2$:
-
-  $$t_2 = \frac{\ln 2}{a} = \frac{0.693}{ {{a}}\,\text{s}^{-1} } = {{t2:3}}\,\text{ms}$$
-
-  The controller has to act well within this time. In [thrust vector control](lesson:tvc-control) we'll turn that requirement into a minimum loop bandwidth.
-```
 
 ```problem
 id: marginal-not-stable

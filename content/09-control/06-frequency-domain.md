@@ -174,7 +174,7 @@ $$\text{PM}_{\text{with delay}} = \text{PM} - \omega_c T_d \qquad\Longrightarrow
 $T_{d,\max}$ is the **delay margin**, the extra delay that would bring the loop to the edge. A fast loop has a large $\omega_c$, so it tolerates little delay.
 :::
 
-The second formula is just the first with the margin set to zero and solved for $T_d$. Let's try it on the test rocket. The design had $\text{PM} = 65°$ at $\omega_c = 4.63\,\text{rad/s}$, and in radians 65° is $65 \times \pi/180 = 1.14$, so the delay margin is $1.14/4.63 = 0.246\,\text{s}$. That's about a quarter of a second, which sounds like a lot. But we don't want to fly at the edge. If we want to keep a 45° margin, the loop can afford to lose only $65° - 45° = 20°$, which is $0.35\,\text{rad}$, and that buys $0.35/4.63 \approx 75\,\text{ms}$ of delay. A few tens of milliseconds of filtering, computing and actuating, the figure we guessed at the start, is already eating a good part of that.
+The second formula is just the first with the margin set to zero and solved for $T_d$. Let's try it on the test rocket. The design had $\text{PM} = 65°$ at $\omega_c = 4.63\,\text{rad/s}$, and in radians the margin, 65.2° before rounding, is $65.2 \times \pi/180 = 1.14$, so the delay margin is $1.14/4.63 = 0.246\,\text{s}$. That's about a quarter of a second, which sounds like a lot. But we don't want to fly at the edge. If we want to keep a 45° margin, the loop can afford to lose only $65° - 45° = 20°$, which is $0.35\,\text{rad}$, and that buys $0.35/4.63 \approx 75\,\text{ms}$ of delay. A few tens of milliseconds of filtering, computing and actuating, the figure we guessed at the start, is already eating a good part of that.
 
 ::widget{name="loop-bode-margins"}
 
@@ -237,7 +237,7 @@ unit: ms
 hints:
   - Delay leaves $\omega_c$ where it is and subtracts $\omega_c T_d$ radians of phase.
 solution: |
-  The phase we can afford to give up is ${{pm:3}}^\circ - 45^\circ$, which in radians is $\text{rad}({{pm:3}} - 45) = {{spare:3}}$. Delay doesn't move the crossover, and it costs $\omega_c T_d$ there, so setting that equal to the spare phase and dividing by $\omega_c$,
+  The phase we can afford to give up is ${{pm:3}}^\circ - 45^\circ$, which in radians is $({{pm:3}} - 45) \times \pi/180 = {{spare:3}}$. Delay doesn't move the crossover, and it costs $\omega_c T_d$ there, so setting that equal to the spare phase and dividing by $\omega_c$,
 
   $$T_d = \frac{ {{spare:3}} }{ {{wc:3}} }\,\text{s} = {{Tms:3}}\,\text{ms}$$
 ```
@@ -259,7 +259,7 @@ prompt: |
 answer: gmdb
 unit: dB
 hints:
-  - The phase reaches $-180°$ when the delay has added $90°$ to the integrator's $-90°$, that is, at $\omega T_d = \pi/2$.
+  - The phase reaches $-180°$ when the delay has taken another $90°$ off the integrator's $-90°$, that is, at $\omega T_d = \pi/2$.
 solution: |
   The integrator gives $-90°$ and the delay $-\omega T_d$, so in radians the phase is $-\pi/2 - \omega T_d$. That reaches $-180°$, which is $-\pi$, when $\omega T_d = \pi/2$:
 
@@ -369,7 +369,7 @@ type: self
 level: 3
 prompts:
   - |
-    In the Bode figure, with a large delay, both raising and lowering the loop gain reduce the phase margin of the PD-controlled double integrator. Explain why each direction does harm.
+    In this lesson's Bode figure, with a large delay such as 200 ms, the phase margin of the PD-controlled double integrator is largest at one particular loop gain: raising the gain above it reduces the margin, and so does lowering the gain below it. Explain why each direction does harm.
   - |
     A PD pitch loop with significant delay has too little phase margin. A colleague suggests turning the gain down "to calm it". Explain why that may not help, and what limits the gain from above.
 rubric:

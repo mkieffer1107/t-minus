@@ -24,7 +24,7 @@ notes: "Rocket as a slender cylinder: I_transverse ≈ m L²/12 ≫ I_axial = m 
   axes = eigenvectors (callback). Widget: box/cylinder with dimension sliders showing the inertia ellipsoid."
 ---
 
-The book's test rocket, which we'll fly in the control lessons, is a single-engine vehicle 8 m long and 1.2 m across that takes off and lands standing up. To pitch it over, the engine has to swing as much as two metric tons of metal and propellant end over end. To roll it, the engine only has to turn it about its own centerline, and nothing in it is more than 0.6 m from that line. Pitching it is about thirty times harder than rolling it. In [rotational dynamics](lesson:rotational-dynamics) a body's resistance to turning was one number, its [[moment-of-inertia|moment of inertia]] $I$, and one number can't hold both.
+The book's test rocket, which we'll fly in the control lessons, is a single-engine vehicle 8 m long and 1.2 m across that takes off and lands standing up. To pitch it over, the engine has to swing as much as two metric tons of metal and propellant end over end. Rolling it only means turning it about its own centerline, and nothing in it is more than 0.6 m from that line. Pitching it is about thirty times harder than rolling it. In [rotational dynamics](lesson:rotational-dynamics) a body's resistance to turning was one number, its [[moment-of-inertia|moment of inertia]] $I$, and one number can't hold both.
 
 Two numbers wouldn't be enough either. Bolt a heavy avionics box to the side of the vehicle, somewhere above or below its middle, and spin the vehicle about its long axis. The angular momentum no longer points along the spin axis, and the vehicle wobbles. Describing that takes a $3\times3$ matrix, the [[inertia-tensor]]. And then something pleasant turns up: every rigid body, however lopsided, has three perpendicular axes about which it turns as simply as the one-number picture promised.
 
@@ -244,7 +244,7 @@ all in $\text{kg·m}^2$. So $I_{xx} = 405$, $I_{yy} = 1{,}520$ and $I_{xy} = -10
 
 $$\tan 2\varphi = \frac{2I_{xy}}{I_{xx} - I_{yy}} = \frac{-20}{-1{,}115} = 0.0179 \quad\Longrightarrow\quad \varphi \approx 0.51°$$
 
-Half a degree, inside the guess, and it sounds like nothing. But a body spinning freely and steadily has to spin about a principal axis, so the stage now spins about an axis half a degree off its geometric one. The motor is lined up with the geometric axis, so its thrust sweeps a half-degree cone around the spin axis every revolution, and that's enough to spoil the pointing of a solid-motor burn. (Forcing the spin to be exactly about $x$ would be worse: as in the problem in the first section, $\mathbf L$ would sit $\arctan(10/405) \approx 1.4°$ from $x$, and the stage would wobble.) So spinning stages are balanced on a spin table, with trim masses added until their products of inertia are negligible.
+Half a degree, inside the guess, and it sounds like nothing. But a body spinning freely and steadily has to spin about a principal axis, so the stage now spins about an axis half a degree off its geometric one. The motor is lined up with the geometric axis, so its thrust sweeps a half-degree cone around the spin axis every revolution, and that's enough to spoil the pointing of a solid-motor burn. (Forcing the spin to be exactly about $x$ would be worse: as one of this lesson's practice problems shows, $\mathbf L$ would sit $\arctan(10/405) \approx 1.4°$ from $x$, and the stage would wobble.) So spinning stages are balanced on a spin table, with trim masses added until their products of inertia are negligible.
 :::
 
 ```problem
@@ -286,7 +286,7 @@ So far the tensor has been a fixed property of the body. For a rocket it isn't. 
 - Liquids don't spin with the tank. When a smooth tank rolls, the propellant barely turns, so the effective roll inertia is close to that of the dry structure. In pitch the tank's walls have to shove the liquid sideways, so it moves with the tank, apart from [slosh](lesson:tvc-control).
 :::
 
-A controller's gains are worked out with $I$ in them, and the same gimbal torque turns a nearly empty rocket faster than a full one (the first problem below says by how much). So flight software carries tables of mass properties against propellant remaining, and engineers keep a mass-properties budget all through the design. Real hardware is measured on spin and swing tables before flight as well, because the predicted tensor is never quite right.
+A controller's gains are worked out with $I$ in them, and the same gimbal torque turns a nearly empty rocket faster than a full one (one of this lesson's practice problems says by how much). So flight software carries tables of mass properties against propellant remaining, and engineers keep a mass-properties budget all through the design. Real hardware is measured on spin and swing tables before flight as well, because the predicted tensor is never quite right.
 
 ```problem
 id: hopper-wet-dry
@@ -326,7 +326,7 @@ level: 2
 prompt: |
   A small-satellite team plans to point its camera with reaction wheels, and assumes that the spacecraft's body axes, the edges of its box-shaped structure, are its principal axes. A late design change moves a 6 kg battery from the center to one corner. Name two things that change in the attitude problem, and say what the team should do about it.
 rubric:
-  - The CM shifts, and the battery adds products of inertia (−m d_x d_y and so on), so the geometric axes are no longer principal axes
+  - The CM shifts, and the battery adds products of inertia ($-m\,d_xd_y$ and so on), so the geometric axes are no longer principal axes
   - Angular momentum is then not parallel to body rates about the geometric axes; torques about one axis couple into the others, and the moments about the axes change
   - Update the mass-properties model (recompute the tensor with the parallel-axis theorem and find the new principal axes as eigenvectors), recheck the controller gains and wheel sizing, and measure the flight unit
 solution: |

@@ -87,7 +87,7 @@ prompts:
   - |
     A centrifuge arm of radius ${{r}}\,\text{m}$ spins at ${{n}}\,\text{rpm}$. What is the centripetal acceleration at its end, in units of $g_0$?
   - |
-    A rider sits ${{r}}\,\text{m}$ from the axis of a centrifuge turning at ${{n}}\,\text{rpm}$. How many $g_0$ does the rider experience?
+    A rider sits ${{r}}\,\text{m}$ from the axis of a centrifuge turning at ${{n}}\,\text{rpm}$. How large is the rider's centripetal acceleration, in units of $g_0$?
 answer: gs
 unit: g
 hint: Turn rpm into rad/s with $\omega = 2\pi N/60$, then use $a = \omega^2 r$.
@@ -170,9 +170,9 @@ derived:
   v: 7.2921e-5 * 6378137 * cosd(lat)
 prompts:
   - |
-    How fast is the ground at {{site}} (latitude ${{lat}}^\circ$) moving eastwards because of Earth's rotation? Use $\Omega = 7.292\times10^{-5}\,\text{rad/s}$ and $R = 6378\,\text{km}$. Answer in m/s.
+    How fast is the ground at {{site}} (latitude ${{lat}}^\circ$) moving eastward because of Earth's rotation? Use $\Omega = 7.292\times10^{-5}\,\text{rad/s}$ and $R = 6378\,\text{km}$. Answer in m/s.
   - |
-    A rocket launches due east from {{site}}, at latitude ${{lat}}^\circ$. What eastward speed does the Earth's rotation already give it, in m/s?
+    A rocket stands on the pad at {{site}}, at latitude ${{lat}}^\circ$. What eastward speed does the Earth's rotation already give it, in m/s?
 answer: v
 unit: m/s
 hint: The pad goes round a circle of radius $R\cos\varphi$, not $R$.
@@ -196,7 +196,7 @@ derived:
   bonus: 7.2921e-5 * 6378137 * cosd(lat)
   need: 7670 - bonus
 prompt: |
-  A vehicle must reach the $7{,}670\,\text{m/s}$ speed of a $400\,\text{km}$ circular orbit, flying due east from {{site}} (latitude ${{lat}}^\circ$). Ignoring gravity and drag losses, how much speed must the rocket add relative to the ground it stood on? Answer in m/s.
+  A vehicle must reach the $7{,}670\,\text{m/s}$ speed of a $400\,\text{km}$ circular orbit, flying due east from the latitude of {{site}} (${{lat}}^\circ$). Ignoring gravity and drag losses, how much speed must the rocket add relative to the ground it stood on? Answer in m/s.
 answer: need
 unit: m/s
 tolerance: 0.01
@@ -211,6 +211,41 @@ solution: |
 :::rule[Where launch sites are placed]
 A launch due east from latitude $\varphi$ gains $465\cos\varphi\,\text{m/s}$ from the rotation and reaches an orbit inclined at $\varphi$ to the equator. A lower inclination needs a costly change of orbital plane afterward, so sites near the equator are best for geostationary satellites (Ariane flies from Kourou), while mid-latitude sites serve well for the $51.6^\circ$ orbit of the International Space Station. Launching *west* turns the gain into a penalty, a difference of $2\times465\cos\varphi$ in the speed needed, so almost nothing goes west.
 :::
+
+```problem
+id: centrifugal-at-pad
+level: 2
+params:
+  lat: {range: [0, 60], step: 5}
+derived:
+  w: 7.2921e-5
+  aR: w ^ 2 * 6378137 * cosd(lat) ^ 2 * 1000
+  pct: 100 * aR / 1000 / 9.80665
+prompt: |
+  The part of Earth's centrifugal acceleration that points directly *away from the center* at latitude ${{lat}}^\circ$ is $\Omega^2 R\cos^2\varphi$. Evaluate it in $\text{mm/s}^2$ (use $\Omega = 7.2921\times10^{-5}\,\text{rad/s}$ and $R = 6378\,\text{km}$).
+answer: aR
+unit: mm/s²
+solution: |
+  The pad is a distance $R\cos\varphi$ from the axis, so the centrifugal acceleration there is $\Omega^2 R\cos\varphi$, pointing straight out from the axis. But away from the axis is only the same as up at the equator. What reduces the apparent weight is the component along the local vertical, and taking that component brings in a further factor of $\cos\varphi$:
+
+  $$\Omega^2 R\cos^2\varphi = ({{w:4}}\,\text{rad/s})^2 (6.378\times10^6\,\text{m})\cos^2({{lat}}^\circ) = {{aR:4}}\,\text{mm/s}^2$$
+
+  That's {{pct:2}}% of $g_0$. It's small, as we expected, but it's one of the reasons the $g$ measured at the surface depends on latitude.
+```
+
+```problem
+id: launch-east-explain
+type: self
+level: 2
+prompt: |
+  In four or five sentences, explain why rockets launch eastward, and why this helps more from Kourou ($5^\circ$ N) than from a site at $35^\circ$ N. Say what would be lost by launching westward.
+rubric:
+  - The ground speed due to rotation is $\Omega R\cos\varphi$, directed east, and the rocket inherits it
+  - The factor $\cos\varphi$ is larger near the equator (about 463 versus about 380 m/s)
+  - Launching west means giving that speed up, adding about twice the bonus to the required $\Delta v$ relative to launching east
+solution: |
+  Because the Earth turns, the pad is moving east at $\Omega R\cos\varphi$, and the rocket has that velocity before it lights its engines. Launching east adds to it, so the engines have less of the orbital speed to supply. The factor $\cos\varphi$ is nearly 1 at Kourou (about $463\,\text{m/s}$) and about $0.82$ at $35^\circ$ N (about $380\,\text{m/s}$), so the site near the equator gets roughly $80\,\text{m/s}$ more for free. A launch westward would first have to cancel that eastward velocity before building up speed in the other direction, which raises the required $\Delta v$ by about $2\Omega R\cos\varphi$ compared with a launch to the east.
+```
 
 ## Spin as an engineering tool
 
@@ -231,7 +266,7 @@ Why call centrifugal force fictitious? Because in an inertial frame it isn't the
 - $\omega = 2\pi/T$, and multiplying rpm by $2\pi/60$ gives rad/s.
 - Setting $g = v^2/R$ at a planet's surface gives $\sqrt{gR} \approx 7.9\,\text{km/s}$ for Earth: an orbit is circular motion under gravity.
 - In a rotating frame we add centrifugal ($\omega^2 r$) and Coriolis ($2\omega v$) terms. Both describe inertia, and neither is a new force.
-- Earth's rotation gives a launch site $465\cos\varphi\,\text{m/s}$ eastwards, which is why launches go east and sites are placed near the equator.
+- Earth's rotation gives a launch site $465\cos\varphi\,\text{m/s}$ eastward, which is why launches go east and sites are placed near the equator.
 :::
 
 ```problem
@@ -247,27 +282,6 @@ solution: |
   The floor has to supply the centripetal acceleration, so set $\omega^2 r = g$, divide by $r$ and take the square root: $\omega = \sqrt{g/r}$.
 
   For $r = 100\,\text{m}$ and $g_0$ this is $0.31\,\text{rad/s}$, about 3 rpm.
-```
-
-```problem
-id: centrifugal-at-pad
-level: 2
-params:
-  lat: {range: [0, 60], step: 5}
-derived:
-  w: 7.2921e-5
-  aR: w ^ 2 * 6378137 * cosd(lat) ^ 2 * 1000
-  pct: 100 * aR / 1000 / 9.80665
-prompt: |
-  The part of Earth's centrifugal acceleration that points directly *away from the center* at latitude ${{lat}}^\circ$ is $\Omega^2 R\cos^2\varphi$. Evaluate it in $\text{mm/s}^2$ (use $\Omega = 7.2921\times10^{-5}\,\text{rad/s}$ and $R = 6378\,\text{km}$).
-answer: aR
-unit: mm/s^2
-solution: |
-  The pad is a distance $R\cos\varphi$ from the axis, so the centrifugal acceleration there is $\Omega^2 R\cos\varphi$, pointing straight out from the axis. But away from the axis is only the same as up at the equator. What reduces the apparent weight is the component along the local vertical, and taking that component brings in a further factor of $\cos\varphi$:
-
-  $$\Omega^2 R\cos^2\varphi = ({{w:4}})^2 (6.378\times10^6)\cos^2({{lat}}^\circ) = {{aR:4}}\,\text{mm/s}^2$$
-
-  That's {{pct:2}}% of $g_0$. It's small, as we expected, but it's one of the reasons the gravitational acceleration at the surface depends on latitude.
 ```
 
 ```problem
@@ -291,18 +305,4 @@ solution: |
   $$\frac{a_\text{head}}{a_\text{feet}} = \frac{r - h}{r} = {{rf:4}}$$
 
   The head gets ${{pct:3}}\,\%$ less acceleration than the feet. On a small station that gradient is noticeable, and together with the Coriolis effect on moving arms and legs it's why designers prefer big stations that turn slowly.
-```
-
-```problem
-id: launch-east-explain
-type: self
-level: 2
-prompt: |
-  In four or five sentences, explain why rockets launch eastwards, and why this helps more from Kourou ($5^\circ$ N) than from Vandenberg ($35^\circ$ N). Say what would be lost by launching westwards.
-rubric:
-  - The ground speed due to rotation is $\Omega R\cos\varphi$, directed east, and the rocket inherits it
-  - The factor $\cos\varphi$ is larger near the equator (about 463 versus about 380 m/s)
-  - Launching west means giving that speed up, adding about twice the bonus to the required $\Delta v$ relative to launching east
-solution: |
-  Because the Earth turns, the pad is moving east at $\Omega R\cos\varphi$, and the rocket has that velocity before it lights its engines. Launching east adds to it, so the engines have less of the orbital speed to supply. The factor $\cos\varphi$ is nearly 1 at Kourou (about $463\,\text{m/s}$) and about $0.82$ at Vandenberg (about $380\,\text{m/s}$), so the site near the equator gets roughly $80\,\text{m/s}$ more for free. A launch westwards would first have to cancel that eastward velocity before building up speed in the other direction, which raises the required $\Delta v$ by about $2\Omega R\cos\varphi$ compared with a launch to the east.
 ```

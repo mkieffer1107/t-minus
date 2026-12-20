@@ -211,6 +211,26 @@ solution: |
   $$\theta_{3\,\text{dB}} \approx 70^\circ \times \frac{\lambda}{D} = 70 \times \frac{ {{lam:4}} }{ {{D}} } = {{th:3}}^\circ$$
 ```
 
+```problem
+id: gain-beam-trade
+type: self
+level: 2
+prompts:
+  - |
+    A mission planner doubles the diameter of a spacecraft's high-gain dish. In a few sentences, say what happens to (a) the gain in dB, (b) the beamwidth and (c) the pointing requirement, and explain why the extra gain doesn't create any power.
+  - |
+    Explain why a flat array of the Starlink type can follow a fast-moving LEO satellite with a beam a few degrees wide and no moving parts, while a 70 m deep-space dish needs a precision pointing system even to track a spacecraft that barely moves across the sky.
+rubric:
+  - (For the doubled dish) Gain scales as $D^2$, so doubling $D$ adds 6 dB (a factor of 4)
+  - (For the doubled dish) Beamwidth scales as $1/D$, so it halves, and the pointing must be twice as precise
+  - (For the doubled dish) Power is concentrated, not created, because the beam covers a smaller solid angle (gain × beam area is roughly constant)
+  - (For the array and the 70 m dish) An array steers by changing phases electronically in microseconds; a very narrow beam needs pointing to thousandths of a degree and a large structure
+solution: |
+  **If you were asked about the doubled dish.** Doubling $D$ quadruples the gain, which is $+6\,\text{dB}$, and halves the beamwidth, so the pointing tolerance gets twice as tight. The total power radiated hasn't changed. The same watts are squeezed into a beam with a quarter of the solid angle, so the density on the axis is four times higher and the density off the axis is lower.
+
+  **If you were asked about the array and the 70 m dish.** The array steers its beam by changing its phase-shifter settings, which takes microseconds and moves nothing, and a beam a few degrees wide is forgiving. The 70 m dish's beam is hundredths of a degree wide, so the antenna has to be pointed to a small fraction of that. That takes a heavy, stiff structure and precise servomotors, even though the target barely moves.
+```
+
 ## The cost of pointing
 
 A beam that narrow has to be aimed, and that's where its price is paid. If the antenna points off the target by an angle $e$, the target is no longer in the middle of the beam and the signal falls. By how much?
@@ -308,6 +328,27 @@ More elements make a narrower beam, just as a bigger dish does. The array's beam
 
 ::widget{name="array-factor"}
 
+```problem
+id: phase-step
+level: 2
+params:
+  dl: {choice: [0.4, 0.45, 0.5]}
+  th0: {range: [10, 60], step: 5}
+derived:
+  beta: 360 * dl * sind(th0)
+prompt: |
+  A linear array has an element spacing of $d = {{dl}}\lambda$. What phase difference between adjacent elements, in degrees, steers the beam to ${{th0}}^\circ$ from broadside?
+answer: beta
+unit: °
+tolerance: 0.02
+hints:
+  - $\beta = (2\pi d/\lambda)\sin\theta_0$, and a full turn of $2\pi$ is $360^\circ$.
+solution: |
+  The phase step is $\beta = (2\pi d/\lambda)\sin\theta_0$. We want it in degrees, so write the full turn $2\pi$ as $360^\circ$:
+
+  $\beta = 360^\circ \times \dfrac{d}{\lambda} \times \sin\theta_0 = 360 \times {{dl}} \times \sin({{th0}}^\circ) = {{beta:3}}^\circ$ per element.
+```
+
 ## Grating lobes and real arrays
 
 The arrows line up when $\psi = 0$, but that isn't the only time. They line up again when $\psi = 2\pi$, or $4\pi$, or any whole number of turns, $\psi = 2\pi m$, because then each arrow is turned a full circle from the one before and points the same way again. The array can't tell a full turn from no turn at all. If such a direction exists, the array sends a beam there just as strong as the main one, a [[grating-lobe]]. Where is it? Put $\beta = kd\sin\theta_0$ into $\psi = 2\pi m$ and solve for $\sin\theta$, using $k = 2\pi/\lambda$:
@@ -339,27 +380,6 @@ The array most people have seen is the Starlink user terminal. The figures I can
 :::note
 Two practical catches. First, a phase shift is not the same as a time delay. The phase step that points the beam at $\theta_0$ is $\beta = (2\pi d/\lambda)\sin\theta_0$, so a fixed $\beta$ points it at a slightly different angle for each wavelength, and the beam of a wide-bandwidth signal "squints", shifting slightly in angle as the frequency varies. Arrays carrying very wide bandwidths use true time delays instead. Second, the efficiency of a panel falls as it scans: a flat array has its lowest gain when steered far from its normal.
 :::
-
-```problem
-id: phase-step
-level: 2
-params:
-  dl: {choice: [0.4, 0.45, 0.5]}
-  th0: {range: [10, 60], step: 5}
-derived:
-  beta: 360 * dl * sind(th0)
-prompt: |
-  A linear array has an element spacing of $d = {{dl}}\lambda$. What phase difference between adjacent elements, in degrees, steers the beam to ${{th0}}^\circ$ from broadside?
-answer: beta
-unit: °
-tolerance: 0.02
-hints:
-  - $\beta = (2\pi d/\lambda)\sin\theta_0$, and a full turn of $2\pi$ is $360^\circ$.
-solution: |
-  The phase step is $\beta = (2\pi d/\lambda)\sin\theta_0$. We want it in degrees, so write the full turn $2\pi$ as $360^\circ$:
-
-  $\beta = 360^\circ \times \dfrac{d}{\lambda} \times \sin\theta_0 = 360 \times {{dl}} \times \sin({{th0}}^\circ) = {{beta:3}}^\circ$ per element.
-```
 
 ```problem
 id: grating-limit
@@ -408,26 +428,6 @@ solution: |
   $G = {{G0:4}} \times {{cs:3}}$, which is ${{Gs:4}}\,\text{dBi}$.
 
   Notice that the frequency never came into it. On a half-wavelength grid the gain depends only on the *number* of elements, which is why arrays are made bigger by adding elements.
-```
-
-```problem
-id: gain-beam-trade
-type: self
-level: 2
-prompts:
-  - |
-    A mission planner doubles the diameter of a spacecraft's high-gain dish. In a few sentences, say what happens to (a) the gain in dB, (b) the beamwidth and (c) the pointing requirement, and explain why the extra gain doesn't create any power.
-  - |
-    Explain why a flat array of the Starlink type can follow a fast-moving LEO satellite with a beam a few degrees wide and no moving parts, while a 70 m deep-space dish needs a precision pointing system even to track a spacecraft that barely moves across the sky.
-rubric:
-  - Gain scales as $D^2$, so doubling $D$ adds 6 dB (a factor of 4)
-  - Beamwidth scales as $1/D$, so it halves, and the pointing must be twice as precise
-  - Power is concentrated, not created, because the beam covers a smaller solid angle (gain × beam area is roughly constant)
-  - (Second prompt) An array steers by changing phases electronically in microseconds; a very narrow beam needs pointing to thousandths of a degree and a large structure
-solution: |
-  Doubling $D$ quadruples the gain, which is $+6\,\text{dB}$, and halves the beamwidth, so the pointing tolerance gets twice as tight. The total power radiated hasn't changed. The same watts are squeezed into a beam with a quarter of the solid angle, so the density on the axis is four times higher and the density off the axis is lower.
-
-  The array steers its beam by changing its phase-shifter settings, which takes microseconds and moves nothing, and a beam a few degrees wide is forgiving. The 70 m dish's beam is hundredths of a degree wide, so the antenna has to be pointed to a small fraction of that. That takes a heavy, stiff structure and precise servomotors, even though the target barely moves.
 ```
 
 :::recap

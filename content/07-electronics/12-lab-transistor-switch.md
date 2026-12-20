@@ -90,7 +90,7 @@ solution: |
   A forced β of 10 then calls for about ${{ic:2}}/10$ mA of base current.
 ```
 
-So the load wants about 8 mA. We'll come at saturation from the wrong side first, with far too little base current, so you can see what a switch that isn't fully on looks like on the meter.
+So with our 330 Ω and a green LED, the load wants about 8 mA. We'll come at saturation from the wrong side first, with far too little base current, so you can see what a switch that isn't fully on looks like on the meter.
 
 ::::step[Saturate the BJT switch]{auto="npn-saturated"}
 Drive the base hard enough that $V_{CE}$ falls below 0.2 V.
@@ -122,7 +122,7 @@ Power off, replace the 470 kΩ with **4.7 kΩ**, and power on. The LED is now fu
 
 ::measure{id="vbe-sat" label="VBE when saturated" unit="V"}
 
-This time $V_{CE}$ should be below about 0.2 V. The simulator's ideal model gives 0.065 V, and real parts read somewhat higher. $V_{BE}$ should be around 0.7 to 0.8 V. If your 470 kΩ reading of $V_{CE}$ was already quite low, don't worry about it: a high-β part can be close to saturation even on that little base current. The next problem turns your readings into a value of β.
+This time $V_{CE}$ should be below about 0.2 V. The simulator's ideal model gives 0.065 V, and real parts read somewhat higher. $V_{BE}$ should be around 0.7 to 0.8 V. If your 470 kΩ reading of $V_{CE}$ was already quite low, don't worry about it: a high-β part can be close to saturation even on that little base current. A problem in this lab's practice turns your readings into a value of β.
 :::
 ::::
 
@@ -166,12 +166,12 @@ On the bench, $V_{CE}$ with the 4.7 kΩ resistor was well under 0.2 V. Someone s
 
 Not for a flight board. With 47 kΩ the base current is $4.3\,\text{V}/47\,\text{k}\Omega$, so $I_B \approx 90\,\mu\text{A}$, and at β = 200 the transistor could carry 18 mA. That's comfortably more than the 8 mA load, so *this* part saturates.
 
-But try it in the simulator, whose transistor has β = 100. It sits at $V_{CE} = 0.17\,\text{V}$, only just saturated. A part from the bottom of the datasheet's β range won't make it, and neither will the same part on a cold day. It falls out of saturation, runs hot and dims the load. A forced β of 10 costs under a milliamp, and it means you never have to care what β is.
+But try it in the simulator, whose transistor has β = 100. It sits at $V_{CE} = 0.17\,\text{V}$, only just saturated. A part with a β of 80 won't make it, and neither will this one on a cold day, since β falls as a transistor cools. It falls out of saturation, runs hot and dims the load. A forced β of 10 costs under a milliamp, and it means you never have to care what β is.
 :::
 
 ## A MOSFET switch
 
-Now the same job with a MOSFET. The LED stays as it is. What changes is the control side: the gate draws no steady current at all, so there's no base resistor to size and no β to worry about. There's one new part, a 100 kΩ pull-down from the gate to ground, which holds the gate off whenever nothing is driving it, as in the [MOSFET lesson](lesson:transistors-mosfet). You'll see what it's for in a few minutes.
+Now the same job with a MOSFET, and this time the load is a red LED and a 220 Ω resistor. What changes is the control side: the gate draws no steady current at all, so there's no base resistor to size and no β to worry about. There's one new part, a 100 kΩ pull-down from the gate to ground, which holds the gate off whenever nothing is driving it, as in the [MOSFET lesson](lesson:transistors-mosfet). You'll see what it's for in a few minutes.
 
 How do we prove this switch is fully on? The same way, with the meter across it, but the number we expect is different. A saturated BJT drops roughly a fixed 0.1 V. A MOSFET that's fully on behaves as a small resistor, its [[on-resistance]] $R_{DS(on)}$, so the drop is the current times that resistance, $V_{DS} = I\,R_{DS(on)}$. Work out how big that is before you measure it.
 
@@ -193,7 +193,7 @@ solution: |
 
   $$V_{DS} = I R_{DS(on)} = {{i}}\,\text{mA} \times {{ron}}\,\text{m}\Omega = {{vds:3}}\,\text{mV}$$
 
-  For a real power MOSFET that's below what many meters can resolve on their 2 V range, so a reading of 0.000 to 0.002 V is the right answer. (280 mΩ is the simulator's model at $V_{GS} = 3.3\,\text{V}$.)
+  For a real power MOSFET, with a few tens of milliohms, the drop is below what many meters can resolve on their 2 V range, so a reading of 0.000 to 0.002 V is the right answer. (280 mΩ is the simulator's model at $V_{GS} = 3.3\,\text{V}$.)
 ```
 
 ::::step[Switch the LED with a MOSFET]{auto="nmos-on"}
@@ -242,7 +242,7 @@ $$V_\text{kick} \approx I\,R_\text{path}$$
 
 That's the [inductive kick](lesson:inductors-rlc), and it lands on the drain of your MOSFET. The cure is to give the current an easy path, a diode across the coil that conducts only when the coil is trying to drive its end above the supply. That diode is the [[flyback-diode|flyback diode]].
 
-:::warning[Diode the right way round]
+:::warning[Diode the right way around]
 A reversed diode is a short circuit across the motor supply the moment the MOSFET turns on, and the diode, the MOSFET or the supply will heat up quickly. Check the stripe before you power up. And don't run the motor without the diode just to see the spike. A small MOSFET may survive it a few times and then fail without warning.
 :::
 
@@ -310,7 +310,7 @@ solution: |
 Set the duty cycle for an average motor current of 0.9 A.
 
 :::sim[Simulate it]
-The motor here is 10 Ω and 10 mH on 12 V, so the prediction for 0.9 A is $D = 0.9 \times 10/12 = 0.75$. Set the duty cycle to 0.75. The average reads about 0.87 A, which is inside the target band, and slightly low for the reason given in the solution above.
+The motor here is 10 Ω and 10 mH on 12 V, so the prediction for 0.9 A is $D = 0.9 \times 10/12 = 0.75$. Set the duty cycle to 0.75. The average reads about 0.87 A, which is inside the target band, and slightly low, because the current loses a diode drop in D1 while the switch is off, and a little more in the MOSFET while it's on.
 
 Look at the scope. The current ramps up while the gate is high and ramps down, through D1, while it's low. Now raise the PWM frequency to 5 kHz. The ripple shrinks from about 0.23 A to 0.05 A, and the average doesn't move. Faster switching gives each ramp less time to run, and it doesn't change the fraction of the time the supply is connected.
 
@@ -337,7 +337,7 @@ Expect roughly half the supply, and often a little more, because a spinning moto
 :::
 ::::
 
-One habit ties the whole lab together. In every step the test of the switch was the voltage across it, and a healthy switch showed almost none. The last problem turns that around: here are two switches with far too much voltage across them, and it's your job to say what's wrong.
+One habit ties the whole lab together. In every step the test of the switch was the voltage across it, and a healthy switch showed almost none. The last problem in this lab's practice turns that around: here are two switches with far too much voltage across them, and it's your job to say what's wrong.
 
 ```problem
 id: lab-diagnose
@@ -345,27 +345,27 @@ type: self
 level: 2
 prompts:
   - |
-    On the bench, an NPN switch driving a 330 Ω and LED load from 5 V reads $V_{CE} = 0.9\,\text{V}$, and the transistor feels warm. Diagnose the problem and give two possible fixes.
+    On the bench, an NPN switch driving a 330 Ω and LED load from 5 V reads $V_{CE} = 0.9\,\text{V}$. Diagnose the problem and give two possible fixes.
   - |
     A MOSFET switching a 2 A load reads $V_{DS} = 1.5\,\text{V}$ with its gate at 3.3 V, and it is getting hot. Diagnose the problem and give two possible fixes.
 rubric:
   - The transistor is not fully on; the BJT is in its active region (not enough base current), or the MOSFET is only partly enhanced (gate voltage too low for its threshold and $R_{DS(on)}$ rating)
   - It therefore dissipates $V I$, far more than a saturated or fully on switch
-  - "Fixes: for the BJT, a smaller base resistor (forced β ≈ 10) or a check of the wiring and pinout; for the MOSFET, a logic-level part rated at the available gate voltage, or a gate driver giving a higher V_GS"
+  - "Fixes: for the BJT, a smaller base resistor (forced β ≈ 10) or a check of the wiring and pinout; for the MOSFET, a logic-level part rated at the available gate voltage, or a gate driver giving a higher $V_{GS}$"
 solution: |
-  Both switches are only partly on.
+  Whichever switch it is, it's only partly on.
 
-  Take the BJT first. A saturated one should show 0.05 to 0.2 V, so at 0.9 V it's in its active region, with too little base current. Reduce $R_B$ until $I_B \approx I_C/10$. Check the pinout too, because a transistor with its emitter and collector swapped still works, but with a much lower β.
+  For the BJT, a saturated one should show 0.05 to 0.2 V, so at 0.9 V it's in its active region, with too little base current. Reduce $R_B$ until $I_B \approx I_C/10$. Check the pinout too, because a transistor with its emitter and collector swapped still works, but with a much lower β.
 
-  Now the MOSFET. Fully on, with tens of milliohms, it should drop tens of millivolts at 2 A. A reading of 1.5 V means the gate voltage is barely above threshold, and the part is dissipating about 3 W. Use a logic-level MOSFET with $R_{DS(on)}$ specified at 2.5 to 3.3 V, or drive the gate harder, with a gate driver or a level-shifted supply.
+  For the MOSFET, fully on, with tens of milliohms, it should drop tens of millivolts at 2 A. A reading of 1.5 V means the gate voltage is barely above threshold, and the part is dissipating about 3 W. Use a logic-level MOSFET with $R_{DS(on)}$ specified at 2.5 to 3.3 V, or drive the gate harder, with a gate driver or a level-shifted supply.
 
-  In both cases the warm part is the symptom, since a good switch should barely heat at all.
+  Either way, the voltage across the switch is the symptom, since a good switch has almost none.
 ```
 
 :::recap
 - You show that a switch is fully on by its voltage drop: $V_{CE(sat)}$ under about 0.2 V for a BJT, and $I \cdot R_{DS(on)}$, a few millivolts, for a MOSFET.
 - A BJT switch is driven with a forced β of about 10. A β of 200 measured on one bench part is not a design value.
 - A MOSFET gate needs a pull-down. Without one the gate keeps its charge and the load stays on.
-- Every inductive load gets a flyback diode, connected the right way round, with its cathode to the supply side.
+- Every inductive load gets a flyback diode, connected the right way around, with its cathode to the supply side.
 - PWM sets the average, $\bar I \approx DV/R$ for an inductive load, and slightly less in practice.
 :::

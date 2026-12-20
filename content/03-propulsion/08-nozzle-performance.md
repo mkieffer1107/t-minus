@@ -72,15 +72,15 @@ Let's try it on the kerosene chamber we've been carrying along since the compres
 |:--:|:--:|:--:|:--:|:--:|
 | 97 bar | 3,500 K | 22 g/mol | 1.2 | 0.66 bar |
 
-The exit pressure is the one we found there for gas leaving at Mach 3.6, which takes an exit 16 times the area of the throat. With $\gamma = 1.2$ the factor $2\gamma/(\gamma-1)$ is 12 and the exponent $(\gamma-1)/\gamma$ is $1/6$. The specific gas constant is $R = R_u/\mathcal{M} = 8{,}314.5/22 = 378\,\text{J/(kg·K)}$. The pressure ratio is $0.66/97 = 0.0068$, and its sixth root is 0.435, so the bracket is $1 - 0.435 = 0.565$. Then
+The exit pressure is the one we found there for gas leaving at Mach 3.6, which takes an exit 16 times the area of the throat. With $\gamma = 1.2$ the factor $2\gamma/(\gamma-1)$ is 12 and the exponent $(\gamma-1)/\gamma$ is $1/6$. The specific gas constant is $R = R_u/\mathcal{M} = 8{,}314.5/22 = 378\,\text{J/(kg·K)}$. The pressure ratio is $0.66/97 = 0.0068$, and its sixth root is 0.4353, so the bracket is $1 - 0.4353 = 0.5647$. Then
 
-$$v_\text{exit} = \sqrt{12 \times 378 \times 3{,}500 \times 0.565} \approx 2{,}990\,\text{m/s}$$
+$$v_\text{exit} = \sqrt{12 \times 378 \times 3{,}500 \times 0.5647} \approx 2{,}990\,\text{m/s}$$
 
 which is the 2,990 m/s we got in that lesson by going through the Mach number. This time it came straight from a temperature, a molar mass and two pressures.
 
 There are three things in that square root worth knowing about engines, and I'll take them one factor at a time.
 
-The first is $\sqrt{T_c/\mathcal{M}}$, and it's the main result of the lesson: the exhaust is fastest when the gas is **hot and light**. There isn't much room to make it hotter, because the combustion temperature is limited by chemistry. The molar mass is where the room is, and it's where hydrogen has its advantage. The exhaust of a hydrogen and oxygen engine, rich in $\text{H}_2$ and $\text{H}_2\text{O}$, has $\mathcal{M} \approx 12$ to $14\,\text{g/mol}$, against about 22 for kerosene and oxygen. At similar temperatures that's worth roughly 25% more exhaust velocity, and it accounts for most of the gap in $I_{sp}$ in [the propellant table](lesson:specific-impulse), between the RS-25 or RL10 and the kerosene engines.
+The first is $\sqrt{T_c/\mathcal{M}}$, and it's the main result of the lesson: the exhaust is fastest when the gas is **hot and light**. There isn't much room to make it hotter, because the combustion temperature is limited by chemistry. The molar mass is where the room is, and it's where hydrogen has its advantage. The exhaust of a hydrogen and oxygen engine, rich in $\text{H}_2$ and $\text{H}_2\text{O}$, has $\mathcal{M} \approx 12$ to $14\,\text{g/mol}$, against about 22 for kerosene and oxygen. At similar temperatures that's worth roughly 30% more exhaust velocity, and it accounts for most of the gap in $I_{sp}$ in [the propellant table](lesson:specific-impulse), between the RS-25 or RL10 and the kerosene engines.
 
 The second is the bracket, which is the nozzle's contribution. It gets closer to 1 as $p_e/p_c$ goes to zero, which is to say as the nozzle expands the gas further. But it gets there slowly. With $\gamma = 1.2$ the exponent is only $1/6$, so even a pressure ratio of 1,000 leaves the bracket at 0.68. Our nozzle, with a ratio near 150, had 0.565.
 
@@ -185,7 +185,7 @@ solution: |
   Set this beside the theoretical $c^*$ for the propellants and you can see how complete the combustion is.
 ```
 
-## A number for the nozzle: C_F
+## A number for the nozzle: $C_F$
 
 Now the nozzle. The chamber hands it gas at pressure $p_c$ through a throat of area $A_t$, and the product $p_c A_t$ is a force: the chamber pressure pushing on a patch the size of the throat. That's the natural yardstick for the thrust. The [[thrust-coefficient]] is how many times that force the engine really delivers:
 
@@ -207,7 +207,7 @@ With $\sqrt{RT_c}$ went every trace of the chamber temperature and the propellan
 
 Try it on our nozzle with $\varepsilon = 16$. The bracket was 0.565, so the first term is $0.649 \times \sqrt{12 \times 0.565} = 0.649 \times 2.60 = 1.69$. In vacuum $p_a = 0$, and the pressure term is $0.0068 \times 16 = 0.11$, for a total of $C_F \approx 1.80$. At sea level we have to take off $(p_a/p_c)\,\varepsilon = (1.013/97) \times 16 = 0.17$, which leaves 1.63. Across real engines $C_F$ runs from about 1.3 to 2.0.
 
-One limiting case shows what the bell is for. Cut the nozzle off at the throat, so that $\varepsilon = 1$ and the gas leaves at Mach 1 and 56% of the chamber pressure. For $\gamma = 1.2$ in vacuum the formula gives $C_F \approx 1.24$. That's a little surprising: even a bare hole delivers more than $p_c A_t$. The reason is in the converging section just ahead of the throat. Its walls face backward and the gas pushes on them the wrong way, but by the time the gas reaches them it has sped up and its pressure has already fallen below $p_c$. So those walls cancel less of the push on the chamber's forward end than they would at full pressure.
+One limiting case shows what the bell is for. Cut the nozzle off at the throat, so that $\varepsilon = 1$ and the gas leaves at Mach 1 and 56% of the chamber pressure. For $\gamma = 1.2$ in vacuum the formula gives $C_F \approx 1.24$. That's a little surprising: even a bare hole delivers more than $p_c A_t$. The reason is in the converging section just ahead of the throat. Its walls face forward, toward the chamber, and the gas pushes on them the wrong way, but by the time the gas reaches them it has sped up and its pressure has already fallen below $p_c$. So those walls cancel less of the push on the chamber's forward end than they would at full pressure.
 
 The diverging bell then raises $C_F$ from 1.24 to about 1.80 at $\varepsilon = 16$ and 1.98 at $\varepsilon = 165$. It does that by letting the gas go on expanding and speeding up while it's still pressing on a wall that can take the push.
 
@@ -267,7 +267,7 @@ What the model gets right is the *difference* between the engines, and that's th
 
 ::figure[One chamber, two nozzles, drawn at the same scale for the illustrative kerosene chamber with a 0.26 m throat. The chamber fixes $c^*$ for both, and the larger bell raises only $C_F$.]{src="figures/nozzle-performance-bells.svg" alt="Two engines drawn to the same scale with the same combustion chamber and a 0.26 meter throat. The upper one has an expansion ratio of 16 and an exit about 1 meter across; the lower one has an expansion ratio of 165 and an exit about 3.3 meters across. The chamber sets the characteristic velocity, about 1,770 m/s, for both; the nozzle sets the thrust coefficient, 1.80 against 1.98 in vacuum in the ideal model."}
 
-:::rule[c* and C_F on the test stand]
+:::rule[$c^*$ and $C_F$ on the test stand]
 - The **$c^*$ efficiency** is the measured $p_c A_t/\dot m$ divided by the theoretical value. It's the standard check on injectors and combustion, and good engines reach about 95 to 99%.
 - **$C_F$** is checked against theory for the nozzle, and the losses are usually a few percent.
 - To raise $I_{sp}$ there are two routes. Better chemistry raises $c^*$, and a larger expansion ratio raises $C_F$ where the surrounding air permits it.
@@ -361,14 +361,16 @@ prompts:
   - |
     An engineer proposes fitting the Merlin Vacuum's large nozzle ($\varepsilon \approx 165$) to the first-stage engines to gain 37 s of $I_{sp}$. Explain what would happen at liftoff, and why the second stage can use that nozzle safely.
 rubric:
-  - Near the ground $p_e < p_a$ (overexpanded), so the air compresses the jet, which narrows and forms repeated shock cells, the diamonds
+  - Near the ground $p_e < p_a$ (overexpanded), so the air compresses the jet, which narrows and forms repeated shock cells, the shock diamonds
   - At high altitude $p_e > p_a$ (underexpanded), so the jet keeps expanding after leaving the nozzle and the plume spreads
-  - Ideal expansion occurs where $p_a = p_e$; for an exit pressure of about 0.66 bar, a few kilometers up
-  - For the vacuum nozzle at sea level, $p_e$ (a few kPa) is far below the roughly 25–40% of $p_a$ at which flow separates, causing violent, asymmetric side loads; in vacuum $p_a = 0$ and the large expansion only helps
+  - Ideal expansion occurs where $p_a = p_e$, which a fixed nozzle meets at one altitude only (a few kilometers up for a Merlin 1D's exit pressure of about 0.66 bar)
+  - Once $p_e$ falls below roughly 25–40% of $p_a$ the flow separates, with violent, asymmetric side loads, and a vacuum bell exhausting at a few kPa would be far past that at sea level; in vacuum $p_a = 0$ and the large expansion only helps
 solution: |
-  Just after liftoff the engine is overexpanded. Its exit pressure (about 0.66 bar for a Merlin) is below the ambient 1 bar, so the surrounding air pushes the jet inward. The jet overshoots, re-expands and gets squeezed again, and the result is a train of shocks that heat the gas until it glows. Those are the shock diamonds. Two minutes later the air is thin and the exit pressure is far above the ambient pressure, so now the jet is underexpanded, and it goes on expanding outside the nozzle into a wide plume. Somewhere in between, where the ambient pressure equals 0.66 bar (roughly 3 to 4 km up), the nozzle is ideally expanded.
+  Everything here comes down to comparing the pressure of the gas at the exit, $p_e$, with the pressure of the air around it, $p_a$.
 
-  The Merlin Vacuum's nozzle exhausts at a few kilopascals. At sea level that's a small fraction of the ambient pressure, well beyond the point (roughly 25 to 40% of $p_a$) at which the flow separates from the wall. The separation would be unsteady and asymmetric, with side loads that could destroy the nozzle. In vacuum there's no ambient pressure at all, and the larger expansion turns more of the gas's enthalpy into speed.
+  A Merlin 1D's exit pressure is about 0.66 bar, so just after liftoff, in 1 bar of air, the engine is overexpanded. The surrounding air pushes the jet inward. The jet overshoots, re-expands and gets squeezed again, and the result is a train of shocks that heat the gas until it glows. Those are the shock diamonds. As the rocket climbs the air thins, and where the ambient pressure has fallen to 0.66 bar (roughly 3 to 4 km up) the nozzle is ideally expanded. Above that the exit pressure is higher than the ambient pressure, and two minutes into the flight it's far higher. The jet is underexpanded, and it goes on expanding outside the nozzle into a wide plume.
+
+  Overexpansion has a limit, though. Once $p_e$ falls below roughly 25 to 40% of $p_a$, the flow separates from the wall. The Merlin Vacuum's bell ($\varepsilon \approx 165$) takes the exit pressure down to a few kilopascals, a small fraction of sea-level pressure and far past that limit, so at liftoff its flow would separate. The separation would be unsteady and asymmetric, with side loads that could destroy the nozzle. On the second stage there's no ambient pressure at all, the nozzle is never overexpanded, and the larger expansion simply turns more of the gas's enthalpy into speed.
 ```
 
 :::recap

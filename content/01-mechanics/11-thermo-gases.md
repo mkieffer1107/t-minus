@@ -8,7 +8,7 @@ prereqs:
 objectives:
   - Use the ideal gas law in molar and specific (per-kilogram) forms
   - Apply the first law of thermodynamics to a gas
-  - Relate c_p, c_v, the gas constant and γ
+  - Relate $c_p$, $c_v$, the gas constant and $\gamma$
   - Explain why enthalpy is the natural measure of energy for a flowing gas
 terms:
   - ideal-gas-law
@@ -277,7 +277,7 @@ $$h + \tfrac12 v^2 = \text{constant}$$
 
 Let's put in numbers that look like a real engine. Take combustion gas with $M = 22\,\text{g/mol}$ and $\gamma = 1.2$ at $3{,}500\,\text{K}$. Its gas constant is $R = 8.314/0.022 = 378\,\text{J/(kg·K)}$, which makes $c_p = \gamma R/(\gamma - 1) = 1.2 \times 378/0.2 = 2{,}268\,\text{J/(kg·K)}$, and so $h = c_p T = 2{,}268 \times 3{,}500 = 7.9\,\text{MJ/kg}$.
 
-For comparison, burning kerosene or methane with oxygen releases about $10\,\text{MJ/kg}$ ([specific impulse](lesson:specific-impulse) works that figure out), so most of that energy sits in the gas in this form. How fast could it go? If every bit of $h$ became kinetic energy, then $\tfrac12 v^2 = h$, and
+For comparison, burning kerosene or methane with oxygen releases about $10\,\text{MJ/kg}$ (the [specific impulse](lesson:specific-impulse) lesson quotes that figure), so most of that energy sits in the gas in this form. How fast could it go? If every bit of $h$ became kinetic energy, then $\tfrac12 v^2 = h$, and
 
 $$v = \sqrt{2h} = \sqrt{2 \times 7.9\times10^6} \approx 4\,\text{km/s}$$
 
@@ -291,7 +291,7 @@ $$h = c_p T = \frac{\gamma}{\gamma-1}\,\frac{R_u}{M}\,T$$
 At the same temperature and $\gamma$, halving the molar mass doubles the energy carried by each kilogram. The exhaust speed goes as $\sqrt{h}$, and so as $\sqrt{T/M}$. That's why rocket engineers want the **hottest** and **lightest** exhaust they can get, and why liquid hydrogen gives the highest [[specific-impulse|specific impulse]] of the common propellants, in spite of its low density and the trouble of handling it.
 :::
 
-That answers the question we started with. The two engines run at the same temperature, but the hydrogen engine's exhaust has roughly half the molar mass, so each kilogram leaves the chamber carrying far more energy and comes out faster. The last problem below puts a number on it.
+That answers the question we started with. The two engines run at the same temperature, but the hydrogen engine's exhaust has roughly half the molar mass, so each kilogram leaves the chamber carrying far more energy and comes out faster. The problem below puts a number on it.
 
 ```problem
 id: enthalpy-of-exhaust
@@ -342,6 +342,7 @@ solution: |
 id: why-light-gas
 type: self
 level: 2
+quick: true
 prompt: |
   Two engines run at the same chamber temperature and the same $\gamma$. The exhaust of one has a molar mass of 22 g/mol, that of the other 12 g/mol. In three or four sentences, explain which exhausts faster and by roughly what factor, using $h = c_p T$.
 rubric:

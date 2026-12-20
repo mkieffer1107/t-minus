@@ -238,14 +238,14 @@
   short: |
     A material's resistance to a running crack, the stress intensity $K_{Ic}$ (in MPa√m) at which a crack becomes unstable. Typical values are about 30 for aluminum–lithium, about 60 for titanium and 100 or more for ductile stainless steel.
   long: |
-    The stress intensity for a crack of length $a$ is $K = Y\sigma\sqrt{\pi a}$, where $Y \approx 1$ is a geometry factor. Failure occurs when $K = K_{Ic}$. Toughness varies with temper, thickness and temperature, so it is measured on the actual material.
+    The stress intensity for a crack of length $2a$ inside a plate, or of depth $a$ from an edge, is $K = Y\sigma\sqrt{\pi a}$, where $Y \approx 1$ is a geometry factor. Failure occurs when $K = K_{Ic}$. Toughness varies with temper, thickness and temperature, so it is measured on the actual material.
   see: [critical-crack-size, ductility]
 
 - id: critical-crack-size
   term: critical crack size
   kind: equation
   short: |
-    The crack length at which the stress intensity reaches the fracture toughness and the crack runs: $a_c = \frac{1}{\pi}\left(K_{Ic}/(Y\sigma)\right)^2$.
+    The crack size at which the stress intensity reaches the fracture toughness and the crack runs, $a_c = \frac{1}{\pi}\left(K_{Ic}/(Y\sigma)\right)^2$. Here $a$ is the depth of a crack from an edge, or half the length of a crack inside a plate.
   long: |
     Since $a_c \propto \sigma^{-2}$, raising the stress by 50% cuts the tolerable crack to less than half. Inspection intervals are set so that a crack just below the detectable size cannot reach $a_c$ before the next check.
   see: [fracture-toughness, leak-before-break]

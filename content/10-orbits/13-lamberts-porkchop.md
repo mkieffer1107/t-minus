@@ -241,6 +241,30 @@ Now the solver. Iterating on $z$ gives $a = 1.292$ AU, a bit above $a_m$ as we e
 So saving 59 days costs about 18% more launch energy, and the spacecraft comes in to Mars about 50% faster, which the entry system then has to absorb. Whether that's worth it is a judgment for the mission, and a porkchop plot lets you see trades of this kind at a glance.
 :::
 
+```problem
+id: transfer-angle
+level: 2
+params:
+  phi: {range: [20, 60], step: 2}
+  tof: {range: [150, 400], step: 10}
+derived:
+  nM: 360 / 687.0
+  mv: nM * tof
+  dth: phi + mv
+prompt: |
+  On the day a probe leaves the Earth, Mars is ${{phi}}°$ ahead of the Earth around the Sun. The probe arrives at Mars ${{tof}}$ days later. Treating both orbits as circular and coplanar (the period of Mars is 687.0 days), what is the transfer angle, in degrees? And is it a Type I or a Type II transfer?
+answer: dth
+unit: °
+abs: 1
+hint: The probe meets Mars where Mars is on the arrival day, so add how far Mars moves during the flight to its lead at the start.
+solution: |
+  Mars goes round once in 687.0 days, so it moves $360°/687.0 = {{nM:4}}°$ per day. During the ${{tof}}$-day flight that's ${{nM:4}} \times {{tof}} = {{mv:4}}°$. Add its head start and the meeting point lies
+
+  $$\Delta\theta = {{phi}}° + {{mv:4}}° = {{dth:4}}°$$
+
+  around the Sun from where the Earth was at departure. If that's under 180° the transfer is Type I, and if it's between 180° and 360° it's Type II.
+```
+
 ## Reading a porkchop plot
 
 Take that calculation and repeat it for every departure date along the horizontal axis and every arrival date up the vertical axis. In each cell, write the [[characteristic-energy]] the launch vehicle has to supply, $C_3 = v_\infty^2$, and draw contours through the numbers. The result is a [[porkchop-plot]]. Each cell is one Lambert problem: the departure date says where the Earth is, the arrival date says where Mars is, the difference between them is the time of flight, and the solution's departure velocity, minus the Earth's, gives the $v_\infty$ whose square goes in the cell.
@@ -267,31 +291,7 @@ The plane of the transfer orbit has to contain the Sun, the Earth at departure a
 
 With the plot in hand, the engineers choose a [[launch-period]]. That's a run of consecutive departure days on which C3 stays below what the launch vehicle can deliver with this payload on top, and on which the arrival conditions are still acceptable. For Mars a typical launch period lasts three to four weeks. Within it, each day has its own short launch window, a matter of the Earth's rotation bringing the launch site to the right place, as in [launch windows](lesson:launch-windows).
 
-Perseverance's 203-day trip was a Type I transfer that swept roughly 140° around the Sun. You can fly a whole mission from a cell you pick in [the orbit sandbox](lesson:lab-orbit-sandbox), and the capstone, [Mission to Mars](lesson:mars-mission), uses these numbers.
-
-```problem
-id: transfer-angle
-level: 2
-params:
-  phi: {range: [20, 60], step: 2}
-  tof: {range: [150, 400], step: 10}
-derived:
-  nM: 360 / 687.0
-  mv: nM * tof
-  dth: phi + mv
-prompt: |
-  On the day a probe leaves the Earth, Mars is ${{phi}}°$ ahead of the Earth around the Sun. The probe arrives at Mars ${{tof}}$ days later. Treating both orbits as circular and coplanar (the period of Mars is 687.0 days), what is the transfer angle, in degrees? And is it a Type I or a Type II transfer?
-answer: dth
-unit: °
-abs: 1
-hint: The probe meets Mars where Mars is on the arrival day, so add how far Mars moves during the flight to its lead at the start.
-solution: |
-  Mars goes round once in 687.0 days, so it moves $360°/687.0 = {{nM:4}}°$ per day. During the ${{tof}}$-day flight that's ${{nM:4}} \times {{tof}} = {{mv:4}}°$. Add its head start and the meeting point lies
-
-  $$\Delta\theta = {{phi}}° + {{mv:4}}° = {{dth:4}}°$$
-
-  around the Sun from where the Earth was at departure. If that's under 180° the transfer is Type I, and if it's between 180° and 360° it's Type II.
-```
+Perseverance's 203-day trip was a Type I transfer that swept roughly 140° around the Sun. You can fly a transfer to Mars yourself, choosing the departure day and $v_\infty$, in [the orbit sandbox](lesson:lab-orbit-sandbox), and the capstone, [Mission to Mars](lesson:mars-mission), uses these numbers.
 
 ```problem
 id: pick-a-launch-period
@@ -300,12 +300,12 @@ level: 3
 prompt: |
   The launch vehicle for your Mars orbiter can deliver it to $C_3 = 11\,\text{km}^2/\text{s}^2$, and the orbiter's capture engine can handle an arrival $v_\infty$ of at most $3.2\,\text{km/s}$. Using the porkchop figure with the real planetary orbits switched on (click cells to read the arrival $v_\infty$), describe how you would choose the launch period for the 2026 window (the one the figure opens on), and what determines the edges of that period. Not every window has dates that meet both limits, and this one does.
 rubric:
-  - Identify the region where C3 ≤ 11 km²/s² (inside the contour) and where the arrival v∞ ≤ 3.2 km/s
+  - Identify the region where C3 ≤ 11 km²/s² (its edge lies between the 10 and 12 contours) and where the arrival v∞ ≤ 3.2 km/s
   - The launch period is the range of departure dates for which some arrival date satisfies both constraints
   - Avoid the ridge near 180° and use the Type I lobe, the Type II lobe, or both if each offers dates
   - (Bonus) Prefer a fixed arrival date or a narrow range of arrival dates so that operations can plan, and keep a margin in C3 for launch dispersions
 solution: |
-  I'd start by finding the C3 = 11 contour on the plot. Everything inside it is a cell the rocket can reach. Then, inside that region, click around to read the arrival $v_\infty$ and throw out every cell above 3.2 km/s, because the orbiter couldn't stop there. Now go along the departure dates one at a time and ask: is there some arrival date, on this column, that passes both tests? The launch period is the run of consecutive departure dates for which the answer is yes. Its edges come where the closed C3 contour pinches down to nothing, or where every cell with acceptable C3 arrives too fast.
+  I'd start by finding where C3 = 11 runs on the plot. The figure draws contours at 10 and 12, so it lies between those two, and clicking a cell there shows its C3. Everything inside that line is a cell the rocket can reach. Then, inside that region, click around to read the arrival $v_\infty$ and throw out every cell above 3.2 km/s, because the orbiter couldn't stop there. Now go along the departure dates one at a time and ask: is there some arrival date, on this column, that passes both tests? The launch period is the run of consecutive departure dates for which the answer is yes. Its edges come where the closed C3 contour pinches down to nothing, or where every cell with acceptable C3 arrives too fast.
 
   The two lobes on either side of the 180° ridge are usually treated separately, and a project often picks the lobe that gives the longer period or the gentler arrival. In practice some C3 is also held back as margin for launch dispersions, since the rocket won't put the spacecraft exactly where it was aimed, and the arrival date is often fixed, so that whichever day the launch happens, the spacecraft reaches Mars on the same day.
 ```

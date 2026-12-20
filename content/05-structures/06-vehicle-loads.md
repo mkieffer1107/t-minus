@@ -108,7 +108,7 @@ $$\sigma_b = \frac{M r}{I} = \frac{M}{\pi r^2 t}$$
 The axial force, for its part, is shared evenly over the wall's cross-section, which has area $2\pi r t$, so it gives a uniform stress $\sigma_a = P/(2\pi r t)$. Both stresses have a $t$ underneath. Multiply each by $t$ to turn stress into line load and the thickness drops out of both, which is the convenience of line loads: we can work out the load on the shell before we've decided how thick to make it. On the side that bending puts into compression the two add. The right-hand side of the figure above shows what the cut feels: a uniform push with a straight-line variation laid on top of it, as $\sigma = My/I$ says it should be.
 
 :::key[Equivalent axial load]
-$$N_x = \frac{P}{2\pi r} \pm \frac{M}{\pi r^2} = \frac{P + 2M/r}{2\pi r}$$
+$$N_x = \frac{P}{2\pi r} \pm \frac{M}{\pi r^2} = \frac{P \pm 2M/r}{2\pi r}$$
 
 To the shell, the bending moment looks like an extra axial force of $2M/r$. This [[equivalent-axial-load]], $P_{eq} = P + 2M/r$, is what gets compared with the shell's buckling capacity. The $+$ sign is for the compressed side, and that's the side that governs.
 :::
@@ -204,9 +204,9 @@ I've been using a bending moment $M$ without saying where it comes from. It come
 
 $$N_a = q\,S\,C_{N\alpha}\,\alpha,\qquad S = \pi r^2$$
 
-That's the usual way of writing an aerodynamic force: a pressure, times a reference area, times a dimensionless coefficient. The pressure is the dynamic pressure $q = \tfrac12\rho v^2$ and the area $S$ is the body's cross-section. The coefficient is the part that knows about the angle. For small angles it grows in proportion to the angle, the way the lift of a wing does, so it's written $C_{N\alpha}\,\alpha$, where $C_{N\alpha}$ is the normal-force slope, a few per radian for a slender body (the [aerodynamic-forces lesson](lesson:aero-forces) and [stability](lesson:rocket-stability) treat it fully). Everything else in the formula is fixed by the vehicle, so the product $q\alpha$ is what measures the lateral load.
+That's the usual way of writing an aerodynamic force: a pressure, times a reference area, times a dimensionless coefficient. The pressure is the dynamic pressure $q = \tfrac12\rho v^2$ and the area $S$ is the body's cross-section. The coefficient is the part that knows about the angle. For small angles it grows in proportion to the angle, the way the lift of a wing does, so it's written $C_{N\alpha}\,\alpha$, where $C_{N\alpha}$ is the normal-force slope, a few per radian for a slender body (the [Max-Q lesson](lesson:max-q) and [stability](lesson:rocket-stability) treat it fully). Everything else in the formula is fixed by the vehicle, so the product $q\alpha$ is what measures the lateral load.
 
-But why should there be any angle of attack at all? A rocket flying a gravity turn points along its own velocity, so in still air $\alpha$ would be zero. The trouble is that the air is never still. Say there's a horizontal wind of speed $w$ and the vehicle is climbing at airspeed $V$. Seen from the vehicle, the air arrives from straight ahead at speed $V$, because of the vehicle's own climb, and from the side at speed $w$, because of the wind. The two add as vectors into a relative wind that's tilted away from the axis, and the right triangle in the figure gives the tilt: $\tan\alpha = w/V$, so $\alpha \approx \arctan(w/V)$. A 30 m/s wind at an airspeed of 450 m/s gives about 3.8°.
+But why should there be any angle of attack at all? A rocket flying a gravity turn points along its own velocity, so in still air $\alpha$ would be zero. The trouble is that the air is never still. Say there's a horizontal wind of speed $w$ and the vehicle is climbing at airspeed $V$. Seen from the vehicle, the air arrives from straight ahead at speed $V$, because of the vehicle's own climb, and from the side at speed $w$, because of the wind. The two add as vectors into a relative wind that's tilted away from the axis, and the right triangle in the figure gives the tilt: $\tan\alpha = w/V$, so $\alpha = \arctan(w/V)$. A 30 m/s wind at an airspeed of 450 m/s gives about 3.8°.
 
 ::figure[Where the angle of attack comes from. The vehicle's own climb and a crosswind add, as velocities, into a relative wind that meets the vehicle at an angle α to its axis.]{src="figures/vehicle-loads-wind-alpha.svg" alt="A vehicle climbing straight up at airspeed V meets a horizontal wind w. Seen from the vehicle, the air comes at it from above and to one side: the vehicle's own motion, minus V, plus the wind give a relative wind inclined to the vehicle's axis by the angle of attack alpha, with tangent alpha equal to w over V."}
 
@@ -351,25 +351,6 @@ solution: |
   A positive margin means the shell can carry the factored load, and zero means it's exactly at the limit. If the margin is negative, the shell needs a thicker wall, stiffening or pressure.
 ```
 
-## Structural mass fraction
-
-All of this load-chasing has one purpose, which is to find out how little structure we can get away with. Every kilogram of structure above the engines is a kilogram the engines have to lift along with everything else. So engineers keep track of the structural mass fraction, the dry structure's share of a stage's loaded mass, leaving the payload out:
-
-$$\varepsilon = \frac{m_{struct}}{m_{struct} + m_{prop}}$$
-
-Here it is for the Falcon 9, with approximate public numbers, in metric tons:
-
-| Stage | $m_{struct}$ | $m_{prop}$ | $\varepsilon$ |
-|---|:-:|:-:|:-:|
-| Stage 1 | 25.6 | 411 | $25.6/(25.6+411) = 5.9\%$ |
-| Stage 2 | 4.0 | 107.5 | $4.0/(4.0+107.5) = 3.6\%$ |
-
-Stage 1 has to carry landing legs, grid fins and nine engines, which is why its figure is higher. This $\varepsilon$ is the number the [rocket equation](lesson:rocket-equation) turns into a mass ratio, and every point of it is a point taken from the propellant. The [[structural-mass-fraction]] of an orbital-class stage is typically somewhere from a few percent to about ten, and everything in this part of the course (the $pV$ rule for tanks, buckling, the choice of metal) is a way of keeping it down.
-
-You might guess, after a lesson spent on thrust loads, that most of a structure's mass is there to carry the thrust. It isn't. Carrying the thrust is simple compression and takes little metal. Most of the mass is stiffness against buckling, minimum gauge for handling and manufacture (a wall can only be made and moved about if it's at least so thick), tank walls sized by pressure, joints and fittings, and the margin on all of these. So the places to save mass are the ones where the load is small but the gauge isn't.
-
-Where a kilogram is saved matters as well. Take one off the last stage and it's a kilogram you can add to the satellite, so mass saved on an upper stage counts almost one for one in payload. A kilogram off the first stage is worth only a fraction of that, and how big a fraction depends on the design. That's why upper stages are lightened more aggressively than first stages.
-
 ```problem
 id: loads-design-self
 type: self
@@ -388,6 +369,25 @@ solution: |
 
   Pressure relief exists only in pressurized tanks, and bending peaks at max-$q\alpha$. So each station has its own mixture of axial load, bending and pressure, the worst case is a different one at different places along the length, and the design load is the envelope over all the cases.
 ```
+
+## Structural mass fraction
+
+All of this load-chasing has one purpose, which is to find out how little structure we can get away with. Every kilogram of structure above the engines is a kilogram the engines have to lift along with everything else. So engineers keep track of the structural mass fraction, the dry structure's share of a stage's loaded mass, leaving the payload out:
+
+$$\varepsilon = \frac{m_{struct}}{m_{struct} + m_{prop}}$$
+
+Here it is for the Falcon 9, with approximate public numbers, in metric tons:
+
+| Stage | $m_{struct}$ | $m_{prop}$ | $\varepsilon$ |
+|---|:-:|:-:|:-:|
+| Stage 1 | 25.6 | 411 | $25.6/(25.6+411) = 5.9\%$ |
+| Stage 2 | 4.0 | 107.5 | $4.0/(4.0+107.5) = 3.6\%$ |
+
+Stage 1 has to carry landing legs, grid fins and nine engines, which is why its figure is higher. This $\varepsilon$ is the number the [rocket equation](lesson:rocket-equation) turns into a mass ratio, and every point of it is a point taken from the propellant. The [[structural-mass-fraction]] of an orbital-class stage is typically somewhere from a few percent to about ten, and everything in this part of the course (the $pV$ rule for tanks, buckling, the choice of metal) is a way of keeping it down.
+
+You might guess, after a lesson spent on thrust loads, that most of a structure's mass is there to carry the thrust. It isn't. Carrying the thrust is simple compression and takes little metal. Most of the mass is stiffness against buckling, minimum gauge for handling and manufacture (a wall can only be made and moved about if it's at least so thick), tank walls sized by pressure, joints and fittings, and the margin on all of these. So the places to save mass are the ones where the load is small but the gauge isn't.
+
+Where a kilogram is saved matters as well. Take one off the last stage and it's a kilogram you can add to the satellite, so mass saved on an upper stage counts almost one for one in payload. A kilogram off the first stage is worth only a fraction of that, and how big a fraction depends on the design. That's why upper stages are lightened more aggressively than first stages.
 
 :::recap
 - The axial force at a station is $P = m_{above}\,n\,g_0$, where $n = (F-D)/(m g_0)$ is the load factor. Per unit circumference it's the line load $N = P/(2\pi r)$.

@@ -74,8 +74,23 @@ prompts:
 answer: vstar
 unit: m/s
 solution: |
-  At the terminal speed nothing is changing, so set $\dot v = 0$. That leaves $g = k v^{*2}$, and solving for $v^*$,
+  At the equilibrium, the terminal speed, nothing is changing, so set $\dot v = 0$. That leaves $g = k v^{*2}$, and solving for $v^*$,
   $$v^* = \sqrt{g/k} = \sqrt{9.81/{{k}}} = {{vstar:4}}\,\text{m/s}$$
+```
+
+```problem
+id: terminal-expression
+type: expression
+level: 2
+vars: {m: [1, 500], g: [1, 20], rho: [0.1, 1.2], Cd: [0.3, 1.5], A: [0.1, 5]}
+prompt: |
+  A body of mass `m`, drag coefficient `Cd` and frontal area `A` falls in air of density `rho`. Its drag is $\tfrac12\rho C_d A v^2$. Write the terminal speed in terms of `m`, `rho`, `Cd`, `A` and the local gravity `g`.
+answer: sqrt(2 * m * g / (rho * Cd * A))
+answerTex: \sqrt{\dfrac{2mg}{\rho C_d A}}
+solution: |
+  Newton's second law for the falling body is $m\dot v = mg - \tfrac12\rho C_d A v^2$. Divide by $m$ and compare with $\dot v = g - kv^2$, and you can read off $k = \rho C_d A/2m$. Setting $\dot v = 0$ then gives
+
+  $$v^* = \sqrt{g/k} = \sqrt{\frac{2mg}{\rho C_d A}}$$
 ```
 
 ## The slope at the equilibrium
@@ -98,7 +113,7 @@ The slope at the equilibrium tells us two things, then. Its sign decides stabili
 
 Let's try it on a skydiver, for whom $k$ is about $0.0032\,\text{m}^{-1}$:
 
-$$v^* = \sqrt{9.81/0.0032} = 55\,\text{m/s}, \qquad f' = -2(0.0032)(55.4) = -0.354\,\text{s}^{-1}, \qquad \tau = 2.8\,\text{s}$$
+$$v^* = \sqrt{9.81/0.0032} = 55.4\,\text{m/s}, \qquad f' = -2(0.0032)(55.4) \approx -0.354\,\text{s}^{-1}, \qquad \tau = 2.8\,\text{s}$$
 
 That's about 200 km/h. If a gust leaves the skydiver 5 m/s off that speed, then 2.8 s later the gap is down to 37% of 5, about 1.8 m/s, and after three time constants, about eight and a half seconds, it's a quarter of a meter per second. A few seconds after a small upset, the speed has forgotten it.
 
@@ -128,7 +143,7 @@ solution: |
 
 ## The Jacobian
 
-The falling body had one state and one slope. A pendulum has two states, an angle and an angular rate, and a rocket has a dozen. What takes the place of the slope?
+The falling body had one state and one slope. A pendulum has two states, an angle and an angular rate, and a rocket has about fourteen. What takes the place of the slope?
 
 With several states, $f$ has several components, $f_1, f_2, \dots$, one for the rate of each state, and each of them can depend on all of the states. We expand each component to first order just as before. The only new thing is that nudging any one of the states can now change it, so there's one slope for each state, and the small changes add up:
 
@@ -199,7 +214,7 @@ What we did for the pendulum works at any equilibrium. Each eigenvalue $\lambda$
 
 The word "local" is doing real work. The verdict holds near the equilibrium, and the last section asks how near.
 
-The third row needs a word, because our own hanging pendulum sits in it: its eigenvalues are $\pm j\sqrt{g/L}$, with real part exactly zero. A linear model in that position neither grows nor decays, so the terms we threw away, small as they are, get the casting vote. For the frictionless pendulum they change nothing, since energy is conserved and the swinging really does go on for ever. Any real pendulum has some friction, though. Add a small drag on the angular rate, $\dot x_2 = -(g/L)\sin x_1 - c\,x_2$, and the bottom-right entry of $J_{\text{hang}}$ becomes $-c$. The determinant is now $(-\lambda)(-c - \lambda) + g/L = \lambda^2 + c\lambda + g/L$, and setting it to zero gives
+The third row needs a word, because our own hanging pendulum sits in it: its eigenvalues are $\pm j\sqrt{g/L}$, with real part exactly zero. A linear model in that position neither grows nor decays, so the terms we threw away, small as they are, get the casting vote. For the frictionless pendulum they change nothing, since energy is conserved and the swinging really does go on forever. Any real pendulum has some friction, though. Add a small drag on the angular rate, $\dot x_2 = -(g/L)\sin x_1 - c\,x_2$, and the bottom-right entry of $J_{\text{hang}}$ becomes $-c$. The determinant is now $(-\lambda)(-c - \lambda) + g/L = \lambda^2 + c\lambda + g/L$, and setting it to zero gives
 
 $$\lambda = -\frac{c}{2} \pm j\sqrt{\frac{g}{L} - \frac{c^2}{4}}$$
 
@@ -261,7 +276,7 @@ Is a long broom easier or harder to balance than a short one? Use the growth rat
 
 ---
 
-A long one is easier. $L$ is underneath in $\sqrt{g/L}$, so a longer stick has a smaller growth rate. It falls more slowly, and you get more time to react. You can feel the difference by balancing a pencil on your finger and then a meter rule.
+A long one is easier. $L$ is underneath in $\sqrt{g/L}$, so a longer stick has a smaller growth rate. It falls more slowly, and you get more time to react. You can feel the difference by balancing a pencil on your finger and then a meter stick.
 
 Rockets work the same way. An aerodynamically unstable rocket, one whose center of pressure lies ahead of its center of mass (see [aerodynamic stability](lesson:rocket-stability)), obeys $\ddot\theta = \lambda^2\theta$ for small angles, with $\lambda$ set by its geometry and the dynamic pressure. A bigger rocket usually has a smaller $\lambda$. Whatever the size, the control system has to act in a time well under $1/\lambda$, or the vehicle tumbles.
 :::
@@ -287,7 +302,7 @@ solution: |
 
   $$t = \frac{\ln {{ratio}}}{\lambda} = {{t:3}}\,\text{s}$$
 
-  (Released exactly from rest, the tilt is $\theta_0\cosh\lambda t$, half growing mode and half decaying, so the first factor of ${{ratio}}$ takes a little longer than this, $\cosh^{-1}({{ratio}})/\lambda$.)
+  (Released exactly from rest, the tilt is $\varphi_0\cosh\lambda t$, half growing mode and half decaying, so the first factor of ${{ratio}}$ takes longer than this, $\cosh^{-1}({{ratio}})/\lambda$.)
 ```
 
 ```problem
@@ -336,29 +351,14 @@ solution: |
 
 Being a few percent off is the mild way to go wrong. The ways that hurt are the ones where the linear model leaves out something the real system does, and there are four worth knowing.
 
-1. **The motion gets big.** The linear model of the inverted pendulum says any tilt grows exponentially for ever. The real one falls half a turn to the hanging position, a tilt of $\varphi = \pi$, and swings through that stable equilibrium.
+1. **The motion gets big.** The linear model of the inverted pendulum says any tilt grows exponentially forever. The real one falls half a turn to the hanging position, a tilt of $\varphi = \pi$, and swings through that stable equilibrium.
 2. **Something saturates.** An engine gimbal can tilt only a few degrees, say $\pm 8^\circ$. A controller designed on the linear model assumes it can have as much $u$ as it asks for. A vehicle that has tilted further than the gimbal can correct is lost, though the linear model still says it can be recovered.
-3. **Behavior that linear systems don't have.** Several equilibria at once (the buckled strut has three), oscillations that settle to a fixed amplitude of their own, which are called limit cycles, and chaos never occur in a linear system. A linearization can't show them to you.
+3. **Behavior that linear systems don't have.** Several equilibria at once (the pendulum has two, hanging and upright), oscillations that settle to a fixed amplitude of their own, which are called limit cycles, and chaos never occur in a linear system. A linearization can't show them to you.
 4. **The operating point moves.** A rocket's mass, speed and dynamic pressure change by an order of magnitude during the ascent, so any one linear model is good only for a short stretch of the flight.
 
 :::rule[Practice]
 Engineers linearize to *design*, and then simulate the full nonlinear model to *verify* (see [numerical integration](lesson:numerical-integration)). When the operating point moves, they build a family of linear models along the trajectory, design a controller for each, and interpolate between those controllers in flight. That technique is called [[gain-scheduling|gain scheduling]].
 :::
-
-```problem
-id: terminal-expression
-type: expression
-level: 2
-vars: {m: [1, 500], g: [1, 20], rho: [0.1, 1.2], Cd: [0.3, 1.5], A: [0.1, 5]}
-prompt: |
-  A body of mass `m`, drag coefficient `Cd` and frontal area `A` falls in air of density `rho`. Its drag is $\tfrac12\rho C_d A v^2$. Write the terminal speed in terms of `m`, `rho`, `Cd`, `A` and the local gravity `g`.
-answer: sqrt(2 * m * g / (rho * Cd * A))
-answerTex: \sqrt{\dfrac{2mg}{\rho C_d A}}
-solution: |
-  Newton's second law for the falling body is $m\dot v = mg - \tfrac12\rho C_d A v^2$. Divide by $m$ and compare with $\dot v = g - kv^2$, and you can read off $k = \rho C_d A/2m$. Setting $\dot v = 0$ then gives
-
-  $$v^* = \sqrt{g/k} = \sqrt{\frac{2mg}{\rho C_d A}}$$
-```
 
 :::recap
 - An equilibrium satisfies $f(\mathbf{x}^*) = 0$. A system can have several, and they needn't share the same stability.

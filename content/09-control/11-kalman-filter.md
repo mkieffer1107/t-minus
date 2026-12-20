@@ -122,7 +122,7 @@ $$FP = \begin{bmatrix} p_h & T\,p_v \\ 0 & p_v \end{bmatrix}, \qquad FPF^\mathsf
 Two things have happened. The altitude variance has grown by $T^2 p_v$, which is the velocity's uncertainty leaking into the altitude: a velocity error $\delta v$, coasting for a time $T$, becomes an altitude error $T\,\delta v$, whose variance is $T^2 p_v$. And a covariance $T\,p_v$ has appeared, because each velocity error has made an altitude error of the same sign, so the two errors are now linked. That link is what will let an altitude measurement say something about velocity.
 :::
 
-The drawing shows this as a shape. The prediction shears the circle of errors into a tilted ellipse: a point with a positive velocity error slides right by $T$ times that error, toward a positive altitude error, and one with a negative velocity error slides left. The third frame belongs to the next section.
+The drawing shows this as a shape. The prediction shears the circle of errors into a tilted ellipse: a point with a positive velocity error slides right by $T$ times that error, toward a positive altitude error, and one with a negative velocity error slides left. The third frame belongs to a later section.
 
 ::figure[The uncertainty of altitude and velocity through one cycle, drawn as one-sigma ellipses. Prediction shears the circle into a tilted ellipse. The barometer then pins the altitude to a narrow strip, and because the ellipse was tilted, the velocity uncertainty shrinks as well.]{src="figures/kalman-filter-ellipses.svg" alt="Three frames in the plane of altitude error and velocity error: a circle; the circle sheared into a tilted ellipse, wider in altitude; and the tilted ellipse cut by a narrow vertical barometer strip, leaving a smaller ellipse that is narrow in altitude and shorter in velocity too."}
 
@@ -145,7 +145,7 @@ unit: m²
 hints:
   - Multiply out $FPF^\mathsf{T}$, this time keeping the covariance $P_{hv}$, and read off the top-left entry.
 solution: |
-  This is the multiplication from the lesson, except that now $P$ has a covariance in it. First $FP$, whose top row is $P$'s top row plus $T$ times its bottom row:
+  This is the multiplication from the lesson, this time keeping the covariance $P_{hv}$. First $FP$, whose top row is $P$'s top row plus $T$ times its bottom row:
 
   $$FP = \begin{bmatrix} P_{hh} + T\,P_{hv} & P_{hv} + T\,P_{vv} \\ P_{hv} & P_{vv} \end{bmatrix}$$
 
@@ -310,11 +310,11 @@ So $Q$ is chosen and then checked, and the filter can do the checking itself, th
 - If the innovations keep one sign for many steps, there's a bias the model doesn't contain. Add it as a state.
 :::
 
-Now the cheat from earlier. Real sensors are rarely linear. A barometer measures pressure, which in the [[standard-atmosphere|standard atmosphere]] falls roughly exponentially with altitude, and GPS measures ranges, which are square roots of sums of squares. The [[extended-kalman-filter]] (EKF) handles this by linearizing at the current estimate. It keeps the nonlinear functions for the state and the predicted reading, $\hat{\mathbf{x}}^- = f(\hat{\mathbf{x}}, \mathbf{u})$ and $\hat z = h(\hat{\mathbf{x}}^-)$, but in the covariance and gain equations it uses their [[jacobian|Jacobians]], $F = \partial f/\partial\mathbf{x}$ and $H = \partial h/\partial\mathbf{x}$, evaluated at the estimate. That's [linearizing a nonlinear system](lesson:nonlinear-linearization) about an operating point, except that the operating point is wherever the filter thinks the rocket is, so it's done again at every update.
+Now the cheat from earlier. Real sensors are rarely linear. A barometer measures pressure, which in the [[standard-atmosphere|standard atmosphere]] falls roughly exponentially with altitude, and GPS measures ranges, which are square roots of sums of squares. The [[extended-kalman-filter]] (EKF) handles this by linearizing at the current estimate. It keeps the nonlinear functions for the state and the predicted reading, $\hat{\mathbf{x}}^- = f(\hat{\mathbf{x}}, \mathbf{u})$ and $\hat z = c(\hat{\mathbf{x}}^-)$, but in the covariance and gain equations it uses their [[jacobian|Jacobians]], $F = \partial f/\partial\mathbf{x}$ and $H = \partial c/\partial\mathbf{x}$, evaluated at the estimate. That's [linearizing a nonlinear system](lesson:nonlinear-linearization) about an operating point, except that the operating point is wherever the filter thinks the rocket is, so it's done again at every update.
 
-For the barometer the Jacobian is one number, the slope of pressure against altitude, and [[hydrostatic-pressure|hydrostatic balance]] gives it: each thin slab of air is held up by the pressure below it being a little higher than the pressure above, so
+For the barometer, $c$ is the pressure at the altitude $h$, which in our model doesn't depend on the velocity, so the Jacobian is the row $H = [\partial p/\partial h\ \ 0]$. Its one nonzero entry, the slope of pressure against altitude, comes from [[hydrostatic-pressure|hydrostatic balance]]: each thin slab of air is held up by the pressure below it being a little higher than the pressure above, so
 
-$$H = \frac{\partial p}{\partial h} = -\rho g$$
+$$\frac{\partial p}{\partial h} = -\rho g$$
 
 That's about $-1.225 \times 9.81 \approx -12\,\text{Pa/m}$ at sea level, and about half that at 6 km, where the air is about half as dense.
 
@@ -330,7 +330,7 @@ derived:
   H: -rho * 9.80665
   cm: 100 / abs(H)
 prompt: |
-  An EKF uses barometric pressure $p$ directly as its measurement. In the standard atmosphere the air density at ${{h}}\,\text{m}$ is $\rho = 1.225\,(1 - 0.0065\,h/288.15)^{4.256}\,\text{kg/m}^3$. What is the measurement Jacobian $H = \partial p/\partial h$ at that altitude, in Pa/m?
+  An EKF for altitude and velocity uses barometric pressure $p$ directly as its measurement. In the standard atmosphere the air density at ${{h}}\,\text{m}$ is $\rho = 1.225\,(1 - 0.0065\,h/288.15)^{4.256}\,\text{kg/m}^3$. What is the altitude entry of the measurement Jacobian, $\partial p/\partial h$, at that height, in Pa/m?
 answer: H
 unit: Pa/m
 hints:
@@ -340,11 +340,11 @@ solution: |
 
   $$\rho = 1.225 \times \left(1 - \frac{0.0065 \times {{h}}}{288.15}\right)^{4.256} = {{rho:4}}\,\text{kg/m}^3$$
 
-  Hydrostatic balance gives the slope of pressure against altitude, and that slope is the Jacobian:
+  Hydrostatic balance gives the slope of pressure against altitude, and that slope is the Jacobian's altitude entry (its velocity entry is zero, since the pressure doesn't depend on the velocity):
 
-  $$H = \frac{\partial p}{\partial h} = -\rho g = -{{rho:4}} \times 9.807 = {{H:3}}\,\text{Pa/m}$$
+  $$\frac{\partial p}{\partial h} = -\rho g = -{{rho:4}} \times 9.807 = {{H:3}}\,\text{Pa/m}$$
 
-  Turned around, 1 Pa of sensor noise is worth about ${{cm:3}}\,\text{cm}$ of altitude here. The higher the vehicle flies, the thinner the air and the smaller $|H|$, so the same pressure noise makes more altitude noise. The EKF takes care of this by itself, through $H$.
+  Turned around, 1 Pa of sensor noise is worth about ${{cm:3}}\,\text{cm}$ of altitude here. The higher the vehicle flies, the thinner the air and the smaller $|\partial p/\partial h|$, so the same pressure noise makes more altitude noise. The EKF takes care of this by itself, through $H$.
 ```
 
 :::recap
@@ -365,12 +365,12 @@ prompts:
   - |
     A Kalman filter's velocity estimate stays smooth while the barometer residuals ($y$) grow steadily for several seconds, with $y^2/S$ far above 1. Diagnose the problem and propose two fixes.
 rubric:
-  - $y^2/S \gg 1$ means the innovations are larger than the filter expects - it is overconfident ($P$ too small)
+  - $y^2/S \gg 1$ means the innovations are larger than the filter expects, so it is overconfident ($P$ too small)
   - Runs of one-signed innovations point to something unmodeled (a bias, a disturbance, a wrong model)
-  - Fix - increase $Q$ so the filter admits it can be wrong (and/or check $R$)
-  - Fix - add the missing effect as a state (e.g. an accelerometer bias) or improve the model
+  - One fix is to increase $Q$ so the filter admits it can be wrong (and/or check $R$)
+  - Another fix is to add the missing effect as a state (e.g. an accelerometer bias) or improve the model
 solution: |
-  The innovations are far larger than the filter's own $\sqrt S$ says they should be (with $y^2/S \approx 9$ they're about three times as large), and they keep the same sign or keep growing, so two things are wrong. The filter is overconfident, and something systematic is missing from its model. On a windy launch that might be the accelerometer being shaken by gusts and vibration, or a pressure error from the air flowing past the barometer's port. And because $P$ is small, the gain is small, so the filter keeps discounting the very barometer that's trying to tell it so.
+  The innovations are far larger than the filter's own $\sqrt S$ says they should be ($y^2/S \approx 9$ would make them about three times as large), and they keep the same sign or keep growing, so two things are wrong. The filter is overconfident, and something systematic is missing from its model. On a windy launch, say, that might be the accelerometer being shaken by gusts and vibration, or a pressure error from the air flowing past the barometer's port. And because $P$ is small, the gain is small, so the filter keeps discounting the very barometer that's trying to tell it so.
 
   The first fix is to raise $Q$ (and perhaps $R$) until $y^2/S$ comes back to about 1. The better fix is to add the systematic effect to the state, an accelerometer bias for instance, which the barometer can then estimate through the same correlations that let it correct the velocity. Either way, check the result on logged flight data, not only on the bench.
 ```

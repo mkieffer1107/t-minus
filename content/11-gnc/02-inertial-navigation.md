@@ -159,6 +159,19 @@ $$t = \frac{3b}{g\,\varepsilon}$$
 
 Before that time the accelerometer bias does more of the damage, and after it the gyro bias does. A better gyro, with a smaller $\varepsilon$, pushes the crossover later, and a better accelerometer pulls it earlier.
 
+```problem
+id: gyro-drift-expression
+type: expression
+level: 2
+vars: {g: [9, 10], eps: [1e-7, 1e-5], t: [60, 1200]}
+prompt: |
+  A level INS starts with a perfect state, but its gyro has a constant bias `eps` (rad/s). Write its position error as a function of the time `t` and gravity `g`.
+answer: g * eps * t^3 / 6
+answerTex: \tfrac16\,g\,\varepsilon\,t^3
+solution: |
+  Start at the gyro. The tilt error grows at the rate of the bias, $\dot\theta = \varepsilon$, so $\theta = \varepsilon t$. That tilt resolves gravity wrongly and gives an acceleration error $\delta\dot v = g\theta = g\varepsilon t$, and integrating it gives $\delta v = \tfrac12 g\varepsilon t^2$. One more integration, for position, gives $\delta x = \tfrac16 g\varepsilon t^3$.
+```
+
 ## Sensor grades, and where the growth laws stop
 
 If you're choosing an inertial unit, what you really want to know is how far off it will be after the longest stretch it has to navigate alone. The growth laws answer that from two numbers on the data sheet, the gyro bias and the accelerometer bias, and that's how inertial units are compared and bought.
@@ -169,9 +182,9 @@ Inertial sensors are sold in [[imu-grade|grades]]. Here are their bias levels, t
 | Grade | Gyro bias | Accel bias | Error at 10 min |
 |---|---|---|---|
 | Consumer (phone MEMS) | ≳ 100 °/h | ≳ 10 mg | ≳ 100 km |
-| Tactical | 1–10 °/h | ≈ 1 mg | a few km |
+| Tactical | 1–10 °/h | ≈ 1 mg | ≈ 3–20 km |
 | Navigation | ≈ 0.01 °/h | ≈ 50 µg | ≈ 100 m |
-| Strategic | ≈ 0.0001 °/h | ≈ 1 µg | meters |
+| Strategic | ≈ 0.0001–0.001 °/h | ≈ 1 µg | meters |
 
 Watch the units. Gyro bias is quoted in degrees per hour (1 °/h $= 4.85\times10^{-6}$ rad/s), and accelerometer bias in thousandths or millionths of $g$, written mg and µg.
 :::
@@ -190,7 +203,7 @@ That's the equation of a pendulum, one as long as the Earth's radius, and its pe
 
 The vertical channel gets no such help, and it's unstable. If the INS thinks it's higher than it is, its gravity model hands it a slightly weaker $g$, so it adds back too little, believes it's accelerating upward, and climbs further in its own estimate. That's why every INS also takes its altitude from something else: a barometer, a radar or GPS.
 
-The second is thrust. Our tilt argument used the $1g$ specific force of a box at rest. In powered flight the accelerometers feel the thrust's specific force instead, and a tilt error mis-resolves all of it, so at $4g$ of acceleration a tilt does four times the damage.
+The second is thrust. Our tilt argument used the $1g$ specific force of a box at rest. In powered flight the accelerometers feel the thrust's specific force instead, and a tilt error mis-resolves all of it, so at $4g$ of specific force a tilt does four times the damage.
 
 The third is that a bias isn't a sensor's only error. There are also scale-factor errors, where the reading is off in proportion to what's being measured. That hardly matters on a table, but an ascent piles up some $9\,\text{km/s}$, and an error of 100 ppm (parts per million) on that is about $1\,\text{m/s}$ of velocity error.
 
@@ -262,19 +275,6 @@ solution: |
 ```
 
 ```problem
-id: gyro-drift-expression
-type: expression
-level: 2
-vars: {g: [9, 10], eps: [1e-7, 1e-5], t: [60, 1200]}
-prompt: |
-  A level INS starts with a perfect state, but its gyro has a constant bias `eps` (rad/s). Write its position error as a function of the time `t` and gravity `g`.
-answer: g * eps * t^3 / 6
-answerTex: \tfrac16\,g\,\varepsilon\,t^3
-solution: |
-  Start at the gyro. The tilt error grows at the rate of the bias, $\dot\theta = \varepsilon$, so $\theta = \varepsilon t$. That tilt resolves gravity wrongly and gives an acceleration error $\delta\dot v = g\theta = g\varepsilon t$, and integrating it gives $\delta v = \tfrac12 g\varepsilon t^2$. One more integration, for position, gives $\delta x = \tfrac16 g\varepsilon t^3$.
-```
-
-```problem
 id: crossover-time
 level: 2
 params:
@@ -325,14 +325,14 @@ solution: |
 
   To get degrees per hour, multiply by $180/\pi$ for degrees and by 3600 for hours: ${{eps:3}} \times \dfrac{180}{\pi} \times 3600 = {{eph:3}}\,°/\text{h}$.
 
-  Now compare with the grade table. Around $0.01\,°/\text{h}$ is navigation grade, and around $1$ to $10\,°/\text{h}$ is tactical. And because the error grows as $t^3$, halving the time without a fix relaxes the gyro requirement eightfold. That's the strongest argument there is for getting outside fixes often.
+  Now compare with the grade table and pick the cheapest grade whose gyros are at least this good. A limit above about $1\,°/\text{h}$ can be met by a good tactical unit, since that grade runs from $1$ to $10\,°/\text{h}$. Between about $0.01$ and $1\,°/\text{h}$ no tactical unit is good enough, and it takes navigation grade, around $0.01\,°/\text{h}$. Below about $0.01\,°/\text{h}$ it takes one of the best navigation units or a strategic one. And because the error grows as $t^3$, halving the time without a fix relaxes the gyro requirement eightfold. That's the strongest argument there is for getting outside fixes often.
 ```
 
 ## Bounding the drift
 
 No IMU, then, is good enough on its own for long. The way out is to pair it with a sensor whose errors don't grow: GPS for position and velocity, a [[star-tracker]] for attitude, a radar altimeter near the ground.
 
-The two kinds of sensor are good and bad at opposite things. The INS is smooth and fast, with a fresh answer hundreds of times a second. It listens to nothing from outside, so it can't be jammed, and it keeps working through the plasma blackout of reentry, when no radio signal gets through. But it drifts. GPS has a few meters of noise on every fix, gives a fix only about once a second, and can lose its satellites altogether. But it doesn't drift: its error an hour from now will be about the size it is today. We met this pairing in [estimation](lesson:estimation-filters), a smooth sensor that drifts and a noisy one that doesn't, and the [[kalman-filter]] is the recipe for blending them.
+The two kinds of sensor are good and bad at opposite things. The INS is smooth and fast, with a fresh answer hundreds of times a second. It listens to nothing from outside, so it can't be jammed, and it keeps working through the plasma blackout of reentry, when no radio signal gets through. But it drifts. GPS has a few meters of noise on every fix, gives a fix only about once a second, and can lose its satellites altogether. But it doesn't drift: its error an hour from now will be about the size it is now. We met this pairing in [estimation](lesson:estimation-filters), a smooth sensor that drifts and a noisy one that doesn't, and the [[kalman-filter]] is the recipe for blending them.
 
 [[gps-aided-navigation|GPS-aided navigation]] is the predict-and-update cycle of [the Kalman filter lesson](lesson:kalman-filter), with the INS doing the predicting and GPS doing the updating.
 
@@ -350,7 +350,7 @@ After a long wait between fixes $P$ is large, so the gain is large and the filte
 
 Then comes the part that makes the pair worth more than either sensor. The filter's state doesn't stop at position, velocity and attitude. It also carries the accelerometer and gyro biases. A bias gives itself away as a run of innovations that keep pointing the same way, fix after fix, and the filter puts that run down to bias. So it estimates the biases in flight and subtracts them, and when GPS drops out, the INS drifts much more slowly than its raw sensors would.
 
-Go back to the drift figure on the previous page and switch on GPS aiding: the error drops from kilometers to a few meters, whatever the grade of IMU.
+Go back to the drift figure on the previous page and switch on GPS aiding: whatever the grade of IMU, the error drops to a few meters or less.
 
 What we've described is the loosely coupled form, in which the GPS receiver works out its own fixes and hands them to the filter. A tightly coupled filter is given the receiver's raw [[pseudorange|pseudoranges]] instead, the range to each satellite as the receiver measures it, and that still helps when fewer than four satellites are in view, too few for the receiver to make a fix of its own. Launchers in general, Falcon 9 among them, are described as using GPS-aided inertial navigation, but the details of any particular flight system aren't public.
 
@@ -367,9 +367,9 @@ rubric:
   - The INS is smooth, fast and independent of outside signals, but its error grows without bound (as t² and t³)
   - GPS is noisy and can drop out, but its error does not grow; the Kalman filter blends the two according to their uncertainties
   - The filter also estimates the sensor biases, so after a period of GPS the INS drifts much more slowly during an outage
-  - Over a short outage the error grows from a small starting value, for example ½·b_residual·t²
+  - Over a short outage the error grows from a small starting value, for example $\tfrac12\,b_{\text{residual}}\,t^2$
 solution: |
-  The INS never stops integrating, so navigation carries on straight through the outage. What matters is where its error starts from. For the GPS-aided INS it starts from a few meters, the accuracy of the last fixes, and not from the alignment on the launch pad, and it only grows from there for as long as the gap lasts. Better still, all the while GPS was available the Kalman filter was using the stream of innovations to estimate the accelerometer and gyro biases, and it has been subtracting them ever since. So the *residual* biases, the ones that drive the $t^2$ and $t^3$ growth during the gap, are much smaller than the raw ones. Neither sensor manages this alone. GPS by itself has nothing to say during the gap, and an INS that never had GPS has been drifting since liftoff.
+  The INS never stops integrating, so navigation carries on straight through a GPS outage. What matters is where its error starts from. For the GPS-aided INS it starts from a few meters, the accuracy of the last fixes, and not from the alignment on the launch pad, and it only grows from there for as long as the gap lasts. Better still, all the while GPS was available the Kalman filter was using the stream of innovations to estimate the accelerometer and gyro biases, and it has been subtracting them ever since. So the *residual* biases, the ones that drive the $t^2$ and $t^3$ growth during the gap, are much smaller than the raw ones. Neither sensor manages this alone. GPS by itself has nothing to say during the gap, and an INS that never had GPS has been drifting since liftoff.
 ```
 
 ## Initial alignment

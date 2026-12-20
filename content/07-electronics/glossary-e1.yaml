@@ -119,7 +119,7 @@
   short: |
     A resistor in series with a part such as an LED to set its current: $R = (V_s - V_f)/I$.
   long: |
-    An LED's current rises steeply with voltage, so it cannot be driven from a voltage source directly. A series resistor turns the "spare" voltage $V_s - V_f$ into a well-defined current. With a 5 V supply, a red LED ($V_f \approx 2\,\text{V}$) and a 10 mA target, $R = 3\,\text{V}/10\,\text{mA} = 300\,\Omega$; the nearest common value is 330 Ω.
+    An LED's current rises steeply with voltage, so it cannot be driven from a voltage source directly. A series resistor turns the "spare" voltage $V_s - V_f$ into a well-defined current. With a 5 V supply, a red LED ($V_f \approx 2\,\text{V}$) and a 10 mA target, $R = 3\,\text{V}/10\,\text{mA} = 300\,\Omega$; the next common value up is 330 Ω.
   see: [resistor, ohms-law]
 
 - id: power-rail

@@ -286,11 +286,11 @@ hints:
   - Plan A costs $\sqrt{v_\infty^2 + v_\text{esc}^2} - v_\text{circ}$.
   - Plan B costs $(v_\text{esc} - v_\text{circ}) + v_\infty$.
 solution: |
-  Both plans start from the same orbit. At $r = {{r}}\,\text{km}$ the parking orbit's speed is $v_\text{circ} = {{vc:4}}\,\text{km/s}$, and the escape speed is $\sqrt2$ times that, $v_\text{esc} = {{vesc:4}}\,\text{km/s}$.
+  Both plans start from the same orbit. At $r = {{r}}\,\text{km}$ the parking orbit's speed is $v_\text{circ} = {{vc:5}}\,\text{km/s}$, and the escape speed is $\sqrt2$ times that, $v_\text{esc} = {{vesc:5}}\,\text{km/s}$.
 
-  Plan A needs a speed after the burn whose square is $v_\infty^2 + v_\text{esc}^2$, and the burn supplies whatever that is beyond the circular speed: $\sqrt{ {{vinf}}^2 + {{vesc:4}}^2 } - {{vc:4}} = {{direct:4}}\,\text{km/s}$.
+  Plan A needs a speed after the burn whose square is $v_\infty^2 + v_\text{esc}^2$, and the burn supplies whatever that is beyond the circular speed: $\sqrt{ {{vinf}}^2 + {{vesc:5}}^2 } - {{vc:5}} = {{direct:4}}\,\text{km/s}$.
 
-  Plan B pays for escape first and then for the whole of $v_\infty$ on top: $({{vesc:4}} - {{vc:4}}) + {{vinf}} = {{naive:4}}\,\text{km/s}$.
+  Plan B pays for escape first and then for the whole of $v_\infty$ on top: $({{vesc:5}} - {{vc:5}}) + {{vinf}} = {{naive:4}}\,\text{km/s}$.
 
   So plan A saves ${{saving:3}}\,\text{km/s}$. That's the Oberth effect: speed added deep in the well, where the spacecraft is already moving fast, buys more energy for each meter per second.
 ```
@@ -347,7 +347,7 @@ Coming home is harder to arrange. The trip back is the same ellipse flown inward
 The orbit of Mars has $e = 0.093$ and is inclined 1.85° to the Earth's, so the cost differs from one window to the next. The minimum C3 runs from about 8 km²/s² in the best years to well above 10 in the worst, on a cycle of about 15 to 17 years. Real mission design replaces the Hohmann ellipse with [Lambert's problem](lesson:lamberts-porkchop), solved for every pair of departure and arrival dates.
 :::
 
-You can fly the whole sequence, from parking orbit and departure date to the burn, in [the orbit sandbox](lesson:lab-orbit-sandbox).
+You can choose the departure day and $v_\infty$ and fly the transfer yourself in [the orbit sandbox](lesson:lab-orbit-sandbox).
 
 ```problem
 id: synodic-period

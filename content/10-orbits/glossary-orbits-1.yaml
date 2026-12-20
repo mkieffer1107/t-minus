@@ -76,7 +76,7 @@
   short: |
     The fixed plane, through the central body's center, in which a two-body orbit lies. It is perpendicular to the specific angular momentum $\mathbf{h}$, which gravity cannot change.
   long: |
-    Because $\mathbf{r}\cdot(\mathbf{r}\times\mathbf{v}) = 0$ and $\mathbf{h}$ is constant, position and velocity always lie in the plane perpendicular to $\mathbf{h}$. The plane passes through the planet's center, not the launch site, so a rocket launched from latitude $\phi$ reaches an [[inclination]] of at least $\phi$ without a separate plane-change burn. The plane's orientation is given by two [[orbital-elements]]: inclination and [[right-ascension-of-ascending-node]].
+    Because $\mathbf{r}\cdot(\mathbf{r}\times\mathbf{v}) = 0$ and $\mathbf{h}$ is constant, position and velocity always lie in the plane perpendicular to $\mathbf{h}$. The plane always passes through the planet's center, and at the moment of launch it passes through the launch site too; straight afterward the planet's rotation carries the site out of it. So a rocket launched from latitude $\phi$ reaches an [[inclination]] of at least $\phi$ without a separate plane-change burn, and a launch into a given plane has to wait until the rotation brings the site into it, which is why there are [[launch-window|launch windows]]. The plane's orientation is given by two [[orbital-elements]]: inclination and [[right-ascension-of-ascending-node]].
   see: [specific-angular-momentum, inclination]
 
 - id: keplers-second-law
@@ -136,7 +136,7 @@
 
     $$e = \frac{r_a - r_p}{r_a + r_p} = 1 - \frac{r_p}{a} = \sqrt{1 + \frac{2\varepsilon h^2}{\mu^2}}$$
 
-    The last form gives $e$ from the energy and angular momentum at any single point. Typical values: geostationary ≈ 0, ISS ≈ 0.001, the Moon 0.055, a geostationary transfer orbit ≈ 0.73, Molniya ≈ 0.74. The eccentricity vector, pointing at periapsis with length $e$, is $\mathbf{e} = \mathbf{v}\times\mathbf{h}/\mu - \hat{\mathbf{r}}$.
+    The last form gives $e$ from the energy and angular momentum at any single point. Typical values: geostationary ≈ 0, ISS ≈ 0.0005, the Moon 0.055, a geostationary transfer orbit ≈ 0.73, Molniya ≈ 0.74. The eccentricity vector, pointing at periapsis with length $e$, is $\mathbf{e} = \mathbf{v}\times\mathbf{h}/\mu - \hat{\mathbf{r}}$.
   see: [orbit-equation, semi-major-axis, conic-section]
 
 - id: semi-major-axis
@@ -315,7 +315,7 @@
   aka: [i]
   kind: term
   short: |
-    The tilt of an orbital plane to the equator, $i$, from 0° to 180°: the angle between the orbit's angular momentum and the planet's spin axis. Below 90° the orbit is prograde, above 90° retrograde. The ground track reaches latitudes up to $i$.
+    The tilt of an orbital plane to the equator, $i$, from 0° to 180°: the angle between the orbit's angular momentum and the planet's spin axis. Below 90° the orbit is prograde, above 90° retrograde. The ground track reaches latitudes up to $i$, or $180° - i$ for a retrograde orbit.
   long: |
     $$\cos i = \frac{h_z}{h}$$
 
@@ -373,7 +373,7 @@
   aka: [sub-satellite track]
   kind: term
   short: |
-    The path traced on the planet's surface by the point directly beneath a spacecraft. It stays between latitudes $\pm i$ and shifts west by $360° \times T/T_\text{sid}$ each orbit as the planet turns underneath.
+    The path traced on the planet's surface by the point directly beneath a spacecraft. It stays between latitudes $\pm i$ (or $\pm(180° - i)$ for a retrograde orbit) and shifts west by $360° \times T/T_\text{sid}$ each orbit as the planet turns underneath.
   long: |
     Latitude: $\sin\phi = \sin i\sin u$, with $u$ the [[argument-of-latitude]]. Longitude: the orbit's own eastward progress minus the planet's rotation. A 400 km orbit shifts about 23° per revolution, and makes roughly 15½ revolutions a day. If the period divides a whole number of sidereal days, the track repeats. Geostationary satellites have a track that is a single point; inclined geosynchronous ones trace a figure of eight.
   see: [inclination, argument-of-latitude, orbital-period]
@@ -433,7 +433,7 @@
   long: |
     It is the first-order Taylor expansion used as a solver. Convergence is quadratic when the start is close enough and $f'$ is not near zero; a poor start can wander or diverge, so practical codes choose the start with care and cap the iterations.
 
-    In orbital mechanics its classic use is [[keplers-equation]], where $f(E) = E - e\sin E - M$ and $f'(E) = 1 - e\cos E > 0$ for ellipses, so three or four steps from $E_0 = M + e\sin M$ reach machine precision. The same method appears in guidance, trajectory targeting and circuit simulation.
+    In orbital mechanics its classic use is [[keplers-equation]], where $f(E) = E - e\sin E - M$ and $f'(E) = 1 - e\cos E > 0$ for ellipses, so on ordinary orbits ($e$ up to about 0.75) at most four steps from $E_0 = M + e\sin M$ bring $E$ within $10^{-10}$, and one more reaches machine precision. The same method appears in guidance, trajectory targeting and circuit simulation.
   see: [keplers-equation, linearization, taylor-series]
 
 - id: time-of-flight

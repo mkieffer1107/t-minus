@@ -79,7 +79,7 @@ Last, the burns. The speed at apoapsis comes from the [[vis-viva-equation|vis-vi
 
 $$v_a = \sqrt{398{,}600\left(\frac{2}{6778} - \frac{1}{6702.6}\right)} = 7.6254\,\text{km/s}$$
 
-I've kept an extra digit because we're about to subtract two nearly equal numbers. On the circle the chaser was doing 7.6686 km/s (the 7.669 above, to the same extra digit), so each burn is $7.6686 - 7.6254 = 0.0433\,\text{km/s}$, or $43\,\text{m/s}$, and the pair costs $87\,\text{m/s}$.
+I've kept an extra digit because we're about to subtract two nearly equal numbers. On the circle the chaser was doing 7.6686 km/s (the 7.669 above, to the same extra digit), so each burn is $7.6686 - 7.6254 = 0.0432\,\text{km/s}$, or $43\,\text{m/s}$, and the pair costs $86\,\text{m/s}$.
 
 If we allow more laps, the phasing orbit lies closer to the original circle, so the burns are cheaper and the periapsis safer, and we pay in time. Real missions take between a few hours and two days over this phase.
 :::
@@ -95,7 +95,7 @@ id: catch-up-time
 level: 1
 cases:
   - {body: Earth, mu: 398600, R: 6378}
-  - {body: Mars, mu: 42828, R: 3390}
+  - {body: Mars, mu: 42830, R: 3390}
 params:
   z2: {range: [350, 500], step: 10}
   dz: {range: [10, 60], step: 5}
@@ -338,7 +338,7 @@ hints:
   - Find the mean motion, $n = \sqrt{\mu/r^3}$, with $r$ measured from the Earth's center.
   - A forward impulse $\Delta v$ makes the chaser drift backward by $6\pi\Delta v/n$ every orbit.
 solution: |
-  First the mean motion, which sets the scale: $n = \sqrt{ {{mu}}/{{r}}^3} = {{n:e4}}\,\text{rad/s}$, so $\Delta v/n = {{dv}} \times 10^{-3}/{{n:e4}}\,\text{km}$. A forward push gives $C = \Delta v$, and the chaser drifts back $6\pi\,\Delta v/n$ every orbit:
+  First the mean motion, which sets the scale: $n = \sqrt{ {{mu}}/{{r}}^3} = {{n:e4}}\,\text{rad/s}$, so $\Delta v/n = {{dv}} \times 10^{-3}/({{n:e4}})\,\text{km}$. A forward push gives $C = \Delta v$, and the chaser drifts back $6\pi\,\Delta v/n$ every orbit:
 
   $$\Delta y = 6\pi\frac{\Delta v}{n}\times {{laps}} = {{back:3}}\,\text{km behind}$$
 
@@ -387,18 +387,6 @@ solution: |
   A radial push starts with $x_0 = y_0 = \dot y_0 = 0$ and $\dot x_0 = \Delta v$, so $C = 0$ and nothing drifts. The solution is $x = (\Delta v/n)\sin nt$, $y = -(2\Delta v/n)(1 - \cos nt)$. The chaser is farthest back half an orbit later, where $\cos nt = -1$ and $y = -4\Delta v/n = -{{len:3}}\,\text{km}$, and since it started at $y = 0$, that's also the full along-track length of the ellipse. Its radial half-height is ${{amp:3}}\,\text{km}$, so the ellipse is twice as long as it is tall, and it closes after one orbit.
 ```
 
-## Approaching: V-bar and R-bar
-
-The last few kilometers are [[proximity-operations]], flown slowly and under safety rules: approach corridors, hold points at which the crew and the ground check every system before going on, and trajectories chosen so that if the chaser lost its thrusters it would drift harmlessly away rather than into the target. There are two standard ways in, and the free-drift cases say why each works.
-
-A [[v-bar-approach]] comes in along the target's direction of flight. Every point on the V-bar is an equilibrium, so the chaser can hold at any distance without spending propellant, and then close with small along-track pushes. But we've seen what an along-track push does: it takes the chaser off the line, a forward push lifting it, so each one has to be trimmed with small radial burns. Vehicles that dock at the station's forward- or aft-facing ports finish their approach along the V-bar.
-
-An **R-bar approach** rises toward the target from directly below. Holding position there isn't free. Below the target $x$ is negative, so the $3n^2x$ term in the radial equation, $\ddot x = 2n\dot y + 3n^2x$, pulls the chaser down, and it takes continuous small thrust to stay put. But that term is also what makes the approach safe. A chaser below the target that stops thrusting drifts away *ahead and below* rather than into the target (put $x_0 < 0$ and no velocity into the free-drift solution and you'll see it), and as it climbs, the same downward pull brakes it. Cargo vehicles that are captured by the station's robotic arm, such as Cygnus, have used this approach.
-
-:::aside[Dr Rendezvous]
-Buzz Aldrin's 1963 doctoral thesis at MIT was on piloting an orbital rendezvous by line of sight. On Gemini 12, when the radar failed, he worked the final approach with a sextant, charts and the methods he had written down.
-:::
-
 ```problem
 id: gemini-explained
 type: self
@@ -413,10 +401,22 @@ rubric:
   - To move forward the chaser lowers its orbit with a retrograde burn, drifts ahead in the shorter-period orbit, then burns prograde to stop; alternatively, radial burns move it along-track without a net drift
   - Notes that thrusting at the target works only at very close range, where the time to arrive is much shorter than an orbit
 solution: |
-  Thrusting forward is a prograde burn. It adds energy, raises the orbit and lengthens the period. Over the next half-orbit the capsule climbs above the target, and then, in a higher and slower orbit, it falls behind, ending each orbit about $6\pi\Delta v/n$ further back. From the cockpit the target seems to sink and pull away, and the harder the pilot pushes, the worse it gets.
+  Thrusting forward is a prograde burn. It adds energy, raises the orbit and lengthens the period. Over the next half-orbit the spacecraft climbs above the target, and then, in a higher and slower orbit, it falls behind, ending each orbit about $6\pi\Delta v/n$ further back. From the cockpit the target seems to sink and pull away, and the harder the pilot pushes, the worse it gets.
 
   To catch something ahead, the chaser first burns **retrograde**. That drops it into a slightly lower orbit, which goes round faster, and the shorter period carries it forward; when it arrives, it burns prograde to stop. Close in, radial burns move it along the track without leaving a drift. Pointing at the target and thrusting works only when the time to get there is short compared with an orbit, which means the last few hundred meters, flown slowly.
 ```
+
+## Approaching: V-bar and R-bar
+
+The last few kilometers are [[proximity-operations]], flown slowly and under safety rules: approach corridors, hold points at which the crew and the ground check every system before going on, and trajectories chosen so that if the chaser lost its thrusters it would drift harmlessly away rather than into the target. There are two standard ways in, and the free-drift cases say why each works.
+
+A [[v-bar-approach]] comes in along the target's direction of flight. Every point on the V-bar is an equilibrium, so the chaser can hold at any distance without spending propellant, and then close with small along-track pushes. But we've seen what an along-track push does: it takes the chaser off the line, a forward push lifting it, so each one has to be trimmed with small radial burns. Vehicles that dock at the station's forward- or aft-facing ports finish their approach along the V-bar.
+
+An **R-bar approach** rises toward the target from directly below. Holding position there isn't free. Below the target $x$ is negative, so the $3n^2x$ term in the radial equation, $\ddot x = 2n\dot y + 3n^2x$, pulls the chaser down, and it takes continuous small thrust to stay put. But that term is also what makes the approach safe. A chaser below the target that stops thrusting drifts away *ahead and below* rather than into the target (put $x_0 < 0$ and no velocity into the free-drift solution and you'll see it), and as it climbs, the same downward pull brakes it. Cargo vehicles that are captured by the station's robotic arm, such as Cygnus, have used this approach.
+
+:::aside[Dr. Rendezvous]
+Buzz Aldrin's 1963 doctoral thesis at MIT was on piloting an orbital rendezvous by line of sight. On Gemini 12, when the radar failed, he worked the final approach with a sextant, charts and the methods he had written down.
+:::
 
 :::recap
 - A lower orbit has a shorter period, so a chaser catches up by first slowing down. A phasing orbit with $T_\text{ph} = T(1 - \theta/2\pi k)$ closes an angle $\theta$ in $k$ laps.

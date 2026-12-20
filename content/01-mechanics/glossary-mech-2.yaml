@@ -28,7 +28,7 @@
   term: kinetic energy
   kind: term
   short: |
-    The energy a body has because it is moving, $\tfrac12 m v^2$. It depends on the frame of reference. A satellite in low Earth orbit carries about 29 MJ per kilogram relative to the ground.
+    The energy a body has because it is moving, $\tfrac12 m v^2$. It depends on the frame of reference. A satellite in low Earth orbit carries about 29 MJ per kilogram in a frame centered on the Earth.
   long: |
     $E_k = \tfrac12 m v^2$, in joules. Because it depends on $v^2$, doubling the speed quadruples the energy.
 
@@ -57,7 +57,7 @@
   term: conservative force
   kind: term
   short: |
-    A force whose work between two points is independent of the path, so it can be written as the gradient of a potential energy. Gravity and ideal springs are conservative; drag and friction are not.
+    A force whose work between two points is independent of the path, so it can be written as minus the gradient of a potential energy, $\mathbf F = -\nabla U$. Gravity and ideal springs are conservative; drag and friction are not.
   see: [potential-energy, energy-conservation]
 
 - id: energy-conservation
@@ -126,7 +126,7 @@
   long: |
     $$\mathbf a_\text{Cor} = -2\,\boldsymbol\omega\times\mathbf v$$
 
-    Its magnitude is $2\omega v\sin(\text{angle between}\ \boldsymbol\omega\ \text{and}\ \mathbf v)$. On Earth ($\Omega = 7.29\times10^{-5}\,\text{rad/s}$) it deflects horizontal motion to the right in the northern hemisphere and makes a vertically rising body drift westwards. For a rocket climbing at $1\,\text{km/s}$ at the equator it is about $0.15\,\text{m/s}^2$.
+    Its magnitude is $2\omega v\sin(\text{angle between}\ \boldsymbol\omega\ \text{and}\ \mathbf v)$. On Earth ($\Omega = 7.29\times10^{-5}\,\text{rad/s}$) it deflects horizontal motion to the right in the northern hemisphere and makes a vertically rising body drift westward. For a rocket climbing at $1\,\text{km/s}$ at the equator it is about $0.15\,\text{m/s}^2$.
   see: [rotating-frame, centrifugal-force]
 
 # ───────────────────────────── oscillations ─────────────────────────────
@@ -222,7 +222,7 @@
   long: |
     $$p = p_0 + \rho\,g\,h \qquad\text{(with } g \to n g_0 \text{ in a vehicle at load factor } n\text{)}$$
 
-    It follows from a force balance on a thin horizontal slab, $dp/dz = -\rho g$. The pressure depends only on depth, density and the pressure at the surface, not on the shape of the container. A tall propellant tank therefore has its highest pressure at the bottom, and that pressure is greatest late in the burn, when the acceleration is highest.
+    It follows from a force balance on a thin horizontal slab, $dp/dz = -\rho g$. The pressure depends only on depth, density and the pressure at the surface, not on the shape of the container. A tall propellant tank therefore has its highest pressure at the bottom, and for a given depth of liquid that pressure grows with the acceleration.
   see: [pressure, density]
 
 - id: mass-flow-rate

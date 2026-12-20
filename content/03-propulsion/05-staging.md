@@ -35,7 +35,7 @@ $$\Delta v = v_e \ln\frac{m_0}{m_f}$$
 
 Getting to orbit costs about $9.4\,\text{km/s}$, which we added up item by item in [the last lesson](lesson:delta-v-budgets). A kerosene engine's exhaust leaves at a little over 3 km/s, so the logarithm has to be about 3, and that makes $m_0/m_f$ about 20. The rocket on the pad has to be around 95% propellant. The 5% that's left has to hold the tanks, the engines, the structure *and* whatever we wanted to put in orbit in the first place.
 
-The way out is one of the oldest ideas in rocketry, and it's almost embarrassingly simple: when a tank is empty, stop carrying it. Every launch vehicle that has ever reached orbit does this, from the three-stage Saturn V to the two-stage Atlas V and Falcon 9. What isn't obvious is how much it buys. If dropping one empty tank helps, why do nearly all rockets stop at two stages, when they could have five?
+The way out is one of the oldest ideas in rocketry, and it's almost embarrassingly simple: when a tank is empty, stop carrying it. Nearly every launch vehicle that has ever reached orbit does this, from the three-stage Saturn V to the two-stage Atlas V and Falcon 9. What isn't obvious is how much it buys. If dropping one empty tank helps, why do nearly all rockets stop at two stages, when they could have five?
 
 ## The limit of a single stage
 
@@ -190,7 +190,7 @@ derived:
   dv2: isp2 * g0 * ln(m02 / mf2)
   dv: (dv1 + dv2) / 1000
 prompt: |
-  A two-stage rocket carries a ${{ml}}\,\text{t}$ payload. Stage 1 has ${{mp1}}\,\text{t}$ of propellant, ${{ms1}}\,\text{t}$ of dry mass and an average $I_{sp}$ of ${{isp1}}\,\text{s}$. Stage 2 has ${{mp2}}\,\text{t}$ of propellant, ${{ms2}}\,\text{t}$ of dry mass and $I_{sp} = {{isp2}}\,\text{s}$. What's the total ideal $\Delta v$?
+  A two-stage rocket carries a payload of ${{ml}}\,\text{t}$. Stage 1 has ${{mp1}}\,\text{t}$ of propellant, ${{ms1}}\,\text{t}$ of dry mass and an average $I_{sp}$ of ${{isp1}}\,\text{s}$. Stage 2 has ${{mp2}}\,\text{t}$ of propellant, ${{ms2}}\,\text{t}$ of dry mass and $I_{sp} = {{isp2}}\,\text{s}$. What's the total ideal $\Delta v$?
 answer: dv
 unit: km/s
 hints:
@@ -340,6 +340,38 @@ solution: |
   Each stage is the payload of the one below, so the fractions multiply, and overall $\pi = {{per:4}}^{ {{n}} } = {{pi:3}}\,\%$.
 ```
 
+```problem
+id: one-versus-two
+level: 3
+params:
+  dv: {range: [8500, 10000], step: 250}
+  isp: {range: [380, 460], step: 5}
+  eps: {range: [0.04, 0.07], step: 0.005}
+derived:
+  ve: isp * g0
+  p1: (exp(-dv / ve) - eps) / (1 - eps)
+  p2: ((exp(-dv / (2 * ve)) - eps) / (1 - eps)) ^ 2
+  gain: p2 / p1
+require: p1 > 0.003
+prompt: |
+  A mission needs $\Delta v = {{dv}}\,\text{m/s}$. The available technology gives stages with $\varepsilon = {{eps}}$ and $I_{sp} = {{isp}}\,\text{s}$. By what factor does the payload grow, for the same liftoff mass, if the vehicle is built as two identical stages and not one?
+answer: gain
+tolerance: 0.03
+hints:
+  - For one stage, the payload fraction is $(e^{-\Delta v/v_e} - \varepsilon)/(1 - \varepsilon)$.
+  - For two equal stages, use the same formula with $\Delta v/2$ and square the result.
+solution: |
+  The liftoff mass is the same either way, so the payloads compare as the payload fractions do. Both come from $\pi = (1/R - \varepsilon)/(1 - \varepsilon)$ with $1/R = e^{-\Delta v/v_e}$, and $v_e = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}$.
+
+  **One stage** has to supply all of the $\Delta v$: $\pi_1 = \dfrac{e^{-{{dv}}/{{ve:4}} } - {{eps}}}{1 - {{eps}}} = {{p1:3}}$
+
+  **Two stages** supply half each, and their fractions multiply: $\pi_2 = \left(\dfrac{e^{-{{dv}}/(2 \times {{ve:4}})} - {{eps}}}{1 - {{eps}}}\right)^2 = {{p2:3}}$
+
+  The ratio is ${{p2:3}} / {{p1:3}} = {{gain:3}}$.
+
+  So even with technology good enough for a single stage to make it, cutting the vehicle in two multiplies the payload. That's why single-stage-to-orbit vehicles have stayed on paper.
+```
+
 ## When the stages aren't alike
 
 Real stages aren't identical, though, and for them an equal split isn't the best one. The same Lagrange argument tells us what is, with a little more algebra.
@@ -387,13 +419,13 @@ prompts:
     Explain, using the optimal-staging result, why upper stages usually deliver more than half of a launch vehicle's $\Delta v$.
 rubric:
   - The optimum gives a larger mass ratio (and share of the Δv) to the stage with the higher exhaust velocity and to the stage with the lower structural coefficient
-  - Upper stages usually have both advantages (engines designed for vacuum and a lighter structure), so they take the larger share
-  - In the hydrogen case the two effects conflict (better $I_{sp}$, heavier structure); the 50% advantage in $I_{sp}$ is large, so the upper stage still takes the larger share
+  - For the general question, upper stages usually have both advantages (engines designed for vacuum and a lighter structure), so they take the larger share
+  - For the kerosene-and-hydrogen question, the two effects conflict (better $I_{sp}$, heavier structure); the 50% advantage in $I_{sp}$ is large, so the upper stage still takes the larger share
   - (Bonus) The optimum is flat, so modest departures from it cost little
 solution: |
   The optimal mass ratio is $R_i = (k v_{ei} - 1)/(k v_{ei}\varepsilon_i)$, with the same $k$ for every stage. So a stage gets a larger mass ratio if its exhaust velocity is higher or its structural coefficient is lower. Upper stages normally win on both counts, since they have a vacuum engine with a large nozzle on a small, light structure, and so they take more than half of the $\Delta v$.
 
-  In the hydrogen case the two effects pull in opposite directions, which is why it isn't obvious. The upper stage has 50% more exhaust velocity but a heavier structure. The advantage in exhaust velocity is much the larger of the two here, so the optimum still gives the upper stage the larger share. This is the classic design with a hydrogen upper stage, as on the Saturn V, Ariane and Centaur.
+  Put a hydrogen upper stage on a kerosene first stage and the two effects pull in opposite directions, which is why that case isn't obvious. The hydrogen stage has 50% more exhaust velocity (450 s against about 300 s) but a heavier structure ($\varepsilon$ of 0.10 against 0.07). The advantage in exhaust velocity is much the larger of the two, so the optimum still gives the upper stage the larger share. This is the classic design with a hydrogen upper stage, as on the Saturn V, Ariane and Centaur.
 ```
 
 ## Serial and parallel staging
@@ -455,35 +487,3 @@ solution: |
 - Identical stages should divide the $\Delta v$ equally. Otherwise the stage with the higher $v_e$ and lower $\varepsilon$, usually the upper one, takes more.
 - Parallel staging lights every engine on the ground and drops the boosters when they're empty. While core and boosters burn together, the mass-flow-weighted $v_e$ applies.
 :::
-
-```problem
-id: one-versus-two
-level: 3
-params:
-  dv: {range: [8500, 10000], step: 250}
-  isp: {range: [380, 460], step: 5}
-  eps: {range: [0.04, 0.07], step: 0.005}
-derived:
-  ve: isp * g0
-  p1: (exp(-dv / ve) - eps) / (1 - eps)
-  p2: ((exp(-dv / (2 * ve)) - eps) / (1 - eps)) ^ 2
-  gain: p2 / p1
-require: p1 > 0.003
-prompt: |
-  A mission needs $\Delta v = {{dv}}\,\text{m/s}$. The available technology gives stages with $\varepsilon = {{eps}}$ and $I_{sp} = {{isp}}\,\text{s}$. By what factor does the payload grow, for the same liftoff mass, if the vehicle is built as two identical stages and not one?
-answer: gain
-tolerance: 0.03
-hints:
-  - For one stage, the payload fraction is $(e^{-\Delta v/v_e} - \varepsilon)/(1 - \varepsilon)$.
-  - For two equal stages, use the same formula with $\Delta v/2$ and square the result.
-solution: |
-  The liftoff mass is the same either way, so the payloads compare as the payload fractions do. Both come from $\pi = (1/R - \varepsilon)/(1 - \varepsilon)$ with $1/R = e^{-\Delta v/v_e}$, and $v_e = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}$.
-
-  **One stage** has to supply all of the $\Delta v$: $\pi_1 = \dfrac{e^{-{{dv}}/{{ve:4}} } - {{eps}}}{1 - {{eps}}} = {{p1:3}}$
-
-  **Two stages** supply half each, and their fractions multiply: $\pi_2 = \left(\dfrac{e^{-{{dv}}/(2 \times {{ve:4}})} - {{eps}}}{1 - {{eps}}}\right)^2 = {{p2:3}}$
-
-  The ratio is ${{p2:3}} / {{p1:3}} = {{gain:3}}$.
-
-  So even with technology good enough for a single stage to make it, cutting the vehicle in two multiplies the payload. That's why single-stage-to-orbit vehicles have stayed on paper.
-```

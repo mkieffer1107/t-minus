@@ -72,7 +72,7 @@ Engineers rarely say "8.4 GHz". They say "X-band". The radio spectrum is divided
 | C | 4–8 GHz | 3.75–7.5 cm | Older geostationary communications, weather-tolerant trunks |
 | X | 8–12 GHz | 2.5–3.75 cm | Deep space (downlink near 8.4 GHz, uplink near 7.2 GHz), Earth observation |
 | Ku | 12–18 GHz | 1.7–2.5 cm | Satellite TV and broadband; Starlink user terminals |
-| Ka | 26.5–40 GHz | 0.75–1.1 cm | High-throughput satellites, gateways, deep space (near 32 GHz) |
+| Ka | 27–40 GHz | 0.75–1.1 cm | High-throughput satellites, gateways, deep space (near 32 GHz) |
 | Optical | about 193 THz (1550 nm) | 1.55 µm | Laser links between satellites and, increasingly, to the ground |
 
 So how does a mission choose one? It's a trade among four things: how much spectrum is available, which is roughly a fixed fraction of the carrier frequency; how big an antenna has to be for a given beam; how much the atmosphere and rain absorb; and who else is already using the band.
@@ -107,7 +107,7 @@ prompts:
   - |
     A link works in {{band}} band, at ${{f}}\,\text{GHz}$. What's its wavelength, in centimeters?
   - |
-    Find the free-space wavelength, in cm, of a ${{f}}\,\text{GHz}$ carrier ({{band}} band).
+    Find the free-space wavelength, in cm, of a carrier at ${{f}}\,\text{GHz}$, in {{band}} band.
 answer: lam
 unit: cm
 hint: Use $\lambda = c/f$, with $c = 3\times10^{8}\,\text{m/s}$ and $f$ in hertz, not gigahertz. That gives meters, so multiply by 100 at the end.
@@ -117,6 +117,26 @@ solution: |
   $$\lambda = \frac{c}{f} = \frac{2.998\times10^{8}\,\text{m/s}}{ {{f}}\times10^{9}\,\text{Hz}} \times 100\,\frac{\text{cm}}{\text{m}} = {{lam:4}}\,\text{cm}$$
 
   As a check, the shortcut $30/f_{\text{GHz}}$ cm gives the same answer to within rounding.
+```
+
+```problem
+id: band-choice
+type: self
+level: 2
+prompts:
+  - |
+    GPS satellites broadcast at L-band (about 1.2 to 1.6 GHz), while a high-throughput broadband satellite uses Ku and Ka band. Give two reasons for each choice.
+  - |
+    Why would a small launch vehicle use S-band for telemetry and command, while a high-throughput data relay uses Ka-band? Give two reasons for each.
+rubric:
+  - Low bands suit small, inexpensive antennas with wide beams and are little affected by rain and cloud
+  - Low-rate services need little spectrum, so a low band is enough
+  - High bands give narrow beams from a given dish and far more absolute spectrum, which high data rates require
+  - The price of high bands is rain fade and tighter pointing
+solution: |
+  The low bands (L, S) suit services that need wide coverage, simple antennas and reliability in any weather. A handheld receiver or a tumbling rocket can't point a dish, so it needs an antenna with a wide beam, and at these frequencies rain hardly affects the signal. The data rates are low, so the small amount of spectrum available down there is enough.
+
+  The high bands (Ku, Ka) give narrow beams from a given aperture and much more absolute bandwidth, and a high data rate needs that bandwidth. What they cost is rain fade and the need for accurate pointing, which ground terminals and satellites with large antennas can afford.
 ```
 
 ## Spreading
@@ -281,26 +301,6 @@ solution: |
   $$10\log_{10}\!\left(\frac{ {{r2}} }{ {{r1}} }\right)^{2} = 20\log_{10}\!\left(\frac{ {{r2}} }{ {{r1}} }\right) = {{loss:3}}\,\text{dB}$$
 
   We can check this against the anchors. Each doubling of distance costs 6 dB, and ${{r2}}/{{r1}}$ lies between ${{n1}}$ and ${{n2}}$ doublings, so the loss should land between ${{n1}}$ and ${{n2}}$ times 6 dB.
-```
-
-```problem
-id: band-choice
-type: self
-level: 2
-prompts:
-  - |
-    GPS satellites broadcast at L-band (about 1.2 to 1.6 GHz), while a high-throughput broadband satellite uses Ku and Ka band. Give two reasons for each choice.
-  - |
-    Why would a small launch vehicle use S-band for telemetry and command, while a high-throughput data relay uses Ka-band? Give two reasons for each.
-rubric:
-  - Low bands suit small, inexpensive antennas with wide beams and are little affected by rain and cloud
-  - Low-rate services need little spectrum, so a low band is enough
-  - High bands give narrow beams from a given dish and far more absolute spectrum, which high data rates require
-  - The price of high bands is rain fade and tighter pointing
-solution: |
-  The low bands (L, S) suit services that need wide coverage, simple antennas and reliability in any weather. A handheld receiver or a tumbling rocket can't point a dish, so it needs an antenna with a wide beam, and at these frequencies rain hardly affects the signal. The data rates are low, so the small amount of spectrum available down there is enough.
-
-  The high bands (Ku, Ka) give narrow beams from a given aperture and much more absolute bandwidth, and a high data rate needs that bandwidth. What they cost is rain fade and the need for accurate pointing, which ground terminals and satellites with large antennas can afford.
 ```
 
 ```problem

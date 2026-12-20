@@ -183,7 +183,7 @@ answer: thm
 unit: °
 hint: It's the *tangent* of the pitch that changes linearly, not the pitch itself. Find $A$ and $B$ from the two points you know.
 solution: |
-  The tangent is what follows a straight line, so find that line from the two points we have. At $t = 0$ it equals the tangent of the starting pitch, $A = \tan {{th0}}^\circ = {{A:4}}$, and it drops from $\tan {{th0}}^\circ$ to $\tan {{th1}}^\circ$ over ${{T}}$ seconds, so its slope is $B = \big(\tan({{th0}}^\circ) - \tan({{th1}}^\circ)\big)/{{T}} = {{B:4}}\,\text{s}^{-1}$.
+  The tangent is what follows a straight line, so find that line from the two points we have. At $t = 0$ it equals the tangent of the starting pitch, $A = \tan {{th0}}^\circ = {{A:4}}$, and it drops from $\tan {{th0}}^\circ$ to $\tan({{th1}}^\circ)$ over ${{T}}$ seconds, so its slope is $B = \big(\tan({{th0}}^\circ) - \tan({{th1}}^\circ)\big)/{{T}} = {{B:4}}\,\text{s}^{-1}$.
 
   Now read the line at the time we want and take the arctangent:
 
@@ -246,11 +246,48 @@ answer: tgo
 unit: s
 hint: Find $\dot m = F/v_e$ and $\tau = m/\dot m$, then $t_{go} = \tau(1 - e^{-v_{go}/v_e})$.
 solution: |
-  First the mass flow, from the thrust in newtons and the exhaust velocity: $\dot m = {{F}}{,}000/{{ve}} = {{mdot:4}}\,\text{kg/s}$. At that rate the whole stage would be gone in $\tau = {{m}}{,}000/{{mdot:4}} = {{tau:4}}\,\text{s}$.
+  First the mass flow, from the thrust in newtons and the exhaust velocity: $\dot m = {{F:int}}{,}000/{{ve}} = {{mdot:4}}\,\text{kg/s}$. At that rate the whole stage would be gone in $\tau = {{m}}{,}000/{{mdot:4}} = {{tau:4}}\,\text{s}$.
 
   The time to go is that time multiplied by the fraction of the mass the burn actually uses:
 
   $$t_{go} = {{tau:4}} \times \big(1 - e^{-{{vgo}}/{{ve}}}\big) = {{tgo:4}}\,\text{s}$$
+```
+
+```problem
+id: insertion-burn-time
+level: 3
+params:
+  zp: {range: [180, 250], step: 10}
+  za: {range: [400, 2000], step: 100}
+  v0: {range: [6000, 7200], step: 100}
+  m: {range: [40, 80], step: 5}
+derived:
+  rp: (6371 + zp) * 1000
+  ra: (6371 + za) * 1000
+  a: (rp + ra) / 2
+  vp: sqrt(mu_earth * (2 / rp - 1 / a))
+  vgo: vp - v0
+  mdot: 981000 / 3413
+  tgo: (m * 1000 / mdot) * (1 - exp(-vgo / 3413))
+prompt: |
+  A Falcon 9 second stage ($F = 981\,\text{kN}$, $v_e = 3{,}413\,\text{m/s}$, current mass ${{m}}\,\text{t}$) is flying horizontally at ${{zp}}\,\text{km}$ altitude at ${{v0}}\,\text{m/s}$. It is to insert, at this point, into the perigee of a ${{zp}} \times {{za}}\,\text{km}$ orbit. Treating the rest of the burn as horizontal and ignoring gravity loss, how many seconds remain until cutoff?
+answer: tgo
+unit: s
+hints:
+  - Use vis-viva for the perigee speed of the target orbit, with $a = (r_p + r_a)/2$.
+  - The velocity to go is the difference. Turn it into a time with $t_{go} = \tau(1 - e^{-v_{go}/v_e})$.
+solution: |
+  First we need the speed the stage is aiming for. The radii are measured from the Earth's center, $r_p = {{rp:5}}\,\text{m}$ and $r_a = {{ra:5}}\,\text{m}$, and the semi-major axis is their average, $a = {{a:5}}\,\text{m}$. Vis-viva at perigee gives
+
+  $$v_p = \sqrt{\mu\left(\frac{2}{r_p} - \frac{1}{a}\right)} = {{vp:5}}\,\text{m/s}$$
+
+  The stage is going ${{v0}}\,\text{m/s}$, so the velocity to go is $v_{go} = {{vp:5}} - {{v0}} = {{vgo:4}}\,\text{m/s}$.
+
+  Now turn that into a time. The mass flow is $\dot m = 981{,}000/3{,}413 = {{mdot:4}}\,\text{kg/s}$ and $\tau = {{m}}{,}000/{{mdot:4}}$, so
+
+  $$t_{go} = \frac{ {{m}}{,}000}{ {{mdot:4}} }\left(1 - e^{-{{vgo:4}}/3413}\right) = {{tgo:4}}\,\text{s}$$
+
+  The guidance computer makes this calculation, with gravity and steering included, every cycle, and if all is going well the answer shrinks by about one second every second.
 ```
 
 ## When the engine falls short
@@ -266,9 +303,9 @@ Partway through its burn a Falcon 9 second stage has a mass of $70\,\text{t}$ an
 
 A rough guess first. Right now the stage accelerates at $a = F/m = 981{,}000/70{,}000 = 14.0\,\text{m/s}^2$, and at that rate 3,000 m/s would take $3{,}000/14.0 = 214\,\text{s}$. The stage gets lighter as it burns and accelerates harder, so the real answer should be shorter.
 
-The mass flow comes from the thrust and the exhaust velocity, $\dot m = F/v_e = 981{,}000/3{,}413 = 287.4\,\text{kg/s}$.
+The mass flow comes from the thrust and the exhaust velocity, $\dot m = F/v_e = 981{,}000/3{,}413 = 287.43\,\text{kg/s}$.
 
-The characteristic time, how long that flow would take to burn the entire vehicle, is $\tau = m/\dot m = 70{,}000/287.4 = 243.5\,\text{s}$.
+The characteristic time, how long that flow would take to burn the entire vehicle, is $\tau = m/\dot m = 70{,}000/287.43 = 243.5\,\text{s}$.
 
 So the time to go is
 
@@ -276,7 +313,7 @@ $$t_{go} = 243.5\,\big(1 - e^{-3000/3413}\big) = 243.5 \times (1 - 0.415) = 142\
 
 That's well short of the 214 s guess, as it should be.
 
-Now the weak engine. With the same $v_e$, 80% of the thrust means 80% of the flow, so $\dot m$ drops to $229.9\,\text{kg/s}$ and $\tau$ grows to $70{,}000/229.9 = 304.4\,\text{s}$. The bracket hasn't changed, because $v_{go}$ and $v_e$ are the same as before, so $t_{go} = 304.4 \times 0.585 = 178\,\text{s}$, about 36 seconds longer. The propellant needed is exactly what it was, since it's the same $\Delta v$ from the same mass; it just comes out of the engine more slowly. In reality the longer burn also costs a little extra gravity loss, which the next cycle's $v_{go}$ would pick up.
+Now the weak engine. With the same $v_e$, 80% of the thrust means 80% of the flow, so $\dot m$ drops to $229.94\,\text{kg/s}$ and $\tau$ grows to $70{,}000/229.94 = 304.4\,\text{s}$. The bracket hasn't changed, because $v_{go}$ and $v_e$ are the same as before, so $t_{go} = 304.4 \times 0.585 = 178\,\text{s}$, about 36 seconds longer. The propellant needed is exactly what it was, since it's the same $\Delta v$ from the same mass; it just comes out of the engine more slowly. In reality the longer burn also costs a little extra gravity loss, which the next cycle's $v_{go}$ would pick up.
 :::
 
 ::widget{name="upper-stage-guidance"}
@@ -306,7 +343,7 @@ hints:
   - The mass and $v_{go}$ haven't changed. Only $\dot m$ has, and with it $\tau$.
   - Because $t_{go} \propto 1/\dot m$, the burn stretches by the factor ${{n}}/({{n}} - 1)$.
 solution: |
-  With all the engines running, $\dot m = {{n}} \times {{F1}}{,}000/{{ve}} = {{mdot_all:4}}\,\text{kg/s}$, and $t_{go} = \tau(1 - e^{-v_{go}/v_e})$ with $\tau = m/\dot m$ gives $t_{go} = {{t_all:4}}\,\text{s}$.
+  With all the engines running, $\dot m = {{n}} \times {{F1:int}}{,}000/{{ve}} = {{mdot_all:4}}\,\text{kg/s}$, and $t_{go} = \tau(1 - e^{-v_{go}/v_e})$ with $\tau = m/\dot m$ gives $t_{go} = {{t_all:4}}\,\text{s}$.
 
   With one out, $\dot m = {{mdot_out:4}}\,\text{kg/s}$, so $\tau$ is longer in the same proportion and $t_{go} = {{t_out:4}}\,\text{s}$.
 
@@ -427,41 +464,4 @@ solution: |
   $$r_p \approx r(1 - e) = {{r:5}} - {{dz:3}}\,\text{km}$$
 
   That makes the perigee altitude about ${{zp:4}}\,\text{km}$, and the apogee about ${{za:4}}\,\text{km}$. The vehicle was inserted at the right altitude and the right speed, and the orbit still swings ${{dz:3}}\,\text{km}$ above and below it.
-```
-
-```problem
-id: insertion-burn-time
-level: 3
-params:
-  zp: {range: [180, 250], step: 10}
-  za: {range: [400, 2000], step: 100}
-  v0: {range: [6000, 7200], step: 100}
-  m: {range: [40, 80], step: 5}
-derived:
-  rp: (6371 + zp) * 1000
-  ra: (6371 + za) * 1000
-  a: (rp + ra) / 2
-  vp: sqrt(mu_earth * (2 / rp - 1 / a))
-  vgo: vp - v0
-  mdot: 981000 / 3413
-  tgo: (m * 1000 / mdot) * (1 - exp(-vgo / 3413))
-prompt: |
-  A Falcon 9 second stage ($F = 981\,\text{kN}$, $v_e = 3{,}413\,\text{m/s}$, current mass ${{m}}\,\text{t}$) is flying horizontally at ${{zp}}\,\text{km}$ altitude at ${{v0}}\,\text{m/s}$. It is to insert, at this point, into the perigee of a ${{zp}} \times {{za}}\,\text{km}$ orbit. Treating the rest of the burn as horizontal and ignoring gravity loss, how many seconds remain until cutoff?
-answer: tgo
-unit: s
-hints:
-  - Use vis-viva for the perigee speed of the target orbit, with $a = (r_p + r_a)/2$.
-  - The velocity to go is the difference. Turn it into a time with $t_{go} = \tau(1 - e^{-v_{go}/v_e})$.
-solution: |
-  First we need the speed the stage is aiming for. The radii are measured from the Earth's center, $r_p = {{rp:5}}\,\text{m}$ and $r_a = {{ra:5}}\,\text{m}$, and the semi-major axis is their average, $a = {{a:5}}\,\text{m}$. Vis-viva at perigee gives
-
-  $$v_p = \sqrt{\mu\left(\frac{2}{r_p} - \frac{1}{a}\right)} = {{vp:5}}\,\text{m/s}$$
-
-  The stage is going ${{v0}}\,\text{m/s}$, so the velocity to go is $v_{go} = {{vp:5}} - {{v0}} = {{vgo:4}}\,\text{m/s}$.
-
-  Now turn that into a time. The mass flow is $\dot m = 981{,}000/3{,}413 = {{mdot:4}}\,\text{kg/s}$ and $\tau = {{m}}{,}000/{{mdot:4}}$, so
-
-  $$t_{go} = \frac{ {{m}}{,}000}{ {{mdot:4}} }\left(1 - e^{-{{vgo:4}}/3413}\right) = {{tgo:4}}\,\text{s}$$
-
-  The guidance computer makes this calculation, with gravity and steering included, every cycle, and if all is going well the answer shrinks by about one second every second.
 ```

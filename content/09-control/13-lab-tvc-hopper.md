@@ -43,7 +43,7 @@ $$\ddot x = \frac{F\sin(\theta - \delta) + F_w}{m}, \qquad \ddot z = \frac{F\cos
 
 As for the signs, a positive $\delta$ swings the thrust back toward $-x$, which shoves the base that way and turns the nose toward $+x$, a positive $\ddot\theta$.
 
-Close to a hover the angles are small and $\sin\delta \approx \delta$. With no wind the pitch equation then becomes the one we used all through [thrust vector control](lesson:tvc-control), $\ddot\theta = \mu_c\,\delta$, with the control effectiveness
+Close to a hover the angles are small and $\sin\delta \approx \delta$. With no wind the pitch equation then becomes the hover case of the model from [thrust vector control](lesson:tvc-control), $\ddot\theta = \mu_c\,\delta$, with the control effectiveness
 
 $$\mu_c = \frac{F\,l_{cg}}{I}.$$
 
@@ -67,7 +67,7 @@ Compare it term by term with the standard form $s^2 + 2\zeta\omega_n s + \omega_
 
 $$\omega_n = \sqrt{\mu_c K_{p\theta}}, \qquad \zeta = \frac{\mu_c K_{d\theta}}{2\,\omega_n}$$
 
-So the gimbal gain is the spring and the rate gain the damper, and $\mu_c$ multiplies both, which is why its drift matters.
+So the attitude gain is the spring and the rate gain the damper, and $\mu_c$ multiplies both, which is why its drift matters.
 
 :::think
 The figure below starts you off with $K_{p\theta} = 0.3$ and $K_{d\theta} = 0.05\,\text{s}$. Before you fly, predict $\omega_n$ and $\zeta$ at liftoff, and say what you expect to see. Then find the gains that would give $\omega_n = 3\,\text{rad/s}$ and $\zeta \approx 1$.
@@ -97,20 +97,22 @@ params:
 derived:
   F: thr * 30000
   muc: F * 3.0 / 9000
+  pct: thr * 100
+  acc: muc * 0.01745
 prompts:
   - |
-    The test rocket (gimbal-to-CG arm $3.0\,\text{m}$, pitch inertia $9{,}000\,\text{kg·m}^2$) is running at ${{thr}}$ of its $30\,\text{kN}$ maximum thrust. What's its control effectiveness $\mu_c$?
+    The test rocket (gimbal-to-CG arm $3.0\,\text{m}$, pitch inertia $9{,}000\,\text{kg·m}^2$) is running at ${{pct:int}}\%$ of its $30\,\text{kN}$ maximum thrust. What's its control effectiveness $\mu_c$?
   - |
     Find $\mu_c = F\,l_{cg}/I$ for the test rocket at a thrust of ${{F:int}}\,\text{N}$, with $l_{cg} = 3.0\,\text{m}$ and $I = 9{,}000\,\text{kg·m}^2$.
 answer: muc
-unit: 1/s^2
-hint: The mass doesn't come into it directly. Only the thrust, the lever arm and the inertia do.
+unit: 1/s²
+hint: Only the thrust, the lever arm and the inertia come into it, $\mu_c = F\,l_{cg}/I$, with the thrust in newtons.
 solution: |
-  The control effectiveness is the thrust times its lever arm about the center of mass, divided by the pitch inertia:
+  The thrust is $F = {{F:int}}\,\text{N}$, which is ${{pct:int}}\%$ of the $30\,\text{kN}$ maximum. The control effectiveness is that thrust times its lever arm about the center of mass, divided by the pitch inertia:
 
   $$\mu_c = \frac{F\,l_{cg}}{I} = \frac{ {{F:int}} \times 3.0}{9{,}000} = {{muc:3}}\,\text{s}^{-2}\ \text{per radian of gimbal}$$
 
-  To get a feel for the size, one degree of gimbal is $0.01745\,\text{rad}$, so it gives an angular acceleration of ${{muc:3}} \times 0.01745\,\text{rad/s}^2$.
+  To get a feel for the size, one degree of gimbal is $0.01745\,\text{rad}$, so it gives an angular acceleration of ${{muc:3}} \times 0.01745 = {{acc:3}}\,\text{rad/s}^2$.
 ```
 
 ```problem
@@ -126,7 +128,7 @@ derived:
   delta: kp * dth
 require: delta < 8
 prompt: |
-  The test rocket is hovering at ${{thr}}$ of full thrust ($30\,\text{kN}$, $l_{cg} = 3.0\,\text{m}$, $I = 9{,}000\,\text{kg·m}^2$). Its attitude loop is designed for $\omega_n = {{wn}}\,\text{rad/s}$, with the D term acting on the measured rate. Suddenly the position loop asks for a ${{dth}}^\circ$ tilt. What gimbal angle does the attitude loop command at the first instant, in degrees?
+  The test rocket is flying at ${{thr}}$ of full thrust ($30\,\text{kN}$, $l_{cg} = 3.0\,\text{m}$, $I = 9{,}000\,\text{kg·m}^2$). Its attitude loop is designed for $\omega_n = {{wn}}\,\text{rad/s}$, with the D term acting on the measured rate. Suddenly the position loop asks for a ${{dth}}^\circ$ tilt. What gimbal angle does the attitude loop command at the first instant, in degrees?
 answer: delta
 unit: deg
 hints:
@@ -197,7 +199,7 @@ prompts:
     A colleague proposes making the test rocket's hops faster by raising the position-loop gain until its natural frequency matches the attitude loop's. Using what you saw in the lab, explain what goes wrong and what limits how fast the position loop can be.
 rubric:
   - The position loop's actuator is the attitude loop; it can only command a tilt, which the attitude loop takes time to achieve
-  - The outer design assumes θ ≈ θ_cmd; that holds only if the inner loop settles several times faster
+  - The outer design assumes $\theta \approx \theta_\text{cmd}$; that holds only if the inner loop settles several times faster
   - With comparable speeds the inner loop's lag adds phase to the outer loop, giving overshoot, oscillation or instability
   - The inner loop's own speed is capped by actuator bandwidth, delay and gimbal limit, so the outer loop is capped below that
 solution: |
@@ -300,7 +302,7 @@ Go through the state one entry at a time. The rate of change of $x$ is $\dot x$,
 
 $$A = \begin{bmatrix} 0&1&0&0\\ 0&0&g&0\\ 0&0&0&1\\ 0&0&0&0 \end{bmatrix}, \qquad B = \begin{bmatrix} 0\\ -g\\ 0\\ \mu_c \end{bmatrix}.$$
 
-The $-g$ in $B$ deserves a second look. It says the gimbal does two things at once: it turns the vehicle, which is what we want, and its own side force at first pushes the whole vehicle the wrong way, as we saw in the first section. A cascade design ignores this coupling. It tunes the inner loop as if the gimbal only turned the rocket, and the outer loop as if the lean simply arrived.
+The $-g$ in $B$ deserves a second look. It says the gimbal does two things at once: it turns the vehicle, which is what we want, and its own side force at first pushes the whole vehicle the wrong way, as we saw when we sorted out the signs. A cascade design ignores this coupling. It tunes the inner loop as if the gimbal only turned the rocket, and the outer loop as if the lean simply arrived.
 
 The coupling costs damping, and you can't see that by looking at either loop on its own. Take the rocket near dry mass, 1,200 kg, where $\mu_c$ has fallen to $1{,}200 \times 9.81 \times 3.0/9{,}000 = 3.9\,\text{s}^{-2}$, and give the cascade $K_{d\theta} = 0.6$ instead of $1.0$. Its attitude loop alone then has $\omega_n = \sqrt{3.9 \times 1.5} = 2.4\,\text{rad/s}$ and $\zeta = 3.9 \times 0.6/(2 \times 2.4) \approx 0.5$, which looks perfectly healthy. But close both loops, with the coupling, and the least-damped mode of the whole system has $\zeta \approx 0.05$, and barely decays at all. With the reference $K_{d\theta} = 1.0$, that same mode keeps $\zeta \approx 0.4$, which is one reason the reference attitude loop is so well damped. LQR sees the whole of $A$ and $B$, coupling included.
 
@@ -314,7 +316,7 @@ Then the figure solves the [[riccati-equation]] of [the LQR lesson](lesson:lqr),
 
 $$A^\mathsf{T}P + PA - PBR^{-1}B^\mathsf{T}P + Q = 0,$$
 
-for the matrix $P$, and sets $\delta = -K\mathbf x$ with $K = R^{-1}B^\mathsf{T}P$. The numerical method it uses is the matrix sign function of the $8\times8$ Hamiltonian matrix built from $A$, $B$, $Q$ and $R$, which costs a few dozen $8\times8$ inversions. And since $\mu_c$ falls as propellant burns, it solves again every 10 kg, which is [[gain-scheduling]] at no extra effort.
+for the matrix $P$, and sets $\delta = -K\mathbf x$ with $K = R^{-1}B^\mathsf{T}P$. The numerical method it uses is the matrix sign function of the $8\times8$ Hamiltonian matrix built from $A$, $B$, $Q$ and $R$, which costs about half a dozen $8\times8$ inversions. And since $\mu_c$ falls as propellant burns, it solves again every 10 kg, which is [[gain-scheduling]] at no extra effort.
 
 ::::step[Compare LQR with your cascade]
 Choose **Stage 4**. The table shows the hand-tuned cascade written as a full-state gain row, next to the LQR gains at the current mass, with the closed-loop poles of each design. Fly the hop with each. Then bring the tolerable position error down to about 0.7 m, and watch which gains change and what happens to the poles.
@@ -387,7 +389,7 @@ Fly hundreds to thousands of dispersed cases, study the failures rather than the
 The reference gains land about 89% of their flights, and most of the failures touch down a meter or two downwind, which is the steady-wind offset from step 4 again. Stiffening the position loop, or asking LQR for a smaller position error, raises the rate to about 98%. If you then raise the delay and run it again, the rate falls. The design's robustness is a margin, and worse conditions use it up.
 
 :::recap
-- The test rocket's pitch obeys $\ddot\theta = \mu_c\delta$ with $\mu_c = F l_{cg}/I$: 10 s⁻² at full thrust, about 6.5 in a hover and falling as propellant burns, so fixed gains drift.
+- The test rocket's pitch obeys $\ddot\theta = \mu_c\delta$ with $\mu_c = F l_{cg}/I$: 10 s⁻² at full thrust, about 6.5 in a hover and falling as propellant burns, so a loop with fixed gains drifts.
 - In cascade control a PD attitude loop on the gimbal sits inside a PD position loop that commands a lean $\theta_\text{cmd} = a_x/g$. The inner loop has to be several times faster than the outer one.
 - The gimbal's own side force couples the loops. LQR sees the coupling and chooses all four gains at once, and any LQR gain row can be flown as a cascade.
 - With too little attitude gain, gusts win; with too much, lag and delay make the loop oscillate and diverge.

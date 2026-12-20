@@ -77,7 +77,7 @@ Suppose two adjacent beams use the same frequency, and a user sits right on the 
 
 ---
 
-The user hears two equally strong signals on the same frequency, the one they want and one they don't. The signal-to-interference-plus-noise ratio (SINR) is then about 0 dB. The interference is as loud as the signal, and at that ratio only the slowest, most robust modulation and coding get anything through. Reuse only works when the interfering beam is much weaker than the wanted one, and what makes it weaker is distance, helped by the antenna's low side lobes. So neighboring cells get *different* channels, and cells that share a channel are kept several cell widths apart.
+The user hears two equally strong signals on the same frequency, the one they want and one they don't. The signal-to-interference-plus-noise ratio (SINR) is then about 0 dB. The interference is as loud as the signal, and at that ratio only the slowest, most robust modulation and coding get anything through. Reuse only works when the interfering beam is much weaker than the wanted one, and what makes it weaker is distance, helped by the antenna's low side lobes. So neighboring cells get *different* channels, and cells that share a channel are kept apart, with other cells between them.
 
 That's the trade at the center of the design. A smaller $K$ reuses the band more aggressively and puts more capacity on each square kilometer, but it also brings the cells that share a channel closer together, and the interference goes up.
 :::
@@ -106,25 +106,7 @@ solution: |
 
   Straight down, the beam spreads over the angle times the distance to the ground, so the spot width is $\theta h = {{th:3}}\times{{h}}\,\text{km} = {{spot:3}}\,\text{km}$.
 
-  Away from nadir the spot gets stretched along the ground, by roughly $1/\sin\varepsilon$, so the beams near the edge of coverage light larger ellipses.
-```
-
-```problem
-id: reuse-expression
-type: expression
-level: 1
-quick: true
-vars: {eta: [1, 6], B: [1.0e8, 2.0e9], K: [1, 8], A: [50, 500]}
-prompt: |
-  A cell of area `A` is served from a total bandwidth `B`, with spectral efficiency `eta` (bit/s per Hz) and reuse factor `K`. Write an expression for the capacity per unit area.
-answer: eta * B / (K * A)
-answerTex: \frac{\eta B}{K A}
-solution: |
-  With reuse factor $K$, a cell can use only $B/K$ of the spectrum, and each hertz of it carries $\eta$ bit/s, so the cell's capacity is $\eta B/K$. Spread that over the cell's area:
-
-  $$\frac{\eta B}{K A}.$$
-
-  Every factor in it is something a designer can push on: more spectrum, better modulation and coding, a smaller reuse factor, or smaller cells.
+  Away from nadir the spot gets stretched along the ground, by roughly $1/\sin\varepsilon$ for a beam that arrives at an elevation $\varepsilon$, so the beams near the edge of coverage light larger ellipses.
 ```
 
 ## How much ground one satellite serves
@@ -141,7 +123,7 @@ What we really want is the angle at the Earth's center, because that's what meas
 
 $$\lambda_c = \arccos\!\left(\frac{R_E\cos\varepsilon}{R_E + h}\right) - \varepsilon.$$
 
-Does it behave? Put $\varepsilon = 0$, so that the line of sight just grazes the Earth, and it gives $\cos\lambda_c = R_E/(R_E+h)$, the familiar distance to the horizon. Let $h \to 0$ instead, and the fraction becomes $\cos\varepsilon$, whose arccosine is $\varepsilon$, so $\lambda_c \to 0$, as it must for a satellite sitting on the ground. And raising $h$ shrinks the fraction and makes its arccosine bigger, so the footprint grows with altitude, as we guessed.
+Does it behave? Put $\varepsilon = 0$, so that the line of sight just grazes the Earth, and it gives $\cos\lambda_c = R_E/(R_E+h)$, the familiar angle out to the horizon. Let $h \to 0$ instead, and the fraction becomes $\cos\varepsilon$, whose arccosine is $\varepsilon$, so $\lambda_c \to 0$, as it must for a satellite sitting on the ground. And raising $h$ shrinks the fraction and makes its arccosine bigger, so the footprint grows with altitude, as we guessed.
 
 The third side of the triangle, $TS$, is the slant range $d$ from the terminal to a satellite at the edge of coverage. The law of sines gives that too, from the side opposite $\lambda_c$: $d = R_E\sin\lambda_c/\sin\eta$. At 550 km and $25°$ it comes to about 1,120 km, roughly twice the altitude.
 
@@ -217,27 +199,27 @@ $$\frac{2h}{c} = \frac{2\times550\,\text{km}}{299{,}792\,\text{km/s}} = 3.7\,\te
 
 and for GEO, at 35,786 km, the same sum gives 239 ms. These are one-way delays, from the user through the satellite to the gateway, and they're minimums, since a satellite off to one side is farther away. A request and its response make the trip twice, so a LEO network adds about 7 ms of [[propagation-latency]] to a round trip and a GEO network about half a second (the orbit-zoo lesson got 0.48 s). Half a second is enough to spoil a conversation. It's just as bad for any protocol that waits to hear that one piece of data arrived before it sends the next, because every exchange then costs half a second of waiting.
 
-Now fiber. Glass has a refractive index of about 1.5, so light in it goes at about $c/1.5 = 0.67c$, and every kilometer takes 50% longer than it would in vacuum. On top of that, real cables follow coasts and sea floors rather than great circles, so a cable is longer than the great-circle distance $d$ by a route factor $f$, commonly 1.1 to 1.5.
+Now fiber. Glass has a refractive index of about 1.5, so light in it goes at about $c/1.5 = 0.67c$, and every kilometer takes 50% longer than it would in vacuum. On top of that, real cables follow coasts and sea floors rather than great circles, so a cable is longer than the great-circle distance $d$ by a route factor $\beta$, commonly 1.1 to 1.5.
 
-The laser route runs at $c$, but it pays in two other ways. First, it has to climb to the shell and come down again, and each of those legs is a slant path. At the elevations a terminal actually uses, each leg is about two altitudes long (that's the 1,120 km slant range we found at 25°), so climbing and descending add about $4h$ of path. Second, the part in between runs along a shell whose radius is $(R_E+h)/R_E$ times the Earth's, 8.6% larger for 550 km, so the crossing is 8.6% longer than the great circle on the ground. The drawing shows the two routes side by side. In each case the time is the length of the path divided by the speed along it:
+The laser route runs at $c$, but it pays in two other ways. First, it has to climb to the shell and come down again. I'll take the simplest way of doing that: straight up from the first city to a satellite overhead, and at the far end straight down from a satellite overhead to the second city, which adds $2h$ of path. Second, the part in between runs along a shell whose radius is $(R_E+h)/R_E$ times the Earth's, 8.6% larger for 550 km, so the crossing is 8.6% longer than the great circle on the ground. Real legs are slanted, because the satellite a terminal uses is seldom straight overhead, and real routes zigzag from satellite to satellite instead of following the great circle, so a real path can differ from this one by tens of percent, and it's more often longer than shorter. The drawing shows the two routes side by side. In each case the time is the length of the path divided by the speed along it:
 
-$$t_\text{fiber} = \frac{f\,d}{0.67\,c}, \qquad t_\text{LEO} = \frac{d\,(R_E+h)/R_E + 4h}{c}.$$
+$$t_\text{fiber} = \frac{\beta\,d}{0.67\,c}, \qquad t_\text{LEO} = \frac{d\,(R_E+h)/R_E + 2h}{c}.$$
 
-::figure[Two routes between distant cities. The fiber follows the sea floor, longer than the great circle and slower, at about $0.67c$. The laser route climbs about $2h$, crosses at $c$ along a shell slightly larger than the Earth, and comes down again.]{src="figures/satellite-networks-routes.svg" alt="Two routes between two cities on a curved Earth. The fiber route runs along the sea floor, longer than the great circle by a route factor f because it follows coasts and the sea bed, and light in the glass travels at about 0.67 c. The laser route climbs to a satellite about 550 km up, crosses from satellite to satellite along a shell slightly larger than the Earth, and comes down again, all at the full speed of light. Each up or down leg is a slant path about two altitudes long."}
+::figure[Two routes between distant cities. The fiber follows the sea floor, longer than the great circle and slower, at about $0.67c$. The laser route climbs $h$ to the shell, crosses at $c$ along a shell slightly larger than the Earth, and comes down $h$ again.]{src="figures/satellite-networks-routes.svg" alt="Two routes between two cities on a curved Earth. The fiber route runs along the sea floor, longer than the great circle by a route factor beta because it follows coasts and the sea bed, and light in the glass travels at about 0.67 c. The laser route climbs straight up to a satellite about 550 km overhead, crosses from satellite to satellite along a shell slightly larger than the Earth, and comes straight down again, all at the full speed of light. Each up or down leg is one altitude h long."}
 
-Look at how each time grows with distance. Both are straight lines in $d$. Multiply each by $c$ to compare the slopes: the fiber's is $f/0.67$, about 1.9 for $f = 1.3$, and the laser route's is only $(R_E+h)/R_E = 1.086$. But the laser route starts with a fixed penalty of $4h$ for the climb and the descent, where fiber starts from zero. So fiber wins on short routes, and somewhere the two lines cross. To find where, set the two times equal and multiply both sides by $c$:
+Look at how each time grows with distance. Both are straight lines in $d$. Multiply each by $c$ to compare the slopes: the fiber's is $\beta/0.67$, about 1.9 for $\beta = 1.3$, and the laser route's is only $(R_E+h)/R_E = 1.086$. But the laser route starts with a fixed penalty of $2h$ for the climb and the descent, where fiber starts from zero. So fiber wins on short routes, and somewhere the two lines cross. To find where, set the two times equal and multiply both sides by $c$:
 
-$$\frac{f\,d}{0.67} = d\,\frac{R_E+h}{R_E} + 4h$$
+$$\frac{\beta\,d}{0.67} = d\,\frac{R_E+h}{R_E} + 2h$$
 
-Collect the terms in $d$ on the left, $d\,\big[f/0.67 - (R_E+h)/R_E\big] = 4h$, and divide by the bracket. That gives the break-even distance,
+Collect the terms in $d$ on the left, $d\,\big[\beta/0.67 - (R_E+h)/R_E\big] = 2h$, and divide by the bracket. That gives the break-even distance,
 
-$$d^* = \frac{4h}{f/0.67 - (R_E+h)/R_E}$$
+$$d^* = \frac{2h}{\beta/0.67 - (R_E+h)/R_E}$$
 
-For $f = 1.3$ and $h = 550$ km it's $2{,}200/(1.940 - 1.086) = 2{,}200/0.854$, about 2,600 km. Beyond a few thousand kilometers, the route through the sky is the faster one.
+For $\beta = 1.3$ and $h = 550$ km it's $1{,}100/(1.940 - 1.086) = 1{,}100/0.854$, about 1,300 km. Beyond that, at least in this simple geometry, the route through the sky is the faster one.
 
 ::widget{name="latency-by-route"}
 
-Try a transatlantic route of 5,600 km. Fiber with $f = 1.3$ means $7{,}280\,\text{km}$ of glass at about 200,900 km/s, which is about 36 ms one way. The laser route is $5{,}600\times1.086 + 2{,}200 \approx 8{,}280\,\text{km}$ at full speed, about 28 ms. That's 8 ms saved, but I've left things out. The switching delay at each satellite, the zig-zag a route takes through a mesh that isn't laid out along your particular great circle, and congestion all eat into the gain in practice. How much is left depends on the route and on the design, so read the figure as an upper bound.
+Try a transatlantic route of 5,600 km. Fiber with $\beta = 1.3$ means $7{,}280\,\text{km}$ of glass at about 200,900 km/s, which is about 36 ms one way. The laser route is $5{,}600\times1.086 + 1{,}100 \approx 7{,}180\,\text{km}$ at full speed, about 24 ms. That's 12 ms saved, but I've left things out. The switching delay at each satellite, the zigzag of a real route, and congestion all eat into the gain in practice. How much is left depends on the route and on the design, so read the figure as an optimistic estimate.
 
 ```problem
 id: latency-leo-geo
@@ -271,20 +253,20 @@ params:
   f: {range: [1.2, 1.5], step: 0.05}
 derived:
   tf: d * f / (0.67 * 299792.458) * 1000
-  tl: (d * (6371 + 550) / 6371 + 4 * 550) / 299792.458 * 1000
+  tl: (d * (6371 + 550) / 6371 + 2 * 550) / 299792.458 * 1000
   diff: tf - tl
 prompt: |
-  Two cities are ${{d}}\,\text{km}$ apart along a great circle. The fiber route between them is ${{f:2}}$ times longer than that, and light in it travels at $0.67c$. A LEO constellation at 550 km carries the same traffic over laser links, along a path $d(R_E+h)/R_E + 4h$ long, at $c$. How many milliseconds sooner does the satellite route deliver the signal, one way?
+  Two cities are $d = {{d}}\,\text{km}$ apart along a great circle. The fiber route between them is ${{f:2}}$ times longer than that, and light in it travels at $0.67c$. A LEO constellation at $h = 550\,\text{km}$ carries the same traffic over laser links, straight up, along the shell and straight down, a path $d(R_E+h)/R_E + 2h$ long (take $R_E = 6371\,\text{km}$), at $c$. How many milliseconds sooner does the satellite route deliver the signal, one way?
 answer: diff
 unit: ms
 hints:
   - Work out each latency on its own, then subtract.
 solution: |
-  Fiber: the path is ${{f:2}}$ times the great circle, at $0.67c$, so $t_f = \dfrac{ {{f:2}}\times{{d}} }{0.67\times299{,}792} = {{tf:3}}\,\text{ms}$.
+  Fiber: the path is ${{f:2}}$ times the great circle, at $0.67c$, so $t_f = \dfrac{ {{f:2}}\times{{d}} }{0.67\times299{,}792}\,\text{s} = {{tf:4}}\,\text{ms}$.
 
-  Satellite: the path is ${{d}}\times(6921/6371) + 4\times550 = {{d}}\times1.0863 + 2200\,\text{km}$, all at $c$, giving $t_s = {{tl:3}}\,\text{ms}$.
+  Satellite: the path is ${{d}}\times(6921/6371) + 2\times550 = {{d}}\times1.0863 + 1100\,\text{km}$, all at $c$, giving $t_s = {{tl:4}}\,\text{ms}$.
 
-  Difference: ${{tf:3}} - {{tl:3}} = {{diff:3}}\,\text{ms}$, and that's before any switching delays, which take some of it back.
+  Difference: ${{tf:4}} - {{tl:4}} = {{diff:3}}\,\text{ms}$, and that's before any switching delays, which take some of it back.
 ```
 
 All of this assumes delays of milliseconds. Go much farther and the assumption breaks. Mars is 3 to 22 light-minutes away, one way, depending on where the two planets are, and the ordinary internet protocols are built around prompt acknowledgments: send something, hear back that it arrived, send more. Waiting twenty minutes or more for every acknowledgment doesn't work. [[delay-tolerant-networking|Delay-tolerant networking]] gives up on the idea of a connection altogether. Data travels as *store-and-forward bundles*: each node holds what it has until the next link is available and then passes it on, and there's no end-to-end session at all. NASA's bundle protocol has been tested on the International Space Station and in deep space, and it's the natural interplanetary counterpart of the mesh of routers we've been building in orbit.
@@ -339,6 +321,24 @@ solution: |
   Spread that over the cell's area:
 
   $$\frac{C}{\text{area}} = \frac{ {{cell:4}} }{ {{A:4}} } = {{cap:3}}\,\text{Mbit/s per km}^2$$
+```
+
+```problem
+id: reuse-expression
+type: expression
+level: 1
+quick: true
+vars: {eta: [1, 6], B: [1.0e8, 2.0e9], K: [1, 8], A: [50, 500]}
+prompt: |
+  A cell of area `A` is served from a total bandwidth `B`, with spectral efficiency `eta` (bit/s per Hz) and reuse factor `K`. Write an expression for the capacity per unit area.
+answer: eta * B / (K * A)
+answerTex: \frac{\eta B}{K A}
+solution: |
+  With reuse factor $K$, a cell can use only $B/K$ of the spectrum, and each hertz of it carries $\eta$ bit/s, so the cell's capacity is $\eta B/K$. Spread that over the cell's area:
+
+  $$\frac{\eta B}{K A}.$$
+
+  Every factor in it is something a designer can push on: more spectrum, better modulation and coding, a smaller reuse factor, or smaller cells.
 ```
 
 ## What limits it
@@ -419,7 +419,7 @@ derived:
   ve: Isp * 9.80665
   mp: m * (1 - exp(-dv / ve))
 prompt: |
-  A ${{m}}\,\text{kg}$ satellite in a circular orbit at ${{alt}}\,\text{km}$ has to lower its perigee to $50\,\text{km}$ altitude with one impulsive burn at apogee. Its thruster has $I_{sp} = {{Isp}}\,\text{s}$. How many kilograms of propellant does the burn need? Use $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and $R_E = 6371\,\text{km}$.
+  A satellite of ${{m}}\,\text{kg}$ in a circular orbit at ${{alt}}\,\text{km}$ has to lower its perigee to $50\,\text{km}$ altitude with one impulsive burn at apogee. Its thruster has $I_{sp} = {{Isp}}\,\text{s}$. How many kilograms of propellant does the burn need? Use $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and $R_E = 6371\,\text{km}$.
 answer: mp
 unit: kg
 tolerance: 0.04
@@ -441,7 +441,7 @@ solution: |
 :::recap
 - A LEO network has user links, gateway links and laser inter-satellite links. A bent pipe needs a gateway in view of the same satellite; inter-satellite links let traffic cross oceans.
 - Phased arrays form spot beams that make small cells, and frequency reuse repeats the spectrum across them. A satellite at 550 km is usable for about 4.5 minutes, so handovers are frequent and planned in advance.
-- The propagation latency through LEO is a few milliseconds up and down, against about 240 ms for GEO (one way across the system). Light in vacuum beats fiber ($0.67c$ on a winding route) beyond roughly a few thousand kilometers.
+- The propagation latency through LEO is a few milliseconds up and down, against about 240 ms for GEO (one way across the system). Light in vacuum beats fiber ($0.67c$ on a winding route) beyond about 1,300 km in the simplest geometry, and farther in practice.
 - Capacity per area is $\eta B/(K A_\text{cell})$. It depends on spectrum, spectral efficiency, reuse and cell size, and not on the number of satellites by itself.
 - A deorbit from 550 km costs only 144 m/s or so, about 1% of the satellite's mass in propellant, so disposal at the end of life is cheap compared with the debris it prevents.
 :::

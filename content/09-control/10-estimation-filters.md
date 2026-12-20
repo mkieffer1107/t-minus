@@ -106,7 +106,7 @@ solution: |
 
   $$\sigma_y = \sigma\sqrt{\frac{\alpha}{2-\alpha}} = {{sigma}} \times \sqrt{\frac{ {{alpha}} }{ 2 - {{alpha}} }} = {{sy:3}}^\circ$$
 
-  The price is lag. At ${{fs}}\,\text{Hz}$ the filter's time constant is about $T/\alpha = {{tau:3}}\,\text{s}$, and it trails any steady motion by about that much time.
+  The price is lag. If the samples come at ${{fs}}\,\text{Hz}$, the filter's time constant is about $T/\alpha = {{tau:3}}\,\text{s}$, and it trails any steady motion by about that much time.
 ```
 
 ## The complementary filter
@@ -217,7 +217,7 @@ Turned upside down, it splits into two terms:
 $$\frac{1}{\sigma^2_{\min}} = \frac{1}{\sigma_1^2} + \frac{1}{\sigma_2^2}$$
 :::
 
-So the less we trust the prediction, the further we move toward the measurement: each estimate ends up weighted by the inverse of its own variance. The upside-down form is the one I'd remember. One over the variance, which you can think of as how much information an estimate carries, simply adds when two estimates are combined, so the blend is always better than either input, even when one of them is much worse.
+So the less we trust the prediction, the further we move toward the measurement: each estimate ends up weighted by the inverse of its own variance. The upside-down form is the one I'd remember. One over the variance is called the precision, and you can think of it as how much information an estimate carries. Precisions simply add when two estimates are combined, so the blend is always better than either input, even when one of them is much worse.
 
 ::figure[Blending a prediction ($\sigma_1 = 2$) with a measurement ($\sigma_2 = 1.5$). The best blend moves the fraction $K = 0.64$ of the way toward the measurement, and its spread, $\sigma = 1.2$, is smaller than either.]{src="figures/estimation-filters-blend.svg" alt="Two bell curves, a wide one for the prediction at x one and a narrower one for the measurement at x two, and their blend: a taller, narrower bell between them, nearer the measurement, a fraction K of the way from x one to x two."}
 
@@ -279,7 +279,7 @@ In one step the variance has halved. Steps 2 and 3 go the same way:
 | 2 | 1.058 | 2.125 | 0.347 | −0.658 | 0.830 | 1.388 |
 | 3 | 1.030 | 1.488 | 0.271 | +0.870 | 1.266 | 1.084 |
 
-Watch the gain column. Every measurement makes the filter surer of itself, so it gives the next one less weight. The second reading, $0.4^\circ$, was well below the prediction, and the estimate moved down only about a fifth of a degree for it.
+Watch the gain column. Every measurement makes the filter surer of itself, so it gives the next one less weight. The second reading, $0.4^\circ$, was well below the prediction, and the estimate moved down only $0.23^\circ$ for it.
 :::
 
 ```problem
@@ -392,8 +392,8 @@ prompts:
   - |
     A Kalman filter's estimate is very smooth, but it lags behind real changes, and its error is often several times the $\sigma$ it claims for itself. Which noise setting is probably wrong, and in which direction? What would you change?
 rubric:
-  - $R$ too small (or $Q$ too large) - high gain, the estimate chases measurement noise
-  - $R$ too large or $Q$ too small - low gain, smooth but lagging; with $Q$ too small the filter's $P$ is also smaller than its real error (overconfident)
+  - $R$ too small (or $Q$ too large) gives a high gain, and the estimate chases measurement noise
+  - $R$ too large or $Q$ too small gives a low gain, smooth but lagging; with $Q$ too small the filter's $P$ is also smaller than its real error (overconfident)
   - An overconfident filter can ignore real changes and diverge from the truth; lag in a feedback loop costs phase margin
   - The fix is to raise $Q$ (or lower $R$) until actual errors match the filter's claimed uncertainty
 solution: |

@@ -346,9 +346,9 @@ The flight computer of the opening samples at 1 kHz. The motions of the vehicle 
 
 The resistor is given, so the corner is set by the capacitor. Solve $f_c = 1/(2\pi RC)$ for it:
 
-$$C = \frac{1}{2\pi R f_c} = \frac{1}{2\pi \times 10^4 \times 100} = 159\,\text{nF}$$
+$$C = \frac{1}{2\pi R f_c} = \frac{1}{2\pi \times 10^4\,\Omega \times 100\,\text{Hz}} = 159\,\text{nF}$$
 
-You can't buy 159 nF. The nearest standard value is 150 nF, and with that the corner lands at $f_c = 106\,\text{Hz}$, which is near enough.
+You can't buy 159 nF. Capacitors are mostly sold in the coarser E12 and E6 series, which suit their wider tolerances, and there the nearest value is 150 nF. With that the corner lands at $f_c = 106\,\text{Hz}$, which is near enough.
 
 Before calculating, what do we expect? 20 Hz is well below the corner, so it should pass nearly untouched. And 2 kHz is about a factor of 20 above the corner, where $|H| \approx f_c/f$, so it should be cut to roughly a twentieth.
 
@@ -403,7 +403,7 @@ type: self
 level: 2
 prompts:
   - |
-    Without equations, explain to a colleague why the output of an RC low-pass filter gets smaller *and* lags further behind as the input frequency rises.
+    Without equations, explain to a colleague why the output of an RC low-pass filter gets smaller *and* lags further behind as the input frequency rises, and how fast it shrinks well above the corner.
   - |
     Explain in words why an RC low-pass falls by 20 dB per decade above its corner, and why its output lags the input.
 rubric:

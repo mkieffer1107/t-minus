@@ -10,7 +10,7 @@
   long: |
     The grain burns on its exposed surfaces, generating gas that leaves through a fixed nozzle. The chamber pressure
     settles where the gas generation $\rho_p A_b r$ equals the nozzle outflow $p_c A_t / c^*$. Modern composite
-    propellants (ammonium perchlorate, aluminum and a rubber binder) give a vacuum $I_{sp}$ of roughly 270 to 290 s.
+    propellants (ammonium perchlorate, aluminum and a rubber binder) give a vacuum $I_{sp}$ of roughly 265 to 295 s.
     Solid motors are used for strap-on boosters, missiles, kick stages and model rockets.
   see: [burn-rate-law, grain-geometry, thrust-curve, hybrid-rocket]
 
@@ -99,7 +99,7 @@
     reaching exhaust speeds of 20 to 50 km/s at a very low thrust.
   long: |
     An ion of charge $q$ and mass $m$ falling through a voltage $V$ leaves at $v = \sqrt{2qV/m}$. Xenon at about
-    1,100 V gives roughly 40 km/s in the ideal beam; losses bring the delivered $I_{sp}$ down to about 3,000 s for
+    1,100 V gives roughly 40 km/s in the ideal beam; losses bring the delivered $I_{sp}$ down to about 3,100 s for
     NASA's NSTAR thruster on Dawn. The thrust is tens of millinewtons per kilowatt, limited by the electrical power
     available.
   see: [hall-thruster, power-limited-propulsion, thrust-to-power]
@@ -155,7 +155,7 @@
     translations, independently of the main engine.
   long: |
     The thrusters fire in pairs or groups, so that their forces cancel and leave a pure torque, or add to give a
-    translation. Cold-gas, monopropellant hydrazine and bipropellant (MMH/NTO) thrusters are all common. On launch
+    translation. Cold-gas, monopropellant hydrazine and bipropellant thrusters (burning monomethylhydrazine with nitrogen tetroxide, MMH/NTO) are all common. On launch
     vehicles the RCS also settles the propellant before an engine restart.
   see: [cold-gas-thruster, monopropellant, ullage-settling]
 
@@ -250,7 +250,7 @@
     Starting an engine again in flight. It requires the propellant to be settled over the tank outlets, the pumps and
     lines to be chilled for cryogenic propellants, and a fresh source of ignition.
   long: |
-    Sources of ignition include pyrophoric fluids such as TEA–TEB, which ignite on contact with oxygen (Merlin carries a
+    Sources of ignition include pyrophoric fluids such as TEA-TEB, which ignite on contact with oxygen (Merlin carries a
     limited supply, which limits the number of starts); spark-ignited torch igniters, which allow many restarts; and
     hypergolic propellants, which ignite on contact with each other.
   see: [ullage-settling, minimum-throttle]

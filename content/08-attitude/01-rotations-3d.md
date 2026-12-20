@@ -208,7 +208,7 @@ $$\theta = -\arcsin R_{31}, \qquad \psi = \operatorname{atan2}(R_{21}, R_{11}), 
 
 Why atan2 and not an ordinary arctangent of the ratio? Because the ratio throws away information. Change the sign of both entries and the ratio is the same, so a plain $\arctan$ can't tell $30°$ from $-150°$. The two-argument arctangent looks at the two signs separately and gets the quadrant right.
 
-And notice the condition we slipped past. Canceling $\cos\theta$ is allowed only while it isn't zero. At $\theta = \pm 90°$ all four of those entries vanish and the ratios become $0/0$, which is the first sign of the trouble in the last section.
+And notice the condition we slipped past. Canceling $\cos\theta$ is allowed only while it isn't zero. At $\theta = \pm 90°$ all four of those entries vanish and the ratios become $0/0$, which is the first sign of the trouble in the next section.
 
 The figure below draws the angles the way an inertial platform of the 1960s realized them, as three nested gimbals, one for each angle: two rings, and the rocket turning inside the inner one. Move the sliders. Then keep the same angles, change the order, and watch the rocket end up somewhere else.
 
@@ -288,7 +288,7 @@ solution: |
 
 ## Gimbal lock
 
-Set the pitch to $90°$ in the figure and move the yaw slider, then the roll slider. They do the same thing.
+Set the pitch to $90°$ in the figure and move the yaw slider, then the roll slider. They do the same thing, spinning the rocket about its upright nose, only in opposite directions.
 
 :::think
 Put $\theta = 90°$ into the yaw-pitch-roll matrix ($s_\theta = 1$, $c_\theta = 0$) and simplify with the angle-difference identities, $\sin(\phi - \psi) = s_\phi c_\psi - c_\phi s_\psi$ and $\cos(\phi - \psi) = c_\phi c_\psi + s_\phi s_\psi$. What combination of $\psi$ and $\phi$ survives?
@@ -301,7 +301,7 @@ $$R\big|_{\theta = 90°} = \begin{bmatrix} 0 & \sin(\phi - \psi) & \cos(\phi - \
 
 Only the difference $\phi - \psi$ appears. The matrix depends on the yaw and the roll through that one combination, so turning one is indistinguishable from turning the other.
 
-The geometry says the same thing more directly. The pitch has put the nose straight up. The yaw turns the vehicle about the vertical, and the roll turns it about the nose, which is now the same line. Two of our three angles are rotations about one axis, so their effects just add, and one degree of freedom has gone: no small change of the three angles can turn the nose sideways in the direction that the yaw axis used to provide.
+The geometry says the same thing more directly. The pitch has put the nose straight up. The yaw turns the vehicle about the vertical, and the roll turns it about the nose, which is now the same line. Two of our three angles are rotations about one axis, so they merge into a single turn (by $\phi - \psi$, because the yaw axis points down and the nose points up), and one degree of freedom has gone: no small change of the three angles can turn the nose sideways in the direction that the yaw axis used to provide.
 :::
 
 Three angles are left doing the work of two. This is [[gimbal-lock]], and the name comes from hardware, where it was literal. The drawing shows how.
@@ -345,7 +345,7 @@ hints:
 solution: |
   At $\theta = 90°$, $R$ depends on the two angles only through $\phi - \psi$, so two sets of angles are the same attitude when that difference is the same. The first set has $\phi - \psi = {{phi1}} - ({{psi1}}) = {{d}}^\circ$, and we keep that difference with the new yaw:
 
-  $$\phi_2 = \psi_2 + {{d}}^\circ = {{psi2}} + ({{d}}) = {{phi2}}^\circ$$
+  $$\phi_2 = \psi_2 + ({{d}}^\circ) = {{psi2}} + ({{d}}) = {{phi2}}^\circ$$
 
   We could have picked any yaw at all and found a roll to go with it, so infinitely many sets of angles describe this one attitude. An estimator that has to pick one of them, and then differentiate it, is in trouble.
 ```
@@ -361,7 +361,7 @@ rubric:
   - Yaw and roll are then not separately defined, and the Euler-angle rates needed to follow small body motions become very large or undefined
   - Recommend a quaternion or DCM as the controller's internal state, converting to angles only for display (or at least a sequence whose singularity lies at an attitude never flown)
 solution: |
-  The pitch is $90°$ when the nose points straight up, and that's exactly where 3-2-1 angles are singular. So the trouble comes at the very start. On the pad and through the vertical rise, yaw and roll describe the same rotation and the controller can't tell them apart. Near the vertical, the Euler-angle rates that go with quite modest body rates grow like $1/\cos\theta$, and the controller sees large, noisy angle errors. I'd make the state a quaternion (or a DCM), compute the attitude errors from that, and produce yaw, pitch and roll only for the displays.
+  The pitch is $90°$ when the nose points straight up, and that's exactly where 3-2-1 angles are singular. So the trouble comes at the very start. On the pad and through the vertical rise, yaw and roll turn the rocket about the same axis and the controller can't tell them apart. Near the vertical, the Euler-angle rates that go with quite modest body rates grow like $1/\cos\theta$, and the controller sees large, noisy angle errors. I'd make the state a quaternion (or a DCM), compute the attitude errors from that, and produce yaw, pitch and roll only for the displays.
 ```
 
 :::recap

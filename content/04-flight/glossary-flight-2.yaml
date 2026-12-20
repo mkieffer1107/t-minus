@@ -87,7 +87,7 @@
   term: oblique shock
   kind: term
   short: |
-    An inclined shock, at an angle β to the oncoming flow, that turns the flow through a small angle θ. Only the component of velocity normal to it passes through a shock, so it is much weaker than a normal shock.
+    An inclined shock, at an angle β to the oncoming flow, that turns the flow through a small angle θ. Only the component of velocity normal to it is changed by the shock, so it is much weaker than a normal shock.
   long: |
     The normal-shock relations are applied to $M_1\sin\beta$. The downstream Mach number is $M_2 = M_{n,2}/\sin(\beta - \theta)$. The wedge angle fixes $\beta$ through $\tan\theta = \dfrac{2\cot\beta\,(M_1^2\sin^2\beta - 1)}{M_1^2(\gamma + \cos 2\beta) + 2}$. Above a maximum turning angle the shock detaches and becomes a [[bow-shock]].
   see: [normal-shock, bow-shock, expansion-fan]
@@ -123,7 +123,7 @@
   long: |
     $$x_{cp} = \frac{\sum_i C_{N\alpha,i}\,x_i}{\sum_i C_{N\alpha,i}}$$
 
-    It depends on the Mach number and the angle of attack, so real designs use wind-tunnel and CFD data. Barrowman's estimate for model rockets takes the nose cone as $C_{N\alpha} = 2$ at about 0.47 of its length and adds the contribution of the fins.
+    It depends on the Mach number and the angle of attack, so real designs use wind-tunnel and CFD data. Barrowman's estimate for model rockets takes the nose cone as $C_{N\alpha} = 2$ at about 0.47 of its length for an ogive, 0.67 for a cone, and adds the contribution of the fins.
   see: [center-of-gravity, static-margin]
 
 - id: center-of-gravity
@@ -219,7 +219,7 @@
   term: blunt body
   kind: term
   short: |
-    An entry shape with a broad, rounded nose. Its high drag makes it slow down high in the thin air, and its detached bow shock keeps hot gas away from the wall. The stagnation heating falls as the square root of the nose radius.
+    An entry shape with a broad, rounded nose. Its high drag makes it slow down high in the thin air, and its detached bow shock keeps hot gas away from the wall. The stagnation heating falls as the inverse square root of the nose radius.
   see: [stagnation-point-heating, bow-shock]
 
 - id: stagnation-point-heating
@@ -246,8 +246,9 @@
 - id: peak-deceleration
   term: peak deceleration
   kind: law
+  formula: 'a_{max} = \frac{v_E^2\sin\gamma}{2eH}'
   short: |
-    For a ballistic entry, the Allen–Eggers maximum drag deceleration v_E² sin γ/(2eH). It depends on the entry speed and angle but not on the vehicle's ballistic coefficient.
+    For a ballistic entry, the Allen–Eggers maximum drag deceleration $v_E^2\sin\gamma/(2eH)$. It depends on the entry speed and angle but not on the vehicle's ballistic coefficient.
   long: |
     $$a_{max} = \frac{v_E^2\sin\gamma}{2eH}$$
 

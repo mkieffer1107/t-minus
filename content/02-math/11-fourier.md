@@ -35,7 +35,7 @@ Which sinusoids do we need? Start with a signal that repeats every $T$ seconds. 
 
 $$x(t) = a_0 + \sum_{k=1}^{\infty}\Big[a_k\cos(2\pi k f_0 t) + b_k\sin(2\pi k f_0 t)\Big]$$
 
-This is the [[fourier-series]]. The term with $k=1$ is the fundamental, and the terms with $k = 2, 3, \dots$ are the [[harmonic]]s, at $2f_0, 3f_0, \dots$ It isn't at all obvious that a sum like this can reproduce any periodic signal. That it can, for any signal an engineer meets, is Fourier's theorem. Its proof belongs to analysis and I won't give it, but in the next section we'll watch it work on one signal.
+This is the [[fourier-series]]. The term with $k=1$ is the fundamental, which also counts as harmonic number 1, and the terms with $k = 2, 3, \dots$ are the higher [[harmonic]]s, at $2f_0, 3f_0, \dots$ It isn't at all obvious that a sum like this can reproduce any periodic signal. That it can, for any signal an engineer meets, is Fourier's theorem. Its proof belongs to analysis and I won't give it, but in the next section we'll watch it work on one signal.
 
 So how do we find the weights? Say we want $b_3$, the amount of $\sin(2\pi\,3f_0 t)$ in the signal. The trick is to multiply the whole signal by that same sine and integrate over one period. To see why that works we need to know what the product of two of these sinusoids does over a period. Write $\theta = 2\pi f_0 t$ to keep the lines short, so $\theta$ goes through one full turn in one period. The product of two sines is
 
@@ -105,16 +105,6 @@ The figure stacks the first three terms and adds them. Each new term raises the 
 
 Now add terms yourself, and watch for two things. The first is how soon the sum looks like a square wave and how late the corners arrive. A few terms give you the general shape, but the edges only get sharp when there are a lot of harmonics. The second is the little overshoot beside each jump. You'd expect it to shrink away as terms are added, and it doesn't. It stays at about 9% of the height of the jump however many terms you use, and only gets narrower. That's called the Gibbs phenomenon. Both are telling you that a sharp edge takes a great deal of high-frequency content.
 
-## Where the power is
-
-The edges need the high harmonics, but how much of the signal is actually up there? The usual measure is power, which for a signal means its mean-square value.
-
-A sinusoid of amplitude $b$ has a mean square of $b^2/2$, since $\sin^2$ averages one half. And when we square the whole series and average it, every cross term between two different harmonics averages to zero, as we found when we were after the coefficients. So the powers of the harmonics simply add, which is Parseval's theorem.
-
-Now the numbers. A $\pm A$ square wave is always at $+A$ or $-A$, so its square is always $A^2$ and its total mean square is $A^2$. The fundamental alone, with amplitude $4A/\pi$, carries $(4A/\pi)^2/2 = 8A^2/\pi^2 \approx 0.81A^2$.
-
-So **81% of the power is in the fundamental**, and all the other harmonics, out to infinity, share the remaining 19%. A channel that loses the high harmonics still delivers most of the power, and none of the sharp edges.
-
 ```problem
 id: square-amplitude
 level: 1
@@ -137,6 +127,16 @@ solution: |
 
   $$b_{ {{k}} } = \frac{4A}{\pi k} = \frac{4\times{{A}}}{\pi\times{{k}}} = {{amp:3}}\,\text{V}$$
 ```
+
+## Where the power is
+
+The edges need the high harmonics, but how much of the signal is actually up there? The usual measure is power, which for a signal means its mean-square value.
+
+A sinusoid of amplitude $b$ has a mean square of $b^2/2$, since $\sin^2$ averages one half. And when we square the whole series and average it, every cross term between two different harmonics averages to zero, as we found when we were after the coefficients. So the powers of the harmonics simply add, which is Parseval's theorem.
+
+Now the numbers. A $\pm A$ square wave is always at $+A$ or $-A$, so its square is always $A^2$ and its total mean square is $A^2$. The fundamental alone, with amplitude $4A/\pi$, carries $(4A/\pi)^2/2 = 8A^2/\pi^2 \approx 0.81A^2$.
+
+So **81% of the power is in the fundamental**, and all the other harmonics, out to infinity, share the remaining 19%. A channel that loses the high harmonics still delivers most of the power, and none of the sharp edges.
 
 ```problem
 id: power-fraction
@@ -254,7 +254,7 @@ The duration of a signal and the width of its spectrum are inversely related. A 
 
 For our rectangle, with $\Delta t = w$ and $\Delta f$ taken as the distance out to the first zero, $1/w$, the product is exactly 1. Go back to the interactive figure in the square-wave section, switch it to its second view and drag the pulse width.
 
-This is where the idea of **bandwidth** comes from. The range of frequencies a signal occupies is its bandwidth, and how fast the signal changes is what sets it. A stream of bits, each lasting $T_b$, has spectral content out to about $1/T_b$. So sending bits faster takes a wider piece of the radio spectrum, which is the subject of [Signals, Spectra & Bandwidth](lesson:signals-bandwidth).
+This is where the idea of **bandwidth** comes from. The range of frequencies a signal occupies is its bandwidth, and how fast the signal changes is what sets it. A stream of bits, each lasting $T_b$, has spectral content out to about $1/T_b$. So sending bits faster takes a wider piece of the radio spectrum, which is the subject of [Signals, Spectra and Bandwidth](lesson:signals-bandwidth).
 
 :::rule[Sizing a sensor]
 To record a transient lasting about $w$, the sensor and its recorder have to pass frequencies up to at least a few times $1/w$. A shock lasting $0.1\,\text{ms}$ has content out to $10\,\text{kHz}$ and beyond, and a sensor limited to 2 kHz will record a pulse that's broader, lower and wrong.
@@ -282,7 +282,7 @@ solution: |
 
 A linear system only changes a sinusoid's amplitude and phase. Say it multiplies the amplitude of a sinusoid at frequency $f$ by a gain $|H(f)|$. Then, since any signal is a sum of sinusoids, the system takes the signal's spectrum and multiplies it by that gain, harmonic by harmonic. That's all a filter does.
 
-The first-order low-pass filter of the [Laplace lesson](lesson:laplace-transform) responds to a sinusoid of angular frequency $\omega$ with $H(j\omega) = 1/(1 + j\omega\tau)$, where $\tau$ is its time constant. We want the size of that. The magnitude of a complex number $1 + jy$ is $\sqrt{1 + y^2}$, and the magnitude of one over it is one over that. To get from $\omega$ to ordinary frequency, use $\omega = 2\pi f$, so $\omega\tau = 2\pi f\tau$, and if we give the name $f_c$ to $1/(2\pi\tau)$ this is just $f/f_c$:
+The first-order low-pass filter of the [complex-numbers lesson](lesson:complex-numbers) responds to a sinusoid of angular frequency $\omega$ with $H(j\omega) = 1/(1 + j\omega\tau)$, where $\tau$ is its time constant. We want the size of that. The magnitude of a complex number $1 + jy$ is $\sqrt{1 + y^2}$, and the magnitude of one over it is one over that. To get from $\omega$ to ordinary frequency, use $\omega = 2\pi f$, so $\omega\tau = 2\pi f\tau$, and if we give the name $f_c$ to $1/(2\pi\tau)$ this is just $f/f_c$:
 
 $$|H(f)| = \frac{1}{\sqrt{1 + (f/f_c)^2}}, \qquad f_c = \frac{1}{2\pi\tau}$$
 

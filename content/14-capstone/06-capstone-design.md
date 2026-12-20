@@ -76,6 +76,57 @@ $$m_s = a\,m_p + b, \qquad a = 3\cdot\frac{2\,p\,\rho_w}{\sigma_\text{allow}\,\r
 
 So $a$ is the metric tons of structure that come with each metric ton of propellant, and $b$ is the engines. The dry mass is a straight line in the propellant, and a straight line we can put into the rocket equation and solve exactly. (One detail for when you check the workbook by hand: the thrust you enter for the first stage is its sea-level thrust, and the workbook weighs those engines by their vacuum thrust, about 1.1 times as much, so its first-stage $b$ is 10% larger than this formula gives.)
 
+```problem
+id: design-dv
+level: 1
+quick: true
+params:
+  dv: {range: [9.2, 10.2], step: 0.1}
+  m: {range: [3, 12], step: 1}
+derived:
+  dd: dv * (1 + m / 100)
+prompts:
+  - |
+    A mission needs ${{dv}}\,\text{km/s}$ to reach orbit, losses included, and you're carrying a ${{m}}\%$ margin. What design $\Delta v$ should the vehicle be sized for, in km/s?
+  - |
+    Your $\Delta v$ budget to orbit is ${{dv}}\,\text{km/s}$, and the program requires a ${{m}}\%$ margin on top of it. What's the design $\Delta v$, in km/s?
+answer: dd
+unit: km/s
+solution: |
+  The margin goes on top of the requirement, so multiply by one plus the margin written as a fraction:
+
+  $$\Delta v_\text{design} = {{dv}} \times (1 + {{m}}/100) = {{dd:4}}\,\text{km/s}$$
+
+  That margin is there for what every program runs into: dry mass that grows during development, and engines that come in a little short of their promised performance.
+```
+
+```problem
+id: structural-slope
+level: 2
+cases:
+  - {mat: Al–Li 2195, rw: 2700, sa: 421}
+  - {mat: cold-rolled 301 stainless steel, rw: 7900, sa: 772}
+params:
+  p: {range: [2, 6], step: 0.5}
+  rp: {choice: [360, 830, 1020]}
+derived:
+  tank: 3 * 2 * p * 1e5 * rw / (sa * 1e6 * rp)
+  a: tank + 0.03
+prompt: |
+  Tanks of {{mat}} ($\rho_w = {{rw}}\,\text{kg/m}^3$, allowable stress ${{sa}}\,\text{MPa}$) run at ${{p}}\,\text{bar}$ and hold propellant with a bulk density of ${{rp}}\,\text{kg/m}^3$. Using the workbook's model, with walls three times the pressure-sized mass plus 3% of the propellant for everything else, what is the structural slope $a$, in metric tons of dry mass per metric ton of propellant, not counting the engines?
+answer: a
+tolerance: 0.02
+hints:
+  - A cylindrical wall sized for pressure weighs $2\,pV\rho_w/\sigma$, and the tank holds $V = m_p/\rho_\text{prop}$.
+  - So for each unit of propellant mass the wall is $2p\rho_w/(\sigma\rho_\text{prop})$. Multiply that by 3 and add 0.03.
+solution: |
+  Divide the wall's mass by the propellant's and the volume cancels, which leaves the pressure-sized wall per unit of propellant mass. Triple it, with the pressure and the stress both in pascals:
+
+  $$3 \times \frac{2 \times {{p}}\times10^5 \times {{rw}}}{ {{sa}}\times10^6 \times {{rp}} } = {{tank:3}}$$
+
+  Then add the 3% for everything else, and $a = {{a:3}}$. The tank term goes up with a high pressure and with a low-density propellant (hydrogen and oxygen come to about 360 kg/m³ in bulk).
+```
+
 ## Sizing one stage
 
 We size the stages from the top down, because each one is the payload of the one below it. Stage 1 carries the payload and all of stage 2, fueled, so we can't start on it until we know what stage 2 weighs.
@@ -146,149 +197,6 @@ The dry mass is then $m_s = 0.0413 \times 58.6 + 0.81 = 3.23\,\text{t}$, a [[str
 And 58.6 t is a little over half of Falcon 9's 107 t, near the guess. Falcon 9's second stage has $\varepsilon \approx 0.036$, so ours is heavier for each metric ton of propellant, which is no surprise with a generous 3% for everything else.
 :::
 
-## Can it lift off, and can it steer?
-
-A design that closes still has two checks to pass. The first is the liftoff [[thrust-to-weight-ratio]], $F/(m_0 g_0)$. It should be at least 1.2, so that the vehicle gets away from the pad briskly and can still climb if it loses an engine.
-
-The second is whether the engines can steer it. In [thrust vector control](lesson:tvc-control) we saw that an engine gimbaled through a small angle $\delta$, with its thrust $F$ acting at a lever arm $l$ below the center of gravity, turns the vehicle with an angular acceleration $\mu_c\,\delta$, where
-
-$$\mu_c = \frac{F\,l}{I}$$
-
-is the control effectiveness, the angular acceleration per radian of gimbal. Early in a design nobody knows the moment of inertia $I$ in any detail, so let's take the crudest model with the right shape. Treat the stack as a uniform rod of mass $m$ and length $L$, gimbaled at its base, with its center of gravity at mid-length. The lever arm is $l = L/2$, and a uniform rod turning about its middle has the [[moment-of-inertia]] $I = mL^2/12$ ([rotational dynamics](lesson:rotational-dynamics)). Then
-
-$$\mu_c = \frac{F\,L/2}{mL^2/12} = \frac{6F}{mL} = \frac{6\,(F/W)\,g_0}{L}$$
-
-where the last step writes $F/m$ as $(F/W)\,g_0$, since the weight is $W = m g_0$.
-
-The mass has canceled. Control authority depends on just the thrust-to-weight and the length, and $g_0/L$ has units of $\text{s}^{-2}$, an angular acceleration per radian, as it should be. Length hurts. Make a vehicle twice as long at the same mass and the lever arm doubles, but the moment of inertia goes as $L^2$ and quadruples, so it turns half as briskly, and long, thin vehicles are sluggish to steer. The reference design, about 51 m long at a thrust-to-weight of 1.45, comes to about $1.7\,\text{s}^{-2}$.
-
-## Your vehicle
-
-The default mission is **10 t to a 400 km orbit**. You can change it (1 t for a small launcher, 25 t for a vehicle in Falcon 9's class), but write down what you chose. The workbook opens on the reference design we've just worked through, and every page keeps your values.
-
-::widget{name="vehicle-workbook"}
-
-::::step[Write the requirement and the budget]
-On the **Mission** page, set your payload and the $\Delta v$ you need. The 9.4 km/s we've been using is for a launch due east from mid-latitudes, where the Earth's rotation gives a head start of about 0.4 km/s at the latitude of Florida ([launch windows](lesson:launch-windows)). A polar or sun-synchronous orbit gives up most of that, so add it back. Then choose a margin. Early in a real program 5 to 10% on $\Delta v$ is common, because dry mass grows and engines fall short.
-
-::measure{id="payload" label="Payload" unit="t"}
-::measure{id="dv-design" label="Design Δv including margin" unit="km/s"}
-::::
-
-```problem
-id: design-dv
-level: 1
-quick: true
-params:
-  dv: {range: [9.2, 10.2], step: 0.1}
-  m: {range: [3, 12], step: 1}
-derived:
-  dd: dv * (1 + m / 100)
-prompts:
-  - |
-    A mission needs ${{dv}}\,\text{km/s}$ to reach orbit, losses included, and you're carrying a ${{m}}\%$ margin. What design $\Delta v$ should the vehicle be sized for, in km/s?
-  - |
-    Your $\Delta v$ budget to orbit is ${{dv}}\,\text{km/s}$, and the program requires a ${{m}}\%$ margin on top of it. What's the design $\Delta v$, in km/s?
-answer: dd
-unit: km/s
-solution: |
-  The margin goes on top of the requirement, so multiply by one plus the margin written as a fraction:
-
-  $$\Delta v_\text{design} = {{dv}} \times (1 + {{m}}/100) = {{dd:4}}\,\text{km/s}$$
-
-  That margin is there for what every program runs into: dry mass that grows during development, and engines that come in a little short of their promised performance.
-```
-
-::::step[Split the Δv between the stages]
-On the **Split** page, sweep stage 1's share of the $\Delta v$ from 25% to 60% and watch the liftoff mass. Find the share that makes it smallest, then decide whether you want it. With different $I_{sp}$ in the two stages the best split *isn't* an even one ([staging](lesson:staging)), and a real booster is often given less $\Delta v$ than the optimum, so that it separates lower and slower and is easier to bring back ([booster recovery](lesson:booster-recovery)). Pick your propellant here too. It sets typical $I_{sp}$ values for both stages, which you can adjust on the **Engines** page.
-
-::measure{id="split" label="Stage-1 share of Δv" unit="%"}
-::measure{id="dv-stages" label="Stage 1 / stage 2 Δv" unit="km/s"}
-::::
-
-:::think
-In the reference design the liftoff mass is smallest when stage 1 provides only about a third of the $\Delta v$. Why should the stage with the lower $I_{sp}$ do *less* of the work?
-
----
-
-Two things pull against each other. Every kilogram the upper stage burns has to be lifted by the lower stage first, so mass up top is expensive, which argues for a small upper stage. But a meter per second costs less propellant in an engine with a higher $v_e$, which argues for giving the work to the better engine. The optimum balances the two, and the stage with the better exhaust velocity takes more of the $\Delta v$. Here the upper stage's vacuum engine, at $345\,\text{s}$, beats the booster's $300\,\text{s}$ averaged over the climb, so the upper stage takes the larger share.
-
-The curve is also flat near its minimum. In the reference design anything from 30% to 40% gives a liftoff mass within about a percent of the best, and that leaves designers room to move the split toward what reuse wants.
-:::
-
-::::step[Choose the engines]
-On the **Engines** page choose the specific impulse and the engines for each stage. Stage 1's $I_{sp}$ is an average over the climb, between its sea-level and vacuum values. If you did [the engine project](lesson:design-an-engine), use your own engine's thrust and $I_{sp}$, taking a few percent off the ideal $I_{sp}$ for what real engines lose.
-
-Then choose the number of stage-1 engines for a liftoff thrust-to-weight of roughly 1.3 to 1.5, and here there's no settled answer. Many smaller engines let the vehicle survive losing one, and a line building many copies of one engine is cheaper. A few large ones mean fewer things to fail and less plumbing. The workbook warns you if an $I_{sp}$ is more than your propellant can deliver, and if the upper stage's thrust-to-weight at ignition is below 0.5, because a stage that weak spends too long fighting gravity.
-
-::measure{id="isp" label="Isp stage 1 (average) / stage 2 (vacuum)" unit="s"}
-::measure{id="engines-1" label="Stage-1 engines: number × sea-level thrust" unit="kN"}
-::measure{id="engines-2" label="Stage-2 engines: number × vacuum thrust" unit="kN"}
-::::
-
-```problem
-id: liftoff-engines
-level: 1
-params:
-  m0: {range: [150, 800], step: 25}
-  F: {range: [400, 2300], step: 100}
-  tw: {choice: [1.3, 1.4, 1.5]}
-derived:
-  nraw: tw * m0 * 1000 * g0 / (F * 1000)
-  n: ceil(nraw - 1e-9)
-  twa: n * F * 1000 / (m0 * 1000 * g0)
-prompt: |
-  A vehicle has a liftoff mass of ${{m0}}\,\text{t}$, and each of its first-stage engines gives ${{F}}\,\text{kN}$ at sea level. What's the smallest number of engines that gives a liftoff thrust-to-weight of at least ${{tw}}$?
-answer: n
-abs: 0.5
-hint: All the engines together have to give at least $(F/W)\,m_0 g_0$.
-solution: |
-  Together the engines have to give $(F/W)\,m_0 g_0$, so divide that by what one engine gives, with the mass in kilograms and the thrust in newtons:
-
-  $$N = \frac{ {{tw}} \times {{m0}}\times10^3 \times 9.807}{ {{F}}\times10^3 } = {{nraw:4}}\ \text{engines}$$
-
-  There's no such thing as part of an engine, so round up: ${{n}}$ engines, which give $F/W = {{twa:3}}$.
-
-  (Each engine you add brings its own mass, and the workbook counts it. At an engine thrust-to-weight of 120 that changes $m_0$ by under 1% per engine for most designs.)
-```
-
-::::step[Size the propellant and the tanks]{auto="stages-close"}
-On the **Tanks** page choose the material, the tank pressure and the diameter. The workbook sizes both stages and reports the propellant, the [[structural-coefficient]] of each stage and the wall thickness the pressure calls for. This step is checked off when both stages close.
-
-Then push on it and watch what moves. Raise the pressure, and the wall and $\varepsilon$ both grow, the penalty of pressure feeding from [pressure vessels](lesson:pressure-vessels). Switch to steel, and the wall gets heavier at the same pressure, since its mass goes as $\rho_w/\sigma_\text{allow}$ and that ratio is about 1.6 times larger for the workbook's steel than for the aluminum-lithium; but steel is tough, cheap and strong when cold ([materials](lesson:materials)). Switch to hydrogen and oxygen on the **Split** page (it resets both $I_{sp}$ values to typical ones for hydrogen), and the $I_{sp}$ rises but the tanks swell, because hydrogen and oxygen in bulk are about a third as dense as kerosene and oxygen. Then check one stage by hand with the problems below.
-
-::measure{id="propellant" label="Propellant, stage 1 / stage 2" unit="t"}
-::measure{id="eps" label="Structural coefficient, stage 1 / stage 2" unit=""}
-::measure{id="wall" label="Pressure-sized tank wall" unit="mm"}
-::::
-
-```problem
-id: structural-slope
-level: 2
-cases:
-  - {mat: Al–Li 2195, rw: 2700, sa: 421}
-  - {mat: cold-rolled 301 stainless steel, rw: 7900, sa: 772}
-params:
-  p: {range: [2, 6], step: 0.5}
-  rp: {choice: [360, 830, 1020]}
-derived:
-  tank: 3 * 2 * p * 1e5 * rw / (sa * 1e6 * rp)
-  a: tank + 0.03
-prompt: |
-  Tanks of {{mat}} ($\rho_w = {{rw}}\,\text{kg/m}^3$, allowable stress ${{sa}}\,\text{MPa}$) run at ${{p}}\,\text{bar}$ and hold propellant with a bulk density of ${{rp}}\,\text{kg/m}^3$. Using the workbook's model, with walls three times the pressure-sized mass plus 3% of the propellant for everything else, what is the structural slope $a$, in metric tons of dry mass per metric ton of propellant, not counting the engines?
-answer: a
-tolerance: 0.02
-hints:
-  - A cylindrical wall sized for pressure weighs $2\,pV\rho_w/\sigma$, and the tank holds $V = m_p/\rho_\text{prop}$.
-  - So for each unit of propellant mass the wall is $2p\rho_w/(\sigma\rho_\text{prop})$. Multiply that by 3 and add 0.03.
-solution: |
-  Divide the wall's mass by the propellant's and the volume cancels, which leaves the pressure-sized wall per unit of propellant mass. Triple it, with the pressure and the stress both in pascals:
-
-  $$3 \times \frac{2 \times {{p}}\times10^5 \times {{rw}}}{ {{sa}}\times10^6 \times {{rp}} } = {{tank:3}}$$
-
-  Then add the 3% for everything else, and $a = {{a:3}}$. The tank term goes up with a high pressure and with a low-density propellant (hydrogen and oxygen come to about 360 kg/m³ in bulk).
-```
-
 ```problem
 id: stage-propellant
 level: 2
@@ -346,41 +254,48 @@ solution: |
   This is the [staging](lesson:staging) lesson's ceiling, $v_e\ln(1/\varepsilon)$, for a stage built infinitely large. Its engines become negligible and its structural coefficient tends to $a/(1+a) = {{epsl:3}}$. Set the answer beside the 9.4 km/s it takes to reach orbit. Where the ceiling falls short of that, no single stage of this kind gets there at any size; and even where it doesn't, a stage working close to its ceiling has $1 - a(R-1)$ near zero and comes out enormous for what it carries.
 ```
 
-::::step[Check the liftoff thrust-to-weight]{auto="liftoff-tw-ok"}
-The workbook flags a liftoff thrust-to-weight below 1.2, and here's why the line is there. The net force on the vehicle is the thrust minus the weight, and at $F/W = 1.2$ the weight is $F/1.2$, so the net force is $F - F/1.2 = F/6$. Only a sixth of the thrust accelerates the vehicle. The other five sixths hold it up, and every second spent climbing that slowly is [[gravity-loss]]. And engines fail. Lose one of seven at 1.2 and you're left with $1.2 \times 6/7 = 1.03$, barely above the weight. If you're below 1.2, add engines or thrust, and watch the liftoff mass creep up as the engines add their own mass. This step is checked off when the design closes with $F/W \geq 1.2$.
+## Can it lift off, and can it steer?
 
-::measure{id="tw" label="Liftoff thrust-to-weight" unit=""}
-::::
+A design that closes still has two checks to pass. The first is the liftoff [[thrust-to-weight-ratio]], $F/(m_0 g_0)$. It should be at least 1.2, so that the vehicle gets away from the pad briskly and can still climb if it loses an engine.
 
-::::step[Does the payload close?]{auto="design-closes"}
-Now look at the design as a whole. It *closes* when both stages close, the liftoff thrust-to-weight is at least 1.2, the upper stage's is at least 0.5, and both $I_{sp}$ values are ones your propellant can deliver. The **Mission** page also shows the payload this hardware could carry if you spent the whole margin, and the difference from your payload is your payload margin.
+The second is whether the engines can steer it. In [thrust vector control](lesson:tvc-control) we saw that an engine gimbaled through a small angle $\delta$, with its thrust $F$ acting at a lever arm $l$ below the center of gravity, turns the vehicle with an angular acceleration $\mu_c\,\delta$, where
 
-Then set your [[payload-fraction|payload fraction]], the payload over the liftoff mass, beside some real ones (Falcon 9's are from [the Falcon 9 case study](lesson:falcon9-case-study)):
+$$\mu_c = \frac{F\,l}{I}$$
 
-| Vehicle | Payload to low orbit | Liftoff mass | Payload fraction |
-|---|---|---|---|
-| Falcon 9, expendable | 22.8 t | 549 t | about 4.2% |
-| Saturn V | about 118 t | about 2,970 t | about 4% |
-| the reference design | 10 t | 359 t | about 2.8% |
+is the control effectiveness, the angular acceleration per radian of gimbal. Early in a design nobody knows the moment of inertia $I$ in any detail, so let's take the crudest model with the right shape. Treat the stack as a uniform rod of mass $m$ and length $L$, gimbaled at its base, with its center of gravity at mid-length. The lever arm is $l = L/2$, and a uniform rod turning about its middle has the [[moment-of-inertia]] $I = mL^2/12$ ([rotational dynamics](lesson:rotational-dynamics)). Then
 
-Yours should come out lower than the real vehicles, as the reference design does, because the model is conservative about structure, and Falcon 9's nine engines and its upper-stage $\varepsilon$ of 0.036 are the product of years of refinement.
+$$\mu_c = \frac{F\,L/2}{mL^2/12} = \frac{6F}{mL} = \frac{6\,(F/W)\,g_0}{L}$$
 
-::measure{id="gross" label="Liftoff mass" unit="t"}
-::measure{id="capacity" label="Payload capacity with no margin" unit="t"}
-::::
+where the last step writes $F/m$ as $(F/W)\,g_0$, since the weight is $W = m g_0$.
 
-::::step[Check the control authority]{auto="tvc-authority-ok"}
-On the **Control** page, read $\mu_c = 6F/(mL)$ at liftoff and the pitch acceleration at full gimbal. The workbook flags $\mu_c < 0.5\,\text{s}^{-2}$ as low authority. For scale, [the TVC lesson](lesson:tvc-control) estimated about 1.2 for a vehicle like Falcon 9 at max-q, and 10 for the test rocket, the small single-engine example vehicle of the control lessons. A low $\mu_c$ means larger gimbal angles to hold attitude in a gust, and a slower control loop, pushed down toward the frequencies of propellant slosh and of the vehicle's bending, which have to be kept out of it.
+The mass has canceled. Control authority depends on just the thrust-to-weight and the length, and $g_0/L$ has units of $\text{s}^{-2}$, an angular acceleration per radian, as it should be. Length hurts. Make a vehicle twice as long at the same mass and the lever arm doubles, but the moment of inertia goes as $L^2$ and quadruples, so it turns half as briskly, and long, thin vehicles are sluggish to steer. The reference design, about 51 m long at a thrust-to-weight of 1.45, comes to about $1.7\,\text{s}^{-2}$.
 
-To see the flag, make the vehicle long and thin (hydrogen and oxygen at a 2 m diameter), then trim the stage-1 engines back to a liftoff $F/W$ of 1.3 or a little less. The cures are more thrust, a shorter vehicle (a larger diameter) or a larger gimbal range. I should say that this isn't the real check. That one, from the same lesson, is the largest angle of attack the vehicle can hold at max-q with the engine at its gimbal limit $\delta_\text{max}$,
+```problem
+id: liftoff-engines
+level: 1
+params:
+  m0: {range: [150, 800], step: 25}
+  F: {range: [400, 2300], step: 100}
+  tw: {choice: [1.3, 1.4, 1.5]}
+derived:
+  nraw: tw * m0 * 1000 * g0 / (F * 1000)
+  n: ceil(nraw - 1e-9)
+  twa: n * F * 1000 / (m0 * 1000 * g0)
+require: abs(nraw - round(nraw)) > 0.02
+prompt: |
+  A vehicle has a liftoff mass of ${{m0}}\,\text{t}$, and each of its first-stage engines gives ${{F}}\,\text{kN}$ at sea level. What's the smallest number of engines that gives a liftoff thrust-to-weight of at least ${{tw}}$?
+answer: n
+abs: 0.5
+hint: All the engines together have to give at least $(F/W)\,m_0 g_0$.
+solution: |
+  Together the engines have to give $(F/W)\,m_0 g_0$, so divide that by what one engine gives, with the mass in kilograms and the thrust in newtons:
 
-$$\alpha_\text{max} = \delta_\text{max}\,\frac{\mu_c}{\mu_\alpha}$$
+  $$N = \frac{ {{tw}} \times {{m0}}\times10^3 \times 9.807}{ {{F}}\times10^3 } = {{nraw:4}}\ \text{engines}$$
 
-where $\mu_\alpha$ measures how hard the air tries to turn the vehicle, and it needs aerodynamics that this workbook doesn't model.
+  There's no such thing as part of an engine, so round up: ${{n}}$ engines, which give $F/W = {{twa:3}}$.
 
-::measure{id="muc" label="Control effectiveness μc at liftoff" unit="1/s²"}
-::measure{id="gimbal" label="Gimbal limit" unit="°"}
-::::
+  (Each engine you add brings its own mass, and the workbook counts it. At an engine thrust-to-weight of 120 that changes $m_0$ by under 1% per engine for most designs.)
+```
 
 ```problem
 id: tvc-rod
@@ -425,8 +340,94 @@ solution: |
   The mass canceled, so the ${{m0}}\,\text{t}$ never came into it. Compare the answer with the workbook's threshold of 0.5 and with the figure of about 1.2 for a vehicle like Falcon 9.
 ```
 
+## Your vehicle
+
+The default mission is **10 t to a 400 km orbit**. You can change it (1 t for a small launcher, 25 t for a vehicle in Falcon 9's class), but write down what you chose. The workbook opens on the reference design we've just worked through, and every page keeps your values.
+
+::widget{name="vehicle-workbook"}
+
+::::step[Write the requirement and the budget]
+On the **Mission** page, set your payload and the $\Delta v$ you need. The 9.4 km/s we've been using is for a launch from Florida into an orbit like the space station's, where the Earth's rotation gives a head start of about 0.3 km/s ([launch windows](lesson:launch-windows)). A polar orbit gives up all of that, and a sun-synchronous one a little more, so add it back. Then choose a margin. Early in a real program 5 to 10% on $\Delta v$ is common, because dry mass grows and engines fall short.
+
+::measure{id="payload" label="Payload" unit="t"}
+::measure{id="dv-design" label="Design Δv including margin" unit="km/s"}
+::::
+
+::::step[Split the Δv between the stages]
+On the **Split** page, sweep stage 1's share of the $\Delta v$ from 25% to 60% and watch the liftoff mass. Find the share that makes it smallest, then decide whether you want it. With different $I_{sp}$ in the two stages the best split *isn't* an even one ([staging](lesson:staging)), and a real booster is often given less $\Delta v$ than the optimum, so that it separates lower and slower and is easier to bring back ([booster recovery](lesson:booster-recovery)). Pick your propellant here too. It sets typical $I_{sp}$ values for both stages, which you can adjust on the **Engines** page.
+
+::measure{id="split" label="Stage-1 share of Δv" unit="%"}
+::measure{id="dv-stages" label="Stage 1 / stage 2 Δv" unit="km/s"}
+::::
+
+:::think
+In the reference design the liftoff mass is smallest when stage 1 provides only about a third of the $\Delta v$. Why should the stage with the lower $I_{sp}$ do *less* of the work?
+
+---
+
+Two things pull against each other. Every kilogram the upper stage burns has to be lifted by the lower stage first, so mass up top is expensive, which argues for a small upper stage. But a meter per second costs less propellant in an engine with a higher $v_e$, which argues for giving the work to the better engine. The optimum balances the two, and the stage with the better exhaust velocity takes more of the $\Delta v$. Here the upper stage's vacuum engine, at $345\,\text{s}$, beats the booster's $300\,\text{s}$ averaged over the climb, so the upper stage takes the larger share.
+
+The curve is also flat near its minimum. In the reference design anything from 30% to 40% gives a liftoff mass within about a percent of the best, and that leaves designers room to move the split toward what reuse wants.
+:::
+
+::::step[Choose the engines]
+On the **Engines** page choose the specific impulse and the engines for each stage. Stage 1's $I_{sp}$ is an average over the climb, between its sea-level and vacuum values. If you did [the engine project](lesson:design-an-engine), use your own engine's thrust and $I_{sp}$, taking a few percent off the ideal $I_{sp}$ for what real engines lose.
+
+Then choose the number of stage-1 engines for a liftoff thrust-to-weight of roughly 1.3 to 1.5, and here there's no settled answer. Many smaller engines let the vehicle survive losing one, and a line building many copies of one engine is cheaper. A few large ones mean fewer things to fail and less plumbing. The workbook warns you if an $I_{sp}$ is more than your propellant can deliver, and if the upper stage's thrust-to-weight at ignition is below 0.5, because a stage that weak spends too long fighting gravity.
+
+::measure{id="isp" label="Isp stage 1 (average) / stage 2 (vacuum)" unit="s"}
+::measure{id="engines-1" label="Stage-1 engines: number × sea-level thrust" unit="kN"}
+::measure{id="engines-2" label="Stage-2 engines: number × vacuum thrust" unit="kN"}
+::::
+
+::::step[Size the propellant and the tanks]{auto="stages-close"}
+On the **Tanks** page choose the material, the tank pressure and the diameter. The workbook sizes both stages and reports the propellant, the [[structural-coefficient]] of each stage and the wall thickness the pressure calls for. This step is checked off when both stages close.
+
+Then push on it and watch what moves. Raise the pressure, and the wall and $\varepsilon$ both grow, the penalty of pressure feeding from [pressure vessels](lesson:pressure-vessels). Switch to steel, and the wall gets heavier at the same pressure, since its mass goes as $\rho_w/\sigma_\text{allow}$ and that ratio is about 1.6 times larger for the workbook's steel than for the aluminum-lithium; but steel is tough, cheap and strong when cold ([materials](lesson:materials)). Switch to hydrogen and oxygen on the **Split** page (it resets both $I_{sp}$ values to typical ones for hydrogen), and the $I_{sp}$ rises but the tanks swell, because hydrogen and oxygen in bulk are about a third as dense as kerosene and oxygen. Then check one stage by hand with the problems in this lesson's practice.
+
+::measure{id="propellant" label="Propellant, stage 1 / stage 2" unit="t"}
+::measure{id="eps" label="Structural coefficient, stage 1 / stage 2" unit=""}
+::measure{id="wall" label="Pressure-sized tank wall" unit="mm"}
+::::
+
+::::step[Check the liftoff thrust-to-weight]{auto="liftoff-tw-ok"}
+The workbook flags a liftoff thrust-to-weight below 1.2, and here's why the line is there. The net force on the vehicle is the thrust minus the weight, and at $F/W = 1.2$ the weight is $F/1.2$, so the net force is $F - F/1.2 = F/6$. Only a sixth of the thrust accelerates the vehicle. The other five sixths hold it up, and every second spent climbing that slowly is [[gravity-loss]]. And engines fail. Lose one of seven at 1.2 and you're left with $1.2 \times 6/7 = 1.03$, barely above the weight. If you're below 1.2, add engines or thrust, and watch the liftoff mass creep up as the engines add their own mass. This step is checked off when the design closes with $F/W \geq 1.2$.
+
+::measure{id="tw" label="Liftoff thrust-to-weight" unit=""}
+::::
+
+::::step[Does the payload close?]{auto="design-closes"}
+Now look at the design as a whole. It *closes* when both stages close, the liftoff thrust-to-weight is at least 1.2, the upper stage's is at least 0.5, and both $I_{sp}$ values are ones your propellant can deliver. The **Mission** page also shows the payload this hardware could carry if you spent the whole margin, and the difference from your payload is your payload margin.
+
+Then set your [[payload-fraction|payload fraction]], the payload over the liftoff mass, beside some real ones (Falcon 9's are from [the Falcon 9 case study](lesson:falcon9-case-study)):
+
+| Vehicle | Payload to low orbit | Liftoff mass | Payload fraction |
+|---|---|---|---|
+| Falcon 9, expendable | 22.8 t | 549 t | about 4.2% |
+| Saturn V | about 118 t | about 2,970 t | about 4% |
+| the reference design | 10 t | 359 t | about 2.8% |
+
+Yours should come out lower than the real vehicles, as the reference design does, because the model is conservative about structure, and Falcon 9's nine engines and its upper-stage $\varepsilon$ of 0.036 are the product of years of refinement.
+
+::measure{id="gross" label="Liftoff mass" unit="t"}
+::measure{id="capacity" label="Payload capacity with no margin" unit="t"}
+::::
+
+::::step[Check the control authority]{auto="tvc-authority-ok"}
+On the **Control** page, read $\mu_c = 6F/(mL)$ at liftoff and the pitch acceleration at full gimbal. The workbook flags $\mu_c < 0.5\,\text{s}^{-2}$ as low authority. For scale, [the TVC lesson](lesson:tvc-control) estimated about 1.2 for a vehicle like Falcon 9 at max-q, and 10 for the test rocket, the small single-engine example vehicle of the control lessons. A low $\mu_c$ means larger gimbal angles to hold attitude in a gust, and a slower control loop, pushed down toward the frequencies of propellant slosh and of the vehicle's bending, which have to be kept out of it.
+
+To see the flag, make the vehicle long and thin (hydrogen and oxygen at a 2 m diameter), then trim the stage-1 engines back to a liftoff $F/W$ of 1.3 or a little less. The cures are more thrust or a shorter vehicle (a larger diameter). A larger gimbal range won't clear the flag: it raises the pitch acceleration at full gimbal, but $\mu_c$ is the acceleration per radian of gimbal and doesn't change. I should say that this isn't the real check. That one, from the same lesson, is the largest angle of attack the vehicle can hold at max-q with the engine at its gimbal limit $\delta_\text{max}$,
+
+$$\alpha_\text{max} = \delta_\text{max}\,\frac{\mu_c}{\mu_\alpha}$$
+
+where $\mu_\alpha$ measures how hard the air tries to turn the vehicle, and it needs aerodynamics that this workbook doesn't model.
+
+::measure{id="muc" label="Control effectiveness μc at liftoff" unit="1/s²"}
+::measure{id="gimbal" label="Gimbal limit" unit="°"}
+::::
+
 ::::step[Defend your design]
-Write a one-page design summary, as if for a review board. Give the numbers: payload, design $\Delta v$ and margin, split, propellant, engines, liftoff mass, $\varepsilon$ for each stage, liftoff $F/W$ and $\mu_c$. Then list the three assumptions you lean on hardest and your three biggest risks, and compare what you wrote with the model answer in the problem below.
+Write a one-page design summary, as if for a review board. Give the numbers: payload, design $\Delta v$ and margin, split, propellant, engines, liftoff mass, $\varepsilon$ for each stage, liftoff $F/W$ and $\mu_c$. Then list the three assumptions you lean on hardest and your three biggest risks, and compare what you wrote with the model answer to the review-board problem in this lesson's practice.
 ::::
 
 ```problem
@@ -436,7 +437,7 @@ level: 3
 prompt: |
   Summarize your vehicle in a few lines of numbers. Then answer the review board's three questions. (1) Which assumption would hurt most if it turned out to be wrong, and by how much? (2) Where is your margin, and is it enough? (3) What would you test first?
 rubric:
-  - States a closed design with consistent numbers (Δv split, propellant, ε, liftoff mass, F/W ≥ 1.2, μ_c)
+  - States a closed design with consistent numbers (Δv split, propellant, ε, liftoff mass, F/W ≥ 1.2, $\mu_c$)
   - Names a high-leverage assumption (upper-stage dry mass, Isp, the 9.4 km/s losses) and estimates its effect, e.g. by moving it in the workbook
   - Locates the margin (Δv margin, payload capacity versus requirement, F/W) and judges it against expected growth
   - Proposes early tests that retire the biggest risks (engine firing for Isp and thrust, tank proof and buckling tests, structural mass audit)

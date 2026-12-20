@@ -9,8 +9,8 @@
     next burn starts from a fresh mass ratio.
   long: |
     The rocket equation depends only on the mass ratio at the start of each burn, so propellant delivered in orbit
-    resets it. A ship that arrives in low Earth orbit nearly empty can, once refilled, have more $\Delta v$ than it
-    took to get there. The price is paid in [[tanker-flight|tanker flights]], transfer losses and [[boil-off]].
+    resets it. A ship that arrives in low Earth orbit nearly empty can, once refilled, have more $\Delta v$ than its
+    own engines gave it on the way up. The price is paid in [[tanker-flight|tanker flights]], transfer losses and [[boil-off]].
   see: [tanker-flight, propellant-depot, propellant-transfer]
 
 - id: propellant-depot

@@ -73,26 +73,26 @@ To put in real numbers we need a ship. All the Starship figures here are approxi
 | $I_{sp}$ of a sea-level Raptor, in vacuum | about 350 s |
 | $I_{sp}$ of a vacuum Raptor | about 380 s |
 
-The ship carries both kinds of engine, so for burns in space we'll take a blended $I_{sp} \approx 370\,\text{s}$, between the two.
+The ship carries three engines of each kind, so for burns in space we'll take a blended $I_{sp} \approx 365\,\text{s}$, halfway between the two, as in the architecture lesson.
 
 :::example[A refilled ship leaving low Earth orbit]
-A ship with a dry mass of 120 t carries 100 t of cargo. It's refilled in orbit to 1,200 t of propellant. With $I_{sp} = 370\,\text{s}$, how much $\Delta v$ does it have? How does that compare with the same ship as it arrived in orbit, with 50 t of propellant left?
+A ship with a dry mass of 120 t carries 100 t of cargo. It's refilled in orbit to 1,200 t of propellant. With $I_{sp} = 365\,\text{s}$, how much $\Delta v$ does it have? How does that compare with the same ship as it arrived in orbit, with 50 t of propellant left?
 
 ---
 
 A rough guess first. Full, the ship is about 1,400 t, and empty about 200 t, a mass ratio of about 7. The logarithm of 7 is a little under 2, so I'd expect a little under two exhaust velocities, something near 7 km/s.
 
-The exhaust velocity comes from the specific impulse, $v_e = I_{sp}\,g_0 = 370 \times 9.807 = 3{,}628\,\text{m/s}$.
+The exhaust velocity comes from the specific impulse, $v_e = I_{sp}\,g_0 = 365 \times 9.807 = 3{,}579\,\text{m/s}$.
 
 Refilled, the ship starts the burn with its propellant, its structure and its cargo, $m_0 = 1{,}200 + 120 + 100 = 1{,}420\,\text{t}$, and when the propellant is gone it's left with $m_f = 220\,\text{t}$:
 
-$$\Delta v = 3{,}628 \ln\frac{1{,}420}{220} = 3{,}628 \times 1.865 = 6{,}770\,\text{m/s}$$
+$$\Delta v = 3{,}579 \ln\frac{1{,}420}{220} = 3{,}579 \times 1.865 = 6{,}675\,\text{m/s}$$
 
-Not refilled, it starts with only the 50 t it had left, so $m_0 = 270\,\text{t}$ and $\Delta v = 3{,}628 \ln(270/220) = 743\,\text{m/s}$.
+Not refilled, it starts with only the 50 t it had left, so $m_0 = 270\,\text{t}$ and $\Delta v = 3{,}579 \ln(270/220) = 733\,\text{m/s}$.
 
-So refilling multiplies what the ship can do from orbit by about nine. 6.8 km/s covers trans-Mars injection (3.6 km/s) and leaves more than 3 km/s for a faster trip and the landing burn at Mars, which is the budget of [the next lesson](lesson:mars-mission).
+So refilling multiplies what the ship can do from orbit by about nine. 6.7 km/s covers trans-Mars injection (3.6 km/s) and leaves more than 3 km/s for a faster trip and the landing burn at Mars, which is the budget of [the next lesson](lesson:mars-mission).
 
-As a check against the climb: 6.8 km/s is a little more than the ship's own engines gave it on the way up (about 6.3 km/s in the architecture lesson), but less than the 9.4 km/s needed to reach orbit, as it must be. The ship alone, a single stage with a heavy dry mass, could never reach orbit from the ground, and it's the booster that pays for the first part of the climb.
+As a check against the climb: 6.7 km/s is a little more than the ship's own engines gave it on the way up (about 6.3 km/s in the architecture lesson), but less than the 9.4 km/s needed to reach orbit, as it must be. The ship alone, a single stage with a heavy dry mass, could never reach orbit from the ground, and it's the booster that pays for the first part of the climb.
 :::
 
 ```problem
@@ -187,19 +187,20 @@ params:
   mf: {range: [150, 250], step: 10}
   P: {range: [100, 150], step: 10}
 derived:
-  ve: 370 * g0
+  ve: 365 * g0
   ratio: exp(dv / ve)
   mp: mf * (ratio - 1)
   n: ceil(mp / P)
+require: abs(mp / P - round(mp / P)) > 0.03
 prompt: |
-  A ship must make a ${{dv}}\,\text{m/s}$ burn from low Earth orbit. Its burnout mass (dry plus cargo) is ${{mf}}\,\text{t}$ and $I_{sp} = 370\,\text{s}$. It arrives in orbit empty. Ignoring boil-off and transfer losses, how many tankers of ${{P}}\,\text{t}$ each does it take to fill it?
+  A ship must make a ${{dv}}\,\text{m/s}$ burn from low Earth orbit. Its burnout mass (dry plus cargo) is ${{mf}}\,\text{t}$ and $I_{sp} = 365\,\text{s}$. It arrives in orbit empty. Ignoring boil-off and transfer losses, how many tankers of ${{P}}\,\text{t}$ each does it take to fill it?
 answer: n
 abs: 0.5
 hints:
   - Turn the rocket equation round for the propellant, $m_p = m_f\,(e^{\Delta v/v_e} - 1)$.
   - Nobody can launch part of a tanker, so round up.
 solution: |
-  First the exhaust velocity, $v_e = 370 \times 9.807 = {{ve:4}}\,\text{m/s}$. The burn needs a mass ratio $m_0/m_f = e^{ {{dv}}/{{ve:4}} } = {{ratio:4}}$, and the propellant is the difference between the full mass and the empty one:
+  First the exhaust velocity, $v_e = 365 \times 9.807 = {{ve:4}}\,\text{m/s}$. The burn needs a mass ratio $m_0/m_f = e^{ {{dv}}/{{ve:4}} } = {{ratio:4}}$, and the propellant is the difference between the full mass and the empty one:
 
   $$m_p = {{mf}} \times ({{ratio:4}} - 1) = {{mp:4}}\,\text{t}$$
 
@@ -307,7 +308,7 @@ How gentle can the push be? Two pressures compete in the liquid. The acceleratio
 
 $$\text{Bo} = \frac{\rho\,a\,L}{\sigma/L} = \frac{\rho\,a\,L^2}{\sigma}$$
 
-with $L$ taken as the tank radius. When Bo is well below 1, surface tension decides where the liquid goes. When it's well above 1, the acceleration does, and the liquid lies flat at the "bottom". The drawing shows the three regimes. Designers like a Bo of tens or more. On the ground, with $a = g$, a rocket tank has a Bond number in the tens of millions, which is why nobody ever has to think about it there.
+with $L$ taken as the tank radius. When Bo is well below 1, surface tension decides where the liquid goes. When it's well above 1, the acceleration does, and the liquid lies flat at the "bottom". The drawing shows the three regimes. Designers like a Bo of tens or more. On the ground, with $a = g$, a rocket tank has a Bond number in the millions, which is why nobody ever has to think about it there.
 
 ::figure[One tank at three Bond numbers. With no acceleration the liquid wets the walls and a vapor bubble can sit over the outlet; at Bo near 1 the liquid gathers under a curved surface; at large Bo it lies flat over the outlet.]{src="figures/orbital-refilling-bond-number.svg" alt="Three identical rounded tanks with an outlet at the bottom. Left, Bo much less than one: liquid fills the tank around a vapor bubble that sits over the outlet. Middle, Bo about one, with a small acceleration arrow: the liquid is at the bottom under a strongly curved surface. Right, Bo much greater than one, with a longer acceleration arrow: the liquid lies flat over the outlet."}
 
@@ -448,7 +449,7 @@ prompt: |
   You are planning a crewed lunar landing that needs a ship refilled in low Earth orbit. Argue for either direct ship-to-ship transfer or a dedicated depot. Name the two biggest risks of your choice and how you would reduce them.
 rubric:
   - States a choice and a reason tied to boil-off, cadence or the cost of a ship waiting in orbit
-  - Identifies boil-off and the number of critical dockings and transfers as risks, with the ceiling or p^N argument
+  - Identifies boil-off and the number of critical dockings and transfers as risks, with the ceiling or $p^N$ argument
   - Proposes concrete mitigations (spare tankers, faster cadence, shading and insulation or cryocoolers, fail-safe docking)
   - Notes that the numbers are uncertain until large-scale transfer has been demonstrated
 solution: |
@@ -460,7 +461,7 @@ solution: |
 ```
 
 :::recap
-- The [[rocket-equation|rocket equation]] $\Delta v = v_e \ln(m_0/m_f)$ restarts with each fill: a refilled ship with about 1,200 t of propellant and about 220 t of dry mass plus cargo has about 6.8 km/s from low orbit (approximate Starship numbers). Splitting the Δv between launches stops the mass ratios from multiplying within one vehicle.
+- The [[rocket-equation|rocket equation]] $\Delta v = v_e \ln(m_0/m_f)$ restarts with each fill: a refilled ship with about 1,200 t of propellant and about 220 t of dry mass plus cargo has about 6.7 km/s from low orbit (approximate Starship numbers). Splitting the Δv between launches stops the mass ratios from multiplying within one vehicle.
 - The tanker count is the propellant needed divided by the propellant delivered per flight, inflated by transfer losses and boil-off. The store after $N$ dockings is a geometric sum, $S_N = d(1 - r^N)/(1-r)$.
 - Boil-off sets a ceiling, $d/(1-r) \approx d/(bT_c)$, at which each delivery only replaces what boiled away; cadence is a design requirement.
 - In orbit, liquid must be settled by a small sustained acceleration (Bond number $\rho a L^2/\sigma \gg 1$) before it can be moved and before a tank can vent only gas; the transfer is pressure-fed, at about $\sqrt{2\Delta p/\rho}$.

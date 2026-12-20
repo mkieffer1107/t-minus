@@ -192,7 +192,7 @@
 
     A body approaches terminal velocity on a timescale of about $v_t/g$. Because the density increases toward the ground, the local terminal velocity keeps falling during a descent, and a body arriving from high altitude stays above it all the way down.
 
-    Rough sea-level values are 45 to 55 m/s for a skydiver falling belly-down, about 200 m/s for a Falcon 9 first stage falling engines first, and 7 m/s for a capsule under parachutes.
+    Rough sea-level values are about 44 m/s for a skydiver falling belly-down, about 200 m/s for a Falcon 9 first stage falling engines first, and 7 m/s for a capsule under parachutes.
   see: [ballistic-coefficient, dynamic-pressure]
 
 - id: ballistic-coefficient

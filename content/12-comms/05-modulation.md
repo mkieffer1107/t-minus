@@ -13,7 +13,7 @@ objectives:
   - Describe AM, FM and PM and their digital counterparts
   - Read I/Q constellation diagrams for BPSK, QPSK and QAM
   - Relate symbol rate, bits per symbol and bit rate
-  - Explain the trade between spectral efficiency and required E_b/N_0
+  - Explain the trade between spectral efficiency and required $E_b/N_0$
 terms:
   - modulation
   - binary-phase-shift-keying
@@ -124,7 +124,7 @@ derived:
   Rb: Rs * k
 prompts:
   - |
-    A transmitter sends ${{Rs}}\,\text{Msym/s}$ using a ${{M}}$-point constellation. What is the raw bit rate, in Mbit/s?
+    A transmitter sends ${{Rs}}\,\text{Msym/s}$ using a constellation of ${{M}}$ points. What is the raw bit rate, in Mbit/s?
   - |
     A modulation with ${{M}}$ points in its constellation runs at ${{Rs}}\,\text{Msym/s}$. How many Mbit/s is that?
 answer: Rb
@@ -158,6 +158,30 @@ solution: |
   The bandwidth is set by the symbol rate, so that's what we need first. ${{M}}$-QAM carries $\log_2 {{M}} = {{k}}$ bits per symbol, so the symbol rate is the bit rate divided by ${{k}}$, $R_s = {{Rb}}/{{k}} = {{Rs:4}}\,\text{Msym/s}$. The roll-off then widens the signal by the factor $1 + \alpha$:
 
   $$B = R_s(1+\alpha) = {{Rs:4}}\times{{a1}} = {{B:4}}\,\text{MHz}$$
+```
+
+```problem
+id: transponder-rate
+level: 2
+params:
+  B: {choice: [36, 54, 72]}
+  alpha: {choice: [0.2, 0.25, 0.35]}
+  k: {choice: [2, 3, 4, 5]}
+  r: {choice: [0.5, 0.75, 0.9]}
+derived:
+  Rs: B / (1 + alpha)
+  a1: 1 + alpha
+  Rb: Rs * k * r
+prompt: |
+  A satellite channel is ${{B}}\,\text{MHz}$ wide and uses pulse shaping with $\alpha = {{alpha}}$. It sends ${{k}}$ bits per symbol, protected by an error-correcting code of rate $r = {{r}}$ (a fraction $r$ of the transmitted bits carry user data, and the rest are check bits). What user data rate does it deliver, in Mbit/s?
+answer: Rb
+unit: Mbit/s
+solution: |
+  The bandwidth fixes the symbol rate. Turn $B = R_s(1+\alpha)$ round to get $R_s = B/(1+\alpha) = {{B}}/{{a1}} = {{Rs:4}}\,\text{Msym/s}$.
+
+  Each symbol carries ${{k}}$ bits, so the transmitted bit rate is $R_s k = {{Rs:4}}\times{{k}}$, and only a fraction $r = {{r}}$ of those are data:
+
+  $$R_b = {{Rs:4}}\times{{k}}\times{{r}} = {{Rb:4}}\,\text{Mbit/s}$$
 ```
 
 ## The price: spacing, noise and $E_b/N_0$
@@ -326,9 +350,9 @@ hints:
 solution: |
   With zero roll-off the bandwidth equals the symbol rate, so $\eta = {{eta}}$ bit/s/Hz, and Shannon's minimum energy per bit at that efficiency is
 
-  $$\frac{2^{ {{eta}} } - 1}{ {{eta}} } \;\Rightarrow\; {{shannon:3}}\,\text{dB}$$
+  $$\frac{2^{ {{eta}} } - 1}{ {{eta}} } \;\Rightarrow\; {{shannon:.2f}}\,\text{dB}$$
 
-  The gap is the difference, ${{req}} - {{shannon:3}} = {{gap:3}}\,\text{dB}$. Practical codes win most of it back, getting to within about a decibel or two of the limit at the bit-error rates people design for.
+  The gap is the difference, ${{req:.2f}} - {{shannon:.2f}} = {{gap:.2f}}\,\text{dB}$. Practical codes win most of it back, getting to within about a decibel or two of the limit at the bit-error rates people design for.
 ```
 
 ## Adaptive coding and modulation
@@ -344,30 +368,6 @@ In the power-limited regime, use BPSK or QPSK with the strongest code you can af
 :::
 
 ```problem
-id: transponder-rate
-level: 2
-params:
-  B: {choice: [36, 54, 72]}
-  alpha: {choice: [0.2, 0.25, 0.35]}
-  k: {choice: [2, 3, 4, 5]}
-  r: {choice: [0.5, 0.75, 0.9]}
-derived:
-  Rs: B / (1 + alpha)
-  a1: 1 + alpha
-  Rb: Rs * k * r
-prompt: |
-  A satellite channel is ${{B}}\,\text{MHz}$ wide and uses pulse shaping with $\alpha = {{alpha}}$. It sends ${{k}}$ bits per symbol, protected by an error-correcting code of rate $r = {{r}}$ (a fraction $r$ of the transmitted bits carry user data, and the rest are check bits). What user data rate does it deliver, in Mbit/s?
-answer: Rb
-unit: Mbit/s
-solution: |
-  The bandwidth fixes the symbol rate. Turn $B = R_s(1+\alpha)$ round to get $R_s = B/(1+\alpha) = {{B}}/{{a1}} = {{Rs:4}}\,\text{Msym/s}$.
-
-  Each symbol carries ${{k}}$ bits, so the transmitted bit rate is $R_s k = {{Rs:4}}\times{{k}}$, and only a fraction $r = {{r}}$ of those are data:
-
-  $$R_b = {{Rs:4}}\times{{k}}\times{{r}} = {{Rb:4}}\,\text{Mbit/s}$$
-```
-
-```problem
 id: acm-explain
 type: self
 level: 2
@@ -378,12 +378,12 @@ prompts:
     Why does a probe at Neptune use a low-order modulation with a strong code, while a nearby broadband satellite terminal uses a high-order one? Answer in terms of the power-limited and bandwidth-limited regimes.
 rubric:
   - Higher-order constellations need a much higher $E_b/N_0$ because their points are closer together
-  - ACM measures the SNR and moves to a lower-order modulation, a lower code rate or both, keeping the link working at a reduced rate
-  - Power-limited links (little signal) gain nothing from bandwidth and so use BPSK or QPSK with coding near the Shannon limit; bandwidth-limited links convert spare SNR into bits per symbol
+  - (For the thunderstorm) ACM measures the SNR and moves to a lower-order modulation, a lower code rate or both, keeping the link working at a reduced rate
+  - (For Neptune and the broadband terminal) Power-limited links (little signal) gain nothing from bandwidth and so use BPSK or QPSK with coding near the Shannon limit; bandwidth-limited links convert spare SNR into bits per symbol
 solution: |
-  With 10 dB less SNR, 64-QAM would fail: its points are too close together for that much noise. The ACM system sees the drop in the receiver's SNR reports and steps down to a lower-order constellation, a lower code rate or both. The link stays up, but each symbol carries fewer bits (perhaps 2 or 3 instead of 6), so the user's data rate falls to what the remaining SNR can support, and climbs back when the storm has passed.
+  **If you were asked about the thunderstorm.** With 10 dB less SNR, 64-QAM would fail: its points are too close together for that much noise. The ACM system sees the drop in the receiver's SNR reports and steps down to a lower-order constellation, a lower code rate or both. The link stays up, but each symbol carries fewer bits (perhaps 2 or 3 instead of 6), so the user's data rate falls to what the remaining SNR can support, and climbs back when the storm has passed.
 
-  A probe at Neptune is power-limited. Almost no signal arrives, there's essentially no SNR to spend, and more bandwidth wouldn't help, so the best use of what does arrive is a low-order constellation with a strong code that works close to the Shannon limit. A broadband satellite terminal is bandwidth-limited. It has SNR to spare, and it turns that into data rate by putting more bits in every symbol.
+  **If you were asked about Neptune and the broadband terminal.** A probe at Neptune is power-limited. Almost no signal arrives, there's essentially no SNR to spend, and more bandwidth wouldn't help, so the best use of what does arrive is a low-order constellation with a strong code that works close to the Shannon limit. A broadband satellite terminal is bandwidth-limited. It has SNR to spare, and it turns that into data rate by putting more bits in every symbol.
 ```
 
 :::recap

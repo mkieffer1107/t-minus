@@ -134,11 +134,11 @@ hint: Keep $h$ and $H$ in the same unit. The exponent has to be a pure number.
 solution: |
   Both lengths are in kilometers, so the exponent is just $h/H = {{h}} / {{H}}$, and the pressure is down to a fraction
 
-  $$e^{- {{h}} / {{H}} } = {{frac:3}}$$
+  $$e^{- {{h}} / {{H}} } = {{frac:5}}$$
 
   of what it was at sea level. Multiply that by the sea-level pressure:
 
-  $$p = 101.3 \times {{frac:3}} = {{p:3}}\,\text{kPa}$$
+  $$p = 101.3 \times {{frac:5}} = {{p:3}}\,\text{kPa}$$
 ```
 
 ```problem
@@ -159,6 +159,36 @@ solution: |
   $$p = p_0\,e^{-h/H} = p_0\,e^{-gh/(RT)}$$
 
   It's worth checking the exponent. $gh$ is an energy per kilogram, and so is $RT$, so their ratio is a pure number, which is what an exponent has to be.
+```
+
+```problem
+id: ambient-pressure-time
+level: 3
+params:
+  v: {range: [200, 600], step: 50}
+  pct: {choice: [10, 5, 1]}
+  H: {choice: [7, 7.5]}
+derived:
+  tau: 1000 * H / v
+  lnr: ln(100 / pct)
+  t: tau * lnr
+prompt: |
+  A rocket climbs at a steady vertical speed of ${{v}}\,\text{m/s}$ through an isothermal atmosphere with $H = {{H}}\,\text{km}$. How long after liftoff does the ambient pressure outside the vehicle fall to ${{pct}}\%$ of its sea-level value?
+answer: t
+unit: s
+hints:
+  - Substitute $h = vt$ into the barometric formula. What is the time constant of the resulting exponential?
+  - Then solve $e^{-t/\tau} = {{pct}}/100$ for $t$.
+solution: |
+  The rocket's altitude is $h = vt$. Put that into the barometric formula and the decay with height becomes a decay in *time*, with a time constant we can read off:
+
+  $$p = p_0\,e^{-vt/H} = p_0\,e^{-t/\tau}, \qquad \tau = \frac{H}{v} = \frac{ {{H}} \times 1000}{ {{v}} } = {{tau:5}}\,\text{s}$$
+
+  The pressure is down to ${{pct}}\%$ when $e^{-t/\tau} = {{pct}}/100$. Take the logarithm of both sides and solve for $t$:
+
+  $$t = \tau \ln\frac{100}{ {{pct}} } = {{tau:5}} \times {{lnr:5}} = {{t:3}}\,\text{s}$$
+
+  This number matters to whoever designs the fairing and the interstage, because the air trapped inside them has to get out on the same timescale. If the vents are too small it can't escape fast enough, and the pressure difference loads the structure from the inside.
 ```
 
 ## One number to remember
@@ -222,6 +252,7 @@ params:
 derived:
   T: Tb + dT
   H: R * T / g / 1000
+  Hm: R * T / g
 prompt: |
   Estimate the scale height of the atmosphere for: **{{body}}**. Take the specific gas constant as ${{R}}\,\text{J/(kg·K)}$, the temperature as ${{T}}\,\text{K}$ and gravity as ${{g}}\,\text{m/s}^2$.
 answer: H
@@ -230,7 +261,7 @@ hint: $H = RT/g$ comes out in meters when everything goes in in SI units.
 solution: |
   Put the three numbers into $H = RT/g$. With everything in SI units the quotient is in meters, and dividing by 1,000 gives kilometers:
 
-  $$H = \frac{RT}{g} = \frac{ {{R}} \times {{T}} }{ {{g}} } = {{H:3}}\,\text{km}$$
+  $$H = \frac{RT}{g} = \frac{ {{R}} \times {{T}} }{ {{g}} } = {{Hm:int}}\,\text{m} = {{H:3}}\,\text{km}$$
 
   It's worth comparing the worlds. Mars has cold, heavy carbon dioxide, which would make a shallow atmosphere, but its gravity is weak, and the weak gravity wins, so its thin atmosphere is deeper than Earth's. Titan has nitrogen at about 90 kelvin and a seventh of Earth's gravity, and its atmosphere reaches far out into space. A deep atmosphere gives an arriving spacecraft a long, gentle braking distance.
 ```
@@ -325,11 +356,11 @@ hints:
 solution: |
   First the pressure, which is what the exponential is good at. Work in pascals so the gas law comes out in SI units:
 
-  $$p = 101{,}300 \times e^{- {{h}} / 7} = {{p:3}}\,\text{Pa}$$
+  $$p = 101{,}300 \times e^{- {{h}} / 7} = {{p:5}}\,\text{Pa}$$
 
   Now the density, from the gas law with the temperature the air really has up there:
 
-  $$\rho = \frac{p}{RT} = \frac{ {{p:3}} }{287 \times {{T}} } = {{rho:3}}\,\text{kg/m}^3 = {{rhog:3}}\,\text{g/m}^3$$
+  $$\rho = \frac{p}{RT} = \frac{ {{p:5}} }{287 \times {{T}} } = {{rho:3}}\,\text{kg/m}^3 = {{rhog:3}}\,\text{g/m}^3$$
 
   A two-step estimate like this one is typically within 10 to 20% of the standard atmosphere. If we'd applied the exponential straight to the density, we could have been 30% low.
 ```
@@ -345,7 +376,7 @@ So far the temperature has been a nuisance that spoils the [[barometric-formula|
 | Mesosphere | 50–85 km | falls again, to about 187 K | little absorbs here; it radiates to space |
 | Thermosphere | above 85 km | rises to 1,000 K and beyond | absorbs the Sun's extreme ultraviolet |
 
-The troposphere holds about three quarters of the atmosphere's mass and all of its weather.
+The troposphere holds about three quarters of the atmosphere's mass and nearly all of its weather.
 
 The thermosphere's 1,000 K needs a word, because spacecraft fly in it and don't melt. The temperature is real in the sense that the molecules are moving that fast. But the gas is so thin that there are hardly any molecules to hit you, so it carries almost no heat. A spacecraft up there is cooled by its own radiation and is hardly warmed by the air at all.
 
@@ -397,7 +428,7 @@ The trouble is that the altitude where this happens depends on the vehicle. Kár
 
 There are two things the line does *not* mean, and people take it to mean both.
 
-It doesn't mean the air stops there. At 100 km the density is about half a millionth of its sea-level value. At the 400 km of the International Space Station it's smaller again by a factor of roughly 100,000, and that's still enough to drag the station down by a couple of kilometers a month. It has to be reboosted regularly, and we'll work out why in [the lesson on orbital perturbations](lesson:perturbations).
+It doesn't mean the air stops there. At 100 km the density is about half a millionth of its sea-level value. At the 400 km of the International Space Station it's smaller again by a factor of roughly 200,000, and that's still enough to drag the station down by a couple of kilometers a month. It has to be reboosted regularly, and we'll work out why in [the lesson on orbital perturbations](lesson:perturbations).
 
 And it doesn't mean orbit starts there. Getting to 100 km and staying in space are very different things to achieve, and a rough count of the energy shows how different.
 
@@ -425,36 +456,6 @@ The next lesson takes up [what the air does to a vehicle moving through it](less
 - The standard atmosphere is an agreed reference, built from hydrostatic balance and a piecewise-linear temperature profile. It does not describe the weather on a given day.
 - The Kármán line (100 km) is a convention and marks no physical edge. Reaching it takes about 3% of the energy of reaching orbit.
 :::
-
-```problem
-id: ambient-pressure-time
-level: 3
-params:
-  v: {range: [200, 600], step: 50}
-  pct: {choice: [10, 5, 1]}
-  H: {choice: [7, 7.5]}
-derived:
-  tau: 1000 * H / v
-  lnr: ln(100 / pct)
-  t: tau * lnr
-prompt: |
-  A rocket climbs at a steady vertical speed of ${{v}}\,\text{m/s}$ through an isothermal atmosphere with $H = {{H}}\,\text{km}$. How long after liftoff does the ambient pressure outside the vehicle fall to ${{pct}}\%$ of its sea-level value?
-answer: t
-unit: s
-hints:
-  - Substitute $h = vt$ into the barometric formula. What is the time constant of the resulting exponential?
-  - Then solve $e^{-t/\tau} = {{pct}}/100$ for $t$.
-solution: |
-  The rocket's altitude is $h = vt$. Put that into the barometric formula and the decay with height becomes a decay in *time*, with a time constant we can read off:
-
-  $$p = p_0\,e^{-vt/H} = p_0\,e^{-t/\tau}, \qquad \tau = \frac{H}{v} = \frac{ {{H}} \times 1000}{ {{v}} } = {{tau:3}}\,\text{s}$$
-
-  The pressure is down to ${{pct}}\%$ when $e^{-t/\tau} = {{pct}}/100$. Take the logarithm of both sides and solve for $t$:
-
-  $$t = \tau \ln\frac{100}{ {{pct}} } = {{tau:3}} \times {{lnr:3}} = {{t:3}}\,\text{s}$$
-
-  This number matters to whoever designs the fairing and the interstage, because the air trapped inside them has to get out on the same timescale. If the vents are too small it can't escape fast enough, and the pressure difference loads the structure from the inside.
-```
 
 ```problem
 id: coast-to-altitude
@@ -495,5 +496,5 @@ rubric:
 solution: |
   The Kármán line is a boundary people agreed on, and nothing physical happens there. The air thins exponentially and never quite ends, and the 100 km figure comes from an argument about where wings stop being useful. There's still gas above the line. It's very little, but at 400 km it's enough to slow the Space Station so that it sinks by a couple of kilometers a month and has to be reboosted.
 
-  Crossing the line also isn't the same as reaching orbit. A capsule that coasts up to 100 km is almost at rest for a moment at the top and then falls straight back. To stay up it needs about $7.8\,\text{km/s}$ of horizontal speed, and that takes roughly thirty times more energy per kilogram than the climb itself.
+  Crossing the line also isn't the same as reaching orbit, because height on its own doesn't keep anything up. A capsule that coasts up to 100 km is almost at rest for a moment at the top and then falls straight back. To stay up it needs about $7.8\,\text{km/s}$ of horizontal speed, and that takes roughly thirty times more energy per kilogram than the climb itself. The Station has that speed, and its reboosts only put back what the thin air takes away.
 ```

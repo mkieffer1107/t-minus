@@ -157,7 +157,7 @@ The CG is at 43 cm, which is ahead of 52, so we already know the rocket is stabl
 
 $$\text{SM} = \frac{52 - 43}{5.0} = 1.8\ \text{calibers}$$
 
-We'll see in the next section that hobbyists like to have between 1 and 2, so this one is comfortable.
+We'll see a little later that hobbyists like to have between 1 and 2, so this one is comfortable.
 :::
 
 ```problem
@@ -212,9 +212,9 @@ hints:
 solution: |
   Start from where the CG has to end up. A margin of 1.5 calibers on a 5 cm body is 7.5 cm, so the CG has to sit that far ahead of the CP, at $x_t = 52 - 1.5 \times 5 = {{xt:4}}\,\text{cm}$.
 
-  Now add a ballast mass $m_b$ at $5\,\text{cm}$. The new CG is the mass-weighted average of the old rocket at $x_{cg}$ and the ballast at 5 cm, and we want it to equal $x_t$. Multiply both sides by $M + m_b$, collect the terms in $m_b$ on one side, and solve:
+  Now add a ballast mass $m_b$ at $5\,\text{cm}$. The new CG is the mass-weighted average of the old rocket, of mass $m$, at $x_{cg}$ and the ballast at 5 cm, and we want it to equal $x_t$. Multiply both sides by $m + m_b$, collect the terms in $m_b$ on one side, and solve:
 
-  $$x_t = \frac{M\,x_{cg} + m_b \times 5}{M + m_b} \quad\Longrightarrow\quad m_b = M\,\frac{x_{cg} - x_t}{x_t - 5} = {{M}}\times\frac{ {{xcg:4}} - {{xt:4}} }{ {{xt:4}} - 5 } = {{mb:3}}\,\text{g}$$
+  $$x_t = \frac{m\,x_{cg} + m_b \times 5}{m + m_b} \quad\Longrightarrow\quad m_b = m\,\frac{x_{cg} - x_t}{x_t - 5} = {{M}}\times\frac{ {{xcg:4}} - {{xt:4}} }{ {{xt:4}} - 5 } = {{mb:3}}\,\text{g}$$
 ```
 
 ## Too much stability, and weathercocking
@@ -283,18 +283,6 @@ $$\lambda = \sqrt{\frac{k}{I}} = \sqrt{\frac{1.2\times10^7}{1.5\times10^8}} = 0.
 So the instability is real, and it's slow. A flight computer goes round its control loop dozens of times a second. It sees the angle start to grow and answers with a fifth of a degree of gimbal, long before anything has had time to happen. I wouldn't want a human pilot to do that by hand for the whole ascent, but for a computer it's light work.
 :::
 
-## Fins or a computer
-
-So there are two ways to make a rocket fly straight.
-
-Fins give [[passive-stability]]. They need no power and no computer. What they cost is mass, drag and weathercocking, and their margin only exists once the vehicle is moving.
-
-Gimbaled thrust with feedback gives active stability. It costs a sensor, a computer and an engine that can swivel. But a launch vehicle carries all three anyway, because it has to steer to orbit.
-
-It's at liftoff that the case for fins is weakest. We saw that the aerodynamic moment is zero when $q = 0$. So on the pad fins do nothing at all, and a big rocket, which leaves the pad slowly, has to be held upright by thrust vectoring whatever its shape. Once it has that control for the first seconds, it has it for the whole flight, and the extra mass of fins gets hard to justify.
-
-That frees the designer to shape the vehicle for low drag and low structural load, and to ask the controller for something more useful than just pointing straight: steer so that $q\alpha$ stays small, which is the [load relief](lesson:max-q) we met with Max-Q. A stable vehicle turns into a gust without being asked. An unstable one has to be steered into it. Large launchers accept that job in exchange for flying without fins.
-
 ```problem
 id: gimbal-angle
 level: 2
@@ -321,13 +309,13 @@ hints:
   - The aerodynamic moment is $N\,\Delta x$, with $N = C_{N\alpha}\,\alpha\,q\,A$. Put $\alpha$ in radians.
   - For a small gimbal angle $\delta$, the thrust gives a moment $F\,\ell\,\delta$.
 solution: |
-  First the sideways force. The reference area is the body's cross-section, $A = \pi {{d}}^2/4 = {{A:3}}\,\text{m}^2$, and $\alpha = {{alpha}}^\circ$ has to go in as radians. The force pushes $\Delta x = {{dx}}\,\text{m}$ from the CG, which gives the moment:
+  First the sideways force. The reference area is the body's cross-section, $A = \pi \times {{d}}^2/4 = {{A:3}}\,\text{m}^2$, and $\alpha = {{alpha}}^\circ$ has to go in as radians. The force pushes $\Delta x = {{dx}}\,\text{m}$ from the CG, which gives the moment:
 
-  $$N = 2\,\alpha\,q\,A = {{N:3}}\,\text{N}, \qquad M_{aero} = N\,\Delta x = {{Mom:3}}\,\text{MN·m}$$
+  $$N = 2\,\alpha\,q\,A = {{N:3}}\,\text{N}, \qquad M_{aero} = N\,\Delta x = {{Mom:4}}\,\text{MN·m}$$
 
   The gimbaled thrust has to supply an equal moment the other way, $F\,\ell\,\delta = M_{aero}$. Solve for $\delta$ and convert the result from radians to degrees:
 
-  $$\delta = \frac{M_{aero}}{F\,\ell} = \frac{ {{Mom:3}}\times10^6 }{ {{F}}\times10^6 \times {{l}} } = {{drad:3}}\,\text{rad} = {{delta:3}}^\circ$$
+  $$\delta = \frac{M_{aero}}{F\,\ell} = \frac{ {{Mom:4}}\times10^6 }{ {{F}}\times10^6 \times {{l}} } = {{drad:3}}\,\text{rad} = {{delta:3}}^\circ$$
 
   It's a fraction of a degree, because the thrust is so much bigger than the aerodynamic force.
 ```
@@ -346,23 +334,35 @@ derived:
   lam: sqrt(k / (I8 * 1e8))
   t2: ln(2) / lam
 prompt: |
-  An uncontrolled launcher with $C_{N\alpha} = 2$, diameter ${{d}}\,\text{m}$ and moment of inertia ${{I8}}\times10^{8}\,\text{kg·m}^2$ flies at $q = {{q}}\,\text{kPa}$ with its center of pressure ${{dx}}\,\text{m}$ ahead of the CG. For small angles the pitch angle obeys $I\ddot\theta = k\,\theta$, where $k$ is the destabilizing moment per radian of angle of attack. How long does it take for a small deviation to double?
+  An uncontrolled launcher with $C_{N\alpha} = 2$, diameter ${{d}}\,\text{m}$ and moment of inertia ${{I8}}\times10^{8}\,\text{kg·m}^2$ flies at $q = {{q}}\,\text{kPa}$ with its center of pressure ${{dx}}\,\text{m}$ ahead of the CG. For small angles the angle of attack obeys $I\ddot\alpha = k\,\alpha$, where $k$ is the destabilizing moment per radian of angle of attack. How long does it take for a small deviation to double?
 answer: t2
 unit: s
 hints:
   - Find $k = C_{N\alpha}\,q\,A\,\Delta x$.
-  - Try $e^{\lambda t}$ in $\ddot\theta = (k/I)\,\theta$. It works if $\lambda = \sqrt{k/I}$, and that's the growing solution.
+  - Try $e^{\lambda t}$ in $\ddot\alpha = (k/I)\,\alpha$. It works if $\lambda = \sqrt{k/I}$, and that's the growing solution.
 solution: |
-  The overturning moment per radian is the normal-force slope times $q\,A$ times the distance between the CP and the CG. The cross-section is $A = {{A:3}}\,\text{m}^2$, so
+  The overturning moment per radian is the normal-force slope times $q\,A$ times the distance between the CP and the CG. The cross-section is $A = {{A:4}}\,\text{m}^2$, so
 
-  $$k = C_{N\alpha}\,q\,A\,\Delta x = 2 \times {{q}}{,}000 \times {{A:3}} \times {{dx}} = {{k:3}}\,\text{N·m/rad}$$
+  $$k = C_{N\alpha}\,q\,A\,\Delta x = 2 \times {{q}}{,}000 \times {{A:4}} \times {{dx}} = {{k:3}}\,\text{N·m/rad}$$
 
-  Putting $e^{\lambda t}$ into $I\ddot\theta = k\,\theta$ gives $\lambda^2 = k/I$. The angle then doubles when $e^{\lambda t} = 2$, that is after $\ln 2/\lambda$:
+  Putting $e^{\lambda t}$ into $I\ddot\alpha = k\,\alpha$ gives $\lambda^2 = k/I$. The angle then doubles when $e^{\lambda t} = 2$, that is after $\ln 2/\lambda$:
 
   $$\lambda = \sqrt{\frac{k}{I}} = \sqrt{\frac{ {{k:3}} }{ {{I8}}\times10^8 }} = {{lam:3}}\,\text{s}^{-1}, \qquad t_{double} = \frac{\ln 2}{\lambda} = {{t2:3}}\,\text{s}$$
 
-  A few seconds is very slow for a flight computer, and much too fast for a person with no help.
+  That's slow for a flight computer, which goes round its control loop dozens of times a second.
 ```
+
+## Fins or a computer
+
+So there are two ways to make a rocket fly straight.
+
+Fins give [[passive-stability]]. They need no power and no computer. What they cost is mass, drag and weathercocking, and their margin only exists once the vehicle is moving.
+
+Gimbaled thrust with feedback gives active stability. It costs a sensor, a computer and an engine that can swivel. But a launch vehicle carries all three anyway, because it has to steer to orbit.
+
+It's at liftoff that the case for fins is weakest. We saw that the aerodynamic moment is zero when $q = 0$. So on the pad fins do nothing at all, and a big rocket, which leaves the pad slowly, has to be held upright by thrust vectoring whatever its shape. Once it has that control for the first seconds, it has it for the whole flight, and the extra mass of fins gets hard to justify.
+
+That frees the designer to shape the vehicle for low drag and low structural load, and to ask the controller for something more useful than just pointing straight: steer so that $q\alpha$ stays small, which is the [load relief](lesson:max-q) we met with Max-Q. A stable vehicle turns into a gust without being asked. An unstable one has to be steered into it. Large launchers accept that job in exchange for flying without fins.
 
 ```problem
 id: fins-self

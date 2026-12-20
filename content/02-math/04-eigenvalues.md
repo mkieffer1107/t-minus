@@ -201,7 +201,7 @@ For $n = 5$, $3^5 = 243$ and this is $\tfrac12(243 + 1,\ 243 - 1) = \tfrac12(244
 
 Notice the vector swinging toward the $(1, 1)$ line as the $3^n$ piece takes over.
 
-Not every matrix can be diagonalized. The shear $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ in the widget has both eigenvalues equal to 1 and only one eigenvector direction, the $x$-axis, so there's nothing to make a second column of $P$ from. A matrix with a full set of independent eigenvectors can be diagonalized, and every symmetric matrix has such a set.
+Not every matrix can be diagonalized. The shear $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ in the interactive figure has both eigenvalues equal to 1 and only one eigenvector direction, the $x$-axis, so there's nothing to make a second column of $P$ from. A matrix with a full set of independent eigenvectors can be diagonalized, and every symmetric matrix has such a set.
 
 ```problem
 id: matrix-power
@@ -302,11 +302,11 @@ $$e^{(\sigma \pm j\omega)t} = e^{\sigma t}(\cos\omega t \pm j\sin\omega t)$$
 
 The two modes of the pair combine into something real, and what you see is an **oscillation** at $\omega$ inside an envelope that grows or decays as $e^{\sigma t}$. The imaginary part sets how fast it swings, and the real part whether the swings die away or build up.
 
-The rotation in the widget is an example. Its trace is $2\cos\theta$ and its determinant $\cos^2\theta + \sin^2\theta = 1$, so
+The rotation in the interactive figure is an example. Its trace is $2\cos\theta$ and its determinant $\cos^2\theta + \sin^2\theta = 1$, so
 
 $$\lambda^2 - 2\cos\theta\,\lambda + 1 = 0$$
 
-and the quadratic formula gives $\lambda = \cos\theta \pm \sqrt{\cos^2\theta - 1} = \cos\theta \pm \sqrt{-\sin^2\theta}$, which is $\lambda = \cos\theta \pm j\sin\theta = e^{\pm j\theta}$. For the widget's $60^\circ$ that's $0.5 \pm 0.866j$. Both have size 1, so nothing grows or shrinks, and their angle is the angle of the turn: a pure turning, with no real eigenvector, which is why the arrows never lined up.
+and the quadratic formula gives $\lambda = \cos\theta \pm \sqrt{\cos^2\theta - 1} = \cos\theta \pm \sqrt{-\sin^2\theta}$, which is $\lambda = \cos\theta \pm j\sin\theta = e^{\pm j\theta}$. For the figure's $60^\circ$ that's $0.5 \pm 0.866j$. Both have size 1, so nothing grows or shrinks, and their angle is the angle of the turn: a pure turning, with no real eigenvector, which is why the arrows never lined up.
 
 :::rule[Stability test]
 $\dot{\mathbf x} = A\mathbf x$ returns to zero from any starting state if and only if **every eigenvalue has a negative real part**. For a $2\times2$ matrix this is equivalent to $\operatorname{tr}A < 0$ together with $\det A > 0$; if either condition fails, some mode doesn't die away. The eigenvalue whose real part is closest to zero belongs to the slowest mode, and it determines how long the system takes to settle.
@@ -339,6 +339,25 @@ solution: |
   $$\lambda = {{sg:3}} \pm j\sqrt{ {{k}} - {{c}}^2/4 } = {{sg:3}} \pm {{w:4}}\,j$$
 
   The imaginary part is the oscillation frequency, $\omega = {{w:4}}\,\text{rad/s}$, and the real part says the amplitude envelope decays as $e^{ {{sg:3}}\,t}$.
+```
+
+```problem
+id: complex-eigen-meaning
+type: self
+level: 2
+prompts:
+  - |
+    A linear system $\dot{\mathbf x} = A\mathbf x$ has eigenvalues $-0.5 \pm 3j$. In a few sentences, describe how it responds to a disturbance, and say which number decides how quickly the oscillation decays.
+  - |
+    Explain, in terms of the modes $e^{\lambda t}\mathbf v$, why a linear system is stable if and only if all its eigenvalues have negative real parts. What does a complex pair do?
+rubric:
+  - Each eigenvalue gives a mode $e^{\lambda t}$; the response is a sum of modes, so every one must decay
+  - A complex pair $\sigma \pm j\omega$ gives oscillation at $\omega$ times an envelope $e^{\sigma t}$
+  - The real part $\sigma$ sets the decay, with envelope time constant $1/|\sigma|$, and $\omega$ the rate of oscillation (for $-0.5 \pm 3j$, $2\,\text{s}$ and $3\,\text{rad/s}$)
+solution: |
+  The solution is a sum of modes $e^{\lambda t}\mathbf v$, one for each eigenvalue, so it dies away only if every mode does. A real $\lambda$ gives $e^{\lambda t}$, which decays when $\lambda < 0$. A complex pair $\sigma \pm j\omega$ gives two modes that combine into a sinusoid at $\omega$ inside an envelope $e^{\sigma t}$, which decays when $\sigma < 0$. Either way the real part decides, and a single mode with a positive real part is enough to make the whole response grow.
+
+  With eigenvalues $-0.5 \pm 3j$, a disturbance sets off a sinusoid at $\omega = 3\,\text{rad/s}$, which is a period of $2\pi/3$, about $2.1\,\text{s}$, inside a decaying envelope $e^{-0.5t}$. How quickly it decays is set by the real part. The envelope's time constant is $1/0.5 = 2\,\text{s}$, so the oscillation stays visible for roughly five time constants, about $10\,\text{s}$, and then it's gone.
 ```
 
 ## Principal axes: eigenvectors of symmetric matrices
@@ -388,32 +407,15 @@ solution: |
 
   The quadratic formula applied to $\lambda^2 - (\operatorname{tr}I)\lambda + \det I = 0$ gives half the trace, plus or minus the square root of (half the trace squared, minus the determinant). For a symmetric matrix that square root tidies up, because $\left(\tfrac{I_{xx} + I_{yy}}{2}\right)^2 - (I_{xx}I_{yy} - P^2) = \left(\tfrac{I_{xx} - I_{yy}}{2}\right)^2 + P^2$. So
 
-  $$\lambda = \frac{I_{xx} + I_{yy}}{2} \pm \sqrt{\left(\frac{I_{xx} - I_{yy}}{2}\right)^2 + P^2} = {{mean:4}} \pm \sqrt{ {{half:4}}^2 + {{P}}^2 }$$
+  $$\lambda = \frac{I_{xx} + I_{yy}}{2} \pm \sqrt{\left(\frac{I_{xx} - I_{yy}}{2}\right)^2 + P^2} = {{mean:4}} \pm \sqrt{ ({{half:4}})^2 + {{P}}^2 }$$
 
   The principal moments are ${{big:4}}$ and ${{small:4}}\ \text{kg\,m}^2$, and the largest is ${{big:4}}\ \text{kg\,m}^2$. The off-diagonal term is what pushes them apart: the larger principal moment is bigger than both diagonal entries, and the smaller is below both.
-```
-
-```problem
-id: complex-eigen-meaning
-type: self
-level: 2
-prompts:
-  - |
-    A linear system $\dot{\mathbf x} = A\mathbf x$ has eigenvalues $-0.5 \pm 3j$. In a few sentences, describe how it responds to a disturbance, and say which number decides how quickly the oscillation decays.
-  - |
-    Explain, in terms of the modes $e^{\lambda t}\mathbf v$, why a linear system is stable if and only if all its eigenvalues have negative real parts. What does a complex pair do?
-rubric:
-  - Each eigenvalue gives a mode $e^{\lambda t}$; the response is a sum of modes, so every one must decay
-  - A complex pair $\sigma \pm j\omega$ gives oscillation at $\omega$ times an envelope $e^{\sigma t}$
-  - The real part $\sigma$ (here $-0.5$) sets the decay and $\omega$ (here $3$ rad/s) the rate of oscillation; the envelope time constant is $1/|\sigma| = 2$ s
-solution: |
-  The two modes of the pair combine into a sinusoid at $\omega = 3\,\text{rad/s}$, which is a period of $2\pi/3$, about $2.1\,\text{s}$, inside a decaying envelope $e^{-0.5t}$. The decay is set by the real part. The envelope's time constant is $1/0.5 = 2\,\text{s}$, so the oscillation stays visible for roughly five time constants, about $10\,\text{s}$, and then it's gone. In general the solution is a sum of modes $e^{\lambda t}\mathbf v$. Each one decays only if $\operatorname{Re}\lambda < 0$, and a single growing mode is enough to make the whole response grow.
 ```
 
 :::recap
 - An eigenvector is a direction that $A$ only stretches, $A\mathbf v = \lambda\mathbf v$. The eigenvalues solve $\det(A - \lambda I) = 0$, which for a $2\times2$ matrix is $\lambda^2 - (\operatorname{tr}A)\lambda + \det A = 0$.
 - Diagonalization, $A = P\Lambda P^{-1}$, turns matrix powers into powers of numbers: $A^n = P\Lambda^nP^{-1}$.
 - For $\dot{\mathbf x} = A\mathbf x$, each eigenpair is a mode $e^{\lambda t}\mathbf v$, and the response is the sum of the modes.
-- The real parts of the eigenvalues set decay or growth ($\tau = -1/\lambda$), and the imaginary parts set oscillation. The system is stable when every real part is negative.
+- The real parts of the eigenvalues set decay or growth ($\tau = -1/\operatorname{Re}\lambda$), and the imaginary parts set oscillation. The system is stable when every real part is negative.
 - Symmetric matrices, such as the inertia matrix, have real eigenvalues and perpendicular eigenvectors, which for inertia are the principal moments and principal axes.
 :::

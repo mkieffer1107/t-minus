@@ -145,7 +145,7 @@
   short: |
     Strength divided by density, $\sigma/\rho$, in J/kg. It ranks materials for any structure whose mass is set by stress, such as a pressure vessel.
   long: |
-    For a pressure vessel the mass is $m = k\,pV\rho/\sigma$, so a higher $\sigma/\rho$ means a lighter tank. Dividing it by $g$ gives a length, the longest hanging column of the material that can support its own weight. Compare with specific stiffness, $E/\rho$, which governs deflection and vibration. (The mass of a thin shell sized by buckling goes as $\rho/\sqrt{E}$.)
+    For a pressure vessel the mass is $m = k\,pV\rho/\sigma$, with $k = 2$ for a cylinder and $\tfrac32$ for a sphere, so a higher $\sigma/\rho$ means a lighter tank. Dividing it by $g$ gives a length, the longest hanging column of the material that can support its own weight. Compare with specific stiffness, $E/\rho$, which governs deflection and vibration. (The mass of a thin shell sized by buckling goes as $\rho/\sqrt{E}$.)
   see: [hoop-stress, copv]
 - id: copv
   term: composite overwrapped pressure vessel

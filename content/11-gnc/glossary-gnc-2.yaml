@@ -69,7 +69,7 @@
   short: |
     Minimizing a convex cost over a convex set. Every local minimum is the global minimum, and interior-point solvers reach it in a predictable number of iterations, which makes the method usable in flight software.
   long: |
-    A set is convex if the straight segment between any two of its points stays inside it; a function is convex if the segment between two points on its graph lies on or above it. Such problems have no false valleys, and any minimum is the global one. Linear programs, quadratic programs and second-order cone programs are convex, and modern interior-point methods solve them to a set tolerance in a bounded number of iterations, with a certificate of infeasibility if no solution exists.
+    A set is convex if the straight segment between any two of its points stays inside it; a function is convex if the segment between two points on its graph lies on or above it. Such problems have no false valleys, and any minimum is the global one. Linear programs, convex quadratic programs and second-order cone programs are convex, and modern interior-point methods solve them to a set tolerance in a bounded number of iterations, with a certificate of infeasibility if no solution exists.
   see: [convex-function, second-order-cone-program, lossless-convexification]
 
 - id: lossless-convexification
@@ -127,7 +127,7 @@
   short: |
     A first-stage burn shortly after separation that cancels and reverses the stage's downrange velocity so that it falls back toward the launch site (or shortens its trip to a landing ship). It is the most expensive of the recovery burns.
   long: |
-    For return-to-launch-site recovery it must remove the horizontal velocity at separation (typically over 1 km/s) and add a comparable return velocity, of order 1.5–2 km/s of Δv in all. Falcon 9 uses three engines for it. Partial boostbacks are flown on some missions that land at sea to bring the landing point closer to shore.
+    For return-to-launch-site recovery it must remove the horizontal velocity at separation (typically over 1 km/s) and add a return velocity of a few hundred meters per second, of order 1.5–2 km/s of Δv in all. Falcon 9 uses three engines for it. Partial boostbacks are flown on some missions that land at sea to bring the landing point closer to shore.
   see: [return-to-launch-site, entry-burn, landing-burn]
 
 - id: entry-burn
@@ -143,7 +143,7 @@
   term: landing burn
   kind: term
   short: |
-    The final burn that brings a returning stage from near-terminal speed to rest on the landing site. On Falcon 9 it is flown on one engine (sometimes starting on three) and timed to reach zero speed exactly at the ground, since the stage cannot hover.
+    The final burn that brings a returning stage from near-terminal speed to rest on the landing site. On Falcon 9 it is flown on one engine (on some flights three, cut back to one before touchdown) and timed to reach zero speed exactly at the ground, since the stage cannot hover.
   see: [hoverslam, suicide-burn, polynomial-guidance]
 
 - id: return-to-launch-site
@@ -168,7 +168,7 @@
   short: |
     Propellant left in a first stage at separation to fly it home. Because it is still aboard at staging, it raises the stage's burnout mass and costs payload through the rocket equation.
   long: |
-    A reserve $m_r$ changes the first-stage mass ratio from $m_0/m_f$ to $m_0/(m_f + m_r)$. The payload cost per metric ton of reserve is well below one metric ton, because only part of the lost stage-1 Δv must be made up by the upper stage. For Falcon 9, published payloads (about 22.8 t expendable, about 17.5 t with a landing at sea) imply a reserve of a few tens of metric tons plus the mass of legs and grid fins.
+    A reserve $m_r$ changes the first-stage mass ratio from $m_0/m_f$ to $m_0/(m_f + m_r)$. The payload cost per metric ton of reserve is well below one metric ton, because the reserve rides only as far as staging, where it adds to a burnout mass that already includes the whole loaded upper stage, so stage 1 loses only a little Δv for the upper stage to make up. For Falcon 9, published payloads (about 22.8 t expendable, about 17.5 t with a landing at sea) imply a reserve of a few tens of metric tons plus the mass of legs and grid fins.
   see: [boostback-burn, rocket-equation, staging]
 
 - id: tower-catch
@@ -200,7 +200,7 @@
   term: cross-range
   kind: term
   short: |
-    How far sideways from its original ground track an entry vehicle can steer. It grows with the lift-to-drag ratio, from a few tens of kilometers for a capsule to about 2,000 km for the Space Shuttle.
+    How far sideways from its original ground track an entry vehicle can steer. It grows with the lift-to-drag ratio: from a few tens of kilometers to over a hundred for a capsule returning from orbit, and about 2,000 km for the Space Shuttle.
   see: [bank-angle-modulation, lift-to-drag-ratio]
 
 - id: drag-reference-profile

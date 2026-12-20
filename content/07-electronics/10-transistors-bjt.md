@@ -50,14 +50,14 @@ The base–collector junction is reverse biased, and a reverse-biased diode bloc
 
 ---
 
-What a reverse-biased junction blocks is *majority* carriers. The electrons in the n-type collector can't climb into the p-type base, and that's the blocking we saw in the diode. But our electron isn't in the collector trying to get out. It's already *in* the base, and for an electron there the junction's field points downhill, toward the collector. The depletion region sweeps every minority carrier that reaches its edge straight across. So the same junction that blocks traffic in one direction carries it readily in the other.
+What a reverse-biased junction blocks is *majority* carriers. The electrons in the n-type collector can't climb into the p-type base, and that's the blocking we saw in the diode. But our electron isn't in the collector trying to get out. It's already *in* the base, and for an electron there the junction's field pushes it downhill, toward the collector. The depletion region sweeps every minority carrier that reaches its edge straight across. So the same junction that blocks traffic in one direction carries it readily in the other.
 :::
 
 You can see the whole trip at once by plotting the energy of an electron along the device. Going from emitter to collector, the electron first meets a low step up at the base–emitter junction. The forward bias has lowered that step, and $V_{BE}$ controls its height exactly as it does in a diode, so $V_{BE}$ decides how many electrons get over it. Then comes the flat, thin base, which the electron crosses by diffusion. And at the base–collector junction it meets a long drop, which the reverse bias has made deeper.
 
 Nothing stops an electron from falling down a drop, however deep it is. Raising the collector voltage makes the drop longer, but it doesn't bring any more electrons to the edge, so all the collector voltage sets is how far each one falls. That's why, once the collector is well above the base, the collector current hardly depends on the collector voltage at all.
 
-::figure[The energy of an electron from emitter to collector. The forward-biased base–emitter junction is a low step that sets how many electrons enter the base, and the reverse-biased base–collector junction is a long drop that takes every electron reaching it.]{src="figures/transistors-bjt-energy.svg" alt="The energy of an electron plotted along an NPN transistor. In the emitter the level is low and crowded with electrons. At the base-emitter junction there is a low step up, set by V_BE, which a fraction of the electrons climb. Across the thin base the level is flat and the electrons drift across it by diffusion. At the base-collector junction the level drops a long way, and the electrons fall down it into the collector."}
+::figure[The energy of an electron from emitter to collector. The forward-biased base–emitter junction is a low step that sets how many electrons enter the base, and the reverse-biased base–collector junction is a long drop that takes every electron reaching it.]{src="figures/transistors-bjt-energy.svg" alt="The energy of an electron plotted along an NPN transistor. In the emitter the level is low and crowded with electrons. At the base-emitter junction there is a low step up, set by V_BE, which a fraction of the electrons climb. Across the thin base the level is flat and the electrons cross it by diffusion. At the base-collector junction the level drops a long way, and the electrons fall down it into the collector."}
 
 ## Base current and current gain
 
@@ -89,7 +89,7 @@ The [[current-gain]] $\beta$ (on datasheets, $h_{FE}$) is typically 50 to 300. I
 
 I should be honest about which way the control runs. Strictly speaking it's $V_{BE}$ that controls $I_C$, exponentially, and the base current is a small toll collected on the way. The injection follows the [[diode]] law of the [last lesson](lesson:diodes), $I = I_s(e^{V/V_T} - 1)$ with the thermal voltage $V_T \approx 26\,\text{mV}$ and the $-1$ negligible in forward bias, so
 
-$$I_C \approx I_S\, e^{V_{BE}/V_T}$$
+$$I_C \approx I_s\, e^{V_{BE}/V_T}$$
 
 and 60 mV more on the base multiplies the collector current by ten, just as it did for the diode. But the toll is a fixed fraction of the main current, so if you set the toll you've set the main current too, and in a circuit it's much easier to set a current through a resistor than to hold a voltage to a few millivolts. So we say that *base current controls collector current*, and for design that's the picture to use.
 
@@ -137,7 +137,7 @@ Begin at the default, $V_{in} = 1.5\,\text{V}$ and $R_B = 47\,\text{k}\Omega$, w
 
 $$I_B = \frac{V_{in} - V_{BE}}{R_B} \approx \frac{1.5 - 0.67}{47\,\text{k}\Omega} = 17.7\,\mu\text{A}$$
 
-The widget shows $I_C = 1.77\,\text{mA}$, exactly $100\,I_B$. Now move $V_{in}$ and watch the operating point slide along the line, through three regions.
+The figure shows $I_C = 1.77\,\text{mA}$, exactly $100\,I_B$. Now move $V_{in}$ and watch the operating point slide along the line, through three regions.
 
 With $V_{in}$ below about 0.5 V the base–emitter junction isn't conducting, so there's no base current and no collector current. No current in $R_C$ means no voltage across it, and $V_{CE} = V_{CC}$. This is [[cutoff-region|cutoff]], and the switch is off.
 
@@ -145,7 +145,7 @@ In the middle is the [[active-region|active region]]. Here $I_C = \beta I_B$, an
 
 To find the third region, raise $V_{in}$ to 5 V and then lower $R_B$ to 4.7 kΩ. The base current is now $(5 - 0.7)/4.7\,\text{k}\Omega \approx 0.91\,\text{mA}$, and $\beta I_B$ would be 91 mA. But the load line doesn't go that high. Even with the whole supply across the load, it passes at most $5\,\text{V}/470\,\Omega = 10.6\,\text{mA}$. The transistor can't pass more current than the load allows, so $V_{CE}$ collapses to 0.07 V and both junctions end up forward biased. This is [[saturation-region|saturation]], and the switch is fully on. Notice that $I_C = \beta I_B$ has stopped being true. In saturation the load sets the collector current, and the base is supplying more than the transistor can use.
 
-Now watch the power read-out, $P = V_{CE} I_C$, which is the heat the transistor itself has to get rid of. It's near zero at both ends of the load line, since in cutoff there's no current and in saturation almost no voltage. In between it rises to a peak, and we can say exactly where. Along the load line $I_C = (V_{CC} - V_{CE})/R_C$, so the power is
+Now watch the power read-out, $P = V_{CE} I_C$, which is the heat the collector current leaves in the transistor. (The base current leaves some too, $V_{BE} I_B$, but in the active region $I_B$ is a hundredth of $I_C$ and that adds a few percent at most. In saturation it's another matter, and we'll come back to it.) The read-out is near zero at both ends of the load line, since in cutoff there's no current and in saturation almost no voltage. In between it rises to a peak, and we can say exactly where. Along the load line $I_C = (V_{CC} - V_{CE})/R_C$, so the power is
 
 $$P = V_{CE}\,\frac{V_{CC} - V_{CE}}{R_C}$$
 
@@ -211,7 +211,7 @@ and let the transistor waste the surplus.
 
 The base resistor follows from that. The drive voltage less the 0.7 V of the junction is across it, so $R_B = (V_\text{drive} - 0.7\,\text{V})/I_B$. Resistors come in standard values, and you round *down* to the nearest one, because a smaller resistor gives more base current and errs toward saturation.
 
-Then two checks before you're done. Can the pin source $I_B$? And is the dissipation $V_{CE(sat)} I_C$ comfortable for the package?
+Then two checks before you're done. Can the pin source $I_B$? And is the dissipation comfortable for the package? In saturation that's $V_{CE(sat)} I_C$ from the collector current plus $V_{BE} I_B$ from the base current, and with a forced β of 10 the second, $0.7\,\text{V} \times I_C/10$, is comparable with the first.
 
 :::example[Switching an LED from a 5 V pin]
 The circuit below drives a green LED (2.2 V) and a 330 Ω resistor from 5 V. The base is driven from a 5 V logic pin. Size $R_B$.
@@ -224,14 +224,14 @@ With a forced β of 10, the base current is $I_B = 8.2\,\text{mA}/10 = 0.82\,\te
 
 The base resistor has the 5 V of the pin less the 0.7 V of the junction across it, so $R_B = (5 - 0.7)/0.82\,\text{mA} = 5.2\,\text{k}\Omega$, which we round down to 4.7 kΩ.
 
-In the simulator, 4.7 kΩ gives $I_B = 0.91\,\text{mA}$, $I_C = 8.3\,\text{mA}$ and $V_{CE} = 0.065\,\text{V}$, so the transistor is saturated and dissipates only $0.065 \times 8.3\,\text{mA} = 0.54\,\text{mW}$.
+In the simulator, 4.7 kΩ gives $I_B = 0.91\,\text{mA}$, $I_C = 8.3\,\text{mA}$ and $V_{CE} = 0.065\,\text{V}$, so the transistor is saturated. It dissipates only $0.065\,\text{V} \times 8.3\,\text{mA} = 0.54\,\text{mW}$ between collector and emitter, but the base current adds $0.71\,\text{V} \times 0.91\,\text{mA} = 0.65\,\text{mW}$ (0.71 V is the simulator's $V_{BE}$ here), so the total is 1.2 mW.
 
 A 3.3 V pin has less voltage to spare and needs a smaller resistor, $R_B = 2.6\,\text{V}/0.82\,\text{mA} = 3.2\,\text{k}\Omega$. This time the nearest standard value, 3.3 kΩ, is slightly above, and I'd take it anyway: it gives 0.79 mA, a forced β of 10.4, and the 10 was never an exact number.
 :::
 
 ::widget{name="circuit-lab" circuit="npn-switch"}
 
-Close the base switch, and try a base resistor that's much too big first. With $R_B = 100\,\text{k}\Omega$ the LED is dim. The simulator shows $I_C = 4.3\,\text{mA}$ and $V_{CE} = 1.4\,\text{V}$, so the transistor is in its active region and dissipates 6.1 mW, more than ten times what it'll dissipate once it's saturated.
+Close the base switch, and try a base resistor that's much too big first. With $R_B = 100\,\text{k}\Omega$ the LED is dim. The simulator shows $I_C = 4.3\,\text{mA}$ and $V_{CE} = 1.4\,\text{V}$, so the transistor is in its active region and dissipates 6.2 mW, almost all of it $V_{CE} I_C$. That's about five times the 1.2 mW it dissipates once it's saturated at 4.7 kΩ.
 
 Lower $R_B$ to 47 kΩ. Now $V_{CE} = 0.17\,\text{V}$, so it's just saturated, and the LED looks fine. But the forced β is 88, and this design would fail with a part whose β was 70. Keep going down to 4.7 kΩ and notice that $I_C$ barely rises past 8 mA however hard you drive the base.
 
@@ -287,17 +287,17 @@ derived:
   pmid: vcc ^ 2 / (4 * rc) * 1000
   ratio: pmid / psat
 prompt: |
-  An NPN switch drives a ${{rc}}\,\Omega$ load from ${{vcc}}\,\text{V}$. When saturated it has $V_{CE} = {{vsat}}\,\text{V}$. How much power, in mW, does the transistor dissipate when saturated? (Then compare with the worst case, halfway along the load line.)
+  An NPN switch drives a ${{rc}}\,\Omega$ load from ${{vcc}}\,\text{V}$. When saturated it has $V_{CE} = {{vsat}}\,\text{V}$. How much power, in mW, does the transistor dissipate between collector and emitter when saturated? (Then compare with the worst case, halfway along the load line.)
 answer: psat
 unit: mW
 hints:
-  - The load sets the current, and the transistor's power is $V_{CE} I_C$.
+  - The load sets the current, and the power between collector and emitter is $V_{CE} I_C$.
 solution: |
-  The load has the supply less the saturation voltage across it, so $I_C = ({{vcc}} - {{vsat}})/{{rc}} = {{ic:3}}\,\text{A}$. The transistor's power is its own voltage times that current:
+  The load has the supply less the saturation voltage across it, so $I_C = ({{vcc}} - {{vsat}})/{{rc}} = {{ic:3}}\,\text{A}$. The power dissipated between collector and emitter is the saturation voltage times that current:
 
-  $$P_\text{sat} = V_{CE} I_C = {{vsat}} \times {{ic:3}} = {{psat:3}}\,\text{mW}$$
+  $$P_\text{sat} = V_{CE} I_C = {{vsat}}\,\text{V} \times {{ic:3}}\,\text{A} = {{psat:3}}\,\text{mW}$$
 
-  Now the comparison. Halfway along the load line, $V_{CE} = V_{CC}/2$ and $P = V_{CC}^2/4R_C = {{pmid:3}}\,\text{mW}$, about ${{ratio:2}}$ times more. So a switch that isn't fully driven runs hot.
+  Now the comparison. Halfway along the load line, $V_{CE} = V_{CC}/2$ and $P = V_{CC}^2/4R_C = {{pmid:3}}\,\text{mW}$, about ${{ratio:2}}$ times more. The base current adds its own $V_{BE} I_B$ to the saturated figure (about $0.07\,\text{V} \times I_C$ with a forced β of 10), which narrows the gap but doesn't close it. So a switch that isn't fully driven runs hot.
 ```
 
 ```problem
@@ -314,7 +314,7 @@ rubric:
   - In a low-side NPN switch the load current comes from the 12 V supply; the pin provides only the base current
   - With forced β ≈ 10 the base needs about 10 mA through roughly $(3.3 - 0.7)/10\,\text{mA} \approx 260\,\Omega$, which is at the pin's limit and makes a MOSFET attractive
 solution: |
-  The pin can produce only 3.3 V and at most a few tens of milliamps, so it can neither reach the lamp's voltage nor supply its current. Put an NPN transistor in as a low-side switch and the lamp's 100 mA comes from the 12 V supply, through the lamp and the collector, while the pin supplies only the base current. Saturating the transistor with a forced β of 10 takes about 10 mA, through $R_B \approx (3.3 - 0.7)/0.01 \approx 260\,\Omega$. That's right at a pin's limit, which is why a logic-level MOSFET, which needs no steady gate current, is usually the better choice.
+  The pin can produce only 3.3 V and at most a few tens of milliamps, so it can neither reach the load's voltage nor supply its current. Put an NPN transistor in as a low-side switch and the load's 100 mA comes from the 12 V supply, through the load and the collector, while the pin supplies only the base current. Saturating the transistor with a forced β of 10 takes about 10 mA, through $R_B \approx (3.3 - 0.7)/0.01 \approx 260\,\Omega$. That's right at a pin's limit, which is why a logic-level MOSFET, which needs no steady gate current, is usually the better choice.
 ```
 
 ## The emitter follower

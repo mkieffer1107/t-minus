@@ -39,11 +39,11 @@ Push on the two ends of something slender, a plastic ruler or a drinking straw, 
 
 There's something odd in that. If the rod is straight and you're pushing exactly along it, nothing is pushing it sideways, so why should it go sideways at all? The way to get hold of this is to ask a slightly different question. Suppose the rod has already bowed a little, for whatever reason. Does the load push it back straight, or can the load hold it there?
 
-Let's set that up. Take a column of length $L$ with pinned ends, meaning each end is held in position but is free to rotate, and squeeze it with a force $P$ along its axis. Say it has bowed sideways by a small amount $y(x)$, where $x$ is distance along the column. Now make the cut we made on every beam in [the last lesson](lesson:beams-bending), at some $x$, and look at one piece. The force $P$ still acts along the original straight line, but the cut face has moved a distance $y$ off that line. So $P$ has a lever arm $y$ about the cut, and the load itself has started to bend the column, with a moment
+Let's set that up. Take a column of length $L$ with pinned ends, meaning each end is held in position but is free to rotate, and squeeze it with a force $P$ along its axis. Say it has bowed sideways by a small amount $y(x)$, where $x$ is distance along the column. Now make the cut we made on every beam in [the beams lesson](lesson:beams-bending), at some $x$, and look at one piece. The force $P$ still acts along the original straight line, but the cut face has moved a distance $y$ off that line. So $P$ has a lever arm $y$ about the cut, and the load itself has started to bend the column, with a moment
 
 $$M = P\,y$$
 
-What does a moment do to a beam? It curves it. We found last time that the curvature is $\kappa = M/EI$, where $E$ is the material's modulus and $I$ the second moment of area of the cross-section, and that for small slopes the curvature is the second derivative of the deflection, $y''$. One thing needs care, and it's the sign. Where the column has bowed out to positive $y$, its shape is a hump that curves back toward the axis, so $y''$ is negative there. The moment and the curvature have opposite signs, and the beam equation picks up a minus:
+What does a moment do to a beam? It curves it. We found in the beams lesson that the curvature is $\kappa = M/EI$, where $E$ is the material's modulus and $I$ the second moment of area of the cross-section, and that for small slopes the curvature is the second derivative of the deflection, $y''$. One thing needs care, and it's the sign. Where the column has bowed out to positive $y$, its shape is a hump that curves back toward the axis, so $y''$ is negative there. The moment and the curvature have opposite signs, and the beam equation picks up a minus:
 
 $$EI\,y'' = -P\,y \qquad\Longleftrightarrow\qquad y'' + \frac{P}{EI}\,y = 0$$
 
@@ -110,11 +110,11 @@ I'll keep lengths in millimeters and $E$ in MPa, which is N/mm², so the load co
 
 $$P_{cr} = \frac{\pi^2 \times 69{,}000 \times 7.85\times10^5}{(2000)^2} = 1.34\times10^5\,\text{N} = 134\,\text{kN}$$
 
-The load that would crush it by yielding is the yield strength times the area, $P_y = \sigma_y A = 275 \times 628 = 173\,\text{kN}$.
+The load that would crush it by yielding is the yield strength times the area, $P_y = \sigma_y A = 275 \times 628 = 1.73\times10^5\,\text{N} = 173\,\text{kN}$.
 
 So buckling comes first, at $134\,\text{kN}$. The stress in the wall at that moment is $134{,}000/628 = 213\,\text{MPa}$, still below yield. The strut lets go with its material at about three-quarters of its strength.
 
-The stress formula agrees. For a thin tube $\rho_g^2 = I/A = r^2/2$, so $\rho_g = 35.4\,\text{mm}$, the slenderness ratio is $2000/35.4 = 56.6$, and $\pi^2 \times 69{,}000/56.6^2 = 213\,\text{MPa}$.
+The stress formula agrees. For a thin tube $\rho_g^2 = I/A = r^2/2$, so $\rho_g = 35.36\,\text{mm}$, the slenderness ratio is $2000/35.36 = 56.6$, and $\pi^2 \times 69{,}000/56.6^2 = 213\,\text{MPa}$.
 :::
 
 ```problem
@@ -193,7 +193,7 @@ solution: |
 
   Euler, with the ends pinned so that $K = 1$: $P_{cr} = \dfrac{\pi^2 \times 69{,}000 \times {{I:4}}}{({{L}}\times1000)^2}\,\text{N} = {{Pcr:4}}\,\text{kN}$.
 
-  Yield, the strength times the area: $P_y = 275 \times {{A:4}} = {{Py:4}}\,\text{kN}$.
+  Yield, the strength times the area: $P_y = 275 \times {{A:4}}\,\text{N} = {{Py:4}}\,\text{kN}$.
 
   Whichever is smaller is reached first, so the tube carries $P = {{Pf:4}}\,\text{kN}$. If $P_{cr}$ came out above $P_y$, the strut is short enough to crush. If it came out below, the strut is slender and it buckles.
 ```
@@ -246,9 +246,9 @@ The same minimum gives the size of the wrinkles. From $s = \sqrt{k/D}$ the prefe
 
 So the buckling stress is proportional to $E$ and to the thinness ratio $t/r$, and once again the yield strength isn't in it. A stronger alloy buys nothing here.
 
-Let's try it on the Falcon 9 first-stage tank, which has a wall about 4.7 mm thick on a radius of 1.83 m. That's $t/r = 4.7/1830 = 0.0026$, and for aluminum–lithium, with $E = 76\,\text{GPa}$,
+Let's try it on the Falcon 9 first-stage tank, which has a wall about 4.7 mm thick on a radius of 1.83 m. That's $t/r = 4.7/1830 = 0.00257$, and for aluminum–lithium, with $E = 76\,\text{GPa}$,
 
-$$\sigma_{cl} \approx 0.6 \times 76{,}000\,\text{MPa} \times 0.0026 \approx 117\,\text{MPa}$$
+$$\sigma_{cl} \approx 0.6 \times 76{,}000\,\text{MPa} \times 0.00257 \approx 117\,\text{MPa}$$
 
 The alloy's yield strength is about 550 MPa. So a smooth wall that thin would buckle at about a fifth of the stress the metal could otherwise carry. You might think of steel, since its $E$ is more than twice as high. But steel is also nearly three times as dense, and when we work it out per kilogram, at the end of the next section, it does no better.
 
@@ -327,9 +327,42 @@ solution: |
   Leave out $\gamma$ and you get the classical value for a perfect shell, ${{sc:4}}\,\text{MPa}$. The knockdown factor covers the gap between that and what real shells do.
 ```
 
+```problem
+id: thickness-for-buckling
+level: 3
+params:
+  N: {range: [200, 800], step: 50}
+  r: {range: [1.5, 3], step: 0.25}
+  g: {choice: [0.25, 0.3, 0.4]}
+derived:
+  ty: 1.25 * N * 1000 / 550e6 * 1000
+  tb: sqrt(1.4 * N * 1000 * r / (0.6 * g * 76e9)) * 1000
+  ratio: tb / ty
+prompt: |
+  An unpressurized smooth Al–Li cylinder ($E = 76\,\text{GPa}$, $\sigma_y = 550\,\text{MPa}$) of radius ${{r}}\,\text{m}$ carries an axial line load of ${{N}}\,\text{kN/m}$ (force per meter of circumference). Size the wall twice: once so that $1.25N/t \le \sigma_y$ (strength), and once so that $1.4N/t \le 0.6\gamma E\,t/r$ with $\gamma = {{g}}$ (buckling). How many times thicker must the buckling-sized wall be?
+answer: ratio
+tolerance: 0.03
+hints:
+  - Solve each condition for $t$. Strength gives $t_y = 1.25\,N/\sigma_y$. In the buckling condition $t$ is on both sides, so it gives $t_b^2 = 1.4\,N r/(0.6\gamma E)$.
+solution: |
+  Work in newtons, meters and pascals, and convert to millimeters at the end. For strength the stress $N/t$, with its factor of 1.25, has to stay under yield:
+
+  $$t_y = \frac{1.25 \times {{N}}\times10^3}{550\times10^6}\,\text{m} = {{ty:3}}\,\text{mm}$$
+
+  For buckling the allowable stress depends on $t$ too, so $t$ comes out under a square root:
+
+  $$t_b = \sqrt{\frac{1.4 \times {{N}}\times10^3 \times {{r}}}{0.6 \times {{g}} \times 76\times10^9}}\,\text{m} = {{tb:3}}\,\text{mm}$$
+
+  And the ratio of the two:
+
+  $$\frac{t_b}{t_y} = {{ratio:3}}$$
+
+  So buckling sets the thickness of this wall, and strength isn't close. Stiffeners, isogrid and pressure are all ways of closing that gap.
+```
+
 ## Why pressure helps
 
-Back to the can. Empty and open, it holds a person only until something touches it. Full and sealed, it carries more and doesn't care about the pencil. The drink itself hardly matters. What matters is the pressure inside, a few atmospheres in a fizzy drink, so pressure must stabilize a shell somehow. It does it in two ways, and they're of quite different kinds. One follows exactly from statics. The other is known from experiment.
+Back to the can. Empty and open, it holds a person only until something touches it. Full and sealed, it carries more and doesn't care about the pencil. The drink itself hardly matters. What matters is the pressure inside, a few atmospheres in a fizzy drink, so pressure must stabilize a shell somehow. It does it in two ways, of quite different kinds, and together they're called [[pressure-stabilization]]. One follows exactly from statics. The other is known from experiment.
 
 The exact one first. In [the last lesson](lesson:pressure-vessels) we found that pressure puts an axial stress $pr/2t$ in the wall of a closed tank, and that stress is a tension. Here that's a help, because buckling needs compression, and whatever compression the stack above puts into the wall has to cancel that tension before any is left over.
 
@@ -339,9 +372,9 @@ $$\sigma_{net} = \frac{P - p\,\pi r^2}{2\pi r t}$$
 
 Put in our Falcon 9 figures. At an illustrative $3.5\,\text{bar}$ the pressure force is $3.5\times10^5 \times \pi \times 1.83^2 = 3.7\,\text{MN}$, which is the weight of about 380 metric tons, held up by gas.
 
-Now take the $5\,\text{MN}$ load of the example above and put it on the real $4.7\,\text{mm}$ wall, whose cross-section $2\pi r t$ is $0.054\,\text{m}^2$. Unpressurized, a smooth wall that thin is asked for $5/0.054 = 92\,\text{MPa}$ and can give about 35, so it buckles. The pressure takes $3.7/0.054 = 68\,\text{MPa}$ of that away, and the net stress is only $92 - 68 = 24\,\text{MPa}$, comfortably under the estimate.
+Now take the $5\,\text{MN}$ load of the example above and put it on the real $4.7\,\text{mm}$ wall, whose cross-section $2\pi r t$ is $0.054\,\text{m}^2$. Unpressurized, a smooth wall that thin is asked for $5/0.054 = 93\,\text{MPa}$ and can give about 35, so it buckles. The pressure takes $3.7/0.054 = 69\,\text{MPa}$ of that away, and the net stress is only $93 - 69 = 24\,\text{MPa}$, comfortably under the estimate.
 
-The second effect is called [[pressure-stabilization]]. Besides carrying load, the pressure pushes outward on every dent in the wall and works against a dimple forming, and since dents and dimples are what the knockdown factor is about, $\gamma$ itself goes up. Tests show it rising toward 1 as the pressure increases, though never quite getting there. I'm not going to give you a formula for that. Any number for the gain should come from published design curves based on tests, never from an estimate.
+The second effect is the one known from experiment. Besides carrying load, the pressure pushes outward on every dent in the wall and works against a dimple forming, and since dents and dimples are what the knockdown factor is about, $\gamma$ itself goes up. Tests show it rising toward 1 as the pressure increases, though never quite getting there. I'm not going to give you a formula for that. Any number for the gain should come from published design curves based on tests, never from an estimate.
 
 Some tanks have been built to lean on this completely, with walls so thin that they can stand only when pressurized. The Atlas missile, the Centaur upper stage and similar "balloon" vehicles used stainless-steel skins reported to be around a millimeter thick or less, held rigid by the pressure inside and kept pressurized even when empty. The other side of that is a warning about every thin-walled stage: empty and unpressurized is when it's most fragile.
 
@@ -385,7 +418,7 @@ Look at $t_b = \sqrt{1.4 N r/(0.6\gamma E)}$ and at the picture behind it, a str
 ---
 
 1. Give the wrinkles less room. Stiffeners at a spacing $b$ cut the skin into small panels, and a wrinkle has to fit inside one. The buckling stress of a panel scales as $E(t/b)^2$, so halving the spacing makes each panel four times harder to buckle.
-2. Move material away from the skin, as we did for beams in the last lesson. Bending stiffness comes from material far from the middle of the wall, so a thin skin with deep ribs has far more of it per kilogram than a thick smooth one.
+2. Move material away from the skin, as we did for beams. Bending stiffness comes from material far from the middle of the wall, so a thin skin with deep ribs has far more of it per kilogram than a thick smooth one.
 3. Add pressure, which both takes away part of the compression and raises $\gamma$.
 :::
 
@@ -397,40 +430,7 @@ A third way is the sandwich panel, two thin skins bonded to a light core that ho
 
 One more piece of tank structure belongs here, though it saves mass in a different way. A common dome lets two tanks share one bulkhead. That saves the mass of a whole dome, and also the length of structure that would otherwise be needed to join two separate tanks. It has a price: the shared dome has to stand the pressure difference across it, in every case, including the one where one tank is empty and the other full.
 
-Stringers, isogrid and sandwich walls are all after the same thing, more bending stiffness for little more mass. It's what we found for the tube in the last lesson, done to a shell.
-
-```problem
-id: thickness-for-buckling
-level: 3
-params:
-  N: {range: [200, 800], step: 50}
-  r: {range: [1.5, 3], step: 0.25}
-  g: {choice: [0.25, 0.3, 0.4]}
-derived:
-  ty: 1.25 * N * 1000 / 550e6 * 1000
-  tb: sqrt(1.4 * N * 1000 * r / (0.6 * g * 76e9)) * 1000
-  ratio: tb / ty
-prompt: |
-  An unpressurized smooth Al–Li cylinder ($E = 76\,\text{GPa}$, $\sigma_y = 550\,\text{MPa}$) of radius ${{r}}\,\text{m}$ carries an axial line load of ${{N}}\,\text{kN/m}$ (force per meter of circumference). Size the wall twice: once so that $1.25N/t \le \sigma_y$ (strength), and once so that $1.4N/t \le 0.6\gamma E\,t/r$ with $\gamma = {{g}}$ (buckling). How many times thicker must the buckling-sized wall be?
-answer: ratio
-tolerance: 0.03
-hints:
-  - Solve each condition for $t$. Strength gives $t_y = 1.25\,N/\sigma_y$. In the buckling condition $t$ is on both sides, so it gives $t_b^2 = 1.4\,N r/(0.6\gamma E)$.
-solution: |
-  Work in newtons, meters and pascals, and convert to millimeters at the end. For strength the stress $N/t$, with its factor of 1.25, has to stay under yield:
-
-  $$t_y = \frac{1.25 \times {{N}}\times10^3}{550\times10^6}\,\text{m} = {{ty:3}}\,\text{mm}$$
-
-  For buckling the allowable stress depends on $t$ too, so $t$ comes out under a square root:
-
-  $$t_b = \sqrt{\frac{1.4 \times {{N}}\times10^3 \times {{r}}}{0.6 \times {{g}} \times 76\times10^9}}\,\text{m} = {{tb:3}}\,\text{mm}$$
-
-  And the ratio of the two:
-
-  $$\frac{t_b}{t_y} = {{ratio:3}}$$
-
-  So buckling sets the thickness of this wall, and strength isn't close. Stiffeners, isogrid and pressure are all ways of closing that gap.
-```
+Stringers, isogrid and sandwich walls are all after the same thing, more bending stiffness for little more mass. It's what we found for the tube in [the beams lesson](lesson:beams-bending), done to a shell.
 
 ```problem
 id: why-strong-alloy-fails
@@ -446,7 +446,7 @@ rubric:
   - A stronger alloy with a similar or higher $E$ does not help (titanium is stiffer than aluminum but also much denser, so mass is not saved)
   - Effective changes are thicker or stiffened skin (stringers, isogrid), a smaller radius, or internal pressure
 solution: |
-  Look at what's in the formula, $\sigma_{cr} \approx 0.6\gamma E\,t/r$: the modulus $E$ and the ratio $t/r$, and no yield strength anywhere. Strength doesn't come into it because the shell fails by losing its stability, with the material nowhere near overloaded. So a stronger alloy of similar stiffness buckles at the same stress. Titanium is stiffer than aluminum, which does help a wall of the same thickness, but it's also more than 60% denser, so that wall is heavier. Per kilogram titanium does worse than aluminum, because the mass of a smooth shell carrying a given load goes as $\rho/\sqrt{E}$.
+  Look at what's in the formula, $\sigma_{cr} \approx 0.6\gamma E\,t/r$: the modulus $E$ and the ratio $t/r$, and no yield strength anywhere. Strength doesn't come into it because the shell fails by losing its stability, with the material nowhere near overloaded. So a stronger alloy of similar stiffness buckles at the same stress. Take titanium in place of aluminum. It's stiffer, which does help a wall of the same thickness, but it's also more than 60% denser, so that wall is heavier. Per kilogram titanium does worse than aluminum, because the mass of a smooth shell carrying a given load goes as $\rho/\sqrt{E}$.
 
   What does work is a thicker wall or, better, stiffeners or isogrid, which add bending stiffness for little mass. A smaller radius helps, and so does keeping the shell pressurized.
 ```

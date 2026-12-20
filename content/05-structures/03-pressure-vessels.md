@@ -133,7 +133,7 @@ A designer usually has the question the other way round. The pressure and the ra
 
 $$t = \frac{p\,r}{\sigma_{allow}}$$
 
-The pressure is the [[meop]], the maximum expected operating pressure. It plays the part that limit load played in the [last lesson](lesson:stress-strain), and the stress comes from the same two factors of safety we met there: the wall mustn't yield at $1.25\,p_{MEOP}$, and it mustn't burst at $1.4\,p_{MEOP}$. Since the stress is proportional to the pressure, we can say the same thing about the stress at MEOP itself. It can't be more than $\sigma_y/1.25$, and it can't be more than $\sigma_u/1.4$, so $\sigma_{allow}$ is whichever of those two is lower. (Pressure-vessel standards often ask for somewhat more than this, so take the factors as representative.)
+The pressure is the [[meop|MEOP]], the maximum expected operating pressure. It plays the part that limit load played in the [lesson on stress and strain](lesson:stress-strain), and the stress comes from the same two factors of safety we met there: the wall mustn't yield at $1.25\,p_{MEOP}$, and it mustn't burst at $1.4\,p_{MEOP}$. Since the stress is proportional to the pressure, we can say the same thing about the stress at MEOP itself. It can't be more than $\sigma_y/1.25$, and it can't be more than $\sigma_u/1.4$, so $\sigma_{allow}$ is whichever of those two is lower. (Pressure-vessel standards often ask for somewhat more than this, so take the factors as representative.)
 
 The pressure at which the hoop stress reaches the ultimate strength is the [[burst-pressure]], and we get it by solving $\sigma_u = pr/t$ for $p$, so $p_{burst} = \sigma_u\,t/r$. And nobody flies a tank on the strength of a calculation alone. Each flight tank gets a [[proof-test]]: it's pumped up once to a pressure above MEOP, typically about 1.25 times, which a sound tank survives and a tank with a bad weld or a crack in it may not.
 
@@ -238,72 +238,12 @@ To get the volume in, remember that a sphere's volume is $V = \tfrac43\pi r^3$. 
 
 $$m_{sphere} = \frac{3}{2}\,\frac{\rho}{\sigma}\,pV$$
 
-So it's the same law with $\tfrac32$ in place of 2. A sphere saves a quarter of the metal, which is less than you might have hoped from a wall half as thick, because a sphere needs more radius, and so more area, to hold the same volume.
+So it's the same law with $\tfrac32$ in place of 2. A sphere saves a quarter of the metal, which is less than you might have hoped from a wall half as thick. That's because, at the same radius, a sphere has more wall for the volume it holds: its area $4\pi r^2$ is $3V/r$, where a cylinder's is $2\pi r L = 2V/r$.
 
 :::key[Tank mass]
 $$m_{tank} \approx k\,\frac{\rho}{\sigma_{allow}}\;pV, \qquad k = 2\ \text{(cylinder)},\ \ k = \tfrac32\ \text{(sphere)}$$
 
 Tank mass is proportional to the product of pressure and volume, and inversely proportional to the material's specific strength $\sigma_{allow}/\rho$, the working stress it can take per unit of density.
-:::
-
-## What the metal is worth
-
-Look first at the $pV$ in that formula. A pressure times a volume has the dimensions of an energy (pascals times cubic meters are joules), and it sets the scale of the energy stored in what the tank holds. So you can read the formula as a price: so many kilograms of tank for every joule of $pV$ contained.
-
-The property of the material that sets the price is $\sigma_{allow}/\rho$. It's called the [[specific-strength|specific strength]], and its units are joules per kilogram, as they'd have to be. Strong isn't enough for a tank wall, and light isn't enough either. What counts is how much stress the material carries for each unit of its density. Here are the materials this course uses, with the working stress worked out as above, the lower of $\sigma_y/1.25$ and $\sigma_u/1.4$ (these are typical values only):
-
-| Material | Working stress (MPa) | $\sigma_{allow}/\rho$ (kJ/kg) |
-|---|:--:|:--:|
-| Al–Li 2195 | 421 | 156 |
-| Ti-6Al-4V | 679 | 153 |
-| Stainless 304L, annealed | 168 | 21 |
-| Stainless 301, cold-rolled | 772 | 98 |
-| CFRP laminate | 429 | 268 |
-
-Check one against the formula. For Al–Li, $421\times10^6\,\text{Pa}$ divided by $2700\,\text{kg/m}^3$ is $156{,}000\,\text{J/kg}$, the 156 in the table.
-
-Titanium is much stronger than the aluminum alloy and much heavier, and the two come out almost level. Annealed stainless does badly, because it yields so early. But the same kind of steel strengthened by cold rolling is back in the running, and how these metals behave at cryogenic temperatures shifts the comparison again, which the [materials lesson](lesson:materials) goes into.
-
-The carbon-fiber laminate tops the table, and that's why bottles for high-pressure gas, such as helium at hundreds of bar, are so often built as a [[copv]], a composite overwrapped pressure vessel. It's a thin metal liner, there to keep the gas in, wound with carbon fiber that carries the load. The fibers themselves have ten times or more the specific strength of a structural metal.
-
-The figure below does this whole sizing for you. Set a pressure, a radius, a volume and a material, and it gives the wall thickness and the wall's mass. Try changing the radius with everything else held: the thickness moves and the mass doesn't, just as $2\,pV\rho/\sigma$ says.
-
-::widget{name="tank-sizing"}
-
-## Why pump-fed tanks are light
-
-Now let's put propellant in the tank, and ask the question that matters to a rocket: how heavy is the tank compared with what it carries?
-
-A typical pair of liquid propellants has an average density $\rho_{prop}$ of about $1000\,\text{kg/m}^3$, so a tank of volume $V$ holds a mass $\rho_{prop}V$ of propellant. Divide the tank mass $k\,pV\rho/\sigma$ by that, and the volume cancels:
-
-$$\frac{m_{tank}}{m_{prop}} = \frac{k\,pV\rho/\sigma}{\rho_{prop}V} = \frac{k\,p\,\rho}{\sigma\,\rho_{prop}}$$
-
-So the tank is a fixed fraction of its propellant, whatever its size, and the only thing in that fraction a designer is free to choose, once the metal is picked, is the pressure. Put in a cylinder of Al–Li ($k = 2$, $\rho = 2700\,\text{kg/m}^3$, $\sigma = 421\,\text{MPa}$) at $3.5\,\text{bar}$: that's $2 \times 3.5\times10^5 \times 2700/(421\times10^6 \times 1000) = 0.0045$. And since the fraction is proportional to the pressure, the others follow from it:
-
-| Tank pressure | Wall mass as a fraction of propellant mass |
-|:--:|:--:|
-| 3.5 bar | 0.45% |
-| 25 bar | 3% |
-| 300 bar | more than a third |
-
-At a few bar the wall is a rounding error. At 300 bar no stage could afford it.
-
-Which pressure you get depends on how the propellant is pushed into the engine, and this is the structural reason behind a choice that the [engine-cycles](lesson:engine-cycles) and [feed-system](lesson:turbopumps-feed) lessons come at from the engine's side. A pressure-fed engine has no pump. The only thing driving propellant into the combustion chamber is the pressure in the tank, so the tank has to sit above the chamber pressure plus everything lost in the feed lines on the way, and that typically means tens of bar. A pump-fed engine has a turbopump between the tank and the chamber to raise the pressure. Then the tank needs only a few bar, enough to keep the pump from cavitating and to stiffen the structure.
-
-Tank mass goes as $p$, so the pump-fed tanks are several times lighter, and on any large stage that saving more than pays for the pumps. Pressure feeding keeps its place where simplicity matters more than mass, in small stages and spacecraft thrusters. (And I've been kind to the pressure-fed system. It also has to carry the gas that keeps the tanks pressurized, and the COPV bottle that gas is stored in.)
-
-:::example[The wall of a Falcon 9 first stage]
-The first stage carries about $411\,\text{t}$ of propellant, at an average density of roughly $1020\,\text{kg/m}^3$ (that's kerosene at about 810 and liquid oxygen at about 1,140, mixed about 1 to 2.4 by mass; chilling them below their usual temperatures, as Falcon 9 does, raises it a few percent). Estimate the mass of its cylindrical wall, taking $r = 1.83\,\text{m}$, $t = 4.7\,\text{mm}$ and $\rho = 2700\,\text{kg/m}^3$.
-
----
-
-We need the area of the wall, and we aren't told the length of the tank. But we know how much it holds: the propellant volume is $V = 411{,}000/1020 \approx 400\,\text{m}^3$. For a cylinder $V = \pi r^2 L$, so the wall area $2\pi r L$ is the same thing as $2V/r$, and the length never has to be found:
-
-$$2\pi r L = \frac{2V}{r} = \frac{2 \times 400}{1.83} \approx 437\,\text{m}^2$$
-
-Area times thickness times density gives the mass, $437 \times 0.0047 \times 2700 \approx 5.5\,\text{t}$.
-
-The stage's dry mass is $25.6\,\text{t}$, so that's a fifth of it in the cylindrical wall alone, before the domes, the stiffeners and everything else. If the wall were only the 1.5 mm that the pressure asks for, it would weigh $1.8\,\text{t}$. Where the other 3.7 metric tons go is the subject of the buckling lesson.
 :::
 
 ```problem
@@ -359,6 +299,66 @@ solution: |
   The shortcut gives the same thing: $\tfrac32\,pV\rho/\sigma_{allow} = {{m:4}}\,\text{kg}$.
 ```
 
+## What the metal is worth
+
+Look first at the $pV$ in that formula. A pressure times a volume has the dimensions of an energy (pascals times cubic meters are joules), and it sets the scale of the energy stored in what the tank holds. So you can read the formula as a price: so many kilograms of tank for every joule of $pV$ contained.
+
+The property of the material that sets the price is $\sigma_{allow}/\rho$. It's called the [[specific-strength|specific strength]], and its units are joules per kilogram, as they'd have to be. Strong isn't enough for a tank wall, and light isn't enough either. What counts is how much stress the material carries for each unit of its density. Here are the materials this course uses, with the working stress worked out as above, the lower of $\sigma_y/1.25$ and $\sigma_u/1.4$ (these are typical values only):
+
+| Material | Working stress (MPa) | $\sigma_{allow}/\rho$ (kJ/kg) |
+|---|:--:|:--:|
+| Al–Li 2195 | 421 | 156 |
+| Ti-6Al-4V | 679 | 153 |
+| Stainless 304L, annealed | 168 | 21 |
+| Stainless 301, cold-rolled | 772 | 98 |
+| CFRP laminate | 429 | 268 |
+
+Check one against the formula. For Al–Li, $421\times10^6\,\text{Pa}$ divided by $2700\,\text{kg/m}^3$ is $156{,}000\,\text{J/kg}$, the 156 in the table.
+
+Titanium is much stronger than the aluminum alloy and much heavier, and the two come out almost level. Annealed stainless does badly, because it yields so early. But the same kind of steel strengthened by cold rolling is back in the running, and how these metals behave at cryogenic temperatures shifts the comparison again, which the [materials lesson](lesson:materials) goes into.
+
+The carbon-fiber laminate tops the table, and that's why bottles for high-pressure gas, such as helium at hundreds of bar, are so often built as a [[copv|COPV]], a composite overwrapped pressure vessel. It's a thin metal liner, there to keep the gas in, wound with carbon fiber that carries the load. The fibers themselves have ten times or more the specific strength of a structural metal.
+
+The figure below does this whole sizing for you. Set a pressure, a radius, a volume and a material, and it gives the wall thickness and the wall's mass. Try changing the radius with everything else held: the thickness moves and the mass doesn't, just as $2\,pV\rho/\sigma$ says.
+
+::widget{name="tank-sizing"}
+
+## Why pump-fed tanks are light
+
+Now let's put propellant in the tank, and ask the question that matters to a rocket: how heavy is the tank compared with what it carries?
+
+A typical pair of liquid propellants has an average density $\rho_{prop}$ of about $1000\,\text{kg/m}^3$, so a tank of volume $V$ holds a mass $\rho_{prop}V$ of propellant. Divide the tank mass $k\,pV\rho/\sigma$ by that, and the volume cancels:
+
+$$\frac{m_{tank}}{m_{prop}} = \frac{k\,pV\rho/\sigma}{\rho_{prop}V} = \frac{k\,p\,\rho}{\sigma\,\rho_{prop}}$$
+
+So the tank is a fixed fraction of its propellant, whatever its size, and the only thing in that fraction a designer is free to choose, once the metal is picked, is the pressure. Put in a cylinder of Al–Li ($k = 2$, $\rho = 2700\,\text{kg/m}^3$, $\sigma = 421\,\text{MPa}$) at $3.5\,\text{bar}$: that's $2 \times 3.5\times10^5 \times 2700/(421\times10^6 \times 1000) = 0.0045$. And since the fraction is proportional to the pressure, the others follow from it:
+
+| Tank pressure | Wall mass as a fraction of propellant mass |
+|:--:|:--:|
+| 3.5 bar | 0.45% |
+| 25 bar | 3% |
+| 300 bar | more than a third |
+
+At a few bar the wall is a rounding error. At 300 bar no stage could afford it.
+
+Which pressure you get depends on how the propellant is pushed into the engine, and this is the structural reason behind a choice that the [engine-cycles](lesson:engine-cycles) and [feed-system](lesson:turbopumps-feed) lessons come at from the engine's side. A pressure-fed engine has no pump. The only thing driving propellant into the combustion chamber is the pressure in the tank, so the tank has to sit above the chamber pressure plus everything lost in the feed lines on the way, and that typically means tens of bar. A pump-fed engine has a turbopump between the tank and the chamber to raise the pressure. Then the tank needs only a few bar, enough to keep the pump from cavitating and to stiffen the structure.
+
+Tank mass goes as $p$, so the pump-fed tanks are several times lighter, and on any large stage that saving more than pays for the pumps. Pressure feeding keeps its place where simplicity matters more than mass, in small stages and spacecraft thrusters. (And I've been kind to the pressure-fed system. It also has to carry the gas that keeps the tanks pressurized, and the COPV bottle that gas is stored in.)
+
+:::example[The wall of a Falcon 9 first stage]
+The first stage carries about $411\,\text{t}$ of propellant, at an average density of roughly $1020\,\text{kg/m}^3$ (that's kerosene at about 810 and liquid oxygen at about 1,140, mixed about 1 to 2.4 by mass; chilling them below their usual temperatures, as Falcon 9 does, raises it a few percent). Estimate the mass of its cylindrical wall, taking $r = 1.83\,\text{m}$, $t = 4.7\,\text{mm}$ and $\rho = 2700\,\text{kg/m}^3$.
+
+---
+
+We need the area of the wall, and we aren't told the length of the tank. But we know how much it holds: the propellant volume is $V = 411{,}000/1020 \approx 400\,\text{m}^3$. For a cylinder $V = \pi r^2 L$, so the wall area $2\pi r L$ is the same thing as $2V/r$, and the length never has to be found:
+
+$$2\pi r L = \frac{2V}{r} = \frac{2 \times 400}{1.83} \approx 437\,\text{m}^2$$
+
+Area times thickness times density gives the mass, $437 \times 0.0047 \times 2700 \approx 5.5\,\text{t}$.
+
+The stage's dry mass is $25.6\,\text{t}$, so that's a fifth of it in the cylindrical wall alone, before the domes, the stiffeners and everything else. If the wall were only the 1.5 mm that the pressure asks for, it would weigh $1.8\,\text{t}$. Where the other 3.7 metric tons go is the subject of the buckling lesson.
+:::
+
 ```problem
 id: pressure-fed-penalty
 type: self
@@ -369,11 +369,11 @@ prompts:
   - |
     Explain, in a few sentences, why a pressure-fed rocket stage carries heavier tanks than a pump-fed one of the same size.
 rubric:
-  - Tank wall mass is proportional to $pV$ for a given material, so about 20/3, roughly 7 times heavier
+  - Tank wall mass is proportional to $pV$ for a given material, so a tank at about 20 bar is about 20/3, roughly 7, times heavier than one at about 3 bar
   - A pressure-fed engine needs tank pressure above its chamber pressure plus feed losses, while pump-fed tanks only need enough for the pump inlet
   - (Bonus) Pressure-fed engines avoid turbopumps (simpler, fewer parts, easy restart), and pressurant gas storage adds further mass
 solution: |
-  For a fixed volume, material and shape, the wall mass is $m \approx k\,pV\rho/\sigma$, so it goes up in proportion to the tank pressure, and the pressure-fed tank is $20/3 \approx 7$ times heavier. The pressure has to be that high because the pressure-fed engine has no pump to raise it, so the tank itself has to supply the pressure at the injector inlet.
+  For a fixed volume, material and shape, the wall mass is $m \approx k\,pV\rho/\sigma$, so it goes up in proportion to the tank pressure, and a pressure-fed tank at about 20 bar is $20/3 \approx 7$ times heavier than a pump-fed one at about 3 bar. The pressure has to be that high because the pressure-fed engine has no pump to raise it, so the tank itself has to supply the pressure at the injector inlet.
 
   A pressure-fed design can still be the better choice at small scale, where the tanks are a small part of the vehicle and a turbopump would be a large, complicated and costly thing to add. Spacecraft engines and some small stages are pressure-fed for this reason.
 ```
@@ -412,7 +412,7 @@ solution: |
 ```
 
 :::recap
-- Cutting a cylinder gives a hoop stress $\sigma = pr/t$ and an axial stress $pr/2t$, half as large. A sphere has $pr/2t$ in every direction. All of it assumes a thin wall ($r/t \gg 10$).
+- Cutting a cylinder gives a hoop stress $\sigma = pr/t$ and an axial stress $pr/2t$, half as large. A sphere has $pr/2t$ in every direction. All of it assumes a thin wall ($r/t$ above about 10).
 - The wall thickness is $t = pr/\sigma_{allow}$, with $\sigma_{allow}$ the lower of yield/1.25 and ultimate/1.4 at the maximum expected operating pressure. The burst pressure is $\sigma_u t/r$.
 - Tank mass is $\approx 2\,pV\rho/\sigma$ for a cylinder and $1.5\,pV\rho/\sigma$ for a sphere. It depends on pressure × volume and on specific strength, not on the radius or proportions of the tank.
 - A pump-fed vehicle runs its tanks at a few bar and a pressure-fed one at tens of bar, so the pressure-fed tanks are several times heavier.

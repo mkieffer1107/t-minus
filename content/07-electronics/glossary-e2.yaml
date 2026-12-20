@@ -188,7 +188,7 @@
 
     $$H(j\omega) = \frac{1}{1 + j\omega RC}, \qquad |H| = \frac{1}{\sqrt{1 + (f/f_c)^2}}, \qquad \angle H = -\arctan\frac{f}{f_c}$$
 
-    Below $f_c$ the gain is about 1 (0 dB); at $f_c$ it is $1/\sqrt2$ (−3 dB) with −45° of phase; above $f_c$ it falls at 20 dB per decade, approaching −90° of lag. Low-pass filters are used for anti-aliasing before an ADC, for smoothing PWM and for removing sensor noise, always at the price of delay.
+    Below $f_c$ the gain is about 1 (0 dB); at $f_c$ it is $1/\sqrt2$ (−3 dB) with −45° of phase; above $f_c$ it falls at 20 dB per decade, approaching 90° of lag. Low-pass filters are used for anti-aliasing before an ADC, for smoothing PWM and for removing sensor noise, always at the price of delay.
   see: [high-pass-filter, cutoff-frequency, bode-plot]
 
 - id: high-pass-filter

@@ -36,6 +36,26 @@ The trouble starts when you ask how you know one will work. Each device fires on
 
 The other way is pneumatic. A latch is released and stored gas does the pushing, and the whole thing can be cycled on the ground as often as you like. According to public descriptions the Falcon 9 uses pneumatic pushers for both stage and fairing separation, which suits a vehicle that's meant to be reused and tested.
 
+```problem
+id: mech-self
+type: self
+level: 2
+prompts:
+  - |
+    The Falcon 9 separates its stages with pneumatic pushers, and many other vehicles use explosive bolts. Give two advantages and two disadvantages of pyrotechnic separation, and explain why the designer of a reusable vehicle might stay away from it. Then explain why a landing leg absorbs the landing with a crush core and not a spring, and what sets the stroke the core needs.
+  - |
+    Explain why a crush-core landing leg is preferred to a spring for absorbing the energy of a landing, and say what sets the stroke it needs. Then give two advantages and two disadvantages of pyrotechnic stage separation, and say why the designer of a reusable vehicle might use pneumatic pushers instead.
+rubric:
+  - Pyro advantages include light weight, compactness, speed and few moving parts to fail
+  - Pyro disadvantages include one-shot use, shock transmitted into the structure and electronics, and the inability to test the flight unit
+  - Reuse favors devices that can be tested and recycled; pneumatic ones can be
+  - A crush core dissipates the energy, so the stage does not rebound, and its stroke is set by the touchdown speed and the allowed deceleration
+solution: |
+  Pyrotechnic devices are small, light, fast and mechanically simple. But each one works once, it sends a shock of thousands of $g$ through the structure and electronics near it, and the unit that flies can't be fired in a test beforehand. On a reusable vehicle, where the idea is to test and inspect everything, a pneumatic release that can be cycled again and again is attractive, and it costs some mass and complexity.
+
+  A spring gives the energy back, so the stage can bounce or tip over. A crush core turns the kinetic energy into permanent deformation, at a nearly constant force. The stroke is $s = v^2/(2a)$, so it's set by the touchdown speed and the deceleration the structure can take, and the mass sets the force.
+```
+
 ## The push
 
 How hard do the pushers have to push? I'd treat the separation as an explosion in slow motion. While the pushers act, nothing outside the two stages pushes on them (I'm ignoring drag and whatever thrust is left in the engines, and I'll come back to those). So their total momentum can't change. Let's watch from the frame in which that total is zero, the one moving along with the stack just before release.
@@ -92,6 +112,7 @@ params:
   v: {range: [0.5, 3.0], step: 0.25}
 derived:
   v2: m1 / (m1 + m2) * v
+require: m2 > m1
 prompt: |
   A spent stage of ${{m1}}\,\text{t}$ is pushed off an upper stage of ${{m2}}\,\text{t}$, and the two end up separating at ${{v}}\,\text{m/s}$ relative to each other. No external forces act. How fast is the upper stage moving relative to the center of mass of the pair, in m/s?
 answer: v2
@@ -158,7 +179,7 @@ solution: |
 
 An ordinary separation leaves a problem behind once the push is over. With the booster's engines off, the upper stage is under little or no acceleration, and its propellant is floating loose in the tanks. The engine can't be lit until the liquid has settled over the pump inlets. That takes a small settling acceleration, supplied by what's called an ullage burn (the ullage is the gas space in the tank), and a wait while it does its work, and all that time the stage is coasting and losing speed to gravity.
 
-[[hot-staging]], which Starship uses, gets around this by lighting the upper stage's engines before separation, while the stage is still attached. Their own thrust keeps the propellant settled, so there's no coast and none of the gravity loss that goes with one.
+[[hot-staging|Hot staging]], which Starship uses, gets around this by lighting the upper stage's engines before separation, while the stage is still attached. Their own thrust keeps the propellant settled, so there's no coast and none of the gravity loss that goes with one.
 
 What it costs is that the top of the booster now has to survive a rocket exhaust pointed straight at it. Super Heavy carries a vented "hot-staging ring" on top, and its openings let the plume escape sideways so that it doesn't press on the booster's tank. Starship's hardware changes from one version to the next, so take this as the idea and not the specification.
 
@@ -298,25 +319,6 @@ solution: |
   $$M = 2F\times{{lev}} = {{Mt:3}}\ \text{kN\,m}$$
 
   The force goes in proportion to $q$, so the fins do very little at high altitude and take over as the air thickens, and that's when the engines are off and nothing else is steering.
-```
-
-```problem
-id: mech-self
-type: self
-level: 2
-prompts:
-  - |
-    The Falcon 9 separates its stages with pneumatic pushers, and many other vehicles use explosive bolts. Give two advantages and two disadvantages of pyrotechnic separation, and explain why the designer of a reusable vehicle might stay away from it.
-  - |
-    Explain why a crush-core landing leg is preferred to a spring for absorbing the energy of a landing, and say what sets the stroke it needs.
-rubric:
-  - Pyro advantages include light weight, compactness, speed and few moving parts to fail
-  - Pyro disadvantages include one-shot use, shock transmitted into the structure and electronics, and the inability to test the flight unit
-  - Reuse favors devices that can be tested and recycled; pneumatic ones can be (for the leg question, a crush core dissipates energy so the stage does not rebound, and the stroke is set by touchdown speed and allowed deceleration)
-solution: |
-  Pyrotechnic devices are small, light, fast and mechanically simple. But each one works once, it sends a shock of thousands of $g$ through the structure and electronics near it, and the unit that flies can't be fired in a test beforehand. On a reusable vehicle, where the idea is to test and inspect everything, a pneumatic release that can be cycled again and again is attractive, and it costs some mass and complexity.
-
-  A spring gives the energy back, so the stage can bounce or tip over. A crush core turns the kinetic energy into permanent deformation, at a nearly constant force. The stroke is $s = v^2/(2a)$, so it's set by the touchdown speed and the deceleration the structure can take, and the mass sets the force.
 ```
 
 :::recap

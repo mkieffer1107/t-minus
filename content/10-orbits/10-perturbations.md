@@ -28,7 +28,7 @@ notes: "dΩ/dt = −(3/2) J2 (R/p)² n cos i. SSO: +0.9856°/day. Critical incli
   Densities are order-of-magnitude, hedged."
 ---
 
-Left to itself, the International Space Station would come down. It loses something like 50 to 150 meters of altitude a day, depending on how active the Sun is, and every few weeks or months an engine burn lifts it back up. Nothing in the orbits we've drawn so far allows for that. The orbits of the [two-body problem](lesson:two-body-problem) are conics fixed in space, and a satellite on one would go round the same path for ever.
+Left to itself, the International Space Station would come down. It loses something like 50 to 150 meters of altitude a day, depending on how active the Sun is, and every few weeks or months an engine burn lifts it back up. Nothing in the orbits we've drawn so far allows for that. The orbits of the [two-body problem](lesson:two-body-problem) are conics fixed in space, and a satellite on one would go round the same path forever.
 
 The same Earth that drags the station down does something useful for weather and Earth-imaging satellites. It isn't quite round. It bulges at the equator, and the bulge slowly turns the planes of orbits round. At the right inclination the turning keeps pace with the Sun, and then every picture of a given place is taken at the same local time of day, all year.
 
@@ -67,7 +67,7 @@ prompts:
   - |
     Take two satellites, one at 400 km and one in geostationary orbit. For each, name the perturbation or perturbations that dominate, and say what each one does to the orbit over a few months.
   - |
-    In low orbit, air drag gives an acceleration about ten thousand times smaller than the one from the Earth's oblateness. Explain why drag is nevertheless the perturbation that ends a low satellite's life.
+    In low orbit, air drag gives an acceleration about ten thousand times smaller than the one from the Earth's oblateness. Explain why drag is nevertheless the perturbation that ends a low satellite's life. Then say which perturbations matter for a satellite in geostationary orbit, and what they do.
 rubric:
   - In LEO the oblateness ($J_2$) is the largest perturbation and turns the orbit plane (nodal regression) and the line of apsides; drag is small but drains energy steadily
   - Drag always opposes the motion, so it removes energy on every orbit and the semi-major axis shrinks until reentry; the other forces mostly rotate the orbit or make it oscillate without a net loss of energy
@@ -162,7 +162,7 @@ level: 1
 quick: true
 cases:
   - {body: Earth, mu: 398600, R: 6378, J2: 0.0010826}
-  - {body: Mars, mu: 42828, R: 3396, J2: 0.001956}
+  - {body: Mars, mu: 42830, R: 3396, J2: 0.001956}
 params:
   z: {range: [300, 1200], step: 50}
   i: {range: [20, 80], step: 1}
@@ -257,7 +257,7 @@ To do it properly, set $\dot\Omega$ equal to the Sun's rate in radians per secon
 
 $$\cos i = -\frac{\dot\Omega_\text{SSO}}{\tfrac32 J_2 (R/a)^2 n}, \qquad \dot\Omega_\text{SSO} = 1.991\times10^{-7}\,\text{rad/s}$$
 
-In the widget, pick an altitude and slide the inclination until the plane holds its angle to the Sun all year.
+In the figure below, pick an altitude and slide the inclination until the plane holds its angle to the Sun all year.
 
 ::widget{name="sun-sync-designer"}
 
@@ -268,7 +268,7 @@ What inclination makes a circular orbit at 700 km Sun-synchronous?
 
 Measured from the center, $a = 6378 + 700 = 7078\,\text{km}$, so with $\mu$ in km³/s² the mean motion is $n = \sqrt{398{,}600/7078^3} = 1.060\times10^{-3}\,\text{rad/s}$, and $(R/a)^2 = (6378/7078)^2 = 0.8120$. Then
 
-$$\cos i = -\frac{1.991\times10^{-7}}{1.5 \times 1.0826\times10^{-3} \times 0.8120 \times 1.060\times10^{-3}} = -0.1425 \quad\Longrightarrow\quad i = 98.2°$$
+$$\cos i = -\frac{1.991\times10^{-7}}{1.5 \times 1.0826\times10^{-3} \times 0.8120 \times 1.060\times10^{-3}} = -0.1424 \quad\Longrightarrow\quad i = 98.2°$$
 
 That's a degree further from polar than our guess at 400 km, as it should be: higher up the bulge's grip is weaker, so the orbit has to tilt further from 90° to get the same rate.
 
@@ -282,7 +282,7 @@ id: sso-inclination
 level: 2
 cases:
   - {body: Earth, mu: 398600, R: 6378, J2: 0.0010826, yr: 365.2422}
-  - {body: Mars, mu: 42828, R: 3396, J2: 0.001956, yr: 686.98}
+  - {body: Mars, mu: 42830, R: 3396, J2: 0.001956, yr: 686.98}
 params:
   z: {range: [250, 1000], step: 50}
 derived:
@@ -343,7 +343,7 @@ The orbit shrinks, and since $v = \sqrt{\mu/a}$, the satellite **speeds up**. It
 
 In SI units $\dot a$ comes out in meters per second: $(\text{kg/m}^3)(\text{m}^2/\text{s})/(\text{kg/m}^2) = \text{m/s}$. Denser air, or a smaller $\beta$, means faster decay.
 
-This [[orbital-decay]] feeds on itself: a lower orbit meets denser air and sinks faster still, and the last few hundred kilometers go in days. The hard part is $\rho$. Above 200 km the density depends on the Sun's ultraviolet output: that light heats the thin upper air, and a hotter upper atmosphere swells and puts more air at a given height. So the density there follows the Sun's 11-year cycle, changing about tenfold, and jumps during solar storms. Rough values for the middle of the cycle are:
+This [[orbital-decay]] feeds on itself: a lower orbit meets denser air and sinks faster still, and the last hundred kilometers or so go in days. The hard part is $\rho$. Above 200 km the density depends on the Sun's ultraviolet output: that light heats the thin upper air, and a hotter upper atmosphere swells and puts more air at a given height. So the density there follows the Sun's 11-year cycle, changing about tenfold, and jumps during solar storms. Rough values for the middle of the cycle are:
 
 | Altitude (km) | 300 | 400 | 500 | 600 | 800 |
 |---|:--:|:--:|:--:|:--:|:--:|
@@ -364,7 +364,7 @@ after multiplying by 86,400 seconds in a day. That's inside the 50 to 150 meters
 
 $$a_D = \frac{\rho v^2}{2\beta} = \frac{3\times10^{-12} \times 7669^2}{2 \times 150} = 5.9\times10^{-7}\,\text{m/s}^2$$
 
-That's tiny, but it never stops, and over a year ($3.16\times10^7\,\text{s}$) it adds up to about $19\,\text{m/s}$. Visiting cargo ships do these reboosts, a few meters per second at a time.
+That's tiny, but it never stops, and over a year ($3.16\times10^7\,\text{s}$) it adds up to about $19\,\text{m/s}$. Visiting cargo ships do these reboosts, about a meter per second at a time.
 :::
 
 Holding an orbit against a slow drift with small, regular burns is called [[station-keeping]]. Satellites in the large low-orbit constellations do it almost continuously, with electric thrusters. GEO satellites do it all their working lives, mostly against the tilt from the Moon and the Sun, and a GEO satellite is usually retired when its station-keeping propellant runs out.
@@ -444,7 +444,7 @@ solution: |
 
   $$a_D = \frac{\rho v^2}{2\beta} = \frac{ {{rho:e1}} \times {{v:4}}^2}{2 \times {{beta}} } = {{aD:e3}}\,\text{m/s}^2$$
 
-  To hold altitude the engines have to cancel that, on average, the whole time. Over ${{yrs}}$ year(s) that's $\Delta v = a_D \times {{yrs}} \times 3.156\times10^7\,\text{s} = {{dv:3}}\,\text{m/s}$. That's small for a year's flying, but at solar maximum the density, and the cost with it, can be several times higher.
+  To hold altitude the engines have to cancel that, on average, the whole time. Over ${{yrs}}$ year(s) that's $\Delta v = a_D \times {{yrs}} \times 3.156\times10^7\,\text{s} = {{dv:3}}\,\text{m/s}$. At solar maximum the density, and the cost with it, can be several times higher.
 ```
 
 :::recap

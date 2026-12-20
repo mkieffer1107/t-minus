@@ -188,14 +188,14 @@ And when I said this was the hot part cooling, I meant it exactly. A component c
 
 ::widget{name="circuit-lab" circuit="rc-charge"}
 
-Try it. The simulator starts with switch S1 connecting C1 to ground, so the capacitor is empty. Click S1 (or untick "Switch to ground") and C1 is connected to the 5 V battery through R1 = 10 kΩ. With C1 = 100 µF the time constant is $\tau = 1\,\text{s}$. On the scope you should see $V_C$ reach about 3.16 V after one second, which is 63% of 5 V, and 4.97 V after five, while the current starts at 0.5 mA and decays with the same time constant. Hover over C1 to read its values, then flip S1 back and watch the discharge.
+Try it. The simulator starts with switch S1 connecting C1 to ground, so the capacitor is empty. Click S1 (or untick "Switch to ground (discharge)") and C1 is connected to the 5 V battery through R1 = 10 kΩ. With C1 = 100 µF the time constant is $\tau = 1\,\text{s}$. On the scope you should see $V_C$ reach about 3.16 V after one second, which is 63% of 5 V, and 4.97 V after five, while the current starts at 0.5 mA and decays with the same time constant. Hover over C1 to read its values, then flip S1 back and watch the discharge.
 
 :::example[A power-on delay]
 Many boards hold a chip in reset for a moment after power arrives, so the supply has time to settle first. In a simple version of this, the chip's reset input is fed through $R = 47\,\text{k}\Omega$ from the 3.3 V rail, with $C = 1\,\mu\text{F}$ from that input to ground. The chip leaves reset when the input passes $0.7 \times 3.3\,\text{V}$. How long is the delay?
 
 ---
 
-Let's guess first. The chip wakes up when the capacitor is 70% of the way to the rail. We know 63% takes one time constant, and 70% isn't much further, so the delay should be a bit more than one $\tau$. The time constant is $\tau = RC = 47{,}000 \times 1\times10^{-6} = 47\,\text{ms}$.
+Let's guess first. The chip wakes up when the capacitor is 70% of the way to the rail. We know 63% takes one time constant, and 70% isn't much further, so the delay should be a bit more than one $\tau$. The time constant is $\tau = RC = 47{,}000\,\Omega \times 1\times10^{-6}\,\text{F} = 47\,\text{ms}$.
 
 Now we need the charging curve the other way round: we know the voltage and want the time. Write the threshold as a fraction of the rail, $v = f\,V_B$ with $f = 0.7$, and put it into $v = V_B(1 - e^{-t/\tau})$. The $V_B$ divides out of both sides. Then get the exponential alone, take the logarithm of both sides and multiply by $-\tau$, which turns $-\ln(1 - f)$ into $\ln\frac{1}{1-f}$:
 
@@ -313,7 +313,7 @@ hint: Use $E = \tfrac12 CV^2$, with $C$ in farads.
 solution: |
   Put the capacitance in farads and the energy comes out in joules, which we then read as millijoules:
 
-  $$E = \tfrac12 C V^2 = \tfrac12 \times {{C}}\times10^{-6} \times {{V}}^2 = {{E:3}}\,\text{mJ}$$
+  $$E = \tfrac12 C V^2 = \tfrac12 \times {{C}}\times10^{-6}\,\text{F} \times ({{V}}\,\text{V})^2 = {{E:3}}\,\text{mJ}$$
 
   Because of the square, doubling the voltage would quadruple the energy.
 ```
@@ -372,7 +372,7 @@ solution: |
 
   During the dropout the capacitor is on its own, discharging through that resistor from $V_0 = 5.0\,\text{V}$, so $v = V_0\,e^{-t/R_LC}$. The smallest capacitor that works is the one that has just reached $V_{min}$ when the dropout ends at $t = t_h$. Set $V_{min} = V_0\,e^{-t_h/R_LC}$, take the logarithm of both sides to get $t_h/(R_LC) = \ln(V_0/V_{min})$, and solve for $C$:
 
-  $$C = \frac{t_h}{R_L \ln(V_0/V_{min})} = \frac{ {{th}}\times10^{-3} }{ {{RL:4}} \times \ln(5/{{Vmin}}) } = \frac{ {{th}}\times10^{-3} }{ {{RL:4}} \times {{lr:3}} } = {{Cuf:3}}\,\mu\text{F}$$
+  $$C = \frac{t_h}{R_L \ln(V_0/V_{min})} = \frac{ {{th}}\times10^{-3}\,\text{s} }{ {{RL:4}}\,\Omega \times \ln(5/{{Vmin}}) } = \frac{ {{th}}\times10^{-3}\,\text{s} }{ {{RL:4}}\,\Omega \times {{lr:3}} } = {{Cuf:3}}\,\mu\text{F}$$
 
   Compare the constant-current rule, $C \approx I\,\Delta t/\Delta V = {{I0}}\,\text{mA} \times {{th}}\,\text{ms} / {{dV:2}}\,\text{V}$, which gives ${{Capprox:3}}\,\mu\text{F}$. It's close, and it errs slightly on the safe side, because a resistor draws a little less current as the voltage falls. In practice we'd pick the next standard value up and add margin for the capacitor's −20% tolerance.
 ```
@@ -391,7 +391,7 @@ rubric:
   - The local capacitor supplies the spike's charge, so the pin voltage barely moves ($\Delta V = Q/C$)
   - The capacitor only helps if the path between it and the pin is short; at the connector it is as far away as the supply
 solution: |
-  A decoupling capacitor is a local reservoir of charge. A chip draws its supply current in nanosecond spikes at every clock edge, and a long trace back to the power input can't deliver changes of current that fast. A capacitor right at the pin supplies the spike's charge from a few millimeters away, so the pin voltage barely moves ($\Delta V = Q/C$, about 10 mV for a 1 nC spike from 100 nF). Put the capacitors at the connector and they're as far from the chip as the supply itself, so they do nothing for the spikes. The bulk capacitor there only looks after the slow changes.
+  A decoupling capacitor is a local reservoir of charge. A chip draws its supply current in nanosecond spikes at every clock edge, and a long trace back to the power input can't deliver changes of current that fast. A capacitor right at the pin supplies the spike's charge from a few millimeters away, so the pin voltage barely moves ($\Delta V = Q/C$, about 10 mV for a 1 nC spike from 100 nF). Put the capacitors at the connector and they're as far from the chip as the supply itself, so they do nothing for the spikes. A bulk capacitor at the power input only looks after the slow changes.
 ```
 
 :::recap

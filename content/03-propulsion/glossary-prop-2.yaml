@@ -40,7 +40,7 @@
   short: |
     A fuel and oxidizer that ignite spontaneously on contact, such as nitrogen tetroxide with hydrazine or MMH. They need no igniter and can be stored for years at room temperature, but they are highly toxic.
   long: |
-    Typical pairs are N₂O₄ (NTO) with MMH, UDMH or Aerozine-50, giving a vacuum $I_{sp}$ of around 300 to 330 s. Their reliability and storability make them the usual choice for spacecraft thrusters and for engines in space that must restart many times after months or years. Their toxicity and carcinogenicity make handling them on the ground slow and expensive.
+    Typical pairs are N₂O₄ (NTO) with MMH, UDMH or Aerozine-50, giving a vacuum $I_{sp}$ of about 310 to 330 s. Their reliability and storability make them the usual choice for spacecraft thrusters and for engines in space that must restart many times after months or years. Their toxicity and carcinogenicity make handling them on the ground slow and expensive.
   see: [cryogenic-propellant, mixture-ratio]
 
 - id: cryogenic-propellant
@@ -60,7 +60,7 @@
   short: |
     A mixture with more fuel than the stoichiometric ratio, that is, an O/F below the stoichiometric value. All liquid engines run fuel-rich, because the lighter products raise the exhaust velocity and the cooler gas is easier on the metal.
   long: |
-    Making the mixture fuel-rich lowers the mean molar mass of the exhaust (leftover H₂ and CO in place of H₂O and CO₂) faster than it lowers the flame temperature, so $\sqrt{T_c/M}$ and $I_{sp}$ rise until the mixture becomes very rich. Fuel-rich gas is also chemically reducing, which protects copper chamber walls and turbine blades. Very fuel-rich gas (O/F well below 1) drives the turbines of gas-generator and fuel-rich staged-combustion engines.
+    Making the mixture fuel-rich lowers the mean molar mass of the exhaust (leftover H₂ and CO in place of H₂O and CO₂) faster than it lowers the flame temperature, so $\sqrt{T_c/\mathcal{M}}$ and $I_{sp}$ rise until the mixture becomes very rich. Fuel-rich gas is also chemically reducing, which protects copper chamber walls and turbine blades. Very fuel-rich gas (O/F well below 1) drives the turbines of gas-generator and fuel-rich staged-combustion engines.
   see: [mixture-ratio, stoichiometric-ratio, preburner]
 
 - id: coking
@@ -96,7 +96,7 @@
   aka: [GG cycle]
   kind: term
   short: |
-    An open engine cycle in which a few percent of the propellant is burned very fuel-rich in a small gas generator to drive the turbopump, and the turbine exhaust is dumped overboard. It is simple and costs a few percent of I_sp. The F-1, J-2, Vulcain 2 and Merlin use it.
+    An open engine cycle in which a few percent of the propellant is burned very fuel-rich in a small gas generator to drive the turbopump, and the turbine exhaust is dumped overboard. It is simple and costs a few percent of $I_{sp}$. The F-1, J-2, Vulcain 2 and Merlin use it.
   long: |
     The dumped gas leaves at low pressure and temperature and contributes little thrust, so the engine's $I_{sp}$ is the flow-weighted mean $(1-f)I_{main} + f I_{gg}$. The turbine loop is largely independent of the main chamber, which simplifies development and starting.
   see: [engine-cycle, staged-combustion-cycle]
@@ -116,7 +116,7 @@
   aka: [FFSC]
   kind: term
   short: |
-    A staged-combustion cycle with two preburners: a fuel-rich one that takes all the fuel and drives the fuel pump, and an oxygen-rich one that takes all the oxygen and drives the oxygen pump. Raptor is the first engine of this kind to fly.
+    A staged-combustion cycle with two preburners: a fuel-rich one that takes nearly all the fuel and drives the fuel pump, and an oxygen-rich one that takes nearly all the oxygen and drives the oxygen pump. The small remainder of each burns in the other preburner. Raptor is the first engine of this kind to fly.
   long: |
     Because all the propellant passes through a turbine, each turbine can run cooler for the same power. Each turbopump handles a single propellant, which removes the hazardous seal between fuel-rich gas and liquid oxygen, and both propellants reach the main injector as hot gas, which mixes and burns well. The price is two hot-gas systems and the metallurgy needed for oxygen-rich gas.
   see: [staged-combustion-cycle, preburner, raptor-engine]
@@ -184,7 +184,7 @@
   short: |
     Pressurizing a propellant tank with its own propellant: a little is tapped after the pump, vaporized and warmed on the engine, and fed back to the tank as gas. The Space Shuttle's external tank and Starship use it.
   long: |
-    It avoids a separate supply of helium and the high-pressure bottles that hold it. The gas is heavier per unit volume than helium ($m = pVM/R_uT$), but warming it reduces the penalty, and for a vehicle returning from Mars it removes the need for helium altogether.
+    It avoids a separate supply of helium and the high-pressure bottles that hold it. The gas is heavier per unit volume than helium ($m = pV\mathcal{M}/(R_u T)$), but warming it reduces the penalty, and for a vehicle returning from Mars it removes the need for helium altogether.
   see: [ullage, net-positive-suction-head]
 
 - id: combustion-instability
@@ -236,7 +236,7 @@
   term: film cooling
   kind: method
   short: |
-    Protecting a chamber or nozzle wall by injecting a layer of cooler fluid, usually extra fuel or turbine exhaust, along its surface, so that the hot core gas does not touch it directly. It costs a little I_sp.
+    Protecting a chamber or nozzle wall by injecting a layer of cooler fluid, usually extra fuel or turbine exhaust, along its surface, so that the hot core gas does not touch it directly. It costs a little $I_{sp}$.
   long: |
     It is often used together with [[regenerative-cooling]] at the throat, where the heat flux peaks. The film propellant burns incompletely, typically costing a percent or two of $I_{sp}$. The F-1 ducted the exhaust of its gas generator along its nozzle extension as a film.
   see: [regenerative-cooling, ablative-cooling]

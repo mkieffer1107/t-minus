@@ -36,7 +36,7 @@ Look up a rocket engine and near the top of its datasheet there's a number in se
 
 | Engine | Used on | Burns | The number (in vacuum) |
 |---|---|---|:--:|
-| RL10 | Centaur and Delta IV upper stages | hydrogen and oxygen | about 465 s |
+| RL10 | Centaur and Delta IV upper stages | hydrogen and oxygen | about 450 s on Centaur, 465 s on Delta IV |
 | RS-25 | Space Shuttle | hydrogen and oxygen | 452 s |
 | RD-180 | Atlas V first stage | kerosene and oxygen | 338 s |
 | Merlin 1D | Falcon 9 first stage | kerosene and oxygen | 311 s |
@@ -51,7 +51,7 @@ That makes the table a little strange. The two hydrogen engines are well ahead o
 
 Start with what we'd actually want to know about an engine. Most of a rocket is propellant, and every kilogram of it has to be carried up from the pad, so the question that matters is how much push we get out of each kilogram.
 
-We worked that out in [where thrust comes from](lesson:thrust). The push an engine gives over a burn is the [[total-impulse]], thrust times time, and each kilogram of propellant is worth $v_e$ newton-seconds of it. It doesn't matter whether the engine spends the kilogram in one second at high thrust or over a minute at low thrust. To see why, say the engine burns $\dot m$ kilograms every second. Its thrust is $\dot m\,v_e$. One kilogram, used up at $\dot m$ kilograms a second, is gone after $1\,\text{kg}/\dot m$ seconds (at 4 kg/s, a quarter of a second). So the impulse from that kilogram is
+What we found in [where thrust comes from](lesson:thrust), that an engine's thrust is $F = \dot m\,v_e$, is all we need to answer it. The push an engine gives over a burn is the [[total-impulse]], thrust times time, and each kilogram of propellant is worth $v_e$ newton-seconds of it. It doesn't matter whether the engine spends the kilogram in one second at high thrust or over a minute at low thrust. To see why, say the engine burns $\dot m$ kilograms every second. Its thrust is $\dot m\,v_e$. One kilogram, used up at $\dot m$ kilograms a second, is gone after $1\,\text{kg}/\dot m$ seconds (at 4 kg/s, a quarter of a second). So the impulse from that kilogram is
 
 $$\underbrace{\dot m\,v_e}_{\text{thrust}} \times \underbrace{\frac{1\,\text{kg}}{\dot m}}_{\text{how long it lasts}} = v_e \times 1\,\text{kg}$$
 
@@ -180,7 +180,7 @@ prompts:
 answer: isp
 unit: s
 hints:
-  - The propellant burned is the difference between the two weighings.
+  - The propellant burned is the difference between the two masses.
   - $I_{sp}$ is total impulse divided by the weight of propellant burned, $m_p\,g_0$. Put the impulse in N·s.
 solution: |
   The propellant burned is $m_p = {{mb}} - {{mc}} = {{mp}}\,\text{kg}$. Then
@@ -314,9 +314,9 @@ A check on the idea: a [[cold-gas-thruster]] has no chemistry at all, only nitro
 
 With no reaction, the only energy on hand is the heat the gas already holds, $c_pT$ per kilogram (the tank pressure is what lets a nozzle get at it). At 293 K,
 
-$$c_pT \approx 1{,}040 \times 293 \approx 0.30\,\text{MJ/kg}$$
+$$c_pT \approx 1{,}040 \times 293 \approx 0.305\,\text{MJ/kg}$$
 
-less than a fortieth of hydrogen-oxygen. So $v \le \sqrt{2 \times 0.30\times10^6} \approx 780\,\text{m/s}$, and $I_{sp} \le 780/9.81 \approx 80\,\text{s}$. Real nitrogen thrusters give about 70 s.
+less than a fortieth of hydrogen-oxygen. So $v \le \sqrt{2 \times 0.305\times10^6} \approx 780\,\text{m/s}$, and $I_{sp} \le 780/9.81 \approx 80\,\text{s}$. Real nitrogen thrusters give about 70 s.
 :::
 
 ```problem
@@ -363,7 +363,7 @@ To see why that matters, look at how much heat a kilogram of hot gas holds. It's
 
 $$c_p = \frac{\gamma}{\gamma - 1}\,\frac{R_u}{\mathcal{M}}$$
 
-where $R_u$ is the universal gas constant, $\mathcal{M}$ the molar mass, and $\gamma$ a number a little above 1 that depends on how complicated the molecules are (1.4 for nitrogen at room temperature, about 1.2 for hot rocket exhaust). Check it on nitrogen: $3.5 \times 8.314/0.028 \approx 1{,}040\,\text{J/(kg·K)}$, the value we just used. The $1/\mathcal{M}$ is counting. A kilogram of light molecules is more molecules than a kilogram of heavy ones, and each molecule carries its share of the heat. If the nozzle turns a similar fraction of that heat into speed, then $\tfrac12 v_e^2 \propto c_p T_c$, and
+where $R_u$ is the universal gas constant, $\mathcal{M}$ the molar mass, and $\gamma$ a number a little above 1 that depends on how complicated the molecules are (1.4 for nitrogen at room temperature, about 1.2 for hot rocket exhaust). Check it on nitrogen: $3.5 \times 8.314/0.028 \approx 1{,}040\,\text{J/(kg·K)}$, the value we used for the cold-gas thruster. The $1/\mathcal{M}$ is counting. A kilogram of light molecules is more molecules than a kilogram of heavy ones, and each molecule carries its share of the heat. If the nozzle turns a similar fraction of that heat into speed, then $\tfrac12 v_e^2 \propto c_p T_c$, and
 
 $$v_e \propto \sqrt{\frac{T_c}{\mathcal{M}}}$$
 
@@ -385,21 +385,21 @@ One step up is a [[monopropellant]]: a single liquid that comes apart, releasing
 
 Most engines are bipropellant: they keep a fuel and an oxidizer in separate tanks and bring them together in the chamber. Launch vehicles burn the cryogenic kind, liquid oxygen with kerosene, methane or hydrogen. Liquid oxygen has to be kept at about 90 K and boils away if you leave it, which is fine for a rocket filled in the hours before launch and no good for a spacecraft that has to fire its engine years later.
 
-For that there's the storable kind: nitrogen tetroxide with a fuel from the hydrazine family, such as monomethylhydrazine. Both stay liquid at room temperature for years, and the pair is [[hypergolic-propellant|hypergolic]], which means the two ignite the moment they touch, with no igniter to fail. They're also toxic and corrosive, and they give about 310 to 330 s in vacuum. The Apollo lunar module's ascent engine used such a pair (it had to light, since there was no other way off the Moon), and so do the Proton launcher, the Space Shuttle's orbital maneuvering engines and most spacecraft with a main engine.
+For that there's the storable kind: nitrogen tetroxide with a fuel from the hydrazine family, such as monomethylhydrazine. Both stay liquid at room temperature for years, and the pair is [[hypergolic-propellant|hypergolic]], which means the two ignite the moment they touch, with no igniter to fail. They're also toxic and corrosive, and they give about 310 to 330 s in vacuum. The Apollo lunar module's ascent engine used such a pair (it had to light, since there was no other way off the Moon), and so have the Proton launcher, the Space Shuttle's orbital maneuvering engines and most spacecraft with a main engine.
 
 A solid motor goes the other way and mixes fuel and oxidizer in advance, casting them into the case as a rubbery solid. The Space Shuttle's boosters were about 70% ammonium perchlorate, which is the oxidizer, 16% aluminum powder as the fuel, and a polymer binder that holds the mixture together and burns as well. They gave 242 s at sea level and 268 s in vacuum. Part of the shortfall is that there's less energy in each kilogram than in the liquids. Part is the aluminum: it burns to aluminum oxide, which leaves the nozzle as tiny particles instead of gas and weighs the exhaust down. What a solid gives in return is a lot of thrust from a dense, compact charge that needs no pumps. [Solid and hybrid motors](lesson:solid-hybrid) has the details.
 
-Electric thrusters are different in kind. Their energy doesn't come from the propellant at all but from solar panels, and the propellant is only mass to be thrown. So the ceiling we worked out doesn't apply, and they reach 1,500 to 4,000 s. The price is thrust, as the last section explains.
+Electric thrusters are different in kind. Their energy doesn't come from the propellant at all but from solar panels, and the propellant is only mass to be thrown. So the ceiling we worked out doesn't apply, and they reach 1,500 to 4,000 s. The price is thrust, as the last section of this lesson explains.
 
 | Family | $I_{sp}$ sea level (s) | $I_{sp}$ vacuum (s) | [Bulk density](term:bulk-density) (kg/m³) | Examples |
 |---|:--:|:--:|:--:|---|
 | Cold gas (nitrogen) | n/a | ≈ 70 | low (compressed gas) | attitude thrusters |
 | Monopropellant (hydrazine) | n/a | 220–235 | ≈ 1,000 | satellites, Curiosity's descent stage |
-| Solid (aluminized composite) | 240–270 | 265–290 | ≈ 1,800 | Shuttle SRB (242 / 268) |
+| Solid (aluminized composite) | 240–270 | 265–295 | ≈ 1,800 | Shuttle SRB (242 / 268) |
 | Storable hypergolic | ≈ 290 | 310–330 | ≈ 1,200 | upper stages, spacecraft |
 | Kerosene / oxygen ("kerolox") | 280–310 | 310–350 | ≈ 1,020 | Merlin (282 / 311), RD-180 (311 / 338) |
 | Methane / oxygen ("methalox") | ≈ 330 | 350–380 | ≈ 830 | Raptor (≈ 327 / 350) |
-| Hydrogen / oxygen ("hydrolox") | 310–370 | 420–465 | ≈ 360 | RS-25 (366 / 452), RL10 (≈ 465) |
+| Hydrogen / oxygen ("hydrolox") | 310–370 | 420–465 | ≈ 360 | RS-25 (366 / 452), RL10 (≈ 450–465) |
 | Electric (ion, Hall) | n/a | 1,500–4,000 | n/a | spacecraft only |
 
 All of these figures are approximate, and the vacuum ones depend a lot on nozzle size. The column to watch is the density.
@@ -436,7 +436,7 @@ Both guesses hold: hydrogen needs 40% less propellant *mass* and 70% more *volum
 
 There's a way to fold the density into a single figure, called the [[density-impulse]]. Multiply $I_{sp}$ by the bulk density, $I_{sp}\,\rho_\text{bulk}$, and you get impulse per cubic meter of tank instead of per kilogram of propellant. It's usually quoted with the density as a multiple of water's, the specific gravity. On this measure the table nearly turns upside down:
 
-| Propellant | $I_{sp}$ (s) | Specific gravity | Density impulse |
+| Propellant | $I_{sp}$ (s) | Specific gravity | Density impulse (s) |
 |---|:--:|:--:|:--:|
 | Solid | 270 | 1.8 | ≈ 490 |
 | Kerolox (vacuum) | 311 | 1.02 | ≈ 320 |
@@ -494,7 +494,7 @@ derived:
 prompt: |
   A stage carries ${{mp}}\,\text{t}$ of {{name}} at an oxidizer-to-fuel mass ratio of ${{of}}$. Liquid oxygen has a density of $1{,}141\,\text{kg/m}^3$ and the fuel ${{rf}}\,\text{kg/m}^3$. What total tank volume does the propellant occupy? (Ignore ullage and insulation.)
 answer: V
-unit: m^3
+unit: m³
 hints:
   - Split the propellant mass into oxidizer and fuel using the mixture ratio; the oxidizer is the fraction $\text{O/F}/(1+\text{O/F})$.
   - The volume of each is its mass divided by its density. Add the two.
@@ -506,6 +506,39 @@ solution: |
   $$V = {{V:4}}\,\text{m}^3$$
 
   As a check, that's a bulk density of ${{mp}}\,\text{t} / {{V:4}}\,\text{m}^3 = {{rb:4}}\,\text{kg/m}^3$, which you can compare with the table.
+```
+
+```problem
+id: fixed-volume
+level: 3
+params:
+  V: {range: [40, 160], step: 10}
+  ms: {range: [4, 12], step: 0.5}
+  ml: {range: [2, 10], step: 0.5}
+derived:
+  mk: 1.02 * V
+  mh: 0.36 * V
+  vk: 340 * g0
+  vh: 450 * g0
+  dvk: vk * ln((mk + ms + ml) / (ms + ml))
+  dvh: vh * ln((mh + ms + ml) / (ms + ml))
+  diff: dvk - dvh
+require: diff > 200
+prompt: |
+  A stage has tanks with a total volume of ${{V}}\,\text{m}^3$, a dry mass of ${{ms}}\,\text{t}$ and a payload of ${{ml}}\,\text{t}$. It can be filled with kerolox (bulk density $1{,}020\,\text{kg/m}^3$, $I_{sp} = 340\,\text{s}$) or with hydrolox ($360\,\text{kg/m}^3$, $I_{sp} = 450\,\text{s}$). Assume the dry mass is the same in both cases. By how much does the kerolox version's $\Delta v$ exceed the hydrolox version's?
+answer: diff
+unit: m/s
+hints:
+  - The tanks fix the *volume*, so the propellant mass is the bulk density times the volume.
+  - Work out each version's mass ratio and $\Delta v$ separately.
+solution: |
+  This time the tanks are fixed, so the propellant mass is whatever fits: $1.02 \times {{V}} = {{mk:4}}\,\text{t}$ of kerolox or $0.36 \times {{V}} = {{mh:4}}\,\text{t}$ of hydrolox. The burnout mass is ${{ms}} + {{ml}}\,\text{t}$ either way. Now the rocket equation for each:
+
+  **Kerolox.** $\Delta v = 340 \times 9.807 \times \ln\dfrac{ {{mk:4}} + {{ms}} + {{ml}} }{ {{ms}} + {{ml}} } = {{dvk:4}}\,\text{m/s}$
+
+  **Hydrolox.** $\Delta v = 450 \times 9.807 \times \ln\dfrac{ {{mh:4}} + {{ms}} + {{ml}} }{ {{ms}} + {{ml}} } = {{dvh:4}}\,\text{m/s}$
+
+  So kerolox wins by ${{diff:4}}\,\text{m/s}$. With the *volume* fixed, hydrogen's 32% higher $I_{sp}$ can't make up for carrying barely a third of the propellant mass, which is what the density impulse measures.
 ```
 
 ## Thrust versus efficiency
@@ -563,10 +596,10 @@ prompts:
   - |
     A colleague proposes replacing a first stage's kerosene engines with hydrogen engines "because the $I_{sp}$ is 40% higher". Give two reasons from this lesson why that may not improve the rocket.
 rubric:
-  - At fixed power, thrust falls as exhaust velocity rises ($F = 2P/v_e$); an ion engine's thrust is far below its vehicle's weight
-  - A launch needs thrust greater than weight; in orbit there is no such requirement and a long, gentle push is acceptable
-  - In the hydrogen case, low bulk density means much larger, heavier tanks and a wider vehicle; dense propellants suit first stages
-  - (Bonus) A first stage works partly at sea level, where its $I_{sp}$ advantage is smaller than the vacuum figures suggest
+  - For the ion-engine question, at fixed power thrust falls as exhaust velocity rises ($F = 2P/v_e$); an ion engine's thrust is far below its vehicle's weight
+  - For the ion-engine question, a launch needs thrust greater than weight; in orbit there is no such requirement and a long, gentle push is acceptable
+  - For the hydrogen question, low bulk density means much larger, heavier tanks and a wider vehicle; dense propellants suit first stages
+  - (Bonus, for the hydrogen question) A first stage works partly at sea level, where its $I_{sp}$ advantage is smaller than the vacuum figures suggest
 solution: |
   **Ion engine.** Jet power is $\tfrac12 F v_e$, and an ion engine's power comes from solar panels, which supply kilowatts. At $v_e \approx 30\,\text{km/s}$ that gives a thrust of a fraction of a newton, far below the weight of any vehicle, so it can't leave the ground. In orbit there's no weight to hold up, and a small thrust kept up for months builds a large $\Delta v$ from very little propellant.
 
@@ -577,39 +610,6 @@ solution: |
 - $I_{sp} = F/(\dot m\,g_0) = v_e/g_0$, in seconds in any units: how long propellant can hold up its own weight.
 - It's measured with a load cell and flow meters, or for a solid by weighing and integrating the thrust. Sea-level figures are lower than vacuum ones by $p_a A_e/(\dot m g_0)$.
 - The ceiling is $v = \sqrt{2q}$, $q$ the energy per kilogram: about 520 s for hydrogen-oxygen, 450 for methane or kerosene. Real engines get half to three quarters of it into the jet; $v_e \propto \sqrt{T_c/\mathcal{M}}$ favors hot, light exhaust.
-- Families: cold gas ≈ 70 s, hydrazine monopropellant ≈ 230, solids ≈ 270, storable hypergolics ≈ 320, kerolox ≈ 310–350, methalox ≈ 350–380, hydrolox ≈ 450, electric 1,500–4,000.
+- Families: cold gas ≈ 70 s, hydrazine monopropellant ≈ 230, solids ≈ 265–295, storable hypergolics ≈ 320, kerolox ≈ 310–350, methalox ≈ 350–380, hydrolox ≈ 450, electric 1,500–4,000.
 - Bulk density pulls the other way: hydrogen needs about three times the tank volume, so dense propellants suit first stages. At fixed power, $F = 2P/v_e$.
 :::
-
-```problem
-id: fixed-volume
-level: 3
-params:
-  V: {range: [40, 160], step: 10}
-  ms: {range: [4, 12], step: 0.5}
-  ml: {range: [2, 10], step: 0.5}
-derived:
-  mk: 1.02 * V
-  mh: 0.36 * V
-  vk: 340 * g0
-  vh: 450 * g0
-  dvk: vk * ln((mk + ms + ml) / (ms + ml))
-  dvh: vh * ln((mh + ms + ml) / (ms + ml))
-  diff: dvk - dvh
-require: diff > 200
-prompt: |
-  A stage has tanks with a total volume of ${{V}}\,\text{m}^3$, a dry mass of ${{ms}}\,\text{t}$ and a ${{ml}}\,\text{t}$ payload. It can be filled with kerolox (bulk density $1{,}020\,\text{kg/m}^3$, $I_{sp} = 340\,\text{s}$) or with hydrolox ($360\,\text{kg/m}^3$, $I_{sp} = 450\,\text{s}$). Assume the dry mass is the same in both cases. By how much does the kerolox version's $\Delta v$ exceed the hydrolox version's?
-answer: diff
-unit: m/s
-hints:
-  - The tanks fix the *volume*, so the propellant mass is the bulk density times the volume.
-  - Work out each version's mass ratio and $\Delta v$ separately.
-solution: |
-  This time the tanks are fixed, so the propellant mass is whatever fits: $1.02 \times {{V}} = {{mk:4}}\,\text{t}$ of kerolox or $0.36 \times {{V}} = {{mh:4}}\,\text{t}$ of hydrolox. The burnout mass is ${{ms}} + {{ml}}\,\text{t}$ either way. Now the rocket equation for each:
-
-  **Kerolox.** $\Delta v = 340 \times 9.807 \times \ln\dfrac{ {{mk:4}} + {{ms}} + {{ml}} }{ {{ms}} + {{ml}} } = {{dvk:4}}\,\text{m/s}$
-
-  **Hydrolox.** $\Delta v = 450 \times 9.807 \times \ln\dfrac{ {{mh:4}} + {{ms}} + {{ml}} }{ {{ms}} + {{ml}} } = {{dvh:4}}\,\text{m/s}$
-
-  So kerolox wins by ${{diff:4}}\,\text{m/s}$. With the *volume* fixed, hydrogen's 32% higher $I_{sp}$ can't make up for carrying barely a third of the propellant mass, which is what the density impulse measures.
-```

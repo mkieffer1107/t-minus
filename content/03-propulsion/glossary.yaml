@@ -14,7 +14,7 @@
 
     **What it assumes.** No external forces during the burn (no gravity, no drag) and a constant exhaust velocity. Real ascents subtract [[gravity-loss]] and [[drag-loss]] from this ideal value.
 
-    **Inverted form.** $m_0/m_f = e^{\Delta v/v_e}$: each additional $v_e$ of velocity change multiplies the required [[mass-ratio]] by $e \approx 2.72$. This exponential is the reason launch vehicles are 85 to 95% propellant by mass, and the reason they are built in stages.
+    **Inverted form.** $m_0/m_f = e^{\Delta v/v_e}$: each additional $v_e$ of velocity change multiplies the required [[mass-ratio]] by $e \approx 2.72$. This exponential is the reason launch vehicles are 86 to 95% propellant by mass, and the reason they are built in stages.
   see: [delta-v, mass-ratio, specific-impulse, staging]
 
 - id: delta-v

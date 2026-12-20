@@ -90,14 +90,13 @@ id: launch-azimuth
 level: 1
 quick: true
 cases:
-  - {site: Cape Canaveral, lat: 28.5}
-  - {site: Kourou, lat: 5.2}
-  - {site: Vandenberg, lat: 34.7}
-  - {site: Baikonur, lat: 45.9}
-  - {site: Plesetsk, lat: 62.9}
+  - {site: Cape Canaveral, lat: 28.5, imin: 31.5, imax: 57}
+  - {site: Kourou, lat: 5.2, imin: 30, imax: 85}
+  - {site: Baikonur, lat: 45.9, imin: 51.6, imax: 71}
+  - {site: Plesetsk, lat: 62.9, imin: 66, imax: 83}
 params:
   i: {range: [30, 85], step: 0.5}
-require: i > lat + 3
+require: [i >= imin, i <= imax]
 derived:
   sb: cosd(i) / cosd(lat)
   beta: asind(sb)
@@ -164,12 +163,13 @@ It hinders. Vandenberg's pad moves east at $465\cos 34.7° \approx 380\,\text{m/
 id: ground-relative-speed
 level: 2
 cases:
-  - {site: Cape Canaveral, lat: 28.5}
-  - {site: Baikonur, lat: 45.9}
-  - {site: Tanegashima, lat: 30.4}
+  - {site: Cape Canaveral, lat: 28.5, imin: 50, imax: 57}
+  - {site: Kourou, lat: 5.2, imin: 50, imax: 70}
+  - {site: Baikonur, lat: 45.9, imin: 52, imax: 70}
 params:
   i: {range: [50, 70], step: 1}
   z: {range: [200, 500], step: 50}
+require: [i >= imin, i <= imax]
 derived:
   v: sqrt(398600 / (6378 + z))
   beta: asind(cosd(i) / cosd(lat))
@@ -270,7 +270,7 @@ derived:
   v: sqrt(398600 / (6378 + z))
   dv: 1000 * 2 * v * sind(th / 2)
 prompt: |
-  A rendezvous mission to a ${{z}}\,\text{km}$ circular orbit inclined at ${{i}}°$ is launched ${{late}}$ minutes after its instantaneous window. The Earth turns $0.2507°$ per minute, so the vehicle's orbit has the right inclination but a node shifted by that amount for each minute of delay. What plane change, in m/s, would correct this in orbit? ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6378\,\text{km}$.)
+  A rendezvous mission to a ${{z}}\,\text{km}$ circular orbit inclined at ${{i}}°$ is launched ${{late}}\,\text{min}$ after its instantaneous window. The Earth turns $0.2507°$ per minute, so the vehicle's orbit has the right inclination but a node shifted by that amount for each minute of delay. What plane change, in m/s, would correct this in orbit? ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6378\,\text{km}$.)
 answer: dv
 unit: m/s
 hints:
@@ -346,10 +346,10 @@ prompts:
     Give one advantage and one disadvantage of direct ascent compared with a parking orbit, and say which you would choose for a lunar mission, and why.
 rubric:
   - A parking orbit lets the transfer burn be made at a chosen point (for example over the equator, or at the right point for a lunar or planetary departure), independently of the launch time
-  - For GTO, burning at the equator places the apogee on the equator, where the combined plane change and circularization is cheapest
+  - So a parking orbit is the usual choice wherever the place of the burn matters, as it does for GTO (a burn over the equator puts the apogee on the equator, where the combined plane change and circularization is cheapest) and for a lunar mission (the trans-lunar burn goes where the Moon's position demands, and the window widens)
   - "Costs: an upper-stage restart, propellant boil-off and settling losses, and more mission time; direct ascent avoids these but ties the burn location and the window to the launch time"
 solution: |
-  From the Cape the ascent ends at about 28° N. If the vehicle burned straight into GTO there, the perigee of the transfer orbit would sit away from the equator, and so would the apogee on the opposite side. Then the satellite couldn't fold its plane change into the apogee burn at a node. If it coasts in a parking orbit to the equator crossing first, perigee and apogee both land on the line of nodes, and the apogee burn can take out the inclination at the cheapest point.
+  What a parking orbit buys is the freedom to make the next burn where it ought to be. For a geostationary satellite launched from the Cape, the ascent ends at about 28° N. If the vehicle burned straight into GTO there, the perigee of the transfer orbit would sit away from the equator, and so would the apogee on the opposite side. Then the satellite couldn't fold its plane change into the apogee burn at a node. If it coasts in a parking orbit to the equator crossing first, perigee and apogee both land on the line of nodes, and the apogee burn can take out the inclination at the cheapest point.
 
   The price is a restartable upper stage, some propellant lost to boil-off and settling, and extra time. Direct ascent avoids those costs but ties where the burn happens to when the rocket launched. For a lunar mission I'd take the parking orbit: it widens the launch window and lets the trans-lunar burn be made exactly where the geometry wants it.
 ```

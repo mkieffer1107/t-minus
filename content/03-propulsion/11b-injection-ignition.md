@@ -79,7 +79,7 @@ The $L^*$ an engine needs isn't something anyone derives. The ranges in the book
 | Liquid oxygen and liquid hydrogen | 0.75 to 1.0 |
 | Nitrogen tetroxide and a hydrazine fuel | 0.75 to 0.9 |
 
-These are the usual textbook figures (Sutton's table is where most people find them), and they're a place to start. Why not make every chamber long and be safe? Because every centimeter of chamber costs something. A longer one weighs more and has more hot wall to cool, so a designer picks an $L^*$ near the short end and finds out on the test stand whether it was enough.
+These are the usual textbook figures, and they're a place to start. Why not make every chamber long and be safe? Because every centimeter of chamber costs something. A longer one weighs more and has more hot wall to cool, so a designer picks an $L^*$ near the short end and finds out on the test stand whether it was enough.
 
 :::example[Sizing a chamber]
 Our engine burns $\dot m = 300\,\text{kg/s}$ at $p_c = 97\,\text{bar}$ with $c^* = 1{,}770\,\text{m/s}$, and we want $L^* = 1.1\,\text{m}$ in a cylindrical chamber $0.45\,\text{m}$ across. How long is the cylinder? Ignore the volume of the converging part.
@@ -202,7 +202,7 @@ The element has to deliver the engine's mixture ratio, so $\dot m_o = r\,\dot m_
 
 $$\sin\alpha_o = \frac{\dot m_f}{\dot m_o}\,\frac{v_f}{v_o}\,\sin\alpha_f = \frac{1}{r}\sqrt{\frac{\rho_o}{\rho_f}}\;\sin\alpha_f$$
 
-For kerosene and oxygen at $r = 2.36$, $\sqrt{1{,}141/810} = 1.19$, so the factor is $1.19/2.36 = 0.50$. Aim the fuel jet at $30^\circ$ and the oxidizer jet must come in at $\sin^{-1}(0.50 \times 0.5) = 14.6^\circ$, much closer to the axis, because it carries about twice the momentum. The same equation for the flow, $\dot m = C_d A\sqrt{2\rho\,\Delta p_{inj}}$, sizes the holes: at equal $C_d$ and $\Delta p_{inj}$ the areas are in the ratio $A_o/A_f = r\sqrt{\rho_f/\rho_o} = 2.36 \times 0.84 = 2.0$, so the oxidizer hole has twice the area of the fuel hole.
+For kerosene and oxygen at $r = 2.36$, $\sqrt{1{,}141/810} = 1.187$, so the factor is $1.187/2.36 = 0.503$. Aim the fuel jet at $30^\circ$ and the oxidizer jet must come in at $\sin^{-1}(0.503 \times 0.5) = 14.6^\circ$, much closer to the axis, because it carries about twice the momentum. The same equation for the flow, $\dot m = C_d A\sqrt{2\rho\,\Delta p_{inj}}$, sizes the holes: at equal $C_d$ and $\Delta p_{inj}$ the areas are in the ratio $A_o/A_f = r\sqrt{\rho_f/\rho_o} = 2.36 \times 0.84 = 2.0$, so the oxidizer hole has twice the area of the fuel hole.
 
 ```problem
 id: doublet-angle
@@ -411,7 +411,7 @@ Try a methane engine at $r = 3.6$, and take a generous case where a tenth of the
 - Drops of a few tens of micrometers at most, since their lifetime goes as $d_0^2$.
 - The jets of each element balanced, so its spray goes down the chamber and not into the wall.
 - A fuel-rich outer ring or a fuel film for the wall, paid for with a percent or two of $I_{sp}$.
-- Proven stable on the test stand, with bombs, before it flies (next section).
+- Proven stable on the test stand, with bombs, before it flies (the next two sections).
 :::
 
 ```problem
@@ -467,7 +467,7 @@ The same kind of loop, with slower parts, gives the low-frequency instability ca
 
 ## Keeping a chamber quiet
 
-High-frequency instability does its damage at the wall. In [engine cooling](lesson:engine-cooling) we found that most of the temperature drop from flame to coolant happens across a thin layer of slow gas against the wall, 84% of it in that lesson's example. A strong wave drives gas back and forth along the wall and scrapes that layer thin, and the heat flux into the wall goes up by a large factor. The F-1's program manager described instability burning through the chamber in milliseconds.
+High-frequency instability does its damage at the wall. In [engine cooling](lesson:engine-cooling) we'll find that most of the temperature drop from flame to coolant happens across a thin layer of slow gas against the wall, 84% of it in that lesson's example. A strong wave drives gas back and forth along the wall and scrapes that layer thin, and the heat flux into the wall goes up by a large factor. The F-1's program manager described instability burning through the chamber in milliseconds.
 
 So what can be done? For chugging, the answer from the turbopump lesson is a stiff injector. The manifold pressure is held by the pumps, so a rise $\delta p_c$ in the chamber changes the flow by
 
@@ -551,9 +551,9 @@ There are two times you might see a rocket engine's flame turn green, and they m
 
 The first is at ignition. The boron in TEA-TEB burns green, so a kerosene engine lit that way shows a green flash in its first instant. That's the igniter doing its job, and it's over almost at once.
 
-The second is in the middle of a burn or near its end, and it means copper is burning. Most regeneratively cooled chambers are lined with copper alloys, because copper conducts heat so well ([engine cooling](lesson:engine-cooling)), and copper colors a flame green, which you may have seen in a flame test in a chemistry lab. Green in the exhaust late in a burn usually means metal from the engine, most likely the chamber wall, is going out of the nozzle.
+The second is in the middle of a burn or near its end, and it means copper is burning. Most [[regenerative-cooling|regeneratively cooled]] chambers are lined with copper alloys, because copper conducts heat so well ([engine cooling](lesson:engine-cooling)), and copper colors a flame green, which you may have seen in a flame test in a chemistry lab. Green in the exhaust late in a burn usually means metal from the engine, most likely the chamber wall, is going out of the nozzle.
 
-How does an engine get there? Follow the fuel. In a [[regenerative-cooling|regeneratively cooled]] engine the fuel, on its way to the injector, runs through channels in the chamber wall and carries away the heat coming through it. Now suppose the fuel supply starts to fail, with a tank running nearly dry or the pressure that pushes fuel into the pumps falling away, while the oxygen keeps coming. Three things go wrong at once, and all of them land on the wall. Less fuel flows through the cooling channels, so the same heat flux has less coolant to carry it, and the copper gets hotter. The mixture ratio climbs: with the oxygen flow held, a 10% fall in fuel takes a methane engine from $r = 3.6$ to $3.6/0.9 = 4.0$ overall, stoichiometric, and the core, which runs at $r/(1 - f)$ and so already leaner than the overall figure, goes past stoichiometric into oxygen-rich gas. And the fuel-rich layer at the wall thins out and goes, since there's no fuel to spare for it.
+How does an engine get there? Follow the fuel. In a regeneratively cooled engine the fuel, on its way to the injector, runs through channels in the chamber wall and carries away the heat coming through it. Now suppose the fuel supply starts to fail, with a tank running nearly dry or the pressure that pushes fuel into the pumps falling away, while the oxygen keeps coming. Three things go wrong at once, and all of them land on the wall. Less fuel flows through the cooling channels, so the same heat flux has less coolant to carry it, and the copper gets hotter. The mixture ratio climbs: with the oxygen flow held, a 10% fall in fuel takes a methane engine from $r = 3.6$ to $3.6/0.9 = 4.0$ overall, stoichiometric, and the core, which runs at $r/(1 - f)$ and so already leaner than the overall figure, goes past stoichiometric into oxygen-rich gas. And the fuel-rich layer at the wall thins out and goes, since there's no fuel to spare for it.
 
 You might expect the main problem to be a hotter flame. It isn't, at least not in the core. The equilibrium figures we used in the [combustion](lesson:combustion) lesson give methane and oxygen a flame temperature of about 3,678 K at a mixture ratio of 3.6 and 3,675 K at 4.0, the same to within the accuracy of the calculation, because dissociation flattens the peak. What changes is the gas next to the wall. It's normally far on the fuel-rich side, much cooler than the core and short of oxygen. As the fuel goes, it heads toward the temperature of the stoichiometric core, and it carries free oxygen to a hotter copper wall with less cooling behind it. The combustion lesson's rule was that a copper wall exposed to hot oxygen will burn, and this is that rule happening.
 
@@ -567,14 +567,13 @@ prompts:
   - |
     Two videos show green in a rocket engine's exhaust: one in the first instant of a kerosene engine's ignition, the other late in a methane engine's landing burn as its fuel runs low. Explain what each probably means, and why only one of them is a sign of trouble.
 rubric:
-  - A green flash at ignition is the boron in TEA-TEB burning; it is normal and brief
-  - Green late in a burn means copper from the chamber liner is burning
+  - Green late in a burn means copper from the chamber liner is burning (unlike the brief, normal green flash of TEA-TEB's boron at ignition)
   - With the fuel flow falling and the oxygen still coming, the mixture ratio rises toward and past stoichiometric, the regenerative channels get less coolant, and the fuel-rich layer at the wall disappears
   - The core temperature hardly changes near stoichiometric; the danger is a hotter, oxidizing gas at a less-cooled copper wall, and copper burns in hot oxygen
 solution: |
-  A green flash in the first instant of a kerosene engine's start is the igniter: TEA-TEB ignites on contact with oxygen, and its boron burns green. It's normal, and it's over at once.
+  Green late in a burn is copper. The fuel cools the copper liner on its way to the injector, so when the fuel supply falters while the oxygen keeps coming, the channels get less coolant and the wall heats up. The mixture ratio rises, a methane engine going from 3.6 toward and past its stoichiometric 4.0, and the fuel-rich layer that normally protects the wall disappears. The core flame is hardly hotter, since the flame temperature is nearly flat around stoichiometric. But the gas at the wall changes from cool and fuel-rich to hot and oxidizing, it reaches copper that is less well cooled than before, and copper burns in hot oxygen. The green is the wall going out of the nozzle, and it's a sign of serious trouble.
 
-  Green late in a burn is copper. The fuel cools the copper liner on its way to the injector, so when the fuel supply falters while the oxygen keeps coming, the channels get less coolant and the wall heats up. The mixture ratio rises, a methane engine going from 3.6 toward and past its stoichiometric 4.0, and the fuel-rich layer that normally protects the wall disappears. The core flame is hardly hotter, since the flame temperature is nearly flat around stoichiometric. But the gas at the wall changes from cool and fuel-rich to hot and oxidizing, it reaches copper that is less well cooled than before, and copper burns in hot oxygen. The green is the wall going out of the nozzle.
+  Green in the first instant of a start means something else entirely. In a kerosene engine lit with TEA-TEB it's the igniter: TEA-TEB ignites on contact with oxygen, and its boron burns green. That's normal, and it's over at once.
 ```
 
 ## Two green flames on Starship

@@ -203,27 +203,6 @@ When something has gone wrong (a gust, a shortfall in thrust, a jump in the navi
 The growing gains have a price, and you can see it coming. The position gain is $6/t_{go}^2$. With one second to go, a centimeter of position error asks for $6 \times 0.01/1^2 = 0.06\,\text{m/s}^2$, which is nothing. With a tenth of a second to go, the same centimeter asks for $6\,\text{m/s}^2$, and as $t_{go} \to 0$ the demand goes to infinity. No engine can follow that, and a law that tried would be chasing every flicker of noise in the navigation. So real implementations stop updating the command a second or two before the end, or hand over to a simpler final phase, usually a slow vertical descent at a constant rate, the [[terminal-descent]] of the last lesson. On Apollo the crew took over in that final phase: Neil Armstrong flew much of the last part of Apollo 11's descent by hand, using a rate-of-descent mode.
 
 ```problem
-id: constant-decel-tgo
-type: expression
-level: 2
-vars: {h: [50, 2000], vd: [10, 300]}
-prompt: |
-  A vehicle is at height `h` above the pad, descending at speed `vd`, and has to arrive at rest. For which time to go is the jerk of the polynomial law zero, so that the deceleration stays constant? (Give it in terms of `h` and `vd`.)
-answer: 2*h/vd
-answerTex: t_{go} = \frac{2h}{v_d}
-hints:
-  - The jerk is $j = -12(r_t - r)/T^3 + 6(v + v_t)/T^2$. With up positive, put in $r_t - r = -h$, $v = -v_d$ and $v_t = 0$.
-solution: |
-  With up positive, the pad is below ($r_t - r = -h$), the vehicle is moving down ($v = -v_d$), and it should stop ($v_t = 0$). Put those into the jerk and set it to zero:
-
-  $$j = \frac{12h}{T^3} - \frac{6v_d}{T^2} = 0 \quad\Longrightarrow\quad T = \frac{2h}{v_d}$$
-
-  The last step multiplies through by $T^3/6$, which leaves $2h - v_d T = 0$.
-
-  What deceleration does that give? Put $T = 2h/v_d$ into $a_0 = -6h/T^2 + 4v_d/T$ and you get $-\tfrac32 v_d^2/h + 2v_d^2/h = v_d^2/(2h)$, and with no jerk it stays at that value all the way down. That's the constant-deceleration [landing burn](lesson:powered-descent) of the previous lesson, so the polynomial law contains that burn as its special case of zero jerk. A shorter $t_{go}$ saves the braking for the end; a longer one brakes harder at the start.
-```
-
-```problem
 id: frozen-gain-frequency
 level: 2
 params:
@@ -274,7 +253,7 @@ The two terms cancel exactly. The position term wants the vehicle to speed up to
 
 Now put the two parts together. The length of the command vector is $\lVert\mathbf{a}_{cmd}\rVert = \sqrt{0.90^2 + 9.81^2} = 9.85\,\text{m/s}^2$, and multiplying by the mass, then dividing by the engine's maximum,
 
-$$F = 1{,}500 \times 9.85 = 14.8\,\text{kN}, \qquad \text{throttle} = 14.8/30 = 49\%$$
+$$F = 1{,}500\,\text{kg} \times 9.85\,\text{m/s}^2 = 14.8\,\text{kN}, \qquad \text{throttle} = 14.8/30 = 49\%$$
 
 The tilt comes from the same two legs: $\theta = \arctan(0.90/9.81) = 5.2°$ from vertical, leaning toward the pad.
 
@@ -306,6 +285,7 @@ derived:
   thr: 100 * F / 30
 require:
   - az > 3
+  - thr > 40
   - thr < 100
   - T <= 3 * h / vd
 prompts:
@@ -327,9 +307,9 @@ solution: |
 
   The thrust is the mass times the length of the command vector:
 
-  $$F = m\sqrt{a_x^2 + a_z^2} = {{m}} \times {{amag:3}} = {{F:3}}\,\text{kN}$$
+  $$F = m\sqrt{a_x^2 + a_z^2} = {{m}}\,\text{kg} \times {{amag:3}}\,\text{m/s}^2 = {{F:3}}\,\text{kN}$$
 
-  That's ${{thr:3}}\%$ throttle.
+  That's ${{thr:3}}\%$ of the test rocket's $30\,\text{kN}$, inside its 40–100% throttle range, so the engine can fly it.
 ```
 
 ```problem
@@ -378,7 +358,7 @@ The third is to search: try a few values of $t_{go}$ and keep the cheapest one t
 "Every limit" needs spelling out, because a real landing has four kinds.
 
 :::rule[The constraints a landing must respect]
-- Thrust bounds, $\rho_{min} \le \lVert\mathbf{F}\rVert \le \rho_{max}$. For boosters it's the lower bound that makes trouble. The Falcon 9's single Merlin at about 40% throttle, roughly 338 kN, still pushes harder than the 275 kN the empty stage weighs (we worked these out in [powered descent](lesson:powered-descent)), so the stage can't hover.
+- Thrust bounds, $F_{min} \le \lVert\mathbf{F}\rVert \le F_{max}$ (the next lesson writes the thrust as $\mathbf{T}$ and these bounds as $\rho_1$ and $\rho_2$). For boosters it's the lower bound that makes trouble. The Falcon 9's single Merlin at about 40% throttle, roughly 338 kN, still pushes harder than the 275 kN the empty stage weighs (we worked these out in [powered descent](lesson:powered-descent)), so the stage can't hover.
 - Pointing: the thrust has to stay within some angle of vertical, typically a few tens of degrees. Tilt too far and there's too little vertical thrust left, the legs get loaded sideways, and the landing sensors can end up aimed the wrong way.
 - [[glideslope-constraint|Glideslope]]: the vehicle stays inside an upward-opening cone over the pad, $\text{altitude} \ge \tan\gamma_{gs} \times \text{horizontal distance}$, where $\gamma_{gs}$ is the smallest angle above the horizontal, seen from the pad, at which the vehicle is allowed to be. That keeps the vehicle clear of terrain and stops the trajectory from skimming in sideways or dipping below the pad.
 - Touchdown: a small vertical speed (a few m/s at most), nearly zero sideways speed, and the vehicle upright.
@@ -387,6 +367,27 @@ The third is to search: try a few values of $t_{go}$ and keep the cheapest one t
 Polynomial guidance knows none of these limits. It's fast, smooth and robust, but a limit only gets checked afterward, once the command has been computed. When the command falls outside, the usual remedy is to clip it, generally giving up the horizontal part first so that the braking is never compromised. The dashed track in the figure uses a cruder clip: it keeps the command's direction (never letting the thrust point down) and only squeezes its size into the throttle range. Clipping works when the violation is small and brief. When it isn't, the vehicle misses the pad or lands hard, and the only way to do better is a guidance law that treats the constraints as part of the problem from the start. A [[divert-maneuver]] large enough to matter is exactly that kind of case.
 
 So the question we started with has a two-part answer. Which way to push and how hard comes out of one line of algebra. How long to take is a choice the algebra leaves to us, and the engine's limits are something it can't see at all. We'll fly this law, and watch it fail, in [the landing lab](lesson:lab-landing).
+
+```problem
+id: constant-decel-tgo
+type: expression
+level: 2
+vars: {h: [50, 2000], vd: [10, 300]}
+prompt: |
+  A vehicle is at height `h` above the pad, descending at speed `vd`, and has to arrive at rest. For which time to go is the jerk of the polynomial law zero, so that the deceleration stays constant? (Give it in terms of `h` and `vd`.)
+answer: 2*h/vd
+answerTex: t_{go} = \frac{2h}{v_d}
+hints:
+  - The jerk is $j = -12(r_t - r)/T^3 + 6(v + v_t)/T^2$. With up positive, put in $r_t - r = -h$, $v = -v_d$ and $v_t = 0$.
+solution: |
+  With up positive, the pad is below ($r_t - r = -h$), the vehicle is moving down ($v = -v_d$), and it should stop ($v_t = 0$). Put those into the jerk and set it to zero:
+
+  $$j = \frac{12h}{T^3} - \frac{6v_d}{T^2} = 0 \quad\Longrightarrow\quad T = \frac{2h}{v_d}$$
+
+  The last step multiplies through by $T^3/6$, which leaves $2h - v_d T = 0$.
+
+  What deceleration does that give? Put $T = 2h/v_d$ into $a_0 = -6h/T^2 + 4v_d/T$ and you get $-\tfrac32 v_d^2/h + 2v_d^2/h = v_d^2/(2h)$, and with no jerk it stays at that value all the way down. That's the constant-deceleration [landing burn](lesson:powered-descent) of the previous lesson, so the polynomial law contains that burn as its special case of zero jerk. A shorter $t_{go}$ saves the braking for the end; a longer one brakes harder at the start.
+```
 
 ```problem
 id: shortest-tgo
@@ -435,7 +436,7 @@ rubric:
   - Names the thrust bounds (upper and lower), tilt or pointing, and glideslope (and the touchdown conditions)
   - The lower bound matters because the minimum thrust exceeds the weight, so the vehicle cannot hover or reduce its braking below a floor
   - Polynomial guidance does not know the limits; the command is clipped afterward, which works only for small, brief violations
-  - Too long a t_go leads to commands below minimum throttle (and can plan a path that dips below the pad); too short a t_go leads to commands above maximum
+  - Too long a $t_{go}$ leads to commands below minimum throttle (and can plan a path that dips below the pad); too short a $t_{go}$ leads to commands above maximum
 solution: |
   Polynomial guidance only knows about the end of the trajectory: the position and velocity it has to arrive with. It ignores the thrust bounds, the tilt limit and the glideslope cone, so it can ask for something that breaks any of them, and the command then has to be clipped afterward.
 

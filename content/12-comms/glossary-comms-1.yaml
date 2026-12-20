@@ -13,7 +13,7 @@
   aka: [band, L-band, S-band, X-band, Ku-band, Ka-band]
   kind: term
   short: |
-    A named range of radio frequencies, such as L (1–2 GHz), S (2–4), C (4–8), X (8–12), Ku (12–18) or Ka (26.5–40 GHz), using the IEEE letter convention.
+    A named range of radio frequencies, such as L (1–2 GHz), S (2–4), C (4–8), X (8–12), Ku (12–18) or Ka (27–40 GHz), using the IEEE letter convention.
 - id: polarization
   term: polarization
   kind: term
@@ -170,7 +170,7 @@
   term: spectral efficiency
   kind: term
   short: |
-    Bit rate per hertz of bandwidth, in bit/s/Hz. It is raised by higher-order modulation and good coding, at the cost of needing more $E_b/N_0$.
+    Bit rate per hertz of bandwidth, in bit/s/Hz. It is raised by higher-order modulation, at the cost of needing more $E_b/N_0$.
 - id: shannon-limit
   term: Shannon limit
   kind: law
@@ -193,7 +193,7 @@
     $s(t) = I\cos(2\pi f_ct) - Q\sin(2\pi f_ct)$. Because the cosine and sine are orthogonal, a receiver can recover $I$ and $Q$ separately, so the pair doubles the bits sent in a given bandwidth compared with a single real carrier.
 - id: constellation-diagram
   term: constellation diagram
-  kind: device
+  kind: term
   short: |
     A plot of the allowed symbols of a modulation as points on the $I$–$Q$ plane. Received symbols appear as clouds around the points; the spacing sets noise tolerance.
 - id: binary-phase-shift-keying
@@ -221,7 +221,7 @@
   aka: [baud rate, baud]
   kind: term
   short: |
-    The number of symbols sent per second. It sets the bandwidth, about $R_s(1+\alpha)$; the bit rate is the symbol rate times the bits per symbol, $R_s\log_2 M$.
+    The number of symbols sent per second. It sets the bandwidth, about $R_s(1+\alpha)$ on a carrier for pulses with roll-off $\alpha$; the bit rate is the symbol rate times the bits per symbol, $R_s\log_2 M$.
   see: [symbol, bandwidth]
 - id: bit-error-rate
   term: bit-error rate

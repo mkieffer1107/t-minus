@@ -152,7 +152,7 @@
   aka: [marginally stable, neutral stability]
   kind: term
   short: |
-    No poles in the right half-plane, but at least one simple pole on the imaginary axis: the free response neither grows nor dies away (an integrator, an undamped oscillator). It is not BIBO stable, because a suitable bounded input makes the output grow without limit.
+    No poles in the right half-plane, but at least one pole on the imaginary axis, and none of those repeated: the free response neither grows nor dies away (an integrator, an undamped oscillator). It is not BIBO stable, because a suitable bounded input makes the output grow without limit.
   see: [bibo-stability, s-plane]
 
 - id: unstable-pole
@@ -192,7 +192,7 @@
   long: |
     $$C(s) = K_p + \frac{K_i}{s} + K_d\,s$$
 
-    The proportional term acts like a spring toward the setpoint, the derivative term like a damper (and an anticipator), and the integral term removes steady-state error by accumulating past error. Practical implementations add a [[derivative-filter]], apply the derivative to the measurement rather than the error to avoid a "kick" on setpoint steps, and include [[anti-windup]]. Also written in "standard form" $K_p\big(1 + \frac{1}{T_i s} + T_d s\big)$ with integral time $T_i = K_p/K_i$ and derivative time $T_d = K_d/K_p$. For a double integrator $\mu_c/s^2$, PD gives the characteristic equation $s^2 + \mu_c K_d s + \mu_c K_p = 0$, so $K_p = \omega_n^2/\mu_c$ and $K_d = 2\zeta\omega_n/\mu_c$.
+    The proportional term acts like a spring toward the setpoint, the derivative term like a damper (and an anticipator), and the integral term removes steady-state error by accumulating past error. Practical implementations add a [[derivative-filter]], apply the derivative to the measurement rather than the error to avoid a "kick" on setpoint steps, and include [[anti-windup]]. Also written in "standard form" $K_p\big(1 + \frac{1}{\tau_i s} + \tau_d s\big)$ with integral time $\tau_i = K_p/K_i$ and derivative time $\tau_d = K_d/K_p$. For a double integrator $\mu_c/s^2$, PD gives the characteristic equation $s^2 + \mu_c K_d s + \mu_c K_p = 0$, so $K_p = \omega_n^2/\mu_c$ and $K_d = 2\zeta\omega_n/\mu_c$.
   see: [proportional-gain, integral-action, derivative-action]
 
 - id: proportional-gain

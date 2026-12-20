@@ -104,7 +104,7 @@ rubric:
   - Lists concrete needs (association membership, certified motors, a club launch site, tools, parts)
   - Identifies the main hazards or failure modes and how the safety code or a bench test addresses them
 solution: |
-  Here's one good answer: "I'll join my national association and earn Level 1. What I want to learn is how real rockets fail: stability, recovery, motor retention. I'll need a kit or a design of my own in OpenRocket, an H motor from a certified vendor, and a club launch with a waiver. The failures I think are likeliest are the recovery deploying at the wrong moment and an unstable flight from a mistake in the CG and CP. So I'll check the stability margin in OpenRocket, ground-test the ejection, and follow the safety code on distances and wind."
+  Here's one good answer: "I'll join my national association and earn Level 1. What I want to learn is how real rockets fail: stability, recovery, motor retention. I'll need a kit or a design of my own in OpenRocket, a certified H motor, and a club launch with a waiver. The failures I think are likeliest are the recovery deploying at the wrong moment and an unstable flight from a mistake in the CG and CP. So I'll check the stability margin in OpenRocket, ground-test the ejection, and follow the safety code on distances and wind."
 ```
 
 ## Books and tools
@@ -146,7 +146,7 @@ prompt: |
 rubric:
   - Identifies a specific simplification (tank-mass factor, average Isp, 9.4 km/s losses, rod inertia, no aerodynamics in the TVC check)
   - Explains why it matters to the result
-  - Names a concrete way to improve it (a trajectory simulation in RocketPy for losses, Sutton for engine performance, a structural analysis of buckling, a control model with μ_α at max-q)
+  - Names a concrete way to improve it (a trajectory simulation in RocketPy for losses, Sutton for engine performance, a structural analysis of buckling, a control model with $\mu_\alpha$ at max-q)
 solution: |
   For example: "The 9.4 km/s including losses is a guess for my vehicle. Its gravity and drag losses really depend on its thrust-to-weight and its size. I'd simulate the ascent in RocketPy, or reuse the course's ascent lab with my own masses and thrust, and replace the budget figure with the losses I compute. That would also give me the max-q condition I need for a real check of TVC authority."
 ```

@@ -95,8 +95,8 @@ id: oberth-vinf
 level: 2
 cases:
   - {body: Earth, mu: 398600, R: 6378}
-  - {body: Mars, mu: 42828, R: 3390}
-  - {body: the Moon, mu: 4903, R: 1737}
+  - {body: Mars, mu: 42830, R: 3390}
+  - {body: the Moon, mu: 4905, R: 1737}
 params:
   z: {range: [200, 600], step: 50}
   dv: {range: [0.5, 2], step: 0.1}
@@ -117,7 +117,7 @@ hints:
   - Energy conservation on the way out gives $v_\infty^2 = v^2 - v_\text{esc}^2$, with both speeds taken at the radius of the burn.
   - Before the burn $v = v_\text{esc}$; after it, $v = v_\text{esc} + \Delta v$.
 solution: |
-  The burn radius is measured from the center, $r = {{R}} + {{z}} = {{r}}\,\text{km}$, and there the escape speed is $v_\text{esc} = \sqrt{2\mu/r} = {{vesc:4}}\,\text{km/s}$. The probe starts at that speed, so after the burn it has $v = {{vnew:4}}\,\text{km/s}$, and
+  The burn radius is measured from the center, $r = {{R}} + {{z}} = {{r}}\,\text{km}$, and there the escape speed is $v_\text{esc} = \sqrt{2\mu/r} = {{vesc:4}}\,\text{km/s}$. The spacecraft starts at that speed, so after the burn it has $v = {{vnew:4}}\,\text{km/s}$, and
 
   $$v_\infty = \sqrt{ {{vnew:4}}^2 - {{vesc:4}}^2 } = {{vinf:3}}\,\text{km/s}$$
 
@@ -173,7 +173,7 @@ That's the 3.8 km/s from the start, and now you can see why it's so big: the who
 
 The first is where you can burn at all. Both planes pass through the planet's center, so they meet along a line through it, and only where the orbit crosses that line is the spacecraft in both planes at once. Burn anywhere else and you've made some other orbit. If all you want to change is the inclination, with the node left where it is, the two planes meet along the line of nodes, so the burn goes at the [[ascending-node]] or at the descending node.
 
-The second is that you'd like $v$ to be as small as possible when you do it, since the cost is proportional to $v$. On a circle every point is the same, but on an ellipse the slowest point is apoapsis. And for a big enough rotation it can even pay to go out of your way: raise the apoapsis first, do the rotation out there where you're crawling, and then come back down. You'll put numbers on that in the last problem of this section.
+The second is that you'd like $v$ to be as small as possible when you do it, since the cost is proportional to $v$. On a circle every point is the same, but on an ellipse the slowest point is apoapsis. And for a big enough rotation it can even pay to go out of your way: raise the apoapsis first, do the rotation out there where you're crawling, and then come back down. You'll put numbers on that in this lesson's practice.
 
 :::rule[Rule of thumb]
 In low orbit each degree of plane change costs about $v \times \pi/180 \approx 130\,\text{m/s}$. The Space Shuttle's orbital maneuvering engines carried a few hundred m/s in total, enough for a couple of degrees. So spacecraft are put into the right plane by the launch vehicle, not afterward.
@@ -185,8 +185,8 @@ level: 1
 quick: true
 cases:
   - {body: Earth, mu: 398600, R: 6378}
-  - {body: Mars, mu: 42828, R: 3390}
-  - {body: the Moon, mu: 4903, R: 1737}
+  - {body: Mars, mu: 42830, R: 3390}
+  - {body: the Moon, mu: 4905, R: 1737}
 params:
   z: {range: [200, 1000], step: 50}
   di: {range: [5, 40], step: 1}
@@ -309,7 +309,6 @@ level: 2
 cases:
   - {site: Cape Canaveral, lat: 28.5}
   - {site: Kourou, lat: 5.2}
-  - {site: Baikonur, lat: 45.9}
   - {site: Tanegashima, lat: 30.4}
 params:
   zp: {range: [200, 600], step: 50}
@@ -348,7 +347,7 @@ solution: |
 
 We've been taking it for granted that a GTO launched from the Cape comes out inclined at 28.5°, which is the Cape's own latitude. Why should the place a rocket starts from have anything to do with the tilt of the orbit it ends up in?
 
-Every orbit's plane passes through the center of the Earth, since that's what the satellite is falling around. And when the vehicle reaches orbit it's still roughly above its launch site, at latitude $\varphi$, so the plane has to pass through that point too. I'm being a little loose there, because by then the rocket is well downrange. But it got there by climbing along the plane without turning aside, so the launch site lies in the plane all the same. Now think about what inclination means on the ground: an orbit inclined at $i$ swings north and south of the equator but never gets past latitude $i$. If it's to pass over a site at latitude $\varphi$, then $i$ can't be less than $\varphi$.
+Every orbit's plane passes through the center of the Earth, since that's what the satellite is falling around. And when the vehicle reaches orbit it's still roughly above its launch site, at latitude $\varphi$, so the plane has to pass through that point too. I'm being a little loose there, because by then the rocket is well downrange. But it got there by climbing along the plane without turning aside, so the plane passed through the launch site at the moment of launch all the same, even though the turning Earth carries the site out of it straight afterward. Now think about what inclination means on the ground: an orbit inclined at $i$ swings north and south of the equator but never gets past latitude $i$. If it's to pass over a site at latitude $\varphi$, then $i$ can't be less than $\varphi$.
 
 So from latitude $\varphi$ you can reach any inclination from $i = \varphi$, by launching due east, up to $180° - \varphi$, by launching due west, but nothing below $\varphi$ unless something turns the plane. That turn can be made during the ascent, as a so-called dogleg, which wastes some of the rocket's performance, or in orbit at the prices we've just worked out.
 
@@ -364,18 +363,18 @@ prompts:
   - |
     Explain why geostationary satellites launched from Cape Canaveral need more $\Delta v$ from their own engines than identical satellites launched from Kourou, even though both reach the same final orbit.
 rubric:
-  - The orbital plane contains the Earth's center and the vehicle's position at injection, so the inclination cannot be less than the launch latitude
-  - Reducing the inclination needs a plane change costing 2v sin(Δi/2), which is cheapest where the speed is lowest
-  - For GEO the plane change is combined with the apogee burn (by the law of cosines), so a launch site at higher latitude adds a few hundred m/s
+  - The orbital plane always contains the Earth's center, and at the moment of launch it contains the launch site, so a direct launch cannot reach an inclination below the site's latitude
+  - Getting lower means turning the plane, either by a dogleg during the ascent, which costs the launch vehicle performance, or by a plane change in orbit costing $2v\sin(\Delta i/2)$
+  - A plane change costs least where the speed is lowest, and less again when it is folded into a burn that is needed anyway (by the law of cosines), like the apogee burn into GEO; even there, the more degrees it removes, the more it costs
 solution: |
-  The orbital plane has to contain both the center of the Earth and the point where the vehicle reaches orbit, and since the rocket climbs to that point from the launch site without turning aside, it contains the launch site too. An orbit inclined at $i$ never gets to latitudes above $i$, so from latitude $\varphi$ the lowest inclination you can reach is $\varphi$, by launching due east.
+  The orbital plane has to contain both the center of the Earth and the point where the vehicle reaches orbit, and since the rocket climbs to that point from the launch site without turning aside, it also contained the launch site at the moment of launch. An orbit inclined at $i$ never gets to latitudes above $i$, so from latitude $\varphi$ the lowest inclination you can reach is $\varphi$, by launching due east.
 
-  To get any lower, something has to rotate the plane. A dogleg during the ascent spends the launch vehicle's performance, and a plane change in orbit costs $2v\sin(\Delta i/2)$, which is very large in LEO. The cheap place to do it is the apogee of the transfer orbit, folded into the circularizing burn. For GEO from the Cape that combined burn comes to about 1.82 km/s; from Kourou, near the equator, about 1.47 km/s.
+  To get any lower, something has to rotate the plane. A dogleg during the ascent spends the launch vehicle's performance, and a plane change in orbit costs $2v\sin(\Delta i/2)$, which is very large in LEO and smallest where the spacecraft is slowest. On the way to GEO, the cheap place to do it is the apogee of the transfer orbit, folded into the circularizing burn. From the Cape that combined burn comes to about 1.82 km/s; from Kourou, near the equator, about 1.47 km/s.
 ```
 
 :::recap
 - An impulsive burn changes the energy by $d\varepsilon = \mathbf v\cdot d\mathbf v$, so a prograde burn is worth most where the spacecraft is fastest. This is the Oberth effect.
-- On departure from a planet, $v_\infty = \sqrt{(v_\text{esc} + \Delta v)^2 - v_\text{esc}^2}$. A 1 km/s burn at the periapsis of a parabolic trajectory 400 km up gives about 4.8 km/s of excess speed.
+- After a prograde burn $\Delta v$ made at escape speed, $v_\infty = \sqrt{(v_\text{esc} + \Delta v)^2 - v_\text{esc}^2}$. A 1 km/s burn at the periapsis of a parabolic trajectory 400 km up gives about 4.8 km/s of excess speed.
 - A pure plane change costs $2v\sin(\Delta i/2)$: about 130 m/s per degree in LEO, and 3.8 km/s for 28.5°. It's made at a node, preferably one where $v$ is small.
 - Combined with a change of speed, it costs $\Delta v = \sqrt{v_1^2 + v_2^2 - 2v_1v_2\cos\Delta i}$. GTO to GEO costs about 1.82 km/s from the Cape and 1.47 km/s from Kourou.
 - The latitude of the launch site is the lowest inclination you can reach without a plane change.

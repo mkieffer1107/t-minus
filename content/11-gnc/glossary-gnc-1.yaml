@@ -52,7 +52,7 @@
   short: |
     The design rule that each inner loop of a cascade should be several times (typically 5 to 10 times) faster than the loop around it, so that the outer loop can treat it as ideal.
   long: |
-    Modeling the closed inner loop as a first-order lag with bandwidth $\omega_i$, it costs the outer loop a phase of
+    Modeled as a first-order lag with bandwidth $\omega_i$, the closed inner loop costs the outer loop a phase of
     $$\Delta\phi = \arctan\frac{\omega_o}{\omega_i}$$
     at the outer crossover $\omega_o$: about $11^\circ$ for a 5× separation, $6^\circ$ for 10×, and $45^\circ$ if the two loops have equal bandwidth.
   see: [cascade-control, phase-margin]
@@ -81,7 +81,7 @@
   aka: [INS drift, inertial drift]
   kind: term
   short: |
-    The unbounded growth of an inertial navigator's position error, caused by integrating sensor errors: an accelerometer bias grows as $t^2$, a gyro bias as $t^3$.
+    The unbounded growth of an inertial navigator's position error, caused by integrating sensor errors: an accelerometer bias makes it grow as $t^2$, a gyro bias as $t^3$.
   long: |
     For a level, non-accelerating INS, an accelerometer bias $b$ gives a position error $\tfrac12 b t^2$; an initial tilt $\theta_0$ resolves gravity wrongly and gives $\tfrac12 g\theta_0 t^2$; a gyro bias $\varepsilon$ makes the tilt grow as $\theta = \varepsilon t$, giving $\tfrac16 g\varepsilon t^3$. Over periods approaching 84 minutes the Schuler effect turns the horizontal errors from an accelerometer bias or an initial tilt into bounded oscillations, but a gyro bias still leaves a position error that grows steadily, in proportion to time. The vertical channel is unstable.
   see: [inertial-navigation-system, imu-grade, sensor-bias]

@@ -155,7 +155,7 @@ hints:
 solution: |
   Gravity goes as $1/r^2$, so the fraction we're given fixes the ratio of the radii. Set it equal and solve for $r$ by taking the square root and turning the fraction over:
 
-  $$\frac{g}{g_\text{surface}} = \left(\frac{R}{r}\right)^2 = {{f}} \qquad\Longrightarrow\qquad r = \frac{R}{\sqrt{ {{f}} }} = {{ratio:4}} \times {{R}} = {{r:int}}\,\text{km}$$
+  $$\frac{g}{g_\text{surface}} = \left(\frac{R}{r}\right)^2 = {{f}} \qquad\Longrightarrow\qquad r = \frac{R}{\sqrt{ {{f}} }} = {{ratio:5}} \times {{R}} = {{r:int}}\,\text{km}$$
 
   That's the distance from the center. The altitude is what's left after taking off the radius, $h = r - R = {{r:int}} - {{R}} = {{h:int}}\,\text{km}$.
 
@@ -338,7 +338,7 @@ Getting from the first row to the second takes $62.6 - 29.4 \approx 33\,\text{MJ
 The figure draws the well. Pick a starting altitude and a speed, and it shows how far up the side of the well that kinetic energy carries a body coasting straight up, next to the circular and escape speeds at that height. Set the speed to the escape speed and the coast never ends.
 
 :::example[How high does a sounding rocket coast?]
-A sounding rocket's motor burns out 100 km up, with the rocket climbing vertically at 3.0 km/s. There is almost no air above that height. How high does it go?
+A sounding rocket is a research rocket that carries instruments straight up and lets them fall back. This one's motor burns out 100 km up, with the rocket climbing vertically at 3.0 km/s. There is almost no air above that height. How high does it go?
 
 ---
 
@@ -395,9 +395,9 @@ solution: |
 
   At the top the speed is zero, so the energy is all potential, $\varepsilon = -\mu/r_\text{max}$, and we can solve for the radius:
 
-  $$r_\text{max} = \frac{\mu}{-\varepsilon} = \frac{3.986\times10^{14}}{ {{negeps:e3}} } = {{rmaxkm:4}}\,\text{km}$$
+  $$r_\text{max} = \frac{\mu}{-\varepsilon} = \frac{3.986\times10^{14}}{ {{negeps:e4}} } = {{rmaxkm:4}}\,\text{km}$$
 
-  That's from the center, so take off the Earth's radius: $h_\text{max} = {{rmaxkm:4}} - 6371 = {{hmax:3}}\,\text{km}$.
+  That's from the center, so take off the Earth's radius: $h_\text{max} = {{rmaxkm:4}} - 6371 = {{hmax:.0f}}\,\text{km}$.
 
   As a check, that's a climb of ${{climb:3}}\,\text{km}$ above burnout. The constant-$g$ estimate $v_0^2/2g$ gives only ${{flat:3}}\,\text{km}$, and the true climb is larger because gravity weakens on the way up.
 ```
@@ -511,15 +511,15 @@ hints:
 solution: |
   Start with what the spacecraft has now. At $r = 6371 + {{h}} = {{rkm}}\,\text{km}$ the circular speed, and the escape speed that's $\sqrt2$ times it, are
 
-  $$v_\text{circ} = \sqrt{\frac{\mu}{r}} = {{vc:4}}\,\text{km/s} \qquad v_\text{esc} = \sqrt2\,v_\text{circ} = {{vesc:4}}\,\text{km/s}$$
+  $$v_\text{circ} = \sqrt{\frac{\mu}{r}} = {{vc:4}}\,\text{km/s} \qquad v_\text{esc} = \sqrt2\,v_\text{circ} = {{vesc:.3f}}\,\text{km/s}$$
 
   Now work out what it needs. A short burn changes the speed but not the radius, so just after the burn the spacecraft is still at $r$, and to be left with $v_\infty = {{vinf}}\,\text{km/s}$ far away its speed must satisfy $v^2 = v_\infty^2 + v_\text{esc}^2$:
 
-  $$v = \sqrt{ {{vinf}}^2 + {{vesc:4}}^2 } = {{vneed:4}}\,\text{km/s}$$
+  $$v = \sqrt{ {{vinf}}^2 + {{vesc:.3f}}^2 } = {{vneed:.3f}}\,\text{km/s}$$
 
   The burn only has to make up the difference between that and the speed it already has:
 
-  $$\Delta v = v - v_\text{circ} = {{vneed:4}} - {{vc:4}} = {{dv:3}}\,\text{km/s}$$
+  $$\Delta v = v - v_\text{circ} = {{vneed:.3f}} - {{vc:4}} = {{dv:3}}\,\text{km/s}$$
 
   Look at how cheaply the extra speed at infinity came. Bare escape would have cost ${{dvesc:3}}\,\text{km/s}$, and the additional ${{vinf}}\,\text{km/s}$ at infinity cost only ${{extra:2}}\,\text{km/s}$ more. Energy goes as $v^2$, so a small addition to the speed deep in the well is worth a great deal far away. This is the Oberth effect, which has [a lesson of its own](lesson:oberth-plane-changes).
 ```
@@ -543,5 +543,5 @@ solution: |
 
   A rocket under power isn't coasting. Its engine adds energy for as long as it burns, so it can climb out at any speed and never needs 11.2 km/s near the ground. (Leaving slowly is a bad idea for a different reason: every second spent holding the vehicle up against gravity costs propellant, and that's the gravity loss of [the Δv budgets lesson](lesson:delta-v-budgets).)
 
-  The Apollo case makes a second point. At about 10.8 km/s the spacecraft was slightly *below* the local escape speed, and that was right, because the Moon itself goes round the Earth well inside the Earth's gravity well. A trip to the Moon needs a long, thin orbit that's still bound to the Earth, not an escape.
+  Apollo makes a second point. Its spacecraft left low Earth orbit for the Moon at about 10.8 km/s, slightly *below* the local escape speed, and that was right, because the Moon itself goes round the Earth well inside the Earth's gravity well. A trip to the Moon needs a long, thin orbit that's still bound to the Earth, not an escape.
 ```

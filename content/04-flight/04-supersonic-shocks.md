@@ -240,7 +240,7 @@ hint: Use $p_2/p_1 = 1 + \frac{2\gamma}{\gamma+1}(M_1^2 - 1)$. For air, $2\gamma
 solution: |
   The pressure ratio depends only on the upstream Mach number. For air,
 
-  $$\frac{p_2}{p_1} = 1 + 1.167\left({{M1}}^2 - 1\right) = {{ratio:4}}$$
+  $$\frac{p_2}{p_1} = 1 + \frac{2.8}{2.4}\left({{M1}}^2 - 1\right) = {{ratio:4}}$$
 
   Multiply the upstream pressure by that ratio:
 
@@ -289,7 +289,7 @@ hints:
 solution: |
   The temperature comes from the ideal gas law, so we need the pressure ratio and the density ratio first.
 
-  The pressure ratio is $p_2/p_1 = 1 + 1.167({{M1}}^2 - 1) = {{pr:4}}$.
+  The pressure ratio is $p_2/p_1 = 1 + \tfrac{2.8}{2.4}({{M1}}^2 - 1) = {{pr:4}}$.
 
   The density ratio is $\rho_2/\rho_1 = \dfrac{2.4 \times {{M1}}^2}{0.4 \times {{M1}}^2 + 2} = {{rr:4}}$.
 
@@ -358,13 +358,13 @@ Air at Mach 2 meets a wedge that turns the flow by $10^\circ$. Compare the press
 
 ---
 
-The Mach angle at Mach 2 is $30^\circ$, so $\beta$ has to be more than that, and for a gentle wedge probably not a lot more. Solving the relation above numerically gives $\beta = 39.3^\circ$. (That's the weak solution. There's a second, much stronger one close to $90^\circ$, and it isn't the one that forms on a wedge in a free stream.) The normal component is $M_{n,1} = 2\sin 39.3^\circ = 1.27$, so
+The Mach angle at Mach 2 is $30^\circ$, so $\beta$ has to be more than that, and for a gentle wedge probably not a lot more. Solving the relation above numerically gives $\beta = 39.3^\circ$. (That's the weak solution. There's a second, much stronger one close to $90^\circ$, and it isn't the one that forms on a wedge in a free stream.) The normal component is $M_{n,1} = 2\sin 39.3^\circ = 1.267$, so
 
-$$\frac{p_2}{p_1} = 1 + 1.167\,(1.27^2 - 1) = 1.71$$
+$$\frac{p_2}{p_1} = 1 + 1.167\,(1.267^2 - 1) = 1.71$$
 
 A normal shock at Mach 2 gave 4.5 in the table. So the oblique shock raises the pressure by 71% where the normal shock raised it by 350%.
 
-For the Mach number downstream, the normal-shock formula at 1.27 gives $M_{n,2} = 0.80$, and the flow leaves at $\beta - \theta = 29.3^\circ$ to the sheet, so $M_2 = 0.80/\sin 29.3^\circ = 1.64$. The flow is still supersonic. Only its normal component had to go subsonic.
+For the Mach number downstream, the normal-shock formula at 1.267 gives $M_{n,2} = 0.803$, and the flow leaves at $\beta - \theta = 29.3^\circ$ to the sheet, so $M_2 = 0.803/\sin 29.3^\circ = 1.64$. The flow is still supersonic. Only its normal component had to go subsonic.
 :::
 
 Now we can say why supersonic noses are pointed. A slender cone turns the flow through a small angle, so its shock is oblique and weak, little stagnation pressure is lost in it, and the drag is low.
@@ -393,7 +393,7 @@ solution: |
 
   Then use the normal-shock pressure ratio for air with $M_{n,1}$ in place of $M_1$:
 
-  $$\frac{p_2}{p_1} = 1 + 1.167\left(M_{n,1}^2 - 1\right) = {{pr:4}}$$
+  $$\frac{p_2}{p_1} = 1 + \frac{2.8}{2.4}\left(M_{n,1}^2 - 1\right) = {{pr:4}}$$
 ```
 
 ## Bow shocks and expansion fans
@@ -463,9 +463,9 @@ answer: D
 unit: kN
 hint: Find $C_D$ first, then the base area $\pi d^2/4$, then $D = C_D\,q\,A$.
 solution: |
-  The drag is $D = C_D\,q\,A$, so we need the coefficient and the area. The coefficient is $C_D = 2\sin^2({{delta}}^\circ) = {{cd:3}}$ and the base area is $A = \pi \times {{d}}^2/4 = {{A:3}}\,\text{m}^2$. With $q$ in kilopascals and $A$ in square meters the product comes out in kilonewtons:
+  The drag is $D = C_D\,q\,A$, so we need the coefficient and the area. The coefficient is $C_D = 2\sin^2({{delta}}^\circ) = {{cd:4}}$ and the base area is $A = \pi \times {{d}}^2/4 = {{A:4}}\,\text{m}^2$. With $q$ in kilopascals and $A$ in square meters the product comes out in kilonewtons:
 
-  $$D = C_D\,q\,A = {{cd:3}} \times {{q}} \times {{A:3}} = {{D:3}}\,\text{kN}$$
+  $$D = C_D\,q\,A = {{cd:4}} \times {{q}} \times {{A:4}} = {{D:3}}\,\text{kN}$$
 ```
 
 Then why does anybody build a blunt nose? Because drag isn't the only thing a shock does. Behind a strong shock the air is hot, and a blunt body holds its shock off at a distance, which keeps the hottest gas away from the surface. We'll see how much that matters in [reentry](lesson:reentry). A launcher spends very little time at hypersonic speed in dense air, and what it needs is low drag, so it gets a slender nose. A capsule coming back at Mach 25 needs to survive, and it wants the drag anyway, so it gets a blunt one.
@@ -483,14 +483,14 @@ type: self
 level: 2
 prompts:
   - |
-    A rocket's nose is a slender cone. A capsule's heat shield is a nearly flat disc with rounded edges. Using what you know about shocks, explain in four or five sentences why one is pointed and the other is blunt.
+    A rocket's nose is a slender cone. A capsule's heat shield is a nearly flat disc with rounded edges. Using what you know about shocks, explain in four or five sentences why one is pointed and the other is blunt. Then explain in a few more why the rocket's drag coefficient peaks near Mach 1 and doesn't just keep increasing with speed.
   - |
-    Explain in four or five sentences why the drag coefficient of a launcher peaks near Mach 1 and doesn't just keep increasing with speed.
+    Explain in four or five sentences why the drag coefficient of a launcher peaks near Mach 1 and doesn't just keep increasing with speed. Then use what you know about shocks to say, in a few more, why the launcher's nose is a slender cone while a capsule's heat shield is blunt.
 rubric:
   - A pointed body produces a weak oblique shock attached to the nose, so little stagnation pressure is lost and the pressure drag is low
   - A blunt body has a detached bow shock with a normal portion, which gives high drag but keeps hot shock-layer gas off the surface (relevant to reentry heating)
   - "The shape matches the mission: ascent needs low drag, return needs survival and deceleration"
-  - For the Mach 1 question, shocks form and grow through the transonic range, then lean back toward the Mach cone and weaken in relative strength as speed rises
+  - For the peak near Mach 1, shocks form and grow through the transonic range, then lean back toward the Mach cone and weaken in relative strength as speed rises
 solution: |
   A launcher is only in the atmosphere for a short time and wants as little drag as it can get, so it has a slender cone. The air only has to turn through a small angle, so an oblique shock forms attached to the tip. That shock is weak, and little stagnation pressure is lost in it.
 

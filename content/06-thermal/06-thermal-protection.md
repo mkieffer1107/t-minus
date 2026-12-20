@@ -58,7 +58,7 @@ An engineer reads this table from left to right, as a demand. The flux is whatev
 Why would you want a reusable surface to have a high emissivity, close to $0.9$? Suppose a coating lowered $\varepsilon$ from $0.9$ to $0.45$ at the same flux. What happens to $T_w$?
 
 ---
-In $T_w = (q/\varepsilon\sigma)^{1/4}$ the emissivity sits underneath, so $T_w \propto \varepsilon^{-1/4}$, and halving $\varepsilon$ raises the temperature by a factor of $2^{1/4} = 1.19$. A surface that was at $1{,}500\,\text{K}$ goes to nearly $1{,}800\,\text{K}$, some hundreds of kelvin hotter, with no more heat arriving than before. The reason is that radiating is the surface's only way of getting rid of heat, so a poor emitter has to run hotter to push the same flux out.
+In $T_w = (q/\varepsilon\sigma)^{1/4}$ the emissivity sits underneath, so $T_w \propto \varepsilon^{-1/4}$, and halving $\varepsilon$ raises the temperature by a factor of $2^{1/4} = 1.19$. A surface that was at $1{,}500\,\text{K}$ goes to nearly $1{,}800\,\text{K}$, almost $300\,\text{K}$ hotter, with no more heat arriving than before. The reason is that radiating is the surface's only way of getting rid of heat, so a poor emitter has to run hotter to push the same flux out.
 
 This is the trade we met in [Radiators](lesson:radiators-heat-rejection), seen from the other side. There we wanted a good emitter so that a radiator could reject a heat load we had chosen. Here the vehicle itself is the radiator, and it doesn't get to choose the load.
 :::
@@ -126,6 +126,28 @@ solution: |
   A faster or steeper entry goes past a limit like this one. A surface that can't radiate the flux away then has to be cooled, consumed or replaced.
 ```
 
+```problem
+id: flux-scaling
+level: 2
+params:
+  T1: {range: [1000, 1600], step: 100}
+  f: {choice: [1.5, 2, 3, 5]}
+derived:
+  T2: T1 * f^0.25
+prompt: |
+  A tile surface is at ${{T1}}\,\text{K}$ in radiative equilibrium. A steeper entry raises the heat flux by a factor of ${{f}}$, with the emissivity unchanged. What is the new surface temperature?
+answer: T2
+unit: K
+tolerance: 0.01
+hint: In equilibrium $q = \varepsilon\sigma T^4$, so $T \propto q^{1/4}$.
+solution: |
+  In equilibrium $q = \varepsilon\sigma T^4$, and the emissivity hasn't changed, so the temperature goes as the fourth root of the flux:
+
+  $$T_2 = T_1\,f^{1/4} = {{T1}} \times {{f}}^{1/4} = {{T2:4}}\,\text{K}$$
+
+  The fourth root squeezes the change down, but a rise of a couple of hundred kelvin can still take a tile past its limit.
+```
+
 ## Ablators: protection by consumption
 
 A capsule coming back from the Moon takes a megawatt or more on each square meter. Look at the bottom rows of the table. The equilibrium temperature there is beyond what any material can stand without melting or burning, so there's no point asking the wall to reach equilibrium. We let it be consumed, and arrange for it to be consumed slowly.
@@ -170,6 +192,34 @@ solution: |
   First find how many kilograms each square meter has to give up. Each kilogram disposes of ${{H}}\,\text{MJ}$ and there are ${{Q}}\,\text{MJ}$ on each square meter, so the mass lost is ${{Q}}/{{H}} = {{ml:3}}\,\text{kg/m}^2$.
 
   Then divide by the density to turn that mass into a depth of material: ${{ml:3}}/{{rho}} = {{th:3}}\times10^{-3}\,\text{m}$, which is ${{th:3}}\,\text{mm}$.
+```
+
+```problem
+id: ablator-mass
+level: 3
+params:
+  qp: {range: [200, 1000], step: 100}
+  t: {range: [60, 300], step: 20}
+  H: {range: [15, 40], step: 5}
+  m: {choice: [1, 1.5, 2]}
+derived:
+  Qpp: 0.5 * qp * 1000 * t / 1e6
+  ml: Qpp / H
+  mass: ml * m
+prompt: |
+  The heat flux on a capsule heat shield rises and falls roughly as a triangle, peaking at ${{qp}}\,\text{kW/m}^2$ over a total duration of ${{t}}\,\text{s}$. The ablator has $H_{\text{eff}} = {{H}}\,\text{MJ/kg}$, and the design applies a margin factor of ${{m}}$ to the load. What mass of ablated material per square meter should be allowed for? (Count only the material consumed, not the insulating layer or the structure behind it.)
+answer: mass
+unit: kg/m²
+tolerance: 0.03
+hints:
+  - The heat load is the area under the flux curve. A triangle's area is $\tfrac12 \times \text{base} \times \text{height}$, so $Q'' = \tfrac12 q_p t$.
+  - Divide by $H_{\text{eff}}$ to get the mass consumed, then multiply by the margin.
+solution: |
+  The heat load is the area under the flux curve, here a triangle, so $Q'' = \tfrac12 q_p t = \tfrac12 \times {{qp}}\times10^3 \times {{t}} = {{Qpp:3}}\,\text{MJ/m}^2$.
+
+  Each kilogram disposes of $H_{\text{eff}}$, so the mass consumed is $Q''/H_{\text{eff}} = {{Qpp:3}}/{{H}} = {{ml:3}}\,\text{kg/m}^2$, and with the margin applied it's ${{mass:3}}\,\text{kg/m}^2$.
+
+  The peak flux alone couldn't have given us this. A short intense pulse and a long gentle one with the same peak need very different amounts of material.
 ```
 
 ## Ceramic tiles: protection by radiation
@@ -266,73 +316,23 @@ Here are the three together.
 :::
 
 ```problem
-id: flux-scaling
-level: 2
-params:
-  T1: {range: [1000, 1600], step: 100}
-  f: {choice: [1.5, 2, 3, 5]}
-derived:
-  T2: T1 * f^0.25
-prompt: |
-  A tile surface is at ${{T1}}\,\text{K}$ in radiative equilibrium. A steeper entry raises the heat flux by a factor of ${{f}}$, with the emissivity unchanged. What is the new surface temperature?
-answer: T2
-unit: K
-tolerance: 0.01
-hint: In equilibrium $q = \varepsilon\sigma T^4$, so $T \propto q^{1/4}$.
-solution: |
-  In equilibrium $q = \varepsilon\sigma T^4$, and the emissivity hasn't changed, so the temperature goes as the fourth root of the flux:
-
-  $$T_2 = T_1\,f^{1/4} = {{T1}} \times {{f}}^{1/4} = {{T2:4}}\,\text{K}$$
-
-  The fourth root squeezes the change down, but a rise of a couple of hundred kelvin can still take a tile past its limit.
-```
-
-```problem
-id: ablator-mass
-level: 3
-params:
-  qp: {range: [200, 1000], step: 100}
-  t: {range: [60, 300], step: 20}
-  H: {range: [15, 40], step: 5}
-  m: {choice: [1, 1.5, 2]}
-derived:
-  Qpp: 0.5 * qp * 1000 * t / 1e6
-  ml: Qpp / H
-  mass: ml * m
-prompt: |
-  The heat flux on a capsule heat shield rises and falls roughly as a triangle, peaking at ${{qp}}\,\text{kW/m}^2$ over a total duration of ${{t}}\,\text{s}$. The ablator has $H_{\text{eff}} = {{H}}\,\text{MJ/kg}$, and the design applies a margin factor of ${{m}}$ to the load. What mass of ablated material per square meter should be allowed for? (Count only the material consumed, not the insulating layer or the structure behind it.)
-answer: mass
-unit: kg/m²
-tolerance: 0.03
-hints:
-  - The heat load is the area under the flux curve. A triangle's area is $\tfrac12 \times \text{base} \times \text{height}$, so $Q'' = \tfrac12 q_p t$.
-  - Divide by $H_{\text{eff}}$ to get the mass consumed, then multiply by the margin.
-solution: |
-  The heat load is the area under the flux curve, here a triangle, so $Q'' = \tfrac12 q_p t = \tfrac12 \times {{qp}}\times10^3 \times {{t}} = {{Qpp:3}}\,\text{MJ/m}^2$.
-
-  Each kilogram disposes of $H_{\text{eff}}$, so the mass consumed is $Q''/H_{\text{eff}} = {{Qpp:3}}/{{H}} = {{ml:3}}\,\text{kg/m}^2$, and with the margin applied it's ${{mass:3}}\,\text{kg/m}^2$.
-
-  The peak flux alone couldn't have given us this. A short intense pulse and a long gentle one with the same peak need very different amounts of material.
-```
-
-```problem
 id: tps-self
 type: self
 level: 2
 prompts:
   - |
-    A capsule returning from the Moon and a reusable winged vehicle returning from low orbit use different thermal protection. For each, say which approach (ablator, tile, hot structure) suits it, and what flux, duration and reuse requirement drive the choice.
+    A capsule returning from the Moon and a reusable winged vehicle returning from low orbit use different thermal protection. For each, say which approach (ablator, tile, hot structure) suits it, and what flux, duration and reuse requirement drive the choice. Then explain why the surface of a Shuttle-style tile can glow at around $1{,}500\,\text{K}$ while the aluminum behind it stays below about $175\,^\circ\text{C}$, and why a cracked or missing tile is still dangerous.
   - |
-    Explain why a Shuttle-style tile can glow white-hot at its surface while the aluminum behind it stays below about $175\,^\circ\text{C}$. Why is a cracked or missing tile still dangerous?
+    Explain why the surface of a Shuttle-style tile can glow at around $1{,}500\,\text{K}$ while the aluminum behind it stays below about $175\,^\circ\text{C}$, and why a cracked or missing tile is still dangerous. Then say which approach (ablator, tile, hot structure) suits a capsule returning from the Moon and which suits a reusable winged vehicle returning from low orbit, and what flux, duration and reuse requirement drive each choice.
 rubric:
   - A lunar-return capsule sees very high flux for a short time and flies once, so an ablator suits it
   - A winged or belly-first vehicle from LEO sees lower peak flux for longer and must be reused, so tiles or a hot structure suit it
   - Tiles are very low-conductivity and radiate the heat away, so little reaches the structure in the time available
-  - A missing tile exposes the structure to the full flux, so a gap or crack can destroy the structure locally
+  - A missing tile exposes the structure to the full flux, and a crack or gouge thins the insulation or lets hot gas in, so the structure can fail locally
 solution: |
   A capsule coming back from the Moon meets a very high flux for a short time, and it flies once. An ablator survives by being consumed, so it's the natural choice. A winged or belly-first vehicle coming back from low orbit sees a lower peak flux over a longer entry and has to fly again, so tiles (or a hot structure) that radiate the heat away suit it better. In both cases the peak flux selects the material and the total heat load sets the thickness.
 
-  A tile glows because it's radiating at around $1{,}500\,\text{K}$, but its fibrous silica conducts so little heat that a few centimeters of it keep the structure cool through the whole entry. Where a tile is cracked or missing there's no insulation at all, so the airframe meets the full flux there and can fail locally.
+  A tile glows because it's radiating at around $1{,}500\,\text{K}$, but its fibrous silica conducts so little heat that a few centimeters of it keep the structure cool through the whole entry. Where a tile is missing there's no insulation at all, so the airframe meets the full flux there and can fail locally. A crack or a gouge does the same on a smaller scale, by thinning the insulation or letting hot gas in toward the structure.
 ```
 
 :::recap

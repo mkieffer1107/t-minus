@@ -187,7 +187,7 @@ derived:
   tau: 1 / s1
   approx: 2 * zeta / wn
 prompt: |
-  A heavily damped system has $\omega_n = {{wn}}\,\text{rad/s}$ and $\zeta = {{zeta}}$. Once the fast transient has passed, it decays like a single exponential. What's the time constant of that slow decay?
+  A heavily damped system has $\omega_n = {{wn}}\,\text{rad/s}$ and $\zeta = {{zeta}}$. Once the fast transient has passed, it decays like a single exponential. Working from the exact roots, what's the time constant of that slow decay?
 answer: tau
 unit: s
 tolerance: 0.03
@@ -225,7 +225,7 @@ Two limits round this out. With $\zeta = 0$, $\sigma$ is zero too, and we're bac
 
 ::widget{name="ode-root-locations"}
 
-The left panel of the widget plots the roots in the *root plane*, real part across and imaginary part up, and you can read the response straight off their position. Move the sliders and watch. The real part of a root is $-\zeta\omega_n$, the decay rate, so roots further to the left die away faster. The imaginary part is $\omega_d$, so roots higher up oscillate faster. And the distance from the origin is $\omega_n$, because
+The left panel of the figure above plots the roots in the *root plane*, real part across and imaginary part up, and you can read the response straight off their position. Move the sliders and watch. The real part of a root is $-\zeta\omega_n$, the decay rate, so roots further to the left die away faster. The imaginary part is $\omega_d$, so roots higher up oscillate faster. And the distance from the origin is $\omega_n$, because
 
 $$\sigma^2 + \omega_d^2 = \zeta^2\omega_n^2 + \omega_n^2(1 - \zeta^2) = \omega_n^2$$
 
@@ -397,7 +397,7 @@ Now we can say what the landing leg was asking for. Here's the range a designer 
 | $\zeta$ | Behavior | Typical occurrence |
 |:--:|---|---|
 | $0$ | oscillates indefinitely at $\omega_n$ | idealized structure, orbit-like oscillation |
-| $0.01$–$0.05$ | oscillates for tens of cycles | metal structures and tanks |
+| $0.005$–$0.05$ | oscillates for tens of cycles | metal structures and tanks |
 | $0.2$–$0.5$ | clearly oscillatory, a few cycles | a lightly damped mount |
 | $\approx 0.7$ | one small overshoot, then settled | the usual design target |
 | $1$ | fastest return without crossing | a common target for door closers and instrument needles |
@@ -408,7 +408,7 @@ In a feedback loop the aim is to settle quickly. A $\zeta$ near $0.7$ gives a fa
 :::
 
 :::warning[Two kinds of "natural frequency"]
-$\omega_n$ is the frequency the system *would* oscillate at without damping. The frequency you actually see in an underdamped oscillation is $\omega_d = \omega_n\sqrt{1 - \zeta^2}$, which is somewhat lower. At $\zeta = 0.1$ the difference is half a percent, but at $\zeta = 0.7$ it's 29%. $\omega_n$ is also the distance of the roots from the origin, the radius of the circle in the figure.
+$\omega_n$ is the frequency the system *would* oscillate at without damping. The frequency you actually see in an underdamped oscillation is $\omega_d = \omega_n\sqrt{1 - \zeta^2}$, which is somewhat lower. At $\zeta = 0.1$ the difference is half a percent, but at $\zeta = 0.7$ it's 29%. $\omega_n$ is also the distance of the roots from the origin, the radius of the circle in the root-plane figure.
 :::
 
 From here the book takes this equation in two directions. One is to write $v = \dot x$, which turns the single second-order equation into a pair of first-order ones,
@@ -433,7 +433,7 @@ rubric:
 solution: |
   Crossing the rest position again and again means it's oscillating, so the system is underdamped, with $\zeta < 1$. To raise $\zeta$, increase the damper's coefficient $c$, and aim for somewhere between about $0.7$ and $1$, where there's at most one overshoot.
 
-  Going far past critical damping is a mistake, for two reasons. The slow root, $-\omega_n(\zeta - \sqrt{\zeta^2 - 1}) \approx -\omega_n/2\zeta$, moves toward zero, so the response creeps in instead of settling. And a very stiff damper hardly gives, so it passes the impact force straight into the structure.
+  Going far past critical damping is a mistake, for two reasons. The slow root, $-\omega_n(\zeta - \sqrt{\zeta^2 - 1}) \approx -\omega_n/2\zeta$, moves toward zero, so the response creeps in instead of settling. And a very stiff damper hardly gives, so a sudden load on it, a landing or a hard shove on the door, goes straight into the structure.
 ```
 
 :::recap

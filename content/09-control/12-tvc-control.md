@@ -276,6 +276,26 @@ solution: |
   To see whether that leaves any room, set it beside the floor. A vehicle with $\mu_\alpha = {{mua}}\,\text{s}^{-2}$ needs at least $2\sqrt{\mu_\alpha} = {{wlo:3}}\,\text{rad/s}$, so the window spans a factor of ${{ratio:2}}$. Below about 1 the window has closed, and no PD design fits.
 ```
 
+```problem
+id: why-a-window
+type: self
+level: 3
+prompts:
+  - |
+    A colleague proposes making a launch vehicle's attitude loop "safer" by halving all its gains, since lower gain usually means more stability margin. Explain why this could be dangerous for an aerodynamically unstable rocket, and what else limits how high the gains can go.
+  - |
+    In four or five sentences, explain why a TVC loop has both a minimum and a maximum acceptable bandwidth, and what physical effect sets each.
+rubric:
+  - The minimum is set by the open-loop unstable pole at $\sqrt{\mu_\alpha}$; the loop must be faster than the divergence, and $K_p$ must exceed $\mu_\alpha/\mu_c$ (conditional stability, gain may fall only so far)
+  - The maximum is set by actuator bandwidth and loop delay (sampling, computation), which add phase lag that grows with frequency
+  - The maximum is also set by the first bending mode (and slosh), which must stay outside the loop's bandwidth or be filtered at the cost of phase
+  - Halving gains lowers crossover toward $2\sqrt{\mu_\alpha}$, reducing the downward gain margin; it can destabilize rather than help
+solution: |
+  The rocket runs away through a pole at $+\sqrt{\mu_\alpha}$, so the loop has to react several times faster than that: the crossover must sit above about $2\sqrt{\mu_\alpha}$, and $K_p$ above $\mu_\alpha/\mu_c$, or the spring in $\omega_n^2 = \mu_c K_p - \mu_\alpha$ goes negative. That's also why simply halving the gains, in the hope of more margin, can be dangerous. The loop is only conditionally stable, so too little gain is as fatal as too much, and halving pushes the crossover down toward the floor, leaving too little downward gain margin, or none at all.
+
+  The ceiling comes from everything whose phase lag grows with frequency: the actuator's bandwidth, the sample-and-hold and computation delay, and the filters. On top of that, the first bending mode and slosh have to stay clear of the crossover or be notched out, at a further cost in phase. A good design sits between the two limits, and it's checked at every flight condition, because both limits move as the rocket flies.
+```
+
 ## Bending, slosh and the notch filter
 
 So far we've treated the rocket as rigid, and it isn't. A launch vehicle is a long, thin, lightly damped tube, and its first [[bending-mode]] rings with a damping ratio of only 1 to 2%. Why should the attitude loop care? Because a rate gyro bolted to the structure measures the rotation of the structure where it's mounted, and when the vehicle bends, that's the rigid-body rate plus the rate at which the local slope of the bent shape is changing. The gyro can't tell the two apart. So the controller swings the engine to correct a rotation that isn't really there, and the engine's side force pushes on the structure at the mode's own frequency.
@@ -309,7 +329,7 @@ Here's how all of it looks on a big vehicle, beside the test rocket:
 
 The numbers for the large vehicle are illustrative round numbers of the right size for a Falcon 9 first stage, not published data ($I \approx 1.5\times10^8\,\text{kg·m}^2$, thrust ≈ 6,000 kN, $l_{cg} \approx 30\,\text{m}$, $q \approx 30\,\text{kPa}$, $S = 10.5\,\text{m}^2$, $C_{N\alpha} \approx 2.5$, CP roughly 15 m ahead of the CG, as in [the 6-DOF lesson](lesson:rocket-6dof)), and they change through the flight.
 
-The big vehicle is slower in every respect. It diverges about seven times more slowly, so its floor is down at 0.6 rad/s, and its actuator and delay alone would allow 8. But its first bending mode is near 2 Hz, and a fifth of that, 2.5 rad/s, is the ceiling that wins. The window narrows to a factor of about four, with slosh near 0.7 Hz (4 rad/s) sitting just above it. That's the factor of four from the start of the lesson, and it's the flexible structure that sets it.
+The big vehicle is slower in every respect. It diverges about seven times more slowly, so its floor is down at 0.6 rad/s, and its actuator and delay alone would allow 8. But its first bending mode is near 2 Hz, and a fifth of that, 2.5 rad/s, is the ceiling that wins. The window narrows to a factor of about four, with slosh near 0.6 Hz (4 rad/s) sitting just above it. That's the factor of four from the start of the lesson, and it's the flexible structure that sets it.
 
 ```problem
 id: notch-phase-cost
@@ -428,23 +448,3 @@ solution: |
 :::
 
 Next we fly it. [The test-rocket lab](lesson:lab-tvc-hopper) puts this loop on a simulated test rocket, wraps a position loop around it, and lets wind, noise and lag try to knock it over.
-
-```problem
-id: why-a-window
-type: self
-level: 3
-prompts:
-  - |
-    A colleague proposes making a launch vehicle's attitude loop "safer" by halving all its gains, since lower gain usually means more stability margin. Explain why this could be dangerous for an aerodynamically unstable rocket, and what else limits how high the gains can go.
-  - |
-    In four or five sentences, explain why a TVC loop has both a minimum and a maximum acceptable bandwidth, and what physical effect sets each.
-rubric:
-  - Minimum - the open-loop unstable pole at $\sqrt{\mu_\alpha}$; the loop must be faster than the divergence, and $K_p$ must exceed $\mu_\alpha/\mu_c$ (conditional stability, gain may fall only so far)
-  - Maximum - actuator bandwidth and loop delay (sampling, computation) add phase lag that grows with frequency
-  - Maximum - the first bending mode (and slosh) must stay outside the loop's bandwidth, or be filtered at the cost of phase
-  - Halving gains lowers crossover toward $2\sqrt{\mu_\alpha}$, reducing the downward gain margin; it can destabilize rather than help
-solution: |
-  The rocket runs away through a pole at $+\sqrt{\mu_\alpha}$, so the loop has to react several times faster than that: the crossover must sit above about $2\sqrt{\mu_\alpha}$, and $K_p$ above $\mu_\alpha/\mu_c$, or the spring in $\omega_n^2 = \mu_c K_p - \mu_\alpha$ goes negative. That's why halving the gains can be dangerous. The loop is only conditionally stable, so too little gain is as fatal as too much, and halving pushes the crossover down toward the floor, leaving too little downward gain margin, or none at all.
-
-  The ceiling comes from everything whose phase lag grows with frequency: the actuator's bandwidth, the sample-and-hold and computation delay, and the filters. On top of that, the first bending mode and slosh have to stay clear of the crossover or be notched out, at a further cost in phase. A good design sits between the two limits, and it's checked at every flight condition, because both limits move as the rocket flies.
-```

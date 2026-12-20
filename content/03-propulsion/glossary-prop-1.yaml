@@ -79,7 +79,7 @@
 
     It is quoted in seconds because that unit is the same in SI and in US customary units. Physically, it is the time for which one kilogram of propellant could produce a thrust equal to its own weight at the Earth's surface.
 
-    Typical vacuum values: solids 265–290 s, kerolox 310–350 s, methalox 350–380 s, hydrolox 420–465 s, ion engines 1,500–4,000 s. Every engine has a lower value at sea level; see [[vacuum-isp]].
+    Typical vacuum values: solids 265–295 s, kerolox 310–350 s, methalox 350–380 s, hydrolox 420–465 s, ion engines 1,500–4,000 s. Every engine has a lower value at sea level; see [[vacuum-isp]].
   see: [effective-exhaust-velocity, vacuum-isp, density-impulse, rocket-equation]
 
 - id: vacuum-isp
@@ -97,7 +97,7 @@
   short: |
     The fuel and oxidizer an engine burns, such as kerosene and oxygen (kerolox), methane and oxygen (methalox) or hydrogen and oxygen (hydrolox). It sets most of the achievable specific impulse and the density of the propellant.
   long: |
-    The main families, with approximate vacuum $I_{sp}$: solid composite 265–290 s; storable hypergolics 310–330 s; kerolox 310–350 s; methalox 350–380 s; hydrolox 420–465 s. The choice also depends on [[bulk-density]], storability, cost, toxicity and handling; see [combustion and propellant chemistry](lesson:combustion).
+    The main families, with approximate vacuum $I_{sp}$: solid composite 265–295 s; storable hypergolics 310–330 s; kerolox 310–350 s; methalox 350–380 s; hydrolox 420–465 s. The choice also depends on [[bulk-density]], storability, cost, toxicity and handling; see [combustion and propellant chemistry](lesson:combustion).
   see: [specific-impulse, bulk-density, mixture-ratio]
 
 - id: bulk-density
@@ -123,7 +123,7 @@
   long: |
     $$I_d = I_{sp}\,\rho_\text{bulk}$$
 
-    It is often quoted as $I_{sp}$ times the specific gravity (the density relative to water). Approximate vacuum values: solid ≈ 490, kerolox ≈ 320, hydrolox ≈ 160. A propellant with a high $I_{sp}$ but a low density, such as hydrogen, can do worse than a denser one when tank volume is the constraint.
+    It is often quoted as $I_{sp}$ times the specific gravity (the density relative to water). Approximate vacuum values, in seconds: solid ≈ 490, kerolox ≈ 320, hydrolox ≈ 160. A propellant with a high $I_{sp}$ but a low density, such as hydrogen, can do worse than a denser one when tank volume is the constraint.
   see: [specific-impulse, bulk-density]
 
 - id: test-stand

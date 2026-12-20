@@ -118,7 +118,7 @@ Read that as directions to the point $z_1z_2$: go $a$ times along $z_1$, then $b
 
 So the triangle with corners $0$, $1$, $z_2$ is copied, enlarged by $|z_1|$ and turned through $\angle z_1$, into the triangle $0$, $z_1$, $z_1z_2$, as the figure shows. In the copy every length is $|z_1|$ times what it was, so $|z_1z_2| = |z_1|\,|z_2|$. And the copy is turned through $\angle z_1$, so the arrow that pointed at $\angle z_2$ now points at $\angle z_1 + \angle z_2$.
 
-::figure[Multiplying by $z_1$ copies the picture of $z_2$. The triangle $0$, $1$, $z_2$ (left, pale) reappears scaled by $|z_1|$ and turned through $\angle z_1$ as the triangle $0$, $z_1$, $z_1 z_2$, so lengths multiply and angles add.]{src="figures/complex-numbers-multiply.svg" alt="The complex plane with two similar triangles. The first has corners at 0, at 1 on the real axis and at z2, which lies at 45 degrees. The second, larger and turned through 30 degrees, has corners at 0, at z1 and at the product z1 z2, which lies at 75 degrees. Matching angles at the origin are marked."}
+::figure[Multiplying by $z_1$ copies the picture of $z_2$. The triangle $0$, $1$, $z_2$ (the smaller one) reappears scaled by $|z_1|$ and turned through $\angle z_1$ as the triangle $0$, $z_1$, $z_1 z_2$, so lengths multiply and angles add.]{src="figures/complex-numbers-multiply.svg" alt="The complex plane with two similar triangles. The first has corners at 0, at 1 on the real axis and at z2, which lies at 45 degrees. The second, larger and turned through 30 degrees, has corners at 0, at z1 and at the product z1 z2, which lies at 75 degrees. Matching angles at the origin are marked."}
 
 So multiplying by a complex number does two things at once: it *scales* by the magnitude and *rotates* by the phase. Multiplying by $j = 1\angle 90^\circ$ is a quarter turn and no scaling. Do it twice, $j \cdot j = 1\angle 180^\circ = -1$, and that's $j^2 = -1$ again. I find it more convincing this way, as a fact about turning arrows, than as a rule somebody made up.
 
@@ -290,7 +290,7 @@ solution: |
 
   Add real parts and imaginary parts separately. The real part of the sum is ${{A1}} + {{A2}}\cos {{phi}}^\circ = {{re:4}}$ and the imaginary part is ${{A2}}\sin {{phi}}^\circ = {{im:4}}$, and the amplitude is the length of that arrow:
 
-  $$|{\rm sum}| = \sqrt{ {{re:4}}^2 + {{im:4}}^2 } = {{amp:4}}\,\text{m/s}^2$$
+  $$|{\rm sum}| = \sqrt{ ({{re:4}})^2 + ({{im:4}})^2 } = {{amp:4}}\,\text{m/s}^2$$
 
   As a check, it lies between $|A_1 - A_2|$ and $A_1 + A_2$.
 ```

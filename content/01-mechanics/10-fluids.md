@@ -23,7 +23,7 @@ notes: "Rocket hooks: head pressure at the bottom of a LOX tank at 3 g; mass flo
   compressible flow comes in Propulsion."
 ---
 
-The liquid-oxygen tank of a large rocket holds a column of liquid perhaps 15 meters tall. Sitting on the pad at $1\,g_0$, the liquid at the bottom of that column is at about $1.7\,\text{bar}$ more than the liquid at the top, just from the weight of what's above it. Near the end of the first-stage burn, when the [[g-load]] has climbed to 3 or more, the same column adds about $5\,\text{bar}$ at the bottom. That's five atmospheres, and nobody has pressurized the tank yet.
+The liquid-oxygen tank of a large rocket holds a column of liquid perhaps 15 meters tall. Sitting on the pad at $1\,g_0$, the liquid at the bottom of that column is at about $1.7\,\text{bar}$ more than the liquid at the top, just from the weight of what's above it. Near the end of the first-stage burn, when the [[g-load]] has climbed to 3 or more, a column that tall in an upper-stage tank, which is still full, adds about $5\,\text{bar}$ at the bottom. That's five atmospheres, and nobody has pressurized the tank yet.
 
 That pressure matters twice over. The tank wall has to hold it. And the pump at the bottom of the tank depends on it, because a pump needs its liquid to arrive at a pressure comfortably above the point where the liquid would start to boil. From the pump on, it's pressure again that drives the liquid down the feed line, through the injector and into the combustion chamber. Following the oxygen along that path takes only three pieces of fluid mechanics, all of them old: how pressure grows with depth, how a liquid speeds up when its pipe narrows, and how pressure gets traded for speed.
 
@@ -96,7 +96,7 @@ unit: bar
 solution: |
   The difference is just the weight of the column per unit area, $\rho g h$. In pascals, and then in bar (dividing by $10^5$):
 
-  $$\Delta p = \rho g h = ({{rho}})(9.807)({{h}}) = {{p:3}}\times10^5\,\text{Pa} = {{p:3}}\,\text{bar}$$
+  $$\Delta p = \rho g h = ({{rho}})(9.80665)({{h}}) = {{p:3}}\times10^5\,\text{Pa} = {{p:3}}\,\text{bar}$$
 
   A handy figure to keep in your head: 10 m of water is about 1 bar.
 ```
@@ -146,7 +146,7 @@ This is the tank from the start of the lesson, where I said the column adds abou
 
 The column's contribution is called the head, and with $g$ replaced by $n g_0$ it's $\rho\,(n g_0)\,h = 1141\times3\times9.807\times15 = 5.04\times10^5\,\text{Pa} = 5.04\,\text{bar}$. Add the ullage pressure pushing on the surface: $p = 3.0 + 5.04 = 8.0\,\text{bar}$, as expected.
 
-At liftoff ($n = 1$) the head is only $1.68\,\text{bar}$ and $p = 4.7\,\text{bar}$. So the worst moment for the bottom of the tank is the end of the burn, and that's what the wall there has to be sized for. This calculation is where the design of [pressure vessels](lesson:pressure-vessels) starts.
+On the pad ($n = 1$) the head is only $1.68\,\text{bar}$ and $p = 4.7\,\text{bar}$. So for a given depth of liquid the bottom of the tank is loaded hardest when the g-load is highest. A tank that's feeding the engines drains while the g-load climbs, so its worst moment is whenever the depth times the g-load is largest, and that's what the wall there has to be sized for. This calculation is where the design of [pressure vessels](lesson:pressure-vessels) starts.
 :::
 
 ```problem
@@ -168,7 +168,7 @@ prompt: |
 answer: p
 unit: bar
 solution: |
-  At a g-load of $n$ the effective gravity is $n g_0$, so the head is $\rho (n g_0) h = ({{rho}})({{n}}\times9.807)({{h}}) = {{head:3}}\,\text{bar}$.
+  At a g-load of $n$ the effective gravity is $n g_0$, so the head is $\rho (n g_0) h = ({{rho}})({{n}}\times9.80665)({{h}}) = {{head:3}}\times10^5\,\text{Pa} = {{head:3}}\,\text{bar}$.
 
   The ullage gas pushes on the surface as well, so we add its pressure: $p = {{pu}} + {{head:3}} = {{p:3}}\,\text{bar}$.
 ```
@@ -222,15 +222,15 @@ derived:
   v: mdot / (rho * A)
 require: v <= 12
 prompt: |
-  {{fluid}} ($\rho = {{rho}}\,\text{kg/m}^3$) flows at ${{mdot}}\,\text{kg/s}$ through a feed line of inside diameter ${{d}}\,\text{mm}$. What is the average flow speed, in m/s?
+  A feed line of inside diameter ${{d}}\,\text{mm}$ carries {{fluid}} ($\rho = {{rho}}\,\text{kg/m}^3$) at ${{mdot}}\,\text{kg/s}$. What is the average flow speed, in m/s?
 answer: v
 unit: m/s
 hint: |
   Work out the area from the diameter first, and convert millimeters to meters before you do.
 solution: |
-  First the area of the line, with the diameter in meters: $A = \pi d^2/4 = \pi({{d}}\times10^{-3})^2/4 = {{A:4}}\,\text{m}^2$. Then continuity, $\dot m = \rho A v$, solved for the speed:
+  First the area of the line, with the diameter in meters: $A = \pi d^2/4 = \pi({{d}}\times10^{-3})^2/4 = {{A:5}}\,\text{m}^2$. Then continuity, $\dot m = \rho A v$, solved for the speed:
 
-  $$v = \frac{\dot m}{\rho A} = \frac{ {{mdot}} }{ ({{rho}})({{A:4}}) } = {{v:3}}\,\text{m/s}$$
+  $$v = \frac{\dot m}{\rho A} = \frac{ {{mdot}} }{ ({{rho}})({{A:5}}) } = {{v:3}}\,\text{m/s}$$
 ```
 
 ## Bernoulli's equation
@@ -278,7 +278,7 @@ An injector orifice sprays LOX into a chamber whose pressure is $60\,\text{bar}$
 
 ---
 
-With $\Delta p = 6\times10^6\,\text{Pa}$, the ideal speed is $v = \sqrt{2\times6\times10^6/1141} = \sqrt{10{,}500} \approx 103\,\text{m/s}$.
+With $\Delta p = 6\times10^6\,\text{Pa}$, the ideal speed is $v = \sqrt{2\times6\times10^6/1141} = \sqrt{10{,}520} \approx 103\,\text{m/s}$.
 
 More upstream pressure makes the jet faster, but only as $\sqrt{\Delta p}$. Speed isn't really why the drop is there, though. A bigger $\Delta p$ makes the injection *stiffer*: the chamber pressure always flickers a little, and if the drop is large those flickers are a small fraction of it and hardly change the flow. That steadies the combustion, and it's the main reason for having a pressure drop at all. A typical design rule puts it at 15–25% of the chamber pressure.
 
@@ -306,7 +306,7 @@ params:
 derived:
   v: cd * sqrt(2 * dp * 1e5 / rho)
 prompt: |
-  A {{fluid}} injector ($\rho = {{rho}}\,\text{kg/m}^3$) has a pressure drop of ${{dp}}\,\text{bar}$ and a discharge coefficient $C_d = {{cd}}$. Using $v = C_d\sqrt{2\Delta p/\rho}$, what is the effective jet speed, in m/s?
+  An injector for {{fluid}} ($\rho = {{rho}}\,\text{kg/m}^3$) has a pressure drop of ${{dp}}\,\text{bar}$ and a discharge coefficient $C_d = {{cd}}$. Using $v = C_d\sqrt{2\Delta p/\rho}$, what is the effective jet speed, in m/s?
 answer: v
 unit: m/s
 solution: |
@@ -323,7 +323,7 @@ type: expression
 level: 2
 vars: {pu: [1e5, 5e5], rho: [400, 1200], h: [1, 30], g: [5, 30]}
 prompt: |
-  A tank holds liquid of density `rho`, with an ullage pressure `pu` (in pascals, gauge) acting on its surface. The liquid drains through an outlet a depth `h` below the surface into an ambient pressure of zero gauge. Neglecting friction and the motion of the surface, write the jet speed in terms of the effective gravity `g`.
+  A tank holds liquid of density `rho`, with an ullage pressure `pu` (in pascals, gauge) acting on its surface. The liquid drains through an outlet a depth `h` below the surface into an ambient pressure of zero gauge. Neglecting friction and the motion of the surface, write the jet speed in terms of `pu`, `rho`, `h` and the effective gravity `g`.
 answer: sqrt(2 * (pu / rho + g * h))
 answerTex: \sqrt{2\left(\frac{p_u}{\rho} + g h\right)}
 solution: |
@@ -353,11 +353,11 @@ hints:
   - Divide the total flow by the number of orifices first.
   - Bring the $\rho$ inside the square root, so the formula reads $\dot m_i = C_d A\sqrt{2\rho\,\Delta p}$, then solve it for $\Delta p$.
 solution: |
-  The orifices share the flow equally, so each one carries $\dot m_i = {{mdot}}/{{N}} = {{mi:3}}\,\text{kg/s}$. Each has an area $A = \pi({{d}}\times10^{-3})^2/4 = {{A:3}}\,\text{m}^2$.
+  The orifices share the flow equally, so each one carries $\dot m_i = {{mdot}}/{{N}} = {{mi:5}}\,\text{kg/s}$. Each has an area $A = \pi({{d}}\times10^{-3})^2/4 = {{A:6}}\,\text{m}^2$.
 
   Now solve $\dot m_i = C_d A\sqrt{2\rho\,\Delta p}$ for the drop: divide by $C_d A$, square both sides, and divide by $2\rho$:
 
-  $$\Delta p = \frac{1}{2\rho}\left(\frac{\dot m_i}{C_d A}\right)^2 = \frac{1}{2(1141)}\left(\frac{ {{mi:3}} }{ ({{cd}})({{A:3}}) }\right)^2 = {{dp:3}}\,\text{bar}$$
+  $$\Delta p = \frac{1}{2\rho}\left(\frac{\dot m_i}{C_d A}\right)^2 = \frac{1}{2(1141)}\left(\frac{ {{mi:5}} }{ ({{cd}})({{A:6}}) }\right)^2 = {{dp:3}}\times10^5\,\text{Pa} = {{dp:3}}\,\text{bar}$$
 
   If that comes out high compared with 15–25% of the chamber pressure, the designer adds orifices or makes them bigger. Both work strongly, because $\Delta p \propto 1/(N d^2)^2$.
 ```
@@ -377,7 +377,7 @@ solution: |
 ```
 
 :::recap
-- Pressure is force per unit area, and in a vehicle at load factor $n$ the hydrostatic pressure is $p = p_0 + \rho n g_0 h$. Pressures are quoted in bar, atm and psi, and as gauge or absolute values.
+- Pressure is force per unit area, and in a vehicle at a g-load of $n$ the hydrostatic pressure is $p = p_0 + \rho n g_0 h$. Pressures are quoted in bar, atm and psi, and as gauge or absolute values.
 - Continuity, $\rho A v = \dot m$, relates the flow speed to the size of the line and the mass flow rate.
 - Bernoulli's equation, $p + \tfrac12\rho v^2 + \rho g z = \text{const}$, gives the speed of injector and drain flows, $v = \sqrt{2\Delta p/\rho}$.
 - It is a result for incompressible, inviscid flow. Real flows lose pressure to friction and gases change density; compressible flow is treated in the Propulsion part.

@@ -145,6 +145,24 @@ $$h^* = H\ln\frac{\rho_0 H}{\beta\sin\gamma}$$
 
 The $\beta$ sits inside a logarithm, so it takes a big change to move the peak much. Multiplying $\beta$ by 30 lowers it by $H\ln 30 \approx 24\,\text{km}$. That still matters a good deal for the heating, as we'll see, because lower means denser air and denser air means more heating.
 
+```problem
+id: allen-eggers-expression
+type: expression
+level: 2
+vars: {vE: [7000, 11000], gam: [0.05, 0.3], H: [6500, 7500]}
+prompt: |
+  Write the Allen–Eggers peak deceleration, in $\text{m/s}^2$, in terms of the entry speed `vE`, the entry angle `gam` (radians) and the scale height `H`.
+answer: vE^2 * sin(gam) / (2 * exp(1) * H)
+answerTex: \frac{v_E^2\sin\gamma}{2eH}
+hint: It's the largest value that $a(\rho) = \dfrac{\rho v^2}{2\beta}$ takes over the whole entry, and the ballistic coefficient isn't in it.
+solution: |
+  The deceleration $a(\rho) = \rho v^2/(2\beta)$ is largest at the density $\rho^* = \beta\sin\gamma/H$, where $v^2 = v_E^2/e$. Put those in and $\beta$ cancels:
+
+  $$a_{max} = \frac{v_E^2\sin\gamma}{2eH}$$
+
+  The units are $\text{m}^2\text{s}^{-2}/\text{m} = \text{m/s}^2$.
+```
+
 ## A capsule at six degrees
 
 :::example[A capsule entering at 6 degrees]
@@ -160,14 +178,14 @@ To find where that happens we need the density at the peak first, and this is wh
 
 $$h^* = H\ln(\rho_0/\rho^*) = 7 \times \ln(205) = 37\,\text{km}$$
 
-By then the capsule is down to $0.61 \times 7.8 = 4.7\,\text{km/s}$, which is about Mach 15.
+By then the capsule is down to $7.8/\sqrt e = 4.7\,\text{km/s}$, which is about Mach 15.
 
 So the hardest slowing happens 37 km up, in air two hundred times thinner than the air at the ground. And 17 g is more than a crew can tolerate comfortably. Crewed entries are flown at shallower angles, or with lift, to bring the peak down to 3 to 8 g. The interactive figure further on lets you try other angles and other vehicles.
 :::
 
 How far can we trust the model? I made four approximations to get it: a straight path, a constant $\gamma$, no gravity, and a single scale height for the whole atmosphere. For steeper entries, above about 5 degrees, the result agrees with a numerical integration of the full equations to within 10 or 20%.
 
-The shallow entries typical of a return from low orbit, at 1 to 3 degrees, are another matter. There the slowing takes long enough for gravity to bend the path downward as the vehicle loses speed, so it meets the dense air more steeply than it came in, and the true peak is higher than the formula gives. In the calculations behind the interactive figure the true peak is about one and a half times the formula's at 2 degrees, and two to three times it at 1 degree. What does survive is the scaling: the peak deceleration hardly depends on $\beta$.
+The shallow entries typical of a return from low orbit, at 1 to 3 degrees, are another matter. There the slowing takes long enough for gravity to bend the path downward as the vehicle loses speed, so it meets the dense air more steeply than it came in, and the true peak is higher than the formula gives. In the calculations behind the interactive figure the true peak is about one and a half times the formula's at 2 degrees, and about three times it at 1 degree. What does survive is the scaling: the peak deceleration hardly depends on $\beta$.
 
 ```problem
 id: peak-g
@@ -221,6 +239,31 @@ solution: |
   $$h^* = H\ln\frac{\rho_0}{\rho^*} = {{Hkm}} \times \ln\frac{1.225}{ {{rhoStar:3}} } = {{h:3}}\,\text{km}$$
 
   A heavier body does its slowing lower down, in denser air, although the peak deceleration is the same.
+```
+
+```problem
+id: corridor-angle
+level: 3
+params:
+  glim: {range: [4, 10], step: 1}
+  vE: {choice: [7800, 11000]}
+  Hkm: {choice: [7, 7.5]}
+derived:
+  Hm: Hkm * 1000
+  s: 2 * exp(1) * Hkm * 1000 * glim * g0 / vE^2
+  gam: asind(s)
+prompt: |
+  A crew can tolerate at most ${{glim}}\,g_0$ during a ballistic entry at ${{vE}}\,\text{m/s}$. Use the Allen–Eggers result with $H = {{Hkm}}\,\text{km}$ to find the steepest entry angle, in degrees below the horizontal, that keeps the peak deceleration within that limit.
+answer: gam
+unit: degrees
+hints:
+  - Set $a_{max} = v_E^2\sin\gamma/(2eH)$ equal to the limit and solve for $\sin\gamma$.
+solution: |
+  The peak deceleration is $a_{max} = v_E^2\sin\gamma/(2eH)$, and the steepest angle allowed is the one that puts it exactly at the limit, $a_{lim} = {{glim}} \times 9.81\,\text{m/s}^2$. Solve for $\sin\gamma$, with $H$ in meters:
+
+  $$\sin\gamma = \frac{2eH\,a_{lim}}{v_E^2} = \frac{2e \times {{Hm}} \times {{glim}} \times 9.81}{ {{vE}}^2 } = {{s:4}}$$
+
+  so $\gamma = {{gam:3}}^\circ$. The angles that are allowed are small, a degree or a few degrees, which is why entry guidance has to be precise. (Don't lean on the number, though. The formula leaves out gravity and the curve of the Earth, and at angles this shallow both matter. From low orbit the full equations give a peak well above the formula's, as we saw. At lunar-return speed a ballistic path this shallow isn't captured at all, and it skips back out.)
 ```
 
 ## Heating at the stagnation point
@@ -395,7 +438,7 @@ The first is to add lift. A capsule whose center of gravity is set a little off 
 
 | Vehicle | $L/D$ at entry | Peak deceleration |
 |---|:--:|:--:|
-| Apollo capsule, returning from the Moon | about 0.3 | about 4 to 7 g |
+| Apollo capsule, returning from the Moon | about 0.3 | 5.6 to 7.2 g as flown |
 | Space Shuttle | of order 1 | within about 3 g |
 
 An $L/D$ of 0.3 doesn't sound like much, but the Apollo capsules could steer with it in the vertical plane, by rolling to point the lift vector up or down, and that was enough to hold the deceleration to those few $g$. The Shuttle was a glider at hypersonic speed. It could fly a long path and reach landing sites well off to the side of its track, with a cross-range of more than a thousand kilometers.
@@ -433,49 +476,6 @@ Why does a large vehicle need this at all? Because of the square-cube law. Make 
 :::
 
 ```problem
-id: corridor-angle
-level: 3
-params:
-  glim: {range: [4, 10], step: 1}
-  vE: {choice: [7800, 11000]}
-  Hkm: {choice: [7, 7.5]}
-derived:
-  Hm: Hkm * 1000
-  s: 2 * exp(1) * Hkm * 1000 * glim * g0 / vE^2
-  gam: asind(s)
-prompt: |
-  A crew can tolerate at most ${{glim}}\,g_0$ during a ballistic entry at ${{vE}}\,\text{m/s}$. Use the Allen–Eggers result with $H = {{Hkm}}\,\text{km}$ to find the steepest entry angle, in degrees below the horizontal, that keeps the peak deceleration within that limit.
-answer: gam
-unit: degrees
-hints:
-  - Set $a_{max} = v_E^2\sin\gamma/(2eH)$ equal to the limit and solve for $\sin\gamma$.
-solution: |
-  The peak deceleration is $a_{max} = v_E^2\sin\gamma/(2eH)$, and the steepest angle allowed is the one that puts it exactly at the limit, $a_{lim} = {{glim}} \times 9.81\,\text{m/s}^2$. Solve for $\sin\gamma$, with $H$ in meters:
-
-  $$\sin\gamma = \frac{2eH\,a_{lim}}{v_E^2} = \frac{2e \times {{Hm}} \times {{glim}} \times 9.81}{ {{vE}}^2 } = {{s:4}}$$
-
-  so $\gamma = {{gam:3}}^\circ$. The angles that are allowed are small, a degree or a few degrees, which is why entry guidance has to be precise. (Don't lean on the number, though. The formula leaves out gravity and the curve of the Earth, and at angles this shallow both matter. From low orbit the full equations give a peak well above the formula's, as we saw. At lunar-return speed a ballistic path this shallow isn't captured at all, and it skips back out.)
-```
-
-```problem
-id: allen-eggers-expression
-type: expression
-level: 2
-vars: {vE: [7000, 11000], gam: [0.05, 0.3], H: [6500, 7500]}
-prompt: |
-  Write the Allen–Eggers peak deceleration, in $\text{m/s}^2$, in terms of the entry speed `vE`, the entry angle `gam` (radians) and the scale height `H`.
-answer: vE^2 * sin(gam) / (2 * exp(1) * H)
-answerTex: \frac{v_E^2\sin\gamma}{2eH}
-hint: It's the largest value that $a(\rho) = \dfrac{\rho v^2}{2\beta}$ takes over the whole entry, and the ballistic coefficient isn't in it.
-solution: |
-  The deceleration $a(\rho) = \rho v^2/(2\beta)$ is largest at the density $\rho^* = \beta\sin\gamma/H$, where $v^2 = v_E^2/e$. Put those in and $\beta$ cancels:
-
-  $$a_{max} = \frac{v_E^2\sin\gamma}{2eH}$$
-
-  The units are $\text{m}^2\text{s}^{-2}/\text{m} = \text{m/s}^2$.
-```
-
-```problem
 id: reentry-self
 type: self
 level: 2
@@ -485,17 +485,17 @@ prompts:
   - |
     Explain, in four or five sentences, why Starship returns belly-first instead of nose-first, and what the square-cube law has to do with it.
 rubric:
-  - Stagnation heat flux scales as the square root of the density over the nose radius and as v³, so a small radius gives a much higher flux; a blunt body also pushes a detached bow shock away from the wall
-  - Low drag is not what an entry vehicle wants, since it needs to slow down high up where the air is thin and the heating rate is small (a lower ballistic coefficient puts the peak higher and lowers the peak heating roughly as the square root of β)
-  - For the Starship question, the ballistic coefficient is mass over drag area, large vehicles have higher β (mass grows as L³, area as L²), and flying broadside raises both the area and the drag coefficient to bring β back down
+  - Stagnation heating goes as $\sqrt{\rho/r_n}\,v^3$, so a small nose radius means a much higher flux and a broad, blunt face a much lower one; a blunt face also stands a strong bow shock off the wall, and most of the energy stays in the air
+  - Low drag is not what an entry vehicle wants, since it needs to slow down high up where the air is thin and the heating rate is small (a lower ballistic coefficient $\beta = m/(C_D A)$ puts the peak higher and lowers the peak heating roughly as $\sqrt\beta$)
+  - A low-drag shape raises $\beta$, and so does size, because mass grows as $L^3$ and area as $L^2$; flying broadside raises both the area and the drag coefficient and brings $\beta$ back down
 solution: |
-  Heating at the stagnation point goes as $\sqrt{\rho/r_n}\,v^3$, so a sharp nose with a radius of centimeters takes several times the flux of a broad dish, possibly more than any material can survive. A blunt face also drives a strong detached bow shock that leaves most of the energy in the air. And low drag is the opposite of what a returning vehicle needs. It has to shed its speed high up, where the air is thin and the heating is lower.
+  Heating at the stagnation point goes as $\sqrt{\rho/r_n}\,v^3$, so a sharp nose with a radius of centimeters takes several times the flux of a broad dish, possibly more than any material can survive. A blunt face also drives a strong detached bow shock that leaves most of the energy in the air. And low drag is the opposite of what a returning vehicle needs. It has to shed its speed high up, where the air is thin and the heating is lower, and for that it needs a low ballistic coefficient, $\beta = m/(C_D A)$. So a pointed, low-drag nose is wrong on both counts.
 
-  A large vehicle has a high ballistic coefficient, because its mass grows with the cube of its size and its area only with the square. Flying broadside, at a large angle of attack, increases the drag area and the drag coefficient several times over. That makes $\beta$ much lower, so the slowing happens higher up and the peak heating is smaller.
+  Size makes a low $\beta$ harder to get, and that's why Starship comes back belly-first. A large vehicle has a high ballistic coefficient, because its mass grows with the cube of its size and its area only with the square. Flying broadside, at a large angle of attack, increases the drag area and the drag coefficient several times over. That makes $\beta$ much lower, so the slowing happens higher up and the peak heating is smaller, and the heat falls on a broad belly instead of being concentrated at a nose.
 ```
 
 :::recap
-- A vehicle returning from low orbit has about 29 MJ/kg of kinetic energy (33 MJ/kg including the climb from the ground) to get rid of, about twice the energy needed to vaporize aluminum. The air must take nearly all of it.
+- A vehicle returning from low orbit has about 29 MJ/kg of kinetic energy (33 MJ/kg with the potential energy of its height) to get rid of, about twice the energy needed to vaporize aluminum. The air must take nearly all of it.
 - In the Allen–Eggers model of ballistic entry, $v = v_E\exp(-\rho H/(2\beta\sin\gamma))$, and the peak deceleration $a_{max} = v_E^2\sin\gamma/(2eH)$ doesn't depend on $\beta$. Heavier vehicles reach it lower down.
 - Stagnation-point heating goes as $\sqrt{\rho/r_n}\,v^3$, peaks about 8 km above the peak deceleration, and scales as $\sqrt{\beta/r_n}$. A blunt nose reduces it.
 - The heat load scales as $\sqrt{\beta/(r_n\sin\gamma)}$. Lift reduces the deceleration and widens the corridor, but lengthens the heating.

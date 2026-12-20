@@ -178,7 +178,7 @@ $$E = \tfrac12 m v^2 = \tfrac12 \times 2.66\times10^{-26} \times 7700^2 = 7.9\ti
 
 which, at $1.6\times10^{-19}$ joules to the electronvolt, is about 5 eV. That's comparable to the energy of a chemical bond, and the atom is highly reactive to begin with, so it does chemistry wherever it lands. This [[atomic-oxygen]] steadily eats away plastics, blackens silver and strips paint. Exposed polymer films are given thin glass-like coatings, which are oxides already and leave the oxygen nothing to attack.
 
-How fast does it eat? Picture one square meter of the spacecraft's front face. In one second it sweeps out a column 7,700 m long, and every atom in that column hits it, so the number striking each square meter per second is the number density times the speed, $nv$. Multiply by the time, and by the volume each hit carries away, and you have the depth lost. The next problem does it for Kapton, the amber plastic film that gives many spacecraft their gold look.
+How fast does it eat? Picture one square meter of the spacecraft's front face. In one second it sweeps out a column 7,700 m long, and every atom in that column hits it, so the number striking each square meter per second is the number density times the speed, $nv$. Multiply by the time, and by the volume each hit carries away, and you have the depth lost. One of this lesson's practice problems does it for Kapton, the amber plastic film that gives many spacecraft their gold look.
 
 ```problem
 id: kapton-erosion
@@ -204,7 +204,7 @@ hints:
 solution: |
   Each second, a square meter of the front face sweeps through a column 7,700 m long, so the atoms arriving per square meter per second are $n v = {{n}}\times10^{13} \times 7700 = {{flux:e2}}\,\text{m}^{-2}\text{s}^{-1}$.
 
-  Over ${{years}}$ years, at $3.156\times10^{7}\,\text{s}$ in each, that adds up to ${{fluence_m2:e2}}\,\text{m}^{-2}$, and since a square meter is $10^4$ square centimeters, it's ${{fluence_cm2:e2}}\,\text{cm}^{-2}$.
+  Over ${{years}}\,\text{yr}$, at $3.156\times10^{7}\,\text{s}$ to the year, that adds up to ${{fluence_m2:e2}}\,\text{m}^{-2}$, and since a square meter is $10^4$ square centimeters, it's ${{fluence_cm2:e2}}\,\text{cm}^{-2}$.
 
   Each of those atoms carries off $3.0\times10^{-24}\,\text{cm}^3$, and a volume per square centimeter is a thickness, so the thickness removed is
 
@@ -354,13 +354,13 @@ rubric:
   - Low orbit, debris and atomic oxygen (plus thermal cycling and anomaly passes); responses such as coatings, avoidance, deorbit plan
   - High orbit or long life, accumulated dose and single-event effects, surface charging; responses such as shielding, hardened or margin-rated parts, grounding
   - Single-event protection named explicitly, such as error-correcting memory, watchdog or latch-up current protection, redundancy
-  - Heat must leave by conduction and radiation, not air
+  - For a board built to be cooled by air, heat must leave by conduction and radiation instead
 solution: |
   For low orbit (500–800 km), I'd ask about debris and atomic oxygen first. What's the collision risk at that altitude, can the satellite maneuver, and how does it come down at the end of its life? (At 800 km an orbit doesn't clear itself quickly.) Exposed polymers and optics need protective coatings. After those come the thermal cycling, sixteen times a day, and the passes through the South Atlantic Anomaly.
 
   For geostationary orbit over 15 years, the first questions are about total dose and charging. The parts have to be rated for the accumulated dose with margin and placed behind shielding, and every surface needs a path to bleed off charge, so that differences of kilovolts don't build up and discharge as arcs.
 
-  For a commercial board in low orbit, the dose over three years is probably tolerable, and single events are the real threat. I'd add error-correcting memory or a checked reload, a watchdog that restarts a hung processor, a current limiter that cycles the power on latch-up, and ideally a second board. The board also needs a conductive path to a radiator, because its fan no longer does anything.
+  For a laptop-class commercial board flown in low orbit for three years, the dose is probably tolerable, and single events are the real threat. I'd add error-correcting memory or a checked reload, a watchdog that restarts a hung processor, a current limiter that cycles the power on latch-up, and ideally a second board. The board also needs a conductive path to a radiator, because its fan no longer does anything.
 ```
 
 :::recap

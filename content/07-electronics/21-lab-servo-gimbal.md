@@ -168,7 +168,7 @@ Write a short test sketch from the IMU lab's reading code and the Servo library,
 :::
 ::::
 
-There's one more piece of the bench loop to look at before we close it. The horn's angle comes from the IMU, and as the IMU lab showed, its accelerometer alone jitters and its gyro alone drifts. So the bench code blends the two with the [[complementary-filter]] from [estimation](lesson:estimation-filters):
+There's one more piece of the bench loop to look at before we close it. The horn's angle comes from the IMU, and as the IMU lab showed, its accelerometer alone jitters and its gyro alone drifts. So the bench code blends the two with a [[complementary-filter]], which [estimation](lesson:estimation-filters) will treat in full:
 
 $$\hat\theta_k = \beta\big(\hat\theta_{k-1} + \omega_k T\big) + (1-\beta)\,\theta_{\text{acc},k}$$
 
@@ -207,7 +207,7 @@ solution: |
 
 ## Closing the loop
 
-Here's the whole flight computer for the bench, in one sketch. Every pass senses, estimates, simulates the vehicle, controls, acts and logs, which is the loop of [the last lesson](lesson:flight-computers) with a simulated rocket spliced into the middle. It ticks at 100 Hz, and every tick reads the IMU, runs the filter and moves the simulated rocket on, but the control law only runs every `CTRL_DIV` ticks. That's so we can slow the controller down later without slowing the physics: the rocket keeps moving between control updates, as a real one would. The simulator is built the same way.
+Here's the whole flight computer for the bench, in one sketch. Every pass senses, estimates, simulates the vehicle, controls, acts and logs, which is the loop of [flight computer architecture](lesson:flight-computers) with a simulated rocket spliced into the middle. It ticks at 100 Hz, and every tick reads the IMU, runs the filter and moves the simulated rocket on, but the control law only runs every `CTRL_DIV` ticks. That's so we can slow the controller down later without slowing the physics: the rocket keeps moving between control updates, as a real one would. The simulator is built the same way.
 
 ```cpp
 // Desktop TVC, hardware in the loop: real servo and IMU, simulated rocket.
@@ -297,7 +297,7 @@ void loop() {
 
 I'd read it once from top to bottom. The gains are in degrees of gimbal per degree of tilt, and for $K_d$ per degree per second of rotation rate, which makes $K_d$ a time in seconds. They're the same numbers you type into the simulator.
 
-`LINK = 3` says the servo turns three degrees for every degree of gimbal, so the 8° gimbal limit is 24° at the servo. It's a lever, like the geometry that attaches a real actuator to its gimbal, and it does us a favor: whatever dead band the servo has, the rocket sees only a third of it. And `BETA = 0.96` at 100 Hz is the filter from the problem above, with $\tau = 0.01\,\text{s}/0.04 = 0.25\,\text{s}$.
+`LINK = 3` says the servo turns three degrees for every degree of gimbal, so the 8° gimbal limit is 24° at the servo. It's a lever, like the geometry that attaches a real actuator to its gimbal, and it does us a favor: whatever dead band the servo has, the rocket sees only a third of it. And `BETA = 0.96` at 100 Hz is the filter we derived above, with $\tau = 0.01\,\text{s}/0.04 = 0.25\,\text{s}$.
 
 The log isn't free, either. Each line is about 35 characters, and a character takes ten bits on the wire (eight of data, plus a start bit and a stop bit), so 115,200 baud carries about 11,500 characters a second and a line takes about 3 ms to send. If the loop had to wait for that, a third of every 10 ms tick would be gone. It doesn't wait. `print` only drops the line into a 64-byte buffer and returns, and the hardware sends it out in the background, so at 100 Hz the output keeps up, with a factor of three to spare. Print a line every tick at more than about 300 Hz, though, and lines arrive faster than they leave, the buffer fills up, and `print` starts to *block* while it waits for room. That's the trap of a slow task in the fast loop from [flight computer architecture](lesson:flight-computers), and every tick would quietly stretch.
 
@@ -305,7 +305,7 @@ The log isn't free, either. Each line is about 35 characters, and a character ta
 Start with the simplest controller there is, proportional alone, and find out why it can't hold a rocket.
 
 :::sim[Simulate it]
-Keep $K_d = 0$ and try $K_p$ = 0.5, then 0.9, then 2. You might expect a low gain to be sluggish but safe, and a high one to be wild. What you'll see is that the oscillation grows in every case. It grows more slowly at the low gain, but it always grows, and the phase-margin readout is negative throughout.
+Keep $K_d = 0$ and try $K_p$ = 0.5, then 0.9, then 2. You might expect a low gain to be sluggish but safe, and a high one to be wild. What you'll see is that the oscillation grows in every case. It grows more slowly at the low gain, but it always grows, and the [[phase-margin|phase-margin]] readout is negative throughout.
 :::
 
 :::bench[Build it]
@@ -330,7 +330,7 @@ Because every lag in the loop makes the engine's push arrive late: the servo's 4
 
 Follow one swing. The push that slows the rocket is proportional to its tilt, so it ought to be strongest at the far end of the swing. Delayed, it's still building after the rocket has turned around, so for part of every cycle it pushes the rocket the way it's already going, like pushing a child's swing slightly after the top. A push that lags the swing does positive work on it in each cycle, so energy goes in and the amplitude grows.
 
-In loop terms, the plant $\mu_c/s^2$ contributes exactly $-180^\circ$ of phase, $-90^\circ$ for each integrator, and P adds nothing. So any lag at all pushes the total past $-180^\circ$ at crossover, and the phase margin is negative. Only derivative action, which leads, can buy the margin back.
+In loop terms, the plant $\mu_c/s^2$ contributes exactly $-180^\circ$ of phase, $-90^\circ$ for each integrator, and P adds nothing. So any lag at all pushes the total past $-180^\circ$ at [[crossover-frequency|crossover]], and the phase margin is negative. Only derivative action, which leads, can buy the margin back.
 :::
 
 The equation of motion says the same thing, and it's also the way into designing the loop. With P alone and nothing delayed, and holding $\theta_{\text{ref}} = 0$, the gimbal angle is $\delta = -K_p\theta$, and $\ddot\theta = \mu_c\delta$ becomes
@@ -386,6 +386,7 @@ solution: |
 ```problem
 id: predict-overshoot
 level: 2
+quick: true
 params:
   z: {choice: [0.5, 0.6, 0.7, 0.8]}
 derived:
@@ -441,7 +442,7 @@ Whichever way you choose, watch the gimbal trace as it goes. Once the oscillatio
 :::bench[Build it]
 Increase `LAT_TICKS` one at a time (each tick is 10 ms), uploading and logging a step each time, and find the smallest latency at which the oscillation no longer dies away. Keep your fingers clear of the horn. If the servo buzzes hard against a limit for more than a few seconds, power it off, because a stalled servo heats up quickly.
 
-Expect instability at a *smaller* added latency than in the simulator, because the bench loop already contains the servo's 20 ms pulse frame, the IMU filter and the servo's own response.
+Expect instability at a *smaller* added latency than in the simulator, because the bench loop already contains lags that the simulator leaves out: the servo's 20 ms pulse frame, the IMU filter and the servo's dead band.
 
 ::measure{id="unstable-latency" label="Smallest added latency that destabilizes the loop" unit="ms"}
 :::
@@ -451,9 +452,9 @@ Why should 80 ms matter so much, when the rocket takes the best part of a second
 
 $$\Delta\phi = \omega_c\,\tau$$
 
-which is the rule from [digital control](lesson:digital-control). Our tuned rig crosses over near $9\,\text{rad/s}$, and there 80 ms of delay is $9 \times 0.08 = 0.72\,\text{rad}$, about $41^\circ$.
+which is the rule [digital control](lesson:digital-control) will use to choose a loop rate. Our tuned rig crosses over near $9\,\text{rad/s}$, and there 80 ms of delay is $9 \times 0.08 = 0.72\,\text{rad}$, about $41^\circ$.
 
-A sampled loop always carries one delay that's easy to forget. The computer holds each command until the next update, a [[zero-order-hold|zero-order hold]], and as digital control showed, a staircase like that runs half a step behind the smooth curve through its middle. So the hold behaves like half a sample of delay, $T/2$, and costs $\omega_c T/2$ of margin.
+A sampled loop always carries one delay that's easy to forget. The computer holds each command until the next update, a [[zero-order-hold|zero-order hold]], and as digital control will show, a staircase like that runs half a step behind the smooth curve through its middle. So the hold behaves like half a sample of delay, $T/2$, and costs $\omega_c T/2$ of margin.
 
 The other way of breaking the loop, raising the gain, is the same rule seen from the other side. More gain pushes the crossover up, and at a higher $\omega_c$ the same delays cost more phase.
 
@@ -506,7 +507,7 @@ Slowing the loop forced us to lower the bandwidth. A rocket can't always do that
 
 ---
 
-The rocket itself does. Our desk rocket isn't moving through the air, so a slow loop just lets it drift slowly. A rocket flying fast through the air is usually aerodynamically unstable: the air turns a small lean into a bigger one, which grows on its own as $e^{\sqrt{\mu_\alpha}\,t}$, where $\mu_\alpha$ measures how strongly the air does it, as [thrust vector control](lesson:tvc-control) showed. Its [[time-to-double]], $\ln 2/\sqrt{\mu_\alpha}$, is only about a third of a second for the test rocket in a fast dash.
+The rocket itself does. Our desk rocket isn't moving through the air, so a slow loop just lets it drift slowly. A rocket flying fast through the air is usually aerodynamically unstable: the air turns a small lean into a bigger one, which grows on its own as $e^{\sqrt{\mu_\alpha}\,t}$, where $\mu_\alpha$ measures how strongly the air does it, as [thrust vector control](lesson:tvc-control) will show. Its [[time-to-double]], $\ln 2/\sqrt{\mu_\alpha}$, is only about a third of a second for the test rocket in a fast dash.
 
 A loop that's going to catch that has to act several times faster than the divergence, so its crossover can't be lowered at will. And once the bandwidth is pinned from below, so is the loop rate: it has to be 10–20 times the bandwidth, with little computation delay, so that the phase lost to sampling stays small. The desk rig, standing in still air, can afford to be slow. A rocket climbing fast through the atmosphere can't.
 :::

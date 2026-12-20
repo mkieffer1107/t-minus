@@ -39,7 +39,7 @@ That's only a little over half the real figure, and we were being generous.
 The trouble is an assumption we never had to think about with liquids. That formula takes the density to be the same all the way along, and in a rocket nozzle the density of the gas falls by a factor of about sixty. A gas that expands like that cools, so it's paying for its speed out of its heat as well as its pressure. To follow a flow in which the density changes we need three new tools, the speed of sound, the Mach number and the stagnation conditions, and the next two lessons use them to design a nozzle.
 
 :::note[A clash of symbols]
-From here on, $M$ means the Mach number. Molar mass, written $M$ in the thermodynamics lessons, is written $\mathcal{M}$ (in g/mol), so the specific gas constant is $R = R_u/\mathcal{M}$.
+From here on, $M$ means the Mach number. Molar mass, written $M$ in the thermodynamics lessons, is written $\mathcal{M}$, so the specific gas constant is $R = R_u/\mathcal{M}$. With $\mathcal{M}$ in g/mol, which is the same number as kg/kmol, $R_u$ goes in as $8{,}314.5\,\text{J/(kmol·K)}$.
 :::
 
 ## The speed of sound
@@ -166,16 +166,16 @@ derived:
   T0: T * (1 + 0.2 * M^2)
 prompts:
   - |
-    A vehicle flies at Mach ${{M}}$ {{where}}, where the air temperature is ${{T}}\,\text{K}$. What temperature does the air reach where it is brought to rest on the vehicle's nose ($\gamma = 1.4$)?
+    A vehicle flies at Mach ${{M}}$ {{where}}, where the air temperature is ${{T:5}}\,\text{K}$. What temperature does the air reach where it is brought to rest on the vehicle's nose ($\gamma = 1.4$)?
   - |
-    Find the stagnation temperature of air ($\gamma = 1.4$) moving at Mach ${{M}}$ with a static temperature of ${{T}}\,\text{K}$.
+    Find the stagnation temperature of air ($\gamma = 1.4$) moving at Mach ${{M}}$ with a static temperature of ${{T:5}}\,\text{K}$.
 answer: T0
 unit: K
 hint: $T_0/T = 1 + \tfrac{\gamma - 1}{2}M^2$, and $\tfrac{\gamma-1}{2} = 0.2$ for air.
 solution: |
-  Seen from the vehicle, the air comes at it at Mach ${{M}}$ and is stopped at the nose, so the temperature there is the stagnation temperature. For air the constant $(\gamma-1)/2$ is 0.2:
+  Air brought to rest reaches its stagnation temperature. That's what happens on the nose of a vehicle flying at Mach ${{M}}$: seen from the vehicle, the air comes at it at Mach ${{M}}$ and stops there. For air the constant $(\gamma-1)/2$ is 0.2:
 
-  $$T_0 = T\left(1 + 0.2 M^2\right) = {{T}} \times (1 + 0.2 \times {{M}}^2) = {{T0:4}}\,\text{K}$$
+  $$T_0 = T\left(1 + 0.2 M^2\right) = {{T:5}} \times (1 + 0.2 \times {{M}}^2) = {{T0:4}}\,\text{K}$$
 
   This is the temperature the vehicle's skin would approach at a stagnation point if it radiated no heat away, and it's where the study of [reentry](lesson:reentry) starts.
 ```
@@ -195,6 +195,38 @@ solution: |
   $$\frac{v^2}{2} = c_p (T_0 - T) \qquad\Longrightarrow\qquad v = \sqrt{2 c_p (T_0 - T)}$$
 
   Every kelvin the gas cools by turns up as kinetic energy. So a nozzle is, in effect, a device for cooling gas as far as it can.
+```
+
+```problem
+id: maximum-exhaust-speed
+level: 3
+cases:
+  - {name: a kerolox chamber, T0: 3500, g: 1.2, mm: 22}
+  - {name: a hydrolox chamber, T0: 3300, g: 1.2, mm: 13}
+  - {name: a nuclear thermal rocket heating pure hydrogen, T0: 2700, g: 1.4, mm: 2.016}
+  - {name: a cold-gas thruster using nitrogen, T0: 300, g: 1.4, mm: 28}
+derived:
+  R: 8314.5 / mm
+  cp: g * R / (g - 1)
+  vmax: sqrt(2 * cp * T0)
+  isp: vmax / g0
+prompt: |
+  In {{name}}, the gas starts at rest at $T_0 = {{T0}}\,\text{K}$ with $\gamma = {{g}}$ and molar mass ${{mm}}\,\text{g/mol}$. What is the highest exhaust speed an ideal nozzle could give it?
+answer: vmax
+unit: m/s
+hints:
+  - The speed is greatest when the gas has given up *all* of its enthalpy, which means it has expanded all the way down to zero temperature.
+  - $c_p = \gamma R/(\gamma - 1)$ with $R = 8{,}314.5/\mathcal{M}$.
+solution: |
+  The energy equation gives $v = \sqrt{2c_p(T_0 - T)}$, and that's largest when there's nothing left to give, at $T = 0$. Expanding all the way there turns the whole enthalpy into kinetic energy, so $v_\text{max} = \sqrt{2 c_p T_0}$.
+
+  We need $c_p$ for this gas, and it comes from the gas constant:
+
+  $$R = \frac{8{,}314.5}{ {{mm}} } = {{R:4}}\,\text{J/(kg·K)}, \qquad c_p = \frac{ {{g}} \times {{R:4}} }{ {{g}} - 1} = {{cp:4}}\,\text{J/(kg·K)}$$
+
+  $$v_\text{max} = \sqrt{2 \times {{cp:4}} \times {{T0}}} = {{vmax:4}}\,\text{m/s}$$
+
+  That corresponds to $I_{sp} = {{isp:3}}\,\text{s}$. It's an upper bound that no real nozzle reaches, because getting there would take an infinitely large exit. But it already shows the main result of [nozzle performance](lesson:nozzle-performance), $v \propto \sqrt{T_0/\mathcal{M}}$: a hot, light gas gives the fastest exhaust.
 ```
 
 ## Pressure and density along the flow
@@ -234,7 +266,7 @@ $$\frac{T_0}{T} = 1 + 0.1 \times 3.6^2 = 2.296 \qquad\Longrightarrow\qquad T_e =
 
 For the pressure we raise that same ratio to the power $\gamma/(\gamma-1) = 1.2/0.2 = 6$:
 
-$$\frac{p_0}{p} = 2.296^{6} \approx 147 \qquad\Longrightarrow\qquad p_e = \frac{97\,\text{bar}}{147} \approx 0.66\,\text{bar}$$
+$$\frac{p_0}{p} = 2.296^{6} \approx 146.5 \qquad\Longrightarrow\qquad p_e = \frac{97\,\text{bar}}{146.5} \approx 0.66\,\text{bar}$$
 
 The speed is the Mach number times the speed of sound, and it has to be the speed of sound *at the exit*, in the cooled gas, which is a good deal lower than the chamber's. The gas constant is $R = 8{,}314.5/22 = 378\,\text{J/(kg·K)}$, so $a_e = \sqrt{1.2 \times 378 \times 1{,}520} \approx 830\,\text{m/s}$ and
 
@@ -277,6 +309,26 @@ solution: |
   The chamber has to be at that many times the exit pressure. Multiply, and divide by 100 to go from kPa to bar:
 
   $$p_c = {{pe}}\,\text{kPa} \times {{pr:4}} = {{pc:4}}\,\text{bar}$$
+```
+
+```problem
+id: why-bernoulli-fails
+type: self
+level: 2
+prompts:
+  - |
+    The opening of this lesson used Bernoulli's equation to predict a rocket's exhaust speed and got about half the right answer. In three or four sentences, explain what Bernoulli's equation leaves out and where the extra speed comes from.
+  - |
+    Explain why the pressure and temperature in a combustion chamber can be used as the stagnation conditions for the whole nozzle flow, and say which of the two, stagnation temperature or stagnation pressure, would change if the flow had friction.
+rubric:
+  - For the Bernoulli question, the equation assumes constant density, so it counts only the pressure (flow) work; in a nozzle the density falls by a large factor
+  - For the Bernoulli question, the gas's speed comes from its enthalpy, through $h + v^2/2 = h_0$; the gas cools as it expands
+  - For the chamber question, the gas there is slow compared with its speed of sound, so its pressure and temperature are essentially $p_0$ and $T_0$
+  - For the chamber question, $T_0$ stays constant in any adiabatic flow; $p_0$ drops with friction or shocks
+solution: |
+  **Bernoulli's equation.** It treats the density as constant, so the only thing it turns into speed is the pressure difference. In a rocket nozzle the gas expands enormously (its density drops by a factor of order sixty), and what drives it is its enthalpy, $c_p T$. The gas cools from about 3,500 K to 1,500 K, and that heat becomes directed kinetic energy through $h + v^2/2 = h_0$. For $\gamma = 1.2$, $c_p T$ is six times the $p/\rho$ that Bernoulli's equation counts.
+
+  **The chamber.** There the gas moves slowly compared with its speed of sound, so its pressure and temperature are, to a good approximation, the stagnation values for the whole flow. Friction would leave $T_0$ alone, since the flow is still adiabatic, but it would lower $p_0$, which measures the energy made unavailable.
 ```
 
 ## When density is no longer constant
@@ -340,26 +392,6 @@ solution: |
   and the two densities differ by ${{pct:3}}\,\%$. Compare the small-$M$ estimate $M^2/2$, which gives ${{approx:3}}\,\%$. It's good at low Mach numbers and gets steadily worse as $M$ grows.
 ```
 
-```problem
-id: why-bernoulli-fails
-type: self
-level: 2
-prompts:
-  - |
-    The opening of this lesson used Bernoulli's equation to predict a rocket's exhaust speed and got about half the right answer. In three or four sentences, explain what Bernoulli's equation leaves out and where the extra speed comes from.
-  - |
-    Explain why the pressure and temperature in a combustion chamber can be used as the stagnation conditions for the whole nozzle flow, and say which of the two, stagnation temperature or stagnation pressure, would change if the flow had friction.
-rubric:
-  - Bernoulli's equation assumes constant density, so it counts only the pressure (flow) work; in a nozzle the density falls by a large factor
-  - The gas's speed comes from its enthalpy, through $h + v^2/2 = h_0$; the gas cools as it expands
-  - In the chamber the gas is slow compared with its speed of sound, so its pressure and temperature are essentially $p_0$ and $T_0$
-  - $T_0$ stays constant in any adiabatic flow; $p_0$ drops with friction or shocks
-solution: |
-  Bernoulli's equation treats the density as constant, so the only thing it turns into speed is the pressure difference. In a rocket nozzle the gas expands enormously (its density drops by a factor of order sixty), and what drives it is its enthalpy, $c_p T$. The gas cools from about 3,500 K to 1,500 K, and that heat becomes directed kinetic energy through $h + v^2/2 = h_0$. For $\gamma = 1.2$, $c_p T$ is six times the $p/\rho$ that Bernoulli's equation counts.
-
-  In the chamber the gas moves slowly compared with its speed of sound, so its pressure and temperature are, to a good approximation, the stagnation values for the whole flow. Friction would leave $T_0$ alone, since the flow is still adiabatic, but it would lower $p_0$, which measures the energy made unavailable.
-```
-
 :::recap
 - The speed of sound is $a = \sqrt{\gamma R T}$, with $R = R_u/\mathcal{M}$, so hot, light gases carry sound fastest. The Mach number is $M = v/a$.
 - Energy along a streamline gives $h + v^2/2 = h_0$, so $T_0/T = 1 + \tfrac{\gamma-1}{2}M^2$.
@@ -367,35 +399,3 @@ solution: |
 - Chamber conditions are stagnation conditions, and every state downstream follows from $M$.
 - $d\rho/\rho = -M^2\,dv/v$: below $M \approx 0.3$ the density barely changes, and above $M = 1$ it falls faster than the speed rises.
 :::
-
-```problem
-id: maximum-exhaust-speed
-level: 3
-cases:
-  - {name: a kerolox chamber, T0: 3500, g: 1.2, mm: 22}
-  - {name: a hydrolox chamber, T0: 3300, g: 1.2, mm: 13}
-  - {name: a nuclear thermal rocket heating pure hydrogen, T0: 2700, g: 1.4, mm: 2.016}
-  - {name: a cold-gas thruster using nitrogen, T0: 300, g: 1.4, mm: 28}
-derived:
-  R: 8314.5 / mm
-  cp: g * R / (g - 1)
-  vmax: sqrt(2 * cp * T0)
-  isp: vmax / g0
-prompt: |
-  In {{name}}, the gas starts at rest at $T_0 = {{T0}}\,\text{K}$ with $\gamma = {{g}}$ and molar mass ${{mm}}\,\text{g/mol}$. What is the highest exhaust speed an ideal nozzle could give it?
-answer: vmax
-unit: m/s
-hints:
-  - The speed is greatest when the gas has given up *all* of its enthalpy, which means it has expanded all the way down to zero temperature.
-  - $c_p = \gamma R/(\gamma - 1)$ with $R = 8{,}314.5/\mathcal{M}$.
-solution: |
-  The energy equation gives $v = \sqrt{2c_p(T_0 - T)}$, and that's largest when there's nothing left to give, at $T = 0$. Expanding all the way there turns the whole enthalpy into kinetic energy, so $v_\text{max} = \sqrt{2 c_p T_0}$.
-
-  We need $c_p$ for this gas, and it comes from the gas constant:
-
-  $$R = \frac{8{,}314.5}{ {{mm}} } = {{R:4}}\,\text{J/(kg·K)}, \qquad c_p = \frac{ {{g}} \times {{R:4}} }{ {{g}} - 1} = {{cp:4}}\,\text{J/(kg·K)}$$
-
-  $$v_\text{max} = \sqrt{2 \times {{cp:4}} \times {{T0}}} = {{vmax:4}}\,\text{m/s}$$
-
-  That corresponds to $I_{sp} = {{isp:3}}\,\text{s}$. It's an upper bound that no real nozzle reaches, because getting there would take an infinitely large exit. But it already shows the main result of [nozzle performance](lesson:nozzle-performance), $v \propto \sqrt{T_0/\mathcal{M}}$: a hot, light gas gives the fastest exhaust.
-```

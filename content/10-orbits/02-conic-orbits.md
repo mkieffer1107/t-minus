@@ -75,7 +75,7 @@ $$\frac{d^2u}{d\theta^2} + u = \frac{\mu}{h^2}$$
 The reciprocal of the radius obeys the equation of a [[simple-harmonic-motion|harmonic oscillator]], with angle in place of time, a natural frequency of exactly 1, and a constant forcing term $\mu/h^2$.
 :::
 
-We met this equation in [second-order ODEs](lesson:second-order-odes). It's $x'' + \omega_n^2 x = \text{constant}$ with $\omega_n = 1$ and no damping. The general solution is a constant particular solution, which you get by setting $u'' = 0$, plus the [[homogeneous-solution]], a cosine with any amplitude and any phase:
+We met this equation in [second-order ODEs](lesson:second-order-odes) and [forced response](lesson:forced-response). It's $x'' + \omega_n^2 x = \text{constant}$ with $\omega_n = 1$ and no damping. The general solution is a constant particular solution, which you get by setting $u'' = 0$, plus the [[homogeneous-solution]], a cosine with any amplitude and any phase:
 
 $$u(\theta) = \frac{\mu}{h^2} + C\cos(\theta - \theta_0)$$
 
@@ -108,7 +108,7 @@ solution: |
 
   $$u = \frac{\mu}{\omega^2h^2} + C\cos(\omega\theta - \phi)$$
 
-  The radius is smallest when $\cos(\omega\theta - \phi) = 1$, and that comes round every $2\pi/\omega$ radians of travel. With $\omega < 1$ that's a bit more than a full turn, so each periapsis lands slightly further round than the last one, by $2\pi(1/\omega - 1)$ per revolution. Any single revolution looks like an ellipse, but the long axis of the ellipse turns steadily in the direction of motion. The Earth's real oblateness does this to orbits inclined at less than 63.4°, and above that inclination it turns the axis the other way ([perturbations](lesson:perturbations)). Mission designers put that to use: the Molniya orbit is inclined at 63.4°, the inclination at which the rotation stops.
+  The radius is smallest when $\cos(\omega\theta - \phi) = 1$, and that comes round every $2\pi/\omega$ radians of travel. With $\omega < 1$ that's a bit more than a full turn, so each periapsis lands slightly further round than the last one, by $2\pi(1/\omega - 1)$ per revolution. Any single revolution looks like an ellipse, but the long axis of the ellipse turns steadily in the direction of motion. The Earth's real oblateness does this to orbits inclined at less than 63.4° (and to retrograde ones beyond 116.6°), and between 63.4° and 116.6° it turns the axis the other way ([perturbations](lesson:perturbations)). Mission designers put that to use: the Molniya orbit is inclined at 63.4°, the inclination at which the rotation stops.
 ```
 
 ## The eccentricity decides the shape
@@ -203,7 +203,7 @@ $$r = p + ae^2 = a(1 - e^2) + ae^2 = a$$
 
 The end of the minor axis is exactly $a$ from the focus, which I wouldn't have guessed. That distance is the hypotenuse of a right triangle whose other two sides are $ae$ along the axis and the semi-minor axis $b$ going up, so Pythagoras gives $b^2 = a^2 - a^2e^2$. The drawing puts all of these lengths on one ellipse.
 
-::figure[The named lengths of an orbit, on an ellipse with $e = 0.6$. The right triangle formed by $b$, $ae$ and the dashed line of length $a$ gives $b = a\sqrt{1-e^2}$.]{src="figures/conic-orbits-ellipse.svg" alt="An ellipse of eccentricity 0.6 with the planet at one focus. Marked on it: the periapsis and apoapsis at the two ends of the long axis, the line of apsides through them, the center, and the empty second focus. The semi-major axis a runs from the center to either end; the semi-minor axis b runs from the center to the top. The focus lies a distance a e from the center. The line from the focus to the top of the minor axis also has length a. The semi-latus rectum p rises from the focus perpendicular to the axis. A spacecraft is shown at distance r from the focus, at true anomaly nu measured from periapsis. Below, the periapsis radius r_p and apoapsis radius r_a are dimensioned from the focus."}
+::figure[The named lengths of an orbit, on an ellipse with $e = 0.6$. The right triangle formed by $b$, $ae$ and the dashed line of length $a$ gives $b = a\sqrt{1-e^2}$.]{src="figures/conic-orbits-ellipse.svg" alt="An ellipse of eccentricity 0.6 with the planet at one focus. Marked on it: the periapsis and apoapsis at the two ends of the long axis, the line of apsides through them, the center, and the empty second focus. The semi-major axis a runs from the center to either end; the semi-minor axis b runs from the center to the top. The focus lies a distance a e from the center. The line from the focus to the top of the minor axis also has length a. The semi-latus rectum p rises from the focus perpendicular to the axis. A spacecraft is shown at distance r from the focus, at true anomaly nu measured from periapsis. Below, the periapsis and apoapsis radii are dimensioned from the focus."}
 
 :::key[Ellipse relations]
 $$r_p = a(1-e), \quad r_a = a(1+e), \quad e = \frac{r_a - r_p}{r_a + r_p}, \quad p = a(1-e^2), \quad b = a\sqrt{1-e^2}$$
@@ -346,9 +346,9 @@ solution: |
 
   $$\cos\nu = \frac{1}{e}\left(\frac{p}{r} - 1\right) = \frac{1}{ {{e:4}} }\left(\frac{ {{p}} }{ {{r}} } - 1\right) = {{c:4}}$$
 
-  $$\nu = {{nu:3}}°$$
+  $$\nu = {{nu:.1f}}°$$
 
-  The cosine doesn't know which way the satellite is going: it passes this radius twice per orbit. A climbing satellite is in the first half of its orbit, so we take the positive angle. On the way back down it passes the same radius at $\nu = -{{nu:3}}°$, that is, ${{nu2:4}}°$.
+  The cosine doesn't know which way the satellite is going: it passes this radius twice per orbit. A climbing satellite is in the first half of its orbit, so we take the positive angle. On the way back down it passes the same radius at $\nu = -{{nu:.1f}}°$, that is, ${{nu2:.1f}}°$.
 ```
 
 ```problem

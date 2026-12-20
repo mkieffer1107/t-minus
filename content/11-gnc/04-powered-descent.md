@@ -231,9 +231,9 @@ I'd expect the gentle burn to cost more, since it lasts longer and gravity charg
 
 **Full thrust.** $a_{net} = 30.2 - 9.81 = 20.4\,\text{m/s}^2$, so $h_{ign} = 1{,}530\,\text{m}$ and $t_b = 12.3\,\text{s}$, as we found above. Then
 
-$$\Delta v = 250 + 9.81 \times 12.3 = 370\,\text{m/s}, \qquad m_p = 28 \times \big(e^{370/2766} - 1\big) = 4.0\,\text{t}$$
+$$\Delta v = 250 + 9.81 \times 12.3 = 371\,\text{m/s}, \qquad m_p = 28 \times \big(e^{371/2766} - 1\big) = 4.0\,\text{t}$$
 
-**40% thrust.** Now $F/m = 338/28 = 12.1\,\text{m/s}^2$, barely more than gravity, and $a_{net} = 12.1 - 9.81 = 2.26\,\text{m/s}^2$. So $h_{ign} = 250^2/(2 \times 2.26) = 13.8\,\text{km}$ and $t_b = 250/2.26 = 110\,\text{s}$. Then
+**40% thrust.** Now $F/m = 338/28 = 12.07\,\text{m/s}^2$, barely more than gravity, and $a_{net} = 12.07 - 9.81 = 2.26\,\text{m/s}^2$. So $h_{ign} = 250^2/(2 \times 2.26) = 13.8\,\text{km}$ and $t_b = 250/2.26 \approx 110\,\text{s}$. Then
 
 $$\Delta v = 250 + 9.81 \times 110 = 1{,}330\,\text{m/s}, \qquad m_p = 28 \times \big(e^{1330/2766} - 1\big) = 17\,\text{t}$$
 
@@ -242,7 +242,7 @@ The same landing costs four times the propellant, and it's easy to see where it 
 
 So the guess from the opening was wrong. The hoverslam isn't a price the booster pays for having too big an engine: even a vehicle that could hover would land most cheaply by flying the same hard, late burn. What it gives up is margin.
 
-The cheapest burn, at full thrust and lit at the last possible moment, has no margin at all. Light it a fraction of a second late and the stage arrives moving fast, and nothing can be done about it, because the engine was already giving everything it had. So real landing guidance gets its margin from the throttle. It plans the burn at a middle setting, which leaves room to throttle up if it finds the stage low or fast, and down if it's high or slow. In principle any ignition altitude between the full-throttle value and the minimum-throttle value can be flown to a stop at the ground, as long as guidance keeps adjusting the throttle from the measured state, closing the loop as in [landing guidance](lesson:landing-guidance). Planning below full throttle gives up a little to gravity loss, and in return the stage can survive a late start. The second problem below asks how late.
+The cheapest burn, at full thrust and lit at the last possible moment, has no margin at all. Light it a fraction of a second late and the stage arrives moving fast, and nothing can be done about it, because the engine was already giving everything it had. So real landing guidance gets its margin from the throttle. It plans the burn at a middle setting, which leaves room to throttle up if it finds the stage low or fast, and down if it's high or slow. In principle any ignition altitude between the full-throttle value and the minimum-throttle value can be flown to a stop at the ground, as long as guidance keeps adjusting the throttle from the measured state, closing the loop as in [landing guidance](lesson:landing-guidance). Planning below full throttle gives up a little to gravity loss, and in return the stage can survive a late start. One of this lesson's practice problems asks how late.
 
 ```problem
 id: landing-propellant
@@ -306,6 +306,26 @@ solution: |
   $$\Delta t_{max} = \frac{ {{hplan:4}} - {{hfull:4}} }{ {{v}} } = {{delay:3}}\,\text{s}$$
 
   That's what planning below full throttle buys, and the price is a little extra gravity loss.
+```
+
+```problem
+id: hoverslam-judgement
+type: self
+level: 2
+prompts:
+  - |
+    The Apollo lunar module could hover; a Falcon 9 booster can't. Explain why, and what that means for how each one's landing burn is flown and how much margin each has.
+  - |
+    A friend says: "Lighting the landing burn at the last possible moment is reckless. A sensible vehicle would slow down early and hover down gently." Give the case for and against, with reference to gravity loss and throttle range.
+rubric:
+  - Hovering requires minimum thrust ≤ weight; the lunar module's descent engine throttled deep (to roughly 10%), while the Falcon 9's Merlin throttles only to about 40% and is oversized for an empty stage
+  - A vehicle that cannot hover must reach zero speed exactly at the ground, so ignition timing and closed-loop throttle control carry all the margin
+  - Slowing early and hovering costs gravity loss, g × (extra time), so the hard, late burn uses the least propellant
+  - Margin comes from planning below full throttle and from accurate navigation (radar, GPS), not from hovering
+solution: |
+  A vehicle can hover only if its minimum thrust is no more than its weight. The Apollo lunar module's descent engine was built for landing and throttled to about a tenth of full thrust, so the crew could slow down, hover and pick a spot. A Falcon 9 booster lands on an engine sized to help lift a whole rocket. At its minimum of about 40% its thrust is still more than the weight of the empty stage, so the burn has to end exactly at the ground.
+
+  The late, hard burn is also the cheapest way to land, because every second spent decelerating gently or hovering costs $g$ of $\Delta v$ just to stay up. The price is that all the margin has to come from somewhere else: from planning the burn below full throttle so that guidance can throttle up or down, from precise navigation near the ground, and from fast closed-loop control. The lunar module bought its margin with hover time and propellant. The Falcon 9 buys it with throttle authority and software.
 ```
 
 ## Mass loss, drag and the end of the burn
@@ -398,24 +418,4 @@ solution: |
   $$h_{ign} = {{v0:4}} \times {{tb}} + \tfrac12 \times 9.81 \times {{tb}}^2 - 2766\left[{{tb}} + \frac{ {{mf:5}} }{ {{mdot:4}} }\ln\frac{ {{mf:5}} }{ {{m0}} }\right] = {{h:4}}\,\text{m}$$
 
   The constant-mass formula with the ignition mass would have given ${{hcm:4}}\,\text{m}$. That's too high, because the stage decelerates harder as it gets lighter, and the formula assumed it never did.
-```
-
-```problem
-id: hoverslam-judgement
-type: self
-level: 2
-prompts:
-  - |
-    The Apollo lunar module could hover; a Falcon 9 booster can't. Explain why, and what that means for how each one's landing burn is flown and how much margin each has.
-  - |
-    A friend says: "Lighting the landing burn at the last possible moment is reckless. A sensible vehicle would slow down early and hover down gently." Give the case for and against, with reference to gravity loss and throttle range.
-rubric:
-  - Hovering requires minimum thrust ≤ weight; the LM's descent engine throttled deep (to roughly 10%), while the Falcon 9's Merlin throttles only to about 40% and is oversized for an empty stage
-  - A vehicle that cannot hover must reach zero speed exactly at the ground, so ignition timing and closed-loop throttle control carry all the margin
-  - Slowing early and hovering costs gravity loss, g × (extra time), so the hard, late burn uses the least propellant
-  - Margin comes from planning below full throttle and from accurate navigation (radar, GPS), not from hovering
-solution: |
-  A vehicle can hover only if its minimum thrust is no more than its weight. The LM's descent engine was built for landing and throttled to about a tenth of full thrust, so the crew could slow down, hover and pick a spot. A Falcon 9 booster lands on an engine sized to help lift a whole rocket. At its minimum of about 40% its thrust is still more than the weight of the empty stage, so the burn has to end exactly at the ground.
-
-  The late, hard burn is also the cheapest way to land, because every second spent decelerating gently or hovering costs $g$ of $\Delta v$ just to stay up. The price is that all the margin has to come from somewhere else: from planning the burn below full throttle so that guidance can throttle up or down, from precise navigation near the ground, and from fast closed-loop control. The LM bought its margin with hover time and propellant. The Falcon 9 buys it with throttle authority and software.
 ```

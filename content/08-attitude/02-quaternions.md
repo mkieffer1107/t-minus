@@ -289,6 +289,22 @@ A controller that's doing its job keeps this error small, so let's see what $q_e
 
 There's one trap in this, and it's the double cover. $q_e$ and $-q_e$ are the same error, but their vector parts point opposite ways. So the controller has to flip the sign of $q_e$ whenever its scalar part is negative. If it doesn't, the vehicle may turn $350°$ the long way round when $10°$ the short way would have done.
 
+```problem
+id: double-cover-telemetry
+type: self
+level: 2
+prompt: |
+  A ground engineer sees the attitude quaternion jump from $[0.60, 0, 0.80, 0]$ to $[-0.60, 0, -0.80, 0]$ between two telemetry frames and raises an alarm: "the spacecraft flipped". Did it? And what could go wrong if the attitude controller fed the difference straight into its error signal?
+rubric:
+  - The two quaternions are negatives of each other, so they represent the same attitude (double cover), and nothing physical happened
+  - The jump is typically a software sign convention, such as forcing the scalar part positive, or a different branch after normalization
+  - A controller that ignores ±q could command a rotation of nearly 360° the long way round (unwinding); it must take the shortest error, for example by forcing the error quaternion's scalar part ≥ 0
+solution: |
+  No, it didn't. Every component has changed sign and nothing else has, so the second quaternion is $-q$, and $q$ and $-q$ describe the same attitude. Their half-angles differ by $180°$, and the sandwich $q \otimes [0,\mathbf v]\otimes q^*$ contains $q$ twice, so the two minus signs cancel. The jump happened in the bookkeeping (some software keeps $w \ge 0$, some keeps the sign continuous), and the spacecraft didn't move.
+
+  The control loop is where this could do harm. If the error is computed from a quaternion on the "wrong sheet", the controller sees a rotation of nearly $360°$ where there's nearly none, and it may start a long, pointless slew, which is called unwinding. Standard practice is to flip the sign of the error quaternion whenever its scalar part is negative.
+```
+
 ## Getting smoothly from one attitude to another
 
 A commanded slew needs a smooth path from an attitude $q_0$ to an attitude $q_1$, and so does an animation. You might try moving each Euler angle steadily from its old value to its new one, but that gives a curved, uneven path that may pass straight through gimbal lock. Quaternions do better, and the reason is geometric.
@@ -360,22 +376,6 @@ solution: |
   That number is $\cos(\theta/2)$, up to its sign, so the angle is $2\arccos|q_1\cdot q_2| = 2\arccos({{ad:4}}) = {{ang:3}}^\circ$.
 
   Don't drop the absolute value. If the dot product comes out negative, one of the two quaternions is on the "other sheet" of the double cover, and without the absolute value we'd get $360°$ minus the true answer.
-```
-
-```problem
-id: double-cover-telemetry
-type: self
-level: 2
-prompt: |
-  A ground engineer sees the attitude quaternion jump from $[0.60, 0, 0.80, 0]$ to $[-0.60, 0, -0.80, 0]$ between two telemetry frames and raises an alarm: "the spacecraft flipped". Did it? And what could go wrong if the attitude controller fed the difference straight into its error signal?
-rubric:
-  - The two quaternions are negatives of each other, so they represent the same attitude (double cover), and nothing physical happened
-  - The jump is typically a software sign convention, such as forcing the scalar part positive, or a different branch after normalization
-  - A controller that ignores ±q could command a rotation of nearly 360° the long way round (unwinding); it must take the shortest error, for example by forcing the error quaternion's scalar part ≥ 0
-solution: |
-  No, it didn't. Every component has changed sign and nothing else has, so the second quaternion is $-q$, and $q$ and $-q$ describe the same attitude. Their half-angles differ by $180°$, and the sandwich $q \otimes [0,\mathbf v]\otimes q^*$ contains $q$ twice, so the two minus signs cancel. The jump happened in the bookkeeping (some software keeps $w \ge 0$, some keeps the sign continuous), and the spacecraft didn't move.
-
-  The control loop is where this could do harm. If the error is computed from a quaternion on the "wrong sheet", the controller sees a rotation of nearly $360°$ where there's nearly none, and it may start a long, pointless slew, which is called unwinding. Standard practice is to flip the sign of the error quaternion whenever its scalar part is negative.
 ```
 
 :::recap

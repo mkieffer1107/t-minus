@@ -28,11 +28,11 @@ notes: "Rate ∝ 1/r². System noise temperature ~20 K at X-band. Doppler: v = c
 
 In July 2023 a routine command left Voyager 2's antenna pointing about 2 degrees away from the Earth. Two degrees doesn't sound like much. But we saw in [the antenna lesson](lesson:antennas) that a dish's beam is about $70^\circ\,\lambda/D$ wide, and for Voyager's 3.7 m dish at X-band, where the wavelength is 3.6 cm, that comes to only about 0.7 degrees. So the Earth was now three beamwidths off to one side, and the spacecraft, some 20 billion kilometers away, fell silent. What brought it back was the ground shouting. Commands went up with far more power than usual, in the hope that the spacecraft would hear them anyway. It heard them, and contact returned.
 
-The ground in that story is the [[deep-space-network|Deep Space Network]], or DSN, which the Jet Propulsion Laboratory runs for NASA. It's the largest and most sensitive radio system there is for talking to spacecraft beyond Earth orbit, and it needs to be. In [the link budget](lesson:link-budget) we followed Voyager 1's 23 watts out to 160 AU and found about $2\times10^{-19}$ watts arriving at the ground. In that budget the receiving station came in through just two numbers, the gain of its antenna, $G_r$, and its system noise temperature, $T_s$, and the DSN is what you get when you push both of them as far as they'll go. A very large dish raises $G_r$. A receiver cold enough to make $T_s$ small does the rest, and for the farthest probes, where even that isn't enough, several dishes are added together.
+The ground in that story is the [[deep-space-network|Deep Space Network]], or DSN, which the Jet Propulsion Laboratory runs for NASA. It's the largest and most sensitive radio system there is for talking to spacecraft beyond Earth orbit, and it needs to be. In [the link budget](lesson:link-budget) we followed Voyager 1's 23 watts out to 160 AU and found about $2\times10^{-19}$ watts arriving at the ground. In that budget the receiving station came in through just two numbers, the gain of its antenna, $G_r$, and its system noise temperature, $T_{\text{sys}}$, and the DSN is what you get when you push both of them as far as they'll go. A very large dish raises $G_r$. A receiver cold enough to make $T_{\text{sys}}$ small does the rest, and for the farthest probes, where even that isn't enough, several dishes are added together.
 
 ## Three sites, so the Earth never turns away
 
-A dish fixed to the ground sees a distant spacecraft only while the Earth's rotation keeps the spacecraft above the local horizon. That's about half a day at most, and then the Earth turns the dish away. To stay in touch around the clock you need stations spread around the planet. Two on opposite sides would each see the spacecraft for at most half the day, with nothing to spare for handing it over, so the DSN has three, spaced roughly a third of the way around the Earth from one another: Goldstone in California's Mojave Desert, one near Madrid in Spain, and one near Canberra in Australia.
+A dish fixed to the ground sees a distant spacecraft only while the Earth's rotation keeps the spacecraft above the local horizon. That's about half a day, and then the Earth turns the dish away. To stay in touch around the clock you need stations spread around the planet. Two on opposite sides would each see the spacecraft for about half the day, with nothing to spare for handing it over, so the DSN has three, spaced roughly a third of the way around the Earth from one another: Goldstone in California's Mojave Desert, one near Madrid in Spain, and one near Canberra in Australia.
 
 Their longitudes aren't exactly $120^\circ$ apart (the gaps are more like $95^\circ$ to $155^\circ$), but the coverage overlaps enough that a distant spacecraft is almost always above the horizon of at least one of them. The Earth turns $15^\circ$ an hour, so a third of a turn, $120^\circ$, takes 8 hours, and that's the share of the day each site has before it hands over to the next. Mission teams book time on the antennas in blocks called passes, and the network hands each spacecraft from site to site as the planet turns.
 
@@ -52,11 +52,11 @@ so at the same frequency and efficiency the gain goes as the square of the diame
 
 Here's the line of the ledger from [the link budget](lesson:link-budget) that compares the carrier with the noise, everything in decibels:
 
-$$\frac{C}{N_0} = \text{EIRP} - L_{fs} - L_{other} + \frac{G_r}{T_s} + 228.6$$
+$$\frac{C}{N_0} = \text{EIRP} - L_{fs} - L_{other} + \frac{G_r}{T_{\text{sys}}} + 228.6$$
 
-The spacecraft supplies the EIRP, the distance sets the path loss $L_{fs}$, and the ground station shows up exactly once, in the ratio of its gain to its system noise temperature. That ratio is the station's figure of merit, [[g-over-t|G/T]], and it's how we'll measure sensitivity. In decibels it's a subtraction, the gain in dBi minus $10\log_{10}T_s$.
+The spacecraft supplies the EIRP, the distance sets the path loss $L_{fs}$, and the ground station shows up exactly once, in the ratio of its gain to its system noise temperature. That ratio is the station's figure of merit, [[g-over-t|G/T]], and it's how we'll measure sensitivity. In decibels it's a subtraction, the gain in dBi minus $10\log_{10}T_{\text{sys}}$.
 
-A 70 m dish at X-band has $G \approx 74.3\,\text{dBi}$. Put an ordinary receiver at room temperature behind it, with $T_s \approx 290\,\text{K}$ or more, and we'd get
+A 70 m dish at X-band has $G \approx 74.3\,\text{dBi}$. Put an ordinary receiver at room temperature behind it, with $T_{\text{sys}} \approx 290\,\text{K}$ or more, and we'd get
 
 $$\frac{G}{T} = 74.3 - 10\log_{10}290 = 74.3 - 24.6 = 49.7\,\text{dB/K}$$
 
@@ -66,7 +66,7 @@ $$\frac{G}{T} \approx 74.3 - 10\log_{10}20 = 74.3 - 13.0 \approx 61\,\text{dB/K}
 
 So the cooling alone is worth 11.6 dB, a factor of 14.5, which is just $290/20$. Getting that from the dish instead would take 14.5 times the area, a dish nearly four times as wide, about 270 m across, and nobody is going to build that. For comparison, the home satellite-TV dish in the last lesson had $G/T = 14.6\,\text{dB/K}$. A DSN antenna beats it by about 47 dB, which is nearly 50,000 times.
 
-How can a whole receiving system be as cold as 20 K, when the dish stands out in air at nearly 300? The answer is that [[noise-temperature|noise temperature]], the $T_s$ in $N_0 = kT_s$, isn't the temperature of any one thing. It's a way of adding up every source of noise power that reaches the receiver, each one written as the temperature of a resistor that would produce that much noise. Here's a rough breakdown at X-band, for a dish looking straight up in clear weather (illustrative values, not a measurement):
+How can a whole receiving system be as cold as 20 K, when the dish stands out in air at nearly 300? The answer is that [[noise-temperature|noise temperature]], the $T_{\text{sys}}$ in $N_0 = kT_{\text{sys}}$, isn't the temperature of any one thing. It's a way of adding up every source of noise power that reaches the receiver, each one written as the temperature of a resistor that would produce that much noise. Here's a rough breakdown at X-band, for a dish looking straight up in clear weather (illustrative values, not a measurement):
 
 | Source | Contribution |
 |---|:--:|
@@ -85,14 +85,14 @@ $$T_1 + \frac{T_2}{G_1}$$
 
 Put numbers in. An LNA gain of a thousand or so is ordinary, and a later stage at several hundred kelvin, say $T_2 = 300\,\text{K}$, then adds $300/1000 = 0.3\,\text{K}$, well under a kelvin. So the LNA sets the noise of the whole receiver, and it's the part worth cooling. DSN receivers use transistor amplifiers cooled to roughly 10 to 20 K by closed-cycle helium refrigerators; in the past they used masers, cooled to a few kelvin. The noise from the sky is a floor that no receiver can get below, and the cooled amplifier brings everything else down to about the same size.
 
-Bad weather pushes the other way. Rain absorbs some of the signal, and anything that absorbs radiation also emits it, so a rainstorm in the beam both weakens the carrier and radiates thermal noise into the dish, raising $T_s$. At Ka-band especially, the sensitivity of a DSN station depends on the weather over it.
+Bad weather pushes the other way. Rain absorbs some of the signal, and anything that absorbs radiation also emits it, so a rainstorm in the beam both weakens the carrier and radiates thermal noise into the dish, raising $T_{\text{sys}}$. At Ka-band especially, the sensitivity of a DSN station depends on the weather over it.
 
 :::think
 Rain raises a station's system temperature from $20\,\text{K}$ to $50\,\text{K}$ at X-band. Leave aside the weakening of the signal. By how many decibels does the achievable data rate fall, and how does that compare with doubling the area of the receiving dish?
 
 ---
 
-The data rate is proportional to $C/N_0$, which goes as $G/T$, so with the gain unchanged it goes as $1/T_s$. The loss is $10\log_{10}(50/20) = 10\log_{10}2.5 = 4.0\,\text{dB}$, and the rate falls to $20/50 = 40\%$ of what it was. Doubling the dish area would add only 3 dB. So one rainstorm over the antenna costs more than a dish of twice the area would gain, and that's why DSN planners schedule around the weather at the higher frequencies, and why some missions plan for data rates that adapt to conditions.
+The data rate is proportional to $C/N_0$, which goes as $G/T$, so with the gain unchanged it goes as $1/T_{\text{sys}}$. The loss is $10\log_{10}(50/20) = 10\log_{10}2.5 = 4.0\,\text{dB}$, and the rate falls to $20/50 = 40\%$ of what it was. Doubling the dish area would add only 3 dB. So one rainstorm over the antenna costs more than a dish of twice the area would gain, and that's why DSN planners schedule around the weather at the higher frequencies, and why some missions plan for data rates that adapt to conditions.
 :::
 
 ```problem
@@ -110,9 +110,9 @@ answer: loss
 unit: dB
 abs: 0.1
 hints:
-  - The data rate is proportional to $C/N_0$, and with the gain unchanged that goes as $1/T_s$.
+  - The data rate is proportional to $C/N_0$, and with the gain unchanged that goes as $1/T_{\text{sys}}$.
 solution: |
-  The rate goes as $1/T_s$, so it falls by the ratio of the two temperatures. In decibels, $\Delta = 10\log_{10}(T_2/T_1) = 10\log_{10}({{t2}}/{{t1}}) = {{loss:3}}\,\text{dB}$. That leaves the link ${{keep:3}}\%$ of its clear-sky rate.
+  The rate goes as $1/T_{\text{sys}}$, so it falls by the ratio of the two temperatures. In decibels, $\Delta = 10\log_{10}(T_{\text{rain}}/T_{\text{clear}}) = 10\log_{10}({{t2}}/{{t1}}) = {{loss:3}}\,\text{dB}$. That leaves the link ${{keep:3}}\%$ of its clear-sky rate.
 ```
 
 ## When one dish is not enough: arraying
@@ -154,7 +154,7 @@ derived:
   ratio: (70 ^ 2 + n * 34 ^ 2) / 70 ^ 2
   G: 10 * log10(ratio)
 prompt: |
-  A 70 m dish is arrayed with ${{n}}$ 34 m dish(es), all with the same efficiency and noise temperature, combined without loss. By how many dB does the array's sensitivity exceed that of the 70 m dish alone?
+  A 70 m dish is arrayed with ${{n}}$ dish(es) 34 m across, all with the same efficiency and noise temperature, combined without loss. By how many dB does the array's sensitivity exceed that of the 70 m dish alone?
 answer: G
 unit: dB
 abs: 0.1
@@ -170,7 +170,7 @@ Take one spacecraft, one antenna and one ground station, and change nothing but 
 
 $$P_r = P_t\,G_t\,G_r\left(\frac{\lambda}{4\pi d}\right)^2$$
 
-and the distance $d$ appears in only one place, squared in the denominator. So the carrier power $C$ falls as $1/d^2$. The noise density $N_0 = kT_s$ doesn't care where the spacecraft is, so $C/N_0$ falls as $1/d^2$ too.
+and the distance $d$ appears in only one place, squared in the denominator. So the carrier power $C$ falls as $1/d^2$. The noise density $N_0 = kT_{\text{sys}}$ doesn't care where the spacecraft is, so $C/N_0$ falls as $1/d^2$ too.
 
 Now follow that into the rate. Each bit gets energy $E_b = C/R_b$, so $E_b/N_0 = (C/N_0)/R_b$, and the decoder needs a fixed $E_b/N_0$ to reach its error rate. The fastest rate the link can carry is the one that just meets that requirement,
 
@@ -294,7 +294,7 @@ solution: |
 
 Doppler and ranging both measure *along the line of sight*: how far away the spacecraft is, and how fast that distance is changing. Neither one says where the spacecraft lies on the sky. Over several days the changing geometry, as the Earth rotates and the spacecraft moves, fills in the rest. For a sharper answer the DSN uses [[delta-dor|delta differential one-way ranging]] (delta-DOR). Two stations on different continents record the spacecraft's signal at the same time, and then both observe a quasar, an extragalactic radio source whose direction is known extremely well. The *difference* in the arrival time of the spacecraft's signal at the two stations gives the angle between the baseline and the spacecraft.
 
-Why does a time difference give an angle? The source is so far away that its wavefronts arrive as flat planes. A plane meeting a baseline of length $B$ at angle $\theta$ reaches one station first and has to travel an extra path $B\cos\theta$ to reach the other, so the delay between the two stations is
+Why does a time difference give an angle? The source is so far away that its wavefronts arrive as flat planes. A plane wave traveling at angle $\theta$ to a baseline of length $B$ reaches one station first and has to travel an extra path $B\cos\theta$ to reach the other, so the delay between the two stations is
 
 $$\tau = \frac{B\cos\theta}{c}$$
 
@@ -395,19 +395,19 @@ prompts:
     A rover on Mars at $2.0\,\text{AU}$ meets an unexpected obstacle and stops. Estimate how long it takes before the team on Earth even *knows* it has stopped, and how long before a new command could take effect. What design choices does this force on the rover?
 rubric:
   - Computes the light time correctly ($\approx 499\,\text{s}$ per AU, so about 10.8 min at 1.3 AU and 16.6 min at 2.0 AU)
-  - Notes that the whole landing is over before news of its start arrives, so it must be fully autonomous and pre-programmed
-  - Describes what the ground can do (monitor, prepare, log, react afterward) and why it cannot intervene
-  - (Second prompt) The rover needs onboard hazard detection and a safe-stop behavior, and operations are planned in advance in daily sequences
+  - (For the lander) Notes that the whole landing is over before news of its start arrives, so it must be fully autonomous and pre-programmed
+  - (For the lander) Describes what the ground can do (monitor, prepare, log, react afterward) and why it cannot intervene
+  - (For the rover) The rover needs onboard hazard detection and a safe-stop behavior, and operations are planned in advance in daily sequences
 solution: |
-  One AU is about 499 s of light time, so at 1.3 AU the delay is about $648\,\text{s}$, or $10.8\,\text{min}$. That's longer than the whole 7-minute landing. By the time the first sign of atmospheric entry reaches Earth, the lander is already down or lost. So the landing has to be fully pre-programmed and autonomous: the spacecraft senses its own state, deploys the parachute and fires the descent engines on its own timetable. All the ground team can do is watch the telemetry as it arrives, late.
+  One AU is about 499 s of light time, so for the lander at 1.3 AU the delay is about $648\,\text{s}$, or $10.8\,\text{min}$. That's longer than the whole 7-minute landing. By the time the first sign of atmospheric entry reaches Earth, the lander is already down or lost. So the landing has to be fully pre-programmed and autonomous: the spacecraft senses its own state, deploys the parachute and fires the descent engines on its own timetable. All the ground team can do is watch the telemetry as it arrives, late.
 
   For the rover at 2.0 AU the one-way delay is $998\,\text{s}$, about $16.6\,\text{min}$. The team learns that it has stopped 16.6 min after the event, and a new command sent at once takes effect another 16.6 min later, more than half an hour in all (longer if the response has to be planned). So the rover has to detect hazards itself, stop safely and wait, and routine operations become a daily cycle of planning, uploading, executing and downloading.
 ```
 
 :::recap
 - The DSN has three complexes spaced roughly a third of the way around the Earth (California, Spain, Australia), so that a distant spacecraft is almost always in view of one of them. Each has 70 m and 34 m dishes.
-- Sensitivity is measured by $G/T$. A 70 m dish ($\approx$ 74 dBi) with a cooled receiver ($T_s \approx 20\,\text{K}$ at X-band) reaches about 61 dB/K, 14.5 times better than a room-temperature receiver on the same dish. Arraying adds the areas of the dishes, $10\log_{10}N$ dB for $N$ equal dishes.
+- Sensitivity is measured by $G/T$. A 70 m dish ($\approx$ 74 dBi) with a cooled receiver ($T_{\text{sys}} \approx 20\,\text{K}$ at X-band) reaches about 61 dB/K, 14.5 times better than a room-temperature receiver on the same dish. Arraying adds the areas of the dishes, $10\log_{10}N$ dB for $N$ equal dishes.
 - The maximum data rate falls as $1/d^2$, by 6 dB for each doubling of distance.
 - Two-way Doppler gives the range rate, $v = c\,\Delta f/(2f)$ (about 21 mm/s per hertz at 7.2 GHz); two-way ranging gives the distance, $d = c\tau/2$; delta-DOR measures the angle on the sky to nanoradians.
-- The light time is $\approx 8.3\,\text{min}$ per AU, 3 to 22 minutes for Mars. It's the reason landings are autonomous, spacecraft carry fault protection and operations are planned in advance. Next, [optical communication](lesson:optical-comms) moves from radio to lasers.
+- The light time is $\approx 8.3\,\text{min}$ per AU, 3 to 22 minutes for Mars. It's the reason landings are autonomous, spacecraft carry fault protection and operations are planned in advance. Next we move from radio to lasers: first [how a laser works](lesson:laser-physics), then [optical communication](lesson:optical-comms).
 :::

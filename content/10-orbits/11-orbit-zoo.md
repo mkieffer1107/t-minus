@@ -71,9 +71,9 @@ The period isn't the whole story. Tilt that orbit to the equator and the satelli
 
 In the drawing, which is to scale, low orbit is a thin skin on the planet, its height about a sixteenth of the Earth's radius, while the geostationary ring is about a ninth of the way to the Moon. GEO pays for staying put in two ways. The first is distance: a signal that goes up to the satellite and comes back down covers at least $2 \times 35{,}786\,\text{km}$, and even at the speed of light that takes a quarter of a second. The second is that the ring lies over the equator, so the farther north or south you live, the lower it sits in your sky, and at high latitudes it's down on the horizon or below it.
 
-That second problem was a serious one for the Soviet Union, with so much of its territory far to the north, and its answer was the [[molniya-orbit]]. Take a 12-hour orbit, make it very eccentric, $e \approx 0.74$, and put its apogee over the northern hemisphere. [Kepler's second law](lesson:keplers-equation), equal areas in equal times, does the rest: far out at apogee the satellite crawls, near perigee it whips round, and it spends roughly eight of its twelve hours high over Russia. There's one catch. The Earth's bulge slowly turns an ellipse round within its own plane, and left alone that would carry the apogee south. So Molniya orbits are inclined at 63.4°, the [critical inclination](term:critical-inclination), where that turning stops (its rate carries a factor $4 - 5\sin^2 i$, and $\sin^2 63.4° \approx 4/5$).
+That second problem was a serious one for the Soviet Union, with so much of its territory far to the north, and its answer was the [[molniya-orbit]]. Take a 12-hour orbit, make it very eccentric, $e \approx 0.74$, and put its apogee over the northern hemisphere. [Kepler's second law](lesson:two-body-problem), equal areas in equal times, does the rest: far out at apogee the satellite crawls, near perigee it whips round, and it spends roughly eight of its twelve hours high over Russia. There's one catch. The Earth's bulge slowly turns an ellipse round within its own plane, and left alone that would carry the apogee south. So Molniya orbits are inclined at 63.4°, the [critical inclination](term:critical-inclination), where that turning stops (its rate carries a factor $4 - 5\sin^2 i$, and $\sin^2 63.4° \approx 4/5$).
 
-GPS lives in between, in MEO, and its altitude was picked the same way as GEO's, by choosing a period, in this case half a sidereal day. Since $r$ goes as $T^{2/3}$, halving the period divides the radius by $2^{2/3} = 1.587$, and $42{,}164/1.587$ gives $a = 26{,}562\,\text{km}$, an altitude of about $20{,}200\,\text{km}$. From up there each satellite sees over a third of the Earth, and because it goes round exactly twice for each turn of the Earth, its [[ground-track]] repeats every day. A Molniya orbit has the same period, so the same semi-major axis, stretched into a long ellipse.
+GPS lives in between, in MEO, and its altitude was picked the same way as GEO's, by choosing a period, in this case half a sidereal day. Since $r$ goes as $T^{2/3}$, halving the period divides the radius by $2^{2/3} = 1.5874$, and $42{,}164/1.5874$ gives $a = 26{,}562\,\text{km}$, an altitude of about $20{,}200\,\text{km}$. From up there each satellite sees over a third of the Earth, and because it goes round exactly twice for each turn of the Earth, its [[ground-track]] repeats every day. A Molniya orbit has the same period, so the same semi-major axis, stretched into a long ellipse.
 
 ```problem
 id: sync-orbit-altitude
@@ -99,9 +99,9 @@ hint: Solve $T = 2\pi\sqrt{r^3/\mu}$ for $r$. That's the distance from the cente
 solution: |
   Kepler's third law for a circle is $T = 2\pi\sqrt{r^3/\mu}$. Square it, $T^2 = 4\pi^2 r^3/\mu$, then multiply through by $\mu/4\pi^2$ and take the cube root. With $\mu$ in m³/s² and $T$ in seconds the radius comes out in meters:
 
-  $$r = \left(\frac{\mu T^2}{4\pi^2}\right)^{1/3} = \left(\frac{ {{mu}} \times {{T}}^2}{4\pi^2}\right)^{1/3}\,\text{m} = {{r}}\,\text{km}$$
+  $$r = \left(\frac{\mu T^2}{4\pi^2}\right)^{1/3} = \left(\frac{ {{mu}} \times {{T}}^2}{4\pi^2}\right)^{1/3}\,\text{m} = {{r:5}}\,\text{km}$$
 
-  That's measured from the planet's center, so take off the radius to get the altitude: $z = r - R = {{r}} - {{R}} = {{z}}\,\text{km}$.
+  That's measured from the planet's center, so take off the radius to get the altitude: $z = r - R = {{r:5}} - {{R}} = {{z:5}}\,\text{km}$.
 ```
 
 ## What one satellite can see
@@ -167,9 +167,9 @@ solution: |
 
   The three angles of the triangle add to 180°, and the one at the user is $90°$ plus the elevation, so what's left at the Earth's center is
 
-  $$\lambda = 90° - {{eps}}° - {{eta:4}}° = {{lamd:3}}°$$
+  $$\lambda = 90° - {{eps}}° - {{eta:4}}° = {{lamd:4}}°$$
 
-  A distance along the ground is the radius times the angle in radians, so the footprint radius is $R\lambda = 6378 \times {{lamd:3}} \times \pi/180 = {{ground}}\,\text{km}$.
+  A distance along the ground is the radius times the angle in radians, so the footprint radius is $R\lambda = 6378 \times {{lamd:4}} \times \pi/180 = {{ground}}\,\text{km}$.
 ```
 
 ```problem
@@ -237,13 +237,13 @@ hints:
   - The station can see the satellite while it's within the footprint angle $\lambda$ of the overhead point, on either side.
   - The satellite goes round its orbit at a steady $360°$ per period.
 solution: |
-  First the footprint half-angle, in radians: $\lambda = \arccos\big(6378\cos {{eps}}°/(6378 + {{z}})\big) - {{eps}}° = {{lam:3}}\,\text{rad}$.
+  First the footprint half-angle, in radians: $\lambda = \arccos\big(6378\cos {{eps}}°/(6378 + {{z}})\big) - {{eps}}° = {{lam:4}}\,\text{rad}$.
 
   Then the period, from Kepler's third law: $T = 2\pi\sqrt{(6378 + {{z}})^3/398{,}600} = {{T:4}}\,\text{s}$.
 
   An overhead pass carries the satellite across an arc of $2\lambda$, and it covers the full $2\pi$ of its orbit in one period, so the pass takes the fraction $2\lambda/2\pi$ of a period:
 
-  $$t = \frac{2\lambda}{2\pi}\,T = \frac{2 \times {{lam:3}}}{2\pi} \times {{T:4}}\,\text{s} = {{tpass:3}}\,\text{min}$$
+  $$t = \frac{2\lambda}{2\pi}\,T = \frac{2 \times {{lam:4}}}{2\pi} \times {{T:4}}\,\text{s} = {{tpass:3}}\,\text{min}$$
 
   That's minutes, not hours, which is why a LEO network has to keep handing each user on from one satellite to the next.
 ```
@@ -313,6 +313,8 @@ For a small cap, $\cos\lambda \approx 1 - \lambda^2/2$, and this becomes $N \app
 
 Real patterns need several times as many. Circles can't tile a sphere without overlapping, so to leave no gaps the footprints have to overlap. The satellites move relative to each other, so the gaps have to stay closed at every moment, not just in one tidy snapshot. And a broadband service wants many satellites in view of each user, because each one can carry only so much traffic. The 1,584 satellites of Starlink's first shell, more than eight times the floor, put about ten in view of a typical user at the latitudes the shell serves, and none at all beyond about 61°. That limit is $i + \lambda$: no satellite in the shell ever gets farther from the equator than its inclination, 53°, and each one sees only 8.45° beyond that.
 
+You can build a shell yourself in the figure below, starting from Starlink's first, and see where the gaps open as you take planes away.
+
 ::widget{name="constellation-viewer"}
 
 :::rule[Choosing a constellation]
@@ -369,7 +371,7 @@ hints:
 solution: |
   First the footprint half-angle:
 
-  $$\lambda = \arccos\!\left(\frac{6378\cos {{eps}}°}{6378 + {{z}}}\right) - {{eps}}° = {{lam:3}}\,\text{rad}$$
+  $$\lambda = \arccos\!\left(\frac{6378\cos {{eps}}°}{6378 + {{z}}}\right) - {{eps}}° = {{lam:4}}\,\text{rad}$$
 
   One cap covers $(1 - \cos\lambda)/2 = {{frac:3}}$ of the Earth's surface, so even if the caps fitted together with no overlap at all, it would take at least
 
@@ -377,16 +379,6 @@ solution: |
 
   satellites. Real designs use several times this number, because circles have to overlap to cover a sphere, and continuous service needs a satellite arriving as each one leaves.
 ```
-
-## Sharing the sky
-
-With ten thousand satellites in orbit, why don't they collide? It's partly geometry, partly bookkeeping and partly a steady stream of small maneuvers, mixed very differently in GEO and in LEO.
-
-GEO is managed like land, which makes sense when there's only one ring and everybody wants a place on it. The International Telecommunication Union assigns longitude slots, typically about 2° apart for satellites that share radio bands, so that a dish aimed at one doesn't hear its neighbor too. Two degrees of a 42,164 km circle is about 1,500 km. Each operator then has to hold its satellite inside a box about ±0.05° wide, and that takes regular [station-keeping](lesson:perturbations) burns, because the Moon, the Sun and sunlight keep nudging it out. At the end of its life the satellite is raised about 300 km above the ring into a graveyard orbit.
-
-In LEO there's no single ring to divide up, so the big constellations are separated by height instead. Each [[orbital-shell]] keeps to its own band of altitude, and within a shell the Walker pattern keeps neighbors apart, and keeps doing so, since the whole shell turns together under $J_2$. The remaining risk comes from everything else: other operators' satellites, old rocket bodies and debris. So operators screen for close approaches all the time. Radar networks track the debris, the satellites report their own positions from GPS fixes, and between them close approaches are predicted days ahead. When the probability of a collision crosses a threshold, one of the two satellites moves. The Starlink satellites, for example, do this on their own with their electric thrusters, and by the operator's own reports they now do it more than a hundred thousand times in each half-year.
-
-The worst case is a cascade, in which collisions make debris faster than drag can clear it away and each collision makes the next one more likely. That's the [[kessler-syndrome]], and it's covered with the rest of the [space environment](lesson:space-environment). How the satellites pass traffic around, with laser links between them, ground gateways and handovers, is the subject of [satellite networks](lesson:satellite-networks), and the MEO geometry of GPS comes back in [how GPS works](lesson:gnss).
 
 ```problem
 id: leo-vs-geo
@@ -407,6 +399,16 @@ solution: |
 
   A LEO satellite at 550 km gives round trips of roughly 10–30 ms, but its footprint is under 1,000 km in radius and it crosses any user's sky in a few minutes. Continuous service therefore needs hundreds to thousands of satellites, automatic handovers and electronically steered terminals. What LEO gets in return is low latency, and a capacity that grows with the number of satellites.
 ```
+
+## Sharing the sky
+
+With more than fifteen thousand working satellites in orbit, why don't they collide? It's partly geometry, partly bookkeeping and partly a steady stream of small maneuvers, mixed very differently in GEO and in LEO.
+
+GEO is managed like land, which makes sense when there's only one ring and everybody wants a place on it. The International Telecommunication Union assigns longitude slots, typically about 2° apart for satellites that share radio bands, so that a dish aimed at one doesn't hear its neighbor too. Two degrees of a 42,164 km circle is about 1,500 km. Each operator then has to hold its satellite inside a box about ±0.05° wide, and that takes regular [station-keeping](lesson:perturbations) burns, because the Moon, the Sun and sunlight keep nudging it out. At the end of its life the satellite is raised about 300 km above the ring into a graveyard orbit.
+
+In LEO there's no single ring to divide up, so the big constellations are separated by height instead. Each [[orbital-shell]] keeps to its own band of altitude, and within a shell the Walker pattern keeps neighbors apart, and keeps doing so, since the whole shell turns together under $J_2$. The remaining risk comes from everything else: other operators' satellites, old rocket bodies and debris. So operators screen for close approaches all the time. Radar networks track the debris, the satellites report their own positions from GPS fixes, and between them close approaches are predicted days ahead. When the probability of a collision crosses a threshold, one of the two satellites moves. The Starlink satellites, for example, do this on their own with their electric thrusters, and by the operator's own reports they now do it more than a hundred thousand times in each half-year.
+
+The worst case is a cascade, in which collisions make debris faster than drag can clear it away and each collision makes the next one more likely. That's the [[kessler-syndrome]], and it's covered with the rest of the [space environment](lesson:space-environment). How the satellites pass traffic around, with laser links between them, ground gateways and handovers, is the subject of [satellite networks](lesson:satellite-networks), and the MEO geometry of GPS comes back in [how GPS works](lesson:gnss).
 
 :::recap
 - A period of one sidereal day gives the geostationary radius $r = 42{,}164$ km, an altitude of $z = 35{,}786$ km over the equator, and there's only the one ring. Molniya orbits and MEO give that up for coverage at high latitudes or a global view.

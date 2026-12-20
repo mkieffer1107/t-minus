@@ -74,7 +74,7 @@ derived:
   ssJ: ss * 1000
 prompts:
   - |
-    {{mat}} has a density of ${{rho}}\,\text{kg/m}^3$ and a yield strength of ${{sy}}\,\text{MPa}$. What is its specific strength in kN·m/kg?
+    For {{mat}}, the density is ${{rho}}\,\text{kg/m}^3$ and the yield strength is ${{sy}}\,\text{MPa}$. What is its specific strength in kN·m/kg?
   - |
     Compute $\sigma_y/\rho$ for {{mat}} ($\rho = {{rho}}\,\text{kg/m}^3$, $\sigma_y = {{sy}}\,\text{MPa}$), in kN·m/kg.
 answer: ss
@@ -86,7 +86,7 @@ solution: |
 
   $$\frac{\sigma_y}{\rho} = \frac{ {{sy}}\times10^{6} }{ {{rho}} } = {{ssJ:4}}\ \text{J/kg} = {{ss:4}}\,\text{kN\,m/kg}$$
 
-  Is that a sensible size? The structural alloys in the table above all land somewhere between 100 and 400, so it's what we'd expect.
+  Is that a sensible size? Apart from annealed stainless, everything in the lesson's first table lands somewhere between 100 and 400, so it's what we'd expect.
 ```
 
 ```problem
@@ -100,7 +100,7 @@ cases:
 derived:
   se: E * 1000 / rho
 prompt: |
-  {{mat}} has $E = {{E}}\,\text{GPa}$ and $\rho = {{rho}}\,\text{kg/m}^3$. What is its specific stiffness $E/\rho$ in MN·m/kg?
+  For {{mat}}, $E = {{E}}\,\text{GPa}$ and $\rho = {{rho}}\,\text{kg/m}^3$. What is its specific stiffness $E/\rho$ in MN·m/kg?
 answer: se
 unit: MN·m/kg
 hint: A GPa divided by a $\text{kg/m}^3$ is $10^9\,\text{J/kg}$, which is 1000 MN·m/kg, so multiply the quotient by 1000.
@@ -165,7 +165,7 @@ solution: |
 
 ## How temperature changes the ranking
 
-The table describes a workshop at 20 °C, and a rocket doesn't do much of its work there. On the pad, with liquid oxygen inside it, a tank wall sits at about 90 K. A vehicle that comes back through the atmosphere reaches several hundred °C. Strength depends strongly on temperature, so one table isn't enough. We really need three, one cold, one at room temperature and one hot, and the chart below lets you switch between them.
+The first table describes a workshop at 20 °C, and a rocket doesn't do much of its work there. On the pad, with liquid oxygen inside it, a tank wall sits at about 90 K. A vehicle that comes back through the atmosphere reaches several hundred °C. Strength depends strongly on temperature, so one table isn't enough. We really need three, one cold, one at room temperature and one hot, and the chart below lets you switch between them.
 
 ::widget{name="material-chart"}
 
@@ -202,7 +202,7 @@ hints:
   - The hoop stress is $\sigma = p r/t$, and it has to stay below $\sigma_y/FS$, so the wall needs $t = p r \cdot FS/\sigma_y$.
   - Put the pressure in MPa ($1\,\text{bar} = 0.1\,\text{MPa}$) and the radius in mm, work out the thickness at each temperature, and subtract.
 solution: |
-  The wall has to keep the hoop stress $pr/t$ below $\sigma_y/FS$, so it needs $t = p r\,FS/\sigma_y$. Megapascals and millimeters go together, so take $p = {{p}}\,\text{bar} = {{p:3}}/10\,\text{MPa}$ and $r = {{r}}\,\text{m} = {{r}}\times 1000\,\text{mm}$. Sized with the room-temperature strength, the wall is
+  The wall has to keep the hoop stress $pr/t$ below $\sigma_y/FS$, so it needs $t = p r\,FS/\sigma_y$. Megapascals and millimeters go together, so take $p = {{p}}\,\text{bar} = {{p}}/10\,\text{MPa}$ and $r = {{r}}\,\text{m} = {{r}}\times 1000\,\text{mm}$. Sized with the room-temperature strength, the wall is
 
   $$t_{room} = \frac{p r\,FS}{\sigma_y} = \frac{ ({{p}}/10)({{r}}\times1000)(1.25) }{210} = {{troom:3}}\,\text{mm}$$
 
@@ -231,6 +231,24 @@ Three things count: the material's price per kilogram, the cost of turning it in
 
 I should be careful about the details here. SpaceX has described its steel as a custom grade called "30X" and hasn't published its composition, so when I say "stainless" in the rest of this lesson I mean the 300-series family, with 304L and 301 as its textbook relatives. Starship's masses are approximate and still changing, too. The ship is roughly 100 to 130 t dry, and for a vehicle about 50 m tall that's heavy by the standards of aluminum structure.
 
+```problem
+id: why-steel
+type: self
+level: 2
+prompts:
+  - |
+    A colleague points at the specific-strength table and says: "Stainless steel has about half the specific strength of aluminum–lithium, so Starship's steel structure is just a mistake." In four or five sentences, give the argument against that.
+  - |
+    Why might a vehicle designer accept a structure made of a material with lower specific strength? Explain, using Starship's stainless steel as the example, and name at least three reasons.
+rubric:
+  - Cryogenic strengthening, steel gets stronger when cold, where the tanks are loaded
+  - Strength retained at high temperature, so less heat shield is needed (a mass trade)
+  - Low raw-material cost and easy, fast welding and repair, which matter for large, reused vehicles
+  - (Bonus) The ranking depends on what limits the part, whether strength ($\sigma/\rho$), buckling of a shell ($\rho/\sqrt{E}$) or minimum gauge and manufacture; steel's case rests on temperature and cost more than on mass
+solution: |
+  Specific strength at 20 °C is only one of the inputs. Stainless steel gets much stronger at propellant temperatures, so its penalty shrinks exactly where the tank carries its load. It also keeps its strength at temperatures that ruin aluminum and carbon fiber, so the ship needs less heat shield, and the mass saved there pays back part of the structural penalty. It costs a small fraction as much per kilogram, it welds in the open air and it can be repaired, all of which matter for a vehicle that's meant to be built in numbers and reused. Steel doesn't win on mass under buckling either (a smooth shell carrying a given load scales with $\rho/\sqrt{E}$, which still favors aluminum), so the argument has to rest on temperature, cost and manufacture. The design is a wager that cost, speed of construction and reuse are worth more than the last few percent of structural mass.
+```
+
 ## A tank skin in numbers
 
 So far the 1.7 has been a ratio of two entries in a table. Let's see what it looks like in millimeters and kilograms, on a tank the size of a real one.
@@ -248,7 +266,7 @@ For stainless 301, $t = 0.35\times1830\times1.25/965 = 0.83\,\text{mm}$, which g
 
 So on strength alone the steel skin is the thinner of the two and still about 1.7 times heavier, as we expected. I should say that neither number is the real wall. The Falcon 9's tank walls are several millimeters thick, because what sets their thickness is buckling, welds, handling damage and minimum gauge (the thinnest sheet that can practically be made and welded), and not the pressure.
 
-Do those other requirements close the gap? They don't. A smooth shell sized by buckling still costs steel about 1.8 times the mass, as we found from $\rho/\sqrt{E}$, and a minimum gauge set in millimeters penalizes the densest metal most of all. On mass, steel loses whichever way the wall is sized. Its case rests on the other three grounds: temperature, cost and ease of building.
+Do those other requirements close the gap? They don't. A smooth shell sized by buckling still costs steel about 1.8 times the mass, as we found from $\rho/\sqrt{E}$, and a minimum gauge set in millimeters penalizes the densest metal most of all. On mass, steel loses whichever way the wall is sized. Its case rests on the other grounds: temperature, cost and ease of building.
 :::
 
 Here are the two skins of the example, drawn to scale.
@@ -320,31 +338,13 @@ No rocket is built from a single material. Each part gets the material that suit
 | Interstages, fairings | Stiffness at low mass, no cryogens | Carbon-fiber sandwich panels (Falcon 9 fairing and interstage) |
 | Hot engine parts | Strength at 600 °C+, oxidizing gas | Nickel superalloys; copper alloys for chamber walls that must conduct heat |
 | Grid fins, aerodynamic control | Heat, loads, cost | Titanium (Falcon 9's grid fins) |
-| High-pressure bottles | Highest strength per kg | Composite overwrapped pressure vessels, [[copv]] |
+| High-pressure bottles | Highest strength per kg | Composite overwrapped pressure vessels ([COPVs](term:copv)) |
 | Reentry shell | Strength when hot | Stainless, tiles on the hot side |
 
 The habit to take from this is to rank materials for one job at one temperature, and to give the ranking columns for cost and for how hard the thing is to make. Asked without those, "which material is best?" has no answer, and that's how two competent teams could end up with aluminum–lithium and with stainless steel for the same kind of tank.
 
-```problem
-id: why-steel
-type: self
-level: 2
-prompts:
-  - |
-    A colleague points at the specific-strength table and says: "Stainless steel has about half the specific strength of aluminum–lithium, so Starship's steel structure is just a mistake." In four or five sentences, give the argument against that.
-  - |
-    Why might a vehicle designer accept a structure made of a material with lower specific strength? Explain, using Starship's stainless steel as the example, and name at least three reasons.
-rubric:
-  - Cryogenic strengthening, steel gets stronger when cold, where the tanks are loaded
-  - Strength retained at high temperature, so less heat shield is needed (a mass trade)
-  - Low raw-material cost and easy, fast welding and repair, which matter for large, reused vehicles
-  - (Bonus) The ranking depends on what limits the part, whether strength ($\sigma/\rho$), buckling of a shell ($\rho/\sqrt{E}$) or minimum gauge and manufacture; steel's case rests on temperature and cost more than on mass
-solution: |
-  Specific strength at 20 °C is only one of the inputs. Stainless steel gets much stronger at propellant temperatures, so its penalty shrinks exactly where the tank carries its load. It also keeps its strength at temperatures that ruin aluminum and carbon fiber, so the ship needs less heat shield, and the mass saved there pays back part of the structural penalty. It costs a small fraction as much per kilogram, it welds in the open air and it can be repaired, all of which matter for a vehicle that's meant to be built in numbers and reused. Steel doesn't win on mass under buckling either (a smooth shell carrying a given load scales with $\rho/\sqrt{E}$, which still favors aluminum), so the argument has to rest on temperature, cost and manufacture. The design is a wager that cost, speed of construction and reuse are worth more than the last few percent of structural mass.
-```
-
 :::recap
-- [[specific-strength]] ($\sigma/\rho$) sets the mass of strength-limited parts such as tank skins. [[specific-stiffness]] ($E/\rho$) is nearly the same for all the structural metals in the table ($\approx 24$–$28\,\text{MN\,m/kg}$). A buckling-limited shell carrying a given load has a mass that goes as $\rho/\sqrt{E}$, which still favors the lighter metals.
+- [[specific-strength|Specific strength]] ($\sigma/\rho$) sets the mass of strength-limited parts such as tank skins. [[specific-stiffness|Specific stiffness]] ($E/\rho$) is nearly the same for all the structural metals in the table ($\approx 24$–$28\,\text{MN\,m/kg}$). A buckling-limited shell carrying a given load has a mass that goes as $\rho/\sqrt{E}$, which still favors the lighter metals.
 - Temperature reorders the table. Many metals strengthen when cold. Aluminum loses its strength above about 150 to 200 °C and has little left by 500 °C, and the resin of a carbon-fiber composite softens at 120 to 180 °C, while stainless steel and superalloys keep their strength.
 - At room temperature stainless steel is the heavier structural choice, but it's better on strength when cold, strength when hot, cost and weldability. Starship's design wagers that this outweighs the mass penalty for a reusable ship.
 - Materials are chosen part by part: Al–Li tanks, composite fairings, titanium grid fins, superalloy hot sections.

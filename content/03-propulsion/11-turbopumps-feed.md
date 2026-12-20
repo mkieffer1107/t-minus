@@ -230,7 +230,7 @@ solution: |
 
 Tank pressure isn't the only defense, because the engine does some of the work itself. At the inlet of the pump there's an **inducer**, an axial stage shaped like a screw, which is designed to put up with some cavitation and to raise the pressure enough for the main impeller behind it. It has its limits, though, because speed works against the inlet too. The liquid meets the leading edges of the blades at a speed proportional to $N$, so by Bernoulli the pressure dip there grows roughly as $N^2$. That means the suction head a pump or an inducer requires goes up with its speed in about the same proportion as the head it delivers. You can't simply spin faster and come out ahead. Engines such as the RS-25 add separate low-pressure boost pumps, turning more slowly, ahead of the main ones.
 
-The figure below is a turbopump of this kind cut open along its shaft. Raise the speed and watch the discharge pressure climb with its square and the power with its cube. Then lower the inlet pressure until the inducer starts to cavitate.
+The figure below is a turbopump of this kind cut open along its shaft. Raise the speed and watch the pressure rise climb with its square and the power with its cube. Then lower the inlet pressure until the inducer starts to cavitate.
 
 ::widget{name="turbopump-cutaway"}
 
@@ -248,11 +248,11 @@ The first is **stored helium**. It's inert and it's light, and it's carried at h
 
 The second is **[[autogenous-pressurization]]**, which means the propellant pressurizes its own tank. A little of it is tapped off after the pump, warmed to a gas in a heat exchanger on the engine, and sent back up to the tank it came from, oxygen into the oxygen tank and methane into the methane tank. The Space Shuttle's external tank worked this way, and so does Starship. There's no helium to carry or to buy, and on Mars, where there isn't any to be had, that matters a great deal.
 
-How much gas does it take? At the end of the burn the liquid is gone and the whole tank is ullage, so we want the mass of gas that fills a volume $V$ at pressure $p$ and temperature $T$. The [[ideal-gas-law]] is $pV = nR_uT$, with $n$ the number of moles, and the mass is $n$ times the molar mass $M$. So
+How much gas does it take? At the end of the burn the liquid is gone and the whole tank is ullage, so we want the mass of gas that fills a volume $V$ at pressure $p$ and temperature $T$. The [[ideal-gas-law]] is $pV = nR_uT$, with $n$ the number of moles, and the mass is $n$ times the molar mass $\mathcal{M}$. So
 
-$$m = \frac{p\,V\,M}{R_u\,T}$$
+$$m = \frac{p\,V\,\mathcal{M}}{R_u\,T}$$
 
-Read what it says about the choice of gas. The mass goes up with $M$ and down with $T$, so a light gas and a hot gas both save mass. Helium, with $M = 4$, is far ahead of oxygen at 32 or methane at 16 in mass for a given volume. Warming the autogenous gas narrows the difference, but it doesn't close it.
+Read what it says about the choice of gas. The mass goes up with $\mathcal{M}$ and down with $T$, so a light gas and a hot gas both save mass. Helium, with $\mathcal{M} = 4\,\text{g/mol}$, is far ahead of oxygen at 32 or methane at 16 in mass for a given volume. Warming the autogenous gas narrows the difference, but it doesn't close it.
 
 ```problem
 id: pressurant-mass
@@ -274,7 +274,7 @@ unit: kg
 solution: |
   Use the ideal gas law for the mass, with the pressure in pascals and the molar mass in kilograms per mole:
 
-  $$m = \frac{pVM}{R_u T} = \frac{ {{p}}\times10^5 \times {{V}} \times {{Mg}}\times10^{-3}}{8.314 \times {{T}}} = {{m:3}}\,\text{kg}$$
+  $$m = \frac{pV\mathcal{M}}{R_u T} = \frac{ {{p}}\times10^5 \times {{V}} \times {{Mg}}\times10^{-3}}{8.314 \times {{T}}} = {{m:3}}\,\text{kg}$$
 
   The stage carries this gas all the way to burnout, so it counts against $\Delta v$ just as dry mass does.
 ```
@@ -392,7 +392,7 @@ prompt: |
 answer: f
 unit: Hz
 hints:
-  - You need the speed of sound first. It's $a = \sqrt{\gamma R_u T/M}$, with $M$ in kg/mol.
+  - You need the speed of sound first. It's $a = \sqrt{\gamma R_u T/\mathcal{M}}$, with $\mathcal{M}$ in kg/mol.
 solution: |
   First the speed of sound in the hot gas, with the molar mass turned into kilograms per mole:
 
@@ -409,7 +409,7 @@ solution: |
 :::recap
 - Pumps are sized by head, $H = \Delta p/(\rho g_0)$, and the head per stage is set by the tip speed ($g_0H \approx \psi u^2$). Low-density hydrogen needs a very large head, so it needs fast pumps with several stages.
 - Cavitation begins where the local pressure falls below the vapor pressure. The available NPSH, $(p_{ull} + \rho a h - \Delta p_{loss} - p_v)/(\rho g_0)$, must exceed what the pump requires, and this is often hardest late in the burn.
-- Tanks run at a few bar to provide NPSH, to stiffen the walls and to refill the drained volume. The gas is stored helium or autogenous gas, with mass $m = pVM/(R_uT)$.
+- Tanks run at a few bar to provide NPSH, to stiffen the walls and to refill the drained volume. The gas is stored helium or autogenous gas, with mass $m = pV\mathcal{M}/(R_uT)$.
 - The injector meters, atomizes and mixes the propellants, with $\dot m = C_d A\sqrt{2\rho\,\Delta p_{inj}}$. An injector drop of 15 to 20% of $p_c$ keeps the coupling with the feed system weak, since $\delta\dot m/\dot m = -\delta p_c/(2\Delta p_{inj})$.
 - High-frequency instability couples combustion to the acoustics of the chamber at kilohertz frequencies and can destroy an engine in under a second.
 :::

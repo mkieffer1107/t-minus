@@ -41,7 +41,7 @@
   kind: term
   formula: '\text{We} = \frac{\rho_g u^2 d}{\sigma}'
   short: |
-    The push of a gas stream on a drop compared with the surface tension holding it together. Above a critical value of about 12 the drop is torn apart, so the largest drop a stream leaves whole is about 12σ/(ρ_g u²).
+    The push of a gas stream on a drop compared with the surface tension holding it together. Above a critical value of about 12 the drop is torn apart, so the largest drop a stream leaves whole is about $12\,\sigma/(\rho_g u^2)$.
   long: |
     $\rho_g$ is the gas density, $u$ the speed of the gas relative to the drop, $d$ the drop's diameter and $\sigma$ the surface tension. It is (up to a factor of 8) the dynamic pressure $\tfrac12\rho_g u^2$ divided by the Laplace pressure $4\sigma/d$. Turned around, $d_{max} \approx 12\,\sigma/(\rho_g u^2)$: in gas at 100 bar and 2,500 K (10.6 kg/m³) moving at 40 m/s past kerosene drops, about 14 µm.
   see: [atomization]
@@ -87,9 +87,9 @@
   kind: term
   formula: '\eta_{c^*} = \frac{c^*_\text{meas}}{c^*_\text{ideal}} = \frac{p_c A_t/\dot m}{c^*_\text{ideal}}'
   short: |
-    The measured characteristic velocity, p_c A_t/ṁ, divided by the ideal value for the same propellants and mixture ratio. It is the standard grade for an injector and its chamber; good engines reach 95 to 99%.
+    The measured characteristic velocity, $p_c A_t/\dot m$, divided by the ideal value for the same propellants and mixture ratio. It is the standard grade for an injector and its chamber; good engines reach 95 to 99%.
   long: |
-    The shortfall comes from drops that do not finish evaporating, from streaks of gas richer or leaner than the design mixture (near its peak, $c^*$ falls whichever way the mixture moves), and from heat lost to the walls, including the fuel-rich layer kept along the wall for cooling.
+    The shortfall comes from drops that do not finish evaporating, from streaks of gas richer or leaner than the design mixture (near its peak, $c^*$ falls whichever way the mixture moves), including the fuel-rich layer kept along the wall for cooling, and from heat lost to the walls.
   see: [characteristic-velocity, injector]
 
 - id: rayleigh-criterion
@@ -104,7 +104,7 @@
 
 - id: injector-baffle
   term: injector baffle
-  aka: [baffle, acoustic cavity]
+  aka: [baffle]
   kind: device
   short: |
     Walls standing out from an injector face that divide it into compartments, so that a pressure wave cannot swing around the chamber near the face, where most of the heat is released. Copper baffles made the F-1 stable.

@@ -37,7 +37,7 @@ The second law is the one that does the work, and the way to use it without fool
 
 For a rocket in flight the list of forces is short. **Thrust** $F$ acts along the axis of the body. **Weight**, $W = mg$, acts toward the center of the Earth. **Drag**, the aerodynamic force, opposes the motion through the air. On the pad there are two more: the [[normal-force]] of the ground pushing up and, if the vehicle is held by hold-down clamps, the force of the clamps.
 
-The figure goes through the routine for a vehicle held on the pad with its engines running. On the left is the scene, with everything that touches the vehicle: the pad, the clamps and the exhaust. On the right we've cut the vehicle free of all of them and put in, for each thing it touched, the force that thing exerts on it. The exhaust becomes the thrust. The clamps become a downward pull. And the Earth, which touches nothing but pulls on every part, becomes the weight. The vehicle pushes back on the gas and pulls on the clamps, of course, but those forces act on the gas and on the clamps, so they stay out of our drawing.
+The figure goes through the routine for a vehicle held on the pad with its engines running. On the left is the scene, with everything that touches the vehicle: the clamps, which hold it to the pad, and the exhaust. On the right we've cut the vehicle free of all of them and put in, for each thing it touched, the force that thing exerts on it. The exhaust becomes the thrust. The clamps become a downward pull. And the Earth, which touches nothing but pulls on every part, becomes the weight. The vehicle pushes back on the gas and pulls on the clamps, of course, but those forces act on the gas and on the clamps, so they stay out of our drawing.
 
 ::figure[To draw a free-body diagram, cut the chosen body free. Left, the vehicle on the pad; right, the same vehicle alone, with the thrust, the weight and the clamp force acting on it.]{src="figures/newtons-laws-cut-free.svg" alt="Left, a rocket standing on a launch pad, held by clamps at its base, with exhaust coming from the engine. Right, the same rocket drawn alone with three force arrows: thrust F up at the engine, weight W down from the center of mass, and the clamp force H down at the base."}
 
@@ -77,7 +77,7 @@ $$F - W - H = 0 \qquad\Longrightarrow\qquad H = F - W = 7{,}607 - 5{,}384 \appro
 That's the weight of roughly 226 metric tons, and the pad has to hold it. Then look at what happens at release. The same 2,220 kN that the clamps were holding back is suddenly the net force on the vehicle, and it accelerates 549 t at $4.05\,\text{m/s}^2$. (These figures are approximate. In a real launch the thrust ramps up, and the computers choose the moment of release.)
 :::
 
-A launch vehicle usually leaves the pad with $F/W$ somewhere between about 1.2 and 1.5. Why not more? A higher value gets the vehicle off the pad and out of the dense air sooner, but it needs more structure to carry the load, and it pushes the payload through higher accelerations. The [staging lesson](lesson:staging) weighs one against the other.
+A launch vehicle usually leaves the pad with $F/W$ somewhere between about 1.2 and 1.5. Why not more? A higher value gets the vehicle off the pad and out of the dense air sooner, but it needs more structure to carry the load, and it pushes the payload through higher accelerations. The same [Δv budgets lesson](lesson:delta-v-budgets) weighs one against the other.
 
 ```problem
 id: liftoff-acceleration
@@ -127,11 +127,11 @@ hints:
   - The rocket isn't accelerating, so the forces on it add up to zero.
   - The thrust points up. The weight and the clamp force both point down.
 solution: |
-  First the weight: $W = {{m}} \times 9.81 = {{W:4}}\,\text{kN}$.
+  First the weight: $W = {{m}} \times 9.80665 = {{W:4}}\,\text{kN}$.
 
   The vehicle is standing still, so the forces on it balance, $F - W - H = 0$, and
 
-  $$H = {{F}} - {{W:4}} = {{H:4}}\,\text{kN}$$
+  $$H = {{F}} - {{W:4}} = {{H:.0f}}\,\text{kN}$$
 
   The pad structure has to be built to carry this load. It disappears the instant the clamps let go, and the same force then accelerates the rocket.
 ```
@@ -241,11 +241,27 @@ answer: pct
 unit: "%"
 hint: A hovering vehicle has zero acceleration, so the thrust equals the weight.
 solution: |
-  Hovering means $a = 0$, so the thrust has to equal the weight, $F = W = m g_0 = {{m}} \times 9.81 = {{F:4}}\,\text{N}$, and
+  Hovering means $a = 0$, so the thrust has to equal the weight, $F = W = m g_0 = {{m}} \times 9.807 = {{F:4}}\,\text{N}$, and
 
   $$\text{throttle} = \frac{ {{F:4}} }{30{,}000} = {{pct:3}}\,\%$$
 
   That's inside the 40–100% range. But look at what happens as the tanks empty. At the test rocket's dry mass of 1,200 kg, hovering would need only 39%, which is *below* the minimum throttle. Even its lowest thrust is then more than its weight, so when it's nearly empty it can't hover at all. It has to arrange to reach zero speed exactly at the ground, and that's the central difficulty of a landing burn.
+```
+
+```problem
+id: weightless-iss
+type: self
+level: 2
+prompt: |
+  The International Space Station orbits about 400 km up, where gravity is still around 89% of its surface value, and yet the astronauts float. Explain why, using the idea of g-load or proper acceleration, and say what an accelerometer inside the station would read.
+rubric:
+  - Gravity still acts on the astronauts, and on the station, nearly as strongly as at the surface.
+  - Both fall freely with the same acceleration, so nothing pushes on the astronaut and there is no support force to feel.
+  - An accelerometer measures non-gravitational force per unit mass, so it reads (almost) zero; the g-load is about 0.
+solution: |
+  Gravity at 400 km is still about 89% of its surface value, so the astronauts haven't escaped it at all. They float because the station and everyone in it are in free fall together, with the same acceleration. Nothing has to push on an astronaut to make her keep up with the station, so there's no support force, and with no support force there's no feeling of weight.
+
+  An accelerometer measures the non-gravitational force per unit mass, the proper acceleration. In free fall that's zero, so it reads about $0\,g$. Not quite zero: a small residual is left over, partly from the thin air drag at that altitude, and partly because only the station's center of mass is in exactly free fall, so an instrument a few meters from it feels a slight tidal pull.
 ```
 
 ## Along the path and across it
@@ -288,22 +304,6 @@ solution: |
   $$a_\parallel = \frac{ {{F}} - {{D}} }{ {{m}} } - {{grav:3}} = {{aa:3}}\,\text{m/s}^2$$
 
   With the mass in metric tons and the force in kN, the first term comes out in m/s² directly. Notice how much the tilt helps: at $90^\circ$ the same stage would lose the full 9.81 m/s² to gravity, instead of {{grav:3}} m/s².
-```
-
-```problem
-id: weightless-iss
-type: self
-level: 2
-prompt: |
-  The International Space Station orbits about 400 km up, where gravity is still around 89% of its surface value, and yet the astronauts float. Explain why, using the idea of g-load or proper acceleration, and say what an accelerometer inside the station would read.
-rubric:
-  - Gravity still acts on the astronauts, and on the station, nearly as strongly as at the surface.
-  - Both fall freely with the same acceleration, so nothing pushes on the astronaut and there is no support force to feel.
-  - An accelerometer measures non-gravitational force per unit mass, so it reads (almost) zero; the g-load is about 0.
-solution: |
-  Gravity at 400 km is still about 89% of its surface value, so the astronauts haven't escaped it at all. They float because the station and everyone in it are in free fall together, with the same acceleration. Nothing has to push on an astronaut to make her keep up with the station, so there's no support force, and with no support force there's no feeling of weight.
-
-  An accelerometer measures the non-gravitational force per unit mass, the proper acceleration. In free fall that's zero, so it reads about $0\,g$. Not quite zero: a small residual is left over, from the thin air drag at that altitude, and because only the station's center of mass is in exactly free fall, so an instrument a few meters from it feels a slight tidal pull.
 ```
 
 :::recap

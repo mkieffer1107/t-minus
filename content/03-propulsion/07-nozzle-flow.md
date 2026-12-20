@@ -109,7 +109,7 @@ Here's an experiment to run in your head. Fill the chamber with gas at pressure 
 
 What has happened is that the throat has reached Mach 1. The flow is then said to be [[choked-flow|choked]].
 
-The reason is one we met in [the thrust lesson](lesson:thrust). The chamber only finds out what's going on downstream through pressure signals, and those travel at the speed of sound *relative to the gas*. At the throat the gas is itself moving downstream at the speed of sound. A signal trying to work its way upstream through the throat makes no headway at all, so no news of anything beyond the throat ever reaches the chamber. The strip under the nozzle drawing shows this. Relative to the engine, an upstream signal moves at $a - v$, which shrinks as the gas speeds up, falls to zero at the throat and turns negative beyond it.
+The reason is the one we put off in [the thrust lesson](lesson:thrust), where we took it on trust that a supersonic flow can't respond to what's downstream of it. The chamber only finds out what's going on downstream through pressure signals, and those travel at the speed of sound *relative to the gas*. At the throat the gas is itself moving downstream at the speed of sound. A signal trying to work its way upstream through the throat makes no headway at all, so no news of anything beyond the throat ever reaches the chamber. The strip under the nozzle drawing shows this. Relative to the engine, an upstream signal moves at $a - v$, which shrinks as the gas speeds up, falls to zero at the throat and turns negative beyond it.
 
 Now, how low does the back pressure have to go? Take the simplest case first, a nozzle that stops at its throat, so that the pressure at the throat is the back pressure. We need that pressure at the moment the throat reaches Mach 1, and the isentropic relations of [the previous lesson](lesson:compressible-flow) give the state of the gas at any Mach number in terms of the chamber values $T_0$ and $p_0$:
 
@@ -301,9 +301,9 @@ rubric:
   - From $dA/A = (M^2 - 1)dv/v$, a converging duct can accelerate gas only up to Mach 1, reached at the minimum area
   - Supersonic acceleration needs a diverging section after the throat
 solution: |
-  Shortening the bell doesn't change the mass flow. The throat is choked: the gas there moves at the speed of sound, so no pressure signal from the damaged bell can travel upstream into the chamber, and $\dot m = \Gamma p_0 A_t/\sqrt{R T_0}$ depends only on the chamber and the throat. The exhaust now leaves at a lower Mach number and a higher pressure, so the thrust changes, but the flow doesn't.
+  Everything here is decided at the throat. The area–velocity relation $dA/A = (M^2 - 1)\,dv/v$ says that a subsonic gas speeds up only while its duct narrows, so a duct that only converges can bring it to Mach 1 at its narrowest point and no further. Raising the chamber pressure doesn't change that; it just pushes more mass through at Mach 1. To get past Mach 1 the duct has to widen after the throat, and that diverging section is what a de Laval nozzle adds.
 
-  A converging nozzle can't produce supersonic flow. The area–velocity relation $dA/A = (M^2 - 1)\,dv/v$ says that a subsonic gas speeds up in a converging duct only until it reaches Mach 1 at the narrowest point, and raising the chamber pressure just pushes more mass through at Mach 1. To get past Mach 1 the duct has to widen after the throat, which is what a de Laval nozzle does.
+  Once the throat is at Mach 1 it's choked. The gas there moves at the speed of sound, so no pressure signal from downstream can travel up through it into the chamber, and the mass flow $\dot m = \Gamma p_0 A_t/\sqrt{R T_0}$ depends only on the chamber and the throat. So anything done to the diverging section, such as cutting part of the bell away, changes the exit Mach number, the exit pressure and the thrust, but not the mass flow.
 ```
 
 ## The expansion ratio and the area–Mach relation
@@ -355,7 +355,7 @@ The [[area-ratio]] at the exit, $\varepsilon = A_e/A_t$, usually called the expa
 
 You can check an entry by hand. For air at Mach 2 the bracket is $\tfrac{2}{2.4}(1 + 0.2 \times 4) = 1.5$ and the exponent is $2.4/0.8 = 3$, so $A/A_t = 1.5^3/2 = 1.69$.
 
-The area needed climbs very quickly with Mach number, and much faster for combustion gas than for air. Going the other way is awkward, because the relation can't be solved for $M$ in closed form. Engineers read $M_e$ from a table like this one, or have a computer solve for it numerically.
+The area needed climbs very quickly with Mach number, and much faster for combustion gas than for air. Going the other way is awkward, because the relation can't be solved for $M$ in closed form. Engineers read $M_e$ from a table like this one, or have a computer solve for it numerically, which is what the figure below does for whatever expansion ratio you give it.
 
 ::widget{name="nozzle-profile"}
 
@@ -378,7 +378,7 @@ prompts:
   - |
     What expansion ratio $A_e/A_t$ does a nozzle need to accelerate gas with $\gamma = {{g}}$ isentropically to Mach ${{M}}$ at the exit?
   - |
-    A nozzle exit is designed for Mach ${{M}}$ with combustion gas of $\gamma = {{g}}$. Find the ratio of exit area to throat area.
+    A nozzle exit is designed for Mach ${{M}}$ with a gas of $\gamma = {{g}}$. Find the ratio of exit area to throat area.
 answer: ar
 tolerance: 0.02
 hint: Evaluate the bracket $\tfrac{2}{\gamma+1}\left(1 + \tfrac{\gamma-1}{2}M^2\right)$ first, then the exponent $(\gamma+1)/(2(\gamma-1))$.

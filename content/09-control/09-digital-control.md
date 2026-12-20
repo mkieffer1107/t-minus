@@ -113,7 +113,7 @@ $$\frac{I}{E} = \frac{T}{2}\,\frac{1 + z^{-1}}{1 - z^{-1}} = \frac{T}{2}\,\frac{
 
 A continuous integrator has $I/E = 1/s$. So this rule is standing in for $1/s$, and wherever $s$ appears we should put the reciprocal, $\tfrac{2}{T}\tfrac{z-1}{z+1}$. The Euler rows come out the same way. Forward Euler gives $I(1 - z^{-1}) = Tz^{-1}E$, so $I/E = T/(z-1)$ and $s$ becomes $(z-1)/T$. Backward Euler gives $I(1 - z^{-1}) = TE$, so $I/E = Tz/(z-1)$ and $s$ becomes $(z-1)/(Tz)$. To discretize any controller, then, substitute one of these expressions for $s$ in $C(s)$, clear the fractions, and read off the difference equation.
 
-The trapezoid version is the [[tustin-transform]], and it's the one people use, because it gets stability exactly right: every stable continuous controller comes out as a stable discrete one, and every unstable one as an unstable one. Forward Euler can turn a stable controller into an unstable one, and backward Euler, which never does that, can make an unstable one come out stable. To see why, I need a fact from the next section: a discrete system is stable when its poles lie inside the circle $|z| = 1$. Taking that on trust for now, solve the substitution for $z$. Starting from $s = \tfrac{2}{T}\tfrac{z-1}{z+1}$, multiply both sides by $\tfrac{T}{2}(z+1)$ to get $\tfrac{sT}{2}(z+1) = z - 1$, then gather the terms in $z$ on one side:
+The trapezoid version is the [[tustin-transform]], and it's the one people use, because it gets stability exactly right: every stable continuous controller comes out as a stable discrete one, and every unstable one as an unstable one. Forward Euler can turn a stable controller into an unstable one, and backward Euler, which never does that, can make an unstable one come out stable. To see why, I need a fact from a later section: a discrete system is stable when its poles lie inside the circle $|z| = 1$. Taking that on trust for now, solve the substitution for $z$. Starting from $s = \tfrac{2}{T}\tfrac{z-1}{z+1}$, multiply both sides by $\tfrac{T}{2}(z+1)$ to get $\tfrac{sT}{2}(z+1) = z - 1$, then gather the terms in $z$ on one side:
 
 $$z = \frac{1 + sT/2}{1 - sT/2}$$
 
@@ -226,6 +226,26 @@ solution: |
   $$u_k = {{Kp}} \times {{e:4}} + {{I:4}} + ({{D:4}}) = {{u:4}}$$
 
   The derivative term is negative because the measurement is rising, and it pushes against that rise. It's the damping, worked out from two samples.
+```
+
+```problem
+id: pid-code-review
+type: self
+level: 2
+prompts:
+  - |
+    A teammate's flight code computes the derivative term as `Kd * (e - e_prev) / T` and always runs `I = I + Ki*T*e`. Name the two problems you'd expect in flight, and the fix for each.
+  - |
+    Why does well-written flight software take the derivative of the measurement rather than of the error, and why does it stop integrating while the actuator is saturated?
+rubric:
+  - Differentiating the error turns a step in the setpoint into a huge one-sample spike (derivative kick); differentiating the measurement avoids it
+  - Integrating while saturated winds up a large integral that causes overshoot when the actuator comes off its limit
+  - Anti-windup fixes it by stopping or clamping integration while saturated in the direction of the error (or by back-calculation)
+  - (Bonus) the derivative should also be low-pass filtered, because differencing noisy samples amplifies noise by about 1/T
+solution: |
+  Take the derivative first. If the code differences the error, then the moment the setpoint $r$ steps, $(e_k - e_{k-1})/T$ is huge for one sample, and that "derivative kick" slams the actuator. But $r$ is usually constant between commands, so $-\dot y$ carries the same damping information without the kick. So we take the derivative of the measurement instead, and low-pass filter it too, because differencing divides the noise by $T$.
+
+  Then the integrator. If it always runs, $I$ keeps growing for as long as the actuator is pinned at its stop. When the error finally reverses, the oversized integral holds the actuator saturated the wrong way and causes a big overshoot. The fix is anti-windup: freeze or clamp the integrator while the output is saturated and the error would push it further into saturation.
 ```
 
 ## Stability in discrete time
@@ -349,23 +369,3 @@ solution: |
 - A discrete system is stable when every pole has $|z| < 1$; the map $z = e^{sT}$ takes the left half-plane inside the unit circle.
 - Sample at 10 to 20 times the closed-loop bandwidth and check the phase budget. Real flight loops run at hundreds of hertz.
 :::
-
-```problem
-id: pid-code-review
-type: self
-level: 2
-prompts:
-  - |
-    A teammate's flight code computes the derivative term as `Kd * (e - e_prev) / T` and always runs `I = I + Ki*T*e`. Name the two problems you'd expect in flight, and the fix for each.
-  - |
-    Why does well-written flight software take the derivative of the measurement rather than of the error, and why does it stop integrating while the actuator is saturated?
-rubric:
-  - Differentiating the error turns a step in the setpoint into a huge one-sample spike (derivative kick); differentiating the measurement avoids it
-  - Integrating while saturated winds up a large integral that causes overshoot when the actuator comes off its limit
-  - Anti-windup fix - stop or clamp integration while saturated in the direction of the error (or back-calculate)
-  - (Bonus) the derivative should also be low-pass filtered, because differencing noisy samples amplifies noise by about 1/T
-solution: |
-  Take the derivative first. If the code differences the error, then the moment the setpoint $r$ steps, $(e_k - e_{k-1})/T$ is huge for one sample, and that "derivative kick" slams the actuator. But $r$ is usually constant between commands, so $-\dot y$ carries the same damping information without the kick. So we take the derivative of the measurement instead, and low-pass filter it too, because differencing divides the noise by $T$.
-
-  Then the integrator. If it always runs, $I$ keeps growing for as long as the actuator is pinned at its stop. When the error finally reverses, the oversized integral holds the actuator saturated the wrong way and causes a big overshoot. The fix is anti-windup: freeze or clamp the integrator while the output is saturated and the error would push it further into saturation.
-```

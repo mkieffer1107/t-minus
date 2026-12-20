@@ -110,7 +110,7 @@
   aka: [solar cell, PV cell]
   kind: device
   short: |
-    A large-area semiconductor diode in which absorbed photons create electron–hole pairs that the junction's built-in field separates, driving a current. Space cells are about 20–24% (silicon) to about 30% (triple-junction) efficient.
+    A large-area semiconductor diode in which absorbed photons create electron–hole pairs that the junction's built-in field separates, driving a current. Silicon cells are about 20–24% efficient, and the triple-junction cells built for space about 30%.
   long: |
     Photons below the bandgap pass through unused, and the energy of photons above it beyond the bandgap is lost as heat, which limits a single-junction cell to roughly 30% in theory. Multi-junction cells stack several junctions with different bandgaps, each converting its own band of the spectrum; space-grade triple-junction cells reach about 30% at the start of life. Efficiency falls with temperature and with accumulated radiation damage.
   see: [solar-array, maximum-power-point-tracking]
@@ -166,7 +166,7 @@
   short: |
     The angle between the Sun direction and a satellite's orbit plane. At zero the orbit passes straight through the planet's shadow; as it grows the eclipse shortens, and above arcsin(R/r) there is none.
   long: |
-    The beta angle changes through the year as the Earth moves around the Sun and as the orbit plane precesses. It sets eclipse duration and also the thermal environment, since a high-beta orbit sees the Sun continuously. A dawn–dusk Sun-synchronous orbit is designed to keep $\beta$ near $90^\circ$ year-round, giving almost permanent sunlight apart from short eclipse seasons for some altitudes.
+    The beta angle changes through the year as the Earth moves around the Sun and as the orbit plane precesses. It sets eclipse duration and also the thermal environment, since a high-beta orbit sees the Sun continuously. A dawn–dusk Sun-synchronous orbit is designed to keep $\beta$ large year-round, giving almost permanent sunlight apart from short eclipse seasons for some altitudes.
   see: [eclipse-fraction, dawn-dusk-orbit]
 
 - id: specific-power

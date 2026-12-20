@@ -78,7 +78,7 @@ Each diagonal entry $G_{nn}$ is the total conductance connected to node $n$. For
 So you can write $G$ down just by looking at the circuit, without writing KCL out at all. The right-hand side holds what the sources inject, and here the 12 V source behind $R_1$ pushes in $12/R_1 = 12\,\text{mA}$.
 :::
 
-A circuit simulator, including the one in these lessons, builds this same [[linear-system|linear system]] and solves it, with a few additions. Voltage sources go in as extra equations, with their currents as extra unknowns, which is called "modified nodal analysis". Capacitors and inductors are turned into small resistors and sources at each time step. Nonlinear parts such as diodes are linearized, and the system is solved again and again until it converges. Every time you move a slider in circuit-lab, a matrix like ours gets solved.
+A circuit simulator, including the one in these lessons, builds this same [[linear-system|linear system]] and solves it, with a few additions. Voltage sources go in as extra equations, with their currents as extra unknowns, which is called "modified nodal analysis". Capacitors and inductors are turned into resistors and sources at each time step. Nonlinear parts such as diodes are linearized, and the system is solved again and again until it converges. Every time you move a slider in circuit-lab, a matrix like ours gets solved.
 
 ```problem
 id: node-one
@@ -357,7 +357,7 @@ where I've used $1/(1+x) \approx 1 - x$ for small $x$ and dropped the $\Delta^2$
 
 ::widget{name="circuit-lab" circuit="wheatstone-bridge"}
 
-All arms are 1 kΩ except the RTD RT, at 1100 Ω (about 26 °C), and $V_{ab}$ reads −119 mV. Drag **R3 (balance)** to 1.1 kΩ and the bridge balances. Now drag R3 back to 1 kΩ, click RT and type `1.001k`. That puts the bridge one ohm off balance, which for a Pt1000 is about a quarter of a degree (RT's label still says 1 kΩ, because it's rounded to three figures). $V_{ab}$ reads −1.25 mV, and our formula agrees: $5 \times 0.001/4 = 1.25\,\text{mV}$.
+All arms are 1 kΩ except the RTD RT, at 1100 Ω (about 26 °C), and $V_{ab}$ reads −119 mV. Drag **R3 (balance)** to 1.1 kΩ and the bridge balances. Now drag R3 back to 1 kΩ, click RT and type `1.001k`. That puts the bridge one ohm off balance, which for a Pt1000 is about a quarter of a degree (RT's label still says 1 kΩ, because it's rounded to three figures). $V_{ab}$ reads −1.25 mV, and our formula agrees: $5\,\text{V} \times 0.001/4 = 1.25\,\text{mV}$.
 
 ```problem
 id: bridge-output

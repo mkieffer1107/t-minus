@@ -141,7 +141,7 @@ A cross product is perpendicular to both of its factors, so $\mathbf{r}\cdot\mat
 So the whole orbit lies in one fixed [[orbital-plane]] through the center of the planet, and a problem in three dimensions has become a problem in two without any more work.
 :::
 
-Notice where that plane goes. It passes through the center of the Earth, not through the launch site, and that matters a great deal for where rockets are launched from. A rocket launched due east from Cape Canaveral, at latitude 28.5°, goes into an orbit inclined at 28.5° to the equator, and nothing it does afterward will change that except a burn to turn the plane. Those [plane changes](lesson:oberth-plane-changes) are among the costliest maneuvers in spaceflight.
+Notice where that plane goes. It always passes through the center of the Earth, and at the moment of launch it passes through the launch site as well. Only at that moment, though, because the plane stays fixed while the turning Earth carries the site out of it. That matters a great deal for where rockets are launched from, and, as [launch windows](lesson:launch-windows) will show, for when. A rocket launched due east from Cape Canaveral, at latitude 28.5°, goes into an orbit inclined at 28.5° to the equator, and nothing it does afterward will change that except a burn to turn the plane. Those [plane changes](lesson:oberth-plane-changes) are among the costliest maneuvers in spaceflight.
 
 That's the direction of $\mathbf{h}$. Its size depends only on the part of the velocity that points across $\mathbf{r}$. The magnitude of a cross product is $rv\sin\alpha$, where $\alpha$ is the angle between the two vectors, and $v\sin\alpha$ is exactly the part of $\mathbf{v}$ that points across $\mathbf{r}$; the part along $\mathbf{r}$ contributes nothing. Orbital work doesn't use $\alpha$, though. It gives the direction of flight by the [[flight-path-angle]] $\gamma$, the angle of the velocity above the local horizontal, which is the line perpendicular to $\mathbf{r}$, as in the drawing. So $\alpha = 90° - \gamma$, the part across is $v\sin(90° - \gamma) = v\cos\gamma$, and
 
@@ -193,12 +193,12 @@ prompts:
     Why can't a rocket launched from a site at latitude $\phi$ reach an orbit with an inclination smaller than $\phi$ without a separate plane-change maneuver? Answer in a few sentences, using the conservation of angular momentum.
 rubric:
   - Gravity is a central force, so $\mathbf{h}$ is fixed and the orbit stays in one plane
-  - That plane contains the center of the Earth and, at injection, the vehicle's position above the launch site
-  - A plane through the Earth's center and a point at latitude $\phi$ is inclined at least $\phi$ to the equator, so $i \ge \phi$ (69° here); a launch due east achieves exactly that
+  - That plane always contains the center of the Earth, and at the moment of launch it contains the launch site, because the climb to orbit is flown within it
+  - A plane through the Earth's center and a point at latitude $\phi$ is inclined at least $\phi$ to the equator, so $i \ge \phi$ (69° for a site at 69° N); a launch due east achieves exactly that
 solution: |
   Once the engines stop, the only force is gravity, and it points at the Earth's center. It exerts no torque about that center, so $\mathbf{h} = \mathbf{r}\times\mathbf{v}$ is fixed and the orbit stays in one plane through the center of the Earth.
 
-  At injection the vehicle is still fairly near its launch site (the climb to orbit covers a few hundred to a couple of thousand kilometers downrange), so that plane has to contain both the Earth's center and a point at high latitude. A plane through the center and a point at latitude $\phi$ is tilted at least $\phi$ to the equator. So the best a Norwegian launch can do directly is about 69°, by launching due east. Anything lower means turning the plane later, which is costly, and is best done far from the Earth, where the spacecraft is moving slowly.
+  The climb to orbit is flown within that same plane, without turning aside, so at the moment of launch the plane also passed through the launch site, a point at latitude $\phi$. (The site is in the plane only at that moment, since the turning Earth carries it out straight afterward.) A plane through the Earth's center and a point at latitude $\phi$ is tilted at least $\phi$ to the equator. So the best a launch from latitude $\phi$ can do directly is $i = \phi$, by launching due east; from a site in Norway at 69° N, that's about 69°. Anything lower means turning the plane later, which is costly, and is best done far from the Earth, where the spacecraft is moving slowly.
 ```
 
 ## The energy
@@ -298,6 +298,47 @@ solution: |
   The spacecraft slowed as it climbed, just as a ball thrown upward does. And notice that we never needed to know which way it was moving.
 ```
 
+```problem
+id: flight-path-angle-later
+level: 3
+params:
+  r1: {range: [6800, 7400], step: 50}
+  f: {range: [1.08, 1.22], step: 0.01}
+  g1: {range: [0, 12], step: 1}
+  r2: {range: [8500, 11000], step: 250}
+derived:
+  mu: 398600
+  v1: round(f * sqrt(mu / r1), 2)
+  eps: v1^2 / 2 - mu / r1
+  v2sq: 2 * (eps + mu / r2)
+  v2: sqrt(v2sq)
+  h: r1 * v1 * cosd(g1)
+  vp2: h / r2
+  c2: vp2 / v2
+  g2: acosd(c2)
+require: [v2sq > 1, c2 < 0.995]
+prompt: |
+  A satellite is ${{r1}}\,\text{km}$ from the Earth's center, moving at ${{v1}}\,\text{km/s}$ with a flight-path angle of ${{g1}}°$. Later, climbing, it reaches $r = {{r2}}\,\text{km}$. What is its flight-path angle there, in degrees? Use $\mu = 398{,}600\,\text{km}^3/\text{s}^2$.
+answer: g2
+unit: °
+abs: 0.4
+hints:
+  - Conservation of energy gives the speed at the new radius.
+  - Conservation of angular momentum gives the horizontal component of the velocity there. Compare the two.
+solution: |
+  At the new radius there are two things we don't know, the speed and the direction, and we have two conservation laws to find them with.
+
+  The energy gives the speed. $\varepsilon = {{v1}}^2/2 - 398{,}600/{{r1}} = {{eps}}\,\text{km}^2/\text{s}^2$, and it's the same at the new radius, so
+
+  $$v_2 = \sqrt{2\,(\varepsilon + \mu/r_2)} = {{v2}}\,\text{km/s}$$
+
+  The angular momentum gives the horizontal part of that speed. $h = {{r1}} \times {{v1}} \times \cos {{g1}}° = {{h}}\,\text{km}^2/\text{s}$, and it's the same at the new radius, so there $v_\perp = h/r_2 = {{vp2}}\,\text{km/s}$. The horizontal part over the whole speed is the cosine of the flight-path angle:
+
+  $$\cos\gamma_2 = \frac{v_\perp}{v_2} = {{c2:4}} \quad\Longrightarrow\quad \gamma_2 = {{g2:3}}°$$
+
+  It took both laws. Energy on its own gives the speed, and angular momentum on its own gives the horizontal speed; only the two together give the direction.
+```
+
 ## Equal areas in equal times
 
 Kepler found a rule in the motion of Mars long before anyone could explain it: the line from the Sun to the planet sweeps out area at a steady rate. It's the conservation of $\mathbf{h}$, seen as geometry, and polar coordinates are what let us see it.
@@ -390,47 +431,6 @@ solution: |
   $$T = \frac{\pi r^2}{h/2} = \frac{\pi \times {{r}}^2}{ {{rate}} } = {{T:4}}\,\text{s} = {{Tmin:3}}\,\text{min}$$
 
   That's the same as $2\pi r / v$, as it has to be. The areal-rate method is the one that generalizes: in [vis-viva](lesson:vis-viva) it gives the period of any ellipse.
-```
-
-```problem
-id: flight-path-angle-later
-level: 3
-params:
-  r1: {range: [6800, 7400], step: 50}
-  f: {range: [1.08, 1.22], step: 0.01}
-  g1: {range: [0, 12], step: 1}
-  r2: {range: [8500, 11000], step: 250}
-derived:
-  mu: 398600
-  v1: round(f * sqrt(mu / r1), 2)
-  eps: v1^2 / 2 - mu / r1
-  v2sq: 2 * (eps + mu / r2)
-  v2: sqrt(v2sq)
-  h: r1 * v1 * cosd(g1)
-  vp2: h / r2
-  c2: vp2 / v2
-  g2: acosd(c2)
-require: [v2sq > 1, c2 < 0.995]
-prompt: |
-  A satellite is ${{r1}}\,\text{km}$ from the Earth's center, moving at ${{v1}}\,\text{km/s}$ with a flight-path angle of ${{g1}}°$ (climbing). Later, still climbing, it reaches $r = {{r2}}\,\text{km}$. What is its flight-path angle there, in degrees? Use $\mu = 398{,}600\,\text{km}^3/\text{s}^2$.
-answer: g2
-unit: °
-abs: 0.4
-hints:
-  - Conservation of energy gives the speed at the new radius.
-  - Conservation of angular momentum gives the horizontal component of the velocity there. Compare the two.
-solution: |
-  At the new radius there are two things we don't know, the speed and the direction, and we have two conservation laws to find them with.
-
-  The energy gives the speed. $\varepsilon = {{v1}}^2/2 - 398{,}600/{{r1}} = {{eps}}\,\text{km}^2/\text{s}^2$, and it's the same at the new radius, so
-
-  $$v_2 = \sqrt{2\,(\varepsilon + \mu/r_2)} = {{v2}}\,\text{km/s}$$
-
-  The angular momentum gives the horizontal part of that speed. $h = {{r1}} \times {{v1}} \times \cos {{g1}}° = {{h}}\,\text{km}^2/\text{s}$, and it's the same at the new radius, so there $v_\perp = h/r_2 = {{vp2}}\,\text{km/s}$. The horizontal part over the whole speed is the cosine of the flight-path angle:
-
-  $$\cos\gamma_2 = \frac{v_\perp}{v_2} = {{c2:4}} \quad\Longrightarrow\quad \gamma_2 = {{g2:3}}°$$
-
-  It took both laws. Energy on its own gives the speed, and angular momentum on its own gives the horizontal speed; only the two together give the direction.
 ```
 
 :::recap

@@ -109,12 +109,12 @@ type: self
 level: 2
 prompts:
   - |
-    In four or five sentences, explain what hot staging gains and what it costs, and why the trade favors it on Starship more than it would on a vehicle with an expensive upper stage and a cheap booster.
+    In four or five sentences, explain what hot staging gains and what it costs, and why the trade pays on Starship.
   - |
     Why might hot staging suit a vehicle whose booster is reused and whose upper stage is very sensitive to mass? Give the gains and the costs, and say which stage each one falls on.
 rubric:
-  - Gains - no coast, so no gravity loss during the gap; the ship's own thrust settles its propellant (no ullage motors or settling burn)
-  - Costs - a vented ring and protection against the exhaust on the booster, heating and loads on the booster top, a harder control problem during separation
+  - "Gains: no coast, so no gravity loss during the gap; the ship's own thrust settles its propellant (no ullage motors or settling burn)"
+  - "Costs: a vented ring and protection against the exhaust on the booster, heating and loads on the booster top, a harder control problem during separation"
   - Costs fall on the booster, whose mass costs ~0.08 t of payload per metric ton; gains fall on the ship's Δv, worth ~8 t per 100 m/s
 solution: |
   Hot staging gets rid of the coast between the two burns. With no coast there's no stretch of time in which gravity takes speed off the vehicle while nothing is pushing, and the ship's own engines settle its propellant, so it doesn't need any separate settling thrust. A coast of several seconds is worth a few tens of m/s, and that's a few metric tons of ship payload. The price is a vented ring on top of the booster, heating and pressure loads from the ship's exhaust on the booster's dome, and a messier separation for the control systems to handle. Nearly all of that cost lands on the booster as mass and complexity, where a metric ton costs only about 0.08 t of payload, while the benefit is Δv on the ship, where 100 m/s is worth about 8 t. It's that lopsidedness that makes the trade pay.
@@ -251,7 +251,7 @@ The terminal speed goes as the square root of $\beta$, because drag goes as the 
 |---|:--:|:--:|
 | sea level | 1.225 | 67 |
 | 2 km | 1.007 | 74 |
-| 5 km | 0.736 | 87 |
+| 5 km | 0.736 | 86 |
 
 Nose-first, the same ship would fall at over 300 m/s.
 
@@ -264,7 +264,7 @@ If falling broadside is so gentle, why turn upright at the last moment? Why not 
 
 ---
 
-Turn upright early and $\beta$ goes up about twentyfold, so the terminal velocity, which goes as $\sqrt\beta$, goes up about fourfold. The ship would be falling at hundreds of m/s and would need a far bigger landing burn, and every kilogram of that propellant has to be carried to orbit and back, at a metric ton of payload for every metric ton of propellant. Never turning is no better. The engines are at the tail, and there are no wings or wheels, so the only way to stop is on thrust, pointing down. So the flip comes as late as the engines and the dynamics allow, and that's why it's so abrupt.
+Turn upright early and $\beta$ goes up about twentyfold, so the terminal velocity, which goes as $\sqrt\beta$, goes up about four and a half times. The ship would be falling at hundreds of m/s and would need a far bigger landing burn, and every kilogram of that propellant has to be carried to orbit and back, at a metric ton of payload for every metric ton of propellant. Never turning is no better. The engines are at the tail, and there are no wings or wheels, so the only way to stop is on thrust, pointing down. So the flip comes as late as the engines and the dynamics allow, and that's why it's so abrupt.
 :::
 
 ```problem

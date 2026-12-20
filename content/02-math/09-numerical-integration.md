@@ -99,7 +99,7 @@ answer: v2
 unit: m/s
 hints:
   - |
-    On each step, work out the rate $g - kv$ at the speed you have now, then add $\Delta t$ times that rate.
+    On each step, work out the rate $9.81 - {{k}}\,v$ at the speed you have now, then add $\Delta t$ times that rate.
   - The second step has to use the rate at the *new* speed, not the old one.
 solution: |
   **Step 1.** At the start the rate is $9.81 - {{k}} \times {{v0}} = {{r0}}\,\text{m/s}^2$. Hold it for one step:
@@ -110,7 +110,7 @@ solution: |
 
   $$v_2 = {{v1}} + {{dt}} \times ({{r1}}) = {{v2}}\,\text{m/s}$$
 
-  The speed is heading for the terminal value $g/k$, where the rate would be zero.
+  The speed is heading for the terminal value $9.81/{{k}}\,\text{m/s}$, where the rate would be zero.
 ```
 
 ```problem
@@ -208,6 +208,41 @@ solution: |
   So the improvement costs {{method}} ${{shrink}}$ times as many steps.
 ```
 
+```problem
+id: euler-versus-rk4-cost
+level: 3
+params:
+  eps: {choice: [0.000001, 0.0000001, 0.00000001, 0.000000001]}
+derived:
+  c1: 0.19
+  c4: 0.0033
+  dte: eps / c1
+  ne: 1 / dte
+  dtr: (eps / c4) ^ 0.25
+  nr: 1 / dtr
+  evr: 4 * nr
+  ratio: ne / evr
+prompt: |
+  For the test problem in the lesson's error table ($\dot x = -x$, integrated to $t = 1$), the errors are well described by
+
+  $$\text{Euler: } 0.19\,\Delta t \qquad\qquad \text{RK4: } 0.0033\,\Delta t^4$$
+
+  Euler evaluates $f$ once per step and RK4 four times. To reach an error of ${{eps:e0}}$, how many times more evaluations of $f$ does Euler need than RK4? (Treat the number of steps as a continuous quantity.)
+answer: ratio
+tolerance: 0.05
+hints:
+  - Solve each error formula for the step that gives the target error. The number of steps is $1/\Delta t$.
+  - Count evaluations, not steps. RK4 pays four per step.
+solution: |
+  **Euler.** Set $0.19\,\Delta t = {{eps:e0}}$ and solve: $\Delta t = {{dte:e2}}$. Covering one unit of time then takes ${{ne:3}}$ steps, and the same number of evaluations.
+
+  **RK4.** Set $0.0033\,\Delta t^4 = {{eps:e0}}$ and take the fourth root: $\Delta t = ({{eps:e0}}/0.0033)^{1/4} = {{dtr:3}}$. That's ${{nr:3}}$ steps, and at four evaluations each, $4 \times {{nr:3}} = {{evr:3}}$ evaluations.
+
+  $$\frac{\text{Euler evaluations}}{\text{RK4 evaluations}} = \frac{ {{ne:3}} }{ {{evr:3}} } \approx {{ratio:3}}$$
+
+  Each extra decimal digit of accuracy costs Euler a factor of ten in work, and RK4 a factor of $10^{1/4} \approx 1.8$. That's what "fourth order" means in practice.
+```
+
 ## Stability and the largest usable step
 
 Let's go back to Euler on the decay, $x_{n+1} = (1 - \Delta t/\tau)\,x_n$, and get greedy. Bigger steps mean less work, so how big can we make them? Watch the factor as $\Delta t$ grows past $\tau$, where it goes negative.
@@ -217,14 +252,14 @@ Let's go back to Euler on the decay, $x_{n+1} = (1 - \Delta t/\tau)\,x_n$, and g
 | 0.1 | 0.9 | decays, slightly too fast |
 | 1 | 0 | jumps to zero in one step |
 | 1.5 | −0.5 | decays, but changes sign every step |
-| 2 | −1 | changes sign for ever, never decaying |
+| 2 | −1 | changes sign forever, never decaying |
 | 2.5 | −1.5 | **grows**, changing sign every step |
 
 The true solution decays smoothly in every one of these rows. Euler does something different in each. With a step of one time constant it drops to zero in a single step and stays there, which is wrong but harmless. Past that the factor is negative, so the simulated value flips sign on every step, which no cooling part has ever done. And once $\Delta t$ passes $2\tau$ the factor is bigger than 1 in size, and the simulation grows without bound while the real thing dies away. That's [[numerical-stability|numerical instability]]. The answer is now wrong in kind as well as in size, and the whole of the error is made by the method, with nothing in the physics to cause it.
 
 So for Euler on a decaying mode the limit is $\Delta t < 2\tau$. That would be easy to live with if a system had only one time constant. Real ones have many, and the fastest of them sets the limit, even when the slow behavior is all you care about. A rocket's trajectory unfolds over tens of seconds. But a typical engine-gimbal actuator has a bandwidth of about 10 Hz, and a first-order lag with bandwidth $f$ has the time constant
 
-$$\tau = \frac{1}{2\pi f} = \frac{1}{2\pi \times 10} \approx 16\,\text{ms}$$
+$$\tau = \frac{1}{2\pi f} = \frac{1}{2\pi \times 10\,\text{Hz}} \approx 0.016\,\text{s} = 16\,\text{ms}$$
 
 Now take an Euler step of 50 ms, which would be fine for following the trajectory. It's more than twice 16 ms, so the actuator model diverges, although the rocket itself is doing nothing fast. One small, quick part of the model has decided the step for all of it. A model like this, with time scales far apart, is called a [[stiff-system|stiff]] system.
 
@@ -460,41 +495,6 @@ solution: |
   The exact value is ${{x0}}\,e^{-{{a}} \times {{dt}}} = {{exact:4}}$, and a single Euler step would have given ${{eul:4}}$. Even on a step this coarse, RK4 comes close.
 ```
 
-```problem
-id: euler-versus-rk4-cost
-level: 3
-params:
-  eps: {choice: [0.000001, 0.0000001, 0.00000001, 0.000000001]}
-derived:
-  c1: 0.19
-  c4: 0.0033
-  dte: eps / c1
-  ne: 1 / dte
-  dtr: (eps / c4) ^ 0.25
-  nr: 1 / dtr
-  evr: 4 * nr
-  ratio: ne / evr
-prompt: |
-  For the test problem in the table ($\dot x = -x$, integrated to $t = 1$), the errors are well described by
-
-  $$\text{Euler: } 0.19\,\Delta t \qquad\qquad \text{RK4: } 0.0033\,\Delta t^4$$
-
-  Euler evaluates $f$ once per step and RK4 four times. To reach an error of ${{eps:e0}}$, how many times more evaluations of $f$ does Euler need than RK4? (Treat the number of steps as a continuous quantity.)
-answer: ratio
-tolerance: 0.05
-hints:
-  - Solve each error formula for the step that gives the target error. The number of steps is $1/\Delta t$.
-  - Count evaluations, not steps. RK4 pays four per step.
-solution: |
-  **Euler.** Set $0.19\,\Delta t = {{eps:e0}}$ and solve: $\Delta t = {{dte:e2}}$. Covering one unit of time then takes ${{ne:3}}$ steps, and the same number of evaluations.
-
-  **RK4.** Set $0.0033\,\Delta t^4 = {{eps:e0}}$ and take the fourth root: $\Delta t = ({{eps:e0}}/0.0033)^{1/4} = {{dtr:3}}$. That's ${{nr:3}}$ steps, and at four evaluations each, $4 \times {{nr:3}} = {{evr:3}}$ evaluations.
-
-  $$\frac{\text{Euler evaluations}}{\text{RK4 evaluations}} = \frac{ {{ne:3}} }{ {{evr:3}} } \approx {{ratio:3}}$$
-
-  Each extra decimal digit of accuracy costs Euler a factor of ten in work, and RK4 a factor of $10^{1/4} \approx 1.8$. That's what "fourth order" means in practice.
-```
-
 ## Energy drift and symplectic steps
 
 An orbit simulation may run for thousands of orbits, and over that many steps a new question takes over. It's no longer only how big each step's error is. It's whether the errors from one step to the next cancel or pile up.
@@ -558,12 +558,16 @@ prompts:
   - |
     A colleague simulates a satellite with fixed-step RK4 and reports that its orbit decays by a few hundred meters over several months, "so there must be more drag than we thought". The model contains no drag at all. Explain what's happening, how you'd confirm it, and what you'd change.
 rubric:
-  - Fixed-step RK4 suits short, driven, non-conservative simulations with a control loop; the step is tied to the fastest dynamics and checked by halving
-  - Long, frictionless runs call for a symplectic method (for example leapfrog), because its energy error stays bounded while RK4's accumulates
-  - Eccentric or high-accuracy orbit prediction calls for an adaptive (error-controlled) method, which takes small steps near closest approach
-  - A decay that appears in a drag-free model is numerical energy drift; confirm it by halving the step and seeing the "decay" shrink sharply
+  - |
+    The three simulations: fixed-step RK4 suits the short, driven ascent with its control loop; the step is tied to the fastest dynamics and checked by halving
+  - |
+    The three simulations: the ten million frictionless orbits call for a symplectic method (for example leapfrog), because its energy error stays bounded while RK4's accumulates
+  - |
+    The three simulations: the eccentric orbit predicted to a few meters calls for an adaptive (error-controlled) method, which takes small steps near closest approach
+  - |
+    The colleague's satellite: a decay that appears in a drag-free model is RK4's energy drift, small but always of one sign; halving the step makes the "decay" shrink sharply, and a smaller step or a symplectic or adaptive method cures it
 solution: |
-  **The three simulations.** (1) Fixed-step RK4. The run is short and the dynamics are driven and dissipative, with thrust and drag, so there's no conserved quantity for a symplectic method to protect, and a fixed step can be matched to the 50 Hz control loop. Choose the step from the fastest dynamics and confirm it by halving. (2) A symplectic method such as leapfrog. Over ten million orbits any steady energy error would build up into a spurious decay or growth, while a symplectic method keeps the energy error bounded. (3) An adaptive, error-controlled method. The body moves much faster near closest approach, so the step has to shrink there and can stretch out elsewhere.
+  **If you were asked about the three simulations.** (1) Fixed-step RK4. The run is short and the dynamics are driven and dissipative, with thrust and drag, so there's no conserved quantity for a symplectic method to protect, and a fixed step can be matched to the 50 Hz control loop. Choose the step from the fastest dynamics and confirm it by halving. (2) A symplectic method such as leapfrog. Over ten million orbits any steady energy error would build up into a spurious decay or growth, while a symplectic method keeps the energy error bounded. (3) An adaptive, error-controlled method. The body moves much faster near closest approach, so the step has to shrink there and can stretch out elsewhere.
 
-  **The colleague's satellite.** There's no drag in the model, so a steady loss of altitude can only be coming from the integrator. RK4's energy error is small but always of one sign, so it accumulates from one orbit to the next. To confirm it, rerun with half the step. A real physical effect wouldn't change, but an RK4 artifact shrinks sharply (the energy loss per orbit falls roughly as the fifth power of the step). The fix is a smaller step, or a symplectic or higher-order adaptive method.
+  **If you were asked about the colleague's satellite.** There's no drag in the model, so a steady loss of altitude can only be coming from the integrator. RK4's energy error is small but always of one sign, so it accumulates from one orbit to the next. To confirm it, rerun with half the step. A real physical effect wouldn't change, but an RK4 artifact shrinks sharply (the energy loss per orbit falls roughly as the fifth power of the step). The fix is a smaller step, or a symplectic or higher-order adaptive method.
 ```

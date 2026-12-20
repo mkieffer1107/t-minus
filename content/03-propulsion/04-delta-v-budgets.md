@@ -83,7 +83,7 @@ params:
 derived:
   ve: isp * g0
   ideal: ve * ln(ratio)
-  loss: g0 * tb
+  loss: 9.81 * tb
   net: ideal - loss
   psi: isp * (1 - 1 / ratio) / tb
 require: psi > 1.2
@@ -105,6 +105,41 @@ solution: |
   The rocket started from rest, so its speed at burnout is the difference:
 
   $$v_\text{burnout} = {{ideal:4}} - {{loss:4}} = {{net:4}}\,\text{m/s}$$
+```
+
+```problem
+id: hover-time
+level: 3
+cases:
+  - {where: on Earth, g: 9.81}
+  - {where: on the Moon, g: 1.62}
+  - {where: on Mars, g: 3.71}
+params:
+  extra: {range: [0, 300], step: 50}
+derived:
+  m0: 2000 + extra
+  mf: 1200 + extra
+  ve: 250 * g0
+  t: ve * ln(m0 / mf) / g
+prompt: |
+  A small test rocket that takes off and lands vertically has a wet mass of $2{,}000\,\text{kg}$, a dry mass of $1{,}200\,\text{kg}$ and $I_{sp} = 250\,\text{s}$. Carrying an extra ${{extra}}\,\text{kg}$ of instruments, it hovers motionless {{where}} ($g = {{g}}\,\text{m/s}^2$), throttling down as it gets lighter so that its thrust always equals its weight. (Ignore any lower limit on its throttle.) How long can it hover before the tanks are empty?
+answer: t
+unit: s
+hints:
+  - While it hovers, $\dot m\,v_e = m g$, so $dm/dt = -m g / v_e$. What function decays at a rate proportional to itself?
+  - Solve for the time at which $m$ reaches the burnout mass.
+solution: |
+  Hovering means the thrust equals the weight at every instant. The thrust is $\dot m\,v_e$ with $\dot m = -dm/dt$, so
+
+  $$-\frac{dm}{dt}\,v_e = m g \qquad\Longrightarrow\qquad m(t) = m_0\,e^{-g t / v_e}$$
+
+  The step between the two is the one from first-order equations: the mass falls at a rate proportional to itself, $dm/dt = -m/\tau$ with $\tau = v_e/g$, and that's an exponential decay from $m_0$.
+
+  The tanks are empty when $m = m_f$. Set $m_f = m_0\,e^{-gt/v_e}$, take the logarithm of both sides and solve for $t$:
+
+  $$t = \frac{v_e}{g}\ln\frac{m_0}{m_f} = \frac{250 \times 9.807}{ {{g}} } \ln\frac{ {{m0}} }{ {{mf}} } = {{t:4}}\,\text{s}$$
+
+  This is gravity loss and nothing else. The whole ideal $\Delta v$, $v_e\ln(m_0/m_f)$, is spent standing still. On Earth, where $g = g_0$, the hover time is $I_{sp}\ln(m_0/m_f)$ in seconds, which is the reading of specific impulse as a time, made literal.
 ```
 
 ## Thrust and the burn time
@@ -174,7 +209,29 @@ solution: |
 
   $$g_0\,t_b = \frac{v_e\,(1 - 1/R)}{\psi}$$
 
-  At $\psi = 1$ and a large mass ratio the loss is nearly $v_e$ times 1, and it falls off as $1/\psi$.
+  At $\psi = 1$ and a large mass ratio the loss is nearly $v_e$ itself, and it falls off as $1/\psi$.
+```
+
+```problem
+id: why-not-high-twr
+type: self
+level: 2
+prompts:
+  - |
+    Gravity loss falls as the thrust-to-weight ratio rises. Give three reasons why launch vehicles still leave the pad with a thrust-to-weight ratio of only about 1.2 to 1.5.
+  - |
+    A student wants to halve a launch vehicle's gravity loss by doubling the number of first-stage engines. In three or four sentences, say what that would cost.
+rubric:
+  - Engines have mass, and extra dry mass on the first stage comes out of the payload
+  - Higher thrust means higher speed low in the atmosphere, hence more drag loss and higher aerodynamic loads (max-q)
+  - Higher acceleration loads the structure and payload, which then need to be stronger and heavier
+  - (Bonus) The gravity saving shrinks as the trajectory flattens; most of the loss happens early, and the thrust-to-weight ratio rises anyway as propellant burns off
+solution: |
+  More engines would shorten the first stage's burn, and with it the stage's share of the gravity loss: doubling them roughly halves both. But engines are heavy, and every extra metric ton of dry mass on the first stage lowers its mass ratio and comes out of the payload.
+
+  More thrust also drives the vehicle faster through the thick air low down, which raises the drag loss and the peak aerodynamic loads the structure has to carry. And more acceleration needs a stronger, heavier structure and gives the payload a rougher ride.
+
+  There's one more thing on the side of modest thrust. The thrust-to-weight ratio goes up on its own as the propellant burns off, because the same engines are pushing a vehicle that keeps getting lighter. So a liftoff value of 1.2 to 1.5 is the usual best compromise.
 ```
 
 ## Tipping over
@@ -221,28 +278,6 @@ $$\Delta v_\text{steering} = \int \frac{F}{m}\,(1 - \cos\alpha)\;dt$$
 
 How bad is it? For a small angle, $1 - \cos\alpha \approx \alpha^2/2$ with $\alpha$ in radians. At $5°$, which is 0.087 rad, that's 0.004, so a few degrees of steering costs a fraction of a percent of the thrust. It isn't something a designer can get rid of, though, because the guidance system swings the thrust away from the velocity on purpose, to shape the trajectory. Over a whole ascent the cost runs from tens of m/s to a few hundred.
 
-```problem
-id: why-not-high-twr
-type: self
-level: 2
-prompts:
-  - |
-    Gravity loss falls as the thrust-to-weight ratio rises. Give three reasons why launch vehicles still leave the pad with a thrust-to-weight ratio of only about 1.2 to 1.5.
-  - |
-    A student wants to halve a launch vehicle's gravity loss by doubling the number of first-stage engines. In three or four sentences, say what that would cost.
-rubric:
-  - Engines have mass, and extra dry mass on the first stage comes out of the payload
-  - Higher thrust means higher speed low in the atmosphere, hence more drag loss and higher aerodynamic loads (max-q)
-  - Higher acceleration loads the structure and payload, which then need to be stronger and heavier
-  - (Bonus) The gravity saving shrinks as the trajectory flattens; most of the loss happens early, and the thrust-to-weight ratio rises anyway as propellant burns off
-solution: |
-  Doubling the engines would roughly halve the first stage's burn time, and with it the stage's share of the gravity loss. But engines are heavy, and every extra metric ton of dry mass on the first stage lowers its mass ratio and comes out of the payload.
-
-  More thrust also drives the vehicle faster through the thick air low down, which raises the drag loss and the peak aerodynamic loads the structure has to carry. And more acceleration needs a stronger, heavier structure and gives the payload a rougher ride.
-
-  There's one more thing on the side of modest thrust. The thrust-to-weight ratio goes up on its own as the propellant burns off, because the same engines are pushing a vehicle that keeps getting lighter. So a liftoff value of 1.2 to 1.5 is the usual best compromise.
-```
-
 ## The Earth's rotation and the budget
 
 Now the gain. The launch pad is already moving, because the Earth turns under it, once every sidereal day of 86,164 s. A point on the equator goes once round the Earth's circumference in that time, so it's moving east at
@@ -262,7 +297,7 @@ We now have every item, and adding them to the orbital speed gives a [[delta-v-b
 | [Drag loss](term:drag-loss) | 0.05–0.15 | 0.15 |
 | [Steering loss](term:steering-loss) | 0.05–0.35 | 0.25 |
 | Earth rotation | 0 to −0.46 | −0.29 |
-| **Total** | **≈ 9.2–9.8** | **≈ 9.4** |
+| **Total** | **≈ 8.5–9.8** | **≈ 9.4** |
 
 The orbit in the last column is roughly the International Space Station's. Why does it get only 0.29 km/s from the rotation when Florida has 0.41 to offer? Because an orbit tilted at 51.6° can't be reached by flying due east from there. The launch heads north-east, and only part of the pad's eastward speed lies along that direction.
 
@@ -275,7 +310,7 @@ The best sites are at low latitude with open ocean to the east.
 |---|:--:|:--:|
 | Kourou, French Guiana | 5° N | 463 m/s |
 | Cape Canaveral, Florida | 28.5° N | 409 m/s |
-| Baikonur, Kazakhstan | 46° N | 324 m/s |
+| Baikonur, Kazakhstan | 45.9° N | 324 m/s |
 
 Kourou can also reach nearly any inclination. An orbit with an inclination below the site's latitude needs an expensive change of plane, which is why sites near the equator are valued for geostationary launches.
 :::
@@ -320,7 +355,7 @@ derived:
   rot: 465.1 * cosd(lat)
   total: (vorb + grav + drag + steer - rot) / 1000
 prompt: |
-  Build the $\Delta v$ budget for a launch due east from latitude ${{lat}}°$ into a ${{z}}\,\text{km}$ circular orbit ($R_\oplus = 6{,}371\,\text{km}$, $\mu = 3.986 \times 10^{14}\,\text{m}^3/\text{s}^2$). Take a gravity loss of ${{grav}}\,\text{m/s}$, a drag loss of ${{drag}}\,\text{m/s}$ and a steering loss of ${{steer}}\,\text{m/s}$. What total $\Delta v$ does the vehicle have to provide?
+  Build the $\Delta v$ budget for a launch due east from latitude ${{lat}}°$ into a circular orbit at an altitude of ${{z}}\,\text{km}$ ($R_\oplus = 6{,}371\,\text{km}$, $\mu = 3.986 \times 10^{14}\,\text{m}^3/\text{s}^2$). Take a gravity loss of ${{grav}}\,\text{m/s}$, a drag loss of ${{drag}}\,\text{m/s}$ and a steering loss of ${{steer}}\,\text{m/s}$. What total $\Delta v$ does the vehicle have to provide?
 answer: total
 unit: km/s
 hints:
@@ -335,7 +370,7 @@ solution: |
 
   The three losses add to the orbital speed and the rotation comes off:
 
-  $$\Delta v = {{vorb:4}} + {{grav}} + {{drag}} + {{steer}} - {{rot:3}} = {{total:3}}\,\text{km/s}$$
+  $$\Delta v = ({{vorb:4}} + {{grav}} + {{drag}} + {{steer}} - {{rot:3}})\,\text{m/s} = {{total:3}}\,\text{km/s}$$
 ```
 
 ## The Δv map
@@ -398,43 +433,8 @@ solution: |
 
 :::recap
 - Near a planet, $\Delta v = v_e\ln(m_0/m_f) - \int g\sin\gamma\,dt$. Gravity takes its share for every second spent climbing, and for a vertical burn the loss is $g\,t_b$.
-- The burn time is $t_b = v_e(1 - 1/R)/(\psi g_0)$, so a higher thrust-to-weight ratio cuts the gravity loss, at a cost in engine mass, drag and loads. At liftoff $\psi \approx 1.2$ to $1.5$.
+- The burn time is $t_b = v_e(1 - m_f/m_0)/(\psi g_0)$, so a higher thrust-to-weight ratio cuts the gravity loss, at a cost in engine mass, drag and loads. At liftoff $\psi \approx 1.2$ to $1.5$.
 - A budget to LEO: orbital speed 7.67 + gravity ≈ 1.2–1.6 + drag ≈ 0.1 + steering ≈ 0.05–0.35 − rotation up to 0.46 ≈ **9.4 km/s**.
 - Launching east from a low latitude collects up to 465 m/s from the Earth's rotation.
 - A Δv map gives the cost of each leg. Costs add along the path, and an atmosphere helps on the way down.
 :::
-
-```problem
-id: hover-time
-level: 3
-cases:
-  - {where: on Earth, g: 9.81}
-  - {where: on the Moon, g: 1.62}
-  - {where: on Mars, g: 3.71}
-params:
-  extra: {range: [0, 300], step: 50}
-derived:
-  m0: 2000 + extra
-  mf: 1200 + extra
-  ve: 250 * g0
-  t: ve * ln(m0 / mf) / g
-prompt: |
-  A small test rocket that takes off and lands vertically has a wet mass of $2{,}000\,\text{kg}$, a dry mass of $1{,}200\,\text{kg}$ and $I_{sp} = 250\,\text{s}$. Carrying an extra ${{extra}}\,\text{kg}$ of instruments, it hovers motionless {{where}} ($g = {{g}}\,\text{m/s}^2$), throttling down as it gets lighter so that its thrust always equals its weight. How long can it hover before the tanks are empty?
-answer: t
-unit: s
-hints:
-  - While it hovers, $\dot m\,v_e = m g$, so $dm/dt = -m g / v_e$. What function decays at a rate proportional to itself?
-  - Solve for the time at which $m$ reaches the burnout mass.
-solution: |
-  Hovering means the thrust equals the weight at every instant. The thrust is $\dot m\,v_e$ with $\dot m = -dm/dt$, so
-
-  $$-\frac{dm}{dt}\,v_e = m g \qquad\Longrightarrow\qquad m(t) = m_0\,e^{-g t / v_e}$$
-
-  The step between the two is the one from first-order equations: the mass falls at a rate proportional to itself, $dm/dt = -m/\tau$ with $\tau = v_e/g$, and that's an exponential decay from $m_0$.
-
-  The tanks are empty when $m = m_f$. Set $m_f = m_0\,e^{-gt/v_e}$, take the logarithm of both sides and solve for $t$:
-
-  $$t = \frac{v_e}{g}\ln\frac{m_0}{m_f} = \frac{250 \times 9.807}{ {{g}} } \ln\frac{ {{m0}} }{ {{mf}} } = {{t:4}}\,\text{s}$$
-
-  This is gravity loss and nothing else. The whole ideal $\Delta v$, $v_e\ln(m_0/m_f)$, is spent standing still. On Earth, where $g = g_0$, the hover time is $I_{sp}\ln(m_0/m_f)$ in seconds, which is the reading of specific impulse as a time, made literal.
-```

@@ -31,7 +31,7 @@ notes: "Reuse the interplanetary numbers (TMI ≈ 3.6 km/s, 259-day Hohmann, 26-
   No new widget."
 ---
 
-A refilled ship leaving low Earth orbit has about 6.8 km/s in its tanks. That was the result of [the last lesson](lesson:orbital-refilling). The burn that sends it to Mars, trans-Mars injection, spends 3.6 km/s of it. Then nothing happens for eight and a half months.
+A refilled ship leaving low Earth orbit has about 6.7 km/s in its tanks. That was the result of [the last lesson](lesson:orbital-refilling). The burn that sends it to Mars, trans-Mars injection, spends 3.6 km/s of it. Then nothing happens for eight and a half months.
 
 After that, a great deal happens in a short time. The ship meets Mars at about 5.6 km/s, and it has a matter of minutes to come to rest on the ground, through an atmosphere that's too thin to slow it down properly and still thick enough to make it glow. And when the crew are ready to come home, there's no propellant for the trip. It has to be made on Mars, out of the air and the ice in the ground, with power from a plant that has to be built there too.
 
@@ -64,7 +64,7 @@ Far from Mars the potential term $\mu/r$ has dropped to nothing and the speed is
 
 $$v^2 = v_\infty^2 + \frac{2\mu}{r}$$
 
-That's the [[vis-viva-equation|vis-viva equation]] for a hyperbola, from [the vis-viva lesson](lesson:vis-viva). The second term is the square of the [[escape-velocity|escape speed]] at radius $r$, $\sqrt{2\mu/r}$, so the speed near the planet is the speed far away and the escape speed added in quadrature, like the two short sides of a right triangle. You'll use it for the arrival in the first problem below.
+That's the [[vis-viva-equation|vis-viva equation]] for a hyperbola, from [the vis-viva lesson](lesson:vis-viva). The second term is the square of the [[escape-velocity|escape speed]] at radius $r$, $\sqrt{2\mu/r}$, so the speed near the planet is the speed far away and the escape speed added in quadrature, like the two short sides of a right triangle. You'll use it for the arrival in the problem below.
 
 For the ascent we run it backward. A ship leaving for home wants the same $v_\infty = 2.65\,\text{km/s}$ relative to Mars, because the Hohmann transfer back is the outbound one run in reverse. At the surface $r = 3390\,\text{km}$, and the escape speed there is
 
@@ -80,7 +80,7 @@ How much propellant does that climb take? Recall the [[rocket-equation|rocket eq
 
 $$\Delta v = v_e \ln\frac{m_0}{m_f}$$
 
-With methane engines $v_e$ is about 3.6 km/s, so 6 km/s needs a mass ratio of $m_0/m_f = e^{6/3.6} \approx 5$. The ship has to leave the ground carrying about four tons of propellant for every ton of ship, crew and cargo. The second problem below puts real masses on that, and the answer comes to hundreds of tons.
+With methane engines $v_e$ is about 3.6 km/s, so 6 km/s needs a mass ratio of $m_0/m_f = e^{6/3.6} \approx 5$. The ship has to leave the ground carrying about four tons of propellant for every ton of ship, crew and cargo. A problem in the lesson's practice puts real masses on that, and the answer comes to hundreds of tons.
 
 The two entries cost no propellant at all. What they cost is a great deal of heat shielding, and a great deal of risk.
 
@@ -159,7 +159,7 @@ The bill comes due at Mars. A faster ellipse doesn't arrive tangent to Mars's or
 
 ## Entry, descent and landing
 
-[[entry-descent-and-landing]] (EDL) at Mars is the hardest part of the trip for a heavy vehicle, and what makes it hard is simply how little air Mars has.
+[[entry-descent-and-landing|Entry, descent and landing]] (EDL) at Mars is the hardest part of the trip for a heavy vehicle, and what makes it hard is simply how little air Mars has.
 
 What slows an entering body down is the air it has to shove out of the way, so the number we want is the mass of air above the ground. The surface pressure hands it to us. The pressure at the bottom of a column of air is the weight of all the air resting on each square meter, $p = m_{col}\,g$, where $m_{col}$ is the mass of air over each square meter, and so $m_{col} = p/g$. For the Earth that's $101{,}325/9.81 \approx 10{,}300\,\text{kg}$ over every square meter. Mars has a surface pressure of about 610 Pa and $g = 3.71\,\text{m/s}^2$, which gives
 
@@ -295,7 +295,7 @@ and you may recognize it: it's methane burning, run backward. It makes two oxyge
 That backward combustion also sets the floor on the energy. The plant starts with carbon dioxide and water and ends with methane and oxygen, which are exactly the products and the reactants of burning methane, swapped. Energy is conserved between the same two states whatever route you take between them, so whatever burning the methane will give out later, the plant has to have put in first. That's methane's heat of combustion, about $890\,\text{kJ/mol}$, and it's the least the plant can possibly use.
 :::
 
-The real plant needs more than that, and it's worth seeing where the extra goes. The plant buys its energy at the electrolyzer, as electricity. Splitting a mole of liquid water takes 286 kJ of energy in all (285.8, to be exact). An ideal cell could take about 49 kJ of that as heat and only 237 kJ as electricity, but a practical cell supplies all of it electrically, and there are four moles of water to split for each mole of methane, so that's $4 \times 285.8 = 1{,}143\,\text{kJ}$. The Sabatier reactor then gives about 250 kJ per mole of methane back, but as low-temperature heat, and the plant can't use that to drive the electrolysis. So the books balance, $1{,}143 - 250 \approx 890$, as they have to, and the plant pays 1,143 kJ of electricity for every mole of methane it makes.
+The real plant needs more than that, and it's worth seeing where the extra goes. The plant buys its energy at the electrolyzer, as electricity. Splitting a mole of liquid water takes 286 kJ of energy in all (285.8, to be exact). An ideal cell could take about 49 kJ of that as heat and only 237 kJ as electricity, but a practical cell supplies all of it electrically, and there are four moles of water to split for each mole of methane, so that's $4 \times 285.8 = 1{,}143\,\text{kJ}$. The Sabatier reactor then gives about 250 kJ per mole of methane back, but as heat, and the plant can't use that to drive the electrolysis. So the books balance, $1{,}143 - 250 \approx 890$, as they have to, and the plant pays 1,143 kJ of electricity for every mole of methane it makes.
 
 ## Power for the plant
 
@@ -367,7 +367,7 @@ derived:
   water: ch4 * 36.03 / 16.04
   co2: ch4 * 44.01 / 16.04
 prompt: |
-  To fill a ship with ${{M}}\,\text{t}$ of methane and oxygen at O/F ${{of}}$, how many metric tons of water ice have to be mined, net? (The net reaction is $\mathrm{CO_2 + 2H_2O \rightarrow CH_4 + 2O_2}$; the molar masses are $\mathrm{CH_4}$ 16.04 and $\mathrm{H_2O}$ 18.02 g/mol.)
+  To fill a ship with ${{M}}\,\text{t}$ of methane and oxygen at O/F ${{of}}$, how many metric tons of water ice have to be mined, net? (The net reaction is $\mathrm{CO_2 + 2H_2O \rightarrow CH_4 + 2O_2}$; the molar masses are $\mathrm{CH_4}$ 16.04 and $\mathrm{H_2O}$ 18.015 g/mol.)
 answer: water
 unit: t
 hint: |

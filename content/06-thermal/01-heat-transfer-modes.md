@@ -25,7 +25,7 @@ notes: "Orders of magnitude table: k for copper, steel and foam; h for free air,
 
 At the throat of a rocket engine the hot gas pours heat into the wall at tens of megawatts per square meter, which is roughly the flux leaving the surface of the Sun's photosphere. The wall is a copper alloy that melts at about 1,350 K. A few hundred meters away a tank of liquid oxygen at 90 K stands in warm air and grows a coat of frost.
 
-In both places the thing we need to know is how fast heat gets from one place to another. The thermodynamics we did in [thermo-gases](lesson:thermo-gases) can't tell us. It says that heat flows from hot to cold and how much energy is involved, but nothing about the rate, and the rate is what decides whether that copper wall survives. Rates are the business of heat transfer. Heat has three different ways of moving, and each one has its own law.
+In both places the thing we need to know is how fast heat gets from one place to another. The thermodynamics we did in [the lesson on heat and gases](lesson:thermo-gases) can't tell us. It says that heat flows from hot to cold and how much energy is involved, but nothing about the rate, and the rate is what decides whether that copper wall survives. Rates are the business of heat transfer. Heat has three different ways of moving, and each one has its own law.
 
 ## Conduction through a solid
 
@@ -63,7 +63,7 @@ So how different can two materials be? Very:
 | Rigid foam insulation | ≈ 0.03 | tank insulation on the ground |
 | Still air | ≈ 0.026 | the reason foam works: it is mostly trapped air |
 
-Copper conducts something like 10,000 times better than foam, and that's why the choice of material matters so much in thermal design. Look at the last two rows, though. Foam is hardly better than still air, because foam is mostly air. The plastic itself is nothing special, and its job is to hold the air still. Air left free would circulate and carry heat across with it, but air locked into millions of tiny cells can't go anywhere, so the only way left for heat to cross is conduction, and air is a poor conductor.
+Copper conducts something like 10,000 times better than foam, and that's why the choice of material matters so much in thermal design. Look at the last two rows, though. Foam is no better than still air, because foam is mostly air. The plastic itself is nothing special, and its job is to hold the air still. Air left free would circulate and carry heat across with it, but air locked into millions of tiny cells can't go anywhere, so the only way left for heat to cross is conduction, and air is a poor conductor.
 
 ```problem
 id: conduction-wall
@@ -198,7 +198,7 @@ solution: |
 
   $$\dot Q = \varepsilon\sigma A\,(T^4 - T_0^4) = {{eps}} \times 5.67\times10^{-8} \times {{A}} \times \big({{T}}^4 - 300^4\big)$$
 
-  $$= {{Q}}\,\text{W}$$
+  $$\approx {{Q}}\,\text{W}$$
 ```
 
 ## Radiation near room temperature
@@ -248,7 +248,7 @@ tolerance: 0.03
 solution: |
   Skin is the surface and the room's walls are the surroundings, so this is the net radiation formula with everything in kelvin already:
 
-  $$\dot Q = \varepsilon\sigma A\,(T_s^4 - T_{\text{room}}^4) = 0.98 \times 5.67\times10^{-8} \times {{A}} \times \big({{Ts}}^4 - {{Troom}}^4\big) = {{Q}}\,\text{W}$$
+  $$\dot Q = \varepsilon\sigma A\,(T_s^4 - T_{\text{room}}^4) = 0.98 \times 5.67\times10^{-8} \times {{A}} \times \big({{Ts}}^4 - {{Troom}}^4\big) \approx {{Q}}\,\text{W}$$
 
   Is that believable? A resting body produces on the order of $100\,\text{W}$ in total, so the estimate is the right size. It's also why you feel the chill of a cold window even when the air is still: you're radiating to the glass. Clothing lowers the temperature of the surface that does the radiating, so the real figure is smaller.
 ```
@@ -303,16 +303,16 @@ derived:
   qr: eps * sigma_sb * (Th^4 - Tc^4)
   ratio: qr / qc
 prompt: |
-  A cryogenic liquid at $90\,\text{K}$ is separated from $300\,\text{K}$ surroundings by one of two options: (a) a ${{Lmm}}\,\text{mm}$ layer of foam with $k = 0.03\,\text{W/(m·K)}$, or (b) an evacuated gap across which the two walls exchange radiation with an effective emissivity of ${{eps}}$. How many times larger is the heat flux through option (b), the bare vacuum, than through option (a), the foam?
+  A cryogenic liquid at $90\,\text{K}$ is separated from $300\,\text{K}$ surroundings by one of two options: (a) a ${{Lmm}}\,\text{mm}$ layer of foam with $k = 0.03\,\text{W/(m·K)}$, or (b) an evacuated gap across which the two walls exchange radiation with an effective emissivity of ${{eps}}$. What is the ratio of the heat flux through option (b), the bare vacuum, to the heat flux through option (a), the foam?
 answer: ratio
 tolerance: 0.03
 hints:
   - Heat crosses the foam by conduction, so use Fourier's law per square meter, $q_a = k\,\Delta T/L$.
   - Nothing conducts across the vacuum gap, so it leaks by radiation, $q_b = \varepsilon\sigma(T_h^4 - T_c^4)$, with $\varepsilon$ the effective value for the pair of walls.
 solution: |
-  (a) The foam is a slab, so Fourier's law per square meter gives its flux, with $\Delta T = 300 - 90 = 210\,\text{K}$ and the thickness in meters: $q_a = k\,\Delta T / L = 0.03 \times 210 / ({{Lmm}}\times 10^{-3}) = {{qc:3}}\,\text{W/m}^2$.
+  (a) The foam is a slab, so Fourier's law per square meter gives its flux, with $\Delta T = 300 - 90 = 210\,\text{K}$ and the thickness in meters: $q_a = k\,\Delta T / L = 0.03 \times 210 / ({{Lmm}}\times 10^{-3}) = {{qc}}\,\text{W/m}^2$.
 
-  (b) Across the vacuum there's only radiation: $q_b = \varepsilon\sigma(300^4 - 90^4) = {{qr:3}}\,\text{W/m}^2$.
+  (b) Across the vacuum there's only radiation: $q_b = \varepsilon\sigma(300^4 - 90^4) = {{eps}} \times 5.67\times10^{-8} \times (300^4 - 90^4) \approx {{qr:5}}\,\text{W/m}^2$.
 
   The ratio is $q_b/q_a = {{ratio:3}}$.
 

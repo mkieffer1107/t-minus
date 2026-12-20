@@ -13,7 +13,7 @@ exercises:
 objectives:
   - Compare cold-gas, monopropellant, bipropellant and electric thrusters
   - Derive the exhaust velocity of an ion thruster from its accelerating voltage
-  - Derive the relation between thrust, power and I_sp, and find the I_sp that makes a vehicle lightest
+  - Derive the relation between thrust, power and $I_{sp}$, and find the $I_{sp}$ that makes a vehicle lightest
   - Explain how a low-thrust spiral differs from impulsive burns, and work out what it costs
 terms:
   - ion-thruster
@@ -48,7 +48,7 @@ Here are the kinds that fly, simplest first. The middle column is the [[specific
 |---|---|---|---|---|
 | [Cold gas](term:cold-gas-thruster) | stored nitrogen through a valve and nozzle | ≈ 70 s | mN to tens of N | fine pointing, propellant settling |
 | [Monopropellant](term:monopropellant) | hydrazine decomposed on a catalyst | ≈ 220–235 s | 1 N to hundreds of N | satellite RCS, station-keeping |
-| Bipropellant | hypergolic MMH + N₂O₄ | ≈ 300–325 s | 10 N to several kN | orbit insertion, capsule thrusters |
+| Bipropellant | hypergolic MMH + N₂O₄ | ≈ 310–330 s | 10 N to several kN | orbit insertion, capsule thrusters |
 | [Hall](term:hall-thruster) | plasma accelerated by crossed E and B fields | ≈ 1,500–2,500 s | 0.05–0.5 N | Starlink, Psyche, GEO satellites |
 | Gridded [ion](term:ion-thruster) | ions accelerated between charged grids | ≈ 3,000–4,000 s | 0.02–0.25 N | Dawn, BepiColombo |
 
@@ -71,6 +71,31 @@ Because $I_{sp}$ isn't the only thing you care about. Nitrogen is inert and non-
 
 And think about how much the better $I_{sp}$ would save. If the job is fine pointing, or a few meters per second of maneuvering, the total impulse is small, so the whole propellant load is small, and cutting a small load to a third saves very little. Simple and safe matter more. It's the same reason many launch-vehicle upper stages use cold-gas thrusters for attitude control and for settling their propellant.
 :::
+
+```problem
+id: propellant-saving
+level: 2
+params:
+  m0: {range: [500, 3000], step: 100}
+  dv: {range: [300, 2000], step: 100}
+  isp: {range: [1500, 3000], step: 100}
+  ichem: 225
+derived:
+  mpe: m0 * (1 - exp(-dv / (isp * g0)))
+  mpc: m0 * (1 - exp(-dv / (ichem * g0)))
+  saved: mpc - mpe
+prompt: |
+  A satellite of ${{m0}}\,\text{kg}$ needs ${{dv}}\,\text{m/s}$ of $\Delta v$ over its life. How much propellant does a Hall thruster with $I_{sp} = {{isp}}\,\text{s}$ save, compared with a hydrazine monopropellant system with $I_{sp} = {{ichem}}\,\text{s}$?
+answer: saved
+unit: kg
+solution: |
+  Work out the propellant each system needs and subtract. From the rocket equation the propellant for a given $\Delta v$ is $m_p = m_0(1 - e^{-\Delta v/v_e})$, and the two systems differ only in $v_e$:
+
+  - Hydrazine, $v_e = {{ichem}} \times 9.807$: $m_p = {{mpc:.1f}}\,\text{kg}$
+  - Hall thruster, $v_e = {{isp}} \times 9.807$: $m_p = {{mpe:.1f}}\,\text{kg}$
+
+  The saving is ${{mpc:.1f}} - {{mpe:.1f}} = {{saved:.1f}}\,\text{kg}$. That's mass the satellite can give to payload instead, or to extra years of life.
+```
 
 ## Accelerating ions
 
@@ -181,7 +206,7 @@ So Dawn's 90 mN came with its fast exhaust, and the only way to more thrust at t
 :::key[Thrust from power]
 $$F = \frac{2\eta P}{v_e}, \qquad \frac{F}{P} = \frac{2\eta}{v_e}$$
 
-This is the [[thrust-to-power]] ratio. With $\eta \approx 0.5$ to $0.65$ it is about 50 to 60 mN/kW at 2,000 s and 40 mN/kW at 3,000 s.
+This is the [[thrust-to-power]] ratio. With $\eta \approx 0.5$ to $0.65$ it is about 50 to 65 mN/kW at 2,000 s and 35 to 45 mN/kW at 3,000 s.
 :::
 
 Let's try it on Dawn. The thruster took $P \approx 2.5\,\text{kW}$ at full power, and with $\eta \approx 0.6$ and $v_e \approx 30.4\,\text{km/s}$ the formula gives
@@ -285,7 +310,7 @@ The acceleration an electric thruster gives is tiny. Put a 100 mN thruster on a 
 
 The orbits look different too. A chemical transfer is a pair of short burns at chosen points, short enough that we call them *impulsive* and treat each as an instant change of velocity. A low-thrust spacecraft can't do that. It thrusts along its velocity all the time and winds slowly outward, through a long succession of orbits that are each very nearly a circle.
 
-What does a spiral like that cost in [[delta-v|$\Delta v$]]? We can work it out from energy, and we need one fact about circular orbits to do it. The energy per kilogram of anything in orbit is $E = v^2/2 - \mu/r$, kinetic plus potential, as in the [gravitation lesson](lesson:gravitation). On a circular orbit the speed is the [[circular-velocity|circular velocity]], $v^2 = \mu/r$, so the potential term is exactly $-v^2$ and
+What does a spiral like that cost in [[delta-v|$\Delta v$]]? We can work it out from energy, and we need one fact about circular orbits to do it. The energy per kilogram of anything in orbit is $E = v^2/2 - \mu/r$, kinetic plus potential, as in the [gravitation lesson](lesson:gravitation), where it was written $\varepsilon$. On a circular orbit the speed is the [[circular-velocity|circular velocity]], $v^2 = \mu/r$, so the potential term is exactly $-v^2$ and
 
 $$E = \frac{v^2}{2} - v^2 = -\tfrac12 v^2 = -\frac{\mu}{2r}$$
 
@@ -350,31 +375,6 @@ solution: |
 ```
 
 ```problem
-id: propellant-saving
-level: 2
-params:
-  m0: {range: [500, 3000], step: 100}
-  dv: {range: [300, 2000], step: 100}
-  isp: {range: [1500, 3000], step: 100}
-  ichem: 225
-derived:
-  mpe: m0 * (1 - exp(-dv / (isp * g0)))
-  mpc: m0 * (1 - exp(-dv / (ichem * g0)))
-  saved: mpc - mpe
-prompt: |
-  A satellite of ${{m0}}\,\text{kg}$ needs ${{dv}}\,\text{m/s}$ of $\Delta v$ over its life. How much propellant does a Hall thruster with $I_{sp} = {{isp}}\,\text{s}$ save, compared with a hydrazine monopropellant system with $I_{sp} = {{ichem}}\,\text{s}$?
-answer: saved
-unit: kg
-solution: |
-  Work out the propellant each system needs and subtract. From the rocket equation the propellant for a given $\Delta v$ is $m_p = m_0(1 - e^{-\Delta v/v_e})$, and the two systems differ only in $v_e$:
-
-  - Hydrazine, $v_e = {{ichem}} \times 9.807$: $m_p = {{mpc:3}}\,\text{kg}$
-  - Hall thruster, $v_e = {{isp}} \times 9.807$: $m_p = {{mpe:3}}\,\text{kg}$
-
-  The saving is ${{mpc:3}} - {{mpe:3}} = {{saved:3}}\,\text{kg}$. That's mass the satellite can give to payload instead, or to extra years of life.
-```
-
-```problem
 id: spiral-dv
 level: 2
 params:
@@ -417,7 +417,7 @@ solution: |
 ```
 
 :::recap
-- Small thrusters range from cold gas (≈ 70 s) through monopropellant (≈ 230 s) and bipropellant (≈ 310 s) to electric thrusters (1,500 to 4,000 s). Where the total impulse needed is small, the cheap and simple options are preferred.
+- Small thrusters range from cold gas (≈ 70 s) through monopropellant (≈ 230 s) and bipropellant (≈ 320 s) to electric thrusters (1,500 to 4,000 s). Where the total impulse needed is small, the cheap and simple options are preferred.
 - Ions falling through a voltage $V$ leave at $v = \sqrt{2qV/m}$. Real thrusters deliver roughly 70 to 80% of this as $v_e$.
 - Electric thrust is limited by power, $F = 2\eta P/v_e$, so a higher $I_{sp}$ means less thrust per kilowatt.
 - The mass of the power system leads to an optimal exhaust velocity, roughly $\sqrt{2\eta t/\alpha}$, where the power system and the propellant weigh the same.

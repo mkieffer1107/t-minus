@@ -101,6 +101,35 @@ solution: |
   $$\Delta v = {{isp}} \times 9.807 \times \ln\frac{ {{m0}} }{ {{mf}} } = {{dv}}\,\text{m/s}$$
 ```
 
+```problem
+id: ship-payload-for-dv
+level: 2
+params:
+  dv: {range: [6000, 6600], step: 50}
+  md: {range: [100, 140], step: 5}
+derived:
+  ve: 365 * g0
+  R: exp(dv / ve)
+  P: 1200 / (R - 1) - md - 15
+require: P > 20
+prompt: |
+  A ship with $1{,}200\,\text{t}$ of propellant and an effective $I_{sp}$ of $365\,\text{s}$ has to deliver ${{dv}}\,\text{m/s}$ of ideal $\Delta v$. Its dry mass is ${{md}}\,\text{t}$, and it carries $15\,\text{t}$ of landing propellant to orbit. What payload can it carry?
+answer: P
+unit: t
+tolerance: 0.03
+hints:
+  - On the way up, the landing propellant behaves exactly like dry mass.
+  - Use $P = m_p/(R-1) - m_d$ with the right $m_d$.
+solution: |
+  First the mass ratio the Δv demands. The exhaust velocity is $v_e = 365 \times 9.807 = {{ve:4}}\,\text{m/s}$, and the rocket equation turned around gives $R = e^{\Delta v/v_e} = e^{ {{dv}}/{{ve:4}} } = {{R:4}}$.
+
+  Now, what counts as dry? Everything that is neither propellant burned on the way up nor payload. The landing propellant is still aboard at burnout, so it counts: ${{md}} + 15$ t.
+
+  $$P = \frac{1{,}200}{ {{R:4}} - 1} - ({{md}} + 15) = {{P:3}}\,\text{t}$$
+
+  Ten more metric tons of ship dry mass would make it exactly ten metric tons less.
+```
+
 ## Why full reuse makes it big
 
 So the upper stage pays for its trip home ton for ton. The next question is how big that bill is next to the stage itself, and the answer depends on size.
@@ -115,7 +144,7 @@ The share falls as the stage gets bigger. On a small ship the equipment for comi
 
 ::figure[The burnout mass of a fully reusable upper stage in the scaling model, per metric ton of propellant. The mass ratio fixes the height of every bar; the reuse kit, which grows with surface area, takes a larger share of a small stage and leaves less for the payload.]{src="figures/starship-architecture-reuse-scale.svg" alt="Four bars of equal height, each the burnout mass of a reusable upper stage as a percentage of its propellant, for 150, 600, 1,200 and 2,400 metric tons of propellant. Tanks and engines take 5 percent in each. The reuse kit takes 10.0, 6.3, 5.0 and 4.0 percent. The payload takes the rest: 5.9, 9.5, 10.8 and 11.9 percent, or about 8.8, 57, 130 and 285 tons."}
 
-The figure works this out for the simple scaling model in the problem at the end of this section. A reusable ship with an eighth of Starship's propellant delivers about 9 t instead of 130 t, so an eighth of the vehicle gets you less than a tenth of the payload.
+The figure works this out for a simple scaling model, which comes back as a problem in the lesson's practice. A reusable ship with an eighth of Starship's propellant delivers about 9 t instead of 130 t, so an eighth of the vehicle gets you less than a tenth of the payload.
 
 That's half the argument. The other half is demand. SpaceX's stated goals are Mars and of order a hundred metric tons per flight, which need large payloads, and a fully reusable system delivers only about 2% of its liftoff mass to orbit. A hundred metric tons at 2% is 5,000 t on the pad. Both halves point to thousands of metric tons at liftoff.
 
@@ -217,7 +246,7 @@ solution: |
 
   $$m_r = {{md}}\,\left(e^{ {{dv}}/{{ve:4}} } - 1\right) = {{mr:3}}\,\text{t}$$
 
-  That's about ${{frac:2}}\,\%$ of a 3,400 t load. It costs the booster some Δv, but booster mass is cheap in payload, about 0.08 t of payload per metric ton in the baseline.
+  That's about ${{frac:2}}\,\%$ of a 3,400 t load. It costs the booster some Δv, but booster mass is cheap in payload: in the baseline each metric ton kept aboard at staging costs about 0.13 t of payload, as on Falcon 9.
 ```
 
 ## What a metric ton is worth
@@ -261,35 +290,6 @@ A metric ton of ship dry mass is the case we did first. It enters every mass rat
 
 I'd call that table the design philosophy of the vehicle in four lines. Mass on the booster is nearly free. Mass on the ship costs payload one for one. A few seconds of vacuum $I_{sp}$ are worth metric tons, which is why the ship carries vacuum engines with large nozzles. And the payload is still a small difference between large numbers: get the 9.5 km/s wrong by 1%, which is 95 m/s, and the payload moves by about 7 t.
 
-```problem
-id: ship-payload-for-dv
-level: 2
-params:
-  dv: {range: [6000, 6600], step: 50}
-  md: {range: [100, 140], step: 5}
-derived:
-  ve: 365 * g0
-  R: exp(dv / ve)
-  P: 1200 / (R - 1) - md - 15
-require: P > 20
-prompt: |
-  A ship with $1{,}200\,\text{t}$ of propellant and an effective $I_{sp}$ of $365\,\text{s}$ has to deliver ${{dv}}\,\text{m/s}$ of ideal $\Delta v$. Its dry mass is ${{md}}\,\text{t}$, and it carries $15\,\text{t}$ of landing propellant to orbit. What payload can it carry?
-answer: P
-unit: t
-tolerance: 0.03
-hints:
-  - On the way up, the landing propellant behaves exactly like dry mass.
-  - Use $P = m_p/(R-1) - m_d$ with the right $m_d$.
-solution: |
-  First the mass ratio the Δv demands. The exhaust velocity is $v_e = 365 \times 9.807 = {{ve:4}}\,\text{m/s}$, and the rocket equation turned around gives $R = e^{\Delta v/v_e} = e^{ {{dv}}/{{ve:4}} } = {{R:4}}$.
-
-  Now, what counts as dry? Everything that is neither propellant burned on the way up nor payload. The landing propellant is still aboard at burnout, so it counts: ${{md}} + 15$ t.
-
-  $$P = \frac{1{,}200}{ {{R:4}} - 1} - ({{md}} + 15) = {{P:3}}\,\text{t}$$
-
-  Ten more metric tons of ship dry mass would make it exactly ten metric tons less.
-```
-
 ## Methane, full flow and steel
 
 Three of Starship's choices look like separate decisions: the propellant, the engine cycle and the material of the structure. I don't think they are. Each answers a problem that reuse raises, and each makes the other two work better.
@@ -300,7 +300,7 @@ Methane is also far denser than hydrogen, which keeps the tanks a reasonable siz
 
 Methane boils at 112 K and oxygen at 90 K, close enough that the two tanks can share a common bulkhead and insulation. And both can be made on Mars from water and carbon dioxide, which is part of the stated long-term plan.
 
-Next, the engine cycle, [[full-flow-staged-combustion|full-flow staged combustion]]. Remember from [engine cycles](lesson:engine-cycles) that a full-flow engine has two preburners. One burns all of the fuel with a little of the oxygen, the other all of the oxygen with a little of the fuel, and each drives a turbine. So *all* the propellant passes through a turbine on its way to the chamber, and that's what makes the cycle good for reuse. A turbine gets its power from the gas cooling as it goes through: the power is $\dot m\,c_p\,\Delta T$, where $\dot m$ is the flow through the turbine, $c_p$ the gas's specific heat and $\Delta T$ how far it cools. So for the same power, the more gas you send through, the less each kilogram has to cool. With that much mass flow, each turbine can make the same power at a lower temperature, which is what a long-lived engine needs.
+Next, the engine cycle, [[full-flow-staged-combustion|full-flow staged combustion]]. Remember from [engine cycles](lesson:engine-cycles) that a full-flow engine has two preburners. One takes nearly all of the fuel and burns it with a little of the oxygen, the other takes nearly all of the oxygen and burns it with the little fuel that's left, and each drives a turbine. So *all* the propellant passes through a turbine on its way to the chamber, and that's what makes the cycle good for reuse. A turbine gets its power from the gas cooling as it goes through: the power is $\dot m\,c_p\,\Delta T$, where $\dot m$ is the flow through the turbine, $c_p$ the gas's specific heat and $\Delta T$ how far it cools. So for the same power, the more gas you send through, the less each kilogram has to cool. With that much mass flow, each turbine can make the same power at a lower temperature, which is what a long-lived engine needs.
 
 The same cycle reaches a chamber pressure of about 300 bar, roughly three times a Merlin's. Thrust goes as chamber pressure times throat area, $F = C_F\,p_c\,A_t$, where the [[thrust-coefficient|thrust coefficient]] $C_F$ depends on the nozzle and sits somewhere between about 1.3 and 2. So at three times the pressure, an engine with the same $C_F$ gets the same thrust from a third of the throat area. Each Raptor makes a great deal of thrust from a small throat, and that's how 33 of them fit under a base 9 m across.
 
@@ -308,7 +308,7 @@ There's a catch, and it ties the cycle back to the propellant. A full-flow engin
 
 Last, the structure, [[stainless-steel|stainless steel]]. In [materials](lesson:materials) we found that at room temperature it's heavier than aluminum-lithium alloy for the same strength, by a factor of about 1.7. Away from room temperature the comparison shifts: steel gains a lot of strength when it's cryogenically cold, and it's much stronger than aluminum when it's hot. It's also cheap and easy to weld.
 
-On a reusable ship the strength when hot matters most, because a structure that doesn't soften needs less protecting on the way back from orbit. The leeward side can fly with little or no [[heat-shield]], and on the windward side the tiles can be allowed a hotter back face, the side against the steel. Both save heat-shield mass and win back some of what the steel costs.  
+On a reusable ship the strength when hot matters most, because a structure that doesn't soften needs less protecting on the way back from orbit. The leeward side can fly with little or no [[heat-shield]], and on the windward side the tiles can be allowed a hotter back face, the side against the steel. Both save heat-shield mass and win back some of what the steel costs.
 
 :::think
 Steel is heavier than aluminum-lithium alloy for the same strength at room temperature. Using the sensitivity table, where on Starship does that extra mass cost the most, and where does it hardly matter?
@@ -356,7 +356,7 @@ Only the thrust in excess of the weight accelerates the vehicle. Here's how that
 
 | Vehicle | Liftoff thrust (kN) | Liftoff mass (t) | $F/mg$ | Acceleration (m/s²) |
 |---|:--:|:--:|:--:|:--:|
-| Saturn V | ≈ 33,900 (5 × F-1) | ≈ 2,950 | ≈ 1.17 | ≈ 1.7 |
+| Saturn V | ≈ 33,900 (5 × F-1) | ≈ 2,970 | ≈ 1.16 | ≈ 1.6 |
 | Falcon 9 | 7,607 | ≈ 571 | ≈ 1.36 | ≈ 3.5 |
 | Starship | ≈ 75,000 | ≈ 5,100 | ≈ 1.5 | ≈ 4.9 |
 
@@ -392,11 +392,10 @@ solution: |
   Only the excess over 1 accelerates the vehicle, so it starts upward at $({{tw:3}} - 1)\,g$.
 ```
 
-
 :::recap
-- The stage that reaches orbit has a dry-mass sensitivity of exactly $-1$, because payload and dry mass enter every mass ratio only as their sum. Full reuse puts a heat shield, flaps and landing propellant on that stage, as the Shuttle's orbiter did.
+- The stage that reaches orbit has a dry-mass sensitivity of exactly $-1$, because payload and dry mass enter every mass ratio only as their sum. Full reuse puts a heat shield, flaps and landing propellant on that stage, as the Shuttle put wings, a heat shield and landing gear on its orbiter.
 - The overhead of reuse grows as the surface, more slowly than the propellant, and demand calls for large payloads, so a fully reusable system with a payload fraction near 2% ends up at thousands of metric tons.
 - With approximate, changing public figures, the baseline gets about 3.2 km/s of ideal Δv from the booster and 6.3 km/s from the ship, and a payload of order 100 t. The derivative of the [[rocket-equation|rocket equation]] reproduces the sensitivities: booster mass costs only about 0.08 t of payload per metric ton.
 - Methane (no coking, reasonable density, can be made on Mars), full-flow staged combustion (cool turbines, about 300 bar) and stainless steel (strong cold and hot, cheap) form one package for reuse.
-- Liftoff thrust-to-weight is about 1.5, against about 1.17 for Saturn V and 1.4 for Falcon 9; the engines can be numerous because they ride on the cheap stage and are meant to return.
+- Liftoff thrust-to-weight is about 1.5, against about 1.16 for Saturn V and 1.4 for Falcon 9; the engines can be numerous because they ride on the cheap stage and are meant to return.
 :::

@@ -78,6 +78,28 @@ The pumps leave their design point. A turbopump is designed for one flow and one
 
 And the nozzle may separate. The exit pressure is proportional to the chamber pressure, so throttling an engine lowers $p_e$ in the same ratio as $p_c$. In vacuum that wouldn't matter, but a landing happens at sea level, with the air pressing on the exhaust at the nozzle's exit. Remember that a jet pulls away from the nozzle wall once $p_e$ falls to roughly $0.4\,p_a$ or below. A nozzle that flowed comfortably full at 100% can drop under that threshold for [[flow-separation]] at a low throttle setting.
 
+```problem
+id: injector-stiffness
+level: 2
+params:
+  dp0: {range: [12, 25], step: 1}
+  thr: {range: [30, 80], step: 5}
+derived:
+  ratio: dp0 * thr / 100
+prompts:
+  - |
+    An injector is designed with a pressure drop of ${{dp0}}\%$ of the chamber pressure at full thrust. The engine is throttled to ${{thr}}\%$ of full flow. What is the injector pressure drop now, as a percentage of the new chamber pressure?
+  - |
+    At 100% thrust an engine's injector drop is ${{dp0}}\%$ of $p_c$. Find $\Delta p_{inj}/p_c$, in percent, at ${{thr}}\%$ flow.
+answer: ratio
+unit: "%"
+hint: $\Delta p_{inj} \propto \dot m^2$, while $p_c \propto \dot m$.
+solution: |
+  Call the flow fraction $x = {{thr}}/100$. The injector drop goes as $x^2$ and the chamber pressure as $x$, so their ratio goes as $x$, and all we have to do is multiply the full-thrust figure by it:
+
+  $$\frac{\Delta p_{inj}}{p_c} = {{dp0}}\% \times \frac{ {{thr}} }{100} = {{ratio:3}}\%$$
+```
+
 ## How far down an engine goes
 
 What do engineers do about all this? The main answer is to stop the injector's holes being a fixed size. If the orifice area $A$ shrinks as the flow falls, the pressure drop across it can be kept up, and the $\dot m^2$ argument no longer applies. The usual way to do it is the [[pintle-injector]], which has a movable sleeve that closes down the opening as the engine is throttled (it's described in [injection and ignition](lesson:injection-ignition)).
@@ -133,28 +155,6 @@ solution: |
   $$a = \frac{F_{min} - W}{m} = \frac{ {{Fmin:4}} - {{W:4}} }{ {{mkg}} } = {{acc:3}}\,\text{m/s}^2$$
 
   If the answer is positive, even the lowest thrust *accelerates the vehicle upward*. It can't hover, and it has to time its burn so that it reaches zero speed exactly at the ground. If the answer is negative, the vehicle can throttle down to a hover.
-```
-
-```problem
-id: injector-stiffness
-level: 2
-params:
-  dp0: {range: [12, 25], step: 1}
-  thr: {range: [30, 80], step: 5}
-derived:
-  ratio: dp0 * thr / 100
-prompts:
-  - |
-    An injector is designed with a pressure drop of ${{dp0}}\%$ of the chamber pressure at full thrust. The engine is throttled to ${{thr}}\%$ of full flow. What is the injector pressure drop now, as a percentage of the new chamber pressure?
-  - |
-    At 100% thrust an engine's injector drop is ${{dp0}}\%$ of $p_c$. Find $\Delta p_{inj}/p_c$, in percent, at ${{thr}}\%$ flow.
-answer: ratio
-unit: "%"
-hint: $\Delta p_{inj} \propto \dot m^2$, while $p_c \propto \dot m$.
-solution: |
-  Call the flow fraction $x = {{thr}}/100$. The injector drop goes as $x^2$ and the chamber pressure as $x$, so their ratio goes as $x$, and all we have to do is multiply the full-thrust figure by it:
-
-  $$\frac{\Delta p_{inj}}{p_c} = {{dp0}}\% \times \frac{ {{thr}} }{100} = {{ratio:3}}\%$$
 ```
 
 ## Steering with the whole engine
@@ -295,7 +295,7 @@ Set the two equal, $\Delta F\,y = 2F\delta l$, and divide by $F y$:
 
 $$\frac{\Delta F}{F} = \frac{2\delta l}{y} = \frac{2 \times 0.0349 \times 10}{1} = 0.70$$
 
-where 0.0349 is 2° in radians. One engine would need 70% more thrust than the other just to match a gimbal angle of 2°.
+where 0.0349 is 2° in radians. The two thrusts would have to differ by 70% of an engine's thrust just to match a gimbal angle of 2°.
 
 You can see in the formula why it's so lopsided. The small angle $\delta$ is multiplied by $l/y$, which here is 10. The gimbal's lever arm is the length of the vehicle, and the throttle's lever arm is only the spacing of the engines, which is usually much smaller.
 
@@ -349,7 +349,7 @@ The drawing shows the sequence.
 
 The second problem is that the hardware has to be cold. Cryogenic propellant that meets warm pumps and lines boils, and vapor in a pump causes cavitation. So before a start the engine bleeds some propellant through the hardware, for no purpose except to *chill it down*.
 
-The third is what lights the fire, and [injection and ignition](lesson:injection-ignition) has the details. Merlin uses TEA–TEB, a mixture of triethylaluminum and triethylborane that ignites on contact with oxygen, with a characteristic green flash. It's simple, but each start uses up a charge from a limited supply, so the number of starts is limited too. The other common way is a torch igniter driven by a spark, which is used on engines such as the RL10 and, according to SpaceX, on Raptor. That needs only electricity, and it allows many restarts. And hypergolic propellants, which ignite when they touch each other, need no igniter at all.
+The third is what lights the fire, and [injection and ignition](lesson:injection-ignition) has the details. Merlin uses TEA-TEB, a mixture of triethylaluminum and triethylborane that ignites on contact with oxygen, with a characteristic green flash. It's simple, but each start uses up a charge from a limited supply, so the number of starts is limited too. The other common way is a torch igniter driven by a spark, which is used on engines such as the RL10 and, according to SpaceX, on Raptor. That needs only electricity, and it allows many restarts. And hypergolic propellants, which ignite when they touch each other, need no igniter at all.
 
 ```problem
 id: ullage-settling-time
@@ -389,12 +389,12 @@ prompts:
   - |
     An engine designed only for ascent is to be reused for a propulsive landing. Name three new requirements on the engine and one engineering difficulty behind each.
 rubric:
-  - Restart in flight; this needs settled propellant, chill-down and an ignition source (the TEA–TEB charges are limited)
+  - Restart in flight; this needs settled propellant, chill-down and an ignition source (the TEA-TEB charges are limited)
   - Deep throttling; the injector stiffness falls with the throttle setting, with risks of instability and flow separation
   - Fine steering at low thrust; the gimbal torque is proportional to thrust
   - (Bonus) Even the minimum thrust may exceed the weight of the nearly empty stage, which forces a precisely timed landing burn with no hover
 solution: |
-  **Restart in flight.** The propellant has to be settled over the outlets, the cryogenic pumps chilled down, and something has to light the engine. Merlin's TEA–TEB charges are limited in number.
+  **Restart in flight.** The propellant has to be settled over the outlets, the cryogenic pumps chilled down, and something has to light the engine. Merlin's TEA-TEB charges are limited in number.
 
   **Throttle deeply.** The injector pressure drop, as a fraction of $p_c$, falls in proportion to the throttle setting, and that invites combustion instability. The pumps run away from their design point, and the nozzle may separate at low $p_c$.
 

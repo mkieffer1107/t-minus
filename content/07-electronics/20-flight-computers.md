@@ -45,7 +45,7 @@ First it senses. It reads the IMU, the barometer and perhaps a GPS receiver, ove
 
 Then it waits for the next tick of its clock and does all four again.
 
-How fast should the clock tick? As fast as the quickest thing being controlled needs. [Digital control](lesson:digital-control) showed that an attitude loop should run 10–20 times faster than its own bandwidth, and that every millisecond of delay costs phase margin. For small vehicles that usually works out to attitude control at a few hundred hertz. Not everything has to go that fast. Guidance, the state machine we'll meet a little later and the telemetry are slower jobs, and they're put in slower *rate groups* that run only once every few ticks.
+How fast should the clock tick? As fast as the quickest thing being controlled needs. [Digital control](lesson:digital-control) will show that an attitude loop should run 10–20 times faster than its own bandwidth, and that every millisecond of delay costs [[phase-margin|phase margin]]. For small vehicles that usually works out to attitude control at a few hundred hertz. Not everything has to go that fast. Guidance, the state machine we'll meet a little later and the telemetry are slower jobs, and they're put in slower *rate groups* that run only once every few ticks.
 
 ## Deadlines, and the watchdog
 
@@ -177,7 +177,7 @@ prompts:
 answer: tc
 unit: s
 solution: |
-  With gravity alone, the climb rate falls by $g = 9.81\,\text{m/s}$ every second. It starts at $v_b$, so it reaches zero, which is apogee, after
+  With gravity alone, the climb rate falls by $9.81\,\text{m/s}$ every second, which is what $g = 9.81\,\text{m/s}^2$ means. It starts at $v_b$, so it reaches zero, which is apogee, after
 
   $$t_c = \frac{v_b}{g} = \frac{ {{vb}} }{9.81} = {{tc:3}}\,\text{s}$$
 
@@ -196,7 +196,7 @@ There's a wiring question hiding in this. If each computer had its own private s
 
 ::figure[Three flight computers voting. All three read every sensor (cross-strapping); computer B produces a wrong command (in color), and the voter passes on the value that two of the three agree on.]{src="figures/flight-computers-voting.svg" alt="Sensors feed a shared line to three flight computers A, B and C; A and C output +3.0 degrees, B outputs +12.4 degrees; a two-out-of-three voter sends +3.0 degrees to the servo, and B is outvoted."}
 
-How much does the third computer buy? We set up this arithmetic in [systems engineering](lesson:systems-engineering), and it's short enough to do again. Say each unit works with probability $R$, independently of the others. The voted system works whenever at least two of the three work, and there are two ways for that to happen. All three might work, and since they're independent the probability of that is $R \times R \times R = R^3$. Or exactly two work and one has failed. For a particular unit to be the failed one, the probability is $R^2(1-R)$, and any of the three could be that unit, so this case has probability $3R^2(1-R)$. The two cases can't both happen, so we add them, and then multiply out the bracket:
+How much does the third computer buy? We'll meet this arithmetic again in [systems engineering](lesson:systems-engineering), and it's short enough to do here. Say each unit works with probability $R$, independently of the others. The voted system works whenever at least two of the three work, and there are two ways for that to happen. All three might work, and since they're independent the probability of that is $R \times R \times R = R^3$. Or exactly two work and one has failed. For a particular unit to be the failed one, the probability is $R^2(1-R)$, and any of the three could be that unit, so this case has probability $3R^2(1-R)$. The two cases can't both happen, so we add them, and then multiply out the bracket:
 
 $$R_\text{TMR} = R^3 + 3R^2(1-R) = R^3 + 3R^2 - 3R^3 = 3R^2 - 2R^3$$
 
@@ -299,7 +299,7 @@ solution: |
   If it's a 200 Hz attitude loop we care about, that isn't enough to send every sample, so the data are decimated. The state machine and the faults go in every frame, and the high-rate channels go at a fraction of their rate.
 ```
 
-Before any of this flies, the software flies in a lab. The method is called [[hardware-in-the-loop]] testing. The real flight computer runs its real software, and it's plugged into a simulator where the rocket would be. The simulator feeds it the sensor readings of a flight, takes the commands it sends back, works out how a vehicle would move in response, and feeds it the next readings. As far as the computer can tell, it's flying. So the timing faults, the bus errors and the state-machine mistakes show up on a bench, where they cost an afternoon, and not in the sky. The [desktop TVC lab](lesson:lab-servo-gimbal) uses a small version of this.
+Before any of this flies, the software flies in a lab. The method is called [[hardware-in-the-loop]] testing. The real flight computer runs its real software, and it's plugged into a simulator where the rocket would be. The simulator feeds it the sensor readings of a flight, takes the commands it sends back, works out how a vehicle would move in response, and feeds it the next readings. As far as the computer can tell, it's flying. So the timing faults, the bus errors and the state-machine mistakes show up on a bench, where they cost an afternoon, and not in the sky. The [desktop thrust-vector lab](lesson:lab-servo-gimbal) uses a small version of this.
 
 ## Failing safe
 

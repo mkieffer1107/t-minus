@@ -88,17 +88,20 @@ Look at the exponents. The pressure goes as $\rho^{\gamma}$ and the temperature 
 id: isentropic-temperature
 level: 1
 quick: true
+# Each gas gets temperatures at which its γ is right: nitrogen's 1.4 holds only up to several hundred kelvin,
+# and exhaust with γ = 1.2 is hot.
 cases:
-  - {gas: helium, gam: 1.667}
-  - {gas: nitrogen, gam: 1.4}
-  - {gas: hot exhaust, gam: 1.2}
+  - {gas: helium, gam: 1.667, tlo: 300, dt: 50}
+  - {gas: nitrogen, gam: 1.4, tlo: 300, dt: 25}
+  - {gas: hot exhaust, gam: 1.2, tlo: 1500, dt: 100}
 params:
-  T1: {range: [300, 3500], step: 100}
+  u: {int: [0, 20]}
   pr: {choice: [2, 5, 10, 20, 50, 100]}
 derived:
+  T1: tlo + u * dt
   T2: T1 * pr ^ (-(gam - 1) / gam)
 prompt: |
-  {{gas}} ($\gamma = {{gam}}$) at ${{T1}}\,\text{K}$ expands isentropically until its pressure has fallen by a factor of ${{pr}}$. What is its final temperature, in K?
+  A sample of {{gas}} ($\gamma = {{gam}}$) at ${{T1}}\,\text{K}$ expands isentropically until its pressure has fallen by a factor of ${{pr}}$. What is its final temperature, in K?
 answer: T2
 unit: K
 solution: |
@@ -132,7 +135,7 @@ There's a consequence for the work. The work the gas does is $\int p\,dV$, the a
 
 ::widget{name="isothermal-adiabatic"}
 
-The figure puts the two expansions on one $p$–$V$ plot. Slide $V_2/V_1$ out and the adiabatic curve drops below the isothermal one, and the area under each is the work the gas does. Then raise $\gamma$ and the two move further apart.
+The interactive figure puts the two expansions on one $p$–$V$ plot. Slide $V_2/V_1$ out and the adiabatic curve drops below the isothermal one, and the area under each is the work the gas does. Then raise $\gamma$ and the two move further apart.
 
 :::think
 A helium bottle at $300\,\text{bar}$ and $300\,\text{K}$ vents quickly into a tank at $30\,\text{bar}$. Treat the gas left in the bottle as having expanded isentropically. What temperature does it fall to, and what does that mean for the plumbing that carries the helium?
@@ -260,6 +263,20 @@ Try the extreme cases. If $p_e = p_0$, the gas hasn't expanded at all, the brack
 
 That limit is out of reach, and now we can say why. To get there the gas would have to be expanded to zero pressure, which takes an infinitely long nozzle, and at the end of it the gas would be at $T = 0$. Real nozzles stop at a finite pressure ratio, so the gas leaves still hot, carrying enthalpy that never turned into speed. That's the first half of the answer to the question we started with. The second half is the entropy: real nozzles lose some more to friction, to flow that isn't perfectly uniform and to chemistry that can't keep pace with the gas as it cools. How to shape the nozzle, and how to choose $p_e$, are the subjects of the [de Laval nozzle](lesson:nozzle-flow) and [nozzle performance](lesson:nozzle-performance) lessons.
 
+```problem
+id: why-not-all
+type: self
+level: 2
+prompt: |
+  In four or five sentences, explain why a nozzle can't convert all of the gas's enthalpy into kinetic energy, even with no friction at all. Name one effect that makes a real nozzle worse than the ideal one.
+rubric:
+  - The gas leaves at a finite exit temperature $T_e > 0$ and so still carries enthalpy $c_p T_e$; converting all of it would need $p_e \to 0$, an infinitely long nozzle
+  - The ideal-nozzle conversion fraction is $1 - T_e/T_0 = 1 - (p_e/p_0)^{(\gamma-1)/\gamma}$, a limit of the same form as the Carnot efficiency
+  - A real loss such as friction in boundary layers, non-axial exhaust, heat loss or chemistry that does not keep pace with the expansion (all of which create entropy)
+solution: |
+  The kinetic energy comes from the *drop* in enthalpy, $c_p(T_0 - T_e)$. The gas leaves at a finite temperature $T_e$, so it still holds enthalpy $c_p T_e$, and that goes off in the plume unused. Bringing $T_e$ down toward zero would mean expanding to zero pressure, which takes an infinitely long nozzle. So even an ideal nozzle converts only the fraction $1 - T_e/T_0$, which has the same form as the Carnot efficiency. Real nozzles do worse than that, because friction in the boundary layers, flow that diverges instead of leaving straight back, and chemistry that can't keep up with the expansion all create entropy and lower the exhaust speed.
+```
+
 ## A kerosene engine, worked through
 
 :::example[A kerosene and oxygen nozzle]
@@ -271,13 +288,13 @@ What should we expect? In the last lesson this same gas carried $h_0 \approx 7.9
 
 First the gas's own constants. $R = 8.314/0.022 = 378\,\text{J/(kg·K)}$, and then $c_p = \gamma R/(\gamma-1) = (1.2/0.2)\times378 = 6\times378 = 2{,}268\,\text{J/(kg·K)}$.
 
-Next the temperature at the exit, from the pressure ratio. The exponent is $(\gamma-1)/\gamma = 0.2/1.2 = 1/6$, so the factor is $(1/100)^{1/6} = 100^{-1/6} = 0.464$. The exit temperature is therefore $T_e = 3500\times0.464 = 1{,}625\,\text{K}$, a little under half the chamber temperature.
+Next the temperature at the exit, from the pressure ratio. The exponent is $(\gamma-1)/\gamma = 0.2/1.2 = 1/6$, so the factor is $(1/100)^{1/6} = 100^{-1/6} = 0.4642$. The exit temperature is therefore $T_e = 3500\times0.4642 = 1{,}625\,\text{K}$, a little under half the chamber temperature.
 
-Now the speed, from $v = \sqrt{2c_p(T_0 - T_e)}$ with $T_0 - T_e = T_0(1 - 0.464)$:
+Now the speed, from $v = \sqrt{2c_p(T_0 - T_e)}$ with $T_0 - T_e = T_0(1 - 0.4642)$:
 
-$$v_e = \sqrt{2(2268)(3500)(1 - 0.464)} = \sqrt{8.5\times10^6} \approx 2{,}920\,\text{m/s}$$
+$$v_e = \sqrt{2(2268)(3500)(1 - 0.4642)} = \sqrt{8.5\times10^6} \approx 2{,}920\,\text{m/s}$$
 
-and the fraction of the enthalpy that became kinetic energy is $1 - 0.464 = 54\,\%$. Just over half; the rest leaves in the plume as hot gas.
+and the fraction of the enthalpy that became kinetic energy is $1 - 0.4642 = 54\,\%$. Just over half; the rest leaves in the plume as hot gas.
 
 Is $2.9\,\text{km/s}$ believable? It's the right size for a kerosene engine at sea level. Real sea-level effective exhaust velocities run from about $2.6\,\text{km/s}$ for the F-1 of the Saturn V to about $3.0\,\text{km/s}$ for the RD-180 of the Atlas V. In vacuum, where $p_e$ can be made much smaller, the speed climbs toward $\sqrt{2h_0} \approx 4\,\text{km/s}$, though it never gets there.
 :::
@@ -336,20 +353,6 @@ solution: |
   $$\frac{v_b}{v_a} = \sqrt{\frac{ {{fb:4}} }{ {{fa:4}} }} \quad\Rightarrow\quad \text{gain} = {{gain:3}}\,\%$$
 
   That's worth having, but notice how small it is next to the jump in pressure. The returns diminish: each further rise in chamber pressure buys less speed, and it costs pump power and structural mass. The lesson on [engine cycles](lesson:engine-cycles) describes how designers pay for it.
-```
-
-```problem
-id: why-not-all
-type: self
-level: 2
-prompt: |
-  In four or five sentences, explain why a nozzle can't convert all of the gas's enthalpy into kinetic energy, even with no friction at all. Name one effect that makes a real nozzle worse than the ideal one.
-rubric:
-  - The gas leaves at a finite exit temperature $T_e > 0$ and so still carries enthalpy $c_p T_e$; converting all of it would need $p_e \to 0$, an infinitely long nozzle
-  - The ideal-nozzle conversion fraction is $1 - T_e/T_0 = 1 - (p_e/p_0)^{(\gamma-1)/\gamma}$, a limit of the same form as the Carnot efficiency
-  - A real loss such as friction in boundary layers, non-axial exhaust, heat loss or chemistry that does not keep pace with the expansion (all of which create entropy)
-solution: |
-  The kinetic energy comes from the *drop* in enthalpy, $c_p(T_0 - T_e)$. The gas leaves at a finite temperature $T_e$, so it still holds enthalpy $c_p T_e$, and that goes off in the plume unused. Bringing $T_e$ down toward zero would mean expanding to zero pressure, which takes an infinitely long nozzle. So even an ideal nozzle converts only the fraction $1 - T_e/T_0$, which has the same form as the Carnot efficiency. Real nozzles do worse than that, because friction in the boundary layers, flow that diverges instead of leaving straight back, and chemistry that can't keep up with the expansion all create entropy and lower the exhaust speed.
 ```
 
 :::recap

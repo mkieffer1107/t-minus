@@ -428,13 +428,13 @@ prompts:
   - |
     A colleague says "the rocket is standing still on the pad, so its velocity is zero". In four or five sentences, say which frame that's true in, and what the velocity is in the frame where Newton's laws hold.
 rubric:
-  - States that each vector must be given a frame; names body, ECI (or ECEF) and local-level as the frames involved
-  - For the IMU question, rotates the body-frame acceleration into an inertial (or navigation) frame using the attitude, adds gravity, integrates twice, then converts to ECEF or local-level coordinates relative to the pad using the Earth rotation angle
-  - For the pad question, the velocity is zero in ECEF (and in the local frame), but about 400 m/s eastward in ECI at Florida's latitude, equal to the rotation rate times the distance from the axis
+  - Every vector needs a frame. Newton's laws hold in ECI, while ECEF and the local frame turn with the Earth and the body frame turns with the vehicle
+  - On the pad the velocity is zero in ECEF and in the local frame, but about 400 m/s eastward in ECI at Florida's latitude, the rotation rate times the distance from the axis
+  - An inertial navigation works in ECI and starts from that velocity. It rotates the body-frame acceleration into ECI with the attitude, adds gravity, integrates twice, and then rotates the position into ECEF with the Earth rotation angle and into the local frame at the pad
 solution: |
-  For the measurement unit: the accelerometers measure in the body frame, so the first thing we need is the attitude, the rotation from body axes to inertial axes, and that's tracked by integrating the gyroscope outputs. Multiply the body-frame acceleration by that rotation matrix and we have it in ECI. Then we add the gravitational acceleration, which the accelerometers can't feel, and integrate twice to get the inertial velocity and position. To say where that is relative to the pad, we rotate the position into ECEF with $R_z(\theta_E)^T$, subtract the pad's own ECEF position, and rotate the difference into the local ENU frame at the pad with the transpose of the ENU matrix.
+  Start with the rocket on the pad. There it's at rest in ECEF and in the local frame, so in those frames its velocity really is zero. But Newton's laws hold in ECI, and in ECI the ground is carrying the rocket east at $\omega_E R\cos\phi$, about $408\,\text{m/s}$ at the Cape. That's the velocity that counts for the orbit, and it's the one an inertial navigation has to start from.
 
-  For the colleague: on the pad the rocket is at rest in ECEF and in the local frame, so in those frames they're right. In ECI it's moving east at $\omega_E R\cos\phi$, about $408\,\text{m/s}$ at the Cape. Newton's laws hold in the inertial frame, so that's the velocity that counts for the orbit.
+  The navigation itself uses every frame in the lesson. The accelerometers measure in the body frame, so the first thing we need is the attitude, the rotation from body axes to inertial axes, and that's tracked by integrating the gyroscope outputs. Multiply the body-frame acceleration by that rotation matrix and we have it in ECI. Then we add the gravitational acceleration, which the accelerometers can't feel, and integrate twice, starting from the pad's position and that eastward velocity, to get the inertial velocity and position. To say where that is relative to the pad, we rotate the position into ECEF with $R_z(\theta_E)^T$, subtract the pad's own ECEF position, and rotate the difference into the local ENU frame at the pad with the transpose of the ENU matrix.
 ```
 
 :::recap

@@ -114,7 +114,7 @@ On a circle, $v^2 = \mu(2/a - 1/a) = \mu/a$, and with $a = r$ that's $v = \sqrt{
 
 Let $a$ grow without limit and the $1/a$ term goes away, leaving $v = \sqrt{2\mu/r}$, the [[escape-velocity]]. That's right too. An ellipse stretched until it's infinitely long never comes back, which makes it a parabola, the orbit that escapes with nothing to spare.
 
-Every other bound orbit lies between these two. Wherever it crosses the radius $r$ it's slower than the escape speed there, because $1/a$ is positive. And if you subtract the circular speed squared, $v^2 - \mu/r = \mu(1/r - 1/a)$, you can see that it's faster than circular where $r < a$ and slower where $r > a$.
+Now take any other bound orbit. Wherever it crosses the radius $r$ it's slower than the escape speed there, because $1/a$ is positive. And if you subtract the circular speed squared, $v^2 - \mu/r = \mu(1/r - 1/a)$, you can see that it's faster than circular where $r < a$ and slower where $r > a$.
 :::
 
 The figure lets you check that on any orbit you like. Slide the spacecraft round and compare its speed with the circular and escape speeds at the same radius, then push $e$ past 1 and see it beat the escape speed everywhere.
@@ -297,13 +297,13 @@ id: stationary-orbit
 level: 2
 cases:
   - {body: the Earth, Body: The Earth, mu: 398600.4, R: 6371, Tsid: 86164.1, name: geostationary}
-  - {body: Mars, Body: Mars, mu: 42828, R: 3390, Tsid: 88642.7, name: areostationary}
+  - {body: Mars, Body: Mars, mu: 42830, R: 3390, Tsid: 88642.7, name: areostationary}
 derived:
   a: (mu * (Tsid / (2 * pi))^2)^(1/3)
   z: a - R
 prompts:
   - |
-    A {{name}} satellite stays over one point on {{body}}'s equator by orbiting once per sidereal rotation, ${{Tsid:int}}\,\text{s}$. What is the radius of its circular orbit? ($\mu = {{mu}}\,\text{km}^3/\text{s}^2$.)
+    A satellite in {{name}} orbit stays over one point on {{body}}'s equator by orbiting once per sidereal rotation, ${{Tsid:int}}\,\text{s}$. What is the radius of its circular orbit? ($\mu = {{mu}}\,\text{km}^3/\text{s}^2$.)
   - |
     {{Body}} turns once relative to the stars every ${{Tsid:int}}\,\text{s}$, and $\mu = {{mu}}\,\text{km}^3/\text{s}^2$. Find the radius, in km, of a circular equatorial orbit that keeps pace with that rotation.
 answer: a
@@ -316,7 +316,7 @@ solution: |
 
   $$a = \left(\mu\left(\frac{T}{2\pi}\right)^2\right)^{1/3} = \left({{mu}} \times \left(\frac{ {{Tsid:int}} }{2\pi}\right)^2\right)^{1/3} = {{a:5}}\,\text{km}$$
 
-  That's an altitude of about ${{z:4}}\,\text{km}$. The period to use is the sidereal day, not the solar day, because the orbit stays fixed relative to the stars, so the planet has to turn once relative to the stars, not relative to the Sun, for the satellite to come round over the same point.
+  That's an altitude of about ${{z:3}}\,\text{km}$. The period to use is the sidereal day, not the solar day, because the orbit stays fixed relative to the stars, so the planet has to turn once relative to the stars, not relative to the Sun, for the satellite to come round over the same point.
 ```
 
 ```problem
@@ -400,7 +400,7 @@ prompts:
   - |
     A spacecraft in a circular parking orbit ${{z}}\,\text{km}$ above {{body}} (radius ${{R}}\,\text{km}$, $\mu = {{mu}}\,\text{km}^3/\text{s}^2$) must leave with a hyperbolic excess velocity of ${{vinf}}\,\text{km/s}$. What $\Delta v$ must a single short burn along its direction of motion provide?
   - |
-    To begin its journey home a probe must depart {{body}} with $v_\infty = {{vinf}}\,\text{km/s}$. It is on a circular orbit at ${{z}}\,\text{km}$ altitude ($R = {{R}}\,\text{km}$, $\mu = {{mu}}\,\text{km}^3/\text{s}^2$). How large is the departure burn?
+    To begin its journey a probe must depart {{body}} with $v_\infty = {{vinf}}\,\text{km/s}$. It is on a circular orbit at ${{z}}\,\text{km}$ altitude ($R = {{R}}\,\text{km}$, $\mu = {{mu}}\,\text{km}^3/\text{s}^2$). How large is the departure burn?
 answer: dv
 unit: km/s
 hints:

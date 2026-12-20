@@ -74,7 +74,7 @@ $$I = I_s\left(e^{V/(nV_T)} - 1\right), \qquad V_T = \frac{k_BT}{q} \approx 25.9
 
 There's an $n$ in there that our argument didn't produce. What we derived is the case $n = 1$. Real diodes follow the same law with an ideality factor $n$ between 1 and 2, and the values above 1 come from electrons and holes that recombine inside the depletion region. That's a refinement this course doesn't develop.
 
-Let's read the equation back. The thermal voltage $V_T$ is the thermal energy $k_BT$ written as a voltage, so the exponent is an energy divided by an energy, as it has to be, and every $V_T$ of forward voltage multiplies the current by another factor of $e$. At $V = 0$ the two terms cancel and no current flows, which is where we started. For a reverse voltage of more than a few $V_T$ the exponential vanishes and $I \to -I_s$. The raised step has stopped all the climbing, and only the falling current is left.
+Let's read the equation back. The thermal voltage $V_T$ is the thermal energy $k_BT$ written as a voltage, so the exponent is an energy divided by an energy, as it has to be, and every $nV_T$ of forward voltage multiplies the current by another factor of $e$. At $V = 0$ the two terms cancel and no current flows, which is where we started. For a reverse voltage of more than a few $V_T$ the exponential vanishes and $I \to -I_s$. The raised step has stopped all the climbing, and only the falling current is left.
 
 How big is $I_s$? For a small silicon diode it's around $10^{-14}\,\text{A}$, which is why a reverse-biased diode counts as off. I should say that the reverse current you'd measure on a real part is larger than that, picoamps to nanoamps, because carriers are also generated inside the depletion region and leak across the surface of the chip.
 
@@ -339,7 +339,7 @@ Open S1 and see what the coil does unprotected. The switch node leaps to about 1
 
 That slower decay is what the diode costs us: the valve closes later. If you need a faster release, a Zener in series with the diode lets the node rise to a chosen, safe voltage, and the current dies sooner.
 
-The second job is protection against reverse polarity, and it's the simplest circuit in the lesson. A diode in series with the battery lead conducts only if the battery is connected the right way round.
+The second job is protection against reverse polarity, and it's the simplest circuit in the lesson. A diode in series with the battery lead conducts only if the battery is connected the right way around.
 
 ::widget{name="circuit-lab" circuit="reverse-polarity"}
 
@@ -389,9 +389,9 @@ prompts:
 rubric:
   - The coil's current cannot stop instantly ($v = L\,di/dt$), so interrupting it drives the switch node to a very high voltage
   - That spike exceeds the transistor's voltage rating and destroys it, or causes an arc
-  - The diode, cathode to the supply, gives the current a path round the coil, clamping the node about one diode drop above the supply; the current then decays through the coil's resistance
+  - The diode, cathode to the supply, gives the current a path around the coil, clamping the node about one diode drop above the supply; the current then decays through the coil's resistance
 solution: |
-  The coil's current can't change instantly, since $v = L\,di/dt$. When the transistor tries to stop it, the voltage at the transistor rises until the current finds a path, to hundreds of volts or more, and that's enough to break the transistor down. The diode is idle while the valve is on. At switch-off it lets the current circulate round the coil, which clamps the transistor's voltage to about $0.7\,\text{V}$ above the supply while the current decays through the coil's resistance. It conducts for only a few milliseconds at each switching event, and those are the milliseconds that matter.
+  The coil's current can't change instantly, since $v = L\,di/dt$. When the transistor that switches the coil tries to stop it, the voltage at the transistor rises until the current finds a path, to hundreds of volts or more, and that's enough to break the transistor down. The diode is idle while the valve is on. At switch-off it lets the current circulate around the coil, which clamps the transistor's voltage to about $0.7\,\text{V}$ above the supply while the current decays through the coil's resistance. It conducts for only a few milliseconds at each switching event, and those are the milliseconds that matter.
 ```
 
 :::recap

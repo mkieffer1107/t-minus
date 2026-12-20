@@ -29,7 +29,7 @@ Somewhere in every flight computer a number has to become a voltage. It might be
 
 On the way there we'll measure the two numbers that describe any RC circuit. One is its time constant, which is how it looks when you watch it against time. The other is its corner frequency, which is how the same circuit looks when you feed it sine waves. We'll predict each one before we measure it, and the measurement won't quite agree with the prediction. It never does. So the last step is to work out whether the gap means something is wrong.
 
-Each step has two cards. **Simulate it** needs nothing but this page, and you can complete every step there. **Build it** does the same thing on real hardware.
+Each step has two cards. The one marked **In the simulator** needs nothing but this page, and you can complete every step there. The one marked **On the bench** does the same thing on real hardware.
 
 ## The bench
 
@@ -61,7 +61,7 @@ D9 swings between 0 V and the board's 5 V and there's no other source anywhere, 
 The sketch below drives D9 and samples A0 and A1. I should be straight about it: it's **illustrative Arduino C++** and it hasn't been run on hardware, so read it through before you upload it and check the pins against your board. On a 3.3 V board set `VREF` to 3.3, and on a board with a 12-bit ADC change `1023.0` to `4095.0`. To use it, set `MODE` at the top, upload, and open the Serial Monitor or the Serial Plotter at 115200 baud.
 
 ```cpp
-// RC transients & filters — illustrative Arduino C++ for an Uno/Nano-class 5 V board.
+// RC transients & filters: illustrative Arduino C++ for an Uno/Nano-class 5 V board.
 const byte  DRIVE = 9;     // D9 drives the network through R (D9 can also do PWM)
 const byte  VOUT  = A0;    // A0 reads the capacitor: the filter output
 const byte  VIN   = A1;    // A1 reads D9 itself: the filter input (mode 2)
@@ -174,7 +174,7 @@ solution: |
 Predict $\tau$ for 10 kΩ and 100 µF first, and then measure it.
 
 :::sim[Simulate it]
-C1 starts out connected to ground, so it's empty. Click S1 (or untick "Switch to ground") and it's connected to the 5 V battery through R1. Now watch $V_C$ on the scope and note the moment it passes $0.632 \times 5 = 3.16\,\text{V}$. With R1 = 10 kΩ and C1 = 100 µF that happens 1.00 s after you threw the switch, and the step checks itself off when $V_C$ crosses 63 %.
+C1 starts out connected to ground, so it's empty. Click S1 (or untick "Switch to ground (discharge)") and it's connected to the 5 V battery through R1. Now watch $V_C$ on the scope and note the moment it passes $0.632 \times 5 = 3.16\,\text{V}$. With R1 = 10 kΩ and C1 = 100 µF that happens 1.00 s after you threw the switch, and the step checks itself off when $V_C$ crosses 63 %.
 
 ::widget{name="circuit-lab" circuit="rc-charge"}
 :::
@@ -245,7 +245,7 @@ Unplug the USB cable, replace the 100 µF capacitor in c20 with the **1 µF** on
 
 Upload with `MODE = 2` and `FREQ = 5`, and read $|H|$ from the Serial Monitor. Then do it again for 10, 16, 20, 50 and 100 Hz. Each one means editing `FREQ`, uploading and reading the monitor, which is slow, but you only need six points. Expect $|H| \approx 0.95$ at 5 Hz, about 0.70 at 16 Hz and about 0.16 at 100 Hz. Once you have those, narrow in on the frequency where $|H| = 0.707$ (−3.0 dB).
 
-If you have a function generator and a scope, use the simulator's values instead (1.6 kΩ and 100 nF) with a 1 V sine, and compare the amplitudes on the two channels.
+If you have a function generator and a scope, you can skip the uploads and the **A1** jumper. Unplug the jumper from pin **D9** and drive its free end from the generator, with the generator's ground on the − rail. Set it to a sine that swings from 0 to 2 V (a 1 V amplitude on a 1 V offset, so nothing goes below 0 V), and compare the amplitudes at the two ends of the resistor on the scope's two channels. Put the jumper back in D9 afterward.
 
 ::measure{id="fc-measured" label="Measured corner frequency (10 kΩ, 1 µF)" unit="Hz"}
 

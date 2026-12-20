@@ -83,24 +83,6 @@ The integral of $e^2$ is $e^3/3$, and the two limits each give $\tfrac{1}{3}(q/2
 The argument breaks down for a signal that sits still. Then the error is a fixed offset somewhere inside the step, and averaging many readings doesn't shrink it, unless there's some noise present to push the input back and forth across a step boundary.
 :::
 
-## Resolution isn't accuracy
-
-The LSB tells you how finely the converter divides its range, which is its resolution, and it's tempting to read that as how close the number is to the truth. It isn't. A microcontroller's ADC typically has offset and gain errors of a few LSB. A noisy supply adds more. And $V_\text{ref}$ is often just the 3.3 V supply rail itself, which is only good to a percent or so, and a percent of 3.3 V is forty steps of our 12-bit converter. The two cures are different, too. Averaging several readings beats down the noise, but it does nothing for an offset. To improve the accuracy you have to calibrate against a voltage you know.
-
-:::example[What one count is worth on the thrust stand]
-In the [op-amp lesson](lesson:opamps) we sized the load-cell amplifier so that 490 N gives 3.0 V. Let's read it with a 12-bit ADC, $V_\text{ref} = 3.3\,\text{V}$. What force does one count stand for, and what code does a thrust of 200 N produce?
-
----
-
-We know what a count is worth in volts, so we need the link between volts and newtons. The amplifier gives 3.0 V for 490 N, so its sensitivity is $3.0\,\text{V} / 490\,\text{N} = 6.12\,\text{mV/N}$.
-
-One count is $0.806\,\text{mV}$, and each newton moves the voltage by 6.12 mV, so a count is worth $0.806 / 6.12 = 0.132\,\text{N}$.
-
-For the code, go forward through the chain. At 200 N the amplifier gives $200 \times 6.12\,\text{mV} = 1.224\,\text{V}$, and dividing by the step, $1.224 / 0.000806$, gives 1519 once we round down. (Carry the full digits here. With the rounded figures shown you'd land just under 1519, and unrounded it's 1519.9.)
-
-Would a cheaper converter do? With a 10-bit ADC there are a quarter as many steps, so each count is worth four times as much, 0.53 N. That's adequate for a 400 N motor, but it's coarse for the tail-off of a small one.
-:::
-
 ```problem
 id: adc-code-to-volts
 level: 1
@@ -131,6 +113,24 @@ solution: |
 
   $$V = {{code}} \times {{lsb:4}} = {{v:4}}\,\text{V}$$
 ```
+
+## Resolution isn't accuracy
+
+The LSB tells you how finely the converter divides its range, which is its resolution, and it's tempting to read that as how close the number is to the truth. It isn't. A microcontroller's ADC typically has offset and gain errors of a few LSB. A noisy supply adds more. And $V_\text{ref}$ is often just the 3.3 V supply rail itself, which is only good to a percent or so, and a percent of 3.3 V is forty steps of our 12-bit converter. The two cures are different, too. Averaging several readings beats down the noise, but it does nothing for an offset. To improve the accuracy you have to calibrate against a voltage you know.
+
+:::example[What one count is worth on the thrust stand]
+In the [op-amp lesson](lesson:opamps) we sized the load-cell amplifier so that 490 N gives 3.0 V. Let's read it with a 12-bit ADC, $V_\text{ref} = 3.3\,\text{V}$. What force does one count stand for, and what code does a thrust of 200 N produce?
+
+---
+
+We know what a count is worth in volts, so we need the link between volts and newtons. The amplifier gives 3.0 V for 490 N, so its sensitivity is $3.0\,\text{V} / 490\,\text{N} = 6.12\,\text{mV/N}$.
+
+One count is $0.806\,\text{mV}$, and each newton moves the voltage by 6.12 mV, so a count is worth $0.806 / 6.12 = 0.132\,\text{N}$.
+
+For the code, go forward through the chain. At 200 N the amplifier gives $200 \times 6.12\,\text{mV} = 1.224\,\text{V}$, and dividing by the step, $1.224 / 0.000806$, gives 1519 once we round down. (Carry the full digits here. With the rounded figures shown you'd land just under 1519, and unrounded it's 1519.9.)
+
+Would a cheaper converter do? With a 10-bit ADC there are a quarter as many steps, so each count is worth four times as much, 0.53 N. That's adequate for a 400 N motor, but it's coarse for the tail-off of a small one.
+:::
 
 ```problem
 id: pressure-from-counts
@@ -274,7 +274,7 @@ solution: |
 
 Suppose something happens outside the chip. The IMU has a new reading ready, say, or a breakwire snaps at liftoff. How does the program find out?
 
-The obvious way is to look. Every time round the main loop, the program checks a pin or a flag to see whether anything has changed. That's called *polling*, and it's simple and predictable. Its trouble is that the program only looks once per loop. If the event comes just after a look, it waits a whole loop period to be noticed, and if it's a pulse shorter than the loop period it can come and go between two looks and never be seen at all.
+The obvious way is to look. Every time around the main loop, the program checks a pin or a flag to see whether anything has changed. That's called *polling*, and it's simple and predictable. Its trouble is that the program only looks once per loop. If the event comes just after a look, it waits a whole loop period to be noticed, and if it's a pulse shorter than the loop period it can come and go between two looks and never be seen at all.
 
 The other way is to have the hardware tap the processor on the shoulder. The pin is wired to the interrupt controller, and when it changes the controller raises an [[interrupt]]: the CPU finishes the instruction it's on, saves its place, runs a short function called an interrupt service routine (ISR), and then picks up where it left off. The response comes within microseconds, however long the main loop is.
 
@@ -306,13 +306,13 @@ prompts:
   - |
     A flight computer polls the IMU's data-ready pin once per 500 Hz loop, and the IMU produces data at 1 kHz. What goes wrong, and what would you change? Answer in two or three sentences.
 rubric:
-  - Polling responds at best once per loop period (5 ms at 200 Hz, 2 ms at 500 Hz), too slow or too infrequent for the event
-  - An interrupt on the pin edge responds within microseconds and catches every event
-  - The ISR should only record the timestamp or set a flag/copy data; processing happens in the main loop
+  - Polling responds at best once per loop period, too slow or too infrequent for the event
+  - A fix that catches every event in time, such as an interrupt on the pin's edge (it responds within microseconds), the sensor's FIFO or DMA for a stream of samples, or running the sensor at the loop rate with its filter set to match
+  - If there's an ISR, it only records the timestamp, sets a flag or copies data, and the main loop does the processing
 solution: |
-  For the breakwire, a 200 Hz loop looks at the wire once every 5 ms, so the recorded time could be up to 5 ms late. That's fifty times worse than the 0.1 ms we need. An interrupt on the wire's edge runs within microseconds. The ISR should do nothing but read the hardware timer into a `volatile` variable and set a flag, and the main loop handles the rest.
+  For a breakwire that has to be timestamped to within 0.1 ms, a 200 Hz loop looks at the wire once every 5 ms, so the recorded time could be up to 5 ms late. That's fifty times worse than the 0.1 ms we need. An interrupt on the wire's edge runs within microseconds. The ISR should do nothing but read the hardware timer into a `volatile` variable and set a flag, and the main loop handles the rest.
 
-  For the IMU, the loop looks once every 2 ms and a new sample arrives every 1 ms, so half the samples are overwritten before anyone reads them. Either let a data-ready interrupt (or the chip's FIFO, or DMA) collect every sample, or run the IMU at the loop rate with its internal low-pass filter set to match.
+  For an IMU that produces data at 1 kHz, polled once per 500 Hz loop, the loop looks once every 2 ms and a new sample arrives every 1 ms, so half the samples are overwritten before anyone reads them. Either let a data-ready interrupt (or the chip's FIFO, or DMA) collect every sample, or run the IMU at the loop rate with its internal low-pass filter set to match.
 ```
 
 ## The fixed-rate loop

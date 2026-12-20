@@ -47,7 +47,7 @@ On the test rocket the loop is made of four pieces of hardware, and it's worth f
 
 Strip the hardware away and every control diagram, whatever it's controlling, comes down to the same handful of pieces:
 
-::figure[A feedback loop. Everything inside the loop is driven by the error, the gap between the requested and the measured output.]{src="figures/feedback-block-diagram.svg"}
+::figure[A feedback loop. Everything inside the loop is driven by the error, the gap between the requested and the measured output.]{src="figures/feedback-block-diagram.svg" alt="A block diagram in one row: the setpoint r enters a summing junction, the controller C turns the error e into a command u, a second junction adds the disturbance d coming in from above, and the plant G turns the result into the output y, which runs back along the bottom through a sensor to the first junction, where it is subtracted."}
 
 - The [[plant]] is the system being controlled: the broom, a car, the rocket's pitch dynamics. We can't change it, only push on it.
 - The [[setpoint]] $r$ is the value we want the output $y$ to take (upright; 100 km/h; 0° tilt).
@@ -75,7 +75,7 @@ Let's take the simplest plant that has any dynamics at all, a first-order system
 
 $$\tau\,\dot y + y = K u + d$$
 
-Picture a car. Here $y$ is the speed and $u$ is the throttle setting. $K$ is the speed that each percent of throttle eventually gives you, $\tau$ says how sluggish the car is, and $d$ is the speed that a hill or a headwind would take away once things had settled. We met this equation, and its [[time-constant]] $\tau$, in [the lesson on first-order differential equations](lesson:first-order-odes). There we saw that $y$ creeps toward its final value with an exponential, closing about two thirds of whatever gap is left every $\tau$ seconds. Hold the throttle and the hill steady, and the final value is wherever $y$ stops changing: set $\dot y = 0$ and it's $y = Ku + d$.
+Picture a car. Here $y$ is the speed and $u$ is the throttle setting. $K$ is the speed that each percent of throttle eventually gives you, $\tau$ says how sluggish the car is, and $d$ is the change in speed that a hill or a headwind would make once things had settled (negative, since both slow the car down). We met this equation, and its [[time-constant]] $\tau$, in [the lesson on first-order differential equations](lesson:first-order-odes). There we saw that $y$ creeps toward its final value with an exponential, closing about two thirds of whatever gap is left every $\tau$ seconds. Hold the throttle and the hill steady, and the final value is wherever $y$ stops changing: set $\dot y = 0$ and it's $y = Ku + d$.
 
 Now the controller. The simplest one we could build pushes in proportion to the error,
 
@@ -132,7 +132,7 @@ answer: tcl
 unit: s
 hint: The loop gain is $L_0 = KK_p$, and closing the loop divides the time constant by $1 + L_0$.
 solution: |
-  First the loop gain, $L_0 = KK_p = {{K}} \times {{Kp}} = {{L0}}$. Closing the loop divides the plant's time constant by $1 + L_0$:
+  First the loop gain, the plant's steady-state gain times the controller's, $L_0 = KK_p = {{K}} \times {{Kp}} = {{L0}}$. Closing the loop divides the plant's time constant by $1 + L_0$:
 
   $$\tau_{\text{cl}} = \frac{\tau}{1 + L_0} = \frac{ {{tau}} }{1 + {{L0}} } = {{tcl:3}}\,\text{s}$$
 
@@ -316,6 +316,23 @@ solution: |
   At that gain the roll angle would oscillate with a period of $4T_d = {{P}}\,\text{ms}$. A sensible design would use a gain several times smaller.
 ```
 
+```problem
+id: why-not-infinite-gain
+type: self
+level: 2
+prompts:
+  - |
+    Raising the gain of a proportional loop makes it faster, cuts the effect of disturbances and makes it less sensitive to the plant. In three or four sentences, explain why designers don't simply use a very large gain.
+  - |
+    A colleague proposes to make the broom-balancing loop "perfect" by reacting a hundred times harder to every measured lean. Explain what will go wrong.
+rubric:
+  - Every real loop has delay (sensing, computing, actuating), so corrections are based on old information
+  - Higher gain makes the loop faster, so a fixed delay becomes a larger fraction of its oscillation period; past a limit the correction arrives in phase with the error and the loop goes unstable
+  - Actuators saturate and sensor noise is amplified by the gain
+solution: |
+  Every real loop has some delay, so each correction responds to where the system *was*, not where it is. A faster loop (higher gain) oscillates with a shorter period, so a fixed delay becomes a bigger fraction of that period. Once the correction arrives about half a period late it pushes with the error instead of against it, and the oscillation grows. In the simplest case, $\dot y = -Ky(t-T_d)$, that happens at $KT_d = \pi/2$. Quite apart from that, a large gain asks the actuator for more than it can deliver, and it multiplies the sensor noise and passes it straight to the actuator.
+```
+
 ## Why the pencil wins
 
 Now we can settle the pencil. Treat the broom or the pencil as a uniform rod of length $L$ and mass $m$, pivoting on its bottom end and tilted by an angle $\theta$ from upright. (I'm ignoring the bristles. A broom balanced bristles up carries more of its weight near the top, and a top-heavy stick tips a little more slowly than a uniform one, so the real broom is, if anything, easier than our rod.) Its weight acts at the middle, half a length up, so gravity gives it a torque $mg\,(L/2)\sin\theta$ that tips it further over. Its moment of inertia about the end is $mL^2/3$ ([rotational dynamics](lesson:rotational-dynamics)). Torque divided by moment of inertia is angular acceleration:
@@ -361,26 +378,9 @@ solution: |
 
   The lean doubles when $e^{at} = 2$, that is every
 
-  $$\frac{\ln 2}{a} = \frac{0.693}{ {{a:3}} } = {{t2:3}}\,\text{ms}$$
+  $$\frac{\ln 2}{a} = \frac{0.693}{ {{a:3}}\,\text{s}^{-1} } = {{t2:3}}\,\text{ms}$$
 
   Compare that with a human eye-to-hand delay of roughly 100 to 200 ms: a rod whose lean doubles much faster than that can't be balanced by hand. Shorter rods are harder, because $a \propto 1/\sqrt{L}$.
-```
-
-```problem
-id: why-not-infinite-gain
-type: self
-level: 2
-prompts:
-  - |
-    Raising the gain of a proportional loop makes it faster, cuts the effect of disturbances and makes it less sensitive to the plant. In three or four sentences, explain why designers don't simply use a very large gain.
-  - |
-    A colleague proposes to make the broom-balancing loop "perfect" by reacting a hundred times harder to every measured lean. Explain what will go wrong.
-rubric:
-  - Every real loop has delay (sensing, computing, actuating), so corrections are based on old information
-  - Higher gain makes the loop faster, so a fixed delay becomes a larger fraction of its oscillation period; past a limit the correction arrives in phase with the error and the loop goes unstable
-  - Actuators saturate and sensor noise is amplified by the gain
-solution: |
-  Every real loop has some delay, so each correction responds to where the system *was*, not where it is. A faster loop (higher gain) oscillates with a shorter period, so a fixed delay becomes a bigger fraction of that period. Once the correction arrives about half a period late it pushes with the error instead of against it, and the oscillation grows. In the simplest case, $\dot y = -Ky(t-T_d)$, that happens at $KT_d = \pi/2$. Quite apart from that, a large gain asks the actuator for more than it can deliver, and it multiplies the sensor noise and passes it straight to the actuator.
 ```
 
 :::recap

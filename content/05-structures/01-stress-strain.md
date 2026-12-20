@@ -110,6 +110,23 @@ solution: |
   $$\sigma = \frac{F}{A} = \frac{ {{F}} \times 1000\,\text{N} }{ {{A:4}}\,\text{mm}^2 } = {{sigma:4}}\,\text{MPa}$$
 ```
 
+```problem
+id: stiffness-symbolic
+type: expression
+level: 1
+vars: {E: [50, 200], A: [1, 50], L: [1, 10]}
+prompt: |
+  A uniform bar of Young's modulus `E`, cross-sectional area `A` and length `L` is loaded along its axis. Write its stiffness $k = F/\Delta L$ in terms of these.
+answer: E * A / L
+answerTex: \frac{E A}{L}
+solution: |
+  Start from Hooke's law, $\sigma = E\varepsilon$, and put in what the two symbols stand for, $\sigma = F/A$ and $\varepsilon = \Delta L/L$. Then multiply both sides by $A$ and divide by $\Delta L$, so that force over stretch is alone on the left:
+
+  $$\frac{F}{A} = E\,\frac{\Delta L}{L} \quad\Longrightarrow\quad k = \frac{F}{\Delta L} = \frac{E A}{L}$$
+
+  That's the spring we started the lesson with. A stiffer material, a thicker bar or a shorter bar each make $k$ larger.
+```
+
 ## How much a real bar stretches
 
 To use Hooke's law, $\sigma = E\,\varepsilon$, on a real part we need $E$ for real materials. Here are the common structural ones, with their densities.
@@ -185,23 +202,6 @@ solution: |
   One thing to check before believing this. The stress should be well below the material's yield strength (a few hundred MPa), or the elastic formula doesn't apply.
 ```
 
-```problem
-id: stiffness-symbolic
-type: expression
-level: 1
-vars: {E: [50, 200], A: [1, 50], L: [1, 10]}
-prompt: |
-  A uniform bar of Young's modulus `E`, cross-sectional area `A` and length `L` is loaded along its axis. Write its stiffness $k = F/\Delta L$ in terms of these.
-answer: E * A / L
-answerTex: \frac{E A}{L}
-solution: |
-  Start from Hooke's law, $\sigma = E\varepsilon$, and put in what the two symbols stand for, $\sigma = F/A$ and $\varepsilon = \Delta L/L$. Then multiply both sides by $A$ and divide by $\Delta L$, so that force over stretch is alone on the left:
-
-  $$\frac{F}{A} = E\,\frac{\Delta L}{L} \quad\Longrightarrow\quad k = \frac{F}{\Delta L} = \frac{E A}{L}$$
-
-  That's the spring we started the lesson with. A stiffer material, a thicker bar or a shorter bar each make $k$ larger.
-```
-
 ## Reading the stress–strain curve
 
 [[hookes-law|Hooke's law]], $\sigma = E\,\varepsilon$, can't go on forever. Pull hard enough and the bar breaks, and something has to happen to that straight line on the way there. To find out what, a test machine pulls a sample bar harder and harder and records the stress against the strain the whole way. The plot it draws, the stress–strain curve, is the picture materials engineers look at more than any other, and the figure below lets you draw it for several materials.
@@ -219,11 +219,11 @@ Past yield the metal isn't finished. It hardens as it deforms and carries still 
 How far along the strain axis all this runs before the bar breaks is its ductility, and materials differ wildly in it. Annealed 304L stainless stretches by more than 50%, and the aluminum–lithium alloy by about 10%. A carbon-fiber laminate reaches about 1% and then breaks without warning.
 
 :::think
-Cold-rolled 301 stainless has a yield strength of about $965\,\text{MPa}$ and annealed 304L about $210\,\text{MPa}$, almost five times lower. Both have $E \approx 195\,\text{GPa}$. Under a stress of $150\,\text{MPa}$, which of them stretches more?
+Cold-rolled 301 stainless has a yield strength of about $965\,\text{MPa}$ and annealed 304L about $210\,\text{MPa}$, almost five times lower. Both have $E \approx 195\,\text{GPa}$. Under a stress of $100\,\text{MPa}$, which of them stretches more?
 
 ---
 
-Neither. They stretch by the same amount. At 150 MPa both are still on the straight elastic line, where the strain is $\sigma/E$, and $E$ is the same for the two of them. The yield strength decides where the line bends over, and it has nothing to say about how steep the line is.
+Neither. They stretch by the same amount. At 100 MPa both are still on the straight elastic line, where the strain is $\sigma/E$, and $E$ is the same for the two of them. The yield strength decides where the line bends over, and it has nothing to say about how steep the line is.
 
 So strength (how much stress the material takes before it's damaged) and stiffness (how much strain it shows for each unit of stress) are independent properties. Several of the failures later in this part, buckling above all, are governed by stiffness, and against those a stronger alloy doesn't help at all.
 :::

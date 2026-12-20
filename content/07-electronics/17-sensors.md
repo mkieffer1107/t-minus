@@ -116,7 +116,7 @@ solution: |
 
   $$f = -\frac{D}{m} = -\frac{ {{drag}} }{ {{m}} } = {{f:3}}\,\text{m/s}^2$$
 
-  The rocket's real acceleration is $-g - D/m = {{a:3}}\,\text{m/s}^2$, but the accelerometer can't feel the $-g$ part. So a flight computer that waits for the accelerometer to read "$-1g$" as its sign that the climb is ending will wait forever.
+  The rocket's real acceleration is $-g - D/m = {{a:3}}\,\text{m/s}^2$, but the accelerometer can't feel the $-g$ part. So a flight computer that expects the accelerometer to read "$-1g$" at the top of the climb won't see it there: by then the drag has faded, and the reading is close to zero.
 ```
 
 ## A gyro that doesn't spin

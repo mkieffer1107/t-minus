@@ -123,7 +123,7 @@ A motor uses propellant with $\rho_p = 1{,}750\,\text{kg/m}^3$ and $c^* = 1{,}50
 
 The only real trap here is the units. The burn-rate law is stated the way propellant makers state it, in mm/s and MPa, and the mass balance wants SI. So I'll write the pressure as $p_{\text{MPa}}$, a plain number of megapascals, and convert around it. The coefficient becomes $a = 5\times10^{-3}\,\text{m/s}$ per MPa$^{0.35}$, so that $a\,p_{\text{MPa}}^{\,0.35}$ comes out in m/s. And the $p_c$ that the throat sees has to be in pascals, which is $10^6\,p_{\text{MPa}}$.
 
-Now the balance. It's the line $p_c = \rho_p\,a\,c^*\,K\,p_c^{\,n}$ from the derivation, with the pascals on the left:
+Now the balance. It's the first line of the derivation multiplied through by $c^*/A_t$, which reads $p_c = \rho_p\,a\,c^*\,K\,p_c^{\,n}$, with the pascals on the left:
 
 $$10^6\,p_{\text{MPa}} = \rho_p\,a\,c^*\,K\,p_{\text{MPa}}^{\,0.35} \quad\Longrightarrow\quad p_{\text{MPa}}^{\,0.65} = \frac{1750 \times 0.005 \times 1500 \times 250}{10^6} = 3.281$$
 
@@ -131,7 +131,7 @@ Raise both sides to the power $1/0.65$ and we have the pressure: $p_c = 3.281^{1
 
 The burn rate comes from putting that pressure back into the law, in the law's own units: $r = 5 \times 6.22^{0.35} = 9.5\,\text{mm/s}$.
 
-Is that reasonable? A flame front moving at about 10 mm/s through a web of 25 mm of propellant gives a burn lasting a few seconds, which is the right order for a motor of this size.
+Is that reasonable? A flame front moving at about 10 mm/s through 25 mm of propellant gives a burn lasting a few seconds, which is the right order for a motor of this size.
 :::
 
 ```problem
@@ -414,9 +414,11 @@ prompts:
     Why do many launch vehicles strap solid boosters onto a liquid core instead of adding more liquid engines? Give two or three reasons and one disadvantage.
 rubric:
   - Names a choice and ties it to the requirement (shutdown or abort, thrust, simplicity, storability)
-  - Uses at least one quantitative comparison, such as I_sp, density, or thrust per unit size
+  - Uses at least one quantitative comparison, such as $I_{sp}$, density, or thrust per unit size
   - Names a real drawback (no shutdown for solids; complexity for liquids; slow regression and shifting O/F for hybrids)
 solution: |
+  There are two versions of this question, and here's a model answer to each.
+
   **University rocket:** I'd choose a hybrid. Closing the oxidizer valve ends the burn, and that meets the abort requirement. The fuel and oxidizer are stored apart, which makes handling on campus far safer than with a solid of the same size, and the motor is much simpler than a pump-fed liquid engine. What you pay is a modest $I_{sp}$ and a regression rate that is slow and shifts the mixture ratio during the burn.
 
   **Strap-on solids:** they deliver very high thrust from a dense, compact, storable package at a low cost per newton, and that's what the first minute of flight needs, when the gravity losses are greatest. The efficient liquid engines of the core carry on afterward. The disadvantage is that the boosters can't be shut down once they're lit, so any abort has to cope with them still burning.

@@ -59,7 +59,7 @@ The last step used $V = \tfrac43\pi R^3$, which makes $2\pi R^3$ the same thing 
 Look at what's left. Pressure and volume come in only as their product, and the material only through $\rho_w/\sigma$, its density per unit of strength. The units work out too: $pV$ is in joules and $\rho_w/\sigma$ in kilograms per joule. So the tank's mass is proportional to pressure times volume, and doubling the pressure doubles the mass of the tank. (Cylinders do worse than spheres, but they scale in the same way, and the [pressure vessels lesson](lesson:pressure-vessels) treats all this properly.)
 :::
 
-Now put the engine's numbers in. A pressure-fed engine with a chamber at $100\,\text{bar}$ would need tanks around 30 times heavier than tanks at $3\,\text{bar}$, and on a large stage that's out of the question. So pressure-fed engines are run at low chamber pressures, roughly 5 to 20 bar, and they're used where simplicity and reliability are worth more than mass: in spacecraft thrusters, small upper stages and landers.
+Now put the engine's numbers in. A pressure-fed engine with a chamber at $100\,\text{bar}$ would need tanks at $120\,\text{bar}$ or so, around 40 times heavier than tanks at $3\,\text{bar}$, and on a large stage that's out of the question. So pressure-fed engines are run at low chamber pressures, roughly 5 to 20 bar, and they're used where simplicity and reliability are worth more than mass: in spacecraft thrusters, small upper stages and landers.
 
 A pump changes the arithmetic. The tanks stay at a few bar, thin and light, and the pressure is raised just before the propellant goes into the engine. The machine that does it is a [[turbopump]], which is a pump and a turbine on one shaft, the turbine driving the pump. And the pump has the same mass whether the stage holds 10 metric tons of propellant or 1,000. So above small sizes, pumping is always the better choice.
 
@@ -125,7 +125,7 @@ And the oxygen pump, with $300\,\text{bar} = 3\times10^7\,\text{Pa}$:
 
 $$P_{ox} = \frac{441 \times 3\times10^7}{1141 \times 0.75} = 1.5\times10^7\,\text{W} \approx 15\,\text{MW}$$
 
-So the hydrogen pump handles a sixth of the oxygen's mass flow and needs nearly four times the power. Together they come to the 70 MW this lesson opened with. Is the estimate any good? Quoted figures for the RS-25's high-pressure fuel turbopump are around 70,000 horsepower (≈ 50 MW), so we're about right. All of that power has to come from a turbine, and where the turbine gets it is the subject of the rest of the lesson.
+So the hydrogen pump handles a sixth of the oxygen's mass flow and needs about three and a half times the power. Together they come to the 70 MW this lesson opened with. Is the estimate any good? Quoted figures for the RS-25's high-pressure fuel turbopump are around 70,000 horsepower (≈ 50 MW), so we're about right. All of that power has to come from a turbine, and where the turbine gets it is the subject of the rest of the lesson.
 :::
 
 We can run the same calculation for Raptor, though I have to guess at some of the inputs, because the exact figures aren't public. It burns about $548\,\text{kg/s}$ of oxygen and $152\,\text{kg/s}$ of methane. For the pressure rise I'll assume $500\,\text{bar}$, since the pump outlets have to be well above the 300-bar chamber, and for the efficiency $\eta = 0.7$. With densities of $1{,}141\,\text{kg/m}^3$ for the oxygen and $423\,\text{kg/m}^3$ for the methane,
@@ -153,7 +153,7 @@ prompts:
   - |
     A pump raises the pressure of ${{mdot}}\,\text{kg/s}$ of {{liq}} ($\rho = {{rho}}\,\text{kg/m}^3$) by ${{dp}}\,\text{bar}$ with an efficiency of ${{eta}}$. What shaft power does it need, in MW?
   - |
-    How many megawatts must a turbine deliver to a {{liq}} pump ($\rho = {{rho}}\,\text{kg/m}^3$, efficiency ${{eta}}$) that moves ${{mdot}}\,\text{kg/s}$ through a pressure rise of ${{dp}}\,\text{bar}$?
+    How many megawatts must a turbine deliver to a pump that moves ${{mdot}}\,\text{kg/s}$ of {{liq}} ($\rho = {{rho}}\,\text{kg/m}^3$) through a pressure rise of ${{dp}}\,\text{bar}$, if the pump's efficiency is ${{eta}}$?
 answer: P
 unit: MW
 hints:
@@ -172,7 +172,7 @@ There are two figures to keep in front of you while we go through the cycles. Th
 
 ::widget{name="engine-cycle-diagram"}
 
-The second shows the same cycles as hardware. It's one engine on a test stand, and its plumbing changes with the cycle you choose. Follow each tint from the tanks to the chamber, and watch where the turbine's gas goes once it has spun the turbine, because that's the thing that differs most from one cycle to the next.
+The second shows the same cycles, except the electric pump, as hardware. It's one engine on a test stand, and its plumbing changes with the cycle you choose. Follow each tint from the tanks to the chamber, and watch where the turbine's gas goes once it has spun the turbine, because that's the thing that differs most from one cycle to the next.
 
 ::widget{name="engine-plumbing"}
 
@@ -241,7 +241,7 @@ Their ratio falls as $\dot m^{-1/3}$. Ten times the flow leaves $10^{-1/3} \appr
 So closed expander engines stay small, at most about 100 to 200 kN, which is the size of the RL10 family. (Japan's LE-9 reaches about 1.5 MN with an open variant, the "expander bleed" cycle, which dumps part of its turbine gas.)
 :::
 
-There's one more way to turn a pump, and it does away with the turbine altogether. The Rutherford engine of Rocket Lab's Electron drives its pumps with electric motors run from batteries. There's no hot gas anywhere in the feed system, and a motor is much easier to control than a turbine. What limits it is the battery. A turbine draws its energy from propellant the rocket is carrying anyway, but a battery has to hold every joule the pumps will use over the whole burn, so its mass grows with the power times the burn time. That restricts the idea to small engines, and the last problem below shows how sharply.
+There's one more way to turn a pump, and it does away with the turbine altogether. The Rutherford engine of Rocket Lab's Electron drives its pumps with electric motors run from batteries. There's no hot gas anywhere in the feed system, and a motor is much easier to control than a turbine. What limits it is the battery. A turbine draws its energy from propellant the rocket is carrying anyway, but a battery has to hold every joule the pumps will use over the whole burn, so its mass grows with the power times the burn time. That restricts the idea to small engines, and one of this lesson's practice problems shows how sharply.
 
 ```problem
 id: expander-scaling
@@ -315,9 +315,25 @@ The RS-25 uses fuel-rich preburners. Their gas is steam with a great deal of hyd
 
 Try the same thing with kerosene and it goes badly. Fuel-rich kerosene gas is full of soot, and it would foul the turbine (this is the [[coking]] problem from [the previous lesson](lesson:combustion)). So the Soviet kerosene engines from which the RD-180 descends went the other way and were made oxygen-rich. The BE-4, which burns methane, also uses an oxygen-rich preburner. This cures the soot and brings a hazard of its own, because hot oxygen-rich gas at hundreds of bar burns most metals. Making turbines that survive it took special alloys and coatings.
 
+```problem
+id: rich-choice
+type: self
+level: 2
+prompt: |
+  The RS-25 (hydrogen) uses fuel-rich preburners, and the RD-180 (kerosene) uses an oxygen-rich preburner. Explain why each engine made its choice, and what the oxygen-rich choice cost.
+rubric:
+  - Fuel-rich kerosene combustion gas deposits soot or coke on turbine blades and passages
+  - Fuel-rich hydrogen gas is clean and has a high heat capacity, which suits it to driving turbines
+  - Oxygen-rich hot gas at high pressure attacks metal, so oxygen-rich turbines need special alloys and coatings
+solution: |
+  Start with kerosene, because that's where the trouble is. A fuel-rich kerosene preburner makes sooty gas, and the carbon would deposit on the turbine and in the injector and foul them. Hydrogen-rich gas has no carbon in it to deposit, and it carries a great deal of energy per kelvin, which makes it about as good a gas for driving a turbine as there is. So the RS-25 could run its preburners fuel-rich without any of this.
+
+  For kerosene the clean option was oxygen-rich, and the RD-180 and its predecessors took it. What it cost them is that hot, high-pressure oxygen-rich gas will ignite and burn ordinary turbine metals. Getting the hardware to survive it took specialized alloys and coatings and many years of development.
+```
+
 ## Full flow
 
-There's one more step, and it's to use both kinds of preburner at once. In the [[full-flow-staged-combustion]] cycle a fuel-rich preburner takes all of the fuel and drives the fuel pump, and an oxygen-rich preburner takes all of the oxygen and drives the oxygen pump. Raptor is the first engine of this kind to fly. Three things are gained.
+There's one more step, and it's to use both kinds of preburner at once. In the [[full-flow-staged-combustion]] cycle a fuel-rich preburner takes nearly all of the fuel and drives the fuel pump, and an oxygen-rich preburner takes nearly all of the oxygen and drives the oxygen pump. The little that's left of each goes to the other preburner and burns there. Raptor is the first engine of this kind to fly. Three things are gained.
 
 The first is cooler turbines. A turbine gets its power by cooling the gas that passes through it. If $\dot m$ kilograms a second go through and each cools by $\Delta T$, with a heat capacity $c_p$, the power taken out is
 
@@ -355,26 +371,10 @@ solution: |
   Now suppose only ${{frac}}$ of that flow went through the turbine, as in a partial-flow design. The same power from less gas means a drop of ${{dT2:3}}\,\text{K}$, and the turbine would need much hotter gas at its inlet or a much larger pressure ratio. Full-flow turbines can run cool because the work is spread over all of the propellant.
 ```
 
-```problem
-id: rich-choice
-type: self
-level: 2
-prompt: |
-  The RS-25 (hydrogen) uses fuel-rich preburners, and the RD-180 (kerosene) uses an oxygen-rich preburner. Explain why each engine made its choice, and what the oxygen-rich choice cost.
-rubric:
-  - Fuel-rich kerosene combustion gas deposits soot or coke on turbine blades and passages
-  - Fuel-rich hydrogen gas is clean and has a high heat capacity, which suits it to driving turbines
-  - Oxygen-rich hot gas at high pressure attacks metal, so oxygen-rich turbines need special alloys and coatings
-solution: |
-  Start with kerosene, because that's where the trouble is. A fuel-rich kerosene preburner makes sooty gas, and the carbon would deposit on the turbine and in the injector and foul them. Hydrogen-rich gas has no carbon in it to deposit, and it carries a great deal of energy per kelvin, which makes it close to an ideal gas for driving a turbine. So the RS-25 could run its preburners fuel-rich without any of this.
-
-  For kerosene the clean option was oxygen-rich, and the RD-180 and its predecessors took it. What it cost them is that hot, high-pressure oxygen-rich gas will ignite and burn ordinary turbine metals. Getting the hardware to survive it took specialized alloys and coatings and many years of development.
-```
-
 :::recap
 - Tank mass grows with pressure times volume, so pressure-fed engines are confined to low chamber pressures and small sizes. Large engines use pumps.
 - Pump power is $P = \dot m\,\Delta p/(\rho\eta)$: tens of megawatts for a large engine, most of it for the hydrogen where hydrogen is used.
 - The gas generator (F-1, J-2, Vulcain 2, Merlin) is simple and open, and costs a few percent of $I_{sp}$. The expander (RL10) is closed and clean, but wall heating limits it to modest thrust. Electric pumps (Rutherford) are limited by battery mass to small engines.
 - Staged combustion (fuel-rich in the RS-25, oxygen-rich in the RD-180 and BE-4) sends the turbine exhaust into the chamber, which allows a higher chamber pressure with nothing dumped, at the cost of harder engineering.
-- Full flow (Raptor) passes all of each propellant through its own turbine, giving cooler turbines, no seal between the propellants and gas-gas combustion.
+- Full flow (Raptor) passes all of both propellants through the turbines, nearly all of each through its own, giving cooler turbines, no seal between the propellants and gas-gas combustion.
 :::

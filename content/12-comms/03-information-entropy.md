@@ -114,7 +114,7 @@ and since each term is $p_i\log_2(1/p_i)$, that's exactly $H$ for this source. T
 
 I picked a friendly source, though. Every probability is a power of $\tfrac12$, so every question splits the remaining probability exactly in half and the counts come out whole. For other sources whole questions can only approach $H$, and the next section shows how close they get.
 
-::figure[The cleverest questioner for a source with probabilities ½, ¼, ⅛, ⅛. Each symbol is reached after as many questions as its surprise in bits, and the recorded answers are its code word.]{src="figures/information-entropy-questions.svg" alt="A question tree for a source whose four symbols A, B, C and D have probabilities one half, one quarter, one eighth and one eighth. The first question is whether it is A; if not, whether it is B; if not, whether it is C. A is identified after one question, B after two, C and D after three. Each symbol needs as many questions as its surprise in bits, and recording the answers, yes as 0 and no as 1, gives the code words 0, 10, 110 and 111."}
+::figure[The cleverest questioner for a source with probabilities ½, ¼, ⅛, ⅛. Each symbol is reached after as many questions as its surprise in bits, and the recorded answers are its codeword.]{src="figures/information-entropy-questions.svg" alt="A question tree for a source whose four symbols A, B, C and D have probabilities one half, one quarter, one eighth and one eighth. The first question is whether it is A; if not, whether it is B; if not, whether it is C. A is identified after one question, B after two, C and D after three. Each symbol needs as many questions as its surprise in bits, and recording the answers, yes as 0 and no as 1, gives the codewords 0, 10, 110 and 111."}
 
 Now the largest entropy, as promised. It takes one line, because the logarithm is concave: its graph bends downward, so the average of the logarithms of some numbers is never more than the logarithm of their average (Jensen's inequality). Average the numbers $1/p_i$ with the weights $p_i$:
 
@@ -222,47 +222,6 @@ $$\sum_i p_i\log_2\frac{2^{-\ell_i}}{p_i} \;\le\; \log_2\sum_i p_i\,\frac{2^{-\e
 where the last step is the Kraft inequality. So the sum is never positive, and with the minus sign in front, $L \ge H$. Equality needs both steps to be equalities, every ratio $2^{-\ell_i}/p_i$ the same and the Kraft sum exactly 1, and together those mean $2^{-\ell_i} = p_i$ for every symbol: each length equal to its surprise, as in the table.
 :::
 
-## Huffman's code
-
-Most sources aren't as friendly as that one. A symbol with probability 0.15 has a surprise of 2.74 bits, and there's no such thing as a codeword 2.74 bits long. So we need whole-number lengths that come as close to the surprises as they can, and David Huffman found how to choose them in 1952. No code that handles one symbol at a time does better.
-
-:::think
-Huffman's method is to take the two least likely items on the list and merge them into one, whose probability is the sum of theirs, then do the same to the shorter list, and so on until one item is left. The merges build a tree, and reading down the tree gives the code. Try it on $p = (0.7, 0.15, 0.1, 0.05)$. What codeword lengths come out, and how does the average length compare with the entropy, $H = 1.319$ bits?
-
----
-
-The two least likely are 0.1 and 0.05, so they merge first: $0.05 + 0.1 = 0.15$. That leaves $0.7, 0.15, 0.15$, and now the two least likely are the two 0.15s, the original symbol and the pair we just made. They merge into $0.3$, which leaves $0.7$ and $0.3$ to merge last.
-
-Reading back down the tree, the symbol of probability 0.7 hangs one step below the top, so it gets a 1-bit codeword. The symbol of 0.15 is two steps down and gets 2 bits. The symbols of 0.1 and 0.05, merged first, are deepest, with 3 bits each. The average length is
-
-$$L = 0.7(1) + 0.15(2) + 0.1(3) + 0.05(3) = 1.45\,\text{bits}$$
-
-That's above $H = 1.319$, as the theorem says it has to be, but well below the 2 bits of a fixed-length code, a saving of 27.5%. The difference, $L - H = 0.13$ bits, is the cost of making every codeword a whole number of bits long.
-:::
-
-::figure[Huffman's construction for $p = (0.7, 0.15, 0.1, 0.05)$, built from the bottom up by merging the two least likely items. Read from the root down, the branch labels give each symbol its code word.]{src="figures/information-entropy-huffman.svg" alt="The Huffman tree for four symbols with probabilities 0.7, 0.15, 0.1 and 0.05. First the two least likely, 0.1 and 0.05, merge into a node of 0.15. Then that node and the symbol of 0.15 merge into 0.3. Finally 0.3 and 0.7 merge into the root. Labeling each left branch 0 and each right branch 1 and reading down from the root gives the code words 0, 10, 110 and 111, of lengths 1, 2, 3 and 3."}
-
-Merging the least likely items first is what pushes the rarest symbols to the bottom of the tree, where the codewords are longest. Put the lengths beside the surprises and you can see how close they stay, given that they must be whole numbers:
-
-| Probability | Surprise, $\log_2(1/p)$ | Codeword length |
-|:--:|:--:|:--:|
-| 0.7 | 0.51 bits | 1 bit |
-| 0.15 | 2.7 bits | 2 bits |
-| 0.1 | 3.3 bits | 3 bits |
-| 0.05 | 4.3 bits | 3 bits |
-
-The waste is in the first row. The common symbol turns up 70% of the time and spends a whole bit each time, where about half a bit would do. The rarer symbols get codewords a little shorter than their surprises, but they come up too seldom to make up the difference.
-
-## Closing the gap
-
-Whole bits are the trouble, and they hurt most when one symbol dominates. Take the biased coin again, heads with $p = 0.9$, whose entropy we found to be 0.47 bits per toss. A code for one toss at a time needs at least a 1-bit codeword for each, so it can't get below 1 bit per toss, more than twice the entropy.
-
-The fix is to stop coding the tosses one at a time. Take them in pairs, and the four possible pairs have probabilities $0.81$, $0.09$, $0.09$ and $0.01$, divided much more finely than $0.9$ and $0.1$ were. A Huffman code for the pairs gets well under 1 bit per toss (one of the problems works out how far under), and blocks of three or ten tosses come closer still. The other fix is arithmetic coding, which codes a whole message as one long binary fraction and so, in effect, spends fractions of a bit on each symbol. Zip for files, FLAC for audio and the lossless image compression flown on spacecraft are all ways of getting close to $H$, each for the data it was built for.
-
-What a code sends beyond what the source needs is called [[redundancy]]. Measured against the plain fixed-length code, which spends $\log_2 N$ bits on each of $N$ symbols, it's the fraction of those bits that weren't needed, $1 - H/\log_2 N$. For the four-symbol source of the first table that's $1 - 1.75/2 = 0.125$: an eighth of the fixed-length code's bits go on things the receiver could have predicted.
-
-Natural data contain a great deal of redundancy, and it isn't always waste, because it's also what lets a receiver *detect and correct* errors. If every string of bits were a valid and equally likely message, a bit flipped by noise would just turn one message into another, and nobody could tell. The [error-correction lesson](lesson:error-correction) puts redundancy back on purpose, in a form designed for a noisy channel. So the order matters: first compress, to strip out the redundancy that serves no purpose, and then add back the kind that does.
-
 ```problem
 id: code-average-length
 level: 2
@@ -287,6 +246,94 @@ solution: |
   $$L = {{p1}}({{l1}}) + {{p2}}({{l2}}) + {{p3}}({{l3}}) + {{p4}}({{l4}}) = {{L:4}}\,\text{bit/symbol}$$
 
   The entropy of this source is $H = {{H:4}}$ bits, and no lossless code can average less than that. Against a fixed 2-bit code, this one saves {{save:3}}%.
+```
+
+## Huffman's code
+
+Most sources aren't as friendly as that one. A symbol with probability 0.15 has a surprise of 2.74 bits, and there's no such thing as a codeword 2.74 bits long. So we need whole-number lengths that come as close to the surprises as they can, and David Huffman found how to choose them in 1952. No code that handles one symbol at a time does better.
+
+:::think
+Huffman's method is to take the two least likely items on the list and merge them into one, whose probability is the sum of theirs, then do the same to the shorter list, and so on until one item is left. The merges build a tree, and reading down the tree gives the code. Try it on $p = (0.7, 0.15, 0.1, 0.05)$. What codeword lengths come out, and how does the average length compare with the entropy, $H = 1.319$ bits?
+
+---
+
+The two least likely are 0.1 and 0.05, so they merge first: $0.05 + 0.1 = 0.15$. That leaves $0.7, 0.15, 0.15$, and now the two least likely are the two 0.15s, the original symbol and the pair we just made. They merge into $0.3$, which leaves $0.7$ and $0.3$ to merge last.
+
+Reading back down the tree, the symbol of probability 0.7 hangs one step below the top, so it gets a 1-bit codeword. The symbol of 0.15 is two steps down and gets 2 bits. The symbols of 0.1 and 0.05, merged first, are deepest, with 3 bits each. The average length is
+
+$$L = 0.7(1) + 0.15(2) + 0.1(3) + 0.05(3) = 1.45\,\text{bits}$$
+
+That's above $H = 1.319$, as the theorem says it has to be, but well below the 2 bits of a fixed-length code, a saving of 27.5%. The difference, $L - H = 0.13$ bits, is the cost of making every codeword a whole number of bits long.
+:::
+
+::figure[Huffman's construction for $p = (0.7, 0.15, 0.1, 0.05)$, built from the bottom up by merging the two least likely items. Read from the root down, the branch labels give each symbol its codeword.]{src="figures/information-entropy-huffman.svg" alt="The Huffman tree for four symbols with probabilities 0.7, 0.15, 0.1 and 0.05. First the two least likely, 0.1 and 0.05, merge into a node of 0.15. Then that node and the symbol of 0.15 merge into 0.3. Finally 0.3 and 0.7 merge into the root. Labeling each left branch 0 and each right branch 1 and reading down from the root gives the codewords 0, 10, 110 and 111, of lengths 1, 2, 3 and 3."}
+
+Merging the least likely items first is what pushes the rarest symbols to the bottom of the tree, where the codewords are longest. Put the lengths beside the surprises and you can see how close they stay, given that they must be whole numbers:
+
+| Probability | Surprise, $\log_2(1/p)$ | Codeword length |
+|:--:|:--:|:--:|
+| 0.7 | 0.51 bits | 1 bit |
+| 0.15 | 2.7 bits | 2 bits |
+| 0.1 | 3.3 bits | 3 bits |
+| 0.05 | 4.3 bits | 3 bits |
+
+The waste is in the first row. The common symbol turns up 70% of the time and spends a whole bit each time, where about half a bit would do. The rarer symbols get codewords a little shorter than their surprises, but they come up too seldom to make up the difference.
+
+## Closing the gap
+
+Whole bits are the trouble, and they hurt most when one symbol dominates. Take the biased coin again, heads with $p = 0.9$, whose entropy we found to be 0.47 bits per toss. A code for one toss at a time needs at least a 1-bit codeword for each, so it can't get below 1 bit per toss, more than twice the entropy.
+
+The fix is to stop coding the tosses one at a time. Take them in pairs, and the four possible pairs have probabilities $0.81$, $0.09$, $0.09$ and $0.01$, divided much more finely than $0.9$ and $0.1$ were. A Huffman code for the pairs gets well under 1 bit per toss (a problem in this lesson's practice works out how far under), and blocks of three or ten tosses come closer still. The other fix is arithmetic coding, which codes a whole message as one long binary fraction and so, in effect, spends fractions of a bit on each symbol. Zip for files, FLAC for audio and the lossless image compression flown on spacecraft are all ways of getting close to $H$, each for the data it was built for.
+
+What a code sends beyond what the source needs is called [[redundancy]]. Measured against the plain fixed-length code, which spends $\log_2 N$ bits on each of $N$ symbols, it's the fraction of those bits that weren't needed, $1 - H/\log_2 N$. For the four-symbol source of the first table that's $1 - 1.75/2 = 0.125$: an eighth of the fixed-length code's bits go on things the receiver could have predicted.
+
+Natural data contain a great deal of redundancy, and it isn't always waste, because it's also what lets a receiver *detect and correct* errors. If every string of bits were a valid and equally likely message, a bit flipped by noise would just turn one message into another, and nobody could tell. The [error-correction lesson](lesson:error-correction) puts redundancy back on purpose, in a form designed for a noisy channel. So the order matters: first compress, to strip out the redundancy that serves no purpose, and then add back the kind that does.
+
+```problem
+id: entropy-explain
+type: self
+level: 2
+prompts:
+  - |
+    Why can't a typical file of random coin-toss bits (each 0 or 1 with equal probability, independently) be compressed, when a file of text can? Answer in terms of entropy.
+  - |
+    A mission engineer says "compress the telemetry *before* you add the error-correcting code, not after". Explain why, in terms of redundancy.
+rubric:
+  - Compression removes redundancy (predictability) and brings the stream close to its entropy
+  - (For random bits and text) The entropy of a fair-coin bit stream is 1 bit per bit, already the maximum, so there is no redundancy to remove (text is predictable and has an entropy well below its raw bits)
+  - (For compressing before coding) Error-correcting codes deliberately add structured redundancy, so adding it first and compressing afterward would remove it again (and compressed data without error correction is fragile)
+solution: |
+  **If you were asked about random bits and text.** Fair, independent coin-toss bits have an entropy of 1 bit per bit. Each one is a full bit of surprise, the most a binary digit can carry, so there's nothing predictable to squeeze out, and no code can average fewer bits. Text is very predictable (after a "q" nearly always comes a "u"), so its entropy per character is far below the number of bits used to store each character, and a compressor recovers the difference.
+
+  **If you were asked about compressing before coding.** In telemetry, compression strips out the redundancy the source naturally has and leaves a stream that's close to maximally surprising. The error-correcting code then adds back a *designed* amount of redundancy, and that's what protects the data against errors in the channel. Do it the other way round and the compressor sees the designed redundancy as just more predictability and squeezes it out, undoing the protection.
+```
+
+```problem
+id: block-coding
+level: 3
+params:
+  p: {range: [0.7, 0.95], step: 0.05}
+derived:
+  H: -p * log2(p) - (1 - p) * log2(1 - p)
+  P2: p * p
+  P3: p * (1 - p)
+  P4: (1 - p) * (1 - p)
+  L2: P2 * 1 + P3 * 2 + P3 * 3 + P4 * 3
+  perSym: L2 / 2
+prompt: |
+  A binary source sends a 1 with probability ${{p}}$, independently each time. A code that handles one symbol at a time can't use fewer than 1 bit per symbol. So instead, group the symbols into pairs and give the four possible pairs a Huffman code: the most probable pair (11) gets a 1-bit codeword, one of the two mixed pairs (10) gets 2 bits, and the other mixed pair (01) and the least probable pair (00) get 3 bits each. What average number of bits per original symbol does the pair code use?
+answer: perSym
+unit: bit/symbol
+tolerance: 0.01
+hints:
+  - The pairs have probabilities $p^2$, $p(1-p)$, $p(1-p)$ and $(1-p)^2$, and the most probable pair gets the shortest codeword.
+  - Find the average length per pair, then divide by 2, since each pair is two symbols.
+solution: |
+  The symbols are independent, so their probabilities multiply. The pair $11$ has probability ${{P2:4}}$, each of $10$ and $01$ has ${{P3:4}}$, and $00$ has ${{P4:4}}$. With lengths 1, 2, 3 and 3 in that order, the average per pair is
+
+  $$L_2 = {{P2:4}}(1) + {{P3:4}}(2) + {{P3:4}}(3) + {{P4:4}}(3) = {{L2:4}}\,\text{bits per pair}$$
+
+  Each pair carries two of the original symbols, so per symbol that's ${{perSym:4}}$ bits. That's down from 1, and closer to the entropy, $H = {{H:4}}$ bits. Longer blocks would come closer still.
 ```
 
 ## What a telemetry stream costs
@@ -345,53 +392,6 @@ solution: |
   $$R_{\min} = {{fs}}\times{{H:4}} = {{Rmin:4}}\,\text{bit/s}$$
 
   The raw 12-bit stream would need ${{raw}}\,\text{bit/s}$, so ideal coding compresses it by about {{ratio:3}} to 1.
-```
-
-```problem
-id: entropy-explain
-type: self
-level: 2
-prompts:
-  - |
-    Why can't a typical file of random coin-toss bits (each 0 or 1 with equal probability, independently) be compressed, when a file of text can? Answer in terms of entropy.
-  - |
-    A mission engineer says "compress the telemetry *before* you add the error-correcting code, not after". Explain why, in terms of redundancy.
-rubric:
-  - The entropy of a fair-coin bit stream is 1 bit per bit, already the maximum, so there is no redundancy to remove (text is predictable and has an entropy well below its raw bits)
-  - Compression removes redundancy (predictability) and brings the stream close to its entropy
-  - Error-correcting codes deliberately add structured redundancy, so adding it first and compressing afterward would remove it again (and compressed data without error correction is fragile)
-solution: |
-  Fair, independent coin-toss bits have an entropy of 1 bit per bit. Each one is a full bit of surprise, the most a binary digit can carry, so there's nothing predictable to squeeze out, and no code can average fewer bits. Text is very predictable (after a "q" nearly always comes a "u"), so its entropy per character is far below the number of bits used to store each character, and a compressor recovers the difference.
-
-  In telemetry, compression strips out the redundancy the source naturally has and leaves a stream that's close to maximally surprising. The error-correcting code then adds back a *designed* amount of redundancy, and that's what protects the data against errors in the channel. Do it the other way round and the compressor sees the designed redundancy as just more predictability and squeezes it out, undoing the protection.
-```
-
-```problem
-id: block-coding
-level: 3
-params:
-  p: {range: [0.7, 0.95], step: 0.05}
-derived:
-  H: -p * log2(p) - (1 - p) * log2(1 - p)
-  P2: p * p
-  P3: p * (1 - p)
-  P4: (1 - p) * (1 - p)
-  L2: P2 * 1 + P3 * 2 + P3 * 3 + P4 * 3
-  perSym: L2 / 2
-prompt: |
-  A binary source sends a 1 with probability ${{p}}$, independently each time. A code that handles one symbol at a time can't use fewer than 1 bit per symbol. So instead, group the symbols into pairs and give the four possible pairs a Huffman code: the most probable pair (11) gets a 1-bit codeword, one of the two mixed pairs (10) gets 2 bits, and the other mixed pair (01) and the least probable pair (00) get 3 bits each. What average number of bits per original symbol does the pair code use?
-answer: perSym
-unit: bit/symbol
-tolerance: 0.01
-hints:
-  - The pairs have probabilities $p^2$, $p(1-p)$, $p(1-p)$ and $(1-p)^2$, and the most probable pair gets the shortest codeword.
-  - Find the average length per pair, then divide by 2, since each pair is two symbols.
-solution: |
-  The symbols are independent, so their probabilities multiply. The pair $11$ has probability ${{P2:4}}$, each of $10$ and $01$ has ${{P3:4}}$, and $00$ has ${{P4:4}}$. With lengths 1, 2, 3 and 3 in that order, the average per pair is
-
-  $$L_2 = {{P2:4}}(1) + {{P3:4}}(2) + {{P3:4}}(3) + {{P4:4}}(3) = {{L2:4}}\,\text{bits per pair}$$
-
-  Each pair carries two of the original symbols, so per symbol that's ${{perSym:4}}$ bits. That's down from 1, and closer to the entropy, $H = {{H:4}}$ bits. Longer blocks would come closer still.
 ```
 
 :::recap

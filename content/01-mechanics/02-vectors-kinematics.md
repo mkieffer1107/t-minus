@@ -91,7 +91,7 @@ $$x - x_0 = \frac{v_0 + v}{2}\cdot\frac{v - v_0}{a} = \frac{v^2 - v_0^2}{2a}$$
 Multiply through by $2a$ and you have the third equation. What it says is that under constant acceleration the square of the speed grows in proportion to the distance covered. Go four times as far and you're going twice as fast.
 
 :::example[The first seconds of a Falcon 9]
-At liftoff the thrust is 7,607 kN and the mass 549 t, so the net upward acceleration is $a = F/m - g \approx 13.9 - 9.8 \approx 4.05\,\text{m/s}^2$ (the next lesson justifies this step). Treat the acceleration as constant. How long does the rocket take to rise 100 m, and how fast is it moving then?
+At liftoff the thrust is 7,607 kN and the mass 549 t, so the net upward acceleration is $a = F/m - g \approx 13.86 - 9.81 \approx 4.05\,\text{m/s}^2$ (the next lesson justifies this step). Treat the acceleration as constant. How long does the rocket take to rise 100 m, and how fast is it moving then?
 
 ---
 
@@ -103,7 +103,7 @@ $$t = \sqrt{\frac{2y}{a}} = \sqrt{\frac{2 \times 100}{4.05}} \approx 7.0\,\text{
 
 and the speed then is $v = at = 4.05 \times 7.0 \approx 28\,\text{m/s}$, about highway speed for a car.
 
-Does that match what you see? Watch a launch video and the rocket does seem to hang there for the first several seconds, so yes. But I've cheated a little. The engines burn about 2.7 t of propellant every second, so the vehicle gets lighter as it goes and $a$ creeps up, by roughly 10% over these seven seconds. The real rocket is a little ahead of our model.
+Does that match what you see? Watch a launch video and the rocket does seem to hang there for the first several seconds, so yes. But I've cheated a little. The engines burn about 2.8 t of propellant every second, so the vehicle gets lighter as it goes and $a$ creeps up, by roughly 10% over these seven seconds. The real rocket is a little ahead of our model.
 :::
 
 That cheat can't last. A rocket's acceleration isn't constant, because it's throwing its mass away. So let's do it properly, for the simplest case. Say the thrust $F$ is steady, propellant leaves at a rate $\dot m$ so that the mass is $m_0 - \dot m t$, and the rocket flies straight up above the atmosphere with gravity $g$ pulling down. The acceleration is the net force, thrust minus weight, divided by the mass the rocket has at that moment ([the next lesson](lesson:newtons-laws) sets this out), so
@@ -136,7 +136,7 @@ That's [[projectile-motion]]. The two components don't affect each other at all.
 
 So we can do the vertical problem on its own. The vertical velocity is $v_y = v_{y0} - gt$, and the highest point, the apogee, is where that reaches zero, at $t = v_{y0}/g$. For the height, use the third constant-acceleration equation with $a = -g$ and a final vertical speed of zero: the rise is $v_{y0}^2/(2g)$, so the apogee is at $y_0 + v_{y0}^2/(2g)$. The flight ends when $y$ comes back to zero, and that's a quadratic in $t$.
 
-After the first stage of a launch vehicle shuts down, it coasts, and if there were no air it would be exactly this kind of projectile. In the figure, set the velocity at cutoff, press play, and watch what each component does.
+After the first stage of a launch vehicle shuts down, it coasts, and if there were no air it would be exactly this kind of projectile. In the figure, set the velocity at cutoff, press **Coast**, and watch what each component does.
 
 ::widget{name="projectile-coast"}
 
@@ -171,7 +171,7 @@ A projectile fired horizontally falls $\tfrac12 g t^2 \approx 4.9\,\text{m}$ in 
 
 Set $x^2/(2R) = 4.9\,\text{m}$ and solve: $x = \sqrt{2 \times 6.371\times10^6 \times 4.9} \approx 7{,}900\,\text{m}$, covered in one second, so $7.9\,\text{km/s}$. Fired at that speed, the projectile falls 4.9 m in its first second, and the ground under it drops away by 4.9 m too, so it gets no closer to the ground. It's falling around the Earth. That's what an orbit is: a projectile going sideways fast enough that it never lands.
 
-And there's the answer to the question we started with. It's close to the 7.8 km/s of the opening. The small difference comes from the extra height of a real orbit and from the approximations we made here. We'll derive it properly in [circular motion](lesson:circular-motion) and [universal gravitation](lesson:gravitation).
+And there's the answer to the question we started with. It's close to the 7.8 km/s of the opening. The small difference comes from the extra height of a real orbit. We'll derive it properly in [circular motion](lesson:circular-motion) and [universal gravitation](lesson:gravitation).
 :::
 
 You might worry that one second was an arbitrary choice. It wasn't, and here's why. The projectile falls as the square of the time, $\tfrac12 g t^2$. At a steady sideways speed the distance grows in proportion to time, so the ground's drop, which goes as the square of the distance, also goes as the square of the time. Two things that both grow as $t^2$ and agree after one second agree after every second. So the projectile keeps its height above the ground for as long as you like.
@@ -233,7 +233,7 @@ cases:
 derived:
   v: sqrt(g * R * 1000) / 1000
 prompt: |
-  A projectile is fired horizontally from the surface of {{body}} (surface gravity ${{g}}\,\text{m/s}^2$, radius ${{R}}\,\text{km}$), above any atmosphere. The ground curves away by $x^2/(2R)$ over a horizontal distance $x$. Use this and the fall $\tfrac12 g t^2$ to find the speed, in km/s, at which the projectile never lands.
+  A projectile is fired horizontally from the surface of {{body}} (surface gravity ${{g}}\,\text{m/s}^2$, radius ${{R}}\,\text{km}$), ignoring any atmosphere. The ground curves away by $x^2/(2R)$ over a horizontal distance $x$. Use this and the fall $\tfrac12 g t^2$ to find the speed, in km/s, at which the projectile never lands.
 answer: v
 unit: km/s
 tolerance: 0.02
@@ -243,7 +243,7 @@ hints:
 solution: |
   After a time $t$ the projectile is $x = vt$ downrange, so the ground has dropped $\dfrac{v^2 t^2}{2R}$. Set that equal to its fall, $\tfrac12 g t^2$. The time cancels, so if the two match at one moment they match at every moment:
 
-  $$v = \sqrt{gR} = \sqrt{ {{g}} \times {{R}}\times10^3 } = {{v:3}}\,\text{km/s}$$
+  $$v = \sqrt{gR} = \sqrt{ {{g}}\,\text{m/s}^2 \times {{R}}\times10^3\,\text{m} } = {{v:3}}\,\text{km/s}$$
 
   That's the speed of a circular orbit skimming the surface of {{body}}. The same reasoning works at any altitude, and you can see from the formula that a bigger planet or stronger gravity asks for more speed.
 ```

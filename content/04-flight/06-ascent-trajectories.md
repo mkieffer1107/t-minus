@@ -77,7 +77,7 @@ The height grows at the vertical part of the velocity, $v\sin\gamma$. The distan
 :::key[Planar ascent equations]
 $$\dot v = \frac{F - D}{m} - g\sin\gamma, \qquad v\,\dot\gamma = -\left(g - \frac{v^2}{r}\right)\cos\gamma$$
 
-$$\dot h = v\sin\gamma, \qquad \dot x = v\cos\gamma\,\frac{R}{r}, \qquad \dot m = -\frac{F}{I_{sp}\,g_0}$$
+$$\dot h = v\sin\gamma, \qquad \dot x = v\cos\gamma\,\frac{R}{r}, \qquad \frac{dm}{dt} = -\frac{F}{I_{sp}\,g_0}$$
 
 Here $x$ is the distance along the ground track, the [[downrange-distance]]. The thrust is along the velocity.
 :::
@@ -129,6 +129,32 @@ solution: |
   So the path bends downward fastest when the vehicle is slow and nearly level, and it doesn't bend at all when the vehicle is moving straight up ($\cos 90^\circ = 0$).
 ```
 
+```problem
+id: turn-rate
+level: 2
+params:
+  v: {range: [300, 2500], step: 100}
+  gam: {range: [20, 80], step: 5}
+  z: {range: [10, 100], step: 10}
+derived:
+  r: R_earth + z * 1000
+  g: mu_earth / r^2
+  rate: deg(-(g - v^2 / r) * cosd(gam) / v)
+prompt: |
+  A rocket is at an altitude of ${{z}}\,\text{km}$, moving at ${{v}}\,\text{m/s}$ along a path ${{gam}}^\circ$ above the horizontal, with its thrust along the velocity. At what rate is its flight-path angle changing? Give the rate in degrees per second (negative means the path is bending down).
+answer: rate
+unit: °/s
+hints:
+  - Use $v\,\dot\gamma = -(g - v^2/r)\cos\gamma$ with $r = R + z$ and $g = \mu/r^2$.
+  - The equation gives rad/s. Convert to degrees per second.
+solution: |
+  Start with the radius and the gravity there: $r = {{r:6}}\,\text{m}$ and $g = \mu/r^2 = {{g:4}}\,\text{m/s}^2$. Then divide the second ascent equation by $v$ and put the numbers in:
+
+  $$\dot\gamma = -\frac{(g - v^2/r)\cos\gamma}{v} = -\frac{({{g:4}} - {{v}}^2/{{r:6}})\cos {{gam}}^\circ}{ {{v}} }$$
+
+  That comes out in radians per second. In degrees per second it's ${{rate:3}}^\circ/\text{s}$.
+```
+
 ## The gravity turn
 
 Early in the flight the rocket is nowhere near orbital speed, and the $v^2/r$ term hardly matters. At $500\,\text{m/s}$ it's $500^2/(6.4\times10^6) \approx 0.04\,\text{m/s}^2$, against a $g$ of 9.8. So for the first part of the ascent we can use the second equation in its flat-Earth form,
@@ -157,7 +183,7 @@ It's a power law. With $a \approx 0.5\,g$ the exponent is 2, so the tilt *quadru
 
 I'd have guessed an exponential here, since that's what a rate proportional to the thing itself usually gives. We got a power instead because the fractional rate $g/v$ isn't constant. With $v = at$ it falls off as $1/t$, a rate like that integrates to a logarithm of time, and the exponential of a logarithm is a power. What that means in practice is that equal *ratios* of elapsed time multiply the tilt by the same factor. And look at the exponent, $g/a$. It says that a sluggish rocket turns over faster for a given kick, because it lingers at the low speeds where gravity bends the path easily.
 
-This is the **[[gravity-turn]]**, and it gives us a way to steer that has only two parts. First comes a brief **[[pitch-over]]**: a few seconds after liftoff, while the speed is still low enough for gravity to bend the path quickly, the rocket deliberately tips itself by a small angle, a degree or so in this model. After that it doesn't steer at all. It keeps its thrust along its velocity, wherever the velocity happens to point, and gravity does the turning. The strip of frames below follows the turn through the first-stage burn.
+This is the **[[gravity-turn]]**, and it gives us a way to steer that has only two parts. First comes a brief **[[pitch-over]]**: about ten seconds after liftoff, while the speed is still low enough for gravity to bend the path quickly, the rocket deliberately tips itself by a small angle, a degree or so in this model. After that it doesn't steer at all. It keeps its thrust along its velocity, wherever the velocity happens to point, and gravity does the turning. The strip of frames below follows the turn through the first-stage burn.
 
 ::figure[Four moments of a gravity turn. Straight up, gravity points along the path and cannot turn it; once the path leans, the part of gravity across it, g cos γ, bends the path over, quickly while the rocket is slow and slowly once it is fast.]{src="figures/ascent-trajectories-gravity-turn.svg" alt="Four moments of a gravity turn. At liftoff the rocket points straight up and gravity acts straight back along its path, so the path does not turn. After a small pitch-over kick the path leans slightly, and the component of gravity across the path, g cos gamma, begins to bend it. A minute in, the lean is larger, the cross-path component larger, and the path bends further. Near first-stage shutdown the rocket is fast and well over toward the horizontal; the bending continues but slowly, because the turning rate is g cos gamma divided by the speed."}
 
@@ -172,7 +198,7 @@ derived:
   p: 9.81 / a
   eps: eps0 * ratio^p
 prompt: |
-  A rocket lifts off from rest and climbs vertically with a constant acceleration of ${{a}}\,\text{m/s}^2$, and it gets a pitch-over kick of ${{eps0}}^\circ$ at time $t_0$. Neglect drag and the curvature of the Earth. Through what angle from the vertical has it tipped at time ${{ratio}}\,t_0$? (Use the small-angle growth law derived above.)
+  A rocket lifts off from rest and climbs vertically with a constant acceleration of ${{a}}\,\text{m/s}^2$, and it gets a pitch-over kick of ${{eps0}}^\circ$ at time $t_0$. Neglect drag and the curvature of the Earth. Through what angle from the vertical has it tipped at time ${{ratio}}\,t_0$? (Use the small-angle growth law derived in this lesson.)
 answer: eps
 unit: degrees
 hints:
@@ -193,39 +219,13 @@ There are three things to like about flying this way.
 2. **The angle of attack is zero.** In still air a gravity turn keeps $\alpha = 0$, so the structural load $q\alpha$ of [the Max-Q lesson](lesson:max-q) vanishes. That makes it the natural trajectory for a light, slender structure flying through the densest air.
 3. **It adjusts itself to the speed.** Early on, when $v$ is small, the path bends quickly, and the rocket gets onto a flatter path while it's still low. Later, when $v$ is large, the bending slows down, because $\dot\gamma = -g\cos\gamma/v$ is inversely proportional to the speed. So the rocket spends its fast flight at a nearly constant, shallow angle.
 
-The figure below flies a simplified Falcon 9 through a gravity turn on a non-rotating Earth, with drag and gravity included. The second stage is in vacuum by then, and I've given it a simple steering law that levels the path at the end, a rough stand-in for real upper-stage guidance. Try changing the kick by a small amount and watch what happens to the whole flight.
+The figure below flies a simplified Falcon 9 through a gravity turn on a non-rotating Earth, with drag and gravity included. The second stage is in vacuum by the time it lights, and I've given it a simple steering law that levels the path at the end, a rough stand-in for real upper-stage guidance. Try changing the kick by a small amount and watch what happens to the whole flight.
 
 ::widget{name="gravity-turn-ascent"}
 
 The outcome is very sensitive to the kick. A fraction of a degree changes the shape of the whole ascent, which is what you'd expect of something that grows as a power of time. If the path is too steep, the rocket gets to a great altitude with too little horizontal speed. If it's too shallow, the rocket goes deep into the dense air at high speed and falls back.
 
 That's why a gravity turn alone is never enough in practice. Real launchers fly a [[pitch-program]], a schedule of attitude against time or speed that's computed before the flight and tuned for the day's winds and the payload mass. And they use closed-loop guidance, the subject of [a later lesson](lesson:ascent-guidance), to correct the final state.
-
-```problem
-id: turn-rate
-level: 2
-params:
-  v: {range: [300, 2500], step: 100}
-  gam: {range: [20, 80], step: 5}
-  z: {range: [10, 100], step: 10}
-derived:
-  r: R_earth + z * 1000
-  g: mu_earth / r^2
-  rate: deg(-(g - v^2 / r) * cosd(gam) / v)
-prompt: |
-  A rocket is at an altitude of ${{z}}\,\text{km}$, moving at ${{v}}\,\text{m/s}$ along a path ${{gam}}^\circ$ above the horizontal, with its thrust along the velocity. At what rate is its flight-path angle changing? Give the rate in degrees per second (negative means the path is bending down).
-answer: rate
-unit: °/s
-hints:
-  - Use $v\,\dot\gamma = -(g - v^2/r)\cos\gamma$ with $r = R + z$ and $g = \mu/r^2$.
-  - The equation gives rad/s. Convert to degrees per second.
-solution: |
-  Start with the radius and the gravity there: $r = {{r:6}}\,\text{m}$ and $g = \mu/r^2 = {{g:4}}\,\text{m/s}^2$. Then divide the second ascent equation by $v$ and put the numbers in:
-
-  $$\dot\gamma = -\frac{(g - v^2/r)\cos\gamma}{v} = -\frac{({{g:4}} - {{v}}^2/{{r:6}})\cos {{gam}}^\circ}{ {{v}} }$$
-
-  That comes out in radians per second. In degrees per second it's ${{rate:3}}^\circ/\text{s}$.
-```
 
 ## Losses, and the shape of the ascent
 
@@ -291,13 +291,13 @@ prompts:
   - |
     Explain in four or five sentences what a gravity turn is, and give two reasons designers favor it for the part of the flight inside the atmosphere.
 rubric:
-  - Orbit is mostly horizontal speed (about 7.7 km/s), and altitude is a small part of the energy; going straight up wastes propellant against gravity (gravity loss g sin γ)
-  - A gravity turn is a brief pitch-over after which the thrust follows the velocity vector and gravity bends the path (vγ' = -(g - v²/r) cosγ)
-  - Zero angle of attack means no q·α bending load and no steering loss; the path adjusts itself because the bending rate is inversely proportional to speed
+  - Orbit is mostly horizontal speed (about 7.7 km/s) and altitude is a small part of the energy; gravity takes speed away at the rate $g\sin\gamma$, so steep climbing wastes propellant, and the rocket leans over early instead of climbing vertically and turning late
+  - The lean is a gravity turn, a brief pitch-over after which the thrust follows the velocity and gravity bends the path ($v\dot\gamma = -(g - v^2/r)\cos\gamma$)
+  - Zero angle of attack means no $q\alpha$ bending load and no steering loss, and the path adjusts itself because the bending rate is inversely proportional to the speed
 solution: |
   Orbit needs about $7.7\,\text{km/s}$ of speed parallel to the ground, and altitude is a small share of the energy. A vehicle that rose vertically would spend its propellant working against gravity, which takes $g\sin\gamma$ off the acceleration at every instant, and it would still have all of its horizontal speed to build afterward. So the rocket leans over early and builds horizontal speed while it climbs.
 
-  A gravity turn is a small pitch-over followed by thrust along the velocity, so that gravity alone bends the flight path. It keeps the angle of attack at zero, so there's no sideways aerodynamic load ($q\alpha = 0$) and no steering loss. And because the bending rate is $g\cos\gamma/v$, the path adjusts itself to the vehicle's speed.
+  Inside the atmosphere the lean is a gravity turn: a small pitch-over followed by thrust along the velocity, so that gravity alone bends the flight path. Designers favor it there for two reasons. It keeps the angle of attack at zero, so there's no sideways aerodynamic load ($q\alpha = 0$) and no steering loss. And because the bending rate is $g\cos\gamma/v$, the path adjusts itself to the vehicle's speed.
 ```
 
 The next lesson is [the ascent lab](lesson:lab-ascent-sim), where you fly the ascent yourself in a simulator and see how a few degrees of kick separate a good orbit from a failed one.

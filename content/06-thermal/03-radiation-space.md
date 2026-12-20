@@ -33,7 +33,7 @@ Color sounds like a cosmetic choice, and on the ground it mostly is, because the
 
 Start with what a surface can do with light that falls on it. It can reflect it, let it through, or absorb it, and that's all. A spacecraft's skin is opaque, so nothing gets through, and the absorbed and reflected fractions have to add up to one. We call the fraction absorbed the [[absorptivity]], $\alpha$, so the fraction reflected is $1-\alpha$.
 
-Then there's what the surface gives off on its own. In [the last lesson](lesson:heat-transfer-modes) we had the [[stefan-boltzmann-law|Stefan–Boltzmann law]] for the power a surface at temperature $T$ radiates from each square meter,
+Then there's what the surface gives off on its own. [Two lessons back](lesson:heat-transfer-modes) we had the [[stefan-boltzmann-law|Stefan–Boltzmann law]] for the power a surface at temperature $T$ radiates from each square meter,
 
 $$q = \varepsilon\,\sigma T^4, \qquad \sigma = 5.67\times10^{-8}\,\text{W/(m}^2\text{·K}^4)$$
 
@@ -43,7 +43,7 @@ These two properties aren't independent. Kirchhoff's law of thermal radiation sa
 
 But then why do engineers carry $\alpha$ and $\varepsilon$ around as two different numbers? If they're equal, one would do.
 
-They're equal at any one wavelength, and the catch is that the absorbing and the emitting happen at very different wavelengths. A hot body and a warm one don't glow in the same part of the spectrum, and the photon picture from the last lesson tells us how far apart they are. The typical photon from a body at temperature $T$ carries an energy of order $k_BT$. A photon of energy $E$ has wavelength $hc/E$, so the typical wavelength is of order $hc/k_BT$, which is inversely proportional to the temperature: the hotter the body, the shorter the waves. Planck's law, which we don't derive in this book, sharpens that. It puts the peak of the spectrum where the photon energy is about $5\,k_BT$, and working out $hc/(4.97\,k_B)$ gives the constant in Wien's law:
+They're equal at any one wavelength, and the catch is that the absorbing and the emitting happen at very different wavelengths. A hot body and a warm one don't glow in the same part of the spectrum, and the photon picture from that lesson tells us how far apart they are. The typical photon from a body at temperature $T$ carries an energy of order $k_BT$. A photon of energy $E$ has wavelength $hc/E$, so the typical wavelength is of order $hc/k_BT$, which is inversely proportional to the temperature: the hotter the body, the shorter the waves. Planck's law, which we don't derive in this book, sharpens that. It puts the peak of the spectrum where the photon energy is about $5\,k_BT$, and working out $hc/(4.97\,k_B)$ gives the constant in Wien's law:
 
 $$\lambda_{\text{peak}} \approx \frac{2{,}898\ \mu\text{m·K}}{T}$$
 
@@ -57,6 +57,23 @@ Now there's nothing to stop a surface from being a good mirror around $0.5\,\mu\
 :::note
 Absorptivity isn't the same thing as how dark a surface looks, and your eye can't see emissivity at all. A paint that looks white but emits poorly in the infrared would be a bad thermal choice. A coating has to be measured at both ends of the spectrum, which is why the data sheets for spacecraft coatings always list two numbers.
 :::
+
+```problem
+id: coating-self
+type: self
+level: 2
+prompts:
+  - |
+    A satellite designer paints a radiator panel white. The black-painted panel next to it runs much hotter in sunlight, even though in the infrared, where a thermal camera looks, the two paints are almost equally black. Explain, using $\alpha$ and $\varepsilon$, why the white paint runs cooler.
+  - |
+    Spacecraft engineers quote two numbers for a surface, $\alpha$ and $\varepsilon$, where you might expect one. Explain why, and say which you'd want low and which high for a surface that has to stay as cold as possible in sunlight.
+rubric:
+  - $\alpha$ is absorptivity of sunlight (about 0.5 µm), $\varepsilon$ is emissivity in the infrared (about 10 µm)
+  - Sunlight and a room-temperature body radiate at different wavelengths, so one surface can have different values at each
+  - A cold surface needs low $\alpha$ (reflect sunlight) and high $\varepsilon$ (radiate well)
+solution: |
+  Sunlight is mostly visible light, around $0.5\,\mu\text{m}$, and a spacecraft's own radiation is in the thermal infrared, around $10\,\mu\text{m}$. The two numbers describe the surface at those two different wavelengths, so there's nothing to stop a surface from reflecting most visible light (low $\alpha$) and still emitting infrared well (high $\varepsilon$). White paint does exactly that, so it absorbs little power and sheds heat well. Black paint emits about as well, but it absorbs nearly all the sunlight. To stay cold in sunlight a surface needs a low $\alpha$ and a high $\varepsilon$, which is to say a low ratio $\alpha/\varepsilon$. A thermal camera sees only the infrared, where the two paints are alike, so it can't show the difference between them, which is all in how much sunlight they absorb.
+```
 
 ## Equilibrium temperature
 
@@ -124,7 +141,7 @@ hints:
   - Sunlight thins out as $1/d^2$, so with $d$ in AU the flux there is $1361/d^2$ watts per square meter.
   - Then it's the sphere formula, $T = \left(\alpha S/(4\varepsilon\sigma)\right)^{1/4}$, with that $S$.
 solution: |
-  First we need the sunlight where the probe is. The flux falls as $1/d^2$ from its value of $1361\,\text{W/m}^2$ at $1\,\text{AU}$, so at ${{d}}\,\text{AU}$ it's $S = 1361/{{d}}^2 = {{S:4}}\,\text{W/m}^2$.
+  First we need the sunlight where the sphere is. The flux falls as $1/d^2$ from its value of $1361\,\text{W/m}^2$ at $1\,\text{AU}$, so at ${{d}}\,\text{AU}$ it's $S = 1361/{{d}}^2 = {{S:4}}\,\text{W/m}^2$.
 
   Now it's the sphere formula with that $S$:
 
@@ -199,6 +216,33 @@ solution: |
   $$T = \left(\frac{\alpha S f}{\varepsilon\sigma}\right)^{1/4} = \left(\frac{ {{alpha}} \times 1361 \times {{f:4}} }{ {{eps}} \times 5.67\times10^{-8} }\right)^{1/4} = {{T:4}}\,\text{K}$$
 ```
 
+```problem
+id: how-far-out
+level: 3
+params:
+  Tt: {range: [120, 200], step: 10}
+  ratio: {choice: [0.28, 1, 1.06]}
+derived:
+  T1: (ratio * 1361 / (4 * sigma_sb))^0.25
+  d: (T1 / Tt)^2
+prompt: |
+  A spherical probe with $\alpha/\varepsilon = {{ratio}}$ and no internal power gets colder as it travels away from the Sun. At what distance (in AU) has its equilibrium temperature fallen to ${{Tt}}\,\text{K}$?
+answer: d
+unit: AU
+tolerance: 0.03
+hints:
+  - Start where you know the sunlight. What's the probe's temperature at $1\,\text{AU}$?
+  - Now scale. $T \propto d^{-1/2}$, so the ratio of the two temperatures gives you $\sqrt{d}$.
+solution: |
+  Start at $1\,\text{AU}$, where we know the sunlight is $1361\,\text{W/m}^2$. There the probe sits at $T_1 = \left(\dfrac{ {{ratio}} \times 1361}{4\sigma}\right)^{1/4} = {{T1:4}}\,\text{K}$.
+
+  From there the temperature falls off as $T \propto d^{-1/2}$. So the temperature at $1\,\text{AU}$ divided by the temperature at $d$ is $T_1/T_t = \sqrt{d}$, and squaring both sides gives the distance:
+
+  $$d = \left(\frac{T_1}{T_t}\right)^2 = \left(\frac{ {{T1:4}} }{ {{Tt}} }\right)^2 = {{d:3}}\,\text{AU}$$
+
+  Any farther out than this and an unheated probe is colder than the target. To stay at ${{Tt}}\,\text{K}$ it would need heat from inside (electrical heaters or a radioisotope source) or a surface with a higher $\alpha/\varepsilon$.
+```
+
 ## Coatings as the designer's control
 
 So what can a thermal designer actually choose? Size dropped out, and the distance from the Sun is fixed by the mission. The main thing left in the formula is the ratio $\alpha/\varepsilon$, and that's set by the surface finish.
@@ -225,7 +269,7 @@ Polished gold is at the other end. It looks like a mirror, and you'd expect a mi
 
 I should say that the shiny gold-colored foil on so many spacecraft is something else. It's usually aluminized Kapton, and it's there as insulation (see the multilayer blankets in [Cryogenic Propellants](lesson:cryogenics)).
 
-In the figure below you choose the shape, the surface and the distance from the Sun, and it tells you where the body settles. Put white paint and polished gold side by side at 1 AU, then carry each of them out toward Jupiter.
+In the figure below you choose the shape, the surface and the distance from the Sun, and it tells you where the body settles. Compare white paint with polished gold at 1 AU, then carry each of them out toward Jupiter.
 
 ::widget{name="equilibrium-temperature"}
 
@@ -272,7 +316,7 @@ That's $-18\,^\circ\text{C}$, which is plainly not the temperature where we live
 
 The second thing is that infrared glow itself, which warms any spacecraft below it. It averages about $240\,\text{W/m}^2$ leaving the top of the atmosphere, and it comes from a body that fills much of the sky. Next to the Sun it's a cool source, but it never switches off. And it arrives at around $10\,\mu\text{m}$, the same band the spacecraft's own surfaces radiate in, and there $\alpha_\lambda = \varepsilon_\lambda$ applies with no escape: a surface that emits infrared well absorbs the Earth's infrared just as well. A white radiator can turn away sunlight, but it can't turn away the Earth. This matters a great deal for radiators.
 
-The third is eclipse. In low orbit a satellite spends about a third of each 92-minute orbit in the Earth's shadow, around 35 minutes for the ISS. The sunlight is simply gone for that time, and the surfaces start cooling toward a much lower balance, the one with the Earth's infrared alone. They don't get there at once, because the structure has thermal mass, and it follows the swings with the exponential lag we worked out for a lumped body in the [previous lesson](lesson:thermal-circuits), where $\tau = R_{th}C_{th}$. Thin outer surfaces have short time constants and swing a long way, as the station's skin does, and heavy equipment inside swings much less.
+The third is eclipse. In low orbit a satellite can spend up to two-fifths of each 92-minute orbit in the Earth's shadow, about 36 minutes for the ISS. The sunlight is simply gone for that time, and the surfaces start cooling toward a much lower balance, the one with the Earth's infrared alone. They don't get there at once, because the structure has thermal mass, and it follows the swings with the exponential lag we worked out for a lumped body in the [previous lesson](lesson:thermal-circuits), where $\tau = R_{th}C_{th}$. Thin outer surfaces have short time constants and swing a long way, as the station's skin does, and heavy equipment inside swings much less.
 
 So temperatures cycle between a hot extreme and a cold one, once every orbit. The designer has to keep that cycle inside the allowable range of every component, and also has to make sure that all the expanding and shrinking doesn't fatigue the joints. (The same eclipse geometry sets the size of the batteries; see [Space Power](lesson:space-power).)
 
@@ -298,50 +342,6 @@ solution: |
   $$T = \left(\frac{(1-A)\,S}{4\sigma}\right)^{1/4} = {{T:4}}\,\text{K}$$
 
   Try all three planets and you'll find something odd. By this measure Venus, which is nearer the Sun, comes out colder than the Earth, because its clouds reflect most of the sunlight. Its actual surface is hotter than the melting point of lead. That's an extreme greenhouse effect at work, and this simple balance leaves it out.
-```
-
-```problem
-id: coating-self
-type: self
-level: 2
-prompts:
-  - |
-    A satellite designer paints a radiator panel white. The black-painted panel next to it runs much hotter in sunlight, even though in the infrared, where a thermal camera looks, the two paints are almost equally black. Explain, using $\alpha$ and $\varepsilon$, why the white paint runs cooler.
-  - |
-    Spacecraft engineers quote two numbers for a surface, $\alpha$ and $\varepsilon$, where you might expect one. Explain why, and say which you'd want low and which high for a surface that has to stay as cold as possible in sunlight.
-rubric:
-  - $\alpha$ is absorptivity of sunlight (about 0.5 µm), $\varepsilon$ is emissivity in the infrared (about 10 µm)
-  - Sunlight and a room-temperature body radiate at different wavelengths, so one surface can have different values at each
-  - A cold surface needs low $\alpha$ (reflect sunlight) and high $\varepsilon$ (radiate well)
-solution: |
-  Sunlight is mostly visible light, around $0.5\,\mu\text{m}$, and a spacecraft's own radiation is in the thermal infrared, around $10\,\mu\text{m}$. The two numbers describe the surface at those two different wavelengths, so there's nothing to stop a surface from reflecting most visible light (low $\alpha$) and still emitting infrared well (high $\varepsilon$). White paint does exactly that, so it absorbs little power and sheds heat well. Black paint emits about as well, but it absorbs nearly all the sunlight. To stay cold in sunlight a surface needs a low $\alpha$ and a high $\varepsilon$, which is to say a low ratio $\alpha/\varepsilon$. A thermal camera sees only the infrared, where the two paints are alike, so it can't tell you the visible color.
-```
-
-```problem
-id: how-far-out
-level: 3
-params:
-  Tt: {range: [120, 200], step: 10}
-  ratio: {choice: [0.28, 1, 1.06]}
-derived:
-  T1: (ratio * 1361 / (4 * sigma_sb))^0.25
-  d: (T1 / Tt)^2
-prompt: |
-  A spherical probe with $\alpha/\varepsilon = {{ratio}}$ and no internal power gets colder as it travels away from the Sun. At what distance (in AU) has its equilibrium temperature fallen to ${{Tt}}\,\text{K}$?
-answer: d
-unit: AU
-tolerance: 0.03
-hints:
-  - Start where you know the sunlight. What's the probe's temperature at $1\,\text{AU}$?
-  - Now scale. $T \propto d^{-1/2}$, so the ratio of the two temperatures gives you $\sqrt{d}$.
-solution: |
-  Start at $1\,\text{AU}$, where we know the sunlight is $1361\,\text{W/m}^2$. There the probe sits at $T_1 = \left(\dfrac{ {{ratio}} \times 1361}{4\sigma}\right)^{1/4} = {{T1:4}}\,\text{K}$.
-
-  From there the temperature falls off as $T \propto d^{-1/2}$. So the temperature at $1\,\text{AU}$ divided by the temperature at $d$ is $T_1/T_t = \sqrt{d}$, and squaring both sides gives the distance:
-
-  $$d = \left(\frac{T_1}{T_t}\right)^2 = \left(\frac{ {{T1:4}} }{ {{Tt}} }\right)^2 = {{d:3}}\,\text{AU}$$
-
-  Any farther out than this and an unheated probe is colder than the target. To stay at ${{Tt}}\,\text{K}$ it would need heat from inside (electrical heaters or a radioisotope source) or a surface with a higher $\alpha/\varepsilon$.
 ```
 
 :::recap

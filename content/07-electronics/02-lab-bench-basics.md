@@ -29,7 +29,7 @@ Ask electronics engineers about the first thing they destroyed and most of them 
 
 I'd like you to make all of those mistakes in this lab, and to make them in the simulator, where they cost nothing. Along the way you'll find out how a breadboard is wired inside, and why a meter has to be connected one way to measure a voltage and a quite different way to measure a current. Then you'll light an LED through a resistor whose value you worked out yourself, and check every number you predicted against a reading.
 
-Each step has two cards. **Simulate it** needs nothing but this page, and **Build it** does the same thing on real hardware. If you don't have a kit yet, do the simulator cards now and come back to the bench cards when you do, because every step can be checked off from the simulator alone.
+Each step has two cards. The one marked **In the simulator** needs nothing but this page, and the one marked **On the bench** does the same thing on real hardware. If you don't have a kit yet, do the simulator cards now and come back to the bench cards when you do, because every step can be checked off from the simulator alone.
 
 ## The bench
 
@@ -183,7 +183,7 @@ Then unplug, **move the red lead back to the V/Ω jack**, and put the resistor b
 The **mA** jack is usually fused at a few hundred milliamps. The **10 A** (or 20 A) jack may be fused at a high current, or not fused at all, and the meter's manual says which. Use the 10 A jack only when you expect more than a few hundred milliamps, and only for a few seconds at a time.
 :::
 
-I said the ammeter's shunt was small enough not to hold the current back. That was true for the 1 kΩ circuit, but it isn't true for every circuit, and it's worth working out how much the meter changes what it measures.
+I said the ammeter's shunt was small enough not to hold the current back. That was true for the 1 kΩ circuit, but it isn't true for every circuit, and it's worth working out how much the meter changes what it measures (there's a problem on it in this lesson's practice).
 
 ```problem
 id: ammeter-burden
@@ -205,7 +205,7 @@ hints:
   - Find the current without the meter, $V/R$, and then with it, $V/(R + R_A)$.
   - The ratio simplifies to $R_A/(R + R_A)$.
 solution: |
-  Without the meter the current is $I_0 = {{V}}/{{R}} = {{I0:4}}\,\text{mA}$. With the meter in series its shunt adds to the resistance, so $I_1 = {{V}}/({{R}} + {{RA}}) = {{I1:4}}\,\text{mA}$.
+  Without the meter the current is $I_0 = {{V}}\,\text{V}/{{R}}\,\Omega = {{I0:4}}\,\text{mA}$. With the meter in series its shunt adds to the resistance, so $I_1 = {{V}}\,\text{V}/({{R}} + {{RA}})\,\Omega = {{I1:4}}\,\text{mA}$.
 
   The fraction lost is the difference over the original. Put in $I_0 = V/R$ and $I_1 = V/(R + R_A)$ and the $V$ cancels:
 
@@ -215,11 +215,11 @@ solution: |
 ```
 
 :::think
-On the 1 kΩ circuit, the voltmeter of the last step had about 10 MΩ inside it and the ammeter about 1 Ω. Why would the opposite, a 1 Ω voltmeter or a 10 MΩ ammeter, be useless?
+On the 1 kΩ circuit of the last two steps, the voltmeter had about 10 MΩ inside it and the ammeter about 1 Ω. Why would the opposite, a 1 Ω voltmeter or a 10 MΩ ammeter, be useless?
 
 ---
 
-A voltmeter connects in parallel, so whatever current it draws comes out of the circuit it's measuring. A 10 MΩ meter across 1 kΩ takes one ten-thousandth of the current, and nobody notices. A 1 Ω "voltmeter" would short the resistor out and read nearly zero.
+A voltmeter connects in parallel, so whatever current it draws comes out of the circuit it's measuring. A 10 MΩ meter across 1 kΩ takes one ten-thousandth of the current, and nobody notices. A 1 Ω "voltmeter" would try to take a thousand times the resistor's current. It would also be sitting straight across the supply, as the resistor is, so it's the ammeter trap again: an ideal 5 V source would drive 5 A through it and heat it with 25 W, and a real USB supply's protection would cut in and drag the reading down to nearly zero.
 
 An ammeter sits in series, so its resistance adds to the circuit's. Adding 1 Ω to 1 kΩ changes the current by 0.1%. Adding 10 MΩ would cut it ten-thousandfold, and the meter would be reporting a current that it had itself almost stopped.
 
@@ -232,7 +232,7 @@ An LED is a diode that gives off light, and what makes it easy to destroy is the
 
 Now think about what happens if you connect an LED straight across 5 V. That's two or three volts beyond the threshold, on a curve where a fraction of a volt is already a lot. Nothing limits the current except the LED's own small internal resistance and the supply's, so the LED is very bright for a moment and then it's dead.
 
-What we need is something in the circuit that sets the current, and a resistor in series will do it. It's called a [[current-limiting-resistor]]. To size it, follow one coulomb of charge around the loop, from the + rail through the resistor and the LED to the − rail. The supply gives each coulomb $V_s$ joules, and all of it has to be given up along the way. (That each coulomb gives up exactly what it was given is the first idea of the next lesson.) The LED takes $V_f$ of it, and takes very nearly the same $V_f$ whatever the current is, because of that steep curve. The resistor takes the rest, and for a resistor carrying a current $I$ we know what the voltage is from [[ohms-law|Ohm's law]], $V = IR$. So
+What we need is something in the circuit that sets the current, and a resistor in series will do it. It's called a [[current-limiting-resistor]]. To size it, follow one coulomb of charge around the loop, from the + rail through the resistor and the LED to the − rail. The supply gives each coulomb $V_s$ joules, and all of it has to be given up along the way. (That each coulomb gives up exactly what it was given is one of the two laws the next lesson opens with.) The LED takes $V_f$ of it, and takes very nearly the same $V_f$ whatever the current is, because of that steep curve. The resistor takes the rest, and for a resistor carrying a current $I$ we know what the voltage is from [[ohms-law|Ohm's law]], $V = IR$. So
 
 $$V_s = V_f + IR$$
 
@@ -330,7 +330,7 @@ hint: The resistor's voltage is $V_s - V_f$. Ohm's law on the resistor alone giv
 solution: |
   The resistor gets what the LED leaves of the supply, ${{Vs}} - {{Vf}} = {{VR:3}}\,\text{V}$. Ohm's law on the resistor gives the current, and since the LED is in series with it, that's the LED's current too:
 
-  $$I = \frac{V_s - V_f}{R} = \frac{ {{Vs}} - {{Vf}} }{ {{R}} } = {{I:3}}\,\text{mA}$$
+  $$I = \frac{V_s - V_f}{R} = \frac{ ({{Vs}} - {{Vf}})\,\text{V} }{ {{R}}\,\Omega } = {{I:3}}\,\text{mA}$$
 
   The resistor dissipates about ${{P:2}}\,\text{mW}$, well inside a ¼ W rating. On the bench, your measured current should agree with this to within the resistor's tolerance plus the uncertainty in $V_f$, which together come to a few percent.
 ```
@@ -340,7 +340,7 @@ Look at your three LED measurements. What should $V_{\text{LED}} + V_R$ add up t
 
 ---
 
-The two should add up to the supply voltage, to within the meter's accuracy. Going from the + rail through the resistor and the LED back to the − rail, the voltage drops have to account for the whole supply, which is the $V_s = V_f + IR$ we used to size the resistor. It has a name, [Kirchhoff's voltage law](lesson:kirchhoff-dividers), and it's the first idea of the next lesson.
+The two should add up to the supply voltage, to within the meter's accuracy. Going from the + rail through the resistor and the LED back to the − rail, the voltage drops have to account for the whole supply, which is the $V_s = V_f + IR$ we used to size the resistor. It has a name, [Kirchhoff's voltage law](lesson:kirchhoff-dividers), and it's one of the two laws the next lesson opens with.
 
 As for the second question, the LED's current depends roughly exponentially on its voltage, so a big change in current needs only a small change in voltage. In the simulator, going from 3 mA to 14 mA moved $V_{\text{LED}}$ only from 1.84 V to 1.92 V. And that's the same reason the LED needs a resistor at all. Without one, nothing in the circuit sets the current. With one, the resistor's straight-line $V = IR$ sets it.
 :::

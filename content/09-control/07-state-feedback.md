@@ -291,7 +291,7 @@ prompt: |
 answer: detc
 abs: 0.01
 hints:
-  - $AB = \begin{bmatrix} b_2 \\ q\,b_1 + r\,b_2 \end{bmatrix}$.
+  - Write $A = \begin{bmatrix} 0 & 1 \\ q & r \end{bmatrix}$ and $B = \begin{bmatrix} b_1 \\ b_2 \end{bmatrix}$. Then $AB = \begin{bmatrix} b_2 \\ q\,b_1 + r\,b_2 \end{bmatrix}$.
 solution: |
   Each row of $A$ times $B$ gives one entry of $AB$:
 

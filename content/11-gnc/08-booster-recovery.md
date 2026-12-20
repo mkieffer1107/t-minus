@@ -41,7 +41,7 @@ Picture the booster at the moment the second stage leaves it. It's roughly 65–
 
 What comes next depends on where it's going to land. If it's going back to the launch site, it has to undo all of that downrange motion and then some, so it lights three engines for a [[boostback-burn|boostback burn]], which cancels the downrange velocity and sends the stage back the way it came. (A stage headed for a ship sometimes flies a partial boostback too.) Then the engines go quiet. The stage is still rising, and it coasts up over an apogee of very roughly 100–140 km with its grid fins deployed, and starts to fall.
 
-On the way down it meets the atmosphere again. Somewhere between 70 and 40 km, where the air is beginning to thicken, three engines fire once more, and because the stage is now falling engines-first, their thrust pushes straight back against its motion. That's the [[entry-burn|entry burn]], and the next section is about why it's needed. After it the engines shut down, and the stage drops through the lower atmosphere, steered by its grid fins, while drag slows it toward its terminal speed. Last comes the [[landing-burn|landing burn]], on one engine (sometimes starting on three), [[hoverslam|timed to reach zero speed exactly at the ground]], while guidance of the kind in [landing guidance](lesson:landing-guidance) takes out whatever position error is left.
+On the way down it meets the atmosphere again. Somewhere between 70 and 40 km, where the air is beginning to thicken, three engines fire once more, and because the stage is now falling engines-first, their thrust pushes straight back against its motion. That's the [[entry-burn|entry burn]], and the next section is about why it's needed. After it the engines shut down, and the stage drops through the lower atmosphere, steered by its grid fins, while drag slows it toward its terminal speed. Last comes the [[landing-burn|landing burn]], on one engine (on some flights three, cut back to one before touchdown), [[hoverslam|timed to reach zero speed exactly at the ground]], while guidance of the kind in [landing guidance](lesson:landing-guidance) takes out whatever position error is left.
 
 The drawing traces both kinds of recovery along their paths, with the burns in color.
 
@@ -54,7 +54,7 @@ Which of the two gets flown is decided mission by mission. In [[return-to-launch
 This figure is a simulation of a point-mass booster over a round Earth, with drag, a 25.6 t dry mass and engines like the Merlin. I should say plainly that its starting states are rough reconstructions from figures shown on public launch webcasts, so its numbers are approximately right and no more; they aren't flight data. The pattern in them holds up anyway, and the biggest piece of it is something you can predict yourself.
 
 :::think
-Run the RTLS case and you'll see the boostback alone burn more propellant than the entry and landing burns put together. Let's see whether we should have expected that. At separation the RTLS stage is moving at 1.65 km/s, climbing at 40° above the horizontal. What's the *least* Δv a boostback could possibly need? And why does the real one need more?
+Run the RTLS case. In the simulation the boostback alone burns more propellant than the entry and landing burns put together, about 29 t against 10 t. Let's see whether we should have expected that. At separation the RTLS stage is moving at 1.65 km/s, climbing at 40° above the horizontal. What's the *least* Δv a boostback could possibly need? And why does the real one need more?
 
 ---
 
@@ -125,7 +125,7 @@ Now follow a booster down from a 140 km apogee. It reaches the upper atmosphere 
 
 The cube is what makes the burn worth its propellant. Take 40% off the speed, and at the same density what's left of the heating rate is $0.6^3 \approx 22\%$. And the slowing down now happens high up, in the burn itself, where the air is thin, so the stage never meets the dense air at high speed at all. The two effects together are large. In the simulated ship landing, switching the entry burn off raises the peak dynamic pressure about threefold and the peak heating index four- to fivefold.
 
-That matters a great deal, because a first stage has no heat shield. What leads the way down is the engine end, nozzles and plumbing, and that has to come through intact if the stage is going to fly again. The entry burn has a second use there, because its plume sits out in front of the stage, between the engines and the oncoming air, and helps to shield them.
+That matters a great deal, because a first stage has nothing like a capsule's heat shield. What leads the way down is the engine end, nozzles and plumbing, and that has to come through intact if the stage is going to fly again. The entry burn has a second use there, because its plume sits out in front of the stage, between the engines and the oncoming air, and helps to shield them.
 
 :::think
 The propellant is aboard either way. So why not skip the entry burn and just make the landing burn bigger?
@@ -207,7 +207,7 @@ solution: |
 
   $$s = \tfrac12 a t^2 = \tfrac12 \times {{a:3}} \times {{t}}^2 = {{s:3}}\,\text{m} \approx {{skm:3}}\,\text{km}$$
 
-  That's a few kilometers of steering for no propellant at all, enough to clean up the errors left by the boostback and entry burns and leave the landing burn only a small divert to make.
+  That's steering for no propellant at all, and it's what cleans up the errors left by the boostback and entry burns, so that the landing burn has only a small divert to make.
 ```
 
 ## The payload price of coming home
@@ -305,6 +305,7 @@ derived:
   R: exp((dv2 + dvl) / ve2)
   P: (107.5 + 4 * (1 - R)) / (R - 1)
   loss: 22.8 - P
+  pert: loss / mr
 prompt: |
   Falcon 9 (stage 1: 411 t propellant, 25.6 t dry, average $v_e = 2{,}942\,\text{m/s}$; stage 2: 107.5 t propellant, 4.0 t dry, $v_e = 3{,}413\,\text{m/s}$) carries 22.8 t when its first stage is expended. A recovery mode leaves ${{mr}}\,\text{t}$ unburned in stage 1 at separation. Estimate the new payload in two steps: find the $\Delta v$ that stage 1 loses (using the expendable burnout mass), then find the payload for which stage 2 makes it up. Neglect the small change in stage 1's starting mass when the payload changes.
 answer: P
@@ -327,7 +328,7 @@ solution: |
 
   $$P = \frac{107.5 + 4(1 - R)}{R - 1} = {{P:3}}\,\text{t}$$
 
-  That's ${{loss:3}}\,\text{t}$ less than the expendable payload, so each metric ton kept in stage 1 cost about $\tfrac{ {{loss:3}} }{ {{mr}} }$ t of payload.
+  That's ${{loss:3}}\,\text{t}$ less than the expendable payload, so each metric ton kept in stage 1 cost about ${{loss:3}}/{{mr}} = {{pert:2}}\,\text{t}$ of payload.
 ```
 
 ## Three ways home
@@ -351,7 +352,7 @@ prompts:
   - |
     A customer's satellite needs 16 t to LEO on a vehicle of the Falcon 9 class (22.8 t expendable, about 17.5 t with a ship landing). Which recovery modes are realistic, and why? Say what drives the payload cost of each.
   - |
-    Explain why return-to-launch-site recovery costs much more payload than a landing on a ship at sea, and why it's still attractive for light payloads.
+    Explain why return-to-launch-site recovery costs much more payload than a landing on a ship at sea, why that rules it out for a 16 t payload on a vehicle of the Falcon 9 class (22.8 t expendable, about 17.5 t with a ship landing), and why it's still attractive for light payloads.
 rubric:
   - RTLS requires a boostback burn of order 1.5–2 km/s, so the reserve (and the payload penalty) is much larger than for a ship landing
   - The penalty comes through the rocket equation; the reserve raises the stage 1 burnout mass and lowers its Δv, which stage 2 must make up with less payload

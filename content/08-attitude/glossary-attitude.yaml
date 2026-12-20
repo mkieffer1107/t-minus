@@ -6,8 +6,9 @@
   term: direction cosine matrix
   aka: [DCM, rotation matrix, attitude matrix]
   kind: term
+  formula: 'R = \begin{bmatrix} \hat{\mathbf x}_b & \hat{\mathbf y}_b & \hat{\mathbf z}_b \end{bmatrix}, \qquad R_{ij} = \hat{\mathbf e}_i\cdot\hat{\mathbf b}_j'
   short: |
-    A 3×3 orthogonal matrix describing an attitude. In this course its columns are the body axes written in reference-frame components, so v_ref = R v_body; each entry is the cosine of the angle between a reference axis and a body axis.
+    A 3×3 orthogonal matrix describing an attitude. In this course its columns are the body axes written in reference-frame components, so $\mathbf v_{\text{ref}} = R\,\mathbf v_{\text{body}}$; each entry is the cosine of the angle between a reference axis and a body axis.
   long: |
     $$R = \begin{bmatrix} \hat{\mathbf x}_b & \hat{\mathbf y}_b & \hat{\mathbf z}_b \end{bmatrix}, \qquad R_{ij} = \hat{\mathbf e}_i\cdot\hat{\mathbf b}_j$$
 
@@ -37,13 +38,13 @@
   aka: [3-2-1 Euler angles, heading-elevation-bank, Tait–Bryan angles]
   kind: term
   short: |
-    The standard aerospace Euler-angle set: yaw ψ about body z, then pitch θ about the new body y, then roll φ about the new body x. In this course R = R_z(ψ) R_y(θ) R_x(φ), singular at θ = ±90°.
+    The standard aerospace Euler-angle set: yaw ψ about body z, then pitch θ about the new body y, then roll φ about the new body x. In this course $R = R_z(\psi)\,R_y(\theta)\,R_x(\phi)$, singular at θ = ±90°.
   long: |
     Starting from north–east–down axes: yaw $\psi$ is the heading (from north toward east), pitch $\theta$ is nose-up elevation, roll $\phi$ is right-side-down bank.
 
     $$R = R_z(\psi)\,R_y(\theta)\,R_x(\phi)$$
 
-    The angles are recovered from the matrix with $\theta = -\arcsin R_{31}$, $\psi = \operatorname{atan2}(R_{21}, R_{11})$, $\phi = \operatorname{atan2}(R_{32}, R_{33})$. At $\theta = \pm 90°$ (nose straight up or down) yaw and roll become the same rotation: [[gimbal-lock]].
+    The angles are recovered from the matrix with $\theta = -\arcsin R_{31}$, $\psi = \operatorname{atan2}(R_{21}, R_{11})$, $\phi = \operatorname{atan2}(R_{32}, R_{33})$. At $\theta = \pm 90°$ (nose straight up or down) yaw and roll turn the vehicle about the same axis: [[gimbal-lock]].
   see: [euler-angles, gimbal-lock]
 
 - id: rotation-sequence
@@ -173,8 +174,9 @@
   term: quaternion kinematic equation
   aka: [quaternion rate equation]
   kind: equation
+  formula: '\dot q = \tfrac12\,q\otimes[\,0,\ \boldsymbol\omega_b\,]'
   short: |
-    The equation q̇ = ½ q ⊗ [0, ω_b] giving the rate of change of the attitude quaternion from the body rates. It is linear in q and has no singularities.
+    The equation $\dot q = \tfrac12\,q\otimes[\,0,\ \boldsymbol\omega_b\,]$ giving the rate of change of the attitude quaternion from the body rates. It is linear in q and has no singularities.
   long: |
     $$\dot q = \tfrac12\,q\otimes[\,0,\ \boldsymbol\omega_b\,]$$
 
@@ -289,7 +291,7 @@
   term: precession
   kind: term
   short: |
-    The slow turning of a spinning body's angular momentum vector caused by a torque perpendicular to it, at rate Ω_p = τ/L. The spin axis moves at right angles to the applied torque.
+    The slow turning of a spinning body's angular momentum vector caused by a torque perpendicular to it, at rate $\Omega_p = \tau/L$. The tip of $\mathbf L$, and the spin axis with it, moves in the direction of the torque vector, at right angles to the force that makes the torque.
   see: [nutation, spin-stabilization]
 
 - id: nutation
@@ -337,7 +339,7 @@
   term: control moment
   kind: term
   short: |
-    The moment about the CG produced deliberately by an actuator; on a rocket, by gimbaling the engine: M_c = F l_cg sin δ ≈ F l_cg δ, with l_cg the distance from the gimbal pivot to the CG.
+    The moment about the CG produced deliberately by an actuator; on a rocket, by gimbaling the engine: $M_c = F\,l_{cg}\sin\delta \approx F\,l_{cg}\,\delta$, with $l_{cg}$ the distance from the gimbal pivot to the CG.
   see: [pitch-plane-model, moment-arm]
 
 - id: normal-force-slope
@@ -345,7 +347,7 @@
   aka: [N_α, C_Nα]
   kind: term
   short: |
-    The rate at which a body's aerodynamic normal force grows with angle of attack, N_α = q S C_Nα in newtons per radian. C_Nα is about 2 per radian for a slender nose and body, more with fins.
+    The rate at which a body's aerodynamic normal force grows with angle of attack, $N_\alpha = q\,S\,C_{N\alpha}$ in newtons per radian. $C_{N\alpha}$ is about 2 per radian for a slender nose and body, more with fins.
   long: |
     For small angles of attack the force across a slender body is $N = N_\alpha\,\alpha$ with
 
@@ -358,21 +360,22 @@
   term: aerodynamic moment
   kind: term
   short: |
-    The moment about the CG of the aerodynamic force, which acts at the center of pressure. In the pitch plane it is N_α l_cp α, destabilizing when the CP is ahead of the CG and restoring when it is behind.
+    The moment about the CG of the aerodynamic force, which acts at the center of pressure. In the pitch plane it is $N_\alpha\,l_{cp}\,\alpha$, destabilizing when the CP is ahead of the CG and restoring when it is behind.
   see: [normal-force-slope, pitch-plane-model]
 
 - id: jet-damping
   term: jet damping
   kind: term
   short: |
-    A small moment opposing a rocket's rotation, because exhaust leaving a turning vehicle carries away angular momentum. Roughly −ṁ l_e² θ̇, with l_e the CG-to-nozzle-exit distance; usually neglected in control design.
+    A small moment opposing a rocket's rotation, because exhaust leaving a turning vehicle carries away angular momentum. Roughly $-\dot m\,l_e^2\,\dot\theta$, with $l_e$ the CG-to-nozzle-exit distance; usually neglected in control design.
   see: [pitch-plane-model]
 
 - id: pitch-plane-model
   term: pitch-plane model
   kind: equation
+  formula: 'I\,\ddot\theta = F\,l_{cg}\,\delta + N_\alpha\,l_{cp}\,\alpha \qquad\Longleftrightarrow\qquad \ddot\theta = \mu_c\,\delta + \mu_\alpha\,\alpha'
   short: |
-    The single-axis rigid-body model used to design rocket attitude control: I θ̈ = F l_cg δ + N_α l_cp α, or θ̈ = μ_c δ + μ_α α. With α ≈ θ it is an inverted pendulum when the CP is ahead of the CG.
+    The single-axis rigid-body model used to design rocket attitude control: $I\,\ddot\theta = F\,l_{cg}\,\delta + N_\alpha\,l_{cp}\,\alpha$, or $\ddot\theta = \mu_c\,\delta + \mu_\alpha\,\alpha$. With α ≈ θ it is an inverted pendulum when the CP is ahead of the CG.
   long: |
     $$I\,\ddot\theta = F\,l_{cg}\,\delta + N_\alpha\,l_{cp}\,\alpha \qquad\Longleftrightarrow\qquad \ddot\theta = \mu_c\,\delta + \mu_\alpha\,\alpha$$
 
@@ -399,8 +402,9 @@
   term: control-moment gyroscope
   aka: [CMG]
   kind: device
+  formula: '\boldsymbol\tau = \boldsymbol\Omega_g\times\mathbf h'
   short: |
-    A wheel spinning at a constant high speed on a motorized gimbal. Tilting its angular momentum h at gimbal rate Ω_g produces a torque Ω_g × h, far larger than the gimbal motor itself could apply. Used on large spacecraft such as the ISS.
+    A wheel spinning at a constant high speed on a motorized gimbal. Tilting its angular momentum $\mathbf h$ at gimbal rate $\boldsymbol\Omega_g$ takes a torque $\boldsymbol\Omega_g\times\mathbf h$ on the wheel, so the spacecraft feels an equal and opposite torque, far larger than the gimbal motor itself could apply. Used on large spacecraft such as the ISS.
   long: |
     $$\boldsymbol\tau = \boldsymbol\Omega_g\times\mathbf h$$
 
@@ -442,7 +446,7 @@
   term: minimum impulse bit
   kind: term
   short: |
-    The smallest impulse a thruster can deliver reliably in a single pulse. It sets how finely a thruster-controlled spacecraft can adjust its rate: each pulse changes it by at least I_bit · l / I.
+    The smallest impulse a thruster can deliver reliably in a single pulse. It sets how finely a thruster-controlled spacecraft can adjust its rate: each pulse changes it by at least $I_{\text{bit}}\,l/I$.
   see: [momentum-desaturation]
 
 - id: star-tracker

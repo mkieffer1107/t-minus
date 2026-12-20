@@ -45,7 +45,7 @@ $$J = \int_0^\infty \left( \mathbf{x}^\mathsf{T} Q\, \mathbf{x} + u^\mathsf{T} R
 
 The matrix notation is only a compact way of writing a weighted sum of squares. With one state and one input it's $J = \int_0^\infty (q x^2 + r u^2)\,dt$: the first term charges for every moment the state spends away from zero, and the second for every bit of control spent. With several states, $Q$ is the [[state-weighting]] matrix, usually diagonal with one weight for each state, so that $\mathbf{x}^\mathsf{T}Q\,\mathbf{x} = Q_{11}x_1^2 + Q_{22}x_2^2 + \cdots$. $R$ is the [[control-weighting]], and with a single input it's one number.
 
-Why squares? Partly because large errors really are much worse than small ones. And partly, I'll admit, because squares make the mathematics come out linear: with a quadratic cost on a linear model, the best controller turns out to be ordinary [[state-feedback]], $u = -K\mathbf{x}$, and in a couple of sections we'll see why. A linear model with a quadratic cost is called a *linear-quadratic* problem, and the controller that solves it is the [[linear-quadratic-regulator]], or LQR.
+Why squares? Partly because large errors really are much worse than small ones. And partly, I'll admit, because squares make the mathematics come out linear: with a quadratic cost on a linear model, the best controller turns out to be ordinary [[state-feedback]], $u = -K\mathbf{x}$, and three sections from now we'll see why. A linear model with a quadratic cost is called a *linear-quadratic* problem, and the controller that solves it is the [[linear-quadratic-regulator]], or LQR.
 
 :::think
 Suppose we double every entry of $Q$ and of $R$. Which controller is best now? And what if we double only $Q$?
@@ -262,6 +262,49 @@ solution: |
   The gain follows as $k = bP/r = {{k}}$, which is what the direct formula gives, as it should be.
 ```
 
+```problem
+id: place-pole-with-weights
+level: 3
+params:
+  a: {range: [1, 4], step: 0.5}
+  b: {range: [4, 16], step: 1}
+  lam: {range: [6, 20], step: 1}
+derived:
+  qr: (lam^2 - a^2) / b^2
+  k: (a + lam) / b
+prompt: |
+  An unstable mode obeys $\dot x = {{a}}\,x + {{b}}\,u$. You want the LQR closed-loop pole at $s = -{{lam}}\,\text{s}^{-1}$. What weight ratio $q/r$ should you use?
+answer: qr
+hints:
+  - The scalar LQR pole is at $-\sqrt{a^2 + b^2 q/r}$. Set its magnitude equal to the target and solve for $q/r$.
+solution: |
+  The scalar LQR pole is at $-\sqrt{a^2 + b^2 q/r}$, so we need $\sqrt{a^2 + b^2 q/r} = \lambda$. Square both sides, subtract $a^2$ and divide by $b^2$:
+
+  $$\frac{q}{r} = \frac{\lambda^2 - a^2}{b^2} = \frac{ {{lam}}^2 - {{a}}^2 }{ {{b}}^2 } = {{qr:3}}$$
+
+  The gain is then $k = (a + \lambda)/b = {{k:3}}$. In the scalar case, then, LQR and pole placement are the same design seen from two sides (as long as the pole you ask for lies to the left of $-a$, since $q/r$ can't be negative). With many states there are infinitely many gains, each placing the poles somewhere different, and the weights choose which one we get.
+```
+
+```problem
+id: expensive-control
+type: self
+level: 2
+prompts:
+  - |
+    A colleague tunes an LQR on an aerodynamically unstable rocket and keeps raising $R$ to save actuator wear, expecting the gains to go to zero. Explain in three or four sentences what actually happens, using the scalar result.
+  - |
+    In the scalar LQR, what happens to the gain and the closed-loop pole as the control weight $r \to \infty$, (a) for a stable plant ($a < 0$) and (b) for an unstable one ($a > 0$)? Explain why the two cases differ.
+rubric:
+  - The pole is $-\sqrt{a^2 + b^2 q/r}$, which tends to $-|a|$ as $r \to \infty$
+  - The gain tends to zero only for a stable plant, which comes back to zero on its own, so control would only add cost
+  - For an unstable plant the gain tends to $2a/b$, not zero; the pole is mirrored to $-a$
+  - No finite cost exists unless the loop is stable, so LQR always stabilizes
+solution: |
+  Let $r \to \infty$ in the scalar result. The term $b^2q/r$ vanishes, so $\sqrt{a^2 + b^2 q/r} \to \sqrt{a^2} = |a|$. The pole tends to $-|a|$, and the gain $k = \big(a + \sqrt{a^2 + b^2q/r}\big)/b$ tends to $(a + |a|)/b$.
+
+  Here the two cases part company. For a stable plant ($a < 0$) we have $|a| = -a$, so $k \to 0$: the plant comes back to zero on its own, and control would only add cost. For an unstable plant ($a > 0$) we get $k \to 2a/b$ and a pole at $-a$, the mirror image of the unstable one. A gain below $a/b$ would leave the state growing, and a growing state makes the integral infinite, so even "infinitely expensive" control has to stabilize. Raising $R$ makes the controller gentler, but it never leaves an unstable plant uncontrolled.
+```
+
 ## Where the Riccati equation comes from
 
 $P$ is more than a change of variable. It opens a second road to the same answer, and that road carries on to many states, where the first one doesn't. With twelve states the response is a sum of twelve exponentials, each depending on all the gains at once, and nobody wants to write out $J$ for that and minimize it by hand. So instead of comparing whole responses, we'll ask a local question. The error is $x$ right now. How hard should we push at this instant?
@@ -276,7 +319,7 @@ Only two of the terms contain $u$, namely $ru^2$ and $2Pbxu$. Differentiate thos
 
 $$u = -\frac{bP}{r}\,x$$
 
-There's the gain, $k = bP/r$, and the push has come out proportional to the error, which is the linear state feedback promised in the first section. Each factor in the gain now has a reason: $P$ is what each unit of error will cost from here on, $b$ is how strongly the control moves the error, and $1/r$ is how readily we pay for control.
+There's the gain, $k = bP/r$, and the push has come out proportional to the error, which is the linear state feedback promised when we wrote down the cost. Each factor in the gain now has a reason: $P$ is what each unit of error will cost from here on, $b$ is how strongly the control moves the error, and $1/r$ is how readily we pay for control.
 
 One more fact pins down $P$. If we're on the best path, the cost-to-go is just the part of the bill still outstanding. Each second we pay $qx^2 + ru^2$ of it, so it has to shrink by exactly that much each second:
 
@@ -324,7 +367,7 @@ This holds for every $\mathbf{x}$. The matrix in brackets is symmetric, and a sy
 
 Put it next to the scalar version and you can see what turned into what: $2aP$ has become $A^\mathsf{T}P + PA$, and $b^2P^2/r$ has become $PBR^{-1}B^\mathsf{T}P$. The trouble is that it's now a quadratic equation in a whole $n\times n$ matrix, and there's no quadratic formula for that. For more than two states we let a computer solve it: the `lqr` functions of MATLAB and Python take $A$, $B$, $Q$ and $R$ and hand back $K$. The engineer's real work is choosing $Q$ and $R$.
 
-There's some small print. A finite cost has to exist, and that takes two conditions. The model must be [[controllability|controllable]], or at least every unstable mode of it must be, because a mode the input can't reach grows forever whatever we do. And every unstable mode must show up in the weighted states, because otherwise the cost can't see it growing and the regulator has no reason to stop it.
+There's some small print: two conditions have to hold before LQR can promise a stable loop. The model must be [[controllability|controllable]], or at least every unstable mode of it must be, because a mode the input can't reach grows forever whatever we do. And every unstable mode must show up in the weighted states, because otherwise the cost can't see it growing and the regulator has no reason to stop it.
 
 ## LQR on the test rocket
 
@@ -357,26 +400,6 @@ They gather near $-2$, the mirror image of the unstable open-loop pole at $+2$, 
 :::note
 For single-input state feedback with a perfect measurement of the state, LQR guarantees at least $60^\circ$ of [[phase-margin]] and a [[gain-margin]] from $\tfrac12$ to $\infty$. These guarantees disappear once a state estimator, a sampling delay or an unmodeled actuator lag is added, so the margins must still be checked on the real loop, as in [the TVC lesson](lesson:tvc-control).
 :::
-
-```problem
-id: expensive-control
-type: self
-level: 2
-prompts:
-  - |
-    A colleague tunes an LQR on an aerodynamically unstable rocket and keeps raising $R$ to save actuator wear, expecting the gains to go to zero. Explain in three or four sentences what actually happens, using the scalar result.
-  - |
-    In the scalar LQR, what happens to the gain and the closed-loop pole as the control weight $r \to \infty$, (a) for a stable plant ($a < 0$) and (b) for an unstable one ($a > 0$)? Explain why the two cases differ.
-rubric:
-  - The pole is $-\sqrt{a^2 + b^2 q/r}$, which tends to $-|a|$ as $r \to \infty$
-  - For a stable plant the gain tends to zero (doing nothing is already stable and costs nothing)
-  - For an unstable plant the gain tends to $2a/b$, not zero; the pole is mirrored to $-a$
-  - No finite cost exists unless the loop is stable, so LQR always stabilizes
-solution: |
-  Let $r \to \infty$ in the scalar result. The term $b^2q/r$ vanishes, so $\sqrt{a^2 + b^2 q/r} \to \sqrt{a^2} = |a|$. The pole tends to $-|a|$, and the gain $k = \big(a + \sqrt{a^2 + b^2q/r}\big)/b$ tends to $(a + |a|)/b$.
-
-  Here the two cases part company. For a stable plant ($a < 0$) we have $|a| = -a$, so $k \to 0$: the plant comes back to zero on its own, and control would only add cost. For an unstable plant ($a > 0$) we get $k \to 2a/b$ and a pole at $-a$, the mirror image of the unstable one. A gain below $a/b$ would leave the state growing, and a growing state makes the integral infinite, so even "infinitely expensive" control has to stabilize. Raising $R$ makes the controller gentler, but it never leaves the rocket uncontrolled.
-```
 
 ## Gain scheduling
 
@@ -433,26 +456,3 @@ solution: |
 - In general $K = R^{-1}B^\mathsf{T}P$, with $P$ from the algebraic Riccati equation, solved numerically.
 - A vehicle whose properties change is handled by designing at several flight conditions and scheduling the gains, typically dividing them by the control effectiveness.
 :::
-
-```problem
-id: place-pole-with-weights
-level: 3
-params:
-  a: {range: [1, 4], step: 0.5}
-  b: {range: [4, 16], step: 1}
-  lam: {range: [6, 20], step: 1}
-derived:
-  qr: (lam^2 - a^2) / b^2
-  k: (a + lam) / b
-prompt: |
-  An unstable mode obeys $\dot x = {{a}}\,x + {{b}}\,u$. You want the LQR closed-loop pole at $s = -{{lam}}\,\text{s}^{-1}$. What weight ratio $q/r$ should you use?
-answer: qr
-hints:
-  - The scalar LQR pole is at $-\sqrt{a^2 + b^2 q/r}$. Set its magnitude equal to the target and solve for $q/r$.
-solution: |
-  The scalar LQR pole is at $-\sqrt{a^2 + b^2 q/r}$, so we need $\sqrt{a^2 + b^2 q/r} = \lambda$. Square both sides, subtract $a^2$ and divide by $b^2$:
-
-  $$\frac{q}{r} = \frac{\lambda^2 - a^2}{b^2} = \frac{ {{lam}}^2 - {{a}}^2 }{ {{b}}^2 } = {{qr:3}}$$
-
-  The gain is then $k = (a + \lambda)/b = {{k:3}}$. In the scalar case, then, LQR and pole placement are the same design seen from two sides (as long as the pole you ask for lies to the left of $-a$, since $q/r$ can't be negative). With many states there are infinitely many gains, each placing the poles somewhere different, and the weights choose which one we get.
-```
