@@ -72,13 +72,17 @@ export class ScopeBuffer {
     this.count = Math.min(this.cap, this.count + 1);
   }
 
-  /** Points of one probe with t ≥ tFrom, oldest first; a sample whose interval held a spike adds its extremes at the same time. */
+  /**
+   * Points of one probe with t ≥ tFrom, oldest first. Where the signal went outside the line between two samples
+   * (a spike, a crest), the trace visits that extreme halfway between them; a plain slope stays a plain line.
+   */
   series(id: string, tFrom: number): [number, number][] {
     const a = this.vals.get(id);
     const lo = this.mins.get(id);
     const hi = this.maxs.get(id);
     const out: [number, number][] = [];
     if (!a) return out;
+    let from: [number, number] | undefined;
     for (let k = this.count; k >= 1; k--) {
       const i = (this.head - k + this.cap) % this.cap;
       const t = this.t[i]!;
@@ -87,13 +91,18 @@ export class ScopeBuffer {
       if (!Number.isFinite(v)) continue;
       const mn = lo?.[i] ?? v;
       const mx = hi?.[i] ?? v;
-      const tol = 1e-6 * (Math.abs(mx) + Math.abs(mn)) + 1e-15;
-      if (Number.isFinite(mn) && Number.isFinite(mx) && mx - mn > tol) {
-        // visit both extremes, ending nearer the actual value
-        if (Math.abs(mx - v) < Math.abs(mn - v)) out.push([t, mn], [t, mx]);
-        else out.push([t, mx], [t, mn]);
+      if (from && Number.isFinite(mn) && Number.isFinite(mx)) {
+        const tol = 1e-6 * (Math.abs(mx) + Math.abs(mn)) + 1e-15;
+        const mid = (from[0] + t) / 2;
+        const outside: [number, number][] = [];
+        if (mn < Math.min(from[1], v) - tol) outside.push([mid, mn]);
+        if (mx > Math.max(from[1], v) + tol) outside.push([mid, mx]);
+        // both: end with the one nearer the new value
+        if (outside.length === 2 && Math.abs(mn - v) < Math.abs(mx - v)) outside.reverse();
+        out.push(...outside);
       }
-      out.push([t, v]);
+      from = [t, v];
+      out.push(from);
     }
     return out;
   }

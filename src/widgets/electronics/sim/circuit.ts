@@ -7,7 +7,7 @@
 import { Engine, type Device } from "./engine";
 import { buildDevices, isPartType, LED_IMAX, measure, PARTS, paramOf, terminalsOf, type PartMeasure } from "./parts";
 import type { CircuitSpec, PartSpec, ProbeSpec, SimState } from "./types";
-import { formatLive } from "./units";
+import { formatLive, formatValue } from "./units";
 
 export interface SimMessage {
   level: "error" | "warn" | "info";
@@ -309,7 +309,7 @@ export class Simulation {
       if (p.nodes.some((n) => n !== 0 && (count[n] ?? 0) < 2)) dangling.push(p.spec.id);
     }
     if (dangling.length) {
-      messages.push({ level: "info", text: `Not connected at one or more terminals: ${dangling.slice(0, 6).join(", ")}${dangling.length > 6 ? " …" : ""}. Current only flows round a closed loop: in Edit mode, draw a wire from each red ring to another terminal.` });
+      messages.push({ level: "info", text: `Not connected at one or more terminals: ${dangling.slice(0, 6).join(", ")}${dangling.length > 6 ? " …" : ""}. Current only flows around a closed loop: in Edit mode, draw a wire from each red ring to another terminal.` });
     }
     // Islands not connected to ground through any part.
     if (this.hasGround || this.nodeCount > 1) {
@@ -491,7 +491,7 @@ export class Simulation {
           out.push({ level: "error", text: `${p.spec.id} is short-circuited: ${formatLive(i, "A")} would flow. A real source would overheat or blow a fuse. Put a resistor or a load in the current's path.` });
       } else if (t === "led") {
         const i = this.part(p.spec.id).i;
-        if (i > LED_IMAX) out.push({ level: "warn", text: `${p.spec.id} carries ${formatLive(i, "A")}, above its ${formatLive(LED_IMAX, "A")} rating: a real LED would burn out. Add more resistance.` });
+        if (i > LED_IMAX) out.push({ level: "warn", text: `${p.spec.id} carries ${formatLive(i, "A")}, above its ${formatValue(LED_IMAX, "A")} rating: a real LED would burn out. Add more resistance.` });
       }
     }
     return out;

@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
-import { C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg } from "../lib";
+import { C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, formatNumber } from "../lib";
 import {
   BATES,
   CORE_RADIUS,
@@ -13,6 +13,7 @@ import {
   webMax,
   type GrainKind,
 } from "./_prop3-grain";
+import { labelSpot } from "./_label-spot";
 
 const OPTIONS: { value: GrainKind; label: string }[] = [
   { value: "end", label: "End burner" },
@@ -61,7 +62,8 @@ export default function SolidGrainBurn({ grain = "tube" }: { grain?: GrainKind }
   const pNow = at(trace.t.slice(0, -1), trace.p.slice(0, -1), tNow);
   const fNow = at(trace.t.slice(0, -1), trace.F.slice(0, -1), tNow);
   const abNow = burnArea(kind, wNow);
-  const pMax = Math.max(...trace.p);
+  // From the largest area itself: the trace stops one step short of the last of it, and read 8.88 MPa for the tube's 8.90.
+  const pMax = P_REF * Math.pow((Math.max(...areaCurve.map((p) => p[1])) * 100) / trace.AbMean, 1 / (1 - n));
   const fMax = Math.max(...trace.F);
   const thrustPts = trace.t.map((t, i) => [t, trace.F[i]!] as [number, number]);
   const aMax = Math.max(...areaCurve.map((p) => p[1])) * 1.15;
@@ -73,20 +75,20 @@ export default function SolidGrainBurn({ grain = "tube" }: { grain?: GrainKind }
       title="Grain shape writes the thrust curve"
       caption={
         <>
-          Pick a grain and drag <strong>burn progress</strong> to watch the flame front (the bright edge) eat into the propellant. The top plot is pure
+          Pick a grain and drag <strong>burn progress</strong> to watch the flame front (the orange edge) eat into the propellant. The top plot is pure
           geometry; the bottom one is what the motor does. Then raise the pressure exponent <M>{"n"}</M>: the same area swings become much
           bigger pressure and thrust swings, because <M>{"p_c \\propto A_b^{1/(1-n)}"}</M>. Illustrative model: 80 mm case, throat sized for 5 MPa
-          at the grain's average burning area, constant <M>{"c^*"}</M> and <M>{"C_F"}</M>. The side section is drawn shorter than
-          true scale.
+          at the grain's average burning area, constant <M>{"c^*"}</M> and <M>{"C_F"}</M>, and a flame that goes out below 0.5 MPa. The
+          side section is drawn shorter than true scale.
         </>
       }
       readouts={
         <>
           <Readout label={<>Burning area <M>{"A_b"}</M></>} value={abNow / 100} unit="cm²" sig={3} />
-          <Readout label={<M>{"p_c"}</M>} value={pNow} unit="MPa" sig={3} tone={pMax > 1.6 * P_REF ? "warn" : "default"} />
+          <Readout label={<M>{"p_c"}</M>} value={pNow} unit="MPa" sig={3} tone={pNow > 1.6 * P_REF ? "warn" : "default"} />
           <Readout label="Thrust" value={Math.round(fNow)} unit="N" sig={4} tone="accent" />
           <Readout label="Peak pressure" value={pMax} unit="MPa" sig={3} tone={pMax > 1.6 * P_REF ? "warn" : "default"} />
-          <Readout label="Total impulse" value={`${Math.round(trace.It).toLocaleString("en-US")} N·s (${cls})`} />
+          <Readout label="Total impulse" value={`${formatNumber(Math.round(trace.It))} N·s (${cls})`} />
           <Readout label="Burn time" value={trace.tb} unit="s" sig={3} />
         </>
       }
@@ -100,7 +102,7 @@ export default function SolidGrainBurn({ grain = "tube" }: { grain?: GrainKind }
     >
       <GrainDrawing kind={kind} w={wNow} />
       <Plot
-        height={130}
+        height={150}
         hover={false}
         x={{ label: "Web burned w (mm)", domain: [0, webMax(kind)] }}
         y={{ label: "Burning area (cm²)", domain: [0, aMax], ticks: 4 }}
@@ -108,12 +110,29 @@ export default function SolidGrainBurn({ grain = "tube" }: { grain?: GrainKind }
         markers={[{ x: wNow, y: abNow / 100, color: C.accent }]}
       />
       <Plot
-        height={170}
+        height={180}
         x={{ label: "Time (s)", domain: [0, trace.tb * 1.04] }}
-        y={{ label: "Thrust (N)", domain: [0, fMax * 1.2], ticks: 4 }}
+        y={{ label: "Thrust (N)", domain: [0, fMax * 1.4], ticks: 4 }}
         series={[{ points: thrustPts, color: 1, fill: true }]}
-        markers={[{ x: tNow, y: fNow, label: `${Math.round(fNow)} N`, color: C.accent }]}
-        lines={[{ y: fAvg, label: `average ${Math.round(fAvg)} N`, color: C.faint, dashed: true }]}
+        markers={[{ x: tNow, y: fNow, color: C.accent }]}
+        lines={[{ y: fAvg, color: C.faint, dashed: true }]}
+        overlay={({ sx, sy, plot }) => {
+          const label = `${formatNumber(Math.round(fNow))} N`;
+          const X = sx(tNow);
+          const Y = sy(fNow);
+          const spot = labelSpot(X, Y, label.length * 7.5, plot, { curve: thrustPts.map(([t, F]) => [sx(t), sy(F)]), across: [sy(fAvg)] });
+          return (
+            <>
+              {/* In the headroom, which no curve reaches: on its own line it was struck through by the end of the burn. */}
+              <text x={plot.x + plot.w - 6} y={plot.y + 12} textAnchor="end" className="w-plot-note" fill={C.muted}>
+                {`dashed line: average, ${formatNumber(Math.round(fAvg))} N`}
+              </text>
+              <text x={X + spot.dx} y={Y + spot.dy} textAnchor={spot.dx > 0 ? "start" : "end"} className="w-marker-label">
+                {label}
+              </text>
+            </>
+          );
+        }}
       />
     </Figure>
   );
@@ -123,7 +142,7 @@ const SX = 2.4; // px per mm in the cross-section
 
 function GrainDrawing({ kind, w }: { kind: GrainKind; w: number }) {
   const W = 640;
-  const H = 230;
+  const H = 234;
   const cx = 112;
   const cy = 115;
   const R = R_CASE * SX;
@@ -137,10 +156,17 @@ function GrainDrawing({ kind, w }: { kind: GrainKind; w: number }) {
   if (kind === "end") {
     cross = (
       <>
-        <circle cx={cx} cy={cy} r={R} fill={prop} opacity={0.75} />
-        <Label x={cx} y={cy + 4} size={11} color={C.fg}>
-          solid: burns from the aft face
-        </Label>
+        <circle cx={cx} cy={cy} r={R} fill={w < GRAINS.end.length ? prop : burnt} opacity={0.75} />
+        {w < GRAINS.end.length && (
+          <>
+            <Label x={cx} y={cy - 8} size={11} color={C.fg}>
+              solid: burns only
+            </Label>
+            <Label x={cx} y={cy + 10} size={11} color={C.fg}>
+              from the aft face
+            </Label>
+          </>
+        )}
       </>
     );
   } else if (kind === "star") {
@@ -160,7 +186,7 @@ function GrainDrawing({ kind, w }: { kind: GrainKind; w: number }) {
     cross = (
       <>
         <circle cx={cx} cy={cy} r={R} fill={prop} opacity={0.75} />
-        <circle cx={cx} cy={cy} r={r + 1.5} fill={front} />
+        <circle cx={cx} cy={cy} r={Math.min(R, r + 1.5)} fill={front} />
         <circle cx={cx} cy={cy} r={r} fill={burnt} />
       </>
     );
@@ -236,7 +262,7 @@ function GrainDrawing({ kind, w }: { kind: GrainKind; w: number }) {
       </defs>
       {cross}
       <circle cx={cx} cy={cy} r={R} fill="none" stroke={C.fg} strokeWidth={2} />
-      <Label x={cx} y={H - 6} size={11} color={C.faint}>
+      <Label x={cx} y={H - 10} size={11} color={C.faint}>
         cross-section
       </Label>
       <rect x={xs} y={top} width={len} height={bot - top} fill={C.surface2} />
@@ -249,10 +275,10 @@ function GrainDrawing({ kind, w }: { kind: GrainKind; w: number }) {
         stroke={C.fg}
         strokeWidth={2}
       />
-      <Label x={xs + len / 2} y={H - 22} size={11} color={C.faint}>
+      <Label x={xs + len / 2} y={H - 26} size={11} color={C.faint}>
         {`side section: ${sideNote}`}
       </Label>
-      <Label x={xs + len / 2} y={H - 6} size={11} color={C.faint}>
+      <Label x={xs + len / 2} y={H - 10} size={11} color={C.faint}>
         {`${GRAINS[kind].label}: ${GRAINS[kind].note}`}
       </Label>
     </Svg>

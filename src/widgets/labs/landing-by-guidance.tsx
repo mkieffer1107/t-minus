@@ -29,20 +29,26 @@ export default function LandingByGuidance({ tgo: tgo0 = 15 }: { tgo?: number }) 
   }, [earned, lab]);
 
   const pb = usePlayback({ duration: run.tEnd, speed: 2 });
+  // a new flight is shown landed, like the first one, not stopped where the last replay ended
+  const { reset } = pb;
+  useEffect(() => reset(), [reset, T, pid]);
   const tNow = pb.t > 0 ? pb.t : run.tEnd;
   const idx = run.t.findIndex((t) => t >= tNow - 1e-9);
   const iNow = idx < 0 ? run.t.length - 1 : idx;
 
-  // scene scale: fit start and pad, keep aspect 1:1
-  const span = Math.max(Math.abs(s0.x) + 60, s0.z * 1.15, ...plan.x.map((x) => Math.abs(x) + 30), ...run.x.map((x) => Math.abs(x) + 30));
-  const sc = Math.min((W - 60) / (span * 1.3), (H - 50) / (Math.max(s0.z, ...run.z, ...plan.z) * 1.1 + 10));
-  const X = (x: number) => W * 0.62 + x * sc;
-  const Z = (z: number) => H - 26 - Math.max(-30, z) * sc;
+  // scene scale: both paths fit on either side of the pad (a flight that overshoots can come down 560 m past it), aspect 1:1
+  const PAD_X = W * 0.62;
+  const left = 30 - Math.min(s0.x, ...run.x, ...plan.x);
+  const right = 30 + Math.max(0, ...run.x, ...plan.x);
+  const sc = Math.min(PAD_X / left, (W - PAD_X) / right, (H - 50) / (Math.max(s0.z, ...run.z, ...plan.z) * 1.1 + 10));
+  const X = (x: number) => PAD_X + x * sc;
+  const Z = (z: number) => H - 30 - Math.max(-30, z) * sc;
 
   const segs = useMemo(() => {
-    const out: { d: string; sat: boolean }[] = [];
+    const out: { d: string; sat: boolean | "off" }[] = [];
     for (let i = 1; i < run.t.length; i++) {
-      const sat = run.sat[i - 1]!;
+      // once t_go has run out the engine is off, and there is nothing left for a limit to clip
+      const sat = run.t[i - 1]! >= T - 1e-9 ? "off" : run.sat[i - 1]!;
       const d = `M${X(run.x[i - 1]!).toFixed(1)},${Z(run.z[i - 1]!).toFixed(1)}L${X(run.x[i]!).toFixed(1)},${Z(run.z[i]!).toFixed(1)}`;
       const last = out[out.length - 1];
       if (last && last.sat === sat) last.d += d.replace(/^M[^L]+/, "");
@@ -66,15 +72,18 @@ export default function LandingByGuidance({ tgo: tgo0 = 15 }: { tgo?: number }) 
   // what the law asked for along the flight actually flown (engine on), and what the engine gave
   const on = run.t.map((t) => t < T - 1e-9);
   const thrC = run.t.flatMap((t, i) => (on[i] ? [[t, Math.min(200, run.throttleCmd[i]! * 100)] as [number, number]] : []));
+  const thrTop = Math.max(...thrC.map((p) => p[1]));
   const tilA = run.t.map((t, i) => [t, run.tilt[i]!] as [number, number]);
   const tilC = run.t.flatMap((t, i) => (on[i] ? [[t, Math.max(-90, Math.min(90, run.tiltCmd[i]!))] as [number, number]] : []));
+  const tilTop = Math.max(...tilC.map((p) => Math.abs(p[1])));
+  const tilMax = tilTop > 60 ? 95 : 65;
   const planUnder = Math.min(...plan.z) < -0.5;
   const miss = Math.abs(run.xEnd);
   const spd = Math.hypot(run.vxEnd, run.vzEnd);
   const verdict = ok
     ? { text: `Landed ${formatNumber(miss, ".1f")} m off at ${formatNumber(spd, ".1f")} m/s`, tone: "good" as const }
     : run.touched
-      ? { text: `Hit ${formatNumber(miss, "int")} m off at ${formatNumber(spd, ".1f")} m/s`, tone: "bad" as const }
+      ? { text: `Hit ${formatNumber(miss, miss < 10 ? ".1f" : "int")} m off at ${formatNumber(spd, ".1f")} m/s`, tone: "bad" as const }
       : { text: "Never reached the ground", tone: "bad" as const };
   const tiltNow = (run.tilt[iNow]! * Math.PI) / 180;
 
@@ -85,8 +94,9 @@ export default function LandingByGuidance({ tgo: tgo0 = 15 }: { tgo?: number }) 
         <>
           The law <M>{"\\mathbf a = 6(\\mathbf r_t-\\mathbf r)/t_{go}^2-(4\\mathbf v+2\\mathbf v_t)/t_{go}-\\mathbf g"}</M> is recomputed every
           step from the real state. The dashed path is what it would fly with no engine limits; in the plots the dashed line is what it asks for
-          along the real flight. Red segments and arrows mark where the test rocket's 40–100 % throttle or 30° tilt limit clips the command. Shorten <M>{"t_{go}"}</M> until it fails; from the Late divert start, lengthen it until the plan dives below the ground, and find
-          the window in between. Landing: within {LAND_2D.miss} m at under {LAND_2D.speed} m/s.
+          along the real flight. Red segments and arrows mark where the test rocket's 40–100% throttle or 30° tilt limit clips the command;
+          gray is free fall, once <M>{"t_{go}"}</M> has run out and the engine is off. Shorten <M>{"t_{go}"}</M> until it fails; from the
+          Late divert start, lengthen it until the plan dives below the ground, and find the window in between. Landing: within {LAND_2D.miss} m at under {LAND_2D.speed} m/s.
         </>
       }
       readouts={
@@ -94,7 +104,7 @@ export default function LandingByGuidance({ tgo: tgo0 = 15 }: { tgo?: number }) 
           <Readout label="Outcome" value={verdict.text} tone={verdict.tone} />
           <Readout label="Propellant (limits on)" value={run.prop} unit="kg" sig={3} tone="accent" />
           <Readout label="Plan without limits" value={planUnder ? "goes underground" : plan.prop} unit={planUnder ? undefined : "kg"} sig={3} tone={planUnder ? "warn" : "default"} />
-          <Readout label="Time saturated" value={`${Math.round(run.satFrac * 100)} %`} tone={run.satFrac > 0.3 ? "warn" : "default"} />
+          <Readout label="Time saturated" value={`${Math.round(run.satFrac * 100)}%`} tone={run.satFrac > 0.3 ? "warn" : "default"} />
         </>
       }
       controls={
@@ -110,12 +120,12 @@ export default function LandingByGuidance({ tgo: tgo0 = 15 }: { tgo?: number }) 
         <rect x={0} y={Z(0)} width={W} height={H - Z(0)} fill={C.surface2} />
         <line x1={0} y1={Z(0)} x2={W} y2={Z(0)} stroke={C.muted} />
         <rect x={X(-LAND_2D.miss) - 4} y={Z(0) - 2} width={X(LAND_2D.miss) - X(-LAND_2D.miss) + 8} height={4} fill={C.accent2} />
-        <Label x={X(0)} y={Z(0) + 13} size={11}>
+        <Label x={X(0)} y={Z(0) + 17} size={11}>
           pad
         </Label>
         {showPlan && <path d={planPath} fill="none" stroke={C.faint} strokeDasharray="5 4" strokeWidth={1.4} />}
         {segs.map((s, i) => (
-          <path key={i} d={s.d} fill="none" stroke={s.sat ? C.bad : C.good} strokeWidth={2.2} />
+          <path key={i} d={s.d} fill="none" stroke={s.sat === "off" ? C.muted : s.sat ? C.bad : C.good} strokeWidth={2.2} />
         ))}
         {arrows}
         {!ok && run.touched && (
@@ -124,14 +134,14 @@ export default function LandingByGuidance({ tgo: tgo0 = 15 }: { tgo?: number }) 
             <line x1={X(run.xEnd) - 6} y1={Z(0) + 6} x2={X(run.xEnd) + 6} y2={Z(0) - 6} />
           </g>
         )}
-        <Booster x={X(run.x[iNow]!)} y={Z(run.z[iNow]!)} h={22} tilt={tiltNow} flame={run.throttle[iNow]! * 0.8} />
+        <Booster x={X(run.x[iNow]!)} y={Z(run.z[iNow]!)} h={22} tilt={tiltNow} flame={run.z[iNow]! > 0 ? run.throttle[iNow]! * 0.8 : 0} />
         <Label x={12} y={16} anchor="start" size={11}>
           {`Test rocket · start ${formatNumber(Math.abs(s0.x), "int")} m off, ${formatNumber(s0.z, "int")} m up · t = ${formatNumber(run.t[iNow]!, ".1f")} s`}
         </Label>
       </Svg>
       <PlotGrid>
         <div>
-          <PlotTitle>Throttle (%): what the law asks, and what the engine gives</PlotTitle>
+          <PlotTitle>{`Throttle (%)${thrTop >= 200 ? ", demand cut off at 200" : ""}`}</PlotTitle>
           <Plot
             height={180}
             series={[
@@ -139,12 +149,12 @@ export default function LandingByGuidance({ tgo: tgo0 = 15 }: { tgo?: number }) 
               { points: thrA, label: "achieved", color: 1 },
             ]}
             x={{ label: "t (s)" }}
-            y={{ domain: [0, Math.max(110, Math.min(200, Math.max(...thrC.map((p) => p[1])) + 10))] }}
+            y={{ domain: [0, Math.max(110, thrTop + 10)] }}
             bands={[{ y0: 40, y1: 100, color: 3 }]}
           />
         </div>
         <div>
-          <PlotTitle>Tilt from vertical (°)</PlotTitle>
+          <PlotTitle>{`Tilt from vertical (°)${tilTop >= 90 ? ", demand cut off at 90" : ""}`}</PlotTitle>
           <Plot
             height={180}
             series={[
@@ -152,7 +162,7 @@ export default function LandingByGuidance({ tgo: tgo0 = 15 }: { tgo?: number }) 
               { points: tilA, label: "achieved", color: 2 },
             ]}
             x={{ label: "t (s)" }}
-            y={{ domain: [-60, 60] }}
+            y={{ domain: [-tilMax, tilMax] }}
             bands={[{ y0: -30, y1: 30, color: 3 }]}
           />
         </div>

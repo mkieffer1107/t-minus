@@ -67,6 +67,23 @@ describe("imu-bench model", () => {
     expect(DT).toBeCloseTo(0.01, 12);
   });
 
+  test("however fast the board is swung, the gyro stays on its range and its integral follows the tilt", () => {
+    const r = rng(3);
+    const s = initialState(0);
+    let g = 0;
+    let truth = 0;
+    for (const deg of [90, -90, 60, 0]) {
+      s.target = (deg * Math.PI) / 180;
+      for (let k = 0; k < 2 * FS; k++) {
+        const smp = step(s, r);
+        expect(Math.abs(smp.gy)).toBeLessThan(32767);
+        g = integrateGyro(g, smp.gy, 0);
+        truth = smp.thetaTrue;
+      }
+      expect(Math.abs(g - truth)).toBeLessThan(0.5); // it used to lose 80° on a swing from +90° to −90°
+    }
+  });
+
   test("the board follows a target tilt", () => {
     const r = rng(1);
     const s = initialState(0);

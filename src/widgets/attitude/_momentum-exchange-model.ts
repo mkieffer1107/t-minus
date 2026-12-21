@@ -39,7 +39,7 @@ const QUIET = 1e-4; // |H| below this ends a dump
 export const DEG = Math.PI / 180;
 
 export interface State {
-  /** Body angle, rad (counterclockwise seen from above). */
+  /** Body angle, rad (the drawing turns clockwise, seen from above, as it grows). */
   theta: number;
   /** Body rate, rad/s. */
   omega: number;
@@ -55,9 +55,11 @@ export interface State {
   gas: number;
   /** Simulated time, s. */
   t: number;
-  /** When the current slew was commanded, s, and the time the lesson's formula gives for it. */
+  /** When the slew began, s, and how long it takes from then until the body holds still at its target. */
   slewFrom: number;
   slewPredicted: number;
+  /** When the last command came, s. */
+  commanded: number;
   /** Wheel angle relative to the body, rad (a drawing quantity). */
   spin: number;
 }
@@ -73,6 +75,7 @@ export const restState = (): State => ({
   t: 0,
   slewFrom: 0,
   slewPredicted: 0,
+  commanded: 0,
   spin: 0,
 });
 
@@ -144,8 +147,11 @@ export function atRest(s: State) {
   return !s.dumping && Math.abs(s.target - s.theta) < 2e-5 && Math.abs(s.omega) < 2e-6;
 }
 
+/** Longer than any slew takes, s. The longest, a full turn against three stored pushes, takes 5,029. */
+const LONGEST = 6000;
+
 /** Run the state forward until it rests (or a cap): the final pose, for reduced motion. */
-export function settle(s: State, cap = 4000) {
+export function settle(s: State, cap = LONGEST) {
   let t = 0;
   while (!atRest(s) && t < cap) {
     advance(s, 0.5);
@@ -157,22 +163,32 @@ export function settle(s: State, cap = 4000) {
   }
 }
 
-/** Command a new angle (rad), and record the slew time the lesson's formula predicts for it. */
-export function command(s: State, target: number) {
-  s.target = target;
-  const H = totalOf(s);
-  const predicted = slewTime(target - s.theta, H);
-  s.slewFrom = s.t;
-  s.slewPredicted = predicted ? predicted.t : Infinity;
+/** At the target and still. */
+const still = (s: State) => Math.abs(s.target - s.theta) <= 2e-4 && Math.abs(s.omega) <= 1e-5;
+
+/** Do something to the rig, and time the slew that follows by running a copy of it forward. */
+function disturb(s: State, change: () => void, begins = still(s)) {
+  if (begins) s.slewFrom = s.t;
+  change();
+  const c = { ...s };
+  while (!still(c) && c.t - s.t < LONGEST && (c.dumping || Math.abs(totalOf(c)) <= H_MAX)) advance(c, 0.1);
+  s.slewPredicted = still(c) ? c.t - s.slewFrom : Infinity;
 }
 
-/** A push by hand on the body: an external angular impulse, N·m·s. */
-export function push(s: State, impulse: number) {
-  s.omega += impulse / I_BODY;
+/** Command a new angle, rad. The commands of a slider being dragged, a few seconds apart at most, are one slew. */
+export function command(s: State, target: number) {
+  disturb(s, () => (s.target = target), still(s) || s.t - s.commanded > WARP);
+  s.commanded = s.t;
 }
+
+/** A push by hand on the body: an external angular impulse, N·m·s. In the middle of a slew the clock runs on. */
+export const push = (s: State, impulse: number) => disturb(s, () => (s.omega += impulse / I_BODY));
 
 export function startDump(s: State) {
-  if (Math.abs(totalOf(s)) >= QUIET) s.dumping = true;
+  if (Math.abs(totalOf(s)) < QUIET) return;
+  // Fired at rest it is no slew: the wheel holds the body still.
+  if (still(s)) s.dumping = true;
+  else disturb(s, () => (s.dumping = true));
 }
 
 /** Propellant a dump of momentum H costs, kg: m = H / (l · Isp · g0). */
@@ -186,6 +202,5 @@ export function phaseOf(s: State): Phase {
   const H = totalOf(s);
   if (Math.abs(H) > H_MAX + 1e-6) return "drifting";
   if (saturated(s) && Math.abs(s.omega) > 1e-6) return "coasting";
-  if (Math.abs(s.target - s.theta) > 2e-4 || Math.abs(s.omega) > 1e-5) return "slewing";
-  return "holding";
+  return still(s) ? "holding" : "slewing";
 }

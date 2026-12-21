@@ -265,7 +265,7 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
         <Label x={12} y={H - 14} anchor="start" size={11} mono color={C.faint}>
           {`v∞ ${formatNumber(HOH.vinfDep / 1000, ".2f")} km/s · ${Math.round(HOH.tof / DAY)} days · φ ${formatNumber(HOH.phase * DEG, ".1f")}° · arrival v∞ ${formatNumber(HOH.vinfArr / 1000, ".2f")} km/s`}
         </Label>
-        <Label x={W - 12} y={16} anchor="end" size={11} mono color={C.faint}>{`day ${Math.round(day + (launched ? tau : 0))}`}</Label>
+        <Label x={W - 12} y={16} anchor="end" size={11} mono color={C.faint}>{`day ${formatNumber(Math.round(day + (launched ? tau : 0)), "int")}`}</Label>
       </Svg>
       {scan && (
         <Plot

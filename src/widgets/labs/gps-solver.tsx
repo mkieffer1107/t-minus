@@ -383,7 +383,7 @@ export default function GpsSolver({ view = "all", sats: n0 = 6, noise: noise0 = 
   const caption = view === "iterate"
     ? <>Press <b>Step</b> to take one Gauss–Newton update from the center of the Earth. Watch the residuals and the position error collapse by orders of magnitude, then switch off <b>Solve for clock bias</b> and solve again.</>
     : view === "geometry"
-    ? <>Drag satellites on the sky plot. Spread them out (some low all round, one high) to push GDOP below {LOW_DOP}; bunch them into one patch of sky to push it above {HIGH_DOP} (with four satellites that takes only three drags). Each matrix row is minus the unit vector to a satellite, then a 1 for the clock.</>
+    ? <>Drag satellites on the sky plot. Spread them out (some low all around, one high) to push GDOP below {LOW_DOP}; bunch them into one patch of sky to push it above {HIGH_DOP} (with four satellites that's three drags at most). Each matrix row is minus the unit vector to a satellite, then a 1 for the clock.</>
     : view === "montecarlo"
     ? <>Each dot is a complete fix from pseudoranges with fresh noise of σ per satellite. The dashed ellipse is the prediction σ²(HᵀH)⁻¹; the solid one is measured from the dots. Drag satellites, then compare.</>
     : <>Drag satellites on the sky; step the solver; read the geometry matrix and the DOPs; compare the Monte-Carlo scatter with σ·HDOP. Units: km, with the clock bias as the range c·b.</>;

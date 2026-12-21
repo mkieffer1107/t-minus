@@ -72,7 +72,9 @@ describe("format", () => {
     expect(formatNumber(311)).toBe("311");
     expect(formatNumber(3.14159)).toBe("3.142");
     expect(formatNumber(0.5)).toBe("0.5");
-    expect(formatNumber(7812.4567)).toBe("7812");
+    expect(formatNumber(7812.4567)).toBe("7,812");
+    expect(formatNumber(5000)).toBe("5,000");
+    expect(formatNumber(999.6, "3")).toBe("1,000");
     expect(formatNumber(12345.678)).toBe("12,350");
     expect(formatNumber(-0.00042)).toBe("−4.2 × 10⁻⁴");
     expect(formatNumber(3.986e14)).toBe("3.986 × 10¹⁴");
@@ -86,7 +88,7 @@ describe("format", () => {
   test("specs", () => {
     expect(formatNumber(3.14159, "3")).toBe("3.14");
     expect(formatNumber(2, "3")).toBe("2.00");
-    expect(formatNumber(1234.5, ".1f")).toBe("1234.5");
+    expect(formatNumber(1234.5, ".1f")).toBe("1,234.5");
     expect(formatNumber(0.000123, "e2", { math: true })).toBe("1.23 \\times 10^{-4}");
     expect(formatNumber(99.6, "int")).toBe("100");
     expect(formatNumber(9.996, "3")).toBe("10.0");

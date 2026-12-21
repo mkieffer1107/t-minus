@@ -64,12 +64,12 @@ export default function FreeBodyRocket({
 
   const [ex, ey] = at(-TAIL - 3);
   const [tx, ty] = at(-TAIL - 3 - thrust * FS);
-  // Labels sit clear of their arrows: above the arrow when it is nearly level, beyond its end when steep.
+  // Labels sit clear of their arrows and of the rocket: above the arrow's head when it is nearly level, beside its foot when steep.
   const level = angle < 45;
-  const [tlx, tly] = level ? at(-TAIL - 3 - (thrust * FS) / 2, -(10 + 50 * sin)) : at(-TAIL - 3 - thrust * FS - 13);
+  const [tlx, tly] = level ? [ex - 8, ey - 13] : [tx - 8, ty - 2];
   const [nx, ny] = at(HALF + 3);
   const [dx, dy] = at(HALF + 3 + drag * FS * DRAG_ZOOM);
-  const [dlx, dly] = at(HALF + 3 + (drag * FS * DRAG_ZOOM) / 2, -12);
+  const [dlx, dly] = angle < 20 ? [nx - 4, dy - 13] : at(HALF + 3 + (drag * FS * DRAG_ZOOM) / 2, -12);
   const wy = OY + weight * FS;
   const tilted = angle >= 3 && angle <= 87;
   const [cax, cay] = at(-gravityAlong * FS);
@@ -82,8 +82,11 @@ export default function FreeBodyRocket({
   // Scale for the inset: 5 px per m/s², shrunk as a whole if the arrow would leave the panel.
   const aScale = aMag * AS > A_CAP ? A_CAP / aMag : AS;
   const capped = aScale < AS;
-  // Put the magnitude under the origin, unless the arrow itself points down there.
-  const ly = accY * aScale > 24 ? AY - 30 : AY + 46;
+  // Put the magnitude under the origin (and under the tip of the component across the path), unless the arrow itself
+  // points down there. Above the origin, a steep path line would run through it: then it goes to the left.
+  const above = accY * aScale > 24;
+  const ly = above ? AY - 30 : AY + Math.max(46, aAcross * py * aScale + 16);
+  const lyLeft = above && angle > 25;
 
   const share = (v: number) => `${Math.round((v / thrust) * 100)}%`;
 
@@ -128,8 +131,8 @@ export default function FreeBodyRocket({
         <line x1={OX} y1={OY} x2={OX + 64} y2={OY} stroke={C.faint} strokeWidth={1} strokeDasharray="3 4" />
         {angle >= 8 && <path d={arcPath(OX, OY, 30, 0, angle * DEG)} fill="none" stroke={C.faint} strokeWidth={1.1} />}
         <Label
-          x={OX + 60 * Math.cos((angle * DEG) / 2) + 8}
-          y={angle < 15 ? OY + 20 : OY - 60 * Math.sin((angle * DEG) / 2)}
+          x={angle < 45 ? OX + 100 : OX + 60 * Math.cos((angle * DEG) / 2) + 8}
+          y={angle < 18 ? OY + 20 : angle < 45 ? OY - 14 : OY - 60 * Math.sin((angle * DEG) / 2)}
           size={11}
           color={C.faint}
         >
@@ -151,27 +154,27 @@ export default function FreeBodyRocket({
             <line x1={cax} y1={cay} x2={OX} y2={wy} stroke={C.s2} strokeWidth={0.9} strokeDasharray="2 3" />
             <line x1={cpx} y1={cpy} x2={OX} y2={wy} stroke={C.s2} strokeWidth={0.9} strokeDasharray="2 3" />
             {weight * cos * FS > 26 && (
-              <Label x={cpx + px * 12 + 14} y={cpy + py * 12} size={10.5} color={C.s2}>
+              <Label x={cpx + 8} y={cpy - 2} anchor="start" size={10.5} color={C.s2}>
                 mg cos γ
               </Label>
             )}
           </g>
         )}
         <Arrow x1={OX} y1={OY} x2={OX} y2={wy} color={2} width={2.6} />
-        <Label x={angle > 80 ? OX - 9 : OX + 9} y={angle > 80 ? wy + 13 : wy + 16} anchor={angle > 80 ? "end" : "start"} size={11.5} color={C.s2} bold>
+        <Label x={angle > 80 ? OX - 14 - TAIL * cos : OX + 9} y={angle > 80 ? wy + 13 : wy + 16} anchor={angle > 80 ? "end" : "start"} size={11.5} color={C.s2} bold>
           {`weight ${kN(weight)}`}
         </Label>
         <circle cx={OX} cy={OY} r={3.6} fill={C.fg} stroke={C.surface} strokeWidth={1.2} />
 
         {/* thrust pushes on the tail; drag pushes on the nose */}
         <Arrow x1={tx} y1={ty} x2={ex} y2={ey} color={1} width={3} head={11} />
-        <Label x={tlx} y={level ? tly : tly + 6} anchor={level ? "middle" : "end"} size={11.5} color={C.s1} bold>
+        <Label x={tlx} y={tly} anchor="end" size={11.5} color={C.s1} bold>
           {`thrust ${kN(thrust)}`}
         </Label>
         {drag > 0 && (
           <>
             <Arrow x1={dx} y1={dy} x2={nx} y2={ny} color={6} width={2.4} head={8} />
-            <Label x={dlx} y={dly} anchor={angle < 20 ? "middle" : "end"} size={11} color={C.s6} bold>
+            <Label x={dlx} y={dly} anchor={angle < 20 ? "start" : "end"} size={11} color={C.s6} bold>
               {`drag ${kN(drag)} (drawn ×${DRAG_ZOOM})`}
             </Label>
           </>
@@ -193,7 +196,7 @@ export default function FreeBodyRocket({
         )}
         <Arrow x1={AX} y1={AY} x2={AX + accX * aScale} y2={AY + accY * aScale} color={3} width={3} head={11} />
         <circle cx={AX} cy={AY} r={3.6} fill={C.fg} stroke={C.surface} strokeWidth={1.2} />
-        <Label x={AX} y={ly} size={12} color={C.s3} mono bold>
+        <Label x={lyLeft ? AX - 8 : AX} y={ly} anchor={lyLeft ? "end" : "middle"} size={12} color={C.s3} mono bold>
           {`${aMag.toFixed(1)} m/s²`}
         </Label>
         {capped && (

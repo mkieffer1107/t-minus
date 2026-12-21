@@ -15,7 +15,7 @@ const circuit: CircuitSpec = {
     { id: "RG", type: "resistor", x: 3, y: 4, value: 100 },
     { id: "S2", type: "switch", x: 6, y: 4, rot: 90, closed: false },
     { id: "RPD", type: "resistor", x: 6, y: 6, rot: 90, value: 100e3, flip: true },
-    { id: "CG", type: "capacitor", x: 8, y: 4, rot: 90, value: 2e-9, label: "2 nF gate" },
+    { id: "CG", type: "capacitor", x: 8, y: 4, rot: 90, value: 2e-9 },
     { id: "Q1", type: "nmos", x: 9, y: 4, value: 1.5, kp: 2 },
     { id: "RV", type: "resistor", x: 11, y: 1, rot: 90, value: 24, label: "valve 24 Ω" },
     { id: "VBAT", type: "rail", x: 11, y: 1, value: 12 },

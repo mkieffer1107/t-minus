@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { C, DEG, Figure, M, PlayControls, Plot, Readout, Segmented, Slider, Svg, Toggle, clamp, usePlayback } from "../lib";
-import { Q_IDENTITY, col, mv, quatFromAxisAngle, quatToMat, rigidStep, scale, type Quat, type RigidState, type V3 } from "./_rot3d";
+import { Q_IDENTITY, col, dot, mv, quatFromAxisAngle, quatToMat, rigidStep, scale, type Quat, type RigidState, type V3 } from "./_rot3d";
 import { arrow3, boxModel, makeView, place, renderScene, useOrbit, type Item } from "./_scene3d";
 
 /**
@@ -81,19 +81,30 @@ export default function TumblingBox({ axis: axis0 = 1, nudge: nudge0 = 1 }: { ax
   const flipsSoFar = sim.flips.filter((t) => t <= playback.t).length;
   const s = stability(axis);
 
-  const view = makeView({ az: orbit.cam.az, el: orbit.cam.el, cx: 330, cy: 158, scale: 92, dist: 9 });
+  const view = makeView({ az: orbit.cam.az, el: orbit.cam.el, cx: 330, cy: 167, scale: 92, dist: 9 });
   const items: Item[] = [];
   // Angular momentum is fixed in space; angular velocity is not.
   const Lworld = mv(R, Lbody);
   const wWorld = mv(R, frame.w);
   // L, ω and the spin axis start out aligned, so nudge their labels sideways to keep them apart.
   const nudgeLabel = (list: Item[], dx: number): Item[] => list.map((it) => (it.t === "text" ? { ...it, dx } : it));
-  items.push(...nudgeLabel(arrow3([0, 0, 0], scale(Lworld, 1.55 / sim.L0), C.fg, { width: 2, label: "L", n: 12 }), -13));
-  items.push(...nudgeLabel(arrow3([0, 0, 0], scale(wWorld, 1.3 / OMEGA), C.accent2, { width: 2, label: "ω", n: 12 }), 13));
+  // An arrow from the center is drawn from where it leaves the box; where arrows coincide the shorter one is in front.
+  const skin = (tip: V3): V3 => scale(tip, Math.min(...([0, 1, 2] as const).map((k) => HALF[k] / Math.max(1e-9, Math.abs(dot(tip, col(R, k)))))));
+  const Ltip = scale(Lworld, 1.55 / sim.L0);
+  const wTip = scale(wWorld, 1.3 / OMEGA);
+  items.push(...nudgeLabel(arrow3(skin(Ltip), Ltip, C.fg, { width: 2, label: "L", n: 12 }), -13));
+  const wLeft = view.project(wTip).x < view.project(Ltip).x - 8;
+  items.push(...nudgeLabel(arrow3(skin(wTip), wTip, C.accent2, { width: 2, label: "ω", n: 12, bias: 0.05 }), wLeft ? -13 : 13));
   items.push(...place(MODEL, R, FACE_COLORS, { stroke: C.surface, strokeWidth: 1 }));
   for (const k of [0, 1, 2] as const) {
     const d = col(R, k);
-    items.push(...arrow3(scale(d, HALF[k]), scale(d, HALF[k] + 0.55), AXIS_COLOR[k], { width: 2.4, label: `${k + 1}`, n: 4 }));
+    items.push(...arrow3(scale(d, HALF[k]), scale(d, HALF[k] + 0.55), AXIS_COLOR[k], { width: 2.4, n: 4, bias: 0.1 }));
+    // The number goes behind the box with its arrow (on a face it would seem to name that face). The spin axis starts
+    // out along L and ω, so its number sits beside the arrow, on the side away from L.
+    const spin = k === axis;
+    const [o, a, l] = [view.project([0, 0, 0]), view.project(d), view.project(Ltip)];
+    const side = (a.x - o.x) * (l.y - o.y) > (a.y - o.y) * (l.x - o.x) ? -13 : 13;
+    items.push({ t: "text", at: scale(d, HALF[k] + (spin ? 0.45 : 0.71)), text: `${k + 1}`, color: AXIS_COLOR[k], size: 13, bold: true, side: spin ? side : 0, bias: -50 });
   }
 
   const lineUp = playback.t > 0 ? [{ x: playback.t, color: C.faint }] : [];
@@ -104,7 +115,7 @@ export default function TumblingBox({ axis: axis0 = 1, nudge: nudge0 = 1 }: { ax
       title="Spin a box about each of its three axes"
       caption={
         <>
-          The box is thrown spinning about one principal axis, tilted off it by the nudge. <strong>Press play for each axis in turn.</strong> About
+          The box is thrown spinning about one principal axis, tilted off it by the nudge. <strong>Press Throw for each axis in turn.</strong> About
           the axes of least and greatest inertia the spin only wobbles. About the middle one, <M>{"\\omega_2"}</M> (green) collapses and reverses:
           the box flips, then flips back, forever, while <M>{"\\mathbf L"}</M> never moves. Make the nudge smaller: the flip is delayed, not
           prevented.
@@ -118,8 +129,8 @@ export default function TumblingBox({ axis: axis0 = 1, nudge: nudge0 = 1 }: { ax
             tone={stable ? "good" : "bad"}
           />
           <Readout label="Flips so far" value={`${flipsSoFar}`} tone={flipsSoFar > 0 ? "warn" : "default"} />
-          <Readout label="Kinetic energy" value={`${((100 * energy) / sim.T0).toFixed(2)} %`} />
-          <Readout label={<M>{"|\\mathbf L|"}</M>} value={`${((100 * Lmag) / sim.L0).toFixed(2)} %`} />
+          <Readout label="Kinetic energy" value={`${((100 * energy) / sim.T0).toFixed(2)}%`} />
+          <Readout label={<M>{"|\\mathbf L|"}</M>} value={`${((100 * Lmag) / sim.L0).toFixed(2)}%`} />
         </>
       }
       controls={

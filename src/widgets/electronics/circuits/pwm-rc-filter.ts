@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "Smoothing PWM with an RC filter",
   description:
-    "A 0–5 V, 490 Hz PWM signal (like an Arduino's analogWrite) drives R1 and C1. The output sits at about duty × 5 V with a sawtooth ripple on top. Raise R1 or C1 until the ripple read-out is below 50 mV peak-to-peak, then move the duty slider and watch how long the output now takes to follow.",
+    "A 0–5 V, 490 Hz PWM signal (like an Arduino's analogWrite) drives R1 and C1. The output sits at about duty × 5 V with a sawtooth ripple on top. Raise R1 or C1 until the ripple readout is below 50 mV peak-to-peak, then move the duty slider and watch how long the output now takes to follow.",
   width: 10,
   height: 7,
   timeScale: 0.05,
@@ -31,7 +31,8 @@ const circuit: CircuitSpec = {
   scope: { traces: ["vin", "vout"], window: 0.01 },
   controls: [
     { part: "V1", param: "duty", label: "Duty cycle", min: 0, max: 1 },
-    { part: "R1", label: "R", min: 100, max: 100e3, log: true },
+    // with C at its least, RC is still over two time steps: shorter than that and the ripple reads more than the pulses' 5 V
+    { part: "R1", label: "R", min: 470, max: 100e3, log: true },
     { part: "C1", label: "C", min: 100e-9, max: 100e-6, log: true },
   ],
   goals: [

@@ -45,20 +45,22 @@ export default function QuaternionRotation({
   const same = angle % 360;
 
   const scene = useMemo(() => {
-    const view = makeView({ az: orbit.cam.az, el: orbit.cam.el, up: [0, 0, -1], cx: 222, cy: 196, scale: 104, dist: 10 });
+    const view = makeView({ az: orbit.cam.az, el: orbit.cam.el, up: [0, 0, -1], cx: 222, cy: 188, scale: 96, dist: 10 });
     const items: Item[] = [];
     const ref: [V3, string][] = [
       [[1, 0, 0], "x"],
       [[0, 1, 0], "y"],
       [[0, 0, 1], "z"],
     ];
-    for (const [d, name] of ref) items.push(...arrow3([0, 0, 0], scale(d, 1.8), C.faint, { width: 1.3, label: name, size: 12, head: 7, opacity: 0.85, bold: false }));
+    for (const [d, name] of ref) items.push(...arrow3([0, 0, 0], scale(d, 1.72), C.faint, { width: 1.3, label: name, size: 12, head: 7, bold: false }));
 
     // The reference attitude, as a ghost.
     items.push(...place(MODEL, IDENTITY, GHOST, { opacity: 0.2 }));
     // The rotation axis.
     items.push(...line(scale(n, -1.7), [0, 0, 0], C.accent2, { width: 1.6, n: 10, dash: "5 4", opacity: 0.9 }));
-    items.push(...arrow3([0, 0, 0], scale(n, 1.7), C.accent2, { width: 2.6, label: "n", n: 10, head: 10 }));
+    // Along a reference axis the two arrows and their names would land on each other: draw this one in front, its name beside it.
+    const onAxis = Math.max(...n) > 0.97;
+    items.push(...arrow3([0, 0, 0], scale(n, 1.7), C.accent2, { width: 2.6, label: "n", n: 10, head: 10, side: onAxis ? 13 : 0, bias: onAxis ? 0.1 : 0 }));
     // Paths swept by the nose and by the belly fin.
     const shown = Math.min(angle, 360) * DEG;
     items.push(...sweep([1.15, 0, 0], n, shown, C.s1, { width: 1.5, opacity: 0.85, dash: "3 3" }));
@@ -91,7 +93,7 @@ export default function QuaternionRotation({
       }
       readouts={
         <>
-          <Readout label={<M>{"\\hat{\\mathbf n}"}</M>} value={`(${fx(n[0], 2)}, ${fx(n[1], 2)}, ${fx(n[2], 2)})`} tone="accent" />
+          <Readout label={<M>{"\\hat{\\mathbf n}"}</M>} value={`(${fx(n[0], 2)}, ${fx(n[1], 2)}, ${fx(n[2], 2)})`} />
           <Readout label={<M>{"\\cos(\\theta/2)"}</M>} value={fx(Math.cos(half), 3)} />
           <Readout label={<M>{"\\sin(\\theta/2)"}</M>} value={fx(Math.sin(half), 3)} />
           <Readout
@@ -138,7 +140,7 @@ export default function QuaternionRotation({
               </Label>
               {/* a signed bar: right of the centre line is positive */}
               <line x1={px + 90} x2={px + 190} y1={y} y2={y} stroke={C.grid} strokeWidth={6} strokeLinecap="round" />
-              <line x1={px + 140} x2={px + 140 + bar} y1={y} y2={y} stroke={color} strokeWidth={6} strokeLinecap="round" opacity={0.9} />
+              <line x1={px + 140} x2={px + 140 + bar} y1={y} y2={y} stroke={color} strokeWidth={6} opacity={0.9} />
               <line x1={px + 140} x2={px + 140} y1={y - 8} y2={y + 8} stroke={C.faint} strokeWidth={1} />
             </g>
           );

@@ -55,7 +55,8 @@ const ENGINE = { plate: [10, 14, 17], flange: [14, 17, 23.5], head: [17, 22, 21]
 const LUG = { s: 46, r: 44 };
 const PIVOT_T = 0.3; // where the actuator's upper bracket clamps the strut, from its top
 const LINE = { r: 64, pipe: 2.8, bellows: 4.4, fixed: 8, moving: -9, boss: 28 };
-const PLUMB = { journal: 30, plate: 1.4, radius: 21, pinX: 32.6, bob: 26 };
+/** The plumb line hangs against the protractor's face (journal + plate): in front of it, the slanted view would shift the reading. */
+const PLUMB = { journal: 30, plate: 1.4, radius: 21, pinX: 31.4, bob: 26 };
 
 export const EXIT_REACH = ENGINE.exit;
 
@@ -169,8 +170,8 @@ const BLAST_R = 36;
     const [x, y] = [70 * Math.cos(a), 70 * Math.sin(a)];
     svg += L(ringOnTop(x, y, 2.4, Z_FLOOR, P, 18), "lo") + dots([iso([x, y, Z_FLOOR], P)], "mid", 0.55);
   }
-  // Label plate near the front edge, with three rule lines that stand for its text.
-  const label: Plan = { x: 27, y: 39, w: 26, d: 10, r: 1.2 };
+  // Label plate near the front edge, clear of the base's screw at 45°, with three rule lines that stand for its text.
+  const label: Plan = { x: 27, y: 35.5, w: 26, d: 10, r: 1.2 };
   svg += S(slabOf(label, Z_FLOOR, 0.8, P, 4), "lo");
   svg += L(planOutline(insetPlan(label, 1.4), Z_FLOOR + 0.8, P, 4), "faint");
   const rule = (y: number, x0: number, x1: number) => L(lineOnTop([x0, y], [x1, y], Z_FLOOR + 0.8, P), "lo", true);

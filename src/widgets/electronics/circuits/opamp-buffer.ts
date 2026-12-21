@@ -29,7 +29,7 @@ const circuit: CircuitSpec = {
     [9, 4, 10, 4],
   ],
   probes: [
-    { id: "vdiv", label: "Vdiv", at: [4, 3] },
+    { id: "vdiv", label: "Vdiv", at: [3, 3] },
     { id: "vout", label: "Vout", at: [10, 5], tag: "sw" },
     { id: "il", label: "Load current", part: "RL", kind: "current" },
     { id: "iin", label: "Current into + input", part: "U1", kind: "current", terminal: "inp", hidden: true },

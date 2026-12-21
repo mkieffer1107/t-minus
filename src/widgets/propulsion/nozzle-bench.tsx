@@ -49,7 +49,7 @@ export default function NozzleBench({ Dt: Dt0 = DEFAULTS.Dt, eps: eps0 = DEFAULT
       title="Dimensioning a thrust chamber"
       caption={
         <>
-          The whole contour follows from three driving dimensions. Turn the area ratio and watch the caliper and the
+          The whole contour follows from three driving dimensions. Turn the expansion ratio and watch the caliper and the
           rule: doubling <M>{"\\varepsilon"}</M> from {fmtEps(from)} to {fmtEps(twice)} raises the vacuum <M>{"C_F"}</M> by
           only {gainCf.toFixed(1)}% but makes the bell {gainLength.toFixed(0)}% longer. A shorter bell turns more sharply
           out of the throat and leaves at a wider angle, so it loses more of its thrust to divergence (a 15° cone loses{" "}
@@ -69,7 +69,7 @@ export default function NozzleBench({ Dt: Dt0 = DEFAULTS.Dt, eps: eps0 = DEFAULT
       controls={
         <>
           <Slider label={<>Throat diameter <M>{"D_t"}</M></>} value={Dt} onChange={setDt} min={RANGES.Dt[0]} max={RANGES.Dt[1]} step={0.01} unit="m" format={(v) => v.toFixed(2)} />
-          <Slider label={<>Area ratio <M>{"\\varepsilon = A_e/A_t"}</M></>} value={eps} onChange={setEps} min={RANGES.eps[0]} max={RANGES.eps[1]} log format={fmtEps} />
+          <Slider label={<>Expansion ratio <M>{"\\varepsilon = A_e/A_t"}</M></>} value={eps} onChange={(v) => setEps(v < 10 ? Math.round(v * 10) / 10 : Math.round(v))} min={RANGES.eps[0]} max={RANGES.eps[1]} log format={fmtEps} />
           <Slider label="Bell length, % of a 15° cone" value={pct} onChange={setPct} min={RANGES.pct[0] * 100} max={RANGES.pct[1] * 100} step={1} unit="%" format={(v) => v.toFixed(0)} />
           <Segmented
             label="View"
@@ -88,7 +88,7 @@ export default function NozzleBench({ Dt: Dt0 = DEFAULTS.Dt, eps: eps0 = DEFAULT
   );
 }
 
-const fmtEps = (v: number) => (v < 10 ? v.toFixed(1) : v.toFixed(0));
+const fmtEps = (v: number) => (v < 10 ? v.toFixed(1) : String(Math.round(v * 10) / 10));
 
 /** Where each thumbwheel stands for a value of its dimension: up to one and a half turns over the range. */
 const TURNS = 3 * Math.PI;
@@ -128,7 +128,7 @@ function poseOf(s: Shown, cut: boolean, id: string, draft: boolean) {
 }
 
 const LABEL =
-  "A thrust chamber and bell nozzle turned from one piece, bolted by its injector flange to an angle plate on a surface plate. A vernier caliper stands across the exit lip, its base on the plate beside a steel rule whose zero is at the throat; a rider on the rule marks the length of a 15° cone with the same area ratio, and a ball gauge sits in the throat. Three thumbwheels on the front of the plate stand for the throat diameter, the area ratio and the bell length.";
+  "A thrust chamber and bell nozzle turned from one piece, bolted by its injector flange to an angle plate on a surface plate. A vernier caliper stands across the exit lip, its base on the plate beside a steel rule whose zero is at the throat; a rider on the rule marks the length of a 15° cone with the same expansion ratio, and a ball gauge sits in the throat. Three thumbwheels on the front of the plate stand for the throat diameter, the expansion ratio and the bell length.";
 
 function Bench({ target, cut }: { target: Params; cut: boolean }) {
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, "");

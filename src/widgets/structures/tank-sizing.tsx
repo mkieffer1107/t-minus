@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ControlRow, Figure, M, Plot, Readout, Segmented, Slider, formatNumber, logspace } from "../lib";
+import { C, ControlRow, Figure, M, Plot, Readout, Segmented, Slider, formatNumber, logspace } from "../lib";
 import { MATERIALS, fx, type MaterialId } from "./_materials";
 import { massPerPV, sizeCylinder, workingStress } from "./_struct1-tank";
 
@@ -23,7 +23,9 @@ export default function TankSizing({ material = "alli", pressure = 3.5, radius =
   const res = sizeCylinder(m, p, r, v);
   const sigma = workingStress(m);
   const pct = (100 * res.mass) / (RHO_PROP * v);
-  const thin = res.slenderness >= 10;
+  // One decimal near the limit, so that a wall just short of it does not read "10" beside "needs ≥ 10".
+  const slender = res.slenderness < 20 ? Math.round(res.slenderness * 10) / 10 : Math.round(res.slenderness);
+  const thin = slender >= 10;
 
   const curves = useMemo(() => {
     const ps = logspace(1, 400, 60);
@@ -39,16 +41,16 @@ export default function TankSizing({ material = "alli", pressure = 3.5, radius =
         <>
           Start at the Falcon 9 numbers (about 3.5 bar is an illustrative guess, not a published figure). Drag the <strong>radius</strong>: the wall
           thickness changes but the mass does not. Drag the <strong>pressure</strong> up to pressure-fed levels and watch the tank grow from a fraction
-          of a percent of its propellant to several percent. Wall only: domes, stiffeners and welds are ignored, and the real wall must also survive
+          of a percent of its propellant to a few percent. Wall only: domes, stiffeners and welds are ignored, and the real wall must also survive
           the loads of later lessons, so it is thicker than pressure alone demands.
         </>
       }
       readouts={
         <>
           <Readout label="Wall thickness t" value={fx(res.t * 1000, res.t < 0.01 ? 2 : 1)} unit="mm" tone="accent" />
-          <Readout label="Wall mass (cylinder)" value={Math.round(res.mass).toLocaleString("en-US")} unit="kg" tone="accent" />
+          <Readout label="Wall mass (cylinder)" value={formatNumber(res.mass, res.mass < 100 ? "3" : "int")} unit="kg" tone="accent" />
           <Readout label="Mass as % of propellant" value={fx(pct, pct < 10 ? 2 : 1)} unit="%" />
-          <Readout label={<><M>{"r/t"}</M> (thin-wall needs ≥ 10)</>} value={formatNumber(res.slenderness, "int")} tone={thin ? "good" : "warn"} />
+          <Readout label={<><M>{"r/t"}</M> (thin-wall needs ≥ 10)</>} value={formatNumber(slender, slender < 20 ? ".1f" : "int")} tone={thin ? "good" : "warn"} />
         </>
       }
       controls={
@@ -77,11 +79,18 @@ export default function TankSizing({ material = "alli", pressure = 3.5, radius =
           { points: curves.cyl, label: "Cylinder, 2 pV ρ/σ", color: m.color, width: 2.6 },
           { points: curves.sph, label: "Sphere, 1.5 pV ρ/σ", color: m.color, dashed: true, width: 1.8 },
         ]}
-        lines={[
-          { x: 3, label: "pump-fed tank ≈ 3 bar", dashed: true },
-          { x: 20, label: "pressure-fed tank ≈ 20 bar", dashed: true },
-        ]}
-        markers={[{ x: p, y: Math.max(0.03, pct), label: `${fx(pct, pct < 10 ? 2 : 1)} %`, color: m.color }]}
+        lines={[{ x: 3 }, { x: 20 }]}
+        // No label on the dot: it would lie on the line, and the third readout gives the same percentage.
+        markers={[{ x: p, y: Math.max(0.03, pct), color: m.color }]}
+        // The names of the two lines, each on two short rows: in one row they cross each other's lines on a phone.
+        overlay={({ sx, plot }) =>
+          ([[3, "pump-fed"], [20, "pressure-fed"]] as const).map(([bar, name]) => (
+            <text key={bar} className="w-plot-note" fill={C.faint}>
+              <tspan x={sx(bar) + 5} y={plot.y + 13}>{name}</tspan>
+              <tspan x={sx(bar) + 5} y={plot.y + 27}>{`≈ ${bar} bar`}</tspan>
+            </text>
+          ))
+        }
       />
     </Figure>
   );

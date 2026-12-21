@@ -37,6 +37,8 @@ export default function HammingSyndrome({ message = "1011" }: { message?: string
   const decoded = DATA_POS.map((p) => corrected[p - 1]);
   const nErr = flips.filter(Boolean).length;
   const ok = decoded.every((b, i) => b === data[i]);
+  /** Whether the bit the decoder changed was one the noise had flipped (with four flips it can be, and the word still wrong). */
+  const hit = syndrome > 0 && flips[syndrome - 1];
 
   // Wide: row titles in a left column. Narrow (phones): titles above each row, so the drawing can
   // keep a scale at which its text stays legible.
@@ -140,7 +142,7 @@ export default function HammingSyndrome({ message = "1011" }: { message?: string
         {CHECKS.map((ch, k) => (
           <g key={`c${k}`}>
             {narrow ? (
-              <Label x={G.x0} y={G.chk(k) - 14} anchor="start" size={12} color={checkVals[k] ? C.bad : C.good}>
+              <Label x={G.x0} y={G.chk(k) - 17} anchor="start" size={12} color={checkVals[k] ? C.bad : C.good}>
                 {`check ${ch.name}  →  s${["₁", "₂", "₄"][k]} = ${checkVals[k]}`}
               </Label>
             ) : (
@@ -163,11 +165,11 @@ export default function HammingSyndrome({ message = "1011" }: { message?: string
         {title(G.cor, "Corrected")}
         {corrected.map((b, i) => (
           <g key={`k${i}`}>
-            {box(cell(i), G.cor, b, C.surface, i + 1 === syndrome ? (ok ? C.good : C.bad) : C.grid)}
+            {box(cell(i), G.cor, b, C.surface, i + 1 === syndrome ? (hit ? C.good : C.bad) : C.grid)}
           </g>
         ))}
         {syndrome > 0 && (
-          <Label x={Math.min(Math.max(mid(syndrome - 1), 40), W - 40)} y={G.rep} size={11} color={ok ? C.good : C.bad}>{ok ? "repaired" : "wrongly flipped"}</Label>
+          <Label x={Math.min(Math.max(mid(syndrome - 1), 40), W - 40)} y={G.rep} size={11} color={hit ? C.good : C.bad}>{hit ? "repaired" : "wrongly flipped"}</Label>
         )}
       </Svg>
       </div>

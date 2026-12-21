@@ -58,9 +58,10 @@ function operatingPoint(vin: number, rb: number, rc: number, vcc: number) {
   return { vce, vbe, ic: Math.max(ic, 0), ib: Math.max(ib, 0) };
 }
 
+// The prefix changes where three figures round up to 1000: 999.8 Ω is "1.00 kΩ", not "1.00e+3 Ω".
 const fmtA = (a: number) =>
-  a >= 1e-3 ? `${(a * 1e3).toPrecision(3)} mA` : a >= 1e-6 ? `${(a * 1e6).toPrecision(3)} µA` : a >= 1e-9 ? `${(a * 1e9).toPrecision(3)} nA` : "≈ 0";
-const fmtOhm = (r: number) => (r >= 1e6 ? `${(r / 1e6).toPrecision(3)} MΩ` : r >= 1e3 ? `${(r / 1e3).toPrecision(3)} kΩ` : `${r.toPrecision(3)} Ω`);
+  a >= 0.9995e-3 ? `${(a * 1e3).toPrecision(3)} mA` : a >= 0.9995e-6 ? `${(a * 1e6).toPrecision(3)} µA` : a >= 1e-9 ? `${(a * 1e9).toPrecision(3)} nA` : "≈ 0";
+const fmtOhm = (r: number) => (r >= 0.9995e6 ? `${(r / 1e6).toPrecision(3)} MΩ` : r >= 999.5 ? `${(r / 1e3).toPrecision(3)} kΩ` : `${r.toPrecision(3)} Ω`);
 
 export default function BjtLoadLine({ vcc = 5 }: { vcc?: number }) {
   const [vin, setVin] = useState(1.5);
@@ -75,11 +76,13 @@ export default function BjtLoadLine({ vcc = 5 }: { vcc?: number }) {
     const fam = [0.2, 0.4, 0.6, 0.8, 1.0].map((k) => (k * imax) / BF);
     const curve = (ib: number) => {
       const pts: [number, number][] = [];
-      for (let j = 0; j <= 160; j++) {
-        const v = (vcc * 1.05 * j) / 160;
+      // Closely spaced near zero, where a hard-driven curve climbs through the whole plot within a few hundredths
+      // of a volt, and carried on past the top: it has to reach the dot in saturation too.
+      for (let j = 0; j <= 240; j++) {
+        const v = vcc * 1.05 * (j / 240) ** 2;
         const y = Math.max(0, icAtIb(ib, v) * 1e3);
-        if (y > ymax) break;
         pts.push([v, y]);
+        if (y > ymax) break;
       }
       return pts;
     };
@@ -109,8 +112,8 @@ export default function BjtLoadLine({ vcc = 5 }: { vcc?: number }) {
           <Readout label={<M>{"V_{CE}"}</M>} value={op.vce} unit="V" sig={3} tone={saturated ? "good" : "default"} />
           <Readout
             label="Power in Q"
-            value={p * 1e3}
-            unit="mW"
+            value={p < 1e-9 ? "≈ 0" : p * 1e3}
+            unit={p < 1e-9 ? undefined : "mW"}
             sig={3}
             tone={p > 0.5 * pmax ? "warn" : "default"}
           />

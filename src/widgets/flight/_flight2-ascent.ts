@@ -8,7 +8,9 @@
  *   v̇  = (F − D)/m − g sin γ
  *   v γ̇ = −(g − v²/r) cos γ
  *
- * The vehicle is a rounded two-stage Falcon-9-like launcher (public figures, approximate).
+ * The vehicle is a rounded two-stage Falcon-9-like launcher (public figures, approximate). Stage 1 is loaded with
+ * 370 t, not 411 t, and keeps 10 t at cutoff, standing in for the propellant a recovered booster holds back, so
+ * cutoff comes near the 2.3 km/s and 38° of a real flight.
  */
 import { DEG, G0, MU_EARTH, R_EARTH, clamp, rk4 } from "../lib";
 import { P0, stdAir } from "./_atmo";

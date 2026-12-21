@@ -66,6 +66,8 @@ const fade = (th: number) => {
 const satPoint = (theta: number, local: Point3) => add(satPin(theta), local);
 /** Fixed decimals with a real minus sign, and never "−0.0". */
 const fmt = (v: number, digits = 1) => formatNumber(v, `.${digits}f`);
+/** Fills a value out to a fixed number of characters with blanks, which are as wide as digits in the readouts' type. */
+const pad = (text: string, length: number) => text.padEnd(length, "\u00a0");
 
 interface Leg {
   points: Flat[];
@@ -100,6 +102,8 @@ const routeKey = (route: Route, handovers: number) => `${handovers}:${route.hops
 interface Shown {
   elevation: string;
   slant: string;
+  /** "Up + across + down", with the number of laser links crossed when there are any. */
+  parts: string;
   segments: string;
   total: string;
   handover: string;
@@ -108,15 +112,18 @@ interface Shown {
 }
 
 function shownOf(route: Route, gatewayKm: number): Shown {
-  const across = route.hops ? `${fmt(route.acrossMs)} (${Math.abs(route.hops)} hop${Math.abs(route.hops) > 1 ? "s" : ""})` : "0";
+  // The hops are counted in the label, not among the numbers, and every value has a fixed length. The readouts then
+  // keep their widths while the satellites move, and never wrap onto another row and push the page down.
+  const hops = route.hops ? ` (${Math.abs(route.hops)} hop${Math.abs(route.hops) > 1 ? "s" : ""})` : "";
   const sec = Math.max(0, Math.round(route.handoverIn));
   void gatewayKm;
   return {
     elevation: `${Math.round(route.elevation)}°`,
-    slant: `${Math.round(route.slant).toLocaleString("en-US")} km`,
-    segments: `${fmt(route.upMs)} + ${across} + ${fmt(route.downMs)} ms`,
+    slant: pad(`${Math.round(route.slant).toLocaleString("en-US")} km`, 8),
+    parts: `Up + across${hops} + down`,
+    segments: pad(`${fmt(route.upMs)} + ${fmt(route.acrossMs)} + ${fmt(route.downMs)} ms`, 19),
     total: `${fmt(route.totalMs)} ms`,
-    handover: sec >= 60 ? `${Math.floor(sec / 60)} min ${String(sec % 60).padStart(2, "0")} s` : `${sec} s`,
+    handover: pad(sec >= 60 ? `${Math.floor(sec / 60)} min ${String(sec % 60).padStart(2, "0")} s` : `${sec} s`, 10),
     fiber: `${fmt(route.fiberMs)} ms`,
     serving: route.serving,
   };
@@ -181,7 +188,7 @@ function ReadoutRow({ shown }: { shown: Shown }) {
     <>
       <Readout label="Elevation" value={shown.elevation} />
       <Readout label="Slant range" value={shown.slant} />
-      <Readout label="Up + across + down" value={shown.segments} />
+      <Readout label={shown.parts} value={shown.segments} />
       <Readout label="One way, total" value={shown.total} tone="accent" />
       <Readout label="Next handover" value={shown.handover} />
     </>
@@ -366,7 +373,7 @@ export default function NetworkModel() {
       if (s.sinceShown > 0.12 || calm) {
         s.sinceShown = 0;
         const next = shownOf(route, s.gateKm);
-        setShown((prev) => (prev.elevation === next.elevation && prev.segments === next.segments && prev.handover === next.handover && prev.slant === next.slant && Math.abs(prev.serving - next.serving) < 0.05 ? prev : next));
+        setShown((prev) => (prev.elevation === next.elevation && prev.segments === next.segments && prev.total === next.total && prev.fiber === next.fiber && prev.handover === next.handover && prev.slant === next.slant && Math.abs(prev.serving - next.serving) < 0.05 ? prev : next));
       }
       const settled = s.gateKm === s.gateTarget && aligned > 0.99999 && s.oldBeam === 0;
       return calm ? !settled : true;

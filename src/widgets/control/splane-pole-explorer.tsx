@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { C, Figure, M, Plot, Readout, Segmented, Slider, clamp, useSvgDrag } from "../lib";
 import { fx } from "./_ctrla-sim";
-import { PoleMark, SPlaneFrame, splaneGeom } from "./_ctrla-splane";
+import { Hold, PoleMark, SPlaneFrame, splaneGeom } from "./_ctrla-splane";
 
 /**
  * A complex pole pair  s = σ ± jω_d  dragged around the s-plane, with the response of
@@ -111,12 +111,12 @@ export default function SplanePoleExplorer({ sigma: sigma0 = -1, omega: omega0 =
           <Readout label={<M>{"\\omega_n = |s|"}</M>} value={fx(wn)} unit="rad/s" />
           <Readout label={<M>{"\\zeta = -\\sigma/\\omega_n"}</M>} value={fx(zeta)} tone={stable ? "default" : marginal ? "warn" : "bad"} />
           <Readout
-            label={stable ? <>Envelope <M>{"1/|\\sigma|"}</M></> : marginal ? "Envelope" : <>Doubles every <M>{"\\ln 2/\\sigma"}</M></>}
+            label={<Hold width="7.6rem">{stable ? <>Envelope <M>{"1/|\\sigma|"}</M></> : marginal ? "Envelope" : <>Doubles every <M>{"\\ln 2/\\sigma"}</M></>}</Hold>}
             value={marginal ? "constant" : stable ? fx(1 / -sigma) : fx(Math.LN2 / sigma)}
             unit={marginal ? undefined : "s"}
             tone={stable ? "good" : marginal ? "warn" : "bad"}
           />
-          <Readout label="Behavior" value={behaviour} tone={stable ? "good" : marginal ? "warn" : "bad"} />
+          <Readout label={<Hold width="13.5rem">Behavior</Hold>} value={behaviour} tone={stable ? "good" : marginal ? "warn" : "bad"} />
         </>
       }
       controls={

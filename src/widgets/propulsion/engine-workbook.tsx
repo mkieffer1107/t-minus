@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { C, Figure, Label, M, Readout, Segmented, Slider, Svg, clamp, useLab } from "../lib";
+import { C, Figure, Label, M, Readout, Segmented, Slider, Svg, clamp, formatNumber, useLab } from "../lib";
 import { METHALOX, sizeEngine, type EngineDesign } from "./_propb-chem";
 
 type Ref = "sl" | "vac";
@@ -12,10 +12,12 @@ const GOAL_ISP_SL = 330;
 
 function sepStatus(d: EngineDesign): { text: string; tone: "good" | "warn" | "bad" | "default" } {
   const r = d.peOverPa;
-  if (r < SEP_BAD) return { text: `separated (pₑ = ${r.toFixed(2)} pₐ)`, tone: "bad" };
-  if (r < SEP_WARN) return { text: `at risk of separating (pₑ = ${r.toFixed(2)} pₐ)`, tone: "warn" };
-  if (r > 1.5) return { text: `attached, underexpanded (pₑ = ${r.toFixed(2)} pₐ)`, tone: "good" };
-  return { text: `attached (pₑ = ${r.toFixed(2)} pₐ)`, tone: "good" };
+  // Kept on one line of a phone by spaces that do not break.
+  const ratio = `(pₑ = ${r.toFixed(2)} pₐ)`.replaceAll(" ", "\u00a0");
+  if (r < SEP_BAD) return { text: `separated ${ratio}`, tone: "bad" };
+  if (r < SEP_WARN) return { text: `at risk of separating ${ratio}`, tone: "warn" };
+  if (r > 1.5) return { text: `attached, underexpanded ${ratio}`, tone: "good" };
+  return { text: `attached ${ratio}`, tone: "good" };
 }
 
 /**
@@ -48,15 +50,15 @@ export default function EngineWorkbook({ thrust: thrust0 = 1000, pc: pc0 = 100, 
       title="Size a methalox engine"
       caption={
         <>
-          Set the thrust you need and where it is quoted, then choose <M>{"p_c"}</M>, O/F and <M>{"\\varepsilon"}</M>. The mixture ratio sets the gas
-          (<M>{"c^*"}</M>); the nozzle sets <M>{"C_F"}</M>; together they fix <M>{"I_{sp} = c^* C_F / g_0"}</M>, the mass flow and the throat. Watch the
+          Set the thrust you need and where it is quoted, then choose <M>{"p_c"}</M>, O/F and <M>{"\\varepsilon"}</M>. The mixture ratio sets the gas,
+          and with it <M>{"c^*"}</M>; the nozzle sets <M>{"C_F"}</M>; together they fix <M>{"I_{sp} = c^* C_F / g_0"}</M>, the mass flow and the throat. Watch the
           separation check as you enlarge <M>{"\\varepsilon"}</M> or lower <M>{"p_c"}</M>. Ideal values (constant effective γ, equilibrium <M>{"T_c"}</M> and <M>{"\\mathcal{M}"}</M> at about
           150 bar, full-flowing nozzle): real engines deliver roughly 92–98% of the <M>{"I_{sp}"}</M>.
         </>
       }
       readouts={
         <>
-          <Readout label="Chamber gas" value={`${Math.round(d.gas.Tc)} K · ${d.gas.M.toFixed(1)} g/mol · γ ${d.gas.gamma.toFixed(3)}`} />
+          <Readout label="Chamber gas" value={`${formatNumber(Math.round(d.gas.Tc), "int")} K · ${d.gas.M.toFixed(1)} g/mol · γ ${d.gas.gamma.toFixed(3)}`} />
           <Readout label={<M>{"c^*"}</M>} value={Math.round(d.gas.cStar)} unit="m/s" />
           <Readout label={<><M>{"C_F"}</M> SL / vac</>} value={`${slOk ? d.cfSl.toFixed(3) : "< 0"} / ${d.cfVac.toFixed(3)}`} />
           <Readout label={<><M>{"I_{sp}"}</M> SL / vac</>} value={`${slOk ? Math.round(d.ispSl) : "—"} / ${Math.round(d.ispVac)}`} unit="s" tone="accent" />
@@ -69,11 +71,11 @@ export default function EngineWorkbook({ thrust: thrust0 = 1000, pc: pc0 = 100, 
       }
       controls={
         <>
-          <Slider label="Thrust" value={thrust} onChange={setThrust} min={50} max={3000} log unit="kN" format={(v) => Math.round(v).toLocaleString("en-US")} />
+          <Slider label="Thrust" value={thrust} onChange={(v) => setThrust(Math.round(v))} min={50} max={3000} log unit="kN" format={(v) => formatNumber(v, "int")} />
           <Segmented label="Thrust is quoted at" value={ref} onChange={setRef} options={[{ value: "sl", label: "Sea level" }, { value: "vac", label: "Vacuum" }]} />
           <Slider label={<>Chamber pressure <M>{"p_c"}</M></>} value={pc} onChange={setPc} min={30} max={350} step={5} unit="bar" />
           <Slider label="Mixture ratio O/F" value={of} onChange={setOf} min={2.6} max={4.4} step={0.05} format={(v) => v.toFixed(2)} />
-          <Slider label={<>Expansion ratio <M>{"\\varepsilon = A_e/A_t"}</M></>} value={eps} onChange={setEps} min={4} max={200} log format={(v) => v.toFixed(v < 10 ? 1 : 0)} />
+          <Slider label={<>Expansion ratio <M>{"\\varepsilon = A_e/A_t"}</M></>} value={eps} onChange={(v) => setEps(v < 10 ? Math.round(v * 10) / 10 : Math.round(v))} min={4} max={200} log format={(v) => v.toFixed(v < 10 ? 1 : 0)} />
         </>
       }
     >
@@ -134,7 +136,7 @@ function NozzleSketch({ d, sepTone, noSize = false }: { d: EngineDesign; sepTone
         <>
           {/* Throat and exit dimension lines */}
           <line x1={X(xt)} x2={X(xt)} y1={up(Rt)} y2={dn(Rt)} stroke={C.accent} strokeWidth={1.5} />
-          <Label x={X(xt)} y={dn(Math.max(Rt, Rc)) + 16} size={11} color={C.accent} mono>
+          <Label x={Math.max(X(xt) + 6, 82)} y={dn(Math.max(Rt, Rc)) + 20} size={11} color={C.accent} mono anchor="end">
             {`Dₜ ${(d.Dt * 100).toFixed(1)} cm`}
           </Label>
           <line x1={xe + 6} x2={xe + 6} y1={up(Re)} y2={dn(Re)} stroke={C.accent} strokeWidth={1.5} />
@@ -153,12 +155,16 @@ function NozzleSketch({ d, sepTone, noSize = false }: { d: EngineDesign; sepTone
             strokeDasharray="5 3"
             fill="none"
           />
-          <Label x={X(xt + 0.6 * Ldiv)} y={cy - 6} size={11} color={sepColor}>
-            {sepTone === "bad" ? "flow detaches at sea level" : "flow may detach at sea level"}
+          {/* In two lines, one on each side of the axis: a short bell has no room for it in one. */}
+          <Label x={X(xt + 0.55 * Ldiv)} y={cy - 9} size={11} color={sepColor}>
+            {sepTone === "bad" ? "flow detaches" : "flow may detach"}
+          </Label>
+          <Label x={X(xt + 0.55 * Ldiv)} y={cy + 11} size={11} color={sepColor}>
+            at sea level
           </Label>
         </>
       )}
-      <Label x={X(Lc / 2)} y={up(Rc) - 7} size={11} color={C.muted}>
+      <Label x={Math.min(X(Lc / 2), X(xt) - 24)} y={up(Rc) - 7} size={11} color={C.muted}>
         chamber
       </Label>
       {/* Scale bar */}

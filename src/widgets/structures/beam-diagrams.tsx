@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Arrow, C, Figure, Label, Readout, Segmented, Slider, Svg, pathFrom } from "../lib";
+import { Arrow, C, Figure, Label, Readout, Segmented, Slider, Svg, formatNumber, pathFrom } from "../lib";
 import { fx } from "./_materials";
 import { beamCurves, caseMax, clampPosition, peak, type LoadKind, type Support } from "./_struct1-beam";
 
@@ -28,6 +28,10 @@ export default function BeamDiagrams({ support: s0 = "cantilever", load: l0 = "p
   const pkM = peak(curves.M, curves.x);
   const pkY = peak(curves.y, curves.x);
   const sym = load === "point" ? "P" : "W";
+  // Up to a point load the shear is the same everywhere, so its largest value belongs to a stretch of the beam, not to one x.
+  const bothSides = support === "simple" && (load === "uniform" || Math.abs(a - 0.5) < 1e-9);
+  const shearPlace = load === "uniform" ? (bothSides ? "at the supports" : "at the wall") : bothSides ? "on each side of P" : pkV.v > 0 ? "left of P" : "right of P";
+  const nearest = (x: number) => Math.round(x * (curves.x.length - 1));
 
   // Drawing geometry.
   const yBeam = 78;
@@ -58,7 +62,7 @@ export default function BeamDiagrams({ support: s0 = "cantilever", load: l0 = "p
         <>
           <Readout label="Peak shear |V|" value={fx(Math.abs(pkV.v), 3)} unit={sym} />
           <Readout label="Peak moment |M|" value={fx(Math.abs(pkM.v), 3)} unit={`${sym}·L`} tone="accent" />
-          <Readout label="Peak deflection δ" value={fx(pkY.v, 4)} unit={`${sym}·L³/EI`} />
+          <Readout label="Peak deflection δ" value={formatNumber(pkY.v, "3")} unit={`${sym}·L³/EI`} />
           <Readout label="Where the moment peaks" value={`x = ${fx(pkM.x, 2)} L`} />
         </>
       }
@@ -90,11 +94,11 @@ export default function BeamDiagrams({ support: s0 = "cantilever", load: l0 = "p
         )}
         <path d={pathFrom(deflected)} fill="none" stroke={C.accent} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
         {load === "point" ? (
-          <Arrow x1={sx(a)} y1={yBeam - 50} x2={sx(a)} y2={yBeam + dpx(curves.y[Math.round(a * 160)]) - 6} color="var(--warn)" width={2.6} label="P" labelAt={0} labelOffset={13} />
+          <Arrow x1={sx(a)} y1={yBeam - 50} x2={sx(a)} y2={yBeam + dpx(curves.y[nearest(a)]) - 6} color="var(--warn)" width={2.6} label="P" labelAt={0} labelOffset={13} />
         ) : (
           <g>
             {Array.from({ length: 11 }, (_, i) => (i + 0.5) / 11).map((x) => {
-              const k = Math.round(x * 160);
+              const k = nearest(x);
               return <Arrow key={x} x1={sx(x)} y1={yBeam - 34} x2={sx(x)} y2={yBeam + dpx(curves.y[k]) - 6} color="var(--warn)" width={1.8} head={7} />;
             })}
             <Label x={sx(1)} y={yBeam - 44} anchor="end" size={12} color={C.warn}>
@@ -115,7 +119,7 @@ export default function BeamDiagrams({ support: s0 = "cantilever", load: l0 = "p
         <path d={area(vPts, yV)} fill={C.accent} opacity={0.16} />
         <path d={pathFrom(vPts)} fill="none" stroke={C.accent} strokeWidth={2.2} strokeLinejoin="round" />
         <Label x={sx(1)} y={144} anchor="end" size={11.5} mono color={C.fg}>
-          {`largest: V = ${fx(pkV.v, 3)} ${sym} at x = ${fx(pkV.x, 2)} L`}
+          {`largest: V = ${bothSides ? `±${fx(Math.abs(pkV.v), 3)}` : fx(pkV.v, 3)} ${sym}, ${shearPlace}`}
         </Label>
 
         {/* moment panel */}

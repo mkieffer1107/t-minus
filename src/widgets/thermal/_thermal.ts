@@ -32,7 +32,7 @@ export function fmtMass(kg: number, sig = 3): string {
 /** Kelvin → "281 K (8 °C)". */
 export function kelvinAndCelsius(T: number): string {
   const c = Math.round(T - 273.15);
-  return `${Math.round(T)} K (${c < 0 ? "−" : ""}${Math.abs(c)} °C)`;
+  return `${formatNumber(T, "int")} K (${formatNumber(c, "int")} °C)`;
 }
 
 /** A cold-blue → warm-orange blend built from theme colours, for "how warm is this" fills. */
@@ -54,7 +54,7 @@ export type CryogenId = "lox" | "ch4" | "lh2";
 /** Saturated-liquid properties at 1 atm (normal boiling point). */
 export const CRYOGENS: Record<CryogenId, { name: string; long: string; T: number; rho: number; hfg: number }> = {
   lox: { name: "LOX", long: "liquid oxygen", T: 90.2, rho: 1141, hfg: 213e3 },
-  ch4: { name: "Methane", long: "liquid methane", T: 111.7, rho: 423, hfg: 511e3 },
+  ch4: { name: "Methane", long: "liquid methane", T: 111.7, rho: 422, hfg: 510e3 },
   lh2: { name: "LH₂", long: "liquid hydrogen", T: 20.3, rho: 70.8, hfg: 446e3 },
 };
 

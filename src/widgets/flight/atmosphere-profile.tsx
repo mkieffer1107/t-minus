@@ -43,12 +43,12 @@ export default function AtmosphereProfile({ altitude = 12, scaleHeight = 7 }: { 
         <>
           Slide the <strong>altitude</strong> to read off the standard atmosphere. Then tune the <strong>scale height</strong>:
           about 8.5 km hugs the density curve through the lowest 15 km, and about 7 km is the best single number up to 80 km. No one
-          value fits everywhere, because the temperature on the right is not constant.
+          value fits everywhere, because the temperature (the green curve) is not constant.
         </>
       }
       readouts={
         <>
-          <Readout label="Temperature" value={`${here.T.toFixed(1)}`} unit="K" />
+          <Readout label="Temperature" value={formatNumber(here.T, "4")} unit="K" />
           <Readout label="Pressure" value={p.value} unit={p.unit} />
           <Readout label="Density" value={formatNumber(here.rho, "3")} unit="kg/m³" tone="accent" />
           <Readout label="Model ÷ standard density" value={ratioText} tone={Math.abs(Math.log(ratio)) < 0.16 ? "good" : "warn"} />
@@ -73,12 +73,29 @@ export default function AtmosphereProfile({ altitude = 12, scaleHeight = 7 }: { 
               { points: model, color: 4, dashed: true, label: `exponential, H = ${H.toFixed(1)} km` },
             ]}
             lines={[
-              { y: 100, label: "Kármán line", color: C.faint },
+              { y: 100, color: C.faint },
               { y: h, color: C.muted },
             ]}
+            // The name has a paper-colored edge, because the altitude line passes through it on its way up. The altitude
+            // itself is not written here: its line has no place that stays clear of the curves, and the slider gives it.
+            overlay={({ sy, plot }) => (
+              <text
+                x={plot.x + plot.w - 6}
+                y={sy(100) - 5}
+                textAnchor="end"
+                className="w-plot-note"
+                fill={C.faint}
+                stroke={C.surface}
+                strokeWidth={4}
+                strokeLinejoin="round"
+                style={{ paintOrder: "stroke" }}
+              >
+                Kármán line
+              </text>
+            )}
             markers={[
               { x: modelHere, y: h, color: 4 },
-              { x: here.rho / RHO0, y: h, color: 1, label: `${h.toFixed(1)} km` },
+              { x: here.rho / RHO0, y: h, color: 1 },
             ]}
           />
         </div>
@@ -91,8 +108,8 @@ export default function AtmosphereProfile({ altitude = 12, scaleHeight = 7 }: { 
             bands={[
               { y0: 0, y1: 11, color: 3, label: "troposphere" },
               { y0: 11, y1: 50, color: 2, label: "stratosphere" },
-              { y0: 50, y1: 85, color: 5, label: "mesosphere" },
-              { y0: 85, y1: TOP_KM, color: 6, label: "thermosphere" },
+              { y0: 50, y1: 85, color: 5, label: "mesosphere", labelAt: "top-right" },
+              { y0: 85, y1: TOP_KM, color: 6, label: "thermosphere", labelAt: "bottom-right" },
             ]}
             lines={[{ y: h, color: C.muted }]}
             markers={[{ x: here.T, y: h, color: 3 }]}

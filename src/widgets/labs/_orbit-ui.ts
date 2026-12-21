@@ -44,17 +44,18 @@ export function fmtKm(m: number): string {
   const a = Math.abs(m);
   // No sign on a value that rounds to zero: "0 m", never "−0 m".
   const sign = m < 0 && Math.round(a) > 0 ? "−" : "";
-  if (a < 1000) return `${sign}${Math.round(a)} m`;
-  if (a < 10e3) return `${sign}${(a / 1000).toFixed(2)} km`;
-  if (a < 100e3) return `${sign}${(a / 1000).toFixed(1)} km`;
+  // The steps are where the rounded value reaches the next one: "1.00 km" and never "1000 m".
+  if (a < 999.5) return `${sign}${Math.round(a)} m`;
+  if (a < 9995) return `${sign}${(a / 1000).toFixed(2)} km`;
+  if (a < 99950) return `${sign}${(a / 1000).toFixed(1)} km`;
   return `${sign}${Math.round(a / 1000).toLocaleString("en-US")} km`;
 }
 
 /** Δv shown at a precision that matches its size. */
 export function fmtDv(dv: number): string {
   if (!Number.isFinite(dv)) return "—";
-  if (dv < 10) return dv.toFixed(2);
-  if (dv < 100) return dv.toFixed(1);
+  if (dv < 9.995) return dv.toFixed(2);
+  if (dv < 99.95) return dv.toFixed(1);
   return Math.round(dv).toLocaleString("en-US");
 }
 

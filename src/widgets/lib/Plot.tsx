@@ -119,7 +119,7 @@ export function tickLabel(v: number): string {
     a >= 1e9 ? `${Number((v / 1e9).toPrecision(3))}G`
     : a >= 1e6 ? `${Number((v / 1e6).toPrecision(3))}M`
     : a >= 1e4 ? `${Number((v / 1e3).toPrecision(3))}k`
-    : String(Number(v.toPrecision(4)));
+    : String(Number(v.toPrecision(4))).replace(/^(-?\d)(\d{3})$/, "$1,$2");
   // A real minus sign, as in the text and the readouts: "−40", not "-40".
   return s.replace("-", "\u2212");
 }

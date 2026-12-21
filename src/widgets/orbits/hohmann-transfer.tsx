@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import {
   Arrow, C, ControlRow, Figure, Label, M, PlayControls, Readout, Segmented, Slider, Svg,
   arcPath, clamp, circularSpeed, formatNumber, hohmann, orbitPoints, orbitPosition, pathFrom, usePlayback,
@@ -23,6 +23,8 @@ const H = 420;
 const CX = 320;
 const CY = 212;
 const RMAX_PX = 182;
+/** Lettering over thin lines: a rim of the paper's color round the letters interrupts the lines. */
+const OVER_LINES: CSSProperties = { paintOrder: "stroke", stroke: C.surface, strokeWidth: 4, strokeLinejoin: "round" };
 
 export default function HohmannTransfer({ z1: z10 = 400, z2: z20 = 35786 }: { z1?: number; z2?: number }) {
   const [z1, setZ1] = useState(clamp(z10, 200, 400000));
@@ -78,6 +80,10 @@ export default function HohmannTransfer({ z1: z10 = 400, z2: z20 = 35786 }: { z1
   const dir1 = raising ? -1 : 1; // SVG y: prograde at +x is up (−y)
   const dir2 = raising ? 1 : -1; // prograde at −x is down (+y)
   const arrived = f >= 1;
+  const same = tr.total < 1e-6; // start and target on the same circle: nothing to burn
+  // The phase angle's arc: inside the target's circle, or just outside it when that circle is too small to hold it.
+  const arcR = r2 * s < 60 ? r2 * s + 14 : Math.min(r2 * s, 150) * 0.75;
+  const arcTextR = arcR + 17;
   const preset = PRESETS.find((p) => p.z1 === z1 && p.z2 === z2)?.key ?? "custom";
 
   return (
@@ -86,8 +92,8 @@ export default function HohmannTransfer({ z1: z10 = 400, z2: z20 = 35786 }: { z1
       caption={
         <>
           Pick two circular orbits and press play. Both burns point <em>along</em> the motion when you go up, even though you
-          arrive moving slower (the climb pays for it). Watch the hollow target: it must start ahead of you by the phase angle so
-          that you meet at the far side. Then push the outer orbit past about 15.6 times the inner radius and see the total{" "}
+          arrive moving slower (the climb pays for it). Watch the hollow target: it must start ahead of you by the phase angle
+          (behind you, when that's negative) so that you meet at the far side. Then push the outer orbit past about 15.6 times the inner radius and see the total{" "}
           <M>{"\\Delta v"}</M> start to <em>fall</em>.
         </>
       }
@@ -135,24 +141,39 @@ export default function HohmannTransfer({ z1: z10 = 400, z2: z20 = 35786 }: { z1
         {/* phase angle arc */}
         {Math.abs(lead) > 0.02 && !arrived && f === 0 && (
           <g>
-            <path d={arcPath(CX, CY, Math.min(r2 * s, 150) * 0.75, 0, lead)} fill="none" stroke={C.s3} strokeWidth={1.2} />
-            <Label x={CX + Math.min(r2 * s, 150) * 0.86 * Math.cos(lead / 2)} y={CY - Math.min(r2 * s, 150) * 0.86 * Math.sin(lead / 2)} size={11} color={C.s3} mono>
-              {`${formatNumber(lead / (Math.PI / 180), ".0f")}°`}
-            </Label>
+            <path d={arcPath(CX, CY, arcR, 0, lead)} fill="none" stroke={C.s3} strokeWidth={1.2} />
+            <g style={OVER_LINES}>
+              <Label x={CX + arcTextR * Math.cos(lead / 2)} y={CY - arcTextR * Math.sin(lead / 2)} size={11} color={C.s3} mono>
+                {`${formatNumber(lead / (Math.PI / 180), ".0f")}°`}
+              </Label>
+            </g>
           </g>
         )}
         {/* burns */}
-        <Arrow x1={b1.x} y1={b1.y} x2={b1.x} y2={b1.y + dir1 * len(tr.dv1)} color={C.accent} label="Δv₁" labelOffset={raising ? -16 : 16} />
-        <Arrow x1={b2.x} y1={b2.y} x2={b2.x} y2={b2.y + dir2 * len(tr.dv2)} color={C.accent} label="Δv₂" labelOffset={raising ? -16 : 16} />
+        {!same && (
+          <>
+            <Arrow x1={b1.x} y1={b1.y} x2={b1.x} y2={b1.y + dir1 * len(tr.dv1)} color={C.accent} />
+            <Arrow x1={b2.x} y1={b2.y} x2={b2.x} y2={b2.y + dir2 * len(tr.dv2)} color={C.accent} />
+          </>
+        )}
         {/* target and spacecraft */}
         <circle cx={X(tgt.x)} cy={Y(tgt.y)} r={6} fill={C.bg} stroke={C.s3} strokeWidth={2} />
         <circle cx={X(sc.x)} cy={Y(sc.y)} r={5.5} fill={C.accent} />
+        {/* the burns' names, on the side away from the Earth and past the dot */}
+        {!same && (
+          <g style={OVER_LINES}>
+            <Label x={b1.x + 10} y={b1.y + dir1 * Math.max(18, len(tr.dv1) - 6)} anchor="start" color={C.accent}>Δv₁</Label>
+            <Label x={b2.x - 10} y={b2.y + dir2 * Math.max(18, len(tr.dv2) - 6)} anchor="end" color={C.accent}>Δv₂</Label>
+          </g>
+        )}
         {/* text */}
         <Label x={14} y={18} anchor="start" size={12} color={C.s2}>{`start: circular, ${v1.toFixed(2)} km/s`}</Label>
         <Label x={14} y={36} anchor="start" size={12} color={C.s3}>{`target: circular, ${v2.toFixed(2)} km/s`}</Label>
-        <Label x={14} y={54} anchor="start" size={12} color={C.faint}>{`transfer: a = ${Math.round(tr.a).toLocaleString("en-US")} km, e = ${e.toFixed(3)}`}</Label>
+        <Label x={14} y={54} anchor="start" size={12} color={C.faint}>{`transfer: a = ${Math.round(tr.a).toLocaleString("en-US")} km`}</Label>
+        <Label x={14} y={72} anchor="start" size={12} color={C.faint}>{`e = ${e.toFixed(3)}`}</Label>
         <Label x={W - 14} y={18} anchor="end" size={12} mono color={C.muted}>{`t = ${fmtDuration(tau)}`}</Label>
-        <Label x={W - 14} y={36} anchor="end" size={11} color={C.faint}>{raising ? "both burns prograde" : "both burns retrograde"}</Label>
+        <Label x={W - 14} y={36} anchor="end" size={11} color={C.faint}>{same ? "same orbit, no burns" : raising ? "both burns prograde" : "both burns retrograde"}</Label>
+        <Label x={W - 14} y={54} anchor="end" size={11} color={C.faint}>{`outer / inner radius: ${(Math.max(r1, r2) / Math.min(r1, r2)).toPrecision(3)}`}</Label>
         <Label x={W - 14} y={H - 14} anchor="end" size={11} color={C.faint}>{`phase angle at burn 1: ${formatNumber(lead / (Math.PI / 180), ".1f")}°`}</Label>
         <Label x={14} y={H - 14} anchor="start" size={11} color={C.faint}>Earth and orbits to scale</Label>
       </Svg>

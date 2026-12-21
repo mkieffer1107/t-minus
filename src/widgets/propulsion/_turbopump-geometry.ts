@@ -98,6 +98,8 @@ interface Shell {
   grow?: (t: number) => number;
   /** Whether the end face at s1 (toward the viewer) is drawn. */
   cap?: boolean;
+  /** The next section carries the same bore on from s1, so the bore has no edge there. */
+  joined?: boolean;
 }
 
 const HALF = 56; // facets over the lower half turn
@@ -194,7 +196,7 @@ function shellFront(shell: Shell) {
   const lines = [
     Ln(limb, { tone: "mid" }),
     Ln(line(limb0), { tone: "mid" }),
-    capOn ? Ln(line(outerArc), { tone: "mid" }) + Ln(line(innerArc), { tone: "mid" }) : "",
+    capOn ? Ln(line(outerArc), { tone: "mid" }) + (shell.joined ? "" : Ln(line(innerArc), { tone: "mid" })) : "",
     Ln(line([near[0], near[1]]), { tone: "mid" }),
     Ln(line([near[3], near[2]]), { tone: "mid" }),
     Ln(line([near[0], near[3]]), { tone: "mid" }),
@@ -213,6 +215,9 @@ const arc = (s: number, r: number, options: Record<string, unknown> = {}) => G.a
 const circle = (s: number, r: number) => G.circleOf(F, s, r, P) as string;
 const bolts = (s: number, r: number, count: number, options: Record<string, unknown> = { all: true }) => dotsSvg(G.dotsOf(F, s, r, count, P, options), { size: 0.5, tone: "mid" });
 
+/** A solid whose fill has a hole in it (a ring seen from its open side): the fill is drawn even-odd, so what is behind shows through. */
+const ringS = (paths: SolidPaths, style: Parameters<typeof solidSvg>[1] = {}) => S(paths, style).replace('class="iso-fill"', 'class="iso-fill" fill-rule="evenodd"');
+
 /** A ball bearing: inner race, a ring of balls, an outer race open on the face toward the viewer. */
 function bearing(s0: number, s1: number) {
   const mid = (s0 + s1) / 2;
@@ -223,10 +228,13 @@ function bearing(s0: number, s1: number) {
     balls.push({ d: G.dot3(c, V), svg: S(G.sphereOf(c, 2.55, P, { steps: 28 }) as SolidPaths, { tone: "hi" }) });
   }
   balls.sort((a, b) => a.d - b.d);
+  // The outer race goes on in two passes: its far inside before the balls, its wall and its open face after them.
+  const race = G.bandOfProfile([[s0, 17.6], [s1, 17.6], [s1, 15.2]], F, P, { hole: [s1, 15.2] }) as SolidPaths;
   return [
+    ringS(band(s0, s1, 15.2, 17.6, { hole: [s1, 15.2] }), { tone: "hi", crease: "none" }),
     S(disc(s0, s1, 9.6), { tone: "hi", inner: Ln(arc(mid, 9.6), { tone: "faint" }) }),
     balls.map((b) => b.svg).join(""),
-    S(band(s0, s1, 15.2, 17.6, { hole: [s1, 15.2] }), { tone: "hi", inner: Ln(circle(s1, 16.4), { tone: "faint" }) }),
+    ringS(race, { tone: "hi", inner: Ln(circle(s1, 16.4), { tone: "faint" }) }),
   ].join("");
 }
 
@@ -427,7 +435,7 @@ export const PARTS: { id: PartId; name: string; about: string }[] = [
   { id: "exhaust", name: "Turbine exhaust duct", about: "carries the spent turbine gas away" },
   { id: "turbine", name: "Turbine", about: "hot gas expands through the nozzle ring and drives the bladed wheel; all the shaft power comes from here" },
   { id: "bearingT", name: "Turbine-end bearing", about: "a ball bearing that carries the shaft beside the turbine" },
-  { id: "fuel", name: "Fuel pump", about: "an impeller and volute that raise the kerosene by 330 bar; its impeller is larger than the oxygen one because kerosene needs more head" },
+  { id: "fuel", name: "Fuel pump", about: "an impeller and volute that raise the kerosene by 330 bar at design speed; its impeller is larger than the oxygen one because kerosene needs more head" },
   { id: "seal", name: "Seal package", about: "labyrinth seals with a purge between them keep the kerosene and the oxygen apart; the toothed wheel here passes the speed pickup" },
   { id: "bearingP", name: "Pump-end bearing", about: "a ball bearing between the two pumps, cooled by the propellant" },
   { id: "oxygen", name: "Oxygen pump", about: "the centrifugal impeller flings the oxygen into the volute, which collects it and slows it, turning its speed into pressure" },
@@ -460,8 +468,8 @@ function build(): { stand: string; slabs: Slab[]; halo: string } {
 
   /* ---- exhaust duct and hood (x -158 .. -120) */
   {
-    const flange: Shell = { s0: -158, s1: -153, ri: [18, 18], ro: [26, 26] };
-    const duct: Shell = { s0: -153, s1: -134, ri: [18, 18], ro: [21, 21] };
+    const flange: Shell = { s0: -158, s1: -153, ri: [18, 18], ro: [26, 26], joined: true };
+    const duct: Shell = { s0: -153, s1: -134, ri: [18, 18], ro: [21, 21], joined: true };
     const hood: Shell = { s0: -134, s1: -120, ri: [18, 40], ro: [21, 45] };
     const items: Item[] = [];
     for (const shell of [flange, duct, hood]) items.push({ part: "exhaust", svg: shellBack(shell) }, { part: "exhaust", svg: shellFront(shell) });
@@ -471,7 +479,7 @@ function build(): { stand: string; slabs: Slab[]; halo: string } {
   /* ---- turbine (x -120 .. -90): case, nozzle ring, bladed wheel, end wall, hot-gas inlet */
   {
     const items: Item[] = [];
-    const caseA: Shell = { s0: -120, s1: -101, ri: [43, 43], ro: [48, 48] };
+    const caseA: Shell = { s0: -120, s1: -101, ri: [43, 43], ro: [48, 48], joined: true };
     const caseB: Shell = { s0: -101, s1: -96, ri: [43, 43], ro: [48, 48] };
     const wall: Shell = { s0: -96, s1: -90, ri: [9.8, 9.8], ro: [48, 48] };
     items.push({ part: "turbine", svg: shellBack(caseA) });
@@ -530,7 +538,7 @@ function build(): { stand: string; slabs: Slab[]; halo: string } {
     const grow = (t: number) => 7 * ((TAU - t) / Math.PI);
     const back: Shell = { s0: -72, s1: -67, ri: [9.8, 9.8], ro: [45, 45], grow };
     const volute: Shell = { s0: -67, s1: -51, ri: [39, 39], ro: [45, 45], grow };
-    const front: Shell = { s0: -51, s1: -47, ri: [15.5, 15.5], ro: [45, 45], grow };
+    const front: Shell = { s0: -51, s1: -47, ri: [15.5, 15.5], ro: [45, 45], grow, joined: true };
     const chamber: Shell = { s0: -47, s1: -34, ri: [15.5, 15.5], ro: [28, 28] };
     const items: Item[] = [];
     // the kerosene lines run behind: discharge from the volute's far side, inlet into the chamber
@@ -656,7 +664,7 @@ function build(): { stand: string; slabs: Slab[]; halo: string } {
 
   /* ---- inlet housing with the inducer (x 24 .. 61) */
   {
-    const bore: Shell = { s0: 24, s1: 56, ri: [16, 16], ro: [21.5, 21.5] };
+    const bore: Shell = { s0: 24, s1: 56, ri: [16, 16], ro: [21.5, 21.5], joined: true };
     const flange: Shell = { s0: 56, s1: 61, ri: [16, 16], ro: [29, 29] };
     const items: Item[] = [];
     items.push({ part: "inlet", svg: shellBack(bore) });
@@ -666,7 +674,9 @@ function build(): { stand: string; slabs: Slab[]; halo: string } {
     items.push({ part: "inducer", lift: true, live: "inducerFront" });
     items.push({ part: "inlet", svg: shellFront(bore) });
     items.push({ part: "inlet", svg: shellBack(flange) });
-    items.push({ part: "inlet", svg: shellFront(flange) + bolts(61, 25, 12, { all: true, phase: 0.13 }) });
+    // the bolts of the lower half only: the upper half of this flange went with the top of the casing
+    const lower = Array.from({ length: 12 }, (_, i) => 0.13 + (i / 12) * TAU).filter((t) => Math.sin(t) < 0);
+    items.push({ part: "inlet", svg: shellFront(flange) + dotsSvg(lower.map((t) => px(61, 25, t)), { size: 0.5, tone: "mid" }) });
     // housing foot on the inlet pedestal
     const foot: Plan = { x: 30, y: -9, w: 18, d: 18, r: 1.5 };
     items.unshift({ part: "inlet", svg: S(slabOf(foot, PED_TOP, ZA - 21 - PED_TOP + 1.5, P, 3, 0.4), { tone: "mid" }) + dotsSvg(corners(foot, 2.6).map(([x, y]) => iso([x, y, PED_TOP + 0.4], P)), { size: 0.5, tone: "mid" }) });
@@ -682,7 +692,7 @@ function build(): { stand: string; slabs: Slab[]; halo: string } {
       [100, 0, ZA],
       [100, 0, BED_TOP + 10.5],
     ];
-    items.push({ part: "line", svg: pipe(route, 13, { bend: 2.1, caps: [false, true] }) + flangeOn([100, 0, BED_TOP + 7.75], [0, 0, 1], 18, 2.5) });
+    items.push({ part: "line", svg: pipe(route, 13, { bend: 2.1 }) + flangeOn([100, 0, BED_TOP + 7.75], [0, 0, 1], 18, 2.5) });
     // gauge boss on top of the spool
     const [gx, gy] = [INLET_DIAL.c[0], INLET_DIAL.c[1]];
     const base = ZA + 12.4;

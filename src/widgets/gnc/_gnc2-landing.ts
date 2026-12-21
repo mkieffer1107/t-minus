@@ -25,7 +25,7 @@ export interface Vehicle {
 
 /** A Falcon-9-like booster on one Merlin, near the end of its landing burn (illustrative). */
 export const BOOSTER: Vehicle = { m0: 32_000, fMax: 845_000, minThrottle: 0.4, isp: 282 };
-/** The course's Hopper H-1 with some propellant already used. */
+/** The course's test rocket with some propellant already used. */
 export const HOPPER: Vehicle = { m0: 1_700, fMax: 30_000, minThrottle: 0.4, isp: 250 };
 
 export interface GuidedRun {

@@ -70,8 +70,8 @@ export default function SunSyncDesigner({ z: z0 = 700, i: i0 = 90 }: { z?: numbe
       caption={
         <>
           The top view shows the orbit plane at eight moments in Earth's year, seen from above the Sun. A polar orbit (the
-          start, <M>{"i = 90^\\circ"}</M>) keeps its plane fixed in space while Earth goes round, so the lighting changes through
-          the year; other inclinations make the plane drift, mostly the wrong way. Find the inclination where the
+          start, <M>{"i = 90^\\circ"}</M>) keeps its plane fixed in space while Earth goes around, so the lighting changes through
+          the year; below 90° the plane drifts the wrong way, to the west. Find the inclination where the
           plane turns exactly once a year with the Sun (<M>{"+0.9856^\\circ"}</M>/day): it is slightly <em>retrograde</em>.
           Then change the altitude and see how that inclination moves. (Earth's axial tilt is ignored in the sketch.)
         </>
@@ -110,10 +110,10 @@ export default function SunSyncDesigner({ z: z0 = 700, i: i0 = 90 }: { z?: numbe
             </g>
           );
         })}
-        <Label x={14} y={18} anchor="start" size={12} color={C.muted}>{`z = ${z} km, i = ${inc.toFixed(2)}°`}</Label>
+        <Label x={14} y={18} anchor="start" size={12} color={C.muted}>{`z = ${formatNumber(z, "int")} km, i = ${inc.toFixed(2)}°`}</Label>
         {/* Corner notes stay short (two lines where needed) so they clear the orbits at twelve and six o'clock on a phone. */}
         <Label x={14} y={H - 30} anchor="start" size={11} color={C.faint}>each orbit seen from above;</Label>
-        <Label x={14} y={H - 14} anchor="start" size={11} color={C.faint}>the line across it is its node line</Label>
+        <Label x={14} y={H - 14} anchor="start" size={11} color={C.faint}>the line across it is its line of nodes</Label>
         {isSso && (
           <Label x={W - 14} y={18} anchor="end" size={12} color={C.good}>
             Sun-synchronous:
@@ -134,8 +134,9 @@ export default function SunSyncDesigner({ z: z0 = 700, i: i0 = 90 }: { z?: numbe
         x={{ label: "Inclination i (°)", domain: [0, 180] }}
         y={{ label: "dΩ/dt (°/day)" }}
         series={[{ points: curve, color: 1 }]}
-        lines={[{ y: SSO_DEG_DAY, label: "Sun-synchronous +0.9856°/day", color: C.good, dashed: true }, { y: 0 }]}
-        markers={[{ x: inc, y: rateDeg, label: `${formatNumber(rateDeg, ".2f")}°/day`, color: 1 }]}
+        lines={[{ y: SSO_DEG_DAY, label: "Sun-synchronous", color: C.good, dashed: true }, { y: 0 }]}
+        // No label on the marker: its value is the first readout, and here it would lie on the Sun-synchronous line.
+        markers={[{ x: inc, y: rateDeg, color: 1 }]}
       />
     </Figure>
   );

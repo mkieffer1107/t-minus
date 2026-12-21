@@ -56,7 +56,9 @@ export default function LinkBudgetCalculator({ preset = "voyager" }: { preset?: 
   const bot = 64;
   const sy = (v: number) => top + ((hi - v) / Math.max(hi - lo, 1)) * (H - top - bot);
   const bw = W / bars.length;
-  const tone = r.margin >= 3 ? "good" : r.margin >= 0 ? "warn" : "bad";
+  // Judge the margin as it's printed, so "3.0" is never amber nor "0.0" red.
+  const margin = Math.round(r.margin * 10) / 10;
+  const tone = margin >= 3 ? "good" : margin >= 0 ? "warn" : "bad";
 
   // On a phone the 12-column waterfall would shrink its text to unreadable size, so lay it out
   // sideways instead (one row per budget line), drawn at the container's real pixel width.
@@ -69,7 +71,7 @@ export default function LinkBudgetCalculator({ preset = "voyager" }: { preset?: 
   const valW = 52;
   const sx = (v: number) => labelW + ((v - lo) / Math.max(hi - lo, 1)) * (NW - labelW - valW);
   const barColour = (b: { label: string; from: number; to: number; total: boolean }) =>
-    b.label.startsWith("Margin") ? (b.to >= 0 ? C.good : C.bad) : b.total ? C.s2 : b.to >= b.from ? C.good : C.bad;
+    b.label.startsWith("Margin") ? C[tone] : b.total ? C.s2 : b.to > b.from ? C.good : b.to < b.from ? C.bad : C.muted;
   const valText = (b: { from: number; to: number; total: boolean }) => fmtDb(b.total ? b.to : b.to - b.from, !b.total);
 
   return (
@@ -78,8 +80,9 @@ export default function LinkBudgetCalculator({ preset = "voyager" }: { preset?: 
       caption={
         <>
           Every bar is one line of the budget, in dB. Gains (green) add, losses (red) subtract, and the running totals (blue) start from zero. Pick a
-          preset, then change one slider and follow the change down the waterfall to the margin at the end. Of the losses, the
-          path loss is always by far the largest, which is why distance dominates.
+          preset, then change one slider and follow the change down the waterfall to the margin at the end, which is green at
+          3&nbsp;dB or more, amber below that, and red when it&rsquo;s negative and the link fails. Of the losses, the path loss is
+          always by far the largest, which is why distance dominates.
         </>
       }
       readouts={
@@ -137,15 +140,15 @@ export default function LinkBudgetCalculator({ preset = "voyager" }: { preset?: 
             const y1 = sy(Math.max(b.from, b.to));
             const y2 = sy(Math.min(b.from, b.to));
             const gain = b.to >= b.from;
-            const fill = b.total ? C.s2 : gain ? C.good : C.bad;
-            const isMargin = b.label.startsWith("Margin");
-            const fin = isMargin ? (b.to >= 0 ? C.good : C.bad) : fill;
             return (
               <g key={b.label}>
-                <rect x={i * bw + 5} y={y1} width={bw - 10} height={Math.max(y2 - y1, 1.5)} rx={3} fill={fin} opacity={b.total ? 0.95 : 0.75} />
-                <Label x={i * bw + bw / 2} y={gain || b.total ? y1 - 9 : y2 + 11} size={11} mono bold color={C.fg}>
-                  {valText(b)}
-                </Label>
+                <rect x={i * bw + 5} y={y1} width={bw - 10} height={Math.max(y2 - y1, 1.5)} rx={3} fill={barColour(b)} opacity={b.total ? 0.95 : 0.75} />
+                {/* The zero line passes behind some of these numbers: a rim of paper keeps it off the digits. */}
+                <g stroke={C.bg} strokeWidth={4} strokeLinejoin="round" style={{ paintOrder: "stroke" }}>
+                  <Label x={i * bw + bw / 2} y={gain || b.total ? y1 - 9 : y2 + 11} size={11} mono bold color={C.fg}>
+                    {valText(b)}
+                  </Label>
+                </g>
                 <Label x={i * bw + bw / 2} y={H - 38} size={10} color={C.muted}>{b.label.split(" (")[0]}</Label>
                 {b.label.includes("(") && (
                   <Label x={i * bw + bw / 2} y={H - 24} size={9.5} color={C.faint}>{"(" + b.label.split(" (")[1]}</Label>

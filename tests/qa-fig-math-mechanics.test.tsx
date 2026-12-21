@@ -62,6 +62,18 @@ describe("taylor-approximation", () => {
   });
 });
 
+describe("eigenvector-finder", () => {
+  test("a shear has one eigen-direction: the ones beside it are turned by less than a degree, and are not eigenvectors", async () => {
+    const { default: Finder } = await import("../src/widgets/math/eigenvector-finder");
+    const at = (angle: number) => text(render(Finder, { matrix: "shear", angle }));
+    // It used to call 5° an eigenvector with λ = 1.09.
+    expect(at(5)).toContain("not this direction");
+    expect(at(174)).toContain("not this direction");
+    expect(at(0)).toContain("Av = 1.00 v: an eigenvector");
+    expect(at(180)).toContain("Av = 1.00 v: an eigenvector");
+  });
+});
+
 describe("integrator-orbit-drift", () => {
   test("a run thrown past r = 12 while still bound is 'flung out', not 'escaped'", async () => {
     const { default: Drift } = await import("../src/widgets/math/integrator-orbit-drift");

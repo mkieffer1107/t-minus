@@ -187,10 +187,12 @@ export function elements(mu: number, s: State): Elements {
 /**
  * Time from now to the next periapsis or apoapsis passage, or null when there
  * is none (circular orbit, apoapsis of an escape orbit, periapsis already passed).
+ * From the apsis itself, as right after a burn there, it is a whole lap.
  */
 export function timeToApsis(mu: number, s: State, which: "peri" | "apo"): number | null {
   const el = elements(mu, s);
-  if (el.e < 1e-4) return null;
+  // Low enough for the smallest burn of the sandbox: 0.1 m/s in low orbit gives e = 2.6e-5.
+  if (el.e < 1e-5) return null;
   if (el.bound && el.e < 1) {
     const E = Math.atan2(Math.sqrt(1 - el.e * el.e) * Math.sin(el.nu), el.e + Math.cos(el.nu));
     let M = E - el.e * Math.sin(E);
@@ -198,7 +200,8 @@ export function timeToApsis(mu: number, s: State, which: "peri" | "apo"): number
     const n = Math.sqrt(mu / (el.a * el.a * el.a));
     let dM = which === "peri" ? TWO_PI - M : Math.PI - M;
     dM = ((dM % TWO_PI) + TWO_PI) % TWO_PI;
-    if (dM < 1e-9) dM += TWO_PI;
+    // Round-off can put a spacecraft that has just burned at its apsis some microseconds short of it.
+    if (dM / n < 0.5) dM += TWO_PI;
     return dM / n;
   }
   if (which === "apo" || el.e <= 1) return null;
@@ -295,7 +298,7 @@ export function fmtDuration(sec: number): string {
   }
   const d = Math.floor(s / 86400);
   const h = Math.round((s - d * 86400) / 3600);
-  return h === 24 ? `${d + 1} d 0 h` : `${d} d ${h} h`;
+  return h === 24 ? `${fmtInt(d + 1)} d 0 h` : `${fmtInt(d)} d ${h} h`;
 }
 
 /** Thousands-separated integer with a real minus sign. */

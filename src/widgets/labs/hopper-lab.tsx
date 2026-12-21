@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Arrow, Button, C, ControlRow, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, Toggle, formatNumber, loadJax, useAnimationFrame, useElementSize, useLab, type Jax } from "../lib";
 import {
   DEFAULT_GAINS, DEFAULT_WEIGHTS, DEG, H1, LANDING_SPEC, NS_BASE, S, TS,
@@ -269,9 +269,9 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
   const muNow = muC(mass, Math.max(F, 1));
   const muHover = muC(mass);
   const wnAtt = Math.sqrt(Math.max(0, muHover * flyGains.kpT));
-  const zetaAtt = wnAtt > 0 ? (muHover * flyGains.kdT) / (2 * wnAtt) : 0;
+  const zetaAtt = wnAtt > 0 ? (muHover * flyGains.kdT) / (2 * wnAtt) : NaN;
   const wnPos = Math.sqrt(Math.max(0, flyGains.kpX));
-  const zetaPos = wnPos > 0 ? flyGains.kdX / (2 * wnPos) : 0;
+  const zetaPos = wnPos > 0 ? flyGains.kdX / (2 * wnPos) : NaN;
   const landed = s[S.landed]! > 0.5;
   const td = judge(s, PAD_X);
   const over = landed || Sm.lost || Sm.empty;
@@ -285,24 +285,33 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
   const statusTone = Sm.lost || Sm.empty || (landed && !td.ok) ? "bad" : landed ? "good" : "default";
   let windNow = wind;
   for (const g of Sm.gusts) windNow += gustShape(t, g.t0, g.amp);
+  const gusting = Math.abs(windNow - wind) > 1;
+  const engineOff = landed || F < 100;
   const done = (k: string) => lab.done(k) || flags.includes(k);
 
   // ── scene ── (a narrower window of the world on a phone, so the drawing is not shrunk to illegibility)
-  const W = sceneBox.width < 520 ? 400 : 640, Hh = 300, ground = 282, px = 15;
-  let left = W < 600 ? -4 : -11;
+  const W = sceneBox.width < 520 ? 400 : 640, Hh = 300, ground = 282, px = 12.5;
+  const clipId = useId();
+  let left = W < 600 ? -5 : -15.6;
   const xv = s[S.x]!;
   if (xv < left + 5) left = xv - 5;
   if (xv > left + W / px - 5) left = xv - W / px + 5;
+  // z is the height of the feet. The window rises with a rocket whose nose, 8.5 m above them, would leave it.
+  const low = Math.max(0, s[S.z]! + 9 - ground / px);
+  const feet = 3.5; // m below the center of mass: the legs hold the engine clear of the ground
   const sx = (x: number) => (x - left) * px;
-  const sy = (h: number) => ground - h * px;
+  const sy = (h: number) => ground - (h - low) * px;
   const flick = 0.85 + 0.15 * Math.sin(t * 53) * Math.sin(t * 17 + 1);
-  const plume = landed || F < 100 ? 0 : (0.6 + 3.2 * (F / H1.fMax)) * px * flick;
-  const trail = Sm.hist.map((h) => `${sx(h.x).toFixed(1)},${sy(3 + h.z).toFixed(1)}`).join(" ");
+  const plume = engineOff ? 0 : (0.6 + 3.2 * (F / H1.fMax)) * px * flick;
+  const trail = Sm.hist.map((h) => `${sx(h.x).toFixed(1)},${sy(feet + h.z).toFixed(1)}`).join(" ");
   const gridXs = Array.from({ length: 12 }, (_, i) => Math.ceil(left / 5) * 5 + i * 5);
+  const gridZs = Array.from({ length: 5 }, (_, i) => Math.floor(low / 5) * 5 + 5 + i * 5).filter((h) => sy(h) > 50);
 
   // ── plots ──
   const tw: [number, number] = [Math.max(0, t - 30), Math.max(30, t)];
-  const P = (f: (h: Hist) => number) => Sm.hist.map((h) => [h.t, f(h)] as [number, number]);
+  // Before the first step there is only the starting state: it gives the empty plots their scale.
+  const hist: Hist[] = Sm.hist.length ? Sm.hist : [{ t: 0, th: th / DEG, d: 0, thCmd: 0, x: xv, z: s[S.z]!, thr: 0 }];
+  const P = (f: (h: Hist) => number) => hist.map((h) => [h.t, f(h)] as [number, number]);
 
   const kHand = cascadeAsK(gains);
   const { A, B } = lateralModel(mKey);
@@ -325,23 +334,23 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
       <table style={{ borderCollapse: "collapse", fontSize: 13, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
         <thead>
           <tr style={{ color: "var(--text-3)", textAlign: "right" }}>
-            <th style={{ textAlign: "left", padding: "2px 10px 2px 0", fontWeight: 500 }}>design</th>
-            <th style={{ padding: "2px 8px", fontWeight: 500 }}>K₁ (rad/m)</th>
-            <th style={{ padding: "2px 8px", fontWeight: 500 }}>K₂ (rad·s/m)</th>
-            <th style={{ padding: "2px 8px", fontWeight: 500 }}>K₃</th>
-            <th style={{ padding: "2px 8px", fontWeight: 500 }}>K₄ (s)</th>
-            <th style={{ textAlign: "left", padding: "2px 8px", fontWeight: 500 }}>poles (1/s)</th>
+            <th style={{ textAlign: "left", padding: "2px 8px 2px 0", fontWeight: 500 }}>design</th>
+            <th style={{ padding: "2px 6px", fontWeight: 500 }}>K₁ (rad/m)</th>
+            <th style={{ padding: "2px 6px", fontWeight: 500 }}>K₂ (rad·s/m)</th>
+            <th style={{ padding: "2px 6px", fontWeight: 500 }}>K₃</th>
+            <th style={{ padding: "2px 6px", fontWeight: 500 }}>K₄ (s)</th>
+            <th style={{ textAlign: "left", padding: "2px 0 2px 8px", fontWeight: 500 }}>poles (1/s)</th>
           </tr>
         </thead>
         <tbody>
           {[
-            { name: "Hand-tuned cascade", K: kHand, poles: polesHand, on: !useLqr },
+            { name: "Hand-tuned", K: kHand, poles: polesHand, on: !useLqr },
             { name: "LQR", K: lqr.K, poles: polesLqr, on: useLqr },
           ].map((r) => (
             <tr key={r.name} style={{ color: r.on ? "var(--text)" : "var(--text-2)", textAlign: "right" }}>
-              <td style={{ textAlign: "left", padding: "2px 10px 2px 0", fontWeight: r.on ? 650 : 400 }}>{r.on ? "▸ " : ""}{r.name}</td>
-              {r.K.map((k, i) => <td key={i} style={{ padding: "2px 8px" }}>{fmt(k, 3)}</td>)}
-              <td style={{ textAlign: "left", padding: "2px 8px" }}>{poleText(r.poles)}</td>
+              <td style={{ textAlign: "left", padding: "2px 8px 2px 0", fontWeight: r.on ? 650 : 400 }}>{r.on ? "▸ " : ""}{r.name}</td>
+              {r.K.map((k, i) => <td key={i} style={{ padding: "2px 6px" }}>{fmt(k, 3)}</td>)}
+              <td style={{ textAlign: "left", padding: "2px 0 2px 8px" }}>{poleText(r.poles)}</td>
             </tr>
           ))}
         </tbody>
@@ -410,7 +419,7 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
         <Readout label={<>attitude <M>{"\\omega_n"}</M></>} value={fmt(wnAtt, 2)} unit="rad/s" />
         <Readout label={<>attitude <M>{"\\zeta"}</M></>} value={fmt(zetaAtt, 2)} tone={zetaAtt < 0.3 ? "warn" : "default"} />
         {stage === 3 && <Readout label={<>position <M>{"\\omega_n"}</M></>} value={fmt(wnPos, 2)} unit="rad/s" />}
-        {stage === 3 && <Readout label="Time-scale ratio" value={wnPos > 0 ? fmt(wnAtt / wnPos, 1) : "—"} unit="×" tone={wnPos > 0 && wnAtt / wnPos < 3 ? "warn" : "good"} />}
+        {stage === 3 && <Readout label="Time-scale ratio" value={wnPos > 0 ? fmt(wnAtt / wnPos, 1) : "—"} unit={wnPos > 0 ? "×" : undefined} tone={!(wnPos > 0) ? "default" : wnAtt / wnPos < 3 ? "warn" : "good"} />}
         {stage === 3 && <Readout label={<>position <M>{"\\zeta"}</M></>} value={fmt(zetaPos, 2)} />}
       </>
     ) : stage === 2 ? (
@@ -421,11 +430,11 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
     ) : null;
 
   const goals: { key: string; label: ReactNode; stage: Stage[] }[] = [
-    { key: "attitude-held", label: <>Attitude held: after the start or a kick, within ±1° from 3 s to 8 s later</>, stage: [1] },
-    { key: "hover-held", label: <>Hover held: 10 m ± 0.25 m, tilt under 2°, for 10 s</>, stage: [2] },
-    { key: "hop-complete", label: <>Hop complete: land upright within {LANDING_SPEC.dx} m of the pad 20 m away, with a sink rate under {LANDING_SPEC.vz} m/s and a sideways speed under {LANDING_SPEC.vx} m/s</>, stage: [3, 4, 5] },
-    { key: "gust-survived", label: <>Gust survived: complete the hop through a gust of 8 m/s or more</>, stage: [3, 4, 5] },
-    { key: "robust", label: <>Robust: ≥ 90 % of 256 randomized flights land on the pad</>, stage: [5] },
+    { key: "attitude-held", label: <>Attitude held: after the start or a kick, within ±1° from 3 s to 8 s later</>, stage: [1] },
+    { key: "hover-held", label: <>Hover held: 10 m ± 0.25 m, tilt under 2°, for 10 s</>, stage: [2] },
+    { key: "hop-complete", label: <>Hop complete: land upright within {LANDING_SPEC.dx} m of the pad 20 m away, with a sink rate under {LANDING_SPEC.vz} m/s and a sideways speed under {LANDING_SPEC.vx} m/s</>, stage: [3, 4, 5] },
+    { key: "gust-survived", label: <>Gust survived: complete the hop through a gust of 8 m/s or more</>, stage: [3, 4, 5] },
+    { key: "robust", label: <>Robust: ≥ 90% of 256 randomized flights land on the pad</>, stage: [5] },
   ];
 
   return (
@@ -436,13 +445,14 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
         <>
           The test rocket in two dimensions: 2,000 kg wet, 30 kN, gimbal ±8°, <M>{"\\mu_c = F\\,l_{cg}/I"}</M>. The mass falls as propellant burns, so{" "}
           <M>{"\\mu_c"}</M> at hover falls with it. Work through the stages in order; each keeps the loops you tuned before. The plume tilts with the gimbal.
+          In the plots the gray dashed lines are the gimbal's ±8° limits and the lowest throttle, 40%.
         </>
       }
       readouts={
         <>
           <Readout label="t" value={fmt(t, 1)} unit="s" />
           <Readout label="Mass (burning)" value={int(mass)} unit="kg" />
-          <Readout label={<><M>{"\\mu_c"}</M> now</>} value={F < 100 ? "engine off" : fmt(muNow, 2)} unit={F < 100 ? undefined : "s⁻²"} />
+          <Readout label={<><M>{"\\mu_c"}</M> now</>} value={engineOff ? "engine off" : fmt(muNow, 2)} unit={engineOff ? undefined : "s⁻²"} />
           <Readout label="Tilt θ" value={fmt(th / DEG, 1)} unit="°" tone={Math.abs(th) > 15 * DEG ? "bad" : "default"} />
           <Readout label="Gimbal δ" value={fmt(s[S.d]! / DEG, 1)} unit="°" tone={Math.abs(s[S.d]!) > 7.9 * DEG ? "warn" : "default"} />
           <Readout label="Status" value={status} tone={statusTone} />
@@ -476,28 +486,32 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
     >
       <div ref={sceneRef}>
       <Svg width={W} height={Hh} label="The test rocket, its plume, the ground, the landing pad and the wind">
+        <clipPath id={clipId}>
+          <rect width={W} height={Hh} />
+        </clipPath>
+        <g clipPath={`url(#${clipId})`}>
         {gridXs.filter((gx) => sx(gx) > 12 && sx(gx) < W - 12).map((gx) => (
           <g key={gx}>
-            <line x1={sx(gx)} x2={sx(gx)} y1={ground} y2={ground + 6} stroke={C.faint} />
-            <Label x={sx(gx)} y={ground + 12} size={9} color={C.faint}>{`${int(gx)} m`}</Label>
+            <line x1={sx(gx)} x2={sx(gx)} y1={sy(0)} y2={sy(0) + 6} stroke={C.faint} />
+            <Label x={sx(gx)} y={sy(0) + 12} size={9} color={C.faint}>{`${int(gx)} m`}</Label>
           </g>
         ))}
-        {[5, 10, 15].map((h) => (
+        {gridZs.map((h) => (
           <g key={h}>
-            <line x1={0} x2={W} y1={sy(3 + h)} y2={sy(3 + h)} stroke={C.grid} />
-            <Label x={W - 4} y={sy(3 + h) - 7} anchor="end" size={9} color={C.faint}>{`z = ${h} m`}</Label>
+            <line x1={0} x2={W} y1={sy(h)} y2={sy(h)} stroke={C.grid} />
+            <Label x={W - 4} y={sy(h) - 7} anchor="end" size={9} color={C.faint}>{`z = ${int(h)} m`}</Label>
           </g>
         ))}
-        <line x1={0} x2={W} y1={ground} y2={ground} stroke={C.muted} strokeWidth={2} />
-        <rect x={sx(-2)} y={ground - 3} width={4 * px} height={3} fill={C.faint} />
+        <line x1={0} x2={W} y1={sy(0)} y2={sy(0)} stroke={C.muted} strokeWidth={2} />
+        <rect x={sx(-2)} y={sy(0) - 3} width={4 * px} height={3} fill={C.faint} />
         {stage >= 3 && (
           <g>
-            <rect x={sx(PAD_X - 2)} y={ground - 4} width={4 * px} height={4} fill={C.good} />
-            <Label x={sx(PAD_X)} y={ground - 12} size={10} color={C.good} bold>PAD</Label>
+            <rect x={sx(PAD_X - 2)} y={sy(0) - 4} width={4 * px} height={4} fill={C.good} />
+            <Label x={sx(PAD_X - 2) - 6} y={sy(0) - 9} anchor="end" size={10} color={C.good} bold>PAD</Label>
           </g>
         )}
         {trail && <polyline points={trail} fill="none" stroke={C.accent2} strokeWidth={1.2} strokeDasharray="2 4" opacity={0.7} />}
-        <g transform={`translate(${sx(xv).toFixed(2)}, ${sy(3 + s[S.z]!).toFixed(2)}) rotate(${(th / DEG).toFixed(2)})`}>
+        <g transform={`translate(${sx(xv).toFixed(2)}, ${sy(feet + s[S.z]!).toFixed(2)}) rotate(${(th / DEG).toFixed(2)})`}>
           <g transform={`translate(0, ${3 * px}) rotate(${(-s[S.d]! / DEG).toFixed(2)})`}>
             {plume > 0 && (
               <>
@@ -509,19 +523,20 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
           </g>
           <rect x={-0.6 * px} y={-5 * px + 14} width={1.2 * px} height={8 * px - 14} rx={2} fill={C.surface2} stroke={C.fg} strokeWidth={1.2} />
           <path d={`M ${-0.6 * px} ${-5 * px + 14} L 0 ${-5 * px} L ${0.6 * px} ${-5 * px + 14} Z`} fill={C.fg} />
-          <path d={`M ${-0.6 * px} ${2.2 * px} L ${-1.7 * px} ${3 * px} M ${0.6 * px} ${2.2 * px} L ${1.7 * px} ${3 * px}`} stroke={C.fg} strokeWidth={1.5} />
+          <path d={`M ${-0.6 * px} ${2.2 * px} L ${-1.7 * px} ${feet * px} M ${0.6 * px} ${2.2 * px} L ${1.7 * px} ${feet * px}`} stroke={C.fg} strokeWidth={1.5} />
           <circle cx={0} cy={0} r={3} fill={C.accent2} />
         </g>
-        <g transform="translate(16, 40)">
-          <Label x={0} y={0} anchor="start" size={11} color={C.muted}>{`wind ${fmt(windNow, 1)} m/s`}</Label>
-          {Math.abs(windNow) > 0.2 && (() => {
-            const len = Math.min(110, 10 + 5 * Math.abs(windNow));
-            const x0 = windNow > 0 ? 0 : len;
-            return <Arrow x1={x0} y1={16} x2={windNow > 0 ? len : 0} y2={16} color={Math.abs(windNow - wind) > 1 ? C.bad : C.s2} />;
-          })()}
-          {Math.abs(windNow - wind) > 1 && <Label x={0} y={34} anchor="start" size={10} color={C.bad}>gust</Label>}
         </g>
-        <Label x={W / 2} y={18} size={12} color={statusTone === "bad" ? C.bad : statusTone === "good" ? C.good : C.faint}>
+        {/* Above the rocket at 10 m; on a phone, on the side away from its climb. */}
+        <g transform={`translate(${W < 600 ? W - 186 : 16}, 36)`}>
+          <Label x={0} y={0} anchor="start" size={11} color={gusting ? C.bad : C.muted}>{`${gusting ? "gust" : "wind"} ${fmt(windNow, 1)} m/s`}</Label>
+          {Math.abs(windNow) > 0.2 && (() => {
+            const len = Math.min(80, 10 + 2.2 * Math.abs(windNow));
+            const x0 = windNow > 0 ? 96 : 96 + len;
+            return <Arrow x1={x0} y1={0} x2={windNow > 0 ? 96 + len : 96} y2={0} color={gusting ? C.bad : C.s2} />;
+          })()}
+        </g>
+        <Label x={W / 2} y={16} size={12} color={statusTone === "bad" ? C.bad : statusTone === "good" ? C.good : C.faint}>
           {running ? "" : t === 0 ? "Press Fly" : over ? `${status}. Press Reset to fly again` : "Paused"}
         </Label>
       </Svg>
@@ -547,8 +562,11 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
           series={[
             { points: P((h) => h.x), label: "x", color: 5 },
             { points: P((h) => h.z), label: "z", color: 4 },
+            // Drawn as series, so that the scale always takes them in.
+            stage >= 3
+              ? { points: tw.map((v) => [v, PAD_X] as [number, number]), label: "x of the pad", color: C.good, dashed: true, width: 1.4 }
+              : { points: tw.map((v) => [v, HOP_Z] as [number, number]), label: "10 m", color: C.faint, dashed: true, width: 1.4 },
           ]}
-          lines={stage >= 3 ? [{ y: PAD_X, label: "pad", dashed: true, color: C.good }] : [{ y: HOP_Z, dashed: true, color: C.faint }]}
           legend
           hover={false}
         />
@@ -571,10 +589,10 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
           ) : (
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-start" }}>
               <div style={{ flex: "0 1 260px", fontSize: 13, color: "var(--text-2)", display: "grid", gap: 6 }}>
-                <Button variant="primary" onClick={runMc} disabled={mc.running}>{mc.running ? `Running… ${Math.round(mc.progress * 100)} %` : "Run 256 flights"}</Button>
+                <Button variant="primary" onClick={runMc} disabled={mc.running}>{mc.running ? `Running… ${Math.round(mc.progress * 100)}%` : "Run 256 flights"}</Button>
                 <span>
-                  Each flight starts hovering 10 m over the start point with its own tilt (σ {MC_SPREAD.tiltSigma}°) and tilt rate (σ {MC_SPREAD.rateSigma}°/s), mass ({int(MC_SPREAD.mass[0])}–{int(MC_SPREAD.mass[1])} kg), steady wind (±{MC_SPREAD.wind} m/s),
-                  one gust (±{MC_SPREAD.gust} m/s), actuator bandwidth ({MC_SPREAD.bw[0]}–{MC_SPREAD.bw[1]} × yours) and IMU noise seed, then flies to the pad with your current gains and delay.
+                  Each flight starts hovering 10 m over the start point with its own tilt (σ {MC_SPREAD.tiltSigma}°) and tilt rate (σ {MC_SPREAD.rateSigma}°/s), mass ({int(MC_SPREAD.mass[0])}–{int(MC_SPREAD.mass[1])} kg), steady wind (±{MC_SPREAD.wind} m/s),
+                  one gust (±{MC_SPREAD.gust} m/s), actuator bandwidth ({MC_SPREAD.bw[0]}–{MC_SPREAD.bw[1]} × yours) and IMU noise seed, then flies to the pad with your current gains and delay.
                 </span>
                 {mc.result && (
                   <Readout label={mcStale ? "Success (older gains)" : "Success"} value={fmt(mc.result.success * 100, 1)} unit="%" tone={mc.result.success >= 0.9 ? "good" : "bad"} />
@@ -590,7 +608,8 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
                     { points: mcOk, label: "landed in spec", color: C.s2, scatter: true },
                     { points: mcBad, label: "failed", color: C.bad, scatter: true },
                   ]}
-                  bands={[{ x0: -LANDING_SPEC.dx, x1: LANDING_SPEC.dx, y0: -LANDING_SPEC.vx, y1: LANDING_SPEC.vx, color: C.s2, label: "spec", labelAt: "top-left" }]}
+                  bands={[{ x0: -LANDING_SPEC.dx, x1: LANDING_SPEC.dx, y0: -LANDING_SPEC.vx, y1: LANDING_SPEC.vx, color: C.s2 }]}
+                  overlay={({ sx, sy }) => <text x={sx(-LANDING_SPEC.dx)} y={sy(LANDING_SPEC.vx) - 5} className="w-plot-note" fill={C.s2}>spec</text>}
                   legend
                   hover={false}
                 />

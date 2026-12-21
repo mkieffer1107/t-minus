@@ -35,15 +35,16 @@ function wire(points: [number, number][], on: number, key?: string) {
   );
 }
 
-function gate(x: number, y: number, name: string, out: number) {
+/** A gate; `null` means its output has no steady value. */
+function gate(x: number, y: number, name: string, out: number | null) {
   return (
     <g>
       <rect x={x} y={y} width={90} height={60} rx={8} fill={C.surface2} stroke={C.fg} strokeWidth={1.6} />
       <Label x={x + 45} y={y + 24} bold size={15} color={C.fg}>
         {name}
       </Label>
-      <Label x={x + 45} y={y + 44} mono size={12} color={out ? C.accent : C.muted}>
-        {`out = ${out}`}
+      <Label x={x + 45} y={y + 44} mono size={12} color={out ? C.accent : out === null ? C.bad : C.muted}>
+        {`out = ${out ?? "?"}`}
       </Label>
     </g>
   );
@@ -267,8 +268,8 @@ export default function LogicPlayground({ mode: mode0 = "adder" }: { mode?: Mode
         )}
         <circle cx={320} cy={85} r={4} fill={q ? C.accent : C.faint} />
         <circle cx={330} cy={215} r={4} fill={qb ? C.accent : C.faint} />
-        {gate(200, 55, "NOR", q)}
-        {gate(200, 185, "NOR", qb)}
+        {gate(200, 55, "NOR", osc ? null : q)}
+        {gate(200, 185, "NOR", osc ? null : qb)}
         <InputBox x={64} y={70} name="R" v={r} onToggle={() => toggleLatch("r")} />
         <InputBox x={64} y={230} name="S" v={s} onToggle={() => toggleLatch("s")} />
         {lamp(377, 85, "Q", osc ? null : q)}
@@ -366,7 +367,7 @@ export default function LogicPlayground({ mode: mode0 = "adder" }: { mode?: Mode
         >
           {drawing}
         </Svg>
-        <div style={{ textAlign: "center", fontSize: 14, minHeight: "2.8em", color: noteBad ? C.bad : C.muted, margin: "4px 0 0" }}>{note}</div>
+        <div style={{ textAlign: "center", fontSize: 14, lineHeight: 1.5, minHeight: "3em", color: noteBad ? C.bad : C.muted, margin: "4px 0 0" }}>{note}</div>
       </div>
     </Figure>
   );

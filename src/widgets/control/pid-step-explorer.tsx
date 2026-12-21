@@ -4,7 +4,7 @@ import { fx, series, simulateLoop, stepMetrics, type Plant } from "./_ctrla-sim"
 
 /**
  * A PID controller  u = Kp·e + Ki·∫e dt − Kd·dy/dt  (derivative on the measurement) on three plants,
- * with an actuator limit, optional anti-windup, and a step disturbance half-way through.
+ * with an actuator limit, optional anti-windup, and a step disturbance halfway through.
  * Every curve is the integrated closed loop, limit and all.
  */
 
@@ -151,12 +151,13 @@ export default function PidStepExplorer({ plant: plant0 = "rocket" }: { plant?: 
     };
   }, [rig, kp, ki, kd, limit, antiWindup, tDist]);
 
-  const uSpan = limit ? rig.uMax * 1.3 : Math.max(rig.uMax * 1.3, Math.min(sim.peakU * 1.1, rig.uMax * 12));
+  // Room above the limit for its name: the output never goes there.
+  const uSpan = limit ? rig.uMax * 1.4 : Math.max(rig.uMax * 1.4, Math.min(sim.peakU * 1.1, rig.uMax * 12));
   const digits = id === "heater" ? 3 : 2;
 
   return (
     <Figure
-      title="PID on a step command, with a disturbance half-way"
+      title="PID on a step command, with a disturbance halfway"
       caption={
         <>
           Start with the rocket and <M>{"K_p"}</M> alone: a spring with no damper. Add <M>{"K_d"}</M> until the swing dies in
@@ -209,7 +210,7 @@ export default function PidStepExplorer({ plant: plant0 = "rocket" }: { plant?: 
         x={{ label: "time (s)", domain: [0, rig.tEnd] }}
         y={{ label: rig.uLabel, domain: [-uSpan, uSpan], ticks: 4 }}
         series={[
-          { points: sim.u, color: 2, label: "actuator output u" },
+          { points: sim.u, color: 2, label: id === "slow" ? "command u" : "actuator output u" },
           { points: sim.i, color: 4, dashed: true, width: 1.7, label: "integral term Kᵢ∫e dt" },
         ]}
         lines={limit ? [{ y: rig.uMax, color: C.bad, label: "limit" }, { y: -rig.uMax, color: C.bad }] : []}

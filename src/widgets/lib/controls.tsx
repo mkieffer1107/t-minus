@@ -64,6 +64,9 @@ export interface SliderProps {
   disabled?: boolean;
 }
 
+/** The unit after a number, spaced as the lessons space it: 8.4 kN and 26 °C, but 40%, 8.4° and 10°/s². */
+const unitText = (unit: string) => (/^(%|°(?![CF]))/.test(unit) ? unit : ` ${unit}`);
+
 /** The plain text of a label, for an accessible name: strings as written, TeX from `<M>` without its markup. */
 function labelText(node: ReactNode): string {
   if (node == null || typeof node === "boolean") return "";
@@ -131,7 +134,7 @@ export function Slider({ label, value, onChange, min, max, step, unit, log, form
       />
       <output htmlFor={id} className="w-slider-value">
         {shown}
-        {unit && <span className="w-unit"> {unit}</span>}
+        {unit && <span className="w-unit">{unitText(unit)}</span>}
       </output>
     </div>
   );
@@ -273,7 +276,7 @@ export function Readout({ label, value, unit, sig, tone = "default" }: ReadoutPr
       <span className="w-readout-label">{label}</span>
       <span className="w-readout-value">
         {text}
-        {unit && <span className="w-unit"> {unit}</span>}
+        {unit && <span className="w-unit">{unitText(unit)}</span>}
       </span>
     </div>
   );

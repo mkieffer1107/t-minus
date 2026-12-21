@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "Voltage divider",
   description:
-    "Vout = Vin · R2 / (R1 + R2). Change R1 and R2 and check the formula against the read-out. Then try to make Vout exactly 3 V from the 9 V battery.",
+    "Vout = Vin · R2 / (R1 + R2). Change R1 and R2 and check the formula against the readout. Then try to make Vout exactly 3 V from the 9 V battery.",
   width: 9,
   height: 7,
   components: [

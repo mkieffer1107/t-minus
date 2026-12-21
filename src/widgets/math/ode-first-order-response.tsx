@@ -17,6 +17,7 @@ export default function OdeFirstOrderResponse({ tau: tau0 = 1.5, start = 20, tar
   const x = (t: number) => xs + (x0 - xs) * Math.exp(-t / tau);
   const curve = useMemo(() => sample((t) => xs + (x0 - xs) * Math.exp(-t / tau), 0, T_MAX, 240), [tau, x0, xs]);
   const gap = xs - x0;
+  const passed = gap === 0 ? [] : [{ t: tau, label: "63% of the gap closed" }, { t: 3 * tau, label: "95%" }].filter((p) => p.t <= T_MAX);
   const marks = [
     { n: 1, label: "τ" },
     { n: 3, label: "3τ" },
@@ -38,8 +39,8 @@ export default function OdeFirstOrderResponse({ tau: tau0 = 1.5, start = 20, tar
         <>
           <Readout label={<>Initial rate <M>{"(x_{ss} - x_0)/\\tau"}</M></>} value={signed(gap / tau, 1)} unit="per s" />
           <Readout label={<>After one <M>{"\\tau"}</M></>} value={signed(x(tau), 1)} tone="accent" />
-          <Readout label="95% of the way at" value={(tau * Math.log(20)).toFixed(2)} unit="s" />
-          <Readout label="99% of the way at" value={(tau * Math.log(100)).toFixed(2)} unit="s" />
+          <Readout label="95% of the way at" value={gap === 0 ? "no gap" : (tau * Math.log(20)).toFixed(2)} unit={gap === 0 ? undefined : "s"} />
+          <Readout label="99% of the way at" value={gap === 0 ? "no gap" : (tau * Math.log(100)).toFixed(2)} unit={gap === 0 ? undefined : "s"} />
         </>
       }
       controls={
@@ -64,9 +65,19 @@ export default function OdeFirstOrderResponse({ tau: tau0 = 1.5, start = 20, tar
         ]}
         markers={[
           { x: 0, y: x0, color: C.fg },
-          ...(Math.abs(gap) > 0.5 ? [{ x: tau, y: x(tau), label: "63% of the gap closed", color: 1 }] : []),
-          ...(Math.abs(gap) > 0.5 && 3 * tau <= T_MAX ? [{ x: 3 * tau, y: x(3 * tau), label: "95%", color: 1 }] : []),
+          ...passed.map((p) => ({ x: p.t, y: x(p.t), color: 1 })),
         ]}
+        // Under a curve that climbs, above one that falls, so that a name never lies across the curve or the steady state.
+        overlay={({ sx, sy }) =>
+          passed.map((p) => {
+            const left = p.t > 0.85 * T_MAX;
+            return (
+              <text key={p.label} x={sx(p.t) + (left ? -10 : 10)} y={sy(x(p.t)) + (gap > 0 ? 18 : -9)} textAnchor={left ? "end" : "start"} className="w-marker-label">
+                {p.label}
+              </text>
+            );
+          })
+        }
       />
     </Figure>
   );

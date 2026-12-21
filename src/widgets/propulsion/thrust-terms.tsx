@@ -49,7 +49,7 @@ export default function ThrustTerms({ altitude = 0 }: { altitude?: number }) {
             unit="kN"
             tone={pressure >= 0 ? "good" : "bad"}
           />
-          <Readout label={<>Thrust <M>{"F"}</M></>} value={(thrust / 1000).toFixed(1)} unit="kN" tone="accent" />
+          <Readout label={<>Thrust <M>{"F"}</M></>} value={(thrust / 1000).toFixed(1)} unit="kN" />
           <Readout label={<>Effective <M>{"v_e = F/\\dot m"}</M></>} value={Math.round(thrust / ENGINE.mdot).toLocaleString("en-US")} unit="m/s" />
         </>
       }
@@ -62,18 +62,21 @@ export default function ThrustTerms({ altitude = 0 }: { altitude?: number }) {
         y={{ label: "Thrust (kN)", domain: [830, 925] }}
         series={[{ points: curve, color: C.fg }]}
         lines={[{ y: MOMENTUM / 1000, label: `momentum thrust ${(MOMENTUM / 1000).toFixed(0)} kN`, color: 1 }]}
-        markers={[{ x: alt, y: thrust / 1000, label: `${(thrust / 1000).toFixed(0)} kN`, color: C.fg }]}
-        overlay={({ sx, sy }) => (
-          <line
-            x1={sx(alt)}
-            x2={sx(alt)}
-            y1={sy(MOMENTUM / 1000)}
-            y2={sy(thrust / 1000)}
-            stroke={pressure >= 0 ? C.good : C.bad}
-            strokeWidth={5}
-            opacity={0.85}
-          />
-        )}
+        markers={[{ x: alt, y: thrust / 1000, color: C.fg }]}
+        overlay={({ sx, sy, plot }) => {
+          const [x, y, base] = [sx(alt), sy(thrust / 1000), sy(MOMENTUM / 1000)];
+          // The curve only rises, so the space below it is free on either side of the marker. Where the
+          // momentum line runs just under the marker, the label goes below that line too.
+          const left = x > plot.x + plot.w * 0.72;
+          return (
+            <>
+              <line x1={x} x2={x} y1={base} y2={y} stroke={pressure >= 0 ? C.good : C.bad} strokeWidth={5} opacity={0.85} />
+              <text x={x + (left ? -10 : 10)} y={base > y && base < y + 22 ? base + 14 : y + 17} textAnchor={left ? "end" : "start"} className="w-marker-label">
+                {`${(thrust / 1000).toFixed(0)} kN`}
+              </text>
+            </>
+          );
+        }}
       />
     </Figure>
   );
@@ -91,7 +94,8 @@ function EngineBox({ pa, thrust }: { pa: number; thrust: number }) {
   const Le = ENGINE.pe * pxPerPa;
   // The plume narrows a little when the exit pressure is below ambient and billows when it is above.
   const spread = clamp(Math.log(ENGINE.pe / Math.max(pa, 1)), -0.6, 3.2) * 13;
-  const Lf = thrust * 1e-4;
+  // Thrust and momentum are both forces: one scale for the two arrows (1 kN is 0.17 units).
+  const pxPerN = 1.7e-4;
 
   const gas =
     `M178,95 L226,95 L250,113 Q286,76 350,${cy - rExit} L350,${cy + rExit} Q286,174 250,137 L226,155 L178,155 ` +
@@ -155,13 +159,13 @@ function EngineBox({ pa, thrust }: { pa: number; thrust: number }) {
       </Label>
 
       {/* momentum leaving */}
-      <Arrow x1={392} y1={cy} x2={566} y2={cy} color={1} width={4} head={14} />
-      <Label x={479} y={cy - 16} size={12} color={1} bold>
-        {`momentum out: ṁ·v = ${(MOMENTUM / 1000).toFixed(0)} kN`}
+      <Arrow x1={392} y1={cy} x2={392 + MOMENTUM * pxPerN} y2={cy} color={1} width={4} head={14} />
+      <Label x={384} y={cy - 16} anchor="start" size={12} color={1} bold>
+        {`momentum out: ṁ·vₑₓᵢₜ = ${(MOMENTUM / 1000).toFixed(0)} kN`}
       </Label>
 
       {/* thrust on the engine */}
-      <Arrow x1={166} y1={cy} x2={166 - Lf} y2={cy} color={C.fg} width={4} head={14} />
+      <Arrow x1={166} y1={cy} x2={166 - thrust * pxPerN} y2={cy} color={C.fg} width={4} head={14} />
       <Label x={box.x0 - 7} y={cy - 17} anchor="end" size={12.5} color={C.fg} bold>
         {`thrust F = ${(thrust / 1000).toFixed(0)} kN`}
       </Label>

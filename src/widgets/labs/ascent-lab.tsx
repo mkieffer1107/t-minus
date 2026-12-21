@@ -199,7 +199,7 @@ export default function AscentLab({
       </ControlRow>
       {/* The design panel sits between the picture and the ledger, so both stay in view while you steer. */}
       <div className="w-readouts" style={{ margin: "10px calc(-1 * var(--w-stage-x, 1.1rem)) 0" }}>
-          <Readout label="Perigee × apogee" value={orbitText(flight)} unit={flight.end === "crash" ? undefined : "km"} tone={flight.inOrbit ? "good" : flight.reachedSpace ? "warn" : "bad"} />
+          <Readout label="Perigee × apogee" value={orbitText(flight)} unit={flight.end === "crash" ? undefined : "km"} tone={flight.inOrbit ? "good" : flight.end !== "crash" && flight.reachedSpace ? "warn" : "bad"} />
           <Readout label={<M>{"\\Delta v\\ \\text{spent}"}</M>} value={commas(L.total.ideal)} unit="m/s" />
           <Readout label="Total losses" value={commas(flight.totalLoss)} unit="m/s" tone={isLowLoss(flight, P) ? "good" : "default"} />
           <Readout label="Verdict" value={verdict.text} tone={verdict.tone} />

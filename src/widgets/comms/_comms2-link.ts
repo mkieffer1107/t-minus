@@ -1,4 +1,4 @@
-import { AU, C_LIGHT, K_BOLTZMANN, formatNumber, roundSig } from "../lib";
+import { AU, C_LIGHT, K_BOLTZMANN, formatNumber } from "../lib";
 
 /** Inputs of a one-way radio link. */
 export interface LinkInputs {
@@ -96,11 +96,14 @@ export function fmtDb(v: number, plus = false): string {
 
 /**
  * Round-number formatting for rates and times used in the widgets. A rate is rounded to three figures before its
- * unit is chosen, so 999,700 bit/s reads "1.00 Mbit/s", and a very small one reads "1.07 × 10⁻¹³ bit/s", never "1.07e-13".
+ * unit is chosen, so 999,700 bit/s reads "1.00 Mbit/s". A rate too small or too large for a unit is written out in
+ * bit/s: "1.07 × 10⁻¹³ bit/s", "1.82 × 10¹⁸ bit/s".
  */
 export function fmtRate(r: number): string {
   if (!Number.isFinite(r)) return "—";
-  const x = roundSig(r, 3);
+  const x = Number(r.toPrecision(3)); // exact at a boundary, where roundSig can land a hair under 10¹²
+  if (x >= 1e15) return `${formatNumber(x, "3")} bit/s`;
+  if (x >= 1e12) return `${formatNumber(x / 1e12, "3")} Tbit/s`;
   if (x >= 1e9) return `${formatNumber(x / 1e9, "3")} Gbit/s`;
   if (x >= 1e6) return `${formatNumber(x / 1e6, "3")} Mbit/s`;
   if (x >= 1e3) return `${formatNumber(x / 1e3, "3")} kbit/s`;

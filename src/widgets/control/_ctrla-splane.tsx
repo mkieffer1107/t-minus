@@ -1,5 +1,9 @@
-import { useId, type ReactNode } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 import { C, Label, Svg } from "../lib";
+
+/** Lettering that stands on a line: a rim in the color of the drawing's ground breaks the line behind it. */
+const GROUND = `color-mix(in srgb, ${C.surface2} 35%, ${C.surface})`;
+const OVER_LINES: CSSProperties = { paintOrder: "stroke", stroke: GROUND, strokeWidth: 4, strokeLinejoin: "round" };
 
 /**
  * The s-plane as a drawing surface, shared by the pole figures of the Control part:
@@ -59,9 +63,12 @@ export function SPlaneFrame({
   footnote?: string;
 }) {
   const clipId = useId();
-  const { W, H, px, py, pad, sMin, sMax, wMax, scale } = geom;
+  const { W, H, px, py, im, pad, sMin, sMax, wMax, scale } = geom;
   const innerW = W - pad.l - pad.r;
   const innerH = H - pad.t - pad.b;
+  // "stable" stands at the bottom, halfway between the rays of ζ = 0.6 and 0.8 (or the frame's edge)
+  const low = H - pad.b - 12;
+  const xStable = (Math.max(im(low) * (4 / 3), sMin) + im(low) * (3 / 4)) / 2;
   return (
     // Both figures that use this frame let the reader drag a pole. `interactive` stops a finger's drag from
     // scrolling the page; without it a phone scrolls and cancels the pointer, so the pole cannot be moved.
@@ -71,14 +78,11 @@ export function SPlaneFrame({
           <rect x={pad.l} y={pad.t} width={innerW} height={innerH} />
         </clipPath>
       </defs>
-      <rect x={pad.l} y={pad.t} width={innerW} height={innerH} fill={C.surface2} opacity={0.35} rx={4} />
+      <rect x={pad.l} y={pad.t} width={innerW} height={innerH} fill={GROUND} rx={4} />
       {/* right half-plane: unstable */}
       <rect x={px(0)} y={pad.t} width={sMax * scale} height={innerH} fill={C.bad} opacity={0.09} />
-      <Label x={px(sMax / 2)} y={pad.t + 12} size={10.5} color={C.bad} bold>
+      <Label x={px(sMax / 2)} y={low} size={10.5} color={C.bad} bold>
         unstable
-      </Label>
-      <Label x={px(sMin / 2)} y={pad.t + 12} size={10.5} color={C.good} bold>
-        stable
       </Label>
 
       <g clipPath={`url(#${clipId})`}>
@@ -96,18 +100,23 @@ export function SPlaneFrame({
           );
         })}
       </g>
-      {zetas.map((z) => {
-        // label each ray just inside the point where it leaves the frame (top edge or left edge)
-        const ang = Math.acos(z);
-        const tt = Math.min(wMax / Math.sin(ang), -sMin / Math.cos(ang)) * 0.88;
-        return (
-          <Label key={`zl${z}`} x={px(-tt * Math.cos(ang)) + 15} y={py(tt * Math.sin(ang)) + 6} size={9.5} color={C.accent2}>
-            {`ζ=${z}`}
-          </Label>
-        );
-      })}
+      <g style={OVER_LINES}>
+        <Label x={px(xStable)} y={low} size={10.5} color={C.good} bold>
+          stable
+        </Label>
+        {zetas.map((z) => {
+          // label each ray just inside the point where it leaves the frame (top edge or left edge)
+          const ang = Math.acos(z);
+          const tt = Math.min(wMax / Math.sin(ang), -sMin / Math.cos(ang)) * 0.9;
+          return (
+            <Label key={`zl${z}`} x={px(-tt * Math.cos(ang))} y={py(tt * Math.sin(ang))} size={9.5} color={C.accent2}>
+              {`ζ=${z}`}
+            </Label>
+          );
+        })}
+      </g>
       {radii.filter((r) => r < -sMin - 0.3).map((r) => (
-        <Label key={`rl${r}`} x={px(-r) + 4} y={py(0) + 10} size={9.5} color={C.faint} anchor="start" mono>
+        <Label key={`rl${r}`} x={px(-r) + 4} y={py(0) + 13} size={9.5} color={C.faint} anchor="start" mono>
           {r}
         </Label>
       ))}
@@ -115,10 +124,10 @@ export function SPlaneFrame({
       {/* axes */}
       <line x1={pad.l} x2={W - pad.r} y1={py(0)} y2={py(0)} stroke={C.muted} strokeWidth={1.1} />
       <line x1={px(0)} x2={px(0)} y1={pad.t} y2={H - pad.b} stroke={C.muted} strokeWidth={1.1} />
-      <Label x={W - pad.r - 4} y={py(0) - 9} size={11} anchor="end" italic>
+      <Label x={W - pad.r - 4} y={py(0) - 14} size={11} anchor="end" italic>
         Re s
       </Label>
-      <Label x={px(0) + 6} y={H - pad.b - 8} size={11} anchor="start" italic>
+      <Label x={px(0) + 6} y={pad.t + 10} size={11} anchor="start" italic>
         Im s
       </Label>
       {footnote && (
@@ -134,4 +143,9 @@ export function SPlaneFrame({
 /** A pole marker (×) centred at pixel (x, y). */
 export function PoleMark({ x, y, color = C.accent, size = 6, width = 3, opacity }: { x: number; y: number; color?: string; size?: number; width?: number; opacity?: number }) {
   return <path d={`M${x - size},${y - size}L${x + size},${y + size}M${x - size},${y + size}L${x + size},${y - size}`} stroke={color} strokeWidth={width} strokeLinecap="round" fill="none" opacity={opacity} />;
+}
+
+/** A readout's label, as wide as the readout ever gets: the row then does not re-wrap, and the sliders under it do not move, while a pole is dragged. */
+export function Hold({ width, children }: { width: string; children: ReactNode }) {
+  return <span style={{ display: "block", minWidth: width }}>{children}</span>;
 }

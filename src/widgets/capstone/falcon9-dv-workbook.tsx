@@ -27,6 +27,8 @@ function Bar({ g, y, dv1, dv2, ghost, title }: { g: Geo; y: number; dv1: number;
   const a = sx(dv1);
   const b = sx(dv1 + dv2);
   const op = ghost ? 0.35 : 0.9;
+  // White numbers do not show on the pale reference bar.
+  const ink = ghost ? C.muted : C.bg;
   return (
     <g>
       <Label x={X0 - 10} y={y + h / 2} anchor="end" size={12} color={ghost ? C.faint : C.fg}>
@@ -35,12 +37,13 @@ function Bar({ g, y, dv1, dv2, ghost, title }: { g: Geo; y: number; dv1: number;
       <rect x={X0} y={y} width={Math.max(a - X0, 0)} height={h} fill={C.s1} opacity={op} rx={3} />
       <rect x={a} y={y} width={Math.max(b - a, 0)} height={h} fill={C.s2} opacity={op} rx={3} />
       {a - X0 > (g.narrow ? 34 : 70) && (
-        <Label x={(X0 + a) / 2} y={y + h / 2} size={12} color={C.bg}>
+        <Label x={(X0 + a) / 2} y={y + h / 2} size={12} color={ink}>
           {`${g.narrow ? "" : "stage 1: "}${(dv1 / 1000).toFixed(2)}`}
         </Label>
       )}
       {b - a > (g.narrow ? 34 : 70) && (
-        <Label x={(a + b) / 2} y={y + h / 2} size={12} color={C.bg}>
+        // Centered in the part short of the line, which would otherwise run through it for a light payload.
+        <Label x={(a + Math.min(b, sx(F9_NEEDED))) / 2} y={y + h / 2} size={12} color={ink}>
           {`${g.narrow ? "" : "stage 2: "}${(dv2 / 1000).toFixed(2)}`}
         </Label>
       )}

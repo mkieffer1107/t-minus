@@ -77,7 +77,7 @@ export default function EulerAngles({
   const c3 = AXIS_COLOR[axes[2]];
 
   const scene = useMemo(() => {
-    const view = makeView({ az: orbit.cam.az, el: orbit.cam.el, up: [0, 0, -1], cx: 222, cy: 196, scale: 104, dist: 10 });
+    const view = makeView({ az: orbit.cam.az, el: orbit.cam.el, up: [0, 0, -1], cx: 222, cy: 184, scale: 96, dist: 10 });
     const items: Item[] = [];
     // Reference triad: north, east, down.
     const ref: [V3, string][] = [
@@ -85,18 +85,18 @@ export default function EulerAngles({
       [[0, 1, 0], "E"],
       [[0, 0, 1], "D"],
     ];
-    for (const [d, name] of ref) items.push(...arrow3([0, 0, 0], scale(d, 1.86), C.faint, { width: 1.3, label: name, size: 12, head: 7, opacity: 0.85, bold: false }));
+    for (const [d, name] of ref) items.push(...arrow3([0, 0, 0], scale(d, 1.78), C.faint, { width: 1.3, label: name, size: 12, head: 7, bold: false }));
 
     // Outer gimbal: turns about the first axis, carries the pivots of the second.
     const ringColor1 = locked ? C.bad : c1;
     const ringColor2 = locked ? C.bad : c2;
-    items.push(...ring([0, 0, 0], e1, e2, R_OUTER, ringColor1, { width: 2.2, opacity: 0.9 }));
+    items.push(...ring([0, 0, 0], e1, e2, R_OUTER, ringColor1, { width: 2.2 }));
     for (const s of [1, -1]) {
       items.push(...line(scale(e1, s * R_OUTER), scale(e1, s * (R_OUTER + 0.2)), ringColor1, { width: 3.2, n: 2 }));
       items.push({ t: "dot", at: scale(e1, s * R_OUTER), r: 3.4, color: ringColor1 });
     }
     // Middle gimbal: turns about the second axis, carries the pivots of the third (a body axis).
-    items.push(...ring([0, 0, 0], e2, e3, R_MID, ringColor2, { width: 2.2, opacity: 0.9 }));
+    items.push(...ring([0, 0, 0], e2, e3, R_MID, ringColor2, { width: 2.2 }));
     for (const s of [1, -1]) {
       items.push(...line(scale(e2, s * R_MID), scale(e2, s * R_OUTER), ringColor2, { width: 3.2, n: 2 }));
       items.push({ t: "dot", at: scale(e2, s * R_MID), r: 3.4, color: ringColor2 });
@@ -111,7 +111,10 @@ export default function EulerAngles({
       const d = col(R, k);
       // The last rotation axis is a body axis: extend it out to its pivots on the middle ring.
       if (k === axes[2]) items.push(...line(scale(d, -R_MID), scale(d, R_MID), locked ? C.bad : AXIS_COLOR[k], { width: 1.3, n: 14, opacity: 0.75, dash: "4 3" }));
-      items.push(...arrow3([0, 0, 0], scale(d, lengths[k]!), AXIS_COLOR[k], { width: 2.4, label: names[k], n: 10 }));
+      // At gimbal lock x points at the rings' pivots: its name goes beside the arrow, not on them.
+      const atPivot = locked && k === 0 && axes[2] === 0;
+      items.push(...arrow3([0, 0, 0], scale(d, lengths[k]!), AXIS_COLOR[k], { width: 2.4, label: atPivot ? undefined : names[k], n: 10 }));
+      if (atPivot) items.push({ t: "text", at: scale(d, 1.22), text: "x", color: AXIS_COLOR[k], size: 13, bold: true, side: 13 });
     }
     return renderScene(view, items);
   }, [R, e1, e2, e3, axes, c1, c2, c3, locked, orbit.cam.az, orbit.cam.el]);
@@ -197,11 +200,12 @@ export default function EulerAngles({
         <Label x={mx + 104} y={266} size={11} color={C.faint}>
           written in N, E, D
         </Label>
-        {locked && (
-          <Label x={mx + 104} y={300} size={12.5} color={C.bad} bold>
-            {`GIMBAL LOCK: ${first} = ${last}`}
-          </Label>
-        )}
+        {locked &&
+          ["GIMBAL LOCK", `${first} axis = ${last} axis`].map((text, i) => (
+            <Label key={i} x={mx + 104} y={288 + 16 * i} size={12.5} color={C.bad} bold>
+              {text}
+            </Label>
+          ))}
         </g>
       </Svg>
           );

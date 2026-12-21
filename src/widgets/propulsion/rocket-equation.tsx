@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Figure, G0, Label, M, Plot, Readout, Slider, Svg, C, sample } from "../lib";
+import { Figure, G0, Label, M, Plot, Readout, Slider, Svg, C, formatNumber, sample } from "../lib";
 
 /**
  * The Tsiolkovsky rocket equation, live: Δv = Isp·g0·ln(m0/mf).
@@ -29,9 +29,9 @@ export default function RocketEquation({ isp: isp0 = 350, ratio: ratio0 = 8, tar
       readouts={
         <>
           <Readout label={<M>{"v_e"}</M>} value={ve} unit="m/s" />
-          <Readout label={<M>{"\\Delta v"}</M>} value={dv} unit="m/s" tone="accent" />
+          <Readout label={<M>{"\\Delta v"}</M>} value={Math.round(dv)} unit="m/s" tone="accent" />
           <Readout label="Propellant fraction" value={`${(propFraction * 100).toFixed(1)}%`} />
-          <Readout label={`Ratio for ${(target / 1000).toFixed(1)} km/s`} value={needed < 1000 ? needed : "> 1000"} tone={needed <= ratio ? "good" : "default"} />
+          <Readout label={`Ratio for ${(target / 1000).toFixed(1)} km/s`} value={needed < 1000 ? needed : "> 1,000"} tone={needed <= ratio ? "good" : "default"} />
         </>
       }
       controls={
@@ -44,10 +44,29 @@ export default function RocketEquation({ isp: isp0 = 350, ratio: ratio0 = 8, tar
       <Plot
         height={270}
         x={{ label: "Mass ratio (initial mass ÷ final mass)", domain: [1, 30] }}
-        y={{ label: "Δv (m/s)", domain: [0, 16000] }}
+        y={{ label: "Δv (m/s)", domain: [0, 18000] }}
         series={[{ points: curve, color: 1, fill: true }]}
-        markers={[{ x: ratio, y: dv, label: `${Math.round(dv).toLocaleString()} m/s`, color: 1 }]}
-        lines={[{ y: target, label: `to low Earth orbit ≈ ${(target / 1000).toFixed(1)} km/s`, color: C.accent2 }]}
+        markers={[{ x: ratio, y: dv, color: 1 }]}
+        lines={[{ y: target, color: C.accent2 }]}
+        overlay={({ sx, sy, plot }) => {
+          const [x, y, line] = [sx(ratio), sy(dv), sy(target)];
+          // The curve only rises, so it is clear below it on the right of a point and above it on the left. The
+          // marker's label goes there, and past the orbit line where that would cut it; the line's own label goes
+          // above the line before the curve crosses it, or below it after, whichever stretch is longer.
+          const left = x > plot.x + plot.w * 0.72;
+          const cut = left ? line < y && line > y - 22 : line > y && line < y + 22;
+          const late = sx(Math.min(needed, 30)) > plot.x + plot.w / 2;
+          return (
+            <>
+              <text x={x + (left ? -10 : 10)} y={cut ? line + (left ? -5 : 14) : y + (left ? -9 : 17)} textAnchor={left ? "end" : "start"} className="w-marker-label">
+                {`${formatNumber(Math.round(dv))} m/s`}
+              </text>
+              <text x={late ? plot.x + 6 : plot.x + plot.w - 6} y={line + (late ? -8 : 16)} textAnchor={late ? "start" : "end"} className="w-plot-note w-line-note" fill={C.accent2}>
+                {`to low Earth orbit ≈ ${(target / 1000).toFixed(1)} km/s`}
+              </text>
+            </>
+          );
+        }}
       />
       <MassBar fraction={propFraction} />
     </Figure>

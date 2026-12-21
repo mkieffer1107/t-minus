@@ -18,7 +18,7 @@ import { DEG, RIG_DEFAULTS, phaseMargin, simulateRig, type RigResult, type RigTe
 const fmt = (v: number, d = 1) => (Number.isFinite(v) ? formatNumber(v, `.${d}f`) : "—");
 
 function statusTone(r: RigResult) {
-  return r.status === "settled" ? "good" : r.status === "ringing" ? "warn" : "bad";
+  return r.status === "settled" ? "good" : r.status === "unstable" ? "bad" : "warn";
 }
 
 /** Interpolate a recorded [t, y] series at time t. */
@@ -56,8 +56,8 @@ function Rig({ thetaDeg, deltaDeg, refDeg, flame }: { thetaDeg: number; deltaDeg
         <path d={`M ${px - 11} ${py - 80} L ${px} ${py - 100} L ${px + 11} ${py - 80} Z`} fill={C.surface2} stroke={C.fg} strokeWidth={1.5} />
         {/* IMU */}
         <rect x={px - 6} y={py - 30} width={12} height={9} fill={C.s2} />
-        {/* engine on its gimbal */}
-        <g transform={`rotate(${de} ${px} ${py + 60})`}>
+        {/* engine on its gimbal: positive δ swings the bell to the right, so the thrust pushes the tail left and the nose right (+θ) */}
+        <g transform={`rotate(${-de} ${px} ${py + 60})`}>
           <path d={`M ${px - 5} ${py + 60} L ${px - 10} ${py + 82} L ${px + 10} ${py + 82} L ${px + 5} ${py + 60} Z`} fill={C.fg} />
           {flame > 0 && (
             <path
@@ -237,9 +237,10 @@ export default function ServoGimbalRig({
             lines={[{ x: Math.min(tNow, tEnd), color: C.faint, dashed: false }]}
           />
           <Plot
-            height={140}
+            height={150}
             x={{ label: "time (s)", domain: [0, tEnd] }}
-            y={{ label: "gimbal δ (°)", domain: [-9, 9] }}
+            // Room above the upper limit for its name, clear of the traces.
+            y={{ label: "gimbal δ (°)", domain: [-9, 13], ticks: 4 }}
             series={[
               { points: stairs, color: C.muted, label: "command δc" },
               { points: res.delta, color: 2, label: "servo δ" },

@@ -22,6 +22,7 @@ type Result = {
   zDry: number;
   /** Altitude where the engine was last switched off, m (NaN if it was burning at touchdown). */
   zCut: number;
+  /** The highest throttle burned at (the last burst is usually a gentle one, and says little about the braking). */
   throttle: number;
 };
 
@@ -42,10 +43,11 @@ type Sim = {
   zLight: number;
   zDry: number;
   zCut: number;
+  peak: number;
   lastRec: number;
   trace: [number, number][];
 };
-const freshSim = (): Sim => ({ s: start1D(), firing: false, rose: false, zLight: NaN, zDry: NaN, zCut: NaN, lastRec: 0, trace: [[0, START_1D.z]] });
+const freshSim = (): Sim => ({ s: start1D(), firing: false, rose: false, zLight: NaN, zDry: NaN, zCut: NaN, peak: 0, lastRec: 0, trace: [[0, START_1D.z]] });
 
 export default function LandingByHand() {
   const lab = useLab();
@@ -91,6 +93,7 @@ export default function LandingByHand() {
     for (let i = 0; i < steps; i++) {
       const hadProp = s.m > F9.dry;
       const lit = r.firing && hadProp;
+      if (lit) r.peak = Math.max(r.peak, throttle);
       const n = step1D(F9, s, lit ? throttle : 0, h, true);
       if (n.v > 0) r.rose = true;
       if (lit && n.m <= F9.dry + 1e-6 && Number.isNaN(r.zDry)) r.zDry = Math.max(0, n.z);
@@ -98,7 +101,7 @@ export default function LandingByHand() {
         const f = s.z / (s.z - n.z);
         const v = -(s.v + f * (n.v - s.v));
         s = { t: s.t + f * h, z: 0, v: -v, m: s.m + f * (n.m - s.m) };
-        const base = { v, rose: r.rose, prop: F9.m0 - s.m, zLight: r.zLight, zDry: r.zDry, zCut: lit ? NaN : r.zCut, throttle };
+        const base = { v, rose: r.rose, prop: F9.m0 - s.m, zLight: r.zLight, zDry: r.zDry, zCut: lit ? NaN : r.zCut, throttle: r.peak || throttle };
         const kind: Kind =
           v <= SOFT_1D ? "soft" : Number.isNaN(r.zLight) ? "never" : !Number.isNaN(r.zDry) ? "dry" : lit ? "late" : "coast";
         end = { kind, ...base };
@@ -122,22 +125,29 @@ export default function LandingByHand() {
     }
   }, phase === "flying");
 
-  // Space fires while flying; ↑/↓ change the throttle. Neither scrolls the page.
+  // Space fires while flying; ↑/↓ change the throttle. Neither scrolls the page. A press that began in flight is kept
+  // from the page until it is let go, even after touchdown: letting go would press the focused button, now "Try again",
+  // and start the next fall before the verdict could be read.
+  const held = useRef(false);
   useEffect(() => {
-    if (phase !== "flying") return;
+    const flying = phase === "flying";
     const typing = (e: KeyboardEvent) => e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
+    const slider = (e: KeyboardEvent) => e.target instanceof HTMLInputElement && e.target.type === "range";
     const down = (e: KeyboardEvent) => {
       if (e.code === "Space") {
+        if (!e.repeat) held.current = flying && (!typing(e) || slider(e));
+        if (!held.current) return;
         e.preventDefault();
         if (!e.repeat) setFire(true);
-      } else if ((e.code === "ArrowUp" || e.code === "ArrowDown") && !typing(e)) {
+      } else if (flying && (e.code === "ArrowUp" || e.code === "ArrowDown") && !typing(e)) {
         e.preventDefault();
         const d = e.code === "ArrowUp" ? 0.05 : -0.05;
         setThrottle(Math.min(1, Math.max(F9.minThrottle, Math.round((thrRef.current + d) * 20) / 20)));
       }
     };
     const up = (e: KeyboardEvent) => {
-      if (e.code !== "Space") return;
+      if (e.code !== "Space" || !held.current) return;
+      held.current = false;
       e.preventDefault();
       setFire(false);
     };
@@ -161,21 +171,21 @@ export default function LandingByHand() {
       return { text: "Ready", tone: "default" as const };
     }
     const v = formatNumber(result.v, result.v < 10 ? ".1f" : ".0f");
-    const km = (z: number) => `${int(z)} m`;
+    const km = (z: number) => `${int(z)}\u00a0m`;
     switch (result.kind) {
       case "soft":
-        return { text: `Landed at ${v} m/s`, tone: "good" as const };
+        return { text: `Landed at ${v}\u00a0m/s`, tone: "good" as const };
       case "never":
-        return { text: `Never lit: hit at ${v} m/s`, tone: "bad" as const };
+        return { text: `Never lit: hit at ${v}\u00a0m/s`, tone: "bad" as const };
       case "late":
-        return { text: `Too late: still braking, hit at ${v} m/s`, tone: "bad" as const };
+        return { text: `Too late: still braking, hit at ${v}\u00a0m/s`, tone: "bad" as const };
       case "dry":
         return {
-          text: result.rose ? `Too early: climbed, ran dry ${km(result.zDry)} up, hit at ${v} m/s` : `Ran dry ${km(result.zDry)} up: hit at ${v} m/s`,
+          text: result.rose ? `Too early: climbed, ran dry ${km(result.zDry)} up, hit at ${v}\u00a0m/s` : `Ran dry ${km(result.zDry)} up: hit at ${v}\u00a0m/s`,
           tone: "bad" as const,
         };
       case "coast":
-        return { text: `Engine off ${km(result.zCut)} up: fell, hit at ${v} m/s`, tone: "bad" as const };
+        return { text: `Engine off ${km(result.zCut)} up: fell, hit at ${v}\u00a0m/s`, tone: "bad" as const };
     }
   })();
 
@@ -184,21 +194,23 @@ export default function LandingByHand() {
     const pct = Math.round(result.throttle * 100);
     switch (result.kind) {
       case "soft":
-        return `${formatNumber(result.prop / 1000, ".2f")} t of propellant used.`;
+        return `${formatNumber(result.prop / 1000, ".2f")}\u00a0t of propellant used.`;
       case "never":
         return "Hold Fire or Space to light the engine.";
       case "late":
         return Number.isNaN(result.zLight)
           ? null
           : latest
-            ? `First lit at ${int(result.zLight)} m. A single burn at ${pct} % must start by about ${int(Math.round(latest / 50) * 50)} m.`
-            : `At ${pct} % the engine cannot stop the booster in time from this start: use more throttle.`;
+            ? result.zLight < latest
+              ? `First lit at ${int(result.zLight)}\u00a0m. A single burn at ${pct}% must start by about ${int(Math.round(latest / 50) * 50)}\u00a0m.`
+              : `First lit at ${int(result.zLight)}\u00a0m, soon enough at ${pct}%. Keep braking until the speed is nearly gone, then use short bursts.`
+            : `At ${pct}% the engine cannot stop the booster in time from this start: use more throttle.`;
       case "dry":
         return result.rose
           ? "It stopped in midair and climbed. Let go as the speed nears zero, then use short bursts."
           : "Long gentle burns spend propellant fighting gravity. Brake hard, then feather.";
       case "coast":
-        return `From ${int(result.zCut)} m a free fall ends at ${int(Math.sqrt(2 * 9.81 * Math.max(0, result.zCut)))} m/s or more. Relight before it builds up.`;
+        return `From ${int(result.zCut)}\u00a0m a free fall ends at ${int(Math.sqrt(2 * 9.81 * Math.max(0, result.zCut)))}\u00a0m/s or more. Relight before it builds up.`;
     }
   })();
 
@@ -278,9 +290,11 @@ export default function LandingByHand() {
           style={{ userSelect: "none", WebkitUserSelect: "none" }}
         >
         <Svg interactive width={W} height={H} label="A booster descending toward a landing pad, with its altitude scale">
+          <rect x={padX - 40} y={BASE - 4} width={80} height={4} fill={C.accent2} />
+          <Booster x={padX} y={yOf(snap.z)} h={46} flame={lit ? 0.5 + 0.5 * throttle : 0} />
+          {/* the ground comes after the booster, so that it hides the end of a flame that reaches it */}
           <rect x={0} y={BASE} width={W} height={H - BASE} fill={C.surface2} />
           <line x1={0} y1={BASE} x2={W} y2={BASE} stroke={C.muted} />
-          <rect x={padX - 40} y={BASE - 4} width={80} height={4} fill={C.accent2} />
           {TICKS.map((z) => (
             <g key={z}>
               <line x1={52} y1={yOf(z)} x2={60} y2={yOf(z)} stroke={C.faint} />
@@ -293,7 +307,6 @@ export default function LandingByHand() {
           <Label x={4} y={yOf(TOP) - 12} anchor="start" size={10}>
             altitude (√ scale)
           </Label>
-          <Booster x={padX} y={yOf(snap.z)} h={46} flame={lit ? 0.5 + 0.5 * throttle : 0} />
           <g transform={`translate(${panelX}, 0)`}>
             <Label x={panelW / 2} y={yOf(TOP) - 10} size={12}>
               altitude vs time
@@ -318,7 +331,19 @@ export default function LandingByHand() {
         </div>
         {phase === "ready" && <Overlay>Press ▼ Drop to start the fall</Overlay>}
         {phase === "done" && result && (
-          <Overlay tone={result.kind === "soft" ? "muted" : "bad"}>
+          // beside the booster, or under the drawing on a phone: in the middle it would cover the trace it explains
+          <div
+            role="status"
+            style={{
+              ...(narrow ? { margin: "8px 0 4px" } : { position: "absolute", left: "11.5%", width: "39%", top: "15.8%", pointerEvents: "none" }),
+              background: C.surface,
+              border: `1px solid ${C.grid}`,
+              borderRadius: 6,
+              padding: "6px 12px",
+              fontSize: 14,
+              textAlign: "center",
+            }}
+          >
             <b style={{ color: result.kind === "soft" ? C.good : C.bad }}>{verdict.text}</b>
             {hint && (
               <>
@@ -326,7 +351,7 @@ export default function LandingByHand() {
                 <span style={{ color: C.muted, fontSize: 13 }}>{hint}</span>
               </>
             )}
-          </Overlay>
+          </div>
         )}
       </Stage>
     </Figure>

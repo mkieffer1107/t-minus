@@ -252,7 +252,7 @@ export default function EnginePlumbing({ cycle: cycle0 = "gg" }: { cycle?: Cycle
       controls={
         <>
           <Segmented label="Cycle" value={cycle} onChange={choose} options={ORDER.map((id) => ({ value: id, label: CYCLES[id].short }))} />
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.4rem" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", alignContent: "center", gap: "0.4rem" }}>
             <span className="w-slider-label">Follow the flow</span>
             <Button onClick={prev}>Previous</Button>
           <Button onClick={next} variant="primary">

@@ -11,8 +11,8 @@ const circuit: CircuitSpec = {
   components: [
     { id: "B1", type: "battery", x: 1, y: 9, rot: 270, value: 12 },
     { id: "S1", type: "spdt", x: 5, y: 5, rot: 180, closed: true },
-    { id: "RM", type: "resistor", x: 5, y: 5, value: 4, label: "motor 4 Ω" },
-    { id: "LM", type: "inductor", x: 7, y: 5, value: 2e-3, label: "2 mH" },
+    { id: "RM", type: "resistor", x: 5, y: 5, value: 4 },
+    { id: "LM", type: "inductor", x: 7, y: 5, value: 2e-3 },
     { id: "S2", type: "spdt", x: 10, y: 5, flip: true, closed: false },
     { id: "GND", type: "ground", x: 1, y: 9 },
   ],

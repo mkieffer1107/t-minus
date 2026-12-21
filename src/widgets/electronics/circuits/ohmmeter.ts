@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "Inside an ohmmeter",
   description:
-    "I1 is the meter's 1 mA test current; the meter divides the voltage it sees by that current, so 1 V on the read-out means 1 kΩ. Change RX and check. Then switch on Power the circuit (S1): battery B2 drives its own current through RX, against the meter's, and the “resistance” reads −3.3 kΩ. Nonsense: the part must be unpowered.",
+    "I1 is the meter's 1 mA test current; the meter divides the voltage it sees by that current, so 1 V on the readout means 1 kΩ. Change RX and check. Then switch on “Power the circuit” (S1): battery B2 drives its own current through RX, against the meter's, and a 4.7 kΩ part reads −3.3 kΩ. Nonsense: the part must be unpowered.",
   width: 12,
   height: 7,
   components: [

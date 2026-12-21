@@ -25,9 +25,10 @@ describe("suicide-burn-lander", () => {
   test("the caption's F_min/W is the Falcon 9's, whichever vehicle is selected", async () => {
     const { default: Lander } = await import("../src/widgets/gnc/suicide-burn-lander");
     // 40% of 845 kN against 25.6 t: 1.35. With the test rocket selected it used to show the test rocket's 1.02.
+    // The caption names the mass, because the lesson works the same ratio at 28 t, where it is 1.23.
     for (const vehicle of ["falcon", "hopper"]) {
       const t = text(render(Lander, { vehicle }));
-      expect(t).toContain("W¦=¦1.35¦ near empty");
+      expect(t).toContain("W¦=¦1.35¦ at its ¦25.6¦ t dry mass");
       expect(t).not.toContain("1.02");
     }
   });

@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "RC low-pass filter",
   description:
-    "Sweep the input frequency. Well below fc = 1/(2πRC) ≈ 1 kHz the output follows the input; well above it the output shrinks (÷10 per decade) and lags behind. Find the frequency where the output amplitude is 0.707 of the input: that is fc.",
+    "Sweep the input frequency. Well below fc = 1/(2πRC), 1 kHz at first, the output follows the input; well above it the output shrinks (÷10 per decade) and lags behind. Find the frequency where the output amplitude is 0.707 of the input: that is fc.",
   width: 10,
   height: 7,
   timeScale: 0.002,
@@ -43,7 +43,8 @@ const circuit: CircuitSpec = {
         const r = a > 0.05 ? s.probe("aout") / a : 0;
         return r > 0.68 && r < 0.74;
       },
-      hold: 1,
+      // longer than half a period at 200 Hz: after a move the amplitude read-out passes through this range on its way
+      hold: 1.5,
     },
   ],
 };

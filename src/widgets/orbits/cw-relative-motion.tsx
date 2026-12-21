@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Button, C, ControlRow, Figure, Label, M, PlayControls, Readout, Segmented, Slider, Svg, pathFrom, usePlayback } from "../lib";
+import { Button, C, ControlRow, Figure, Label, M, PlayControls, Readout, Segmented, Slider, Svg, formatNumber, pathFrom, usePlayback } from "../lib";
 import { MU2, RE2 } from "./_orbits2-util";
 
 /**
@@ -101,10 +101,29 @@ export default function CwRelativeMotion({ preset: preset0 = "behind" }: { prese
   const SX = (y: number) => W / 2 + (y - view.cy) * view.k;
   const SY = (x: number) => H / 2 - (x - view.cx) * view.k;
 
+  // The V-bar's name goes beside its axis, above or below, at the free place nearest the middle.
+  const vbar = useMemo(() => {
+    const pts = path.map((p) => [W / 2 + (p.s[1] - view.cy) * view.k, H / 2 - (p.s[0] - view.cx) * view.k] as const);
+    const tx = W / 2 + (0 - view.cy) * view.k;
+    const ty = H / 2 - (0 - view.cx) * view.k;
+    let best = { x: W / 2, y: ty - 10, hits: Infinity };
+    for (const dx of [0, 40, -40, 80, -80, 120, -120, 160, -160, 200, -200]) {
+      for (const dy of [-10, 13]) {
+        const x = W / 2 + dx;
+        const y = ty + dy;
+        let hits = Math.abs(x - tx) < 108 ? 400 : 0; // the target itself
+        for (const [px, py] of pts) if (Math.abs(px - x) < 92 && Math.abs(py - y) < 10) hits++;
+        if (hits < best.hits) best = { x, y, hits };
+      }
+    }
+    return best;
+  }, [path, view]);
+
   const past = path.slice(0, nowIdx + 1).map((p) => [SX(p.s[1]), SY(p.s[0])] as [number, number]);
   past.push([SX(cur[1]), SY(cur[0])]);
   const future = path.slice(nowIdx).map((p) => [SX(p.s[1]), SY(p.s[0])] as [number, number]);
 
+  const done = now >= T_END;
   const spent = burns.reduce((a, b) => a + Math.hypot(b.dx, b.dy), 0) * 1000;
   const range = Math.hypot(cur[0], cur[1]);
   const burnPts = burns.map((b) => {
@@ -118,7 +137,7 @@ export default function CwRelativeMotion({ preset: preset0 = "behind" }: { prese
   const nice = [1, 2, 5, 10].map((m) => m * mag).reduce((a, b) => (Math.abs(b - target) < Math.abs(a - target) ? b : a));
 
   const fire = (dx: number, dy: number) => {
-    if (now >= T_END) return;
+    if (done) return;
     setBurns((bs) => [...bs, { t: now, dx: (dx * size) / 1000, dy: (dy * size) / 1000 }]);
     if (!playback.playing) playback.play();
   };
@@ -155,12 +174,12 @@ export default function CwRelativeMotion({ preset: preset0 = "behind" }: { prese
           />
           </ControlRow>
           <Slider label="Burn size" value={size} onChange={setSize} min={0.1} max={2} step={0.1} unit="m/s" />
-          <PlayControls playback={playback} />
+          <PlayControls playback={playback} label={done ? "Replay" : undefined} />
           <ControlRow>
-            <Button onClick={() => fire(0, 1)} title="Burn along the direction of flight">▶ prograde</Button>
-            <Button onClick={() => fire(0, -1)} title="Burn against the direction of flight">◀ retrograde</Button>
-            <Button onClick={() => fire(1, 0)} title="Burn away from Earth">▲ radial up</Button>
-            <Button onClick={() => fire(-1, 0)} title="Burn toward Earth">▼ radial down</Button>
+            <Button disabled={done} onClick={() => fire(0, 1)} title="Burn along the direction of flight">▶ prograde</Button>
+            <Button disabled={done} onClick={() => fire(0, -1)} title="Burn against the direction of flight">◀ retrograde</Button>
+            <Button disabled={done} onClick={() => fire(1, 0)} title="Burn away from Earth">▲ radial up</Button>
+            <Button disabled={done} onClick={() => fire(-1, 0)} title="Burn toward Earth">▼ radial down</Button>
             <Button variant="ghost" onClick={() => { setBurns([]); playback.reset(); }}>clear burns</Button>
           </ControlRow>
         </>
@@ -170,7 +189,7 @@ export default function CwRelativeMotion({ preset: preset0 = "behind" }: { prese
         {/* axes through the target */}
         <line x1={0} y1={SY(0)} x2={W} y2={SY(0)} stroke={C.grid} strokeWidth={1.2} strokeDasharray="6 5" />
         <line x1={SX(0)} y1={0} x2={SX(0)} y2={H} stroke={C.grid} strokeWidth={1.2} strokeDasharray="6 5" />
-        <Label x={W / 2} y={SY(0) - 10} size={11} color={C.faint}>V-bar · direction of flight →</Label>
+        <Label x={vbar.x} y={vbar.y} size={11} color={C.faint}>V-bar · direction of flight →</Label>
         <Label x={SX(0) > W - 190 ? SX(0) - 6 : SX(0) + 6} y={12} anchor={SX(0) > W - 190 ? "end" : "start"} size={11} color={C.faint}>R-bar · up (away from Earth)</Label>
         {/* paths */}
         <path d={pathFrom(future)} fill="none" stroke={C.faint} strokeWidth={1.2} strokeDasharray="3 4" />
@@ -184,11 +203,11 @@ export default function CwRelativeMotion({ preset: preset0 = "behind" }: { prese
         {/* chaser */}
         <circle cx={SX(cur[1])} cy={SY(cur[0])} r={5} fill={C.accent} />
         {/* scale bar */}
-        <line x1={PAD} y1={H - 14} x2={PAD + nice * view.k} y2={H - 14} stroke={C.muted} strokeWidth={2} />
-        <Label x={PAD + nice * view.k + 6} y={H - 14} anchor="start" size={11} color={C.muted} mono>
-          {`${nice >= 1 ? nice.toFixed(0) : nice.toPrecision(1)} km`}
+        <line x1={PAD} y1={H - 25} x2={PAD + nice * view.k} y2={H - 25} stroke={C.muted} strokeWidth={2} />
+        <Label x={PAD + nice * view.k + 6} y={H - 25} anchor="start" size={11} color={C.muted} mono>
+          {`${nice >= 1 ? formatNumber(nice, "int") : nice.toPrecision(1)} km`}
         </Label>
-        <Label x={W - 8} y={H - 14} anchor="end" size={11} color={C.faint}>{`Start: ${PRESETS[preset]!.note}`}</Label>
+        <Label x={W - 8} y={H - 9} anchor="end" size={11} color={C.faint}>{`Start: ${PRESETS[preset]!.note}`}</Label>
       </Svg>
     </Figure>
   );

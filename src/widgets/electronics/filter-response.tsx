@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { C, Figure, M, Plot, Readout, Segmented, Slider, logspace } from "../lib";
+import { C, Figure, M, Plot, Readout, Segmented, Slider, formatNumber, logspace } from "../lib";
 
 /**
  * Frequency response of a first-order RC filter.
@@ -14,6 +14,7 @@ const F_LO = 0.1;
 const F_HI = 1e6;
 const FREQS = logspace(F_LO, F_HI, 300);
 const dB = (x: number) => 20 * Math.log10(Math.max(x, 1e-12));
+const DB_FLOOR = -70; // bottom of the gain plot; the curves run out through it
 
 function response(kind: Kind, f: number, fc: number): { mag: number; phase: number } {
   const x = f / fc; // ωRC
@@ -70,7 +71,7 @@ export default function FilterResponse({
     const p: [number, number][] = [];
     for (const fr of FREQS) {
       const h = response(kind, fr, fc);
-      m.push([fr, Math.max(-70, dB(h.mag))]);
+      m.push([fr, dB(h.mag)]);
       p.push([fr, h.phase]);
     }
     return { mag: m, phase: p };
@@ -78,12 +79,11 @@ export default function FilterResponse({
 
   // Straight-line (asymptotic) approximation: flat at 0 dB on the pass side, ±20 dB/decade on the stop side.
   const asym = useMemo(() => {
-    // Sample densely and clip each point at the plot floor, so the clipped line keeps its true 20 dB/decade slope.
     const pts: [number, number][] = [];
     for (const fr of [...FREQS.filter((x) => x < fc), fc, ...FREQS.filter((x) => x > fc)]) {
       const decades = Math.log10(fr / fc);
       const y = kind === "low" ? (fr <= fc ? 0 : -20 * decades) : fr >= fc ? 0 : 20 * decades;
-      pts.push([fr, Math.max(-70, y)]);
+      pts.push([fr, y]);
     }
     return pts;
   }, [kind, fc]);
@@ -92,7 +92,8 @@ export default function FilterResponse({
   const fcOnAxis = fc > F_LO && fc < F_HI;
   // Within ~0.7 decade of the corner the two marker labels would collide; the read-outs carry the numbers.
   const nearCorner = fcOnAxis && Math.abs(Math.log10(f / fc)) < 0.7;
-  const phaseDomain: [number, number] = kind === "low" ? [-95, 5] : [-5, 95];
+  // Room above the flat parts of the curves for a marker's label.
+  const phaseDomain: [number, number] = kind === "low" ? [-95, 24] : [-5, 114];
   const phaseAtFc = kind === "low" ? -45 : 45;
 
   return (
@@ -110,7 +111,7 @@ export default function FilterResponse({
         <>
           <Readout label={<>Corner <M>{"f_c = 1/2\\pi RC"}</M></>} value={eng(fc, "Hz")} tone="accent" />
           <Readout label={<>Gain at <M>{"f"}</M></>} value={signed(dB(here.mag), 1, " dB")} />
-          <Readout label={<>Amplitude ratio <M>{"|H|"}</M></>} value={here.mag < 0.001 ? here.mag.toExponential(1) : here.mag.toFixed(3)} />
+          <Readout label={<>Amplitude ratio <M>{"|H|"}</M></>} value={formatNumber(here.mag, "3")} />
           <Readout label={<>Phase at <M>{"f"}</M></>} value={`${Number(Math.abs(here.phase).toFixed(1)) !== 0 && here.phase > 0 ? "+" : ""}${signed(here.phase, 1, "°")}`} />
         </>
       }
@@ -134,7 +135,7 @@ export default function FilterResponse({
       <Plot
         height={210}
         x={{ domain: [F_LO, F_HI], log: true }}
-        y={{ label: "gain |H| (dB)", domain: [-70, 6], ticks: 5 }}
+        y={{ label: "gain |H| (dB)", domain: [DB_FLOOR, 14], ticks: 5 }}
         series={[
           { points: asym, color: C.muted, dashed: true, width: 1.4, label: "straight-line approximation" },
           { points: mag, color: 1, label: kind === "low" ? "low-pass" : "high-pass" },
@@ -145,7 +146,8 @@ export default function FilterResponse({
         ]}
         markers={[
           ...(fcOnAxis ? [{ x: fc, y: -3.01, label: "corner", color: C.accent }] : []),
-          { x: f, y: Math.max(-70, dB(here.mag)), label: nearCorner ? undefined : signed(dB(here.mag), 1, " dB"), color: C.accent2 },
+          // Below the plot the marker waits at the edge, and its label says which way the curve went.
+          { x: f, y: Math.max(DB_FLOOR, dB(here.mag)), label: nearCorner ? undefined : signed(dB(here.mag), 1, dB(here.mag) < DB_FLOOR ? " dB ↓" : " dB"), color: C.accent2 },
         ]}
         legend={false}
       />

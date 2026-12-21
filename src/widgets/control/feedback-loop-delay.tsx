@@ -62,14 +62,14 @@ export default function FeedbackLoopDelay({ gain: gain0 = 4, delay: delay0 = 0, 
       readouts={
         <>
           <Readout label="Settles at" value={stable ? fx(settles, 3) : "—"} tone={stable ? "accent" : "default"} />
-          <Readout label={<>Speed-up <M>{"1 + K_pK"}</M></>} value={delay === 0 ? `${fx(1 + gain, 1)}×` : "—"} />
+          <Readout label={<>Speed-up <M>{"1 + KK_p"}</M></>} value={delay === 0 ? `${fx(1 + gain, 1)}×` : "—"} />
           <Readout label="Gain limit for this delay" value={Number.isFinite(limit.gainMax) ? fx(limit.gainMax, 2) : "none"} tone={stable ? "default" : "bad"} />
           <Readout label="Loop" value={stable ? (delay > 0 && gain > 0.5 * limit.gainMax ? "stable, ringing" : "stable") : "unstable"} tone={stable ? (delay > 0 && gain > 0.5 * limit.gainMax ? "warn" : "good") : "bad"} />
         </>
       }
       controls={
         <>
-          <Slider label={<>Loop gain <M>{"K_pK"}</M></>} value={gain} onChange={setGain} min={0.2} max={30} log format={(v) => fx(v, v < 10 ? 2 : 1)} />
+          <Slider label={<>Loop gain <M>{"KK_p"}</M></>} value={gain} onChange={setGain} min={0.2} max={30} log format={(v) => fx(v, v < 10 ? 2 : 1)} />
           <Slider label={<>Delay <M>{"T_d/\\tau"}</M></>} value={delay} onChange={setDelay} min={0} max={1} step={0.02} format={(v) => fx(v, 2)} />
           <Toggle label="Disturbance at t = 6τ" checked={disturb} onChange={setDisturb} />
         </>

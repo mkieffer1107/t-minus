@@ -5,7 +5,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { Button, Figure, M, Slider } from "../lib";
+import { Button, Figure, M, Slider, formatNumber } from "../lib";
 import { asksForStillness, axisVector, useInView, useLoop } from "../lib/iso";
 import {
   BACK_SVG,
@@ -57,8 +57,7 @@ const LABEL =
 
 const TOUR_START = 1.4;
 const TOUR_PERIOD = 20;
-const TOUR_BACK = 3600;
-/** The idle tour: the lesson's 30° slew and back again. */
+/** The idle tour: the lesson's 30° slew and back again. It ends for good when the reader takes over. */
 const tourTarget = (t: number) =>
   t < TOUR_START
     ? 0
@@ -89,12 +88,9 @@ function readings(s: State) {
   else if (phase === "drifting") slew = "none: wheel full";
   else if (!Number.isFinite(s.slewPredicted)) slew = "none: wheel full";
   else if (phase === "holding")
-    slew =
-      s.slewFrom === 0 && s.slewPredicted === 0
-        ? "—"
-        : `${s.slewPredicted.toFixed(1)} s`;
+    slew = s.slewPredicted === 0 ? "—" : `${formatNumber(s.slewPredicted, ".1f")} s`;
   else
-    slew = `${Math.min(s.t - s.slewFrom, 999).toFixed(0)} of ${s.slewPredicted.toFixed(1)} s`;
+    slew = `${formatNumber(s.t - s.slewFrom, "int")} of ${formatNumber(s.slewPredicted, ".1f")} s`;
   return {
     body: `${deg.toFixed(1).replace("-", "−")}° · ${signed(Math.abs(rate) < 0.005 ? 0 : rate, 2)}°/s`,
     wheel: `${Math.abs(rpm) < 5 ? "0" : signed(Math.round(rpm / 10) * 10, 0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")} rpm · ${pct}%`,
@@ -115,18 +111,20 @@ function spoken(s: State) {
   return `${PHASE_WORDS[phaseOf(s)]}. Body at ${r.body.replace(" · ", ", turning ")}; wheel ${r.wheel.replace(" · ", ", ")} of its limit; momentum wheel plus body ${r.momentum} newton meter seconds.`;
 }
 
+/** `width` is the longest value in characters: with its room kept, the row never re-wraps and the page below stays put. */
 const READOUTS = [
-  { key: "body", label: <>Body angle · rate</> },
-  { key: "wheel", label: <>Wheel speed</> },
+  { key: "body", width: 18, label: <>Body angle · rate</> },
+  { key: "wheel", width: 17, label: <>Wheel speed</> },
   {
     key: "momentum",
+    width: 20,
     label: (
       <>
         <M>{"h_w + I\\omega"}</M> (N·m·s)
       </>
     ),
   },
-  { key: "slew", label: <>Slew time</> },
+  { key: "slew", width: 18, label: <>Slew time</> },
 ] as const;
 type ReadKey = (typeof READOUTS)[number]["key"];
 
@@ -166,7 +164,6 @@ export default function MomentumExchange() {
   });
   const touring = useRef(true);
   const clock = useRef(0);
-  const quiet = useRef(0);
   const stage = useRef<HTMLDivElement>(null);
   const far = useRef<SVGGElement>(null);
   const box = useRef<SVGGElement>(null);
@@ -277,53 +274,35 @@ export default function MomentumExchange() {
   );
   const kick = useLoop(tick, visible);
 
-  const takeOver = useCallback(() => {
-    touring.current = false;
-    window.clearTimeout(quiet.current);
-    const resume = () => {
-      if (drag.current !== null) return;
-      // The tour only resumes from a quiet rig: nothing stored in the wheel and no dump running.
-      if (Math.abs(totalOf(sim.current)) > 1e-3 || sim.current.dumping) {
-        quiet.current = window.setTimeout(resume, 1000);
-        return;
-      }
-      clock.current = 0;
-      touring.current = !asksForStillness();
-      kick();
-    };
-    quiet.current = window.setTimeout(resume, TOUR_BACK);
-  }, [kick]);
-
   const aim = useCallback(
     (deg: number) => {
       const d = Math.max(-180, Math.min(180, Math.round(deg)));
       command(sim.current, d * DEG);
       setTarget(d);
-      takeOver();
+      touring.current = false;
       kick();
     },
-    [kick, takeOver],
+    [kick],
   );
   const nudge = useCallback(
     (sign: 1 | -1) => {
       push(sim.current, sign * PUSH);
-      takeOver();
+      touring.current = false;
       kick();
       if (live.current)
-        live.current.textContent = `pushed ${sign > 0 ? "counterclockwise" : "clockwise"}; wheel at ${readings(sim.current).wheel}`;
+        live.current.textContent = `pushed ${sign > 0 ? "clockwise" : "counterclockwise"}; wheel at ${readings(sim.current).wheel}`;
     },
-    [kick, takeOver],
+    [kick],
   );
   const dump = useCallback(() => {
     startDump(sim.current);
-    takeOver();
+    touring.current = false;
     kick();
-  }, [kick, takeOver]);
+  }, [kick]);
 
   useEffect(() => {
     if (asksForStillness()) touring.current = false;
     draw(true);
-    return () => window.clearTimeout(quiet.current);
   }, [draw]);
 
   const angleAt = (event: React.PointerEvent) => {
@@ -353,9 +332,7 @@ export default function MomentumExchange() {
     if (a !== null) aim(a);
   };
   const onUp = (event: React.PointerEvent) => {
-    if (drag.current !== event.pointerId) return;
-    drag.current = null;
-    takeOver();
+    if (drag.current === event.pointerId) drag.current = null;
   };
   const onKey = (event: React.KeyboardEvent) => {
     const step = event.shiftKey ? 30 : 5;
@@ -370,11 +347,12 @@ export default function MomentumExchange() {
 
   const readouts = (
     <>
-      {READOUTS.map(({ key, label }) => (
+      {READOUTS.map(({ key, width, label }) => (
         <div className="w-readout" data-tone="default" key={key}>
           <span className="w-readout-label">{label}</span>
           <span
             className="w-readout-value"
+            style={{ minWidth: `${width}ch` }}
             ref={(node) => {
               values.current[key] = node;
             }}
@@ -400,13 +378,13 @@ export default function MomentumExchange() {
       />
       <div style={BUTTONS}>
         <Button
-          onClick={() => nudge(1)}
+          onClick={() => nudge(-1)}
           title="Push the body counterclockwise by hand: 0.15 N·m·s"
         >
           Push ↺
         </Button>
         <Button
-          onClick={() => nudge(-1)}
+          onClick={() => nudge(1)}
           title="Push the body clockwise by hand: 0.15 N·m·s"
         >
           Push ↻

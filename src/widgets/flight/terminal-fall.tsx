@@ -36,8 +36,9 @@ function fall(beta: number, v0: number): Fall {
       vMax = v;
       vMaxAlt = h;
     }
-    // Step small enough to follow both the speed change and the density change.
-    const dt = clamp(Math.min((0.05 * v) / Math.max(Math.abs(a), 0.2), 200 / v), 0.01, 1);
+    // Step small enough to follow the speed change, the density change and the settling of a light body (a parachute settles
+    // in a third of a second), and to stop at the ground, not below it.
+    const dt = clamp(Math.min((0.05 * v) / Math.max(Math.abs(a), 0.2), v / (4 * (G0 - a)), 200 / v, h / v), 0.01, 1);
     // Midpoint (RK2) step.
     const vm = v + 0.5 * dt * a;
     const hm = h - 0.5 * dt * v;
@@ -110,9 +111,27 @@ export default function TerminalFall({ beta: beta0 = 2700, speed = 1200 }: { bet
           { points: run.path, color: 1, label: "the falling body" },
         ]}
         markers={[
-          ...(speedsUp ? [{ x: run.vMax, y: run.vMaxAlt / 1000, color: C.accent2, label: "fastest: drag = weight" }] : []),
-          { x: run.vGround, y: 0, color: 1, label: `${formatNumber(run.vGround, "int")} m/s` },
+          ...(speedsUp ? [{ x: run.vMax, y: run.vMaxAlt / 1000, color: C.accent2 }] : []),
+          { x: run.vGround, y: 0, color: 1 },
         ]}
+        // In the usual place, above and to the right of its point, this label would lie along the dashed curve. Below and to
+        // the right is always empty; where there is no room for it there, above and to the left is. Two short rows, so that
+        // on a phone one of the two places always has room.
+        overlay={({ sx, sy, plot }) => {
+          if (!speedsUp) return null;
+          const x = sx(run.vMax);
+          const y = sy(run.vMaxAlt / 1000);
+          return x + 95 < plot.x + plot.w ? (
+            <text className="w-marker-label">
+              <tspan x={x + 10} y={y + 18}>fastest:</tspan>
+              <tspan x={x + 10} y={y + 31}>drag = weight</tspan>
+            </text>
+          ) : (
+            <text x={x - 10} y={Math.max(y - 9, plot.y + 11)} textAnchor="end" className="w-marker-label">
+              fastest: drag = weight
+            </text>
+          );
+        }}
       />
     </Figure>
   );

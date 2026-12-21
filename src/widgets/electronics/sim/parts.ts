@@ -2,7 +2,7 @@
  * The parts catalogue: terminals, parameters and how each part becomes solver
  * devices. Shared by the simulation (circuit.ts) and the schematic drawing.
  */
-import { Bjt, Capacitor, Device, Diode, Inductor, ISource, Mosfet, OpAmp, Resistor, Switch, VSource, VT, type Wave } from "./engine";
+import { Bjt, Capacitor, Device, Diode, Inductor, ISource, Mosfet, OpAmp, R_SERIES, Resistor, Switch, VSource, VT, type Wave } from "./engine";
 import type { LedColor, PartSpec, PartType } from "./types";
 
 export interface ParamDef {
@@ -337,6 +337,9 @@ export function measure(spec: PartSpec, devs: readonly Device[], tv: number[], x
       i = d instanceof Capacitor ? d.i : 0;
       break;
     case "inductor":
+      i = d ? (x[d.k] ?? 0) : 0;
+      v = vab - R_SERIES * i; // an ideal coil: with a steady current there is no voltage across it
+      break;
     case "switch":
       i = d ? (x[d.k] ?? 0) : 0;
       break;
@@ -400,6 +403,7 @@ export function measure(spec: PartSpec, devs: readonly Device[], tv: number[], x
   terms ??= [i, -i];
   let p = 0;
   for (let t = 0; t < terms.length; t++) p += (tv[t] ?? 0) * (terms[t] ?? 0);
+  if (spec.type === "inductor") p = v * i;
   return { terms, v, i, p: fin(p) };
 }
 

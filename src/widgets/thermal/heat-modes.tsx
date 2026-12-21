@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { C, Figure, Label, M, Readout, Slider, Svg, clamp } from "../lib";
+import { C, Figure, Label, M, Readout, Slider, Svg, clamp, formatNumber } from "../lib";
 import { S_SUN, SIGMA, withPrefix } from "./_thermal";
 
 /**
@@ -94,8 +94,8 @@ export default function HeatModes({ hot = 350, cold = 300 }: { hot?: number; col
   const bottom = y + 4;
   const H = bottom + 48;
   const xSun = xOf(S_SUN);
-  // Tens of MW/m² at a large engine's throat, as the lessons say (engine-cooling works one out at 40 MW/m²).
-  const xThroat = xOf(5e7);
+  // Tens of MW/m² at a large engine's throat, as the lessons say; 40 is the value engine-cooling works out and draws.
+  const xThroat = xOf(4e7);
 
   return (
     <Figure
@@ -113,7 +113,7 @@ export default function HeatModes({ hot = 350, cold = 300 }: { hot?: number; col
           <Readout label={<M>{"\\Delta T"}</M>} value={dT} unit="K" />
           <Readout label="Radiation, black surface" value={withPrefix(qBlack, "W/m²")} tone="accent" />
           <Readout label={<>Radiation as an <M>{"h"}</M></>} value={hRad} sig={3} unit="W/(m²·K)" />
-          <Readout label="Radiation ÷ still air" value={`${(qBlack / qStill).toPrecision(qBlack / qStill >= 100 ? 3 : 2)}×`} />
+          <Readout label="Radiation ÷ still air" value={`${formatNumber(qBlack / qStill, qBlack / qStill >= 100 ? "3" : "2")}×`} />
         </>
       }
       controls={
@@ -166,18 +166,20 @@ export default function HeatModes({ hot = 350, cold = 300 }: { hot?: number; col
         </Label>
         <line x1={xThroat} x2={xThroat} y1={TOP - 6} y2={bottom + 24} stroke={C.bad} strokeWidth={1.2} strokeDasharray="4 4" />
         <Label x={Math.min(xThroat + 60, W - 4)} y={bottom + 36} anchor="end" size={10.5} color={C.bad}>
-          rocket-engine throat, ~50 MW/m²
+          rocket-engine throat, ~40 MW/m²
         </Label>
 
         {drawn.map((g) => (
           <g key={g.title}>
-            {/* One line of text, so the law follows its heading at any lettering size. */}
-            <Label x={8} y={g.head + 11} anchor="start" size={10.5} color={g.color} bold>
-              {g.title}
-              <tspan dx={10} fill={C.faint} fontWeight={500}>
-                {g.law}
-              </tspan>
-            </Label>
+            {/* One line of text, so the law follows its heading at any lettering size; on a phone it reaches the sunlight line. */}
+            <g stroke={C.surface} strokeWidth={8} strokeLinejoin="round" style={{ paintOrder: "stroke" }}>
+              <Label x={8} y={g.head + 11} anchor="start" size={10.5} color={g.color} bold>
+                {g.title}
+                <tspan dx={10} fill={C.faint} fontWeight={500}>
+                  {g.law}
+                </tspan>
+              </Label>
+            </g>
             {g.rows.map((r) => {
               const x = xOf(r.q);
               return (

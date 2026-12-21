@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { C, ControlRow, Figure, M, Plot, Readout, Segmented, Slider, clamp, linspace } from "../lib";
+import { C, ControlRow, Figure, M, Plot, Readout, Segmented, Slider, clamp, formatNumber, linspace } from "../lib";
 import { signed } from "./_matha-shared";
 
 type FnKey = "sin" | "cos" | "exp" | "inv2";
@@ -103,17 +103,22 @@ export default function TaylorApproximation({ fn: fn0 = "sin", order: order0 = 1
   const { exactCurve, approxCurve, band } = useMemo(() => {
     const f = FUNCS[key];
     const xs = linspace(f.x[0], f.x[1], 321);
-    const ok = (xx: number) => Math.abs(taylor(f, aa, order, xx) - f.d[0](xx)) <= 0.01 * Math.abs(f.d[0](xx)) + 1e-4;
-    // Walk outwards from the operating point until the approximation leaves the 1% band.
-    const h = (f.x[1] - f.x[0]) / 1600;
-    let lo = aa;
-    let hi = aa;
-    for (let i = 0; i < 1600 && lo - h >= f.x[0] && ok(lo - h); i++) lo -= h;
-    for (let i = 0; i < 1600 && hi + h <= f.x[1] && ok(hi + h); i++) hi += h;
+    // Walk outwards from the operating point to the last x at which the approximation is within 1%. Where the exact
+    // value passes through zero no percentage means anything, so a miss of less than 1e-4 there does not end the walk.
+    const h = (f.x[1] - f.x[0]) / 16000;
+    const edge = (dir: 1 | -1) => {
+      let last = aa;
+      for (let xx = aa + dir * h; xx >= f.x[0] && xx <= f.x[1]; xx += dir * h) {
+        const over = Math.abs(taylor(f, aa, order, xx) - f.d[0](xx)) - 0.01 * Math.abs(f.d[0](xx));
+        if (over > 1e-4) break;
+        if (over <= 0) last = xx;
+      }
+      return last;
+    };
     return {
       exactCurve: xs.map((xx) => [xx, f.d[0](xx)] as [number, number]),
       approxCurve: xs.map((xx) => [xx, taylor(f, aa, order, xx)] as [number, number]),
-      band: [lo, hi] as const,
+      band: [edge(-1), edge(1)] as const,
     };
   }, [key, aa, order]);
 
@@ -136,7 +141,7 @@ export default function TaylorApproximation({ fn: fn0 = "sin", order: order0 = 1
         <>
           <Readout label={<>Exact <M>{fn.tex}</M></>} value={signed(exact, 4)} />
           <Readout label="Approximation" value={signed(approx, 4)} tone="accent" />
-          <Readout label="Error" value={pct === null ? signed(err, 4) : `${pct < 0.01 ? "< 0.01" : pct.toFixed(pct < 10 ? 2 : 0)}%`} tone={tone} />
+          <Readout label="Error" value={pct === null ? signed(err, 4) : `${pct < 0.01 ? "< 0.01" : formatNumber(pct, pct < 10 ? ".2f" : "int")}%`} tone={tone} />
           <Readout label="Within 1% for x from" value={`${signed(band[0])} to ${signed(band[1])}`} tone="good" />
         </>
       }
@@ -167,15 +172,28 @@ export default function TaylorApproximation({ fn: fn0 = "sin", order: order0 = 1
           { points: exactCurve, label: `exact ${fn.label}`, color: 1, width: 2.6 },
           { points: approxCurve, label: orderName(fn, aa, order), color: 2, dashed: true },
         ]}
-        bands={[{ x0: band[0], x1: band[1], color: C.good, label: "within 1%" }]}
+        bands={[{ x0: band[0], x1: band[1], color: C.good }]}
         markers={[
-          { x: aa, y: fn.d[0](aa), label: "a", color: C.fg },
+          { x: aa, y: fn.d[0](aa), color: C.fg },
           { x, y: approx, color: 2 },
           { x, y: exact, color: 1 },
         ]}
-        overlay={({ sx, sy }) => (
-          <line x1={sx(x)} x2={sx(x)} y1={sy(exact)} y2={sy(approx)} stroke={C.bad} strokeWidth={2.5} strokeLinecap="round" />
-        )}
+        overlay={({ sx, sy }) => {
+          // Both labels keep clear of the curve: "a" on its free side, the band's name inside the band
+          // or, when that is too narrow for it, beside it, where a curve climbing or falling through a leaves room.
+          const rising = fn.d[1](aa) > 0;
+          const fits = sx(band[1]) - sx(band[0]) > 66;
+          const nameX = fits ? sx(band[0]) + 6 : rising ? sx(band[0]) - 5 : sx(band[1]) + 5;
+          return (
+            <>
+              <line x1={sx(x)} x2={sx(x)} y1={sy(exact)} y2={sy(approx)} stroke={C.bad} strokeWidth={2.5} strokeLinecap="round" />
+              <text x={sx(aa) + 10} y={sy(fn.d[0](aa)) + (rising ? 18 : -9)} className="w-marker-label">a</text>
+              <text x={nameX} y={sy(fn.y[1]) + 14} textAnchor={fits || !rising ? "start" : "end"} className="w-marker-label" style={{ fill: C.good }}>
+                within 1%
+              </text>
+            </>
+          );
+        }}
       />
     </Figure>
   );

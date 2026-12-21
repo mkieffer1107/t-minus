@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "High-side switch with a P-MOSFET",
   description:
-    "Q1 sits between the 12 V battery and the load, so the load's lower end stays at ground. RPU holds Q1's gate at 12 V (VGS = 0, off). Close S1 (the microcontroller pin going high) and Q2 pulls the gate to ground: VGS = −12 V and Q1 turns fully on. Watch the VGS read-out: a 3.3 V pin could never take the gate high enough to turn Q1 off on its own.",
+    "Q1 sits between the 12 V battery and the load, so the load's lower end stays at ground. RPU holds Q1's gate at 12 V (VGS = 0, off). Close S1 (the microcontroller pin going high) and Q2 pulls the gate to ground: VGS = −12 V and Q1 turns fully on. Watch the VGS readout: a 3.3 V pin could never take the gate high enough to turn Q1 off on its own.",
   width: 11,
   height: 10,
   components: [

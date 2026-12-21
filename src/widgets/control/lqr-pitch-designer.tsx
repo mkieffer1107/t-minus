@@ -69,9 +69,10 @@ export default function LqrPitchDesigner({
   // The slowest (rigid-body) pair: the two poles closest to the imaginary axis. If the second of them
   // is one of a complex pair, show that pair whole rather than half of it.
   const rigid: Complex[] = design.poles.slice(0, 2);
-  const lead = rigid[0] ?? { re: NaN, im: 0 };
-  const wn = Math.hypot(lead.re, lead.im);
-  const zeta = wn > 0 ? -lead.re / wn : NaN;
+  // Their damping: that of the oscillating pair if there is one, and otherwise of the two real poles, (p + q)/(2√(pq)) ≥ 1.
+  const swings = rigid.find((z) => Math.abs(z.im) > 1e-6);
+  const [p, q] = swings ? [swings, swings] : [rigid[0], rigid[1]];
+  const zeta = p && q ? -(p.re + q.re) / (2 * Math.sqrt(Math.hypot(p.re, p.im) * Math.hypot(q.re, q.im))) : NaN;
 
   const poleText = (z: Complex) => (Math.abs(z.im) > 1e-6 ? `${fx(z.re, 1)} ± ${fx(Math.abs(z.im), 1)}j` : fx(z.re, 1));
   const rigidText =
@@ -83,6 +84,7 @@ export default function LqrPitchDesigner({
   const xLo = Math.min(-16, 1.15 * Math.min(...rigidSet.map((z) => z.re)));
   const yHi = Math.max(10, 1.2 * Math.max(...rigidSet.map((z) => Math.abs(z.im))));
   const poleDots: [number, number][] = design.poles.filter((z) => z.re > xLo).map((z) => [z.re, z.im]);
+  const offLeft = design.poles.find((z) => z.re <= xLo);
   const openDots: [number, number][] = [
     [Math.sqrt(muA), 0],
     [-Math.sqrt(muA), 0],
@@ -94,9 +96,11 @@ export default function LqrPitchDesigner({
       caption={
         <>
           Each slider says how big an excursion you are willing to tolerate (Bryson's rule). <strong>Shrink</strong>{" "}
-          <M>{"\\theta_{max}"}</M> and the regulator buys a stiffer response with more gimbal; <strong>shrink</strong>{" "}
-          <M>{"\\delta_{max}"}</M> and it gets thrifty and lets the rocket lean. Whatever you choose, the closed loop is stable: the
-          unstable pole at <M>{"+\\sqrt{\\mu_\\alpha}"}</M> (gray) always ends up in the left half-plane.
+          <M>{"\\theta_{\\max}"}</M> and the gains rise: each degree of error moves the gimbal further, and the rocket leans less in
+          the gust. <strong>Shrink</strong> <M>{"\\delta_{\\max}"}</M> and they fall: the regulator is reluctant to gimbal and lets the
+          rocket lean. (The peak gimbal then usually goes up, not down, because the air pushes harder on a rocket that leans further.)
+          Whatever you choose, the closed loop is stable: the unstable pole at <M>{"+\\sqrt{\\mu_\\alpha}"}</M> (gray) always ends
+          up in the left half-plane.
         </>
       }
       readouts={
@@ -112,9 +116,9 @@ export default function LqrPitchDesigner({
       }
       controls={
         <>
-          <Slider label={<>Tolerated pitch error <M>{"\\theta_{max}"}</M></>} value={thMax} onChange={setThMax} min={0.3} max={20} log unit="°" format={(v) => fx(v, v < 1 ? 2 : 1)} />
-          <Slider label={<>Tolerated rate <M>{"\\omega_{max}"}</M></>} value={omMax} onChange={setOmMax} min={5} max={300} log unit="°/s" format={(v) => fx(v, 0)} />
-          <Slider label={<>Tolerated gimbal <M>{"\\delta_{max}"}</M></>} value={deMax} onChange={setDeMax} min={1} max={30} log unit="°" format={(v) => fx(v, 1)} />
+          <Slider label={<>Tolerated pitch error <M>{"\\theta_{\\max}"}</M></>} value={thMax} onChange={setThMax} min={0.3} max={20} log unit="°" format={(v) => fx(v, v < 1 ? 2 : 1)} />
+          <Slider label={<>Tolerated rate <M>{"\\omega_{\\max}"}</M></>} value={omMax} onChange={setOmMax} min={5} max={300} log unit="°/s" format={(v) => fx(v, 0)} />
+          <Slider label={<>Tolerated gimbal <M>{"\\delta_{\\max}"}</M></>} value={deMax} onChange={setDeMax} min={1} max={30} log unit="°" format={(v) => fx(v, 1)} />
         </>
       }
     >
@@ -143,8 +147,8 @@ export default function LqrPitchDesigner({
         x={{ label: "real part (1/s)", domain: [xLo, 4] }}
         y={{ label: "imaginary part (1/s)", domain: [-yHi, yHi] }}
         series={[
-          { points: openDots, scatter: true, color: C.faint, width: 5, label: "open-loop poles ±√μα" },
-          { points: poleDots, scatter: true, color: 1, width: 5, label: "closed-loop poles" },
+          { points: openDots, scatter: true, color: C.faint, width: 5, label: "open-loop poles" },
+          { points: poleDots, scatter: true, color: 1, width: 5, label: offLeft ? `closed-loop poles (the third, the actuator's, is off to the left at ${fx(offLeft.re, 0)})` : "closed-loop poles (all three are in view, the actuator's among them)" },
         ]}
         lines={[
           { x: 0, color: C.faint, dashed: false },

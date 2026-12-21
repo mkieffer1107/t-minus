@@ -27,7 +27,8 @@ export default function EqualAreas({ e: e0 = 0.6, slices: n0 = 8 }: { e?: number
   const b = A * Math.sqrt(1 - e * e);
   const T = 2 * Math.PI * Math.sqrt((A * A * A) / MU); // s
   const h = Math.sqrt(MU * A * (1 - e * e)); // km²/s
-  const view = useMemo(() => fitBox(-A * (1 + e), A * (1 - e), -A, A, 20, 10, W - 40, H - 20), [e]);
+  // The 22 px above and below leave room for the velocity arrow where it leans out of the orbit.
+  const view = useMemo(() => fitBox(-A * (1 + e), A * (1 - e), -A, A, 20, 22, W - 40, H - 44), [e]);
 
   const frac = (pb.t % LOOP) / LOOP;
   const Mnow = 2 * Math.PI * frac;
@@ -37,8 +38,7 @@ export default function EqualAreas({ e: e0 = 0.6, slices: n0 = 8 }: { e?: number
   const vk = Math.sqrt(MU / (A * (1 - e * e)));
   const vx = -vk * Math.sin(s.nu);
   const vy = vk * (e + Math.cos(s.nu));
-  const vPeri = Math.sqrt((MU * (1 + e)) / (A * (1 - e)));
-  const arrowPx = 34 + (70 * speed) / vPeri;
+  const arrowPx = 10 * speed; // one scale for every orbit and every moment: 10 px per km/s
   const vLen = Math.hypot(vx, vy);
 
   const slice = (2 * Math.PI) / n;
@@ -101,14 +101,17 @@ export default function EqualAreas({ e: e0 = 0.6, slices: n0 = 8 }: { e?: number
         <Label x={fx} y={fy + R_BODY * view.k + 11} size={11} color={C.muted}>Earth</Label>
         {e > 0.05 && (
           <>
-            <Label x={periX + 8} y={fy} anchor="start" size={12}>perigee</Label>
-            <Label x={apoX - 8} y={fy} anchor="end" size={12}>apogee</Label>
+            {/* the names stand on the line of apsides just beyond the arrow's reach, so it never crosses them */}
+            <path d={`M${periX},${fy}h52M${apoX},${fy}h-24`} stroke={C.faint} strokeWidth={1} strokeDasharray="3 4" />
+            <Label x={periX + 57} y={fy} anchor="start" size={12}>perigee</Label>
+            <Label x={apoX - 29} y={fy} anchor="end" size={12}>apogee</Label>
           </>
         )}
         <line x1={fx} y1={fy} x2={px} y2={py} stroke={C.accent} strokeWidth={1.6} />
         {vLen > 0 && <Arrow x1={px} y1={py} x2={px + (vx / vLen) * arrowPx} y2={py - (vy / vLen) * arrowPx} color={C.accent2} width={2.2} label="v" />}
         <circle cx={px} cy={py} r={6} fill={C.accent} stroke={C.surface} strokeWidth={2} />
-        <Label x={W - 12} y={H - 14} anchor="end" size={11} color={C.faint}>a = {km(A)} km · period {duration(T)} · Earth to scale</Label>
+        <Label x={W - 12} y={H - 26} anchor="end" size={11} color={C.faint}>period {duration(T)}</Label>
+        <Label x={W - 12} y={H - 10} anchor="end" size={11} color={C.faint}>a = {km(A)} km · Earth to scale</Label>
       </Svg>
     </Figure>
   );

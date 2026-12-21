@@ -116,7 +116,7 @@ export default function DiscreteRocket({ pieces = 4, load: load0 = 3 }: { pieces
             max={64}
             step={1}
             log
-            format={(v) => `${v.toFixed(0)} × ${(mp / v).toFixed(mp / v < 10 ? 1 : 0)} kg`}
+            format={(v) => `${v.toFixed(0)} × ${Number((mp / v).toPrecision(3))} kg`}
           />
           <Slider
             label="Propellant carried"
@@ -157,10 +157,10 @@ export default function DiscreteRocket({ pieces = 4, load: load0 = 3 }: { pieces
         {/* you */}
         <rect x={SLED_X - 22} y={GROUND_Y - 52} width={24} height={38} rx={6} fill={C.s2} opacity={0.55} stroke={C.s2} strokeWidth={1.2} />
         <circle cx={SLED_X - 10} cy={GROUND_Y - 62} r={8.5} fill={C.s2} opacity={0.55} stroke={C.s2} strokeWidth={1.2} />
-        <Label x={SLED_X + 30} y={GROUND_Y - 30} size={10.5} color={C.faint}>
+        <Label x={SLED_X + 9} y={GROUND_Y - 30} anchor="start" size={10.5} color={C.faint}>
           {`you + sled`}
         </Label>
-        <Label x={SLED_X + 30} y={GROUND_Y - 44} size={10.5} color={C.faint} mono>
+        <Label x={SLED_X + 9} y={GROUND_Y - 44} anchor="start" size={10.5} color={C.faint} mono>
           {`${M_DRY} kg`}
         </Label>
 
@@ -209,7 +209,7 @@ export default function DiscreteRocket({ pieces = 4, load: load0 = 3 }: { pieces
           { points: stair, color: C.faint, width: 1.3, label: "all throws" },
           { points: soFar, color: 1, width: 2.8, label: "thrown so far" },
         ]}
-        lines={[{ y: limit, label: `limit ${limit.toFixed(1)} m/s`, color: C.accent2 }]}
+        lines={[{ y: limit, label: `limit ${limit.toFixed(1)} m/s`, color: C.accent2, labelAt: "start" }]}
         markers={[
           // Label the end point only when it sits clear of the limit line's own label.
           ...(thrown < n ? [{ x: 1, y: vEnd, label: limit - vEnd > 2.2 ? `all thrown: ${vEnd.toFixed(1)} m/s` : undefined, color: C.faint }] : []),

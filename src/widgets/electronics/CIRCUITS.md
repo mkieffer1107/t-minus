@@ -336,9 +336,11 @@ click or drag, and what to watch (the dots, a read-out, the scope).
   (square-wave duty is exact on average). Very stiff circuits (µs time constants
   with a `timeScale` of seconds) are stable but the fast part is not resolved.
 - **Wire currents** for the dots are reconstructed from the part currents; wires
-  in a closed loop (two wires in parallel) show no dots. Dot speed is
-  proportional to current, normalised to the largest current in the circuit
-  (but never to less than 1 µA, so pA–nA leakage shows no dots).
+  in a closed loop (two wires in parallel) show no dots. The largest current
+  sets the pace and the other dots move in proportion to it. The pace is
+  measured against the largest current the circuit carried before the reader
+  changed anything (or the first above 1 µA, so pA–nA leakage shows no dots):
+  it falls and rises with the current, up to twice as fast.
 - **Scope and statistics** record a sample every 1/400 of the screen, but keep
   the highest and lowest value in between, so a spike shorter than a sample
   (an inductive kick) still shows on the trace and in `peak`/`min`/`pp`/`amplitude`.

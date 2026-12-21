@@ -45,6 +45,36 @@ function bisect(f: (x: number) => number, lo: number, hi: number): number {
   return 0.5 * (lo + hi);
 }
 
+/**
+ * The upper half of the contour through L3: a crescent around L4, followed along rays from the center of mass (its
+ * mirror image goes around L5). On the background's grid this line breaks up, because toward L3 its two arms run
+ * closer together than a cell. Every ray meets the crescent in one interval around the highest point on the ray.
+ */
+function crescent(L3: number, level: number, mu: number): [number, number][] {
+  const inner: [number, number][] = [[L3, 0]];
+  const outer: [number, number][] = [[L3, 0]];
+  const RAYS = 240;
+  for (let k = 1; k <= RAYS; k++) {
+    const th = Math.PI * (1 - k / RAYS);
+    const c = Math.cos(th);
+    const s = Math.sin(th);
+    const u = (r: number) => U(r * c, r * s, mu) - level;
+    let top = 0.4;
+    for (let r = 0.4; r <= 1.6; r += 0.02) if (u(r) > u(top)) top = r;
+    for (let h = 0.01; h > 1e-6; h /= 2) top = [top - h, top, top + h].reduce((a, b) => (u(b) > u(a) ? b : a));
+    if (u(top) <= 0) break; // past the crescent's tip
+    let lo = top;
+    while (u(lo) > 0) lo -= 0.02;
+    let hi = top;
+    while (u(hi) > 0) hi += 0.02;
+    const r1 = bisect(u, lo, top);
+    const r2 = bisect(u, top, hi);
+    inner.push([r1 * c, r1 * s]);
+    outer.push([r2 * c, r2 * s]);
+  }
+  return [...inner, ...outer.reverse()];
+}
+
 interface LPoints {
   L: [number, number][];
 }
@@ -135,6 +165,9 @@ const SYSTEMS: Record<string, { mu: number; label: string }> = {
 
 const ROUTH = 0.5 * (1 - Math.sqrt(23 / 27)); // 0.03852
 
+/** μ to four figures, without trailing zeros: 0.01215, 0.000954. The slider and the readout must agree. */
+const muText = (mu: number) => String(Number(mu.toPrecision(4)));
+
 export default function LagrangePoints({ system: sys0 = "em" }: { system?: string }) {
   const [sys, setSys] = useState<string>(SYSTEMS[sys0] ? sys0 : "em");
   const [mu, setMu] = useState(SYSTEMS[sys0]?.mu ?? 0.01215);
@@ -162,8 +195,9 @@ export default function LagrangePoints({ system: sys0 = "em" }: { system?: strin
 
   const segs = useMemo(() => {
     const f = (i: number, j: number) => grid[j * NG + i]!;
-    return [...levels, E].map((lv) => contour(f, NG, NG, lv));
+    return [levels[0]!, levels[1]!, E].map((lv) => contour(f, NG, NG, lv));
   }, [grid, levels, E]);
+  const throughL3 = useMemo(() => crescent(lp.L[2]![0], levels[2]!, mu), [lp, levels, mu]);
 
   const choose = (k: string) => {
     setSys(k);
@@ -235,8 +269,13 @@ export default function LagrangePoints({ system: sys0 = "em" }: { system?: strin
       };
       drawLevel(0, colors.accent, 1.3);
       drawLevel(1, colors.warn, 1.3);
-      drawLevel(2, colors.good, 1.3);
-      drawLevel(3, colors.fg, 1.4, [4, 3]);
+      ctx.strokeStyle = colors.good;
+      ctx.beginPath();
+      for (const up of [1, -1]) {
+        throughL3.forEach(([x, y], k) => (k ? ctx.lineTo(X(x), Y(up * y)) : ctx.moveTo(X(x), Y(up * y))));
+      }
+      ctx.stroke();
+      drawLevel(2, colors.fg, 1.4, [4, 3]);
       // primaries
       ctx.fillStyle = colors.warn;
       ctx.beginPath();
@@ -248,7 +287,7 @@ export default function LagrangePoints({ system: sys0 = "em" }: { system?: strin
       ctx.fill();
       // Lagrange points
       ctx.font = "12px ui-monospace, monospace";
-      ctx.textAlign = "center";
+      ctx.lineJoin = "round";
       lp.L.forEach(([x, y], k) => {
         ctx.strokeStyle = colors.fg;
         ctx.lineWidth = 1.5;
@@ -258,8 +297,17 @@ export default function LagrangePoints({ system: sys0 = "em" }: { system?: strin
         ctx.moveTo(X(x) - 4, Y(y) + 4);
         ctx.lineTo(X(x) + 4, Y(y) - 4);
         ctx.stroke();
+        // L1 and L3 are named on their left and L2 on its right, so that L1 and L2 stay apart when μ is small; the rim
+        // of the paper's color interrupts the contours under the letters.
+        const side = [-1, 1, -1, 0, 0][k]!;
+        ctx.textAlign = side < 0 ? "right" : side > 0 ? "left" : "center";
+        const lx = X(x) + 7 * side;
+        const ly = Y(y) + (k === 4 ? 18 : side ? -7 : -9);
+        ctx.strokeStyle = colors.surface;
+        ctx.lineWidth = 4;
+        ctx.strokeText(`L${k + 1}`, lx, ly);
         ctx.fillStyle = colors.fg;
-        ctx.fillText(`L${k + 1}`, X(x), Y(y) + (k === 4 ? 18 : -9));
+        ctx.fillText(`L${k + 1}`, lx, ly);
       });
       // trajectory so far
       ctx.strokeStyle = colors.accent;
@@ -275,7 +323,7 @@ export default function LagrangePoints({ system: sys0 = "em" }: { system?: strin
       ctx.arc(X(run.x[iNow]!), Y(run.y[iNow]!), 4.5, 0, 2 * Math.PI);
       ctx.fill();
     },
-    [grid, segs, levels, lp, E, run, iNow, mu, uL4],
+    [grid, segs, throughL3, levels, lp, E, run, iNow, mu, uL4],
   );
 
   const onPick = (e: PointerEvent<HTMLCanvasElement>) => {
@@ -306,7 +354,7 @@ export default function LagrangePoints({ system: sys0 = "em" }: { system?: strin
       }
       readouts={
         <>
-          <Readout label={<M>{"\\mu = m/(M+m)"}</M>} value={mu} sig={3} />
+          <Readout label={<M>{"\\mu = m/(M+m)"}</M>} value={muText(mu)} />
           <Readout label="L4 / L5" value={stable ? "stable (μ < 0.0385)" : "unstable (μ > 0.0385)"} tone={stable ? "good" : "bad"} />
           <Readout label={<>L1 to small body, <M>{"r/a"}</M> (Hill estimate)</>} value={`${L1dist.toFixed(3)} (${hill.toFixed(3)})`} />
           <Readout label="Particle" value={status} />
@@ -332,7 +380,7 @@ export default function LagrangePoints({ system: sys0 = "em" }: { system?: strin
             min={0.0005}
             max={0.5}
             log
-            format={(v) => v.toPrecision(3)}
+            format={muText}
           />
           <ControlRow>
             <Button onClick={() => relaunch(mu, "L4")}>Release near L4</Button>

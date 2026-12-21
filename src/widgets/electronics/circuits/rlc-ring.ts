@@ -4,11 +4,11 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "Series RLC ringing",
   description:
-    "Each edge of the square wave kicks the LC pair into ringing at about 1/(2π√(LC)) ≈ 1.6 kHz; R drains the energy. Raise R until the overshoot just disappears (critical damping, R = 2√(L/C)); lower it and the ringing lasts longer.",
+    "Each edge of the square wave kicks the LC pair into ringing at about 1/(2π√(LC)), 1.6 kHz at first; R drains the energy. Raise R until the overshoot just disappears (critical damping, R = 2√(L/C)); lower it and the ringing lasts longer.",
   width: 8,
   height: 7,
   timeScale: 0.01,
-  dt: 5e-6,
+  dt: 3e-6,
   components: [
     { id: "V1", type: "square", x: 1, y: 5, rot: 270, value: 5, low: 0, frequency: 50 },
     { id: "R1", type: "resistor", x: 1, y: 1, value: 20 },

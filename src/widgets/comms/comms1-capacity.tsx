@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Figure, M, Plot, Readout, Slider, logspace } from "../lib";
+import { Figure, M, Plot, Readout, Slider, formatNumber, logspace } from "../lib";
 
 const LOG2E = 1 / Math.LN2;
 
@@ -20,7 +20,6 @@ export default function CapacityRegimes({ cn0: cn00 = 60, b: b0 = 1e6 }: { cn0?:
   const snrDb = 10 * Math.log10(snr);
   const eta = c / bw;
   const ebn0 = (Math.pow(2, eta) - 1) / eta;
-  const regime = Math.abs(snrDb) < 1 ? "the knee (SNR ≈ 1)" : snr > 1 ? "bandwidth-limited" : "power-limited";
 
   return (
     <Figure
@@ -29,9 +28,9 @@ export default function CapacityRegimes({ cn0: cn00 = 60, b: b0 = 1e6 }: { cn0?:
       readouts={
         <>
           <Readout label="Capacity" value={c} unit="bit/s" sig={3} tone="accent" />
-          <Readout label="SNR" value={snrDb} unit="dB" sig={3} />
+          <Readout label="SNR" value={formatNumber(snrDb, ".1f")} unit="dB" />
           <Readout label="Share of the ceiling" value={(100 * c) / cInf} unit="%" sig={3} />
-          <Readout label={<M>{"E_b/N_0"}</M>} value={10 * Math.log10(ebn0)} unit="dB min" sig={3} tone={snr > 1 ? "default" : "good"} />
+          <Readout label={<>Minimum <M>{"E_b/N_0"}</M></>} value={formatNumber(10 * Math.log10(ebn0), ".2f")} unit="dB" />
         </>
       }
       controls={
@@ -43,14 +42,15 @@ export default function CapacityRegimes({ cn0: cn00 = 60, b: b0 = 1e6 }: { cn0?:
     >
       <Plot
         x={{ label: "Bandwidth B (Hz)", log: true, domain: [1e3, 1e10] }}
-        y={{ label: "Capacity (bit/s)", log: true, domain: [500, 3e9] }}
+        // Room above the highest ceiling (1.4 × 10⁹ at 90 dB-Hz) for the names of the bands, on two lines on a phone.
+        y={{ label: "Capacity (bit/s)", log: true, domain: [500, 1e11] }}
         series={[{ points: curve, color: 1, label: "C = B log₂(1+SNR)" }]}
         lines={[{ y: cInf, dashed: true, color: 4, label: "1.443 P/N₀" }]}
         bands={[
           { x0: 1e3, x1: pn0, color: 3, label: "bandwidth-limited (SNR > 1)" },
           { x0: pn0, x1: 1e10, color: 5, label: "power-limited (SNR < 1)" },
         ]}
-        markers={[{ x: bw, y: c, label: regime }]}
+        markers={[{ x: bw, y: c }]}
         height={290}
         hover={false}
       />

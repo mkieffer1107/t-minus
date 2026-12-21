@@ -109,12 +109,14 @@ function recordRel(sim: Sim, ship: State): Sim {
   return { ...sim, rel, lastRelT: sim.t };
 }
 
-/** Apply a burn right now. */
+/** Apply a burn right now. A burn already planned moves to that apsis of the new orbit, or is dropped if there is none. */
 export function burnNow(sim: Sim, dir: BurnDir, dv: number): Sim {
   if (sim.status !== "flying" || !(dv > 0)) return sim;
   const s = applyBurn(shipState(sim), dir, dv);
+  const wait = sim.pending && timeToApsis(MU, s, sim.pending.where);
   return {
     ...sim,
+    pending: sim.pending && wait !== null ? { ...sim.pending, at: sim.t + wait } : null,
     ship: { t0: sim.t, s0: s },
     dvUsed: sim.dvUsed + dv,
     burns: sim.burns + 1,

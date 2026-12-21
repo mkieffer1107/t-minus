@@ -47,7 +47,7 @@ export const PARTS: Part[] = [
     id: "payload",
     name: "Payload",
     short: "Payload",
-    where: "Inside the fairing",
+    where: "Inside the fairing (a crew capsule flies without one)",
     does:
       "The reason for everything below it: satellites, cargo or a crew capsule, bolted to an adapter on top of the second stage. Of all the mass on the pad, this is the only part the customer wanted in orbit.",
     facts: ["Up to ≈ 22.8 t to low orbit (rocket expended)", "≈ 17.5 t if the booster lands on a ship at sea", "About 3–4% of liftoff mass"],
@@ -69,7 +69,7 @@ export const PARTS: Part[] = [
     short: "Stage 2",
     where: "Above the interstage",
     does:
-      "A smaller rocket riding on the big one, with its own oxygen and kerosene tanks. It lights up at the edge of space and supplies most of the speed, taking the payload from about 2 km/s to the 7.8 km/s of low orbit.",
+      "A smaller rocket riding on the big one, with its own oxygen and kerosene tanks. It lights up at the edge of space and supplies most of the speed, taking the payload from about 2 km/s to the 7.8 km/s of low orbit.",
     facts: ["107.5 t of propellant in a 4 t stage", "96% propellant by mass"],
     taught: ["propulsion", "structures"],
   },
@@ -109,9 +109,9 @@ export const PARTS: Part[] = [
     short: "LOX tank",
     where: "Upper two-thirds of the first stage",
     does:
-      "There is no air to burn where a rocket is going, so it carries its own oxygen, chilled to a liquid below −183 °C to make it dense enough to fit. Oxygen is about 70% of the propellant by mass.",
-    facts: ["Boils at −183 °C, so it is loaded in the last half hour or so", "≈ 70% of the stage's 411 t of propellant"],
-    taught: ["thermal", "structures"],
+      "There is no air to burn where a rocket is going, so it carries its own oxygen, chilled to a liquid below −183 °C to make it dense enough to fit. Oxygen is about 70% of the propellant by mass.",
+    facts: ["Boils at −183 °C, so it is loaded in the last half hour or so", "≈ 70% of the stage's 411 t of propellant"],
+    taught: ["thermal", "structures", "propulsion"],
   },
   {
     id: "rp1",
@@ -129,8 +129,8 @@ export const PARTS: Part[] = [
     short: "Engines",
     where: "Base of the first stage",
     does:
-      "Each burns kerosene with oxygen and throws the exhaust out of its nozzle at close to 3 km/s. Every engine can swivel to steer and can throttle down to about 40%. Three of them relight to slow the booster on its way home, and one does the final landing burn.",
-    facts: ["9 × ≈845 kN = 7,607 kN at liftoff", "About 2.8 t of propellant burned every second"],
+      "Each burns kerosene with oxygen and throws the exhaust out of its nozzle at close to 3 km/s. Every engine can swivel to steer and can throttle down to about 40%. Three of them relight to slow the booster on its way home, and one does the final landing burn.",
+    facts: ["9 × 845 kN ≈ 7,607 kN at liftoff", "About 2.8 t of propellant burned every second"],
     taught: ["propulsion", "control"],
   },
   {

@@ -1149,7 +1149,7 @@ export class Engine {
         this.singular = true;
         return false;
       }
-      // If plain Newton is going round in circles, damp it.
+      // If plain Newton is going around in circles, damp it.
       const damped = it >= 20;
       if (damped) {
         const alpha = it >= 40 ? 0.25 : 0.5;

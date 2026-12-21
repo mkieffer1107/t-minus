@@ -74,7 +74,7 @@ export default function OdeRootLocations({ zeta: zeta0 = 0.25, wn: wn0 = 2 }: { 
       title="Where the roots are is what the system does"
       caption={
         <>
-          Slide <M>{"\\zeta"}</M> from 0 to 1.5 and follow the two crosses: they travel round a circle of radius{" "}
+          Slide <M>{"\\zeta"}</M> from 0 to 1.5 and follow the two crosses: they travel around a circle of radius{" "}
           <M>{"\\omega_n"}</M>, meet on the real axis at <M>{"\\zeta = 1"}</M>, then split apart along it. Their distance to
           the left of the vertical axis sets how fast the response dies; their height above the horizontal axis sets how fast
           it oscillates. Push <M>{"\\zeta"}</M> below zero and the roots cross into the right half: the response grows.

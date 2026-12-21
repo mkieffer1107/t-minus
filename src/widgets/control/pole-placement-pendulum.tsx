@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { C, Figure, Label, M, Plot, Readout, Slider, clamp, useSvgDrag } from "../lib";
 import { fx, series, simulateLoop, type Plant } from "./_ctrla-sim";
-import { PoleMark, SPlaneFrame, splaneGeom } from "./_ctrla-splane";
+import { Hold, PoleMark, SPlaneFrame, splaneGeom } from "./_ctrla-splane";
 
 /**
  * Pole placement on the linearised inverted pendulum, written as a rocket's pitch axis:
@@ -14,7 +14,7 @@ import { PoleMark, SPlaneFrame, splaneGeom } from "./_ctrla-splane";
 const MU_C = 10; // Hopper H-1 at full thrust (1/s² per radian)
 const D_MAX = 8; // gimbal limit (°)
 const T_END = 4;
-const GEOM = splaneGeom(-6.4, 3.4, 4.4, 34);
+const GEOM = splaneGeom(-6.4, 3.6, 4.4, 34);
 const S_LO = -6.2;
 const S_HI = 2;
 const W_HI = 4.2;
@@ -61,20 +61,25 @@ export default function PolePlacementPendulum({
   }, [mua, tilt, kTheta, kOmega, a]);
 
   const noReturn = mua > 0 ? (MU_C * D_MAX) / mua : Infinity;
+  // At exactly this tilt the full gimbal just balances the air: the tilt neither grows nor shrinks.
+  const onTheEdge = mua * tilt === MU_C * D_MAX;
   const outcome = sim.fell
     ? { text: designedStable ? "falls over: the gimbal ran out" : "falls over", tone: "bad" as const }
     : !designedStable
       ? { text: "never settles", tone: "bad" as const }
-      : sim.pinned
-        ? { text: "recovers, gimbal pinned at first", tone: "warn" as const }
-        : { text: "recovers", tone: "good" as const };
+      : onTheEdge
+        ? { text: "stuck at the point of no return", tone: "bad" as const }
+        : sim.pinned
+          ? { text: "recovers, gimbal pinned at first", tone: "warn" as const }
+          : { text: "recovers", tone: "good" as const };
 
   return (
     <Figure
       title="Choose the closed-loop poles, get the gains"
       caption={
         <>
-          The faint × marks are the open-loop poles at <M>{"\\pm\\sqrt{\\mu_\\alpha}"}</M>; one of them is in the unstable half.{" "}
+          The faint × marks are the open-loop poles at <M>{"\\pm\\sqrt{\\mu_\\alpha}"}</M>; unless <M>{"\\mu_\\alpha"}</M> is zero, one of
+          them is in the unstable half.{" "}
           <strong>Drag the bright ×</strong> to say where you want the closed-loop poles, and the gains that put them there
           appear below. Drag left for a faster recovery and watch what it costs in gimbal angle. Then raise the initial tilt
           until the gimbal hits its ±8° stop: past the point of no return, no choice of poles can save it.
@@ -85,7 +90,7 @@ export default function PolePlacementPendulum({
           <Readout label={<M>{"K_\\theta = (\\omega_n^2 + \\mu_\\alpha)/\\mu_c"}</M>} value={fx(kTheta, 2)} tone="accent" />
           <Readout label={<M>{"K_\\omega = -2\\sigma/\\mu_c"}</M>} value={fx(kOmega, 2)} unit="s" tone="accent" />
           <Readout label="Peak gimbal" value={`${fx(sim.peak, 1)}°`} tone={sim.pinned ? "warn" : "default"} />
-          <Readout label="Outcome" value={outcome.text} tone={outcome.tone} />
+          <Readout label={<Hold width="19.6rem">Outcome</Hold>} value={outcome.text} tone={outcome.tone} />
         </>
       }
       controls={
@@ -107,9 +112,9 @@ export default function PolePlacementPendulum({
         >
           {/* open-loop poles ±a (a double pole at the origin when μα = 0) */}
           {(a > 0 ? [a, -a] : [0]).map((p, i) => (
-            <PoleMark key={`ol${i}`} x={GEOM.px(p)} y={GEOM.py(0)} color={p > 0 ? C.bad : C.muted} size={5} width={2.2} opacity={0.85} />
+            <PoleMark key={`ol${i}`} x={GEOM.px(p)} y={GEOM.py(0)} color={p > 0 ? C.bad : C.muted} size={5} width={2.2} opacity={0.55} />
           ))}
-          <Label x={GEOM.px(a) + 2} y={GEOM.py(0) + 16} size={10} color={a > 0 ? C.bad : C.muted} anchor="middle">
+          <Label x={GEOM.px(a) + (a > 0 ? 2 : 8)} y={GEOM.py(0) + 16} size={10} color={a > 0 ? C.bad : C.muted} anchor={a > 0 ? "middle" : "start"}>
             {a > 0 ? `+${fx(a, 2)}` : "double pole"}
           </Label>
           {/* desired closed-loop poles */}
@@ -139,7 +144,8 @@ export default function PolePlacementPendulum({
           />
           <div style={{ font: "500 0.78rem/1.45 var(--font-ui)", color: "var(--text-2)", padding: "0 0 0.2rem 0.2rem" }}>
             Point of no return (from rest):{" "}
-            <strong style={{ color: "var(--text)" }}>{Number.isFinite(noReturn) ? `θ = μc·δmax/μα = ${fx(noReturn, 1)}°` : "none: with μα = 0 nothing pushes the tilt further"}</strong>
+            {Number.isFinite(noReturn) ? <M>{"\\theta = \\mu_c\\,\\delta_\\text{max}/\\mu_\\alpha ="}</M> : <>none, since <M>{"\\mu_\\alpha = 0"}</M></>}{" "}
+            {Number.isFinite(noReturn) && <strong style={{ color: "var(--text)" }}>{`${fx(noReturn, 1)}°`}</strong>}
           </div>
         </div>
       </div>

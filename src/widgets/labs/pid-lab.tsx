@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Button, C, ControlRow, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, Toggle, formatNumber, useAnimationFrame, useLab } from "../lib";
+import { Arrow, Button, C, ControlRow, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, Toggle, formatNumber, useAnimationFrame, useLab } from "../lib";
 import {
   BROOM_DEFAULT_GAINS, G, HOVER, HOVER_SPEC, PLACEMENT_SPEC, PLACEMENT_TARGET, TS,
   broomCharPoly, broomInit, broomStep, hoverInit, hoverStep, pdGainsFor, stepMetrics,
@@ -191,10 +191,13 @@ function HoverRig({ picker }: { picker: ReactNode }) {
   const recentErr = recent.length ? recent.reduce((acc, h) => acc + Math.abs(h[2] - h[1]), 0) / recent.length : 0;
   const gusting = t < S.gustUntil;
 
-  // Drawing.
+  // Drawing. The rocket is 56 units tall and stands on its altitude, so the top of the scale leaves room for it.
   const W = 170, Hh = 330, ground = 305;
-  const sy = (z: number) => ground - (z / zMax) * (ground - 15);
+  const sy = (z: number) => ground - (z / zMax) * (ground - 60);
   const zr = sy(S.s.z);
+  const mark = zMax > 250 ? 100 : zMax > 100 ? 50 : 10;
+  const marks = Array.from({ length: Math.floor(zMax / mark) + 1 }, (_, i) => i * mark);
+  const gustY = Math.max(20, zr - 70);
   const flick = 0.85 + 0.15 * Math.sin(t * 47) * Math.sin(t * 13);
   const plume = (8 + 46 * Math.max(0, (throttle - 0.35) / 0.65)) * flick;
   return (
@@ -203,7 +206,7 @@ function HoverRig({ picker }: { picker: ReactNode }) {
       title="Tune a PID: hover"
       caption={
         <>
-          The test rocket in one dimension: <M>{"\\ddot z = F/m - g"}</M>, thrust 40–100 % of 30 kN, controller at 50 Hz with the D term on the measured
+          The test rocket in one dimension: <span style={{ whiteSpace: "nowrap" }}><M>{"\\ddot z = F/m - g"}</M>,</span> thrust 40–100% of 30 kN, controller at 50 Hz with the D term on the measured
           altitude. Press <b>Run</b>, then <b>Step setpoint</b>, and watch overshoot and settling. Change one thing at a time.
         </>
       }
@@ -212,7 +215,7 @@ function HoverRig({ picker }: { picker: ReactNode }) {
           <Readout label="Altitude" value={fmt(S.s.z)} unit="m" />
           <Readout label="Throttle" value={fmt(throttle * 100, 0)} unit="%" tone={S.s.saturated ? "warn" : "default"} />
           <Readout label="Overshoot" value={met ? fmt(met.overshoot) : "—"} unit="%" tone={met && met.overshoot > HOVER_SPEC.overshoot ? "bad" : "default"} />
-          <Readout label="Settling (2 %)" value={met && Number.isFinite(met.settling) ? fmt(met.settling) : "—"} unit="s" />
+          <Readout label="Settling (2%)" value={met && Number.isFinite(met.settling) ? fmt(met.settling) : "—"} unit="s" />
           <Readout label="Error (mean of last 2 s)" value={fmt(recentErr, 2)} unit="m" />
         </>
       }
@@ -245,10 +248,10 @@ function HoverRig({ picker }: { picker: ReactNode }) {
         <div style={{ flex: "0 0 150px", minWidth: 130 }}>
           <Svg width={W} height={Hh} label="The hovering rocket, its altitude and the setpoint">
             <line x1={0} x2={W} y1={ground} y2={ground} stroke={C.muted} strokeWidth={2} />
-            {[0, 10, 20, 30, 40, 50].filter((z) => z <= zMax).map((z) => (
+            {marks.map((z) => (
               <g key={z}>
                 <line x1={0} x2={8} y1={sy(z)} y2={sy(z)} stroke={C.faint} />
-                <Label x={12} y={sy(z)} anchor="start" size={10} color={C.faint}>{`${z}`}</Label>
+                <Label x={12} y={z === 0 ? ground + 11 : sy(z)} anchor="start" size={10} color={C.faint}>{`${z}`}</Label>
               </g>
             ))}
             <line x1={30} x2={W} y1={sy(S.r)} y2={sy(S.r)} stroke={C.accent2} strokeDasharray="5 4" />
@@ -260,8 +263,8 @@ function HoverRig({ picker }: { picker: ReactNode }) {
               <path d="M -6 -46 L 0 -56 L 6 -46 Z" fill={C.fg} />
               <path d="M -6 -6 L -11 0 M 6 -6 L 11 0" stroke={C.fg} strokeWidth={1.2} />
             </g>
-            {gusting && <path d={`M ${W / 2 - 30} ${zr - 70} l 0 30 m -5 -8 l 5 8 l 5 -8`} stroke={C.bad} strokeWidth={2} fill="none" />}
-            {gusting && <Label x={W / 2 - 30} y={zr - 78} size={10} color={C.bad}>gust</Label>}
+            {gusting && <path d={`M ${W / 2 - 30} ${gustY} l 0 30 m -5 -8 l 5 8 l 5 -8`} stroke={C.bad} strokeWidth={2} fill="none" />}
+            {gusting && <Label x={W / 2 - 30} y={gustY - 8} size={10} color={C.bad}>gust</Label>}
           </Svg>
         </div>
         <div style={{ flex: "1 1 320px", minWidth: 0 }}>
@@ -279,16 +282,20 @@ function HoverRig({ picker }: { picker: ReactNode }) {
           <Plot
             height={130}
             x={{ label: "t (s)", domain: xDom }}
-            y={{ label: "throttle (%)", domain: [0, 110] }}
+            y={{ label: "throttle (%)", domain: [0, 125] }}
             series={[{ points: thSeries, label: "throttle", color: 4 }]}
-            lines={[{ y: 40, label: "min 40 %", dashed: true, color: C.faint }, { y: 100, label: "max", dashed: true, color: C.faint }]}
+            lines={[{ y: 40, dashed: true, color: C.faint }, { y: 100, label: "max", dashed: true, color: C.faint }]}
+            // Named below its line: the trace fills the band between the limits and would cross a label there.
+            overlay={({ sy: py, plot }) => (
+              <text x={plot.x + plot.w - 6} y={py(40) + 14} textAnchor="end" className="w-plot-note" fill={C.faint}>min 40%</text>
+            )}
             hover={false}
           />
           <Targets
             items={[
-              { label: <>Hover spec: a step of ≥ {HOVER_SPEC.minStep} m with overshoot ≤ {HOVER_SPEC.overshoot} % and settling ≤ {HOVER_SPEC.settling} s</>, ok: specOk, done: done("hover-spec") },
-              { label: <>No windup: anti-windup on, <M>{"K_i \\ge 0.1"}</M>, a 20 m step that saturates for ≥ 1 s, overshoot ≤ 25 %</>, ok: windupOk, done: done("hover-no-windup") },
-              { label: <>Pole placement: gains from the formula for <M>{`\\omega_n = ${PLACEMENT_TARGET.wn},\\ \\zeta = ${PLACEMENT_TARGET.zeta}`}</M> (within 4 %, <M>{"K_i = 0"}</M>, feed-forward on), then overshoot ≤ {PLACEMENT_SPEC.overshoot} % and settling ≤ {PLACEMENT_SPEC.settling} s</>, ok: placeOk, done: done("pole-placement") },
+              { label: <>Hover spec: a step of ≥ {HOVER_SPEC.minStep} m with overshoot ≤ {HOVER_SPEC.overshoot}% and settling ≤ {HOVER_SPEC.settling} s</>, ok: specOk, done: done("hover-spec") },
+              { label: <>No windup: anti-windup on, <M>{"K_i \\ge 0.1"}</M>, a 20 m step that saturates for ≥ 1 s, overshoot ≤ 25%</>, ok: windupOk, done: done("hover-no-windup") },
+              { label: <>Pole placement: gains from the formula for <M>{`\\omega_n = ${PLACEMENT_TARGET.wn},\\ \\zeta = ${PLACEMENT_TARGET.zeta}`}</M> (within 4%, <M>{"K_i = 0"}</M>, feed-forward on), then overshoot ≤ {PLACEMENT_SPEC.overshoot}% and settling ≤ {PLACEMENT_SPEC.settling} s</>, ok: placeOk, done: done("pole-placement") },
             ]}
           />
         </div>
@@ -357,7 +364,7 @@ function BroomRig({ picker }: { picker: ReactNode }) {
   const tipX = bx + Math.sin(S.s.th) * len;
   const tipY = ground - 18 - Math.cos(S.s.th) * len;
   const offset = (((S.s.x * px) % 55) + 55) % 55;
-  const ticks = Array.from({ length: 11 }, (_, i) => i * 55 - offset);
+  const ticks = Array.from({ length: 11 }, (_, i) => i * 55 - offset).filter((x) => x >= 0 && x <= W);
   const headAng = (S.s.th * 180) / Math.PI;
   const done = lab.done("pendulum-balanced") || reported.current;
   return (
@@ -367,7 +374,7 @@ function BroomRig({ picker }: { picker: ReactNode }) {
       caption={
         <>
           A broom on your palm: <M>{"\\ddot\\theta = (g\\sin\\theta - a\\cos\\theta)/L"}</M> with <M>{"L = 1.2\\,\\text{m}"}</M>, and the hand's acceleration{" "}
-          <M>{"a = K_p\\theta + K_i\\!\\int\\!\\theta + K_d\\dot\\theta"}</M> (limited to ±2 g). Click either side of the broom, or use the buttons, to poke it.
+          <M>{"a = K_p\\theta + K_i\\!\\int\\!\\theta + K_d\\dot\\theta"}</M> (limited to ±2 g), drawn as a blue arrow. Click either side of the broom, or use the buttons, to poke it.
           The view follows the hand.
         </>
       }
@@ -415,8 +422,8 @@ function BroomRig({ picker }: { picker: ReactNode }) {
             <line x1={0} x2={W} y1={ground} y2={ground} stroke={C.muted} strokeWidth={2} />
             {ticks.map((x, i) => <line key={i} x1={x} x2={x} y1={ground} y2={ground + 8} stroke={C.faint} />)}
             <rect x={bx - 26} y={ground - 18} width={52} height={18} rx={4} fill={C.surface2} stroke={C.fg} />
-            {Math.abs(S.s.aCmd) > 0.5 && (
-              <path d={`M ${bx} ${ground - 9} l ${Math.sign(S.s.aCmd) * Math.min(70, 8 + Math.abs(S.s.aCmd) * 3)} 0`} stroke={C.accent2} strokeWidth={2.5} />
+            {!S.s.fallen && Math.abs(S.s.aCmd) > 0.5 && (
+              <Arrow x1={bx} y1={ground - 9} x2={bx + Math.sign(S.s.aCmd) * Math.min(70, 8 + Math.abs(S.s.aCmd) * 3)} y2={ground - 9} color={2} width={2.5} />
             )}
             <line x1={bx} y1={ground - 18} x2={tipX} y2={tipY} stroke={C.warn} strokeWidth={5} strokeLinecap="round" />
             <g transform={`translate(${tipX}, ${tipY}) rotate(${headAng})`}>

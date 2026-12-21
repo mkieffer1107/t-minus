@@ -34,7 +34,9 @@ export default function OscillatorResonance({ zeta: zeta0 = 0.1 }: { zeta?: numb
       if (s < 1e-6) return (1 + w * t) * Math.exp(-w * t);
       return (s1 * Math.exp(s2 * t) - s2 * Math.exp(s1 * t)) / (s1 - s2);
     };
-    return { x: sample(f, 0, 8, 600), env: sample((t) => Math.exp(-zeta * w * t), 0, 8, 100), envN: sample((t) => -Math.exp(-zeta * w * t), 0, 8, 100) };
+    // Released from rest, the motion is e^(−ζωt)·cos(ω_d t − φ)/√(1 − ζ²): that factor is what makes the envelope touch it.
+    const env = (t: number) => Math.exp(-zeta * w * t) / wd;
+    return { x: sample(f, 0, 8, 600), env: zeta < 1 ? sample(env, 0, 8, 200) : [], envN: zeta < 1 ? sample((t) => -env(t), 0, 8, 200) : [] };
   }, [zeta, wd]);
   // Cycles of the ringing (each 2π/ωd long) for the envelope to drop to 10%: each one keeps e^(−2πζ/√(1−ζ²)) of the amplitude.
   const cycles10 = zeta < 1 ? (Math.log(10) * wd) / (2 * Math.PI * zeta) : Infinity;
@@ -46,7 +48,7 @@ export default function OscillatorResonance({ zeta: zeta0 = 0.1 }: { zeta?: numb
         mode === "driven" ? (
           <>
             Sweep the <strong>drive frequency</strong> across the natural frequency (ratio 1). The response peaks sharply
-            where they match, and the lighter damping is, the taller and narrower the peak. The dashed curve is a well-damped
+            where they match, and the lighter the damping, the taller and narrower the peak. The dashed curve is a well-damped
             reference (<M>{"\\zeta = 0.5"}</M>).
           </>
         ) : (
@@ -66,7 +68,7 @@ export default function OscillatorResonance({ zeta: zeta0 = 0.1 }: { zeta?: numb
           </>
         ) : (
           <>
-            <Readout label={<M>{"\\omega_d/\\omega_n"}</M>} value={wd} sig={3} />
+            <Readout label={<M>{"\\omega_d/\\omega_n"}</M>} value={zeta <= 1 ? wd : "none"} sig={3} />
             <Readout label="Cycles to fall to 10%" value={Number.isFinite(cycles10) ? cycles10 : "no oscillation"} sig={3} tone="accent" />
             <Readout label={<M>{"Q"}</M>} value={q} sig={3} />
           </>

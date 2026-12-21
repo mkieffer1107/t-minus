@@ -28,6 +28,12 @@ const ROCKET: [number, number][] = [
 
 const sx = (x: number) => OX + S * x;
 const sy = (y: number) => OY - S * y;
+/** Unit vector (in the drawing) from the origin to a point; to the right when the point is the origin. */
+const outward = ([x, y]: readonly [number, number]): [number, number] => {
+  const r = Math.hypot(x - OX, y - OY);
+  return r > 1 ? [(x - OX) / r, (y - OY) / r] : [1, 0];
+};
+
 const snap = (v: number) => clamp(Math.round(v * 10) / 10, -LIMIT, LIMIT);
 
 /**
@@ -48,11 +54,11 @@ export default function MatrixTransformGrid({ a: a0 = 1.5, b: b0 = 0.5, c: c0 = 
   const dragCol1 = useSvgDrag((p) => setM((prev) => [snap((p.x - OX) / S), prev[1], snap((OY - p.y) / S), prev[3]]));
   const dragCol2 = useSvgDrag((p) => setM((prev) => [prev[0], snap((p.x - OX) / S), prev[2], snap((OY - p.y) / S)]));
 
-  // Images of the grid lines x = k and y = k.
+  // Images of the grid lines x = k and y = k, long enough to leave the frame even when a column is short.
   const lines: { d: string; axis: boolean }[] = [];
   for (let k = -9; k <= 9; k++) {
-    lines.push({ d: pathFrom([apply(k, -14), apply(k, 14)]), axis: k === 0 });
-    lines.push({ d: pathFrom([apply(-14, k), apply(14, k)]), axis: k === 0 });
+    lines.push({ d: pathFrom([apply(k, -60), apply(k, 60)]), axis: k === 0 });
+    lines.push({ d: pathFrom([apply(-60, k), apply(60, k)]), axis: k === 0 });
   }
   const background: number[] = [];
   for (let k = -7; k <= 7; k++) background.push(k);
@@ -61,6 +67,14 @@ export default function MatrixTransformGrid({ a: a0 = 1.5, b: b0 = 0.5, c: c0 = 
   const col1: [number, number] = [sx(a), sy(c)];
   const col2: [number, number] = [sx(b), sy(d)];
   const areaFill = det < 0 ? C.s6 : C.s4;
+
+  // An arrow's name stands past its tip and to the side away from the other arrow: off the shaded shape, off the line
+  // that carries the arrow on, and off the other name when the two arrows line up.
+  const side = det < 0 ? -1 : 1;
+  const nameAt = (tip: [number, number], away: number) => {
+    const [ux, uy] = outward(tip);
+    return { x: tip[0] + 17 * (ux - away * uy), y: tip[1] + 17 * (uy + away * ux) };
+  };
 
   return (
     <Figure
@@ -125,15 +139,17 @@ export default function MatrixTransformGrid({ a: a0 = 1.5, b: b0 = 0.5, c: c0 = 
           <path d={pathFrom(ROCKET.map(([x, y]) => apply(x, y)), true)} fill={C.fg} opacity={0.82} />
         </g>
 
+        {/* under the arrows, so that a tip dragged into this corner can still be picked up */}
+        <MatrixLabel x={22} y={26} m={[[a, b], [c, d]]} />
+
         <Arrow x1={OX} y1={OY} x2={col1[0]} y2={col1[1]} color={1} width={3} head={11} />
         <Arrow x1={OX} y1={OY} x2={col2[0]} y2={col2[1]} color={2} width={3} head={11} />
         <circle cx={OX} cy={OY} r={3} fill={C.fg} />
         <circle cx={col1[0]} cy={col1[1]} r={9} fill={C.s1} fillOpacity={0.25} stroke={C.s1} strokeWidth={2} style={{ cursor: "grab" }} onPointerDown={dragCol1} />
         <circle cx={col2[0]} cy={col2[1]} r={9} fill={C.s2} fillOpacity={0.25} stroke={C.s2} strokeWidth={2} style={{ cursor: "grab" }} onPointerDown={dragCol2} />
-        <Label x={col1[0] + 14} y={col1[1] - 12} anchor="start" size={12} color={1} bold>Ax̂</Label>
-        <Label x={col2[0] + 14} y={col2[1] - 12} anchor="start" size={12} color={2} bold>Aŷ</Label>
-
-        <MatrixLabel x={22} y={26} m={[[a, b], [c, d]]} />
+        {/* no single character is an x with a hat, and a combining one lands beside the letter: set the hat over it */}
+        <Label {...nameAt(col1, side)} size={12} color={1} bold>Ax<tspan dx="-0.514em">ˆ</tspan></Label>
+        <Label {...nameAt(col2, -side)} size={12} color={2} bold>Aŷ</Label>
       </Svg>
     </Figure>
   );

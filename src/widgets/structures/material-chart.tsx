@@ -23,6 +23,8 @@ const sy = (s: number) => H - PAD.b - ((Math.log(s) - Math.log(Y0)) / (Math.log(
 const XT = [1500, 2000, 3000, 5000, 8000];
 const YT = [100, 200, 500, 1000, 2000];
 const KS = [50, 100, 200, 400]; // kN·m/kg
+/** A paper-colored edge around a name, so the dashed lines and the grid do not run through its letters. */
+const EDGE = { stroke: C.surface, strokeWidth: 4, strokeLinejoin: "round", style: { paintOrder: "stroke" } } as const;
 
 export default function MaterialChart({ temp: temp0 = "room", material: mat0 = "ss-hard" }: { temp?: Temp; material?: MaterialId }) {
   const [temp, setTemp] = useState<Temp>(temp0);
@@ -49,7 +51,7 @@ export default function MaterialChart({ temp: temp0 = "room", material: mat0 = "
         <>
           <Readout label={`Strength, ${tinfo.short}`} value={sMpa === null ? "unusable" : formatNumber(sMpa, "int")} unit={sMpa === null ? undefined : "MPa"} tone={sMpa === null ? "bad" : "accent"} />
           <Readout label={<>Specific strength <M>{"\\sigma/\\rho"}</M></>} value={spec === null ? "—" : fx(spec, 0)} unit="kN·m/kg" />
-          <Readout label={<>Specific stiffness <M>{"E/\\rho"}</M></>} value={fx(stiff, 1)} unit="MN·m/kg" />
+          <Readout label={<>Specific stiffness <M>{"E/\\rho"}</M>, 20 °C</>} value={fx(stiff, 1)} unit="MN·m/kg" />
         </>
       }
       controls={
@@ -101,8 +103,8 @@ export default function MaterialChart({ temp: temp0 = "room", material: mat0 = "
           dashed: kN·m/kg
         </text>
 
-        {/* materials */}
-        {CHART_IDS.map((k) => {
+        {/* materials: the highlighted one is drawn last, so that no other point covers it */}
+        {[...CHART_IDS].sort((a, b) => Number(a === sel) - Number(b === sel)).map((k) => {
           const mm = MATERIALS[k];
           const v = YIELD_MPA[k][temp];
           const col = seriesColor(mm.color);
@@ -114,16 +116,23 @@ export default function MaterialChart({ temp: temp0 = "room", material: mat0 = "
               <g key={k} opacity={on ? 1 : 0.75} onClick={() => setSel(k)} style={{ cursor: "pointer" }}>
                 <circle cx={x} cy={y} r={6} fill="none" stroke={col} strokeWidth={1.8} strokeDasharray="3 2" />
                 <path d={`M${x - 4},${y - 4}L${x + 4},${y + 4}M${x - 4},${y + 4}L${x + 4},${y - 4}`} stroke={col} strokeWidth={1.6} />
-                <Label x={x} y={y - 15} size={10.5} color={col} bold={on}>{`${mm.short}: unusable`}</Label>
+                <g {...EDGE}>
+                  <Label x={x} y={y - 15} size={10.5} color={col} bold={on}>{`${mm.short}: unusable`}</Label>
+                </g>
               </g>
             );
           }
           const y = sy(v);
+          // Cold-rolled stainless sits just below Inconel: its name goes underneath so the two do not collide.
+          const under = k === "ss-hard";
+          // The names of the dense metals end just inside the frame: centered on their points they would cross it on a phone.
+          const dense = mm.rho > 7000;
           return (
             <g key={k} onClick={() => setSel(k)} style={{ cursor: "pointer" }}>
               <circle cx={x} cy={y} r={on ? 9 : 6.5} fill={col} opacity={on ? 1 : 0.8} stroke={on ? C.fg : "none"} strokeWidth={2} />
-              {/* Cold-rolled stainless sits just below Inconel: label it underneath so the two names do not collide. */}
-              <Label x={k === "ss-hard" ? x + 12 : x} y={k === "ss-hard" ? y + (on ? 22 : 19) : y - (on ? 16 : 13)} anchor={k === "ss-hard" ? "end" : "middle"} size={11} color={col} bold={on}>{mm.short}</Label>
+              <g {...EDGE}>
+                <Label x={dense ? W - PAD.r - 5 : x} y={under ? y + (on ? 22 : 19) : y - (on ? 16 : 13)} anchor={dense ? "end" : "middle"} size={11} color={col} bold={on}>{mm.short}</Label>
+              </g>
             </g>
           );
         })}

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { C, Figure, G0, Label, M, Plot, Readout, Slider, Svg, atmosphere, clamp, linspace } from "../lib";
+import { C, Figure, G0, Label, M, Plot, Readout, Slider, Svg, atmosphere, clamp, formatNumber, linspace } from "../lib";
 import { R_UNIVERSAL, cStar, idealExpansionRatio, nozzleExit, thrustCoefficient } from "./_propa-gas";
 import { flowAlong, nozzleGeometry, wallPaths } from "./_prop1-nozzle";
 
@@ -10,7 +10,7 @@ const CSTAR = cStar(GAMMA, R_UNIVERSAL / 22, 3500);
 /** Flow separation is likely once p_e falls below roughly this fraction of p_a (an empirical, Summerfield-type criterion; real nozzles vary between about 0.25 and 0.4). */
 const SEP = 0.35;
 
-const fmtKPa = (p: number) => (p >= 10_000 ? (p / 1000).toFixed(0) : p >= 1000 ? (p / 1000).toFixed(1) : (p / 1000).toFixed(2));
+const fmtKPa = (p: number) => (p >= 10_000 ? (p / 1000).toFixed(0) : p >= 1000 ? (p / 1000).toFixed(1) : (p / 1000).toPrecision(2));
 
 /** Ideally expanded while pₑ is within about 10% of pₐ (|ln(pₑ/pₐ)| < 0.1). The read-out and the drawing's note both use this. */
 function expansionOf(pe: number, pa: number): "ideally expanded" | "underexpanded" | "overexpanded" {
@@ -39,7 +39,7 @@ export default function ExpansionAltitude({ eps: eps0 = 16, altitude = 0 }: { ep
     const c = hs.map((h) => [h, thrustCoefficient(noz, eps, atmosphere(h * 1000).p / PC)] as [number, number]);
     const env = hs.map((h) => {
       const r = atmosphere(h * 1000).p / PC;
-      const e = Math.min(idealExpansionRatio(GAMMA, r), 5000);
+      const e = idealExpansionRatio(GAMMA, r);
       return [h, thrustCoefficient(nozzleExit(GAMMA, e), e, r)] as [number, number];
     });
     // Highest altitude at which separation is predicted (pressure falls with height).
@@ -66,10 +66,10 @@ export default function ExpansionAltitude({ eps: eps0 = 16, altitude = 0 }: { ep
         <>
           <Readout label={<>Exit <M>{"p_e"}</M></>} value={fmtKPa(pe)} unit="kPa" />
           <Readout label={<>Ambient <M>{"p_a"}</M></>} value={fmtKPa(pa)} unit="kPa" />
-          <Readout label={<M>{"C_F"}</M>} value={cf.toFixed(3).replace("-", "−")} tone={separated ? "bad" : "accent"} />
+          <Readout label={separated ? <><M>{"C_F"}</M> if it flowed full</> : <M>{"C_F"}</M>} value={cf.toFixed(3).replace("-", "−")} tone={separated ? "bad" : "accent"} />
           <Readout
             label={separated ? <><M>{"I_{sp}"}</M> if it flowed full</> : <>Ideal <M>{"I_{sp}"}</M>, {state}</>}
-            value={isp > 0 ? Math.round(isp).toString() : "—"}
+            value={Math.round(isp).toString().replace("-", "−")}
             unit="s"
             tone={separated ? "bad" : state === "ideally expanded" ? "good" : "default"}
           />
@@ -84,7 +84,6 @@ export default function ExpansionAltitude({ eps: eps0 = 16, altitude = 0 }: { ep
             min={3}
             max={200}
             log
-            format={(v) => v.toFixed(v < 10 ? 1 : 0)}
           />
           <Slider label="Altitude" value={alt} onChange={setAlt} min={0} max={80} step={0.5} unit="km" format={(v) => v.toFixed(1)} />
         </>
@@ -94,13 +93,22 @@ export default function ExpansionAltitude({ eps: eps0 = 16, altitude = 0 }: { ep
       <Plot
         height={210}
         x={{ label: "Altitude (km)", domain: [0, 80] }}
-        y={{ label: "Thrust coefficient", domain: [yMin, 2.2] }}
+        y={{ label: "Thrust coefficient", domain: [yMin, 2.4] }}
         series={[
           { points: envelope, color: C.faint, dashed: true, label: "always ideally expanded" },
-          { points: curve, color: 1, label: `ε = ${eps.toFixed(eps < 10 ? 1 : 0)}` },
+          { points: curve, color: 1, label: `ε = ${formatNumber(eps, undefined, { sig: 3 })}` },
         ]}
         bands={sepTop >= 0 ? [{ x0: 0, x1: Math.max(sepTop, 0.5), color: C.bad, label: "separation likely" }] : []}
-        markers={[{ x: alt, y: cf, label: cf.toFixed(2).replace("-", "−"), color: 1 }]}
+        markers={[{ x: alt, y: cf, color: 1 }]}
+        overlay={({ sx, sy, plot }) => {
+          // Under the marker: the curve only rises, and the dashed one runs above it.
+          const left = sx(alt) > plot.x + plot.w * 0.72;
+          return (
+            <text x={sx(alt) + (left ? -10 : 10)} y={sy(cf) + 17} textAnchor={left ? "end" : "start"} className="w-marker-label">
+              {cf.toFixed(2).replace("-", "−")}
+            </text>
+          );
+        }}
       />
     </Figure>
   );
@@ -132,12 +140,12 @@ function PlumeView({ eps, pe, pa }: { eps: number; pe: number; pa: number }) {
   const q = clamp(Math.log(pe / Math.max(pa, 1)), -1.6, 6);
   const jet0 = sepPoint ? cy - sepPoint[1] : re; // jet half-width leaving the nozzle
   const Lp = W - xe - 8;
-  const N = 60;
+  const N = 240;
   const lam = Math.max(22, 1.8 * jet0);
   const half = (d: number) => {
     if (q >= 0) {
       // Underexpanded: the jet keeps expanding outside; more so the thinner the air.
-      const A = Math.min(0.3 * q, 1.2);
+      const A = Math.min(0.3 * q, 1);
       return jet0 * (1 + A * (1 - Math.exp(-d / (2.5 * Math.max(jet0, 1))))) + 0.02 * d;
     }
     // Overexpanded: the surrounding air squeezes the jet; it necks and recovers in cells.
@@ -152,8 +160,8 @@ function PlumeView({ eps, pe, pa }: { eps: number; pe: number; pa: number }) {
     bot.unshift(`${(xe + d).toFixed(1)},${(cy + h).toFixed(1)}`);
   }
   const plume = `M${top.join(" L")} L${bot.join(" L")} Z`;
-  const diamonds = q < -0.05 || (q > 0.05 && q < 1.6) ? Math.floor(Lp / lam) : 0;
   const expansion = expansionOf(pe, pa);
+  const diamonds = expansion !== "ideally expanded" && q < 1.6 ? Math.floor(Lp / lam) : 0;
 
   return (
     <Svg width={W} height={H} label="Rocket nozzle with a schematic exhaust plume whose shape depends on exit and ambient pressure">
@@ -180,12 +188,13 @@ function PlumeView({ eps, pe, pa }: { eps: number; pe: number; pa: number }) {
           <line x1={sepPoint[0]} y1={2 * cy - sepPoint[1]} x2={xe} y2={2 * cy - sepPoint[1]} stroke={C.bad} strokeWidth={2} strokeDasharray="4 3" />
           <circle cx={sepPoint[0]} cy={sepPoint[1]} r={4} fill={C.bad} />
           <circle cx={sepPoint[0]} cy={2 * cy - sepPoint[1]} r={4} fill={C.bad} />
-          <Label x={sepPoint[0]} y={12} size={11} color={C.bad} bold>
+          <Label x={Math.max(sepPoint[0], 58)} y={12} size={11} color={C.bad} bold>
             flow separates
           </Label>
         </>
       )}
-      <Label x={W - 6} y={14} anchor="end" size={11.5} color={C.muted}>
+      {/* under the nozzle: the plume can fill everything to the right of it */}
+      <Label x={left} y={H - 24} anchor="start" size={11.5} color={C.muted}>
         {expansion === "underexpanded" ? "pₑ > pₐ: underexpanded" : expansion === "overexpanded" ? "pₑ < pₐ: overexpanded" : "pₑ ≈ pₐ: ideally expanded"}
       </Label>
     </Svg>

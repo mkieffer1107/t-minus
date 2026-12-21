@@ -101,9 +101,11 @@ export function land(L: Lander, hIgn: number, throttle: number): Landing {
   const path: [number, number][] = [[L.v0, hIgn * 1.1 + 1], [L.v0, hIgn]];
   /** Engine off from altitude hf at descent speed vf: free fall, v² = vf² + 2g(hf − h). */
   const fall = (hf: number, vf: number) => {
+    // Even steps of speed: even steps of height would leave a corner where the fall begins.
+    const vEnd = Math.sqrt(vf * vf + 2 * G * hf);
     for (let k = 1; k < 24; k++) {
-      const hk = hf * (1 - k / 24);
-      path.push([Math.sqrt(vf * vf + 2 * G * (hf - hk)), hk]);
+      const vk = vf + ((vEnd - vf) * k) / 24;
+      path.push([vk, hf - (vk * vk - vf * vf) / (2 * G)]);
     }
   };
   const done = (outcome: Outcome, vTouch: number, hStop = 0): Landing => {

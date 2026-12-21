@@ -85,6 +85,3 @@ export function PlotGrid({ children, min = 240 }: { children: ReactNode; min?: n
 export function PlotTitle({ children }: { children: ReactNode }) {
   return <div style={{ fontSize: 12, color: C.muted, margin: "6px 0 2px" }}>{children}</div>;
 }
-
-/** Format a number or show a dash. */
-export const fmt = (v: number | null | undefined, digits = 1) => (v === null || v === undefined || !Number.isFinite(v) ? "—" : v.toFixed(digits));

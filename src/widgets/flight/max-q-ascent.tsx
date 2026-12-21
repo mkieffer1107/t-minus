@@ -20,6 +20,8 @@ interface Run {
   v2: [number, number][];
   peak: { q: number; t: number; h: number; v: number };
   bucket: [number, number] | null;
+  /** When the propellant is gone, or null if the engines still run at the end of the plot. */
+  cutoff: number | null;
 }
 
 /** Straight-up ascent through an exponential atmosphere, no drag. */
@@ -35,6 +37,7 @@ function ascend(mode: Mode, tw: number, throttle: number): Run {
   let peak = { q: 0, t: 0, h: 0, v: 0 };
   let t1 = -1;
   let t2 = -1;
+  let cutoff: number | null = null;
   for (let i = 0; i <= T_END / DT; i++) {
     const t = i * DT;
     const dens = RHO0 * Math.exp(-h / H);
@@ -49,13 +52,14 @@ function ascend(mode: Mode, tw: number, throttle: number): Run {
     if (inBucket && t1 < 0) t1 = t;
     if (inBucket) t2 = t;
     const thr = m > BURNOUT ? (inBucket ? throttle : 1) : 0;
+    if (thr === 0 && cutoff === null) cutoff = t;
     const a = mode === "constant" ? a0 : (thr * tw * G0) / m - G0;
     v += a * DT;
     h = Math.max(0, h + v * DT);
     if (mode === "rocket") m -= (thr * DT) / tau;
   }
   const vmax = Math.max(1, ...speed2.map((p) => p[1]));
-  return { q, rho, v2: speed2.map(([t, s]) => [t, s / vmax]), peak, bucket: t1 >= 0 ? [t1, t2] : null };
+  return { q, rho, v2: speed2.map(([t, s]) => [t, s / vmax]), peak, bucket: t1 >= 0 ? [t1, t2] : null, cutoff };
 }
 
 /**
@@ -118,25 +122,38 @@ export default function MaxQAscent({ tw: tw0 = 1.4 }: { tw?: number }) {
       }
     >
       <Plot
-        height={230}
+        height={250}
         x={{ domain: [0, T_END] }}
-        y={{ label: "Dynamic pressure q (kPa)", domain: [0, 60] }}
+        // The tallest peak (T/W 2.00) is 54 kPa: the space above it is for its label.
+        y={{ label: "Dynamic pressure q (kPa)", domain: [0, 70] }}
         series={[
           { points: run.q, color: 1, fill: true, label: bucketOn ? "throttled from 4 to 15 km" : "dynamic pressure" },
           ...(full ? [{ points: full.q, color: C.faint, dashed: true, label: "full throttle" }] : []),
         ]}
         bands={run.bucket ? [{ x0: run.bucket[0], x1: run.bucket[1], color: 2, label: "throttled" }] : undefined}
-        markers={[{ x: run.peak.t, y: run.peak.q / 1000, color: 1, label: `Max-Q ${(run.peak.q / 1000).toFixed(1)} kPa` }]}
+        // Throttled, a label at the peak would cover the full-throttle curve just above it. The readout gives that peak,
+        // so the label goes to the full-throttle one, which the reader needs beside it to see what was removed.
+        markers={
+          full
+            ? [
+                { x: full.peak.t, y: full.peak.q / 1000, color: C.faint, label: `${(full.peak.q / 1000).toFixed(1)} kPa at full throttle` },
+                { x: run.peak.t, y: run.peak.q / 1000, color: 1 },
+              ]
+            : [{ x: run.peak.t, y: run.peak.q / 1000, color: 1, label: `Max-Q ${(run.peak.q / 1000).toFixed(1)} kPa` }]
+        }
       />
       <Plot
         height={170}
         x={{ label: "Time since liftoff (s)", domain: [0, T_END] }}
-        y={{ label: "Relative value", domain: [0, 1.05], ticks: 3 }}
+        y={{ label: "Relative value", domain: [0, 1.25], ticks: 3 }}
         series={[
-          { points: run.rho, color: 2, label: "air density ρ/ρ₀ (falling)" },
-          { points: run.v2, color: 3, label: "speed squared (rising)" },
+          { points: run.rho, color: 2, label: "air density (1 at sea level)" },
+          { points: run.v2, color: 3, label: "speed squared (1 at its largest)" },
         ]}
-        lines={[{ x: run.peak.t, color: C.muted }]}
+        lines={[
+          { x: run.peak.t, color: C.muted, label: "Max-Q" },
+          ...(run.cutoff === null ? [] : [{ x: run.cutoff, color: C.muted, label: "engines off", labelAt: "start" as const }]),
+        ]}
       />
     </Figure>
   );

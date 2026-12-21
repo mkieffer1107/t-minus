@@ -109,7 +109,7 @@ const CYCLES: Record<CycleId, Cycle> = {
     pcBar: 7,
     pcText: "≈ 7 bar",
     drive: "no pumps: tank pressure",
-    exhaust: "—",
+    exhaust: "no turbine",
     closed: "n/a",
     note: "Helium pushes propellant straight from the tanks. Tanks must exceed chamber pressure, so they are heavy and chamber pressure stays low.",
     pumps: false,
@@ -430,11 +430,11 @@ function Diagram({ c }: { c: Cycle }) {
       )}
       {c.burners.length > 0 && (
         <Label x={320} y={30} size={10} color={C.faint}>
-          {c.burners.length > 1 ? "thin arrows: a little of the other propellant" : "thin arrows: small propellant taps"}
+          {c.label === "Gas generator" ? "thin arrows: small propellant taps" : `thin arrow${c.burners.length > 1 ? "s" : ""}: a little of the other propellant`}
         </Label>
       )}
       {c.label === "Gas generator" && (
-        <Label x={428} y={208} anchor="start" size={10.5} color={C.warn}>
+        <Label x={430} y={388} anchor="start" size={10.5} color={C.warn}>
           dumped overboard
         </Label>
       )}
@@ -465,7 +465,7 @@ function PressureLadder({ current }: { current: CycleId }) {
   const full = W - x0 - 70;
   const max = 320;
   return (
-    <Svg width={W} height={rows.length * 20 + 26} label="Chamber pressure of each example engine">
+    <Svg width={W} height={rows.length * 20 + 34} label="Chamber pressure of each example engine">
       {rows.map((id, i) => {
         const c = CYCLES[id];
         const y = 8 + i * 20;

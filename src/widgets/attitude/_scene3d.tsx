@@ -7,7 +7,7 @@
  * Lines are chopped into short pieces so that they sort correctly against faces.
  */
 import { useRef, useState, type ReactNode } from "react";
-import { C, clamp, labelSize, useElementSize, useSvgDrag } from "../lib";
+import { C, clamp, labelSize, linspace, useElementSize, useSvgDrag } from "../lib";
 import { add, cross, dot, mv, norm, scale, sub, unit, type M3, type V3 } from "./_rot3d";
 
 // ───────────────────────────── camera ─────────────────────────────
@@ -100,7 +100,20 @@ export type Item =
     }
   | { t: "seg"; a: V3; b: V3; color: string; width?: number; dash?: string; opacity?: number; bias?: number }
   | { t: "head"; tip: V3; from: V3; color: string; size?: number; opacity?: number; bias?: number }
-  | { t: "text"; at: V3; text: string; color?: string; size?: number; bold?: boolean; dx?: number; dy?: number; opacity?: number; bias?: number }
+  | {
+      t: "text";
+      at: V3;
+      text: string;
+      color?: string;
+      size?: number;
+      bold?: boolean;
+      dx?: number;
+      dy?: number;
+      /** Moved this many pixels to the side of the line from the world origin to `at`, as seen on screen. */
+      side?: number;
+      opacity?: number;
+      bias?: number;
+    }
   | { t: "dot"; at: V3; r: number; color: string; stroke?: string; opacity?: number; bias?: number };
 
 /** A straight line chopped into `n` pieces (so it depth-sorts against faces). */
@@ -134,13 +147,13 @@ export function arrow3(
   a: V3,
   b: V3,
   color: string,
-  o: { width?: number; label?: string; size?: number; head?: number; opacity?: number; n?: number; bold?: boolean; bias?: number; labelColor?: string } = {},
+  o: { width?: number; label?: string; size?: number; head?: number; opacity?: number; n?: number; bold?: boolean; bias?: number; labelColor?: string; side?: number } = {},
 ): Item[] {
   const items = line(a, b, color, { width: o.width ?? 2.2, opacity: o.opacity, n: o.n ?? 8, bias: o.bias });
   items.push({ t: "head", tip: b, from: a, color, size: o.head ?? 9, opacity: o.opacity, bias: o.bias });
   if (o.label) {
     const d = unit(sub(b, a));
-    items.push({ t: "text", at: add(b, scale(d, 0.16)), text: o.label, color: o.labelColor ?? color, size: o.size ?? 13, bold: o.bold ?? true, opacity: o.opacity, bias: o.bias });
+    items.push({ t: "text", at: add(b, scale(d, 0.16)), text: o.label, color: o.labelColor ?? color, size: o.size ?? 13, bold: o.bold ?? true, side: o.side, opacity: o.opacity, bias: o.bias });
   }
   return items;
 }
@@ -262,13 +275,15 @@ export function renderScene(view: View, items: readonly Item[]): ReactNode[] {
       });
     } else if (it.t === "text") {
       const p = view.project(it.at);
+      const o = view.project([0, 0, 0]);
+      const away = (it.side ?? 0) / (Math.hypot(p.x - o.x, p.y - o.y) || 1);
       out.push({
         z: p.z + bias + 50,
         el: (
           <text
             key={i}
-            x={(p.x + (it.dx ?? 0)).toFixed(1)}
-            y={(p.y + (it.dy ?? 0)).toFixed(1)}
+            x={(p.x + (it.dx ?? 0) - (p.y - o.y) * away).toFixed(1)}
+            y={(p.y + (it.dy ?? 0) + (p.x - o.x) * away).toFixed(1)}
             textAnchor="middle"
             dominantBaseline="middle"
             className="w-svg-label"
@@ -354,16 +369,18 @@ export function disc(x: number, r: number, facing: 1 | -1, part: string, n = 14)
  */
 export function rocketModel(): ModelFace[] {
   const R = 0.17;
+  // The barrel is six short rings: faces are sorted by the depth of their centers, and the axes that run
+  // through the rocket would show through one long face whenever it is tilted toward the viewer.
+  const rings = 6;
   const faces: ModelFace[] = [
     ...revolve(
       [
-        [-0.92, R],
-        [0.5, R],
+        ...linspace(-0.92, 0.5, rings + 1).map((x): [number, number] => [x, R]),
         [0.76, R * 0.86],
         [0.98, R * 0.52],
         [1.15, 0],
       ],
-      ["body", "nose", "nose", "nose"],
+      [...new Array<string>(rings).fill("body"), "nose", "nose", "nose"],
     ),
     ...revolve(
       [

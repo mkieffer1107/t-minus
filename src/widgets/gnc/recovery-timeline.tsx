@@ -13,17 +13,19 @@ const BURN_LABEL: Record<Exclude<Phase, "coast">, string> = { boostback: "boostb
 
 function burnBands(run: RecoveryRun, withLabels: boolean): Band[] {
   const bands: Band[] = [];
+  // The caption asks where the propellant goes: each strip says what its burn used.
+  const label = (ph: Exclude<Phase, "coast">) => (withLabels ? `${BURN_LABEL[ph]} ${(run.used[ph] / 1000).toFixed(1)} t` : undefined);
   let start = -1;
   for (let i = 0; i < run.phase.length; i++) {
     const ph = run.phase[i]!;
     const prev = i > 0 ? run.phase[i - 1]! : "coast";
     if (ph !== prev) {
-      if (prev !== "coast" && start >= 0) bands.push({ x0: run.t[start]!, x1: run.t[i]!, color: BURN_COLOR[prev], label: withLabels ? BURN_LABEL[prev] : undefined });
+      if (prev !== "coast" && start >= 0) bands.push({ x0: run.t[start]!, x1: run.t[i]!, color: BURN_COLOR[prev], label: label(prev) });
       start = ph === "coast" ? -1 : i;
     }
   }
   const last = run.phase[run.phase.length - 1]!;
-  if (last !== "coast" && start >= 0) bands.push({ x0: run.t[start]!, x1: run.t[run.t.length - 1]!, color: BURN_COLOR[last], label: withLabels ? BURN_LABEL[last] : undefined });
+  if (last !== "coast" && start >= 0) bands.push({ x0: run.t[start]!, x1: run.t[run.t.length - 1]!, color: BURN_COLOR[last], label: label(last) });
   return bands;
 }
 

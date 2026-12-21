@@ -91,7 +91,7 @@ export default function StressStrainCurve({ material = "alli", strain = 0.5 }: {
             unit="%"
             format={(v) => v.toFixed(zoom ? 2 : 1)}
           />
-          <Toggle label="Zoom in on the first 1.6 % of strain" checked={zoom} onChange={setZoom} />
+          <Toggle label="Zoom in on the first 1.6% of strain" checked={zoom} onChange={setZoom} />
         </>
       }
     >
@@ -105,35 +105,44 @@ export default function StressStrainCurve({ material = "alli", strain = 0.5 }: {
           color: MATERIALS[k].color,
           width: k === id ? 3.2 : 1.3,
         }))}
-        markers={phase === "broken" ? [] : [{ x: pct, y: sigma / 1e6, label: `${formatNumber(sigma / 1e6, "int")} MPa`, color: m.color }]}
+        // No label on the dot: it would lie on the curve or on the notes at the right, and the first readout gives the stress.
+        markers={
+          phase === "broken"
+            ? []
+            : [{ x: pct, y: sigma / 1e6, color: m.color }, ...(permanent > 2e-5 ? [{ x: permanent * 100, y: 0, color: C.fg }] : [])]
+        }
         overlay={({ sx, sy, plot }) => {
           const col = seriesColor(m.color);
           const right = plot.x + plot.w - 6;
           const fracX = sx(m.ef * 100);
           const fracY = sy((m.su * m.drop) / 1e6);
+          // A paper-colored edge, so that a curve or the path back passing behind a note does not strike it out.
+          const edge = { paintOrder: "stroke", stroke: C.surface, strokeWidth: 4, strokeLinejoin: "round" } as const;
+          // With the zoom off the soft steel's curve ends just under aluminum–lithium's yield line, and the note there would
+          // hide the end. The two notes then stand above the two lines, in the order of the lines.
+          const stacked = !zoom && m.id === "alli";
+          // Carbon fiber breaks on its ultimate line, so on a phone the cross stands under the note and needs room.
+          const lift = stacked ? 18 : m.sy === null ? 10 : 5;
           return (
             <g>
+              {/* unloading path; the marker on the axis is where it lands */}
+              {phase !== "broken" && permanent > 2e-5 && (
+                <line x1={sx(pct)} y1={sy(sigma / 1e6)} x2={sx(permanent * 100)} y2={sy(0)} stroke={C.fg} strokeWidth={1.4} strokeDasharray="5 4" opacity={0.75} />
+              )}
               {m.sy !== null && (
                 <g>
                   <line x1={plot.x} x2={plot.x + plot.w} y1={sy(m.sy / 1e6)} y2={sy(m.sy / 1e6)} stroke={col} strokeWidth={1} strokeDasharray="2 4" opacity={0.8} />
-                  <text x={right} y={sy(m.sy / 1e6) + 13} textAnchor="end" className="w-plot-note" fill={col}>
+                  <text x={right} y={stacked ? sy(m.su / 1e6) - 5 : sy(m.sy / 1e6) + 13} textAnchor="end" className="w-plot-note" fill={col} style={edge}>
                     {`yield ${formatNumber(m.sy / 1e6, "int")} MPa`}
                   </text>
                 </g>
               )}
               <line x1={plot.x} x2={plot.x + plot.w} y1={sy(m.su / 1e6)} y2={sy(m.su / 1e6)} stroke={col} strokeWidth={1} strokeDasharray="2 4" opacity={0.8} />
-              <text x={right} y={sy(m.su / 1e6) - 5} textAnchor="end" className="w-plot-note" fill={col}>
+              <text x={right} y={sy(m.su / 1e6) - lift} textAnchor="end" className="w-plot-note" fill={col} style={edge}>
                 {`ultimate ${formatNumber(m.su / 1e6, "int")} MPa`}
               </text>
               {/* fracture cross */}
               <path d={`M${fracX - 5},${fracY - 5}L${fracX + 5},${fracY + 5}M${fracX - 5},${fracY + 5}L${fracX + 5},${fracY - 5}`} stroke={col} strokeWidth={2.2} strokeLinecap="round" />
-              {/* unloading path */}
-              {phase !== "broken" && permanent > 2e-5 && (
-                <g>
-                  <line x1={sx(pct)} y1={sy(sigma / 1e6)} x2={sx(permanent * 100)} y2={sy(0)} stroke={C.fg} strokeWidth={1.4} strokeDasharray="5 4" opacity={0.75} />
-                  <circle cx={sx(permanent * 100)} cy={sy(0)} r={4} fill={C.surface} stroke={C.fg} strokeWidth={1.6} />
-                </g>
-              )}
             </g>
           );
         }}
@@ -177,6 +186,8 @@ function Specimen({ m, eps, permanent, phase, gain }: { m: Material; eps: number
   const gap = broken ? 9 : 0;
   const col = seriesColor(m.color);
   const backX = x0 + L0 * (1 + gain * permanent);
+  // The name goes left of its line once it would run past the edge on the right (it is widest on a phone).
+  const backLeft = backX > W - 160;
 
   return (
     <Svg width={W} height={H} label={`Test bar of ${m.name} stretched to ${(eps * 100).toFixed(2)} percent strain`}>
@@ -203,7 +214,7 @@ function Specimen({ m, eps, permanent, phase, gain }: { m: Material; eps: number
       {!broken && permanent > 2e-4 && (
         <g>
           <line x1={backX} x2={backX} y1={yc - h0 / 2 - 9} y2={yc + h0 / 2 + 9} stroke={C.fg} strokeWidth={1.6} strokeDasharray="5 4" />
-          <Label x={backX + 6} y={yc + h0 / 2 + 17} size={10.5} anchor="start" color={C.muted}>
+          <Label x={backX + (backLeft ? -6 : 6)} y={yc + h0 / 2 + 17} size={10.5} anchor={backLeft ? "end" : "start"} color={C.muted}>
             springs back to here
           </Label>
         </g>

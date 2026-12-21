@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useRef, useState, type MutableRefObject } from "react";
-import { Figure, Readout, Segmented, Slider, Toggle } from "../lib";
+import { Figure, M, Readout, Segmented, Slider, Toggle } from "../lib";
 import { follow, useInView, useLoop, useStillness, type Point3 } from "../lib/iso";
 import { APERTURE_X, ART, BEAM_START, CARD_CLIP, CARD_FACE, CARD_FAR, CARD_NEAR, HEIGHT, RECEIVER, WIDTH, ZB, at, fsmMirror, quadSpot, shiftOf, spotPath } from "./_laser-terminal-geometry";
 import { LINKS, LINK_ORDER, fractionText, lengthText, linkState, type LinkKey } from "./_laser-terminal-model";
@@ -36,8 +36,8 @@ interface Nodes {
   quadRing: SVGPathElement | null;
 }
 
-/** On a phone the bench's empty corners are cropped so the terminal itself is larger. */
-const STRETCH = "@media (max-width: 520px) { .lt-stage .iso-svg { width: 122%; margin: -4% -11% -6%; } }";
+/** On a phone the bench runs out of the frame on both sides so the terminal itself is larger; the card stays whole. */
+const STRETCH = "@media (max-width: 520px) { .lt-stage { margin: 0 calc(-1 * var(--w-stage-x)) -0.4rem; } .lt-stage .iso-svg { width: 122%; margin: -1% -11% -4%; } }";
 const html = (s: string) => ({ __html: s });
 const SPOT_FILL = { fill: "var(--anatomy-lit)", fillOpacity: 0.16, stroke: "none" };
 const SPOT_CORE = { fill: "var(--anatomy-lit)", fillOpacity: 0.22, stroke: "none" };
@@ -214,14 +214,14 @@ export default function LaserTerminal() {
       }
       caption={
         <>
-          A 1550 nm terminal with its cover off. Light from the partner enters the sectioned telescope, reflects from the
+          A 1,550 nm terminal with its cover off. Light from the partner enters the sectioned telescope, reflects from the
           primary and secondary mirrors, and leaves through the relay lens to the fast steering mirror; a beam-splitter cube
           sends part of it to the quadrant detector and the rest to the receive fiber, while the transmit laser joins the
-          same path through the dichroic cube. The outgoing beam spreads at θ = λ/πw₀, with w₀ half the aperture, so the spot
-          on the card shows its size against the small ring of a 40 cm receiving telescope (drawn far larger than to scale; the
-          card's place on the rail stands for the range). A pointing error moves the spot by δ and costs 8.7(δ/θ)² dB; with
-          tracking on, the quadrant detector sees the error and the mirror tilts to remove it (both tilts greatly exaggerated). The
-          point-ahead angle 2v⊥/c here uses v⊥ = {LINKS[link].vPerp.toFixed(1)} km/s, {LINKS[link].why}.
+          same path through the dichroic cube. The outgoing beam spreads at <M>{"\\theta = \\lambda/\\pi w_0"}</M>, with <M>{"w_0"}</M> half
+          the aperture, so the spot on the card shows its size against the small ring of a 40 cm receiving telescope (drawn far
+          larger than to scale; the card's place on the rail stands for the range). A pointing error moves the spot by <M>{"\\delta"}</M> and
+          costs <M>{"8.7\\,(\\delta/\\theta)^2"}</M> dB; with tracking on, the quadrant detector sees the error and the mirror tilts to
+          remove it (both tilts greatly exaggerated). The point-ahead angle <M>{"2v_\\perp/c"}</M> here uses <M>{"v_\\perp"}</M> = {LINKS[link].vPerp.toFixed(1)} km/s, {LINKS[link].why}.
         </>
       }
     >

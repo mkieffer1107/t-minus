@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Figure, M, Plot, Readout, Slider, clamp, sample } from "../lib";
+import { C, Figure, M, Plot, Readout, Slider, clamp, pathFrom, sample } from "../lib";
 
 /**
  * Expansion of an ideal gas from the same starting point two ways: slowly with
@@ -48,11 +48,9 @@ export default function IsothermalAdiabatic({ gamma: gamma0 = 1.4 }: { gamma?: n
     >
       <Plot
         height={300}
-        x={{ label: "Volume V ÷ V₁", domain: [1, 10] }}
+        x={{ label: "Volume V ÷ V₁", domain: [1, 10], ticks: 9 }}
         y={{ label: "Pressure p ÷ p₁", domain: [0, 1.05] }}
         series={[
-          { points: isoEnd, fill: true, color: 2, width: 0 },
-          { points: adEnd, fill: true, color: 1, width: 0 },
           { points: iso, label: "isothermal, pV = const", color: 2 },
           { points: ad, label: "adiabatic, pVᵞ = const", color: 1 },
         ]}
@@ -62,6 +60,24 @@ export default function IsothermalAdiabatic({ gamma: gamma0 = 1.4 }: { gamma?: n
           { x: ratio, y: pAd, color: 1 },
         ]}
         lines={[{ x: ratio, dashed: true }]}
+        // The two areas are drawn here and not as series: they end at V₂, and the pointer's readout would mix their last values with the curves'.
+        overlay={({ sx, sy }) => {
+          const areas = [{ points: isoEnd, color: C.s2 }, { points: adEnd, color: C.s1 }].map((a) => ({
+            color: a.color,
+            top: pathFrom(a.points.map(([v, p]) => [sx(v), sy(p)] as const)),
+          }));
+          return (
+            <>
+              {areas.map((a) => (
+                <path key={a.color} d={`${a.top}L${sx(ratio)},${sy(0)}L${sx(1)},${sy(0)}Z`} fill={a.color} opacity={0.14} />
+              ))}
+              {/* the curves once more, so that the areas do not dull them */}
+              {areas.map((a) => (
+                <path key={a.color} d={a.top} fill="none" stroke={a.color} strokeWidth={2.2} strokeLinejoin="round" />
+              ))}
+            </>
+          );
+        }}
       />
     </Figure>
   );

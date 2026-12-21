@@ -81,26 +81,29 @@ export default function ConstellationNoise({ m: m0 = 4, ebn0: e0 = 10 }: { m?: n
         </>
       }
     >
-      <Svg width={W} height={H} maxWidth={520} label={`${names[m]} constellation with noise at Eb/N0 of ${ebn0dB} dB`}>
-        <line x1={14} y1={H / 2} x2={W - 14} y2={H / 2} stroke={C.grid} />
-        <line x1={W / 2} y1={14} x2={W / 2} y2={H - 14} stroke={C.grid} />
-        {/* decision boundaries: half-way between neighbouring points */}
-        {bounds.map((b) => (
-          <g key={`b${b}`}>
-            {m !== 2 && <line x1={14} x2={W - 14} y1={py(b)} y2={py(b)} stroke={C.faint} strokeDasharray="4 4" strokeWidth={1} opacity={0.6} />}
-            <line x1={px(b)} x2={px(b)} y1={14} y2={H - 14} stroke={C.faint} strokeDasharray="4 4" strokeWidth={1} opacity={0.6} />
-          </g>
-        ))}
-        {cloud.map((c, i) => (
-          <circle key={i} cx={px(c.rx)} cy={py(c.ry)} fill={c.wrong ? C.bad : C.s2} opacity={c.wrong ? 0.95 : 0.45} r={c.wrong ? 2.4 : 2} />
-        ))}
-        {pts.map(([x, y], i) => (
-          <circle key={i} cx={px(x)} cy={py(y)} r={4} fill="none" stroke={C.fg} strokeWidth={1.5} />
-        ))}
-        <Label x={W - 18} y={H / 2 - 6} anchor="end" size={12} color={C.muted}>I</Label>
-        <Label x={W / 2 + 8} y={22} anchor="start" size={12} color={C.muted}>Q</Label>
-        <Label x={18} y={H - 12} anchor="start" size={12} color={C.muted}>{names[m]}</Label>
-      </Svg>
+      {/* In heavy noise some symbols land outside the drawing: cut them off at its edge, short of the title and the read-outs. */}
+      <div style={{ overflow: "hidden" }}>
+        <Svg width={W} height={H} maxWidth={520} label={`${names[m]} constellation with noise at Eb/N0 of ${ebn0dB} dB`}>
+          <line x1={14} y1={H / 2} x2={W - 14} y2={H / 2} stroke={C.grid} />
+          <line x1={W / 2} y1={14} x2={W / 2} y2={H - 14} stroke={C.grid} />
+          {/* decision boundaries: half-way between neighbouring points */}
+          {bounds.map((b) => (
+            <g key={`b${b}`}>
+              {m !== 2 && <line x1={14} x2={W - 14} y1={py(b)} y2={py(b)} stroke={C.faint} strokeDasharray="4 4" strokeWidth={1} opacity={0.6} />}
+              <line x1={px(b)} x2={px(b)} y1={14} y2={H - 14} stroke={C.faint} strokeDasharray="4 4" strokeWidth={1} opacity={0.6} />
+            </g>
+          ))}
+          {cloud.map((c, i) => (
+            <circle key={i} cx={px(c.rx)} cy={py(c.ry)} fill={c.wrong ? C.bad : C.s2} opacity={c.wrong ? 0.95 : 0.45} r={c.wrong ? 2.4 : 2} />
+          ))}
+          {pts.map(([x, y], i) => (
+            <circle key={i} cx={px(x)} cy={py(y)} r={4} fill="none" stroke={C.fg} strokeWidth={1.5} />
+          ))}
+          <Label x={W - 18} y={H / 2 - 6} anchor="end" size={12} color={C.muted}>I</Label>
+          <Label x={W / 2 + 8} y={22} anchor="start" size={12} color={C.muted}>Q</Label>
+          <Label x={18} y={H - 12} anchor="start" size={12} color={C.muted}>{names[m]}</Label>
+        </Svg>
+      </div>
     </Figure>
   );
 }

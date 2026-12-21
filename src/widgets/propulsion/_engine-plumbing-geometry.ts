@@ -327,12 +327,16 @@ const TINT: Record<Fluid, string> = {
   helium: "var(--anatomy-shade-2)",
 };
 
-/** Flow marks on a chunk: dashes in the fluid's color, phased by the route's screen arc length. */
+/**
+ * Flow marks on a chunk: dashes in the fluid's color, phased by the route's screen arc length. The kit keeps every stroke
+ * at a fixed size in screen pixels, its dashes too; these scale with the drawing instead, because the phase is in drawing
+ * units and the marks of neighboring chunks would otherwise meet only where the drawing is shown at its own size.
+ */
 function flowSvg(flow: Flow, fluid: Fluid) {
   const base = `fill="none" stroke-linecap="butt" d="${flow.d}"`;
   const w = flow.width.toFixed(2);
-  const off = (extra = 0) => `stroke-dashoffset:calc(${(flow.s0 + extra).toFixed(1)}px - var(--ep-flow) * 1px)`;
-  const offGas = (extra = 0) => `stroke-dashoffset:calc(${(flow.s0 + extra).toFixed(1)}px - var(--ep-flow-gas) * 1px)`;
+  const off = (extra = 0) => `vector-effect:none;stroke-dashoffset:calc(${(flow.s0 + extra).toFixed(1)}px - var(--ep-flow) * 1px)`;
+  const offGas = (extra = 0) => `vector-effect:none;stroke-dashoffset:calc(${(flow.s0 + extra).toFixed(1)}px - var(--ep-flow-gas) * 1px)`;
   switch (fluid) {
     case "fuel":
       return `<path data-flow="" ${base} style="stroke:var(--anatomy-red);stroke-width:${w};stroke-dasharray:5 4;${off()}"/>`;
@@ -362,8 +366,17 @@ function tubeItems(route: V3[], r: number, fluid: Fluid | null, { name, tone = "
     if (fluid) {
       svg = svg.replace(/class="tb-body"/g, `class="tb-body" style="fill:${TINT[fluid]}"`);
       const pts = piece.points.map((p) => at(p));
+      /* At a joint the neighbour's shine and shade run half a unit over this chunk, so its marks do too: a hairline would cut them. */
+      const past = (from: Flat, to: Flat): Flat => {
+        const k = 0.6 / Math.max(1e-6, Math.hypot(to[0] - from[0], to[1] - from[1]));
+        return [from[0] + (from[0] - to[0]) * k, from[1] + (from[1] - to[1]) * k];
+      };
+      const joined = (a?: { to: number }, b?: { from: number }) => !!a && !!b && b.from - a.to < 0.01;
+      const start = joined(pieces[index - 1], piece);
+      if (start) pts[0] = past(pts[0], pts[1]);
+      if (joined(piece, pieces[index + 1])) pts.push(past(pts[pts.length - 1], pts[pts.length - 2]));
       /* phase the marks from where this chunk's own centreline starts (it overlaps its neighbour a little) */
-      svg += flowSvg({ d: pathOf(pts), s0: screen(arcOf(dense, piece.points[0])), width: Math.max(0.6, r * KS * 0.55) }, fluid);
+      svg += flowSvg({ d: pathOf(pts), s0: screen(arcOf(dense, piece.points[0])) - (start ? 0.6 : 0), width: Math.max(0.6, r * KS * 0.55) }, fluid);
     }
     put(piece.mid, svg, { bias, name: `${id}:${index}`, route: id, chunk: index, shapes: [A.tube(piece.points, piece.radii)] });
   });
@@ -549,7 +562,9 @@ as("nozzle", ALL, () => {
   put([0, 0, EXIT_Z - 0.8], S(lip, { tone: "hi" }) + `<path class="iso-shade" data-shade="0" d="${voidD}"/>`, { bias: -0.1, name: "nozzle.lip", shapes: [record(A.ring(ENGINE, EXIT_Z - 1.6, EXIT_Z, wallR(EXIT_Z) - 1, wallR(EXIT_Z) + 0.8, { name: "nozzle.lip" }))] });
 });
 as("chamber", ALL, () => {
-  turned(ENGINE, [[CHAMBER_Z, CHAMBER_R + 1.6], [CHAMBER_Z + 3, CHAMBER_R + 1.6], [CHAMBER_Z + 3, CHAMBER_R], [OUTLET_Z[0], CHAMBER_R]], { tone: "hi", name: "chamber.wall" });
+  /* the weld ring is a solid of its own: outlined together, ring and wall share one hull and look like an open cup */
+  turned(ENGINE, [[CHAMBER_Z, CHAMBER_R + 1.6], [CHAMBER_Z + 3, CHAMBER_R + 1.6]], { tone: "hi", name: "chamber.weld" });
+  turned(ENGINE, [[CHAMBER_Z + 3, CHAMBER_R], [OUTLET_Z[0], CHAMBER_R]], { tone: "hi", name: "chamber.wall" });
   as("chamber", NO_JACKET, () => turned(ENGINE, [[OUTLET_Z[0], CHAMBER_R], [OUTLET_Z[1], CHAMBER_R]], { tone: "hi", name: "chamber.wall" }));
   turned(ENGINE, [[OUTLET_Z[1], CHAMBER_R], [HEAD_Z0, CHAMBER_R]], { tone: "hi", name: "chamber.wall" });
 });
@@ -580,8 +595,8 @@ as("jacket", JACKET_CYCLES, () => {
     put([0, 0, (s0 + s1) / 2], fadedSvg(ribs, { tone: "lo" }), { bias: 0.15, name: R.nameFor("jacket.ribs"), shapes: [A.solid(ENGINE, knots, { radius: (z: number) => wallR(z) + 0.05 })] });
   }
   {
-    const ribs = G.ribsOf(ENGINE, CHAMBER_Z + 2, OUTLET_Z[0], CHAMBER_R + 0.05, 72, P, { fade: [0.1, 0.55], seams: "first" });
-    put([0, 0, (CHAMBER_Z + OUTLET_Z[0]) / 2], fadedSvg(ribs, { tone: "lo" }), { bias: 0.15, name: R.nameFor("jacket.ribs"), shapes: [A.solid(ENGINE, [[CHAMBER_Z + 2, CHAMBER_R + 0.05], [OUTLET_Z[0], CHAMBER_R + 0.05]])] });
+    const ribs = G.ribsOf(ENGINE, CHAMBER_Z + 3, OUTLET_Z[0], CHAMBER_R + 0.05, 72, P, { fade: [0.1, 0.55], seams: "first" });
+    put([0, 0, (CHAMBER_Z + OUTLET_Z[0]) / 2], fadedSvg(ribs, { tone: "lo" }), { bias: 0.15, name: R.nameFor("jacket.ribs"), shapes: [A.solid(ENGINE, [[CHAMBER_Z + 3, CHAMBER_R + 0.05], [OUTLET_Z[0], CHAMBER_R + 0.05]])] });
   }
   const inMer = [[INLET_Z[0], 0], [INLET_Z[0], INLET_OUT], [INLET_Z[1], INLET_OUT], [INLET_Z[1], 0]];
   INLET_SHAPE.v = record(A.body(ENGINE, inMer, { name: "jacket.inlet" }));

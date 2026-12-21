@@ -37,9 +37,12 @@ export default function GravityWellEnergy({ altitude: alt0 = 400, speed: speed0 
   const xTurn = rMax / 1e6;
   const xEnd = Math.min(X_MAX, xTurn);
 
-  const outcome = bound
-    ? `peaks at ${formatNumber(Math.max(alt, ceiling), undefined, { sig: 3 })} km`
-    : `escapes, keeps ${vInf.toFixed(2)} km/s`;
+  // Past about a million km the Sun takes over, and a height worked out from the Earth alone means nothing.
+  const outcome = !bound
+    ? `escapes, keeps ${vInf.toFixed(2)} km/s`
+    : ceiling > 1e6
+      ? "peaks over a million km up"
+      : `peaks at ${formatNumber(Math.max(alt, ceiling), undefined, { sig: 3 })} km`;
 
   return (
     <Figure
@@ -50,7 +53,7 @@ export default function GravityWellEnergy({ altitude: alt0 = 400, speed: speed0 
           craft's total energy per kilogram; the gap between it and the blue well is the kinetic energy it has left at each
           distance, and where the two meet it can climb no further. Try the other two buttons: at circular speed the level
           sits exactly halfway up the well, and at{" "}
-          <M>{"\\sqrt{2}"}</M> times that it reaches zero and never comes back down. (The peak altitude is the most that
+          <M>{"\\sqrt{2}"}</M> times that it reaches zero, and the craft never comes back down. (The peak altitude is the most that
           energy can buy, by coasting straight up. Aim sideways and the same energy buys an orbit instead.)
         </>
       }
@@ -65,7 +68,7 @@ export default function GravityWellEnergy({ altitude: alt0 = 400, speed: speed0 
       controls={
         <>
           <Slider label="Speed" value={speed} onChange={setSpeed} min={0} max={12} step={0.01} unit="km/s" format={(v) => v.toFixed(2)} />
-          <Slider label="Starting altitude" value={alt} onChange={setAlt} min={0} max={2000} step={10} unit="km" format={(v) => v.toFixed(0)} />
+          <Slider label="Starting altitude" value={alt} onChange={setAlt} min={0} max={2000} step={10} unit="km" format={(v) => formatNumber(v, "int")} />
           <ControlRow>
             <Button onClick={() => setSpeed(vCirc)}>Set circular speed</Button>
             <Button onClick={() => setSpeed(vEsc)}>Set escape speed</Button>
@@ -84,7 +87,7 @@ export default function GravityWellEnergy({ altitude: alt0 = 400, speed: speed0 
         ]}
         bands={[{ x0: 0, x1: R_TKM, color: C.faint, label: "Earth" }]}
         lines={[
-          { y: 0, label: "ε = 0: free of the Earth" },
+          { y: 0 },
           { x: GEO_TKM, label: "GEO" },
         ]}
         markers={[
@@ -101,10 +104,23 @@ export default function GravityWellEnergy({ altitude: alt0 = 400, speed: speed0 
               ]
             : []),
         ]}
-        overlay={({ sx, sy, plot }) => (
+        overlay={({ sx, sy, plot }) => {
           // The label sits left of the arrow, unless the arrow is so near the axis that it would land on the tick numbers.
-          <Arrow x1={sx(x0)} y1={sy(pe)} x2={sx(x0)} y2={sy(eps)} color={1} width={2.4} label="kinetic" labelAt={0.5} labelOffset={sx(x0) - plot.x < 62 ? 34 : -34} />
-        )}
+          const right = sx(x0) - plot.x < 62;
+          return (
+            <>
+              <Arrow x1={sx(x0)} y1={sy(pe)} x2={sx(x0)} y2={sy(eps)} color={1} width={2.4} />
+              {ke > 0.05 && (
+                <text x={sx(x0) + (right ? 10 : -10)} y={(sy(pe) + sy(eps)) / 2 + 4} textAnchor={right ? "start" : "end"} className="w-marker-label" style={{ fill: C.s1 }}>
+                  kinetic
+                </text>
+              )}
+              <text x={plot.x + plot.w - 6} y={sy(0) - 5} textAnchor="end" className="w-marker-label" style={{ fill: C.faint, fontSize: 10.5 }}>
+                ε = 0: free of the Earth
+              </text>
+            </>
+          );
+        }}
       />
     </Figure>
   );

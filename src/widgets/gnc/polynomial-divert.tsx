@@ -62,7 +62,7 @@ export default function PolynomialDivert({ tgo: tgo0 = 15, divert: div0 = 300 }:
       caption={
         <>
           A booster on one engine starts 1.5 km up, falling at 200 m/s, and must also move sideways by the divert distance.
-          The solid lines are what the law <em>asks for</em>; red marks where that is impossible (above 100 %, below the 40 %
+          The solid lines are what the law <em>asks for</em>; red marks where that is impossible (above 100%, below the 40%
           minimum throttle, or thrust pointing down). The dashed track is what happens when the engine's limits are enforced.
           Start at <M>{"t_{go} = 15\\,\\text{s}"}</M> (the constant-deceleration value <M>{"2h/|v|"}</M>), then shorten it, then lengthen it.
         </>
@@ -86,7 +86,7 @@ export default function PolynomialDivert({ tgo: tgo0 = 15, divert: div0 = 300 }:
         height={230}
         x={{ label: "Downrange position (m)", domain: [-650, 60] }}
         y={{ label: "Altitude (m)", domain: [sim.plan.zMin < -1 ? -200 : 0, 1600] }}
-        lines={sim.plan.zMin < -1 ? [{ y: 0, label: "ground", color: C.faint }] : []}
+        lines={sim.plan.zMin < -1 ? [{ y: 0, label: "ground", labelAt: "start", color: C.faint }] : []}
         series={[
           { points: sim.plannedTrack, label: "planned", color: C.accent2 },
           { points: sim.realTrack, label: "with limits", color: landed ? C.good : C.bad, dashed: true },
@@ -97,7 +97,8 @@ export default function PolynomialDivert({ tgo: tgo0 = 15, divert: div0 = 300 }:
         height={210}
         x={{ label: "Time (s)", domain: [0, Math.max(10, tgo)] }}
         y={{ label: "Throttle asked (%)", domain: [0, 160] }}
-        bands={[{ y0: 40, y1: 100, color: C.good, label: "engine can do this" }]}
+        // A short plan ends with a climb and a long one with a sag: each leaves one lower corner of the band free.
+        bands={[{ y0: 40, y1: 100, color: C.good, label: "engine can do this", labelAt: tgo < 15 ? "bottom-right" : "bottom-left" }]}
         series={[
           { points: sim.ok, color: C.accent2 },
           { points: sim.bad, color: C.bad, width: 3 },

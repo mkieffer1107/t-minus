@@ -17,10 +17,9 @@ const LABEL =
 
 const FOLLOW = 0.16; // s: how quickly the engine follows a command (the actuators answer in tens of milliseconds; this is for the eye)
 const TOUR_START = 1.4;
-const TOUR_BACK = 3600;
 const TOUR_PERIOD = 12;
 
-/** The idle tour: a few seconds at rest, then the engine traces a slow cone at 5°. */
+/** The idle tour: a few seconds at rest, then the engine traces a slow cone at 5°. It ends for good when the reader takes over. */
 function tourAt(t: number): [number, number] {
   // Two laps of the cone, back to center, a rest, and again.
   const cycle = TOUR_START + 2 * TOUR_PERIOD + 4;
@@ -47,20 +46,25 @@ function readings(pitch: number, yaw: number) {
     delta: `${f.delta.toFixed(1)}°`,
     side: `${n0(f.side)} N`,
     torque: `${n0(f.torque)} N·m`,
-    loss: `${n0(f.loss)} N · ${pct < 0.1 && pct > 0 ? pct.toFixed(2) : pct.toFixed(1)}%`,
+    loss: `${n0(f.loss)} N · ${pct.toFixed(f.loss < 0.5 || pct >= 0.1 ? 1 : pct >= 0.01 ? 2 : 3)}%`,
   };
 }
 function spoken(pitch: number, yaw: number) {
   const f = forcesOf(pitch, yaw);
-  const strokes = MOUNTS.map((m) => `${m.name} actuator ${strokeOf(m.mount, pitch, yaw) * MM_PER_UNIT >= 0 ? "extended" : "retracted"} ${Math.abs(strokeOf(m.mount, pitch, yaw) * MM_PER_UNIT).toFixed(0)} mm`).join(", ");
-  return `Gimbal angle ${f.delta.toFixed(1)} degrees (pitch ${formatNumber(pitch, ".1f")}, yaw ${formatNumber(yaw, ".1f")}): side force ${n0(f.side)} newtons, torque ${n0(f.torque)} newton meters, axial loss ${n0(f.loss)} newtons; ${strokes}.`;
+  const strokes = MOUNTS.map((m) => {
+    const mm = Math.round(strokeOf(m.mount, pitch, yaw) * MM_PER_UNIT);
+    return `${m.name} actuator ${mm === 0 ? "at its middle length" : `${mm > 0 ? "extended" : "retracted"} ${Math.abs(mm)} mm`}`;
+  }).join(", ");
+  const loss = n0(f.loss);
+  return `Gimbal angle ${f.delta.toFixed(1)} degrees (pitch ${formatNumber(pitch, ".1f")}, yaw ${formatNumber(yaw, ".1f")}): side force ${n0(f.side)} newtons, torque ${n0(f.torque)} newton meters, axial loss ${loss} newton${loss === "1" ? "" : "s"}; ${strokes}.`;
 }
 
+/** `width` is the longest value in characters: with its room kept, the row never re-wraps while the engine swings and the page below stays put. */
 const READOUTS = [
-  { key: "delta", label: <>Gimbal angle <M>{"\\delta"}</M></> },
-  { key: "side", label: <>Side force <M>{"F\\sin\\delta"}</M></> },
-  { key: "torque", label: <>Torque <M>{"F\\,l\\sin\\delta"}</M></> },
-  { key: "loss", label: <>Axial loss <M>{"F(1-\\cos\\delta)"}</M></> },
+  { key: "delta", width: 4, label: <>Gimbal angle <M>{"\\delta"}</M></> },
+  { key: "side", width: 7, label: <>Side force <M>{"F\\sin\\delta"}</M></> },
+  { key: "torque", width: 10, label: <>Torque <M>{"F\\,l\\sin\\delta"}</M></> },
+  { key: "loss", width: 12, label: <>Axial loss <M>{"F(1-\\cos\\delta)"}</M></> },
 ] as const;
 type ReadKey = (typeof READOUTS)[number]["key"];
 
@@ -75,7 +79,6 @@ export default function GimbalMount() {
   const pose = useRef({ pitch: 0, yaw: 0, tp: 0, ty: 0 });
   const touring = useRef(true);
   const clock = useRef(0);
-  const quiet = useRef(0);
   const lastSync = useRef(0);
   const stage = useRef<HTMLDivElement>(null);
   const mid = useRef<SVGGElement>(null);
@@ -188,36 +191,20 @@ export default function GimbalMount() {
   );
   const kick = useLoop(tick, visible);
 
-  // Taking over from the tour: stop it, and start it again after a quiet spell.
-  const takeOver = useCallback(() => {
-    touring.current = false;
-    window.clearTimeout(quiet.current);
-    quiet.current = window.setTimeout(() => {
-      if (drag.current) return;
-      clock.current = 0;
-      touring.current = !asksForStillness();
-      // The tour never comes to rest: start it only where it can be seen (useLoop starts it when the drawing comes into view).
-      if (shown.current) kick();
-    }, TOUR_BACK);
-  }, [kick]);
-
   const command = useCallback(
     (pitch: number, yaw: number) => {
       const [p, y] = clampAngles(pitch, yaw);
       pose.current.tp = p;
       pose.current.ty = y;
       setCmd([p, y]);
-      takeOver();
+      touring.current = false;
       announce();
       kick();
     },
-    [announce, kick, takeOver],
+    [announce, kick],
   );
 
-  useEffect(() => () => {
-    window.clearTimeout(quiet.current);
-    window.clearTimeout(announceTimer.current);
-  }, []);
+  useEffect(() => () => window.clearTimeout(announceTimer.current), []);
   useEffect(() => {
     if (asksForStillness()) touring.current = false;
   }, []);
@@ -236,7 +223,8 @@ export default function GimbalMount() {
     const [rx, ry] = exitOf(0, 0);
     drag.current = { id: event.pointerId, dx: ex - px, dy: ey - py, ox: rx, oy: ry };
     (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
-    takeOver();
+    touring.current = false;
+    setCmd([s.tp, s.ty]);
   };
   const onMove = (event: React.PointerEvent) => {
     const d = drag.current;
@@ -251,9 +239,7 @@ export default function GimbalMount() {
     command(p, y);
   };
   const onUp = (event: React.PointerEvent) => {
-    if (drag.current?.id !== event.pointerId) return;
-    drag.current = null;
-    takeOver();
+    if (drag.current?.id === event.pointerId) drag.current = null;
   };
   const onKey = (event: React.KeyboardEvent) => {
     const step = event.shiftKey ? 2 : 0.5;
@@ -272,11 +258,12 @@ export default function GimbalMount() {
 
   const readouts = (
     <>
-      {READOUTS.map(({ key, label }) => (
+      {READOUTS.map(({ key, width, label }) => (
         <div className="w-readout" data-tone={key === "torque" ? "accent" : "default"} key={key}>
           <span className="w-readout-label">{label}</span>
           <span
             className="w-readout-value"
+            style={{ minWidth: `${width}ch` }}
             ref={(node) => {
               values.current[key] = node;
             }}

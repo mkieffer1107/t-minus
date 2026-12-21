@@ -59,7 +59,7 @@ describe("radiator-sizing", () => {
     // 10 MW at 255 K against a 250 K sink: about 322,000 m² of panel, 1,610 t at 5 kg/m².
     const html = render(RadiatorSizing, { power: 10000, temperature: 255, sink: 250 });
     expect(html).not.toMatch(/\de\+\d/);
-    expect(html).toContain("1610 t");
+    expect(html).toContain("1,610 t");
   });
 });
 

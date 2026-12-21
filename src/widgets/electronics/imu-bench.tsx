@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Arrow, Button, C, Figure, Label, M, Plot, Readout, Slider, Svg, Toggle, useAnimationFrame, useLab, useSvgDrag } from "../lib";
+import { Arrow, Button, C, Figure, Label, M, Plot, Readout, Slider, Svg, Toggle, useAnimationFrame, useLab, formatNumber, useSvgDrag } from "../lib";
 import {
   ACC_LSB_PER_G, DT, FS, GYRO_LSB_PER_DPS, accelTilt, initialState, integrateGyro, meanStd, rng, step,
   type ImuState, type Sample,
@@ -16,7 +16,7 @@ import {
  */
 
 const W = 360;
-const H = 300;
+const H = 322; // leaves a line under the board for its true tilt, even when it stands on end
 const PX = 180;
 const PY = 150;
 const HALF = 140; // px, half the board length
@@ -58,6 +58,7 @@ const fmt = (v: number, d: number) => {
 };
 
 function advance(sim: Sim, report: (k: string) => void) {
+  const shaken = sim.s.shakeLeft > 0; // asked before the step, which may end the shake but still shakes this sample
   const smp = step(sim.s, sim.r);
   sim.last = smp;
   sim.n++;
@@ -67,7 +68,7 @@ function advance(sim: Sim, report: (k: string) => void) {
   if (sim.accRecent.length > FS / 2) sim.accRecent.shift();
   const accAvg = meanStd(sim.accRecent).mean;
 
-  const still = Math.abs(smp.rateTrue) < 0.3 && Math.abs(sim.s.target - sim.s.theta) < 0.2 * DEG && sim.s.shakeLeft === 0;
+  const still = Math.abs(smp.rateTrue) < 0.3 && Math.abs(sim.s.target - sim.s.theta) < 0.2 * DEG && !shaken;
   if (still) {
     sim.stillFor += DT;
     sim.win.gy.push(smp.gy / GYRO_LSB_PER_DPS);
@@ -110,9 +111,12 @@ function makeSim(seed: number, bias: number): Sim {
     win: { gy: [], az: [] }, stillFor: 0, accRecent: [], corrSince: 0, lines: [], n: 0, interacted: false, rezeroed: false,
   };
   for (let k = 0; k < 2 * FS; k++) advance(sim, () => {});
-  // Start the gyro angle on the accelerometer's, and drop the warm-up from the plots (it would show a jump).
+  // Start the gyro angle on the accelerometer's, and the clocks at zero, with the warm-up left out of the plots.
   sim.thetaG = meanStd(sim.accRecent).mean;
   sim.hist.length = 0;
+  sim.s.t = 0;
+  sim.stillFor = 0;
+  sim.win = { gy: [], az: [] };
   return sim;
 }
 
@@ -228,15 +232,15 @@ export default function ImuBench({ seed = 7, bias = 1.6 }: { seed?: number; bias
       }
       readouts={
         <>
-          <Readout label="Tilt from accelerometer" value={accNow} unit="°" sig={3} tone="accent" />
-          <Readout label="Tilt from gyro (integrated)" value={sim.thetaG} unit="°" sig={3} />
+          <Readout label="Tilt from accelerometer" value={formatNumber(accNow, ".1f")} unit="°" tone="accent" />
+          <Readout label="Tilt from gyro (integrated)" value={formatNumber(sim.thetaG, ".1f")} unit="°" />
           <Readout
             label="Measured gyro bias"
-            value={sim.biasEst === null ? `hold still… ${Math.min(sim.stillFor, BIAS_TIME).toFixed(1)} / ${BIAS_TIME} s` : `${fmt(sim.biasEst, 3)}`}
+            value={sim.biasEst === null ? `hold still ${BIAS_TIME} s` : `${fmt(sim.biasEst, 3)}`}
             unit={sim.biasEst === null ? undefined : "°/s"}
             tone={sim.biasEst === null ? "default" : "good"}
           />
-          <Readout label="Still for" value={sim.stillFor} unit="s" sig={2} />
+          <Readout label="Still for" value={formatNumber(sim.stillFor, ".1f")} unit="s" />
         </>
       }
       controls={
@@ -257,7 +261,7 @@ export default function ImuBench({ seed = 7, bias = 1.6 }: { seed?: number; bias
           {[-60, -30, 0, 30, 60].map((a) => (
             <g key={a}>
               <line x1={PX + (HALF + 8) * Math.cos(a * DEG)} y1={PY - (HALF + 8) * Math.sin(a * DEG)} x2={PX + (HALF + 18) * Math.cos(a * DEG)} y2={PY - (HALF + 18) * Math.sin(a * DEG)} stroke={C.faint} strokeWidth={1.5} />
-              <Label x={PX + (HALF + 28) * Math.cos(a * DEG)} y={PY - (HALF + 28) * Math.sin(a * DEG)} size={10} color={C.faint}>{`${a < 0 ? "−" : ""}${Math.abs(a)}°`}</Label>
+              <Label x={PX + (HALF + (a < 0 ? 33 : 28)) * Math.cos(a * DEG)} y={PY - (HALF + (a < 0 ? 33 : 28)) * Math.sin(a * DEG)} size={10} color={C.faint}>{`${a < 0 ? "−" : ""}${Math.abs(a)}°`}</Label>
             </g>
           ))}
           <line x1={PX - HALF} x2={PX + HALF} y1={PY} y2={PY} stroke={C.grid} strokeDasharray="4 5" />
@@ -265,7 +269,7 @@ export default function ImuBench({ seed = 7, bias = 1.6 }: { seed?: number; bias
           <g transform={`rotate(${-th} ${PX} ${PY})`}>
             <rect x={PX - HALF} y={PY - 7} width={2 * HALF} height={14} rx={3} fill={C.s3} opacity={0.35} stroke={C.s3} style={{ cursor: "grab" }} onPointerDown={drag} />
             <rect x={cx - 14} y={PY - 13} width={28} height={12} rx={2} fill={C.fg} opacity={0.85} />
-            <Arrow x1={cx} y1={PY - 13} x2={cx + 46} y2={PY - 13} color={C.muted} width={1.4} head={6} label="x" />
+            <Arrow x1={cx} y1={PY - 13} x2={cx + 46} y2={PY - 13} color={C.muted} width={1.4} head={6} label="x" labelOffset={-12} />
             <Arrow x1={cx} y1={PY - 13} x2={cx} y2={PY - 59} color={C.muted} width={1.4} head={6} label="z" />
             <Arrow x1={cx} y1={PY - 7} x2={cx + fxPx} y2={PY - 7 - fzPx} color={C.bad} width={2.6} head={9} />
             <circle cx={PX + HALF - 10} cy={PY} r={9} fill={C.accent} opacity={0.85} style={{ cursor: "grab" }} onPointerDown={drag} />
@@ -274,7 +278,7 @@ export default function ImuBench({ seed = 7, bias = 1.6 }: { seed?: number; bias
           <circle cx={PX} cy={PY} r={5} fill={C.fg} />
           <Arrow x1={30} y1={40} x2={30} y2={90} color={C.muted} width={1.6} head={7} label="g" />
           <Label x={30} y={108} size={10} color={C.faint}>gravity</Label>
-          <Label x={20} y={H - 14} anchor="start" size={10} color={C.faint}>{`true tilt (only a simulator knows): ${fmt(th, 1)}°`}</Label>
+          <Label x={20} y={H - 10} anchor="start" size={10} color={C.faint}>{`true tilt (only a simulator knows): ${fmt(th, 1)}°`}</Label>
         </Svg>
         </div>
         <div style={{ flex: "1 1 260px", minWidth: 0 }}>
@@ -291,8 +295,8 @@ export default function ImuBench({ seed = 7, bias = 1.6 }: { seed?: number; bias
             )),
           )}
           <rect x={360} y={172} width={274} height={74} rx={6} fill={C.surface2} stroke={C.grid} />
-          <Label x={368} y={186} anchor="start" size={10} color={C.faint}>Converted (±2 g: 16384/g · ±250 °/s: 131 per °/s)</Label>
-          <Label x={368} y={204} anchor="start" size={11} mono color={C.fg}>{`ax ${fmt(axg, 3)} g   az ${fmt(azg, 3)} g`}</Label>
+          <Label x={368} y={186} anchor="start" size={10} color={C.faint}>Converted (±2 g: 16,384/g · ±250 °/s: 131 per °/s)</Label>
+          <Label x={368} y={204} anchor="start" size={11} mono color={C.fg}>{`ax ${fmt(axg, 3)} g\u00a0\u00a0 az ${fmt(azg, 3)} g`}</Label>
           <Label x={368} y={222} anchor="start" size={11} mono color={C.fg}>{`gy ${fmt(gyd, 2)} °/s`}</Label>
           <Label x={368} y={238} anchor="start" size={10} color={C.faint}>
             {sim.noise ? `noise σ: gy ${sim.noise.gy.toFixed(3)} °/s · az ${Math.round(sim.noise.az * ACC_LSB_PER_G)} counts (${(sim.noise.az * 1000).toFixed(1)} mg)` : "hold still to measure noise"}

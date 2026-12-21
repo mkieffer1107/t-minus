@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Button, Figure, M, Plot, Readout, Slider, Toggle, formatNumber, useLab } from "../lib";
+import { Button, C, Figure, M, Plot, Readout, Slider, Toggle, formatNumber, useLab } from "../lib";
 import { correctedIgnition, F9, flyRule, formulaIgnition, G, START_1D } from "./_landing-model";
 import { PlotGrid, PlotTitle } from "./_landing-ui";
 
@@ -38,10 +38,11 @@ export default function LandingByRule({ deplete: deplete0 = false }: { deplete?:
     if (aNet <= 0) return [];
     const pts: [number, number][] = [];
     for (let i = 0; i <= 60; i++) {
-      const v = (i / 60) * 280;
+      const v = (i / 60) * 300;
       pts.push([v, (v * v) / (2 * aNet)]);
     }
-    return pts.filter((p) => p[1] <= START_1D.z * 1.05);
+    // one point above the plot, so that the curve runs out through its top edge
+    return pts.filter((p) => p[1] <= START_1D.z * 1.12);
   }, [aNet]);
   // free fall from the start: v² = v₀² + 2 g (z₀ − z)
   const fall = useMemo(() => {
@@ -62,6 +63,8 @@ export default function LandingByRule({ deplete: deplete0 = false }: { deplete?:
           ? { text: `Ran dry, hit at ${formatNumber(run.vTouch, "int")} m/s`, tone: "bad" as const }
           : { text: `Hit at ${formatNumber(run.vTouch, "int")} m/s`, tone: "bad" as const };
 
+  // the altitude curve starts in the top left corner: a line that early carries its label at the bottom
+  const early = Number.isFinite(run.tIgn) && hIgn > 2000;
   const nudge = (d: number) => setHIgn((h) => Math.min(START_1D.z, Math.max(300, Math.round(h + d))));
 
   return (
@@ -70,9 +73,9 @@ export default function LandingByRule({ deplete: deplete0 = false }: { deplete?:
       caption={
         <>
           Set the ignition altitude; the engine burns at constant throttle until the booster stops. First use the formula with mass depletion
-          off and check that it lands. Then switch depletion on. The burning stage gets lighter, so it decelerates harder than the formula
-          assumes; find the altitude that lands it now. In the phase plot the burn should ride the dashed constant-deceleration parabola
-          down to the origin.
+          off and check that it lands: in the phase plot the burn rides the dashed constant-deceleration parabola down to the origin. Then
+          switch depletion on. The burning stage gets lighter, so it decelerates harder than the formula assumes; find the altitude that
+          lands it now.
         </>
       }
       readouts={
@@ -91,7 +94,7 @@ export default function LandingByRule({ deplete: deplete0 = false }: { deplete?:
       }
       controls={
         <>
-          <Slider label={<>Ignition altitude <M>{"h_{ign}"}</M></>} value={hIgn} onChange={(v) => setHIgn(Math.round(v))} min={300} max={START_1D.z} step={1} unit="m" />
+          <Slider label={<>Ignition altitude <M>{"h_{ign}"}</M></>} value={hIgn} onChange={(v) => setHIgn(Math.round(v))} min={300} max={START_1D.z} step={1} unit="m" format={(v) => formatNumber(v, "int")} />
           <div className="w-play" style={{ flexWrap: "wrap" }}>
             {[-10, -1, 1, 10].map((d) => (
               <Button key={d} variant="ghost" onClick={() => nudge(d)}>
@@ -115,7 +118,14 @@ export default function LandingByRule({ deplete: deplete0 = false }: { deplete?:
             series={[{ points: zv, color: 1 }]}
             x={{ label: "t (s)" }}
             y={{ domain: [0, START_1D.z] }}
-            lines={Number.isFinite(run.tIgn) ? [{ x: run.tIgn, label: "ignition", dashed: true }] : []}
+            lines={Number.isFinite(run.tIgn) ? [{ x: run.tIgn, label: early ? undefined : "ignition", dashed: true }] : []}
+            overlay={({ sx, plot }) =>
+              early && (
+                <text x={sx(run.tIgn) + 5} y={plot.y + plot.h - 8} className="w-plot-note" fill={C.faint}>
+                  ignition
+                </text>
+              )
+            }
           />
         </div>
         <div>
@@ -124,11 +134,12 @@ export default function LandingByRule({ deplete: deplete0 = false }: { deplete?:
             height={200}
             series={[{ points: vv, color: 2 }]}
             x={{ label: "t (s)" }}
+            y={{ domain: [-300, 20] }}
             lines={[{ y: 0 }, ...(Number.isFinite(run.tIgn) ? [{ x: run.tIgn, dashed: true }] : [])]}
           />
         </div>
       </PlotGrid>
-      <PlotTitle>Phase plot: altitude vs downward speed</PlotTitle>
+      <PlotTitle>Phase plot: altitude vs downward speed (dot: ignition)</PlotTitle>
       <Plot
         height={240}
         series={[
@@ -136,9 +147,9 @@ export default function LandingByRule({ deplete: deplete0 = false }: { deplete?:
           { points: parabola, label: "constant deceleration (F/m₀ − g)", color: 3, dashed: true },
           { points: phase, label: "this flight", color: 1, width: 2.4 },
         ]}
-        x={{ label: "downward speed (m/s)", domain: [0, 280] }}
+        x={{ label: "downward speed (m/s)", domain: [0, 300] }}
         y={{ label: "altitude (m)", domain: [0, START_1D.z] }}
-        markers={Number.isFinite(run.tIgn) ? [{ x: -run.v[20]!, y: run.z[20]!, label: "light", color: 1 }] : []}
+        markers={Number.isFinite(run.tIgn) ? [{ x: -run.v[20]!, y: run.z[20]!, color: 1 }] : []}
       />
     </Figure>
   );

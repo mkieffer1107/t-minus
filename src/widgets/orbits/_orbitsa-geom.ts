@@ -8,8 +8,11 @@
  */
 import { MU_EARTH, clamp, keplerE, trueFromEccentric } from "../lib";
 
-/** Earth's equatorial radius, km. Orbit altitudes in this part are measured from it. */
-export const RE = 6378;
+/**
+ * Earth's mean radius, km: the first five Orbits lessons measure altitudes from it. From orbital-maneuvers on
+ * the lessons use the equatorial 6,378 km (in _orbits2-util and _orbits3-shared).
+ */
+export const RE = 6371;
 /** Earth's gravitational parameter, km³/s². */
 export const MU = MU_EARTH / 1e9;
 /** One rotation of the Earth relative to the stars, s. */

@@ -14,8 +14,11 @@ function payloadFraction(dv: number, n: number, eps: number, ve: number): number
   return per > 0 ? Math.pow(per, n) : Number.NaN;
 }
 
+/** The same relation the other way round: the Δv, m/s, at which the payload fraction has fallen to `p`. */
+const dvForFraction = (p: number, n: number, eps: number, ve: number) => -n * ve * Math.log(eps + (1 - eps) * Math.pow(p, 1 / n));
+
 const fmtPct = (p: number) =>
-  Number.isFinite(p) ? (p >= 0.1 ? `${(100 * p).toFixed(1)}` : `${(100 * p).toPrecision(2)}`) : "—";
+  Number.isFinite(p) ? (p >= 0.1 ? `${(100 * p).toFixed(1)}` : `${(100 * p).toPrecision(2)}`) : "none";
 
 /**
  * Payload fraction against total Δv for one, two and three equal stages. The structural
@@ -26,17 +29,16 @@ export default function StagingPayload({ eps: eps0 = 0.08, isp: isp0 = 340 }: { 
   const [isp, setIsp] = useState(clamp(isp0, 250, 460));
   const ve = isp * G0;
 
-  const series = useMemo(() => {
-    const xs = linspace(1, 16, 301);
-    return [1, 2, 3].map((n) => ({
-      label: `${n} stage${n > 1 ? "s" : ""}`,
-      color: n,
-      points: xs.map((x) => {
-        const p = payloadFraction(x * 1000, n, eps, ve);
-        return [x, p >= 1e-3 ? p : Number.NaN] as [number, number];
-      }),
-    }));
-  }, [eps, ve]);
+  const series = useMemo(
+    () =>
+      [1, 2, 3].map((n) => ({
+        label: `${n} stage${n > 1 ? "s" : ""}`,
+        color: n,
+        // Each curve ends exactly where it meets the bottom of the plot, at a fraction of 0.1%.
+        points: linspace(1, Math.min(16, dvForFraction(1e-3, n, eps, ve) / 1000), 301).map((x) => [x, payloadFraction(x * 1000, n, eps, ve)] as [number, number]),
+      })),
+    [eps, ve],
+  );
 
   const p = [1, 2, 3].map((n) => payloadFraction(DV_LEO, n, eps, ve));
   const ssto = ve * Math.log(1 / eps);
@@ -54,9 +56,9 @@ export default function StagingPayload({ eps: eps0 = 0.08, isp: isp0 = 340 }: { 
       }
       readouts={
         <>
-          <Readout label="1 stage, payload" value={fmtPct(p[0])} unit={Number.isFinite(p[0]) ? "%" : ""} tone={Number.isFinite(p[0]) ? "default" : "bad"} />
-          <Readout label="2 stages" value={fmtPct(p[1])} unit={Number.isFinite(p[1]) ? "%" : ""} tone="accent" />
-          <Readout label="3 stages" value={fmtPct(p[2])} unit={Number.isFinite(p[2]) ? "%" : ""} />
+          {["1 stage, payload", "2 stages", "3 stages"].map((label, i) => (
+            <Readout key={label} label={label} value={fmtPct(p[i])} unit={Number.isFinite(p[i]) ? "%" : ""} tone={Number.isFinite(p[i]) ? "default" : "bad"} />
+          ))}
           <Readout label={<>Single stage, max <M>{"\\Delta v"}</M></>} value={(ssto / 1000).toFixed(2)} unit="km/s" />
         </>
       }

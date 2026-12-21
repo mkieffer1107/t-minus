@@ -1,8 +1,8 @@
 /**
  * The desktop thrust-vector-control rig used by `servo-gimbal-rig` and its lab.
  *
- * Vehicle (one axis, pivoting about its centre of gravity, like the Hopper H-1 hovering):
- *   θ̈ = μc · δ                        μc = 10 s⁻² per rad of gimbal (H-1: F·l/I = 30 kN · 3 m / 9000 kg·m²)
+ * Vehicle (one axis, pivoting about its centre of gravity, like the test rocket at full thrust):
+ *   θ̈ = μc · δ                        μc = 10 s⁻² per rad of gimbal (F·l/I = 30 kN · 3 m / 9000 kg·m²)
  * Servo (a hobby servo's own position loop, seen from outside):
  *   δ̇ = clamp((δc − δ) / τs, ±slew)   first-order lag τs with a slew-rate limit
  * Flight computer, running every T = 1/f s:
@@ -58,7 +58,11 @@ export const RIG_DEFAULTS = {
   stopDeg: 45,
 } as const;
 
-export type RigStatus = "settled" | "ringing" | "unstable";
+/**
+ * settled: inside the band and staying there. ringing: still swinging, but the swings are dying out. creeping: still on
+ * its way to the command, without a swing (too much Kd for the Kp). unstable: the swings never die out.
+ */
+export type RigStatus = "settled" | "ringing" | "creeping" | "unstable";
 
 export interface RigResult {
   /** [t, θ in degrees] */
@@ -90,7 +94,7 @@ function clamp(x: number, lo: number, hi: number) {
   return x < lo ? lo : x > hi ? hi : x;
 }
 
-/** Run one test of the rig. Bounded: at most tEnd/dt ≈ 20,000 steps. */
+/** Run one test of the rig. Bounded: at most 4 tEnd/dt ≈ 80,000 cheap steps. */
 export function simulateRig(p: RigParams): RigResult {
   const D = RIG_DEFAULTS;
   const muC = p.muC ?? D.muC;
@@ -125,6 +129,15 @@ export function simulateRig(p: RigParams): RigResult {
   const refAt = (t: number) => (test === "step" && t >= tEv ? stepDeg * DEG : 0);
 
   const n = Math.round(tEnd / dt);
+  // Whether a swing dies out can't always be told from the run on show (a slow one has barely turned around by its end),
+  // so the simulation carries on, unrecorded, to 4 tEnd and compares how fast the tilt still turns late on.
+  const nAll = 4 * n;
+  let early = 0; // largest |θ̇| from 2 tEnd to 3 tEnd (rad/s)
+  let late = 0; // the same from 3 tEnd to 4 tEnd
+  let fell = false; // hit the stop, on show or later
+  let turns = 0; // times the tilt turned around or crossed the command in the second half of the run on show
+  let omWas = 0;
+  let eWas = 0;
   const every = 8; // record every 2 ms
   let sat = 0;
   let slewing = 0;
@@ -134,11 +147,10 @@ export function simulateRig(p: RigParams): RigResult {
   let maxTheta = -Infinity;
   let lastOutside = tEv;
   const band = test === "step" ? 0.05 * Math.abs(stepDeg) : 0.25;
-  let amp1 = 0; // max |e| in [tEnd − 2, tEnd − 1]
-  let amp2 = 0; // max |e| in [tEnd − 1, tEnd]
 
-  for (let i = 0; i <= n; i++) {
+  for (let i = 0; i <= nAll; i++) {
     const t = i * dt;
+    const shown = i <= n;
     if (test === "bump" && !kicked && t >= tEv) {
       om += bump;
       kicked = true;
@@ -148,38 +160,42 @@ export function simulateRig(p: RigParams): RigResult {
       const r = refAt(t);
       const c = clamp(-(kp * (th - r) + kd * om), -lim, lim);
       queue.push([t + lat, c]);
-      cmd.push([t, c / DEG]);
+      if (shown) cmd.push([t, c / DEG]);
       nextSample += T;
     }
     while (queue.length > 0 && queue[0]![0] <= t + 1e-12) applied = queue.shift()![1];
-    if (Math.abs(applied) >= lim * 0.999) sat++;
+    if (shown && Math.abs(applied) >= lim * 0.999) sat++;
 
     // Record
     const r = refAt(t);
     const eDeg = (th - r) / DEG;
-    if (i % every === 0) {
+    if (shown && i % every === 0) {
       theta.push([t, th / DEG]);
       ref.push([t, r / DEG]);
       delta.push([t, de / DEG]);
     }
-    if (t >= tEv) {
+    if (shown && t >= tEv) {
       peakErr = Math.max(peakErr, Math.abs(eDeg));
       maxTheta = Math.max(maxTheta, th / DEG);
       if (Math.abs(eDeg) > band) lastOutside = t;
-      if (t >= tEnd - 2 && t < tEnd - 1) amp1 = Math.max(amp1, Math.abs(eDeg));
-      if (t >= tEnd - 1) amp2 = Math.max(amp2, Math.abs(eDeg));
+      if (i > n / 2 && (om * omWas < 0 || eDeg * eWas < 0)) turns++;
+      omWas = om;
+      eWas = eDeg;
     }
+    if (i >= 3 * n) late = Math.max(late, Math.abs(om));
+    else if (i >= 2 * n) early = Math.max(early, Math.abs(om));
     if (Math.abs(th) > stop) {
-      hitStop = true;
+      fell = true;
+      hitStop = shown;
       break;
     }
-    if (i === n) break;
+    if (i === nAll) break;
 
     // Servo: rate-limited first-order lag (exact enough at dt ≪ τ)
     let rate = (applied - de) / tau;
     if (Math.abs(rate) > slew) {
       rate = Math.sign(rate) * slew;
-      slewing++;
+      if (i < n) slewing++;
     }
     // Vehicle: semi-implicit Euler on θ̈ = μc δ (dt is 80× smaller than τs)
     de += rate * dt;
@@ -188,9 +204,10 @@ export function simulateRig(p: RigParams): RigResult {
   }
 
   const steps = Math.max(1, theta.length * every);
-  const unstable = hitStop || (amp2 > Math.max(0.5, 2 * band) && amp2 >= 0.9 * amp1);
-  const settled = !unstable && lastOutside < tEnd - 0.5;
-  const status: RigStatus = unstable ? "unstable" : settled ? "settled" : "ringing";
+  const settled = !fell && lastOutside < tEnd - 0.5;
+  // A swing that stopped growing at the gimbal's limits can be uneven, so a clearly negative phase margin counts too.
+  const unstable = fell || (late > 0.5 * DEG && (late > 0.9 * early || phaseMargin(p) < -3));
+  const status: RigStatus = settled ? "settled" : unstable ? "unstable" : turns === 0 ? "creeping" : "ringing";
   const overshootPct =
     test === "step" && Number.isFinite(maxTheta) ? Math.max(0, ((maxTheta - stepDeg) / Math.abs(stepDeg)) * 100) : 0;
 

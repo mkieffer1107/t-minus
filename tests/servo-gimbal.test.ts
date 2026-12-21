@@ -64,6 +64,17 @@ describe("servo gimbal rig", () => {
     expect(r.peakErrorDeg).toBeLessThan(6);
   });
 
+  test("a slow approach, a slow swing and a growing swing each get their own verdict", () => {
+    const status = (kp: number, kd: number) => simulateRig({ kp, kd, rateHz: 50, latency: 0 }).status;
+    // Much Kd, little Kp: the tilt creeps to 5° without a swing (this used to be called ringing, or unstable).
+    expect(status(0.9, 2)).toBe("creeping");
+    expect(status(0.1, 2)).toBe("creeping");
+    // Swings of 5°, 2.2°, 1.0°, 0.4° are dying out (this used to be called unstable).
+    expect(status(0.3, 0.1)).toBe("ringing");
+    // P alone at the lowest gain: one swing fills the run on show, and the later ones are larger (this used to be ringing).
+    expect(status(0.1, 0)).toBe("unstable");
+  });
+
   test("bad inputs stay finite", () => {
     const r = simulateRig({ kp: Number.NaN, kd: 0, rateHz: 0, latency: -1 });
     expect(r.theta.every(([, y]) => Number.isFinite(y))).toBe(true);

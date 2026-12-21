@@ -55,7 +55,8 @@ export default function BallisticEntry({ beta: beta0 = 400, angle: angle0 = 4, r
       <Plot
         height={200}
         x={{ label: "Altitude (km), the vehicle moves from right to left", domain: [0, ENTRY_ALT / 1000] }}
-        y={{ label: "Stagnation heat flux (W/cm²)" }}
+        // Headroom for the peak's label, which would otherwise be pushed down onto the curve.
+        y={{ label: "Stagnation heat flux (W/cm²)", domain: [0, run.peakQ.q * 1.2] }}
         series={[{ points: qCurve, color: 2, fill: true }]}
         markers={[{ x: run.peakQ.h, y: run.peakQ.q, color: 2, label: `${Math.round(run.peakQ.q).toLocaleString("en-US")} W/cm²` }]}
       />

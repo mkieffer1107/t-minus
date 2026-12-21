@@ -200,7 +200,8 @@ export function labelAnchor(p: PartSpec): [number, number] | null {
     case "pmos":
       return [92, 0];
     case "spdt":
-      return [30, 24];
+      // between the two contacts, where the lever never goes
+      return [66, 0];
     case "opamp":
       return [62, 52];
     default:

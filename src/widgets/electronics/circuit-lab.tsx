@@ -168,7 +168,11 @@ export default function CircuitLab({
   const ranges = useRef(new Map<string, [number, number]>()).current;
   const phases = useRef(new Map<string, number>()).current;
   const irefRef = useRef(1e-6);
+  /** The largest current the circuit carried before the reader changed anything: what the pace of the dots is measured against. */
+  const homeRef = useRef({ i: 1e-6, fixed: false });
   const accRef = useRef(0);
+  /** The simulation whose first instant the scope has already been given. */
+  const seenRef = useRef<Simulation | null>(null);
   const holdRef = useRef(new Map<string, number>());
   const visibleRef = useRef(true);
   /** Whether the figure is on screen: the animation loop runs only while it is. */
@@ -233,6 +237,9 @@ export default function CircuitLab({
   };
   const setPart = (id: string, patch: Partial<PartSpec>) =>
     updateSpec((s) => ({ ...s, components: s.components.map((c) => (c.id === id ? { ...c, ...patch } : c)) }));
+  /** Give one parameter a new value. A label that spells out the old one ("valve 24 Ω") makes way for the value itself. */
+  const setParam = (p: PartSpec, key: ParamDef["key"], v: number) =>
+    setPart(p.id, { [key]: v, ...(typeof p.label === "string" && /\d/.test(p.label) ? { label: undefined } : {}) } as Partial<PartSpec>);
   const partSpec = (id: string) => spec.components.find((c) => c.id === id);
 
   const nextId = (prefix: string, used: Iterable<string>) => {
@@ -558,6 +565,16 @@ export default function CircuitLab({
     const goals = (spec.goals ?? []).filter((g) => !met.has(g.key));
     const newlyMet: string[] = [];
     const sample: Record<string, number> = {};
+    if (seenRef.current !== s) {
+      // A flipped switch or a moved slider starts a new simulation. Its first instant holds the top of a spike that
+      // has already fallen by the end of the first step (a coil cut off), so the scope and the statistics get it too.
+      seenRef.current = s;
+      if (buffer.count > 0) {
+        for (const p of probes) sample[p.id] = s.probe(p);
+        buffer.push(s.time, sample, Number.POSITIVE_INFINITY);
+        homeRef.current.fixed ||= homeRef.current.i > 1e-6;
+      } else homeRef.current = { i: 1e-6, fixed: false };
+    }
     for (let k = 0; k < n; k++) {
       s.step(dt);
       for (const p of probes) sample[p.id] = s.probe(p);
@@ -590,8 +607,12 @@ export default function CircuitLab({
     const currents = dotCurrents(s);
     let max = 0;
     for (const c of currents.values()) if (Math.abs(c.i) > max) max = Math.abs(c.i);
-    // Normalise dot speed to the largest current, but never below 1 µA, so leakage (pA–nA) does not look like a real current.
-    irefRef.current = Math.max(max, irefRef.current * 0.995, 1e-6);
+    // The largest current sets the pace and the rest move in proportion. As first drawn the pace is 80 units a second; from
+    // then on it falls and rises with the current, to twice that at most. A circuit with no current yet takes the first one
+    // it gets, above 1 µA, so leakage (pA–nA) does not look like a real current.
+    const home = homeRef.current;
+    if (!home.fixed) home.i = Math.max(home.i, max);
+    irefRef.current = (home.i + max) / 2;
     for (const [k, c] of currents) phases.set(k, (phases.get(k) ?? 0) + dotSpeed(c.i) * realDt);
   };
   const advanceRef = useRef(advance);
@@ -600,7 +621,7 @@ export default function CircuitLab({
   const dotSpeed = (i: number) => {
     const r = i / irefRef.current;
     if (!Number.isFinite(r) || Math.abs(r) < 2e-3 || Math.abs(i) < 1e-10) return 0;
-    return Math.max(-1, Math.min(1, r)) * 80;
+    return r * 80;
   };
 
   useEffect(() => {
@@ -660,7 +681,21 @@ export default function CircuitLab({
   const H = cellsH * G;
   /** Text magnification: 1 at normal size, up to 1.35 when the drawing is shown at under ~80 % (narrow screens). */
   const ts = shownW > 0 ? Math.min(1.35, Math.max(1, (0.8 * W) / shownW)) : 1;
-  reachRef.current = shownW > 0 ? 12 / (shownW / cellsW) : 0;
+  /** How far left and right the circuit reaches, lettering included. The frame is made to hold it (below, once every label has its place). */
+  let left = Infinity;
+  let right = -Infinity;
+  const extend = (a: number, b: number) => {
+    left = Math.min(left, a);
+    right = Math.max(right, b);
+  };
+  /** Room for a line of text of `n` characters. Both typefaces average at most 0.6 em a character. */
+  const extendText = (x: number, anchor: "start" | "middle" | "end", n: number, size: number) => {
+    const w = n * 0.6 * size;
+    const a = anchor === "start" ? x : anchor === "end" ? x - w : x - w / 2;
+    extend(a, a + w);
+  };
+  for (const p of sim.parts) for (const t of p.pts) extend(t.x * G - 18, t.x * G + 18);
+  for (const w of sim.spec.wires) extend(Math.min(w[0], w[2]) * G - 2, Math.max(w[0], w[2]) * G + 2);
 
   // ── drawing ──
   const probeColor = (id: string) => {
@@ -734,6 +769,9 @@ export default function CircuitLab({
     }
     const value = p.spec.type === "rail" ? `${paramOf(p.spec, "value") >= 0 ? "+" : ""}${formatValue(paramOf(p.spec, "value"), "V")}` : valueText(p.spec, formatValue);
     const showId = p.spec.type !== "rail";
+    // A value a slider can change gets room for six characters ("4.7 kΩ"), so the frame does not breathe as it moves.
+    const room = value && typeof p.spec.label !== "string" ? Math.max(value.length, 6) : value.length;
+    extendText(lx, textAnchor, (showId ? p.spec.id.length + 1 : 0) + room, 11.5 * ts);
     return (
       <text key={`l${p.spec.id}`} x={lx} y={ly} textAnchor={textAnchor} dominantBaseline="middle" className="w-svg-label" style={{ fontSize: 11.5 * ts, pointerEvents: "none" }}>
         {showId && <tspan fill={C.faint}>{`${p.spec.id}${value ? " " : ""}`}</tspan>}
@@ -769,13 +807,16 @@ export default function CircuitLab({
     const v = liveParts(sim.probe(p), "V");
     const x = p.at[0] * G;
     const y = p.at[1] * G;
+    const toLeft = p.tag === "nw" || p.tag === "sw";
+    // Room for the longest reading ("−8.88 mV"), whatever it is now: the frame must not move with the numbers.
+    extendText(toLeft ? x - 8 : x + 8, toLeft ? "end" : "start", probeLabel(p).length + 9, 11 * ts);
     return (
       <g key={`pr${p.id}`} style={{ pointerEvents: "none" }}>
         <circle cx={x} cy={y} r={isSel(s) ? 6 : 4.5} fill={col} stroke={C.surface} strokeWidth={1.5} />
         <text
-          x={p.tag === "nw" || p.tag === "sw" ? x - 8 : x + 8}
+          x={toLeft ? x - 8 : x + 8}
           y={p.tag === "se" || p.tag === "sw" ? y + 14 : y - 11}
-          textAnchor={p.tag === "nw" || p.tag === "sw" ? "end" : "start"}
+          textAnchor={toLeft ? "end" : "start"}
           dominantBaseline="middle"
           className="w-svg-label w-svg-mono"
           fill={col}
@@ -786,6 +827,13 @@ export default function CircuitLab({
       </g>
     );
   });
+
+  // The frame: the grid the circuit is drawn on, widened where a label sticks out of it. Where that grid has to be
+  // shown reduced (phones, the widest circuits) it closes in on the circuit instead, to keep the lettering readable.
+  const closeIn = mode === "run" && shownW > 0 && shownW < W && left < right;
+  const VX = Math.floor(closeIn ? left - 6 : Math.min(X0, left - 6));
+  const VW = Math.ceil(closeIn ? right + 6 : Math.max(X0 + W, right + 6)) - VX;
+  reachRef.current = shownW > 0 ? (12 * VW) / G / shownW : 0;
 
   // edit-mode overlays
   const overlays: ReactNode[] = [];
@@ -846,7 +894,7 @@ export default function CircuitLab({
           const src = ["battery", "sine", "square", "step", "isource", "rail"].includes(ty);
           lines.push(src && m.p < 0 ? `delivers ${formatLive(-m.p, "W")}` : `P ${formatLive(m.p, "W")}`);
         }
-        if (PARTS[ty].toggle) lines.push(mode === "run" ? `${p.spec.closed ? (ty === "spdt" ? "to t2" : "closed") : ty === "spdt" ? "to t1" : "open"} · click to flip` : "switch to Run to click it");
+        if (PARTS[ty].toggle) lines.push(mode !== "run" ? "switch to Run to click it" : ty === "spdt" ? "click to flip" : `${p.spec.closed ? "closed" : "open"} · click to flip`);
       }
     } else if (t.kind === "wire") {
       const w = sim.spec.wires[t.index];
@@ -877,9 +925,9 @@ export default function CircuitLab({
       const th = all.length * lh + 10;
       let x = hover.x * G + 14;
       let y = hover.y * G + 14;
-      if (x + tw > X0 + W) x = hover.x * G - tw - 10;
+      if (x + tw > VX + VW) x = hover.x * G - tw - 10;
       if (y + th > H) y = hover.y * G - th - 10;
-      x = Math.max(X0, x);
+      x = Math.max(VX, x);
       y = Math.max(0, y);
       tooltip = (
         <g style={{ pointerEvents: "none" }}>
@@ -896,7 +944,8 @@ export default function CircuitLab({
 
   const gridDots =
     mode === "edit" ? (
-      <>
+      // The class takes the figure's paper dots away, which would be mistaken for the points a wire snaps to.
+      <g className="w-grid-lines">
         <defs>
           <pattern id={`grid-${uid}`} width={G} height={G} patternUnits="userSpaceOnUse">
             <circle cx={0} cy={0} r={1.3} fill={C.faint} opacity={0.6} />
@@ -905,10 +954,10 @@ export default function CircuitLab({
             <circle cx={G} cy={G} r={1.3} fill={C.faint} opacity={0.6} />
           </pattern>
         </defs>
-        <rect x={X0} y={0} width={W} height={H} fill={`url(#grid-${uid})`} />
-      </>
+        <rect x={VX} y={0} width={VW} height={H} fill={`url(#grid-${uid})`} />
+      </g>
     ) : (
-      <rect x={X0} y={0} width={W} height={H} fill="transparent" />
+      <rect x={VX} y={0} width={VW} height={H} fill="transparent" />
     );
 
   // ── messages ──
@@ -939,7 +988,7 @@ export default function CircuitLab({
   const paramControl = (p: PartSpec, key: string, c?: ControlSpec): ReactNode => {
     const k = `${p.id}.${key}`;
     if (key === "closed") {
-      return <Toggle key={k} label={c?.label ?? `${p.id} ${p.type === "spdt" ? "to t2" : "closed"}`} checked={!!p.closed} onChange={(v) => setPart(p.id, { closed: v })} />;
+      return <Toggle key={k} label={c?.label ?? `${p.id} ${p.type === "spdt" ? "flipped" : "closed"}`} checked={!!p.closed} onChange={(v) => setPart(p.id, { closed: v })} />;
     }
     if (key === "color") {
       return (
@@ -970,7 +1019,7 @@ export default function CircuitLab({
         log={log}
         step={log ? undefined : def.key === "duty" ? 0.01 : roundStep(max - min)}
         format={() => fmtParam(def, value)}
-        onChange={(v) => setPart(p.id, { [def.key]: def.e24 ? snapE24(v) : Number(v.toPrecision(4)) } as Partial<PartSpec>)}
+        onChange={(v) => setParam(p, def.key, def.e24 ? snapE24(v) : Number(v.toPrecision(4)))}
       />
     );
   };
@@ -1000,7 +1049,7 @@ export default function CircuitLab({
           ✕
         </Button>
       </div>
-      <ValueEntry part={selPart} onSet={(k, v) => setPart(selPart.id, { [k]: v } as Partial<PartSpec>)} />
+      <ValueEntry part={selPart} onSet={(k, v) => setParam(selPart, k, v)} />
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 16rem), 1fr))", gap: "0.4rem 1.4rem" }}>
         {PARTS[selPart.type].params.map((d) => paramControl(selPart, d.key))}
         {PARTS[selPart.type].toggle && paramControl(selPart, "closed")}
@@ -1164,12 +1213,12 @@ export default function CircuitLab({
       {palette}
       <div ref={wrapRef}>
         <svg
-          viewBox={`${X0} 0 ${W} ${H}`}
+          viewBox={`${VX} 0 ${VW} ${H}`}
           className="w-svg"
           role="img"
           aria-label={`Circuit schematic: ${spec.title || "circuit"}`}
           tabIndex={0}
-          style={{ maxWidth: Math.max(W * 1.4, 320), touchAction: mode === "edit" ? "none" : "pan-y", cursor: svgCursor }}
+          style={{ maxWidth: Math.max(VW * 1.4, 320), touchAction: mode === "edit" ? "none" : "pan-y", cursor: svgCursor }}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}

@@ -167,6 +167,8 @@ export function designVehicle(d: DesignInput): DesignResult {
     const target = d.dvReq * 1000;
     let lo = 0;
     let hi = Math.max(1, 20 * d.payload + 50);
+    // A stage close to its limit is so large that its spare Δv would carry far more than that.
+    while (totalDv(d, hi, s1, s2) >= target && hi < 1e12) hi *= 2;
     if (totalDv(d, lo, s1, s2) >= target) {
       for (let i = 0; i < 60; i++) {
         const mid = (lo + hi) / 2;

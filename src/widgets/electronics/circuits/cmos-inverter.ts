@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "CMOS inverter",
   description:
-    "Both gates are driven by Vin. Near 0 V the P-MOSFET (top) is on and the N-MOSFET off, so Vout is pulled to 5 V; near 5 V it is the other way round. Either way no path exists from the supply to ground, and the supply current is zero. Sweep Vin slowly and watch the supply current: it flows only in the middle, while both transistors are partly on. C1 stands in for the gates this inverter drives.",
+    "Both gates are driven by Vin. Near 0 V the P-MOSFET (top) is on and the N-MOSFET off, so Vout is pulled to 5 V; near 5 V it is the other way around. Either way no path exists from the supply to ground, and the supply current is zero. Sweep Vin slowly and watch the supply current: it flows only in the middle, while both transistors are partly on. C1 stands in for the gates this inverter drives.",
   width: 12,
   height: 9,
   startDC: true,
@@ -13,7 +13,7 @@ const circuit: CircuitSpec = {
     { id: "QP", type: "pmos", x: 4, y: 3, value: 1.5, kp: 0.002 },
     { id: "QN", type: "nmos", x: 4, y: 6, value: 1.5, kp: 0.002 },
     { id: "VIN", type: "battery", x: 1, y: 7, rot: 270, value: 0, label: "input" },
-    { id: "C1", type: "capacitor", x: 9, y: 4, rot: 90, value: 1e-9, label: "load 1n" },
+    { id: "C1", type: "capacitor", x: 9, y: 4, rot: 90, value: 1e-9, label: "load 1 nF" },
     { id: "GND1", type: "ground", x: 1, y: 7 },
     { id: "GND2", type: "ground", x: 6, y: 7 },
     { id: "GND3", type: "ground", x: 9, y: 6 },

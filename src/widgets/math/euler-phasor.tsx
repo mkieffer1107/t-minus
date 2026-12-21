@@ -20,8 +20,8 @@ const Y1 = 436;
 const N = 160;
 
 /**
- * Euler's formula as a picture: a phasor A·e^{j(ωt+φ)} spinning in the complex
- * plane, with its shadow on the real axis tracing a cosine and its shadow on
+ * Euler's formula as a picture: the arrow A·e^{j(ωt+φ)} spinning in the complex
+ * plane (the lesson keeps the word phasor for A·e^{jφ}, the part that does not turn), with its shadow on the real axis tracing a cosine and its shadow on
  * the imaginary axis tracing a sine.
  */
 export default function EulerPhasor({ amplitude = 1, phase = 30 }: { amplitude?: number; phase?: number }) {
@@ -59,11 +59,12 @@ export default function EulerPhasor({ amplitude = 1, phase = 30 }: { amplitude?:
   const sineNow: [number, number] = [X0 + t * pxR, tipY];
   const cosNow: [number, number] = [tipX, Y0 + t * pxB];
   const wrapped = ((theta % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-  const angleDeg = ((((theta / DEG + 180) % 360) + 360) % 360) - 180;
+  // in (−180°, 180°], so that a phase of 180° reads 180° and not −180°
+  const angleDeg = 180 - ((((180 - theta / DEG) % 360) + 360) % 360);
 
   return (
     <Figure
-      title="A spinning phasor and its two shadows"
+      title="A spinning arrow and its two shadows"
       caption={
         <>
           Press <strong>Spin</strong>. The arrow is the complex number <M>{"A e^{j(\\omega t + \\varphi)}"}</M>. Its shadow on
@@ -90,7 +91,7 @@ export default function EulerPhasor({ amplitude = 1, phase = 30 }: { amplitude?:
         </>
       }
     >
-      <Svg width={W} height={H} label="A phasor rotating in the complex plane, with its real part plotted against time below and its imaginary part plotted against time to the right">
+      <Svg width={W} height={H} label="An arrow rotating in the complex plane, with its real part plotted against time below and its imaginary part plotted against time to the right">
         {/* complex plane */}
         <line x1={CX - 118} y1={CY} x2={CX + 118} y2={CY} stroke={C.faint} strokeWidth={1} />
         <line x1={CX} y1={CY + 118} x2={CX} y2={CY - 118} stroke={C.faint} strokeWidth={1} />
@@ -137,7 +138,7 @@ export default function EulerPhasor({ amplitude = 1, phase = 30 }: { amplitude?:
         {/* legend */}
         <g>
           <rect x={300} y={318} width={12} height={4} rx={2} fill={C.s1} />
-          <Label x={320} y={320} anchor="start" size={12} color={C.fg}>z = A∠(ωt + φ), the spinning phasor</Label>
+          <Label x={320} y={320} anchor="start" size={12} color={C.fg}>z, the arrow: length A, angle ωt + φ</Label>
           <rect x={300} y={344} width={12} height={4} rx={2} fill={C.s2} />
           <Label x={320} y={346} anchor="start" size={12} color={C.fg}>Re z = A cos(ωt + φ), its shadow on Re</Label>
           <rect x={300} y={370} width={12} height={4} rx={2} fill={C.s3} />

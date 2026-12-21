@@ -69,87 +69,31 @@ export const STAR_TIP = STAR_RO;
 export const CORE_RADIUS = CORE;
 export const BATES = { segments: BATES_N, segment: BATES_SEG };
 
-function segDist(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
-  const dx = bx - ax;
-  const dy = by - ay;
-  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
-  return Math.hypot(px - ax - t * dx, py - ay - t * dy);
-}
-
-function insidePoly(px: number, py: number, v: readonly [number, number][]): boolean {
-  let inside = false;
-  for (let i = 0, j = v.length - 1; i < v.length; j = i++) {
-    const [xi, yi] = v[i]!;
-    const [xj, yj] = v[j]!;
-    if (yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
-}
+/** Angle from a star's tip to the next valley, one edge of the star (mm), and the edge's lean from the tip's radius. */
+const STAR_HALF = Math.PI / STAR_POINTS;
+const STAR_EDGE = Math.hypot(STAR_RO - STAR_RI * Math.cos(STAR_HALF), STAR_RI * Math.sin(STAR_HALF));
+const STAR_LEAN = Math.asin((STAR_RI * Math.sin(STAR_HALF)) / STAR_EDGE);
+/** Web (mm) at which the last of a star grain burns: the propellant on the case halfway between two tips. */
+const STAR_WEB = Math.hypot(R_CASE * Math.cos(STAR_HALF) - STAR_RO, R_CASE * Math.sin(STAR_HALF));
 
 /**
- * Burning perimeter of the star port versus web, by the co-area formula: the
- * distance field d from the port has |∇d| = 1, so the length of the front
- * {d = w} equals d(Area{d ≤ w})/dw. We histogram d over a grid inside the case.
+ * Burning perimeter (mm) of the star port when the front has moved w mm, exactly. Every half of a point is alike.
+ * Its front is the star's edge moved out by w, which grows shorter as the ridge beside it burns away, and an arc of
+ * radius w about the tip. The arc ends at the middle of the ridge, and on the case once the tip has reached it.
  */
-export function starPerimeter(bins: number, v: [number, number][] = starVertices()): { w: number[]; perim: number[]; webMax: number } {
-  const N = 320;
-  const h = (2 * R_CASE) / N;
-  const dists: number[] = [];
-  let dmax = 0;
-  for (let i = 0; i < N; i++) {
-    const x = -R_CASE + (i + 0.5) * h;
-    for (let j = 0; j < N; j++) {
-      const y = -R_CASE + (j + 0.5) * h;
-      if (x * x + y * y > R_CASE * R_CASE) continue;
-      if (insidePoly(x, y, v)) continue;
-      let d = Infinity;
-      for (let k = 0; k < v.length; k++) {
-        const [ax, ay] = v[k]!;
-        const [bx, by] = v[(k + 1) % v.length]!;
-        d = Math.min(d, segDist(x, y, ax, ay, bx, by));
-      }
-      dists.push(d);
-      if (d > dmax) dmax = d;
-    }
-  }
-  const dw = dmax / bins;
-  const counts = new Array<number>(bins).fill(0);
-  for (const d of dists) counts[Math.min(bins - 1, Math.floor(d / dw))]! += 1;
-  const raw = counts.map((c) => (c * h * h) / dw);
-  // Light smoothing to remove grid noise.
-  const perim = raw.map((_, i) => {
-    let s = 0;
-    let n = 0;
-    for (let k = -3; k <= 3; k++) {
-      const q = raw[i + k];
-      if (q !== undefined) {
-        s += q;
-        n++;
-      }
-    }
-    return s / n;
-  });
-  const w = counts.map((_, i) => (i + 0.5) * dw);
-  // Anchor the start at the exact port perimeter.
-  let p0 = 0;
-  for (let k = 0; k < v.length; k++) {
-    const [ax, ay] = v[k]!;
-    const [bx, by] = v[(k + 1) % v.length]!;
-    p0 += Math.hypot(bx - ax, by - ay);
-  }
-  return { w: [0, ...w, dmax], perim: [p0, ...perim, 0], webMax: dmax };
-}
-
-let starCache: ReturnType<typeof starPerimeter> | null = null;
-function star() {
-  if (!starCache) starCache = starPerimeter(70);
-  return starCache;
+function starPerimeter(w: number): number {
+  const straight = Math.max(0, STAR_EDGE - w / Math.tan(STAR_HALF + STAR_LEAN));
+  const across = STAR_RO * Math.sin(STAR_HALF); // from the tip to the middle of the ridge
+  const ridge = w > across ? STAR_HALF + Math.asin(across / w) : Math.PI;
+  const wall = w > R_CASE - STAR_RO ? Math.acos((R_CASE ** 2 - STAR_RO ** 2 - w ** 2) / (2 * STAR_RO * w)) : 0;
+  const arc = w * Math.max(0, Math.min(Math.PI / 2 - STAR_LEAN, ridge) - wall);
+  return 2 * STAR_POINTS * (straight + arc);
 }
 
 /** Maximum web (mm) for each grain. */
 export function webMax(kind: GrainKind): number {
   if (kind === "end") return GRAINS.end.length;
-  if (kind === "star") return star().webMax;
+  if (kind === "star") return STAR_WEB;
   return R_CASE - CORE;
 }
 
@@ -170,20 +114,12 @@ export function burnArea(kind: GrainKind, w: number): number {
       if (r >= R_CASE || seg <= 0) return 0;
       return BATES_N * (2 * Math.PI * r * seg + 2 * Math.PI * (R_CASE * R_CASE - r * r));
     }
-    case "star": {
-      const s = star();
-      if (w >= s.webMax) return 0;
-      let i = 1;
-      while (i < s.w.length - 1 && s.w[i]! < w) i++;
-      const w0 = s.w[i - 1]!;
-      const w1 = s.w[i]!;
-      const f = w1 > w0 ? (w - w0) / (w1 - w0) : 0;
-      return (s.perim[i - 1]! + f * (s.perim[i]! - s.perim[i - 1]!)) * L;
-    }
+    case "star":
+      return w >= STAR_WEB ? 0 : starPerimeter(w) * L;
   }
 }
 
-/** Propellant volume (mm³) burned between web 0 and w, by integrating the burning area. */
+/** A whole burn, sampled in time. */
 export interface BurnTrace {
   /** Samples along the burn. */
   t: number[];

@@ -70,8 +70,12 @@ export function formatValue(x: number, unit = ""): string {
   return formatEng(x, unit, sig, true);
 }
 
-/** Below these magnitudes a live reading is numerical dust (leakage through gmin) and is shown as zero. */
-const FLOOR: Record<string, number> = { V: 2e-7, A: 2e-10, W: 1e-12 };
+/**
+ * Below about a microvolt and a nanoamp a bench meter shows nothing but its own noise, and so do the readings here:
+ * what is left is leakage through gmin or the milliohm of a closed switch. The power floor is a nanoamp at 10 V, so
+ * that a part whose current reads 0 A reads 0 W as well.
+ */
+const FLOOR: Record<string, number> = { V: 1e-6, A: 1e-9, W: 1e-8 };
 
 /** A live reading: fixed 3 significant figures, tiny values snapped to zero. */
 export function formatLive(x: number, unit: string, sig = 3): string {

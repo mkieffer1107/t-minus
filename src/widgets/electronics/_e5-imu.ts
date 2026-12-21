@@ -23,6 +23,7 @@ export const BIAS_WALK = 0.004; // °/s per √s: slow wander of the gyro bias
 const WN = 10; // rad/s: how briskly the board follows the hand
 const ZETA = 1;
 const DEG = Math.PI / 180;
+const W_MAX = 240 * DEG; // rad/s: the hand never turns the board past what the gyro can read on its ±250 °/s range
 
 /** Deterministic PRNG (mulberry32) and a Gaussian from it. */
 export function rng(seed: number) {
@@ -97,8 +98,10 @@ export function step(s: ImuState, r: ReturnType<typeof rng>): Sample {
   const sub = 10;
   const h = DT / sub;
   for (let k = 0; k < sub; k++) {
-    s.alpha = WN * WN * (s.target - s.theta) - 2 * ZETA * WN * s.omega;
-    s.omega += s.alpha * h;
+    const before = s.omega;
+    const pull = WN * WN * (s.target - s.theta) - 2 * ZETA * WN * before;
+    s.omega = Math.max(-W_MAX, Math.min(W_MAX, before + pull * h));
+    s.alpha = (s.omega - before) / h;
     s.theta += s.omega * h;
   }
   s.t += DT;

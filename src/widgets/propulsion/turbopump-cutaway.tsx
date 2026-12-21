@@ -210,7 +210,7 @@ export default function TurbopumpCutaway() {
           <Readout label="Shaft speed" value={formatNumber(rpm, undefined, { sig: 3 })} unit="rpm" />
           <Readout label={<>Pressure rise, O<sub>2</sub></>} value={reading.dpOx} sig={3} unit="bar" tone="accent" />
           <Readout label="Shaft power" value={reading.power / 1e6} sig={3} unit="MW" />
-          <Readout label="Suction margin" value={reading.cavitating ? `${formatNumber(margin, "2")} (cavitating)` : `+${formatNumber(margin, "2")}`} unit="m" tone={reading.cavitating ? "bad" : margin < 3 ? "warn" : "good"} />
+          <Readout label="Suction margin" value={reading.cavitating ? `${formatNumber(margin, "2")} m (cavitating)` : `+${formatNumber(margin, "2")}`} unit={reading.cavitating ? undefined : "m"} tone={reading.cavitating ? "bad" : margin < 3 ? "warn" : "good"} />
         </>
       }
       controls={
@@ -223,8 +223,8 @@ export default function TurbopumpCutaway() {
       caption={
         <>
           The top half of the casing is removed; the rotor turns at a rate tied to the speed control, shown hugely slowed. The pumps follow the affinity laws about the design point
-          ({formatNumber(N_DESIGN, undefined, { sig: 3 })} rpm, 300 bar on 300 kg/s of oxygen and 330 bar on 120 kg/s of kerosene): pressure rise goes as <M>{"N^2"}</M> and power, <M>{"\\dot m\\,\\Delta p/(\\rho\\eta)"}</M>, as <M>{"N^3"}</M>. Lower the inlet pressure, or speed up, until the available suction head{" "}
-          <M>{"(p_{in}-p_v)/(\\rho g_0)"}</M> falls below the 18 m the inducer needs at design speed (it needs more at higher speed): the inducer cavitates and the head collapses. At this speed that happens below {cavitationInlet(rpm).toFixed(2)} bar. Hover over the drawing, or focus it and use the arrow keys, to name the parts.
+          ({formatNumber(N_DESIGN, undefined, { sig: 3 })} rpm, 300 bar on 300 kg/s of oxygen and 330 bar on 120 kg/s of kerosene): pressure rise goes as <M>{"N^2"}</M> and power, <M>{"\\dot m\\,\\Delta p/(\\rho\\eta)"}</M>, as <M>{"N^3"}</M>. Lower the inlet pressure until the available suction head{" "}
+          <M>{"(p_{in}-p_v)/(\\rho g_0)"}</M> falls below the 18 m the inducer needs at design speed (it needs more at higher speed): the inducer cavitates and the head collapses. At this speed that happens below {cavitationInlet(rpm).toFixed(2)} bar{cavitationInlet(rpm) < INLET_RANGE[0] ? ", lower than the control goes" : ""}. Point at a part or tap it, or focus the drawing and use the arrow keys, to name it.
         </>
       }
     >
@@ -262,7 +262,7 @@ export default function TurbopumpCutaway() {
               <strong style={{ color: "var(--text)", fontWeight: 600 }}>{part.name}</strong>: {part.about}.
             </>
           ) : (
-            <span style={{ color: "var(--text-3)" }}>Hover over a part, or focus the drawing and press the arrow keys, to name it.</span>
+            <span style={{ color: "var(--text-3)" }}>Point at a part or tap it, or focus the drawing and press the arrow keys, to name it.</span>
           )}
         </p>
         <span aria-live="polite" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>

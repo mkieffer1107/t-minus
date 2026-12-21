@@ -15,6 +15,13 @@ const TW1_HIGH = 2;
 const TW2_HIGH = 2.5;
 
 const fmt = (v: number, d = 1) => (Number.isFinite(v) ? v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }) : "—");
+const tons = (v: number) => v.toFixed(v < 9.95 ? 1 : 0);
+/** Two decimals, or as many as it takes to show that a value is below its limit: never "1.20 < 1.2". */
+const under = (v: number, ...limits: number[]) => {
+  let n = 2;
+  while (n < 6 && limits.some((m) => v < m && Number(v.toFixed(n)) >= m)) n++;
+  return v.toFixed(n);
+};
 
 function checks(d: DesignInput, r: DesignResult): { text: string; tone: Tone }[] {
   const out: { text: string; tone: Tone }[] = [];
@@ -29,21 +36,22 @@ function checks(d: DesignInput, r: DesignResult): { text: string; tone: Tone }[]
   else if (!r.s1.closes)
     out.push({ text: "Stage 1 cannot close at any size: give it a smaller share of the Δv (Split), raise its Isp, or lighten the tanks (lower pressure, denser propellant)", tone: "bad" });
   if (!r.closes) return out;
-  out.push({ text: `Both stages close: ${fmt(r.gross, 0)} t at liftoff for ${fmt(d.payload, 1)} t of payload`, tone: "good" });
+  out.push({ text: `Both stages close: ${fmt(r.gross, 0)} t at liftoff for ${tons(d.payload)} t of payload`, tone: "good" });
   for (const [n, st] of [[1, r.s1], [2, r.s2]] as const) {
     const k = st.a * (st.R - 1);
     if (k > 0.75)
-      out.push({ text: `Stage ${n} barely closes: a(R − 1) = ${k.toFixed(2)}, so its propellant is ${fmt(1 / (1 - k), 0)}× what weightless tanks would need. Move Δv away from it or lighten its structure`, tone: "warn" });
+      out.push({ text: `Stage ${n} barely closes: a(R − 1) = ${under(k, 1)}, so its propellant is ${fmt(1 / (1 - k), 0)}× what its payload and engines alone would need. Move Δv away from it or lighten its structure`, tone: "warn" });
   }
-  if (r.tw1 < 1) out.push({ text: `Liftoff T/W ${r.tw1.toFixed(2)}: it does not leave the pad. Add stage-1 engines or thrust (Engines)`, tone: "bad" });
-  else if (r.tw1 < TW1_MIN) out.push({ text: `Liftoff T/W ${r.tw1.toFixed(2)} < ${TW1_MIN}: huge gravity loss, no engine-out margin. Add stage-1 engines or thrust (Engines)`, tone: "bad" });
-  else out.push({ text: `Liftoff T/W ${r.tw1.toFixed(2)}`, tone: "good" });
-  if (r.tw1 > TW1_HIGH) out.push({ text: `Liftoff T/W ${r.tw1.toFixed(2)} is far above 1.3–1.5: heavy engines and hard Max-Q loads. Remove stage-1 engines or thrust (Engines)`, tone: "warn" });
-  if (r.tw2 > TW2_HIGH) out.push({ text: `Stage-2 ignition T/W ${r.tw2.toFixed(2)}: an oversized upper-stage engine, and every metric ton of it costs payload. Reduce stage-2 thrust (Engines)`, tone: "warn" });
-  if (r.tw2 < TW2_MIN) out.push({ text: `Stage-2 ignition T/W ${r.tw2.toFixed(2)} < ${TW2_MIN}: expect large gravity losses. Add stage-2 thrust (Engines)`, tone: "bad" });
-  if (r.fineness > FINENESS_MAX) out.push({ text: `Length/diameter ${r.fineness.toFixed(1)} > ${FINENESS_MAX}: slender, with low bending frequencies`, tone: "warn" });
-  if (r.muC < MUC_MIN) out.push({ text: `Control effectiveness μc ${r.muC.toFixed(2)} s⁻² < ${MUC_MIN}: low TVC authority. Add thrust, or shorten the vehicle with a larger diameter`, tone: "bad" });
-  else out.push({ text: `TVC: μc ${r.muC.toFixed(2)} s⁻², ${r.angAcc.toFixed(1)}°/s² at full gimbal`, tone: "good" });
+  const fw1 = under(r.tw1, 1, TW1_MIN);
+  if (r.tw1 < 1) out.push({ text: `Liftoff F/W ${fw1}: it does not leave the pad. Add stage-1 engines or thrust (Engines)`, tone: "bad" });
+  else if (r.tw1 < TW1_MIN) out.push({ text: `Liftoff F/W ${fw1} < ${TW1_MIN}: huge gravity loss, little or no engine-out margin. Add stage-1 engines or thrust (Engines)`, tone: "bad" });
+  else if (r.tw1 <= TW1_HIGH) out.push({ text: `Liftoff F/W ${fw1}`, tone: "good" });
+  else out.push({ text: `Liftoff F/W ${fw1} is far above 1.3–1.5: heavy engines and hard Max-Q loads. Remove stage-1 engines or thrust (Engines)`, tone: "warn" });
+  if (r.tw2 > TW2_HIGH) out.push({ text: `Stage-2 ignition F/W ${r.tw2.toFixed(2)}: an oversized upper-stage engine, and every metric ton of it costs payload. Reduce stage-2 thrust (Engines)`, tone: "warn" });
+  if (r.tw2 < TW2_MIN) out.push({ text: `Stage-2 ignition F/W ${under(r.tw2, TW2_MIN)} < ${TW2_MIN}: expect large gravity losses. Add stage-2 thrust (Engines)`, tone: "bad" });
+  if (r.fineness > FINENESS_MAX) out.push({ text: `Length/diameter ${fmt(r.fineness, 1)} > ${FINENESS_MAX}: slender, with low bending frequencies`, tone: "warn" });
+  if (r.muC < MUC_MIN) out.push({ text: `Control effectiveness μc ${under(r.muC, MUC_MIN)} s⁻² < ${MUC_MIN}: low TVC authority. Add thrust, or shorten the vehicle with a larger diameter`, tone: "bad" });
+  else out.push({ text: `TVC: μc ${r.muC.toFixed(2)} s⁻², ${fmt(r.angAcc, 1)}°/s² at full gimbal`, tone: "good" });
   return out;
 }
 
@@ -85,14 +93,14 @@ export default function VehicleWorkbook({ payload: payload0 = DEFAULT_DESIGN.pay
   const controls: Record<Tab, ReactNode> = {
     mission: (
       <>
-        <Slider label="Payload to LEO" value={d.payload} onChange={set("payload")} min={0.5} max={150} log unit="t" format={(v) => v.toFixed(v < 10 ? 1 : 0)} />
+        <Slider label="Payload to LEO" value={d.payload} onChange={set("payload")} min={0.5} max={150} log unit="t" format={tons} />
         <Slider label={<>Required <M>{"\\Delta v"}</M> (with losses)</>} value={d.dvReq} onChange={set("dvReq")} min={8.8} max={10.5} step={0.05} unit="km/s" format={(v) => v.toFixed(2)} />
-        <Slider label={<>Δv margin</>} value={d.margin * 100} onChange={(v) => set("margin")(v / 100)} min={0} max={15} step={0.5} unit="%" format={(v) => v.toFixed(1)} />
+        <Slider label={<><M>{"\\Delta v"}</M> margin</>} value={d.margin * 100} onChange={(v) => set("margin")(v / 100)} min={0} max={15} step={0.5} unit="%" format={(v) => v.toFixed(1)} />
       </>
     ),
     split: (
       <>
-        <Slider label="Share of Δv from stage 1" value={d.split * 100} onChange={(v) => set("split")(v / 100)} min={20} max={70} step={1} unit="%" format={(v) => v.toFixed(0)} />
+        <Slider label={<>Share of <M>{"\\Delta v"}</M> from stage 1</>} value={d.split * 100} onChange={(v) => set("split")(v / 100)} min={20} max={70} step={1} unit="%" format={(v) => v.toFixed(0)} />
         <Segmented label="Propellant (both stages)" value={d.prop} onChange={(v: PropId) => setD((old) => ({ ...old, prop: v, isp1: PROPELLANTS[v].isp1Typ, isp2: PROPELLANTS[v].isp2Typ }))} options={Object.values(PROPELLANTS).map((p) => ({ value: p.id, label: p.label }))} />
       </>
     ),
@@ -137,7 +145,7 @@ export default function VehicleWorkbook({ payload: payload0 = DEFAULT_DESIGN.pay
     engines: (
       <>
         <Readout label="Stage-1 thrust (SL)" value={fmt(d.n1 * d.f1, 0)} unit="kN" />
-        <Readout label="Upper-stage T/W at ignition" value={r.closes ? fmt(r.tw2, 2) : "—"} tone={r.closes && r.tw2 < TW2_MIN ? "bad" : "default"} />
+        <Readout label="Upper-stage F/W at ignition" value={r.closes ? under(r.tw2, TW2_MIN) : "—"} tone={r.closes && r.tw2 < TW2_MIN ? "bad" : "default"} />
         <Readout label="Engine mass, stage 1 / 2" value={`${fmt(r.s1.b, 1)} / ${fmt(r.s2.b, 2)}`} unit="t" />
       </>
     ),
@@ -150,7 +158,7 @@ export default function VehicleWorkbook({ payload: payload0 = DEFAULT_DESIGN.pay
     ),
     control: (
       <>
-        <Readout label={<><M>{"\\mu_c = F l / I"}</M></>} value={r.closes ? fmt(r.muC, 2) : "—"} unit={r.closes ? "s⁻²" : undefined} tone={r.closes ? (r.muC < MUC_MIN ? "bad" : "good") : "default"} />
+        <Readout label={<><M>{"\\mu_c = F l / I"}</M></>} value={r.closes ? under(r.muC, MUC_MIN) : "—"} unit={r.closes ? "s⁻²" : undefined} tone={r.closes ? (r.muC < MUC_MIN ? "bad" : "good") : "default"} />
         <Readout label="Max pitch acceleration" value={r.closes ? fmt(r.angAcc, 1) : "—"} unit={r.closes ? "°/s²" : undefined} />
       </>
     ),
@@ -165,7 +173,7 @@ export default function VehicleWorkbook({ payload: payload0 = DEFAULT_DESIGN.pay
           Work through the pages in order; every value carries over. The workbook sizes stage 2 for its share of the design{" "}
           <M>{"\\Delta v"}</M> with your payload on top, then stage 1 with all of stage 2 on top. Dry mass = tank walls (hoop-stress wall × 3) + 3% of
           propellant for everything else + engines at a thrust-to-weight of {ENGINE_TW}. Length ≈ 1.2 × tank volume / area + 4 diameters; the TVC check
-          treats the vehicle as a uniform rod gimbaled at its base. Watch the check list: ✓ passes, ! is a warning, ✗ must be fixed before the design closes.
+          treats the vehicle as a uniform rod gimbaled at its base. Watch the check list: ✓ passes, ! is a warning, ✗ must be fixed.
         </>
       }
       readouts={
@@ -173,7 +181,7 @@ export default function VehicleWorkbook({ payload: payload0 = DEFAULT_DESIGN.pay
           <Readout label="Liftoff mass" value={r.closes ? fmt(r.gross, 0) : "does not close"} unit={r.closes ? "t" : ""} tone={r.closes ? "accent" : "bad"} />
           <Readout label="Propellant, stage 1 / 2" value={r.closes ? `${fmt(r.s1.mp, 0)} / ${fmt(r.s2.mp, 1)}` : "—"} unit={r.closes ? "t" : undefined} />
           <Readout label={<>Structural coeff. <M>{"\\varepsilon_1 / \\varepsilon_2"}</M></>} value={r.closes ? `${fmt(r.s1.eps, 3)} / ${fmt(r.s2.eps, 3)}` : "—"} />
-          <Readout label="Liftoff T/W" value={r.closes ? fmt(r.tw1, 2) : "—"} tone={!r.closes ? "default" : r.tw1 < TW1_MIN ? "bad" : "good"} />
+          <Readout label="Liftoff F/W" value={r.closes ? under(r.tw1, 1, TW1_MIN) : "—"} tone={!r.closes ? "default" : r.tw1 < TW1_MIN ? "bad" : r.tw1 > TW1_HIGH ? "warn" : "good"} />
           <Readout label="Payload fraction" value={r.closes ? fmt(100 * r.payloadFraction, 2) : "—"} unit={r.closes ? "%" : undefined} />
           {readouts[tab]}
         </>
@@ -201,7 +209,7 @@ export default function VehicleWorkbook({ payload: payload0 = DEFAULT_DESIGN.pay
       <VehicleSketch d={d} r={r} />
       <div style={{ fontSize: 14, fontWeight: 600, marginTop: 8, color: tvcOk ? C.good : designCloses ? C.warn : C.bad }}>
         {!designCloses
-          ? `Design does not close yet: fix the ${blockers === 1 ? "check" : `${blockers} checks`} marked ✗`
+          ? `Design does not close yet: fix the ${blockers === 1 ? "check" : `${blockers} checks`} marked\u00a0✗`
           : tvcOk
             ? "Design closes: every required check passes"
             : "Design closes, but the control check fails"}
@@ -278,7 +286,7 @@ function VehicleSketch({ d, r }: { d: DesignInput; r: DesignResult }) {
           {`stage 2 · ${formatNumber(r.s2.mp, "int")} t prop`}
         </Label>
         <Label x={Math.min((x2 + x3) / 2, W - 20)} y={cy + hl + 16} size={11} color={C.accent}>
-          {`${d.payload.toFixed(d.payload < 10 ? 1 : 0)} t`}
+          {`${tons(d.payload)} t`}
         </Label>
         <line x1={x0} x2={x0 + bar} y1={H - 14} y2={H - 14} stroke={C.fg} strokeWidth={3} />
         <Label x={x0 + bar + 6} y={H - 10} size={11} anchor="start" color={C.muted}>

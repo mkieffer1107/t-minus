@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, C, Figure, Label, M, Readout, Segmented, Slider, Svg } from "../lib";
 import { i2cFrame, i2cRiseTime, openDrainWave, parseByte, spiFrame, uartFrame, type Frame } from "./_e5-serial";
 
@@ -49,6 +49,20 @@ export default function SerialWaveforms({ bus: bus0 = "uart", byte: byte0 = 0x4b
     [bus, frame, tauUnits],
   );
 
+  // On a phone the drawing is wider than the figure: keep the slot being read in view.
+  const scroller = useRef<HTMLDivElement>(null);
+  const [x0, x1] = [sx(slot.t0), sx(slot.t1)];
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+    const px = el.scrollWidth / W;
+    if (x0 * px >= el.scrollLeft && x1 * px <= el.scrollLeft + el.clientWidth) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Back at the start, show the names of the lines too.
+    const left = x1 * px <= el.clientWidth ? 0 : ((x0 + x1) * px - el.clientWidth) / 2;
+    el.scrollTo({ left, behavior: still ? "auto" : "smooth" });
+  }, [x0, x1]);
+
   const onText = (s: string) => {
     setText(s);
     const v = parseByte(s);
@@ -92,7 +106,7 @@ export default function SerialWaveforms({ bus: bus0 = "uart", byte: byte0 = 0x4b
           Type a byte (hex like 0x4B, decimal, binary like 0b1010, or a single character) and pick a bus. Step through the
           slots, or click one, to see what each bit is for; dots mark the instants the receiver samples. In I²C mode the
           rising edges are the pull-up charging about <M>{"200\\,\\text{pF}"}</M> of bus capacitance: raise the resistor or the
-          speed and watch the clock stop looking like a clock.
+          speed and watch the clock stop looking like a clock. A dot turns red where a 1 has not risen far enough to count.
         </>
       }
       readouts={readouts}
@@ -114,7 +128,7 @@ export default function SerialWaveforms({ bus: bus0 = "uart", byte: byte0 = 0x4b
               }}
             />
           </label>
-          {bus === "uart" && <Segmented label="Baud rate" value={baud} onChange={setBaud} options={[9600, 115200] as const} />}
+          {bus === "uart" && <Segmented label="Baud rate" value={baud} onChange={setBaud} options={[{ value: 9600, label: "9,600" }, { value: 115200, label: "115,200" }]} />}
           {bus === "i2c" && (
             <>
               <Segmented label="Clock" value={i2cHz} onChange={setI2cHz} options={[{ value: 100000, label: "100 kHz" }, { value: 400000, label: "400 kHz" }]} />
@@ -129,15 +143,18 @@ export default function SerialWaveforms({ bus: bus0 = "uart", byte: byte0 = 0x4b
         </>
       }
     >
-      <div style={{ fontFamily: "var(--font-mono)", fontSize: 13, color: C.muted, margin: "0 0 6px" }}>{byteText}</div>
-      <div style={{ minHeight: 40, fontSize: 14, color: C.fg, margin: "0 0 6px" }}>
+      <div style={{ fontFamily: "var(--font-mono)", fontSize: 13, color: C.muted, margin: "0 0 6px" }}>
+        {!valid && <span style={{ color: C.bad }}>Not a byte (0 to 255). Still showing </span>}
+        {byteText}
+      </div>
+      <div style={{ minHeight: "3em", lineHeight: 1.5, fontSize: 14, color: C.fg, margin: "0 0 6px" }}>
         <strong>{slot.label || "—"}</strong>
         {slot.who && <span style={{ color: slot.who === "peripheral" ? C.accent2 : C.muted }}> · driven by the {slot.who}</span>}
         {": "}
         {slot.desc}
       </div>
       {/* On a phone the drawing keeps a readable minimum width and scrolls sideways inside the figure. */}
-      <div style={{ overflowX: "auto" }}>
+      <div ref={scroller} style={{ overflowX: "auto" }}>
       <div style={{ minWidth: 540 }}>
       <Svg width={W} height={H} label={`${bus.toUpperCase()} waveforms for the byte ${byteText}`}>
         {/* highlighted slot */}

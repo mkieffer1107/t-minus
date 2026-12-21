@@ -56,7 +56,7 @@ export default function BangBangLanding({ v0: v00 = 30, tgo: tgo0 = 20 }: { v0?:
         <>
           The test rocket (about 1.7 t here) is 400 m up with its engine lit. The stepped line is the fuel-optimal profile:
           minimum throttle, then full throttle, switching exactly once. The smooth line is polynomial guidance with your{" "}
-          <M>{"t_{go}"}</M>; red means the engine cannot do it (above 100 %, below the 40 % minimum, or below zero: pushing the vehicle down). Find the <M>{"t_{go}"}</M> that uses least propellant while
+          <M>{"t_{go}"}</M>; red means the engine cannot do it (above 100%, below the 40% minimum, or below zero: pushing the vehicle down). Find the <M>{"t_{go}"}</M> that uses least propellant while
           staying inside the green band, and compare it with the optimum.
         </>
       }
@@ -79,7 +79,8 @@ export default function BangBangLanding({ v0: v00 = 30, tgo: tgo0 = 20 }: { v0?:
         height={280}
         x={{ label: "Time (s)", domain: [0, tEnd] }}
         y={{ label: "Throttle (% of 30 kN)", domain: [yLo, yHi] }}
-        bands={[{ y0: 40, y1: 100, color: C.good, label: "engine range" }]}
+        // On the left an early switch would run through the label; on the right the polynomial leaves one corner free.
+        bands={[{ y0: 40, y1: 100, color: C.good, label: "engine range", labelAt: res.poly.throttle[res.poly.throttle.length - 1]! > 0.7 ? "bottom-right" : "top-right" }]}
         series={[
           { points: res.optPts, label: "fuel-optimal (min → max)", color: C.good, width: 2.6 },
           { points: res.ok, label: "polynomial guidance", color: C.accent2 },

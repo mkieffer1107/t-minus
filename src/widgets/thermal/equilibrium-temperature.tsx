@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { M, Figure, Plot, Readout, Segmented, Select, Slider, sample } from "../lib";
+import { M, Figure, Plot, Readout, Segmented, Select, Slider, formatNumber, sample } from "../lib";
 import { SIGMA, S_SUN, kelvinAndCelsius } from "./_thermal";
 import { COATINGS, SHAPES, type CoatingId, type ShapeId } from "./_thermal2-coatings";
 
@@ -31,6 +31,8 @@ export default function EquilibriumTemperature({
     [alpha, eps, ratio],
   );
   const tone = T >= 273 && T <= 323 ? "good" : T > 400 || T < 150 ? "bad" : "warn";
+  // The band's name sits at whichever end the curve doesn't cross it at (√3 AU is the middle of the log axis).
+  const bandLabelAt = eqTemp(alpha, eps, ratio, Math.sqrt(3)) < 298 ? "top-right" : "top-left";
 
   return (
     <Figure
@@ -73,13 +75,13 @@ export default function EquilibriumTemperature({
         x={{ label: "Distance from the Sun (AU)", log: true, domain: [0.3, 10], format: (v) => String(+v.toPrecision(2)) }}
         y={{ label: "Equilibrium temperature (K)", domain: [0, Math.max(1000, Math.ceil(curve[0]![1] / 200) * 200)] }}
         series={[{ points: curve, color: 1 }]}
-        bands={[{ y0: 273, y1: 323, color: 3, label: "electronics-friendly" }]}
+        bands={[{ y0: 273, y1: 323, color: 3, label: "electronics-friendly", labelAt: bandLabelAt }]}
         lines={[
           { x: 1, label: "Earth", dashed: true },
           { x: 1.524, label: "Mars", dashed: true },
           { x: 5.2, label: "Jupiter", dashed: true },
         ]}
-        markers={[{ x: d, y: T, label: `${Math.round(T)} K`, color: 2 }]}
+        markers={[{ x: d, y: T, label: `${formatNumber(T, "int")} K`, color: 2 }]}
       />
     </Figure>
   );

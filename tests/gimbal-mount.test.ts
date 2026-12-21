@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { anglesForOffset, axisOf, clampAngles, deflectionOf, forcesOf, lengthOf, rotate } from "../src/widgets/propulsion/_gimbal-mount-model";
-import { MOUNTS, movingItems } from "../src/widgets/propulsion/_gimbal-mount-art";
+import { MIDDLE, MOUNTS, movingItems } from "../src/widgets/propulsion/_gimbal-mount-art";
 
 describe("gimbal-mount model", () => {
   test("the lesson's worked example at 8°", () => {
@@ -52,6 +52,25 @@ describe("gimbal-mount target", () => {
       const plateZ = -landingRadius(45);
       const t = (plateZ - exit[2]) / a[2];
       expect(Math.hypot(exit[0] + a[0] * t, exit[1] + a[1] * t)).toBeCloseTo(landingRadius(deg), 6);
+    }
+  });
+});
+
+describe("gimbal-mount protractor", () => {
+  /** Screen x of the first point of every line drawn in an item, in drawing order. */
+  const lineStarts = (svg: string) => [...svg.matchAll(/ d="([^"]+)"/g)].flatMap((m) => [...m[1]!.matchAll(/M\s*(-?[\d.]+)[ ,]/g)].map((n) => Number(n[1])));
+  const plumb = lineStarts(MIDDLE.find((item) => item.id === "plumb-line")!.svg)[0]!;
+  test("the plumb line reads the pitch on the scale as it is drawn", () => {
+    for (const pitch of [-8, -4, 0, 4, 8]) {
+      const scale = lineStarts(movingItems(pitch, 0).find((item) => item.id === "protractor")!.svg);
+      // The plate is drawn first, then 16 ticks for the even degrees but 0 and ±10, two for ±10, and the zero tick last.
+      const zero = scale.at(-1)!;
+      const minor = scale.slice(-19, -3);
+      const even = [-18, -16, -14, -12, -8, -6, -4, -2, 2, 4, 6, 8, 12, 14, 16, 18];
+      const tick = (deg: number) => (deg === 0 ? zero : minor[even.indexOf(deg)]!);
+      expect(Math.abs(tick(-pitch) - plumb)).toBeLessThan(0.15);
+      // The next tick toward zero is well clear of the line, so the reading is not a matter of a pixel.
+      expect(Math.abs(tick(pitch === 0 ? 2 : -pitch + 2 * Math.sign(pitch)) - plumb)).toBeGreaterThan(1);
     }
   });
 });

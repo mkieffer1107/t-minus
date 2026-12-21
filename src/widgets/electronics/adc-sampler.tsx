@@ -20,13 +20,14 @@ export default function AdcSampler({ freq: f0 = 3, rate: fs0 = 40, bits: n0 = 4 
   const levels = 2 ** n;
   const lsb = VREF / levels;
   const quant = (v: number) => {
-    const code = Math.min(levels - 1, Math.max(0, Math.floor(v / lsb)));
+    // The nudge keeps a steady input that sits exactly on a step (1.65 V) from flickering between two codes on rounding noise.
+    const code = Math.min(levels - 1, Math.max(0, Math.floor(v / lsb + 1e-9)));
     return { code, v: (code + 0.5) * lsb };
   };
 
   const { truth, samples, held, maxErr } = useMemo(() => {
     const truth: [number, number][] = [];
-    const N = 600;
+    const N = 2400; // 40 points a cycle at 60 Hz; far fewer and the drawn sine shows an alias of its own
     for (let i = 0; i <= N; i++) {
       const t = (i / N) * T_WINDOW;
       truth.push([t, sig(t)]);
@@ -52,13 +53,13 @@ export default function AdcSampler({ freq: f0 = 3, rate: fs0 = 40, bits: n0 = 4 
   const nyq = fs / 2;
   const fFold = f - Math.round(f / fs) * fs; // signed: a negative value is the same alias with its phase flipped
   const alias = Math.abs(fFold);
-  const aliased = f > nyq;
+  const aliased = f >= nyq; // at exactly half the rate the samples already fit more than one sine
   // The slower sine that passes through every sample: what the samples "look like" once aliased.
   const aliasCurve = useMemo(() => {
     if (!aliased) return [];
     const pts: [number, number][] = [];
-    for (let i = 0; i <= 400; i++) {
-      const t = (i / 400) * T_WINDOW;
+    for (let i = 0; i <= 2400; i++) {
+      const t = (i / 2400) * T_WINDOW;
       pts.push([t, mid + amp * Math.sin(2 * Math.PI * fFold * t)]);
     }
     return pts;

@@ -37,14 +37,15 @@ export default function GravityTurnAscent({ kick: kick0 = 1.0, payload: payload0
           The vehicle climbs straight up for {T_KICK} s, then tips over by the <strong>pitch kick</strong> you set. After that its thrust follows the
           velocity and gravity alone bends the path (stage 1). With no kick it rises vertically until the upper stage has to do all the turning;
           with a few degrees it falls back to the sea. Find the range of kicks that ends at a safe perigee, and notice how a small change in the
-          first seconds becomes a large change in the end state. (Non-rotating Earth, drag included, approximate Falcon 9 figures.)
+          first seconds becomes a large change in the end state. (Non-rotating Earth, drag included, rough Falcon 9
+          figures for a flight that recovers its booster.)
         </>
       }
       readouts={
         <>
           <Readout label="Stage 1 cutoff" value={mecoReached ? `${km(run.meco.h)} km · ${(run.meco.v / 1000).toFixed(2)} km/s` : "never: hits the ground"} tone={mecoReached ? "default" : "bad"} />
           <Readout label={<>Path angle at cutoff</>} value={mecoReached ? formatNumber(run.meco.gamma, ".0f") : "—"} unit={mecoReached ? "°" : undefined} />
-          <Readout label="End of burn" value={`${km(run.end.h)} km · ${(run.end.v / 1000).toFixed(2)} km/s`} />
+          <Readout label={run.end.h <= 0 ? "At impact" : "End of burn"} value={`${km(run.end.h)} km · ${(run.end.v / 1000).toFixed(2)} km/s`} />
           <Readout label="Perigee" value={run.perigee > -100 ? formatNumber(run.perigee, ".0f") : "underground"} unit={run.perigee > -100 ? "km" : undefined} tone={tone} />
           <Readout label="Result" value={verdict} tone={tone} />
         </>
@@ -64,7 +65,9 @@ export default function GravityTurnAscent({ kick: kick0 = 1.0, payload: payload0
           { points: stage1, color: 1, label: "stage 1 (gravity turn)" },
           { points: stage2, color: 2, label: "stage 2 (levels off)" },
         ]}
-        markers={mecoReached ? [{ x: run.meco.x, y: run.meco.h, color: C.muted, label: "MECO" }] : [{ x: run.end.x, y: 0, color: C.bad, label: "impact" }]}
+        // MECO is named at the top of its line, as in the plot below: beside the marker the word would cover the path.
+        lines={mecoReached ? [{ x: run.meco.x, color: C.muted, label: "MECO" }] : []}
+        markers={mecoReached ? [{ x: run.meco.x, y: run.meco.h, color: C.muted }] : [{ x: run.end.x, y: 0, color: C.bad, label: "impact" }]}
       />
       <Plot
         height={160}
@@ -73,7 +76,8 @@ export default function GravityTurnAscent({ kick: kick0 = 1.0, payload: payload0
         series={[{ points: angle, color: 3, label: "γ" }]}
         lines={[
           { y: 0, color: C.faint, dashed: true },
-          ...(mecoReached ? [{ x: run.meco.t, color: C.muted, label: "MECO" }] : []),
+          // After a nearly vertical first stage the curve comes down on the right of the line, so the word goes on the left.
+          ...(mecoReached ? [{ x: run.meco.t, color: C.muted, label: "MECO", labelAt: run.meco.gamma > 80 ? ("start" as const) : ("end" as const) }] : []),
         ]}
       />
       <div style={{ fontSize: 12, color: C.muted, marginTop: 4 }}>

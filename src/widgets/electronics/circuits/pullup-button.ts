@@ -10,9 +10,9 @@ const circuit: CircuitSpec = {
   startDC: true,
   components: [
     { id: "VCC", type: "rail", x: 4, y: 1, value: 3.3 },
-    { id: "R1", type: "resistor", x: 4, y: 1, rot: 90, value: 10e3, label: "pull-up 10k" },
+    { id: "R1", type: "resistor", x: 4, y: 1, rot: 90, value: 10e3, label: "pull-up" },
     { id: "S1", type: "switch", x: 2, y: 3, rot: 90, closed: false, label: "button" },
-    { id: "RLEAK", type: "resistor", x: 7, y: 3, rot: 90, value: 1e6, label: "leak 1M" },
+    { id: "RLEAK", type: "resistor", x: 7, y: 3, rot: 90, value: 1e6, label: "leak 1 MΩ" },
     { id: "GND1", type: "ground", x: 2, y: 5 },
     { id: "GND2", type: "ground", x: 7, y: 5 },
   ],

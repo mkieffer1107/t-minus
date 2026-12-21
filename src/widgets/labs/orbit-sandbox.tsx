@@ -407,7 +407,7 @@ export default function OrbitSandbox({
               label="Time warp"
               value={warp}
               onChange={setWarp}
-              options={WARPS.map((w) => ({ value: w as number, label: w === 0 ? "❚❚ Pause" : `${w}×` }))}
+              options={WARPS.map((w) => ({ value: w as number, label: w === 0 ? "❚❚ Pause" : `${fmtInt(w)}×` }))}
             />
             <Button variant="ghost" onClick={() => reset()}>↺ Reset</Button>
           </ControlRow>
@@ -477,7 +477,7 @@ export default function OrbitSandbox({
             {`energy drift since last burn: ${drift < 1e-12 ? "< 10⁻¹²" : formatNumber(drift, "e1")}`}
           </Label>
           <Label x={12} y={H - 14} anchor="start" size={11} mono color={C.faint}>
-            {`t = ${fmtDuration(sim.t)} · ${warp === 0 ? "paused" : `${warp}×`}`}
+            {`t = ${fmtDuration(sim.t)} · ${warp === 0 ? "paused" : `${fmtInt(warp)}×`}`}
           </Label>
         </Svg>
         {inset}

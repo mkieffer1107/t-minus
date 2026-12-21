@@ -27,7 +27,7 @@ const circuit: CircuitSpec = {
   probes: [
     { id: "vx", label: "VX", at: [5, 1] },
     { id: "i1", label: "I(R1)", part: "R1", kind: "current" },
-    { id: "i2", label: "I(R2) (right to left)", part: "R2", kind: "current", hidden: true },
+    { id: "i2", label: "I(R2) (left to right)", part: "R2", kind: "current", hidden: true },
     { id: "i3", label: "I(R3)", part: "R3", kind: "current" },
   ],
   controls: [

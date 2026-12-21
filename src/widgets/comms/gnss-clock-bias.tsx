@@ -46,6 +46,9 @@ function fit(sats: [number, number][], d: number[]) {
   return { px, py, rms };
 }
 
+/** An × centered on a point. */
+const cross = (x: number, y: number) => `M${x - 7},${y - 7}l14,14m-14,0l14,-14`;
+
 export default function GnssClockBias({ geometry: g0 = "spread" }: { geometry?: string }) {
   const [bias, setBias] = useState(0);
   const [geom, setGeom] = useState<string>(GEOMS[g0] ? g0 : "spread");
@@ -60,9 +63,10 @@ export default function GnssClockBias({ geometry: g0 = "spread" }: { geometry?: 
   const X = (x: number) => cx + x * sc;
   const Y = (y: number) => cy - y * sc;
   const cols = [C.s1, C.s2, C.s3];
-  const good = sol.rms < 0.05;
   // Round away solver noise (~1e-15) so the read-outs show a clean zero.
   const tidy = (v: number) => (v < 0.005 ? 0 : v);
+  // Green only when the circles do meet: with the clustered beacons a misfit of 0.03 still leaves an error of a whole unit.
+  const good = tidy(sol.rms) === 0;
 
   return (
     <Figure
@@ -71,8 +75,8 @@ export default function GnssClockBias({ geometry: g0 = "spread" }: { geometry?: 
         <>
           Each circle is a measured range, drawn around its beacon. Because the receiver clock is wrong, all three are too big
           by the same amount. Slide the trial bias: the circles shrink together and meet in a single point when you have
-          removed exactly the clock error. Then switch to the clustered geometry and see how a small misfit throws the fix
-          much further.
+          removed exactly the clock error. Then set the trial bias a unit or two off, switch to the clustered geometry, and see
+          how a small misfit throws the fix much further.
         </>
       }
       readouts={
@@ -84,7 +88,7 @@ export default function GnssClockBias({ geometry: g0 = "spread" }: { geometry?: 
       }
       controls={
         <>
-          <Slider label={<M>{"c\\,b"}</M>} value={bias} onChange={setBias} min={0} max={40} step={0.5} unit="units" />
+          <Slider label={<>Trial bias <M>{"c\\,b"}</M></>} value={bias} onChange={setBias} min={0} max={40} step={0.5} unit="units" />
           <Segmented
             label="Beacon geometry"
             value={geom}
@@ -99,16 +103,21 @@ export default function GnssClockBias({ geometry: g0 = "spread" }: { geometry?: 
           <g key={i}>
             <circle cx={X(s[0])} cy={Y(s[1])} r={d[i] * sc} fill="none" stroke={cols[i]} strokeWidth={2} opacity={0.9} />
             <polygon points={`${X(s[0])},${Y(s[1]) - 8} ${X(s[0]) - 7},${Y(s[1]) + 6} ${X(s[0]) + 7},${Y(s[1]) + 6}`} fill={cols[i]} />
-            <Label x={X(s[0])} y={i === 1 ? Y(s[1]) + 22 : Y(s[1]) - 18} size={13} color={cols[i]}>{`beacon ${i + 1}`}</Label>
           </g>
         ))}
-        <g>
-          <line x1={X(RX[0]) - 7} x2={X(RX[0]) + 7} y1={Y(RX[1]) - 7} y2={Y(RX[1]) + 7} stroke={C.fg} strokeWidth={2} />
-          <line x1={X(RX[0]) - 7} x2={X(RX[0]) + 7} y1={Y(RX[1]) + 7} y2={Y(RX[1]) - 7} stroke={C.fg} strokeWidth={2} />
-          <Label x={X(RX[0]) - 12} y={Y(RX[1]) + 18} anchor="end" size={13} color={C.fg}>true position</Label>
+        {/* The other beacons' circles sweep over these names in the clustered layout, so each has a paper edge. */}
+        <g stroke={C.bg} strokeWidth={4} strokeLinejoin="round" style={{ paintOrder: "stroke" }}>
+          {sats.map((s, i) => (
+            <Label key={i} x={X(s[0])} y={i === 1 ? Y(s[1]) - 18 : Y(s[1]) + 22} size={13} color={cols[i]}>{`beacon ${i + 1}`}</Label>
+          ))}
         </g>
-        <circle cx={X(sol.px)} cy={Y(sol.py)} r={5} fill={C.accent} />
-        <Label x={X(sol.px) + 9} y={Y(sol.py) - 10} anchor="start" size={13} color={C.accent}>best fit</Label>
+        <path d={cross(X(RX[0]), Y(RX[1]))} stroke={C.fg} strokeWidth={2} />
+        <circle cx={X(sol.px)} cy={Y(sol.py)} r={5} fill={C.s5} />
+        {/* The two marks are named below the circles, which at some setting run through any place nearer to them. */}
+        <path d={cross(150, 426)} stroke={C.fg} strokeWidth={2} />
+        <Label x={164} y={426} anchor="start" size={13} color={C.fg}>true position</Label>
+        <circle cx={276} cy={426} r={5} fill={C.s5} />
+        <Label x={288} y={426} anchor="start" size={13} color={C.s5}>best fit</Label>
       </Svg>
     </Figure>
   );

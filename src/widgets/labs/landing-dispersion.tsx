@@ -159,7 +159,7 @@ export default function LandingDispersion() {
       title="Stage 5: three hundred landings"
       caption={
         <>
-          Every vehicle starts a little off the nominal divert (±15 m, ±2 m/s), has its own wind (σ set below), a ±2 % thrust error and a
+          Every vehicle starts a little off the nominal divert (±15 m, ±2 m/s), has its own wind (σ set above), a ±2% thrust error and a
           ±0.5 m navigation bias, and flies the stage-3 law with <i>t</i>
           <sub>go</sub> = {T} s. The cloud is the top view of where they are; at the end each dot is a touchdown (green: under {LAND_2D.speed} m/s
           and within {LAND_2D.miss} m) with the 1-σ (solid) and 3-σ (dashed) ellipses. Fly a batch closed loop, then one open loop, which
@@ -168,10 +168,10 @@ export default function LandingDispersion() {
       }
       readouts={
         <>
-          <Readout label="Progress" value={`${Math.round(progress * 100)} %`} />
+          <Readout label="Progress" value={`${Math.round(progress * 100)}%`} />
           <Readout label="1-σ ellipse" value={stats ? `${formatNumber(stats.e.a, ".2f")} × ${formatNumber(stats.e.b, ".2f")} m` : "—"} tone="accent" />
           <Readout label="3-σ semi-major" value={stats ? 3 * stats.e.a : "—"} unit={stats ? "m" : undefined} sig={3} />
-          <Readout label="Landed (≤ 3 m, ≤ 2 m/s)" value={stats ? `${Math.round(stats.soft * 100)} %` : "—"} tone={stats ? (stats.soft > 0.9 ? "good" : "warn") : "default"} />
+          <Readout label="Landed (≤ 3 m, ≤ 2 m/s)" value={stats ? `${Math.round(stats.soft * 100)}%` : "—"} tone={stats ? (stats.soft > 0.9 ? "good" : "warn") : "default"} />
         </>
       }
       controls={

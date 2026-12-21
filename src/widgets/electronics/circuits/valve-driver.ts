@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "A valve driver channel",
   description:
-    "S1 is the FIRE command from a 3.3 V pin; RPD keeps the gate low when the pin lets go. Close S1: the coil current rises over a few milliseconds. Open it: D1 carries the coil's current round while it decays, so the drain stops at about 0.8 V above the battery. With S1 open, RCS lets a trickle through the valve: the drain sits near 12 V if the harness is intact. Open S2 (a broken harness) and watch the drain fall to 0 V.",
+    "S1 is the FIRE command from a 3.3 V pin; RPD keeps the gate low when the pin lets go. Close S1: the coil current rises over a few milliseconds. Open it: D1 gives the coil's current a way around while it decays, so the drain stops about 0.8 V above the 12 V supply. With S1 open, RCS lets a trickle through the valve: the drain sits near 12 V if the harness is intact. Open S2 (a broken harness) and watch the drain fall to 0 V.",
   width: 16,
   height: 12,
   timeScale: 0.005,
@@ -12,7 +12,7 @@ const circuit: CircuitSpec = {
   components: [
     { id: "VBAT", type: "rail", x: 8, y: 1, value: 12 },
     { id: "S2", type: "switch", x: 8, y: 1, rot: 90, closed: true, label: "harness" },
-    { id: "L1", type: "inductor", x: 8, y: 3, rot: 90, value: 50e-3, label: "valve coil" },
+    { id: "L1", type: "inductor", x: 8, y: 3, rot: 90, value: 50e-3, label: "coil" },
     { id: "RV", type: "resistor", x: 8, y: 5, rot: 90, value: 24 },
     { id: "D1", type: "diode", x: 11, y: 5, rot: 270 },
     { id: "RCS", type: "resistor", x: 13, y: 7, rot: 90, value: 10e3 },

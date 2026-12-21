@@ -204,9 +204,6 @@ export default function ConstellationViewer({ preset: preset0 = "starlink" }: { 
       ctx.moveTo(0, Y(0));
       ctx.lineTo(W, Y(0));
       ctx.stroke();
-      ctx.fillStyle = colors.faint;
-      ctx.font = "11px ui-monospace, monospace";
-      for (const lat of [60, 30, 0, -30, -60]) ctx.fillText(`${formatNumber(lat)}°`, 4, Y(lat * D2R) - 3);
       // ground track (break the line where it wraps)
       ctx.strokeStyle = colors.accent;
       ctx.lineWidth = 1.6;
@@ -254,6 +251,17 @@ export default function ConstellationViewer({ preset: preset0 = "starlink" }: { 
         ctx.arc(X(s0.lon), Y(s0.lat), r + 2.2, 0, 2 * Math.PI);
         ctx.fill();
       }
+      // latitudes last, on a rim of the paper's color, or the satellites and the blue hide them
+      ctx.font = "11px ui-monospace, monospace";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = colors.surface;
+      ctx.fillStyle = colors.muted;
+      for (const lat of [60, 30, 0, -30, -60]) {
+        const label = `${formatNumber(lat)}°`;
+        ctx.strokeText(label, 4, Y(lat * D2R) - 3);
+        ctx.fillText(label, 4, Y(lat * D2R) - 3);
+      }
     },
     [cov, sats, track, lam],
   );
@@ -264,9 +272,9 @@ export default function ConstellationViewer({ preset: preset0 = "starlink" }: { 
       title="Constellation designer"
       caption={
         <>
-          Each cell of this Earth-fixed map is shaded by how many satellites it can see above the minimum elevation; red means none. Start
-          from Starlink's first shell, then lower the number of planes or raise the elevation mask and watch holes open. Try the
-          GPS and GEO presets and compare footprint sizes. Walker phasing F = 1, circular orbits, no coastlines drawn.
+          Each cell of this Earth-fixed map is shaded by how many satellites it can see above the minimum elevation; red means none. One
+          satellite is drawn in orange, with its footprint (dashed) and its ground track over the next orbit. Start from Starlink's
+          first shell, then lower the number of planes or raise the elevation mask and watch holes open. Try the GPS and GEO presets and compare footprint sizes. Walker phasing F = 1, circular orbits, no coastlines drawn.
         </>
       }
       readouts={
@@ -274,7 +282,7 @@ export default function ConstellationViewer({ preset: preset0 = "starlink" }: { 
           <Readout label={<>Walker <M>{"i{:}T/P/F"}</M></>} value={`${Math.round(d.inc)}°:${T}/${d.P}/1`} />
           <Readout label="Footprint radius" value={`${Math.round(lam * RE_KM).toLocaleString("en-US")} km (λ = ${(lam / D2R).toFixed(1)}°)`} />
           <Readout label="Surface covered now" value={cov.covered * 100} unit="%" sig={3} tone={cov.covered > 0.999 ? "good" : "accent"} />
-          <Readout label="Mean satellites in view" value={cov.meanInView} sig={2} />
+          <Readout label="In view where covered" value={cov.meanInView} sig={2} />
         </>
       }
       controls={
@@ -302,7 +310,7 @@ export default function ConstellationViewer({ preset: preset0 = "starlink" }: { 
       <canvas
         ref={canvas.ref}
         role="img"
-        aria-label={`Coverage map: ${T} satellites at ${Math.round(d.z)} km, ${Math.round(d.inc)} degrees inclination`}
+        aria-label={`Coverage map: ${formatNumber(T, "int")} satellites at ${formatNumber(Math.round(d.z), "int")} km, ${Math.round(d.inc)} degrees inclination`}
         style={{ width: "100%", aspectRatio: "2 / 1", display: "block", borderRadius: 6 }}
       />
     </Figure>

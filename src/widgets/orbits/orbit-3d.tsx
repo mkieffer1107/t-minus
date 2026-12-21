@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { C, Figure, Label, M, PlayControls, Readout, Slider, Svg, clamp, pathFrom, useSvgDrag, usePlayback } from "../lib";
 import {
   D2R, MU, RE, T_SIDEREAL, TAU, W_EARTH, add3, arc3, cross, duration, ellipseAtM, fromLonLat, fx, km, perifocalToInertial, project, scale3, splitPath, wrapPi,
@@ -18,6 +18,8 @@ const Z_MIN = 150;
 const X_HAT: Vec3 = [1, 0, 0];
 const Y_HAT: Vec3 = [0, 1, 0];
 const Z_HAT: Vec3 = [0, 0, 1];
+/** Lettering over thin lines: a rim of the paper's color round the letters interrupts the lines. */
+const OVER_LINES: CSSProperties = { paintOrder: "stroke", stroke: C.surface, strokeWidth: 4, strokeLinejoin: "round" };
 
 /**
  * The six classical elements made visible: an orbit around a (spinning) Earth, drawn in 3-D with the
@@ -109,20 +111,60 @@ export default function Orbit3D({
   const argpArc = arc3([0, 0, 0], nHat, inPlane90, arcR * 0.86, 0, argp, 64);
   const east: Vec3 = [-Math.sin(raan), Math.cos(raan), 0];
   const incArc = arc3(AN, east, Z_HAT, 0.2 * reach, 0, inc, 32);
-  const mid = (pts: Vec3[]) => P(pts[Math.floor(pts.length / 2)]!);
+  // The two directions i is measured between: along the equator and along the orbit's plane, both square to the node line.
+  const incLegs = [add3(AN, scale3(east, 0.2 * reach)), AN, add3(AN, scale3(inPlane90, 0.2 * reach))];
+  const [raanNear, raanFar] = splitPath(cam, raanArc, depthClass, 2);
+  const [argpNear, argpFar] = splitPath(cam, argpArc, depthClass, 2);
   // At i = 0 (or 180°) the orbit lies in the equator: there is no line of nodes, Ω and ω are undefined,
-  // and only their sum, which still places periapsis, means anything.
+  // and only their sum means anything (at 180°, where ω runs westward, their difference): it still places periapsis.
   const noNode = Math.abs(Math.sin(inc)) < 0.009;
-  // The node's name goes on the far side of the node from the Earth's centre, clear of the Ω arc inside it.
-  const anLabel = (() => {
-    const q = P(AN);
-    const dx = q.x - cam.cx;
-    const dy = q.y - cam.cy;
-    const l = Math.hypot(dx, dy) || 1;
-    const ux = dx / l;
-    const uy = dy / l;
-    return { x: q.x + 10 * ux, y: q.y + 12 * uy + 4, anchor: (ux > 0.35 ? "start" : ux < -0.35 ? "end" : "middle") as "start" | "end" | "middle" };
-  })();
+  // At e = 0 there is no periapsis either, and ω is only where the clock starts.
+  const circle = e < 0.005;
+  const plusMinus = incDeg > 90 ? "−" : "+";
+  const note = noNode
+    ? circle
+      ? `i = ${fx(incDeg, 0)}°, e = 0: no node, no periapsis; only Ω ${plusMinus} ω ${plusMinus} ν means anything`
+      : `i = ${fx(incDeg, 0)}°: no node, so only Ω ${plusMinus} ω means anything`
+    : circle
+      ? "e = 0: no periapsis, so ω only sets where the spacecraft starts"
+      : "";
+
+  // Lettering stands on the outer side of what it names. A direction on the screen, from one point through another:
+  const away = (from: { x: number; y: number }, q: { x: number; y: number }) => {
+    const l = Math.hypot(q.x - from.x, q.y - from.y) || 1;
+    return [(q.x - from.x) / l, (q.y - from.y) / l] as const;
+  };
+  const centre = { x: cam.cx, y: cam.cy };
+  // An arc's letter: beside its middle, or, if the globe covers that, beside the part that stands farthest out.
+  const letterAt = (pts: Vec3[], from = centre, clear = RE * cam.scale + 6, gap = 12) => {
+    const on = pts.map(P);
+    const far = (q: { x: number; y: number }) => Math.hypot(q.x - from.x, q.y - from.y);
+    let q = on[Math.floor(on.length / 2)]!;
+    if (far(q) < clear) q = on.slice(Math.floor(on.length / 4), Math.ceil((3 * on.length) / 4)).reduce((best, c) => (far(c) > far(best) ? c : best), q);
+    const [ux, uy] = away(from, q);
+    return { x: q.x + gap * ux, y: q.y + gap * uy };
+  };
+  // A point's name: beyond the point and beyond the end of the arc that leads to it.
+  const nameAt = (dir: Vec3, r: number) => {
+    const q = P(scale3(dir, r));
+    const [ux, uy] = away(centre, q);
+    return { x: q.x + 12 * ux, y: q.y + 14 * uy, anchor: (ux > 0.35 ? "start" : ux < -0.35 ? "end" : "middle") as "start" | "end" | "middle" };
+  };
+  const nodeEnd = Math.max(rAN, arcR * 1.08);
+  const nodeName = nameAt(nHat, nodeEnd);
+  const periName = nameAt(scale3(peri, 1 / rp), Math.max(rp, arcR * 0.86));
+  // With ω near 0 or 360° the two points fall together: one name then goes under (or over) the other.
+  if (!noNode && Math.abs(periName.y - nodeName.y) < 16 && Math.abs(periName.x - nodeName.x) < 90) {
+    periName.y = nodeName.y + (periName.y < nodeName.y ? -16 : 16);
+  }
+  // A short ω arc ends among the names: then its letter goes on the inner side.
+  const under = (q: { x: number; y: number }, name: typeof nodeName, w: number) => {
+    const left = name.x - (name.anchor === "start" ? 0 : name.anchor === "end" ? w : w / 2);
+    return q.x > left - 8 && q.x < left + w + 8 && Math.abs(q.y - name.y) < 14;
+  };
+  let argpLetter = letterAt(argpArc);
+  if ((!circle && under(argpLetter, periName, 62)) || (!noNode && under(argpLetter, nodeName, 104))) argpLetter = letterAt(argpArc, centre, undefined, -12);
+  const paler = (p: Vec3) => (P(p).d < 0 ? 0.55 : 1); // like the far half of the orbit
 
   // The spacecraft now.
   const n = TAU / T;
@@ -137,13 +179,14 @@ export default function Orbit3D({
     const out: { lon: number; lat: number; t: number }[] = [];
     const steps = 720;
     for (let k = 0; k <= steps; k++) {
-      const t = (N_REV * T * k) / steps;
-      const s = ellipseAtM(a, e, n * t);
-      const r = perifocalToInertial(s.x, s.y, inc, raan, argp);
-      out.push({ lon: wrapPi(Math.atan2(r[1], r[0]) - W_EARTH * t), lat: Math.asin(clamp(r[2] / s.r, -1, 1)), t });
+      // Even steps of eccentric anomaly, not of time: at perigee a long ellipse would show corners.
+      const E = (TAU * N_REV * k) / steps;
+      const t = (E - e * Math.sin(E)) / n;
+      const r = perifocalToInertial(a * (Math.cos(E) - e), a * Math.sqrt(1 - e * e) * Math.sin(E), inc, raan, argp);
+      out.push({ lon: wrapPi(Math.atan2(r[1], r[0]) - W_EARTH * t), lat: Math.asin(clamp(r[2] / (a * (1 - e * Math.cos(E))), -1, 1)), t });
     }
     return out;
-  }, [a, e, inc, raan, argp, T, n]);
+  }, [a, e, inc, raan, argp, n]);
   const mx = (lon: number) => MAP.x + ((lon / D2R + 180) / 360) * MAP.w;
   const my = (lat: number) => MAP.y + ((90 - lat / D2R) / 180) * MAP.h;
   const trackPath = (upTo: number) => {
@@ -161,9 +204,9 @@ export default function Orbit3D({
   const subLon = wrapPi(Math.atan2(sc[1], sc[0]) - spin);
   const subLat = Math.asin(clamp(sc[2] / st.r, -1, 1));
 
-  // Each lap the Earth turns 360°·T/T_sid under the orbit: the track's next lap starts that far west.
+  // Each lap the Earth turns 360°·T/T_sid under the orbit: the track's next lap starts that far west (whole turns dropped).
   const shiftRaw = ((360 * T) / T_SIDEREAL) % 360;
-  const shiftText = shiftRaw < 0.05 || shiftRaw > 359.95 ? "0° (repeats)" : shiftRaw <= 180 ? `${fx(shiftRaw, 1)}° west` : `${fx(360 - shiftRaw, 1)}° east`;
+  const shiftText = shiftRaw < 0.05 || shiftRaw > 359.95 ? "0° (repeats)" : `${fx(shiftRaw, 1)}° west`;
   const maxLat = incDeg <= 90 ? incDeg : 180 - incDeg;
 
   const onPointerDown = useSvgDrag((pt, phase) => {
@@ -173,14 +216,14 @@ export default function Orbit3D({
     } else if (phase === "end") setDrag(null);
   });
 
-  const lbl = (p: Vec3, text: string, color: string, dx = 0, dy = -10, anchor: "start" | "middle" | "end" = "middle") => {
-    const q = P(p);
-    return (
-      <Label x={q.x + dx} y={q.y + dy} color={color} size={12} anchor={anchor}>
-        {text}
-      </Label>
-    );
+  // The axes leave the globe at its surface; one that points toward us is drawn over the globe, else under it.
+  const axis = (dir: Vec3, len: number, near: boolean) => {
+    const from = P(scale3(dir, RE));
+    const to = P(scale3(dir, len));
+    return from.d >= 0 === near && <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} stroke={C.muted} strokeWidth={1.2} />;
   };
+  const xTip = P(scale3(X_HAT, axisLen));
+  const zTip = P(scale3(Z_HAT, axisLen * 0.8));
 
   return (
     <Figure
@@ -188,7 +231,7 @@ export default function Orbit3D({
       caption={
         <>
           <M>{"a"}</M> and <M>{"e"}</M> set the size and shape. Three more are rotations: <M>{"\\Omega"}</M> swings the
-          ascending node round the equator from the ♈︎ direction, <M>{"i"}</M> tilts the plane about the node line, and{" "}
+          ascending node around the equator from the ♈︎ direction, <M>{"i"}</M> tilts the plane about the line of nodes, and{" "}
           <M>{"\\omega"}</M> turns the ellipse within its plane. Drag the picture to look from another side, press play, and
           watch the ground track: its highest latitude is the inclination (<M>{"180^\\circ - i"}</M> for a retrograde orbit),
           and each lap lands further west as the Earth turns.
@@ -221,10 +264,12 @@ export default function Orbit3D({
       >
         <g onPointerDown={onPointerDown} style={{ cursor: drag ? "grabbing" : "grab" }}>
           <rect x={0} y={0} width={W} height={SCENE_H} fill="transparent" />
-          {/* far side: equatorial disc, axes, far half of the orbit */}
+          {/* far side: equatorial disc, axes, far half of the orbit and of the arcs */}
           <path d={discPath} fill={C.s2} fillOpacity={0.06} stroke={C.s2} strokeOpacity={0.35} strokeWidth={1} />
-          <line x1={P([0, 0, 0]).x} y1={P([0, 0, 0]).y} x2={P(scale3(X_HAT, axisLen)).x} y2={P(scale3(X_HAT, axisLen)).y} stroke={C.muted} strokeWidth={1.2} />
-          <line x1={P([0, 0, 0]).x} y1={P([0, 0, 0]).y} x2={P(scale3(Z_HAT, axisLen * 0.8)).x} y2={P(scale3(Z_HAT, axisLen * 0.8)).y} stroke={C.muted} strokeWidth={1.2} />
+          {axis(X_HAT, axisLen, false)}
+          {axis(Z_HAT, axisLen * 0.8, false)}
+          <path d={raanFar} fill="none" stroke={C.s3} strokeWidth={2} strokeOpacity={0.55} />
+          <path d={argpFar} fill="none" stroke={C.s4} strokeWidth={2} strokeOpacity={0.55} />
           <path d={orbitFar} fill="none" stroke={C.accent} strokeWidth={2} strokeOpacity={0.55} />
           {scFar && <circle cx={scP.x} cy={scP.y} r={4.5} fill={C.accent2} opacity={0.6} />}
 
@@ -236,34 +281,39 @@ export default function Orbit3D({
           <path d={greenwich} fill="none" stroke={C.s2} strokeOpacity={0.8} strokeWidth={1.3} strokeDasharray="3 2" />
 
           {/* near side */}
+          {axis(X_HAT, axisLen, true)}
+          {axis(Z_HAT, axisLen * 0.8, true)}
           <path d={orbitNear} fill="none" stroke={C.accent} strokeWidth={2.4} />
-          {!noNode && <line x1={P(DN).x} y1={P(DN).y} x2={P(AN).x} y2={P(AN).y} stroke={C.s3} strokeWidth={1.2} strokeDasharray="5 4" />}
-          <path d={arcPathOf(raanArc)} fill="none" stroke={C.s3} strokeWidth={2} />
-          <path d={arcPathOf(argpArc)} fill="none" stroke={C.s4} strokeWidth={2} />
-          <path d={arcPathOf(incArc)} fill="none" stroke={C.s5} strokeWidth={2} />
-          {raan > 0.15 && <Label x={mid(raanArc).x} y={mid(raanArc).y + 12} color={C.s3} size={13} bold>Ω</Label>}
-          {argp > 0.15 && <Label x={mid(argpArc).x} y={mid(argpArc).y - 10} color={C.s4} size={13} bold>ω</Label>}
-          {inc > 0.08 && <Label x={mid(incArc).x + 10} y={mid(incArc).y - 4} color={C.s5} size={13} bold anchor="start">i</Label>}
+          {!noNode && <line x1={P(DN).x} y1={P(DN).y} x2={P(scale3(nHat, nodeEnd)).x} y2={P(scale3(nHat, nodeEnd)).y} stroke={C.s3} strokeWidth={1.2} strokeDasharray="5 4" />}
+          <path d={raanNear} fill="none" stroke={C.s3} strokeWidth={2} />
+          <path d={argpNear} fill="none" stroke={C.s4} strokeWidth={2} />
           {!noNode && (
             <>
-              <circle cx={P(AN).x} cy={P(AN).y} r={4.5} fill={C.s3} />
-              <Label x={anLabel.x} y={anLabel.y} color={C.s3} size={12} anchor={anLabel.anchor}>ascending node</Label>
+              <g opacity={paler(AN)} fill="none" stroke={C.s5}>
+                <path d={arcPathOf(incLegs)} strokeWidth={1} />
+                <path d={arcPathOf(incArc)} strokeWidth={2} />
+              </g>
+              <circle cx={P(AN).x} cy={P(AN).y} r={4.5} fill={C.s3} opacity={paler(AN)} />
             </>
           )}
-          <circle cx={P(peri).x} cy={P(peri).y} r={4.5} fill={C.s4} />
-          {lbl(peri, "periapsis", C.s4)}
-          {lbl(scale3(X_HAT, axisLen), "♈\uFE0E x", C.muted, 4, 0, "start")}
-          {lbl(scale3(Z_HAT, axisLen * 0.8), "z (north)", C.muted, 0, -8)}
+          {!circle && <circle cx={P(peri).x} cy={P(peri).y} r={4.5} fill={C.s4} opacity={paler(peri)} />}
           {!scFar && (
             <>
               <line x1={scP.x} y1={scP.y} x2={P(foot).x} y2={P(foot).y} stroke={C.accent2} strokeWidth={1} strokeDasharray="2 2" />
               <circle cx={scP.x} cy={scP.y} r={5.5} fill={C.accent2} stroke={C.surface} strokeWidth={2} />
             </>
           )}
+          <g style={OVER_LINES}>
+            {raan > 0.15 && <Label {...letterAt(raanArc)} color={C.s3} size={13} bold>Ω</Label>}
+            {argp > 0.15 && <Label {...argpLetter} color={C.s4} size={13} bold>ω</Label>}
+            {!noNode && inc > 0.08 && <Label {...letterAt(incArc, P(AN), 0)} color={C.s5} size={13} bold>i</Label>}
+            {!noNode && <Label {...nodeName} color={C.s3} size={12}>ascending node</Label>}
+            {!circle && <Label {...periName} color={C.s4} size={12}>periapsis</Label>}
+            <Label x={xTip.x + 4} y={xTip.y} color={C.muted} size={12} anchor="start">{"♈\uFE0E x"}</Label>
+            <Label x={zTip.x} y={zTip.y - 8} color={C.muted} size={12}>z (north)</Label>
+            {note && <Label x={12} y={SCENE_H - 9} anchor="start" size={11} color={noNode ? C.s3 : C.s4}>{note}</Label>}
+          </g>
           <Label x={12} y={18} anchor="start" size={11} color={C.faint}>drag to rotate the view</Label>
-          {noNode && (
-            <Label x={12} y={36} anchor="start" size={11} color={C.s3}>{`i = ${fx(incDeg, 0)}°: no node, so only Ω + ω means anything`}</Label>
-          )}
         </g>
 
         {/* ground-track map */}

@@ -35,9 +35,9 @@ const circuit: CircuitSpec = {
     [11, 9, 7, 9],
   ],
   probes: [
-    { id: "va", label: "A", at: [3, 4], tag: "nw" },
-    { id: "vb", label: "B", at: [11, 8] },
-    { id: "vout", label: "Output", at: [8, 4] },
+    { id: "va", label: "A", at: [3, 3], tag: "nw" },
+    { id: "vb", label: "B", at: [11, 9] },
+    { id: "vout", label: "Output", at: [7, 4], tag: "se" },
     { id: "idd", label: "Supply current", part: "VDD", kind: "current" },
   ],
   controls: [

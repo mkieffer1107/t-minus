@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "Charging a capacitor",
   description:
-    "Click the switch to connect the capacitor to the battery, then back to ground to discharge it. After one time constant τ = RC (1 s here) it has covered 63% of the way; after 5τ it is essentially done. The current is largest at the start and dies away.",
+    "Click the switch to connect the capacitor to the battery, then back to ground to discharge it. After one time constant τ = RC (1 s for 10 kΩ and 100 µF) it has covered 63% of the way; after 5τ it is essentially done. The current is largest at the start and dies away.",
   width: 11,
   height: 9,
   timeScale: 1,

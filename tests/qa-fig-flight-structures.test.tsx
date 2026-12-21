@@ -53,7 +53,7 @@ describe("stress-strain-curve", () => {
     const at = text(render(StressStrain, { material: "alli", strain: 0.92 }));
     expect(readout(at, "Stretch kept if released")).toBe("0.20");
     expect(readout(at, "State")).toBe("Yielded: stretched for good");
-    expect(at).toContain("¦550¦ ¦MPa¦");
+    expect(at).toContain("¦550¦ MPa¦");
     expect(at).toContain("yield 550 MPa");
   });
 });
@@ -131,5 +131,48 @@ describe("cp-cg-stability", () => {
     const { default: CpCg } = await import("../src/widgets/flight/cp-cg-stability");
     // The center of pressure is 0.0006 cal ahead of the center of gravity here.
     expect(readout(text(render(CpCg, { cg: 11.65, span: 1.4 })), "Static margin")).toBe("0.00");
+  });
+});
+
+describe("beam-diagrams", () => {
+  test("the peak moment of a point load between two supports is a(1 − a), at the load, for every slider position", async () => {
+    const { beamCurves, peak } = await import("../src/widgets/structures/_struct1-beam");
+    for (let i = 3; i <= 97; i++) {
+      const a = i / 100;
+      const { M, x } = beamCurves("simple", "point", a);
+      expect(peak(M, x).v).toBeCloseTo(a * (1 - a), 10);
+      expect(peak(M, x).x).toBeCloseTo(a, 10);
+    }
+  });
+});
+
+describe("terminal-fall", () => {
+  test("the speed at the ground is right for a parachute and for a warhead (the steps were too long at both ends)", async () => {
+    const { default: Fall } = await import("../src/widgets/flight/terminal-fall");
+    const { stdAir } = await import("../src/widgets/flight/_atmo");
+    for (const beta of [3, 30, 300, 2700, 5500, 10000]) {
+      let h = 60_000;
+      let v = 1200;
+      while (h > 0) {
+        v += (9.80665 - (stdAir(h).rho * v * v) / (2 * beta)) * 0.01;
+        h -= v * 0.01;
+      }
+      const shown = num(readout(text(render(Fall, { beta, speed: 1200 })), "Speed at the ground")!);
+      expect(Math.abs(shown / v - 1)).toBeLessThan(0.006);
+    }
+  });
+});
+
+describe("vehicle-workbook", () => {
+  test("the payload capacity uses up the required Δv exactly, even when a stage is close to its limit", async () => {
+    const { DEFAULT_DESIGN, designVehicle } = await import("../src/widgets/capstone/_cap2-vehicle");
+    const nearLimit = { ...DEFAULT_DESIGN, prop: "hydrolox", isp1: 385, isp2: 450, mat: "steel", pTank: 10, split: 0.2 } as const;
+    for (const d of [DEFAULT_DESIGN, nearLimit]) {
+      const { s1, s2, capacity } = designVehicle(d);
+      const empty2 = capacity + s2.ms;
+      const empty1 = empty2 + s2.mp + s1.ms;
+      const dv = s2.ve * Math.log((empty2 + s2.mp) / empty2) + s1.ve * Math.log((empty1 + s1.mp) / empty1);
+      expect(dv).toBeCloseTo(d.dvReq * 1000, 3);
+    }
   });
 });

@@ -51,6 +51,12 @@ function describeGroup(g: string): string {
   return g.startsWith("T") ? `a${col}–e${col}` : `f${col}–j${col}`;
 }
 
+/** "c14", or "top + rail, column 8". */
+function describeHole(h: Hole): string {
+  const rail = RAILS.find((r) => r.id === h.group);
+  return rail ? `${rail.name}, column ${h.id.split(":")[1]}` : h.id;
+}
+
 type Mode = "bare" | "led" | "mistake";
 
 interface Leg {
@@ -139,7 +145,7 @@ export default function BreadboardMap({ mode: mode0 = "bare" }: { mode?: Mode })
       }
       readouts={
         <>
-          <Readout label="Hole" value={activeHole ? activeHole.id.replace(":", " col ") : "—"} />
+          <Readout label="Hole" value={activeHole ? describeHole(activeHole) : "—"} />
           <Readout label="Joined to" value={group ? describeGroup(group) : "—"} tone="accent" />
           <Readout label="Holes in the group" value={group ? String(groupSize) : "—"} />
           {mode !== "bare" && (
@@ -155,7 +161,7 @@ export default function BreadboardMap({ mode: mode0 = "bare" }: { mode?: Mode })
       <Svg width={W} height={H} label="Half-size breadboard: 30 numbered columns, rows a to j split by a center channel, and two power rails along each long edge">
         {/* supply leads */}
         {mode !== "bare" && (
-          <g pointerEvents="none" fontSize={12} fontWeight={600}>
+          <g pointerEvents="none" style={{ fontSize: labelSize(12) }} fontWeight={600}>
             <text x={X0 - 18} y={15} fill={C.bad}>
               + rail ← 5 V from the supply
             </text>
@@ -270,28 +276,27 @@ function Parts({ mode, pos }: { mode: Mode; pos: (id: string) => { x: number; y:
     <g pointerEvents="none" opacity={0.92}>
       {/* jumpers arc over the board */}
       <path d={`M${j1a.x},${j1a.y} C${j1a.x},${j1a.y + 22} ${j1b.x},${j1b.y - 26} ${j1b.x},${j1b.y}`} fill="none" stroke={C.bad} strokeWidth={3.5} strokeLinecap="round" />
-      <path d={`M${j2a.x},${j2a.y} C${j2a.x},${j2a.y - 26} ${j2b.x},${j2b.y + 22} ${j2b.x},${j2b.y}`} fill="none" stroke={C.fg} strokeWidth={3.5} strokeLinecap="round" />
+      {/* The lesson calls this one black: a black wire in both themes, with an edge that shows on the dark page. */}
+      {[{ stroke: C.fg, strokeWidth: 4.2 }, { stroke: "#1c1b18", strokeWidth: 2.4 }].map((wire) => (
+        <path key={wire.strokeWidth} d={`M${j2a.x},${j2a.y} C${j2a.x},${j2a.y - 26} ${j2b.x},${j2b.y + 22} ${j2b.x},${j2b.y}`} fill="none" strokeLinecap="round" {...wire} />
+      ))}
       {/* resistor */}
       <line x1={r1.x} y1={r1.y} x2={r2.x} y2={r2.y} stroke={C.muted} strokeWidth={2} />
       <rect x={(r1.x + r2.x) / 2 - 18} y={r1.y - 6} width={36} height={12} rx={5} fill={C.warn} stroke={C.fg} strokeWidth={1} />
-      <Tag x={(r1.x + r2.x) / 2} y={r1.y - 13} text="R1 220 Ω" />
+      <Tag x={(r1.x + r2.x) / 2 - 2} y={r1.y - 15} text="R1 220 Ω" />
       {/* LED */}
       <line x1={la.x} y1={la.y} x2={lk.x} y2={lk.y} stroke={C.muted} strokeWidth={2} />
       <circle cx={lmx} cy={lmy} r={8} fill={C.bad} stroke={C.fg} strokeWidth={1} opacity={0.9} />
-      <Tag x={mode === "led" ? lmx : lmx + 26} y={mode === "led" ? lmy + 16 : lmy} text="LED" />
+      <Tag x={Math.max(la.x, lk.x) + 26} y={lmy} text="LED" />
     </g>
   );
 }
 
-/** A small label on an opaque pill, so it stays readable over the holes. */
+/** A small label with a halo in the board's color, so it stays readable over the holes at any size. */
 function Tag({ x, y, text }: { x: number; y: number; text: string }) {
-  const w = text.length * 6.6 + 10;
   return (
-    <g>
-      <rect x={x - w / 2} y={y - 8} width={w} height={16} rx={4} fill={C.surface} stroke={C.faint} strokeWidth={0.8} />
-      <text x={x} y={y + 4} fontSize={11} fill={C.fg} textAnchor="middle">
-        {text}
-      </text>
-    </g>
+    <text x={x} y={y + 4} style={{ fontSize: labelSize(11), paintOrder: "stroke" }} stroke={C.surface2} strokeWidth={5} strokeLinejoin="round" fill={C.fg} textAnchor="middle">
+      {text}
+    </text>
   );
 }

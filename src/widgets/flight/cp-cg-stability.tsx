@@ -58,11 +58,14 @@ export default function CpCgStability({ cg: cg0 = 8, span: span0 = 1 }: { cg?: n
   const fins = finSet(span);
   const cnTotal = NOSE_CN + fins.cn;
   const cp = (NOSE_CN * NOSE_CP + fins.cn * fins.x) / cnTotal;
-  const margin = cp - cg;
+  // The words go by the margin as the readout shows it, so "0.00" never stands beside "tumbles", nor "1.00" beside "too little".
+  const margin = Number((cp - cg).toFixed(2));
+  const neutral = margin === 0;
   const stable = margin > 0;
 
-  const verdict =
-    margin < 0 ? "unstable: tumbles" : margin < 1 ? "marginal: too little" : margin <= 3 ? "stable" : "over-stable: weathercocks hard";
+  const verdict = neutral
+    ? "neutral: nothing turns it back"
+    : margin < 0 ? "unstable: tumbles" : margin < 1 ? "marginal: too little" : margin <= 3 ? "stable" : "over-stable: weathercocks hard";
   const tone = margin < 0 ? "bad" : margin < 1 ? "warn" : margin <= 3 ? "good" : "warn";
   const color = margin < 0 ? C.bad : margin < 1 ? C.warn : C.good;
 
@@ -119,16 +122,16 @@ export default function CpCgStability({ cg: cg0 = 8, span: span0 = 1 }: { cg?: n
           </>
         )}
         {/* relative wind */}
-        <Arrow x1={XN + 78} y1={YC + 24} x2={XN + 8} y2={YC + 2} color={C.faint} width={2} label="airflow" labelOffset={-14} labelAt={0.6} />
+        <Arrow x1={XN + 78} y1={YC + 24} x2={XN + 8} y2={YC + 2} color={C.faint} width={2} label="airflow" labelOffset={18} labelAt={0.45} />
         {/* normal force at the CP */}
         <Arrow x1={cpx} y1={YC} x2={cpx} y2={YC - 64} color={C.accent} width={2.6} />
         <Label x={cpx + 9} y={YC - 52} color={C.accent} anchor="start">
           normal force N
         </Label>
         {/* moment about the CG */}
-        {momentArc(cgx, YC, stable, color)}
+        {!neutral && momentArc(cgx, YC, stable, color)}
         <Label x={span > 0 ? Math.max(cgx, sx(FIN_LE) + 150) : cgx} y={YC + 48} color={color} bold>
-          {stable ? "restoring moment: nose turns into the wind" : margin === 0 ? "no moment" : "diverging moment: nose turns away"}
+          {neutral ? "no moment" : stable ? "restoring moment: nose turns into the wind" : "diverging moment: nose turns away"}
         </Label>
         {/* CP diamond */}
         <polygon points={`${cpx},${YC - 9} ${cpx + 9},${YC} ${cpx},${YC + 9} ${cpx - 9},${YC}`} fill={C.accent} stroke={C.bg} strokeWidth={1.5} />

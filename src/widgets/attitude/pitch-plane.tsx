@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Arrow, C, DEG, Figure, Label, M, Plot, Readout, Slider, Svg, clamp, pathFrom } from "../lib";
+import { useMemo, useState, type ReactNode } from "react";
+import { Arrow, C, DEG, Figure, Label, M, Plot, Readout, Slider, Svg, clamp, labelSize, pathFrom } from "../lib";
 import { fx } from "./_rot3d";
 
 /**
@@ -61,6 +61,26 @@ function MomentArc({ cx, cy, r, moment, mRef, color }: { cx: number; cy: number;
       <path d={pathFrom(pts)} fill="none" stroke={color} strokeWidth={2.4} strokeLinecap="round" />
       <polygon points={head} fill={color} />
     </g>
+  );
+}
+
+/** A symbol with a subscript, inside a label. */
+const sub = (base: string, index: string): ReactNode => (
+  <>
+    {base}
+    <tspan dy="0.27em" style={{ fontSize: "0.75em" }}>
+      {index}
+    </tspan>
+    <tspan dy="-0.2em">{"\u200b"}</tspan>
+  </>
+);
+
+/** The name of a point on the axis, inside the body: a halo keeps the dashed thrust line clear of the letters. */
+function PointName({ at, color, children }: { at: [number, number]; color: string; children: string }) {
+  return (
+    <text x={at[0]} y={at[1]} textAnchor="middle" dominantBaseline="middle" className="w-svg-label" fill={color} stroke={C.surface2} strokeWidth={4} style={{ fontSize: labelSize(11.5), fontWeight: 650, paintOrder: "stroke" }}>
+      {children}
+    </text>
   );
 }
 
@@ -145,6 +165,7 @@ export default function PitchPlane({
   const nLen = Math.abs(nForce) < 0.5 ? 0 : clamp(Math.abs(nForce) / 150, 0.35, 2.4);
   const side = Math.sign(nForce);
   const cp = P(lcp, 0);
+  const toNose = lcp < 0 ? -1 : 1; // the names CP and CG go on the far sides of their marks, which can meet
   const nFrom = P(lcp, -side * (R_BODY + nLen));
   const nTo = P(lcp, -side * R_BODY);
   const nLabel = P(lcp, -side * (R_BODY + nLen + 0.2));
@@ -159,10 +180,10 @@ export default function PitchPlane({
   // Scale arcs and bars to the largest moment on show, so the balance between them is always visible.
   const mRef = 1.05 * Math.max(M_FLOOR, Math.abs(mControl), Math.abs(mAero), Math.abs(mControl + mAero));
   const bw = 100 / mRef;
-  const bars: [string, number, string][] = [
-    ["control  F·lcg·δ", mControl, C.accent],
-    ["aero  Nα·lcp·α", mAero, C.warn],
-    ["net  I·θ̈", mControl + mAero, C.fg],
+  const bars: [string, ReactNode, number, string][] = [
+    ["control", <>control: F·{sub("l", "cg")}·δ</>, mControl, C.accent],
+    ["aero", <>aero: {sub("N", "α")}·{sub("l", "cp")}·α</>, mAero, C.warn],
+    ["net", "net: the sum", mControl + mAero, C.fg],
   ];
 
   return (
@@ -198,16 +219,16 @@ export default function PitchPlane({
     >
       <Svg width={W} height={H} label="The test rocket tilted in the pitch plane, with its gimbal, center of gravity, center of pressure, thrust line, normal force and the two moments about the CG">
         {/* vertical reference = flight path */}
-        <line x1={CX} y1={14} x2={CX} y2={H - 8} stroke={C.grid} strokeWidth={1.2} strokeDasharray="5 5" />
+        <line x1={CX} y1={14} x2={CX} y2={H - 8} stroke={C.faint} strokeWidth={1.2} strokeDasharray="5 5" />
 
         {[-1, 1].map((s) => (
-          <Arrow key={s} x1={CX + s * 70} y1={22} x2={CX + s * 70} y2={62} color={C.faint} width={1.4} head={7} />
+          <Arrow key={s} x1={CX + s * 108} y1={22} x2={CX + s * 108} y2={62} color={C.faint} width={1.4} head={7} />
         ))}
-        <Label x={CX + 104} y={38} size={11} color={C.faint} anchor="start">
+        <Label x={CX + 118} y={38} size={11} color={C.faint} anchor="start">
           relative wind
         </Label>
-        <Label x={CX + 104} y={53} size={11} color={C.faint} anchor="start">
-          velocity ↑ along the dashed line
+        <Label x={CX + 118} y={53} size={11} color={C.faint} anchor="start">
+          velocity ↑ along the gray dashed line
         </Label>
 
         <polygon points={pts(body)} fill={C.surface2} stroke={C.muted} strokeWidth={1.5} strokeLinejoin="round" />
@@ -219,22 +240,22 @@ export default function PitchPlane({
           gimbal
         </Label>
 
-        <Arrow x1={thrustFrom[0]} y1={thrustFrom[1]} x2={thrustTo[0]} y2={thrustTo[1]} color={C.accent} width={2.6} label="F" labelAt={0} labelOffset={12} />
+        <Arrow x1={thrustFrom[0]} y1={thrustFrom[1]} x2={thrustTo[0]} y2={thrustTo[1]} color={C.accent} width={2.6} label="F" labelAt={0} labelOffset={thrustFrom[0] > CX ? 12 : -12} />
 
         {/* CG symbol and CP marker */}
         <circle cx={CX} cy={CY} r={7} fill={C.surface} stroke={C.fg} strokeWidth={1.6} />
         <path d={`M${CX - 7},${CY}h14M${CX},${CY - 7}v14`} stroke={C.fg} strokeWidth={1.2} />
-        <Label x={CX - 14} y={CY + 1} size={11.5} color={C.fg} anchor="end" bold>
+        <PointName at={P((-toNose * 19) / K, 0)} color={C.fg}>
           CG
-        </Label>
+        </PointName>
         <circle cx={cp[0]} cy={cp[1]} r={5} fill={C.warn} />
-        <Label x={cp[0] + (side >= 0 ? 16 : -16)} y={cp[1]} size={11.5} color={C.warn} anchor={side >= 0 ? "start" : "end"} bold>
+        <PointName at={P(lcp + (toNose * 16) / K, 0)} color={C.warn}>
           CP
-        </Label>
+        </PointName>
         {nLen > 0 && <Arrow x1={nFrom[0]} y1={nFrom[1]} x2={nTo[0]} y2={nTo[1]} color={C.warn} width={2.4} />}
         {nLen > 0 && (
           <Label x={nLabel[0]} y={nLabel[1] - 10} size={11.5} color={C.warn} bold>
-            Nα·α
+            {sub("N", "α")}·α
           </Label>
         )}
 
@@ -249,12 +270,12 @@ export default function PitchPlane({
           N·m, nose-right positive
         </Label>
         <line x1={bx} y1={122} x2={bx} y2={248} stroke={C.faint} strokeWidth={1} />
-        {bars.map(([name, m, color], i) => {
+        {bars.map(([key, name, m, color], i) => {
           const y = 140 + i * 40;
           const len = clamp(m * bw, -100, 100);
           return (
-            <g key={name}>
-              <Label x={bx} y={y - 9} size={10.5} color={C.muted}>
+            <g key={key}>
+              <Label x={bx + 6} y={y - 9} size={10.5} color={C.muted} anchor="start">
                 {name}
               </Label>
               <line x1={bx} x2={bx + len} y1={y + 6} y2={y + 6} stroke={color} strokeWidth={8} strokeLinecap="butt" />

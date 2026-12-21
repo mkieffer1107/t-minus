@@ -21,8 +21,37 @@ type Any = { name: string; cycles?: CycleId[]; route?: string; chunk?: number; k
 const items = R.items as Any[];
 const coexist = (a: Any, b: Any) => (a.cycles ?? ORDER).some((c) => (b.cycles ?? ORDER).includes(c));
 
+/**
+ * What is drawn on a shell, and the pieces of shell it lies on. A silhouette line sits on the very edge of its shell and
+ * the jacket's ribs 0.05 above it, too close for measured depth: left to it, some went under their own shell (half an
+ * outline, a belt of the bell without ribs). Each is painted right after the last piece it lies on.
+ */
+const ON_SHELL: Record<string, string[]> = {
+  "fuelTank.outline": ["fuelTank.shell", "fuelTank.shell#2"],
+  "fuelTank.outline#2": ["fuelTank.shell#3"],
+  "fuelTank.outline#3": ["fuelTank.shell#4", "fuelTank.shell#5"],
+  "oxTank.outline": ["oxTank.shell", "oxTank.shell#2"],
+  "oxTank.outline#2": ["oxTank.shell#3"],
+  "oxTank.outline#3": ["oxTank.shell#4", "oxTank.shell#5"],
+  "nozzle.outline": ["nozzle.band"],
+  "nozzle.outlineMid": ["nozzle.band#2"],
+  "nozzle.outlineTop": ["nozzle.band#3", "nozzle.band#4", "nozzle.band#5", "nozzle.band#6", "nozzle.band#7"],
+  "jacket.ribs": ["nozzle.band#3"],
+  "jacket.ribs#2": ["nozzle.band#4"],
+  "jacket.ribs#3": ["nozzle.band#5"],
+  "jacket.ribs#4": ["nozzle.band#6"],
+  "jacket.ribs#5": ["nozzle.band#7"],
+  "jacket.ribs#6": ["chamber.wall"],
+};
+const onShell = (a: Any, b: Any) => (ON_SHELL[a.name] ?? []).includes(b.name) || (ON_SHELL[b.name] ?? []).includes(a.name);
+
 const t0 = Date.now();
-const settled = A.settle(R, P, { states: [0], skip: (a: Any, b: Any) => A.sameRun(a, b) || !coexist(a, b) });
+const settled = A.settle(R, P, { states: [0], skip: (a: Any, b: Any) => A.sameRun(a, b) || !coexist(a, b) || onShell(a, b) });
+const keyOf = (name: string) => items.find((item) => item.name === name)!.key;
+for (const [name, shells] of Object.entries(ON_SHELL)) {
+  const item = items.find((i) => i.name === name)!;
+  item.key = Math.max(item.key, ...shells.map((shell) => keyOf(shell) + 0.005));
+}
 console.log(`settled ${items.length} items in ${((Date.now() - t0) / 1000).toFixed(1)} s; ${settled.solved.dropped?.length ?? 0} rules dropped, ${settled.solved.cycles?.length ?? 0} cycles`);
 
 const keys: Record<string, number> = {};

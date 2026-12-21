@@ -12,7 +12,7 @@ const circuit: CircuitSpec = {
   startDC: true,
   components: [
     { id: "B1", type: "battery", x: 1, y: 9, rot: 270, value: 6 },
-    { id: "RINT", type: "resistor", x: 2, y: 1, value: 1.2, label: "pack + wires 1.2 Ω" },
+    { id: "RINT", type: "resistor", x: 2, y: 1, value: 1.2, label: "pack + wires" },
     { id: "RB", type: "resistor", x: 6, y: 1, rot: 90, value: 100, label: "board" },
     { id: "S1", type: "switch", x: 9, y: 1, rot: 90, closed: false },
     { id: "C1", type: "capacitor", x: 9, y: 3, rot: 90, value: 2200e-6 },

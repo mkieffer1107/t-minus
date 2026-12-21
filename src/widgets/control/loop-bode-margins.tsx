@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { C, Figure, Label, M, Plot, Readout, Slider, logspace } from "../lib";
 import { fx, pdMag, pdMargins, pdPhase, series, simulateLoop, type PdLoop, type Plant } from "./_ctrla-sim";
 
@@ -17,6 +17,20 @@ const T_END = 6;
 const DOUBLE_INT: Plant = { f: (x, u) => [x[1]!, u], out: (x) => x[0]!, rate: (x) => x[1]!, x0: [0, 0] };
 const FREQS = logspace(W_LO, W_HI, 260);
 const dB = (x: number) => 20 * Math.log10(x);
+/** Lettering that stands on a line: a rim of the paper's color breaks the line behind it. */
+const OVER_LINES: CSSProperties = { paintOrder: "stroke", stroke: C.bg, strokeWidth: 4, strokeLinejoin: "round" };
+
+/** A margin's name on the vertical line it is read at. It stands at the top of the plot, where neither curve ever comes. */
+function LineName({ at, plot, color, text }: { at: number; plot: { x: number; y: number; w: number }; color: string; text: string }) {
+  const half = text.length * 3.1 + 4;
+  return (
+    <g style={OVER_LINES}>
+      <Label x={Math.min(plot.x + plot.w - half, Math.max(plot.x + half, at))} y={plot.y + 11} size={11} color={color} bold>
+        {text}
+      </Label>
+    </g>
+  );
+}
 
 export default function LoopBodeMargins({ gain: gain0 = 1, delay: delay0 = 60 }: { gain?: number; delay?: number }) {
   const [k, setK] = useState(gain0);
@@ -89,23 +103,24 @@ export default function LoopBodeMargins({ gain: gain0 = 1, delay: delay0 = 60 }:
               ...(w180 ? [{ x: w180, color: C.accent2, dashed: true }] : []),
             ]}
             markers={[
-              { x: mar.wc, y: 0, label: "ωc", color: pmColor },
+              { x: mar.wc, y: 0, color: pmColor },
               ...(w180 ? [{ x: w180, y: dB(pdMag(loop, w180)), color: C.accent2 }] : []),
             ]}
-            overlay={({ sx, sy, plot }) => {
-              if (!w180) return null;
-              const gy = dB(pdMag(loop, w180));
-              // Label the gain-margin bar below its end point, clear of the 0 dB line and the ωc marker.
-              const right = sx(w180) > plot.x + plot.w * 0.6;
-              return (
-                <g>
-                  <line x1={sx(w180)} x2={sx(w180)} y1={sy(0)} y2={sy(gy)} stroke={C.accent2} strokeWidth={4} opacity={0.75} />
-                  <Label x={sx(w180) + (right ? -8 : 8)} y={Math.min(plot.y + plot.h - 6, sy(gy) + (gy < 0 ? 16 : -14))} anchor={right ? "end" : "start"} size={11} color={C.accent2} bold>
-                    {`gain margin ${gmText}`}
+            overlay={({ sx, sy, plot }) => (
+              <g>
+                {w180 && <line x1={sx(w180)} x2={sx(w180)} y1={sy(0)} y2={sy(dB(pdMag(loop, w180)))} stroke={C.accent2} strokeWidth={4} opacity={0.75} />}
+                {w180 && <LineName at={sx(w180)} plot={plot} color={C.accent2} text={`gain margin ${gmText}`} />}
+                {/* below the 0 dB line and left of the crossover: the curve is above both there */}
+                <g style={OVER_LINES}>
+                  <Label x={sx(mar.wc) - 9} y={sy(0) + 13} anchor="end" size={13} color={C.fg}>
+                    ω
+                    <tspan dy="0.28em" fontSize="0.75em">
+                      c
+                    </tspan>
                   </Label>
                 </g>
-              );
-            }}
+              </g>
+            )}
             legend={false}
           />
           <Plot
@@ -118,8 +133,13 @@ export default function LoopBodeMargins({ gain: gain0 = 1, delay: delay0 = 60 }:
               { x: mar.wc, color: pmColor, dashed: true },
               ...(w180 ? [{ x: w180, color: C.accent2, dashed: true }] : []),
             ]}
-            markers={[{ x: mar.wc, y: Math.max(-315, phaseAtC), label: `phase margin ${fx(mar.pm, 0)}°`, color: pmColor }]}
-            overlay={({ sx, sy }) => <line x1={sx(mar.wc)} x2={sx(mar.wc)} y1={sy(-180)} y2={sy(phaseAtC)} stroke={pmColor} strokeWidth={4} opacity={0.75} />}
+            markers={[{ x: mar.wc, y: Math.max(-315, phaseAtC), color: pmColor }]}
+            overlay={({ sx, sy, plot }) => (
+              <g>
+                <line x1={sx(mar.wc)} x2={sx(mar.wc)} y1={sy(-180)} y2={sy(phaseAtC)} stroke={pmColor} strokeWidth={4} opacity={0.75} />
+                <LineName at={sx(mar.wc)} plot={plot} color={pmColor} text={`phase margin ${fx(mar.pm, 0)}°`} />
+              </g>
+            )}
             legend={false}
           />
         </div>
@@ -129,7 +149,7 @@ export default function LoopBodeMargins({ gain: gain0 = 1, delay: delay0 = 60 }:
           y={{ label: "closed-loop step response", domain: [-0.6, 2.6] }}
           series={[
             { points: nominal, color: C.faint, dashed: true, width: 1.6, label: "design: k = 1, no delay" },
-            { points: step, color: stable ? 1 : C.bad, label: stable ? "this loop" : "this loop (unstable)" },
+            { points: step, color: stable ? 1 : C.bad, label: stable ? "this loop" : "unstable" },
           ]}
           lines={[{ y: 1, color: C.faint }]}
         />

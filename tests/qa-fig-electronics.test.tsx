@@ -25,6 +25,16 @@ describe("servo-gimbal-rig", () => {
       expect(s).not.toMatch(/¦-\d/);
     }
   });
+
+  test("the bell swings the way that pushes the rocket where the equation says", async () => {
+    const { default: Rig } = await import("../src/widgets/electronics/servo-gimbal-rig");
+    // The run ends at θ = 0.5°, δ = +5.5°, and θ̈ = +μc δ turns the nose to the right. So the thrust pushes the tail left, and
+    // the bell points right: turned about the gimbal against the tilt (a positive SVG angle would swing it left, as it used to).
+    const html = render(Rig);
+    expect(text(html)).toContain("δ = 5.5°");
+    expect(html).toMatch(/rotate\(0\.\d+ 160 118\)/);
+    expect(html).toMatch(/rotate\(-5\.\d+ 160 178\)/);
+  });
 });
 
 describe("serial-waveforms", () => {

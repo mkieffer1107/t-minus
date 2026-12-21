@@ -192,7 +192,7 @@ export default function LandingOptimiser() {
           Press <b>Run</b>. The orange track is the current guess at the thrust profile, rolled forward through the dynamics; jax-js
           differentiates the whole rollout and Adam nudges all {2 * N + 1} numbers downhill about a thousand times a second. Watch the
           trajectory bend onto the pad (it turns green once it lands), the loss fall, and the throttle settle into a low phase, then full
-          thrust. The dashed track is the cheapest stage-3 landing from the same start. Try <b>Gentle</b> for a clean 40 % → 100 % switch;
+          thrust. The dashed track is the cheapest stage-3 landing from the same start. Try <b>Gentle</b> for a clean 40% → 100% switch;
           fix <M>{"t_f"}</M> to see what the free time of flight was worth; set the fuel weight to 1,000 to watch it trade accuracy for
           propellant.
         </>

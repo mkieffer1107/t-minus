@@ -62,7 +62,7 @@ export function headKept(x: number) {
 
 export interface State {
   rpm: number;
-  inlet: number; // bar, oxygen pump inlet (static, at the inlet flange)
+  inlet: number; // bar, total pressure at the oxygen pump's inlet, as in the lesson's NPSH
 }
 
 export interface Reading {

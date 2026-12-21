@@ -8,8 +8,6 @@ const OX = 330;
 const OY = 205;
 /** Pixels per unit. */
 const S = 56;
-/** How close (degrees) Av must be to the line of v to count as "parallel". */
-const ALIGN = 1;
 
 type Mat = readonly [readonly [number, number], readonly [number, number]];
 
@@ -50,7 +48,7 @@ const px = (x: number) => OX + S * x;
 const py = (y: number) => OY - S * y;
 
 /**
- * Turn a unit vector v round the circle and watch Av. For almost every
+ * Turn a unit vector v around the circle and watch Av. For almost every
  * direction Av points somewhere else; in the eigen-directions it stays on v's
  * own line, stretched by the eigenvalue.
  */
@@ -72,16 +70,24 @@ export default function EigenvectorFinder({ matrix = "sym", angle = 20 }: { matr
     return a;
   };
 
+  /** The slider snaps only on the way in: otherwise the arrow keys could never leave an eigen-direction again. */
+  const slide = (v: number) => {
+    const s = snapped(v);
+    setDeg(Math.abs(v - s) < Math.abs(deg - s) ? s : v);
+  };
+
   const drag = useSvgDrag((p) => setDeg(snapped(Math.atan2(OY - p.y, p.x - OX) / DEG)));
 
   const vx = Math.cos(deg * DEG);
   const vy = Math.sin(deg * DEG);
   const ax = m[0][0] * vx + m[0][1] * vy;
   const ay = m[1][0] * vx + m[1][1] * vy;
-  const stretch = Math.hypot(ax, ay);
   const dot = ax * vx + ay * vy;
-  const between = Math.atan2(vx * ay - vy * ax, dot) / DEG;
-  const aligned = stretch > 1e-6 && (Math.abs(between) < ALIGN || Math.abs(between) > 180 - ALIGN);
+  // Aligned means on an eigen-direction, where the snap has put v exactly. The angle between v and Av is no proof: a
+  // shear turns every direction near its own by less than a degree.
+  const aligned = eig.some((e) => Math.abs(((((deg - e.angle) % 180) + 270) % 180) - 90) < 1e-6);
+  const turn = Math.atan2(vx * ay - vy * ax, dot) / DEG;
+  const between = aligned ? (dot < 0 ? 180 : 0) : turn;
   const tone = aligned ? C.good : undefined;
 
   const image = useMemo(() => {
@@ -130,7 +136,7 @@ export default function EigenvectorFinder({ matrix = "sym", angle = 20 }: { matr
             />
             <Toggle label="Show the eigenvector lines" checked={reveal} onChange={setReveal} />
           </ControlRow>
-          <Slider label={<>Direction of <M>{"\\mathbf{v}"}</M></>} value={deg} onChange={(v) => setDeg(snapped(v))} min={0} max={360} step={1} unit="°" format={(v) => v.toFixed(0)} />
+          <Slider label={<>Direction of <M>{"\\mathbf{v}"}</M></>} value={deg} onChange={slide} min={0} max={360} step={1} unit="°" format={(v) => v.toFixed(0)} />
         </>
       }
     >
@@ -139,17 +145,18 @@ export default function EigenvectorFinder({ matrix = "sym", angle = 20 }: { matr
         <line x1={OX} y1={12} x2={OX} y2={H - 12} stroke={C.grid} strokeWidth={1} />
         <circle cx={OX} cy={OY} r={S} fill="none" stroke={C.faint} strokeWidth={1} strokeDasharray="3 4" />
         <path d={image} fill={C.s2} fillOpacity={0.06} stroke={C.s2} strokeWidth={1} opacity={0.6} />
-        <Label x={OX + S + 6} y={OY + 12} anchor="start" size={10} color={C.faint}>unit circle</Label>
+        <Label x={22} y={H - 16} anchor="start" size={10} color={C.faint}>dashed: the unit circle</Label>
 
         {reveal &&
           eig.map((e, i) => {
             const dx = Math.cos(e.angle * DEG);
             const dy = Math.sin(e.angle * DEG);
             const far = 3.6;
+            // The name of a line that climbs to the right goes under it: above, it would stand on the line itself.
             return (
               <g key={i}>
                 <line x1={px(-far * dx)} y1={py(-far * dy)} x2={px(far * dx)} y2={py(far * dy)} stroke={C.good} strokeWidth={1.4} strokeDasharray="7 5" opacity={0.75} />
-                <Label x={px(3.15 * dx) + 10} y={py(3.15 * dy) - 10} anchor="start" size={11} color={C.good}>{`λ = ${signed(e.lambda)}`}</Label>
+                <Label x={px(3.15 * dx) + 10} y={py(3.15 * dy) + (e.angle > 1 && e.angle < 90 ? 13 : -10)} anchor="start" size={11} color={C.good}>{`λ = ${signed(e.lambda)}`}</Label>
               </g>
             );
           })}
@@ -161,7 +168,7 @@ export default function EigenvectorFinder({ matrix = "sym", angle = 20 }: { matr
         <line x1={px(-3.6 * vx)} y1={py(-3.6 * vy)} x2={px(3.6 * vx)} y2={py(3.6 * vy)} stroke={tone ?? C.faint} strokeWidth={1} strokeDasharray="2 5" opacity={0.8} />
 
         {/* Each label goes on the side of its arrow away from the other arrow, so neither sits on the other's shaft. */}
-        <Arrow x1={OX} y1={OY} x2={px(ax)} y2={py(ay)} color={tone ?? 2} width={3} head={11} label="Av" labelOffset={between >= 0 ? -14 : 14} />
+        <Arrow x1={OX} y1={OY} x2={px(ax)} y2={py(ay)} color={tone ?? 2} width={3} head={11} label="Av" labelOffset={between >= 0 ? -18 : 18} />
         <Arrow x1={OX} y1={OY} x2={px(vx)} y2={py(vy)} color={tone ?? 1} width={3} head={11} label="v" labelOffset={between >= 0 ? 18 : -18} />
         <circle cx={px(vx)} cy={py(vy)} r={10} fill={tone ?? C.s1} fillOpacity={0.22} stroke={tone ?? C.s1} strokeWidth={2} style={{ cursor: "grab" }} onPointerDown={drag} />
         <circle cx={OX} cy={OY} r={3} fill={C.fg} />

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { C_LIGHT, Figure, M, Plot, Readout, Slider } from "../lib";
+import { C, C_LIGHT, Figure, M, Plot, Readout, Slider } from "../lib";
 
 /**
  * One-way propagation delay between two ground points a given great-circle distance apart.
@@ -12,6 +12,8 @@ import { C_LIGHT, Figure, M, Plot, Readout, Slider } from "../lib";
 const R_E = 6371;
 const C_KM_S = C_LIGHT / 1000;
 const GEO_H = 35786;
+/** The greatest ground distance one GEO satellite can join, with both ends on its horizon: about 18,080 km. */
+const GEO_REACH = 2 * R_E * Math.acos(R_E / (R_E + GEO_H));
 
 export default function LatencyByRoute() {
   const [dist, setDist] = useState(6000);
@@ -30,7 +32,7 @@ export default function LatencyByRoute() {
       const d = (20000 * i) / 80;
       f.push([d, fibre(d)]);
       l.push([d, leo(d)]);
-      g.push([d, geo]);
+      if (d <= GEO_REACH) g.push([d, geo]);
     }
     return { f, l, g };
   }, [alt, fac]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -46,14 +48,19 @@ export default function LatencyByRoute() {
         <>
           Fiber pays 1.5× in speed and a detour; LEO lasers pay a fixed <M>{"2h"}</M> of climbing and descending. Slide the ground distance
           and find where the lines cross, then raise the fiber route factor (real cables are not straight) and watch the
-          crossover move. GEO is a flat 239 ms floor for any pair of points under one satellite.
+          crossover move. GEO is a flat 239 ms floor for any pair of points under one satellite, and a GEO satellite can't see two
+          points more than about 18,000 km apart.
         </>
       }
       readouts={
         <>
           <Readout label="Fiber" value={tf} unit="ms" sig={3} />
           <Readout label="LEO via lasers" value={tl} unit="ms" sig={3} tone={tl < tf ? "good" : "default"} />
-          <Readout label="GEO bent pipe (min.)" value={geo} unit="ms" sig={3} tone="warn" />
+          {dist <= GEO_REACH ? (
+            <Readout label="GEO bent pipe (min.)" value={geo} unit="ms" sig={3} tone="warn" />
+          ) : (
+            <Readout label="GEO bent pipe (min.)" value="out of reach" />
+          )}
           <Readout label="LEO beats fiber beyond" value={Number.isFinite(cross) ? `${Math.round(cross).toLocaleString("en-US")} km` : "never"} />
         </>
       }
@@ -77,8 +84,19 @@ export default function LatencyByRoute() {
         markers={[
           { x: dist, y: tf, label: "", color: 2 },
           { x: dist, y: tl, label: "", color: 1 },
-          ...(cross < 20000 ? [{ x: cross, y: fibre(cross), label: "crossover", color: "var(--text-2)" }] : []),
+          ...(cross < 20000 ? [{ x: cross, y: fibre(cross), label: "", color: "var(--text-2)" }] : []),
         ]}
+        // The name stands clear above both lines, which run together just past the point where they cross.
+        overlay={({ sx, sy }) => {
+          if (cross >= 20000) return null;
+          const x = sx(cross), y = sy(fibre(cross));
+          return (
+            <g>
+              <line x1={x} x2={x} y1={y - 7} y2={y - 46} stroke={C.muted} strokeWidth={1} />
+              <text x={x + 4} y={y - 38} className="w-marker-label">crossover</text>
+            </g>
+          );
+        }}
         lines={[{ x: dist, dashed: true }]}
         legend
       />

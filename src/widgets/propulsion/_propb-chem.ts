@@ -30,7 +30,7 @@ export interface Propellant {
   name: string;
   fuel: string;
   oxidizer: string;
-  /** Stoichiometric O/F by mass. */
+  /** Stoichiometric O/F by mass, as the combustion lesson works it out (kerosene as CH₂). */
   stoich: number;
   /** O/F that real engines of this family typically run at. */
   typical: number;
@@ -54,7 +54,7 @@ export const METHALOX: Propellant = {
   stoich: 3.99,
   typical: 3.6,
   typicalNote: "Raptor ≈ 3.6",
-  rhoFuel: 422.6,
+  rhoFuel: 422,
   rhoOx: 1141,
   of0: 2.0,
   dOf: 0.2,
@@ -68,7 +68,7 @@ export const KEROLOX: Propellant = {
   name: "Kerosene / oxygen",
   fuel: "RP-1",
   oxidizer: "LOX",
-  stoich: 3.41,
+  stoich: 3.42,
   typical: 2.36,
   typicalNote: "Merlin ≈ 2.36",
   rhoFuel: 810,
@@ -88,7 +88,7 @@ export const HYDROLOX: Propellant = {
   stoich: 7.94,
   typical: 6.0,
   typicalNote: "RS-25 ≈ 6.0",
-  rhoFuel: 70.8,
+  rhoFuel: 71,
   rhoOx: 1141,
   of0: 3.0,
   dOf: 0.5,

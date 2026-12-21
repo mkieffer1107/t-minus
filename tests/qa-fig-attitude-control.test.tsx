@@ -5,7 +5,7 @@
 import { describe, expect, test } from "bun:test";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
-import { DEG, WARP, advance, command, phaseOf, restState, slewTime } from "../src/widgets/attitude/_momentum-exchange-model";
+import { DEG, PUSH, WARP, advance, command, phaseOf, push, restState, slewTime, startDump, type State } from "../src/widgets/attitude/_momentum-exchange-model";
 
 /** Server-rendered markup with React's separators between adjacent text nodes removed. */
 const render = (component: (props: any) => any, props: Record<string, unknown> = {}) =>
@@ -32,6 +32,32 @@ describe("momentum-exchange", () => {
       expect(done - predicted).toBeLessThan(0.6);
       expect(overshoot / DEG).toBeLessThan(0.01);
     }
+  });
+
+  test("the slew clock is right after a dragged slider, a push and a dump, not only for a command from rest", () => {
+    const took = (s: State) => {
+      while (phaseOf(s) !== "holding" && s.t < 5000) advance(s, WARP / 60);
+      return s.t - s.slewFrom;
+    };
+    const s = restState();
+    // A slider dragged to 30° sends a command at each step: together they are the lesson's 67 s slew.
+    for (const deg of [10, 20, 30]) {
+      command(s, deg * DEG);
+      advance(s, 3);
+    }
+    expect(s.slewPredicted).toBeCloseTo(67.3, 0);
+    expect(Math.abs(took(s) - s.slewPredicted)).toBeLessThan(0.3);
+    // A push used to be counted from the last command: "20 of 7.6 s", rising.
+    push(s, PUSH);
+    expect(s.slewPredicted).toBeCloseTo(18.2, 0);
+    expect(Math.abs(took(s) - s.slewPredicted)).toBeLessThan(0.3);
+    // Four pushes fill the wheel and the body drifts; the thrusters let it come back, and the clock knows when.
+    for (let k = 0; k < 3; k++) push(s, PUSH);
+    advance(s, 60);
+    expect(phaseOf(s)).toBe("drifting");
+    expect(s.slewPredicted).toBe(Number.POSITIVE_INFINITY);
+    startDump(s);
+    expect(Math.abs(took(s) - s.slewPredicted)).toBeLessThan(0.3);
   });
 });
 

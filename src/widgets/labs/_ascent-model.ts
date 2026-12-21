@@ -52,7 +52,7 @@ export const TARGET_A = R_EARTH + TARGET_ALT;
 export const TARGET_ENERGY = -MU_EARTH / (2 * TARGET_A);
 /** Perigee needed to call it an orbit, m. */
 export const ORBIT_PERIGEE = 150e3;
-/** "Reached space": apogee above the Kármán line, m. */
+/** "Reached space": this height, the Kármán line, m. */
 export const SPACE_APOGEE = 100e3;
 /** Total losses (gravity + drag + steering + back-pressure) for the low-losses goal, m/s. */
 export const LOW_LOSS_TARGET = 1_600;
@@ -387,6 +387,7 @@ export interface Flight {
   maxQ: number;
   maxG: number;
   tEnd: number;
+  /** The flight passes 100 km: before it ends, or on the coast that follows. */
   reachedSpace: boolean;
   inOrbit: boolean;
   totalLoss: number;
@@ -522,7 +523,11 @@ export function simulate(P: AscentParams, opt: PhysicsOptions = {}): Flight {
   const perigee = orbit.rp - R_EARTH;
   const apogee = orbit.ra - R_EARTH;
   const propLeft = Math.max(0, s[IX.p2]!);
-  const mEnd = vehicleMass(s, P.payload);
+  // The upper stage burns alone, so what it has left is worth its own mass ratio, even if the flight ended on stage 1.
+  const mEnd = vehicleMass(s, P.payload, false);
+  // Highest point flown, and whether the coast after the last burn still leads up to the apogee.
+  const top = samples.reduce((m, p) => Math.max(m, p.h), 0);
+  const coasts = end !== "crash" && (samples[samples.length - 1]!.gamma > 0 || perigee > 0);
   const totalLoss = ledger.total.press + ledger.total.grav + ledger.total.drag + ledger.total.steer;
   return {
     samples,
@@ -538,7 +543,7 @@ export function simulate(P: AscentParams, opt: PhysicsOptions = {}): Flight {
     maxQ,
     maxG,
     tEnd: t,
-    reachedSpace: end !== "crash" && apogee > SPACE_APOGEE,
+    reachedSpace: top >= SPACE_APOGEE || (coasts && apogee > SPACE_APOGEE),
     inOrbit: end !== "crash" && perigee >= ORBIT_PERIGEE,
     totalLoss,
   };

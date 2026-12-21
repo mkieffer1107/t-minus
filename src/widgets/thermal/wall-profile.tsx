@@ -99,6 +99,8 @@ export default function WallProfile({ inside = "lox", insulated = false }: { ins
   for (let T = Math.ceil((tLo + 1) / 50) * 50; T <= 300; T += 50) ticks.push(T);
 
   const status = tSurf < LIQUID_AIR ? "liquid air" : tSurf < FROST ? "frost" : "clear";
+  // A layer of frost whose outer face is above 0 °C couldn't be there: say so rather than report "no frost" beside it.
+  const melts = layers.some((l, i) => l.mat === "frost" && nodes[i + 1]! > FROST);
   const setLayer = (i: number, patch: Partial<Layer>) => setLayers((ls) => ls.map((l, k) => (k === i ? { ...l, ...patch } : l)));
 
   // resistance bar
@@ -111,7 +113,7 @@ export default function WallProfile({ inside = "lox", insulated = false }: { ins
       title="Build a tank wall, read its temperature profile"
       caption={
         <>
-          The bare aluminum wall is as cold as the propellant, so it frosts over: almost all of the temperature drop is in the
+          The bare aluminum wall is nearly as cold as the propellant, so it frosts over: almost all of the temperature drop is in the
           thin film of air outside. Press <strong>Add layer</strong> to put 25 mm of foam on it and watch the drop move into
           the foam and the surface warm past freezing. Then try making the aluminum ten times thicker, or changing the wind,
           and predict first whether the heat flux will care.
@@ -121,9 +123,9 @@ export default function WallProfile({ inside = "lox", insulated = false }: { ins
         <>
           <Readout label="Heat flux into the tank" value={withPrefix(q, "W/m²")} tone="accent" />
           <Readout
-            label={status === "clear" ? "Outer surface · no frost" : status === "frost" ? "Outer surface · frost" : "Outer surface · liquid air"}
+            label={melts ? "Outer surface · frost would melt" : status === "clear" ? "Outer surface · no frost" : status === "frost" ? "Outer surface · frost" : "Outer surface · liquid air"}
             value={kelvinAndCelsius(tSurf)}
-            tone={status === "clear" ? "good" : status === "frost" ? "warn" : "bad"}
+            tone={melts ? "warn" : status === "clear" ? "good" : status === "frost" ? "warn" : "bad"}
           />
           <Readout label="Biggest resistance" value={`${biggest.name} · ${Math.round((100 * biggest.r) / rTotal)}%`} />
           <Readout label={<>Total <M>{"R''"}</M></>} value={rTotal} sig={3} unit="m²·K/W" />
@@ -241,12 +243,15 @@ export default function WallProfile({ inside = "lox", insulated = false }: { ins
             </g>
           );
         })}
-        <Label x={xSurf + 9} y={clamp(sy(tSurf) + 14, PY0 + 44, PY1 - 8)} anchor="start" size={11.5} color={C.accent} bold mono>
-          {`surface ${Math.round(tSurf)} K`}
-        </Label>
-        <Label x={PX1 - 4} y={sy(T_AIR) - 9} anchor="end" size={10.5} color={C.fg} mono>
-          outside air · 300 K
-        </Label>
+        {/* a halo in the card colour keeps these two clear of the film's dotted edge */}
+        <g stroke={C.surface} strokeWidth={5} strokeLinejoin="round" style={{ paintOrder: "stroke" }}>
+          <Label x={xSurf + 9} y={clamp(sy(tSurf) + 14, PY0 + 44, PY1 - 8)} anchor="start" size={11.5} color={C.accent} bold mono>
+            {`surface ${Math.round(tSurf)} K`}
+          </Label>
+          <Label x={PX1 - 4} y={sy(T_AIR) - 9} anchor="end" size={10.5} color={C.fg} mono>
+            outside air · 300 K
+          </Label>
+        </g>
 
         {/* where the temperature drop goes */}
         <Label x={PX0} y={BY - 9} anchor="start" size={10.5} color={C.faint}>

@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "PWM motor drive with a MOSFET",
   description:
-    "The square wave switches the MOSFET fully on and off a thousand times a second. The motor's inductance smooths the current, so the motor feels the average: change the duty cycle and the average current follows. While the MOSFET is off, the current keeps flowing round through the flyback diode.",
+    "The square wave switches the MOSFET fully on and off a thousand times a second. The motor's inductance smooths the current, so the motor feels the average: change the duty cycle and the average current follows. While the MOSFET is off, the current keeps flowing around through the flyback diode.",
   width: 12,
   height: 10,
   timeScale: 0.002,

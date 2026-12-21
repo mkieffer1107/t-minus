@@ -24,7 +24,7 @@ export default function UpperStageGuidance({ closed = true }: { closed?: boolean
   const inOrbit = !run.outOfPropellant && !run.fellBack && run.perigee > 150e3;
   // Below zero the perigee says how far inside the Earth the orbit would reach (the osculating apogee
   // of a stage already falling at cutoff lies behind it, so it is not quoted).
-  const conic = run.perigee >= 0 ? `${km(run.perigee)} × ${km(run.apogee)}` : `suborbital (perigee ${km(run.perigee)})`;
+  const conic = run.perigee >= 0 ? `${formatNumber(run.perigee / 1000, "int")} × ${km(run.apogee)}` : `suborbital (perigee ${km(run.perigee)})`;
   const orbitText = run.fellBack
     ? "fell back into the atmosphere"
     : run.outOfPropellant

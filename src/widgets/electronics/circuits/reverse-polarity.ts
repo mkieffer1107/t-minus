@@ -1,10 +1,10 @@
 import type { CircuitSpec } from "../sim/types";
 
-/** A series diode protects a board from a battery connected the wrong way round. */
+/** A series diode protects a board from a battery connected the wrong way around. */
 const circuit: CircuitSpec = {
   title: "Reverse-polarity protection",
   description:
-    "S1 chooses how the 9 V battery is plugged in: B1 the right way round, or B2 backward. Flip S1 and watch the board voltage: D1 blocks, and the board sees almost nothing. Close S2 to bypass the diode (no protection) and flip S1 again: the board now gets −9 V. The price of protection is the diode's drop, about 0.8 V here, all the time.",
+    "S1 chooses how the 9 V battery is plugged in: B1 the right way around, or B2 backward. Flip S1 and watch the board voltage: D1 blocks, and the board sees almost nothing. Now, with the battery still reversed, close S2 to bypass the diode (no protection): the board gets −9 V. The price of protection is the diode's drop, about 0.8 V here, all the time.",
   width: 15,
   height: 8,
   components: [

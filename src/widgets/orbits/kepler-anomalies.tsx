@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { C, Figure, Label, M, PlayControls, Plot, Readout, Slider, Svg, arcPath, clamp, keplerE, pathFrom, trueFromEccentric, usePlayback } from "../lib";
 import { TAU, wrap } from "./_orbitsa-geom";
 import { ellipseAtE, fitBox, sweptSector } from "./_orbits1-plane";
@@ -8,6 +8,8 @@ const H = 330;
 /** Seconds of animation per orbit. */
 const LOOP = 10;
 const A = 1;
+/** Lettering over thin lines: a rim of the paper's color round the letters interrupts the lines. */
+const OVER_LINES: CSSProperties = { paintOrder: "stroke", stroke: C.surface, strokeWidth: 4, strokeLinejoin: "round" };
 
 /**
  * Newton steps on Kepler's equation from the lesson's starting guess E₀ = M + e sin M, counted until E is
@@ -40,7 +42,8 @@ export default function KeplerAnomalies({ e: e0 = 0.6 }: { e?: number }) {
   const nu = wrap(trueFromEccentric(E, e));
   const steps = newtonSteps(Mrad, e, E);
 
-  const view = useMemo(() => fitBox(-A * (1 + e), A * (1 - e), -A, A, 30, 14, W - 60, H - 28), [e]);
+  // 22 px above and below hold the letters M and E when their points are at the top or bottom of the circle.
+  const view = useMemo(() => fitBox(-A * (1 + e), A * (1 - e), -A, A, 30, 22, W - 60, H - 44), [e]);
   const b = A * Math.sqrt(1 - e * e);
   const cx = view.sx(-A * e);
   const cy = view.sy(0);
@@ -87,10 +90,10 @@ export default function KeplerAnomalies({ e: e0 = 0.6 }: { e?: number }) {
       caption={
         <>
           Press play, or drag the time. The shaded area grows at a steady rate, and so does the mean anomaly{" "}
-          <M>{"M"}</M>: a make-believe satellite going round the dashed circle at constant speed. Kepler's equation turns{" "}
+          <M>{"M"}</M>: a make-believe satellite going around the dashed circle at constant speed. Kepler's equation turns{" "}
           <M>{"M"}</M> into <M>{"E"}</M>, the angle to the circle point directly above or below the real spacecraft, and{" "}
           <M>{"E"}</M> gives the true angle <M>{"\\nu"}</M> at the focus. Raise <M>{"e"}</M> and watch the curve below: <M>{"\\nu"}</M> races through
-          periapsis and barely creeps round apoapsis.
+          periapsis and barely creeps around apoapsis.
         </>
       }
       readouts={
@@ -119,30 +122,28 @@ export default function KeplerAnomalies({ e: e0 = 0.6 }: { e?: number }) {
         <line x1={cx} y1={cy} x2={Mbar.x} y2={Mbar.y} stroke={C.s3} strokeWidth={1.4} strokeDasharray="4 3" />
         {Mrad > 0.02 && <path d={arcPath(cx, cy, 0.17 * R, 0, Mrad)} fill="none" stroke={C.s3} strokeWidth={2} />}
         <circle cx={Mbar.x} cy={Mbar.y} r={4.5} fill={C.s3} />
-        <Label x={Mbar.x + 12 * Math.cos(Mrad) - tagM * Math.sin(Mrad)} y={Mbar.y - 12 * Math.sin(Mrad) - tagM * Math.cos(Mrad)} color={C.s3} size={12} bold>M</Label>
 
         {/* E: centre → circle point above the spacecraft */}
         <line x1={cx} y1={cy} x2={Q.x} y2={Q.y} stroke={C.s4} strokeWidth={1.6} />
         {E > 0.02 && <path d={arcPath(cx, cy, 0.27 * R, 0, E)} fill="none" stroke={C.s4} strokeWidth={2} />}
         <line x1={Q.x} y1={Q.y} x2={Q.x} y2={cy} stroke={C.s4} strokeWidth={1} strokeDasharray="2 3" />
         <circle cx={Q.x} cy={Q.y} r={4} fill={C.surface} stroke={C.s4} strokeWidth={2} />
-        <Label x={Q.x + 12 * Math.cos(E) + tagM * Math.sin(E)} y={Q.y - 12 * Math.sin(E) + tagM * Math.cos(E)} color={C.s4} size={12} bold>E</Label>
 
         {/* ν: focus → spacecraft */}
         <line x1={fx0} y1={cy} x2={P.x} y2={P.y} stroke={C.accent2} strokeWidth={1.8} />
         {nu > 0.02 && <path d={arcPath(fx0, cy, 0.12 * R, 0, nu)} fill="none" stroke={C.accent2} strokeWidth={2} />}
         <circle cx={fx0} cy={cy} r={5} fill={C.s2} />
-        {/* On a long ellipse the focus is close to periapsis, where the letters gather: label it on its other side. */}
-        <Label x={e < 0.62 ? fx0 + 4 : fx0 - 4} y={cy + 14} anchor={e < 0.62 ? "start" : "end"} size={11} color={C.muted}>focus</Label>
-        {e > 0.08 && (
-          <>
-            <circle cx={cx} cy={cy} r={2.5} fill={C.muted} />
-            <Label x={cx - 4} y={cy + 14} anchor="end" size={11} color={C.muted}>center</Label>
-          </>
-        )}
+        {e > 0.08 && <circle cx={cx} cy={cy} r={2.5} fill={C.muted} />}
         <circle cx={P.x} cy={P.y} r={6} fill={C.accent2} stroke={C.surface} strokeWidth={2} />
-        <Label x={P.x - 14 * nOut.x - 11 * Math.sin(E)} y={P.y - 14 * nOut.y - 11 * Math.cos(E)} color={C.accent2} size={12} bold>ν</Label>
-        <Label x={view.sx(A * (1 - e)) + 24} y={cy} anchor="start" size={11} color={C.muted}>periapsis</Label>
+        <g style={OVER_LINES}>
+          <Label x={Mbar.x + 12 * Math.cos(Mrad) - tagM * Math.sin(Mrad)} y={Mbar.y - 12 * Math.sin(Mrad) - tagM * Math.cos(Mrad)} color={C.s3} size={12} bold>M</Label>
+          <Label x={Q.x + 12 * Math.cos(E) + tagM * Math.sin(E)} y={Q.y - 12 * Math.sin(E) + tagM * Math.cos(E)} color={C.s4} size={12} bold>E</Label>
+          {/* On a long ellipse the focus is close to periapsis, where the letters gather: label it on its other side. */}
+          <Label x={e < 0.62 ? fx0 + 4 : fx0 - 4} y={cy + 14} anchor={e < 0.62 ? "start" : "end"} size={11} color={C.muted}>focus</Label>
+          {e > 0.08 && <Label x={cx - 4} y={cy + 14} anchor="end" size={11} color={C.muted}>center</Label>}
+          <Label x={P.x - 14 * nOut.x - 11 * Math.sin(E)} y={P.y - 14 * nOut.y - 11 * Math.cos(E)} color={C.accent2} size={12} bold>ν</Label>
+          <Label x={view.sx(A * (1 - e)) + 24} y={cy} anchor="start" size={11} color={C.muted}>periapsis</Label>
+        </g>
         <Label x={W - 12} y={H - 10} anchor="end" size={11} color={C.faint}>b/a = {b.toFixed(3)}</Label>
       </Svg>
       <Plot

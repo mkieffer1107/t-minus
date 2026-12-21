@@ -54,8 +54,8 @@ export function uartFrame(byte: number): Frame {
   for (let i = 0; i < 8; i++) changes.push([2 + i, bitOf(byte, i)]);
   changes.push([10, 1]);
   const slots: Slot[] = [
-    { t0: 0, t1: 1, label: "idle", desc: "Idle: with nothing to send, the line rests high (logic 1)." },
-    { t0: 1, t1: 2, label: "S", bit: 0, desc: "Start bit: the falling edge tells the receiver a byte is coming and starts its bit timer. Most receivers look again half a bit later, to check that the line is still low and the edge wasn't a glitch." },
+    { t0: 0, t1: 1, label: "idle", desc: "With nothing to send, the line rests high (logic 1)." },
+    { t0: 1, t1: 2, label: "start", bit: 0, desc: "The falling edge tells the receiver a byte is coming and starts its bit timer. Most receivers look again half a bit later, to check that the line is still low and the edge wasn't a glitch." },
   ];
   for (let i = 0; i < 8; i++) {
     slots.push({
@@ -63,16 +63,12 @@ export function uartFrame(byte: number): Frame {
       desc: `Data bit ${i}${i === 0 ? " (least significant, sent first)" : i === 7 ? " (most significant, sent last)" : ""} = ${bitOf(byte, i)}. The receiver samples it in the middle of the bit, timed from the start edge.`,
     });
   }
-  slots.push({ t0: 10, t1: 11, label: "P", bit: 1, desc: "Stop bit: the line goes back high for at least one bit, so the next start edge can be seen." });
+  slots.push({ t0: 10, t1: 11, label: "stop", bit: 1, desc: "The line goes back high for at least one bit, so the next start edge can be seen." });
   slots.push({ t0: 11, t1: 12, label: "idle", desc: "Idle again. 10 bit periods carried 8 bits of data: 80% efficiency." });
   return {
     lines: [{ name: "TX → RX", segs: toSegments(changes, 12), samples: [1.5, ...Array.from({ length: 8 }, (_, i) => 2.5 + i), 10.5] }],
     slots,
-    groups: [
-      { t0: 1, t1: 2, label: "start" },
-      { t0: 2, t1: 10, label: "data, LSB first" },
-      { t0: 10, t1: 11, label: "stop" },
-    ],
+    groups: [{ t0: 2, t1: 10, label: "data, LSB first" }],
     t1: 12,
   };
 }

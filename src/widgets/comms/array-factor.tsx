@@ -3,13 +3,26 @@ import { Figure, M, Plot, Readout, Slider, clamp, formatNumber, linspace } from 
 
 const FLOOR = -40;
 
-/** |AF| in dB (0 dB = main-beam peak) for N isotropic elements, spacing d wavelengths, steered to th0 degrees. */
-function afDb(theta: number, n: number, d: number, th0: number): number {
-  const psi = 2 * Math.PI * d * (Math.sin((theta * Math.PI) / 180) - Math.sin((th0 * Math.PI) / 180));
-  const half = psi / 2;
+const sinDeg = (deg: number) => Math.sin((deg * Math.PI) / 180);
+const asinDeg = (u: number) => (Math.asin(clamp(u, -1, 1)) * 180) / Math.PI;
+
+/** |AF| / N for N isotropic elements, spacing d wavelengths, at a distance u = sin θ − sin θ0 from the main beam. */
+function af(u: number, n: number, d: number): number {
+  const half = Math.PI * d * u;
   const s = Math.sin(half);
-  const mag = Math.abs(s) < 1e-9 ? 1 : Math.abs(Math.sin(n * half) / (n * s));
-  return clamp(20 * Math.log10(Math.max(mag, 1e-6)), FLOOR, 0);
+  return Math.abs(s) < 1e-9 ? 1 : Math.abs(Math.sin(n * half) / (n * s));
+}
+
+/** The same in dB (0 dB = main-beam peak) at theta degrees, steered to th0 degrees. */
+function afDb(theta: number, n: number, d: number, th0: number): number {
+  return clamp(20 * Math.log10(Math.max(af(sinDeg(theta) - sinDeg(th0), n, d), 1e-6)), FLOOR, 0);
+}
+
+/** Angles to plot at: an even grid, and every null, which a narrow lobe's grid points would straddle. */
+function angles(n: number, d: number, th0: number): number[] {
+  const nulls: number[] = [];
+  for (let j = Math.ceil((-1 - sinDeg(th0)) * n * d); j <= (1 - sinDeg(th0)) * n * d; j++) nulls.push(asinDeg(sinDeg(th0) + j / (n * d)));
+  return [...linspace(-90, 90, 1441), ...nulls].sort((a, b) => a - b);
 }
 
 /**
@@ -21,30 +34,37 @@ export default function ArrayFactor({ n: n0 = 8, spacing: d0 = 0.5, steer: s0 = 
   const [d, setD] = useState(clamp(d0, 0.25, 2));
   const [th0, setTh0] = useState(clamp(s0, -80, 80));
 
-  const pts = useMemo(() => linspace(-90, 90, 1441).map((t) => [t, afDb(t, n, d, th0)] as [number, number]), [n, d, th0]);
+  const pts = useMemo(() => angles(n, d, th0).map((t) => [t, afDb(t, n, d, th0)] as [number, number]), [n, d, th0]);
 
   // Visible beams: sin(theta) = sin(th0) + m / d, |sin| <= 1.
-  const s0r = Math.sin((th0 * Math.PI) / 180);
+  const s0r = sinDeg(th0);
   const beams: { m: number; th: number }[] = [];
   for (let m = -6; m <= 6; m++) {
     const sv = s0r + m / d;
-    if (Math.abs(sv) <= 1) beams.push({ m, th: (Math.asin(sv) * 180) / Math.PI });
+    if (Math.abs(sv) <= 1) beams.push({ m, th: asinDeg(sv) });
   }
   const grating = beams.filter((b) => b.m !== 0);
 
-  // Half-power width of the main lobe, found on the fine grid.
-  const hpbw = useMemo(() => {
-    const fine = linspace(-90, 90, 3601);
-    const v = fine.map((t) => afDb(t, n, d, th0));
-    let i0 = fine.findIndex((t) => t >= th0);
-    if (i0 < 0) i0 = fine.length - 1;
-    let a = i0;
-    while (a > 0 && v[a] > -3.01) a--;
-    let b = i0;
-    while (b < fine.length - 1 && v[b] > -3.01) b++;
-    // If the −3 dB point lies beyond ±90° the beam spills out of real space: report a lower bound.
-    return { w: fine[b] - fine[a], open: v[a] > -3.01 || v[b] > -3.01 };
-  }, [n, d, th0]);
+  // Half-power width of the main lobe: how far from sin θ0 the response has fallen 3 dB, as an angle on each side.
+  const half = useMemo(() => {
+    let lo = 0;
+    let hi = 1 / (n * d); // the first null
+    for (let i = 0; i < 50; i++) {
+      const u = (lo + hi) / 2;
+      if (af(u, n, d) > Math.SQRT1_2) lo = u;
+      else hi = u;
+    }
+    return lo;
+  }, [n, d]);
+  // If the −3 dB point lies beyond ±90° the beam spills out of real space: report a lower bound.
+  const hpbw = { w: asinDeg(s0r + half) - asinDeg(s0r - half), open: Math.abs(s0r) + half > 1 };
+
+  // A grating lobe whose peak lies just past ±90° is not a beam in real space, but its near side is still in the plot.
+  const past = [-1, 1].filter((side) => { const u = Math.abs(s0r + side / d); return u > 1 && u - 1 < half; });
+  const gratingAt = grating.length
+    ? grating.map((g) => `${formatNumber(g.th, "int")}°`).join(", ")
+    : past.length === 2 ? "just past ±90°" : past.length ? `just past ${past[0] < 0 ? "−" : ""}90°` : "none";
+  const gratingTone = grating.length ? "bad" : past.length ? "warn" : "good";
 
   // Phase step between neighbours, wrapped to (−180°, 180°]: a step of 350° is the same as −10°.
   const beta = 180 - ((((180 - 360 * d * s0r) % 360) + 360) % 360);
@@ -55,17 +75,17 @@ export default function ArrayFactor({ n: n0 = 8, spacing: d0 = 0.5, steer: s0 = 
       caption={
         <>
           The plot is the array&rsquo;s response against angle from broadside, 0 dB at the main beam. Slide the steering angle: no
-          element moves, only the phase step changes. Add elements and the beam narrows. Then widen the spacing. Past half a
-          wavelength a second full-strength beam, a grating lobe, can appear on the other side, and how soon it does depends on
-          how far the beam is steered.
+          element moves, only the phase step changes (it&rsquo;s given between −180° and 180°, since a whole turn changes
+          nothing). Add elements and the beam narrows. Then widen the spacing. Past half a wavelength a second full-strength
+          beam, a grating lobe, can appear on the other side, and how soon it does depends on how far the beam is steered.
         </>
       }
       readouts={
         <>
           <Readout label="Phase step per element" value={formatNumber(beta, "int")} unit="°" tone="accent" />
           <Readout label="Beamwidth (−3 dB)" value={`${hpbw.open ? "> " : ""}${hpbw.w.toFixed(1)}`} unit="°" />
-          <Readout label="Full-strength beams" value={beams.length} tone={grating.length ? "bad" : "good"} />
-          <Readout label="Grating lobes at" value={grating.length ? grating.map((g) => `${formatNumber(g.th, "int")}°`).join(", ") : "none"} tone={grating.length ? "bad" : "good"} />
+          <Readout label="Full-strength beams" value={beams.length} tone={gratingTone} />
+          <Readout label="Grating lobes at" value={gratingAt} tone={gratingTone} />
         </>
       }
       controls={

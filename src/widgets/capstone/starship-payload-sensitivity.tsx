@@ -28,7 +28,8 @@ export default function StarshipPayloadSensitivity({ dry: dry0 = 120, isp: isp0 
 
   const payload = payloadFor(starship(dry, isp), needed);
   const s = split(starship(dry, isp), Math.max(payload, 0));
-  const boosterCost = payload - payloadFor(starship(dry, isp, 260), needed);
+  // One metric ton on the 250 t baseline, as the label says: ten at a time gives a slightly smaller share each.
+  const boosterCost = payload - payloadFor(starship(dry, isp, 251), needed);
 
   const series = useMemo<Series[]>(() => {
     const out: Series[] = [];
@@ -47,7 +48,7 @@ export default function StarshipPayloadSensitivity({ dry: dry0 = 120, isp: isp0 
           Illustrative model built from approximate public figures that keep changing (booster 3,400 t propellant, 250 t dry, about
           220 t kept for its return; ship 1,200 t propellant plus 15 t of landing propellant). The lines are straight with slope
           &minus;1: every metric ton added to the ship removes a metric ton of payload. Compare that with the readout for a metric ton added to the
-          booster. Then try the ship <M>{"I_{sp}"}</M>, and the Δv the ascent needs, which is the least certain input of all.
+          booster. Then try the ship <M>{"I_{sp}"}</M> and the Δv the ascent needs, which is the least certain input of all.
         </>
       }
       readouts={
@@ -55,7 +56,7 @@ export default function StarshipPayloadSensitivity({ dry: dry0 = 120, isp: isp0 
           <Readout label="Payload to orbit" value={payload > 0 ? payload.toFixed(0) : "none: Δv short"} unit={payload > 0 ? "t" : undefined} tone={payload > 0 ? "accent" : "bad"} />
           <Readout label={<>Booster <M>{"\\Delta v"}</M></>} value={formatNumber(s.dv1, "int")} unit="m/s" />
           <Readout label={<>Ship <M>{"\\Delta v"}</M></>} value={formatNumber(s.dv2, "int")} unit="m/s" />
-          <Readout label="Payload lost per metric ton added to the booster" value={payload > 0 ? boosterCost / 10 : "—"} unit={payload > 0 ? "t" : undefined} sig={2} />
+          <Readout label="Payload lost per metric ton added to the booster" value={payload > 0 ? boosterCost : "—"} unit={payload > 0 ? "t" : undefined} sig={2} />
         </>
       }
       controls={
@@ -80,7 +81,8 @@ export default function StarshipPayloadSensitivity({ dry: dry0 = 120, isp: isp0 
         x={{ label: "Ship dry mass (t)", domain: [DRY_MIN, DRY_MAX] }}
         y={{ label: "Payload to orbit (t)", domain: [0, 260] }}
         series={series}
-        markers={payload > 0 ? [{ x: dry, y: payload, label: `${Math.round(payload)} t` }] : []}
+        // No label: it would lie on the line above or on the dot's own, and the first readout gives the payload.
+        markers={payload > 0 ? [{ x: dry, y: payload }] : []}
       />
     </Figure>
   );

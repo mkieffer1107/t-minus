@@ -25,7 +25,8 @@ export function clampPosition(support: Support, a: number): number {
   return support === "simple" ? Math.min(0.97, Math.max(0.03, a)) : Math.min(1, Math.max(0.03, a));
 }
 
-export function beamCurves(support: Support, load: LoadKind, aIn: number, n = 160): BeamCurves {
+/** The grid of 1/200 puts a point at every load position of the slider (steps of 0.01), so the peak under the load is exact. */
+export function beamCurves(support: Support, load: LoadKind, aIn: number, n = 200): BeamCurves {
   const a = clampPosition(support, aIn);
   const b = 1 - a;
   const x: number[] = [];
