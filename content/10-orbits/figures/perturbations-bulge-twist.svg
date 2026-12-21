@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310">
-  <title>Side view of the Earth, its flattening exaggerated, with an orbit inclined to the equator. At the orbit's northernmost point the bulge pulls the satellite down toward the equatorial plane, and at its southernmost point it pulls it up. The two pulls try to twist the orbit into the equator. The orbit's angular momentum vector h, perpendicular to the orbit plane, does not tip over; it swings slowly round the Earth's spin axis on a cone, keeping its tilt, so the line of nodes turns westward.</title>
+  <title>Side view of the Earth, its flattening exaggerated, with an orbit inclined to the equator. At the orbit's northernmost point the bulge pulls the satellite down toward the equatorial plane, and at its southernmost point it pulls it up. The two pulls try to twist the orbit into the equator. The orbit's angular momentum vector h, perpendicular to the orbit plane, does not tip over; it swings slowly around the Earth's spin axis on a cone, keeping its tilt, so the line of nodes turns westward.</title>
   <defs>
     <marker id="j2t-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="j2t-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
@@ -31,6 +31,6 @@
   <line x1="300" y1="180" x2="214.6" y2="57.6" class="ink" marker-end="url(#j2t-ah)"/>
   <text x="204" y="56" text-anchor="end" class="sym">h</text>
   <path d="M219.2,52.2 L229,49.2 L239.2,47.1" class="ink c1" marker-end="url(#j2t-ah1)"/>
-  <text x="396" y="46" class="t1">h swings round the spin axis,</text>
+  <text x="396" y="46" class="t1">h swings around the spin axis,</text>
   <text x="396" y="61" class="t1">so the node moves west</text>
 </svg>

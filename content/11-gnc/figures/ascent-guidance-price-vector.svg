@@ -21,8 +21,8 @@
   <line x1="110" y1="200" x2="408" y2="220" class="thin" marker-end="url(#agpv-ah)"/>
   <circle cx="410" cy="220" r="3" class="solid"/>
   <text x="422" y="224" class="sym">t<tspan dy="3" font-size="9">4</tspan></text>
-  <path d="M180,200 A70,70 0 0 0 176.4,177.9" class="thin c1"/>
-  <text x="188" y="192" class="sym t1">θ</text>
+  <path d="M215,200 A105,105 0 0 0 209.6,166.8" class="thin c1"/>
+  <text x="221" y="189.5" class="sym t1">θ</text>
   <circle cx="110" cy="200" r="3" class="solid"/>
   <line x1="110" y1="258" x2="410" y2="258" class="thin" marker-start="url(#agpv-ah)" marker-end="url(#agpv-ah)"/>
   <text x="260" y="252" text-anchor="middle"><tspan font-style="italic">λ</tspan><tspan dy="3" font-size="9">u</tspan><tspan dy="-3">: worth of horizontal speed, constant</tspan></text>

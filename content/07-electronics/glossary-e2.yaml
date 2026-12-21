@@ -45,11 +45,11 @@
   aka: [tau = RC]
   kind: equation
   short: |
-    $\tau = RC$, the time an RC circuit takes to cover 63 % of the way to its final voltage. After about $5\tau$ it has essentially arrived (99.3 %).
+    $\tau = RC$, the time an RC circuit takes to cover 63% of the way to its final voltage. After about $5\tau$ it has essentially arrived (99.3%).
   long: |
     $$\tau = RC$$
 
-    Ohms times farads is seconds, and kilohms times microfarads is milliseconds. A larger $R$ admits less current and a larger $C$ needs more charge per volt; only the product matters. The remaining gap shrinks by a factor $e$ every $\tau$, leaving 36.8 % after $\tau$, 13.5 % after $2\tau$, 0.7 % after $5\tau$. To reach a fraction $f$ of the way takes $t = \tau\ln\frac{1}{1-f}$. The corner of the matching RC filter is $f_c = 1/(2\pi\tau)$.
+    Ohms times farads is seconds, and kilohms times microfarads is milliseconds. A larger $R$ admits less current and a larger $C$ needs more charge per volt; only the product matters. The remaining gap shrinks by a factor $e$ every $\tau$, leaving 36.8% after $\tau$, 13.5% after $2\tau$, 0.7% after $5\tau$. To reach a fraction $f$ of the way takes $t = \tau\ln\frac{1}{1-f}$. The corner of the matching RC filter is $f_c = 1/(2\pi\tau)$.
   see: [time-constant, rc-circuit, cutoff-frequency]
 
 - id: decoupling-capacitor
@@ -69,7 +69,7 @@
   short: |
     A polarized capacitor with a large capacitance for its size (µF to mF), used for bulk storage and smoothing. Connected backward it can overheat, vent or burst.
   long: |
-    Aluminum electrolytics use a very thin oxide layer as the insulator, which gives a large capacitance in a small can. In exchange they are **polarized** (the stripe on the case marks the negative lead, which is also usually the shorter one), and they have a wide tolerance (often ±20 %), noticeable series resistance and a limited life at high temperature. The voltage rating should be comfortably above the working voltage. Tantalum capacitors are also polarized and fail badly when reversed or overstressed.
+    Aluminum electrolytics use a very thin oxide layer as the insulator, which gives a large capacitance in a small can. In exchange they are **polarized** (the stripe on the case marks the negative lead, which is also usually the shorter one), and they have a wide tolerance (often ±20%), noticeable series resistance and a limited life at high temperature. The voltage rating should be comfortably above the working voltage. Tantalum capacitors are polarized too, but on a tantalum chip the bar marks the *positive* end. They fail badly when reversed or overstressed.
   see: [capacitor, component-tolerance]
 
 - id: inductor
@@ -188,7 +188,7 @@
 
     $$H(j\omega) = \frac{1}{1 + j\omega RC}, \qquad |H| = \frac{1}{\sqrt{1 + (f/f_c)^2}}, \qquad \angle H = -\arctan\frac{f}{f_c}$$
 
-    Below $f_c$ the gain is about 1 (0 dB); at $f_c$ it is $1/\sqrt2$ (−3 dB) with −45° of phase; above $f_c$ it falls at 20 dB per decade, approaching 90° of lag. Low-pass filters are used for anti-aliasing before an ADC, for smoothing PWM and for removing sensor noise, always at the price of delay.
+    Below $f_c$ the gain is about 1 (0 dB); at $f_c$ it is $1/\sqrt2$ (−3 dB) with −45° of phase; above $f_c$ it falls at 20 dB per decade, and the phase lag approaches 90°. Low-pass filters are used for anti-aliasing before an ADC, for smoothing PWM and for removing sensor noise, always at the price of delay.
   see: [high-pass-filter, cutoff-frequency, bode-plot]
 
 - id: high-pass-filter
@@ -261,7 +261,7 @@
 
     $$\Delta V_{pp} \approx \frac{V\,D(1-D)\,T}{RC}$$
 
-    which is largest at 50 % duty. A larger $RC$ reduces the ripple in proportion, but it also slows, in the same proportion, the output's response to a change of duty. Raising the PWM frequency reduces the ripple without slowing the response, and a second filter stage reduces it much more than a larger single stage does.
+    which is largest at 50% duty. A larger $RC$ reduces the ripple in proportion, but it also slows, in the same proportion, the output's response to a change of duty. Raising the PWM frequency reduces the ripple without slowing the response, and a second filter stage reduces it much more than a larger single stage does.
   see: [low-pass-filter, pulse-width-modulation, duty-cycle]
 
 - id: component-tolerance
@@ -269,7 +269,7 @@
   aka: [tolerance]
   kind: term
   short: |
-    The allowed deviation of a part's actual value from its marked value, such as ±5 % for a resistor or ±20 % for an electrolytic capacitor. It is the main reason a measured circuit never matches the calculation exactly.
+    The allowed deviation of a part's actual value from its marked value, such as ±5% for a resistor or ±20% for an electrolytic capacitor. It is the main reason a measured circuit never matches the calculation exactly.
   long: |
-    Typical tolerances are ±5 % for carbon-film resistors and ±1 % for metal-film; ±5 to 20 % for ceramic capacitors, some types of which also lose capacitance with applied voltage and temperature; and ±20 % or wider for electrolytics. A quantity that depends on a product, such as $\tau = RC$, can in the worst case be off by roughly the sum of the percentage tolerances. A circuit should be designed to work anywhere in the tolerance band, and when measurement and prediction disagree, the first thing to check is whether the difference lies inside the band.
+    Typical tolerances are ±5% for carbon-film resistors and ±1% for metal-film; ±5 to 20% for ceramic capacitors, some types of which also lose capacitance with applied voltage and temperature; and ±20% or wider for electrolytics. A quantity that depends on a product, such as $\tau = RC$, can in the worst case be off by roughly the sum of the percentage tolerances. A circuit should be designed to work anywhere in the tolerance band, and when measurement and prediction disagree, the first thing to check is whether the difference lies inside the band.
   see: [rc-time-constant, electrolytic-capacitor]

@@ -23,7 +23,7 @@ terms:
 notes: "Restoring or diverging aero moment = N (x_cp − x_cg) with x measured aft from the nose. CP as the C_Nα-weighted mean of component positions (Barrowman for the model-rocket figure; the figure's model is illustrative). Model rocket rule 1-2 calibers. CG moves as propellant drains (direction depends on tank layout). Falcon-class numbers are order-of-magnitude assumptions, stated as such. Widget cp-cg-stability."
 ---
 
-Before a model rocket flies for the first time, its builder often does something that looks a bit silly. They tie a string around the rocket at the point where it balances, with the motor installed, and swing it in a circle over their head. If it goes round nose first, like an arrow, it's fit to fly. If it tumbles, they add weight to the nose or fit bigger fins and try again.
+Before a model rocket flies for the first time, its builder often does something that looks a bit silly. They tie a string around the rocket at the point where it balances, with the motor installed, and swing it in a circle over their head. If it goes around nose first, like an arrow, it's fit to fly. If it tumbles, they add weight to the nose or fit bigger fins and try again.
 
 A Falcon 9 would fail that test on paper. It has no big fins at the tail, and for much of its climb its center of pressure lies ahead of its center of gravity, which we're about to see is exactly the condition for tumbling. It flies perfectly well all the same, and so do plenty of other large launchers. What the big rocket has and the model doesn't is a flight computer. To see why that's enough, we first have to find out what the string test is testing.
 
@@ -40,7 +40,7 @@ Now, where does this force push? Strictly, everywhere. It's pressure, spread ove
 So we have a sideways force pushing at the CP, and a body that, flying free, rotates about its CG. Which way the force turns the rocket depends on which of the two points is in front.
 
 :::think
-A dart has a heavy metal tip and light feathers at the back. Picture it flying nose first, and then getting knocked a little sideways, so the air comes at it at a small angle. Which is nearer the tip, the CG or the CP? Which way does the sideways force turn the dart? Then do it again for a dart built the wrong way round, with its weight in the tail.
+A dart has a heavy metal tip and light feathers at the back. Picture it flying nose first, and then getting knocked a little sideways, so the air comes at it at a small angle. Which is nearer the tip, the CG or the CP? Which way does the sideways force turn the dart? Then do it again for a dart built the wrong way around, with its weight in the tail.
 
 ---
 
@@ -53,7 +53,7 @@ Put the weight in the tail and the CG moves behind the CP. Now the same force pu
 
 The figure shows the two cases side by side. Notice that the force is the same size in both. All that differs is where it pushes relative to the CG.
 
-::figure[The sideways force N on two rockets at the same angle of attack. On the left the center of pressure is behind the center of gravity, which is what fins at the tail arrange, and the force pushes the tail and swings the nose back into the wind. On the right the center of pressure is ahead, and the same force pushes the nose further out.]{src="figures/rocket-stability-cp-cg.svg" alt="Two rockets flying at the same small angle of attack, with the relative wind arriving from ahead. Left: the center of pressure is behind the center of gravity, so the sideways force pushes the tail and turns the nose back toward the wind; the moment is restoring. Right: the center of pressure is ahead of the center of gravity, so the same force pushes the nose further away from the wind; the moment is overturning."}
+::figure[The sideways force N on two rockets at the same angle of attack. On the left the center of pressure is behind the center of gravity, which is what fins at the tail arrange, and the force pushes the tail and swings the nose back into the wind. On the right the center of pressure is ahead, and the same force pushes the nose further out.]{src="figures/rocket-stability-cp-cg.svg" alt="Two rockets flying at the same small angle of attack, with the relative wind arriving from ahead. Left: the center of pressure is behind the center of gravity, so the sideways force pushes the tail and turns the nose back toward the wind; the moment is restoring. Right: the center of pressure is ahead of the center of gravity, so the same force pushes the nose further away from the wind; the moment is diverging."}
 
 Let's put a number on the turning effect. A moment is a force times its lever arm, and the lever arm is the distance from the pivot, here the CG, to the line the force acts along. Our force points across the body, so that distance runs along the axis, and it's simply how far apart the CP and the CG are.
 
@@ -61,7 +61,7 @@ We need a way of saying where things are along the rocket, and the custom is to 
 
 $$M = N\,(x_{cp} - x_{cg}) = C_{N\alpha}\,q\,A\,(x_{cp} - x_{cg})\,\alpha$$
 
-Say it back in words. The moment is proportional to the angle, so the further the nose strays the harder it's pulled back, like a spring. How stiff the spring is depends on three things: the dynamic pressure, the size of the vehicle, and the distance between the CP and the CG. And look at what happens when $q = 0$. The moment is zero. A rocket that isn't moving through the air gets no aerodynamic moment of any kind, helpful or not, and we'll need that fact twice before the lesson is over.
+Say it back in words. The moment is proportional to the angle, so the further the nose strays the harder it's pulled back, like a spring. How stiff the spring is depends on the dynamic pressure, the size and shape of the vehicle, and the distance between the CP and the CG. And look at what happens when $q = 0$. The moment is zero. A rocket that isn't moving through the air gets no aerodynamic moment of any kind, helpful or not, and we'll need that fact twice before the lesson is over.
 
 One more piece of custom. Rockets are long and thin, and people who work on them quote distances along the body in units of the body's diameter $d$. One diameter is called a [[caliber]]. The distance from the CG back to the CP, counted in calibers, is the number everybody asks for first, and it's called the [[static-margin]].
 
@@ -84,16 +84,16 @@ derived:
   margin: (xcp - xcg) / d
 prompts:
   - |
-    A model rocket of body diameter ${{d}}\,\text{cm}$ has its center of pressure ${{xcp}}\,\text{cm}$ from the nose tip and its center of gravity ${{xcg:4}}\,\text{cm}$ from the nose tip. What is its static margin in calibers?
+    A model rocket of body diameter ${{d}}\,\text{cm}$ has its center of pressure ${{xcp}}\,\text{cm}$ from the nose tip and its center of gravity ${{xcg}}\,\text{cm}$ from the nose tip. What is its static margin in calibers?
   - |
-    Find the static margin, in calibers, of a ${{d}}\,\text{cm}$-diameter rocket with $x_{cp} = {{xcp}}\,\text{cm}$ and $x_{cg} = {{xcg:4}}\,\text{cm}$, both measured from the nose.
+    Find the static margin, in calibers, of a ${{d}}\,\text{cm}$-diameter rocket with $x_{cp} = {{xcp}}\,\text{cm}$ and $x_{cg} = {{xcg}}\,\text{cm}$, both measured from the nose.
 answer: margin
 unit: calibers
 hint: The static margin is the distance from the CG back to the CP, divided by the body diameter.
 solution: |
   Subtract the CG's position from the CP's to get the distance between them, and divide by the diameter to turn it into calibers:
 
-  $$\text{SM} = \frac{x_{cp} - x_{cg}}{d} = \frac{ {{xcp}} - {{xcg:4}} }{ {{d}} } = {{margin:3}}\text{ calibers}$$
+  $$\text{SM} = \frac{x_{cp} - x_{cg}}{d} = \frac{ {{xcp}} - {{xcg}} }{ {{d}} } = {{margin}}\text{ calibers}$$
 
   It's positive. The CP is behind the CG, so the moment is restoring.
 ```
@@ -151,7 +151,7 @@ Before calculating, guess where the CP will be. The fins have 9 of the 11 units 
 
 $$x_{cp} = \frac{2 \times 7 + 9 \times 62}{2 + 9} = \frac{14 + 558}{11} = 52\,\text{cm}$$
 
-That's 10 cm ahead of the fins and 45 cm behind the nose, so the nose has hardly pulled it forward at all.
+That's 10 cm ahead of where the fins push and 45 cm behind where the nose does, so the nose has pulled it forward only a little.
 
 The CG is at 43 cm, which is ahead of 52, so we already know the rocket is stable. The margin tells us by how much. Take the distance between the two and divide by the diameter:
 
@@ -177,9 +177,9 @@ hint: Take the average of the two positions, weighted by their normal-force slop
 solution: |
   The CP is the average of the two positions, each weighted by its part's $C_{N\alpha}$. The body tube has no weight in it at all.
 
-  $$x_{cp} = \frac{\sum C_{N\alpha,i}\,x_i}{\sum C_{N\alpha,i}} = \frac{2 \times {{xn}} + {{Cf}} \times {{xf}}}{2 + {{Cf}}} = {{xcp:4}}\,\text{cm}$$
+  $$x_{cp} = \frac{\sum C_{N\alpha,i}\,x_i}{\sum C_{N\alpha,i}} = \frac{2 \times {{xn}} + {{Cf}} \times {{xf}}}{2 + {{Cf}}} = {{xcp}}\,\text{cm}$$
 
-  The fins carry most of the normal force, so the CP ends up close to them.
+  The fins carry most of the normal force, so the CP ends up nearer to them than to the nose.
 ```
 
 ## A center of gravity that moves
@@ -203,18 +203,18 @@ derived:
   xt: xcp - 1.5 * d
   mb: M * (xcg - xt) / (xt - 5)
 prompt: |
-  A model rocket of mass ${{M}}\,\text{g}$ has a diameter of $5\,\text{cm}$, a center of pressure $52\,\text{cm}$ from the nose and a center of gravity ${{xcg:4}}\,\text{cm}$ from the nose, so its static margin is only ${{sm0}}$ caliber. You want 1.5 calibers. How much ballast do you have to add, if it goes in the nose at $5\,\text{cm}$ from the tip? Give the answer in grams. (Ignore the small change in the CP.)
+  A model rocket of mass ${{M}}\,\text{g}$ has a diameter of $5\,\text{cm}$, a center of pressure $52\,\text{cm}$ from the nose and a center of gravity ${{xcg}}\,\text{cm}$ from the nose, so its static margin is only ${{sm0}}$ caliber. You want 1.5 calibers. How much ballast do you have to add, if it goes in the nose at $5\,\text{cm}$ from the tip? Give the answer in grams. (Ignore the small change in the CP.)
 answer: mb
 unit: g
 hints:
   - First find the CG position that gives a margin of 1.5 calibers.
   - The new CG is the mass-weighted average of two things, the old rocket at its old CG and the ballast at 5 cm.
 solution: |
-  Start from where the CG has to end up. A margin of 1.5 calibers on a 5 cm body is 7.5 cm, so the CG has to sit that far ahead of the CP, at $x_t = 52 - 1.5 \times 5 = {{xt:4}}\,\text{cm}$.
+  Start from where the CG has to end up. A margin of 1.5 calibers on a 5 cm body is 7.5 cm, so the CG has to sit that far ahead of the CP, at $x_t = 52 - 1.5 \times 5 = {{xt}}\,\text{cm}$.
 
   Now add a ballast mass $m_b$ at $5\,\text{cm}$. The new CG is the mass-weighted average of the old rocket, of mass $m$, at $x_{cg}$ and the ballast at 5 cm, and we want it to equal $x_t$. Multiply both sides by $m + m_b$, collect the terms in $m_b$ on one side, and solve:
 
-  $$x_t = \frac{m\,x_{cg} + m_b \times 5}{m + m_b} \quad\Longrightarrow\quad m_b = m\,\frac{x_{cg} - x_t}{x_t - 5} = {{M}}\times\frac{ {{xcg:4}} - {{xt:4}} }{ {{xt:4}} - 5 } = {{mb:3}}\,\text{g}$$
+  $$x_t = \frac{m\,x_{cg} + m_b \times 5}{m + m_b} \quad\Longrightarrow\quad m_b = m\,\frac{x_{cg} - x_t}{x_t - 5} = {{M}}\times\frac{ {{xcg}} - {{xt}} }{ {{xt}} - 5 } = {{mb:3}}\,\text{g}$$
 ```
 
 ## Too much stability, and weathercocking
@@ -233,11 +233,11 @@ I should also say what "static" is hiding. A positive margin tells us the rocket
 
 ## Why a large launcher can be unstable
 
-Now for the big rocket that fails the string test. A tall, thin launcher gets most of its sideways force from the nose region and the body, so its CP is well forward. Its CG is pulled the other way, toward the heavy engines and propellant at the back. For much of the ascent, then, the CP is ahead of the CG and the static margin is *negative*.
+Now for the big rocket that fails the string test. A tall, thin launcher gets most of its sideways force from the nose region, so its CP is well forward. Its CG is pulled the other way, toward the heavy engines and propellant at the back. For much of the ascent, then, the CP is ahead of the CG and the static margin is *negative*.
 
 Some rockets fix this with fins. The first stage of the Saturn V carried four. The Falcon 9 has none at its tail (the grid fins near the top of its first stage stay folded on the way up, and are there for the trip back).
 
-So how does it fly? I'd ask two things of it. How big is the moment trying to turn it over, compared with what the engines can do about it? And if nobody did anything, how fast would it go over?
+So how does it fly? I'd ask two things about it. How big is the moment trying to turn it over, compared with what the engines can do about it? And if nobody did anything, how fast would it go over?
 
 :::example[How unstable is a Falcon-class launcher?]
 At Max-Q a launcher of 3.66 m diameter flies at $q = 30\,\text{kPa}$ and meets a 3° angle of attack. Suppose, as an illustrative assumption, that its CP is 15 m ahead of the CG. What gimbal angle cancels the aerodynamic moment, and how fast does the instability grow if the controller does nothing?
@@ -254,9 +254,9 @@ We'll need a few more numbers, and I'll say plainly that these are order-of-magn
 
 Start with the size of the sideways force, $N = C_{N\alpha}\,\alpha\,q\,A$. A 3.66 m circle has an area $A = 10.5\,\text{m}^2$. Take $C_{N\alpha} = 2.5$, and put the angle in radians, $\alpha = 3^\circ = 0.052\,\text{rad}$:
 
-$$N = 2.5 \times 0.052 \times 30{,}000 \times 10.5 = 41\,\text{kN}$$
+$$N = 2.5 \times 0.052 \times 30{,}000 \times 10.5 \approx 41{,}000\,\text{N} = 41\,\text{kN}$$
 
-It pushes 15 m ahead of the CG, so the moment trying to turn the vehicle over is $41\,\text{kN} \times 15\,\text{m} = 0.62\,\text{MN·m}$.
+It pushes 15 m ahead of the CG, so the moment trying to turn the vehicle over is $41\,\text{kN} \times 15\,\text{m} = 615\,\text{kN·m}$, about $0.62\,\text{MN·m}$.
 
 Now, what can the engines do about that? The engines are on a gimbal, a mount that lets them swivel. If the thrust $F$ is swung through a small angle $\delta$, a piece of it, $F\sin\delta \approx F\,\delta$, points across the vehicle, and it pushes at a distance $\ell$ behind the CG. That's a moment $F\,\ell\,\delta$. Set it equal to the aerodynamic moment and solve for $\delta$:
 
@@ -266,7 +266,7 @@ A fifth of a degree. Engine gimbals can swing through several degrees, so this i
 
 So the engines can easily hold it. The other question is how much time they have. Suppose the controller did nothing. Per radian of angle, the overturning moment is
 
-$$k = C_{N\alpha}\,q\,A\,\Delta x = 2.5 \times 30{,}000 \times 10.5 \times 15 = 1.2\times10^7\,\text{N·m/rad}$$
+$$\begin{aligned} k &= C_{N\alpha}\,q\,A\,\Delta x \\ &= 2.5 \times 30{,}000 \times 10.5 \times 15 \\ &= 1.2\times10^7\,\text{N·m/rad} \end{aligned}$$
 
 where $\Delta x$ is the 15 m between the CP and the CG. Call the vehicle's pitch angle $\theta$. Over a few seconds a fast vehicle's velocity hardly changes direction, so if the body pitches by some amount, the angle of attack changes by the same amount, and $\ddot\theta = \ddot\alpha$. Newton's second law for rotation says torque is moment of inertia times angular acceleration (it's $\tau = I\alpha$ in the [lesson on rotation](lesson:rotational-dynamics), but $\alpha$ is taken here, so I'll write the angular acceleration as $\ddot\theta$). The torque is $k\,\alpha$, and so
 
@@ -280,7 +280,7 @@ $$\lambda = \sqrt{\frac{k}{I}} = \sqrt{\frac{1.2\times10^7}{1.5\times10^8}} = 0.
 
 (The negative root, $e^{-\lambda t}$, is a solution too, but it dies away, and the growing one is what's left.) An angle growing as $e^{\lambda t}$ doubles when $e^{\lambda t} = 2$, which is after $t = \ln 2/\lambda \approx 2.5\,\text{s}$.
 
-So the instability is real, and it's slow. A flight computer goes round its control loop dozens of times a second. It sees the angle start to grow and answers with a fifth of a degree of gimbal, long before anything has had time to happen. I wouldn't want a human pilot to do that by hand for the whole ascent, but for a computer it's light work.
+So the instability is real, and it's slow. A flight computer goes around its control loop dozens of times a second. It sees the angle start to grow and answers with a fifth of a degree of gimbal, long before anything has had time to happen. I wouldn't want a human pilot to do that by hand for the whole ascent, but for a computer it's light work.
 :::
 
 ```problem
@@ -298,6 +298,9 @@ derived:
   A: pi * d^2 / 4
   N: 2 * rad(alpha) * q * 1000 * A
   Mom: N * dx / 1e6
+  arad: rad(alpha)
+  NkN: N / 1000
+  Mnm: N * dx
   drad: N * dx / (F * 1e6 * l)
   delta: deg(drad)
 require: delta < 1
@@ -309,15 +312,15 @@ hints:
   - The aerodynamic moment is $N\,\Delta x$, with $N = C_{N\alpha}\,\alpha\,q\,A$. Put $\alpha$ in radians.
   - For a small gimbal angle $\delta$, the thrust gives a moment $F\,\ell\,\delta$.
 solution: |
-  First the sideways force. The reference area is the body's cross-section, $A = \pi \times {{d}}^2/4 = {{A:3}}\,\text{m}^2$, and $\alpha = {{alpha}}^\circ$ has to go in as radians. The force pushes $\Delta x = {{dx}}\,\text{m}$ from the CG, which gives the moment:
+  First the aerodynamic moment. The angle has to go in as radians, $\alpha = {{alpha}}^\circ = {{arad:5}}\,\text{rad}$, and the reference area is the body's cross-section, $A = \pi \times {{d}}^2/4 = {{A:5}}\,\text{m}^2$. The sideways force $N = 2\,\alpha\,q\,A$ pushes $\Delta x = {{dx}}\,\text{m}$ from the CG, so with $q$ in pascals the moment is
 
-  $$N = 2\,\alpha\,q\,A = {{N:3}}\,\text{N}, \qquad M_{aero} = N\,\Delta x = {{Mom:4}}\,\text{MN·m}$$
+  $$\begin{aligned} M_{aero} &= N\,\Delta x = 2\,\alpha\,q\,A\,\Delta x \\ &= 2 \times {{arad:5}} \times {{q}}{,}000 \\ &\quad \times {{A:5}} \times {{dx}} \\ &\approx {{Mnm:4}}\,\text{N·m} \end{aligned}$$
 
-  The gimbaled thrust has to supply an equal moment the other way, $F\,\ell\,\delta = M_{aero}$. Solve for $\delta$ and convert the result from radians to degrees:
+  The gimbaled thrust has to supply an equal moment the other way, $F\,\ell\,\delta = M_{aero}$. Solve for $\delta$, which comes out in radians, and multiply by $180^\circ/\pi$ to turn it into degrees:
 
-  $$\delta = \frac{M_{aero}}{F\,\ell} = \frac{ {{Mom:4}}\times10^6 }{ {{F}}\times10^6 \times {{l}} } = {{drad:3}}\,\text{rad} = {{delta:3}}^\circ$$
+  $$\begin{aligned} \delta &= \frac{M_{aero}}{F\,\ell} = \frac{ {{Mnm:4}} }{ {{F}}\times10^6 \times {{l}} } \times \frac{180^\circ}{\pi} \\[4pt] &\approx {{delta:3}}^\circ \end{aligned}$$
 
-  It's a fraction of a degree, because the thrust is so much bigger than the aerodynamic force.
+  It's a fraction of a degree, because the thrust is so much bigger than the aerodynamic force, which is about ${{NkN:2}}\,\text{kN}$ here.
 ```
 
 ```problem
@@ -341,22 +344,22 @@ hints:
   - Find $k = C_{N\alpha}\,q\,A\,\Delta x$.
   - Try $e^{\lambda t}$ in $\ddot\alpha = (k/I)\,\alpha$. It works if $\lambda = \sqrt{k/I}$, and that's the growing solution.
 solution: |
-  The overturning moment per radian is the normal-force slope times $q\,A$ times the distance between the CP and the CG. The cross-section is $A = {{A:4}}\,\text{m}^2$, so
+  The overturning moment per radian is the normal-force slope times $q\,A$ times the distance between the CP and the CG. The cross-section is $A = \pi d^2/4$, so
 
-  $$k = C_{N\alpha}\,q\,A\,\Delta x = 2 \times {{q}}{,}000 \times {{A:4}} \times {{dx}} = {{k:3}}\,\text{N·m/rad}$$
+  $$k = C_{N\alpha}\,q\,A\,\Delta x = 2 \times {{q}}{,}000 \times \frac{\pi \times {{d}}^2}{4} \times {{dx}} = {{k:e4}}\,\text{N·m/rad}$$
 
   Putting $e^{\lambda t}$ into $I\ddot\alpha = k\,\alpha$ gives $\lambda^2 = k/I$. The angle then doubles when $e^{\lambda t} = 2$, that is after $\ln 2/\lambda$:
 
-  $$\lambda = \sqrt{\frac{k}{I}} = \sqrt{\frac{ {{k:3}} }{ {{I8}}\times10^8 }} = {{lam:3}}\,\text{s}^{-1}, \qquad t_{double} = \frac{\ln 2}{\lambda} = {{t2:3}}\,\text{s}$$
+  $$\lambda = \sqrt{\frac{k}{I}} = \sqrt{\frac{ {{k:e4}} }{ {{I8}}\times10^8 }} \approx {{lam:4}}\,\text{s}^{-1}, \qquad t_{double} = \frac{\ln 2}{\lambda} \approx {{t2:3}}\,\text{s}$$
 
-  That's slow for a flight computer, which goes round its control loop dozens of times a second.
+  That's slow for a flight computer, which goes around its control loop dozens of times a second.
 ```
 
 ## Fins or a computer
 
 So there are two ways to make a rocket fly straight.
 
-Fins give [[passive-stability]]. They need no power and no computer. What they cost is mass, drag and weathercocking, and their margin only exists once the vehicle is moving.
+Fins give [[passive-stability]]. They need no power and no computer. What they cost is mass, drag and weathercocking, and their margin only counts once the vehicle is moving.
 
 Gimbaled thrust with feedback gives active stability. It costs a sensor, a computer and an engine that can swivel. But a launch vehicle carries all three anyway, because it has to steer to orbit.
 
@@ -370,7 +373,7 @@ type: self
 level: 2
 prompts:
   - |
-    A model rocket has large fins; a Falcon 9 has none. In four or five sentences, say why each choice makes sense.
+    A model rocket has large fins at its tail; a Falcon 9 has none there. In four or five sentences, say why each choice makes sense.
   - |
     A friend says: "An orbital rocket that is aerodynamically unstable is badly designed." Reply in four or five sentences.
 rubric:

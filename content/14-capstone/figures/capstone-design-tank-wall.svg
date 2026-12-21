@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270">
-  <title>Left: half of a cylindrical tank wall, hatched, cut along a diameter of length 2r. Pressure arrows p push outward on the inside. At each cut a force sigma t L pulls downward. The balance reads p times 2rL equals 2 sigma t L, so t equals p r over sigma. Right: the whole cylindrical tank, of length L and diameter 2r, with volume V equal to pi r squared L; its wall mass is 2 pi r L times t times rho_w, which equals 2 p V rho_w over sigma.</title>
+  <title>Left: half of a cylindrical tank wall, hatched, cut along a diameter of length 2r. Pressure arrows p push outward on the inside. At each cut a force sigma t L pulls downward. The balance reads p times 2rL equals 2 sigma t L, so t equals p r over sigma. Right: the whole cylindrical tank, of length L and diameter 2r, with volume V equal to pi r squared L; its wall mass is 2 pi r L times t times the metal's density, which equals 2 p V times that density over sigma.</title>
   <defs>
     <marker id="hp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="hp-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>

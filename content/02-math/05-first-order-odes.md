@@ -124,9 +124,9 @@ derived:
   ang: cmd * (1 - exp(-k))
 prompts:
   - |
-    A gimbal actuator behaves as $\tau\dot\theta = \theta_c - \theta$ with $\tau = {{tau}}\,\text{s}$. At $t = 0$ the nozzle is at $0^\circ$ and a step command of ${{cmd}}^\circ$ arrives. What is the nozzle angle at $t = {{t:3}}\,\text{s}$?
+    A gimbal actuator behaves as $\tau\dot\theta = \theta_c - \theta$ with $\tau = {{tau}}\,\text{s}$. At $t = 0$ the nozzle is at $0^\circ$ and a step command of ${{cmd}}^\circ$ arrives. What is the nozzle angle at $t = {{t}}\,\text{s}$?
   - |
-    A nozzle sits at $0^\circ$ and is commanded to ${{cmd}}^\circ$. Its actuator lags behind the command with a time constant of ${{tau}}\,\text{s}$. What is the angle ${{t:3}}\,\text{s}$ later?
+    A nozzle sits at $0^\circ$ and is commanded to ${{cmd}}^\circ$. Its actuator lags behind the command with a time constant of ${{tau}}\,\text{s}$. What is the angle ${{t}}\,\text{s}$ later?
 answer: ang
 unit: °
 hints:
@@ -134,9 +134,9 @@ hints:
 solution: |
   The nozzle is heading for the commanded angle, so the steady state is ${{cmd}}^\circ$, and it starts from $0$. With $x_0 = 0$ the solution becomes $x_{ss}(1 - e^{-t/\tau})$:
 
-  $$\theta = {{cmd}}\left(1 - e^{-t/\tau}\right) = {{cmd}}\left(1 - e^{-{{t:3}}/{{tau}}}\right) = {{cmd}}\,(1 - e^{-{{k}}}) = {{ang:4}}^\circ$$
+  $$\theta = {{cmd}}\left(1 - e^{-t/\tau}\right) = {{cmd}}\left(1 - e^{-{{t}}/{{tau}}}\right) = {{cmd}}\,(1 - e^{-{{k}}}) = {{ang:4}}^\circ$$
 
-  Notice that $t$ is exactly ${{k}}$ time constants, so the nozzle has covered a fraction $1 - e^{-{{k}}}$ of the way.
+  Notice that $t/\tau$ is exactly ${{k}}$, so the nozzle has covered a fraction $1 - e^{-{{k}}}$ of the way.
 ```
 
 ```problem
@@ -172,7 +172,7 @@ We've seen that one time constant leaves $e^{-1}$, about 37%, of the gap, so 63%
 
 The time constant can also be seen on the graph, at the very start. Put $x = x_0$ into the equation $\dot x = (x_{ss} - x)/\tau$ and you get the initial slope, $(x_{ss} - x_0)/\tau$. Suppose the system kept going at that first rate in a straight line. To cross the whole gap $x_{ss} - x_0$ at a rate of $(x_{ss} - x_0)/\tau$ takes exactly one $\tau$. So the tangent at the start points at the steady state and would get there in one time constant. The real curve doesn't keep that pace, because it slows as the gap closes, and that's why it has only covered 63% when the straight line would have arrived. (The line is the dashed one in the interactive figure of the last section.)
 
-Often we want the question the other way round: how long until a fraction $f$ of the gap is covered? The fraction covered is $1 - e^{-t/\tau}$, so we set that equal to $f$ and solve for $t$. Move things around so the exponential is alone, $e^{-t/\tau} = 1 - f$, which says the fraction still remaining is $1 - f$. Take the natural logarithm of both sides, $-t/\tau = \ln(1 - f)$, and multiply by $-\tau$:
+Often we want the question the other way around: how long until a fraction $f$ of the gap is covered? The fraction covered is $1 - e^{-t/\tau}$, so we set that equal to $f$ and solve for $t$. Move things around so the exponential is alone, $e^{-t/\tau} = 1 - f$, which says the fraction still remaining is $1 - f$. Take the natural logarithm of both sides, $-t/\tau = \ln(1 - f)$, and multiply by $-\tau$:
 
 $$t_f = -\tau\ln(1 - f)$$
 
@@ -230,18 +230,18 @@ derived:
   xss: F / k
   x: xss * (1 - exp(-t / tau))
 prompt: |
-  A system obeys ${{c}}\,\dot x + {{k}}\,x = {{F}}$ with $x(0) = 0$, time in seconds. What is $x$ at $t = {{t}}\,\text{s}$?
+  A system obeys $c\,\dot x + k\,x = F$ with $c = {{c}}$, $k = {{k}}$ and $F = {{F}}$, time in seconds, and starts from $x(0) = 0$. What is $x$ at $t = {{t}}\,\text{s}$?
 answer: x
 hints:
   - Divide through by the coefficient of $x$, so the equation reads $\tau\dot x + x = x_{ss}$, and read off $\tau$ and $x_{ss}$.
 solution: |
-  First get the equation into the standard form, by dividing through by ${{k}}$ so that $x$ has a coefficient of 1:
+  First get the equation into the standard form, by dividing through by $k$ so that $x$ has a coefficient of 1:
 
-  $$\frac{ {{c}} }{ {{k}} }\dot x + x = \frac{ {{F}} }{ {{k}} }$$
+  $$\frac ck\,\dot x + x = \frac Fk$$
 
-  Now $\tau$ is whatever multiplies $\dot x$, ${{tau:3}}\,\text{s}$, and the steady state is the right-hand side, $x_{ss} = {{xss:4}}$. Starting from zero,
+  Now $\tau$ is whatever multiplies $\dot x$, ${{c}}/{{k}} = {{tau}}\,\text{s}$, and the steady state is the right-hand side, $x_{ss} = {{F}}/{{k}} = {{xss}}$. Starting from zero,
 
-  $$x(t) = x_{ss}\left(1 - e^{-t/\tau}\right) = {{xss:4}}\left(1 - e^{-{{t}}/{{tau:3}}}\right) = {{x:4}}$$
+  $$x(t) = x_{ss}\left(1 - e^{-t/\tau}\right) = {{xss}}\left(1 - e^{-{{t}}/{{tau}}}\right) = {{x:4}}$$
 ```
 
 ```problem
@@ -334,7 +334,7 @@ Look down the $\tau$ column. In every row it's the size of the store divided by 
 
 ::figure[Three stores with a leak. In each the store fills or empties through a leak whose flow is proportional to the gap from equilibrium, and the time constant is the size of the store divided by the conductance of the leak.]{src="figures/first-order-odes-stores.svg" alt="Three systems that obey the same first-order equation, side by side. A hot part loses heat to the air around it; a capacitor charges from a source through a resistor; a body falls against a drag force proportional to its speed. Under each, the store (heat capacity, capacitance, mass), the leak (heat-transfer conductance, electrical conductance, drag coefficient) and the time constant, store divided by leak."}
 
-The drag row is the model behind terminal velocity. You don't need to solve anything to get the terminal speed: set $\dot v = 0$, so that $mg = bv$, and it's $v_{ss} = mg/b$. That row hides an approximation, though. At the speeds a rocket flies, drag grows as $v^2$ and not as $v$, so a linear drag law is only right near one particular speed. [Linearizing](lesson:approximations) the drag about that speed makes the problem first order again, and the time constant you get belongs to small changes around it.
+The drag row is the model behind terminal velocity. You don't need to solve anything to get the terminal speed: set $\dot v = 0$, so that $mg = bv$, and it's $v_{ss} = mg/b$. That row hides an approximation, though. At the speeds a rocket flies, drag grows as $v^2$ and not as $v$, so a linear drag law is only right near one particular speed. [Linearizing](lesson:approximations) the drag about that speed puts the problem back into this form, and the time constant you get belongs to small changes around it.
 
 ```problem
 id: thrust-buildup
@@ -399,13 +399,13 @@ $$\sqrt{h} = \sqrt{h_0} - \frac{a}{A}\sqrt{\frac g2}\;t$$
 So the tank empties in a finite time. Set $\sqrt h = 0$ and solve for $t$: $t_\text{empty} = \sqrt{h_0}\,\big/\,\big[(a/A)\sqrt{g/2}\big] = (A/a)\sqrt{2h_0/g}$. The exponential never quite arrives, and the difference is all in the outflow. It goes as $\sqrt h$, so near the bottom, where $h$ is small, it doesn't fall off as fast as $h$ does, and the tank finishes. An outflow proportional to $h$ itself would have given an exponential, the level dawdling toward zero forever.
 
 :::think
-A pressurized propellant tank vents gas through a small orifice. For small pressure differences the flow is roughly proportional to the pressure excess $p - p_a$, and the gas volume of the tank acts as the store. How will the pressure excess change with time, and how could you double its time constant?
+A pressurized propellant tank leaks gas through a fine crack in a seal. In a passage that narrow the flow is slow and viscous, and it's roughly proportional to the pressure excess $p - p_a$. The gas volume of the tank acts as the store. How will the pressure excess change with time, and how could you double its time constant?
 
 ---
 
-An outflow proportional to the excess is exactly our case, so $p - p_a$ dies away as $e^{-t/\tau}$. The time constant is the store over the leak: it goes up in proportion to the tank's volume and down in proportion to how easily gas flows through the orifice. So doubling the volume would double $\tau$, and so would halving the orifice's flow capacity.
+An outflow proportional to the excess is exactly our case, so $p - p_a$ dies away as $e^{-t/\tau}$. The time constant is the store over the leak: it goes up in proportion to the tank's volume and down in proportion to how easily gas flows through the crack. So doubling the volume would double $\tau$, and so would halving the crack's flow capacity.
 
-This only holds for small departures from ambient pressure. When the tank pressure is high enough, the flow through the orifice chokes, and then it isn't proportional to $p - p_a$ at all.
+This only holds for a fine leak and a small excess. Through an open hole the gas would leave as the water did, at a rate that goes as $\sqrt{p - p_a}$, and the excess would be gone in a finite time.
 :::
 
 ## Inputs that change with time
@@ -414,7 +414,7 @@ So far the place $x$ was heading for stayed put. Real inputs move. A sensor migh
 
 $$\dot x + a\,x = f(t) \qquad (a = 1/\tau)$$
 
-We can't separate this any more, because $f(t)$ sits there mixing time in with $x$. But there's a trick that always works for it, the [[integrating-factor|integrating factor]]. The idea is to multiply both sides by something that turns the left side into the derivative of a single thing. That something is $\mu = e^{at}$:
+We can't separate this anymore, because $f(t)$ sits there mixing time in with $x$. But there's a trick that always works for it, the [[integrating-factor|integrating factor]]. The idea is to multiply both sides by something that turns the left side into the derivative of a single thing. That something is $\mu = e^{at}$:
 
 $$e^{at}\dot x + a\,e^{at}x = e^{at}f(t)$$
 
@@ -480,7 +480,7 @@ derived:
   rt: r * tau
   err: r * tau * (1 - exp(-k))
 prompt: |
-  A sensor with $\tau = {{tau}}\,\text{s}$ reads $0$ at $t = 0$ in a gas whose temperature is $u = rt$ with $r = {{r}}\,\text{K/s}$. At $t = {{t:3}}\,\text{s}$, by how many kelvin is the reading below the true gas temperature?
+  A sensor with $\tau = {{tau}}\,\text{s}$ reads $0$ at $t = 0$ in a gas whose temperature is $u = rt$ with $r = {{r}}\,\text{K/s}$. At $t = {{t}}\,\text{s}$, by how many kelvin is the reading below the true gas temperature?
 answer: err
 unit: K
 hints:
@@ -491,7 +491,7 @@ solution: |
 
   $$u - x = rt - r(t - \tau) - r\tau e^{-t/\tau} = r\tau\left(1 - e^{-t/\tau}\right)$$
 
-  At $t = {{t:3}}\,\text{s}$, which is ${{k}}\tau$, the exponential is $e^{-{{k}}}$. The limiting error is $r\tau = {{r}}\times{{tau}} = {{rt:3}}\,\text{K}$, and multiplying by $(1 - e^{-{{k}}})$ gives ${{err:4}}\,\text{K}$.
+  At $t = {{t}}\,\text{s}$ we have $t/\tau = {{k}}$, so the exponential is $e^{-{{k}}}$. The limiting error is $r\tau = {{r}}\times{{tau}} = {{rt}}\,\text{K}$, and multiplying by $(1 - e^{-{{k}}})$ gives ${{err:4}}\,\text{K}$.
 
   So the error starts at zero and grows toward $r\tau$ as the transient dies away.
 ```

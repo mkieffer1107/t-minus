@@ -49,7 +49,7 @@ $$\int_0^T x(t)\sin(2\pi k f_0 t)\,dt = b_k\,\frac{T}{2}$$
 
 Multiply both sides by $2/T$ and we have $b_k$. The cosines go the same way.
 
-$$b_k = \frac{2}{T}\int_0^T x(t)\sin(2\pi k f_0 t)\,dt, \qquad a_k = \frac{2}{T}\int_0^T x(t)\cos(2\pi k f_0 t)\,dt$$
+$$\begin{aligned} b_k &= \frac{2}{T}\int_0^T x(t)\sin(2\pi k f_0 t)\,dt \\ a_k &= \frac{2}{T}\int_0^T x(t)\cos(2\pi k f_0 t)\,dt \end{aligned}$$
 
 The constant is easier still. Every sinusoid averages to zero over a period, so $a_0$ is just the average value of the signal.
 
@@ -88,7 +88,7 @@ The even harmonics have dropped out too, and I wouldn't have guessed that before
 :::key[The square wave]
 $$x(t) = \frac{4A}{\pi}\left[\sin\omega_0 t + \tfrac13\sin 3\omega_0 t + \tfrac15\sin 5\omega_0 t + \cdots\right]$$
 
-Harmonic $k$ has amplitude $4A/(\pi k)$. The fundamental has amplitude $1.27A$, and the harmonics decrease only as $1/k$.
+Each odd harmonic $k$ has amplitude $4A/(\pi k)$. The fundamental has amplitude $1.27A$, and the harmonics decrease only as $1/k$.
 :::
 
 Here $\omega_0 = 2\pi f_0$ is the fundamental as an angular frequency. Look at that $1.27A$. The fundamental is *taller* than the square wave it's part of, which seems wrong until you look at what the other terms do at the middle of the flat top. That's a quarter of the way through the period, where $\omega_0 t = \pi/2$. There the fundamental is at its peak, $+1$, the third harmonic is at $\sin(3\pi/2) = -1$, the fifth is back at $+1$, and so on, alternating. So the series at that instant is
@@ -116,7 +116,7 @@ derived:
   amp: 4 * A / (pi * k)
 prompts:
   - |
-    A square wave switches back and forth between $+{{A}}\,\text{V}$ and $-{{A}}\,\text{V}$. What's the amplitude of its harmonic number ${{k}}$, the one at ${{k}}$ times the fundamental frequency?
+    A square wave switches back and forth between $+{{A}}\,\text{V}$ and $-{{A}}\,\text{V}$. What's the amplitude of its harmonic number ${{k}}$, counting the fundamental as number 1?
   - |
     A clock signal is a square wave with a peak amplitude of ${{A}}\,\text{V}$. What's the peak amplitude, in volts, of its harmonic number ${{k}}$?
 answer: amp
@@ -151,11 +151,11 @@ prompt: |
 answer: pct
 unit: "%"
 hints:
-  - A sinusoid of amplitude $b$ has power $b^2/2$, so odd harmonic $k$ has $\tfrac12(4A/\pi k)^2$. The whole wave has power $A^2$.
+  - A sinusoid of amplitude $b$ has power $b^2/2$, so odd harmonic $k$ has $\tfrac12\big(4A/(\pi k)\big)^2$. The whole wave has power $A^2$.
 solution: |
   A sinusoid of amplitude $b$ has a mean square of $b^2/2$, so the power in harmonic $k$ is $\frac{1}{2}\left(\frac{4A}{\pi k}\right)^2 = \frac{8A^2}{\pi^2 k^2}$. The powers of the harmonics just add, and only the odd ones are there, so we sum over the odd $k$ up to ${{K}}$ and divide by the whole wave's power, $A^2$:
 
-  $$\frac{P}{A^2} = \frac{8}{\pi^2}\left(1 + \dots\right) = \frac{8}{\pi^2}\times{{s:4}} = {{pct:4}}\,\%$$
+  $$\frac{P}{A^2} = \frac{8}{\pi^2}\left(1 + \dots\right) = \frac{8}{\pi^2}\times{{s}} = {{pct:3}}\,\%$$
 
   Here the bracket is $\sum 1/k^2 = 1 + 1/9 + 1/25 + \dots$, carried up to $k={{K}}$. Notice how quickly the power piles up. The shape of the edges is much slower to arrive, because it's the high harmonics that make them.
 ```
@@ -232,9 +232,9 @@ When a pyrotechnic device fires to separate two stages, the structure nearby get
 
 The pulse is 1 between $-w/2$ and $w/2$ and zero everywhere else, so the integral only runs over that stretch, and all that's left inside it is the exponential:
 
-$$X(f) = \int_{-w/2}^{w/2} e^{-j2\pi f t}\,dt = \frac{e^{j\pi f w} - e^{-j\pi f w}}{j2\pi f} = w\,\frac{\sin(\pi f w)}{\pi f w}$$
+$$\begin{aligned} X(f) &= \int_{-w/2}^{w/2} e^{-j2\pi f t}\,dt = \frac{e^{j\pi f w} - e^{-j\pi f w}}{j2\pi f} \\ &= w\,\frac{\sin(\pi f w)}{\pi f w} \end{aligned}$$
 
-There are two steps in that line. The integral of $e^{-j2\pi f t}$ is the same exponential divided by $-j2\pi f$, and putting in the two limits (with the minus sign used to swap their order) gives the middle expression. Then Euler's formula turns the difference of exponentials into a sine, $e^{j\theta} - e^{-j\theta} = 2j\sin\theta$ with $\theta = \pi f w$, which leaves $\sin(\pi f w)/(\pi f)$. Multiplying top and bottom by $w$ puts it in the last form, and $\sin(u)/u$ has a shape worth knowing: it's 1 at $u = 0$ and falls away in shrinking ripples on either side.
+There are two steps in that. The integral of $e^{-j2\pi f t}$ is the same exponential divided by $-j2\pi f$, and putting in the two limits (with the minus sign used to swap their order) gives the middle expression. Then Euler's formula turns the difference of exponentials into a sine, $e^{j\theta} - e^{-j\theta} = 2j\sin\theta$ with $\theta = \pi f w$, which leaves $\sin(\pi f w)/(\pi f)$. Multiplying top and bottom by $w$ puts it in the last form, and $\sin(u)/u$ has a shape worth knowing: it's 1 at $u = 0$ and falls away in shrinking ripples on either side.
 
 Let's read it. At $f = 0$ the fraction is 1 and $X = w$, which is the area of the pulse. As $f$ goes up the spectrum falls, and it first hits zero when $\pi f w = \pi$, that is at $f = 1/w$. At that frequency exactly one cycle of the sinusoid fits inside the pulse, and its positive and negative halves cancel in the integral.
 
@@ -242,7 +242,7 @@ Now make the pulse narrower. A whole cycle only fits inside it at a higher frequ
 
 Is that special to rectangles? It isn't, and showing it takes one substitution. Take any signal $x(t)$ and squeeze it in time by a factor $a$, which means replacing it with $x(at)$: for $a = 2$, everything happens twice as fast. Its transform is $\int x(at)\,e^{-j2\pi f t}\,dt$. Put $u = at$, so $t = u/a$ and $dt = du/a$, and
 
-$$\int_{-\infty}^{\infty} x(at)\,e^{-j2\pi f t}\,dt = \frac1a\int_{-\infty}^{\infty} x(u)\,e^{-j2\pi (f/a) u}\,du = \frac1a\,X\!\Big(\frac fa\Big)$$
+$$\begin{aligned} \int_{-\infty}^{\infty} x(at)\,e^{-j2\pi f t}\,dt &= \frac1a\int_{-\infty}^{\infty} x(u)\,e^{-j2\pi (f/a) u}\,du \\ &= \frac1a\,X\!\Big(\frac fa\Big) \end{aligned}$$
 
 The squeezed signal's spectrum is the old one evaluated at $f/a$, so whatever used to be at 1 kHz is now at $a$ kHz. The spectrum has been stretched by the same factor the signal was squeezed by. That means a width in time multiplied by a width in frequency doesn't change when we squeeze. It's a pure number, set by the shape of the signal and by what exactly we choose to call "width".
 
@@ -275,7 +275,7 @@ unit: kHz
 hints:
   - The first null is at $1/w$. If you leave $w$ in milliseconds, $1/w$ comes out in kHz.
 solution: |
-  The spectrum of a rectangular pulse first drops to zero at the frequency whose cycle just fits inside the pulse, $1/w = 1/{{w}}\,\text{ms} = {{fnull:3}}\,\text{kHz}$ (one over a millisecond is a kilohertz). The rule asks for twice that, which is ${{bw:3}}\,\text{kHz}$.
+  The spectrum of a rectangular pulse first drops to zero at the frequency whose cycle just fits inside the pulse, $1/w = 1/{{w}}\,\text{ms} = {{fnull:3}}\,\text{kHz}$ (one over a millisecond is a kilohertz). The rule asks for twice that, $2/{{w}} = {{bw:3}}\,\text{kHz}$.
 ```
 
 ## Filtering as shaping the spectrum
@@ -290,7 +290,7 @@ Try some values. Well below the cutoff $f_c$ the ratio $f/f_c$ is small, the squ
 
 Now send a square wave through. Its fundamental and low harmonics pass almost untouched, and the high harmonics, the ones that made the corners, are cut down. So the edges round off into the exponential curves of the [first-order response](lesson:first-order-odes). Send noise through instead and its fast fluctuations are removed while the slow ones stay. Rounding an edge and smoothing noise are the same operation, done to two different spectra.
 
-This matters when you design one. You might want a filter with a low cutoff, to take out as much noise as possible, that also responds quickly to a sudden change in the signal. You can't have both. With $f_c = 1/(2\pi\tau)$, a low cutoff *is* a long time constant. A narrow passband and a slow response are one property looked at two ways, and that's the trade of the last section again: narrow in frequency, long in time.
+This matters when you design a filter. You might want one with a low cutoff, to take out as much noise as possible, that also responds quickly to a sudden change in the signal. You can't have both. With $f_c = 1/(2\pi\tau)$, a low cutoff *is* a long time constant. A narrow passband and a slow response are one property looked at two ways, and that's the trade of the last section again: narrow in frequency, long in time.
 
 ```problem
 id: lowpass-harmonic
@@ -313,11 +313,11 @@ hints:
   - Start with the harmonic going in. Its frequency is $k f_0$ and its amplitude is $4A/(\pi k)$.
   - Then multiply by the filter's gain at that frequency, $1/\sqrt{1 + (f/f_c)^2}$.
 solution: |
-  The filter treats each harmonic on its own, so we only need to follow this one. Harmonic ${{k}}$ is at ${{k}}\times{{f0}} = {{fk}}\,\text{Hz}$, and it goes in with amplitude $4A/\pi k = {{amp_in:4}}\,\text{V}$.
+  The filter treats each harmonic on its own, so we only need to follow this one. Harmonic ${{k}}$ is at ${{k}}\times{{f0}} = {{fk}}\,\text{Hz}$, and it goes in with amplitude $4A/(\pi k) = {{amp_in:4}}\,\text{V}$.
 
   The filter's gain at that frequency is $1/\sqrt{1+(f/f_c)^2} = 1/\sqrt{1+({{fk}}/{{fc}})^2} = {{gain:4}}$.
 
-  So it comes out with amplitude ${{amp_in:4}}\times{{gain:4}} = {{amp_out:3}}\,\text{V}$.
+  So it comes out with amplitude ${{amp_in:4}}\times{{gain:4}} \approx {{amp_out:3}}\,\text{V}$.
 ```
 
 ```problem

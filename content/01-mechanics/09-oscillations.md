@@ -34,7 +34,7 @@ $$F = -kx$$
 
 with $k = U''(0)$ playing the part of a spring's stiffness. Put that into Newton's second law and we get the equation of [[simple-harmonic-motion]]:
 
-$$m\ddot x = -kx \quad\Longrightarrow\quad \ddot x = -\omega_n^2\,x,\qquad \omega_n = \sqrt{\frac{k}{m}}$$
+$$m\ddot x = -kx \;\Longrightarrow\; \ddot x = -\omega_n^2\,x,\quad \omega_n = \sqrt{\frac{k}{m}}$$
 
 You can see that square root coming before you solve anything. The only quantities in the problem are $k$, in N/m (which is kg/s²), and $m$, in kg, and the only frequency, something in 1/s, you can make from them is $\sqrt{k/m}$ times a pure number. To find the number, try $x = A\cos\omega t$. Differentiating twice gives $\ddot x = -\omega^2 x$, which matches $m\ddot x = -kx$ when $\omega^2 = k/m$. So the number is 1, and the general solution is a sinusoid,
 
@@ -72,7 +72,7 @@ hint: |
 solution: |
   The stiffness and the mass give the natural frequency in radians per second, and dividing by $2\pi$ (one cycle is $2\pi$ radians) turns that into hertz:
 
-  $$\omega_n = \sqrt{\frac{k}{m}} = \sqrt{\frac{ {{k}} }{ {{m}} }} = {{w:6}}\,\text{rad/s}\qquad f_n = \frac{\omega_n}{2\pi} = {{f:4}}\,\text{Hz}$$
+  $$\omega_n = \sqrt{\frac{k}{m}} = \sqrt{\frac{ {{k}} }{ {{m}} }} = {{w:4}}\,\text{rad/s}\qquad f_n = \frac{\omega_n}{2\pi} \approx {{f:3}}\,\text{Hz}$$
 ```
 
 ## Pendulums and sloshing propellant
@@ -113,9 +113,9 @@ So in a deep tank, set the tanh to 1 and we're left with $\omega_n^2 = 1.841\,g_
 
 $$L \approx \frac{R}{1.841} \approx 0.54R$$
 
-Let's put in a real size. A tank $3.66\,\text{m}$ in diameter has $R = 1.83\,\text{m}$, so $L \approx 0.99\,\text{m}$, and at $1\,g_0$
+Let's put in a real size. A tank $3.66\,\text{m}$ in diameter has $R = 1.83\,\text{m}$, so $L = 1.83/1.841 \approx 0.994\,\text{m}$, and at $1\,g_0$
 
-$$f_n = \frac{1}{2\pi}\sqrt{\frac{9.807}{0.99}} \approx \frac{3.14}{2\pi} \approx 0.5\,\text{Hz}$$
+$$f_n = \frac{1}{2\pi}\sqrt{\frac{9.807}{0.994}} \approx \frac{3.14}{2\pi} \approx 0.5\,\text{Hz}$$
 
 About 0.5 Hz is slow, and that's the trouble: it's in the same range as the bandwidth of a launch vehicle's autopilot, the frequencies it responds to. So stage designers fit **baffles**, ring-shaped plates inside the tank, which get in the liquid's way and add damping.
 
@@ -151,6 +151,7 @@ params:
 derived:
   k: 1.841
   arg: k * h / R
+  depth: tanh(arg)
   w2: k * n * g0 / R * tanh(arg)
   f: sqrt(w2) / (2 * pi)
 prompt: |
@@ -158,9 +159,9 @@ prompt: |
 answer: f
 unit: Hz
 solution: |
-  Start with the depth correction, since it's a single number: $\tanh(1.841\times{{h}}/{{R}}) = \tanh({{arg:4}})$. Then put it and $g_\text{eff} = n g_0$ into the formula:
+  Start with the depth correction, since it's a single number: $\tanh(1.841\times{{h}}/{{R}}) = \tanh({{arg:4}}) \approx {{depth:4}}$. Then put it and $g_\text{eff} = n g_0$ into the formula:
 
-  $$\omega_n^2 = \frac{1.841\,({{n}})(9.80665)}{ {{R}} }\tanh(\cdot) = {{w2:4}}\,\text{s}^{-2}\quad\Rightarrow\quad f = {{f:3}}\,\text{Hz}$$
+  $$\omega_n^2 = \frac{1.841\,({{n}})(9.80665)}{ {{R}} }\times{{depth:4}} \approx {{w2:4}}\,\text{s}^{-2}\quad\Rightarrow\quad f = {{f:3}}\,\text{Hz}$$
 
   The last step takes the square root to get $\omega_n$ in rad/s and divides by $2\pi$ for hertz.
 ```
@@ -225,11 +226,11 @@ hints:
 solution: |
   Over one cycle the decaying envelope multiplies the amplitude by
 
-  $$e^{-2\pi({{z}})/\sqrt{1-{{z}}^2}} = {{per:6}}$$
+  $$e^{-2\pi({{z}})/\sqrt{1-{{z}}^2}} = {{per:5}}$$
 
   Every cycle does the same, so after ${{N}}$ cycles that factor has been applied ${{N}}$ times:
 
-  $$({{per:6}})^{ {{N}} } = {{left:3}}\,\%$$
+  $$({{per:5}})^{ {{N}} } \approx {{left:3}}\,\%$$
 
   of the initial amplitude is left.
 ```
@@ -374,7 +375,7 @@ solution: |
 ```
 
 :::recap
-- A linear restoring force gives simple harmonic motion at $\omega_n = \sqrt{k/m}$, independent of the amplitude. A pendulum has $\omega_n = \sqrt{g/L}$, and slosh frequencies scale with the effective gravity.
+- A linear restoring force gives simple harmonic motion at $\omega_n = \sqrt{k/m}$, independent of the amplitude. A pendulum has $\omega_n = \sqrt{g/L}$, and slosh frequencies go as the square root of the effective gravity.
 - The damping ratio $\zeta = c/(2\sqrt{km})$ sets the rate of decay; structures typically have $\zeta$ between about $0.005$ and $0.05$.
 - Driven at $\omega_n$, the amplitude is $Q = 1/(2\zeta)$ times the static deflection. Far above $\omega_n$ the response is small.
 - Slosh and pogo are resonances within the vehicle, and they are controlled by damping and by separating frequencies.

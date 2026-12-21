@@ -8,7 +8,7 @@
   long: |
     For a vertical climb at constant acceleration $a$ through $\rho = \rho_0 e^{-h/H}$, Max-Q occurs at $h = H$, with $q_{max} = \rho_0 a H/e$. For any history of acceleration it occurs when $v^2 = 2aH$.
 
-    Vehicles reduce the load by throttling down ([[throttle-bucket]]) and by limiting $q\alpha$ with wind-biased steering ([[load-relief]]).
+    Vehicles reduce the load by throttling down ([[throttle-bucket]]) and by limiting $q\alpha$ with wind-biased steering and [[load-relief]].
   see: [dynamic-pressure, throttle-bucket, q-alpha]
 
 - id: angle-of-attack
@@ -16,7 +16,7 @@
   aka: [alpha, AoA]
   kind: term
   short: |
-    The angle α between a vehicle's axis (body x-axis) and the velocity of the air relative to it. At small angles the sideways aerodynamic force grows in proportion to α.
+    The angle α between a vehicle's axis (body x-axis) and its velocity relative to the air. At small angles the sideways aerodynamic force grows in proportion to α.
   long: |
     A rocket flying exactly nose first has $\alpha = 0$ and no lift. A crosswind $w$ met at speed $v$ gives $\alpha \approx w/v$. The sideways force is $N = C_{N\alpha}\,\alpha\,q\,A$.
   see: [q-alpha, lift-coefficient, static-margin]
@@ -40,7 +40,7 @@
   term: load relief
   kind: method
   short: |
-    Steering a launcher partly into the relative wind, or biasing its steering program with measured winds, to reduce the angle of attack and the q·α load, at the cost of some drift from the planned trajectory.
+    Steering a launcher partly into the relative wind in flight, to reduce the angle of attack and the q·α load, at the cost of some drift from the planned trajectory. It deals with the part of the wind that could not be measured and allowed for before launch.
   see: [q-alpha, max-q]
 
 - id: transonic
@@ -74,13 +74,20 @@
   kind: law
   formula: '\frac{p_2}{p_1} = 1 + \frac{2\gamma}{\gamma+1}\left(M_1^2 - 1\right)'
   short: |
-    A shock standing square to the flow. The flow behind it is always subsonic and has a higher pressure, density and temperature. For air the density ratio across it cannot exceed 6.
+    A shock standing square to the flow. The flow behind it is always subsonic and has a higher pressure, density and temperature. For air, treated as a perfect gas, the density ratio across it cannot exceed 6.
   long: |
-    For a perfect gas with heat-capacity ratio $\gamma$,
+    For a perfect gas with heat-capacity ratio $\gamma$, with 1 ahead of the shock and 2 behind it,
 
-    $$M_2^2 = \frac{(\gamma-1)M_1^2 + 2}{2\gamma M_1^2 - (\gamma-1)}, \quad \frac{p_2}{p_1} = 1 + \frac{2\gamma}{\gamma+1}(M_1^2 - 1), \quad \frac{\rho_2}{\rho_1} = \frac{(\gamma+1)M_1^2}{(\gamma-1)M_1^2 + 2}$$
+    $$
+    \begin{aligned}
+    M_2^2 &= \frac{(\gamma-1)M_1^2 + 2}{2\gamma M_1^2 - (\gamma-1)} \\[6pt]
+    \frac{p_2}{p_1} &= 1 + \frac{2\gamma}{\gamma+1}\left(M_1^2 - 1\right) \\[6pt]
+    \frac{\rho_2}{\rho_1} &= \frac{(\gamma+1)M_1^2}{(\gamma-1)M_1^2 + 2} \\[6pt]
+    \frac{T_2}{T_1} &= \frac{p_2/p_1}{\rho_2/\rho_1}
+    \end{aligned}
+    $$
 
-    and $T_2/T_1 = (p_2/p_1)/(\rho_2/\rho_1)$. The stagnation temperature is unchanged; the stagnation pressure falls.
+    The stagnation temperature is unchanged; the stagnation pressure falls.
   see: [shock-wave, oblique-shock, stagnation-pressure]
 
 - id: oblique-shock
@@ -89,14 +96,14 @@
   short: |
     An inclined shock, at an angle β to the oncoming flow, that turns the flow through a small angle θ. Only the component of velocity normal to it is changed by the shock, so it is much weaker than a normal shock.
   long: |
-    The normal-shock relations are applied to $M_1\sin\beta$. The downstream Mach number is $M_2 = M_{n,2}/\sin(\beta - \theta)$. The wedge angle fixes $\beta$ through $\tan\theta = \dfrac{2\cot\beta\,(M_1^2\sin^2\beta - 1)}{M_1^2(\gamma + \cos 2\beta) + 2}$. Above a maximum turning angle the shock detaches and becomes a [[bow-shock]].
+    The normal-shock relations are applied to the normal component $M_{n,1} = M_1\sin\beta$. They return the normal component behind the shock, $M_{n,2}$, and the downstream Mach number is $M_2 = M_{n,2}/\sin(\beta - \theta)$. The wedge angle fixes $\beta$ through $\tan\theta = \dfrac{2\cot\beta\,(M_1^2\sin^2\beta - 1)}{M_1^2(\gamma + \cos 2\beta) + 2}$. Above a maximum turning angle the shock detaches and becomes a [[bow-shock]].
   see: [normal-shock, bow-shock, expansion-fan]
 
 - id: wave-drag
   term: wave drag
   kind: term
   short: |
-    The part of the drag caused by shock waves, paid for by the entropy they generate. It rises steeply through the transonic range, peaks near Mach 1 to 1.2, and is lower for slender, pointed shapes.
+    The part of the drag caused by shock waves; the work done against it goes into heating the air that passes through them. Its coefficient rises steeply through the transonic range, peaks near Mach 1 to 1.2, and is lower for slender, pointed shapes.
   see: [shock-wave, transonic, drag-coefficient]
 
 - id: bow-shock
@@ -123,7 +130,7 @@
   long: |
     $$x_{cp} = \frac{\sum_i C_{N\alpha,i}\,x_i}{\sum_i C_{N\alpha,i}}$$
 
-    It depends on the Mach number and the angle of attack, so real designs use wind-tunnel and CFD data. Barrowman's estimate for model rockets takes the nose cone as $C_{N\alpha} = 2$ at about 0.47 of its length for an ogive, 0.67 for a cone, and adds the contribution of the fins.
+    It depends on the Mach number and the angle of attack, so real designs use data from wind tunnels and computational fluid dynamics (CFD). Barrowman's estimate for model rockets takes the nose cone as $C_{N\alpha} = 2$ at about 0.47 of its length for an ogive, 0.67 for a cone, and adds the contribution of the fins.
   see: [center-of-gravity, static-margin]
 
 - id: center-of-gravity
@@ -138,11 +145,11 @@
   term: static margin
   kind: equation
   short: |
-    The distance from the center of gravity back to the center of pressure, in calibers. A positive margin means the aerodynamic moment turns the nose back into the airflow; a negative margin means the vehicle is unstable.
+    The distance from the center of gravity back to the center of pressure, in calibers (body diameters). A positive margin means the aerodynamic moment turns the nose back into the airflow; a negative margin means the vehicle is unstable.
   long: |
     $$\text{SM} = \frac{x_{cp} - x_{cg}}{d}$$
 
-    with $x$ measured aft from the nose and $d$ the body diameter. The restoring moment is $C_{N\alpha}\,q\,A\,d\cdot\text{SM}\cdot\alpha$. Hobby rockets aim for roughly 1 to 2 calibers. Large launchers are usually unstable and are held on course by thrust vectoring.
+    Here $x$ is measured aft from the nose and $d$ is the body diameter. The restoring moment is $C_{N\alpha}\,q\,A\,d\cdot\text{SM}\cdot\alpha$. Hobby rockets aim for roughly 1 to 2 calibers. Large launchers are usually unstable and are held on course by thrust vectoring.
   see: [center-of-pressure, center-of-gravity, caliber, passive-stability]
 
 - id: weathercocking
@@ -173,7 +180,7 @@
   short: |
     An ascent in which, after a small initial pitch-over, the thrust is kept along the velocity vector, so that gravity alone bends the path toward the horizontal. It has zero angle of attack and no steering loss.
   long: |
-    With the thrust along the velocity, $v\dot\gamma = -(g - v^2/r)\cos\gamma$, so near the vertical a small tilt $\varepsilon$ grows as $\dot\varepsilon = (g/v)\,\varepsilon$. The rate at which the path bends is inversely proportional to the speed. Real launchers add a pitch program and closed-loop guidance.
+    With the thrust along the velocity, $v\dot\gamma = -(g - v^2/r)\cos\gamma$, where $\gamma$ is the [[flight-path-angle]] and $r$ the distance from the Earth's center. Near the vertical, while the speed is still low, a small tilt $\varepsilon$ grows as $\dot\varepsilon = (g/v)\,\varepsilon$. The faster the vehicle goes, the more slowly its path bends. Real launchers add a pitch program and closed-loop guidance.
   see: [pitch-over, flight-path-angle, pitch-program]
 
 - id: pitch-over
@@ -231,9 +238,9 @@
   long: |
     The Sutton–Graves correlation for air is
 
-    $$\dot q = k\sqrt{\frac{\rho}{r_n}}\,v^3, \qquad k \approx 1.74\times10^{-4}\ \text{(SI: W/m}^2\text{)}$$
+    $$\dot q = k\sqrt{\frac{\rho}{r_n}}\,v^3$$
 
-    with $r_n$ the nose radius. It is an engineering fit, good to some tens of percent, and it excludes the radiative heating that becomes important above about 10 km/s.
+    with $r_n$ the nose radius and $k \approx 1.74\times10^{-4}$ in SI units, which gives $\dot q$ in W/m². It is an engineering fit, good to some tens of percent, and it excludes the radiative heating that becomes important above about 10 km/s.
   see: [blunt-body, heat-load]
 
 - id: entry-corridor
@@ -252,7 +259,7 @@
   long: |
     $$a_{max} = \frac{v_E^2\sin\gamma}{2eH}$$
 
-    It occurs at the density $\rho^* = \beta\sin\gamma/H$ and the speed $0.61\,v_E$. A heavier vehicle feels the same peak, but lower in the atmosphere. The result assumes a straight path, constant $\gamma$ and negligible gravity, and it is least accurate for shallow entries.
+    Here $v_E$ is the speed at entry, $\gamma$ the angle of the path below the horizontal, $H$ the [[scale-height]] and $\beta$ the [[ballistic-coefficient]]. The peak occurs at the density $\rho^* = \beta\sin\gamma/H$ and the speed $0.61\,v_E$. A heavier vehicle feels the same peak, but lower in the atmosphere. The result assumes a straight path, constant $\gamma$ and negligible gravity, and it is least accurate for shallow entries.
   see: [ballistic-coefficient, entry-corridor]
 
 - id: lift-to-drag-ratio
@@ -270,7 +277,7 @@
   short: |
     The heat absorbed per unit area over a whole entry, the integral of the heat flux over time. It determines the thickness of the insulation or ablator.
   long: |
-    For a ballistic entry in the Allen–Eggers model, $Q = k\,v_E^2\sqrt{\pi H\beta/(r_n\sin\gamma)}$. It grows as $\sqrt\beta$, falls as the nose radius increases and, unlike the peak flux, is larger for shallow entries.
+    For a ballistic entry in the Allen–Eggers model, $Q = k\,v_E^2\sqrt{\pi H\beta/(r_n\sin\gamma)}$, with $k$ and $r_n$ as in [[stagnation-point-heating]] and the other symbols as in [[peak-deceleration]]. It grows as $\sqrt\beta$, falls as the nose radius increases and, unlike the peak flux, is larger for shallow entries.
   see: [stagnation-point-heating]
 
 - id: eci-frame
@@ -293,7 +300,7 @@
   term: body frame
   kind: term
   short: |
-    Axes fixed to the vehicle, with the origin at its center of mass and, by convention, x forward, y to the right and z down. Thrust, gimbal angles and the measurements of strapdown sensors are expressed in it.
+    Axes fixed to the vehicle, with the origin at its center of mass and, by convention, x forward, y to the right and z down. Thrust, gimbal angles and the measurements of the sensors bolted to the vehicle are expressed in it.
   see: [local-level-frame, frame-transformation]
 
 - id: local-level-frame
@@ -318,5 +325,5 @@
   short: |
     The re-expression of a vector's components in another frame, using a rotation matrix whose columns are the axes of one frame written in the other. The inverse is the transpose.
   long: |
-    In two dimensions, $\mathbf v_A = R(\theta)\,\mathbf v_B$ with $R(\theta) = \begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}$. ECI and ECEF differ by $R_z(\theta_0 + \omega_E t)$ with $\omega_E = 7.292\times10^{-5}\,\text{rad/s}$.
+    In two dimensions, $\mathbf v_A = R(\theta)\,\mathbf v_B$ with $R(\theta) = \begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}$, where frame $B$ is frame $A$ turned counterclockwise through $\theta$. ECI and ECEF differ by $R_z(\theta_0 + \omega_E t)$ with $\omega_E = 7.292\times10^{-5}\,\text{rad/s}$.
   see: [rotation-matrix, eci-frame, ecef-frame]

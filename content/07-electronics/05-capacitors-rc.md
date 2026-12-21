@@ -115,11 +115,11 @@ hint: A steady ramp has a constant $dv/dt$. Find it, then use $i = C\,dv/dt$.
 solution: |
   The voltage rises steadily, so its slope is the same all the way up, the total rise divided by the time it takes:
 
-  $$\frac{dv}{dt} = \frac{ {{V}}\,\text{V} }{ {{t}}\,\text{ms} } = {{rate:3}}\,\text{V/ms}$$
+  $$\frac{dv}{dt} = \frac{ {{V}}\,\text{V} }{ {{t}}\,\text{ms} } = {{rate}}\,\text{V/ms}$$
 
   Now the capacitor law, with the capacitance in farads and the slope in volts per second:
 
-  $$i = C\,\frac{dv}{dt} = {{C}}\times10^{-6}\,\text{F} \times {{rate:3}}\times10^{3}\,\text{V/s} = {{i:3}}\,\text{mA}$$
+  $$i = C\,\frac{dv}{dt} = {{C}}\times10^{-6}\,\text{F} \times {{rate}}\times10^{3}\,\text{V/s} = {{i:3}}\,\text{mA}$$
 
   That current is constant for as long as the ramp lasts, and it drops to zero the moment the voltage stops changing.
 ```
@@ -141,7 +141,11 @@ $$RC\,\frac{dv}{dt} + v = V_B$$
 :::think
 The [[differential-equation|first-order equation]] from [first-order ODEs](lesson:first-order-odes) was
 
-$$\frac{dx}{dt} = \frac{x_{ss} - x}{\tau}, \qquad\text{with solution}\qquad x(t) = x_{ss} + (x_0 - x_{ss})\,e^{-t/\tau}$$
+$$\frac{dx}{dt} = \frac{x_{ss} - x}{\tau}$$
+
+with the solution
+
+$$x(t) = x_{ss} + (x_0 - x_{ss})\,e^{-t/\tau}$$
 
 Put the loop equation into that form. What are $x_{ss}$ and $\tau$? Then write down $v(t)$ for a capacitor that starts empty.
 
@@ -160,7 +164,7 @@ $$v(t) = V_B\left(1 - e^{-t/RC}\right)$$
 
 So the gap between the capacitor and the battery starts at $V_B$ and dies away as $V_B\,e^{-t/RC}$. The current comes straight from that, because whatever voltage the capacitor doesn't have yet is across the resistor, and Ohm's law gives $i = (V_B - v)/R$. Together:
 
-$$v(t) = V_B\left(1 - e^{-t/RC}\right), \qquad i(t) = \frac{V_B}{R}\,e^{-t/RC}$$
+$$v(t) = V_B\,(1 - e^{-t/RC}), \quad i(t) = \frac{V_B}{R}\,e^{-t/RC}$$
 
 Check them against the picture we started with. At $t = 0$ the exponential is 1, so $v = 0$ and $i = V_B/R$, the largest current there will ever be. As $t$ grows the exponential goes to zero, $v$ settles at $V_B$ and the current dies away, which is the "open circuit at DC" of the capacitor law.
 
@@ -180,7 +184,7 @@ $$\tau = RC$$
 Ohms times farads is seconds, since $(\text{V/A})(\text{C/V}) = \text{C/A} = \text{s}$. After one $\tau$ the capacitor has covered 63% of the way to its final voltage, and after $5\tau$, 99.3%. Discharging through $R$ from $V_0$ follows the same curve upside down, $v = V_0\,e^{-t/RC}$.
 :::
 
-You can also say the [[rc-time-constant]] in words. A larger resistor slows the charging because it lets less current through. A larger capacitor slows it because it needs more charge for every volt. Only the product of the two matters, so $10\,\text{k}\Omega$ with $100\,\mu\text{F}$ behaves exactly like $1\,\text{k}\Omega$ with $1000\,\mu\text{F}$. Both give one second.
+You can also say the [[rc-time-constant]] in words. A larger resistor slows the charging because it lets less current through. A larger capacitor slows it because it needs more charge for every volt. Only the product of the two matters, so $10\,\text{k}\Omega$ with $100\,\mu\text{F}$ is exactly as slow as $1\,\text{k}\Omega$ with $1{,}000\,\mu\text{F}$. Both give one second.
 
 The discharge in the box is the same equation with the battery taken out: the steady state is zero, the start is $V_0$, and the gap that decays is the voltage itself.
 
@@ -188,7 +192,7 @@ And when I said this was the hot part cooling, I meant it exactly. A component c
 
 ::widget{name="circuit-lab" circuit="rc-charge"}
 
-Try it. The simulator starts with switch S1 connecting C1 to ground, so the capacitor is empty. Click S1 (or untick "Switch to ground (discharge)") and C1 is connected to the 5 V battery through R1 = 10 kΩ. With C1 = 100 µF the time constant is $\tau = 1\,\text{s}$. On the scope you should see $V_C$ reach about 3.16 V after one second, which is 63% of 5 V, and 4.97 V after five, while the current starts at 0.5 mA and decays with the same time constant. Hover over C1 to read its values, then flip S1 back and watch the discharge.
+Try it. The simulator starts with switch S1 connecting C1 to ground, so the capacitor is empty. Click S1 (or switch off "Switch to ground (discharge)") and C1 is connected to the 5 V battery through R1 = 10 kΩ. With C1 = 100 µF the time constant is $\tau = 1\,\text{s}$. On the scope you should see $V_C$ reach about 3.16 V after one second, which is 63% of 5 V, and 4.97 V after five, while the current starts at 0.5 mA and decays with the same time constant. Hover over C1, or tap it on a phone, to read its values, then flip S1 back and watch the discharge.
 
 :::example[A power-on delay]
 Many boards hold a chip in reset for a moment after power arrives, so the supply has time to settle first. In a simple version of this, the chip's reset input is fed through $R = 47\,\text{k}\Omega$ from the 3.3 V rail, with $C = 1\,\mu\text{F}$ from that input to ground. The chip leaves reset when the input passes $0.7 \times 3.3\,\text{V}$. How long is the delay?
@@ -197,9 +201,9 @@ Many boards hold a chip in reset for a moment after power arrives, so the supply
 
 Let's guess first. The chip wakes up when the capacitor is 70% of the way to the rail. We know 63% takes one time constant, and 70% isn't much further, so the delay should be a bit more than one $\tau$. The time constant is $\tau = RC = 47{,}000\,\Omega \times 1\times10^{-6}\,\text{F} = 47\,\text{ms}$.
 
-Now we need the charging curve the other way round: we know the voltage and want the time. Write the threshold as a fraction of the rail, $v = f\,V_B$ with $f = 0.7$, and put it into $v = V_B(1 - e^{-t/\tau})$. The $V_B$ divides out of both sides. Then get the exponential alone, take the logarithm of both sides and multiply by $-\tau$, which turns $-\ln(1 - f)$ into $\ln\frac{1}{1-f}$:
+Now we need the charging curve the other way around: we know the voltage and want the time. Write the threshold as a fraction of the rail, $v = f\,V_B$ with $f = 0.7$, and put it into $v = V_B(1 - e^{-t/\tau})$. The $V_B$ divides out of both sides. Then get the exponential alone, take the logarithm of both sides and multiply by $-\tau$, which turns $-\ln(1 - f)$ into $\ln\frac{1}{1-f}$:
 
-$$f = 1 - e^{-t/\tau} \quad\Longrightarrow\quad e^{-t/\tau} = 1 - f \quad\Longrightarrow\quad t = \tau\ln\frac{1}{1 - f}$$
+$$\begin{aligned} f = 1 - e^{-t/\tau} \quad&\Longrightarrow\quad e^{-t/\tau} = 1 - f \\[6pt] &\Longrightarrow\quad t = \tau\ln\frac{1}{1 - f} \end{aligned}$$
 
 With the numbers, $t = 47\,\text{ms} \times \ln(1/0.3) = 47 \times 1.204 \approx 57\,\text{ms}$.
 
@@ -234,7 +238,7 @@ solution: |
 
   The capacitor starts empty and heads for the supply voltage, so
 
-  $$v = V_B\left(1 - e^{-t/\tau}\right) = {{V}} \times \left(1 - e^{-{{k:2}}}\right) = {{V}} \times {{frac:3}} = {{v:3}}\,\text{V}$$
+  $$v = V_B\left(1 - e^{-t/\tau}\right) = {{V}} \times \left(1 - e^{-{{k:2}}}\right) = {{V}} \times {{frac:4}} \approx {{v:3}}\,\text{V}$$
 ```
 
 ```problem
@@ -258,11 +262,11 @@ unit: ms
 hints:
   - The threshold is a fraction ${{f}}$ of the rail. Solve $f = 1 - e^{-t/\tau}$ for $t$.
 solution: |
-  The time constant is $\tau = RC = {{R}}\,\text{k}\Omega \times {{C}}\,\mu\text{F} = {{tau:3}}\,\text{ms}$.
+  The time constant is $\tau = RC = {{R}}\,\text{k}\Omega \times {{C}}\,\mu\text{F} = {{tau}}\,\text{ms}$.
 
   Only the fraction of the rail matters, and the threshold is ${{vth:3}} / {{Vs}} = {{f}}$ of the final voltage. Setting the fraction covered, $1 - e^{-t/\tau}$, equal to $f$ and solving for $t$ as in the power-on example,
 
-  $$t = \tau \ln\frac{1}{1 - f} = {{tau:3}} \times \ln\frac{1}{1 - {{f}}} = {{t:3}}\,\text{ms}$$
+  $$t = \tau \ln\frac{1}{1 - f} = {{tau}} \times \ln\frac{1}{1 - {{f}}} = {{t:3}}\,\text{ms}$$
 ```
 
 ```problem
@@ -326,7 +330,7 @@ The second job is *hold-up*, and this is the capacitor from the opening story. A
 
 $$C \approx \frac{I\,\Delta t}{\Delta V}$$
 
-Try it on a flight computer drawing 50 mA that has to ride through 10 ms while losing at most 0.5 V. That's $0.05\,\text{A} \times 0.01\,\text{s}/0.5\,\text{V} = 1000\,\mu\text{F}$.
+Try it on a flight computer drawing 50 mA that has to ride through 10 ms while losing at most 0.5 V. That's $0.05\,\text{A} \times 0.01\,\text{s}/0.5\,\text{V} = 1{,}000\,\mu\text{F}$. It works only if the capacitor's charge goes to the computer and nowhere else. Wired straight across the battery, the capacitor would feed the igniter as well and sag along with the battery. So a real board puts a one-way valve between the two, a diode, which gets [its own lesson](lesson:diodes) later in this part.
 
 The third is *timing*. A known $RC$ sets a delay, a blink rate or a filter, as in the power-on example above.
 
@@ -334,12 +338,12 @@ The fourth is *smoothing and debouncing*. A capacitor resists fast changes in it
 
 ::widget{name="circuit-lab" circuit="capacitor-holdup"}
 
-This is the hold-up case with the numbers we just used. RL stands for a flight computer drawing about 50 mA from 5 V (it sees 4.95 V after the 1 Ω supply resistance), and C1 = 1000 µF is its bulk capacitor. Click S1 to open it, which is the dropout, and watch Vload on the scope. The capacitor is now discharging through the load with $\tau = R_L C_1 = 0.1\,\text{s}$, so the load comes down to 4.5 V about 10 ms later, as the sizing rule promised (9.5 ms, to be exact, a little early because it started from 4.95 V and not 5), and it reaches 3 V after about 50 ms. Now close S1, set C1 to 4.7 mF and do it again. This time the load stays above the same 4.5 V line for about 45 ms.
+This is the hold-up case with the numbers we just used. RL stands for a flight computer drawing about 50 mA from 5 V (it sees 4.95 V after the 1 Ω supply resistance), and C1 = 1,000 µF is its bulk capacitor. Click S1 to open it, which is the dropout, and watch Vload on the scope. The capacitor is now discharging through the load with $\tau = R_L C_1 = 0.1\,\text{s}$, so the load comes down to 4.5 V about 10 ms later, as the sizing rule promised (9.5 ms, to be exact, a little early because it started from 4.95 V and not 5), and it reaches 3 V after about 50 ms. Now close S1, set C1 to 4.7 mF and do it again. This time the load stays above the same 4.5 V line for about 45 ms.
 
 :::rule[Practical capacitor rules]
 - **One 100 nF ceramic per supply pin**, as close to the pin as it can be placed, plus a bulk capacitor (10–100 µF) where power enters the board.
 - **Hold-up sizing**, for a load drawing a roughly constant current $I$ that must survive a dropout $\Delta t$ while losing at most $\Delta V$: $C \approx I\,\Delta t / \Delta V$. The load takes a charge $I\,\Delta t$ from the capacitor, and by $Q = CV$ that lowers its voltage by $I\,\Delta t/C$.
-- **[[electrolytic-capacitor|Electrolytics]] are polarized.** The stripe marks the negative lead. Reversed, they can heat, vent and burst. Their tolerance is wide, often ±20%.
+- **[[electrolytic-capacitor|Electrolytics]] are polarized.** On the common aluminum kind the stripe marks the negative lead (on a tantalum chip the bar marks the positive end). Reversed, they can heat, vent and burst. Their tolerance is wide, often ±20%.
 - **Use a voltage rating comfortably above the working voltage**, commonly 1.5–2×, and check the part's datasheet, because some ceramic types also lose much of their capacitance as the voltage approaches the rating.
 :::
 
@@ -370,9 +374,9 @@ hints:
 solution: |
   First turn the load into a resistor. It draws ${{I0}}\,\text{mA}$ at 5.0 V, so $R_L = 5.0\,\text{V} / {{I0}}\,\text{mA} = {{RL:4}}\,\Omega$.
 
-  During the dropout the capacitor is on its own, discharging through that resistor from $V_0 = 5.0\,\text{V}$, so $v = V_0\,e^{-t/R_LC}$. The smallest capacitor that works is the one that has just reached $V_{min}$ when the dropout ends at $t = t_h$. Set $V_{min} = V_0\,e^{-t_h/R_LC}$, take the logarithm of both sides to get $t_h/(R_LC) = \ln(V_0/V_{min})$, and solve for $C$:
+  During the dropout the capacitor is on its own, discharging through that resistor from $V_0 = 5.0\,\text{V}$, so $v = V_0\,e^{-t/R_LC}$. The smallest capacitor that works is the one that has just reached $V_{min}$ when the dropout ends at $t = t_h$. Set $V_{min} = V_0\,e^{-t_h/R_LC}$, take the logarithm of both sides to get $t_h/(R_LC) = \ln(V_0/V_{min})$, and solve for $C$. The logarithm is $\ln(5/{{Vmin}}) = {{lr:4}}$, so
 
-  $$C = \frac{t_h}{R_L \ln(V_0/V_{min})} = \frac{ {{th}}\times10^{-3}\,\text{s} }{ {{RL:4}}\,\Omega \times \ln(5/{{Vmin}}) } = \frac{ {{th}}\times10^{-3}\,\text{s} }{ {{RL:4}}\,\Omega \times {{lr:3}} } = {{Cuf:3}}\,\mu\text{F}$$
+  $$C = \frac{t_h}{R_L \ln(V_0/V_{min})} = \frac{ {{th}}\times10^{-3}\,\text{s} }{ {{RL:4}}\,\Omega \times {{lr:4}} } \approx {{Cuf:3}}\,\mu\text{F}$$
 
   Compare the constant-current rule, $C \approx I\,\Delta t/\Delta V = {{I0}}\,\text{mA} \times {{th}}\,\text{ms} / {{dV:2}}\,\text{V}$, which gives ${{Capprox:3}}\,\mu\text{F}$. It's close, and it errs slightly on the safe side, because a resistor draws a little less current as the voltage falls. In practice we'd pick the next standard value up and add margin for the capacitor's −20% tolerance.
 ```

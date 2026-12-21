@@ -35,7 +35,7 @@ Both halves of that are true. Once you see how they fit together, the [[vis-viva
 
 ## A burn at one point changes the far side
 
-Most of the burns a spacecraft makes in orbit last a few minutes, and the orbits they change take an hour and a half or more to go round. So when we plan, we pretend each burn happens all at once. The velocity jumps by $\Delta\mathbf{v}$, and the spacecraft doesn't get to move while it does. That's an [[impulsive-maneuver]]. It's an idealization, a good one as long as the burn is short compared with the orbit, and it makes the problem simple: the new orbit is whichever conic passes through the same place with the new velocity.
+Most of the burns a spacecraft makes in orbit last a few minutes, and the orbits they change take an hour and a half or more to go around. So when we plan, we pretend each burn happens all at once. The velocity jumps by $\Delta\mathbf{v}$, and the spacecraft doesn't get to move while it does. That's an [[impulsive-maneuver]]. It's an idealization, a good one as long as the burn is short compared with the orbit, and it makes the problem simple: the new orbit is whichever conic passes through the same place with the new velocity.
 
 The directions you can push in are named relative to the motion. [[prograde|Prograde]] is along the velocity, the way the spacecraft is already going, and [[retrograde]] is straight against it. *Radial* is along $\hat{\mathbf r}$, directly away from the planet or directly toward it. And *normal* is at right angles to the plane of the orbit. Pushing that way tilts the plane, and we'll leave it for [the next lesson](lesson:oberth-plane-changes).
 
@@ -43,14 +43,14 @@ To find the new orbit we need one equation from [the vis-viva lesson](lesson:vis
 
 $$v^2 = \mu\left(\frac{2}{r} - \frac{1}{a}\right)$$
 
-Read the other way round, it tells us something we'll use straight away: if you know where you are and how fast you're going, you know how big your orbit is, and it doesn't matter which way you're heading.
+Read the other way around, it tells us something we'll use straight away: if you know where you are and how fast you're going, you know how big your orbit is, and it doesn't matter which way you're heading.
 
 :::think
 A spacecraft on a circular orbit makes a short prograde burn. Where is it on its *new* orbit at that moment: at periapsis, at apoapsis, or somewhere in between? And what happens to the point on the far side of the planet?
 
 ---
 
-It's at **periapsis**. On a circle the velocity is always at right angles to $\mathbf r$, and a prograde burn makes the velocity longer without turning it, so just after the burn it's still at right angles. A point where the velocity is perpendicular to the radius is an apsis, either the nearest point of the orbit or the farthest. To tell which, look at the speed. The spacecraft is now going faster than the circular speed $\sqrt{\mu/r}$ for this radius, so gravity can't bend its path round as tightly as the circle, and it starts to climb. If it climbs away from here, then here is the lowest point.
+It's at **periapsis**. On a circle the velocity is always at right angles to $\mathbf r$, and a prograde burn makes the velocity longer without turning it, so just after the burn it's still at right angles. A point where the velocity is perpendicular to the radius is an apsis, either the nearest point of the orbit or the farthest. To tell which, look at the speed. The spacecraft is now going faster than the circular speed $\sqrt{\mu/r}$ for this radius, so gravity can't bend its path around as tightly as the circle, and it starts to climb. If it climbs away from here, then here is the lowest point.
 
 Now the far side. In the [[vis-viva-equation|vis-viva equation]], more speed at the same $r$ means a smaller $1/a$, which is a bigger [[semi-major-axis]], so the orbit has grown. But it can't have grown at the burn point, because the spacecraft didn't move during the burn and the new orbit has to pass through where it is. So all of the growth shows up on the far side, and the opposite point rises.
 :::
@@ -79,7 +79,7 @@ level: 1
 quick: true
 cases:
   - {body: Earth, mu: 398600, R: 6378}
-  - {body: the Moon, mu: 4905, R: 1737}
+  - {body: the Moon, mu: 4903, R: 1737}
   - {body: Mars, mu: 42830, R: 3390}
 params:
   z1: {range: [150, 500], step: 50}
@@ -106,7 +106,7 @@ solution: |
 
   The spacecraft is moving at the circular speed now, and the new orbit needs the vis-viva speed at its periapsis:
 
-  $$v_c = \sqrt{\mu/r_1} = {{vc:4}}\,\text{km/s}, \qquad v_p = \sqrt{\mu\left(\frac{2}{r_1} - \frac{1}{a}\right)} = {{vp:4}}\,\text{km/s}$$
+  $$v_c = \sqrt{\mu/r_1} = {{vc:.4f}}\,\text{km/s}, \qquad v_p = \sqrt{\mu\left(\frac{2}{r_1} - \frac{1}{a}\right)} = {{vp:.4f}}\,\text{km/s}$$
 
   The burn is the difference, turned from km/s into m/s:
 
@@ -138,9 +138,9 @@ solution: |
 
 Now let's put two burns together. The spacecraft is on a circle of radius $r_1$, and we want it on a bigger circle, of radius $r_2$, in the same plane.
 
-The rule tells us how to start. Burn prograde, just hard enough that the far side of the orbit rises to $r_2$, and then coast half an orbit round to that far side. Now the spacecraft is at the right radius, but it's at the apoapsis of an ellipse, moving too slowly to stay up there, and if we leave it alone it will fall all the way back down to $r_1$. So we use the rule again. A second prograde burn, made here at apoapsis, raises the opposite side of the orbit, and if we raise it all the way to $r_2$ the orbit is a circle at $r_2$. The ellipse in between is a [[transfer-orbit]], and the whole maneuver (burn, coast half an ellipse, burn) is the [[hohmann-transfer]].
+The rule tells us how to start. Burn prograde, just hard enough that the far side of the orbit rises to $r_2$, and then coast half an orbit around to that far side. Now the spacecraft is at the right radius, but it's at the apoapsis of an ellipse, moving too slowly to stay up there, and if we leave it alone it will fall all the way back down to $r_1$. So we use the rule again. A second prograde burn, made here at apoapsis, raises the opposite side of the orbit, and if we raise it all the way to $r_2$ the orbit is a circle at $r_2$. The ellipse in between is a [[transfer-orbit]], and the whole maneuver (burn, coast half an ellipse, burn) is the [[hohmann-transfer]].
 
-::figure[A Hohmann transfer between circles whose radii differ by a factor of three. Both burns are prograde and tangent to the orbit. A target waiting on the outer circle has to be ahead of the spacecraft by the phase angle $\varphi$ at the first burn, so that the two reach the meeting point together.]{src="figures/orbital-maneuvers-hohmann.svg" alt="A Hohmann transfer between two circular orbits, the outer three times the radius of the inner. The spacecraft makes a prograde burn, delta v one, on the inner circle; this point becomes the periapsis of a transfer ellipse that just touches the outer circle on the opposite side of the planet. After half an orbit it reaches apoapsis and makes a second prograde burn, delta v two, to circularize. A target on the outer circle must be ahead of the spacecraft by the phase angle phi at the moment of the first burn, so that it moves round to the meeting point while the spacecraft coasts."}
+::figure[A Hohmann transfer between circles whose radii differ by a factor of three. Both burns are prograde and tangent to the orbit. A target waiting on the outer circle has to be ahead of the spacecraft by the phase angle $\varphi$ at the first burn, so that the two reach the meeting point together.]{src="figures/orbital-maneuvers-hohmann.svg" alt="A Hohmann transfer between two circular orbits, the outer three times the radius of the inner. The spacecraft makes a prograde burn, delta v one, on the inner circle; this point becomes the periapsis of a transfer ellipse that just touches the outer circle on the opposite side of the planet. After half an orbit it reaches apoapsis and makes a second prograde burn, delta v two, to circularize. A target on the outer circle must be ahead of the spacecraft by the phase angle phi at the moment of the first burn, so that it moves around to the meeting point while the spacecraft coasts."}
 
 Why should both burns point straight along the motion, and why at opposite ends of the ellipse? You could imagine tipping the first burn a little outward, to start the climb sooner. The answer is energy. A small burn $\Delta v$ along the velocity raises the kinetic energy per kilogram, $\tfrac12 v^2$, by about $v\,\Delta v$, and the same burn at an angle $\theta$ to the velocity raises it by only about $v\,\Delta v\cos\theta$, so pointing along the motion buys the most energy for each meter per second. As for the ends, any ellipse that joins the two circles has to come down to $r_1$ or below and reach out to $r_2$ or beyond. The smallest of them, which is also the one with the least energy, just touches both, with its periapsis on the inner circle and its apoapsis on the outer, and burning where it touches keeps both burns along the motion.
 
@@ -172,7 +172,7 @@ Each burn is the gap between the ellipse's speed and the circular speed at the s
 
 Before trusting them, check one thing. Angular momentum per kilogram is conserved on the coast, and at both ends the velocity is at right angles to the radius, so $r_1 v_p$ has to equal $r_2 v_a$. Multiply each speed by its radius, taking the radius inside the square root, and both come out as $\sqrt{2\mu\,r_1 r_2/(r_1 + r_2)}$.
 
-The coast is half a trip round the transfer ellipse, so it takes half its period. [[keplers-third-law|Kepler's third law]], from [the vis-viva lesson](lesson:vis-viva), gives the period of an orbit with semi-major axis $a$ as $T = 2\pi\sqrt{a^3/\mu}$, and half of that, with $a = a_t$, is the time of flight.
+The coast is half a trip around the transfer ellipse, so it takes half its period. [[keplers-third-law|Kepler's third law]], from [the vis-viva lesson](lesson:vis-viva), gives the period of an orbit with semi-major axis $a$ as $T = 2\pi\sqrt{a^3/\mu}$, and half of that, with $a = a_t$, is the time of flight.
 
 :::key[The Hohmann transfer]
 $$\Delta v_1 = \sqrt{\frac{\mu}{r_1}}\left(\sqrt{\frac{2 r_2}{r_1 + r_2}} - 1\right), \qquad \Delta v_2 = \sqrt{\frac{\mu}{r_2}}\left(1 - \sqrt{\frac{2 r_1}{r_1 + r_2}}\right)$$
@@ -212,19 +212,19 @@ Formulas like these are easier to believe once you've used them on something. In
 ::widget{name="hohmann-transfer"}
 
 :::example[Low Earth orbit to geostationary orbit]
-Move a satellite from a 400 km circular orbit to the geostationary radius, $r_2 = 42{,}164\,\text{km}$, in the equatorial plane. Use $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and the Earth's equatorial radius, $R = 6378\,\text{km}$. (The earlier lessons used the mean radius, 6,371 km. I've switched because these transfers are flown in or near the equatorial plane, and that's the radius the published figures for them use. It moves the 400 km orbit's period from 92.4 to 92.6 minutes and nothing else you'd notice.)
+Move a satellite from a 400 km circular orbit to the geostationary radius, $r_2 = 42{,}164\,\text{km}$, in the equatorial plane. Use $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and the Earth's equatorial radius, $R = 6{,}378\,\text{km}$. (The earlier lessons used the mean radius, 6,371 km. I've switched because these transfers are flown in or near the equatorial plane, and that's the radius the published figures for them use. It moves the 400 km orbit's period from 92.4 to 92.6 minutes and nothing else you'd notice.)
 
 ---
 
 From the opening we expect about 4 km/s in all, with the bigger burn first.
 
-Distances are measured from the Earth's center, so the low orbit has $r_1 = 6378 + 400 = 6778\,\text{km}$. The transfer ellipse reaches from there out to the geostationary radius, and its semi-major axis is the average of the two:
+Distances are measured from the Earth's center, so the low orbit has $r_1 = 6{,}378 + 400 = 6{,}778\,\text{km}$. The transfer ellipse reaches from there out to the geostationary radius, and its semi-major axis is the average of the two:
 
-$$a_t = \frac{6778 + 42{,}164}{2} = 24{,}471\,\text{km}$$
+$$a_t = \frac{6{,}778 + 42{,}164}{2} = 24{,}471\,\text{km}$$
 
-The first burn is made at the inner end, which is the ellipse's perigee (around the Earth, periapsis and apoapsis are called perigee and apogee). There the satellite is moving at the circular speed, $\sqrt{398{,}600/6778} = 7.669\,\text{km/s}$. To be on the transfer ellipse it needs the vis-viva speed at $r_1$:
+The first burn is made at the inner end, which is the ellipse's perigee (around the Earth, periapsis and apoapsis are called perigee and apogee). There the satellite is moving at the circular speed, $\sqrt{398{,}600/6{,}778} = 7.669\,\text{km/s}$. To be on the transfer ellipse it needs the vis-viva speed at $r_1$:
 
-$$v_p = \sqrt{398{,}600\left(\frac{2}{6778} - \frac{1}{24{,}471}\right)} = 10.066\,\text{km/s} \quad\Longrightarrow\quad \Delta v_1 = 2.397\,\text{km/s}$$
+$$v_p = \sqrt{398{,}600\left(\frac{2}{6{,}778} - \frac{1}{24{,}471}\right)} = 10.066\,\text{km/s} \quad\Longrightarrow\quad \Delta v_1 = 2.397\,\text{km/s}$$
 
 Then it coasts for half the ellipse's period, $t = \pi\sqrt{24{,}471^3/398{,}600} = 19{,}050\,\text{s} \approx 5.29\,\text{h}$, and all that time it's climbing and trading speed for height. By the time it reaches apogee it has slowed to
 
@@ -252,7 +252,7 @@ The burns added 2.40 and 1.46 km/s, and each one raised the energy. The speed is
 
 And on a circle, more energy means less speed. There $v^2 = \mu/r$, so the kinetic energy per kilogram is $\tfrac12 v^2 = \mu/2r$, which is exactly $-\varepsilon$. Raise $\varepsilon$ toward zero and $\tfrac12 v^2$ has to go down. A higher circular orbit has more energy and less speed, both at once.
 
-There's one more practical point, and it matters whenever the spacecraft has to meet something at the far end. The spacecraft reaches the outer circle exactly 180° round from where it burned, and the target has to be there at the same moment. But the target doesn't wait. It goes once round its circle, 360°, in its period $T_2 = 2\pi\sqrt{r_2^3/\mu}$, so it turns at the angular rate $n_2 = 2\pi/T_2 = \sqrt{\mu/r_2^3}$, and during the coast it moves through the angle $n_2\,t_\text{transfer}$. So at the first burn it has to be that much short of the meeting point, which puts it ahead of the spacecraft by
+There's one more practical point, and it matters whenever the spacecraft has to meet something at the far end. The spacecraft reaches the outer circle exactly 180° around from where it burned, and the target has to be there at the same moment. But the target doesn't wait. It goes once around its circle, 360°, in its period $T_2 = 2\pi\sqrt{r_2^3/\mu}$, so it turns at the angular rate $n_2 = 2\pi/T_2 = \sqrt{\mu/r_2^3}$, and during the coast it moves through the angle $n_2\,t_\text{transfer}$. So at the first burn it has to be that much short of the meeting point, which puts it ahead of the spacecraft by
 
 $$\varphi = 180° - n_2\,t_\text{transfer}$$
 
@@ -267,7 +267,7 @@ id: hohmann-total
 level: 2
 cases:
   - {body: Earth, mu: 398600, R: 6378}
-  - {body: the Moon, mu: 4905, R: 1737}
+  - {body: the Moon, mu: 4903, R: 1737}
   - {body: Mars, mu: 42830, R: 3390}
 params:
   z1: {range: [200, 600], step: 50}
@@ -300,14 +300,14 @@ solution: |
 
   | | circular | on the transfer ellipse |
   |---|:--:|:--:|
-  | at $r_1$ | ${{v1:4}}$ km/s | ${{vp:4}}$ km/s |
-  | at $r_2$ | ${{v2:4}}$ km/s | ${{va:4}}$ km/s |
+  | at $r_1$ | ${{v1:.4f}}$ km/s | ${{vp:.4f}}$ km/s |
+  | at $r_2$ | ${{v2:.4f}}$ km/s | ${{va:.4f}}$ km/s |
 
   Each burn is the gap between the two speeds in its row:
 
-  $$\Delta v_1 = {{vp:4}} - {{v1:4}} = {{dv1:3}}\,\text{km/s}, \qquad \Delta v_2 = {{v2:4}} - {{va:4}} = {{dv2:3}}\,\text{km/s}$$
+  $$\Delta v_1 = {{vp:.4f}} - {{v1:.4f}} = {{dv1:.3f}}\,\text{km/s}, \qquad \Delta v_2 = {{v2:.4f}} - {{va:.4f}} = {{dv2:.3f}}\,\text{km/s}$$
 
-  The total is ${{total:3}}\,\text{km/s}$. Both burns pushed the spacecraft forward, and yet it ends up on an orbit slower than the one it started on.
+  The total is $\Delta v_1 + \Delta v_2 \approx {{total:.3f}}\,\text{km/s}$. Both burns pushed the spacecraft forward, and yet it ends up on an orbit slower than the one it started on.
 ```
 
 ```problem
@@ -387,13 +387,14 @@ derived:
   dv2: sqrt(mu / r2) - sqrt(mu * (2 / r2 - 1 / a))
   dv: dv1 + dv2
   ve: isp * 9.80665 / 1000
+  vem: isp * 9.80665
   ratio: exp(dv / ve)
   mp: m0 * (1 - 1 / ratio)
 prompts:
   - |
-    A ${{m0}}\,\text{kg}$ spacecraft on a ${{z1}}\,\text{km}$ circular, equatorial Earth orbit has to reach the geostationary radius ($42{,}164\,\text{km}$) by a Hohmann transfer, using its own engine ($I_{sp} = {{isp}}\,\text{s}$) for both burns. How much propellant does it use? Take $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and $R = 6378\,\text{km}$.
+    A ${{m0}}\,\text{kg}$ spacecraft on a ${{z1}}\,\text{km}$ circular, equatorial Earth orbit has to reach the geostationary radius ($42{,}164\,\text{km}$) by a Hohmann transfer, using its own engine ($I_{sp} = {{isp}}\,\text{s}$) for both burns. How much propellant does it use? Take $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and $R = 6{,}378\,\text{km}$.
   - |
-    An upper stage and satellite with a total mass of ${{m0}}\,\text{kg}$ are on a ${{z1}}\,\text{km}$ circular equatorial orbit. The engine has $I_{sp} = {{isp}}\,\text{s}$. How many kilograms of propellant does a Hohmann transfer to GEO ($r = 42{,}164\,\text{km}$) burn? Take $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and $R = 6378\,\text{km}$.
+    An upper stage and satellite with a total mass of ${{m0}}\,\text{kg}$ are on a ${{z1}}\,\text{km}$ circular equatorial orbit. The engine has $I_{sp} = {{isp}}\,\text{s}$. How many kilograms of propellant does a Hohmann transfer to GEO ($r = 42{,}164\,\text{km}$) burn? Take $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and $R = 6{,}378\,\text{km}$.
 answer: mp
 unit: kg
 hints:
@@ -402,15 +403,15 @@ hints:
 solution: |
   Start with the total $\Delta v$. The orbit is at $r_1 = {{r1}}\,\text{km}$ and the transfer ellipse has $a_t = {{a}}\,\text{km}$, and the circular speeds and vis-viva give the two burns, as in the worked example:
 
-  $$\Delta v_1 = {{dv1:4}}\,\text{km/s}, \quad \Delta v_2 = {{dv2:4}}\,\text{km/s}, \quad \Delta v = {{dv:4}}\,\text{km/s}$$
+  $$\Delta v_1 = {{dv1:4}}\,\text{km/s}, \quad \Delta v_2 = {{dv2:4}}\,\text{km/s}, \quad \Delta v \approx {{dv:4}}\,\text{km/s}$$
 
-  Now the rocket equation. The exhaust velocity, in km/s to match, is $v_e = {{isp}}\,\text{s} \times 9.807\,\text{m/s}^2 = {{ve:4}}\,\text{km/s}$, so
+  Now the rocket equation. The exhaust velocity, in km/s to match, is $v_e = {{isp}}\,\text{s} \times 9.80665\,\text{m/s}^2 = {{vem:.1f}}\,\text{m/s} = {{ve:.4f}}\,\text{km/s}$, so
 
-  $$\frac{m_0}{m_f} = e^{ {{dv:4}} / {{ve:4}} } = {{ratio:4}}$$
+  $$\frac{m_0}{m_f} = e^{ {{dv:4}} / {{ve:.4f}} } \approx {{ratio:4}}$$
 
   The propellant is the mass that's gone, $m_0 - m_f$, which is $m_0$ times $1 - m_f/m_0$:
 
-  $$m_p = m_0\left(1 - \frac{m_f}{m_0}\right) = {{m0}} \times \left(1 - \frac{1}{ {{ratio:4}} }\right) = {{mp:int}}\,\text{kg}$$
+  $$m_p = m_0\left(1 - \frac{m_f}{m_0}\right) = {{m0}} \times \left(1 - \frac{1}{ {{ratio:4}} }\right) \approx {{mp:.0f}}\,\text{kg}$$
 
   More than half of the vehicle is propellant, for a trip that never leaves Earth orbit.
 ```
@@ -471,7 +472,7 @@ derived:
   bie: b1 + b2 + b3
   save: 1000 * (hoh - bie)
 prompt: |
-  Around the Earth ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$), compare two ways of going from a circular orbit at $r_1 = 7000\,\text{km}$ to one at $r_2 = {{x}}\,r_1$: a Hohmann transfer, and a bi-elliptic transfer whose intermediate apoapsis is $r_b = {{y}}\,r_1$. How many m/s does the bi-elliptic transfer save?
+  Around the Earth ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$), compare two ways of going from a circular orbit at $r_1 = 7{,}000\,\text{km}$ to one at $r_2 = {{x}}\,r_1$: a Hohmann transfer, and a bi-elliptic transfer whose intermediate apoapsis is $r_b = {{y}}\,r_1$. How many m/s does the bi-elliptic transfer save?
 answer: save
 unit: m/s
 tolerance: 0.05
@@ -481,19 +482,19 @@ hints:
   - |
     There are three burns: prograde at $r_1$, prograde at $r_b$ to raise the periapsis to $r_2$, and retrograde at $r_2$ to circularize. Add up their sizes.
 solution: |
-  First the radii and the starting speed: $r_2 = {{r2}}\,\text{km}$, $r_b = {{rb}}\,\text{km}$ and $v_1 = {{v1:4}}\,\text{km/s}$.
+  First the radii and the starting speed: $r_2 = {{r2}}\,\text{km}$, $r_b = {{rb}}\,\text{km}$ and $v_1 = {{v1:.4f}}\,\text{km/s}$.
 
-  **Hohmann** ($a = {{ah}}\,\text{km}$): the two burns come to ${{hoh:4}}\,\text{km/s}$. That's the number to beat.
+  **Hohmann** ($a = {{ah}}\,\text{km}$): the two burns come to ${{hoh:.4f}}\,\text{km/s}$. That's the number to beat.
 
   **Bi-elliptic.** The first ellipse, from $r_1$ out to $r_b$, has $a_1 = {{a1}}\,\text{km}$, and the second, from $r_b$ back in to $r_2$, has $a_2 = {{a2}}\,\text{km}$. Each burn takes the spacecraft from one orbit's speed to the next one's at the same radius, with every speed from vis-viva:
 
   | Burn | Where | From, to | Size |
   |---|---|---|:--:|
-  | 1 | at $r_1$ | circular, to the periapsis speed of the first ellipse | ${{b1:4}}\,\text{km/s}$ |
-  | 2 | at $r_b$ | apoapsis speed of the first ellipse, to that of the second | ${{b2:3}}\,\text{km/s}$ |
-  | 3 | at $r_2$, retrograde | periapsis speed of the second ellipse, to circular | ${{b3:3}}\,\text{km/s}$ |
+  | 1 | at $r_1$ | circular, to the periapsis speed of the first ellipse | ${{b1:.4f}}\,\text{km/s}$ |
+  | 2 | at $r_b$ | apoapsis speed of the first ellipse, to that of the second | ${{b2:.4f}}\,\text{km/s}$ |
+  | 3 | at $r_2$, retrograde | periapsis speed of the second ellipse, to circular | ${{b3:.4f}}\,\text{km/s}$ |
 
-  The total is ${{bie:4}}\,\text{km/s}$, a saving of ${{save:3}}\,\text{m/s}$. That's a few percent, and it's paid for with a much longer trip, since the spacecraft goes out to ${{y}}$ times the starting radius. The tolerance is wider here because the answer is a small difference between two large numbers.
+  Added up before rounding, they come to ${{bie:.4f}}\,\text{km/s}$, a saving of ${{save:.0f}}\,\text{m/s}$. That's a few percent, and it's paid for with a much longer trip, since the spacecraft goes out to ${{y}}$ times the starting radius. The tolerance is wider here because the answer is a small difference between two large numbers.
 ```
 
 :::recap

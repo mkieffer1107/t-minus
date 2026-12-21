@@ -34,7 +34,7 @@ The way in is through the angular momentum. Take a rigid body turning at $\bolds
 
 $$\mathbf L = \sum m_i\,\mathbf r_i\times(\boldsymbol\omega\times\mathbf r_i)$$
 
-With one number we had $L = I\omega$, so the natural guess is that $\mathbf L$ still lies along $\boldsymbol\omega$. Try it on the avionics box alone. Put the vehicle's long axis along $x$, spin about it, and say the box sits $d_y$ out to the side and $d_x$ up from the center of mass (I'll ignore the small shift it makes in the center of mass). The box goes round a circle of radius $d_y$ at speed $\omega d_y$. If it sat level with the center of mass, its arm $\mathbf r$ would point straight out sideways, and $\mathbf r\times\mathbf v$ would point straight along the axis. But the box is $d_x$ up the axis, so its arm leans, and $\mathbf r\times\mathbf v$ leans with it. Besides its part along the axis, the box's angular momentum now has a sideways part, of size $m\,\omega\,d_xd_y$, which goes round with the box. The guess fails, and the algebra shows how it fails for any body.
+With one number we had $L = I\omega$, so the natural guess is that $\mathbf L$ still lies along $\boldsymbol\omega$. Try it on the avionics box alone. Put the vehicle's long axis along $x$, spin about it, and say the box sits $d_y$ out to the side and $d_x$ up from the center of mass (I'll ignore the small shift it makes in the center of mass). The box goes around a circle of radius $d_y$ at speed $\omega d_y$. If it sat level with the center of mass, its arm $\mathbf r$ would point straight out sideways, and $\mathbf r\times\mathbf v$ would point straight along the axis. But the box is $d_x$ up the axis, so its arm leans, and $\mathbf r\times\mathbf v$ leans with it. Besides its part along the axis, the box's angular momentum now has a sideways part, of size $m\,\omega\,d_xd_y$, which goes around with the box. The guess fails, and the algebra shows how it fails for any body.
 
 :::think
 Expand $\mathbf r_i\times(\boldsymbol\omega\times\mathbf r_i)$ with the vector identity $\mathbf a\times(\mathbf b\times\mathbf c) = \mathbf b(\mathbf a\cdot\mathbf c) - \mathbf c(\mathbf a\cdot\mathbf b)$, and write $\mathbf L$ as a matrix times $\boldsymbol\omega$. When is $\mathbf L$ parallel to $\boldsymbol\omega$?
@@ -52,7 +52,7 @@ To see what the entries are, take one lump at $(x, y, z)$. Its contribution to $
 
 $$(x^2 + y^2 + z^2)\,\omega_x - x\,(x\omega_x + y\omega_y + z\omega_z) = (y^2 + z^2)\,\omega_x - xy\,\omega_y - xz\,\omega_z$$
 
-The $x^2\omega_x$ cancels, and what's left multiplying $\omega_x$ is $y^2 + z^2$, the lump's squared distance from the $x$ axis. Summed over the body, that's the first diagonal entry of the matrix, and the coefficients of $\omega_y$ and $\omega_z$ fill in the rest of the first row. The other rows follow by moving the letters round:
+The $x^2\omega_x$ cancels, and what's left multiplying $\omega_x$ is $y^2 + z^2$, the lump's squared distance from the $x$ axis. Summed over the body, that's the first diagonal entry of the matrix, and the coefficients of $\omega_y$ and $\omega_z$ fill in the rest of the first row. The other rows follow by moving the letters around:
 
 :::key[The inertia tensor]
 $$\mathbf L = \mathbf I\,\boldsymbol\omega, \qquad \mathbf I = \begin{bmatrix} I_{xx} & I_{xy} & I_{xz} \\ I_{xy} & I_{yy} & I_{yz} \\ I_{xz} & I_{yz} & I_{zz} \end{bmatrix}$$
@@ -120,7 +120,7 @@ Nobody works out a whole vehicle's tensor by integrating over it. A vehicle is b
 
 A rocket is close to a slender cylinder. Take the test rocket in mid-flight, about 1,600 kg with $L = 8\,\text{m}$ and $r = 0.6\,\text{m}$, and treat it as solid and uniform:
 
-$$I_{\text{pitch}} \approx \tfrac1{12}\times1{,}600\times(3\times0.36 + 64) \approx 8{,}700\,\text{kg·m}^2, \qquad I_{\text{roll}} \approx \tfrac12\times1{,}600\times0.36 \approx 290\,\text{kg·m}^2$$
+$$\begin{aligned} I_{\text{pitch}} &\approx \tfrac1{12}\times1{,}600\times(3\times0.36 + 64) \approx 8{,}700\,\text{kg·m}^2 \\ I_{\text{roll}} &\approx \tfrac12\times1{,}600\times0.36 \approx 290\,\text{kg·m}^2 \end{aligned}$$
 
 Its data sheet says about 9,000 in pitch, so the crude cylinder is within 4%. Pitch and yaw are equal by symmetry, and each is about thirty times the roll. Look inside the bracket: $3r^2$ is 1.08 and $L^2$ is 64, so in pitch the length is nearly everything. Each kilogram counts by the square of its distance from the axis, and about the pitch axis some of the mass sits $4\,\text{m}$ away, while about the roll axis none of it is more than $0.6\,\text{m}$ out. That's why the ratio grows as the square of the slenderness, $L/r$.
 
@@ -221,7 +221,7 @@ The answer is the mean of the diagonal entries plus or minus a radius, and the $
 
 For the direction, ask which turn of the axes makes the product of inertia vanish. Turn $x$ and $y$ together by an angle $\varphi$, so that the new axes are $\hat{\mathbf x}' = (\cos\varphi, \sin\varphi)$ and $\hat{\mathbf y}' = (-\sin\varphi, \cos\varphi)$. The new product of inertia is the matrix's entry between those two directions, $\hat{\mathbf x}'^{\mathsf T}\,\mathbf I\,\hat{\mathbf y}'$. Multiply it out, and in the last step use the double-angle formulas $\cos^2\varphi - \sin^2\varphi = \cos 2\varphi$ and $2\sin\varphi\cos\varphi = \sin 2\varphi$:
 
-$$I_{x'y'} = -(I_{xx} - I_{yy})\sin\varphi\cos\varphi + I_{xy}(\cos^2\varphi - \sin^2\varphi) = I_{xy}\cos 2\varphi - \tfrac12(I_{xx} - I_{yy})\sin 2\varphi$$
+$$\begin{aligned} I_{x'y'} &= -(I_{xx} - I_{yy})\sin\varphi\cos\varphi + I_{xy}(\cos^2\varphi - \sin^2\varphi) \\ &= I_{xy}\cos 2\varphi - \tfrac12(I_{xx} - I_{yy})\sin 2\varphi \end{aligned}$$
 
 Set it to zero and divide by $\cos 2\varphi$:
 
@@ -238,7 +238,7 @@ A guess first: twenty kilograms on a stage whose moments run to hundreds of kg·
 
 We're treating the box as a point mass, so the parallel-axis theorem leaves only its $m(d^2\mathbb 1 - \mathbf d\mathbf d^{\mathsf T})$ part. With $d_x = 1.0$, $d_y = 0.5$ and $d_z = 0$,
 
-$$\Delta I_{xx} = m(d_y^2 + d_z^2) = 20\times0.25 = 5, \quad \Delta I_{yy} = m(d_x^2 + d_z^2) = 20, \quad \Delta I_{xy} = -m\,d_x d_y = -10$$
+$$\begin{aligned} \Delta I_{xx} &= m(d_y^2 + d_z^2) = 20\times0.25 = 5 \\ \Delta I_{yy} &= m(d_x^2 + d_z^2) = 20 \\ \Delta I_{xy} &= -m\,d_x d_y = -10 \end{aligned}$$
 
 all in $\text{kg·m}^2$. So $I_{xx} = 405$, $I_{yy} = 1{,}520$ and $I_{xy} = -10$. Since $d_z = 0$, the products involving $z$ stay zero, so $z$ is still a principal axis and the tilt is in the $x$–$y$ plane:
 
@@ -277,7 +277,7 @@ solution: |
 
 ## Mass properties in flight
 
-So far the tensor has been a fixed property of the body. For a rocket it isn't. A rocket's [[mass-properties]], meaning its mass, its center of mass and its inertia tensor, change all through a burn, because most of the vehicle is propellant and the propellant is leaving.
+So far the tensor has been a fixed property of the body. For a rocket it isn't. A rocket's [[mass-properties]], meaning its mass, its center of mass and its inertia tensor, change all through a burn, because so much of the vehicle is propellant and the propellant is leaving.
 
 :::rule[How mass properties change as propellant drains]
 - The mass falls by whatever has been burned: the test rocket goes from $2{,}000$ to $1{,}200\,\text{kg}$, a Falcon 9 first stage from about $437$ to $26\,\text{t}$.
@@ -312,9 +312,9 @@ hints:
 solution: |
   First the moment of inertia. Dry, the rod formula gives $I = \tfrac1{12}\times1{,}200\times8^2 = {{idr}}\,\text{kg·m}^2$. (Full, it would be ${{iw:4}}\,\text{kg·m}^2$.)
 
-  Next the torque. The thrust line misses the CG by the lever arm $\ell\sin\delta$, so $\tau = F\ell\sin\delta = {{Fn}}\times3.0\times\sin{{d}}^\circ = {{tau:4}}\,\text{N·m}$, and the angular acceleration is the torque over the moment of inertia:
+  Next the torque. The thrust line misses the CG by the lever arm $\ell\sin\delta$, so $\tau = F\ell\sin\delta = {{Fn}}\times3.0\times\sin{{d}}^\circ = {{tau:5}}\,\text{N·m}$, and the angular acceleration is the torque over the moment of inertia:
 
-  $$\ddot\theta = \frac{\tau}{I} = \frac{ {{tau:4}} }{ {{idr}} } = {{alr:3}}\,\text{rad/s}^2 = {{ad:3}}\,°/\text{s}^2$$
+  $$\ddot\theta = \frac{\tau}{I} = \frac{ {{tau:5}} }{ {{idr}} } = {{alr:3}}\,\text{rad/s}^2 \approx {{ad:3}}\,°/\text{s}^2$$
 
   Fully fueled, the same gimbal angle gives only ${{aw:3}}\,°/\text{s}^2$. The vehicle gets about $1.7$ times more responsive as it burns, which is just the ratio of the masses, $2{,}000/1{,}200$. A controller tuned for the full vehicle on the pad would be too aggressive near empty, and that's one reason gains are scheduled against the propellant remaining.
 ```

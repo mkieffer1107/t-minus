@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240">
-  <title>A transmitting antenna on the left sends its beam outward; at distance d the power is spread over part of a sphere of area 4 pi d squared, giving a flux density S equal to P_t G_t over 4 pi d squared. A receiving dish on the sphere at the right intercepts a small patch of area A_e and collects P_r equal to S times A_e.</title>
+  <title>A transmitting antenna on the left sends its beam outward; at distance d the power is spread over part of a sphere of area 4 pi d squared, giving a flux density S equal to the transmitter's power times its antenna's gain, over 4 pi d squared. A receiving dish on the sphere at the right intercepts a small patch, its effective aperture, and collects S times that area.</title>
 
   <!-- transmitter -->
   <path d="M62,102 Q46,120 62,138" class="ink"/>

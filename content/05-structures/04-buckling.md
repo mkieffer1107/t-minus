@@ -27,7 +27,7 @@ notes: "P_cr = π² E I / (K L)². Shell: σ_cr ≈ 0.6 γ E t / r with γ ~0.2-
   beam-diagrams and tank-sizing); the numbers are built up in worked examples."
 ---
 
-Stand an empty drinks can upright and put your weight on it, gently and straight down. If you're careful it holds, which is a little surprising: a wall thinner than a sheet of paper is carrying a person. Now have somebody tap the side of it once with a pencil. It crumples at once, as though it had been waiting to.
+Stand an empty soda can upright and put your weight on it, gently and straight down. If you're careful it holds, which is a little surprising: a wall no thicker than a sheet of paper is carrying a person. Now have somebody tap the side of it once with a pencil. It crumples at once, as though it had been waiting to.
 
 The aluminum wasn't overstressed. It was carrying the load a moment ago, and the tap added almost nothing. What gave way was the shape. A thin structure in compression can suddenly find a way to move sideways, and once it has, it folds up. That's called buckling, and it's the failure that most often decides how thick a rocket's skin has to be. It's also why a rocket tank has to be a good deal more than a pressure vessel.
 
@@ -45,7 +45,7 @@ $$M = P\,y$$
 
 What does a moment do to a beam? It curves it. We found in the beams lesson that the curvature is $\kappa = M/EI$, where $E$ is the material's modulus and $I$ the second moment of area of the cross-section, and that for small slopes the curvature is the second derivative of the deflection, $y''$. One thing needs care, and it's the sign. Where the column has bowed out to positive $y$, its shape is a hump that curves back toward the axis, so $y''$ is negative there. The moment and the curvature have opposite signs, and the beam equation picks up a minus:
 
-$$EI\,y'' = -P\,y \qquad\Longleftrightarrow\qquad y'' + \frac{P}{EI}\,y = 0$$
+$$EI\,y'' = -P\,y \quad\Longleftrightarrow\quad y'' + \frac{P}{EI}\,y = 0$$
 
 :::think
 You've met this equation before, with different letters. What equation is it, and what is playing the part of time? What do the pinned ends ($y = 0$ at $x = 0$ and at $x = L$) demand of the solution, and what does that say about $P$?
@@ -58,7 +58,7 @@ $$y = A\sin kx + B\cos kx$$
 
 Now the ends. At $x = 0$ the sine is zero and the cosine is 1, so $y(0) = B$, and the pin there forces $B = 0$. That leaves $y = A\sin kx$. The pin at the other end needs $A\sin kL = 0$, and there are only two ways to get that. One is $A = 0$, which is the straight column again. The other is for the sine itself to be zero at $x = L$, and a sine comes back to zero only after a whole number of half-waves, when $kL = n\pi$. Square that, put $k^2 = P/EI$ back in, and it fixes the load:
 
-$$\frac{P}{EI}\,L^2 = n^2\pi^2 \qquad\Longrightarrow\qquad P = \frac{n^2\pi^2 EI}{L^2}$$
+$$\frac{P}{EI}\,L^2 = n^2\pi^2 \quad\Longrightarrow\quad P = \frac{n^2\pi^2 EI}{L^2}$$
 
 So the column can rest in a bowed shape only at these particular loads. At any other load, the only solution that fits both ends is the straight one.
 :::
@@ -104,17 +104,17 @@ A strut is made of aluminum 6061 tube, pinned at both ends, with $L = 2\,\text{m
 
 We need two things about the cross-section. A thin-walled tube has all its material at about the distance $r$ from the axis, and its second moment of area is $I = \pi r^3 t$. Its area is the circumference times the wall:
 
-$$I = \pi r^3 t = \pi \times 50^3 \times 2 = 7.85\times10^5\,\text{mm}^4 \qquad A = 2\pi r t = 628\,\text{mm}^2$$
+$$\begin{aligned} I &= \pi r^3 t = \pi \times 50^3 \times 2 = 7.85\times10^5\,\text{mm}^4 \\ A &= 2\pi r t = 628\,\text{mm}^2 \end{aligned}$$
 
 I'll keep lengths in millimeters and $E$ in MPa, which is N/mm², so the load comes out in newtons. The ends are pinned, so $K = 1$:
 
-$$P_{cr} = \frac{\pi^2 \times 69{,}000 \times 7.85\times10^5}{(2000)^2} = 1.34\times10^5\,\text{N} = 134\,\text{kN}$$
+$$P_{cr} = \frac{\pi^2 \times 69{,}000 \times 7.85\times10^5}{(2{,}000)^2} = 1.34\times10^5\,\text{N} = 134\,\text{kN}$$
 
 The load that would crush it by yielding is the yield strength times the area, $P_y = \sigma_y A = 275 \times 628 = 1.73\times10^5\,\text{N} = 173\,\text{kN}$.
 
 So buckling comes first, at $134\,\text{kN}$. The stress in the wall at that moment is $134{,}000/628 = 213\,\text{MPa}$, still below yield. The strut lets go with its material at about three-quarters of its strength.
 
-The stress formula agrees. For a thin tube $\rho_g^2 = I/A = r^2/2$, so $\rho_g = 35.36\,\text{mm}$, the slenderness ratio is $2000/35.36 = 56.6$, and $\pi^2 \times 69{,}000/56.6^2 = 213\,\text{MPa}$.
+The stress formula agrees. For a thin tube $\rho_g^2 = I/A = r^2/2$, so $\rho_g = 35.36\,\text{mm}$, the slenderness ratio is $2{,}000/35.36 = 56.6$, and $\pi^2 \times 69{,}000/56.6^2 = 213\,\text{MPa}$.
 :::
 
 ```problem
@@ -145,11 +145,11 @@ hints:
 solution: |
   First the second moment of area of the tube, with the radius and the wall both in millimeters:
 
-  $$I = \pi r^3 t = \pi \times {{r}}^3 \times {{t}} = {{I:4}}\,\text{mm}^4$$
+  $$I = \pi r^3 t = \pi \times {{r}}^3 \times {{t}} \approx {{I:5}}\,\text{mm}^4$$
 
-  A column {{ends}} has $K = {{K}}$, so the length that behaves as a pinned column is ${{K}} \times {{L}}\,\text{m}$. Put it in millimeters, with $E = 70{,}000\,\text{MPa}$, and the load comes out in newtons, which we divide by 1000 for kilonewtons:
+  A column {{ends}} has $K = {{K}}$, so the length that behaves as a pinned column is ${{K}} \times {{L}}\,\text{m}$. Put it in millimeters, with $E = 70{,}000\,\text{MPa}$, and the load comes out in newtons, which we divide by 1,000 for kilonewtons:
 
-  $$P_{cr} = \frac{\pi^2 E I}{(KL)^2} = \frac{\pi^2 \times 70{,}000 \times {{I:4}}}{({{K}} \times {{L}}\times1000)^2}\,\text{N} = {{Pcr:4}}\,\text{kN}$$
+  $$P_{cr} = \frac{\pi^2 E I}{(KL)^2} = \frac{\pi^2 \times 70{,}000 \times {{I:5}}}{({{K}} \times {{L}}\times1{,}000)^2}\,\text{N} \approx {{Pcr:4}}\times10^3\,\text{N} = {{Pcr:4}}\,\text{kN}$$
 
   Spread over the wall's area $2\pi r t$, that load is a stress of ${{scr:3}}\,\text{MPa}$, which is below the yield strength of a structural aluminum alloy, so the tube does buckle before it crushes and the Euler formula applies.
 ```
@@ -189,11 +189,11 @@ unit: kN
 hints:
   - There are two loads to work out, the Euler load $\pi^2 EI/L^2$ and the crushing load $\sigma_y A$. The tube fails at the smaller of them.
 solution: |
-  We don't know yet which way it fails, so we work out both loads. The section first: $I = \pi r^3 t = {{I:4}}\,\text{mm}^4$ and $A = 2\pi r t = {{A:4}}\,\text{mm}^2$.
+  We don't know yet which way it fails, so we work out both loads. The section first: $I = \pi r^3 t \approx {{I:5}}\,\text{mm}^4$ and $A = 2\pi r t \approx {{A:5}}\,\text{mm}^2$.
 
-  Euler, with the ends pinned so that $K = 1$: $P_{cr} = \dfrac{\pi^2 \times 69{,}000 \times {{I:4}}}{({{L}}\times1000)^2}\,\text{N} = {{Pcr:4}}\,\text{kN}$.
+  Euler, with the ends pinned so that $K = 1$: $P_{cr} = \dfrac{\pi^2 \times 69{,}000 \times {{I:5}}}{({{L}}\times1{,}000)^2}\,\text{N} \approx {{Pcr:4}}\times10^3\,\text{N} = {{Pcr:4}}\,\text{kN}$.
 
-  Yield, the strength times the area: $P_y = 275 \times {{A:4}}\,\text{N} = {{Py:4}}\,\text{kN}$.
+  Yield, the strength times the area: $P_y = 275 \times {{A:5}}\,\text{N} \approx {{Py:4}}\times10^3\,\text{N} = {{Py:4}}\,\text{kN}$.
 
   Whichever is smaller is reached first, so the tube carries $P = {{Pf:4}}\,\text{kN}$. If $P_{cr}$ came out above $P_y$, the strut is short enough to crush. If it came out below, the strut is slender and it buckles.
 ```
@@ -210,17 +210,17 @@ How hard? The strain $w/r$ makes a hoop stress $E\,w/r$ in the ring. And we know
 
 $$p = \frac{E\,w}{r}\cdot\frac{t}{r} = \frac{Et}{r^2}\,w$$
 
-A restoring push proportional to the displacement is a spring. Every bit of the wall is sitting on a bed of springs, of stiffness $k = Et/r^2$ per unit area, made out of the hoops. (A dimple inward squeezes the ring and is pushed back out the same way.)
+A restoring push proportional to the displacement is a spring. Every bit of the wall is sitting on a bed of springs, of stiffness $k = Et/r^2$ per unit area, made out of the hoops (a new $k$: a stiffness, not the column's $k$ of the first section). A dimple inward squeezes the ring and is pushed back out the same way.
 
 So our strip has two things holding it straight, its own bending stiffness and the springs, and here's the interesting part: they object to opposite kinds of wrinkle. Bending resists short, sharp wrinkles most, because a short wave means tight curvature. The springs resist long wrinkles most, because a long bulge pushes a lot of ring outward. Somewhere in between is a wavelength that the two together resist least, and that's where the wall goes.
 
-We can already guess how the answer scales. At the wavelength of least resistance the two contributions come out equal (the box below shows it), and when two things trade off like that the result goes as their geometric mean, $\sqrt{kD}$, where $D$ is the strip's bending stiffness per unit width. A strip of unit width and thickness $t$ has $I = t^3/12$, so $D$ goes as $Et^3$, and the springs are $Et/r^2$:
+We can already guess how the answer scales. At the wavelength of least resistance the two contributions come out equal (the derivation below shows it), and when two things trade off like that the result goes as their geometric mean, $\sqrt{kD}$, where $D$ is the strip's bending stiffness per unit width. A strip of unit width and thickness $t$ has $I = t^3/12$, so $D$ goes as $Et^3$, and the springs are $Et/r^2$:
 
 $$\sqrt{kD} \;\sim\; \sqrt{\frac{Et}{r^2}\cdot Et^3} = \frac{E\,t^2}{r}$$
 
-That's a force per unit width of wall. Divide by the thickness to get a stress and we have $E\,t/r$. The number in front takes some algebra, and it's in the box. For a perfect cylinder the classical result is
+That's a force per unit width of wall. Divide by the thickness to get a stress and we have $E\,t/r$. The number in front takes some algebra, and that's in the derivation too. For a perfect cylinder the classical result is
 
-$$\sigma_{cr} = \frac{E}{\sqrt{3(1-\nu^2)}}\,\frac{t}{r} \approx 0.6\,E\,\frac{t}{r}$$
+$$\sigma_{cl} = \frac{E}{\sqrt{3(1-\nu^2)}}\,\frac{t}{r} \approx 0.6\,E\,\frac{t}{r}$$
 
 where $\nu \approx 0.3$ is Poisson's ratio.
 
@@ -246,7 +246,7 @@ The same minimum gives the size of the wrinkles. From $s = \sqrt{k/D}$ the prefe
 
 So the buckling stress is proportional to $E$ and to the thinness ratio $t/r$, and once again the yield strength isn't in it. A stronger alloy buys nothing here.
 
-Let's try it on the Falcon 9 first-stage tank, which has a wall about 4.7 mm thick on a radius of 1.83 m. That's $t/r = 4.7/1830 = 0.00257$, and for aluminum–lithium, with $E = 76\,\text{GPa}$,
+Let's try it on the Falcon 9 first-stage tank, which has a wall about 4.7 mm thick on a radius of 1.83 m. That's $t/r = 4.7/1{,}830 = 0.00257$, and for aluminum–lithium, with $E = 76\,\text{GPa}$,
 
 $$\sigma_{cl} \approx 0.6 \times 76{,}000\,\text{MPa} \times 0.00257 \approx 117\,\text{MPa}$$
 
@@ -254,14 +254,14 @@ The alloy's yield strength is about 550 MPa. So a smooth wall that thin would bu
 
 ## Imperfections and the knockdown factor
 
-I've been saying "a perfect cylinder", and I have to take it back now, because nobody has ever built one. The classical value is only an upper limit. Real thin shells buckle at a fraction of it, often less than half, and the reason is that this kind of collapse is extremely sensitive to imperfections. A dent a fraction of the wall thickness deep is enough to start it. And once one dimple forms, the shell snaps through into a crumpled shape of much lower energy, with nothing to stop it on the way. That's the drinks can going all at once when the pencil touches it.
+I've been saying "a perfect cylinder", and I have to take it back now, because nobody has ever built one. The classical value is only an upper limit. Real thin shells buckle at a fraction of it, often less than half, and the reason is that this kind of collapse is extremely sensitive to imperfections. A dent a fraction of the wall thickness deep is enough to start it. And once one dimple forms, the shell snaps through into a crumpled shape of much lower energy, with nothing to stop it on the way. That's the soda can going all at once when the pencil touches it.
 
 Nobody can calculate this from first principles for a real tank with its real dents. What engineers do is test shells, see how far below the classical value they fail, and multiply the formula by an empirical [[knockdown-factor]] $\gamma$.
 
 :::key[Shell buckling estimate]
-$$\sigma_{cr} \approx 0.6\,\gamma\,E\,\frac{t}{r}, \qquad \gamma \approx 0.2\text{ to }0.5\ \text{for an unpressurized cylinder}$$
+$$\sigma_{cr} \approx 0.6\,\gamma\,E\,\frac{t}{r}$$
 
-This is an engineering estimate. The knockdown factor depends on $r/t$, on how the shell was made and on the test data behind it. NASA's SP-8007 gives design curves, and real vehicles use values based on tests.
+This is an engineering estimate, with $\gamma \approx 0.2$ to $0.5$ for an unpressurized cylinder. The knockdown factor depends on $r/t$, on how the shell was made and on the test data behind it. NASA's SP-8007 gives design curves, and real vehicles use values based on tests.
 :::
 
 With $\gamma = 0.3$ the Falcon 9 estimate drops from 117 MPa to about $35\,\text{MPa}$.
@@ -279,25 +279,25 @@ A compressive load of $5\,\text{MN}$ (an illustrative figure) acts on the Al–L
 
 ---
 
-The load is spread around the circumference, so the line load is $N = 5\times10^6 / (2\pi \times 1.83) = 435\,\text{kN/m}$.
+The load is spread around the circumference, so the line load is $N = 5\times10^6 / (2\pi \times 1.83) \approx 4.35\times10^5\,\text{N/m} = 435\,\text{kN/m}$.
 
 Against yield, $t_y = 1.25 \times 435{,}000 / (550\times10^6) = 1.0\times10^{-3}\,\text{m}$, or $1.0\,\text{mm}$.
 
 Against buckling,
 
-$$t_b = \sqrt{\frac{1.4 \times 435{,}000 \times 1.83}{0.6 \times 0.3 \times 76\times10^9}} = \sqrt{8.1\times10^{-5}\,\text{m}^2} = 9.0\,\text{mm}$$
+$$t_b = \sqrt{\frac{1.4 \times 435{,}000 \times 1.83}{0.6 \times 0.3 \times 76\times10^9}} \approx \sqrt{8.1\times10^{-5}\,\text{m}^2} = 9.0\times10^{-3}\,\text{m} = 9.0\,\text{mm}$$
 
-Buckling asks for nine times the thickness that strength does. A smooth shell sized this way is very heavy, with eight-ninths of its metal there only to keep the wall from wrinkling, and that's the reason launch vehicles aren't built with smooth shells.
+Buckling asks for nine times the thickness that strength does. A smooth shell sized this way is very heavy, with eight-ninths of its metal there only to keep the wall from wrinkling, and that's the reason launch vehicles don't rely on a smooth wall alone.
 :::
 
 Now we can settle the question about steel. Look at how the two thicknesses depend on the load: $t_y$ is proportional to $N$, but $t_b$ only to $\sqrt N$, so the mass of a buckling-sized smooth shell goes as $\sqrt N$. And look at how $t_b$ depends on the material. Only $E$ is in it, as $1/\sqrt E$. The wall's mass per unit area is the density times the thickness, $\rho\,t_b$, so for a given load and radius the material comes in only through the combination $\rho/\sqrt{E}$, and smaller is better.
 
 | Material | $\rho$ (kg/m³) | $E$ (GPa) | $\rho/\sqrt{E}$ |
 |:--|:--:|:--:|:--:|
-| Aluminum–lithium | 2700 | 76 | 310 |
-| Stainless steel | 7900 | 195 | 566 |
+| Aluminum–lithium | 2,700 | 76 | 310 |
+| Stainless steel | 7,900 | 195 | 566 |
 
-By this measure aluminum beats steel by a factor of about 1.8 for a smooth shell. Steel's extra stiffness comes in under a square root, and its extra density doesn't. That comparison holds at room temperature only. The materials lesson shows what cryogenic temperatures and reentry heating do to it.
+By this measure aluminum beats steel by a factor of about 1.8 for a smooth shell. Steel's extra stiffness comes in under a square root, and its extra density doesn't. That comparison is for buckling, at room temperature. The materials lesson shows what cryogenic temperatures and reentry heating do to the two metals.
 
 ```problem
 id: shell-buckling-stress
@@ -320,9 +320,9 @@ unit: MPa
 hints:
   - $t/r$ is a ratio of two lengths, so put both in the same unit before you divide.
 solution: |
-  The wall is given in millimeters and the radius in meters, so write the radius as ${{r}} \times 1000\,\text{mm}$ to make $t/r$ a pure number. With $E$ in MPa the stress comes out in MPa:
+  The wall is given in millimeters and the radius in meters, so write the radius as ${{r}} \times 1{,}000\,\text{mm}$ to make $t/r$ a pure number. With $E$ in MPa the stress comes out in MPa:
 
-  $$\sigma_{cr} = 0.6 \times {{g}} \times {{E}}{,}000\,\text{MPa} \times \frac{ {{t}} }{ {{r}} \times 1000 } = {{scr:4}}\,\text{MPa}$$
+  $$\sigma_{cr} = 0.6 \times {{g}} \times {{E}}{,}000\,\text{MPa} \times \frac{ {{t}} }{ {{r}} \times 1{,}000 } = {{scr:4}}\,\text{MPa}$$
 
   Leave out $\gamma$ and you get the classical value for a perfect shell, ${{sc:4}}\,\text{MPa}$. The knockdown factor covers the gap between that and what real shells do.
 ```
@@ -347,22 +347,22 @@ hints:
 solution: |
   Work in newtons, meters and pascals, and convert to millimeters at the end. For strength the stress $N/t$, with its factor of 1.25, has to stay under yield:
 
-  $$t_y = \frac{1.25 \times {{N}}\times10^3}{550\times10^6}\,\text{m} = {{ty:3}}\,\text{mm}$$
+  $$t_y = \frac{1.25 \times {{N}}\times10^3}{550\times10^6}\,\text{m} = {{ty:4}}\times10^{-3}\,\text{m} = {{ty:4}}\,\text{mm}$$
 
   For buckling the allowable stress depends on $t$ too, so $t$ comes out under a square root:
 
-  $$t_b = \sqrt{\frac{1.4 \times {{N}}\times10^3 \times {{r}}}{0.6 \times {{g}} \times 76\times10^9}}\,\text{m} = {{tb:3}}\,\text{mm}$$
+  $$t_b = \sqrt{\frac{1.4 \times {{N}}\times10^3 \times {{r}}}{0.6 \times {{g}} \times 76\times10^9}}\,\text{m} = {{tb:4}}\times10^{-3}\,\text{m} = {{tb:4}}\,\text{mm}$$
 
   And the ratio of the two:
 
-  $$\frac{t_b}{t_y} = {{ratio:3}}$$
+  $$\frac{t_b}{t_y} \approx {{ratio:3}}$$
 
   So buckling sets the thickness of this wall, and strength isn't close. Stiffeners, isogrid and pressure are all ways of closing that gap.
 ```
 
 ## Why pressure helps
 
-Back to the can. Empty and open, it holds a person only until something touches it. Full and sealed, it carries more and doesn't care about the pencil. The drink itself hardly matters. What matters is the pressure inside, a few atmospheres in a fizzy drink, so pressure must stabilize a shell somehow. It does it in two ways, of quite different kinds, and together they're called [[pressure-stabilization]]. One follows exactly from statics. The other is known from experiment.
+Back to the can. Empty and open, it holds a person only until something touches it. Full and sealed, it carries more and doesn't care about the pencil. The drink itself hardly matters. What matters is the pressure inside, a few atmospheres in a can of soda, so pressure must stabilize a shell somehow. It does it in two ways, of quite different kinds, and together they're called [[pressure-stabilization]]. One follows exactly from statics. The other is known from experiment.
 
 The exact one first. In [the last lesson](lesson:pressure-vessels) we found that pressure puts an axial stress $pr/2t$ in the wall of a closed tank, and that stress is a tension. Here that's a help, because buckling needs compression, and whatever compression the stack above puts into the wall has to cancel that tension before any is left over.
 
@@ -370,7 +370,7 @@ It's clearest in terms of forces. The pressure pushes up on the top dome with a 
 
 $$\sigma_{net} = \frac{P - p\,\pi r^2}{2\pi r t}$$
 
-Put in our Falcon 9 figures. At an illustrative $3.5\,\text{bar}$ the pressure force is $3.5\times10^5 \times \pi \times 1.83^2 = 3.7\,\text{MN}$, which is the weight of about 380 metric tons, held up by gas.
+Put in our Falcon 9 figures. At an illustrative $3.5\,\text{bar}$ the pressure force is $3.5\times10^5 \times \pi \times 1.83^2 \approx 3.7\times10^6\,\text{N} = 3.7\,\text{MN}$, which is the weight of about 380 metric tons, held up by gas.
 
 Now take the $5\,\text{MN}$ load of the example above and put it on the real $4.7\,\text{mm}$ wall, whose cross-section $2\pi r t$ is $0.054\,\text{m}^2$. Unpressurized, a smooth wall that thin is asked for $5/0.054 = 93\,\text{MPa}$ and can give about 35, so it buckles. The pressure takes $3.7/0.054 = 69\,\text{MPa}$ of that away, and the net stress is only $93 - 69 = 24\,\text{MPa}$, comfortably under the estimate.
 
@@ -399,11 +399,11 @@ unit: MPa
 hints:
   - The pressure on the end dome holds up $p\,\pi r^2$ of the load. Take that off first, then divide what's left by the wall's area, $2\pi r t$.
 solution: |
-  The pressure pushes on the end dome and carries part of the load by itself. With the pressure in pascals ($1\,\text{bar} = 10^5\,\text{Pa}$), that part is $p\,\pi r^2 = {{p}}\times10^5 \times \pi \times {{r}}^2 = {{rel:3}}\,\text{MN}$.
+  The pressure pushes on the end dome and carries part of the load by itself. With the pressure in pascals ($1\,\text{bar} = 10^5\,\text{Pa}$), that part is $p\,\pi r^2 = {{p}}\times10^5 \times \pi \times {{r}}^2 = {{rel:5}}\times10^6\,\text{N} = {{rel:5}}\,\text{MN}$.
 
   The wall carries only the rest, spread over its cross-section $2\pi r t$, with the wall thickness in meters:
 
-  $$\sigma_{net} = \frac{P - p\pi r^2}{2\pi r t} = \frac{ ({{P}} - {{rel:3}})\times10^6 }{ 2\pi \times {{r}} \times {{t}}\times10^{-3} } = {{sn:4}}\,\text{MPa}$$
+  $$\sigma_{net} = \frac{P - p\pi r^2}{2\pi r t} = \frac{ ({{P}} - {{rel:5}})\times10^6 }{ 2\pi \times {{r}} \times {{t}}\times10^{-3} } \approx {{sn:4}}\times10^6\,\text{Pa} = {{sn:4}}\,\text{MPa}$$
 
   Without the pressure the wall would have to carry the whole load, ${{s0:4}}\,\text{MPa}$.
 ```

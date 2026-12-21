@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
-  <title>Two ways from a 400 km orbit to geostationary orbit, drawn to scale around the Earth. Left: a Hohmann transfer, half an ellipse with one short burn at each end, 2.4 and 1.5 km/s, about 3.9 km/s in all. Right: a low-thrust spiral, the thruster pushing along the velocity the whole way, costing about 4.6 km/s; five turns are drawn where a real spiral makes hundreds.</title>
+  <title>Two ways from a 400 km orbit to geostationary orbit, drawn to scale around the Earth. Left: a Hohmann transfer, half an ellipse with one short burn at each end, 2.4 and 1.5 km/s, about 3.9 km/s in all. Right: a low-thrust spiral, the thruster pushing along the velocity the whole way, costing about 4.6 km/s; five turns are drawn where a real spiral makes a thousand or more.</title>
   <defs>
     <marker id="ah-sp1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
   </defs>
@@ -32,5 +32,5 @@
   <text x="264" y="70" class="quiet">geostationary,</text>
   <text x="264" y="84" class="quiet">42,164 km</text>
   <line x1="265" y1="89" x2="257.5" y2="104" class="thin"/>
-  <text x="340" y="354" text-anchor="middle" class="quiet">to scale: the Earth, the 400 km orbit and geostationary orbit; the spiral shows five turns of hundreds</text>
+  <text x="340" y="354" text-anchor="middle" class="quiet">to scale: the Earth, the 400 km orbit and geostationary orbit; the spiral shows five turns of a thousand or more</text>
 </svg>

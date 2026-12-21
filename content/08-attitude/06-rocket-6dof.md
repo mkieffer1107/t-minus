@@ -121,7 +121,7 @@ This is the normal force of [aerodynamic stability](lesson:rocket-stability), wh
 
 | Symbol | What it is |
 |:--:|---|
-| $q = \tfrac12\rho V^2$ | the [[dynamic-pressure]] |
+| $q = \tfrac12\rho v^2$ | the [[dynamic-pressure]] |
 | $S$ | a reference area, the body's cross-section (the $A$ of the earlier lesson) |
 | $C_{N\alpha}$ | a dimensionless slope, roughly $2$ per radian for a nose cone and body without fins, and larger with fins |
 
@@ -145,7 +145,7 @@ Let's see how big this is next to the gimbal. Take the test rocket at $50\,\text
 
 The figure collects the three forces and their arms.
 
-::figure[The pitch plane, with the tilt exaggerated. Gravity acts at the CG and has no arm. The thrust acts at the gimbal pivot, $l_{cg}$ behind the CG, and misses the CG when the engine is deflected by $\delta$. The normal force acts at the CP, $l_{cp}$ ahead of the CG. All angles are drawn in their positive sense.]{src="figures/rocket-6dof-pitch-plane.svg" alt="A rocket tilted from the vertical by the pitch angle theta, climbing straight up, so that its angle of attack alpha equals theta. The center of gravity is marked, with the weight acting straight down from it. The center of pressure lies a distance l_cp ahead of the CG along the body, with the normal force N acting across the body there, toward the side the nose leans. The gimbal pivot lies a distance l_cg behind the CG, and the thrust F acts from it along the engine, deflected by the gimbal angle delta, so its line misses the CG."}
+::figure[The pitch plane, with the tilt exaggerated. Gravity acts at the CG and has no arm. The thrust acts at the gimbal pivot, $l_{cg}$ behind the CG, and misses the CG when the engine is deflected by $\delta$. The normal force acts at the CP, $l_{cp}$ ahead of the CG. All angles are drawn in their positive sense.]{src="figures/rocket-6dof-pitch-plane.svg" alt="A rocket tilted from the vertical by the pitch angle theta, climbing straight up, so that its angle of attack alpha equals theta. The center of gravity is marked, with the weight acting straight down from it. The center of pressure lies ahead of the CG along the body, at the distance l cp, with the normal force N acting across the body there, toward the side the nose leans. The gimbal pivot lies behind the CG, at the distance l cg, and the thrust F acts from it along the engine, deflected by the gimbal angle delta, so its line misses the CG."}
 
 There's one more moment, and I'll show you why we can drop it. Exhaust leaving a rotating rocket carries angular momentum away with it. Suppose the vehicle is pitching at a rate $\dot\theta$. Its nozzle exit is a distance $l_e$ behind the CG, so the exit is moving sideways at $l_e\dot\theta$, and the gas leaves with that sideways velocity on top of its exhaust speed. Each second a mass $\dot m$ departs, carrying sideways momentum $\dot m\,l_e\dot\theta$. That momentum sits at an arm $l_e$ from the CG, so the angular momentum leaving each second is $\dot m\,l_e^2\,\dot\theta$, in the same sense as the rotation. What the gas takes, the vehicle loses, so the vehicle feels a moment
 
@@ -153,7 +153,7 @@ $$M_{jd} \approx -\dot m\,l_e^2\,\dot\theta$$
 
 I've cheated a little here. A proper treatment of a body that's losing mass adjusts this somewhat, so take it as a rough picture. The sign is safe, though. This [[jet-damping]] always opposes the rotation, whichever way the vehicle is turning.
 
-Now the size. For the test rocket $\dot m = F/(I_{sp}\,g_0) \approx 12\,\text{kg/s}$ and $l_e \approx 3.8\,\text{m}$, so the damping is about $180\,\text{N·m}$ for each rad/s of pitch rate. A rad/s is a brisk rotation for a rocket, and even then $180\,\text{N·m}$ is only what a ninth of a degree of gimbal gives. Against an inertia of $9{,}000\,\text{kg·m}^2$ it makes $0.02\,\text{rad/s}^2$, which is tiny. It's usually neglected, and we'll neglect it too. High-fidelity simulations keep it.
+Now the size. For the test rocket $\dot m = F/(I_{sp}\,g_0) \approx 12\,\text{kg/s}$ and $l_e \approx 3.8\,\text{m}$, so the damping is about $175\,\text{N·m}$ for each rad/s of pitch rate. A rad/s is a brisk rotation for a rocket, and even then $175\,\text{N·m}$ is only what a ninth of a degree of gimbal gives. Against an inertia of $9{,}000\,\text{kg·m}^2$ it makes $0.02\,\text{rad/s}^2$, which is tiny. It's usually neglected, and we'll neglect it too. High-fidelity simulations keep it.
 
 ## The pitch-plane model
 
@@ -187,7 +187,7 @@ The model still has two angles in it, $\theta$ and $\alpha$, and we need to tie 
 
 $$\alpha = \theta - \gamma + \alpha_w$$
 
-where $\gamma$ is the direction of the flight path and $\alpha_w \approx w/V$ is the extra angle a crosswind $w$ adds for a vehicle moving at speed $V$. Here's the simplification that makes the model usable. The flight path turns slowly compared with the attitude, because turning the path means pushing the whole mass sideways and turning the body doesn't. So over the few seconds that matter for control, the model takes $\alpha \approx \theta$ and treats the wind as a disturbance from outside.
+where $\gamma$ is the direction of the flight path and $\alpha_w \approx w/v$ is the extra angle a crosswind $w$ adds for a vehicle moving at speed $v$. Here's the simplification that makes the model usable. The flight path turns slowly compared with the attitude, because turning the path means pushing the whole mass sideways and turning the body doesn't. So over the few seconds that matter for control, the model takes $\alpha \approx \theta$ and treats the wind as a disturbance from outside.
 
 The figure below is this model for the test rocket in a vertical climb, so its tilt slider sets $\theta$ and $\alpha$ together. Put it at $50\,\text{m/s}$ with the CP $2\,\text{m}$ ahead and a $4°$ tilt, and find the gimbal angle that makes the net moment zero. It's about a third of a degree, as we worked out above. Then nudge the tilt and watch the balance fail.
 
@@ -210,16 +210,16 @@ prompt: |
 answer: mua
 unit: s⁻²
 hints:
-  - Start with the normal-force slope, $N_\alpha = q\,S\,C_{N\alpha}$, where $q = \tfrac12\rho V^2$ and $S$ is the body's cross-sectional area.
+  - Start with the normal-force slope, $N_\alpha = q\,S\,C_{N\alpha}$, where $q = \tfrac12\rho v^2$ and $S$ is the body's cross-sectional area.
   - Then $\mu_\alpha = N_\alpha\,l_{cp}/I$.
 solution: |
-  We need $N_\alpha$ first, and that needs the dynamic pressure and the reference area. The dynamic pressure is $q = \tfrac12\times1.225\times{{V}}^2 = {{q:4}}\,\text{Pa}$. The body is $1.2\,\text{m}$ across, so its radius is $0.6\,\text{m}$ and its cross-section is $S = \pi\times0.6^2 = {{S:4}}\,\text{m}^2$. Multiply those by the slope:
+  We need $N_\alpha$ first, and that needs the dynamic pressure and the reference area. The dynamic pressure is $q = \tfrac12\times1.225\times{{V}}^2 = {{q:5}}\,\text{Pa}$. The body is $1.2\,\text{m}$ across, so its radius is $0.6\,\text{m}$ and its cross-section is $S = \pi\times0.6^2 = {{S:5}}\,\text{m}^2$. Multiply those by the slope:
 
-  $$N_\alpha = q\,S\,C_{N\alpha} = {{q:4}}\times{{S:4}}\times2 = {{Na:4}}\,\text{N/rad}$$
+  $$N_\alpha = q\,S\,C_{N\alpha} = {{q:5}}\times{{S:5}}\times2 \approx {{Na:4}}\,\text{N/rad}$$
 
   That's the sideways force per radian of angle of attack. Multiply it by the arm to get the moment per radian, and divide by the inertia to get the angular acceleration per radian:
 
-  $$\mu_\alpha = \frac{N_\alpha\,l_{cp}}{I} = \frac{ {{Na:4}}\times{{lcp}} }{9{,}000} = {{mua:3}}\,\text{s}^{-2}$$
+  $$\mu_\alpha = \frac{N_\alpha\,l_{cp}}{I} = \frac{ {{Na:4}}\times{{lcp}} }{9{,}000} \approx {{mua:3}}\,\text{s}^{-2}$$
 
   Set that beside $\mu_c = 10\,\text{s}^{-2}$ and you can see the gimbal has plenty of authority. But $\mu_\alpha > 0$ means that the vehicle is unstable, and the next section shows that its time to double is about ${{t2:2}}\,\text{s}$.
 ```
@@ -309,7 +309,7 @@ solution: |
 The test rocket is small and quick. A real launch vehicle is a few hundred times heavier and far longer, and you might guess it's either much harder or much easier to hold upright. Let's put numbers in and find out which.
 
 :::example[A Falcon-9-like vehicle at maximum dynamic pressure]
-These are illustrative round numbers, not published data. At maximum dynamic pressure (max-q) the vehicle looks about like this:
+These are illustrative round numbers, not published data. At maximum dynamic pressure (Max-Q) the vehicle looks about like this:
 
 | Quantity | Value |
 |---|:--:|
@@ -345,8 +345,8 @@ So which is it, harder or easier? Slower, for one thing. The big vehicle diverge
 Those two coefficients are what a control engineer looks at first, and here's what they're read for.
 
 :::rule[Reading $\mu_\alpha$ and $\mu_c$]
-- $\mu_\alpha > 0$ means the vehicle is aerodynamically unstable. The controller must respond well within $t_2$, so its bandwidth must be several times $\sqrt{\mu_\alpha}$.
-- $\mu_\alpha$ peaks near max-q and vanishes at zero airspeed (a hovering test rocket) or in vacuum, because $N_\alpha = q\,S\,C_{N\alpha}$ goes to zero with $q$.
+- $\mu_\alpha > 0$ means the vehicle is aerodynamically unstable. The controller must respond well within $t_2$, so its bandwidth must be at least about twice $\sqrt{\mu_\alpha}$.
+- $\mu_\alpha$ peaks near Max-Q and vanishes at zero airspeed (a hovering test rocket) or in vacuum, because $N_\alpha = q\,S\,C_{N\alpha}$ goes to zero with $q$.
 - The trim gimbal angle against a wind-induced $\alpha_w$ is $|\delta| = (\mu_\alpha/\mu_c)\,\alpha_w$. If it approaches the gimbal limit, the vehicle cannot fly through that wind.
 - $\mu_c = F\,l_{cg}/I$ grows as propellant burns and $I$ falls, so controller gains are scheduled with time.
 :::
@@ -365,7 +365,7 @@ derived:
   aw: deg(w / V)
   d: -mua / 10 * aw
 prompt: |
-  The test rocket ($\mu_c = 10\,\text{s}^{-2}$, $I = 9{,}000\,\text{kg·m}^2$, $N_\alpha = q\,S\times2$ per radian with $S = \pi\times0.6^2\,\text{m}^2$) climbs vertically at ${{V}}\,\text{m/s}$ in sea-level air with its CP ${{lcp}}\,\text{m}$ ahead of the CG. A steady crosswind of ${{w}}\,\text{m/s}$ adds an angle of attack $\alpha_w \approx w/V$ while the body stays vertical. Take the dynamic pressure from the climb speed alone, $q = \tfrac12\rho V^2$. What gimbal angle, in degrees, holds the attitude steady?
+  The test rocket ($\mu_c = 10\,\text{s}^{-2}$, $I = 9{,}000\,\text{kg·m}^2$, $N_\alpha = q\,S\times2$ per radian with $S = \pi\times0.6^2\,\text{m}^2$) climbs vertically at ${{V}}\,\text{m/s}$ in sea-level air with its CP ${{lcp}}\,\text{m}$ ahead of the CG. A steady crosswind of ${{w}}\,\text{m/s}$ adds an angle of attack $\alpha_w \approx w/v$ while the body stays vertical. Take the dynamic pressure from the climb speed alone, $q = \tfrac12\rho v^2$. What gimbal angle, in degrees, holds the attitude steady?
 answer: d
 unit: °
 abs: 0.02
@@ -373,11 +373,11 @@ hints:
   - You need two things before you can balance the moments, $\mu_\alpha$ and the wind's angle $\alpha_w$ in degrees.
   - A steady attitude means $\ddot\theta = \mu_c\delta + \mu_\alpha\alpha = 0$. Solve that for $\delta$.
 solution: |
-  First the aerodynamic coefficient. The dynamic pressure is $q = \tfrac12\times1.225\times{{V}}^2 = {{q:4}}\,\text{Pa}$, which gives $N_\alpha = q\,S\times2 = {{Na:4}}\,\text{N/rad}$, and then $\mu_\alpha = N_\alpha l_{cp}/I = {{mua:3}}\,\text{s}^{-2}$.
+  First the aerodynamic coefficient. The dynamic pressure is $q = \tfrac12\times1.225\times{{V}}^2 = {{q:4}}\,\text{Pa}$, which gives $N_\alpha = q\,S\times2 = {{Na:4}}\,\text{N/rad}$, and then $\mu_\alpha = N_\alpha l_{cp}/I = {{mua:4}}\,\text{s}^{-2}$.
 
-  Next the angle the wind makes. The air comes at the rocket from ahead at ${{V}}\,\text{m/s}$ and from the side at ${{w}}\,\text{m/s}$, so $\alpha_w = {{w}}/{{V}}\,\text{rad} = {{aw:3}}^\circ$. The body is vertical, so that's the whole angle of attack. Now set $\ddot\theta = \mu_c\delta + \mu_\alpha\alpha_w = 0$ and solve for the gimbal angle:
+  Next the angle the wind makes. The air comes at the rocket from ahead at ${{V}}\,\text{m/s}$ and from the side at ${{w}}\,\text{m/s}$, so $\alpha_w = {{w}}/{{V}}\,\text{rad} = {{aw:4}}^\circ$. The body is vertical, so that's the whole angle of attack. Now set $\ddot\theta = \mu_c\delta + \mu_\alpha\alpha_w = 0$ and solve for the gimbal angle:
 
-  $$\delta = -\frac{\mu_\alpha}{\mu_c}\,\alpha_w = -\frac{ {{mua:3}} }{10}\times{{aw:3}}^\circ = {{d:3}}^\circ$$
+  $$\delta = -\frac{\mu_\alpha}{\mu_c}\,\alpha_w = -\frac{ {{mua:4}} }{10}\times{{aw:4}}^\circ \approx {{d:3}}^\circ$$
 
   That's well inside the $\pm8°$ limit. The minus sign means that the engine must push the nose back *into* the wind, because the unstable aerodynamics would otherwise turn it downwind.
 ```

@@ -27,7 +27,7 @@ notes: "CH4 + 2 O2 stoichiometric O/F = 4.0 by mass; Raptor runs ~3.6. H2/O2 sto
   c* (use a smooth approximate curve; label as illustrative)."
 ---
 
-To burn a kilogram of methane completely you need four kilograms of oxygen. Raptor, the methane engine of Starship, gives it about 3.6. So roughly a tenth of the methane going into the chamber never finds any oxygen to react with, and it leaves the nozzle only partly burned, as hydrogen and carbon monoxide.
+To burn a kilogram of methane completely you need four kilograms of oxygen. Raptor, the methane engine of Starship, gives it about 3.6. So the methane goes short of oxygen by about a tenth, and some of it leaves the nozzle only partly burned, as hydrogen and carbon monoxide.
 
 You might take that for a quirk of one engine, but they all do it. Hydrogen needs eight kilograms of oxygen per kilogram, and the Space Shuttle's main engine, the RS-25, supplied six. Kerosene engines like the F-1 and the RD-180 run short of oxygen too, and so does every other liquid rocket engine we'll meet in this book. Each of them sends part of its fuel out of the nozzle unburned, on purpose.
 
@@ -49,14 +49,14 @@ Divide by $(1+r)$ and you have the fuel flow. The oxidizer is $r$ times that:
 
 $$\dot m_f = \frac{\dot m}{1+r}, \qquad \dot m_{ox} = \frac{r\,\dot m}{1+r}$$
 
-Now we need a reference point to measure a mixture against, and the natural one is the mixture where nothing is left over. That's the [[stoichiometric-ratio]], the O/F at which every atom of the fuel is fully oxidized, carbon to CO₂ and hydrogen to H₂O, with no oxygen to spare. To find it we balance the chemical equation, and it's worth doing one yourself.
+Now we need a reference point to measure a mixture against, and the natural one is the mixture where nothing is left over. That's the [[stoichiometric-ratio]], the O/F at which every atom of the fuel is fully oxidized, carbon to $\text{CO}_2$ and hydrogen to $\text{H}_2\text{O}$, with no oxygen to spare. To find it we balance the chemical equation, and it's worth doing one yourself.
 
 :::think
-Balance the combustion of methane, $\text{CH}_4 + x\,\text{O}_2 \to \text{CO}_2 + y\,\text{H}_2\text{O}$, and turn the result into a stoichiometric O/F by mass. Molar masses: C 12.01, H 1.008, O 16.00 g/mol.
+Balance the combustion of methane, $\text{CH}_4 + x\,\text{O}_2 \to \text{CO}_2 + y\,\text{H}_2\text{O}$, and turn the result into a stoichiometric O/F by mass. Molar masses: $\text{C}\;12.01$, $\text{H}\;1.008$, $\text{O}\;16.00\,\text{g/mol}$.
 
 ---
 
-Start with the hydrogen, because it only goes to one place. The four hydrogen atoms make two molecules of water, so $y = 2$. Now count the oxygen atoms on the right: two in the CO₂ and two in the water, $2 + 2 = 4$. That takes two molecules of O₂, so $x = 2$:
+Start with the hydrogen, because it only goes to one place. The four hydrogen atoms make two molecules of water, so $y = 2$. Now count the oxygen atoms on the right: two in the $\text{CO}_2$ and two in the water, $2 + 2 = 4$. That takes two molecules of $\text{O}_2$, so $x = 2$:
 
 $$\text{CH}_4 + 2\,\text{O}_2 \to \text{CO}_2 + 2\,\text{H}_2\text{O}$$
 
@@ -67,19 +67,19 @@ $$r_{st} = \frac{64.00}{16.04} = 3.99$$
 There are the four kilograms of oxygen for each kilogram of methane that we started with.
 :::
 
-Hydrogen goes the same way. The reaction is $2\,\text{H}_2 + \text{O}_2 \to 2\,\text{H}_2\text{O}$, which is 32.00 g of oxygen for 4.03 g of hydrogen, so $r_{st} = 32.00/4.03 = 7.94$.
+Hydrogen goes the same way. The reaction is $2\,\text{H}_2 + \text{O}_2 \to 2\,\text{H}_2\text{O}$, which is $32.00\,\text{g}$ of oxygen for $4.03\,\text{g}$ of hydrogen, so $r_{st} = 32.00/4.03 = 7.94$.
 
-Kerosene looks harder, because it isn't one compound (the rocket grade is called RP-1, and it's a mixture of many hydrocarbons). But for this purpose it behaves almost exactly like a long chain of $\text{CH}_2$ units, and one unit is easy. Its carbon needs one $\text{O}_2$ to become CO₂ and its two hydrogens need half an $\text{O}_2$ to become H₂O. That's one and a half molecules of oxygen, 48.0 g, for a unit of 14.03 g, so $r_{st} \approx 48.0/14.03 = 3.4$.
+Kerosene looks harder, because it isn't one compound (the rocket grade is called RP-1, and it's a mixture of many hydrocarbons). But for this purpose it behaves almost exactly like a long chain of $\text{CH}_2$ units, and one unit is easy. Its carbon needs one $\text{O}_2$ to become $\text{CO}_2$ and its two hydrogens need half an $\text{O}_2$ to become $\text{H}_2\text{O}$. That's one and a half molecules of oxygen for each unit, or 48.0 g for every 14.03 g, so $r_{st} \approx 48.0/14.03 = 3.4$.
 
-By now you can see the pattern, so let's write the general case. Take any hydrocarbon $\text{C}_n\text{H}_m$. Each carbon atom becomes one CO₂ and needs one $\text{O}_2$. Every four hydrogen atoms become two H₂O and need one more. So the fuel molecule calls for $n + m/4$ molecules of oxygen at 32.00 g/mol each, and dividing their mass by the mass of the fuel molecule gives
+By now you can see the pattern, so let's write the general case. Take any hydrocarbon $\text{C}_n\text{H}_m$. Each carbon atom becomes one $\text{CO}_2$ and needs one $\text{O}_2$. Every four hydrogen atoms become two $\text{H}_2\text{O}$ and need one more. So the fuel molecule calls for $n + m/4$ molecules of oxygen at 32.00 g/mol each, and dividing their mass by the mass of the fuel molecule gives
 
 $$r_{st} = \frac{32.00\,(n + m/4)}{12.01\,n + 1.008\,m}$$
 
-Let's check it against the two cases we've done. With no carbon at all, $n = 0$, the formula is $8.00\,m/(1.008\,m)$. The $m$ cancels and we're left with $8.00/1.008 = 7.94$, which is hydrogen. With a long chain of $\text{CH}_2$ units, $m = 2n$, it's $48.0\,n/(14.03\,n)$. The $n$ cancels and we get $48.0/14.03 = 3.42$, which is kerosene.
+Let's check it against two of the cases we've done. With no carbon at all, $n = 0$, the formula is $8.00\,m/(1.008\,m)$. The $m$ cancels and we're left with $8.00/1.008 = 7.94$, which is hydrogen. With a long chain of $\text{CH}_2$ units, $m = 2n$, it's $48.0\,n/(14.03\,n)$. The $n$ cancels and we get $48.0/14.03 = 3.42$, which is kerosene.
 
 Every hydrocarbon with more hydrogen per carbon than that falls somewhere between, and $r_{st}$ climbs steadily with the number of hydrogen atoms per carbon atom. Methane has four on its one carbon, which is the most any hydrocarbon can carry, so it sits at the top with 3.99.
 
-Why does hydrogen pull the ratio up, when a hydrogen atom needs only a quarter of an O₂ and a carbon atom needs a whole one? Because hydrogen atoms are so light that a kilogram of hydrogen has twelve times as many atoms in it as a kilogram of carbon. Even at a quarter of an O₂ apiece, that kilogram of hydrogen uses up 7.9 kg of oxygen, where the kilogram of carbon uses 2.7.
+Why does hydrogen pull the ratio up, when a hydrogen atom needs only a quarter of an $\text{O}_2$ and a carbon atom needs a whole one? Because hydrogen atoms are so light that a kilogram of hydrogen has twelve times as many atoms in it as a kilogram of carbon. Even at a quarter of an $\text{O}_2$ apiece, that kilogram of hydrogen uses up 7.9 kg of oxygen, where the kilogram of carbon uses 2.7.
 
 ```problem
 id: stoich-hydrocarbon
@@ -98,15 +98,15 @@ derived:
   rst: mox / mfu
 prompts:
   - |
-    What is the stoichiometric oxidizer-to-fuel mass ratio for {{fuel}}, {{formula}}, burning in oxygen? (C 12.01, H 1.008, O 16.00 g/mol.)
+    What is the stoichiometric oxidizer-to-fuel mass ratio for {{fuel}}, {{formula}}, burning in oxygen? ($\text{C}\;12.01$, $\text{H}\;1.008$, $\text{O}\;16.00\,\text{g/mol}$.)
   - |
-    A test stand is going to run {{fuel}} ({{formula}}) with liquid oxygen at exactly the stoichiometric mixture. How many kilograms of oxygen is that per kilogram of fuel? (C 12.01, H 1.008, O 16.00 g/mol.)
+    A test stand is going to run {{fuel}} ({{formula}}) with liquid oxygen at exactly the stoichiometric mixture. How many kilograms of oxygen is that per kilogram of fuel? ($\text{C}\;12.01$, $\text{H}\;1.008$, $\text{O}\;16.00\,\text{g/mol}$.)
 answer: rst
 tolerance: 0.02
 hints:
   - Each carbon atom becomes CO₂, which takes one O₂. Each pair of hydrogen atoms becomes H₂O, which takes half an O₂.
 solution: |
-  First count oxygen molecules. Each carbon needs one O₂ and every four hydrogens need one more, so a fuel molecule needs $n + m/4 = {{n}} + {{m}}/4 = {{nO2}}$ of them.
+  First count oxygen molecules. Each carbon needs one $\text{O}_2$ and every four hydrogens need one more, so a fuel molecule needs $n + m/4 = {{n}} + {{m}}/4 = {{nO2}}$ of them.
 
   Now turn the count into masses. That much oxygen is ${{nO2}} \times 32.00 = {{mox}}\,\text{g}$ for each mole of fuel, and the mole of fuel itself is $12.01 \times {{n}} + 1.008 \times {{m}} = {{mfu}}\,\text{g}$. Divide one by the other:
 
@@ -156,9 +156,9 @@ The $T_c$ in this formula has a name of its own. It's the [[adiabatic-flame-temp
 
 Now make the natural guess. A stoichiometric mixture releases the most energy per kilogram, because nothing in it goes unburned. More energy should mean a hotter gas, and a hotter gas a faster exhaust, so the stoichiometric mixture ought to be the best one. It isn't, and there are two reasons.
 
-The first is that we forgot about $\mathcal{M}$. At the stoichiometric ratio, methane and oxygen burn to CO₂ (44 g/mol) and H₂O (18 g/mol), and CO₂ is a heavy molecule. Add a little more fuel and the oxygen runs short. Some of the carbon has to stop at CO (28 g/mol), and some of the hydrogen stays as H₂ (2 g/mol), which is as light as a molecule gets. So the mean molar mass of the products falls steadily as the mixture is made richer in fuel.
+The first is that we forgot about $\mathcal{M}$. At the stoichiometric ratio, methane and oxygen burn to $\text{CO}_2$ (44 g/mol) and $\text{H}_2\text{O}$ (18 g/mol), and $\text{CO}_2$ is a heavy molecule. Add a little more fuel and the oxygen runs short. Some of the carbon has to stop at CO (28 g/mol), and some of the hydrogen stays as $\text{H}_2$ (2 g/mol), which is as light as a molecule gets. So the mean molar mass of the products falls steadily as the mixture is made richer in fuel.
 
-That would be no help if the temperature fell just as fast. The second reason is that it doesn't, because the temperature has a flat peak. Above about 3,000 K, water and carbon dioxide break apart in growing numbers into OH, H, O and CO. Breaking a molecule apart absorbs energy, so near the stoichiometric ratio a good part of the heat the mixture releases goes into pulling the products to pieces, and the flame temperature hardly rises however much more oxygen we add. This is called dissociation, and it holds the flame of every chemical rocket to around 3,500 to 3,800 K.
+That would be no help if the temperature fell just as fast. The second reason is that it doesn't, because the temperature has a flat peak. Above about 3,000 K, water and carbon dioxide break apart in growing numbers into OH, H, O and CO. Breaking a molecule apart absorbs energy, so near the stoichiometric ratio a good part of the heat the mixture releases goes into pulling the products to pieces, and the flame temperature hardly rises however much more oxygen we add. This is called dissociation, and it holds the flame of every chemical rocket below about 3,800 K.
 
 So as we go rich from stoichiometric, $\mathcal{M}$ drops and $T_c$ hardly moves. Let's see how much that's worth.
 
@@ -167,9 +167,9 @@ Equilibrium calculations for methane and oxygen (the same data the figure below 
 
 ---
 
-Work out $T_c/\mathcal{M}$ for each mixture. At O/F 3.6 it's $3678/22.4 = 164.2$, and at 4.0 it's $3675/23.3 = 157.7$. Then take the ratio of the two and its square root:
+Work out $T_c/\mathcal{M}$ for each mixture. At O/F 3.6 it's $3{,}678/22.4 = 164.2$, and at 4.0 it's $3{,}675/23.3 = 157.7$. Then take the ratio of the two and its square root:
 
-$$\sqrt{\frac{3678/22.4}{3675/23.3}} = \sqrt{\frac{164.2}{157.7}} = \sqrt{1.041} = 1.020$$
+$$\sqrt{\frac{3{,}678/22.4}{3{,}675/23.3}} = \sqrt{\frac{164.2}{157.7}} = \sqrt{1.041} = 1.020$$
 
 The exhaust is about 2% faster, from a mixture that releases *less* energy. Look at the two temperatures. The flame hasn't cooled at all, because the peak is so flat, so the whole gain comes from the lighter molecules.
 :::
@@ -178,7 +178,9 @@ We can't keep going that way forever. Once there's too little oxygen to release 
 
 ::widget{name="mixture-ratio-explorer"}
 
-Here's where the figure's idealized model puts the peak, next to the stoichiometric ratio we worked out and the mixture one flying engine runs at.
+You may notice that the best $I_{sp}$ isn't at the top of the $c^*$ curve. $I_{sp}$ is $c^*$ times $C_F$, over $g_0$, and $C_F$ depends on $\gamma$. As the mixture gets richer, $\gamma$ rises and $C_F$ falls a little, so $I_{sp}$ peaks at a mixture less rich than the one with the highest $c^*$.
+
+Here's where the figure's idealized model puts the peak of $I_{sp}$, next to the stoichiometric ratio we worked out and the mixture one flying engine runs at.
 
 | Fuel, with oxygen | Stoichiometric O/F | Best $I_{sp}$ in the model, O/F | A real engine, O/F |
 |---|---|---|---|
@@ -198,7 +200,7 @@ id: rich-gain
 level: 2
 cases:
   - {prop: methane/oxygen, rst: 3.99, T1: 3675, M1: 23.29, r2: 3.6, T2: 3678, M2: 22.40}
-  - {prop: kerosene/oxygen, rst: 3.41, T1: 3812, M1: 26.01, r2: 2.36, T2: 3704, M2: 22.76}
+  - {prop: kerosene/oxygen, rst: 3.42, T1: 3812, M1: 26.04, r2: 2.36, T2: 3704, M2: 22.76}
   - {prop: hydrogen/oxygen, rst: 7.94, T1: 3710, M1: 16.21, r2: 6.0, T2: 3581, M2: 13.56}
 derived:
   q1: T1 / M1
@@ -221,7 +223,7 @@ solution: |
 
   $$\frac{v_{e,2}}{v_{e,1}} = \sqrt{\frac{ {{q2:4}} }{ {{q1:4}} }} = {{ratio:4}}$$
 
-  So the exhaust is about ${{gain:2}}\,\%$ faster, and look at the temperatures: the richer flame is no hotter, or it's cooler. I've cheated by holding $\gamma$ fixed. In practice $\gamma$ rises as the mixture gets richer, and that takes back a good part of this gain, from about a third of it to nearly all of it, depending on the propellant. The sign is right, though. Lighter products matter more than a hotter flame.
+  So the exhaust is about ${{gain:2}}\,\%$ faster, and look at the temperatures: it isn't because of a hotter flame. I've cheated by holding $\gamma$ fixed. In practice $\gamma$ rises as the mixture gets richer, and that takes back a good part of this gain, from about a third of it to nearly all of it, depending on the propellant. The sign is right, though. Lighter products matter more than a hotter flame.
 ```
 
 ```problem
@@ -242,7 +244,7 @@ solution: |
 
 ## Choosing a propellant
 
-The flame temperatures of the common propellants are all much alike, since dissociation holds them all to the same few hundred kelvin. What separates them is mostly the molar mass of the products, and that depends on how much hydrogen the fuel has in it. At their working mixture ratios, hydrogen and oxygen give an exhaust with $\mathcal{M} \approx 12$ to $14$, and the hydrocarbons give $\mathcal{M} \approx 22$ to $23$.
+The flame temperatures of the common propellants are all much alike, since dissociation keeps them all within a few hundred kelvin of each other. What separates them is mostly the molar mass of the products, and that depends on how much hydrogen the fuel has in it. At their working mixture ratios, hydrogen and oxygen give an exhaust with $\mathcal{M} \approx 12$ to $14$, and the hydrocarbons give $\mathcal{M} \approx 22$ to $23$.
 
 So hydrogen wins on exhaust velocity, and if that were all there was to it every rocket would burn hydrogen. It isn't all, and most don't. The [specific impulse lesson](lesson:specific-impulse) compared these propellants on $I_{sp}$ and density. The table below adds the rest of what a designer has to weigh. The names in parentheses in the first column (kerolox for kerosene and liquid oxygen, and so on) are informal, but they're common in the industry.
 
@@ -251,7 +253,7 @@ So hydrogen wins on exhaust velocity, and if that were all there was to it every
 | RP-1 / LOX (kerolox) | 310–350 | ≈ 1,020 | fuel at room temperature | soot and coking |
 | CH₄ / LOX (methalox) | 350–380 | ≈ 830 | both cryogenic, near 100 K | less flight experience; lower density |
 | LH₂ / LOX (hydrolox) | 420–465 | ≈ 360 | hydrogen at 20 K | very large tanks, boil-off, leaks |
-| NTO / MMH (hypergolic) | 310–330 | ≈ 1,150 | years, at room temperature | highly toxic |
+| NTO / MMH (hypergolic) | 310–330 | ≈ 1,160 | years, at room temperature | highly toxic |
 | AP / Al / HTPB (solid) | 265–295 | ≈ 1,800 | cast in the case | cannot be shut down or test-fired before flight |
 
 The values are approximate ranges for engines that have flown. (In the last row, AP is ammonium perchlorate, which is the oxidizer, Al is aluminum powder, and HTPB is the synthetic rubber that binds the two into a solid block. Solid motors get [a lesson of their own](lesson:solid-hybrid).) Bulk density is the mass of the whole propellant load divided by the volume it fills, and we'll work it out in the next section. Several of the other entries need a few words.
@@ -260,9 +262,9 @@ Start with kerosene's difficulty, which is called [[coking]]. When kerosene is h
 
 Liquid oxygen, methane and hydrogen are [[cryogenic-propellant|cryogenic propellants]], liquids only when they're very cold. Oxygen boils at 90 K, methane at 112 K and hydrogen at 20 K. Oxygen and methane are close enough in temperature that their tanks can share a wall. Hydrogen is much more trouble. It needs heavy insulation, and even so it boils away within days to weeks in space. It also leaks through almost any seal and makes many metals brittle.
 
-The [[hypergolic-propellant|hypergolic propellants]] are at the other extreme. Nitrogen tetroxide (NTO) and the hydrazine fuels, such as monomethylhydrazine (MMH), ignite as soon as they touch, so there's no igniter to fail, and an engine can be restarted thousands of times. They can also sit in their tanks for years. What you pay for that is on the ground, because they're toxic and carcinogenic, and handling them is slow and expensive. Today they're used mainly in the thrusters and engines of spacecraft, and much less in launch vehicles.
+The [[hypergolic-propellant|hypergolic propellants]] are at the other extreme. Nitrogen tetroxide (NTO) and the hydrazine fuels, such as monomethylhydrazine (MMH), ignite as soon as they touch, so there's no igniter to fail, and an engine can be restarted thousands of times. They can also sit in their tanks for years. You pay for that on the ground, because they're toxic and carcinogenic, and handling them is slow and expensive. Today they're used mainly in the thrusters and engines of spacecraft, and much less in launch vehicles.
 
-That leaves methane, which sits between kerosene and hydrogen in nearly every column. Methane and oxygen together are about 20% less dense than kerosene and oxygen, but more than twice as dense as hydrogen and oxygen. Methane gives roughly 10 to 20 s more $I_{sp}$ than kerosene under similar conditions, it doesn't coke, and it's easy to keep cold alongside oxygen. Those properties explain why the two newest large engines, the BE-4 of the Vulcan rocket and the Raptor of Starship, both burn it. Methane can also be made on Mars, from the CO₂ in the atmosphere and water ice, and that's the main reason Starship was designed around it ([capstone](lesson:mars-mission)).
+That leaves methane, which sits between kerosene and hydrogen in nearly every column. Methane and oxygen together are about 20% less dense than kerosene and oxygen, but more than twice as dense as hydrogen and oxygen. Methane gives roughly 10 to 20 s more $I_{sp}$ than kerosene under similar conditions, it doesn't coke, and it's easy to keep cold alongside oxygen. Those properties explain why the two newest large engines, the BE-4 of the Vulcan rocket and the Raptor of Starship, both burn it. Methane can also be made on Mars, from the $\text{CO}_2$ in the atmosphere and water ice, and that's one of the main reasons Starship was designed around it ([capstone](lesson:mars-mission)).
 
 ## Mixture ratio sets the tanks
 
@@ -280,8 +282,8 @@ Say that back in words. The fuel tank is large next to the oxygen tank when the 
 
 | Propellants | O/F | Fuel density (kg/m³) | $V_f/V_{ox}$ |
 |---|---|---|---|
-| Methane and oxygen | 3.6 | 423 | $1141/(3.6 \times 423) = 0.75$ |
-| Hydrogen and oxygen | 6 | 71 | $1141/(6 \times 71) = 2.7$ |
+| Methane and oxygen | 3.6 | 422 | $1{,}141/(3.6 \times 422) = 0.75$ |
+| Hydrogen and oxygen | 6 | 71 | $1{,}141/(6 \times 71) = 2.7$ |
 
 The methane tank is three quarters the size of the oxygen tank. The hydrogen tank is nearly three times the size of its oxygen tank, even though the engine burns six kilograms of oxygen for each kilogram of hydrogen, because liquid hydrogen is so light.
 
@@ -296,7 +298,7 @@ $$\rho_{bulk} = \frac{m_p}{V_f + V_{ox}} = \frac{1 + r}{r/\rho_{ox} + 1/\rho_f}$
 It's an average of the two densities in which each liquid counts by its share of the volume. Put in the numbers and it gives $833\,\text{kg/m}^3$ for methane and oxygen at 3.6 and $362\,\text{kg/m}^3$ for hydrogen and oxygen at 6, which are the values in the table of the last section.
 
 :::example[Tanks for 1,000 metric tons of methane and oxygen]
-A stage carries $1{,}000\,\text{t}$ of methane and oxygen at $r = 3.6$. Liquid methane has a density of $423\,\text{kg/m}^3$ and liquid oxygen $1{,}141\,\text{kg/m}^3$. How large must the tanks be?
+A stage carries $1{,}000\,\text{t}$ of methane and oxygen at $r = 3.6$. Liquid methane has a density of $422\,\text{kg/m}^3$ and liquid oxygen $1{,}141\,\text{kg/m}^3$. How large must the tanks be?
 
 ---
 
@@ -304,7 +306,7 @@ First split the mass. The fuel is the fraction $1/(1+r) = 1/4.6 = 21.7\%$ of the
 
 Then divide each mass, in kilograms, by its own density to get the volumes:
 
-$$V_f = \frac{217{,}000}{423} = 513\,\text{m}^3, \qquad V_{ox} = \frac{783{,}000}{1141} = 686\,\text{m}^3$$
+$$V_f = \frac{217{,}000}{422} = 514\,\text{m}^3, \qquad V_{ox} = \frac{783{,}000}{1{,}141} = 686\,\text{m}^3$$
 
 The total is about $1{,}200\,\text{m}^3$. To picture that, it's a cylinder 9 m in diameter and about 19 m long. And notice what happened to the methane. It's 22% of the mass but 43% of the volume.
 
@@ -338,29 +340,30 @@ solution: |
 id: tank-volume
 level: 2
 cases:
-  - {prop: methalox, fuel: methane, rf: 423, r: 3.6}
+  - {prop: methalox, fuel: methane, rf: 422, r: 3.6}
   - {prop: kerolox, fuel: RP-1, rf: 810, r: 2.36}
   - {prop: hydrolox, fuel: hydrogen, rf: 71, r: 6.0}
 params:
   mp: {range: [50, 400], step: 10}
 derived:
+  mkg: 1000 * mp
   mfu: 1000 * mp / (1 + r)
   mox: 1000 * mp - mfu
   vf: mfu / rf
   vox: mox / 1141
   vt: vf + vox
 prompt: |
-  A {{prop}} stage holds ${{mp}}\,\text{t}$ of propellant at O/F ${{r}}$. The {{fuel}} has a density of ${{rf}}\,\text{kg/m}^3$ and the liquid oxygen $1{,}141\,\text{kg/m}^3$. What total tank volume does the stage need? (Ignore the ullage space.)
+  A {{prop}} stage holds ${{mp}}\,\text{t}$ of propellant at O/F ${{r}}$. The {{fuel}} has a density of ${{rf}}\,\text{kg/m}^3$ and the liquid oxygen $1{,}141\,\text{kg/m}^3$. What total tank volume does the stage need? (Ignore the ullage, the gas space left above the liquid.)
 answer: vt
 unit: m³
 hints:
   - Split the mass first, then divide each part by its own density.
 solution: |
-  Split the mass first. The fuel is the fraction $1/(1+r)$ of the load, ${{mp}}\,\text{t}/(1+{{r}}) = {{mfu:4}}\,\text{kg}$, and dividing by its density gives $V_f = {{mfu:4}}/{{rf}} = {{vf:4}}\,\text{m}^3$.
+  Split the mass first. The fuel is the fraction $1/(1+r)$ of the load, ${{mkg}}/(1+{{r}}) = {{mfu:int}}\,\text{kg}$, and dividing by its density gives $V_f = {{mfu:int}}/{{rf}} \approx {{vf:4}}\,\text{m}^3$.
 
-  The rest of the load is oxygen, ${{mox:4}}\,\text{kg}$, so $V_{ox} = {{mox:4}}/1141 = {{vox:4}}\,\text{m}^3$.
+  The rest of the load is oxygen, ${{mox:int}}\,\text{kg}$, so $V_{ox} = {{mox:int}}/1{,}141 \approx {{vox:4}}\,\text{m}^3$.
 
-  Add the two tanks and the total is ${{vt:4}}\,\text{m}^3$.
+  Add the two tanks and the total is ${{vt:3}}\,\text{m}^3$.
 ```
 
 ```problem
@@ -388,15 +391,15 @@ hints:
 solution: |
   The tanks are a fixed size, so the first question is how much propellant they hold at each mixture. That takes the bulk density, $\rho_{bulk} = (1+r)/(r/\rho_{ox} + 1/\rho_f)$:
 
-  $$\rho_5 = \frac{6}{5/1141 + 1/71} = {{rho5:4}}\,\text{kg/m}^3, \qquad \rho_6 = \frac{7}{6/1141 + 1/71} = {{rho6:4}}\,\text{kg/m}^3$$
+  $$\rho_5 = \frac{6}{5/1{,}141 + 1/71} = {{rho5:5}}\,\text{kg/m}^3, \qquad \rho_6 = \frac{7}{6/1{,}141 + 1/71} = {{rho6:5}}\,\text{kg/m}^3$$
 
-  Multiply each by the ${{V}}\,\text{m}^3$ of tank and the propellant that fits is $m_{p,5} = {{mp5:4}}\,\text{t}$ and $m_{p,6} = {{mp6:4}}\,\text{t}$.
+  Multiply each by the ${{V}}\,\text{m}^3$ of tank and the propellant that fits is $m_{p,5} \approx {{mp5:5}}\,\text{t}$ and $m_{p,6} \approx {{mp6:5}}\,\text{t}$.
 
   Now the rocket equation, $\Delta v = I_{sp}\,g_0 \ln(m_0/m_f)$, where the starting mass $m_0$ is the burnout mass plus the propellant:
 
-  $$\Delta v_5 = 456 \times 9.807 \times \ln\frac{ {{mf}} + {{mp5:4}} }{ {{mf}} } = {{dv5:5}}\,\text{m/s}$$
+  $$\Delta v_5 = 456 \times 9.807 \times \ln\frac{ {{mf}} + {{mp5:5}} }{ {{mf}} } \approx {{dv5:4}}\,\text{m/s}$$
 
-  $$\Delta v_6 = 453 \times 9.807 \times \ln\frac{ {{mf}} + {{mp6:4}} }{ {{mf}} } = {{dv6:5}}\,\text{m/s}$$
+  $$\Delta v_6 = 453 \times 9.807 \times \ln\frac{ {{mf}} + {{mp6:5}} }{ {{mf}} } \approx {{dv6:4}}\,\text{m/s}$$
 
   O/F 6 gives about ${{diff:3}}\,\text{m/s}$ more. Losing 3 s of $I_{sp}$ costs well under 1%, and fitting 11% more propellant into the same tanks is worth far more than that. When tank volume is the constraint, density matters more than $I_{sp}$, which is why hydrogen engines such as the RS-25 and RL10 run at mixture ratios between about 5.5 and 6 and not near 5.
 ```
@@ -406,5 +409,5 @@ solution: |
 - Since $v_e \propto \sqrt{T_c/\mathcal{M}}$ and dissociation flattens the temperature peak, the lighter products of a fuel-rich mixture give faster exhaust. The best $I_{sp}$ lies fuel-rich of stoichiometric.
 - Real engines move away from the peak for the sake of tank size, wall life and turbine temperature. The peak is broad, so this costs little.
 - Hydrogen has the highest $I_{sp}$ but low density and difficult storage. Kerosene is dense but cokes. Methane lies between them, burns clean and can be made on Mars. Hypergolic propellants are toxic but storable and reliable.
-- The fuel is the less dense liquid, so its tank takes a much larger share of the volume than of the mass: $V_f/V_{ox} = \rho_{ox}/(r\,\rho_f)$.
+- The fuel is the less dense liquid, so its tank takes a larger share of the volume than of the mass: $V_f/V_{ox} = \rho_{ox}/(r\,\rho_f)$.
 :::

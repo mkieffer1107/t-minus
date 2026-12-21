@@ -51,7 +51,7 @@ So a gate that's sitting still, with its input at a proper 0 or 1, costs almost 
 
 Drag **Input voltage Vin** slowly from 0 to 5 V and keep an eye on the supply current. In the simulation it's zero all the way up to 1.5 V, which is the N-MOSFET's threshold. Then it rises to a peak of 1.0 mA at 2.5 V, where both transistors are partly on, and it's zero again above 3.5 V, where the P-MOSFET has shut off.
 
-Near 2.5 V you may see something odd, and I should say that it's partly the model: the Vout read-out can settle almost anywhere between about 1 and 4 V. With the input in the middle, both transistors are in their current-limited region, where each carries the same current whatever the output voltage happens to be. So the idealized model has nothing that pins the output down, and the capacitor C1 holds it wherever it was. In a real gate this is the steep middle of the transfer curve, where a few millivolts at the input swing the output across most of the supply.
+Near 2.5 V you may see something odd, and I should say that it's partly the model: the Vout readout can settle almost anywhere between about 1 and 4 V. With the input in the middle, both transistors are in their current-limited region, where each carries the same current whatever the output voltage happens to be. So the idealized model has nothing that pins the output down, and the capacitor C1 holds it wherever it was. In a real gate this is the steep middle of the transfer curve, where a few millivolts at the input swing the output across most of the supply.
 
 A real gate doesn't linger there. It passes through that region in a nanosecond or so each time it switches, so whatever energy it uses, it uses in those brief moments and in charging the input capacitance of the next gate, which is what C1 stands for here.
 
@@ -95,7 +95,7 @@ hint: Each full cycle, up and back down, draws $CV^2$ from the supply.
 solution: |
   Each cycle takes $CV^2$ from the supply and there are $f$ cycles a second, so with $C$ in farads and $f$ in hertz
 
-  $$P = C V^2 f = {{cp}}\times10^{-12} \times {{v}}^2 \times {{f}}\times10^{6} = {{p:3}}\,\text{mW}$$
+  $$P = C V^2 f = {{cp}}\times10^{-12} \times {{v}}^2 \times {{f}}\times10^{6} = {{p:3}}\times10^{-3}\,\text{W} = {{p:3}}\,\text{mW}$$
 
   Because of the $V^2$, the same node at 1.8 V costs a little under a third of what it costs at 3.3 V.
 ```
@@ -112,7 +112,7 @@ There's a general pattern in this. Switches in series make AND, because all of t
 
 ::widget{name="circuit-lab" circuit="cmos-nand"}
 
-Toggle **Input A high** and **Input B high** through all four combinations. The output reads 5 V in three of them and 0 V only with both inputs high, and in every one of the four the supply current is zero (the simulation shows picoamps of leakage).
+Toggle **Input A high** and **Input B high** through all four combinations. The output reads 5 V in three of them and 0 V only with both inputs high, and in every one of the four the supply current is zero. (A real gate leaks a little, picoamps to nanoamps.)
 
 ## Truth tables and Boolean algebra
 
@@ -193,17 +193,17 @@ Why store them that way? Because of something the adder already does. An $N$-bit
 So the adder doesn't need to know whether its numbers are signed, and that's why the scheme is used everywhere.
 
 :::example[Reading an accelerometer register]
-An IMU's accelerometer is set to a range of ±16 g and returns a 16-bit two's-complement value. Its datasheet sensitivity at this range is 2048 counts per g (other parts differ). The two bytes you read are `0xFC` and `0x18`. What acceleration is that axis reporting?
+An IMU's accelerometer is set to a range of ±16 g and returns a 16-bit two's-complement value. Its datasheet sensitivity at this range is 2,048 counts per g (other parts differ). The two bytes you read are `0xFC` and `0x18`. What acceleration is that axis reporting?
 
 ---
 
-First put the two bytes together, high byte first, to get 0xFC18. The four hexadecimal places are worth 4096, 256, 16 and 1, and F is 15 and C is 12, so read as an unsigned number it's $\text{0xFC18} = 15\cdot4096 + 12\cdot256 + 1\cdot16 + 8 = 64{,}536$.
+First put the two bytes together, high byte first, to get 0xFC18. The four hexadecimal places are worth 4,096, 256, 16 and 1, and F is 15 and C is 12, so read as an unsigned number it's $\text{0xFC18} = 15\cdot4{,}096 + 12\cdot256 + 1\cdot16 + 8 = 64{,}536$.
 
-Now the sign. The top bit is set, as it is for anything from 0x8000 up, so the value is negative, and we get it by taking away $2^{16}$: $64{,}536 - 65{,}536 = -1000$.
+Now the sign. The top bit is set, as it is for anything from 0x8000 up, so the value is negative, and we get it by taking away $2^{16}$: $64{,}536 - 65{,}536 = -1{,}000$.
 
-Last, scale it. At 2048 counts per g, that's $-1000 / 2048 = -0.488\,\text{g}$.
+Last, scale it. At 2,048 counts per g, that's $-1{,}000 / 2{,}048 = -0.488\,\text{g}$.
 
-If we'd forgotten the sign step we'd have got $64{,}536/2048$, which is +31.5 g, and that can't be right on a ±16 g range. It's a handy check to have in mind when you write the driver in the [IMU lab](lesson:lab-imu).
+If we'd forgotten the sign step we'd have got $64{,}536/2{,}048$, which is +31.5 g, and that can't be right on a ±16 g range. It's a handy check to have in mind when you write the driver in the [IMU lab](lesson:lab-imu).
 :::
 
 ```problem
@@ -351,7 +351,7 @@ The cure is a resistor. A [[pull-up-resistor]] from the input to the supply, or 
 
 ::widget{name="circuit-lab" circuit="pullup-button"}
 
-Click **Press the button**. The pin drops from 3.27 V to 0 V, and R1 carries 0.33 mA, which is what a 10 kΩ pull-up costs for as long as the button is held down.
+Click **Press the button**. The pin drops from 3.27 V to practically 0 V, and R1 carries 0.33 mA, which is what a 10 kΩ pull-up costs for as long as the button is held down.
 
 So why not use a much larger resistor and save the current? Raise **Pull-up R1** and see. RLEAK is a 1 MΩ resistor that stands in for the pin's leakage and noise, and as R1 grows it starts to compete.
 

@@ -28,7 +28,7 @@ terms:
 notes: "A ship with ~1,200+ t of propellant and ~100+ t dry + payload has ≈ 6+ km/s from LEO. Tanker count =
   propellant needed / delivered per flight, inflated by boil-off and transfer losses. Widget: tanker-campaign
   (payload per tanker, boil-off %/day, cadence, target → flights, days, boil-off ceiling). Added term
-  bond-number. The settling-thrust solution's range was corrected: the parameter ranges give about 0.6 to 150 kg
+  bond-number. The settling-thrust solution's range was corrected: the parameter ranges give about 0.6 to 140 kg
   of equivalent weight, not up to a few tens of kilograms."
 ---
 
@@ -46,14 +46,14 @@ $$\Delta v = v_e \ln\frac{m_0}{m_f}$$
 
 Nothing in it remembers earlier burns.
 
-So follow the ship. On the way up, the ship and its booster spend their propellant on 9.4 km/s of climb, and the ship reaches orbit nearly empty, which leaves it a mass ratio only a little above 1 for whatever it does next. Fill its tanks in orbit and the next burn starts from a fresh, large $m_0$. The exponential gets paid again from the beginning, instead of being stacked on top of the one that was paid for the launch. That's [[orbital-refilling]]: one impossibly large rocket is replaced by several possible launches, each of which needs only a mass ratio that a real vehicle can reach.
+So follow the ship. On the way up, the ship and its booster spend their propellant on 9.4 km/s or so of climb (the architecture lesson allowed 9.5, with margin), and the ship reaches orbit nearly empty, which leaves it a mass ratio only a little above 1 for whatever it does next. Fill its tanks in orbit and the next burn starts from a fresh, large $m_0$. The exponential gets paid again from the beginning, instead of being stacked on top of the one that was paid for the launch. That's [[orbital-refilling]]: one impossibly large rocket is replaced by several possible launches, each of which needs only a mass ratio that a real vehicle can reach.
 
 :::think
 Imagine instead one rocket that carries a 100 t payload from the ground onto a path to Mars in a single flight. That's 9.4 km/s to reach orbit plus 3.6 km/s for the burn that sends it toward Mars (the trans-Mars injection), 13 km/s in all. With methane and oxygen, $v_e \approx 3.6\,\text{km/s}$. What overall mass ratio would that rocket need? And how does refilling get around it?
 
 ---
 
-Turn the rocket equation round to get the mass ratio, $m_0/m_f = e^{\Delta v/v_e}$. The rocket has to cover $13.0/3.6 = 3.6$ exhaust velocities, so $m_0/m_f = e^{3.6} \approx 37$. Even split into stages, a rocket like that comes out at thousands of metric tons for a modest payload, and almost all of it is thrown away on the way.
+Turn the rocket equation around to get the mass ratio, $m_0/m_f = e^{\Delta v/v_e}$. The rocket has to cover $13.0/3.6 = 3.6$ exhaust velocities, so $m_0/m_f = e^{3.6} \approx 37$. Even split into stages, a rocket like that comes out at thousands of metric tons for a modest payload, and almost all of it is thrown away on the way.
 
 Refilling cuts the 13 km/s into two pieces. The 9.4 km/s launch is paid for by the booster and the ship, as usual. The 3.6 km/s burn is paid for with propellant that came up on *other* launches. Each piece needs only its own modest mass ratio. What the mission costs now is a number of launches instead of an enormous mass ratio, and once the vehicles are reusable, a launch is the cheaper thing to spend.
 :::
@@ -68,7 +68,7 @@ To put in real numbers we need a ship. All the Starship figures here are approxi
 
 | | Roughly |
 |---|:--:|
-| Propellant a ship holds | 1,200 to 1,500 t |
+| Propellant a ship holds, depending on the version | 1,200 to 1,600 t |
 | Dry mass of a ship | 100 to 130 t |
 | $I_{sp}$ of a sea-level Raptor, in vacuum | about 350 s |
 | $I_{sp}$ of a vacuum Raptor | about 380 s |
@@ -76,23 +76,23 @@ To put in real numbers we need a ship. All the Starship figures here are approxi
 The ship carries three engines of each kind, so for burns in space we'll take a blended $I_{sp} \approx 365\,\text{s}$, halfway between the two, as in the architecture lesson.
 
 :::example[A refilled ship leaving low Earth orbit]
-A ship with a dry mass of 120 t carries 100 t of cargo. It's refilled in orbit to 1,200 t of propellant. With $I_{sp} = 365\,\text{s}$, how much $\Delta v$ does it have? How does that compare with the same ship as it arrived in orbit, with 50 t of propellant left?
+A ship with a dry mass of 120 t carries 100 t of cargo. It's refilled in orbit to 1,200 t of propellant. With $I_{sp} = 365\,\text{s}$, how much $\Delta v$ does it have? How does that compare with the same ship as it arrived in orbit, with 30 t of propellant left?
 
 ---
 
 A rough guess first. Full, the ship is about 1,400 t, and empty about 200 t, a mass ratio of about 7. The logarithm of 7 is a little under 2, so I'd expect a little under two exhaust velocities, something near 7 km/s.
 
-The exhaust velocity comes from the specific impulse, $v_e = I_{sp}\,g_0 = 365 \times 9.807 = 3{,}579\,\text{m/s}$.
+The exhaust velocity comes from the specific impulse, $v_e = I_{sp}\,g_0 = 365 \times 9.807 \approx 3{,}579\,\text{m/s}$.
 
 Refilled, the ship starts the burn with its propellant, its structure and its cargo, $m_0 = 1{,}200 + 120 + 100 = 1{,}420\,\text{t}$, and when the propellant is gone it's left with $m_f = 220\,\text{t}$:
 
-$$\Delta v = 3{,}579 \ln\frac{1{,}420}{220} = 3{,}579 \times 1.865 = 6{,}675\,\text{m/s}$$
+$$\Delta v = 3{,}579 \ln\frac{1{,}420}{220} \approx 3{,}579 \times 1.865 = 6{,}675\,\text{m/s}$$
 
-Not refilled, it starts with only the 50 t it had left, so $m_0 = 270\,\text{t}$ and $\Delta v = 3{,}579 \ln(270/220) = 733\,\text{m/s}$.
+Not refilled, it starts with only the 30 t it had left (the architecture lesson's 15 t of landing propellant, plus the 15 t saved by carrying 100 t of cargo instead of 115 t), so $m_0 = 250\,\text{t}$ and $\Delta v = 3{,}579 \ln(250/220) = 458\,\text{m/s}$.
 
-So refilling multiplies what the ship can do from orbit by about nine. 6.7 km/s covers trans-Mars injection (3.6 km/s) and leaves more than 3 km/s for a faster trip and the landing burn at Mars, which is the budget of [the next lesson](lesson:mars-mission).
+So refilling multiplies what the ship can do from orbit by about fifteen. 6.7 km/s covers trans-Mars injection (3.6 km/s) and leaves more than 3 km/s for a faster trip and the landing burn at Mars, which is the budget of [the next lesson](lesson:mars-mission).
 
-As a check against the climb: 6.7 km/s is a little more than the ship's own engines gave it on the way up (about 6.3 km/s in the architecture lesson), but less than the 9.4 km/s needed to reach orbit, as it must be. The ship alone, a single stage with a heavy dry mass, could never reach orbit from the ground, and it's the booster that pays for the first part of the climb.
+As a check against the climb: 6.7 km/s is a little more than the ship's own engines gave it on the way up (about 6.3 km/s in the architecture lesson), but less than the 9.5 km/s that lesson budgeted for reaching orbit, as it must be. The ship alone, a single stage with a heavy dry mass, could never reach orbit from the ground, and it's the booster that pays for the first part of the climb.
 :::
 
 ```problem
@@ -109,6 +109,7 @@ derived:
   m0: mp + dry + pl
   mf: dry + pl
   dv: ve * ln(m0 / mf) / 1000
+  dvm: 1000 * dv
 prompts:
   - |
     A ship with a dry mass of ${{dry}}\,\text{t}$ and ${{pl}}\,\text{t}$ of cargo is refilled in low Earth orbit to ${{mp}}\,\text{t}$ of propellant. Its engines give $I_{sp} = {{isp}}\,\text{s}$. What $\Delta v$ does it have, in km/s?
@@ -118,9 +119,9 @@ answer: dv
 unit: km/s
 hint: The cargo and the dry structure are aboard at both ends of the burn, so they go into $m_0$ and into $m_f$.
 solution: |
-  Start with the exhaust velocity, $v_e = I_{sp}\,g_0 = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}$. At ignition the ship holds its propellant, its structure and its cargo, $m_0 = {{mp}} + {{dry}} + {{pl}} = {{m0}}\,\text{t}$, and at burnout only the structure and cargo are left, $m_f = {{mf}}\,\text{t}$. The rocket equation then gives
+  Start with the exhaust velocity, $v_e = I_{sp}\,g_0 = {{isp}} \times 9.807 \approx {{ve:4}}\,\text{m/s}$. At ignition the ship holds its propellant, its structure and its cargo, $m_0 = {{mp}} + {{dry}} + {{pl}} = {{m0}}\,\text{t}$, and at burnout only the structure and cargo are left, $m_f = {{mf}}\,\text{t}$. The rocket equation then gives
 
-  $$\Delta v = {{ve:4}} \ln\frac{ {{m0}} }{ {{mf}} } = {{dv:3}}\,\text{km/s}$$
+  $$\Delta v = {{ve:4}} \ln\frac{ {{m0}} }{ {{mf}} } \approx {{dvm:3}}\,\text{m/s} = {{dv:3}}\,\text{km/s}$$
 ```
 
 ## Counting tankers
@@ -129,7 +130,7 @@ A [[tanker-flight]] is a launch whose only cargo is propellant for some other ve
 
 $$N \approx \frac{\text{propellant needed in orbit}}{\text{propellant delivered per tanker}}$$
 
-The top of that fraction comes from the rocket equation, turned round. A burn of $\Delta v$ needs a mass ratio $m_0/m_f = e^{\Delta v/v_e}$, and the propellant is the difference between the full mass and the empty one:
+The top of that fraction comes from the rocket equation, turned around. A burn of $\Delta v$ needs a mass ratio $m_0/m_f = e^{\Delta v/v_e}$, and the propellant is the difference between the full mass and the empty one:
 
 $$m_p = m_0 - m_f = m_f\left(e^{\Delta v/v_e} - 1\right)$$
 
@@ -197,14 +198,14 @@ prompt: |
 answer: n
 abs: 0.5
 hints:
-  - Turn the rocket equation round for the propellant, $m_p = m_f\,(e^{\Delta v/v_e} - 1)$.
+  - Turn the rocket equation around for the propellant, $m_p = m_f\,(e^{\Delta v/v_e} - 1)$.
   - Nobody can launch part of a tanker, so round up.
 solution: |
-  First the exhaust velocity, $v_e = 365 \times 9.807 = {{ve:4}}\,\text{m/s}$. The burn needs a mass ratio $m_0/m_f = e^{ {{dv}}/{{ve:4}} } = {{ratio:4}}$, and the propellant is the difference between the full mass and the empty one:
+  First the exhaust velocity, $v_e = 365 \times 9.807 \approx {{ve:4}}\,\text{m/s}$. The burn needs a mass ratio $m_0/m_f = e^{\Delta v/v_e} = e^{ {{dv}}/(365 \times 9.807)} \approx {{ratio:4}}$, and the propellant is the difference between the full mass and the empty one:
 
-  $$m_p = {{mf}} \times ({{ratio:4}} - 1) = {{mp:4}}\,\text{t}$$
+  $$m_p = {{mf}} \times ({{ratio:4}} - 1) \approx {{mp:int}}\,\text{t}$$
 
-  Each tanker brings ${{P}}\,\text{t}$, and a fraction of a tanker can't fly, so round the division up: $N = \lceil {{mp:4}}/{{P}} \rceil = {{n}}$ tankers.
+  Each tanker brings ${{P}}\,\text{t}$, and a fraction of a tanker can't fly, so round the division up: $N = \lceil {{mp:int}}/{{P}} \rceil = {{n}}$ tankers.
 ```
 
 ```problem
@@ -213,7 +214,7 @@ type: expression
 level: 3
 vars: {d: [50, 150], b: [0.001, 0.02], T: [1, 20]}
 prompt: |
-  Each tanker adds a mass `d` to a depot, tankers arrive every `T` days, and stored propellant loses a fraction `b` per day. What is the most propellant the depot can ever hold, however many tankers fly?
+  Each tanker adds a mass `d` to a depot, tankers arrive every `T` days (the lesson's $T_c$), and stored propellant loses a fraction `b` per day. What is the most propellant the depot can ever hold, however many tankers fly?
 answer: d / (1 - (1 - b)^T)
 answerTex: \frac{d}{1 - (1-b)^{T}}
 hints:
@@ -280,7 +281,7 @@ derived:
   n: ceil(ln(x) / ln(r) - 1e-9)
   nraw: ln(x) / ln(r)
   ideal: ceil(M / P - 1e-9)
-require: cap > 1.1 * M
+require: cap > 1.1 * M && abs(nraw - round(nraw)) > 0.03
 prompt: |
   A ship in orbit needs ${{M}}\,\text{t}$ of propellant. Tankers carry ${{P}}\,\text{t}$ each and lose $2\%$ in each transfer. One launches every ${{T}}$ days, and stored propellant boils off at ${{bp}}\%$ per day. How many tanker flights are needed?
 answer: n
@@ -289,11 +290,11 @@ hints:
   - Each docking adds $d = 0.98\,P$, and between dockings the store is multiplied by $r = (1-b)^{T_c}$.
   - After $N$ dockings the store is $d\,(1 - r^N)/(1 - r)$. Set it equal to the target, solve for $N$, and round up.
 solution: |
-  Each docking delivers $d = 0.98 \times {{P}} = {{d:4}}\,\text{t}$, and over the ${{T}}$ days between dockings the store keeps $r = (1 - {{b}})^{ {{T}} } = {{r:5}}$ of itself. Before counting, check that the job can be done at all: the ceiling is $d/(1-r) = {{cap:4}}\,\text{t}$, which is above the target, so it can.
+  Each docking delivers $d = 0.98 \times {{P}} = {{d:4}}\,\text{t}$, and over the ${{T}}$ days between dockings the store keeps $r = (1 - {{b}})^{ {{T}} } = {{r:5}}$ of itself. Before counting, check that the job can be done at all: the ceiling is $d/(1-r) \approx {{cap:3}}\,\text{t}$, which is above the target, so it can.
 
   Now set the store after $N$ dockings equal to the target and solve for $N$:
 
-  $$N = \frac{\ln\big(1 - {{M}}(1 - {{r:5}})/{{d:4}}\big)}{\ln {{r:5}}} = {{nraw:4}} \;\Rightarrow\; {{n}}\ \text{flights}$$
+  $$N = \frac{\ln\big(1 - {{M}}(1 - {{r:5}})/{{d:4}}\big)}{\ln {{r:5}}} \approx {{nraw:4}} \;\Rightarrow\; {{n}}\ \text{flights}$$
 
   rounding up, because part of a flight won't do. Without any losses it would have been $\lceil {{M}}/{{P}} \rceil = {{ideal}}$.
 ```
@@ -327,7 +328,7 @@ id: settling-thrust
 level: 2
 cases:
   - {liq: liquid oxygen, rho: 1141, st: 0.013}
-  - {liq: liquid methane, rho: 423, st: 0.014}
+  - {liq: liquid methane, rho: 422, st: 0.013}
 params:
   R: {range: [2, 4.5], step: 0.5}
   Bo: {choice: [10, 30, 100]}
@@ -340,14 +341,14 @@ prompt: |
 answer: F
 unit: N
 hints:
-  - Solve $\text{Bo} = \rho a R^2/\sigma$ for the acceleration $a$.
+  - Solve $\text{Bo} = \rho a L^2/\sigma$ for the acceleration $a$, with $L$ the tank radius.
   - The thrust has to accelerate the whole docked stack, so it's the stack's mass times $a$.
 solution: |
   First solve the Bond number for the acceleration it calls for:
 
-  $$a = \frac{\text{Bo}\,\sigma}{\rho R^2} = \frac{ {{Bo}} \times {{st}} }{ {{rho}} \times {{R}}^2 } = {{a:3}}\,\text{m/s}^2$$
+  $$a = \frac{\text{Bo}\,\sigma}{\rho L^2} = \frac{ {{Bo}} \times {{st}} }{ {{rho}} \times {{R}}^2 } = {{a:4}}\,\text{m/s}^2$$
 
-  The thrust has to give that acceleration to the whole stack, with its mass in kilograms: $F = m a = {{m}}\times10^3 \times {{a:3}} = {{F:3}}\,\text{N}$. Across the range of this problem that's, on Earth, the weight of somewhere between about half a kilogram and about 150 kg, pushing steadily on more than a thousand metric tons.
+  The thrust has to give that acceleration to the whole stack, with its mass in kilograms: $F = m a = {{m}}\times10^3 \times {{a:4}} \approx {{F:3}}\,\text{N}$. Across the range of this problem that's, on Earth, the weight of somewhere between about half a kilogram and about 140 kg, pushing steadily on more than a thousand metric tons.
 ```
 
 ## Pouring from one ship into another
@@ -385,18 +386,18 @@ derived:
   mdot: 1141 * A * v
   tmin: mt * 1000 / mdot / 60
 prompt: |
-  Liquid oxygen ($\rho = 1{,}141\,\text{kg/m}^3$) is pushed from a tanker to a ship through a ${{D}}\,\text{cm}$ line by a pressure difference of ${{dp}}\,\text{bar}$. Using Bernoulli's equation and ignoring friction and chilldown, how many minutes does it take to move ${{mt}}\,\text{t}$?
+  Liquid oxygen ($\rho = 1{,}141\,\text{kg/m}^3$) is pushed from a tanker to a ship through a ${{D}}\,\text{cm}$ line by a pressure difference of ${{dp}}\,\text{bar}$. Using Bernoulli's equation and ignoring friction and chill-down, how many minutes does it take to move ${{mt}}\,\text{t}$?
 answer: tmin
 unit: min
 hints:
   - The speed in the line is $v = \sqrt{2\Delta p/\rho}$, with $\Delta p$ in pascals.
   - The mass flow is $\rho A v$.
 solution: |
-  Bernoulli gives the speed in the line, once the pressure is in pascals: $v = \sqrt{2 \times {{dp}}\times10^5/1141} = {{v:3}}\,\text{m/s}$. The line's area is $\pi ({{D}}/100)^2/4 = {{A:3}}\,\text{m}^2$, so the mass flowing each second is
+  Bernoulli gives the speed in the line, once the pressure is in pascals: $v = \sqrt{2 \times {{dp}}\times10^5/1{,}141} = {{v:5}}\,\text{m/s}$. The line's area is $\pi ({{D}}/100)^2/4 = {{A:5}}\,\text{m}^2$, so the mass flowing each second is
 
-  $$\dot m = \rho A v = 1141 \times {{A:3}} \times {{v:3}} = {{mdot:3}}\,\text{kg/s}$$
+  $$\dot m = \rho A v = 1{,}141 \times {{A:5}} \times {{v:5}} \approx {{mdot:4}}\,\text{kg/s}$$
 
-  The time is the mass to move divided by that rate, $t = {{mt}}\times10^3/{{mdot:3}}$ seconds, which is ${{tmin:3}}\,\text{min}$. Treat it as a lower bound: friction, two-phase flow during chilldown and the receiver's venting all slow a real transfer down.
+  The time is the mass to move divided by that rate, $t = {{mt}}\times10^3/{{mdot:4}}$ seconds, which is ${{tmin:3}}\,\text{min}$. Treat it as a lower bound: friction, two-phase flow during chill-down and the receiver's venting all slow a real transfer down.
 ```
 
 ## Depots and their risks
@@ -407,7 +408,7 @@ Either way, the campaign is as much a problem of operations as of physics, and t
 
 Then there's the number of things that have to go right. Each tanker is a launch, a rendezvous, a docking, a transfer and an undocking, all next to a vehicle full of propellant. If each of $N$ independent events succeeds with probability $p$, all of them succeed with probability $p^N$. That's the rule for parts in series from [systems engineering](lesson:systems-engineering), where it's tracked as [[reliability]].
 
-There's the clock, too. Boil-off never stops, and for Mars the departure window comes round only every 26 months, so delays are expensive. A failed tanker costs its own load, and it also costs the propellant that boils away while a replacement is made ready.
+There's the clock, too. Boil-off never stops, and for Mars the departure window comes around only every 26 months, so delays are expensive. A failed tanker costs its own load, and it also costs the propellant that boils away while a replacement is made ready.
 
 And there's contamination and debris. Vented gas, the contact of docking, and a large target that stays for a long time in a busy orbit all have to be managed.
 
@@ -436,7 +437,7 @@ unit: "%"
 solution: |
   The dockings are independent, so the probability that all of them work is the product of their separate probabilities:
 
-  $$P = {{p}}^{ {{n}} } = {{all:3}}\,\%$$
+  $$p^N = {{p}}^{ {{n}} } = {{all:3}}\,\%$$
 
   Each docking on its own is very likely to work, and yet over a long campaign the small risks compound into a large one. That's the argument for designing so that one failure costs time and not the mission.
 ```

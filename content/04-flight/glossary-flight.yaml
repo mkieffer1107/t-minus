@@ -70,7 +70,7 @@
   term: troposphere
   kind: term
   short: |
-    The lowest layer of the atmosphere, from the ground to about 11 km at mid-latitudes. The temperature falls with height by about 6.5 K per kilometer, and the layer holds roughly three quarters of the atmosphere's mass and all of its weather.
+    The lowest layer of the atmosphere, from the ground to about 11 km at mid-latitudes. The temperature falls with height by about 6.5 K per kilometer, and the layer holds roughly three quarters of the atmosphere's mass and nearly all of its weather.
   long: |
     The troposphere is heated from below by the ground, so it is warmest at the bottom and convects, which is why the weather occurs here. Its top, the tropopause, is at about 11 km in the [[standard-atmosphere]] (lower near the poles, up to 17 km in the tropics), where the temperature has fallen to about 217 K.
 
@@ -91,7 +91,7 @@
     The line does not mean two things that are often read into it.
 
     - The atmosphere does not stop there. Satellites in low orbit, hundreds of kilometers higher, still lose altitude to drag.
-    - Reaching it is not reaching orbit. Coasting up to 100 km takes about $1\,\text{MJ/kg}$, while staying in low orbit takes about $30\,\text{MJ/kg}$ of kinetic energy, almost all of it in sideways speed.
+    - Reaching it is not reaching orbit. Coasting up to 100 km takes about $1\,\text{MJ/kg}$, while staying in low orbit takes about $30\,\text{MJ/kg}$ of kinetic energy, all of it in sideways speed.
   see: [standard-atmosphere, scale-height]
 
 # ───────────────────────────── aero-forces ─────────────────────────────
@@ -134,7 +134,7 @@
     | Blunt capsule, hypersonic | 1.3–1.5 | heat-shield area |
     | Airliner in cruise | 0.03 | wing area |
 
-    A drag coefficient is meaningless without its reference area and the flight condition at which it was measured. For launch vehicles it should be treated as a function of [[mach-number]], since it rises steeply through the [[transonic]] range because of [[wave-drag]].
+    A drag coefficient is meaningless without its reference area and the flight condition at which it was measured. For launch vehicles it should be treated as a function of [[mach-number]], since it rises steeply through the [[transonic|transonic]] range because of [[wave-drag]].
   see: [dynamic-pressure, reference-area, wave-drag, ballistic-coefficient]
 
 - id: lift-coefficient
@@ -192,7 +192,7 @@
 
     A body approaches terminal velocity on a timescale of about $v_t/g$. Because the density increases toward the ground, the local terminal velocity keeps falling during a descent, and a body arriving from high altitude stays above it all the way down.
 
-    Rough sea-level values are about 44 m/s for a skydiver falling belly-down, about 200 m/s for a Falcon 9 first stage falling engines first, and 7 m/s for a capsule under parachutes.
+    Rough sea-level values are about 44 m/s for a skydiver falling belly-down (about 54 m/s in the thinner air at 4 km, where a jump begins), about 200 m/s for a Falcon 9 first stage falling engines first, and 7 m/s for a capsule under parachutes.
   see: [ballistic-coefficient, dynamic-pressure]
 
 - id: ballistic-coefficient

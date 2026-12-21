@@ -138,7 +138,7 @@
 
     **Stability.** A mode with eigenvalue $\lambda$ is multiplied by $1 + \lambda\Delta t$ on each step. For a decaying mode ($\lambda = -1/\tau$) stability requires $\Delta t < 2\tau$. For an undamped oscillation ($\lambda = \pm j\omega$) the magnitude is $\sqrt{1 + \omega^2\Delta t^2} > 1$ for every step size, so the simulated oscillation always grows; this is why an orbit integrated by Euler spirals outward.
 
-    The method is mainly of value as the starting point that better methods refine. For real work, [[runge-kutta]] or a [[symplectic-integrator]] is used.
+    The method is mainly of value as the starting point that better methods refine. For real work, a [[runge-kutta]] or a [[symplectic-integrator]] is used.
   see: [runge-kutta, time-step, truncation-error, numerical-stability]
 
 - id: runge-kutta
@@ -186,7 +186,7 @@
   long: |
     The order explains why high-order methods are preferred when accuracy matters. Each additional decimal digit costs a first-order method ten times the work, and a fourth-order method only $10^{1/4} \approx 1.8$ times.
 
-    The order describes how fast the error shrinks as $\Delta t \to 0$; it does not describe the kind of error that remains. A second-order [[symplectic-integrator]] can outperform fourth-order [[runge-kutta]] on a long orbit simulation because its energy error does not accumulate.
+    The order describes how fast the error shrinks as $\Delta t \to 0$; it does not describe the kind of error that remains. A second-order [[symplectic-integrator]] can outperform fourth-order [[runge-kutta|Runge–Kutta]] on a long orbit simulation because its energy error does not accumulate.
 
     **In practice** the simulation is run twice, the second time with half the step, and the change between the two runs is taken as an estimate of the error.
   see: [truncation-error, runge-kutta, euler-method]
@@ -229,7 +229,7 @@
 
     $$\mathbf{v}_{1/2} = \mathbf{v} + \tfrac12\Delta t\,\mathbf{a}(\mathbf{x}) \qquad \mathbf{x}_\text{new} = \mathbf{x} + \Delta t\,\mathbf{v}_{1/2} \qquad \mathbf{v}_\text{new} = \mathbf{v}_{1/2} + \tfrac12\Delta t\,\mathbf{a}(\mathbf{x}_\text{new})$$
 
-    It is only of second [[order-of-accuracy|order]], but to a very good approximation it behaves as the exact solution of a slightly different conservative system. Its energy error therefore oscillates within a fixed band for as long as the simulation runs, whereas that of [[runge-kutta]] slowly accumulates. The cost is an error in timing (phase): the simulated body runs a little ahead of or behind the true one.
+    It is only of second [[order-of-accuracy|order]], but to a very good approximation it behaves as the exact solution of a slightly different conservative system. Its energy error therefore oscillates within a fixed band for as long as the simulation runs, whereas that of [[runge-kutta|RK4]] slowly accumulates. The cost is an error in timing (phase): the simulated body runs a little ahead of or behind the true one.
 
     Symplectic methods are the standard choice for very long simulations of orbital and many-body dynamics. In this simple form they require forces that depend on position only, so they do not directly handle drag or thrust.
   see: [runge-kutta, euler-method, energy-conservation]

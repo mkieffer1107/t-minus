@@ -43,7 +43,7 @@
     advances, and so it fixes the motor's history of pressure and thrust.
   long: |
     The flame front moves perpendicular to every burning surface, so the burning area $A_b$ is a function of the
-    distance burned (the *web*). An inhibited tube increases its area as it burns (progressive), and an end burner
+    distance burned (the *web burned*). An inhibited tube increases its area as it burns (progressive), and an end burner
     keeps its area constant (neutral); a star port or a stack of BATES segments can be designed to keep the area
     nearly constant as well. Large motors combine several shapes along their length to tailor the thrust, for example
     to reduce it through the period of maximum dynamic pressure.
@@ -70,8 +70,8 @@
     A rocket with a solid fuel grain and a separately stored liquid or gaseous oxidizer that flows through its port.
     Closing the oxidizer valve stops the burn.
   long: |
-    The regression rate of the fuel depends mainly on the oxidizer mass flux $G_{ox} = \dot m_{ox}/A_{port}$, roughly
-    as $\dot r = a\,G_{ox}^{\,n}$, rather than on the chamber pressure. Hybrids can be throttled and shut down and are
+    The regression rate $r$ of the fuel depends mainly on the oxidizer mass flux $G_{ox} = \dot m_{ox}/A_{port}$, roughly
+    as $r = a\,G_{ox}^{\,n}$, rather than on the chamber pressure. Hybrids can be throttled and shut down and are
     safer to store than solids, but the regression is slow, so the grains are long or have several ports, and the
     mixture ratio shifts as the port widens. Typical pairs are nitrous oxide with rubber (HTPB) or paraffin wax.
     SpaceShipOne used a hybrid motor.
@@ -96,7 +96,7 @@
   kind: device
   short: |
     An electric thruster that ionizes a gas (usually xenon) and accelerates the ions through a voltage between grids,
-    reaching exhaust speeds of 20 to 50 km/s at a very low thrust.
+    reaching exhaust speeds of about 30 to 40 km/s at a very low thrust.
   long: |
     An ion of charge $q$ and mass $m$ falling through a voltage $V$ leaves at $v = \sqrt{2qV/m}$. Xenon at about
     1,100 V gives roughly 40 km/s in the ideal beam; losses bring the delivered $I_{sp}$ down to about 3,100 s for
@@ -125,7 +125,7 @@
   kind: term
   short: |
     A single propellant that releases energy by decomposing over a catalyst, with no separate oxidizer. Hydrazine is
-    the classic example, giving roughly 220 to 235 s of $I_{sp}$ in vacuum.
+    the classic example, giving roughly 200 to 235 s of $I_{sp}$ in vacuum.
   long: |
     Hydrazine (N₂H₄) decomposes exothermically over a heated iridium catalyst into hot nitrogen, hydrogen and ammonia.
     With one tank, one valve and no ignition system, monopropellant thrusters are simple and very reliable, which is
@@ -167,8 +167,8 @@
     Propulsion whose exhaust energy comes from a separate power source, such as solar panels, rather than from the
     chemistry of the propellant. The thrust is then limited by the power: $F = 2\eta P / v_e$.
   long: |
-    Chemical rockets are limited by energy: the propellant carries its own energy, and $v_e$ cannot exceed about
-    4.5 km/s. Electric thrusters can reach far higher values of $v_e$, but the jet power $\tfrac12 \dot m v_e^2 =
+    Chemical rockets are limited by energy: the propellant carries its own energy, and even the best (hydrogen
+    with oxygen) reach a $v_e$ of only about 4.5 km/s. Electric thrusters can reach far higher values of $v_e$, but the jet power $\tfrac12 \dot m v_e^2 =
     \tfrac12 F v_e$ must be supplied electrically, so for a given power a higher $v_e$ means a lower thrust. Because
     the power system has mass, each mission has an optimum $v_e$, roughly $\sqrt{2\eta t/\alpha}$ for a burn time $t$
     and a power-system specific mass $\alpha$.
@@ -182,8 +182,8 @@
     The thrust an electric thruster produces per unit of electrical power, $F/P = 2\eta/v_e$. Typical values are 20 to
     70 mN/kW; a higher $I_{sp}$ is paid for in thrust.
   long: |
-    The exhaust's flow of kinetic energy is $P_{jet} = \tfrac12 \dot m v_e^2$ and the thrust is $F = \dot m v_e$, so
-    $F = 2P_{jet}/v_e$. Writing $P_{jet} = \eta P$, with $\eta$ the overall efficiency, gives
+    The exhaust's flow of kinetic energy is $P_\text{jet} = \tfrac12 \dot m v_e^2$ and the thrust is $F = \dot m v_e$, so
+    $F = 2P_\text{jet}/v_e$. Writing $P_\text{jet} = \eta P$, with $\eta$ the overall efficiency, gives
 
     $$\frac{F}{P} = \frac{2\eta}{v_e}$$
 

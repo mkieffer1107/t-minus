@@ -3,9 +3,9 @@
   aka: [Al-Li, "Al–Li", "2195"]
   kind: term
   short: |
-    An aluminum alloy with a few percent of lithium, which makes it lighter and stiffer than ordinary aluminum. It was the tank material of the Space Shuttle's later External Tanks (from 1998) and is that of the Falcon 9.
+    An aluminum alloy with a percent or two of lithium, which makes it lighter and stiffer than ordinary aluminum. It was the tank material of the Space Shuttle's later External Tanks (from 1998) and is that of the Falcon 9.
   long: |
-    Lithium is the lightest metal, and a few percent of it lowers density and raises stiffness. Alloy 2195 has a density of about 2,700 kg/m³, a typical yield strength near 550 MPa and a modulus near 76 GPa at room temperature, and it gains strength when cold. It welds well by friction stir, but it loses strength quickly above about 150 to 200 °C and costs several times as much per kilogram as stainless sheet. These values are typical, not design allowables.
+    Lithium is the lightest metal, and even a percent or two of it lowers density and raises stiffness. Alloy 2195 has a density of about 2,700 kg/m³, a typical yield strength near 550 MPa and a modulus near 76 GPa at room temperature, and it gains strength when cold. It welds well by friction stir, but it loses strength quickly above about 150 to 200 °C and costs several times as much per kilogram as stainless sheet. These values are typical, not design allowables.
   see: [specific-strength, stainless-steel]
 
 - id: stainless-steel
@@ -45,7 +45,7 @@
   short: |
     Young's modulus divided by density, $E/\rho$: stiffness per kilogram. It sets the mass of a member that must not stretch more than a given amount under load. For the common structural metals (aluminum, titanium, steel and nickel alloys) it is nearly the same, about 24 to 28 MN·m/kg.
   long: |
-    A tie rod of length $L$ that may stretch by at most $\delta$ under a force $F$ needs an area $A = FL/(E\delta)$, so its mass $\rho A L$ goes as $\rho/E$. Aluminum (28), titanium (26) and steel (25 MN·m/kg) lie within about 15% of one another; carbon-fiber laminates reach 30 or more. Other stiffness-limited parts bring in $E$ differently: a thin shell carrying a given compressive load without buckling has a mass that goes as $\rho/\sqrt{E}$, which favors the lighter metals.
+    A tie rod of length $L$ that may stretch by at most $\delta$ under a force $F$ needs an area $A = FL/(E\delta)$, so its mass $\rho A L$ goes as $\rho/E$. Aluminum–lithium (28), titanium (26) and steel (25 MN·m/kg) lie within about 15% of one another; carbon-fiber laminates reach 30 or more. Other stiffness-limited parts bring in $E$ differently: a thin shell carrying a given compressive load without buckling has a mass that goes as $\rho/\sqrt{E}$, which favors the lighter metals.
   see: [specific-strength, shell-buckling]
 
 - id: cryogenic-strengthening
@@ -102,7 +102,7 @@
   short: |
     A rapid change of wind speed or direction with altitude. It gives a climbing rocket a sudden angle of attack, and with it a lateral aerodynamic load.
   long: |
-    A horizontal wind $w$ meeting a vehicle at airspeed $V$ gives an angle of attack of about $\arctan(w/V)$. Jet-stream winds lie near the altitudes of max-q, so the product $q\alpha$ can be large. Launches are cleared against measured wind profiles, and the guidance can steer to relieve the load.
+    A horizontal wind $w$ meeting a vehicle that climbs at speed $v$ gives an angle of attack of about $\arctan(w/v)$. Jet-stream winds lie near the altitudes of Max-Q, so the product $q\alpha$ can be large. Launches are cleared against measured wind profiles, and the guidance can steer to relieve the load.
   see: [load-case, max-q]
 
 - id: load-case
@@ -122,7 +122,7 @@
     The dry structure's share of a stage's loaded mass without payload, $\varepsilon = m_s/(m_s + m_p)$. For the Falcon 9 it is about 6% for stage 1 and 3.6% for stage 2.
   long: |
     A low structural fraction raises the stage's mass ratio and so its $\Delta v$ through the rocket equation. Orbital-class stages are typically a few percent to about ten. Mass saved on a last stage counts almost one for one in payload.
-  see: [rocket-equation, mass-ratio]
+  see: [structural-coefficient, rocket-equation, mass-ratio]
 
 - id: thrust-structure
   term: thrust structure
@@ -179,7 +179,7 @@
   term: acoustic load
   kind: term
   short: |
-    The pressure loading on a vehicle from sound, chiefly the exhaust noise reflected off the pad at liftoff, of the order of 140 dB overall. It shakes large thin panels, solar arrays and fairings.
+    The pressure loading on a vehicle from sound, chiefly the exhaust noise reflected off the pad at liftoff: 150 dB or more at the base of the vehicle, and roughly 130 to 140 dB inside the fairing. It shakes large thin panels, solar arrays and fairings.
   long: |
     The sound pressure level is $L = 20\log_{10}(p_{rms}/20\,\mu\text{Pa})$, so 140 dB is 200 Pa rms. It excites light surfaces between about 20 Hz and 2 kHz. Pads use water deluge to reduce it, and components are tested in reverberant chambers.
   see: [random-vibration]
@@ -190,7 +190,7 @@
   short: |
     Broadband shaking with no single frequency, specified as a power spectral density in g²/Hz. The overall level is the root of its integral, $g_{rms}$.
   long: |
-    $g_{rms} = \sqrt{\int \text{PSD}(f)\,df}$. A flat spectrum of 0.04 g²/Hz from 20 to 2000 Hz gives about 8.9 g rms. Equipment is qualified on a shaker to the predicted environment plus margin.
+    $g_{rms} = \sqrt{\int \text{PSD}(f)\,df}$. A flat spectrum of 0.04 g²/Hz from 20 to 2,000 Hz gives about 8.9 g rms. Equipment is qualified on a shaker to the predicted environment plus margin.
   see: [acoustic-load]
 
 - id: slosh-baffle
@@ -218,7 +218,7 @@
   short: |
     A plot of stress amplitude against the number of cycles to failure, usually on log axes. For many metals the middle section is a straight line, described by Basquin's relation.
   long: |
-    Basquin's relation is $\sigma_a = \sigma_f'(2N)^b$ with $b \approx -0.1$, or equivalently $N\sigma_a^{\,m} = \text{const}$ with $m = -1/b \approx 10$. Some steels show an endurance limit; aluminum does not. The scatter between nominally identical specimens is large, so a life is divided by a scatter factor (often 4) before it is used.
+    Basquin's relation is $\sigma_a = \sigma_f'(2N)^b$, with $\sigma_f'$ a constant of the metal and $b \approx -0.1$, or equivalently $N\sigma_a^{\,m} = \text{const}$ with $m = -1/b \approx 10$. Some steels show an endurance limit; aluminum does not. The scatter between nominally identical specimens is large, so a life is divided by a scatter factor (often 4) before it is used.
   see: [fatigue]
 
 - id: stress-concentration
@@ -228,7 +228,7 @@
   short: |
     The local rise in stress around a hole, notch or sharp corner, expressed as a factor $K_t$ on the nominal stress. A circular hole in a wide plate has $K_t = 3$.
   long: |
-    $\sigma_{max} = K_t\sigma_{nom}$. Because fatigue life goes as $\sigma^{-m}$, a concentration of 3 shortens life by a factor of $3^m$, about 59,000 at $m = 10$. Designers therefore round corners, add doublers and grind the toes of welds smooth.
+    $\sigma_{max} = K_t\sigma_{nom}$. Because fatigue life goes as $\sigma^{-m}$, a concentration of 3 shortens life by a factor of $3^m$, about 59,000 at $m = 10$. Designers therefore round corners, thicken the sheet around cutouts and grind welds smooth.
   see: [fatigue, fracture-toughness]
 
 - id: fracture-toughness
@@ -238,7 +238,7 @@
   short: |
     A material's resistance to a running crack, the stress intensity $K_{Ic}$ (in MPa√m) at which a crack becomes unstable. Typical values are about 30 for aluminum–lithium, about 60 for titanium and 100 or more for ductile stainless steel.
   long: |
-    The stress intensity for a crack of length $2a$ inside a plate, or of depth $a$ from an edge, is $K = Y\sigma\sqrt{\pi a}$, where $Y \approx 1$ is a geometry factor. Failure occurs when $K = K_{Ic}$. Toughness varies with temper, thickness and temperature, so it is measured on the actual material.
+    The stress intensity for a crack of length $2a$ inside a plate, or of depth $a$ from an edge, is $K = Y\sigma\sqrt{\pi a}$, where $Y \approx 1$ is a geometry factor. Failure occurs when $K = K_{Ic}$. Toughness varies with heat treatment, thickness and temperature, so it is measured on the actual material.
   see: [critical-crack-size, ductility]
 
 - id: critical-crack-size
@@ -281,7 +281,7 @@
   term: grid fin
   kind: device
   short: |
-    A lattice control surface, a frame filled with thin walls, that folds flat during ascent. It produces force with low hinge moments and works at high angles of attack, at the cost of high drag.
+    A lattice control surface, a frame filled with thin walls, that can fold flat during ascent. It produces force with low hinge moments and works at high angles of attack, at the cost of high drag.
   long: |
     The force is $F = qAC_N$ with $C_N \approx C_{N\alpha}\alpha$, where $A$ is the frontal area. The short chord of each cell keeps the center of pressure steady, so the actuator torque is small. In transonic flow the cells can choke, raising the drag. The Falcon 9's grid fins are titanium.
   see: [dynamic-pressure, stage-separation]

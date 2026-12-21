@@ -49,7 +49,7 @@ A real antenna sends more power in some directions and less in others. Its [[ant
 The power that leaves an antenna is the power fed into it, less a little lost as heat. Gain doesn't add to that; it only moves it around. A flashlight's reflector doesn't make the bulb any brighter. It makes the light brighter in one direction by taking it from every other direction. So a gain of 30 dBi, a factor of 1,000, means a thousand times the isotropic density along the axis, and all of it taken from somewhere else.
 :::
 
-What decides how much gain an antenna can have? The question is easier to answer the other way round, for an antenna that's receiving. A receiving antenna behaves as if it caught all the power crossing a certain area of the incoming wave and none from outside it. That area is its [[effective-aperture]], $A_e$, and the power it collects is just the flux times the area,
+What decides how much gain an antenna can have? The question is easier to answer the other way around, for an antenna that's receiving. A receiving antenna behaves as if it caught all the power crossing a certain area of the incoming wave and none from outside it. That area is its [[effective-aperture]], $A_e$, and the power it collects is just the flux times the area,
 
 $$P_r = S\,A_e$$
 
@@ -96,11 +96,11 @@ A 70 m antenna of the Deep Space Network works at $8.4\,\text{GHz}$ with $\eta =
 
 ---
 
-First the wavelength, from $c = f\lambda$: $\lambda = c/f = 2.998\times10^{8}/8.4\times10^{9} = 0.0357\,\text{m}$. So the dish is about 2,000 wavelengths across, and since gain goes as the square of that, I'd expect something in the tens of millions, around 70 dBi. The number that goes into the formula is $\pi D/\lambda$, which is the dish's circumference in wavelengths: $\pi \times 70 / 0.0357 = 6{,}160$. Square it and multiply by the efficiency:
+First the wavelength, from $c = f\lambda$: $\lambda = c/f = (2.998\times10^{8})/(8.4\times10^{9}) = 0.0357\,\text{m}$. So the dish is about 2,000 wavelengths across, and since gain goes as the square of that, I'd expect something in the tens of millions, around 70 dBi. The number that goes into the formula is $\pi D/\lambda$, which is the dish's circumference in wavelengths: $\pi \times 70 / 0.0357 = 6{,}160$. Square it and multiply by the efficiency:
 
-$$G = 0.7 \times 6160^2 = 2.66\times10^{7} \quad\Rightarrow\quad 10\log_{10}(2.66\times10^{7}) \approx 74.2\,\text{dBi}$$
+$$G = 0.7 \times 6{,}160^2 = 2.66\times10^{7} \quad\Rightarrow\quad 10\log_{10}(2.66\times10^{7}) \approx 74.2\,\text{dBi}$$
 
-A little above the guess. The network's smaller dishes are 34 m across, and at the same frequency one of them has $G = 0.7(\pi \times 34/0.0357)^2 \approx 6.3\times10^{6}$, or 68 dBi. Here's a check. Gain goes as the area, and the ratio of areas is $(70/34)^2 = 4.2$, which is 6.3 dB, the same as the difference between the two answers.
+A little above the guess. The network's smaller dishes are 34 m across, and at the same frequency one of them has $G = 0.7(\pi \times 34/0.0357)^2 \approx 6.3\times10^{6}$, or 68 dBi. Here's a check. Gain goes as the area, and the ratio of areas is $(70/34)^2 = 4.2$, which is 6.3 dB, and that's the difference between the two answers, give or take the rounding.
 :::
 
 ```problem
@@ -124,9 +124,9 @@ tolerance: 0.01
 hints:
   - Find the wavelength first, then use $G = \eta(\pi D/\lambda)^2$, and turn the ratio into dBi with $10\log_{10}$.
 solution: |
-  First the wavelength, $\lambda = c/f = {{lam:4}}\,\text{m}$, so the dish's circumference in wavelengths is $\pi D/\lambda = {{x:4}}$.
+  First the wavelength, $\lambda = c/f = {{lam:5}}\,\text{m}$, so the dish's circumference in wavelengths is $\pi D/\lambda \approx {{x:4}}$.
 
-  The gain is the efficiency times the square of that, $G = {{eta}} \times {{x:4}}^2$, and in decibels it's $10\log_{10} G = {{G:4}}\,\text{dBi}$.
+  The gain is the efficiency times the square of that, $G = {{eta}} \times {{x:4}}^2$, and in decibels it's $10\log_{10} G = {{G:3}}\,\text{dBi}$.
 ```
 
 ```problem
@@ -149,26 +149,26 @@ tolerance: 0.03
 hints:
   - Turn the gain from dB into a plain ratio, then solve $G = \eta(\pi D/\lambda)^2$ for $D$.
 solution: |
-  The formula wants the gain as a plain ratio, so convert it from decibels first: $G = 10^{ {{G}}/10 } = {{Glin:4}}$. The wavelength is $\lambda = {{lam:4}}\,\text{m}$.
+  The formula wants the gain as a plain ratio, so convert it from decibels first: $G = 10^{ {{G}}/10 } = {{Glin}}$. The wavelength is $\lambda = {{lam:4}}\,\text{m}$.
 
   Now turn $G = \eta(\pi D/\lambda)^2$ around: divide by $\eta$, take the square root, and multiply by $\lambda/\pi$:
 
-  $$D = \frac{\lambda}{\pi}\sqrt{\frac{G}{\eta}} = \frac{ {{lam:4}} }{\pi}\sqrt{\frac{ {{Glin:4}} }{ {{eta}} }} = {{D:3}}\,\text{m}$$
+  $$D = \frac{\lambda}{\pi}\sqrt{\frac{G}{\eta}} = \frac{ {{lam:4}} }{\pi}\sqrt{\frac{ {{Glin}} }{ {{eta}} }} \approx {{D:3}}\,\text{m}$$
 ```
 
 ## Beamwidth
 
-The 70 m dish gets its 74 dBi by putting all its power into a very small patch of sky. How small? The usual measure is the half-power [[beamwidth]], the angle between the two directions either side of the axis in which the gain has fallen by 3 dB, to half its peak. For a dish with typical illumination it is
+The 70 m dish gets its 74 dBi by putting all its power into a very small patch of sky. How small? The usual measure is the half-power [[beamwidth]], the angle between the two directions on either side of the axis in which the gain has fallen by 3 dB, to half its peak. For a dish with typical illumination it is
 
 $$\theta_{3\,\text{dB}} \approx 70^\circ\,\frac{\lambda}{D}$$
 
 This is the same diffraction that limits how fine a detail any telescope can see, and a picture gets us most of the way to it. Look at the dish from a direction at an angle $\theta$ off its axis. The waves from the two edges of the aperture now have paths to you that differ by $D\sin\theta$. When that difference is one whole wavelength, split the aperture into two halves. Every point in one half has a partner in the other half, $D/2$ away, whose path is longer by $(D/2)\sin\theta$, which is half a wavelength. Half a wavelength puts the two exactly out of step, so each pair cancels, and the beam goes dark. That's the first null, near $\theta \approx \lambda/D$, since the angle is small.
 
-The half-power points sit a little less than halfway out to the nulls on either side, so the full width between them comes to about $\lambda/D$ radians. A radian is 57.3°, so that's some 60° λ/D, and a uniformly lit circular dish has 58°. Real feeds deliberately light the rim more weakly than the center, to keep spillover down, and that widens the beam to about 70° λ/D.
+The half-power points sit a little less than halfway out to the nulls on either side, so the full width between them comes to about $\lambda/D$ radians. A radian is 57.3°, so that's some 60° λ/D, and a uniformly lit circular dish has 59°. Real feeds deliberately light the rim more weakly than the center, to keep spillover down, and that widens the beam to about 70° λ/D.
 
 Past the first null the diffraction pattern doesn't simply stay dark. The pieces of the aperture drift partly back into step, then out again, and they leave weaker beams around the main one, the [[side-lobe|side lobes]]. They matter because the antenna hears through them too: interference from other transmitters, and noise from the warm ground, which a receiver looking at cold sky would rather not hear. A uniformly lit aperture that's a line or a rectangle has its first side lobe about 13 dB below the peak, and a uniformly lit circle about 17.6 dB below. Tapering the illumination toward the edge pushes the side lobes down further, at the cost of a slightly wider main beam, and that's why the coefficient in the beamwidth formula depends on how the dish is lit.
 
-::figure[The pattern of a uniformly lit circular dish, in decibels below its peak. The main beam is about one λ/D wide at half power, the first nulls are at 1.22 λ/D, and beyond them come the side lobes.]{src="figures/antennas-beam-pattern.svg" alt="Gain in decibels against angle off the axis in units of wavelength over diameter. A main beam 1.02 units wide at the half-power level, nulls at 1.22 units either side, a first side lobe 17.6 decibels down and a second about 24 decibels down."}
+::figure[The pattern of a uniformly lit circular dish, in decibels below its peak. The main beam is about one λ/D wide at half power, the first nulls are at 1.22 λ/D, and beyond them come the side lobes.]{src="figures/antennas-beam-pattern.svg" alt="Gain in decibels against angle off the axis in units of wavelength over diameter. A main beam 1.03 units wide at the half-power level, nulls at 1.22 units on either side, a first side lobe 17.6 decibels down and a second about 24 decibels down."}
 
 :::think
 Gain goes as $(D/\lambda)^2$ and beamwidth as $\lambda/D$. Multiply the gain by the square of the beamwidth. What's left, and what does it tell you about how a given power can be spent?
@@ -208,27 +208,7 @@ tolerance: 0.03
 solution: |
   The wavelength is $\lambda = {{lam:4}}\,\text{m}$. The beamwidth is about $70^\circ$ times the wavelength over the diameter:
 
-  $$\theta_{3\,\text{dB}} \approx 70^\circ \times \frac{\lambda}{D} = 70 \times \frac{ {{lam:4}} }{ {{D}} } = {{th:3}}^\circ$$
-```
-
-```problem
-id: gain-beam-trade
-type: self
-level: 2
-prompts:
-  - |
-    A mission planner doubles the diameter of a spacecraft's high-gain dish. In a few sentences, say what happens to (a) the gain in dB, (b) the beamwidth and (c) the pointing requirement, and explain why the extra gain doesn't create any power.
-  - |
-    Explain why a flat array of the Starlink type can follow a fast-moving LEO satellite with a beam a few degrees wide and no moving parts, while a 70 m deep-space dish needs a precision pointing system even to track a spacecraft that barely moves across the sky.
-rubric:
-  - (For the doubled dish) Gain scales as $D^2$, so doubling $D$ adds 6 dB (a factor of 4)
-  - (For the doubled dish) Beamwidth scales as $1/D$, so it halves, and the pointing must be twice as precise
-  - (For the doubled dish) Power is concentrated, not created, because the beam covers a smaller solid angle (gain × beam area is roughly constant)
-  - (For the array and the 70 m dish) An array steers by changing phases electronically in microseconds; a very narrow beam needs pointing to thousandths of a degree and a large structure
-solution: |
-  **If you were asked about the doubled dish.** Doubling $D$ quadruples the gain, which is $+6\,\text{dB}$, and halves the beamwidth, so the pointing tolerance gets twice as tight. The total power radiated hasn't changed. The same watts are squeezed into a beam with a quarter of the solid angle, so the density on the axis is four times higher and the density off the axis is lower.
-
-  **If you were asked about the array and the 70 m dish.** The array steers its beam by changing its phase-shifter settings, which takes microseconds and moves nothing, and a beam a few degrees wide is forgiving. The 70 m dish's beam is hundredths of a degree wide, so the antenna has to be pointed to a small fraction of that. That takes a heavy, stiff structure and precise servomotors, even though the target barely moves.
+  $$\theta_{3\,\text{dB}} \approx 70^\circ \times \frac{\lambda}{D} = 70 \times \frac{ {{lam:4}} }{ {{D}} } \approx {{th:3}}^\circ$$
 ```
 
 ## The cost of pointing
@@ -239,7 +219,7 @@ Near its peak the beam has very nearly the shape of a Gaussian, so let's write t
 
 $$G(e) = G_0\exp\!\left[-a\left(\frac{e}{\theta_{3\,\text{dB}}}\right)^2\right]$$
 
-and choose the constant $a$ to give the curve the right width. The half-power points are half a beamwidth either side of the axis, so at $e = \theta_{3\,\text{dB}}/2$ the gain has to be $G_0/2$:
+and choose the constant $a$ to give the curve the right width. The half-power points are half a beamwidth on either side of the axis, so at $e = \theta_{3\,\text{dB}}/2$ the gain has to be $G_0/2$:
 
 $$\exp\!\left[-a\left(\tfrac12\right)^2\right] = \tfrac12 \quad\Longrightarrow\quad \frac{a}{4} = \ln 2 \quad\Longrightarrow\quad a = 4\ln 2$$
 
@@ -249,7 +229,7 @@ $$L_{\text{point}} \approx 12\left(\frac{e}{\theta_{3\,\text{dB}}}\right)^2\ \te
 
 Check it at the half-power point, $e = \theta_{3\,\text{dB}}/2$, where it gives $12 \times \tfrac14 = 3\,\text{dB}$, as it has to. The more useful reading goes the other way. Point to within a tenth of a beamwidth and you lose $12 \times 0.01 = 0.12\,\text{dB}$. So as a rule, holding the [[pointing-loss]] to a few tenths of a decibel means pointing to within about one *tenth* of a beamwidth.
 
-:::rule[Pointing sets the structure]
+:::rule[Point to a tenth of a beamwidth]
 Voyager's 3.7 m dish at $8.4\,\text{GHz}$ has $\theta_{3\,\text{dB}} \approx 70 \times 0.0357/3.7 \approx 0.7^\circ$, so the spacecraft has to hold its attitude within a small fraction of a degree of the direction to the Earth, and it has done that for decades. A 70 m ground dish has to be pointed to a few thousandths of a degree. High gain means precise pointing. That's why a small dish on a CubeSat is easy to point, while a large one becomes a problem in attitude control (see [spacecraft attitude hardware](lesson:attitude-actuators)).
 :::
 
@@ -281,9 +261,11 @@ tolerance: 0.03
 hints:
   - Find the beamwidth first, $\theta_{3\,\text{dB}} = 70\lambda/D$.
 solution: |
-  Start with the beamwidth. The wavelength is $\lambda = c/f = {{lam:4}}\,\text{m}$, so $\theta_{3\,\text{dB}} = 70 \lambda / D = {{th:3}}^\circ$.
+  Start with the beamwidth. The wavelength is $\lambda = c/f = {{lam:4}}\,\text{m}$, so $\theta_{3\,\text{dB}} = 70 \lambda / D \approx {{th}}^\circ$.
 
-  The error is $e/\theta_{3\,\text{dB}} = {{frac:3}}$ of a beamwidth, and the loss goes as its square: $L \approx 12 \times {{frac:3}}^2 = {{L:3}}\,\text{dB}$.
+  The error is about {{frac:2}} of a beamwidth, and the loss goes as its square:
+
+  $$L \approx 12\left(\frac{e}{\theta_{3\,\text{dB}}}\right)^2 = 12\left(\frac{ {{e}} }{ {{th}} }\right)^2 = {{L:3}}\,\text{dB}$$
 ```
 
 ## Steering a beam with no moving parts
@@ -320,7 +302,7 @@ $$\beta = \frac{2\pi d}{\lambda}\sin\theta_0$$
 To steer the beam to $\theta_0$, feed each element lagging the one before it by $\beta$. Changing the angle means changing the phase-shifter settings, which takes microseconds instead of seconds.
 :::
 
-::figure[Steering by phase. Each element lags its neighbor by the same step $\beta$, so its wavelet has traveled a little less far; the wavelets line up along a tilted wavefront, and the beam leaves at $\theta_0$ from broadside.]{src="figures/antennas-array-steering.svg" alt="A row of eight antenna elements, a distance d apart, each fed through a phase shifter. Each element lags its left-hand neighbor by the same phase step beta, so its wavelet, drawn as an arc, has traveled a little less far. The wavelets touch a common straight wavefront that is tilted, so the beam leaves at an angle theta_0 from broadside, the direction straight out of the array. Between neighbors the wavefront is set back by d sin theta_0, which is what the phase step makes up."}
+::figure[Steering by phase. Each element lags its neighbor by the same step $\beta$, so its wavelet has traveled a little less far; the wavelets line up along a tilted wavefront, and the beam leaves at $\theta_0$ from broadside.]{src="figures/antennas-array-steering.svg" alt="A row of eight antenna elements, a distance d apart, each fed through a phase shifter. Each element lags its left-hand neighbor by the same phase step beta, so its wavelet, drawn as an arc, has traveled a little less far. The wavelets touch a common straight wavefront that is tilted, so the beam leaves at the steering angle from broadside, the direction straight out of the array. Between neighbors the wavefront is set back by d times the sine of that angle, which is what the phase step makes up."}
 
 The drawing says the same thing without the algebra. A wavefront leaving at $\theta_0$ is a tilted line, and each element sits a distance $d\sin\theta_0$ nearer to it than the element before. If each element starts its wave a little later than its neighbor, late by the time light takes to cross $d\sin\theta_0$, which is a fraction $d\sin\theta_0/\lambda$ of a cycle and so a phase $\beta$, then all the wavelets touch that line together.
 
@@ -349,6 +331,26 @@ solution: |
   $\beta = 360^\circ \times \dfrac{d}{\lambda} \times \sin\theta_0 = 360 \times {{dl}} \times \sin({{th0}}^\circ) = {{beta:3}}^\circ$ per element.
 ```
 
+```problem
+id: gain-beam-trade
+type: self
+level: 2
+prompts:
+  - |
+    A mission planner doubles the diameter of a spacecraft's high-gain dish. In a few sentences, say what happens to (a) the gain in dB, (b) the beamwidth and (c) the pointing requirement, and explain why the extra gain doesn't create any power.
+  - |
+    Explain why a flat array of the Starlink type can follow a fast-moving LEO satellite with a beam a few degrees wide and no moving parts, while a 70 m deep-space dish needs a precision pointing system even to track a spacecraft that barely moves across the sky.
+rubric:
+  - (For the doubled dish) Gain scales as $D^2$, so doubling $D$ adds 6 dB (a factor of 4)
+  - (For the doubled dish) Beamwidth scales as $1/D$, so it halves, and the pointing must be twice as precise
+  - (For the doubled dish) Power is concentrated, not created, because the beam covers a smaller solid angle (gain × beam area is roughly constant)
+  - (For the array and the 70 m dish) An array steers by changing phases electronically in microseconds; a very narrow beam needs pointing to thousandths of a degree and a large structure
+solution: |
+  **If you were asked about the doubled dish.** Doubling $D$ quadruples the gain, which is $+6\,\text{dB}$, and halves the beamwidth, so the pointing tolerance gets twice as tight. The total power radiated hasn't changed. The same watts are squeezed into a beam with a quarter of the solid angle, so the density on the axis is four times higher and the density off the axis is lower.
+
+  **If you were asked about the array and the 70 m dish.** The array steers its beam by changing its phase-shifter settings, which takes microseconds and moves nothing, and a beam a few degrees wide is forgiving. The 70 m dish's beam is hundredths of a degree wide, so the antenna has to be pointed to a small fraction of that. That takes a heavy, stiff structure and precise servomotors, even though the target barely moves.
+```
+
 ## Grating lobes and real arrays
 
 The arrows line up when $\psi = 0$, but that isn't the only time. They line up again when $\psi = 2\pi$, or $4\pi$, or any whole number of turns, $\psi = 2\pi m$, because then each arrow is turned a full circle from the one before and points the same way again. The array can't tell a full turn from no turn at all. If such a direction exists, the array sends a beam there just as strong as the main one, a [[grating-lobe]]. Where is it? Put $\beta = kd\sin\theta_0$ into $\psi = 2\pi m$ and solve for $\sin\theta$, using $k = 2\pi/\lambda$:
@@ -366,19 +368,19 @@ An array at $12\,\text{GHz}$ has its elements spaced half a wavelength apart. Wh
 
 ---
 
-First the wavelength, $\lambda = 3\times10^{8}/12\times10^{9} = 2.5\,\text{cm}$, so the elements are $d = 1.25\,\text{cm}$ apart and $d/\lambda = 0.5$. The phase step is then
+First the wavelength, $\lambda = (3\times10^{8})/(12\times10^{9}) = 0.025\,\text{m}$, or $2.5\,\text{cm}$, so the elements are $d = 1.25\,\text{cm}$ apart and $d/\lambda = 0.5$. The phase step is then
 
 $$\beta = 2\pi \times 0.5 \times \sin 30^\circ = \frac{\pi}{2} = 90^\circ$$
 
 Each element lags the one before it by $90^\circ$, so the lags along the row run $0^\circ, 90^\circ, 180^\circ, 270^\circ$, then $360^\circ$, which is $0^\circ$ again, and the pattern repeats.
 
-For the limit, $d/\lambda < 1/(1 + \sin 30^\circ) = 1/1.5 = 0.667$, so the spacing could go up to $0.667 \times 2.5 = 1.67\,\text{cm}$, and half a wavelength leaves plenty of room at this angle. But ask the same array to reach $60^\circ$ and the limit drops to $1/(1 + 0.866) = 0.536\lambda$, barely above the half wavelength we chose, which is why half a wavelength remains the practical choice.
+For the limit, $d/\lambda < 1/(1 + \sin 30^\circ) = 1/1.5 = 0.667$, so the spacing could go up to $0.667 \times 2.5 = 1.67\,\text{cm}$, and half a wavelength leaves plenty of room at this angle. But ask the same array to reach $60^\circ$ and the limit drops to $\lambda/(1 + 0.866) = 0.536\lambda$, barely above the half wavelength we chose.
 :::
 
-The array most people have seen is the Starlink user terminal. The figures I can give for it come from public descriptions and differ between generations of the terminal, so take them as approximate. It's a flat panel of the order of half a meter across, carrying a large array (of the order of a thousand elements or more) behind a protective cover called a radome, and it receives in the Ku band, near 10.7 to 12.7 GHz. Its beam is perhaps a few degrees wide, and the dish rule agrees: with a wavelength of about 2.5 cm, $70 \times 0.025/0.5 \approx 3.5^\circ$. That beam is steered electronically to follow a satellite across the sky, which takes a few minutes, and then to hand over to the next one, with no gimbal doing the fine tracking. So that's the answer to the puzzle we started with. The panel doesn't need to turn, because the beam turns, by phase alone.
+The array most people have seen is the Starlink user terminal. The figures I can give for it come from public descriptions and differ between generations of the terminal, so take them as approximate. It's a flat panel about half a meter across, carrying a large array (a thousand elements or more) behind a protective cover called a radome, and it receives in the Ku band, near 10.7 to 12.7 GHz. Its beam is perhaps a few degrees wide, and the dish rule agrees: with a wavelength of about 2.5 cm, $70 \times 0.025/0.5 \approx 3.5^\circ$. That beam is steered electronically to follow a satellite across the sky, which takes a few minutes, and then to hand over to the next one, with no gimbal doing the fine tracking. So that's the answer to the puzzle we started with. The panel doesn't need to turn, because the beam turns, by phase alone.
 
 :::note
-Two practical catches. First, a phase shift is not the same as a time delay. The phase step that points the beam at $\theta_0$ is $\beta = (2\pi d/\lambda)\sin\theta_0$, so a fixed $\beta$ points it at a slightly different angle for each wavelength, and the beam of a wide-bandwidth signal "squints", shifting slightly in angle as the frequency varies. Arrays carrying very wide bandwidths use true time delays instead. Second, the efficiency of a panel falls as it scans: a flat array has its lowest gain when steered far from its normal.
+One practical catch: a phase shift is not the same as a time delay. The phase step that points the beam at $\theta_0$ is $\beta = (2\pi d/\lambda)\sin\theta_0$, so a fixed $\beta$ points it at a slightly different angle for each wavelength, and the beam of a wide-bandwidth signal "squints", shifting slightly in angle as the frequency varies. Arrays carrying very wide bandwidths use true time delays instead.
 :::
 
 ```problem
@@ -423,9 +425,9 @@ solution: |
 
   $G = 4\pi\eta (N\lambda^2/4)/\lambda^2 = \pi\eta N = {{G0:4}}$.
 
-  Steering to ${{scan}}^\circ$ multiplies the effective area by $\cos\theta_0 = {{cs:3}}$, so
+  Steering to ${{scan}}^\circ$ multiplies the effective area by $\cos\theta_0 = {{cs}}$, so
 
-  $G = {{G0:4}} \times {{cs:3}}$, which is ${{Gs:4}}\,\text{dBi}$.
+  $G = {{G0:4}} \times {{cs}}$, which is ${{Gs:3}}\,\text{dBi}$.
 
   Notice that the frequency never came into it. On a half-wavelength grid the gain depends only on the *number* of elements, which is why arrays are made bigger by adding elements.
 ```

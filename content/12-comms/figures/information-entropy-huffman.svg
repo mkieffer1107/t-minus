@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
-  <title>The Huffman tree for four symbols with probabilities 0.7, 0.15, 0.1 and 0.05. First the two least likely, 0.1 and 0.05, merge into a node of 0.15. Then that node and the symbol of 0.15 merge into 0.3. Finally 0.3 and 0.7 merge into the root. Labeling each left branch 0 and each right branch 1 and reading down from the root gives the code words 0, 10, 110 and 111, of lengths 1, 2, 3 and 3.</title>
+  <title>The Huffman tree for four symbols with probabilities 0.7, 0.15, 0.1 and 0.05. First the two least likely, 0.1 and 0.05, merge into a node of 0.15. Then that node and the symbol of 0.15 merge into 0.3. Finally 0.3 and 0.7 merge into the root. Labeling each left branch 0 and each right branch 1 and reading down from the root gives the codewords 0, 10, 110 and 111, of lengths 1, 2, 3 and 3.</title>
   <line x1="250" y1="50" x2="110" y2="270" class="thin"/>
   <text x="170" y="156" text-anchor="end" class="num t1">0</text>
   <line x1="250" y1="50" x2="400" y2="125" class="thin"/>
@@ -33,5 +33,5 @@
   <text x="540" y="204" class="quiet">1st merge</text>
   <text x="430" y="129" class="quiet">2nd merge</text>
   <text x="280" y="54" class="quiet">3rd merge</text>
-  <text x="20" y="310" class="quiet">code word</text>
+  <text x="20" y="310" class="quiet">codeword</text>
 </svg>

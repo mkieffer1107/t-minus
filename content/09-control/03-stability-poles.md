@@ -76,9 +76,9 @@ The distance from the origin is $\sqrt{\zeta^2\omega_n^2 + \omega_n^2(1-\zeta^2)
 So the distance from the origin is the natural frequency, and the angle sets the damping. Rays out from the origin are lines of constant $\zeta$, and circles around it are lines of constant $\omega_n$.
 :::
 
-The origin, the pole and the point on the real axis below the pole make a right triangle, and the figure below draws it. The horizontal leg is $\zeta\omega_n$, the vertical leg is the damped frequency $\omega_d = \omega_n\sqrt{1 - \zeta^2}$, and the hypotenuse is $\omega_n$. Now picture turning the damping up with $\omega_n$ held fixed. With no damping at all the pole sits on the imaginary axis at $j\omega_n$, ringing forever. As $\zeta$ rises toward 1 it swings around the circle, down and to the left, until at $\zeta = 1$ the pair meets on the real axis and the oscillation is gone. I'd keep this triangle in your head, because everything in the next section is read off it.
+The origin, the pole and the point on the real axis below the pole make a right triangle, and the figure below draws it. The horizontal leg is $\zeta\omega_n$, the vertical leg is the damped frequency $\omega_d = \omega_n\sqrt{1 - \zeta^2}$, and the hypotenuse is $\omega_n$. Now picture turning the damping up with $\omega_n$ held fixed. With no damping at all the pole sits on the imaginary axis at $j\omega_n$, ringing forever. As $\zeta$ rises toward 1 it swings around the circle, down and to the left, until at $\zeta = 1$ the pair meets on the real axis and the oscillation is gone. Keep this triangle in your head, because everything in the next section is read off it.
 
-::figure[Where a second-order pole sits. Its distance from the origin is the natural frequency $\omega_n$, and the cosine of its angle from the negative real axis is the damping ratio $\zeta$.]{src="figures/stability-poles-geometry.svg" alt="The upper pole of a second-order pair in the left half of the s-plane. A right triangle joins the origin, the pole and the point on the real axis below it: the horizontal leg is zeta omega_n, the vertical leg is the damped frequency omega_d, which equals omega_n times the square root of one minus zeta squared, and the hypotenuse is omega_n. The angle theta at the origin, between the hypotenuse and the negative real axis, has cosine zeta. A faint ray from the origin through the pole is a line of constant zeta, and a faint arc through the pole centered on the origin is a circle of constant omega_n."}
+::figure[Where a second-order pole sits. Its distance from the origin is the natural frequency $\omega_n$, and the cosine of its angle from the negative real axis is the damping ratio $\zeta$.]{src="figures/stability-poles-geometry.svg" alt="The upper pole of a second-order pair in the left half of the s-plane. A right triangle joins the origin, the pole and the point on the real axis below it: the horizontal leg is zeta times the natural frequency, the vertical leg is the damped frequency, which equals the natural frequency times the square root of one minus zeta squared, and the hypotenuse is the natural frequency. The angle theta at the origin, between the hypotenuse and the negative real axis, has cosine zeta. A faint ray from the origin through the pole is a line of constant zeta, and a faint arc through the pole centered on the origin is a circle of constant natural frequency."}
 
 ```problem
 id: zeta-from-poles
@@ -94,14 +94,14 @@ prompts:
   - |
     A system has a pair of poles at $s = -{{sg}} \pm {{wd}}j$. What is its damping ratio $\zeta$?
   - |
-    The dominant poles of a pitch loop lie at $-{{sg}} \pm j{{wd}}\,\text{s}^{-1}$. Find the damping ratio.
+    The poles of a pitch loop lie at $-{{sg}} \pm j{{wd}}\,\text{s}^{-1}$. Find the damping ratio.
 answer: zeta
 tolerance: 0.01
 hint: The natural frequency is the pole's distance from the origin, and $\zeta = -\sigma/\omega_n$.
 solution: |
   The natural frequency is the pole's distance from the origin, the hypotenuse of the triangle, and the damping ratio is the horizontal leg divided by it:
 
-  $$\omega_n = \sqrt{ {{sg}}^2 + {{wd}}^2 } = {{wn:3}}\,\text{rad/s}, \qquad \zeta = \frac{ {{sg}} }{ {{wn:3}} } = {{zeta:3}}$$
+  $$\omega_n = \sqrt{ {{sg}}^2 + {{wd}}^2 } = {{wn:4}}\,\text{rad/s}, \qquad \zeta = \frac{ {{sg}} }{ {{wn:4}} } \approx {{zeta:3}}$$
 ```
 
 ## Reading the specifications off the plane
@@ -155,17 +155,17 @@ hints:
   - The settling time fixes the real part, $\sigma = -4/t_s$.
   - The overshoot fixes $\zeta$. Inverting $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ gives $\zeta = -\ln M_p/\sqrt{\pi^2 + \ln^2 M_p}$. Then $\omega_n = |\sigma|/\zeta$.
 solution: |
-  The two specifications pin down two different things, so we can take them one at a time. The settling time gives the real part, $|\sigma| = 4/t_s = 4/{{ts}} = {{sg:3}}\,\text{s}^{-1}$.
+  The two specifications pin down two different things, so we can take them one at a time. The settling time gives the real part, $|\sigma| = 4/t_s = 4/{{ts}} = {{sg}}\,\text{s}^{-1}$.
 
   The overshoot gives the damping, but $\zeta$ is tangled up inside $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, so we have to dig it out. Take the logarithm, $\ln M_p = -\pi\zeta/\sqrt{1-\zeta^2}$, then square both sides and multiply through by $1 - \zeta^2$, which gives $(\ln M_p)^2(1 - \zeta^2) = \pi^2\zeta^2$. Collect the $\zeta^2$ terms on one side and take the square root. The logarithm is negative, so the minus sign is what keeps $\zeta$ positive:
 
   $$\zeta = \frac{-\ln M_p}{\sqrt{\pi^2 + (\ln M_p)^2}}$$
 
-  Here $\ln M_p = \ln({{Mp}}/100) = {{lnM:3}}$, so
+  Here $\ln M_p = \ln({{Mp}}/100) = {{lnM:4}}$, so
 
-  $$\zeta = \frac{ {{nlnM:3}} }{\sqrt{\pi^2 + ({{lnM:3}})^2}} = {{zeta:3}}$$
+  $$\zeta = \frac{ {{nlnM:4}} }{\sqrt{\pi^2 + ({{lnM:4}})^2}} = {{zeta:4}}$$
 
-  Now the triangle does the rest. The size of the real part is $\zeta\omega_n$, so $\omega_n = |\sigma|/\zeta = {{sg:3}}/{{zeta:3}} = {{wn:3}}\,\text{rad/s}$, and the poles are at $-{{sg:3}} \pm {{wd:3}}j$.
+  Now the triangle does the rest. The size of the real part is $\zeta\omega_n$, so $\omega_n = |\sigma|/\zeta = {{sg}}/{{zeta:4}} \approx {{wn:3}}\,\text{rad/s}$, and the poles are at $-{{sg}} \pm {{wd:3}}j$.
 ```
 
 ```problem
@@ -175,6 +175,7 @@ params:
   a: {range: [0.5, 6], step: 0.25}
 derived:
   t2: 1000 * ln(2) / a
+  t2s: ln(2) / a
 prompts:
   - |
     A rocket's linearized pitch dynamics have a pole at $s = +{{a}}\,\text{s}^{-1}$. How long, in milliseconds, does an uncorrected pitch error take to double?
@@ -185,7 +186,7 @@ unit: ms
 solution: |
   The pole puts $e^{at}$ into the response, and that doubles when $e^{at} = 2$, that is, when $at = \ln 2$:
 
-  $$t_2 = \frac{\ln 2}{a} = \frac{0.693}{ {{a}}\,\text{s}^{-1} } = {{t2:3}}\,\text{ms}$$
+  $$t_2 = \frac{\ln 2}{a} = \frac{0.6931}{ {{a}}\,\text{s}^{-1} } \approx {{t2s:3}}\,\text{s} = {{t2:3}}\,\text{ms}$$
 
   The controller has to act well within this time. In [thrust vector control](lesson:tvc-control) we'll turn that requirement into a minimum loop bandwidth.
 ```
@@ -215,7 +216,7 @@ The free response of a marginally stable system stays bounded. Is the system BIB
 
 ---
 
-No. Feed the integrator a constant, which is certainly bounded, and it produces a ramp that grows without limit. Drive the oscillator with the bounded input $\sin\omega_0 t$, right at its own frequency, and it resonates: the output transform $Y = \omega_0/(s^2 + \omega_0^2)^2$ now has a double pole on the axis, and the response grows like $t\cos\omega_0 t$. So marginal stability is not stability. In a control loop it means that one small change will leave the loop oscillating forever or drifting away.
+No. Feed the integrator a constant, which is certainly bounded, and it produces a ramp that grows without limit. Drive the oscillator with the bounded input $\sin\omega_0 t$, right at its own frequency, and it resonates: the output transform $Y = \omega_0/(s^2 + \omega_0^2)^2$ now has a double pole on the axis, and the response grows like $t\cos\omega_0 t$. So marginal stability is not stability. In a control loop it means that a small steady push will leave the loop oscillating forever or drifting away.
 :::
 
 :::warning[An unstable pole cannot be canceled]

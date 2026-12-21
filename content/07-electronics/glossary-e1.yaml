@@ -28,7 +28,7 @@
   short: |
     The ratio of the voltage across a part to the current through it, $R = V/I$, in ohms (Ω = V/A). It sets how much current a given voltage drives.
   long: |
-    For a [[resistor]] the ratio is constant ([[ohms-law]]). For other parts (lamps, diodes, batteries) $V/I$ depends on the operating point, and engineers often quote the *incremental* resistance $dV/dI$ instead. A conductor's resistance is $R = \rho L / A$ for resistivity $\rho$, length $L$ and cross-section $A$.
+    For a [[resistor]] the ratio is constant ([[ohms-law]]). For other parts (lamps, diodes, batteries) $V/I$ depends on the operating point, and engineers often quote the *incremental* resistance $dV/dI$ instead. A conductor's resistance is $R = \rho \ell / A$ for resistivity $\rho$, length $\ell$ and cross-section $A$.
   see: [ohms-law, resistor]
 
 - id: ohms-law
@@ -50,7 +50,7 @@
   long: |
     $$P = VI$$
 
-    follows from multiplying energy per charge (V) by charge per second (I). It holds for any part. For a resistor, Ohm's law gives the equivalent forms $P = I^2R$ (useful when the current is known) and $P = V^2/R$ (when the voltage is known). Parts have **power ratings**, and the usual practice is to derate by half: a part expected to dissipate 0.1 W should be rated at least 0.25 W.
+    follows from multiplying energy per charge (V) by charge per second (I). It holds for any part. For a resistor, Ohm's law gives the equivalent forms $P = I^2R$ (useful when the current is known) and $P = V^2/R$ (when the voltage is known). Parts have **power ratings**, and the usual practice is to derate by half: a part expected to dissipate 0.1 W should be rated for at least 0.2 W, and the next size sold is 0.25 W.
   see: [ohms-law, resistor]
 
 - id: ground-reference
@@ -117,7 +117,7 @@
   aka: [ballast resistor, series resistor]
   kind: device
   short: |
-    A resistor in series with a part such as an LED to set its current: $R = (V_s - V_f)/I$.
+    A resistor in series with a part such as an LED to set its current: $R = (V_s - V_f)/I$, where $V_s$ is the supply voltage and $V_f$ the LED's forward voltage.
   long: |
     An LED's current rises steeply with voltage, so it cannot be driven from a voltage source directly. A series resistor turns the "spare" voltage $V_s - V_f$ into a well-defined current. With a 5 V supply, a red LED ($V_f \approx 2\,\text{V}$) and a 10 mA target, $R = 3\,\text{V}/10\,\text{mA} = 300\,\Omega$; the next common value up is 330 Ω.
   see: [resistor, ohms-law]
@@ -223,7 +223,7 @@
   short: |
     Any linear two-terminal network behaves, at its terminals, exactly like one voltage source $V_{\text{th}}$ in series with one resistance $R_{\text{th}}$.
   long: |
-    $V_{\text{th}}$ is the open-circuit voltage at the terminals. $R_{\text{th}}$ is the resistance seen looking into the terminals with every independent source switched off (voltage sources replaced by wires, current sources by open circuits), or equivalently $V_{\text{oc}}/I_{\text{sc}}$. For a [[voltage-divider]]: $V_{\text{th}} = V_{\text{in}}R_2/(R_1+R_2)$, $R_{\text{th}} = R_1 \parallel R_2$.
+    $V_{\text{th}}$ is the open-circuit voltage at the terminals. $R_{\text{th}}$ is the resistance seen looking into the terminals with every independent source switched off (voltage sources replaced by wires, current sources by open circuits), or equivalently $V_{\text{th}}/I_{\text{sc}}$, where $I_{\text{sc}}$ is the current that flows when the terminals are shorted together. For a [[voltage-divider]]: $V_{\text{th}} = V_{\text{in}}R_2/(R_1+R_2)$, $R_{\text{th}} = R_1 \parallel R_2$.
   see: [norton-equivalent, output-impedance, loading-effect]
 
 - id: superposition-principle
@@ -244,7 +244,7 @@
   short: |
     The Thévenin resistance of a source seen from its output, which says how much its voltage sags per ampere drawn, $R_{\text{out}} = -\Delta V/\Delta I$.
   long: |
-    A source should have a low value: a bench supply has milliohms, a LiPo cell tens of milliohms, a 10 k/10 k divider 5 kΩ. With a load $R_L$ the output is $V_{\text{oc}}R_L/(R_L + R_{\text{out}})$. "Impedance" generalizes resistance to AC ([AC and impedance](lesson:ac-impedance-filters)); at DC the two coincide.
+    A source should have a low value: a bench supply has milliohms, a LiPo cell tens of milliohms, a 10 k/10 k divider 5 kΩ. With a load $R_L$ the output is $V_{\text{oc}}R_L/(R_L + R_{\text{out}})$, where $V_{\text{oc}}$ is the voltage with nothing connected. "Impedance" generalizes resistance to AC ([AC and impedance](lesson:ac-impedance-filters)); at DC the two coincide.
   see: [input-impedance, thevenin-equivalent, loading-effect]
 
 - id: input-impedance

@@ -300,7 +300,7 @@
   short: |
     The time a radio signal takes to cross the distance to a spacecraft: about 499 s (8.3 min) per AU.
   long: |
-    Mars is between about 3 and 22 minutes away; Jupiter 35 to 52 minutes; Voyager 1 over 22 hours. The delay forces autonomous landings, onboard fault protection and planned operations.
+    Mars is between about 3 and 22 minutes away; Jupiter 35 to 52 minutes; Voyager 1 about a day. The delay forces autonomous landings, onboard fault protection and planned operations.
   see: [deep-space-network, forward-error-correction]
 
 - id: antenna-arraying

@@ -32,7 +32,7 @@ A [[launch-vehicle]] has one job. It takes a [[payload]] that is sitting still o
 
 ::widget{name="rocket-anatomy"}
 
-Eleven parts is a lot to hold at once, but they fall into five groups.
+Eleven parts is a lot to hold at once, but leave out the grid fins and the legs, which are only there for the landing, and the rest fall into five groups.
 
 At the very top is the payload, and around it a two-piece shell called the [[payload-fairing]]. The fairing is there to protect the payload from wind, noise and heating while the air is still thick. Once the air is thin enough it splits in half and falls away, because every kilogram of fairing you carry to orbit is a kilogram of payload you didn't carry.
 
@@ -45,14 +45,14 @@ At the bottom are the engines: nine Merlin 1D engines on the first stage, and on
 And spread through the whole stack are the [[avionics]]: flight computers, inertial sensors, GPS receivers, radios and batteries. They work out where the vehicle is, compare that with where it ought to be, and tell the engines and actuators how to close the difference. Nobody flies a launch vehicle by hand; these boxes do it.
 
 :::note
-These are public figures for a vehicle that keeps being revised, and sources disagree in the last digit. The figure's readouts and the tables in later lessons all use one consistent set, but the parts don't add up exactly to the whole. 549 t is the published liftoff mass, while the first stage, the second stage and the payload listed separately come to more than that, by anything from a few metric tons to about twenty, depending on the payload. For estimates it doesn't matter.
+The numbers here are the public ones for a vehicle that keeps being revised, and sources disagree in the last digit. The figure's readouts and the tables in later lessons all use one consistent set, but the parts don't add up exactly to the whole. 549 t is the published liftoff mass, while the first stage, the second stage and the payload listed separately come to more than that, by anything from a few metric tons to about twenty, depending on the payload. For estimates it doesn't matter.
 :::
 
 ## One launch, start to finish
 
 Here's a whole flight on one page. It isn't to scale, and the times are only approximate, because they change from mission to mission.
 
-::figure[A Falcon 9 mission: the ascent to orbit (solid lines) and the return of the first stage (dashed).]{src="figures/flight-profile.svg" alt="A curve of altitude against distance downrange for a Falcon 9 flight, marked at liftoff, Max-Q about 70 seconds in, engine cutoff and separation at about two and a half minutes, and second-stage cutoff at about 8 minutes 40 seconds. A dashed line shows the first stage coasting on, falling back, doing an entry burn and landing."}
+::figure[A Falcon 9 mission: the ascent to orbit (solid lines) and the return of the first stage (dashed).]{src="figures/flight-profile.svg" alt="The path of a Falcon 9 flight, height against distance downrange, not to scale. The first stage burns from liftoff through Max-Q, about 70 seconds in, to main engine cutoff and separation at about two and a half minutes, 70 km up and moving at 2.2 km/s. The second stage then burns for about 6 minutes, dropping the fairing at about 3 minutes, and shuts down at about 8 minutes 40 seconds at 7.8 km/s. A dashed line shows the first stage coasting on, falling back, making an entry burn at about 6 and a half minutes and landing on a ship at sea at about 8 and a half."}
 
 Almost every orbital launch goes through much the same events, so let's walk along the curve.
 
@@ -76,7 +76,7 @@ Dynamic pressure is $q = \tfrac12\rho v^2$, and it peaks at about 70 seconds. It
 Two things are changing at once. The speed $v$ keeps going up the whole way, but the air density $\rho$ falls off steeply with height, to roughly a tenth of its sea-level value by about 18 km. Early on the speed is growing faster than the air is thinning, so $\rho v^2$ climbs. Later the thinning wins, and it falls. The peak is where the two balance. Just when that is depends on the trajectory, and we'll calculate it in [Max-Q and the Ascent Environment](lesson:max-q).
 :::
 
-Look at the shape of the ascent curve, too. You might expect a rocket to go up and then, once it's in space, to turn sideways. That isn't what happens. It goes straight up only at first, to get clear of the thick lower air, then tilts over and spends most of the flight speeding up sideways, because what an orbit needs is horizontal speed, far more than height. By SECO it's flying almost horizontally.
+Look at the shape of the ascent curve, too. You might expect a rocket to go up and then, once it's in space, to turn sideways. That isn't what happens. It goes straight up only for the first ten seconds or so, to clear the tower, then starts to tilt over, and it spends most of the flight speeding up sideways, because what an orbit needs is horizontal speed, far more than height. By SECO it's flying almost horizontally.
 
 ```problem
 id: narrate-flight
@@ -92,7 +92,7 @@ rubric:
   - A reason for each, such as Max-Q being the peak of the air load, or the fairing being dropped once the air is thin.
   - States that most of the flight is spent gaining horizontal speed, since orbit is a matter of speed sideways rather than height.
 solution: |
-  Liftoff: the engines come up to full thrust and the vehicle is let go, climbing straight up to get out of the thick air. Max-Q, about a minute in: the air load on the vehicle peaks, because the speed is still rising while the density falls. MECO, around 2.5 minutes: the first stage has burned its propellant and shuts down at about 70 km and 2 km/s. Stage separation: the empty stage is dropped and the second-stage engine lights. Fairing separation, about 3 minutes: the air is thin enough now to let the shell go. SECO, around 8.5 minutes: the second stage reaches roughly 7.8 km/s, flying nearly horizontally, and the payload is in orbit.
+  Liftoff: the engines come up to full thrust and the vehicle is let go, climbing straight up at first to clear the tower. Max-Q, about a minute in: the air load on the vehicle peaks, because the speed is still rising while the density falls. MECO, around 2.5 minutes: the first stage has burned its propellant and shuts down at about 70 km and 2 km/s. Stage separation: the empty stage is dropped and the second-stage engine lights. Fairing separation, about 3 minutes: the air is thin enough now to let the shell go. SECO, around 8.5 minutes: the second stage reaches roughly 7.8 km/s, flying nearly horizontally, and the payload is in orbit.
 
   And the flight doesn't go up and then sideways. The vehicle tilts over the whole way, and by the end almost all of its speed is horizontal. Being in orbit means moving sideways fast enough that the ground curves away beneath you as fast as you fall.
 ```
@@ -109,7 +109,7 @@ So the engines push only about 40% harder than the vehicle weighs. What does tha
 
 Values between about 1.2 and 1.5 are typical for a first stage at liftoff. You might think more would always be better, and [Newton's laws](lesson:newtons-laws) shows why it isn't. The left half of the figure draws the two forces to scale.
 
-::figure[The two forces along the axis, with the arrows to scale in each panel. At liftoff the thrust outweighs the weight and the difference accelerates the vehicle; the second stage, with its payload, has less thrust than weight.]{src="figures/anatomy-of-a-rocket-thrust-weight.svg" alt="Two force diagrams with arrows to scale. Left, the whole vehicle at liftoff: thrust of 7,607 kN up is longer than the weight of 5,386 kN down, leaving a net 2,221 kN upward. Right, the second stage with its payload: thrust of 981 kN up is shorter than the weight of 1,240 kN down."}
+::figure[The two forces along the axis, with the arrows to scale in each panel. At liftoff the thrust outweighs the weight and the difference accelerates the vehicle; the second stage, with its payload, has less thrust than weight.]{src="figures/anatomy-of-a-rocket-thrust-weight.svg" alt="Two force diagrams, each with its arrows to scale. Left, the whole vehicle at liftoff: thrust of 7,607 kN up is longer than the weight of 5,386 kN down, leaving a net 2,221 kN upward. Right, the second stage with its payload: thrust of 981 kN up is shorter than the weight of 1,240 kN down."}
 
 The second number is about what a stage is made of: how much of it is propellant, and how much is the structure that holds the propellant. Every kilogram of tank, engine and plumbing has to be sped up right along with the payload, so the lighter the structure for the propellant it carries, the better the stage. We measure that by dividing the propellant mass by the mass of the full stage, and call it the propellant fraction. Stage 1 holds 411 t of propellant in a stage of $411 + 25.6 = 436.6$ t, so its propellant fraction is 94.1%. Stage 2 holds 107.5 t in $107.5 + 4 = 111.5$ t, which is 96.4%. Put the other way around, the first stage's tanks, engines and everything else come to only about 6% of it when full. These fractions go straight into the [[rocket-equation|rocket equation]], which is derived in [its own lesson](lesson:rocket-equation), where you'll see how much they matter.
 
@@ -188,7 +188,7 @@ derived:
   mdot: F * 1000 / (isp * 9.81)
   tb: mp * 1000 / mdot
 prompt: |
-  A first stage burns ${{mp}}\,\text{t}$ of propellant. Its engines give a constant ${{F}}\,\text{kN}$ with a specific impulse of ${{isp}}\,\text{s}$, so that the mass flow rate is $\dot m = F/(I_{sp}\,g_0)$. How long, in seconds, does the burn last?
+  A first stage burns ${{mp}}\,\text{t}$ of propellant. Its engines give a constant ${{F}}\,\text{kN}$ with a [[specific-impulse]] of ${{isp}}\,\text{s}$, so that the mass flow rate is $\dot m = F/(I_{sp}\,g_0)$. How long, in seconds, does the burn last?
 answer: tb
 unit: s
 hints:
@@ -197,11 +197,11 @@ hints:
 solution: |
   First, how fast the engines use propellant. Put the thrust in newtons:
 
-  $$\dot m = \frac{F}{I_{sp}\,g_0} = \frac{ {{F}} \times 1000}{ {{isp}} \times 9.81} = {{mdot:6}}\,\text{kg/s}$$
+  $$\dot m = \frac{F}{I_{sp}\,g_0} = \frac{ {{F}} \times 1{,}000}{ {{isp}} \times 9.81} = {{mdot:5}}\,\text{kg/s}$$
 
   The burn lasts as long as it takes to use up the load at that rate, with the propellant in kilograms:
 
-  $$t_b = \frac{m_p}{\dot m} = \frac{ {{mp}} \times 1000}{ {{mdot:6}} } = {{tb:3}}\,\text{s}$$
+  $$t_b = \frac{m_p}{\dot m} = \frac{ {{mp}} \times 1{,}000}{ {{mdot:5}} } = {{tb:3}}\,\text{s}$$
 
   Try it with the real Falcon 9 figures (7,607 kN, 282 s, 411 t) and you get about 150 s, close to the 2.5 minutes to MECO. The agreement is partly luck, though. Some of the propellant is held back for the landing, which shortens the real ascent burn, and the engines are throttled down for parts of it, which stretches it out again.
 ```
@@ -216,7 +216,7 @@ derived:
   w: m * 9.8
   tw: 981 / w
 prompt: |
-  The Falcon 9 second stage (111.5 t full, thrust 981 kN) carries a ${{pl}}\,\text{t}$ payload. What is the thrust-to-weight ratio at second-stage ignition? Use $g = 9.8\,\text{m/s}^2$.
+  The Falcon 9 second stage (111.5 t full, thrust 981 kN) carries a payload of ${{pl}}\,\text{t}$. What is the thrust-to-weight ratio at second-stage ignition? Use $g = 9.8\,\text{m/s}^2$.
 answer: tw
 hints:
   - The payload adds to the mass the engine has to accelerate.
@@ -236,7 +236,7 @@ params:
 derived:
   ratio: 518.5 / pl
 prompt: |
-  Falcon 9 loads 411 t of propellant in its first stage and 107.5 t in its second. For a ${{pl}}\,\text{t}$ payload, how many kilograms of propellant are loaded for every kilogram delivered to orbit?
+  Falcon 9 loads 411 t of propellant in its first stage and 107.5 t in its second. For a payload of ${{pl}}\,\text{t}$, how many kilograms of propellant are loaded for every kilogram delivered to orbit?
 answer: ratio
 unit: kg/kg
 hint: Add the two propellant loads, then divide by the payload.
@@ -252,7 +252,7 @@ solution: |
 
 The rocket we've just taken apart is also the syllabus. Each part of the course takes one side of it.
 
-| Part | What it answers about this rocket |
+| Part | What it answers |
 |---|---|
 | **Mechanics & Thermodynamics** | The physics we need first: forces, momentum, energy, gases and fluids. |
 | **Mathematics for Engineers** | Differential equations, matrices, transforms, probability. |

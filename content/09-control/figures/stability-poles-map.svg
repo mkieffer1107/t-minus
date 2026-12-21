@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
   <title>The s-plane, with the real part of s across and the imaginary part up. The right half is shaded as the unstable region. Five pole positions each carry a small sketch of the response they produce in time: a real pole on the left gives a smooth decay; a complex pair on the left gives an oscillation that dies away; a pair on the imaginary axis gives an oscillation of constant size; a real pole on the right gives a smooth growth; a complex pair on the right gives an oscillation that grows. Arrows note that the distance from the axis sets the rate of decay or growth and the height sets the frequency.</title>
   <defs><marker id="spl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker></defs>
-  <rect x="340" y="22" width="300" height="350" class="f1 wash"/>
+  <rect x="340" y="22" width="310" height="350" class="f1 wash"/>
   <line x1="30" y1="200" x2="650" y2="200" class="faint" marker-end="url(#spl-ah)"/>
   <line x1="340" y1="376" x2="340" y2="18" class="faint" marker-end="url(#spl-ah)"/>
   <text x="648" y="190" text-anchor="end" class="sym">Re s</text>

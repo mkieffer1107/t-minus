@@ -23,7 +23,7 @@ notes: "Rocket hooks: optimal split of Δv between stages (done fully in Staging
   and gradient arrows; drag along the constraint to find the tangent point."
 ---
 
-Each kilogram of tank wall on a launch vehicle is a kilogram that could have been payload. Suppose a tank has to hold a fixed volume of propellant. You could make it a long thin tube or a short, wide drum, and either would hold the volume. Which shape uses the least metal? Have a guess before we work it out.
+Each kilogram of tank wall on a rocket's upper stage is a kilogram that could have been payload. Suppose a tank has to hold a fixed volume of propellant. You could make it a long thin tube or a short, wide drum, and either would hold the volume. Which shape uses the least metal? Have a guess before we work it out.
 
 A lot of engineering questions are built like this one. How should a total $\Delta v$ be divided between two stages? What thrust profile lands a vehicle on the least propellant? Which line fits a set of data best? In each there's a quantity we want to make small, some design variables we're free to choose, and some conditions the design has to meet. The tank only needs a derivative set to zero. Stage splits and landings need one more tool, a multiplier that puts a price on each condition, and [staging](lesson:staging) and landing guidance are both built on it.
 
@@ -93,7 +93,7 @@ solution: |
 
   $$r = \left(\frac{ {{V}} }{2\pi}\right)^{1/3} = {{r:4}}\,\text{m}$$
 
-  The best cylinder is as tall as it is wide, so the height is $h = 2r = {{h:4}}\,\text{m}$.
+  The best cylinder is as tall as it is wide, so the height is $h = 2r = {{h:3}}\,\text{m}$.
 ```
 
 ```problem
@@ -151,9 +151,9 @@ tolerance: 0.01
 hints:
   - Set both partial derivatives to zero. That gives two linear equations in $x$ and $y$.
 solution: |
-  At the minimum both partial derivatives are zero: $\partial f/\partial x = 2x + y - {{p}} = 0$ and $\partial f/\partial y = x + 2y = 0$. The second gives $y = -x/2$, and putting that into the first gives $\tfrac32 x = {{p}}$, so $x = {{xs:4}}$ and $y = {{ys:4}}$.
+  At the minimum both partial derivatives are zero: $\partial f/\partial x = 2x + y - {{p}} = 0$ and $\partial f/\partial y = x + 2y = 0$. The second gives $y = -x/2$, and putting that into the first gives $\tfrac32 x = {{p}}$, so $x = {{xs}}$ and $y = {{ys}}$.
 
-  To be sure it's a minimum, look at the Hessian. It's $\begin{bmatrix}2&1\\1&2\end{bmatrix}$, with eigenvalues $3$ and $1$, both positive. So this is the minimum, and putting $x$ and $y$ back into the cost gives $f = {{fmin:4}}$.
+  To be sure it's a minimum, look at the Hessian. It's $\begin{bmatrix}2&1\\1&2\end{bmatrix}$, with eigenvalues $3$ and $1$, both positive. So this is the minimum, and putting $x$ and $y$ back into the cost gives $f = {{fmin}}$.
 ```
 
 ## Constraints and Lagrange multipliers
@@ -162,7 +162,7 @@ The tank had a condition on it, the fixed volume, and we got rid of it by substi
 
 A [[constraint]] is a condition the solution must satisfy. An equality constraint is written $g(\mathbf{x}) = 0$, and what it does is confine the search. In two variables we're no longer free to roam the plane. We can only walk along the curve $g = 0$ (with more variables, a surface).
 
-So picture the contours of $f$ with that curve drawn across them, as in the figure below, and walk along the curve. Each time you cross a contour, $f$ has changed, and if it's going down you should keep walking. Where can it stop going down? Only at a point where you aren't crossing contours any more, which means the curve is running along a contour there and just touching it. The cost stops improving where the constraint curve is tangent to a contour.
+So picture the contours of $f$ with that curve drawn across them, as in the figure below, and walk along the curve. Each time you cross a contour, $f$ has changed, and if it's going down you should keep walking. Where can it stop going down? Only at a point where you aren't crossing contours anymore, which means the curve is running along a contour there and just touching it. The cost stops improving where the constraint curve is tangent to a contour.
 
 Now let's say that with gradients, using $f(\mathbf{x} + \mathbf{d}) \approx f(\mathbf{x}) + \nabla f \cdot \mathbf{d}$ once more. A small step $\mathbf{d}$ along the constraint keeps $g$ fixed, so $\nabla g \cdot \mathbf{d} = 0$. At the optimum that same step mustn't change $f$ either, so $\nabla f \cdot \mathbf{d} = 0$. (If it did change $f$, either $\mathbf{d}$ or $-\mathbf{d}$ would lower it, and both are allowed.) Both gradients are perpendicular to every allowed step, so they point along the same line, and one is a multiple of the other.
 
@@ -200,13 +200,13 @@ derived:
   u1: c * a / d
   u2: c * b / d
 prompt: |
-  Two thrusters have effectiveness ${{a}}$ and ${{b}}$ (impulse per unit command). Their commands $u_1, u_2$ have to satisfy ${{a}}u_1 + {{b}}u_2 = {{c}}$. Use a Lagrange multiplier to minimize $u_1^2 + u_2^2$. What is $u_1$?
+  Two thrusters have effectiveness $a = {{a}}$ and $b = {{b}}$ (impulse per unit command). Together their commands $u_1, u_2$ have to deliver an impulse $c = {{c}}$, so that $au_1 + bu_2 = c$. Use a Lagrange multiplier to minimize $u_1^2 + u_2^2$. What is $u_1$?
 answer: u1
 tolerance: 0.01
 hints:
   - The Lagrange condition is $\nabla f = (2u_1, 2u_2) = \lambda\,({{a}}, {{b}})$.
 solution: |
-  Call the effectiveness values $a$ and $b$ and the required impulse $c$. The Lagrange condition $(2u_1, 2u_2) = \lambda(a, b)$ gives $u_1 = \lambda a/2$ and $u_2 = \lambda b/2$. Put those into the constraint and it becomes $\frac{\lambda}{2}(a^2+b^2) = c$, so $\lambda = 2\times{{c}}/{{d}}$, and
+  The Lagrange condition $(2u_1, 2u_2) = \lambda(a, b)$ gives $u_1 = \lambda a/2$ and $u_2 = \lambda b/2$. Put those into the constraint and it becomes $\frac{\lambda}{2}(a^2+b^2) = c$. Here $a^2 + b^2 = {{d}}$, so $\lambda = 2\times{{c}}/{{d}}$, and
 
   $$u_1 = \frac{ca}{a^2+b^2} = \frac{ {{c}}\times{{a}} }{ {{d}} } = {{u1:4}}, \qquad u_2 = {{u2:4}}$$
 ```
@@ -249,7 +249,7 @@ hints:
   - The multiplier is the price of volume, so $\Delta A^* \approx \lambda\,\Delta V$.
   - You need $r$ to get $\lambda$, so find the optimal radius first.
 solution: |
-  The multiplier depends on the radius, so start there. The optimum has $r = (V/2\pi)^{1/3} = {{r:4}}\,\text{m}$, so $\lambda = 2/r = {{lam:4}}\,\text{m}^{-1}$, and
+  The multiplier depends on the radius, so start there. The optimum has $r = (V/2\pi)^{1/3} = {{r:5}}\,\text{m}$, so $\lambda = 2/r = {{lam:4}}\,\text{m}^{-1}$, and
 
   $$\Delta A^* \approx \lambda\,\Delta V = {{lam:4}}\times{{dV}} = {{dA:3}}\,\text{m}^2$$
 
@@ -280,7 +280,7 @@ where the last step divides top and bottom by $\lambda_{\min}$.
 
 Try it on two cases. For a round bowl, $\kappa = 1$, so $\rho = 0$ and a single step reaches the minimum. For a long, narrow valley with $\kappa = 100$ we get $\rho = 99/101 = 0.98$, so each step removes only 2% of the error. The iteration zig-zags from one side of the valley to the other, as in the figure, and needs hundreds of steps to travel its length. Methods that use the Hessian, such as Newton's method, correct for the shape of the valley and take far fewer steps, at the cost of more work per step.
 
-::figure[Gradient descent in a narrow valley, drawn on the contours of a quadratic cost with $\kappa = 10$. Each step runs straight downhill, which is nearly across the valley, so the path zig-zags from wall to wall and makes slow progress along the valley floor toward the minimum.]{src="figures/optimization-zigzag.svg" alt="Nested ellipses, long and thin, around a minimum marked with a dot. A path of straight steps starts near one end of the valley and zig-zags across it, each step perpendicular to the contour it starts on, creeping slowly toward the minimum."}
+::figure[Gradient descent in a narrow valley, drawn on the contours of a quadratic cost with $\kappa = 10$. Each step runs straight downhill, which is more across the valley than along it, so the path zig-zags from wall to wall and makes slow progress along the valley floor toward the minimum.]{src="figures/optimization-zigzag.svg" alt="Nested ellipses, long and thin, around a minimum marked with a dot. A path of straight steps starts near one end of the valley and zig-zags across it, each step perpendicular to the contour it starts on, creeping slowly toward the minimum."}
 
 So gradient descent can fail in several ways.
 
@@ -309,11 +309,11 @@ answer: x3
 abs: 0.01
 hint: Each step multiplies $x$ by $1 - \alpha\lambda$.
 solution: |
-  The gradient is $\nabla f = {{lam}}x$, so one step is $x_{k+1} = x_k - {{alpha}}\times{{lam}}\,x_k = (1 - {{alpha}}\times{{lam}})\,x_k = {{fac:4}}\,x_k$. Every step multiplies $x$ by the same factor.
+  The gradient is $\nabla f = {{lam}}x$, so one step is $x_{k+1} = x_k - {{alpha}}\times{{lam}}\,x_k = (1 - {{alpha}}\times{{lam}})\,x_k = {{fac}}\,x_k$. Every step multiplies $x$ by the same factor.
 
-  Three steps multiply by it three times, so $x_3 = ({{fac:4}})^3\times{{x0}} = {{x3:4}}$.
+  Three steps multiply by it three times, so $x_3 = ({{fac}})^3\times{{x0}} = {{x3}}$.
 
-  If $|1-\alpha\lambda| > 1$ the sequence grows instead, which is why the step size must stay below $2/\lambda$.
+  Whenever $|1-\alpha\lambda| > 1$ the sequence grows, which is why the step size must stay below $2/\lambda$.
 ```
 
 ```problem
@@ -326,12 +326,12 @@ derived:
   nl: -ln(rho)
   n: ceil(ln(1000) / nl)
 prompt: |
-  A quadratic cost has curvatures in the ratio $\lambda_{\max}/\lambda_{\min} = \kappa = {{kappa}}$. Gradient descent with the best fixed step reduces the error by $\rho = (\kappa-1)/(\kappa+1)$ per iteration. How many iterations does it take to reduce the error by a factor of $1000$?
+  A quadratic cost has curvatures in the ratio $\lambda_{\max}/\lambda_{\min} = \kappa = {{kappa}}$. Gradient descent with the best fixed step reduces the error by $\rho = (\kappa-1)/(\kappa+1)$ per iteration. How many iterations does it take to reduce the error by a factor of $1{,}000$?
 answer: n
 abs: 1
 hint: Solve $\rho^n = 10^{-3}$ for $n$.
 solution: |
-  Each iteration multiplies the error by $\rho = ({{kappa}}-1)/({{kappa}}+1) = {{rho:4}}$, so after $n$ of them it's down by $\rho^n$, and we want $\rho^n = 10^{-3}$. Take logarithms of both sides: $n = \ln(1000)/(-\ln\rho) = 6.908/{{nl:4}}$, which rounds up to $n = {{n}}$.
+  Each iteration multiplies the error by $\rho = ({{kappa}}-1)/({{kappa}}+1) = {{rho}}$, so after $n$ of them it's down by $\rho^n$, and we want $\rho^n = 10^{-3}$. Take logarithms of both sides: $n = \ln(1{,}000)/(-\ln\rho) = 6.908/{{nl:4}}$, which rounds up to $n = {{n}}$.
 
   Doubling the condition number roughly doubles the work, so poorly scaled problems are slow to solve.
 ```

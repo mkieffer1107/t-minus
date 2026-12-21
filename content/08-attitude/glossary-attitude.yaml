@@ -125,7 +125,7 @@
   long: |
     $$q(t) = \frac{\sin\big((1-t)\Omega\big)}{\sin\Omega}\,q_0 + \frac{\sin(t\Omega)}{\sin\Omega}\,q_1, \qquad \cos\Omega = q_0\cdot q_1,\quad 0\le t\le 1$$
 
-    Choose the sign of $q_1$ so that $q_0\cdot q_1 \ge 0$, or the interpolation takes the long way round. Used for commanded slews and for animation.
+    Choose the sign of $q_1$ so that $q_0\cdot q_1 \ge 0$, or the interpolation takes the long way around. Used for commanded slews and for animation.
   see: [unit-quaternion, double-cover]
 
 - id: double-cover
@@ -134,7 +134,7 @@
   short: |
     The fact that q and −q represent the same rotation, so unit quaternions cover the set of attitudes twice. Turning by θ + 360° flips the quaternion's sign but returns the body to the same attitude.
   long: |
-    Since the sandwich $q\otimes[0,\mathbf v]\otimes q^*$ contains $q$ twice, its sign cancels. In practice, attitudes are compared with $|q_1\cdot q_2|$, the scalar part of an error quaternion is forced to be non-negative so that a controller takes the short way round, and a sign flip in telemetry is no cause for alarm.
+    Since the sandwich $q\otimes[0,\mathbf v]\otimes q^*$ contains $q$ twice, its sign cancels. In practice, attitudes are compared with $|q_1\cdot q_2|$, the scalar part of an error quaternion is forced to be non-negative so that a controller takes the short way around, and a sign flip in telemetry is no cause for alarm.
   see: [unit-quaternion, slerp]
 
 # ── angular-velocity-kinematics ──────────────────────────────
@@ -308,7 +308,7 @@
   term: spin stabilization
   kind: method
   short: |
-    Holding the attitude of a spacecraft or stage by spinning it, so that its large angular momentum resists disturbance torques and torques fixed in the body average out. It must spin about its axis of maximum inertia (the major-axis rule).
+    Holding the attitude of a spacecraft or stage by spinning it, so that its large angular momentum resists disturbance torques and torques fixed in the body average out. To stay stable without active control, it must spin about its axis of maximum inertia (the major-axis rule).
   long: |
     A disturbance torque $\tau$ perpendicular to $\mathbf L$ only precesses the axis at $\tau/L$, so a fast spin makes the attitude stiff without sensors or power. Torques fixed in the body (such as thrust misalignment) rotate with it and largely cancel, which is why solid kick motors are spun before firing. Because real bodies dissipate energy, passive spinners must spin about the major axis, as Explorer 1 showed. The drawback is that the whole vehicle spins.
   see: [precession, nutation, intermediate-axis-theorem]
@@ -351,7 +351,7 @@
   long: |
     For small angles of attack the force across a slender body is $N = N_\alpha\,\alpha$ with
 
-    $$N_\alpha = q\,S\,C_{N\alpha}, \qquad q = \tfrac12\rho V^2$$
+    $$N_\alpha = q\,S\,C_{N\alpha}, \qquad q = \tfrac12\rho v^2$$
 
     where $S$ is a reference area (usually the body cross-section). It acts at the [[center-of-pressure]], so its moment about the CG is $N_\alpha\,l_{cp}\,\alpha$.
   see: [aerodynamic-moment, pitch-plane-model]
@@ -379,7 +379,7 @@
   long: |
     $$I\,\ddot\theta = F\,l_{cg}\,\delta + N_\alpha\,l_{cp}\,\alpha \qquad\Longleftrightarrow\qquad \ddot\theta = \mu_c\,\delta + \mu_\alpha\,\alpha$$
 
-    with $\mu_c = F l_{cg}/I$ (control effectiveness) and $\mu_\alpha = N_\alpha l_{cp}/I$ (aerodynamic, positive when unstable). $\theta$ is pitch, $\alpha$ angle of attack, $\delta$ gimbal angle, $l_{cg}$ the gimbal-to-CG arm and $l_{cp}$ the CP-to-CG arm, positive with the CP ahead. With $\alpha \approx \theta$,
+    Here $\mu_c = F l_{cg}/I$ is the control effectiveness and $\mu_\alpha = N_\alpha l_{cp}/I$ its aerodynamic counterpart, positive when the rocket is unstable. $\theta$ is the pitch, $\alpha$ the angle of attack, $\delta$ the gimbal angle, $l_{cg}$ the gimbal-to-CG arm and $l_{cp}$ the CP-to-CG arm, positive with the CP ahead. With $\alpha \approx \theta$,
 
     $$\ddot\theta - \mu_\alpha\theta = \mu_c\delta, \qquad \frac{\theta(s)}{\delta(s)} = \frac{\mu_c}{s^2 - \mu_\alpha}$$
 
@@ -390,12 +390,11 @@
 
 - id: reaction-wheel
   term: reaction wheel
-  aka: [momentum wheel]
   kind: device
   short: |
     A motor-driven flywheel inside a spacecraft. Accelerating the wheel one way turns the spacecraft the other, because total angular momentum is conserved; it gives smooth, precise torque but cannot remove momentum.
   long: |
-    In one axis $I_{sc}\omega_{sc} + I_w\Omega_w = \text{const}$. A bang-bang slew through $\theta$ with wheel torque $\tau$ takes $t = 2\sqrt{\theta I/\tau}$ and peaks at wheel momentum $\sqrt{\theta I\tau}$. Typical small-satellite wheels give millinewton-meters of torque and store up to a few N·m·s at a few thousand rpm. Accumulated disturbance momentum eventually saturates them, so they need [[momentum-desaturation]].
+    In one axis $I_{sc}\omega_{sc} + I_w\Omega_w = \text{const}$. A bang-bang slew through $\theta$ with wheel torque $\tau$ takes $t = 2\sqrt{\theta I/\tau}$ and peaks at wheel momentum $\sqrt{\theta I\tau}$. Typical small-satellite wheels give millinewton-meters of torque and store up to a few N·m·s at a few thousand rpm. Accumulated disturbance momentum eventually saturates them, so they need [[momentum-desaturation]]. A wheel kept spinning at a high steady speed, so that it also stiffens the spacecraft as a gyroscope does, is called a momentum wheel.
   see: [momentum-desaturation, control-moment-gyroscope]
 
 - id: control-moment-gyroscope
@@ -408,7 +407,7 @@
   long: |
     $$\boldsymbol\tau = \boldsymbol\Omega_g\times\mathbf h$$
 
-    acting on the wheel; the spacecraft feels the opposite. CMG arrays have singular gimbal configurations in which no torque is available about some axis, so steering laws must avoid them. The ISS uses four double-gimbaled CMGs storing roughly 4,800 N·m·s each.
+    Here $\boldsymbol\tau$ is the torque on the wheel. CMG arrays have singular gimbal configurations in which no torque is available about some axis, so steering laws must avoid them. The ISS uses four double-gimbaled CMGs storing roughly 4,800 N·m·s each.
   see: [reaction-wheel]
 
 - id: momentum-desaturation

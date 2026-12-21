@@ -13,7 +13,7 @@
   short: |
     Adding a small, controlled amount of impurity to a semiconductor to supply free electrons (donors such as phosphorus: n-type) or holes (acceptors such as boron: p-type).
   long: |
-    Typical dopant densities are $10^{15}$ to $10^{18}\,\text{cm}^{-3}$, parts per million or less of the silicon atoms, yet they set the carrier density. In n-type material electrons are the majority carriers and holes the minority; in p-type it is the reverse. Transistors work by injecting *minority* carriers into a region.
+    Typical dopant densities are $10^{15}$ to $10^{18}\,\text{cm}^{-3}$, at most about 20 parts per million of the silicon atoms, yet they set the carrier density. In n-type material electrons are the majority carriers and holes the minority; in p-type it is the reverse. Transistors work by injecting *minority* carriers into a region.
   see: [semiconductor, pn-junction]
 
 - id: pn-junction
@@ -101,7 +101,7 @@
   aka: [BJT, NPN, PNP]
   kind: device
   short: |
-    A transistor made of two back-to-back PN junctions (NPN or PNP) with a thin middle layer, the base. A small base current controls a collector current about β times larger.
+    A transistor made of two back-to-back PN junctions (NPN or PNP) with a thin middle layer, the base. A small base current controls a collector current typically 50 to 300 times larger.
   long: |
     Forward-biasing the base–emitter junction injects carriers from the heavily doped emitter into the thin base. Almost all of them diffuse across it and are swept into the collector by the reverse-biased collector–base junction; the few that recombine in the base must be replaced by base current. Hence $I_C \approx \beta I_B$ in the active region, with $V_{BE} \approx 0.6$ to $0.7\,\text{V}$. The 2N3904 and 2N2222 are common small-signal NPN parts.
   see: [transistor, current-gain, active-region, saturation-region, cutoff-region]
@@ -173,7 +173,7 @@
   short: |
     The gate–source voltage at which a MOSFET's channel starts to conduct, typically defined at a small current such as 250 µA. The part is fully on only well above it.
   long: |
-    Datasheets give $V_{GS(th)}$ as a range (for example 1 to 2 V, or 2 to 4 V) at a small drain current. It is *not* the voltage at which the part is usefully on; for that, check the $R_{DS(on)}$ specification and the gate voltage at which it is guaranteed. A **logic-level** MOSFET has its $R_{DS(on)}$ specified at 4.5 V or lower (some at 2.5 V or 1.8 V), so a microcontroller pin can drive it.
+    Datasheets give $V_{GS(th)}$ as a range (for example 1 to 2 V, or 2 to 4 V) at a small drain current. It is *not* the voltage at which the part is usefully on; for that, check the $R_{DS(on)}$ specification and the gate voltage at which it is guaranteed. A **logic-level** MOSFET has its $R_{DS(on)}$ specified at 4.5 V or lower (some at 2.5 V or 1.8 V), so a microcontroller pin can drive it. For a 3.3 V pin, look for a figure at 2.5 to 3.3 V.
   see: [mosfet, on-resistance]
 
 - id: on-resistance
@@ -231,7 +231,7 @@
   short: |
     Controlling the average power to a load by switching it fully on and off rapidly and varying the fraction of each period it is on (the duty cycle).
   long: |
-    The switch is always either fully on or fully off, so it wastes little power, while the load responds to the average, $D \times V_{supply}$. The smoothing may come from a motor's inductance, a heater's thermal mass, an RC filter, or the eye watching an LED. The frequency must be high compared with the load's response (for example, above $1/(2\pi\tau)$ for an inductive load with $\tau = L/R$) so that the ripple is small, but not so high that switching losses dominate.
+    The switch is always either fully on or fully off, so it wastes little power, while the load responds to the average, $D \times V_{supply}$. The smoothing may come from a motor's inductance, a heater's thermal mass, an RC filter, or the eye watching an LED. The frequency must be high compared with the load's response (well above $1/(2\pi\tau)$ for an inductive load with $\tau = L/R$) so that the ripple is small, but not so high that switching losses dominate.
   see: [duty-cycle, mosfet]
 
 - id: duty-cycle

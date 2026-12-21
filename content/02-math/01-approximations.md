@@ -59,7 +59,7 @@ How good is the line? Here it is against the exact inverse-square value for the 
 
 | Altitude $h$ | Exact $g/g_\text{surface}$ | Linear $1 - 2h/R$ | Error |
 |---|:--:|:--:|:--:|
-| 10 km (airliner) | 0.99687 | 0.99686 | −0.001% |
+| 10 km (airliner) | 0.996868 | 0.996861 | −0.0007% |
 | 100 km (edge of space) | 0.9693 | 0.9686 | −0.07% |
 | 400 km (space station) | 0.8853 | 0.8744 | −1.2% |
 | 2,000 km | 0.579 | 0.372 | −36% |
@@ -77,7 +77,7 @@ If $y \propto x^n$, then for small changes
 
 $$\frac{\Delta y}{y} \approx n\,\frac{\Delta x}{x}$$
 
-A 1% change in $x$ makes an $n$% change in $y$. Drag goes as $v^2$, so flying 1% faster costs 2% more drag. Gravity goes as $r^{-2}$, so moving 1% farther out weakens it by 2%. Orbital period goes as $a^{3/2}$, so an orbit 1% larger takes 1.5% longer to go round.
+A 1% change in $x$ makes an $n$% change in $y$. Drag goes as $v^2$, so flying 1% faster costs 2% more drag. Gravity goes as $r^{-2}$, so moving 1% farther out weakens it by 2%. Orbital period goes as $r^{3/2}$, so an orbit 1% larger takes 1.5% longer to go around.
 :::
 
 ```problem
@@ -208,7 +208,7 @@ Build the series for $\sin x$ about $x = 0$ from the general formula, up to the 
 
 ---
 
-The derivatives of $\sin x$ go round in a cycle, $\sin x,\ \cos x,\ -\sin x,\ -\cos x$, and then back to $\sin x$. At $x = 0$ they're $0,\ 1,\ 0,\ -1$. The general formula about $a = 0$ is
+The derivatives of $\sin x$ go around in a cycle, $\sin x,\ \cos x,\ -\sin x,\ -\cos x$, and then back to $\sin x$. At $x = 0$ they're $0,\ 1,\ 0,\ -1$. The general formula about $a = 0$ is
 
 $$f(x) = f(0) + f'(0)\,x + \frac{f''(0)}{2!}\,x^2 + \frac{f'''(0)}{3!}\,x^3 + \dots$$
 
@@ -267,16 +267,16 @@ hints:
 solution: |
   Keeping only the first term of $\sin\theta = \theta - \theta^3/6 + \dots$ leaves out $\theta^3/6$, which is a fraction $\theta^2/6$ of the $\theta$ we kept. Set that fraction equal to the error we're willing to accept and solve for $\theta$:
 
-  $$\frac{\theta^2}{6} = \frac{ {{p}} }{100} \qquad\Longrightarrow\qquad \theta = \sqrt{\frac{6 \times {{p}} }{100}} = {{trad:3}}\,\text{rad}$$
+  $$\frac{\theta^2}{6} = \frac{ {{p}} }{100} \qquad\Longrightarrow\qquad \theta = \sqrt{\frac{6 \times {{p}} }{100}} = {{trad:4}}\,\text{rad}$$
 
-  In degrees, $\theta = {{trad:3}} \times 180^\circ/\pi = {{ang:3}}^\circ$.
+  In degrees, $\theta = {{trad:4}} \times 180^\circ/\pi \approx {{ang:3}}^\circ$.
 
   Because of the square root, tightening the tolerance tenfold shrinks the usable angle only by a factor of about three.
 ```
 
 ## Standard small-quantity approximations
 
-Most of the time we don't build a series from scratch. We reach for one of a few standard results, each good when its small quantity, $\theta$ or $x$, is much less than 1. The last column is what each one throws away, and by the rule of the last section that's also roughly its error.
+Most of the time we don't build a series from scratch. We reach for one of a few standard results, each good when its small quantity, $\theta$ or $x$, is much less than 1. The last column is what each one throws away, and since the error is about the first term left out, that's also roughly its error.
 
 | Exact | Approximation | First neglected term |
 |---|:--:|:--:|
@@ -324,7 +324,7 @@ To turn that fraction into seconds, multiply by the period:
 
 $$\Delta T \approx 2.22\times10^{-4} \times 5{,}545\,\text{s} = 1.23\,\text{s}$$
 
-How much did the approximation cost us? The small quantity is $\Delta a/a = 1.5\times10^{-4}$, and the neglected term is of the order of its square, about $10^{-8}$, far below anything that matters. Had we computed $T$ twice and subtracted, we'd have needed eight-digit arithmetic to find the same 1.23 s.
+How much did the approximation cost us? The small quantity is $\Delta a/a = 1.5\times10^{-4}$, and the neglected term is of the order of its square, about $10^{-8}$, far below anything that matters. Had we computed $T$ twice and subtracted, we'd have needed seven-digit arithmetic to find the same 1.23 s.
 
 That second and a quarter has a use. A spacecraft 1 km below another finishes each orbit 1.2 s sooner, and so it gains about 9 km on the other one every lap. [Rendezvous](lesson:rendezvous) is built on this.
 :::
@@ -352,11 +352,11 @@ hint: The approximation $\sin\delta \approx \delta$ needs $\delta$ in radians.
 solution: |
   The approximation only works in radians, so convert the angle first:
 
-  $$\delta = {{d}}^\circ \times \frac{\pi}{180^\circ} = {{drad:3}}\,\text{rad}$$
+  $$\delta = {{d}}^\circ \times \frac{\pi}{180^\circ} = {{drad:4}}\,\text{rad}$$
 
   Now the sideways force is $F\sin\delta \approx F\delta$:
 
-  $$F_\text{side} \approx {{F}} \times {{drad:3}} = {{side:3}}\,\text{kN}$$
+  $$F_\text{side} \approx {{F}} \times \frac{ {{d}} \times \pi}{180} = {{side:4}}\,\text{kN}$$
 
   The exact value, $F\sin\delta$, is ${{exact:4}}\,\text{kN}$, so the approximation is high by only ${{err:2}}\,\%$.
 ```
@@ -380,13 +380,13 @@ hints:
 solution: |
   The period goes as $a^{3/2}$, so a small fractional change in the radius makes $1.5$ times that fractional change in the period:
 
-  $$\frac{\Delta T}{T} \approx \frac32 \times \frac{ {{da}} }{ {{a}} } = {{frac:3}}$$
+  $$\frac{\Delta T}{T} \approx \frac32 \times \frac{ {{da}} }{ {{a}} } = {{frac}}$$
 
   Multiply that fraction by the period to get seconds:
 
-  $$\Delta T \approx {{frac:3}} \times {{T:4}}\,\text{s} = {{dT:3}}\,\text{s}$$
+  $$\Delta T \approx {{frac}} \times {{T:4}}\,\text{s} \approx {{dT:3}}\,\text{s}$$
 
-  That's between 1.2 and 1.3 s for every kilometer, anywhere in low Earth orbit.
+  That's between 1.2 and 1.4 s for every kilometer, anywhere in low Earth orbit.
 ```
 
 ```problem
@@ -431,7 +431,7 @@ We linearized $g(h)$ about the surface, and the table showed an error of 1.2% at
 
 The error grows as the square of the distance from the operating point, and nothing else in that term changes. Half the distance should give a quarter of the error, about 0.3%.
 
-Now check it directly. At 200 km the exact ratio $g/g_\text{surface}$ is 0.9401 and the straight line gives 0.9372, which is low by 0.30%.
+Now check it directly. At 200 km the exact ratio $g/g_\text{surface}$ is 0.9401 and the straight line gives 0.9372, which is low by 0.3%.
 :::
 
 Engineers put up with these errors because linear problems can be solved. Solutions of linear equations can be added together, scaled, and taken apart into simple pieces, and the lessons that follow, on [differential equations](lesson:first-order-odes), [eigenvalues](lesson:eigenvalues) and later transfer functions, are the methods for doing that. So the usual routine runs like this: linearize about an operating point, design with the linear tools, and then test the design against the full nonlinear model in a [simulation](lesson:numerical-integration), to make sure nothing was lost in the swap. We'll do exactly that to a whole rocket in [Linearizing Nonlinear Systems](lesson:nonlinear-linearization).
@@ -474,7 +474,7 @@ solution: |
 
   So the first-order estimate $x$ is too big by the factor $1/(1 - x/2)$. That's $(1 - x/2)^{-1}$, and the binomial approximation with $n = -1$ turns it into $1 + x/2$. The estimate therefore overstates the propellant by a fraction
 
-  $$\frac{x}{2} = \frac{ {{x:3}} }{2} = {{half:3}} = {{pct:3}}\,\%$$
+  $$\frac{x}{2} = \frac{ {{dv}} }{2 \times {{ve}} } = {{half:3}} = {{pct:3}}\,\%$$
 
   Evaluating the exponential directly gives ${{exact:3}}\,\%$. For small burns the first-order estimate is safe to use, and when it's wrong it errs on the side of loading a little too much propellant.
 ```

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390">
-  <title>The masses of a two-stage rocket drawn to scale as columns, using the Falcon 9 figures of the example. At liftoff 563 tons: 411 tons of stage 1 propellant, 25.6 tons of stage 1 structure, 107.5 tons of stage 2 propellant, 4 tons of stage 2 structure and 15 tons of payload. When stage 1 is empty, 152 tons remain; after it is dropped, 126.5 tons; in orbit, 19 tons. Stage 1 burns through a mass ratio of 3.70 and stage 2 through 6.66.</title>
+  <title>The masses of a two-stage rocket drawn to scale as columns, using the Falcon 9 figures of the example. At liftoff 563 metric tons: 411 tons of stage 1 propellant, 25.6 tons of stage 1 structure, 107.5 tons of stage 2 propellant, 4 tons of stage 2 structure and 15 tons of payload. When stage 1 is empty, 152 tons remain; after it is dropped, 126.5 tons; in orbit, 19 tons. Stage 1 burns through a mass ratio of 3.70 and stage 2 through 6.66.</title>
 
   <!-- liftoff -->
   <text x="68" y="28" text-anchor="middle" class="strong">liftoff · 563 t</text>

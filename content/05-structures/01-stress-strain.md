@@ -103,11 +103,11 @@ hint: Stress is force over area. Since $1\,\text{MPa} = 1\,\text{N/mm}^2$, work 
 solution: |
   Stress is the force divided by the area it's spread over, so we need the area of the rod's circular cross-section first. Keep it in square millimeters:
 
-  $$A = \frac{\pi d^2}{4} = \frac{\pi \times {{d}}^2}{4} = {{A:4}}\,\text{mm}^2$$
+  $$A = \frac{\pi d^2}{4} = \frac{\pi \times {{d}}^2}{4} = {{A:5}}\,\text{mm}^2$$
 
-  Now put the force in newtons, which means multiplying the kilonewtons by 1000, and divide. Newtons over square millimeters are megapascals:
+  Now put the force in newtons, which means multiplying the kilonewtons by 1,000, and divide. Newtons over square millimeters are megapascals:
 
-  $$\sigma = \frac{F}{A} = \frac{ {{F}} \times 1000\,\text{N} }{ {{A:4}}\,\text{mm}^2 } = {{sigma:4}}\,\text{MPa}$$
+  $$\sigma = \frac{F}{A} = \frac{ {{F}} \times 1{,}000\,\text{N} }{ {{A:5}}\,\text{mm}^2 } \approx {{sigma:4}}\,\text{MPa}$$
 ```
 
 ```problem
@@ -138,7 +138,7 @@ To use Hooke's law, $\sigma = E\,\varepsilon$, on a real part we need $E$ for re
 | Stainless steel (301, 304L) | ≈ 195 | 7,900 |
 | Carbon-fiber laminate (quasi-isotropic) | ≈ 55 | 1,600 |
 
-These are typical handbook values. Real ones depend on the alloy and its heat treatment and, for a composite, on how the fibers are laid up. The stiffnesses differ by less than a factor of four, and we'll see that the strengths of these same materials differ by more.
+These are typical handbook values. Real ones depend on the alloy and its heat treatment and, for a composite, on how the fibers are laid up. The stiffnesses differ by less than a factor of four, and we'll see that the stresses at which these same materials stop springing back differ by more.
 
 :::example[A tie rod under load]
 A 2 m long aluminum–lithium rod of 12 mm diameter carries a tension of $30\,\text{kN}$. How much does it stretch?
@@ -159,9 +159,9 @@ Hooke's law turns stress into strain, $\varepsilon = \sigma/E$. The table gives 
 
 $$\varepsilon = \frac{265}{76{,}000} = 3.49\times10^{-3}$$
 
-That's 0.35%. The strain is the stretch per unit length, so multiply it by the rod's length, $2\,\text{m} = 2000\,\text{mm}$:
+That's 0.35%. The strain is the stretch per unit length, so multiply it by the rod's length, $2\,\text{m} = 2{,}000\,\text{mm}$:
 
-$$\Delta L = \varepsilon L = 3.49\times10^{-3} \times 2000\,\text{mm} = 7.0\,\text{mm}$$
+$$\Delta L = \varepsilon L = 3.49\times10^{-3} \times 2{,}000\,\text{mm} = 7.0\,\text{mm}$$
 
 Seven millimeters, which you could see easily. And the rod isn't close to breaking: as the next section shows, 265 MPa is less than half the strength of this alloy.
 :::
@@ -182,6 +182,7 @@ derived:
   sigma: F * 1000 / A
   eps: sigma / (E * 1000)
   dL: eps * L * 1000
+  dLm: dL / 1000
 require: sigma <= 250
 prompt: |
   A rod of {{mat}} ($E = {{E}}\,\text{GPa}$) is ${{L}}\,\text{m}$ long and ${{d}}\,\text{mm}$ in diameter. It carries a tension of ${{F}}\,\text{kN}$. By how much does it lengthen?
@@ -189,15 +190,15 @@ answer: dL
 unit: mm
 hints:
   - Find the stress first, then the strain $\varepsilon = \sigma/E$, then the stretch $\Delta L = \varepsilon L$.
-  - Put $E$ in MPa ($1\,\text{GPa} = 1000\,\text{MPa}$) so that it matches a stress in MPa.
+  - Put $E$ in MPa ($1\,\text{GPa} = 1{,}000\,\text{MPa}$) so that it matches a stress in MPa.
 solution: |
-  We go from force to stress, then to strain, then to stretch. The area of the round section is $A = \pi d^2/4 = {{A:4}}\,\text{mm}^2$, and the force in newtons divided by it is the stress, $\sigma = \dfrac{ {{F}} \times 1000}{ {{A:4}} } = {{sigma:4}}\,\text{MPa}$.
+  We go from force to stress, then to strain, then to stretch. The area of the round section is $A = \pi d^2/4 = {{A:4}}\,\text{mm}^2$, and the force in newtons divided by it is the stress, $\sigma = \dfrac{F}{A} = \dfrac{ {{F}} \times 1{,}000}{\pi \times {{d}}^2/4} = {{sigma:5}}\,\text{MPa}$.
 
-  Hooke's law gives the strain. With $E$ written in MPa to match the stress, $\varepsilon = \sigma / E = {{sigma:4}} / {{E}}{,}000 = {{eps:3}}$.
+  Hooke's law gives the strain. With $E$ written in MPa to match the stress, $\varepsilon = \sigma / E = {{sigma:5}} / {{E}}{,}000 \approx {{eps:4}}$.
 
   The strain is the stretch per unit length, so multiply by the length. In meters the product is a stretch in meters, and the last step turns it into millimeters:
 
-  $$\Delta L = \varepsilon L = {{eps:3}} \times {{L}}\,\text{m} = {{dL:3}}\,\text{mm}$$
+  $$\Delta L = \varepsilon L = {{eps:4}} \times {{L}}\,\text{m} \approx {{dLm:3}}\,\text{m} = {{dL:3}}\,\text{mm}$$
 
   One thing to check before believing this. The stress should be well below the material's yield strength (a few hundred MPa), or the elastic formula doesn't apply.
 ```
@@ -225,7 +226,7 @@ Cold-rolled 301 stainless has a yield strength of about $965\,\text{MPa}$ and an
 
 Neither. They stretch by the same amount. At 100 MPa both are still on the straight elastic line, where the strain is $\sigma/E$, and $E$ is the same for the two of them. The yield strength decides where the line bends over, and it has nothing to say about how steep the line is.
 
-So strength (how much stress the material takes before it's damaged) and stiffness (how much strain it shows for each unit of stress) are independent properties. Several of the failures later in this part, buckling above all, are governed by stiffness, and against those a stronger alloy doesn't help at all.
+So strength (how much stress the material takes before it's damaged) and stiffness (how little strain it shows for each unit of stress) are independent properties. Several of the failures later in this part, buckling above all, are governed by stiffness, and against those a stronger alloy doesn't help at all.
 :::
 
 Here are the values the figure uses. They're handbook-style numbers for teaching, not design allowables.
@@ -251,7 +252,7 @@ Aerospace practice starts from the [[limit-load]], which is the highest load the
 - at $1.25 \times$ limit load (the yield factor) nothing may deform permanently;
 - at $1.4 \times$ limit load (the ultimate factor) nothing may break.
 
-I should say how firm these numbers are. They're typical for the metallic structure of a launch vehicle, but standards, programs and kinds of vehicle differ. Some uncrewed vehicles use lower factors, and pressure vessels follow rules of their own. Read them as the right order of magnitude and not as a law.
+I should say how firm these numbers are. They're typical for the metallic structure of a launch vehicle, but standards, programs and kinds of vehicle differ. Some uncrewed vehicles use lower factors, and pressure vessels follow rules of their own. Read them as about right and not as a law.
 
 How do we check a design against one of these requirements? The natural test is a ratio. On top goes the stress the material allows, $\sigma_y$ or $\sigma_u$. On the bottom goes the stress the requirement says the part must survive, which is the factor of safety times the stress at limit load. If the ratio is above one the part passes. Engineers then subtract one from it, so that the number reads directly as how much is to spare, and they call the result the [[margin-of-safety]]:
 
@@ -324,10 +325,10 @@ Take the Falcon 9 second stage from the [rocket-equation lesson](lesson:rocket-e
 
 | | $m_0$ (kg) | $m_f$ (kg) | $m_0/m_f$ | $\Delta v$ (m/s) |
 |---|:--:|:--:|:--:|:--:|
-| As built | 126,500 | 19,000 | 6.66 | ≈ 6,470 |
-| Dry mass doubled | 130,500 | 23,000 | 5.67 | ≈ 5,920 |
+| As built | 126,500 | 19,000 | 6.66 | 6,470 |
+| Dry mass doubled | 130,500 | 23,000 | 5.67 | 5,920 |
 
-Roughly 550 m/s, a large part of the stage's reserve, would be spent on caution. The only way to get it back is to put both masses where they were, and the only thing left to take off is payload, 4,000 kg of it, one for one with the metal we added.
+Roughly 550 m/s, a large part of what the stage has to spare, would be spent on caution. The only way to get it back is to put both masses where they were, and the only thing left to take off is payload, 4,000 kg of it, one for one with the metal we added.
 
 ```problem
 id: design-factor-reasoning
@@ -382,11 +383,11 @@ hints:
 solution: |
   The plates make the two tubes stretch together, so they share one strain $\varepsilon$, and we find that first. Each tube carries a force $E\,\varepsilon\,A$ and the two forces add up to the total, so $F = \varepsilon\,(E_s A_s + E_a A_a)$. Solve for $\varepsilon$, with the force in newtons, the moduli in MPa and the areas in mm² (each cm² is 100 mm²):
 
-  $$\varepsilon = \frac{ {{F}} \times 1000}{200{,}000 \times {{As}} \times 100 + 70{,}000 \times {{Aa}} \times 100} = {{eps:3}}$$
+  $$\varepsilon = \frac{ {{F}} \times 1{,}000}{200{,}000 \times {{As}} \times 100 + 70{,}000 \times {{Aa}} \times 100} = {{eps:5}}$$
 
   The stress in the aluminum is its own modulus times that shared strain:
 
-  $$\sigma_a = E_a\,\varepsilon = 70{,}000 \times {{eps:3}} = {{sa:4}}\,\text{MPa}$$
+  $$\sigma_a = E_a\,\varepsilon = 70{,}000 \times {{eps:5}} \approx {{sa:4}}\,\text{MPa}$$
 
   The steel carries $E_s\varepsilon = {{ss:4}}\,\text{MPa}$, nearly three times the stress in the aluminum, because it's nearly three times as stiff. Before trusting the result, check that each tube stays below its yield strength.
 ```

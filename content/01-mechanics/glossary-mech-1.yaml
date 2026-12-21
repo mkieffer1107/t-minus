@@ -42,7 +42,7 @@
   short: |
     A quantity with both a magnitude and a direction, written as components along chosen axes. Vectors add component by component.
   long: |
-    In two dimensions, $\mathbf{v} = (v\cos\gamma,\, v\sin\gamma)$ for a speed $v$ at angle $\gamma$ above the horizontal. The magnitude is $\sqrt{v_x^2 + v_y^2}$. The dot product $\mathbf{a}\cdot\mathbf{b} = ab\cos\theta$ gives the component of one vector along another.
+    In two dimensions, $\mathbf{v} = (v\cos\gamma,\, v\sin\gamma)$ for a speed $v$ at angle $\gamma$ above the horizontal. The magnitude is $\sqrt{v_x^2 + v_y^2}$. When $\mathbf{b}$ has length 1, the dot product $\mathbf{a}\cdot\mathbf{b} = ab\cos\theta$ gives the component of $\mathbf{a}$ along $\mathbf{b}$.
   see: [velocity, displacement]
 - id: displacement
   term: displacement

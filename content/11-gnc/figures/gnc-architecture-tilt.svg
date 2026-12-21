@@ -17,7 +17,7 @@
   <line x1="187.6" y1="86.6" x2="187.6" y2="30" class="thin dash"/>
   <line x1="187.6" y1="86.6" x2="208.1" y2="30.2" class="ink c1" marker-end="url(#gnct-ah1)"/>
   <path d="M187.6,51.6 A35,35 0 0 1 199.6,53.7" class="thin"/>
-  <text x="196" y="44" class="sym">θ</text>
+  <text x="190.5" y="46" class="sym">θ</text>
   <text x="216" y="44" class="sym t1">F</text>
   <text x="20" y="250" class="quiet">angle drawn</text><text x="20" y="265" class="quiet">larger than life</text>
 

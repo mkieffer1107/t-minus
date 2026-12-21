@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
-  <title>An ascent trajectory curving from the launch pad over to the right, with five design points marked along it: liftoff, transonic, max-q, after max-q and near burnout. Beside each point a small rocket shows the propellant level falling. Each point feeds one row of a gain table indexed by time, and an arrow shows the flight computer interpolating between two rows.</title>
+  <title>An ascent trajectory curving from the launch pad over to the right, with five design points marked along it: liftoff, transonic, Max-Q, after Max-Q and near burnout. Beside each point a small rocket shows the propellant level falling. Each point feeds one row of a gain table indexed by time, and an arrow shows the flight computer interpolating between two rows.</title>
   <defs>
     <marker id="lqs-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="lqs-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
@@ -22,12 +22,12 @@
   <path d="M168.0,184.6 L168.0,160.6 L173.0,154.6 L178.0,160.6 L178.0,184.6 Z" class="paper ink"/>
   <rect x="169.5" y="172.5" width="7" height="12.1" class="tone2"/>
   <path d="M170.0,184.6 L173.0,189.6 L176.0,184.6" class="ink"/>
-  <text x="186.0" y="168.6"><tspan class="strong">3</tspan>  max-q</text>
+  <text x="186.0" y="168.6"><tspan class="strong">3</tspan>  Max-Q</text>
   <circle cx="249.8" cy="94.8" r="5" class="f1"/>
   <path d="M257.8,138.8 L257.8,114.8 L262.8,108.8 L267.8,114.8 L267.8,138.8 Z" class="paper ink"/>
   <rect x="259.3" y="131.6" width="7" height="7.1" class="tone2"/>
   <path d="M259.8,138.8 L262.8,143.8 L265.8,138.8" class="ink"/>
-  <text x="275.8" y="122.8"><tspan class="strong">4</tspan>  after max-q</text>
+  <text x="275.8" y="122.8"><tspan class="strong">4</tspan>  after Max-Q</text>
   <circle cx="382.2" cy="62.4" r="5" class="f1"/>
   <path d="M366.2,106.4 L366.2,82.4 L371.2,76.4 L376.2,82.4 L376.2,106.4 Z" class="paper ink"/>
   <rect x="367.7" y="104.2" width="7" height="2.2" class="tone2"/>
@@ -40,24 +40,24 @@
   <line x1="520" y1="70" x2="520" y2="244" class="thin"/>
   <text x="495" y="86" text-anchor="middle" class="sym">t</text>
   <text x="580" y="86" text-anchor="middle">gains <tspan class="sym">K</tspan></text>
-  <text x="495" y="114" text-anchor="middle" class="sym">t₁</text>
-  <text x="580" y="114" text-anchor="middle" class="sym">K₁</text>
+  <text x="495" y="114" text-anchor="middle" class="sym">t<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="580" y="114" text-anchor="middle" class="sym">K<tspan dy="3" font-size="10">1</tspan></text>
   <text x="460" y="114" text-anchor="end" class="strong">1</text>
   <line x1="470" y1="124" x2="640" y2="124" class="faint"/>
-  <text x="495" y="144" text-anchor="middle" class="sym">t₂</text>
-  <text x="580" y="144" text-anchor="middle" class="sym">K₂</text>
+  <text x="495" y="144" text-anchor="middle" class="sym">t<tspan dy="3" font-size="10">2</tspan></text>
+  <text x="580" y="144" text-anchor="middle" class="sym">K<tspan dy="3" font-size="10">2</tspan></text>
   <text x="460" y="144" text-anchor="end" class="strong">2</text>
   <line x1="470" y1="154" x2="640" y2="154" class="faint"/>
-  <text x="495" y="174" text-anchor="middle" class="sym">t₃</text>
-  <text x="580" y="174" text-anchor="middle" class="sym">K₃</text>
+  <text x="495" y="174" text-anchor="middle" class="sym">t<tspan dy="3" font-size="10">3</tspan></text>
+  <text x="580" y="174" text-anchor="middle" class="sym">K<tspan dy="3" font-size="10">3</tspan></text>
   <text x="460" y="174" text-anchor="end" class="strong">3</text>
   <line x1="470" y1="184" x2="640" y2="184" class="faint"/>
-  <text x="495" y="204" text-anchor="middle" class="sym">t₄</text>
-  <text x="580" y="204" text-anchor="middle" class="sym">K₄</text>
+  <text x="495" y="204" text-anchor="middle" class="sym">t<tspan dy="3" font-size="10">4</tspan></text>
+  <text x="580" y="204" text-anchor="middle" class="sym">K<tspan dy="3" font-size="10">4</tspan></text>
   <text x="460" y="204" text-anchor="end" class="strong">4</text>
   <line x1="470" y1="214" x2="640" y2="214" class="faint"/>
-  <text x="495" y="234" text-anchor="middle" class="sym">t₅</text>
-  <text x="580" y="234" text-anchor="middle" class="sym">K₅</text>
+  <text x="495" y="234" text-anchor="middle" class="sym">t<tspan dy="3" font-size="10">5</tspan></text>
+  <text x="580" y="234" text-anchor="middle" class="sym">K<tspan dy="3" font-size="10">5</tspan></text>
   <text x="460" y="234" text-anchor="end" class="strong">5</text>
   <circle cx="201.5" cy="115.7" r="5" class="paper ink c1"/>
   <text x="191.5" y="105.7" text-anchor="end" class="t1">now</text>

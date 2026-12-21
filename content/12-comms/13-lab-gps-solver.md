@@ -97,7 +97,7 @@ which is that lesson's $A^\mathsf{T}(\mathbf{y} - A\mathbf{p}) = 0$ in new lette
 $$H^\mathsf{T} H\,\Delta\mathbf{p} = H^\mathsf{T}\mathbf{r}, \qquad \mathbf{p} \leftarrow \mathbf{p} + \Delta\mathbf{p}$$
 :::
 
-Then repeat from the new guess, with a new $H$, since the slopes are a little different there. That loop is the [[gauss-newton]] method. It's the calculation sketched in [How GPS Works](lesson:gnss), where the matrix was called $G$.
+Then repeat from the new guess, with a new $H$, since the slopes are a little different there. That loop is the [[gauss-newton]]. It's the calculation sketched in [How GPS Works](lesson:gnss), where the matrix was called $G$.
 
 In the simulator nobody wrote $H$ out by hand. The jax-js library computes it by [[automatic-differentiation]] (`jacfwd`): it runs the pseudorange model once per unknown, carrying the derivative along through every subtraction, square and square root by the chain rule. Then `linalg.solve` solves the normal equations. If jax-js can't load in your browser, a note says so and a hand-written Jacobian takes over; the numbers are identical.
 
@@ -153,43 +153,26 @@ params:
   x0: {range: [4000, 8000], step: 1000}
 require: abs(x0 - xt) >= 1000
 derived:
-  rho: sqrt(xt^2 + h^2)
+  rho: round(sqrt(xt^2 + h^2))
   f0: sqrt(x0^2 + h^2)
   d: x0 / f0
   r0: rho - f0
   x1: x0 + r0 / d
 prompt: |
-  Here's a one-dimensional toy GPS. A receiver lies somewhere on a straight line, at position $x$ (km). A satellite hangs ${{h}}\,\text{km}$ above the point $x = 0$, so the range is $f(x) = \sqrt{x^2 + h^2}$. The receiver measures a range of ${{rho:6}}\,\text{km}$ (with no clock error). Starting from the guess $x_0 = {{x0}}\,\text{km}$, take *one* Newton step. What is $x_1$, in km?
+  Here's a one-dimensional toy GPS. A receiver lies somewhere on a straight line, at position $x$ (km). A satellite hangs ${{h}}\,\text{km}$ above the point $x = 0$, so the range is $f(x) = \sqrt{x^2 + h^2}$. The receiver measures a range of ${{rho}}\,\text{km}$ (with no clock error). Starting from the guess $x_0 = {{x0}}\,\text{km}$, take *one* Newton step. What is $x_1$, in km?
 answer: x1
 unit: km
 hints:
   - The derivative is $f'(x) = x / \sqrt{x^2 + h^2}$.
   - $x_1 = x_0 + \big(\rho - f(x_0)\big) / f'(x_0)$.
 solution: |
-  First predict the range from the guess: $f(x_0) = \sqrt{ {{x0}}^2 + {{h}}^2 } = {{f0:6}}\,\text{km}$. The residual, measured minus predicted, is $\rho - f(x_0) = {{r0:4}}\,\text{km}$.
+  First predict the range from the guess: $f(x_0) = \sqrt{ {{x0}}^2 + {{h}}^2 } = {{f0:6}}\,\text{km}$. The residual, measured minus predicted, is $\rho - f(x_0) \approx {{r0:.1f}}\,\text{km}$.
 
-  The slope of the range at the guess is $f'(x_0) = {{x0}} / {{f0:6}} = {{d:4}}$. A Newton step moves by the residual divided by the slope:
+  The slope of the range at the guess is $f'(x_0) = {{x0}} / {{f0:6}} \approx {{d:5}}$. A Newton step moves by the residual divided by the slope:
 
-  $$x_1 = x_0 + \frac{\rho - f(x_0)}{f'(x_0)} = {{x0}} + \frac{ {{r0:4}} }{ {{d:4}} } = {{x1:4}}\,\text{km}$$
+  $$x_1 = x_0 + \frac{\rho - f(x_0)}{f'(x_0)} = {{x0}} + \frac{ {{r0:.1f}} }{ {{d:5}} } \approx {{x1:4}}\,\text{km}$$
 
   The true position was ${{xt}}\,\text{km}$. Notice how small the slope is. The satellite is nearly overhead, so sliding along the line barely changes the range, and a small residual calls for a big step to explain it. That's poor geometry, in one dimension.
-```
-
-```problem
-id: pseudorange-partial
-type: expression
-level: 2
-vars: {sx: [12000, 20000], sy: [-9000, 9000], sz: [15000, 25000], x: [-50, 50], y: [-50, 50], z: [6300, 6400], cb: [-100, 100]}
-prompt: |
-  The pseudorange model is $\rho = \sqrt{(s_x - x)^2 + (s_y - y)^2 + (s_z - z)^2} + c\,b$. Write $\partial\rho/\partial x$ in terms of `sx`, `sy`, `sz`, `x`, `y`, `z` (and `cb` if you need it).
-answer: -(sx - x) / sqrt((sx - x)^2 + (sy - y)^2 + (sz - z)^2)
-answerTex: -\frac{s_x - x}{\lVert \mathbf{s} - \mathbf{x}\rVert}
-solution: |
-  The clock term doesn't depend on $x$, so only the square root matters. Differentiate it with the chain rule: the square root gives one over twice itself, the square gives $2(s_x - x)$, and the inside, $s_x - x$, gives $-1$:
-
-  $$\frac{\partial\rho}{\partial x} = \frac{1}{2\lVert\mathbf{s}-\mathbf{x}\rVert}\cdot 2(s_x - x)\cdot(-1) = -\frac{s_x - x}{\lVert \mathbf{s} - \mathbf{x}\rVert}$$
-
-  That's minus the $x$ component of the unit vector from the receiver toward the satellite, which makes sense: move toward a satellite and its range gets shorter. Put it together with $\partial\rho/\partial(c\,b) = 1$ and you have one row of the geometry matrix.
 ```
 
 ## Reading the geometry matrix
@@ -221,15 +204,32 @@ Add 1 km to the clock bias and every pseudorange gets exactly 1 km longer, where
 Two satellites in the same direction give two identical rows, and the second tells us nothing new about *direction*, only the same thing again. With just four satellites that's fatal: $H$ has rank 3, $H^\mathsf{T}H$ is singular, and there's no fix. Rows that are only nearly identical make $H^\mathsf{T}H$ nearly singular, and that's the next section.
 :::
 
+```problem
+id: pseudorange-partial
+type: expression
+level: 2
+vars: {sx: [12000, 20000], sy: [-9000, 9000], sz: [15000, 25000], x: [-50, 50], y: [-50, 50], z: [6300, 6400], cb: [-100, 100]}
+prompt: |
+  The pseudorange model is $\rho = \sqrt{(s_x - x)^2 + (s_y - y)^2 + (s_z - z)^2} + c\,b$. Write $\partial\rho/\partial x$ in terms of `sx`, `sy`, `sz`, `x`, `y`, `z` (and `cb` if you need it).
+answer: -(sx - x) / sqrt((sx - x)^2 + (sy - y)^2 + (sz - z)^2)
+answerTex: -\frac{s_x - x}{\lVert \mathbf{s} - \mathbf{x}\rVert}
+solution: |
+  The clock term doesn't depend on $x$, so only the square root matters. Differentiate it with the chain rule: the square root gives one over twice itself, the square gives $2(s_x - x)$, and the inside, $s_x - x$, gives $-1$:
+
+  $$\frac{\partial\rho}{\partial x} = \frac{1}{2\lVert\mathbf{s}-\mathbf{x}\rVert}\cdot 2(s_x - x)\cdot(-1) = -\frac{s_x - x}{\lVert \mathbf{s} - \mathbf{x}\rVert}$$
+
+  That's minus the $x$ component of the unit vector from the receiver toward the satellite, which makes sense: move toward a satellite and its range gets shorter. Put it together with $\partial\rho/\partial(c\,b) = 1$ and you have one row of the geometry matrix.
+```
+
 ## Dilution of precision
 
 Now put independent noise, of standard deviation $\sigma$, on every pseudorange. How far off is the fix?
 
-Near the answer, the solver's correction $\Delta\mathbf{p} = (H^\mathsf{T}H)^{-1}H^\mathsf{T}\mathbf{r}$ is a fixed matrix, $A = (H^\mathsf{T}H)^{-1}H^\mathsf{T}$, times the residuals, and the noise rides in on the residuals. So each component of the fix is a weighted sum of noisy pseudoranges, weighted by one row of $A$.
+Near the answer, the solver's correction $\Delta\mathbf{p} = (H^\mathsf{T}H)^{-1}H^\mathsf{T}\mathbf{r}$ is a fixed matrix, $W = (H^\mathsf{T}H)^{-1}H^\mathsf{T}$, times the residuals, and the noise rides in on the residuals. So each component of the fix is a weighted sum of noisy pseudoranges, weighted by one row of $W$.
 
-Independent errors add in variance with the squared weights (the [root-sum-square rule](lesson:probability-noise), $\sigma_f^2 = \sum_i w_i^2\sigma^2$), so each component's variance is $\sigma^2$ times the sum of the squares of its row of $A$, which is a diagonal entry of $AA^\mathsf{T}$. The off-diagonal entries are the covariances, and the whole [[covariance]] matrix is $\sigma^2 AA^\mathsf{T}$. Since $H^\mathsf{T}H$ and its inverse are symmetric, $A^\mathsf{T} = H(H^\mathsf{T}H)^{-1}$, and the middle of the product cancels:
+Independent errors add in variance with the squared weights (the [root-sum-square rule](lesson:probability-noise), $\sigma_f^2 = \sum_i w_i^2\sigma^2$), so each component's variance is $\sigma^2$ times the sum of the squares of its row of $W$, which is a diagonal entry of $WW^\mathsf{T}$. The off-diagonal entries are the covariances, and the whole [[covariance]] matrix is $\sigma^2 WW^\mathsf{T}$. Since $H^\mathsf{T}H$ and its inverse are symmetric, $W^\mathsf{T} = H(H^\mathsf{T}H)^{-1}$, and the middle of the product cancels:
 
-$$AA^\mathsf{T} = (H^\mathsf{T}H)^{-1}\,H^\mathsf{T}H\,(H^\mathsf{T}H)^{-1} = (H^\mathsf{T}H)^{-1}$$
+$$WW^\mathsf{T} = (H^\mathsf{T}H)^{-1}\,H^\mathsf{T}H\,(H^\mathsf{T}H)^{-1} = (H^\mathsf{T}H)^{-1}$$
 
 So, as in [How GPS Works](lesson:gnss),
 
@@ -270,7 +270,7 @@ Drag satellites on the sky plot, or change how many there are, until GDOP is bel
 ::::
 
 ::::step[Make a bad sky]{auto="gps-high-dop"}
-In the same simulator, bunch the satellites into one patch of sky until GDOP climbs above 10 (with four satellites selected first, it takes three drags; **Default sky** puts them back). Watch which DOP grows fastest, and which rows of the matrix start to look alike.
+In the same simulator, bunch the satellites into one patch of sky until GDOP climbs above 10 (with four satellites selected first, that's three drags at most; **Default sky** puts them back). Watch which DOP grows fastest, and which rows of the matrix start to look alike.
 ::::
 
 :::rule[Reading DOP]
@@ -296,9 +296,9 @@ hint: The 3-D figure is PDOP. HDOP² and VDOP² are sums of different diagonal e
 solution: |
   First combine the two DOPs. HDOP² and VDOP² add up to the sum of the three position entries on the diagonal of $Q$, which is PDOP²:
 
-  $$\text{PDOP} = \sqrt{ {{hd}}^2 + {{vd}}^2 } = {{pd:3}}$$
+  $$\text{PDOP} = \sqrt{ {{hd}}^2 + {{vd}}^2 } = {{pd}}$$
 
-  Then multiply by the ranging error: the 3-D error is $\sigma \cdot \text{PDOP} = {{sg}} \times {{pd:3}} = {{err:3}}\,\text{m}$.
+  Then multiply by the ranging error: the 3-D error is $\sigma \cdot \text{PDOP} = {{sg}} \times {{pd}} \approx {{err:3}}\,\text{m}$.
 ```
 
 ```problem
@@ -322,9 +322,9 @@ hints:
 solution: |
   First the ranging error. Independent errors combine by [root-sum-square](lesson:probability-noise):
 
-  $$\sigma = \sqrt{ {{s1}}^2 + {{s2}}^2 + {{s3}}^2 } = {{uere:3}}\,\text{m}$$
+  $$\sigma = \sqrt{ {{s1}}^2 + {{s2}}^2 + {{s3}}^2 } = {{uere}}\,\text{m}$$
 
-  Then the geometry multiplies it: $\sigma_H = \sigma \cdot \text{HDOP} = {{uere:3}} \times {{hd}} = {{hor:3}}\,\text{m}$.
+  Then the geometry multiplies it: $\sigma_H = \sigma \cdot \text{HDOP} = {{uere}} \times {{hd}} \approx {{hor:3}}\,\text{m}$.
 
   The largest term dominates a sum of squares, and that's usually the ionosphere, so removing the ionospheric error (a dual-frequency receiver can measure it) helps far more than improving the smallest term.
 ```
@@ -392,7 +392,7 @@ That column of ones is why GPS works with inexpensive receivers at all, and it a
 
 The same column explains the classic weakness of GPS, which is height. Through the high satellites, clock and height trade off against each other, which is why VDOP is nearly always worse than HDOP, and part of the reason aircraft that land using GPS rely on augmentation systems that broadcast corrections and integrity warnings.
 
-The procedure you just ran (linearize, form $H$, weight by the noise, update) also runs inside the [Kalman filter](lesson:kalman-filter), which adds a model of how the receiver moves between fixes.
+The procedure you just ran (linearize, form $H$, solve, update) also runs inside the [Kalman filter](lesson:kalman-filter), which weights each measurement by its noise and adds a model of how the receiver moves between fixes.
 
 :::recap
 - A pseudorange is a range plus $c\,b$, the same for every satellite. The clock error is a fourth unknown, so a fix needs four satellites, and more give least-squares redundancy.

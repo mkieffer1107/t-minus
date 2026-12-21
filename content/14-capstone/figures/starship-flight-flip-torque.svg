@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
-  <title>The ship tilted 35 degrees, nose up and to the right, with its center of gravity marked. At the tail, the engine is gimbaled by a small angle delta from the ship's axis; the thrust arrow F points along the engine, slightly off the axis. A dimension l_cg runs along the axis from the gimbal to the center of gravity. A curved arrow around the center of gravity, labeled M_c equals F l_cg sin delta, turns the nose upward.</title>
+  <title>The ship tilted 35 degrees, nose up and to the right, with its center of gravity marked. At the tail, the engine is gimbaled by a small angle delta from the ship's axis; the thrust arrow F points along the engine, slightly off the axis. A dimension line along the axis marks the lever arm, from the gimbal to the center of gravity. A curved arrow around the center of gravity, labeled with the control moment, F times the lever arm times the sine of delta, turns the nose upward.</title>
   <defs>
     <marker id="fl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="fl-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>

@@ -37,13 +37,13 @@ notes: "No new widget (batch limit of two figures): the timeline is a table with
   descriptive names (belly-first descent, landing flip) and mentions the informal ones once."
 ---
 
-A suborbital Starship test flight, the kind flown before the first flight to orbit in September 2026, lasts about an hour. In its first seven minutes or so, a stack of about 5,000 t lifts off on 33 engines, comes apart into two pieces while both of them are still firing, and sends the lower piece, the booster, back to be caught in the air by the tower it took off from. The upper piece, the ship, coasts most of the way around the world. Then it falls back into the atmosphere at about 7 km/s, slows itself down by falling sideways, and a few hundred meters above the sea swings upright and lands on its engines.
+A suborbital Starship test flight, the kind flown before the first flight to orbit in September 2026, lasts about an hour. In its first seven minutes or so, a stack of about 5,000 t (the first version's figure; the third is heavier) lifts off on 33 engines, comes apart into two pieces while both of them are still firing, and sends the lower piece, the booster, back to be caught in the air by the tower it took off from. The upper piece, the ship, coasts more than halfway around the world. Then it falls back into the atmosphere at about 7 km/s, slows itself down by falling sideways, and a few hundred meters above the sea swings upright and lands on its engines.
 
 Every one of those steps is physics we've already done somewhere in this course. What's new is seeing it all happen to one vehicle in the space of an hour, so let's follow a single flight and do the physics of each phase as we come to it. Here is the order things happen in, and where we first met each piece:
 
 | Phase | Roughly when (test flights) | Physics | Where it was taught |
 |---|---|---|---|
-| Liftoff to max-q | first minute | thrust-to-weight 1.5, peak $q$ | [max-q](lesson:max-q), [ascent](lesson:ascent-trajectories) |
+| Liftoff to Max-Q | first minute | thrust-to-weight 1.5, peak $q$ | [Max-Q](lesson:max-q), [ascent](lesson:ascent-trajectories) |
 | Hot staging | about 2½ min, about 70 km, about 1.5 km/s | ignition before separation | [mechanisms](lesson:mechanisms), [staging](lesson:staging) |
 | Boostback | about 3 min | reverse the horizontal velocity | [booster recovery](lesson:booster-recovery) |
 | Booster landing burn and catch | about 7 min | landing burn with a tight end state | [powered descent](lesson:powered-descent), [landing guidance](lesson:landing-guidance) |
@@ -98,7 +98,7 @@ solution: |
 
   $$\Delta v_{coast} = g\sin\gamma\;t = 9.6 \times \sin {{gam}}° \times {{t}} = {{dv:3}}\,\text{m/s}$$
 
-  Every one of those m/s is worth about 0.079 t of payload, so hot staging gains ${{dv:3}} \times 0.079 = {{P:2}}\,\text{t}$.
+  Every one of those m/s is worth about 0.079 t of payload, so hot staging gains ${{dv:3}} \times 0.079 \approx {{P:2}}\,\text{t}$.
 
   That's a few percent of a payload of about 100 t, and it's bought with some metric tons of ring on the booster, where mass is nearly free.
 ```
@@ -122,13 +122,13 @@ solution: |
 
 ## Bringing the booster home to the tower
 
-After staging, Super Heavy is roughly 70 km up, moving at roughly 1.5 km/s, and heading away from the launch site, and it has to get back. As in [booster recovery](lesson:booster-recovery), the first job is the boostback burn, and only the horizontal part of the velocity is carrying the booster away from home. The flight-path angle at staging isn't published, so I'll assume about 35°, which makes the horizontal part
+After staging, Super Heavy is roughly 70 km up, moving at roughly 1.5 km/s, and heading away from the launch site, and it has to get back. As in [booster recovery](lesson:booster-recovery), the first job is the boostback burn, and only the horizontal part of the velocity is carrying the booster away from home. The flight-path angle at staging isn't published, so I'll take the 30° of the coast estimate above, which makes the horizontal part
 
-$$1.5\cos 35° \approx 1.2\,\text{km/s}$$
+$$1.5\cos 30° \approx 1.3\,\text{km/s}$$
 
 The boostback has to cancel all of that, and then add a few hundred m/s back toward the tower so that the booster actually gets home during its coast, which comes to about 1.5 km/s in all. A landing burn of order 0.5 km/s brings the total to about 2 km/s. That's the figure the architecture lesson assumed when it sized the booster's reserve. By the [[rocket-equation|rocket equation]], giving an empty mass $m_f$ a velocity change $\Delta v$ takes $m_f\,(e^{\Delta v/v_e} - 1)$ of propellant, and for the 250 t empty booster with $v_e = 3{,}207\,\text{m/s}$ that's
 
-$$250\left(e^{2000/3207} - 1\right) \approx 220\,\text{t}$$
+$$250\left(e^{2{,}000/3{,}207} - 1\right) \approx 220\,\text{t}$$
 
 all of which has to still be aboard at staging.
 
@@ -142,7 +142,7 @@ $$\mathbf{a}_{cmd} = \frac{6(\mathbf{r}_t - \mathbf{r})}{t_{go}^2} - \frac{4\mat
 
 Here $\mathbf{r}$ and $\mathbf{v}$ are where the vehicle is now and how fast it's going, $\mathbf{r}_t$ and $\mathbf{v}_t$ are the position and velocity we want it to have at the end, and $t_{go}$ is the [[time-to-go]] until then. The law aims for a position *and* a velocity at once.
 
-The gain on the position error grows as $1/t_{go}^2$, and that's what makes the end of a catch so touchy. It's worth seeing where the 6 and the square come from, in the simplest case there is. Say the vehicle is a distance $e$ to one side of where it should be, isn't moving sideways, and has to cover that distance in a time $t_{go}$ and arrive at rest. It has to accelerate toward the target and then brake, and the simplest way to do that is with an acceleration that starts at $a_0$ and falls in a straight line to $-a_0$:
+The gain on the position error grows as $1/t_{go}^2$, and that's what makes the end of a catch so touchy. It's worth seeing where the 6 and the square come from, in the simplest case there is. Say the vehicle is a distance $\Delta x$ to one side of where it should be, isn't moving sideways, and has to cover that distance in a time $t_{go}$ and arrive at rest. It has to accelerate toward the target and then brake, and the simplest way to do that is with an acceleration that starts at $a_0$ and falls in a straight line to $-a_0$:
 
 $$a(t) = a_0\left(1 - \frac{2t}{t_{go}}\right)$$
 
@@ -154,13 +154,13 @@ which is zero again at $t = t_{go}$, as we wanted. Integrate once more, starting
 
 $$x(t_{go}) = a_0\left(\frac{t_{go}^2}{2} - \frac{t_{go}^2}{3}\right) = \frac{a_0\,t_{go}^2}{6}$$
 
-That has to equal $e$, so the acceleration we need at the start is
+That has to equal $\Delta x$, so the acceleration we need at the start is
 
-$$a_0 = \frac{6e}{t_{go}^2}$$
+$$a_0 = \frac{6\,\Delta x}{t_{go}^2}$$
 
 and that's the first term of the law.
 
-Now look at what it says. If you halve the time left, the same error needs four times the acceleration. With 10 s to go, a meter of error asks for $6/100 = 0.06\,\text{m/s}^2$, which is nothing. With 1 s to go the same meter asks for $6\,\text{m/s}^2$, sideways, at the moment the arms are closing. So the vehicle has to get rid of its errors early, while fixing them is cheap, and arrive with almost nothing left to fix. As described publicly, the booster is careful in one more way: it first aims at a point safely offshore, and only diverts toward the tower after a decision to go ahead.
+Now look at what it says. If you halve the time left, the same error needs four times the acceleration. With 10 s to go, a meter of error asks for $6/100 = 0.06\,\text{m/s}^2$, which is nothing. With 1 s to go the same meter asks for $6\,\text{m/s}^2$, sideways, at the moment the arms are closing. So the vehicle has to get rid of its errors early, while fixing them is cheap, and arrive with almost nothing left to fix. As described publicly, the booster is careful in one more way: it comes down offshore unless the flight director gives a go before the boostback burn ends, and if an automatic check fails after that, it diverts back out to sea.
 
 There's one more consequence. To creep up to the arms slowly, the booster has to be able to nearly hover, which means a thrust-to-weight ratio close to 1. A Falcon 9 booster can't do that. As we saw in [powered descent](lesson:powered-descent), one Merlin at its lowest throttle, about 338 kN, still pushes harder than the empty 28 t stage weighs, about 275 kN, and that's what forces it into a [[hoverslam|landing burn with no hover]], timed to end exactly at the ground. Super Heavy is reported to finish its landing burn on its three center engines, and those can be throttled down to roughly its weight.
 
@@ -186,7 +186,7 @@ prompts:
   - |
     Near the tower, a booster like Super Heavy, with a mass of ${{m}}\,\text{t}$, is running three engines of $2{,}300\,\text{kN}$ each at ${{thr}}\%$ throttle. What is its thrust-to-weight ratio?
   - |
-    Three $2{,}300\,\text{kN}$ engines, throttled to ${{thr}}\%$, are holding up a ${{m}}\,\text{t}$ booster. Find the thrust-to-weight ratio.
+    Three $2{,}300\,\text{kN}$ engines, throttled to ${{thr}}\%$, are firing under a ${{m}}\,\text{t}$ booster. Find the thrust-to-weight ratio.
 answer: tw
 tolerance: 0.01
 solution: |
@@ -216,13 +216,13 @@ hints:
 solution: |
   Sideways there's no gravity, and both the current and the target velocity are zero, so only the first term of the law survives:
 
-  $$a = \frac{6\,e}{t_{go}^2} = \frac{6 \times {{e}}}{ {{tgo}}^2 } = {{a:3}}\,\text{m/s}^2$$
+  $$a = \frac{6\,\Delta x}{t_{go}^2} = \frac{6 \times {{e}}}{ {{tgo}}^2 } = {{a}}\,\text{m/s}^2$$
 
   The thrust gets that acceleration by leaning over. Its vertical part still holds up the weight, $mg$, and its sideways part supplies $ma$, so the tilt from vertical has $\tan\theta = a/g$:
 
-  $$\theta = \arctan\frac{a}{g} = \arctan\frac{ {{a:3}} }{9.81} = {{tilt:3}}°$$
+  $$\theta = \arctan\frac{a}{g} = \arctan\frac{ {{a}} }{9.81} \approx {{tilt:3}}°$$
 
-  That's small and comfortable at this point. But halve $t_{go}$ and the command quadruples, which is why the errors have to be gone before the last few seconds.
+  Halve $t_{go}$ and the command quadruples, which is why the errors have to be gone before the last few seconds.
 ```
 
 ## The ship comes home belly-first
@@ -253,11 +253,11 @@ The terminal speed goes as the square root of $\beta$, because drag goes as the 
 | 2 km | 1.007 | 74 |
 | 5 km | 0.736 | 86 |
 
-Nose-first, the same ship would fall at over 300 m/s.
+Nose-first, the same ship's terminal velocity at sea level would be about 300 m/s, and it would reach the ground still going about twice as fast as that.
 
 ::widget{name="terminal-fall" beta=300 speed=1000}
 
-Try $\beta = 300$, and then about 5,900, which is the same ship nose-first. Broadside, the ship reaches the low atmosphere already slow and spends its last minutes at 70 to 90 m/s.
+Try $\beta = 300$, and then about 5,500, which is the same ship nose-first. Broadside, the ship reaches the low atmosphere already slow and spends its last minute or so at 70 to 90 m/s.
 
 :::think
 If falling broadside is so gentle, why turn upright at the last moment? Why not turn upright much earlier and come down on the engines, or never turn and touch down on its side?
@@ -281,6 +281,7 @@ params:
   L: {range: [46, 54], step: 1}
 derived:
   A: 9 * L
+  mkg: m * 1000
   beta: m * 1000 / (cd * A)
   vt: sqrt(2 * beta * 9.81 / rho)
 prompt: |
@@ -291,11 +292,11 @@ hints:
   - The ballistic coefficient is $\beta = m/(C_D A)$, with $A$ the planform area, the ship's width times its length.
   - At terminal velocity drag equals weight, which gives $v_t = \sqrt{2\beta g/\rho}$.
 solution: |
-  Falling broadside, the area facing the flow is the whole side of the ship, $A = 9 \times {{L}} = {{A}}\,\text{m}^2$, so $\beta = \dfrac{ {{m}}\,000 }{ {{cd}} \times {{A}} } = {{beta:3}}\,\text{kg/m}^2$.
+  Falling broadside, the area facing the flow is the whole side of the ship, $A = 9 \times {{L}} = {{A}}\,\text{m}^2$, so $\beta = \dfrac{ {{mkg}} }{ {{cd}} \times {{A}} } = {{beta:4}}\,\text{kg/m}^2$.
 
   At terminal velocity the drag balances the weight, and
 
-  $$v_t = \sqrt{\frac{2 \times {{beta:3}} \times 9.81}{ {{rho}} }} = {{vt:3}}\,\text{m/s}$$
+  $$v_t = \sqrt{\frac{2 \times {{beta:4}} \times 9.81}{ {{rho}} }} \approx {{vt:3}}\,\text{m/s}$$
 ```
 
 ## The flip and the landing burn
@@ -306,7 +307,7 @@ In the language of the [rigid-body rocket](lesson:rocket-6dof), the gimbaled eng
 
 $$M_c = F\,l_{cg}\sin\delta$$
 
-::figure[The ship partway through its flip. The gimbaled thrust passes to one side of the center of gravity, and its sideways part, acting at the lever arm $l_{cg}$, is the moment that swings the nose up.]{src="figures/starship-flight-flip-torque.svg" alt="The ship tilted 35 degrees, nose up and to the right, with its center of gravity marked. At the tail, the engine is gimbaled by a small angle delta from the ship's axis; the thrust arrow F points along the engine, slightly off the axis. A dimension l_cg runs along the axis from the gimbal to the center of gravity. A curved arrow around the center of gravity, labeled M_c equals F l_cg sin delta, turns the nose upward."}
+::figure[The ship partway through its flip. The gimbaled thrust passes to one side of the center of gravity, and its sideways part, acting at the lever arm $l_{cg}$, is the moment that swings the nose up.]{src="figures/starship-flight-flip-torque.svg" alt="The ship tilted 35 degrees, nose up and to the right, with its center of gravity marked. At the tail, the engine is gimbaled by a small angle delta from the ship's axis; the thrust arrow F points along the engine, slightly off the axis. A dimension line along the axis marks the lever arm, from the gimbal to the center of gravity. A curved arrow around the center of gravity, labeled with the control moment, F times the lever arm times the sine of delta, turns the nose upward."}
 
 :::example[How long does the flip take?]
 None of these numbers is published, so treat them all as assumptions. Two engines at 60% of 2,300 kN give $F = 2{,}760\,\text{kN}$. The gimbal angle is $\delta = 10°$, the engines are $l_{cg} = 20\,\text{m}$ below the center of gravity, and the 140 t ship is treated as a uniform rod 50 m long. Estimate the time it takes to rotate through 90°, speeding up the rotation for the first half and braking it for the second.
@@ -335,7 +336,7 @@ which is about what you see on the broadcasts. Halfway through, the ship is turn
 
 I've ignored the air. To check that's fair, compare the aerodynamic moments. Near the ground at 75 m/s, where $\rho \approx 1.1\,\text{kg/m}^3$, the dynamic pressure times the planform area is
 
-$$qS \approx 0.5 \times 1.1 \times 75^2 \times 450 \approx 1.4\,\text{MN}$$
+$$qS \approx 0.5 \times 1.1 \times 75^2 \times 450 \approx 1.4\times10^6\,\text{N} = 1.4\,\text{MN}$$
 
 about the ship's weight, as it has to be when the ship is falling at its terminal velocity. If the center of pressure sat a meter away from the center of gravity, that would give a moment of only 1.4 MN·m, against the engines' 9.6. So once the engines are lit they dominate, with the flaps helping.
 :::
@@ -353,6 +354,8 @@ derived:
   Mc: F * 1000 * l * sind(d)
   alpha: Mc / I
   t: 2 * sqrt((pi / 2) / alpha)
+  mkg: m * 1000
+  Fn: F * 1000
 prompt: |
   A ${{m}}\,\text{t}$ ship, modeled as a uniform $50\,\text{m}$ rod, swings from horizontal to vertical using ${{F}}\,\text{kN}$ of thrust gimbaled by ${{d}}°$, acting ${{l}}\,\text{m}$ from the center of gravity. It speeds up its rotation through the first 45° and brakes at the same rate through the last 45°. How long does the flip take?
 answer: t
@@ -361,13 +364,13 @@ hints:
   - $I = mL^2/12$ for a uniform rod about its center.
   - $\ddot\theta = F\,l\sin\delta / I$. Each half of the turn takes half the time, so $\theta/2 = \tfrac12\ddot\theta(t/2)^2$.
 solution: |
-  First the moment of inertia, for a uniform rod about its center: $I = {{m}}\,000 \times 50^2/12 = {{I:3}}\,\text{kg·m}^2$.
+  First the moment of inertia, for a uniform rod about its center: $I = {{mkg}} \times 50^2/12 = {{I:4}}\,\text{kg·m}^2$.
 
-  Then the moment from the gimbaled thrust, $M_c = {{F}}\,000 \times {{l}} \times \sin {{d}}° = {{Mc:3}}\,\text{N·m}$, and dividing it by the inertia gives the angular acceleration, $\ddot\theta = {{alpha:3}}\,\text{rad/s}^2$.
+  Then the moment from the gimbaled thrust, $M_c = {{Fn}} \times {{l}} \times \sin {{d}}° = {{Mc:4}}\,\text{N·m}$, and dividing it by the inertia gives the angular acceleration, $\ddot\theta = {{alpha}}\,\text{rad/s}^2$.
 
   Each half of the turn starts or ends at rest with that constant angular acceleration, so $\theta/2 = \tfrac12\ddot\theta(t/2)^2$, which gives $t = 2\sqrt{\theta/\ddot\theta}$ with $\theta = \pi/2$:
 
-  $$t = 2\sqrt{\frac{\pi/2}{ {{alpha:3}} }} = {{t:3}}\,\text{s}$$
+  $$t = 2\sqrt{\frac{\pi/2}{ {{alpha}} }} \approx {{t:3}}\,\text{s}$$
 
   Notice how weakly the time depends on the moment: doubling the gimbal moment cuts the time only by a factor of $\sqrt2$.
 ```
@@ -407,6 +410,7 @@ derived:
   hflip: v * tf
   hstop: v ^ 2 / (2 * a)
   h: hflip + hstop
+  T: tf + v / a
 require: a > 3
 prompt: |
   A ${{m}}\,\text{t}$ ship is falling belly first at a steady ${{v}}\,\text{m/s}$. Its flip takes ${{tf}}\,\text{s}$, and to be conservative, assume it doesn't slow down at all during the flip. Once it's vertical it brakes with ${{F}}\,\text{kN}$ of thrust. How high must it be when the flip begins, to stop exactly at the ground? ($g = 9.81\,\text{m/s}^2$)
@@ -416,18 +420,18 @@ hints:
   - The height lost during the flip is $v\,t_{flip}$.
   - After the flip, the net deceleration is $F/m - g$, and the stopping distance is $v^2/(2a)$.
 solution: |
-  The height splits into two pieces. During the flip the ship keeps falling at its steady speed, so it drops ${{v}} \times {{tf}} = {{hflip:3}}\,\text{m}$.
+  The height splits into two pieces. During the flip the ship keeps falling at its steady speed, so it drops ${{v}} \times {{tf}} = {{hflip}}\,\text{m}$.
 
-  After the flip the thrust pushes up and gravity pulls down, so it brakes at $a = {{F}}/{{m}} - 9.81 = {{a:3}}\,\text{m/s}^2$ (kilonewtons over metric tons comes out in m/s²). Stopping from ${{v}}\,\text{m/s}$ at that rate takes a distance ${{v}}^2/(2 \times {{a:3}}) = {{hstop:3}}\,\text{m}$.
+  After the flip the thrust pushes up and gravity pulls down, so it brakes at $a = {{F}}/{{m}} - 9.81 = {{a}}\,\text{m/s}^2$ (kilonewtons over metric tons comes out in m/s²). Stopping from ${{v}}\,\text{m/s}$ at that rate takes a distance ${{v}}^2/(2 \times {{a}}) \approx {{hstop:3}}\,\text{m}$.
 
-  $$h = {{hflip:3}} + {{hstop:3}} = {{h:3}}\,\text{m}$$
+  $$h = {{hflip}} + {{hstop:3}} \approx {{h:3}}\,\text{m}$$
 
-  Every second of delay costs ${{v}}$ m of this budget, and the whole maneuver is over in about ten seconds.
+  Every second of delay costs ${{v}}$ m of this budget, and the whole maneuver, flip and braking together, is over in about ${{T:2}}$ s.
 ```
 
 :::recap
 - Hot staging lights the ship while it's still attached. It removes the coast (a few tens of m/s, a few metric tons of payload) and the settling burn, and it's paid for with a vented ring and exhaust loads on the booster, where mass is cheap.
-- The booster's return is a boostback and landing of about 2 km/s, and the catch is landing guidance with tighter terminal constraints: position within about a meter, near-zero velocity, on time. The gains of polynomial guidance grow as $1/t_{go}^2$, so errors have to be removed early.
+- The booster's return is a boostback and landing of about 2 km/s, and the catch is landing guidance with tighter terminal constraints: position within about a meter, near-zero velocity, on time. Polynomial guidance's gain on a position error grows as $1/t_{go}^2$, so errors have to be removed early.
 - Belly first, the ship's $\beta \approx 300\,\text{kg/m}^2$. It brakes high, spreads its heating over a tiled belly, and falls at 70 to 90 m/s near the ground, where $v_t = \sqrt{2\beta g/\rho}$.
 - The flip is rigid-body dynamics: $I \approx 3\times10^7\,\text{kg·m}^2$, a gimbaled moment $F\,l_{cg}\sin\delta$ of order $10^7\,\text{N·m}$, about 4 s for 90°, and an ignition only about 600 m up. Header tanks keep the landing propellant ready.
 - All the operational figures here are approximate public numbers or labeled assumptions, and the vehicle keeps changing.

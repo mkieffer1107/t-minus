@@ -1,7 +1,7 @@
 ---
 id: two-body-problem
 title: The Two-Body Problem
-summary: How two bodies pulling on each other reduce to one body in a fixed field, and the two quantities that stay the same all the way round its orbit.
+summary: How two bodies pulling on each other reduce to one body in a fixed field, and the two quantities that stay the same all the way around its orbit.
 minutes: 36
 prereqs:
   - gravitation
@@ -26,7 +26,7 @@ notes: 'Notation for the whole part: μ, r, v, h (specific angular momentum), ε
   written z or "altitude" here to avoid clashing with h. Widget: equal-areas (built for this lesson).'
 ---
 
-Strictly speaking, the Moon doesn't orbit the Earth. The Earth and the Moon both orbit a point between them, their common center of mass, and that point lies about 4,700 km from the Earth's center. That's inside the Earth, roughly three quarters of the way from the center to the surface, so the Earth isn't swinging about much, but it is swinging: once a month its center goes round that point in a small circle. Pluto and its moon Charon do the same thing, except that their balance point lies out in empty space, outside Pluto altogether. Even the Sun moves this way, mostly because of Jupiter.
+Strictly speaking, the Moon doesn't orbit the Earth. The Earth and the Moon both orbit a point between them, their common center of mass, and that point lies about 4,700 km from the Earth's center. That's inside the Earth, roughly three quarters of the way from the center to the surface, so the Earth isn't swinging about much, but it is swinging: once a month its center goes around that point in a small circle. Pluto and its moon Charon do the same thing, except that their balance point lies out in empty space, outside Pluto altogether. Even the Sun moves this way, mostly because of Jupiter.
 
 So "a satellite orbits a planet" is already an approximation. We can make it exact, and when we do, Newton's [[inverse-square-law|law of gravitation]] hands us two numbers that don't change as a body coasts along its orbit: an energy and an angular momentum, both per kilogram. Those two will do most of the work in every orbit calculation in this part of the book.
 
@@ -72,7 +72,7 @@ This is the equation of one body moving in a fixed inverse-square field centered
 
 Once we know $\mathbf{r}$, where is each body? Put the barycenter at the origin. Then the definition of the center of mass says $m_1\mathbf{r}_1 + m_2\mathbf{r}_2 = 0$, so $\mathbf{r}_1$ and $\mathbf{r}_2$ point in opposite directions, and the two bodies are always on opposite sides of the barycenter. To find how far each one is from it, write $\mathbf{r}_2 = \mathbf{r}_1 + \mathbf{r}$, put that in, and solve for $\mathbf{r}_1$:
 
-$$m_1\mathbf{r}_1 + m_2(\mathbf{r}_1 + \mathbf{r}) = 0 \qquad\Longrightarrow\qquad \mathbf{r}_1 = -\frac{m_2}{m_1+m_2}\,\mathbf{r}, \qquad \mathbf{r}_2 = \mathbf{r}_1 + \mathbf{r} = \frac{m_1}{m_1+m_2}\,\mathbf{r}$$
+$$m_1\mathbf{r}_1 + m_2(\mathbf{r}_1 + \mathbf{r}) = 0 \quad\Longrightarrow\quad \mathbf{r}_1 = -\frac{m_2}{m_1+m_2}\,\mathbf{r}, \qquad \mathbf{r}_2 = \mathbf{r}_1 + \mathbf{r} = \frac{m_1}{m_1+m_2}\,\mathbf{r}$$
 
 So the distances are $r_1 = r\,m_2/(m_1+m_2)$ and $r_2 = r\,m_1/(m_1+m_2)$, in the inverse ratio of the masses, and the lighter body is the one farther out. As $\mathbf{r}$ turns, each body traces a copy of the relative orbit, shrunk by its own factor. The drawing shows it for a pair whose masses are in the ratio four to one.
 
@@ -141,7 +141,7 @@ A cross product is perpendicular to both of its factors, so $\mathbf{r}\cdot\mat
 So the whole orbit lies in one fixed [[orbital-plane]] through the center of the planet, and a problem in three dimensions has become a problem in two without any more work.
 :::
 
-Notice where that plane goes. It always passes through the center of the Earth, and at the moment of launch it passes through the launch site as well. Only at that moment, though, because the plane stays fixed while the turning Earth carries the site out of it. That matters a great deal for where rockets are launched from, and, as [launch windows](lesson:launch-windows) will show, for when. A rocket launched due east from Cape Canaveral, at latitude 28.5°, goes into an orbit inclined at 28.5° to the equator, and nothing it does afterward will change that except a burn to turn the plane. Those [plane changes](lesson:oberth-plane-changes) are among the costliest maneuvers in spaceflight.
+Notice where that plane goes. It always passes through the center of the Earth, and at the moment of launch it passes through the launch site as well. Not for long, though, because the plane stays fixed while the turning Earth carries the site out of it. That matters a great deal for where rockets are launched from, and, as [launch windows](lesson:launch-windows) will show, for when. A rocket launched due east from Cape Canaveral, at latitude 28.5°, goes into an orbit inclined at 28.5° to the equator, and nothing it does afterward will change that except a burn to turn the plane. Those [plane changes](lesson:oberth-plane-changes) are among the costliest maneuvers in spaceflight.
 
 That's the direction of $\mathbf{h}$. Its size depends only on the part of the velocity that points across $\mathbf{r}$. The magnitude of a cross product is $rv\sin\alpha$, where $\alpha$ is the angle between the two vectors, and $v\sin\alpha$ is exactly the part of $\mathbf{v}$ that points across $\mathbf{r}$; the part along $\mathbf{r}$ contributes nothing. Orbital work doesn't use $\alpha$, though. It gives the direction of flight by the [[flight-path-angle]] $\gamma$, the angle of the velocity above the local horizontal, which is the line perpendicular to $\mathbf{r}$, as in the drawing. So $\alpha = 90° - \gamma$, the part across is $v\sin(90° - \gamma) = v\cos\gamma$, and
 
@@ -157,7 +157,7 @@ level: 1
 cases:
   - {body: the Earth, mu: 398600, R: 6371}
   - {body: Mars, mu: 42830, R: 3390}
-  - {body: the Moon, mu: 4905, R: 1737}
+  - {body: the Moon, mu: 4903, R: 1737}
 params:
   zf: {range: [0.05, 0.4], step: 0.01}
   f: {range: [1.0, 1.2], step: 0.01}
@@ -198,7 +198,7 @@ rubric:
 solution: |
   Once the engines stop, the only force is gravity, and it points at the Earth's center. It exerts no torque about that center, so $\mathbf{h} = \mathbf{r}\times\mathbf{v}$ is fixed and the orbit stays in one plane through the center of the Earth.
 
-  The climb to orbit is flown within that same plane, without turning aside, so at the moment of launch the plane also passed through the launch site, a point at latitude $\phi$. (The site is in the plane only at that moment, since the turning Earth carries it out straight afterward.) A plane through the Earth's center and a point at latitude $\phi$ is tilted at least $\phi$ to the equator. So the best a launch from latitude $\phi$ can do directly is $i = \phi$, by launching due east; from a site in Norway at 69° N, that's about 69°. Anything lower means turning the plane later, which is costly, and is best done far from the Earth, where the spacecraft is moving slowly.
+  The climb to orbit is flown within that same plane, without turning aside, so at the moment of launch the plane also passed through the launch site, a point at latitude $\phi$. (The site doesn't stay in the plane, since the turning Earth carries it out straight afterward.) A plane through the Earth's center and a point at latitude $\phi$ is tilted at least $\phi$ to the equator. So the best a launch from latitude $\phi$ can do directly is $i = \phi$, by launching due east; from a site in Norway at 69° N, that's about 69°. Anything lower means turning the plane later, which is costly, and is best done far from the Earth, where the spacecraft is moving slowly.
 ```
 
 ## The energy
@@ -235,7 +235,7 @@ Its sign tells us whether the body can ever get away. Far from the planet $\mu/r
 Orbital calculations are done in km and km/s, with $\mu$ in $\text{km}^3/\text{s}^2$ (for the Earth, $398{,}600$). The energy $\varepsilon$ then comes out in $\text{km}^2/\text{s}^2$, which is numerically equal to MJ/kg. Mixing meters and kilometers is the most common error in this kind of arithmetic.
 :::
 
-Try both on the 400 km circular orbit. Measured from the center that's $r = 6{,}771\,\text{km}$, and the speed is $7.673\,\text{km/s}$. The kinetic term is $7.673^2/2 = 29.4$ and the potential term is $398{,}600/6{,}771 = 58.9$, so $\varepsilon = -29.4\,\text{km}^2/\text{s}^2$, which is $-29.4\,\text{MJ/kg}$, the figure we had in gravitation. On a circle the velocity is horizontal, so $\cos\gamma = 1$ and $h = 6{,}771 \times 7.673 \approx 51{,}950\,\text{km}^2/\text{s}$.
+Try both on the 400 km circular orbit. Measured from the center that's $r = 6{,}771\,\text{km}$, and the speed is $7.673\,\text{km/s}$. The kinetic term is $7.673^2/2 = 29.44$ and the potential term is $398{,}600/6{,}771 = 58.87$, so $\varepsilon = 29.44 - 58.87 = -29.43\,\text{km}^2/\text{s}^2$, which is the $-29.4\,\text{MJ/kg}$ we had in gravitation. On a circle the velocity is horizontal, so $\cos\gamma = 1$ and $h = 6{,}771 \times 7.673 \approx 51{,}950\,\text{km}^2/\text{s}$.
 
 What the pair is really for is getting from one point of an orbit to another.
 
@@ -267,7 +267,7 @@ level: 2
 cases:
   - {body: the Earth, mu: 398600, R: 6371}
   - {body: Mars, mu: 42830, R: 3390}
-  - {body: the Moon, mu: 4905, R: 1737}
+  - {body: the Moon, mu: 4903, R: 1737}
 params:
   k1: {range: [1.05, 1.3], step: 0.01}
   k2: {range: [1.4, 2.5], step: 0.05}
@@ -289,11 +289,11 @@ hints:
 solution: |
   Nothing but gravity acts during the coast, so the energy per kilogram is the same at both points. Work it out at the first point, where we know both the speed and the radius:
 
-  $$\varepsilon = \frac{ {{v1}}^2 }{2} - \frac{ {{mu}} }{ {{r1}} } = {{eps}}\,\text{km}^2/\text{s}^2$$
+  $$\varepsilon = \frac{ {{v1}}^2 }{2} - \frac{ {{mu}} }{ {{r1}} } = {{eps:5}}\,\text{km}^2/\text{s}^2$$
 
   At the second point $v_2^2/2 - \mu/r_2$ has to equal the same $\varepsilon$, and solving that for the speed gives
 
-  $$v_2 = \sqrt{2\left(\varepsilon + \frac{\mu}{r_2}\right)} = \sqrt{2\left({{eps}} + \frac{ {{mu}} }{ {{r2}} }\right)} = {{v2:3}}\,\text{km/s}$$
+  $$v_2 = \sqrt{2\left(\varepsilon + \frac{\mu}{r_2}\right)} = \sqrt{2\left({{eps:5}} + \frac{ {{mu}} }{ {{r2}} }\right)} = {{v2:3}}\,\text{km/s}$$
 
   The spacecraft slowed as it climbed, just as a ball thrown upward does. And notice that we never needed to know which way it was moving.
 ```
@@ -328,13 +328,13 @@ hints:
 solution: |
   At the new radius there are two things we don't know, the speed and the direction, and we have two conservation laws to find them with.
 
-  The energy gives the speed. $\varepsilon = {{v1}}^2/2 - 398{,}600/{{r1}} = {{eps}}\,\text{km}^2/\text{s}^2$, and it's the same at the new radius, so
+  The energy gives the speed. $\varepsilon = {{v1}}^2/2 - 398{,}600/{{r1}} = {{eps:5}}\,\text{km}^2/\text{s}^2$, and it's the same at the new radius, so
 
-  $$v_2 = \sqrt{2\,(\varepsilon + \mu/r_2)} = {{v2}}\,\text{km/s}$$
+  $$v_2 = \sqrt{2\,(\varepsilon + \mu/r_2)} = {{v2:5}}\,\text{km/s}$$
 
-  The angular momentum gives the horizontal part of that speed. $h = {{r1}} \times {{v1}} \times \cos {{g1}}° = {{h}}\,\text{km}^2/\text{s}$, and it's the same at the new radius, so there $v_\perp = h/r_2 = {{vp2}}\,\text{km/s}$. The horizontal part over the whole speed is the cosine of the flight-path angle:
+  The angular momentum gives the horizontal part of that speed. $h = {{r1}} \times {{v1}} \times \cos {{g1}}° = {{h:5}}\,\text{km}^2/\text{s}$, and it's the same at the new radius, so there $v_\perp = h/r_2 = {{vp2:5}}\,\text{km/s}$. The horizontal part over the whole speed is the cosine of the flight-path angle:
 
-  $$\cos\gamma_2 = \frac{v_\perp}{v_2} = {{c2:4}} \quad\Longrightarrow\quad \gamma_2 = {{g2:3}}°$$
+  $$\cos\gamma_2 = \frac{v_\perp}{v_2} = {{c2:4}} \quad\Longrightarrow\quad \gamma_2 \approx {{g2:.1f}}°$$
 
   It took both laws. Energy on its own gives the speed, and angular momentum on its own gives the horizontal speed; only the two together give the direction.
 ```
@@ -405,7 +405,7 @@ level: 2
 cases:
   - {body: the Earth, mu: 398600, R: 6371}
   - {body: Mars, mu: 42830, R: 3390}
-  - {body: the Moon, mu: 4905, R: 1737}
+  - {body: the Moon, mu: 4903, R: 1737}
 params:
   zf: {range: [0.03, 0.3], step: 0.01}
 derived:
@@ -424,11 +424,11 @@ hints:
   - On a circle $v = \sqrt{\mu/r}$ and the velocity is entirely perpendicular to the radius, so $h = rv$.
   - In one period the radius vector sweeps the whole disc, of area $\pi r^2$, at the rate $h/2$.
 solution: |
-  Start with the speed and the angular momentum. The radius is $r = {{R}} + {{z}} = {{r}}\,\text{km}$, the circular orbit speed from gravitation is $v = \sqrt{ {{mu}}/{{r}} } = {{v}}\,\text{km/s}$, and since the velocity on a circle is all horizontal, $h = rv = {{h}}\,\text{km}^2/\text{s}$.
+  Start with the speed and the angular momentum. The radius is $r = {{R}} + {{z}} = {{r}}\,\text{km}$, the circular orbit speed from gravitation is $v = \sqrt{ {{mu}}/{{r}} } = {{v:5}}\,\text{km/s}$, and since the velocity on a circle is all horizontal, $h = rv = {{h:5}}\,\text{km}^2/\text{s}$.
 
-  The radius vector sweeps area at $h/2 = {{rate}}\,\text{km}^2/\text{s}$. In one revolution it sweeps the whole disc, so the period is the disc's area divided by that rate:
+  The radius vector sweeps area at $h/2 = {{rate:5}}\,\text{km}^2/\text{s}$. In one revolution it sweeps the whole disc, so the period is the disc's area divided by that rate:
 
-  $$T = \frac{\pi r^2}{h/2} = \frac{\pi \times {{r}}^2}{ {{rate}} } = {{T:4}}\,\text{s} = {{Tmin:3}}\,\text{min}$$
+  $$T = \frac{\pi r^2}{h/2} = \frac{\pi \times {{r}}^2}{ {{rate:5}} } \approx {{T:4}}\,\text{s} = {{Tmin:3}}\,\text{min}$$
 
   That's the same as $2\pi r / v$, as it has to be. The areal-rate method is the one that generalizes: in [vis-viva](lesson:vis-viva) it gives the period of any ellipse.
 ```

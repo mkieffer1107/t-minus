@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440">
-  <title>The low-orbit downlink budget drawn as a staircase on a decibel scale. Starting at 0 dBW, the 5 W transmitter climbs to +7, the antenna gain to +15, the line losses bring it to +12, then the path loss drops it 175 dB to −163, and the 3 m dish lifts it 46 dB to the carrier power of −117 dBW. Dividing by the data rate drops another 80 dB to the energy per bit, −197 dBJ, which sits 9.5 dB above the noise density of −207 dBW/Hz: 4 dB needed and 5.5 dB of margin.</title>
+  <title>The low-orbit downlink budget drawn as a staircase on a decibel scale. Starting at 0 dBW, the 5 W transmitter climbs to +7, the antenna gain to +15, the losses bring it to +12, then the path loss drops it 175 dB to −163, and the 3 m dish lifts it 46 dB to the carrier power of −117 dBW. Dividing by the data rate drops another 80 dB to the energy per bit, −197 dBJ, which sits 9.5 dB above the noise density of −207 dBW/Hz: 4 dB needed and 5.5 dB of margin.</title>
 
   <!-- axis: y = 64 - 1.6 dB -->
   <line x1="74" y1="34" x2="74" y2="404" class="faint"/>
@@ -66,7 +66,7 @@
 
   <!-- noise density -->
   <line x1="440" y1="394.9" x2="660" y2="394.9" class="ink"/>
-  <text x="440" y="414">noise density N₀ = kT<tspan dy="3" font-size="9">s</tspan><tspan dy="-3"> = −206.8 dBW/Hz</tspan></text>
+  <text x="440" y="414">noise density N₀ = kT<tspan dy="3" font-size="9">sys</tspan><tspan dy="-3"> = −206.8 dBW/Hz</tspan></text>
 
   <!-- brackets -->
   <line x1="610" y1="251.7" x2="610" y2="394.9" class="thin"/>

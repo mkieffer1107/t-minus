@@ -57,13 +57,13 @@ and move the wheels' rate over to the right, where the torques are:
 
 $$\mathbf I\dot{\boldsymbol\omega} + \boldsymbol\omega\times(\mathbf I\boldsymbol\omega + \mathbf h_w) = -\dot{\mathbf h}_w + \boldsymbol\tau_{\text{ext}}$$
 
-Two things have changed from Euler's equations. The term $-\dot{\mathbf h}_w$ sits beside the outside torque and acts just like one, except that we choose it: it's the control torque. And the wheels' momentum has joined the body's inside the cross product, because when the body turns it carries the spinning wheels round with it.
+Two things have changed from Euler's equations. The term $-\dot{\mathbf h}_w$ sits beside the outside torque and acts just like one, except that we choose it: it's the control torque. And the wheels' momentum has joined the body's inside the cross product, because when the body turns it carries the spinning wheels around with it.
 
 Three wheels on perpendicular axes are enough to control all three axes. Most spacecraft fly four, skewed at angles to one another, so that if any one fails the other three can still do the whole job. Hubble carries four.
 
 ## How fast a wheel can turn a spacecraft
 
-A wheel's motor can only apply so much torque, and that's the first limit on how quickly a spacecraft can be swung round to a new target.
+A wheel's motor can only apply so much torque, and that's the first limit on how quickly a spacecraft can be swung around to a new target.
 
 :::think
 The wheel can apply at most a torque $\tau$. We want to turn a spacecraft of moment of inertia $I$ through an angle $\theta$, from rest to rest, as quickly as possible. What torque would you apply, and when, and how long does the turn take? Guess first: how much longer would a turn four times as big take?
@@ -96,7 +96,7 @@ A $150\,\text{kg}$ Earth-observation satellite has $I = 40\,\text{kg·m}^2$ abou
 
 Start by pretending that only the torque limits us. In radians $\theta = 30° = 0.524\,\text{rad}$, and
 
-$$t = 2\sqrt{\frac{0.524\times40}{0.02}} = 2\sqrt{1{,}047} = 64.7\,\text{s}, \qquad h_{\text{peak}} = \sqrt{0.524\times40\times0.02} = 0.65\,\text{N·m·s}$$
+$$t = 2\sqrt{\frac{0.524\times40}{0.02}} = 2\sqrt{1{,}048} = 64.7\,\text{s}, \quad h_{\text{peak}} = \sqrt{0.524\times40\times0.02} = 0.65\,\text{N·m·s}$$
 
 Now check the wheel. It would have to hold $0.65\,\text{N·m·s}$ at the midpoint and can only hold $0.5$, so it fills up, or *saturates*, before the slew is half done. The slew has to change shape: speed up until the wheel is full, coast, then brake.
 
@@ -158,9 +158,9 @@ hints:
 solution: |
   The wheel is fastest at the midpoint, where the spacecraft is turning fastest and the wheel holds the whole of its angular momentum:
 
-  $$h = \sqrt{\theta\,I\,\tau} = \sqrt{ {{th}}\times\tfrac{\pi}{180}\times{{I}}\times{{tau}} } = {{h:3}}\,\text{N·m·s}$$
+  $$h = \sqrt{\theta\,I\,\tau} = \sqrt{ {{th}}\times\tfrac{\pi}{180}\times{{I}}\times{{tau}} } = {{h:5}}\,\text{N·m·s}$$
 
-  The wheel's momentum is its rotor's moment of inertia times its speed, $h = I_w\Omega$, so the speed is $\Omega = h/I_w = {{h:3}}/{{iw}} = {{W:4}}\,\text{rad/s} = {{rpm:3}}\,\text{rpm}$, the last step multiplying by $60/2\pi$ to turn radians per second into revolutions per minute.
+  The wheel's momentum is its rotor's moment of inertia times its speed, $h = I_w\Omega$, so the speed is $\Omega = h/I_w = {{h:5}}/{{iw}} = {{W:4}}\,\text{rad/s} \approx {{rpm:3}}\,\text{rpm}$, the last step multiplying by $60/2\pi$ to turn radians per second into revolutions per minute.
 
   Real wheels run at up to a few thousand rpm. If your answer is far above that, the slew has to be slower or the wheel bigger.
 ```
@@ -269,7 +269,7 @@ hints:
 solution: |
   The thrusters have to deliver an angular impulse of $H$, and at an arm of $l$ that takes a linear impulse $J = H/l = {{H}}/{{l}} = {{J:3}}\,\text{N·s}$. Each kilogram of propellant gives $I_{sp}g_0 = {{isp}}\times9.807\,\text{N·s}$, so
 
-  $$m_p = \frac{H}{l\,I_{sp}\,g_0} = \frac{ {{H}} }{ {{l}}\times{{isp}}\times9.807 } = {{mpkg:3}}\,\text{kg} = {{mp:3}}\,\text{g}$$
+  $$m_p = \frac{H}{l\,I_{sp}\,g_0} = \frac{ {{H}} }{ {{l}}\times{{isp}}\times9.807 } \approx {{mpkg:3}}\,\text{kg} = {{mp:3}}\,\text{g}$$
 
   A few grams doesn't sound like much. But if it's done every day, say, it adds up to kilograms over a mission, and that's one reason satellites in low orbit prefer magnetorquers, which need only electricity.
 ```
@@ -293,11 +293,11 @@ hint: When the two are perpendicular, $|\boldsymbol\tau| = |\mathbf m\times\math
 solution: |
   With the rod at right angles to the field, the cross product is as big as it gets, just the product of the two sizes. With the field in teslas,
 
-  $$\tau = mB = {{m}}\times{{B}}\times10^{-6} = {{tau:3}}\,\text{N·m}$$
+  $$\tau = mB = {{m}}\times{{B}}\times10^{-6} = {{tau}}\,\text{N·m}$$
 
   That torque takes out $\tau$ newton-meter-seconds of momentum every second, so
 
-  $$t = \frac{H}{\tau} = \frac{ {{H}} }{ {{tau:3}} } = {{t:4}}\,\text{s} \approx {{tmin:3}}\,\text{min}$$
+  $$t = \frac{H}{\tau} = \frac{ {{H}} }{ {{tau}} } = {{t:4}}\,\text{s} \approx {{tmin:3}}\,\text{min}$$
 
   In practice it's slower. The field's direction changes around the orbit and only part of $\mathbf m$ is ever perpendicular to it, so dumps like this run continuously in the background.
 ```
@@ -314,7 +314,7 @@ which is the rule for any rotating vector, the same one that moves the body axes
 
 That's where the advantage comes from. The gimbal motor only has to turn the wheel's axis, which takes very little torque, while the output is proportional to the large $h$. A gimbal rate of $0.1\,\text{rad/s}$ on a wheel holding $h = 1{,}000\,\text{N·m·s}$ gives the spacecraft $0.1\times1{,}000 = 100\,\text{N·m}$, a hundred times what a big reaction wheel manages.
 
-::figure[A control-moment gyroscope. The wheel spins fast with angular momentum $\mathbf h$; turning its axis on the gimbal at $\boldsymbol\Omega_g$ changes $\mathbf h$ at $\boldsymbol\Omega_g\times\mathbf h$, and the spacecraft feels the opposite torque, at right angles to both axes.]{src="figures/attitude-actuators-cmg.svg" alt="A flywheel mounted in a gimbal frame. The wheel's spin axis carries its angular momentum h. The gimbal axis is perpendicular to it, and the gimbal turns at rate Omega_g. The rate of change of h points at right angles to both, and the output torque on the spacecraft is drawn opposite to it."}
+::figure[A control-moment gyroscope. The wheel spins fast with angular momentum $\mathbf h$; turning its axis on the gimbal at $\boldsymbol\Omega_g$ changes $\mathbf h$ at $\boldsymbol\Omega_g\times\mathbf h$, and the spacecraft feels the opposite torque, at right angles to both axes.]{src="figures/attitude-actuators-cmg.svg" alt="A flywheel mounted in a gimbal frame. The wheel's spin axis carries its angular momentum h. The gimbal axis is perpendicular to it, and the gimbal turns at the rate omega g. The rate of change of h points at right angles to both, and the output torque on the spacecraft is drawn opposite to it."}
 
 The International Space Station holds its attitude with four CMGs that store about $4{,}800\,\text{N·m·s}$ each. A cluster of CMGs has its own catch. Each can only push at right angles to its own $\mathbf h$, since its torque is $\boldsymbol\Omega_g\times\mathbf h$, and the $\mathbf h$'s move as the gimbals turn. In some arrangements the directions they can push in leave one direction out, and the cluster can't make torque that way. That's [[gimbal-lock|gimbal lock]] again in a different form, and the steering laws that command the gimbals have to keep away from those arrangements.
 
@@ -353,7 +353,7 @@ hint: The angular impulse of one pulse, its linear impulse times the arm, equals
 solution: |
   One pulse gives an angular impulse $I_{\text{bit}}\,l$, and that's the change in angular momentum, $I\,\Delta\omega$. With the impulse bit in newton-seconds,
 
-  $$\Delta\omega = \frac{I_{\text{bit}}\,l}{I} = \frac{ {{bit}}\times10^{-3}\times{{l}} }{ {{I}} } = {{dw:3}}\,\text{rad/s} = {{dwdeg:3}}\,°/\text{s}$$
+  $$\Delta\omega = \frac{I_{\text{bit}}\,l}{I} = \frac{ {{bit}}\times10^{-3}\times{{l}} }{ {{I}} } = {{dw:4}}\,\text{rad/s} \approx {{dwdeg:3}}\,°/\text{s}$$
 
   The vehicle can never be held stiller than this. It wanders between the edges of the deadband at rates of about this size, which is why a telescope that needs to be steady to an arcsecond does its fine pointing with wheels and keeps thrusters for big moves and for dumping momentum.
 ```

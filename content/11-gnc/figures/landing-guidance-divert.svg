@@ -31,7 +31,7 @@
   <text x="470" y="71.79999999999998">toward the pad: 0.90</text>
   <text x="464" y="160" class="t1"><tspan font-style="italic">a</tspan><tspan dy="3" font-size="9">cmd</tspan><tspan dy="-3"> = 9.85 m/s²</tspan></text>
   <text x="464" y="176" class="t1">tilt 5.2° from vertical</text>
-  <text x="464" y="210">thrust = 1,500 kg × 9.85</text>
+  <text x="464" y="210">thrust = 1,500 kg × 9.85 m/s²</text>
   <text x="464" y="226">= 14.8 kN, 49% throttle</text>
   <text x="440" y="290" text-anchor="middle" class="quiet">m/s²</text>
 </svg>

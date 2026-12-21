@@ -52,7 +52,7 @@ id: burn-rate
 level: 1
 quick: true
 params:
-  a: {range: [3, 8], step: 0.5}
+  a: {range: [3, 5], step: 0.5}
   n: {range: [0.25, 0.5], step: 0.05}
   p: {range: [3, 10], step: 0.5}
 derived:
@@ -88,7 +88,7 @@ where $c^*$ is the [[characteristic-velocity]] of the hot gas, around 1,500 m/s 
 
 Now suppose the grain is making more gas than the throat is passing. The extra gas piles up in the chamber and the pressure rises, and as it rises the throat passes more. So the pressure moves until the two rates are equal, and that's where the motor sits. The drawing shows the two ends of the balance: the whole burning surface on one side and the small throat on the other.
 
-::figure[The mass balance of a solid motor. Gas is made over the whole burning surface and can leave only through the throat, so the chamber pressure rises or falls until the two rates match.]{src="figures/solid-hybrid-mass-balance.svg" alt="A solid motor cut along its length: a case filled with a propellant grain that has a cylindrical port down its center, and a nozzle at the aft end. Gas is generated all along the burning surface of the port, of area A_b, at the rate rho_p A_b r, while the surface recedes into the propellant at the burn rate r. The gas leaves through the throat, of area A_t, at the rate p_c A_t over c-star. The chamber pressure settles where the two rates are equal."}
+::figure[The mass balance of a solid motor. Gas is made over the whole burning surface and can leave only through the throat, so the chamber pressure rises or falls until the two rates match.]{src="figures/solid-hybrid-mass-balance.svg" alt="A solid motor cut along its length: a case filled with a propellant grain that has a cylindrical port down its center, and a nozzle at the aft end. Gas is generated all along the burning surface of the port, at a rate equal to the propellant's density times the burning area times the burn rate, while the surface recedes into the propellant at the burn rate r. The gas leaves through the throat, at a rate equal to the chamber pressure times the throat area, divided by the characteristic velocity c-star. The chamber pressure settles where the two rates are equal."}
 
 :::think
 Set $\dot m_{gen} = \dot m_{noz}$ and solve for $p_c$. Write $K = A_b/A_t$ for the ratio of burning area to throat area.
@@ -125,13 +125,13 @@ The only real trap here is the units. The burn-rate law is stated the way propel
 
 Now the balance. It's the first line of the derivation multiplied through by $c^*/A_t$, which reads $p_c = \rho_p\,a\,c^*\,K\,p_c^{\,n}$, with the pascals on the left:
 
-$$10^6\,p_{\text{MPa}} = \rho_p\,a\,c^*\,K\,p_{\text{MPa}}^{\,0.35} \quad\Longrightarrow\quad p_{\text{MPa}}^{\,0.65} = \frac{1750 \times 0.005 \times 1500 \times 250}{10^6} = 3.281$$
+$$10^6\,p_{\text{MPa}} = \rho_p\,a\,c^*\,K\,p_{\text{MPa}}^{\,0.35} \quad\Longrightarrow\quad p_{\text{MPa}}^{\,0.65} = \frac{1{,}750 \times 0.005 \times 1{,}500 \times 250}{10^6} = 3.281$$
 
 Raise both sides to the power $1/0.65$ and we have the pressure: $p_c = 3.281^{1/0.65} = 6.22\,\text{MPa}$, about 62 bar.
 
 The burn rate comes from putting that pressure back into the law, in the law's own units: $r = 5 \times 6.22^{0.35} = 9.5\,\text{mm/s}$.
 
-Is that reasonable? A flame front moving at about 10 mm/s through 25 mm of propellant gives a burn lasting a few seconds, which is the right order for a motor of this size.
+Is that reasonable? A flame front moving at about 10 mm/s through, say, 25 mm of propellant gives a burn lasting a few seconds, which is the right order for a motor of that size.
 :::
 
 ```problem
@@ -161,7 +161,7 @@ solution: |
 
   Then raise both sides to the power $1/(1-n)$:
 
-  $$p_c = {{C:4}}^{1/(1-{{n}})} = {{p:3}}\,\text{MPa}$$
+  $$p_c = {{C:4}}^{1/(1-{{n}})} \approx {{p:3}}\,\text{MPa}$$
 ```
 
 ```problem
@@ -187,7 +187,7 @@ There's something odd in that result. The pressure doesn't go as $K$. It goes as
 
 Because the pressure feeds on itself. Add a little burning area and the grain makes a little more gas, so the pressure goes up. But a higher pressure makes the propellant burn faster, which makes still more gas, which raises the pressure again. The loop converges, since each round is weaker than the one before, and the exponent $1/(1-n)$ is the total after all the rounds.
 
-Take $n = 0.4$. Then $p_c \propto K^{1/0.6} = K^{1.67}$, and a 10% increase in burning area raises the pressure by $1.1^{1.67} = 1.17$, which is 17%. Here's how that grows with $n$:
+Take $n = 0.4$. Then $p_c \propto K^{1/0.6} = K^{1.67}$, and a 10% increase in burning area multiplies the pressure by $1.1^{1.67} = 1.17$, a rise of 17%. Here's how that grows with $n$:
 
 | $n$ | Exponent $1/(1-n)$ | Pressure rise for 10% more area |
 |:--:|:--:|:--:|
@@ -232,7 +232,7 @@ solution: |
 
   $$\frac{p_{new}}{p_{old}} = \left(1 + \frac{ {{x}} }{100}\right)^{1/(1-{{n}})} = {{ratio:4}}$$
 
-  So the pressure rises by about ${{rise:3}}\%$, more than the area did. That's why cracks and debonds are a serious failure mode in solid motors, and why large grains are X-rayed before flight.
+  So the pressure rises by about ${{rise:.1f}}\%$, more than the area did. That's why cracks and debonds (places where the propellant has come away from the case) are a serious failure mode in solid motors, and why large grains are X-rayed before flight.
 ```
 
 ## Grain geometry sets the thrust curve
@@ -243,9 +243,9 @@ $$F = C_F\,p_c\,A_t$$
 
 where $C_F$ is the [[thrust-coefficient]] of the nozzle, which we'll treat as constant through the burn. The throat area is fixed too. So the thrust follows the chamber pressure, the chamber pressure follows the burning area $A_b$, and the burning area changes as the flame front eats into the grain. If you know how $A_b$ changes with the distance burned, you know the motor's whole thrust history.
 
-The distance burned is called the *web*, $w$, and the shape of the propellant is its [[grain-geometry]]. The plot of thrust against time that comes out of it is the motor's [[thrust-curve]], and it has one of three characters. If the area grows as the grain burns, the thrust rises, and the curve is called **progressive**. If the area stays roughly constant, the thrust is flat, and it's **neutral**. If the area shrinks, the thrust falls, and it's **regressive**.
+The thickness of propellant the flame has to get through is called the *web*, and the distance it has burned so far, the web burned, is $w$. The shape of the propellant is its [[grain-geometry]]. The plot of thrust against time that comes out of it is the motor's [[thrust-curve]], and it has one of three characters. If the area grows as the grain burns, the thrust rises, and the curve is called **progressive**. If the area stays roughly constant, the thrust is flat, and it's **neutral**. If the area shrinks, the thrust falls, and it's **regressive**.
 
-Let's try some shapes. The simplest is a plain tube whose ends are inhibited (coated so that they don't burn), which burns outward from its core. When the core started at radius $r_0$ and has burned a web $w$, its circumference is $2\pi(r_0 + w)$. That grows steadily, so the tube is progressive, and the thrust climbs all the way to burnout.
+Let's try some shapes. The simplest is a plain tube whose ends are inhibited (coated so that they don't burn), which burns outward from the hole down its middle, called the *core* or the *port*. When the core started at radius $r_0$ and has burned a web $w$, its circumference is $2\pi(r_0 + w)$. That grows steadily, so the tube is progressive, and the thrust climbs all the way to burnout.
 
 What about the opposite, a solid cylinder with no hole, which burns only on its aft face? That's an end burner, and it's exactly neutral, because the face stays the same size as it moves up the case. The trouble is that the face is small, so you get a low thrust for a long time.
 
@@ -288,14 +288,14 @@ prompt: |
   A tubular grain with inhibited ends has a core radius of ${{r0}}\,\text{mm}$ and burns out to the case at ${{R}}\,\text{mm}$. Its propellant has $n = {{n}}$. Treating $C_F$ as constant, what is the ratio of the thrust just before burnout to the thrust just after ignition?
 answer: fr
 hints:
-  - The burning area of an inhibited tube is $2\pi r L$, proportional to the current radius of the core.
+  - The burning area of an inhibited tube is $2\pi(r_0 + w)L$, proportional to the current radius of the core, $r_0 + w$.
   - The thrust is $C_F p_c A_t$ with $A_t$ fixed, and $p_c \propto A_b^{1/(1-n)}$.
 solution: |
-  The tube burns only on the wall of its core, whose area is $2\pi r L$. So the area grows in proportion to the radius of the core, and $A_{b,end}/A_{b,start} = {{R}}/{{r0}} = {{ar:3}}$.
+  The tube burns only on the wall of its core, whose area is $2\pi(r_0 + w)L$ for a grain of length $L$ that has burned a web $w$. So the area grows in proportion to the radius of the core, and $A_{b,end}/A_{b,start} = {{R}}/{{r0}} = {{ar:3}}$.
 
   The pressure goes as $A_b^{1/(1-n)}$, and with $C_F$ and $A_t$ constant the thrust $C_F\,p_c\,A_t$ goes the same way:
 
-  $$\frac{F_{end}}{F_{start}} = {{ar:3}}^{1/(1-{{n}})} = {{fr:3}}$$
+  $$\frac{F_{end}}{F_{start}} = \left(\frac{ {{R}} }{ {{r0}} }\right)^{1/(1-{{n}})} = {{fr:3}}$$
 
   That's a strongly progressive curve. The case has to hold the pressure at the end of the burn, which is a lot more than the motor needs for most of it, and that's why a plain tube is rarely used on its own.
 ```
@@ -345,18 +345,18 @@ derived:
   tb: I / F
 prompts:
   - |
-    A {{L}}{{F}} motor has a measured total impulse of ${{I:3}}\,\text{N·s}$. Roughly how long does it burn?
+    A motor marked {{L}}{{F}} has a measured total impulse of ${{I}}\,\text{N·s}$. Roughly how long does it burn?
   - |
-    A motor's code is {{L}}{{F}}, and its data sheet gives $I_t = {{I:3}}\,\text{N·s}$. Estimate the burn time.
+    A motor's code is {{L}}{{F}}, and its data sheet gives $I_t = {{I}}\,\text{N·s}$. Estimate the burn time.
 answer: tb
 unit: s
 hint: The number after the letter is the average thrust in newtons.
 solution: |
   The number in the code is the average thrust, ${{F}}\,\text{N}$. The total impulse is the average thrust multiplied by the burn time, so dividing one by the other gives the time:
 
-  $$t_b \approx \frac{I_t}{\bar F} = \frac{ {{I:3}} }{ {{F}} } = {{tb:3}}\,\text{s}$$
+  $$t_b \approx \frac{I_t}{\bar F} = \frac{ {{I}} }{ {{F}} } = {{tb:3}}\,\text{s}$$
 
-  As a check on the letter, ${{I:3}}\,\text{N·s}$ is below the class-{{L}} ceiling of ${{top}}\,\text{N·s}$, as it should be.
+  As a check on the letter, ${{I}}\,\text{N·s}$ is below the class-{{L}} ceiling of ${{top}}\,\text{N·s}$, as it should be.
 ```
 
 ```problem
@@ -393,7 +393,7 @@ Here are the three kinds side by side.
 
 | | Solid | Liquid (pump-fed) | Hybrid |
 |---|---|---|---|
-| $I_{sp}$, vacuum | ≈ 265–295 s | ≈ 310–450 s | ≈ 260–320 s |
+| $I_{sp}$, vacuum | ≈ 265–295 s | ≈ 310–465 s | ≈ 260–320 s |
 | Throttle, shut down | no (shape is fixed) | yes | yes, via the oxidizer valve |
 | Bulk density | high | low (hydrogen) to medium | medium to high |
 | Storage, readiness | years; launch in minutes | cryogens boil off | storable fuel |
@@ -419,14 +419,14 @@ rubric:
 solution: |
   There are two versions of this question, and here's a model answer to each.
 
-  **University rocket:** I'd choose a hybrid. Closing the oxidizer valve ends the burn, and that meets the abort requirement. The fuel and oxidizer are stored apart, which makes handling on campus far safer than with a solid of the same size, and the motor is much simpler than a pump-fed liquid engine. What you pay is a modest $I_{sp}$ and a regression rate that is slow and shifts the mixture ratio during the burn.
+  **University rocket:** I'd choose a hybrid. Closing the oxidizer valve ends the burn, and that meets the abort requirement. The fuel and oxidizer are stored apart, which makes handling on campus far safer than with a solid of the same size, and the motor is much simpler than a pump-fed liquid engine. What you pay is a modest $I_{sp}$ (260 to 320 s in vacuum, against 310 s or more from a pump-fed liquid) and a regression rate that is slow and shifts the mixture ratio during the burn.
 
-  **Strap-on solids:** they deliver very high thrust from a dense, compact, storable package at a low cost per newton, and that's what the first minute of flight needs, when the gravity losses are greatest. The efficient liquid engines of the core carry on afterward. The disadvantage is that the boosters can't be shut down once they're lit, so any abort has to cope with them still burning.
+  **Strap-on solids:** they deliver very high thrust from a dense, compact, storable package at a low cost per newton, and that's what the first minute of flight needs, when the gravity losses are greatest. A single Space Shuttle booster pushed with more than 10 MN, more than five of the Shuttle's main engines could together. The efficient liquid engines of the core carry on afterward. The disadvantage is that the boosters can't be shut down once they're lit, so any abort has to cope with them still burning.
 ```
 
 :::recap
 - Solid propellant burns at $r = a\,p_c^{\,n}$, and the generation $\rho_p A_b r$ must equal the nozzle outflow $p_c A_t/c^*$.
-- The equilibrium pressure is $p_c = (\rho_p\,a\,c^*\,K)^{1/(1-n)}$, with $K = A_b/A_t$. It is stable only for $n < 1$, and a small $n$ keeps errors in area from being amplified.
+- The equilibrium pressure is $p_c = (\rho_p\,a\,c^*\,K)^{1/(1-n)}$, with $K = A_b/A_t$. It is stable only for $n < 1$, and a small $n$ keeps errors in area from being amplified much.
 - The grain shape sets $A_b(w)$, and with it a progressive, neutral or regressive thrust curve, fixed when the motor is made.
 - In a motor code, the letter is the total-impulse class (each doubling the last) and the number is the average thrust; $I_t = m_p I_{sp} g_0$.
 - Solids are dense, simple and storable, and cannot be shut down. Liquids are efficient and controllable. Hybrids keep fuel and oxidizer separate and can be shut down, but regress slowly.

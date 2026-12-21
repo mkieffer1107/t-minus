@@ -163,7 +163,7 @@ solution: |
 
   Now the supply sees a single resistor, and Ohm's law gives the current. Volts over ohms is amps, so multiply by 1,000 for milliamps:
 
-  $$I = \frac{V}{R_{\text{eq}}} = \frac{ {{V}}\,\text{V} }{ {{Req:4}}\,\Omega } = {{I:3}}\,\text{mA}$$
+  $$I = \frac{V}{R_{\text{eq}}} = \frac{ {{V}}\,\text{V} }{ {{Req:4}}\,\Omega } \approx {{I:3}}\,\text{mA}$$
 ```
 
 ## The voltage divider
@@ -174,7 +174,7 @@ You can say a good deal before doing any algebra. The potential falls as we go d
 
 Now the steps, and there are only three. Nothing is connected to the junction, so by KCL the current that comes down through $R_1$ all goes on through $R_2$. Call it $I$. By KVL around the loop, the two drops share out the supply between them, and that gives us the current:
 
-$$V_{\text{in}} = IR_1 + IR_2 \qquad\Longrightarrow\qquad I = \frac{V_{\text{in}}}{R_1 + R_2}$$
+$$V_{\text{in}} = IR_1 + IR_2 \quad\Longrightarrow\quad I = \frac{V_{\text{in}}}{R_1 + R_2}$$
 
 The output is the voltage across $R_2$, which by Ohm's law is $IR_2$. Put the current in:
 
@@ -201,9 +201,9 @@ Here R1 and R2 are both 10 kΩ, so the 9 V of battery B1 is split in half and th
 Here are two of the dividers from the opening, with real numbers. One term first: an ADC (analog-to-digital converter) is the input of the flight computer that turns a voltage into a number.
 
 :::example[A battery monitor and an igniter check]
-**(a)** A flight computer's ADC reads 0–3.3 V. Its 2S LiPo is 8.4 V when full. Choose a divider that maps 8.4 V to 3.0 V, leaving some headroom.
+**(a)** A flight computer's ADC reads 0–3.3 V. Its 2S LiPo (two cells in series) is 8.4 V when full. Choose a divider that maps 8.4 V to 3.0 V, leaving some headroom.
 
-**(b)** In the igniter continuity check from the opening, 3.3 V feeds a 10 kΩ sense resistor to the igniter channel, and a 100 kΩ pull-down and the igniter (about 2 Ω) both connect that node to ground. What does the ADC read with and without the igniter?
+**(b)** In the igniter continuity check from the opening, 3.3 V feeds a 10 kΩ sense resistor to the igniter channel, and a 100 kΩ [[pull-up-resistor|pull-down resistor]] and the igniter (about 2 Ω) both connect that node to ground. What does the ADC read with and without the igniter?
 
 ---
 
@@ -223,14 +223,14 @@ which to the ADC is zero. Nearly all of the 3.3 V is dropped across the sense re
 
 Take the igniter away and only the pull-down is left at the bottom, a 100 kΩ under a 10 kΩ:
 
-$$V = 3.3 \times \frac{100}{110} = 3.0\,\text{V}$$
+$$V = 3.3\,\text{V} \times \frac{100}{110} = 3.0\,\text{V}$$
 
 So a reading near 0 means "connected" and one near 3 V means "open".
 
 One number still has to be checked, and it's the one that matters for safety. The 0.33 mA has to stay far below the igniter's no-fire current, the largest current it's guaranteed not to fire on. For commercial electric matches that's typically hundreds of milliamps, but look it up in the datasheet of the igniter you're actually using.
 :::
 
-A thermistor, which you'll meet in this lesson's practice, is a resistor whose resistance changes with temperature. It goes in a divider as one of the two resistors.
+A thermistor, which you'll meet in this lesson's practice, is a resistor whose resistance changes with temperature. It goes in a divider as one of the two resistors. The position sensor on a valve is a [[potentiometer]], one strip of resistance with a sliding contact, and the contact is the junction of the divider.
 
 ```problem
 id: thermistor-divider
@@ -284,7 +284,7 @@ solution: |
 
 The divider formula, $V_{\text{out}} = V_{\text{in}}R_2/(R_1 + R_2)$, came with a condition: nothing draws current from the output. But we built the divider to connect something to it, so the condition is going to be broken, and we'd better find out by how much.
 
-Say the thing we connect is a resistance $R_L$ from the output to ground, the *load*. It runs between the same two nodes as $R_2$, so it's in parallel with $R_2$, and the bottom of the divider is no longer $R_2$ but $R_2 \parallel R_L$. That's smaller than $R_2$, and a smaller bottom resistor takes a smaller share of the input. The output falls. This is the [[loading-effect]], and you've already seen it happen, when closing S1 in the first simulator pulled the voltage across R2 down from 6.19 V to 5.40 V.
+Say the thing we connect is a resistance $R_L$ from the output to ground, the *load*. It runs between the same two nodes as $R_2$, so it's in parallel with $R_2$, and the bottom of the divider is no longer $R_2$ but $R_2 \parallel R_L$. That's smaller than $R_2$, and a smaller bottom resistor takes a smaller share of the input. The output falls. This is called [[loading-effect|loading]], and you've already seen it happen, when closing S1 in the first simulator pulled the voltage across R2 down from 6.19 V to 5.40 V.
 
 ::widget{name="circuit-lab" circuit="loaded-divider"}
 
@@ -310,7 +310,7 @@ $$V_{\text{out}} = V_{\text{in}}\,\frac{R_2\parallel R_L}{R_1 + R_2\parallel R_L
 
 Write out the parallel combination, $R_2\parallel R_L = R_2R_L/(R_2+R_L)$, and multiply the top and bottom of the big fraction by $R_2 + R_L$ to clear the small ones:
 
-$$V_{\text{out}} = V_{\text{in}}\,\frac{R_2R_L}{R_1(R_2 + R_L) + R_2R_L} = V_{\text{in}}\,\frac{R_2R_L}{R_1R_2 + R_1R_L + R_2R_L}$$
+$$\begin{aligned} V_{\text{out}} &= V_{\text{in}}\,\frac{R_2R_L}{R_1(R_2 + R_L) + R_2R_L} \\[6pt] &= V_{\text{in}}\,\frac{R_2R_L}{R_1R_2 + R_1R_L + R_2R_L} \end{aligned}$$
 
 That's correct and not very informative. We want to see the unloaded answer in it, so collect the two terms of the denominator that contain $R_L$, which makes it $R_L(R_1 + R_2) + R_1R_2$, and then divide top and bottom by $R_1 + R_2$. The top becomes $R_2R_L/(R_1+R_2)$. The bottom becomes $R_L + R_1R_2/(R_1+R_2)$, and that last piece is $R_1 \parallel R_2$. So
 
@@ -352,7 +352,7 @@ solution: |
 
   The load is in parallel with $R_2$, so the bottom of the divider is now $R_2 \parallel R_L = R_2R_L/(R_2 + R_L) = {{Rp:4}}\,\Omega$. Use that as the bottom resistor in the divider formula:
 
-  $$V_{\text{out}} = {{Vin}} \times \frac{ {{Rp:4}} }{ {{R1}} + {{Rp:4}} } = {{VL:3}}\,\text{V}$$
+  $$V_{\text{out}} = {{Vin}} \times \frac{ {{Rp:4}} }{ {{R1}} + {{Rp:4}} } \approx {{VL:3}}\,\text{V}$$
 ```
 
 ## What a divider is for
@@ -380,7 +380,7 @@ answer: err
 unit: "%"
 hints:
   - To the ADC, the divider looks like its unloaded voltage behind a resistance $R_1 \parallel R_2$.
-  - The reading is the unloaded value times $R_{in}/(R_{in} + R_1\parallel R_2)$. The error is what that factor falls short of 1 by.
+  - The reading is the unloaded value times $R_{in}/(R_{in} + R_1\parallel R_2)$. The error is how far that factor falls short of 1.
 solution: |
   The ADC is the load here. The divider's output resistance is $R_{\text{out}} = R_1 \parallel R_2 = {{Rout:4}}\,\Omega$, and with $R_{in}$ connected the output is the unloaded value times $R_{in}/(R_{in} + R_{\text{out}})$. The fraction it falls short by is 1 minus that factor, which is $R_{\text{out}}/(R_{in} + R_{\text{out}})$:
 

@@ -23,7 +23,7 @@ terms:
   - burn-time
   - delta-v-map
 notes: 'Vertical ascent: Δv_net = v_e ln(MR) - g t_b. LEO budget built to sum to the course-wide 9.4 km/s
-  (400 km, ISS-like 51.6° orbit from Florida: 7.67 + 1.6 + 0.15 + 0.25 - 0.29). No widget: the planned
+  (400 km, ISS-like 51.6° orbit from Florida: 7.67 + 1.6 + 0.15 + 0.25 - 0.28). No widget: the planned
   budget-stack widget was dropped in favor of the staging figure (batch limit of three figures); a static
   table does the job. Loss ranges hedged as "published estimates for vehicles from Saturn V to the Shuttle".'
 ---
@@ -86,6 +86,9 @@ derived:
   loss: 9.81 * tb
   net: ideal - loss
   psi: isp * (1 - 1 / ratio) / tb
+  ideal_whole: round(ideal, 0)
+  loss_whole: round(loss, 0)
+  net_whole: round(net, 0)
 require: psi > 1.2
 prompts:
   - |
@@ -98,13 +101,13 @@ hints:
   - Start with the ideal $\Delta v$ from the rocket equation, $v_e\ln(m_0/m_f)$, with $v_e = I_{sp}\,g_0$.
   - Gravity takes $g\,t_b$ off that.
 solution: |
-  First the ideal $\Delta v$, as if there were no gravity. The exhaust velocity is $v_e = I_{sp}\,g_0 = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}$, so the rocket equation gives $v_e \ln({{ratio}}) = {{ideal:4}}\,\text{m/s}$.
+  First the ideal $\Delta v$, as if there were no gravity. The exhaust velocity is $v_e = I_{sp}\,g_0$, so the rocket equation gives $v_e \ln(m_0/m_f) = {{isp}} \times 9.80665 \times \ln({{ratio}}) = {{ideal_whole}}\,\text{m/s}$.
 
-  Then what gravity takes during the burn, $g\,t_b = 9.81 \times {{tb}} = {{loss:4}}\,\text{m/s}$.
+  Then what gravity takes during the burn, $g\,t_b = 9.81 \times {{tb}} \approx {{loss_whole}}\,\text{m/s}$.
 
   The rocket started from rest, so its speed at burnout is the difference:
 
-  $$v_\text{burnout} = {{ideal:4}} - {{loss:4}} = {{net:4}}\,\text{m/s}$$
+  $$v_\text{burnout} = {{ideal_whole}} - {{loss_whole}} \approx {{net_whole}}\,\text{m/s}$$
 ```
 
 ```problem
@@ -115,7 +118,7 @@ cases:
   - {where: on the Moon, g: 1.62}
   - {where: on Mars, g: 3.71}
 params:
-  extra: {range: [0, 300], step: 50}
+  extra: {range: [50, 300], step: 50}
 derived:
   m0: 2000 + extra
   mf: 1200 + extra
@@ -137,7 +140,7 @@ solution: |
 
   The tanks are empty when $m = m_f$. Set $m_f = m_0\,e^{-gt/v_e}$, take the logarithm of both sides and solve for $t$:
 
-  $$t = \frac{v_e}{g}\ln\frac{m_0}{m_f} = \frac{250 \times 9.807}{ {{g}} } \ln\frac{ {{m0}} }{ {{mf}} } = {{t:4}}\,\text{s}$$
+  $$t = \frac{v_e}{g}\ln\frac{m_0}{m_f} = \frac{250 \times 9.80665}{ {{g}} } \ln\frac{ {{m0}} }{ {{mf}} } = {{t:4}}\,\text{s}$$
 
   This is gravity loss and nothing else. The whole ideal $\Delta v$, $v_e\ln(m_0/m_f)$, is spent standing still. On Earth, where $g = g_0$, the hover time is $I_{sp}\ln(m_0/m_f)$ in seconds, which is the reading of specific impulse as a time, made literal.
 ```
@@ -159,7 +162,7 @@ Now we can see what thrust does. Double it, and the same propellant is gone in h
 :::example[A Falcon 9 first stage, straight up]
 Take the first stage with the second stage and a $15\,\text{t}$ payload on top of it.
 
-| | |
+| Quantity | Value |
 |---|:--:|
 | Mass at liftoff, $m_0$ | about 563 t |
 | Mass at first-stage burnout, $m_f$ | about 152 t |
@@ -179,14 +182,14 @@ Now the burn time, from the formula we just built. The stage's $v_e/g_0$ is $2{,
 
 $$t_b = \frac{2{,}900}{9.81}\cdot\frac{1 - 1/3.70}{1.4} = 296 \times \frac{0.730}{1.4} \approx 154\,\text{s}$$
 
-The real stage burns for about 160 s, so the model is giving us a sensible figure.
+The real stage shuts down about two and a half minutes after liftoff, so the model is giving us a sensible figure.
 
 Gravity takes $g$ for each of those seconds, $g\,t_b \approx 9.81 \times 154 \approx 1{,}510\,\text{m/s}$.
 
 That leaves about $2{,}300\,\text{m/s}$ of the $3{,}800$. Flown straight up, the stage would hand 40% of its ideal $\Delta v$ to gravity.
 :::
 
-If thrust is the cure, why not fit enough engines for $\psi = 5$ and be done in a fifth of the time? There are three things against it. Engines have mass, and every kilogram of engine comes straight out of the payload. A lot of thrust also means a lot of speed while the rocket is still low in the atmosphere, which is where drag and the aerodynamic loads on the structure are at their worst. And the structure and the payload have to survive the acceleration. Launch vehicles settle on a liftoff thrust-to-weight ratio of about 1.2 to 1.5.
+If thrust is the cure, why not fit enough engines for $\psi = 5$ and be done in under a minute? There are three things against it. Engines have mass, and every kilogram of engine takes something off the payload. A lot of thrust also means a lot of speed while the rocket is still low in the atmosphere, which is where drag and the aerodynamic loads on the structure are at their worst. And the structure and the payload have to survive the acceleration. Launch vehicles settle on a liftoff thrust-to-weight ratio of about 1.2 to 1.5.
 
 ```problem
 id: gravity-loss-symbolic
@@ -223,7 +226,7 @@ prompts:
     A student wants to halve a launch vehicle's gravity loss by doubling the number of first-stage engines. In three or four sentences, say what that would cost.
 rubric:
   - Engines have mass, and extra dry mass on the first stage comes out of the payload
-  - Higher thrust means higher speed low in the atmosphere, hence more drag loss and higher aerodynamic loads (max-q)
+  - Higher thrust means higher speed low in the atmosphere, hence more drag loss and higher aerodynamic loads (Max-Q)
   - Higher acceleration loads the structure and payload, which then need to be stronger and heavier
   - (Bonus) The gravity saving shrinks as the trajectory flattens; most of the loss happens early, and the thrust-to-weight ratio rises anyway as propellant burns off
 solution: |
@@ -263,13 +266,13 @@ A large launch vehicle passes through its greatest dynamic pressure, called [[ma
 
 ---
 
-From [drag, lift and dynamic pressure](lesson:aero-forces), the drag force is the dynamic pressure times the drag coefficient times the frontal area:
+The drag force is the dynamic pressure times the drag coefficient times the frontal area ([drag, lift and dynamic pressure](lesson:aero-forces) explains why):
 
-$$D = q\,C_D A \approx 30{,}000 \times 0.5 \times 10.5 \approx 160\,\text{kN}$$
+$$D = q\,C_D A \approx 30{,}000 \times 0.5 \times 10.5 \approx 160{,}000\,\text{N} = 160\,\text{kN}$$
 
-But it's pushing on 400 t, and $160\,\text{kN}$ divided by $400{,}000\,\text{kg}$ is about $0.4\,\text{m/s}^2$, a twenty-fifth of gravity. And this is the worst moment of the flight. Even a whole minute at that deceleration would cost only about 25 m/s.
+But it's pushing on 400 t, and $160\,\text{kN}$ divided by $400{,}000\,\text{kg}$ is about $0.4\,\text{m/s}^2$, a twenty-fifth of gravity. And this is the worst moment of the flight. Even two whole minutes at that deceleration would cost only about 50 m/s, the low end of the range I gave.
 
-Two things keep it small. A launch vehicle is big, dense and slender, so it has a lot of mass behind each square meter of frontal area, which is what a high [[ballistic-coefficient]] means. And it climbs out of the thick air before it's going really fast.
+Two things keep it small. A launch vehicle is big, dense and slender, so it has a lot of mass behind each square meter of frontal area, which is what a high [[ballistic-coefficient]] means. (A smaller rocket has less, and loses more.) And it climbs out of the thick air before it's going really fast.
 :::
 
 The second small loss comes from pointing the engine. Suppose the thrust makes an angle $\alpha$ with the velocity. The thrust gives the vehicle an acceleration $F/m$, but only the part of it that lies along the velocity, $(F/m)\cos\alpha$, makes the vehicle go faster. The rest pushes sideways and turns the path. So in each short time $dt$ the vehicle gains $(F/m)(1 - \cos\alpha)\,dt$ less speed than it would have with the thrust lined up, and that shortfall, added up over the flight, is the [[steering-loss]]:
@@ -280,11 +283,11 @@ How bad is it? For a small angle, $1 - \cos\alpha \approx \alpha^2/2$ with $\alp
 
 ## The Earth's rotation and the budget
 
-Now the gain. The launch pad is already moving, because the Earth turns under it, once every sidereal day of 86,164 s. A point on the equator goes once round the Earth's circumference in that time, so it's moving east at
+Now the gain. The launch pad is already moving, because the Earth carries it around, once every sidereal day of 86,164 s. A point on the equator goes once around the Earth's circumference in that time, so it's moving east at
 
-$$v_\text{rot} = \frac{2\pi \times 6{,}378\,\text{km}}{86{,}164\,\text{s}} = 465\,\text{m/s}$$
+$$v_\text{rot} = \frac{2\pi \times 6{,}378\,\text{km}}{86{,}164\,\text{s}} = 0.465\,\text{km/s} = 465\,\text{m/s}$$
 
-A site at latitude $\phi$ goes round a smaller circle, of radius $R\cos\phi$, in the same time, so it moves at $465\cos\phi\,\text{m/s}$. A rocket launched due east has that speed before its engines light. From Cape Canaveral, at $28.5°$, it's $465 \times \cos 28.5° = 409\,\text{m/s}$, for nothing.
+A site at latitude $\phi$ goes around a smaller circle, of radius $R\cos\phi$, in the same time, so it moves at $465\cos\phi\,\text{m/s}$. A rocket launched due east has that speed before its engines light. From Cape Canaveral, at $28.5°$, it's $465 \times \cos 28.5° = 409\,\text{m/s}$, for nothing.
 
 It only helps if you're going east. A launch into a polar orbit heads north or south and gets nothing out of the rotation. A launch to the west, into a retrograde orbit, is worse off still: it first has to cancel the eastward speed it started with and then build up the whole orbital speed in the other direction.
 
@@ -292,14 +295,14 @@ We now have every item, and adding them to the orbital speed gives a [[delta-v-b
 
 | Item | Typical range (km/s) | 400 km, 51.6° orbit from Florida (km/s) |
 |---|:--:|:--:|
-| Orbital speed | n/a | 7.67 |
+| Orbital speed | ≈ 7.7 | 7.67 |
 | [Gravity loss](term:gravity-loss) | 1.2–1.6 | 1.60 |
 | [Drag loss](term:drag-loss) | 0.05–0.15 | 0.15 |
 | [Steering loss](term:steering-loss) | 0.05–0.35 | 0.25 |
-| Earth rotation | 0 to −0.46 | −0.29 |
+| Earth rotation | 0 to −0.46 | −0.28 |
 | **Total** | **≈ 8.5–9.8** | **≈ 9.4** |
 
-The orbit in the last column is roughly the International Space Station's. Why does it get only 0.29 km/s from the rotation when Florida has 0.41 to offer? Because an orbit tilted at 51.6° can't be reached by flying due east from there. The launch heads north-east, and only part of the pad's eastward speed lies along that direction.
+The orbit in the last column is roughly the International Space Station's. Why does it get only 0.28 km/s from the rotation when Florida has 0.41 to offer? Because an orbit tilted at 51.6° can't be reached by flying due east from there. The launch heads north-east, and only part of the pad's eastward speed lies along that direction.
 
 Don't read the entries as measurements. They're representative, and two vehicles flying to the same orbit can differ by a few hundred m/s. This course takes $9.4\,\text{km/s}$ to low Earth orbit as its standard figure, the 7.67 and the 1.7 we started with.
 
@@ -334,9 +337,9 @@ prompts:
     A launch site at {{site}} is at latitude ${{lat}}°$. How much $\Delta v$ does the Earth's rotation save on a launch due east? Take the speed of the surface at the equator as $465.1\,\text{m/s}$.
 answer: v
 unit: m/s
-hint: The site goes round a circle of radius $R\cos\phi$ once per sidereal day.
+hint: The site goes around a circle of radius $R\cos\phi$ once per sidereal day.
 solution: |
-  The site goes round the Earth's axis on a circle of radius $R\cos\phi$, in the same time the equator takes to go round a circle of radius $R$. So its speed is the equator's speed times $\cos\phi$:
+  The site goes around the Earth's axis on a circle of radius $R\cos\phi$, in the same time a point on the equator takes to go around a circle of radius $R$. So its speed is the equator's speed times $\cos\phi$:
 
   $$v = 465.1 \times \cos({{lat}}°) = {{v:4}}\,\text{m/s}$$
 ```
@@ -359,7 +362,7 @@ prompt: |
 answer: total
 unit: km/s
 hints:
-  - The orbital speed is $\sqrt{\mu/r}$, with $r = R_\oplus + z$ in meters.
+  - The orbital speed is $\sqrt{\mu/r}$, with $r = R_\oplus + h$ in meters, $h$ the altitude.
   - The Earth's rotation gives $465.1\cos\phi$ m/s, and that comes off the total.
 solution: |
   Start with the speed the orbit needs, $v_\text{circ} = \sqrt{\mu/r}$. The radius is measured from the Earth's center, $r = (6{,}371 + {{z}})\,\text{km}$, and it goes in as meters:
@@ -375,7 +378,7 @@ solution: |
 
 ## The Δv map
 
-Above low orbit the accounting gets much simpler. There's no air, and the burns are short compared with the time it takes to go round an orbit, so the losses nearly vanish and each maneuver has one well-defined cost. Write those costs in a table and you have a [[delta-v-map]]. Each row is one leg of a trip, and the cost of a route is the sum of its legs.
+Above low orbit the accounting gets much simpler. There's no air, and the burns are short compared with the time it takes to go around an orbit, so the losses nearly vanish and each maneuver has one well-defined cost. Write those costs in a table and you have a [[delta-v-map]]. Each row is one leg of a trip, and the cost of a route is the sum of its legs.
 
 | Leg | Δv (km/s, approximate) |
 |---|:--:|
@@ -388,7 +391,7 @@ Above low orbit the accounting gets much simpler. There's no air, and the burns 
 | LEO → trans-Mars injection | 3.6 |
 | Mars arrival → low Mars orbit (by engine) | 2.1 |
 
-::figure[The same costs drawn as a map. The climb to low orbit is shown as its budget, and three lines branch off from LEO. The cost of a trip is the length of its route along the lines.]{src="figures/delta-v-budgets-map.svg" alt="A delta-v map drawn like a transit map, with horizontal length in proportion to delta-v. The climb from the Earth's surface to low Earth orbit costs 9.4 kilometers per second: 7.67 of orbital speed plus 1.6 of gravity loss and 0.4 of drag and steering, less 0.29 from the Earth's rotation. From low orbit, three lines branch off: to geostationary transfer orbit, 2.4, then geostationary orbit, 1.8; to the Moon, 3.1, lunar orbit, about 0.85, and the lunar surface, about 1.9; and to Mars, 3.6, then low Mars orbit by engine, 2.1."}
+::figure[The same costs drawn as a map. The climb to low orbit is shown as its budget, and three lines branch off from LEO. The cost of a trip is the horizontal length of its route.]{src="figures/delta-v-budgets-map.svg" alt="A delta-v map drawn like a transit map, with horizontal length in proportion to delta-v. The climb from the Earth's surface to low Earth orbit costs 9.4 kilometers per second: 7.67 of orbital speed plus 1.6 of gravity loss and 0.4 of drag and steering, less 0.28 from the Earth's rotation. From low orbit, three lines branch off: to geostationary transfer orbit, 2.4, then geostationary orbit, 1.8; to the Moon, 3.1, lunar orbit, about 0.85, and the lunar surface, about 1.9; and to Mars, 3.6, then low Mars orbit by engine, 2.1."}
 
 Look at the lengths in the drawing. The first 9.4 km/s, from the ground to an orbit only 400 km overhead, is longer than any of the routes that go on from there, the one to the surface of the Moon included. I'm quoting the figures for space without deriving them. They come from the orbital mechanics of [impulsive maneuvers](lesson:orbital-maneuvers) and [interplanetary transfers](lesson:interplanetary), and they shift with the exact orbits and the dates.
 
@@ -424,11 +427,11 @@ hints:
   - The total $\Delta v$ is given with the route.
   - The propellant fraction is $1 - m_f/m_0 = 1 - e^{-\Delta v/v_e}$.
 solution: |
-  The exhaust velocity is $v_e = I_{sp}\,g_0 = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}$. The rocket equation, $\Delta v = v_e\ln(m_0/m_f)$, turned round to give the mass ratio, is
+  The exhaust velocity is $v_e = I_{sp}\,g_0$. The rocket equation, $\Delta v = v_e\ln(m_0/m_f)$, turned around to give the mass ratio, is
 
-  $$\frac{m_0}{m_f} = e^{ {{dv}}/{{ve:4}} } = {{ratio:4}}$$
+  $$\frac{m_0}{m_f} = e^{\Delta v/v_e} = e^{ {{dv}}/({{isp}} \times 9.80665) } = {{ratio}}$$
 
-  The spacecraft ends with $1/{{ratio:4}}$ of the mass it started with, and everything else was propellant, so the propellant fraction is $1 - 1/{{ratio:4}} = {{frac:3}}\,\%$ of the mass in LEO. That's on top of the 9.4 km/s already spent getting to LEO.
+  The spacecraft ends with $1/{{ratio}}$ of the mass it started with, and everything else was propellant, so the propellant is $1 - 1/{{ratio}} \approx {{frac:3}}\,\%$ of the mass in LEO. That's on top of the 9.4 km/s already spent getting to LEO.
 ```
 
 :::recap

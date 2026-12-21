@@ -8,9 +8,9 @@
   <circle cx="170" cy="175" r="110" class="thin c1"/>
   <circle cx="170" cy="175" r="50" class="thin c1"/>
   <line x1="170" y1="175" x2="170" y2="225" class="thin"/>
-  <text x="175" y="209" class="sym">ρ₁</text>
+  <text x="175" y="209" class="sym">ρ<tspan dy="3" font-size="10">1</tspan></text>
   <line x1="170" y1="175" x2="240.7" y2="259.3" class="thin"/>
-  <text x="226" y="237" class="sym">ρ₂</text>
+  <text x="226" y="237" class="sym">ρ<tspan dy="3" font-size="10">2</tspan></text>
   <circle cx="170" cy="175" r="2" class="solid"/>
   <line x1="76.0" y1="140.8" x2="264.0" y2="140.8" class="thin dash"/>
   <circle cx="76.0" cy="140.8" r="3.5" class="solid"/>
@@ -36,12 +36,12 @@
   <circle cx="405" cy="225" r="3.5" class="solid"/>
   <circle cx="555" cy="225" r="3.5" class="solid"/>
   <circle cx="480" cy="225" r="4" class="paper ink"/>
-  <text x="608" y="184" class="sym">Γ = ρ₂</text>
-  <text x="543" y="255" class="sym">Γ = ρ₁</text>
+  <text x="608" y="184" class="sym">Γ = ρ<tspan dy="3" font-size="10">2</tspan></text>
+  <text x="543" y="255" class="sym">Γ = ρ<tspan dy="3" font-size="10">1</tspan></text>
   <text x="474" y="318" text-anchor="end" class="quiet">apex: zero thrust</text>
-  <text x="438" y="272" text-anchor="end" class="t1">surface ‖<tspan font-style="italic">T</tspan>‖ = Γ:</text>
+  <text x="438" y="272" text-anchor="end" class="t1">surface ‖<tspan font-weight="700">T</tspan>‖ = Γ:</text>
   <text x="438" y="287" text-anchor="end" class="t1">what the engine can do</text>
   <line x1="404" y1="259" x2="398" y2="222" class="thin"/>
   <text x="670" y="104" text-anchor="end">midpoints now lie inside:</text>
-  <text x="670" y="119" text-anchor="end">the solid ‖<tspan font-style="italic">T</tspan>‖ ≤ Γ is convex</text>
+  <text x="670" y="119" text-anchor="end">the solid ‖<tspan font-weight="700">T</tspan>‖ ≤ Γ is convex</text>
 </svg>

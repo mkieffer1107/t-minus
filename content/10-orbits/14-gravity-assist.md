@@ -45,7 +45,7 @@ $$\mathbf v_\text{in} = \mathbf V_p + \mathbf v_{\infty,\text{in}}, \qquad \math
 
 Look at what that does. We take two $\mathbf v_\infty$ arrows of the same length, pointing different ways, and add each to the same $\mathbf V_p$, and the two sums can have very different lengths. Point $\mathbf v_\infty$ backward and it subtracts from the planet's speed; point it forward and it adds. The drawing of these sums is called the [[velocity-triangle]], and once you have it you have the whole analysis.
 
-::figure[The Jupiter flyby worked later in this lesson, seen two ways. In Jupiter's frame (left) the spacecraft leaves as fast as it came, turned through 115.9°. In the Sun's frame (right) the same two $\mathbf v_\infty$ vectors are added to Jupiter's velocity, and the speed rises from 7.4 to 16.3 km/s, a change of 9.6 km/s in velocity. The dotted circle holds every possible tip of the outgoing $\mathbf v_\infty$.]{src="figures/gravity-assist-two-frames.svg" alt="One flyby of Jupiter seen two ways. On the left, in Jupiter's frame, the spacecraft swings round behind the planet on a hyperbola, arriving and leaving at the same speed v-infinity, 5.64 kilometers per second; only its direction turns, by 115.9 degrees. On the right, in the Sun's frame, each velocity is Jupiter's orbital velocity, 13.06 kilometers per second, plus the v-infinity vector. Before the flyby v-infinity points backward and the spacecraft moves at 7.4 kilometers per second; after it, v-infinity points forward and up, and the spacecraft moves at 16.3. The change between the two v-infinity vectors closes the triangle. All the possible outgoing v-infinity vectors end on a circle around the tip of Jupiter's velocity."}
+::figure[The Jupiter flyby worked later in this lesson, seen two ways. In Jupiter's frame (left) the spacecraft leaves as fast as it came, turned through 115.9°. In the Sun's frame (right) the same two $\mathbf v_\infty$ vectors are added to Jupiter's velocity, and the speed rises from 7.4 to 16.3 km/s, a change of 9.6 km/s in velocity. The dotted circle holds every possible tip of the outgoing $\mathbf v_\infty$.]{src="figures/gravity-assist-two-frames.svg" alt="One flyby of Jupiter seen two ways. On the left, in Jupiter's frame, the spacecraft swings around behind the planet on a hyperbola, arriving and leaving at the same speed v-infinity, 5.64 kilometers per second; only its direction turns, by 115.9 degrees. On the right, in the Sun's frame, each velocity is Jupiter's orbital velocity, 13.06 kilometers per second, plus the v-infinity vector. Before the flyby v-infinity points backward and the spacecraft moves at 7.4 kilometers per second; after it, v-infinity points forward and up, and the spacecraft moves at 16.3. The change between the two v-infinity vectors closes the triangle. All the possible outgoing v-infinity vectors end on a circle around the tip of Jupiter's velocity."}
 
 Now subtract the two sums. $\mathbf V_p$ is in both, so it cancels, and the change in the spacecraft's heliocentric velocity is just the change in $\mathbf v_\infty$:
 
@@ -88,11 +88,11 @@ $$\cos\nu_\infty = -\frac{1}{e}$$
 
 and there $r$ runs off to infinity. Those are the directions of the two asymptotes, each at $\nu_\infty$ from the periapsis direction, one on either side. Far from the planet the spacecraft is moving along one asymptote coming in and along the other going out, so the angle between them is how far its direction of travel turned.
 
-How big is that angle? Seen from the planet, the two far ends of the path are $\nu_\infty$ either side of periapsis, so measured round through periapsis they're $2\nu_\infty$ apart, and since $\cos\nu_\infty$ is negative, $\nu_\infty$ is more than 90° and $2\nu_\infty$ is more than 180°. Now compare a path with no gravity at all, a straight line past the planet. Its two far ends are exactly 180° apart, in opposite directions. The hyperbola's ends are farther round than that, and the extra is how far the planet has bent the path, the angle marked $\delta$ in the figure:
+How big is that angle? Seen from the planet, the two far ends of the path are $\nu_\infty$ either side of periapsis, so measured around through periapsis they're $2\nu_\infty$ apart, and since $\cos\nu_\infty$ is negative, $\nu_\infty$ is more than 90° and $2\nu_\infty$ is more than 180°. Now compare a path with no gravity at all, a straight line past the planet. Its two far ends are exactly 180° apart, in opposite directions. The hyperbola's ends are farther around than that, and the extra is how far the planet has bent the path, the angle marked $\delta$ in the figure:
 
 $$\delta = 2\nu_\infty - 180°$$
 
-::figure[The flyby hyperbola in the planet's frame, drawn for the Jupiter example ($e = 1.18$). Each asymptote makes the angle $\nu_\infty$ with the periapsis direction, and the velocity turns through $\delta = 2\nu_\infty - 180°$.]{src="figures/gravity-assist-hyperbola.svg" alt="The hyperbolic path of a flyby, drawn in the planet's frame. The planet sits at the focus, and the path's closest point, the periapsis, is a distance r_p from it. Far away the path runs along two straight asymptotes, which cross beyond the periapsis. The spacecraft comes in along one asymptote at speed v-infinity and leaves along the other at the same speed. The angle between the incoming direction, extended, and the outgoing direction is the turning angle delta; each asymptote makes the angle nu-infinity with the periapsis direction, measured at the planet."}
+::figure[The flyby hyperbola in the planet's frame, drawn for the Jupiter example ($e = 1.18$). Each asymptote makes the angle $\nu_\infty$ with the periapsis direction, and the velocity turns through $\delta = 2\nu_\infty - 180°$.]{src="figures/gravity-assist-hyperbola.svg" alt="The hyperbolic path of a flyby, drawn in the planet's frame. The planet sits at the focus, and the path comes closest to it at the periapsis, one periapsis radius away. Far away the path runs along two straight asymptotes, which cross beyond the periapsis. The spacecraft comes in along one asymptote at speed v-infinity and leaves along the other at the same speed. The angle between the incoming direction, extended, and the outgoing direction is the turning angle delta; each asymptote makes the angle nu-infinity with the periapsis direction, measured at the planet."}
 
 That gives $\delta$ in terms of $e$, but $e$ isn't something a navigator picks. What they pick is how fast to arrive and how close to pass. So we want to trade $e$ for those two.
 
@@ -147,20 +147,20 @@ derived:
   delta: 2 * asind(1 / e)
 prompts:
   - |
-    A probe flies past {{planet}} ($\mu = {{mu}}\,\text{km}^3/\text{s}^2$, radius ${{R}}\,\text{km}$) with $v_\infty = {{vinf}}\,\text{km/s}$, passing ${{z}}\,\text{km}$ above the surface at closest approach. Through what angle, in degrees, is its velocity relative to the planet turned?
+    A probe flies past {{planet}} ($\mu = {{mu}}\,\text{km}^3/\text{s}^2$, equatorial radius ${{R}}\,\text{km}$) with $v_\infty = {{vinf}}\,\text{km/s}$, passing ${{z}}\,\text{km}$ above the surface at closest approach. Through what angle, in degrees, is its velocity relative to the planet turned?
   - |
-    Find the turning angle, in degrees, of a flyby of {{planet}} with $v_\infty = {{vinf}}\,\text{km/s}$ and a closest approach ${{z}}\,\text{km}$ above the surface. The planet has radius ${{R}}\,\text{km}$ and $\mu = {{mu}}\,\text{km}^3/\text{s}^2$.
+    Find the turning angle, in degrees, of a flyby of {{planet}} with $v_\infty = {{vinf}}\,\text{km/s}$ and a closest approach ${{z}}\,\text{km}$ above the surface. The planet has equatorial radius ${{R}}\,\text{km}$ and $\mu = {{mu}}\,\text{km}^3/\text{s}^2$.
 answer: delta
 unit: °
 hint: The periapsis radius is measured from the planet's center, not from its surface.
 solution: |
   First the periapsis radius, which counts from the center: $r_p = {{R}} + {{z}} = {{rp}}\,\text{km}$. That gives the eccentricity of the flyby hyperbola,
 
-  $$e = 1 + \frac{r_p v_\infty^2}{\mu} = 1 + \frac{ {{rp}} \times {{vinf}}^2}{ {{mu}} } = {{e:4}}$$
+  $$e = 1 + \frac{r_p v_\infty^2}{\mu} = 1 + \frac{ {{rp}} \times {{vinf}}^2}{ {{mu}} } = {{e:5}}$$
 
   and since $\sin(\delta/2) = 1/e$,
 
-  $$\delta = 2\arcsin\frac{1}{e} = {{delta:3}}°$$
+  $$\delta = 2\arcsin\frac{1}{e} \approx {{delta:3}}°$$
 ```
 
 ```problem
@@ -179,7 +179,7 @@ derived:
   z: rp - R
 require: z > 200 && rp < 1e7
 prompt: |
-  A mission plan calls for a flyby of {{planet}} ($\mu = {{mu}}\,\text{km}^3/\text{s}^2$, radius ${{R}}\,\text{km}$) that turns $v_\infty = {{vinf}}\,\text{km/s}$ through ${{delta}}°$. At what altitude above the surface, in km, must the spacecraft pass?
+  A mission plan calls for a flyby of {{planet}} ($\mu = {{mu}}\,\text{km}^3/\text{s}^2$, equatorial radius ${{R}}\,\text{km}$) that turns $v_\infty = {{vinf}}\,\text{km/s}$ through ${{delta}}°$. At what altitude above the surface, in km, must the spacecraft pass?
 answer: z
 unit: km
 hints:
@@ -191,9 +191,9 @@ solution: |
 
   Then $e = 1 + r_p v_\infty^2/\mu$, solved for $r_p$, gives the periapsis radius:
 
-  $$r_p = \frac{(e - 1)\,\mu}{v_\infty^2} = \frac{ {{e:4}} - 1}{ {{vinf}}^2} \times {{mu}} = {{rp:5}}\,\text{km}$$
+  $$r_p = \frac{(e - 1)\,\mu}{v_\infty^2} = \left(\frac{1}{\sin({{delta}}°/2)} - 1\right) \times \frac{ {{mu}} }{ {{vinf}}^2} = {{rp:5}}\,\text{km}$$
 
-  That's measured from the center, so the altitude is $r_p - R = {{z:4}}\,\text{km}$. Navigators have to hit this aim point to within a few kilometers, because missing it changes the outgoing direction.
+  That's measured from the center, so the altitude is $r_p - R \approx {{z:4}}\,\text{km}$. Navigators have to hit this aim point to within a few kilometers, because missing it changes the outgoing direction.
 ```
 
 ## The velocity triangle in numbers
@@ -240,14 +240,14 @@ derived:
   e: 1 + rp * vinf^2 / mu
   dv: 2 * vinf / e
 prompt: |
-  A spacecraft passes {{planet}} ($\mu = {{mu}}\,\text{km}^3/\text{s}^2$, radius ${{R}}\,\text{km}$) at ${{z}}\,\text{km}$ altitude with $v_\infty = {{vinf}}\,\text{km/s}$. What is the magnitude of the change in its heliocentric velocity, in km/s?
+  A spacecraft passes {{planet}} ($\mu = {{mu}}\,\text{km}^3/\text{s}^2$, equatorial radius ${{R}}\,\text{km}$) at ${{z}}\,\text{km}$ altitude with $v_\infty = {{vinf}}\,\text{km/s}$. What is the magnitude of the change in its heliocentric velocity, in km/s?
 answer: dv
 unit: km/s
 hint: The planet doesn't change the size of $v_\infty$, only its direction. The velocity change is the base of an isosceles triangle whose two equal sides are $v_\infty$ and whose apex angle is $\delta$.
 solution: |
-  The eccentricity comes from the periapsis radius, counted from the center: $e = 1 + ({{R}} + {{z}}) \times {{vinf}}^2 / {{mu}} = {{e:4}}$, and $\sin(\delta/2) = 1/e$. We don't even need $\delta$ itself, because the velocity change only wants its half-angle sine:
+  The eccentricity comes from the periapsis radius, counted from the center: $e = 1 + \frac{({{R}} + {{z}}) \times {{vinf}}^2}{ {{mu}} } = {{e:5}}$, and $\sin(\delta/2) = 1/e$. We don't even need $\delta$ itself, because the velocity change only wants its half-angle sine:
 
-  $$|\Delta\mathbf v| = 2v_\infty\sin\frac{\delta}{2} = \frac{2 \times {{vinf}}}{ {{e:4}} } = {{dv:3}}\,\text{km/s}$$
+  $$|\Delta\mathbf v| = 2v_\infty\sin\frac{\delta}{2} = \frac{2 \times {{vinf}}}{ {{e:5}} } = {{dv:3}}\,\text{km/s}$$
 
   Getting the same velocity change from a rocket engine would take a large fraction of the spacecraft's mass in propellant.
 ```
@@ -274,13 +274,13 @@ hints:
   - Find the turning angle $\delta$ first.
   - After the flyby $\mathbf v_\infty$ makes an angle $180° - \delta$ with $\mathbf V_J$. Add the two vectors with the law of cosines.
 solution: |
-  Start with how far Jupiter turns the path. The eccentricity is $e = 1 + {{rp}} \times {{vinf}}^2/1.267\times10^8 = {{e:4}}$, so $\delta = 2\arcsin(1/e) = {{delta:4}}°$.
+  Start with how far Jupiter turns the path. The eccentricity is $e = 1 + \frac{ {{rp}} \times {{vinf}}^2}{1.267\times10^8} = {{e:5}}$, so $\delta = 2\arcsin(1/e) \approx {{delta:.1f}}°$.
 
-  The incoming $\mathbf v_\infty$ pointed straight back, at 180° from $\mathbf V_J$, and it has been swung forward by $\delta$, so the outgoing one makes an angle of ${{ang:4}}°$ with $\mathbf V_J$. Adding the two with the law of cosines:
+  The incoming $\mathbf v_\infty$ pointed straight back, at 180° from $\mathbf V_J$, and it has been swung forward by $\delta$, so the outgoing one makes an angle of $180° - {{delta:.1f}}° = {{ang:.1f}}°$ with $\mathbf V_J$. Adding the two with the law of cosines:
 
-  $$v_\text{out} = \sqrt{V_J^2 + v_\infty^2 + 2V_J v_\infty\cos {{ang:4}}°} = {{vout:4}}\,\text{km/s}$$
+  $$v_\text{out} = \sqrt{V_J^2 + v_\infty^2 + 2V_J v_\infty\cos {{ang:.1f}}°} \approx {{vout:3}}\,\text{km/s}$$
 
-  Compare that with the speed before the flyby, $13.06 - {{vinf}} = {{vin:4}}\,\text{km/s}$.
+  Compare that with the speed before the flyby, $13.06 - {{vinf}} = {{vin}}\,\text{km/s}$.
 ```
 
 ```problem

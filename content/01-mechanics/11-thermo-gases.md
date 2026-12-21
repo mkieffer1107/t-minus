@@ -25,7 +25,7 @@ notes: Stress the specific gas constant R = R_u / M (per kg); molecular weight w
 
 Here are two rocket engines whose combustion chambers run at about the same temperature.
 
-| Burns | Chamber temperature | Exhaust speed (vacuum) |
+| Burns | Chamber | Exhaust speed (vacuum) |
 |:--|:--:|:--:|
 | kerosene and oxygen | about $3{,}500\,\text{K}$ | about $3.4\,\text{km/s}$ |
 | hydrogen and oxygen | about $3{,}500\,\text{K}$ | about $4.4\,\text{km/s}$ |
@@ -40,7 +40,7 @@ You know the [[ideal-gas-law]] from chemistry in this form:
 
 $$pV = n\,R_u\,T$$
 
-Here $n$ is the number of moles and $R_u = 8.314\,\text{J/(mol·K)}$ is the universal gas constant. It holds well for a gas at moderate pressure, far from condensing, which covers most of the gases in this course. Two cautions: the temperature has to be absolute, in kelvin, and so does the pressure, absolute and not gauge, as [the fluids lesson](lesson:fluids) warned.
+Here $n$ is the number of moles and $R_u = 8.314\,\text{J/(mol·K)}$ is the universal gas constant. The law holds well for a gas at moderate pressure, far from condensing, which covers most of the gases in this course. Two cautions: the temperature has to be absolute, in kelvin, and so does the pressure, absolute and not gauge, as [the fluids lesson](lesson:fluids) warned.
 
 Engineers count kilograms, though, not moles, so let's rewrite the law in kilograms. The mass of $n$ moles is $m = nM$, where $M$ is the molar mass in kg/mol. (Tables give it in g/mol, so nitrogen's $28.01\,\text{g/mol}$ is $0.02801\,\text{kg/mol}$, and that factor of a thousand is easy to forget.) Put $n = m/M$ into the law:
 
@@ -65,7 +65,7 @@ The quantity $R$ is the [[specific-gas-constant]], in J/(kg·K). Unlike $R_u$, i
 | Methane | 16.04 | 518 |
 | Water vapor | 18.02 | 461 |
 | Nitrogen | 28.01 | 297 |
-| Air | 28.97 | 287 |
+| Air | 28.96 | 287 |
 | Oxygen | 32.00 | 260 |
 | Carbon dioxide | 44.01 | 189 |
 
@@ -73,7 +73,7 @@ Check one line: for nitrogen, $8.314/0.02801 = 296.8$, which rounds to the 297 i
 
 Turn $p = \rho R T$ around to $\rho = p/(RT)$ and you can see what a big $R$ means: at the same pressure and temperature, the gas is thin. A kilogram of hydrogen takes up $4{,}124/297 \approx 14$ times the room of a kilogram of nitrogen.
 
-Rocket exhaust is a mixture of gases, and for a mixture what counts is the *average* molar mass. For hydrocarbon fuels burned with oxygen it's roughly 20–25 g/mol, and for hydrogen with oxygen roughly 10–14 g/mol. They shift with the mixture ratio and the temperature, so I'd take them only as indications. In the table, kerosene exhaust lands near water vapor and nitrogen, and hydrogen exhaust lands between helium and methane, with an $R$ about twice as big. By the end of the lesson we'll see that this accounts for most of the advantage of hydrogen engines.
+Rocket exhaust is a mixture of gases, and for a mixture what counts is the *average* molar mass. For hydrocarbon fuels burned with oxygen it's roughly 20–25 g/mol, and for hydrogen with oxygen roughly 10–14 g/mol. They shift with the mixture ratio and the temperature, so I'd take them only as indications. In the table, kerosene exhaust lands near water vapor and nitrogen, and hydrogen exhaust lands between helium and methane, with an $R$ about twice as big. By the end of the lesson we'll see that this accounts for the advantage of hydrogen engines.
 
 :::example[A helium pressurant bottle]
 Propellant tanks are commonly pressurized with helium, which is stored at a few hundred bar in a separate bottle and let into the tanks as the propellant drains. How much helium does a $0.10\,\text{m}^3$ bottle hold at $300\,\text{bar}$ and $300\,\text{K}$?
@@ -84,7 +84,7 @@ We want a mass, so solve $pV = mRT$ for $m$, with everything in SI: $300\,\text{
 
 $$m = \frac{pV}{RT} = \frac{(3.0\times10^7)(0.10)}{(2{,}077)(300)} = 4.8\,\text{kg}$$
 
-Under five kilograms in a hundred-liter bottle. That lightness (small $M$, large $R$, so each kilogram fills a lot of tank) is the first reason helium makes a good pressurant. The second is that it neither dissolves in nor reacts with cryogenic propellants.
+Under five kilograms in a hundred-liter bottle. That lightness (small $M$, large $R$, so each kilogram fills a lot of tank) is the first reason helium makes a good pressurant. The second is that it hardly dissolves in cryogenic propellants and doesn't react with them.
 
 I should admit that at $300\,\text{bar}$ the ideal gas law is good only to roughly $15\%$, because the molecules are squeezed close enough to take up a noticeable fraction of the volume. And as the bottle empties, the gas left inside *cools* as it expands; we'll see why with [adiabatic processes](lesson:thermo-processes).
 :::
@@ -109,7 +109,7 @@ hint: The molar mass has to be in kilograms per mole, so divide the grams by a t
 solution: |
   Divide the universal gas constant by the molar mass, with the molar mass in kg/mol:
 
-  $$R = \frac{R_u}{M} = \frac{8.314}{ {{M}}\times10^{-3} } = {{R:4}}\,\text{J/(kg·K)}$$
+  $$R = \frac{R_u}{M} = \frac{8.314}{ {{M}}\times10^{-3} } \approx {{R:4}}\,\text{J/(kg·K)}$$
 ```
 
 ```problem
@@ -133,7 +133,7 @@ unit: kg
 solution: |
   First the gas's own constant: $R = R_u/M = {{R:4}}\,\text{J/(kg·K)}$. Then solve $pV = mRT$ for the mass, with the pressure in pascals (bar times $10^5$):
 
-  $$m = \frac{pV}{RT} = \frac{({{p}}\times10^5)({{V}})}{({{R:4}})({{T}})} = {{m:3}}\,\text{kg}$$
+  $$m = \frac{pV}{RT} = \frac{({{p}}\times10^5)({{V}})}{({{R:4}})({{T}})} \approx {{m:3}}\,\text{kg}$$
 ```
 
 ## Heat, work and the first law
@@ -203,9 +203,9 @@ hints:
     The walls of a rigid vessel don't move, so the gas does no work and all the heat goes into internal energy: $Q = m c_v \Delta T$.
   - Get $c_v$ from $R/(\gamma-1)$, with $R = R_u/M$.
 solution: |
-  No work is done in a rigid vessel, so $Q = m\,c_v\,\Delta T$, and we get $c_v$ from the gas constant and $\gamma$: $R = R_u/M = {{R:4}}\,\text{J/(kg·K)}$, so $c_v = R/(\gamma-1) = {{cv:4}}\,\text{J/(kg·K)}$. Then
+  No work is done in a rigid vessel, so $Q = m\,c_v\,\Delta T$, and we get $c_v$ from the gas constant and $\gamma$: $R = R_u/M = {{R:4}}\,\text{J/(kg·K)}$, so $c_v = R/(\gamma-1) \approx {{cv:4}}\,\text{J/(kg·K)}$. Then
 
-  $$Q = m\,c_v\,\Delta T = ({{m}})({{cv:4}})({{dT}}) = {{Q:4}}\,\text{kJ}$$
+  $$Q = m\,c_v\,\Delta T = ({{m}})({{cv:4}})({{dT}})\,\text{J} \approx {{Q:4}}\,\text{kJ}$$
 ```
 
 ```problem
@@ -248,7 +248,7 @@ Helium has $\gamma = 5/3$ and $R = 2{,}077\,\text{J/(kg·K)}$. What is its $c_p$
 
 From $c_p = \gamma R/(\gamma-1) = (5/3)(2{,}077)/(2/3) = 5{,}193\,\text{J/(kg·K)}$, a rise of $100\,\text{K}$ takes about $0.52\,\text{MJ/kg}$, roughly five times what air needs ($0.10\,\text{MJ/kg}$).
 
-Most of that is just counting particles. A kilogram of helium has about seven times as many particles in it as a kilogram of air ($28.97/4.003 \approx 7.2$). Each helium atom actually takes *less* energy per kelvin at constant pressure than a molecule of air does, $\tfrac52 k_B$ against $\tfrac72 k_B$, which pulls the factor of seven down to about five. Per mole, the two differ only by that factor of $7/5$. Per kilogram, light gases soak up far more energy for each kelvin.
+Most of that is just counting particles. A kilogram of helium has about seven times as many particles in it as a kilogram of air ($28.96/4.003 \approx 7.2$). Each helium atom actually takes *less* energy per kelvin at constant pressure than a molecule of air does, $\tfrac52 k_B$ against $\tfrac72 k_B$, which pulls the factor of seven down to about five. Per mole, the two differ only by that factor of $7/5$. Per kilogram, light gases soak up far more energy for each kelvin.
 :::
 
 ## Enthalpy: the energy of a flowing gas
@@ -257,7 +257,7 @@ In a closed vessel the energy per kilogram of gas is $u = c_v T$. A rocket engin
 
 Draw a fixed boundary around part of the flow, a [[control-volume|control volume]], and follow one kilogram as it crosses into it. It brings its internal energy $u$. But it doesn't drift in on its own: the gas behind it has to push it in, at pressure $p$. How much work is that? A kilogram of gas has a volume of $1/\rho$ cubic meters, so the pressure behind it has to sweep out a volume $1/\rho$ to shove it across the boundary, and pressure times swept volume is work, just as with the piston:
 
-$$\text{work done pushing one kilogram in} = p \times \frac{1}{\rho} = \frac{p}{\rho}$$
+$$\text{work to push it in} = p \times \frac{1}{\rho} = \frac{p}{\rho}$$
 
 This is the [flow work](lesson:fluids), the same pressure-times-volume work that pushed the slugs along in the derivation of Bernoulli's equation. So the energy that really crosses the boundary with each kilogram is its internal energy plus the work done getting it there, $u + p/\rho$. The figure shows the bookkeeping.
 
@@ -265,7 +265,7 @@ This is the [flow work](lesson:fluids), the same pressure-times-volume work that
 
 For an ideal gas this sum comes out neatly. The internal energy is $c_v T$, and the gas law $p = \rho R T$ says $p/\rho$ is just $RT$. So
 
-$$h = u + \frac{p}{\rho} = c_v T + R T = (c_v + R)\,T = c_p T$$
+$$h = u + \frac{p}{\rho} = c_v T + R T = (c_v + R)T = c_p T$$
 
 using $c_p = c_v + R$, which we got from the piston. That's the [[enthalpy]] per unit mass (strictly the *specific* enthalpy, in J/kg). It's the energy to keep track of whenever gas crosses a boundary, whether it's going through a turbine, a combustion chamber or a nozzle. And now you can see what the extra $R$ in $c_p$ was doing all along: it's the push.
 
@@ -275,11 +275,11 @@ $$h + \tfrac12 v^2 = \text{constant}$$
 
 (Strictly there's a gravity term as well, but over the length of an engine it's far too small to matter.) So as the gas speeds up through the nozzle, its enthalpy has to fall to pay for it. The [next lesson](lesson:thermo-processes) turns that into a formula for the exhaust speed. The picture I'd carry forward is that **$c_p T$ is the energy per kilogram that the hot gas has available to turn into directed motion**.
 
-Let's put in numbers that look like a real engine. Take combustion gas with $M = 22\,\text{g/mol}$ and $\gamma = 1.2$ at $3{,}500\,\text{K}$. Its gas constant is $R = 8.314/0.022 = 378\,\text{J/(kg·K)}$, which makes $c_p = \gamma R/(\gamma - 1) = 1.2 \times 378/0.2 = 2{,}268\,\text{J/(kg·K)}$, and so $h = c_p T = 2{,}268 \times 3{,}500 = 7.9\,\text{MJ/kg}$.
+Let's put in numbers that look like a real engine. Take combustion gas with $M = 22\,\text{g/mol}$ and $\gamma = 1.2$ at $3{,}500\,\text{K}$. Its gas constant is $R = 8.314/0.022 = 378\,\text{J/(kg·K)}$, which makes $c_p = \gamma R/(\gamma - 1) = 1.2 \times 378/0.2 = 2{,}268\,\text{J/(kg·K)}$, and so $h = c_p T = 2{,}268 \times 3{,}500\,\text{J/kg} = 7.9\,\text{MJ/kg}$.
 
 For comparison, burning kerosene or methane with oxygen releases about $10\,\text{MJ/kg}$ (the [specific impulse](lesson:specific-impulse) lesson quotes that figure), so most of that energy sits in the gas in this form. How fast could it go? If every bit of $h$ became kinetic energy, then $\tfrac12 v^2 = h$, and
 
-$$v = \sqrt{2h} = \sqrt{2 \times 7.9\times10^6} \approx 4\,\text{km/s}$$
+$$v = \sqrt{2h} = \sqrt{2 \times 7.9\times10^6}\,\text{m/s} \approx 4\,\text{km/s}$$
 
 That's an upper bound, and real engines fall somewhat short of it, for reasons the next lesson explains. The kerosene engine at the top managed 3.4 km/s, under the bound, as it has to be.
 
@@ -310,11 +310,11 @@ prompt: |
 answer: h
 unit: MJ/kg
 solution: |
-  We need $c_p$, and we build it from the molar mass and $\gamma$. First $R = R_u/M = {{R:4}}\,\text{J/(kg·K)}$, then $c_p = \gamma R/(\gamma - 1) = {{cp:4}}\,\text{J/(kg·K)}$, so
+  We need $c_p$, and we build it from the molar mass and $\gamma$. First $R = R_u/M = {{R:4}}\,\text{J/(kg·K)}$, then $c_p = \gamma R/(\gamma - 1) \approx {{cp:4}}\,\text{J/(kg·K)}$, so
 
-  $$h = c_p T = ({{cp:4}})({{T}}) = {{h:3}}\,\text{MJ/kg}$$
+  $$h = c_p T = ({{cp:4}})({{T}})\,\text{J/kg} \approx {{h:3}}\,\text{MJ/kg}$$
 
-  If all of it became kinetic energy, $\tfrac12 v^2 = h$, the exhaust would leave at $\sqrt{2h} = {{vmax:3}}\,\text{km/s}$. No real engine gets all of it, so that's an upper limit on the exhaust speed.
+  If all of it became kinetic energy, $\tfrac12 v^2 = h$, the exhaust would leave at $\sqrt{2h} \approx {{vmax:2}}\,\text{km/s}$. No real engine gets all of it, so that's an upper limit on the exhaust speed.
 ```
 
 ```problem
@@ -333,9 +333,9 @@ unit: g/mol
 hints:
   - Turn $c_p = \gamma R/(\gamma - 1)$ around to get $R$, then use $R = R_u/M$.
 solution: |
-  Multiply $c_p = \gamma R/(\gamma - 1)$ by $(\gamma - 1)/\gamma$ to get the gas constant: $R = c_p(\gamma - 1)/\gamma = ({{cp}})({{gam}} - 1)/{{gam}} = {{R:4}}\,\text{J/(kg·K)}$. Then $R = R_u/M$ solved for the molar mass gives
+  Multiply $c_p = \gamma R/(\gamma - 1)$ by $(\gamma - 1)/\gamma$ to get the gas constant: $R = c_p(\gamma - 1)/\gamma = ({{cp}})({{gam}} - 1)/{{gam}} = {{R}}\,\text{J/(kg·K)}$. Then $R = R_u/M$ solved for the molar mass gives
 
-  $$M = \frac{R_u}{R} = \frac{8.314}{ {{R:4}} } = {{M:3}}\times10^{-3}\,\text{kg/mol} = {{M:3}}\,\text{g/mol}$$
+  $$M = \frac{R_u}{R} = \frac{8.314}{ {{R}} } = {{M:3}}\times10^{-3}\,\text{kg/mol} = {{M:3}}\,\text{g/mol}$$
 ```
 
 ```problem
@@ -350,7 +350,7 @@ rubric:
   - The exhaust speed scales as $\sqrt{h}$, and therefore as $\sqrt{T/M}$
   - A factor of about $\sqrt{22/12} \approx 1.35$ in favor of the lighter gas
 solution: |
-  With $T$ and $\gamma$ the same, $h = c_p T \propto 1/M$, so each kilogram of the lighter exhaust carries $22/12 \approx 1.8$ times as much energy. If the exhaust speed follows from that energy, $v \propto \sqrt{h} \propto 1/\sqrt{M}$, and the 12 g/mol engine exhausts about $\sqrt{22/12} \approx 1.35$ times faster. (Real hydrogen engines gain somewhat less than that, because their $\gamma$ and temperature differ as well.)
+  With $T$ and $\gamma$ the same, $h = c_p T \propto 1/M$, so each kilogram of the lighter exhaust carries $22/12 \approx 1.8$ times as much energy. If the exhaust speed follows from that energy, $v \propto \sqrt{h} \propto 1/\sqrt{M}$, and the 12 g/mol engine exhausts about $\sqrt{22/12} \approx 1.35$ times as fast. (Real hydrogen engines gain somewhat less than that, because their $\gamma$ and temperature differ as well.)
 ```
 
 :::recap

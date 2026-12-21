@@ -25,8 +25,8 @@
   <line x1="258" y1="300" x2="367.8" y2="300" class="faint"/>
   <text x="369.8" y="205.35" class="sym t2">L cos φ</text>
   <text x="470" y="60" class="tag">seen from the hand</text>
-  <text x="470" y="84" class="quiet">gravity's arm tips it over</text>
-  <text x="470" y="100" class="quiet">the inertial force's arm</text>
+  <text x="470" y="84" class="quiet">gravity tips it over,</text>
+  <text x="470" y="100" class="quiet">the inertial force</text>
   <text x="470" y="116" class="quiet">tips it back</text>
 
 </svg>

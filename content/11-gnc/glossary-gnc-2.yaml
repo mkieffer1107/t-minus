@@ -175,7 +175,7 @@
   term: tower catch
   kind: term
   short: |
-    Recovering a booster by having arms on the launch tower grab it as it hovers beside the tower at the end of its landing burn, so that the booster needs no landing legs. It was first done with the Super Heavy booster in October 2024.
+    Recovering a stage by having arms on the launch tower grab it as it hovers beside the tower at the end of its landing burn, so that it needs no landing legs. It was first done with the Super Heavy booster in October 2024, and with a Starship upper stage coming back from orbit in November 2026.
   see: [return-to-launch-site, landing-burn]
 
 # ── entry-guidance ────────────────────────────────────────────────

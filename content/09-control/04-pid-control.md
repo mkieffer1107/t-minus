@@ -50,13 +50,13 @@ Put the three together and you have the [[pid-controller]]. The [[laplace-transf
 
 $$u(t) = K_p\,e(t) + K_i\int_0^t e\,dt' + K_d\,\frac{de}{dt} \qquad\Longleftrightarrow\qquad C(s) = K_p + \frac{K_i}{s} + K_d\,s$$
 
-Each term behaves like a piece of hardware, and I'd keep the pictures in mind.
+Each term behaves like something familiar, and I'd keep the pictures in mind.
 
 The proportional term is a spring. The [[proportional-gain]] $K_p$ pulls the output toward the setpoint in proportion to the distance, so a stiffer spring gives a quicker response and, on its own, more oscillation.
 
 The derivative term is a damper, like a car's shock absorber. [[derivative-action]] pushes against the *rate* of change of the error, so it resists motion and soaks up oscillation. It also anticipates: a large $\dot e$ means the error is about to change, and the D term acts before it does.
 
-The integral term is a patient accountant. [[integral-action]] keeps a running total of past error and pushes a little harder each second until the account balances at zero. It's slow, but it keeps at it, and that persistence removes [[steady-state-error]].
+The integral term is a patient accountant. [[integral-action]] keeps a running total of past error and pushes a little harder each second until there's no error left to add. It's slow, but it keeps at it, and that persistence removes [[steady-state-error]].
 
 For the rocket, $e$ is a pitch error and $u$ a gimbal angle, both angles, so $K_p$ has no units, $K_d$ is in seconds (it turns degrees per second into degrees), and $K_i$ in $\text{s}^{-1}$ (it turns degree-seconds into degrees).
 
@@ -94,7 +94,7 @@ $$\ddot\theta = -\mu_c K_p\,\theta - \mu_c K_d\,\dot\theta$$
 
 That's a mass on a spring with a damper, $m\ddot x = -kx - c\dot x$, divided through by $m$, with $\mu_c K_p$ as the spring constant per unit mass, $k/m$, and $\mu_c K_d$ as the damping per unit mass, $c/m$. The figure sets the two side by side. From [second-order differential equations](lesson:second-order-odes) we know what such a system does: it rings at $\omega_n = \sqrt{k/m}$, and it's damped according to $c/m = 2\zeta\omega_n$.
 
-::figure[PD control of a double integrator is a mass on a spring and damper. The proportional gain sets the stiffness of the spring and the derivative gain the strength of the damper; the setpoint is the spring's rest position.]{src="figures/pid-control-spring-damper.svg" alt="A block standing for the rocket's pitch rests on the ground, displaced to the right of a dashed line marking the setpoint by an error theta. A spring labeled mu_c K_p and a damper labeled mu_c K_d connect it to a wall on the left. To the right, the closed-loop equation theta double-dot equals minus mu_c K_p theta minus mu_c K_d theta-dot is set beside the equation of a mass on a spring and damper, x double-dot equals minus k over m x minus c over m x-dot."}
+::figure[PD control of a double integrator is a mass on a spring and damper. The proportional gain sets the stiffness of the spring and the derivative gain the strength of the damper; the setpoint is the spring's rest position.]{src="figures/pid-control-spring-damper.svg" alt="A block standing for the rocket's pitch rests on the ground, displaced to the right of a dashed line marking the setpoint by an error theta. A spring and a damper connect it to a wall on the left. The spring is labeled with the control effectiveness times the proportional gain, the damper with the control effectiveness times the derivative gain. To the right, the equation of the closed loop, theta double-dot equals minus the spring's label times theta minus the damper's label times theta-dot, stands above the equation of a mass on a spring and damper, m x double-dot equals minus k x minus c x-dot."}
 
 So we design by matching our polynomial to the standard second-order form, $s^2 + 2\zeta\omega_n s + \omega_n^2$, one coefficient at a time. $K_p$ appears only in the constant term and $K_d$ only in the term in $s$, so each gain sets one coefficient by itself, and we can put the poles anywhere we like:
 
@@ -189,7 +189,7 @@ derived:
   ratio: f / 100
   znew: z0 * sqrt(ratio)
 prompt: |
-  The test rocket's PD pitch gains were designed at full thrust for $\zeta = {{z0}}$. During a landing the engine throttles down to ${{f}}\%$ of full thrust, and the gains stay as they were. If the moment of inertia hasn't changed, what is the damping ratio now?
+  Suppose the test rocket's PD pitch gains were designed at full thrust for $\zeta = {{z0}}$. During a landing the engine throttles down to ${{f}}\%$ of full thrust, and the gains stay as they were. If the moment of inertia hasn't changed, what is the damping ratio now?
 answer: znew
 tolerance: 0.01
 hints:
@@ -224,9 +224,9 @@ unit: °
 hints:
   - At $t = 0^+$ the rocket hasn't moved yet, so the pitch rate is zero and only the P term acts.
 solution: |
-  First the proportional gain, from the design rule, $K_p = \omega_n^2/\mu_c = {{wn}}^2/{{muc}} = {{Kp:3}}$. At the first instant the rocket hasn't moved, so the measured pitch rate is zero and the D term gives nothing. The gimbal command is just $K_p\,\Delta\theta$, and that has to stay within the limit:
+  First the proportional gain, from the design rule, $K_p = \omega_n^2/\mu_c = {{wn}}^2/{{muc}} = {{Kp}}$. At the first instant the rocket hasn't moved, so the measured pitch rate is zero and the D term gives nothing. The gimbal command is just $K_p\,\Delta\theta$, and that has to stay within the limit:
 
-  $$\Delta\theta_{\max} = \frac{\delta_{\max}}{K_p} = \frac{ {{dmax}} }{ {{Kp:3}} } = {{step:3}}^\circ$$
+  $$\Delta\theta_{\max} = \frac{\delta_{\max}}{K_p} = \frac{ {{dmax}} }{ {{Kp}} } \approx {{step:3}}^\circ$$
 
   A bigger step pins the gimbal at the start, which is why large maneuvers are usually commanded as smooth ramps and not as steps.
 ```
@@ -275,7 +275,7 @@ Why should more integral action hurt? A correction built from a running total of
 Use only as much $K_i$ as is needed to remove offsets over a few closed-loop time constants. A common starting point is $K_i/K_p \approx \omega_n/5$ to $\omega_n/10$, which keeps the integral's effect well below the loop's own speed. For the test rocket, with $\omega_n = 3\,\text{rad/s}$ and $K_p = 0.9$, that's $K_i$ between about $0.27$ and $0.54\,\text{s}^{-1}$, far inside the $3.78\,\text{s}^{-1}$ limit.
 :::
 
-The integral also has a characteristic way of getting into trouble, through the actuator's limits. In a large maneuver the gimbal hits its $8°$ stop and stays pinned. The gimbal is doing all it can, and the error shrinks, but slowly, so for a long time it stays large. All that time the integrator adds it up, and none of what it adds can do anything, because the gimbal is already as far over as it goes. By the time the pitch reaches its target the integral is enormous. The error is zero, but the stored integral still holds the gimbal hard over, so the rocket sails past and only comes back once an error of the opposite sign has lasted long enough to pay the integral back down. That large overshoot is called [[integral-windup]].
+The integral also has a characteristic way of getting into trouble, through the actuator's limits. In a large maneuver the gimbal hits its $8°$ stop and stays pinned. The gimbal is doing all it can, and the error shrinks, but slowly, so for a long time it stays large. All that time the integrator adds it up, and none of what it adds can do anything, because the gimbal is already as far over as it goes. By the time the pitch reaches its target the integral is enormous. The error is zero, but the stored integral still holds the gimbal hard over, so the rocket sails past and only comes back once an error of the opposite sign has lasted long enough to pay the integral back down. This is called [[integral-windup]].
 
 The fix, [[anti-windup]], keeps the integrator from piling up what the actuator can't use. Conditional integration stops integrating while the actuator is saturated and the error would push it further into the limit. Back-calculation bleeds the integrator back whenever the actuator output the controller asked for differs from the one it got. In the explorer in the last section, set $K_i \approx 1$, watch the dashed integral term climb while the gimbal is pinned, then switch anti-windup on.
 
@@ -324,7 +324,7 @@ solution: |
 Derivative action has a fault of its own. The derivative of $a\sin\omega t$ is $a\omega\cos\omega t$, so differentiating multiplies each frequency's amplitude by $\omega$. Slow signals come through small and fast ones large, and sensor noise is mostly fast.
 
 :::think
-Suppose the pitch measurement carries noise of amplitude $0.02°$ at $50\,\text{Hz}$, a fiftieth of a degree. If the D term differentiates it with $K_d = 0.42\,\text{s}$, how much does the gimbal shake?
+Suppose the pitch measurement carries noise of amplitude $0.02°$, a fiftieth of a degree, at $50\,\text{Hz}$. If the D term differentiates it with $K_d = 0.42\,\text{s}$, how much does the gimbal shake?
 
 ---
 
@@ -345,7 +345,9 @@ $$\left|\frac{K_d\,j\omega}{\tau_f j\omega + 1}\right| = \frac{K_d\,\omega}{\sqr
 
 against $0.42 \times 314 \approx 132$ without the filter, so the jitter falls from $2.6°$ to about $0.17°$.
 
-The second way is to differentiate something other than the error. Since $e = r - y$, its rate is $\dot e = \dot r - \dot y$, and the setpoint's part, $\dot r$, is zero while the setpoint holds still. When the setpoint jumps, though, $\dot r$ is a spike, in principle an infinite one, and a D term on the error passes it straight to the actuator as a jolt, the "derivative kick". So we apply D to the measurement instead, $-K_d\dot y$, which gives the same damping without the kick. The explorer works this way. And a rocket needn't differentiate anything, because a rate gyro measures $\dot\theta$ directly.
+The second way is not to differentiate at all. A [[gyroscope|rate gyro]] measures $\dot\theta$ directly, so the rocket's D term can be $K_d$ times the gyro's reading, and the noise in that reading is never multiplied by $\omega$.
+
+Noise isn't the only fast signal that reaches the D term. Since $e = r - y$, the error's rate is $\dot e = \dot r - \dot y$, and the setpoint's part, $\dot r$, is zero while the setpoint holds still. When the setpoint jumps, though, $\dot r$ is a spike, in principle an infinite one, and a D term on the error passes it straight to the actuator as a jolt, the "derivative kick". So we apply D to the measurement instead, $-K_d\dot y$, which gives the same damping without the kick. The explorer works this way.
 
 ```problem
 id: derivative-noise
@@ -365,11 +367,11 @@ unit: °
 hints:
   - The derivative of $a\sin\omega t$ has amplitude $a\omega$, with $\omega = 2\pi f$.
 solution: |
-  Differentiating multiplies the amplitude by the angular frequency, so convert the frequency first, $\omega = 2\pi \times {{fn}} = {{w:4}}\,\text{rad/s}$. The derivative of the noise then has amplitude
+  Differentiating multiplies the amplitude by the angular frequency, so convert the frequency first, $\omega = 2\pi \times {{fn}} = {{w:5}}\,\text{rad/s}$. The derivative of the noise then has amplitude
 
-  $$a\omega = {{a}} \times {{w:4}} = {{rate:3}}\,^\circ/\text{s}$$
+  $$a\omega = {{a}} \times {{w:5}} = {{rate:3}}\,^\circ/\text{s}$$
 
-  and the D term multiplies that by $K_d$, giving a gimbal jitter of $K_d\,a\omega = {{Kd}} \times {{rate:3}} = {{jitter:3}}^\circ$.
+  and the D term multiplies that by $K_d$, giving a gimbal jitter of $K_d\,a\omega = {{Kd}} \times {{a}} \times {{w:5}} = {{jitter:3}}^\circ$.
 
   A derivative filter, or a rate gyro in place of the differentiation, keeps this jitter off the actuator.
 ```
@@ -399,13 +401,13 @@ unit: s
 hints:
   - The period of the oscillation is $P_u = 2\pi/\omega_u$.
 solution: |
-  First the two numbers the recipe asks for. The ultimate gain is $K_u = 8 \times {{a}}^3 = {{Ku}}$, and the oscillation runs at $\omega_u = \sqrt3 \times {{a}} = {{wu:3}}\,\text{rad/s}$, so its period is
+  First the two numbers the recipe asks for. The ultimate gain is $K_u = 8 \times {{a}}^3 = {{Ku}}$, and the oscillation runs at $\omega_u = \sqrt3 \times {{a}} = {{wu}}\,\text{rad/s}$, so its period is
 
-  $$P_u = \frac{2\pi}{\omega_u} = {{Pu:3}}\,\text{s}$$
+  $$P_u = \frac{2\pi}{\omega_u} = {{Pu}}\,\text{s}$$
 
   Then the derivative gain:
 
-  $$K_d = 0.075 \times {{Ku}} \times {{Pu:3}} = {{Kd:3}}\,\text{s}$$
+  $$K_d = 0.075 \times {{Ku}} \times {{Pu}} = {{Kd:3}}\,\text{s}$$
 
   The recipe needs a plant that's stable at small gains and oscillates at some larger one. This plant qualifies. A rocket doesn't.
 ```

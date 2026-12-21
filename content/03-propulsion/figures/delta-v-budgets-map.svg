@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
-  <title>A delta-v map drawn like a transit map, with horizontal length in proportion to delta-v. The climb from the Earth's surface to low Earth orbit costs 9.4 kilometers per second: 7.67 of orbital speed plus 1.6 of gravity loss and 0.4 of drag and steering, less 0.29 from the Earth's rotation. From low orbit, three lines branch off: to geostationary transfer orbit, 2.4, then geostationary orbit, 1.8; to the Moon, 3.1, lunar orbit, about 0.85, and the lunar surface, about 1.9; and to Mars, 3.6, then low Mars orbit by engine, 2.1.</title>
+  <title>A delta-v map drawn like a transit map, with horizontal length in proportion to delta-v. The climb from the Earth's surface to low Earth orbit costs 9.4 kilometers per second: 7.67 of orbital speed plus 1.6 of gravity loss and 0.4 of drag and steering, less 0.28 from the Earth's rotation. From low orbit, three lines branch off: to geostationary transfer orbit, 2.4, then geostationary orbit, 1.8; to the Moon, 3.1, lunar orbit, about 0.85, and the lunar surface, about 1.9; and to Mars, 3.6, then low Mars orbit by engine, 2.1.</title>
   <defs>
     <marker id="ah-dvm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
   </defs>
@@ -15,7 +15,7 @@
   <text x="362" y="184" text-anchor="middle" class="t1">gravity 1.6</text>
   <text x="392" y="226" text-anchor="end">drag and steering 0.4</text>
   <line x1="410.8" y1="214" x2="400.5" y2="214" class="thin" marker-end="url(#ah-dvm)"/>
-  <text x="392" y="242" text-anchor="end">Earth's rotation −0.29</text>
+  <text x="392" y="242" text-anchor="end">Earth's rotation −0.28</text>
   <circle cx="24" cy="200" r="5" class="paper ink"/>
   <text x="24" y="226" class="quiet">surface</text>
 

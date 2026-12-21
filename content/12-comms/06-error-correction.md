@@ -72,7 +72,7 @@ The cube works for any code, though we can't draw it past three bits. Around eac
 
 $$t = \left\lfloor \frac{d_{min}-1}{2} \right\rfloor$$
 
-On repetition, $d_{min} = 3$ gives $t = 1$, the single flip we watched it fix.
+For the repetition code, $d_{min} = 3$ gives $t = 1$, the single flip we watched it fix.
 
 Detecting an error asks for less. The receiver only has to notice that what arrived isn't a codeword, and it takes at least $d_{min}$ flips to turn one codeword into another, so any $d_{min}-1$ or fewer flips get noticed. A code with minimum distance $d_{min}$ therefore **detects** up to $d_{min}-1$ errors but **corrects** only $\lfloor (d_{min}-1)/2 \rfloor$. Run as a detector, the repetition code notices one or two flips; run as a corrector, it fixes one.
 
@@ -188,7 +188,7 @@ solution: |
 
   $s_4 = {{r4}} \oplus {{r5}} \oplus {{r6}} \oplus {{r7}} = {{s4}}$
 
-  Read as a binary number, the syndrome $s_4 s_2 s_1 = {{s4}}{{s2}}{{s1}}$ is ${{pos}}$, the position of the flipped bit (0 would mean no error).
+  Read as a binary number, the syndrome $s_4 s_2 s_1 = {{s4}}{{s2}}{{s1}}$ is ${{pos}}$. That's the position of the flipped bit, and 0 means that no bit was flipped.
 ```
 
 ```problem
@@ -218,7 +218,7 @@ solution: |
 
 ## Why the syndrome is an address
 
-Draw each parity group as a circle. Three overlapping circles cut the page into seven regions, and the groups put the seven positions one to a region, because a position is inside the circle of $p_1$, $p_2$ or $p_4$ exactly when its binary number has that bit set. Position 7, binary 111, is inside all three circles; positions 3, 5 and 6 are where two overlap; the parity bits at 1, 2 and 4 each sit alone in their own.
+Draw each parity group as a circle. Three overlapping circles enclose seven regions, and the groups put the seven positions one to a region, because a position is inside the circle of $p_1$, $p_2$ or $p_4$ exactly when its binary number has that bit set. Position 7, binary 111, is inside all three circles; positions 3, 5 and 6 are where two overlap; the parity bits at 1, 2 and 4 each sit alone in their own.
 
 ::figure[The three parity groups as overlapping circles, with the received word of the example filled in. The two circles holding an odd number of 1s fail; the only position inside both of them and outside the passing circle is position 5.]{src="figures/error-correction-venn.svg" alt="The Hamming(7,4) code as three overlapping circles, one for each parity check. Each of the seven regions holds one position: positions 1, 2 and 4, the parity bits, lie in one circle each; positions 3, 5 and 6 lie where two circles overlap; position 7 lies in all three. The received word of the example, 0 1 1 0 1 1 1, is filled in. The circles of checks p1 and p4 contain an odd number of 1s and fail; p2's circle is even. The only position inside both failing circles and outside the passing one is position 5, the flipped bit."}
 
@@ -267,7 +267,7 @@ $$G_{\text{coding}} = \left(\frac{E_b}{N_0}\right)_{\text{uncoded}} - \left(\fra
 
 Since $E_b/N_0 = P/(N_0R_b)$, we can spend that gain, at the same error rate, on less transmitter power, on a smaller antenna collecting less of it, or on a higher $R_b$, which gets the same data down in less time.
 
-How much is there to gain? The [modulation lesson](lesson:modulation) found that uncoded [[binary-phase-shift-keying|BPSK]] has a [[bit-error-rate]] of $Q(\sqrt{2E_b/N_0})$, where $Q$ is the Gaussian tail probability. For an error rate of $10^{-5}$ the argument has to be about 4.26, so $E_b/N_0 \approx 4.26^2/2 \approx 9.1$, which is about $9.6\,\text{dB}$. At the other end sits the [[shannon-limit|Shannon limit]] for unlimited bandwidth: nothing works reliably below $E_b/N_0 = \ln 2 \approx 0.693$, or $-1.59\,\text{dB}$. The room between them is about 11 dB ($9.6 + 1.59 = 11.2$), a power ratio of $10^{1.12} \approx 13$, and that's what coding can recover. I'm being slightly generous with that 11 dB. All of it would take a code of vanishingly low rate, because $-1.59\,\text{dB}$ is the limit as the spectral efficiency goes to zero, and at rate ½ the floor is a little higher.
+How much is there to gain? The [modulation lesson](lesson:modulation) found that uncoded [[binary-phase-shift-keying|BPSK]] has a [[bit-error-rate]] of $Q(\sqrt{2E_b/N_0})$, where $Q$ is the Gaussian tail probability. For an error rate of $10^{-5}$ the argument has to be about 4.26, so $E_b/N_0 \approx 4.26^2/2 \approx 9.1$, which is about $9.6\,\text{dB}$. At the other end sits the [[shannon-limit|Shannon limit]] for unlimited bandwidth: nothing works reliably below $E_b/N_0 = \ln 2 \approx 0.693$, or $-1.59\,\text{dB}$. The room between them is $9.6 + 1.59 = 11.2\,\text{dB}$, a power ratio of $10^{1.12} \approx 13$, and that's what coding can recover. I'm being slightly generous with that 11 dB. All of it would take a code of vanishingly low rate, because $-1.59\,\text{dB}$ is the limit as the spectral efficiency goes to zero, and at rate ½ the floor is a little higher.
 
 Here's how much of that room real codes have taken.
 
@@ -336,7 +336,7 @@ The trouble with a Viterbi decoder is the way it fails. When it goes wrong, it f
 
 [[turbo-code|Turbo codes]], published by Berrou, Glavieux and Thitimajshima in 1993, surprised the field by coming within about a decibel of the Shannon limit for their rate. Two simple convolutional encoders see the same message in different orders (an interleaver scrambles it between them), and on the ground their two decoders pass estimates of how confident they are about each bit back and forth over several iterations.
 
-[[low-density-parity-check-code|LDPC codes]] take Hamming's idea and scale it up. They're defined by a very sparse parity-check matrix: many bits and many checks, with each check involving only a few bits. Iterative decoding by message passing brings them within a fraction of a decibel of capacity. Gallager invented them in 1960, but computers couldn't afford to decode them until the 1990s, and they're now used in Wi-Fi, 5G, DVB-S2 satellite television and the CCSDS space-link standards.
+[[low-density-parity-check-code|LDPC codes]] take Hamming's idea and scale it up. They're defined by a very sparse parity-check matrix: many bits and many checks, with each check involving only a few bits. Iterative decoding by message passing brings them within a fraction of a decibel of capacity. Gallager invented them in 1960, but computers couldn't afford to decode them until the 1990s, and they're now used in Wi-Fi, 5G, DVB-S2 satellite television and the CCSDS standards that space agencies share for their links.
 
 ## Why not ask again?
 
@@ -344,7 +344,7 @@ There's an obvious alternative. Don't correct errors at the receiver; just detec
 
 Deep space can't use it as its main defense, for two reasons. The first is time. A resend needs a channel back to the spacecraft, and one lost frame costs three trips: the frame goes out, the "negative acknowledgment" comes back, and the repeat goes out again. That's three one-way [[light-time|light times]]. Mars is between about 3 and 22 light-minutes from the Earth, so there it comes to between roughly 9 and 66 minutes ([the Deep Space Network lesson](lesson:deep-space-network) derives the delays), and at the distance of Voyager 1 it's days.
 
-The second is that errors aren't rare. A link run at the edge of what it can support gets a large fraction of its raw bits wrong as a matter of course; that's its *normal* operating condition. Say one raw bit in a hundred is wrong, and a frame is 2,000 bits long. The chance that all of them get through untouched is $0.99^{2000} \approx 2\times10^{-9}$, so ARQ would be asking again for practically every frame.
+The second is that errors aren't rare. A link run at the edge of what it can support gets a large fraction of its raw bits wrong as a matter of course; that's its *normal* operating condition. Say one raw bit in a hundred is wrong, and a frame is 2,000 bits long. The chance that all of them get through untouched is $0.99^{2{,}000} \approx 2\times10^{-9}$, so ARQ would be asking again for practically every frame.
 
 So deep-space links use **[[forward-error-correction]]**, sending enough structured redundancy that the receiver can repair the damage by itself, with no feedback. The price is a fixed overhead, always paid, even on frames that would have come through clean, and a decoder that can still fail on a very bad frame, which operators cover with a small margin.
 
@@ -366,9 +366,11 @@ unit: min
 hints:
   - The light time for 1 AU is about $499\,\text{s}$. How many one-way trips are involved?
 solution: |
-  The one-way light time is the distance over the speed of light, $\tau = d/c = {{dist}} \times 1.496\times10^{11} / 2.998\times10^{8} = {{tau:4}}\,\text{s}$.
+  The one-way light time is the distance over the speed of light, with $1\,\text{AU} = 1.496\times10^{11}\,\text{m}$:
 
-  The good copy needs three one-way trips (out, back, out again), so it arrives after $3\tau = {{t3:4}}\,\text{min}$. With forward error correction it would have arrived after one trip, $\tau = {{tau:4}}\,\text{s}$, with nobody waiting for a reply.
+  $$\tau = \frac{d}{c} = \frac{ {{dist}} \times 1.496\times10^{11} }{2.998\times10^{8}} \approx {{tau:4}}\,\text{s}$$
+
+  The good copy needs three one-way trips (out, back, out again), so it arrives after $3\tau$, which is $3\times{{tau:4}}/60 \approx {{t3:3}}\,\text{min}$. With forward error correction it would have arrived after one trip, in ${{tau:4}}\,\text{s}$, with nobody waiting for a reply.
 ```
 
 ```problem

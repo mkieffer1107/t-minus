@@ -30,15 +30,15 @@ notes: >-
 
 In July 1962 a satellite called Telstar 1 relayed the first live television pictures across the Atlantic. By February 1963 it was dead. The day before its launch, an American nuclear test about 400 km above the Pacific had filled the Earth's radiation belts with extra electrons, and Telstar's orbit took it through those belts several times a day. Its transistors degraded a little on every pass until its command system failed.
 
-A launch is over in about eight minutes. The mission after it lasts years, somewhere nothing can be repaired, with no air to cool anything or keep it clean, and with a thin, steady sleet of charged particles going through everything. Each part of that environment does something different to hardware, so I'll take them one at a time, starting with the missing air.
+A launch is over in about eight minutes. The mission after it lasts years, somewhere nothing can be repaired, with no air to cool anything, and with a thin, steady sleet of charged particles going through everything. Each part of that environment does something different to hardware, so I'll take them one at a time, starting with the missing air.
 
 ## Vacuum
 
-At the height of the International Space Station, about 400 km, the pressure is around $10^{-6}\,\text{Pa}$. That's a hundred billion times lower than at sea level, and a better vacuum than most laboratory chambers can make. Empty space sounds harmless, but a lot of what we do on the ground quietly depends on air, and three things stop working without it.
+At the height of the International Space Station, about 400 km, the pressure is around $10^{-6}\,\text{Pa}$. That's a hundred billion times lower than at sea level, and a better vacuum than most laboratory chambers can make. Empty space sounds harmless, but a lot of what we do on the ground quietly depends on air, and three things go wrong without it.
 
 The first is cooling. On the ground a warm object loses much of its heat to the air: the air next to it warms, rises and carries the heat off, and a fan only hurries that along. That's convection, and without air there isn't any. Every watt a spacecraft makes has to be carried through its structure, by conduction or in a pumped liquid loop, to an outside surface, and leave from there by radiation, at $\varepsilon\sigma T^4$ per square meter by the [[stefan-boltzmann-law|Stefan–Boltzmann law]] of [the radiative balance lesson](lesson:radiation-space).
 
-The second is that materials slowly give up some of their substance. Plastics, adhesives, paints and lubricants contain small, loosely held molecules that evaporate out of them in vacuum, and that's called [[outgassing]]. The lost mass rarely matters, but where it goes does. The molecules condense on whatever is coldest nearby, which is very often a surface you need clean: a camera lens, the window of a star tracker, or a radiator, whose white coating only works while it stays white. So materials are screened before they fly. The standard test bakes a sample in vacuum, and it passes only if it loses less than 1% of its mass in total, with less than 0.1% collecting on a cold plate beside it.
+The second is that materials slowly give up some of their substance. Plastics, adhesives, paints and lubricants contain small, loosely held molecules that evaporate out of them in vacuum, and that's called [[outgassing]]. The lost mass rarely matters, but where it goes does. The molecules condense on whatever is coldest nearby, which is very often a surface you need clean: a camera lens, the window of a star tracker, or a radiator, whose white coating only works while it stays white. So materials are screened before they fly. The standard test bakes a sample in vacuum, and it passes only if it loses less than 1% of its mass in total, with less than 0.1% collecting on a cooler plate beside it.
 
 The third has to do with bare metal. On the ground every metal surface carries a thin film of oxide and adsorbed gas, which keeps two pieces from ever really touching. In vacuum, once rubbing wears that film away, there's almost no gas around to rebuild it, and two bare faces of the same metal pressed together can bond into one piece with no heat at all. That's cold welding. Oil would normally keep them apart, but oil evaporates too, so mechanisms in space use dry lubricants such as molybdenum disulfide, and designers avoid sliding a metal against the same metal.
 
@@ -64,9 +64,9 @@ The first row is what killed Telstar. The [[van-allen-belts]] are particles caug
 
 The field's center is shifted a little from the Earth's, though, and its axis is tilted, so the inner belt comes closest to the ground over the South Atlantic. A satellite in low orbit is under the belts most of the time, and it collects most of its dose in the few minutes of each pass through that dip, the [[south-atlantic-anomaly]].
 
-Where the belts sit is the reason the orbits of [the orbit zoo](lesson:orbit-zoo) differ so much in how harsh they are, and the drawing puts them on one scale. Low orbit hugs the Earth, beneath the belts. Navigation satellites in medium orbit, GPS at 20,200 km for one, live inside them. Geostationary orbit, at 35,786 km, lies in the outer part of the electron belt.
+Where the belts sit is the reason the orbits of [the orbit zoo](lesson:orbit-zoo) differ so much in how harsh they are, and the drawing puts them on one scale. Most satellites in low orbit hug the Earth, beneath the belts. Navigation satellites in medium orbit, GPS at 20,200 km for one, live inside them. Geostationary orbit, at 35,786 km, lies farther out but still in the electron belt.
 
-::figure[The radiation belts in a cut through the Earth's magnetic field, drawn to scale with three orbits. The belts follow the dipole field lines; low orbit passes beneath the inner belt, while navigation and geostationary satellites spend their lives in the outer one.]{src="figures/space-environment-belts.svg" alt="A cut through the Earth's magnetic field in a plane containing its axis, to scale. Dipole field lines loop from pole to pole. The inner belt of trapped protons sits close to the Earth, from about 1,000 to 6,000 km up, and the much larger outer belt of electrons extends from about 13,000 to 60,000 km. Low orbit at 550 km lies beneath the inner belt, GPS orbits at 20,200 km lie in the outer belt, and geostationary orbit lies in its outer part."}
+::figure[The radiation belts in a cut through the Earth's magnetic field, drawn to scale with three orbits. The belts follow the dipole field lines; low orbit passes beneath the inner belt, while navigation and geostationary satellites spend their lives in the outer one.]{src="figures/space-environment-belts.svg" alt="A cut through the Earth's magnetic field in a plane containing its axis, to scale. Dipole field lines loop from pole to pole. The inner belt of trapped protons sits close to the Earth, from about 1,000 to 6,000 km up, and the much larger outer belt of electrons extends from about 13,000 to 60,000 km. Low orbit at 550 km lies beneath the inner belt, GPS orbits at 20,200 km lie in the outer belt, and geostationary orbit lies farther out in the same belt."}
 
 ## Dose, upsets and shielding
 
@@ -124,6 +124,7 @@ params:
 derived:
   thick: sigma / 2.7 * 10
   area: 6 * side ^ 2
+  grams: sigma * area
   mass: sigma * area / 1000
 prompt: |
   An electronics box is a cube ${{side}}\,\text{cm}$ on a side. The radiation analysis calls for ${{sigma}}\,\text{g/cm}^2$ of aluminum on every face. What's the mass of that shielding, in kilograms? (Ignore the corners.)
@@ -134,7 +135,7 @@ hints:
 solution: |
   Mass per unit area times area is mass, so all we need is the area of the box. A cube has six square faces, so its surface area is $6 \times {{side}}^2 = {{area}}\,\text{cm}^2$. The product comes out in grams, and dividing by 1,000 puts it in kilograms:
 
-  $$m = {{sigma}}\,\text{g/cm}^2 \times {{area}}\,\text{cm}^2 = {{mass:3}}\,\text{kg}$$
+  $$m = {{sigma}}\,\text{g/cm}^2 \times {{area}}\,\text{cm}^2 = {{grams}}\,\text{g} = {{mass}}\,\text{kg}$$
 
   To picture it as metal, divide the areal density by aluminum's $2.7\,\text{g/cm}^3$: it's a wall ${{thick:2}}\,\text{mm}$ thick. Shielding every box separately like this gets heavy fast, so designers first try to put sensitive parts behind mass that's already there for other reasons, such as tanks, structure and batteries.
 ```
@@ -150,18 +151,18 @@ derived:
   bits: gb * 8e9
   perbit: rate / 10 ^ exp10
   perday: bits * perbit
-  minutes: 1440 / perday
+  peryear: 365 * perday
 prompt: |
   A computer has ${{gb}}\,\text{GB}$ of memory (take $1\,\text{GB} = 8\times10^{9}$ bits). In its orbit, each bit has a probability of ${{rate}}\times10^{-{{exp10}}}$ of being flipped per day. On average, how many bit flips happen per day?
 answer: perday
 unit: flips/day
 tolerance: 0.03
 solution: |
-  Every bit runs the same small risk, so the expected number of flips is the number of bits times the probability for one bit. Count the bits first: ${{gb}} \times 8\times10^{9} = {{bits:e1}}$.
+  Every bit runs the same small risk, so the expected number of flips is the number of bits times the probability for one bit. Count the bits first: ${{gb}} \times 8\times10^{9} = {{bits}}$.
 
-  $$\text{flips per day} = {{bits:e1}} \times {{rate}}\times10^{-{{exp10}}} = {{perday:3}}$$
+  $$\text{flips per day} = {{bits}} \times {{rate}}\times10^{-{{exp10}}} = {{perday:3}}$$
 
-  That's one flip about every ${{minutes:2}}$ minutes. Any one flip will probably land somewhere harmless, but over years one will land somewhere that matters, unless the memory corrects itself. A code that fixes any single flipped bit in a word, together with regular scrubbing so that two flips never pile up in the same word, turns this from a certainty into a negligible risk.
+  That's about ${{peryear:2}}$ flips a year. Any one flip will probably land somewhere harmless, but over years one will land somewhere that matters, unless the memory corrects itself. A code that fixes any single flipped bit in a word, together with regular scrubbing so that two flips never pile up in the same word, turns this from a certainty into a negligible risk.
 ```
 
 ## Atomic oxygen
@@ -174,7 +175,7 @@ $$m = 16 \times 1.66\times10^{-27}\,\text{kg} = 2.66\times10^{-26}\,\text{kg}$$
 
 so its [[kinetic-energy|kinetic energy]] is
 
-$$E = \tfrac12 m v^2 = \tfrac12 \times 2.66\times10^{-26} \times 7700^2 = 7.9\times10^{-19}\,\text{J}$$
+$$E = \tfrac12 m v^2 = \tfrac12 \times 2.66\times10^{-26} \times 7{,}700^2 = 7.9\times10^{-19}\,\text{J}$$
 
 which, at $1.6\times10^{-19}$ joules to the electronvolt, is about 5 eV. That's comparable to the energy of a chemical bond, and the atom is highly reactive to begin with, so it does chemistry wherever it lands. This [[atomic-oxygen]] steadily eats away plastics, blackens silver and strips paint. Exposed polymer films are given thin glass-like coatings, which are oxides already and leave the oxygen nothing to attack.
 
@@ -202,13 +203,13 @@ hints:
   - The number of atoms striking each square meter every second is the density times the speed.
   - Turn the total number per square meter into a number per square centimeter before multiplying by the volume each atom removes.
 solution: |
-  Each second, a square meter of the front face sweeps through a column 7,700 m long, so the atoms arriving per square meter per second are $n v = {{n}}\times10^{13} \times 7700 = {{flux:e2}}\,\text{m}^{-2}\text{s}^{-1}$.
+  Each second, a square meter of the front face sweeps through a column 7,700 m long, so the atoms arriving per square meter per second are $n v = {{n}}\times10^{13} \times 7{,}700 = {{flux:e2}}\,\text{m}^{-2}\text{s}^{-1}$.
 
-  Over ${{years}}\,\text{yr}$, at $3.156\times10^{7}\,\text{s}$ to the year, that adds up to ${{fluence_m2:e2}}\,\text{m}^{-2}$, and since a square meter is $10^4$ square centimeters, it's ${{fluence_cm2:e2}}\,\text{cm}^{-2}$.
+  Over ${{years}}\,\text{yr}$, at $3.156\times10^{7}\,\text{s}$ to the year, that adds up to ${{fluence_m2:e3}}\,\text{m}^{-2}$, and since a square meter is $10^4$ square centimeters, it's ${{fluence_cm2:e3}}\,\text{cm}^{-2}$.
 
   Each of those atoms carries off $3.0\times10^{-24}\,\text{cm}^3$, and a volume per square centimeter is a thickness, so the thickness removed is
 
-  $$ {{fluence_cm2:e2}} \times 3.0\times10^{-24}\,\text{cm} = {{depth_cm:e2}}\,\text{cm} = {{depth_um:3}}\,\mu\text{m}$$
+  $$ {{fluence_cm2:e3}} \times 3.0\times10^{-24}\,\text{cm} = {{depth_cm:e2}}\,\text{cm} = {{depth_um:3}}\,\mu\text{m}$$
 
   Thermal blanket films are typically 25–50 µm thick, so bare Kapton facing the flow doesn't last. And this is the same flux $n v$ we'd use to work out drag: the air that slows the satellite down is also eating it.
 ```
@@ -226,9 +227,9 @@ Start with the mass. The radius is half a centimeter, $0.005\,\text{m}$, so the 
 
 $$V = \tfrac{4}{3}\pi r^3 = \tfrac{4}{3}\pi\,(0.005)^3 = 5.24\times10^{-7}\,\text{m}^3$$
 
-and at aluminum's $2700\,\text{kg/m}^3$ the mass is
+and at aluminum's $2{,}700\,\text{kg/m}^3$ the mass is
 
-$$m = 2700 \times 5.24\times10^{-7} = 1.41\times10^{-3}\,\text{kg}$$
+$$m = 2{,}700 \times 5.24\times10^{-7} = 1.41\times10^{-3}\,\text{kg}$$
 
 about a gram and a half. Now the kinetic energy, with the speed in meters per second:
 
@@ -236,7 +237,7 @@ $$E = \tfrac12 m v^2 = \tfrac12 \times 1.41\times10^{-3} \times (10^4)^2 = 7.1\t
 
 That's 71 kJ from a gram and a half of metal, all of it from the speed, which enters squared. TNT releases about $4.2\,\text{MJ/kg}$, so 71 kJ is the energy of roughly 17 g of it, delivered to a spot a centimeter across within a few microseconds.
 
-Objects this size are too small to track from the ground and too energetic for most spacecraft to shield against. Smaller ones, around a millimeter, can be stopped by a thin sacrificial plate called a bumper, mounted some distance in front of the wall, which shatters the particle into a harmless spray before it reaches the hull.
+Objects this size are too small to track from the ground and too energetic for most spacecraft to shield against. Smaller ones, around a millimeter, can be dealt with by a thin sacrificial plate called a bumper, mounted some distance in front of the wall, which shatters the particle into a harmless spray before it reaches the hull.
 :::
 
 How can a thin plate do what a wall can't? It certainly can't stop a fragment moving at $10\,\text{km/s}$. But at that speed the impact shocks both the fragment and the plate hard enough to break the fragment into a spray of much smaller pieces, some of them melted or vaporized. Across the gap the spray fans out, as the drawing shows, so the same energy reaches the hull spread over a patch many times the fragment's own size, and no single piece carries enough to punch through. A bumper and a wall together stop far larger fragments than a single wall of the same total mass.
@@ -277,18 +278,18 @@ derived:
   mg: m * 1e6
   E: 0.5 * m * (v * 1000) ^ 2
 prompt: |
-  A solid aluminum fragment (density $2700\,\text{kg/m}^3$), a sphere ${{d}}\,\text{mm}$ in diameter, strikes a spacecraft at a relative speed of ${{v}}\,\text{km/s}$. What's its kinetic energy in joules?
+  A solid aluminum fragment (density $2{,}700\,\text{kg/m}^3$), a sphere ${{d}}\,\text{mm}$ in diameter, strikes a spacecraft at a relative speed of ${{v}}\,\text{km/s}$. What's its kinetic energy in joules?
 answer: E
 unit: J
 tolerance: 0.03
 solution: |
   First the mass. The radius is half the diameter, and in meters it's ${{r:e2}}\,\text{m}$, so
 
-  $$m = 2700 \times \tfrac43 \pi r^3 = {{m:e2}}\,\text{kg} \quad ({{mg:3}}\,\text{mg})$$
+  $$m = 2{,}700 \times \tfrac43 \pi r^3 = {{m:e3}}\,\text{kg} \quad ({{mg:4}}\,\text{mg})$$
 
   Then the energy, with the speed in meters per second:
 
-  $$E = \tfrac12 m v^2 = \tfrac12 \times {{m:e2}} \times ({{v}}\times10^3)^2 = {{E:3}}\,\text{J}$$
+  $$E = \tfrac12 m v^2 = \tfrac12 \times {{m:e3}} \times ({{v}}\times10^3)^2 = {{E:3}}\,\text{J}$$
 
   For scale, a rifle bullet carries about 2,000 J.
 ```
@@ -324,12 +325,12 @@ With all the pieces in hand, we can sort them by where a satellite flies.
 
 | Regime | Dominant hazards | Typical responses |
 |:--|:--|:--|
-| Low orbit (below ~1,000 km) | atomic oxygen, debris, drag, 16 hot–cold cycles a day, radiation mainly in the South Atlantic Anomaly | coatings, avoidance maneuvers, short lifetimes, commercial parts with redundancy |
+| Low orbit, below the inner belt (under ~1,000 km) | atomic oxygen, debris, drag, 16 hot–cold cycles a day, radiation mainly in the South Atlantic Anomaly | coatings, avoidance maneuvers, short lifetimes, commercial parts with redundancy |
 | Medium orbit (GPS and neighbors) | heart of the radiation belts | heavy shielding, hardened parts |
 | Geostationary | outer-belt electrons, solar storms, surface charging to kilovolts | hardened parts, grounding and discharge paths, 15-year design life |
 | Deep space | solar particle events and cosmic rays with no magnetic shelter, extreme temperatures | storm shelters for crew, hardened parts, long autonomy |
 
-One entry is new. In geostationary orbit, outer-belt electrons and the hot, thin plasma out there charge up a satellite's surfaces, and because some surfaces conduct and some insulate, neighboring patches can end up thousands of volts apart, until the difference lets go as an arc that can damage the surface or put a false signal into the electronics. So every surface gets a conducting path to the structure, and the charge bleeds away before it can build up.
+One entry needs explaining. In geostationary orbit, outer-belt electrons and the hot, thin plasma out there charge up a satellite's surfaces, and because some surfaces conduct and some insulate, neighboring patches can end up thousands of volts apart, until the difference lets go as an arc that can damage the surface or put a false signal into the electronics. So every surface gets a conducting path to the structure, and the charge bleeds away before it can build up.
 
 :::think
 The satellites of a large low-orbit broadband constellation such as Starlink fly at about 550 km and are built largely from ordinary commercial electronics. GPS satellites fly at 20,200 km and use hardened, heavily shielded electronics. Give two reasons why the low orbit makes commercial parts workable.
@@ -347,16 +348,16 @@ type: self
 level: 2
 prompts:
   - |
-    You're reviewing two satellite proposals: an Earth-imaging satellite in an 800 km Sun-synchronous orbit with a 7-year life, and a communications satellite in geostationary orbit with a 15-year life. For each one, name the two environmental hazards you'd ask about first, and one design response to each.
+    You're reviewing two satellite proposals: an Earth-imaging satellite in a 600 km Sun-synchronous orbit with a 7-year life, and a communications satellite in geostationary orbit with a 15-year life. For each one, name the two environmental hazards you'd ask about first, and one design response to each.
   - |
     A startup wants to fly an unmodified, laptop-class commercial computer board on a satellite at 500 km for three years. List the environmental effects most likely to cause trouble, and say what you'd add around the board to make it survivable.
 rubric:
-  - Low orbit, debris and atomic oxygen (plus thermal cycling and anomaly passes); responses such as coatings, avoidance, deorbit plan
-  - High orbit or long life, accumulated dose and single-event effects, surface charging; responses such as shielding, hardened or margin-rated parts, grounding
-  - Single-event protection named explicitly, such as error-correcting memory, watchdog or latch-up current protection, redundancy
-  - For a board built to be cooled by air, heat must leave by conduction and radiation instead
+  - (For the two proposals) In low orbit, debris and atomic oxygen (plus thermal cycling and anomaly passes), with responses such as coatings, avoidance and a deorbit plan
+  - (For the two proposals) In geostationary orbit, accumulated dose and surface charging (plus single-event effects), with responses such as shielding, hardened or margin-rated parts, and grounding
+  - (For the commercial board) Single-event protection named explicitly, such as error-correcting memory, a watchdog, latch-up current protection or redundancy
+  - (For the commercial board) With no air to cool it, the board's heat must leave by conduction and radiation
 solution: |
-  For low orbit (500–800 km), I'd ask about debris and atomic oxygen first. What's the collision risk at that altitude, can the satellite maneuver, and how does it come down at the end of its life? (At 800 km an orbit doesn't clear itself quickly.) Exposed polymers and optics need protective coatings. After those come the thermal cycling, sixteen times a day, and the passes through the South Atlantic Anomaly.
+  For low orbit (500–600 km), I'd ask about debris and atomic oxygen first. What's the collision risk at that altitude, can the satellite maneuver, and how does it come down at the end of its life? (From 600 km, drag alone can take a decade or more.) Exposed polymers and optics need protective coatings. After those come the thermal cycling, about fifteen times a day, and the passes through the South Atlantic Anomaly.
 
   For geostationary orbit over 15 years, the first questions are about total dose and charging. The parts have to be rated for the accumulated dose with margin and placed behind shielding, and every surface needs a path to bleed off charge, so that differences of kilovolts don't build up and discharge as arcs.
 
@@ -367,6 +368,6 @@ solution: |
 - Vacuum takes away convection, makes materials outgas onto cold optics and radiators, and lets bare metals weld together. Designs rely on radiative cooling, screened materials and dry lubricants.
 - Radiation comes from the trapped belts (which depend strongly on the orbit), solar storms (occasional) and cosmic rays (impossible to shield fully). It harms electronics through accumulated dose and through single-particle events.
 - Shielding is counted in g/cm² and gives diminishing returns. Single events are handled instead with error correction, redundancy and latch-up protection.
-- In low orbit, atomic oxygen erodes surfaces, and debris at ~10 km/s makes even gram-sized fragments lethal. The expected number of impacts is about flux × area × time, and while it's small it's also the probability of a hit.
+- In low orbit, atomic oxygen erodes surfaces, and closing speeds of ~10 km/s make even gram-sized fragments of debris lethal. The expected number of impacts is about flux × area × time, and while it's small it's also the probability of a hit.
 - The hazards depend strongly on the orbit, which is why electronics that work at 550 km wouldn't survive inside the belts.
 :::

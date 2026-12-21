@@ -17,7 +17,7 @@
   <text x="440" y="132">planned path</text>
 
   <!-- actual path, ending in the atmosphere -->
-  <path d="M60,0 C155,138 247.5,207 340,207" class="ink c1"/>
+  <path d="M30,0 C130,112 240,207 340,207" class="ink c1"/>
   <path d="M334,201 L346,213 M346,201 L334,213" class="ink c1"/>
   <text x="132" y="140" text-anchor="end" class="t1">actual path</text>
   <text x="358" y="176" class="t1">orbiter lost</text>

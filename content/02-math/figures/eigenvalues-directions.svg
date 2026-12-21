@@ -16,9 +16,9 @@
   <line x1="330" y1="205" x2="392" y2="205" class="ink" marker-end="url(#eigenvalues-directions-ah)"/>
   <line x1="330" y1="205" x2="454" y2="143" class="ink c2" marker-end="url(#eigenvalues-directions-ah2)"/>
   <circle cx="330" cy="205" r="2.5" class="solid"/>
-  <text x="361" y="168" class="sym" text-anchor="end">v₁</text>
-  <text x="471.5" y="77.5" class="sym t1">Av₁ = 3v₁</text>
-  <text x="381.8" y="264.8" class="sym t1">Av₂ = v₂</text>
+  <text x="361" y="168" class="sym" text-anchor="end">v<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="471.5" y="77.5" class="sym t1">Av<tspan dy="3" font-size="10">1</tspan><tspan dy="-3"> = 3v</tspan><tspan dy="3" font-size="10">1</tspan></text>
+  <text x="393" y="261" class="sym t1">Av<tspan dy="3" font-size="10">2</tspan><tspan dy="-3"> = v</tspan><tspan dy="3" font-size="10">2</tspan></text>
   <text x="364" y="223" class="sym">u</text>
   <text x="464" y="147" class="sym t2">Au = (2, 1)</text>
   <text x="487.1" y="59.9" class="quiet">eigenvector line (1, 1)</text>

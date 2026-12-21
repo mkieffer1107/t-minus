@@ -55,7 +55,7 @@ You can count to check that. A conic with the Sun at a focus, in a given plane, 
 
 Now, you'd expect the time of flight to depend on everything about the orbit: its size, its shape, how it's turned. In 1761 Johann Lambert found that it doesn't. It depends only on the semi-major axis $a$, on the sum of the two radii $r_1 + r_2$, and on the chord $c = |\mathbf r_2 - \mathbf r_1|$, the straight-line distance between the two points. The eccentricity and the orientation don't enter at all. I can't give you a quick reason for it, and the proof is beyond this course, but look at how odd the result is. The Sun and the two points make a triangle with three sides, $r_1$, $r_2$ and $c$, and the time cares about only two combinations of them. So two quantities are all we need to describe the geometry. The chord comes from the law of cosines, and the second quantity is half the perimeter of the triangle:
 
-$$c = \sqrt{r_1^2 + r_2^2 - 2r_1 r_2\cos\Delta\theta}, \qquad s = \frac{r_1 + r_2 + c}{2}$$
+$$\begin{aligned} c &= \sqrt{r_1^2 + r_2^2 - 2r_1 r_2\cos\Delta\theta} \\ s &= \frac{r_1 + r_2 + c}{2} \end{aligned}$$
 
 Here $\Delta\theta$ is the transfer angle, how far around the Sun the spacecraft goes between the two points, and $s$ is called the semi-perimeter.
 
@@ -85,7 +85,7 @@ Now try $\Delta\theta = 180°$, the two points on opposite sides of the Sun. The
 
 $$a_m = \frac{r_1 + r_2 + (r_1 + r_2)}{4} = \frac{r_1 + r_2}{2}$$
 
-That's the semi-major axis of the Hohmann ellipse. So the minimum-energy transfer for a half-turn *is* the Hohmann transfer, and the Hohmann transfer we've been using is just the special case of Lambert's problem in which the spacecraft goes half-way round.
+That's the semi-major axis of the Hohmann ellipse. So the minimum-energy transfer for a half-turn *is* the Hohmann transfer, and the Hohmann transfer we've been using is just the special case of Lambert's problem in which the spacecraft goes halfway around.
 
 ```problem
 id: minimum-energy-a
@@ -168,7 +168,7 @@ solution: |
 
 ## Solving it numerically
 
-Lambert's problem has no closed-form solution. You can't write down the orbit as a formula in $\mathbf r_1$, $\mathbf r_2$ and $\Delta t$. We've met this situation before, with [[keplers-equation|Kepler's equation]], $M = E - e\sin E$, which gives the time from the position easily but can't be turned round to give the position from the time, and we [solved it by iteration](lesson:keplers-equation). Lambert's problem is handled the same way, and every modern solver, whatever its details, does four things.
+Lambert's problem has no closed-form solution. You can't write down the orbit as a formula in $\mathbf r_1$, $\mathbf r_2$ and $\Delta t$. We've met this situation before, with [[keplers-equation|Kepler's equation]], $M = E - e\sin E$, which gives the time from the position easily but can't be turned around to give the position from the time, and we [solved it by iteration](lesson:keplers-equation). Lambert's problem is handled the same way, and every modern solver, whatever its details, does four things.
 
 First, it picks one unknown to label the members of the family. We know there's exactly one free number, so we need a variable for it. The classical choices were the semi-major axis $a$ or the semi-latus rectum $p$. The choice that works best today is the universal variable $z$, which equals $(\Delta E)^2$ for an ellipse (the square of how far the eccentric anomaly advances between the two points), zero for the parabola, and a negative number for a hyperbola. The point of it is that one formula then covers every conic, and the solver never has to decide in advance which kind it's looking for.
 
@@ -183,11 +183,11 @@ The porkchop figure later in this lesson does exactly this, by bisection on $z$,
 :::derivation[The universal-variable algorithm]
 Here is the recipe the solver follows, as given by Curtis. It's built from two functions of $z$, the Stumpff functions,
 
-$$C(z) = \frac{1 - \cos\sqrt z}{z}, \qquad S(z) = \frac{\sqrt z - \sin\sqrt z}{z^{3/2}}$$
+$$\begin{aligned} C(z) &= \frac{1 - \cos\sqrt z}{z} \\ S(z) &= \frac{\sqrt z - \sin\sqrt z}{z^{3/2}} \end{aligned}$$
 
 which handle the ellipse when $z > 0$. For $z \le 0$ they're continued with cosh and sinh in place of cos and sin, and that's how one formula reaches the parabola and the hyperbolas. Next, two quantities. $A$ depends only on the geometry of the two points, and $y$ depends on $z$ as well:
 
-$$A = \sin\Delta\theta\,\sqrt{\frac{r_1 r_2}{1 - \cos\Delta\theta}}, \qquad y(z) = r_1 + r_2 + A\,\frac{z S(z) - 1}{\sqrt{C(z)}}$$
+$$\begin{aligned} A &= \sin\Delta\theta\,\sqrt{\frac{r_1 r_2}{1 - \cos\Delta\theta}} \\ y(z) &= r_1 + r_2 + A\,\frac{z S(z) - 1}{\sqrt{C(z)}} \end{aligned}$$
 
 With those, the time of flight for a given $z$ is
 
@@ -195,7 +195,7 @@ $$\sqrt{\mu}\,t(z) = \left(\frac{y}{C}\right)^{3/2} S + A\sqrt{y}$$
 
 We adjust $z$ until $t(z) = \Delta t$. Then the Lagrange coefficients come straight from $y$,
 
-$$f = 1 - \frac{y}{r_1}, \qquad g = A\sqrt{\frac{y}{\mu}}, \qquad \dot g = 1 - \frac{y}{r_2}$$
+$$\begin{aligned} f &= 1 - \frac{y}{r_1} \\ g &= A\sqrt{\frac{y}{\mu}} \\ \dot g &= 1 - \frac{y}{r_2} \end{aligned}$$
 
 and the velocities follow. The first is $\mathbf r_2 = f\,\mathbf r_1 + g\,\mathbf v_1$ solved for $\mathbf v_1$, and the second comes from the same kind of expansion for the velocity at the far end:
 
@@ -217,11 +217,11 @@ Where do we meet Mars? It moves $0.524°$ per day (360° in its 687-day year), s
 
 Now the geometry. The chord is
 
-$$c = \sqrt{1 + 1.524^2 - 2(1.524)\cos 149.1°} = 2.437\,\text{AU}$$
+$$c = \sqrt{1 + 1.524^2 - 2(1.524)\cos 149.1°} = 2.4368\,\text{AU}$$
 
-so the semi-perimeter is $s = (1 + 1.524 + 2.437)/2 = 2.480\,\text{AU}$, and the minimum-energy ellipse has $a_m = s/2 = 1.240\,\text{AU}$.
+so the semi-perimeter is $s = (1 + 1.524 + 2.4368)/2 = 2.4804\,\text{AU}$, and the minimum-energy ellipse has $a_m = s/2 = 1.2402\,\text{AU}$.
 
-How long does that minimum-energy ellipse take? Lambert's theorem gives its time of flight in terms of an angle $\beta$, found from $\sin\tfrac{\beta}{2} = \sqrt{(s-c)/s}$. Here that's $\sqrt{0.044/2.480} \approx 0.133$, which gives $\beta = 0.266$ rad, and then
+How long does that minimum-energy ellipse take? Lambert's theorem gives its time of flight in terms of an angle $\beta$, found from $\sin\tfrac{\beta}{2} = \sqrt{(s-c)/s}$. Here that's $\sqrt{0.0436/2.4804} \approx 0.1326$, which gives $\beta = 0.266$ rad, and then
 
 $$t_m = \sqrt{\frac{a_m^3}{\mu_\odot}}\,\big[\pi - (\beta - \sin\beta)\big] = 252\,\text{days}$$
 
@@ -258,7 +258,7 @@ unit: °
 abs: 1
 hint: The probe meets Mars where Mars is on the arrival day, so add how far Mars moves during the flight to its lead at the start.
 solution: |
-  Mars goes round once in 687.0 days, so it moves $360°/687.0 = {{nM:4}}°$ per day. During the ${{tof}}$-day flight that's ${{nM:4}} \times {{tof}} = {{mv:4}}°$. Add its head start and the meeting point lies
+  Mars goes around once in 687.0 days, so it moves $360°/687.0 = {{nM:4}}°$ per day. During the ${{tof}}$-day flight that's ${{nM:4}} \times {{tof}} = {{mv:4}}°$. Add its head start and the meeting point lies
 
   $$\Delta\theta = {{phi}}° + {{mv:4}}° = {{dth:4}}°$$
 
@@ -275,11 +275,11 @@ Take that calculation and repeat it for every departure date along the horizonta
 
 There are three things to look for in it.
 
-The diagonals first. Along any line running up and to the right, the arrival date minus the departure date stays the same, so each diagonal is a line of constant time of flight. Short flights are down and to the right, where arrival comes soon after departure.
+The dotted diagonals first. Go one day to the right and one day up, and the arrival date minus the departure date stays the same, so each of them is a line of constant time of flight. Short flights are down and to the right, where arrival comes soon after departure.
 
-Then the basin of low C3. In the circular, coplanar model it has a single lowest point, and that point is the Hohmann transfer. And because a circular orbit looks the same in every direction, all that matters in that model is the angle between the two planets. That angle comes round again every [[synodic-period|synodic period]], 26 months, and the window comes back identical each time.
+Then the basin of low C3. In the circular, coplanar model it has a single lowest point, and that point is the Hohmann transfer. And because a circular orbit looks the same in every direction, all that matters in that model is the angle between the two planets. That angle comes around again every [[synodic-period|synodic period]], 26 months, and the window comes back identical each time.
 
-Then the 180° line. Below it the spacecraft goes less than half-way round the Sun, sweeping under 180°, which is called a [[type-i-transfer|Type I]] transfer. Above it, the sweep is between 180° and 360°, a Type II.
+Then the 180° line. Below it the spacecraft goes less than halfway around the Sun, sweeping under 180°, which is called a [[type-i-transfer|Type I]] transfer. Above it, the sweep is between 180° and 360°, a Type II.
 
 :::think
 Now switch on the real planetary orbits. A ridge of very high C3 appears exactly along the 180° line and splits the basin into two "pork chops". Why should a transfer angle of 180° be so expensive, when the orbit of Mars is inclined by only 1.85°?
@@ -321,14 +321,14 @@ derived:
   vp: sqrt(C3 + 2 * 398600 / r)
   dv: vp - sqrt(398600 / r)
 prompt: |
-  You choose a cell on the Earth–Mars porkchop plot with $C_3 = {{C3}}\,\text{km}^2/\text{s}^2$. What departure $v_\infty$ does that correspond to, and what trans-Mars injection burn does it need from a 400 km circular parking orbit? Give the burn in km/s ($R = 6378\,\text{km}$, $\mu = 398{,}600\,\text{km}^3/\text{s}^2$).
+  You choose a cell on the Earth–Mars porkchop plot with $C_3 = {{C3}}\,\text{km}^2/\text{s}^2$. What departure $v_\infty$ does that correspond to, and what trans-Mars injection burn does it need from a 400 km circular parking orbit? Give the burn in km/s ($R = 6{,}378\,\text{km}$, $\mu = 398{,}600\,\text{km}^3/\text{s}^2$).
 answer: dv
 unit: km/s
 hint: $C_3 = v_\infty^2$. Then use the departure-burn formula from the interplanetary lesson, $\Delta v = \sqrt{v_\infty^2 + 2\mu/r} - \sqrt{\mu/r}$.
 solution: |
-  The excess speed is the square root of C3, $v_\infty = \sqrt{ {{C3}} } = {{vinf:3}}\,\text{km/s}$. The burn happens in the parking orbit, at $r = 6378 + 400 = 6778\,\text{km}$. There the spacecraft needs the speed that leaves it with $v_\infty$ once it's climbed out of the Earth's gravity, and it already has the circular speed $\sqrt{\mu/r} = 7.669\,\text{km/s}$:
+  The excess speed is the square root of C3, $v_\infty = \sqrt{ {{C3}} } = {{vinf:3}}\,\text{km/s}$. The burn happens in the parking orbit, at $r = 6{,}378 + 400 = 6{,}778\,\text{km}$. There the spacecraft needs the speed that leaves it with $v_\infty$ once it's climbed out of the Earth's gravity, and it already has the circular speed $\sqrt{\mu/r} = 7.669\,\text{km/s}$:
 
-  $$\Delta v = \sqrt{C_3 + \frac{2\mu}{r}} - \sqrt{\frac{\mu}{r}} = {{vp:4}} - 7.669 = {{dv:3}}\,\text{km/s}$$
+  $$\Delta v = \sqrt{C_3 + \frac{2\mu}{r}} - \sqrt{\frac{\mu}{r}} = {{vp:5}} - 7.669 \approx {{dv:3}}\,\text{km/s}$$
 
   Compare the Hohmann value, 3.57 km/s at $C_3 = 8.67$. The escape speed and $v_\infty$ add in quadrature, like the sides of a right triangle, so even doubling C3 costs only a few hundred m/s more at departure.
 ```

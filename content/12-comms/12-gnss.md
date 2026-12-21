@@ -28,9 +28,9 @@ terms:
 notes: "1 ns = 30 cm. Relativity -7 us/day special + 45 us/day general = +38 us/day, about 11 km/day if ignored. C/A processing gain about 43 dB. Iterative least squares (callback to optimization / linearization). The follow-up lab (lab-gps-solver) solves a fix numerically. Widget gnss-clock-bias: 2-D, three beacons, clock-bias slider."
 ---
 
-A phone can tell you where it is to within a few meters, anywhere on Earth, and it does it without transmitting anything. It only listens. Overhead there are about 30 satellites, 20,200 km up, and each of them repeats the same message over and over: *here is where I am, and the time is now exactly this.*
+A phone can tell you where it is to within a few meters, anywhere on Earth, and it does it without transmitting anything. It only listens. Around the Earth there are about 30 satellites, 20,200 km up, and each of them repeats the same message over and over: *here is where I am, and the time is now exactly this.*
 
-That message is the whole basis of a [[gnss]], a global navigation satellite system, of which GPS is the best known. The spreading codes, the least squares, even the correction from relativity, are all there to turn the question "when did that signal arrive?" into the answer "here", to within the width of a car. Position is built out of clocks, and the clocks are read in nanoseconds, because in one nanosecond light travels 30 cm.
+That message is the whole basis of a [[gnss]], a global navigation satellite system, of which GPS is the best known. The spreading codes, the least squares, even the correction from relativity, are all there to turn the question "when did that signal arrive?" into the answer "here", to within the length of a car. Position is built out of clocks, and the clocks are read in nanoseconds, because in one nanosecond light travels 30 cm.
 
 That raises a puzzle straight away. The satellites carry atomic clocks, but the clock in a phone is a quartz crystal costing a few cents. How can a clock like that time anything to a nanosecond?
 
@@ -50,7 +50,7 @@ These are [[pseudorange|*pseudo*ranges]]. Now there are four unknowns, $x$, $y$,
 
 That answers the puzzle. The receiver doesn't need a good clock, because it never trusts the one it has. It treats the clock error as a fourth unknown, a coordinate in time, and solves for it along with the three in space, so it comes away knowing the time as well as its position.
 
-The drawing shows how the extra measurement catches the clock. It's in a plane, where the unknowns are two coordinates and the bias, so three beacons are needed. With a perfect clock the range circles all pass through the receiver. With the clock off, every circle is too big by the same $c\,b$, and the three leave a small triangle around the true position. Only one common amount of shrinking brings them back through a single point, and that amount is the bias. Two circles, on the other hand, would still cross somewhere however wrong the clock was, so a clock error only shows itself when there's one measurement more than there are coordinates.
+The drawing shows how the extra measurement catches the clock. It's in a plane, where the unknowns are two coordinates and the bias, so three beacons are needed. With a perfect clock the range circles all pass through the receiver. With the clock off, every circle is too big by the same $c\,b$, and the three leave a small triangle around the true position. Only one common amount of shrinking brings them back through a single point, and that amount is the bias. Two circles, on the other hand, would still cross somewhere with the clock wrong, so a clock error only shows itself when there's one measurement more than there are coordinates.
 
 ::figure[Trilateration in a plane. With a perfect clock the three range circles meet at the receiver; with the clock off by $b$ every range is too long by the same $cb$, and the circles meet only after all are shrunk by that amount.]{src="figures/gnss-clock-circles.svg" alt="Three beacons in a plane and a receiver. On the left, with a perfect clock, the three measured ranges are circles that all pass through the receiver. On the right, the receiver clock is off, so every measured range is too long by the same amount c b: the three circles no longer share a point and enclose a small triangle around the receiver. Shrinking all three by the same amount until they meet gives both the position and the clock bias."}
 
@@ -109,7 +109,7 @@ solution: |
 
 ## Hearing a signal below the noise
 
-The signal is very weak. A GPS satellite is a modest transmitter some 20,000 km away, and by the time its signal reaches a small antenna on the ground the power is about $-158\,\text{dBW}$, roughly $10^{-16}\,\text{W}$. That's the level specified for the civil signal (L1 C/A, at 1575.42 MHz); in practice it varies by a few dB.
+The signal is very weak. A GPS satellite is a modest transmitter some 20,000 km away, and by the time its signal reaches a small antenna on the ground the power is about $-158\,\text{dBW}$, roughly $10^{-16}\,\text{W}$. That's the level specified for the civil signal (L1 C/A, at 1,575.42 MHz); in practice it varies by a few dB.
 
 Compare it with the noise. From [the noise and capacity lesson](lesson:channel-capacity), the [[thermal-noise]] power in a bandwidth $B$ at temperature $T$ is $N = kTB$. The signal occupies about 2 MHz (we'll see why shortly), so at 290 K, adding $10\log_{10}$ of $k$, $T$ and $B$ gives $N = -228.6 + 24.6 + 63.0 = -141\,\text{dBW}$. The signal is 17 dB *below* the noise at the antenna, about a fiftieth of its power. On a spectrum analyzer you wouldn't see it at all.
 
@@ -123,7 +123,12 @@ $$G_p = \frac{R_\text{chip}}{R_\text{data}} = \frac{1.023\times10^{6}}{50} = 20{
 
 To see how much room that leaves, do it the way a [link budget](lesson:link-budget) would. The [[carrier-to-noise-density]], $C/N_0$, is the received power divided by the noise per hertz, $N_0 = kT$, and in decibels dividing is subtracting. With the specified $-158.5\,\text{dBW}$, and $10\log_{10}(kT) = -228.6 + 24.6 = -204\,\text{dBW/Hz}$ at 290 K,
 
-$$C/N_0 = P - 10\log_{10}(kT) = -158.5 + 204 = 45.5\,\text{dB-Hz}.$$
+$$
+\begin{aligned}
+C/N_0 &= P - 10\log_{10}(kT) \\
+&= -158.5 + 204 = 45.5\,\text{dB-Hz}.
+\end{aligned}
+$$
 
 For the energy in each bit we divide by the bit rate, which in decibels means subtracting $10\log_{10}50 = 17$. That gives $E_b/N_0$, the [[eb-n0|energy per bit over the noise density]], for the 50 bit/s message:
 
@@ -159,7 +164,7 @@ level: 2
 params:
   P: {range: [-161, -155], step: 0.5}
   T: {range: [150, 350], step: 25}
-  Rd: {choice: [50, 100]}
+  Rd: 50
 derived:
   N0: 10 * log10(kB * T)
   cn0: P - N0
@@ -214,19 +219,29 @@ Each row of $G$ is minus the unit vector toward a satellite, then a 1 for the cl
 
 $$\boldsymbol\delta = (G^\top G)^{-1}G^\top\,\Delta\boldsymbol\rho.$$
 
-Add $\boldsymbol\delta$ to the guess, recompute the predictions and $G$, and go round again. Because the satellites are so far away, the problem is only mildly nonlinear, and 3 to 5 rounds from a rough start bring the corrections down to millimeters. [The lab after this lesson](lesson:lab-gps-solver) does exactly this calculation numerically.
+Add $\boldsymbol\delta$ to the guess, recompute the predictions and $G$, and go around again. Because the satellites are so far away, the problem is only mildly nonlinear, and 3 to 5 rounds from a rough start bring the corrections down to millimeters. [The lab after this lesson](lesson:lab-gps-solver) does exactly this calculation numerically.
 
 ## How geometry spreads the error
 
-The matrix $G$ also tells us how good the answer is. Suppose each pseudorange has an independent random error $\varepsilon_i$ with standard deviation $\sigma$. The solution is $\boldsymbol\delta = A\,\Delta\boldsymbol\rho$ with $A = (G^\top G)^{-1}G^\top$, so its error is $A\boldsymbol\varepsilon$, and its [[covariance-matrix]] is the average of $A\,\boldsymbol\varepsilon\boldsymbol\varepsilon^\top A^\top$. The errors are independent and alike, so the average of $\boldsymbol\varepsilon\boldsymbol\varepsilon^\top$ is $\sigma^2$ times the identity, and the covariance is $\sigma^2AA^\top$. Since $G^\top G$ is symmetric, so is its inverse, and $A^\top = G\,(G^\top G)^{-1}$:
+The matrix $G$ also tells us how good the answer is. Suppose each pseudorange has an independent random error $\varepsilon_i$ with standard deviation $\sigma$. The solution is $\boldsymbol\delta = W\Delta\boldsymbol\rho$ with $W = (G^\top G)^{-1}G^\top$, so its error is $W\boldsymbol\varepsilon$, and its [[covariance-matrix]] is the average of $W\boldsymbol\varepsilon\boldsymbol\varepsilon^\top W^\top$. The errors are independent and alike, so the average of $\boldsymbol\varepsilon\boldsymbol\varepsilon^\top$ is $\sigma^2$ times the identity, and the covariance is $\sigma^2WW^\top$. Since $G^\top G$ is symmetric, so is its inverse, and $W^\top = G\,(G^\top G)^{-1}$:
 
-$$AA^\top = (G^\top G)^{-1}\,G^\top G\,(G^\top G)^{-1} = (G^\top G)^{-1},$$
+$$
+\begin{aligned}
+WW^\top &= (G^\top G)^{-1}\,G^\top G\,(G^\top G)^{-1} \\
+&= (G^\top G)^{-1},
+\end{aligned}
+$$
 
 with the $G^\top G$ in the middle canceling one of its inverses. So the covariance of the fix is $\sigma^2(G^\top G)^{-1}$.
 
-That splits neatly in two. $\sigma^2$ is all about the ranging (the clocks, the atmosphere, the receiver), and $(G^\top G)^{-1}$ is about nothing but the directions to the satellites. Its first three diagonal entries are the variances of $x$, $y$ and $z$ in units of $\sigma^2$, and the fourth is the clock's. The square root of the sum of the first three is the factor by which the geometry magnifies the ranging error into a 3-D position error. That's the [[dilution-of-precision]] (DOP), here the PDOP:
+That splits neatly in two. $\sigma^2$ is all about the ranging (the clocks, the atmosphere, the receiver), and $(G^\top G)^{-1}$ is about nothing but the directions to the satellites. Its first three diagonal entries are the variances of $x$, $y$ and $z$ in units of $\sigma^2$, and the fourth is the clock's. The square root of the sum of the first three is the factor by which the geometry magnifies the ranging error into a 3-D position error. That's the [[dilution-of-precision]] (DOP), here the PDOP. Writing $Q$ for $(G^\top G)^{-1}$,
 
-$$\text{PDOP} = \sqrt{\left[(G^\top G)^{-1}\right]_{11} + \left[(G^\top G)^{-1}\right]_{22} + \left[(G^\top G)^{-1}\right]_{33}}, \qquad \sigma_\text{pos} \approx \text{PDOP}\times\sigma.$$
+$$
+\begin{aligned}
+\text{PDOP} &= \sqrt{Q_{11} + Q_{22} + Q_{33}} \\
+\sigma_\text{pos} &\approx \text{PDOP}\times\sigma.
+\end{aligned}
+$$
 
 :::think
 Take the simplest case: a plane, a perfect clock, and two satellites whose lines of sight $\mathbf{e}_1, \mathbf{e}_2$ make an angle $\varphi$. What happens to the position error as $\varphi \to 0$? Guess before you compute.
@@ -244,13 +259,18 @@ At $\varphi = 90°$ it's $\sqrt2 = 1.41$; at $30°$ it's 2.8; at $10°$ it's 8.1
 
 The drawing gets the same answer without the matrix. Each range pins the receiver to a band about $\pm\sigma$ wide lying across its line of sight, and the position is wherever the bands cross: a small square when the lines of sight are at right angles, a long, thin diamond when they're close together. To see how long, measure the position along the bisector of the two lines of sight and across it. Each $\mathbf{e}_i$ makes an angle $\varphi/2$ with the bisector, so the sum of the two ranges measures the along component times $2\cos(\varphi/2)$, and their difference measures the across component times $2\sin(\varphi/2)$. A sum or difference of two independent errors of $\sigma$ has a spread of $\sqrt2\,\sigma$, so the across component spreads by $\sigma/(\sqrt2\sin(\varphi/2))$, which grows as $1/\sin(\varphi/2)$ as the angle closes, and the along component by $\sigma/(\sqrt2\cos(\varphi/2))$. Add the variances, using $\sin\varphi = 2\sin(\varphi/2)\cos(\varphi/2)$:
 
-$$\frac{\sigma^2}{2\sin^2(\varphi/2)} + \frac{\sigma^2}{2\cos^2(\varphi/2)} = \frac{\sigma^2}{2\sin^2(\varphi/2)\cos^2(\varphi/2)} = \frac{2\sigma^2}{\sin^2\varphi}$$
+$$
+\begin{aligned}
+&\frac{\sigma^2}{2\sin^2(\varphi/2)} + \frac{\sigma^2}{2\cos^2(\varphi/2)} \\
+&\quad = \frac{\sigma^2}{2\sin^2(\varphi/2)\cos^2(\varphi/2)} = \frac{2\sigma^2}{\sin^2\varphi}
+\end{aligned}
+$$
 
 That's exactly $\text{HDOP}^2\,\sigma^2$. Nothing about the ranging has changed, only the angle at which the bands meet.
 
 ::figure[Each range pins the receiver to a band across its line of sight. Widely spread satellites give a small square of uncertainty; satellites close together give a long diamond, much larger when the angle $\varphi$ between them is small.]{src="figures/gnss-dop-geometry.svg" alt="Why geometry matters. Each range measurement fixes the receiver to a band a few meters wide across its line of sight. On the left, with lines of sight 90 degrees apart, the two bands cross in a small square. On the right, with lines of sight only 20 degrees apart, the same bands cross in a long, thin diamond: the same ranging noise gives a position error about three times larger, along the direction across the lines of sight."}
 
-That's why the GPS constellation is laid out so that most places on Earth see four satellites well spread in azimuth, with at least one high in the sky. Satellites bunched on one side of the sky give a large DOP, and the fix you get from them is perfectly valid, just imprecise.
+That's why the GPS constellation is laid out so that most places on Earth see four satellites well spread in azimuth, with at least one high in the sky. Satellites bunched on one side of the sky give a large DOP, and the fix you get from them is perfectly valid, just imprecise. You can see it in the figure with the three beacons. Set its slider 2 units short of the bias, and with the beacons spread out the best fit is only 0.17 units from the true position; switch to the clustered beacons and it's 2.1 units away.
 
 ```problem
 id: hdop-toy
@@ -270,11 +290,11 @@ hints:
 solution: |
   First the geometry factor for lines of sight ${{phi}}°$ apart:
 
-  $$\text{HDOP} = \frac{\sqrt2}{\sin {{phi}}°} = {{hdop:3}}$$
+  $$\text{HDOP} = \frac{\sqrt2}{\sin {{phi}}°} \approx {{hdop}}$$
 
   The position error is the range error magnified by that factor:
 
-  $$\sigma_\text{pos} = \text{HDOP}\times\sigma = {{hdop:3}}\times{{sg}} = {{err:3}}\,\text{m}$$
+  $$\sigma_\text{pos} = \text{HDOP}\times\sigma = {{hdop}}\times{{sg}} \approx {{err:3}}\,\text{m}$$
 
   As $\varphi$ gets small the error grows without limit, even though the ranging itself is no worse.
 ```
@@ -302,7 +322,12 @@ Using the table, what is the UERE, and what is the 3-D position error when PDOP 
 
 Before working it out, notice that one line is four times the size of any other, so the answer shouldn't be much more than 4 m.
 
-$$\text{UERE} = \sqrt{4^2 + 1^2 + 1^2 + 0.5^2 + 0.3^2} = \sqrt{18.3} = 4.3\,\text{m}$$
+$$
+\begin{aligned}
+\text{UERE} &= \sqrt{4^2 + 1^2 + 1^2 + 0.5^2 + 0.3^2} \\
+&= \sqrt{18.3} = 4.3\,\text{m}
+\end{aligned}
+$$
 
 The four smaller lines together added only 0.3 m. Now multiply by the geometry:
 
@@ -332,11 +357,11 @@ hints:
 solution: |
   The errors are independent, so they combine as the root sum of squares:
 
-  $$\text{UERE} = \sqrt{ {{iono}}^2 + {{clk}}^2 + {{mp}}^2 + {{trop}}^2 + 0.3^2 } = {{uere:3}}\,\text{m}$$
+  $$\text{UERE} = \sqrt{ {{iono}}^2 + {{clk}}^2 + {{mp}}^2 + {{trop}}^2 + 0.3^2 } \approx {{uere}}\,\text{m}$$
 
   The geometry then multiplies that by the PDOP:
 
-  $$\sigma_\text{pos} = {{pdop}}\times{{uere:3}} = {{err:3}}\,\text{m}$$
+  $$\sigma_\text{pos} = {{pdop}}\times{{uere}} \approx {{err:3}}\,\text{m}$$
 ```
 
 ## The clock that must be adjusted
@@ -345,13 +370,18 @@ Last comes the satellite clock itself. It's a very good clock, but it's in orbit
 
 Special relativity makes a moving clock run slow by the factor $\sqrt{1 - v^2/c^2}$. For $v \ll c$, the first-order expansion $\sqrt{1-u} \approx 1 - u/2$ makes that $1 - v^2/2c^2$, so the clock loses the fraction $v^2/2c^2$ of every second. A GPS satellite is at $r = 20{,}200 + 6{,}371 = 26{,}571\,\text{km}$, where the [[circular-orbit-speed]] from [the gravitation lesson](lesson:gravitation) is $v = \sqrt{\mu/r} = 3.87\,\text{km/s}$, so its clock loses
 
-$$\frac{v^2}{2c^2} = 8.3\times10^{-11} \quad\Rightarrow\quad 7.2\,\mu\text{s/day},$$
+$$\frac{v^2}{2c^2} = 8.35\times10^{-11} \quad\Rightarrow\quad 7.2\,\mu\text{s/day},$$
 
 the second figure being the fraction times the 86,400 seconds in a day.
 
 General relativity makes a clock higher in a gravitational potential run fast. In a weak field a clock at potential $\Phi$ ticks at a rate proportional to $1 + \Phi/c^2$, so two clocks differ in rate by the fraction $\Delta\Phi/c^2$. The potential is the [[gravitational-potential-energy]] per kilogram, $\Phi = -\mu/r$, so from the ground to the orbit it rises by $\Delta\Phi = \mu(1/R_E - 1/r)$, which is positive: the satellite sits higher in the well, and its clock gains by
 
-$$\frac{\mu}{c^2}\left(\frac{1}{R_E} - \frac{1}{r}\right) = 5.3\times10^{-10} \quad\Rightarrow\quad 45.7\,\mu\text{s/day}.$$
+$$
+\begin{aligned}
+\frac{\mu}{c^2}\left(\frac{1}{R_E} - \frac{1}{r}\right) &= 5.29\times10^{-10} \\
+&\Rightarrow\ 45.7\,\mu\text{s/day}.
+\end{aligned}
+$$
 
 The two pull in opposite directions, and gravity wins by a factor of about six. The net effect is about +38 µs per day: the satellite clock runs fast by 4.5 parts in $10^{10}$. That sounds negligible until you multiply by $c$. Thirty-eight microseconds of light travel is 11.4 km, and that much ranging error would pile up every day if nothing corrected it. (I've ignored the Earth's rotation, which moves the ground clock too; it changes the answer by only about a tenth of a microsecond a day.)
 
@@ -375,7 +405,7 @@ derived:
   net: sp + gr
   err: net * 1e-6 * hrs / 24 * cl / 1000
 prompt: |
-  A navigation satellite is in a circular orbit at an altitude of ${{alt}}\,\text{km}$. Neglect the Earth's rotation and use $R_E = 6371\,\text{km}$. If its clock were left uncorrected for ${{hrs}}$ hours, how large a ranging error, in km, would build up?
+  A navigation satellite is in a circular orbit at an altitude of ${{alt}}\,\text{km}$. Neglect the Earth's rotation and use $R_E = 6{,}371\,\text{km}$. If its clock were left uncorrected for ${{hrs}}$ hours, how large a ranging error, in km, would build up?
 answer: err
 unit: km
 hints:
@@ -386,9 +416,9 @@ solution: |
 
   Special relativity changes the clock's rate by $-v^2/2c^2$, a loss. Multiplied by the seconds in a day and written in microseconds, that's ${{sp:3}}\,\mu\text{s/day}$.
 
-  General relativity changes it by $+\frac{\mu}{c^2}(1/R_E - 1/r)$, a gain, which comes to ${{gr:3}}\,\mu\text{s/day}$.
+  General relativity changes it by $+\frac{\mu}{c^2}(1/R_E - 1/r)$, a gain, which comes to ${{gr:4}}\,\mu\text{s/day}$.
 
-  Add the two and the net rate is ${{net:3}}\,\mu\text{s/day}$. Over ${{hrs}}$ hours the clock gains ${{net:3}}\times{{hrs}}/24\,\mu\text{s}$, and multiplying that time by $c$ gives the range error:
+  Add the two and the net rate is about ${{net:3}}\,\mu\text{s/day}$. Over ${{hrs}}$ hours the clock gains ${{net:3}}\times{{hrs}}/24\,\mu\text{s}$, and multiplying that time by $c$ gives the range error:
 
   $${{err:3}}\,\text{km}.$$
 
@@ -400,7 +430,7 @@ solution: |
 - Four unknowns ($x,y,z,b$) need four satellites. One nanosecond of clock error is 30 cm of range.
 - Spread-spectrum codes (C/A: 1,023 chips at 1.023 Mchip/s) leave the signal about 17 dB below the noise at the antenna, and correlation recovers it with ≈ 43 dB of processing gain. The same codes let the satellites share one frequency (CDMA), and they measure the range.
 - The fix is an iterated, linearized least-squares solution, $\boldsymbol\delta = (G^\top G)^{-1}G^\top\Delta\boldsymbol\rho$. The position error is ≈ PDOP × UERE, so geometry matters as much as the quality of the ranging.
-- Relativity: −7 µs/day (speed) + 45 µs/day (gravity) gives about +38 µs/day, or 11 km/day of range if ignored. It is corrected before launch.
+- Relativity: −7.2 µs/day (speed) + 45.7 µs/day (gravity) gives about +38 µs/day, or 11 km/day of range if ignored. It is corrected before launch.
 
 Now [solve a fix yourself in the GPS lab](lesson:lab-gps-solver).
 :::

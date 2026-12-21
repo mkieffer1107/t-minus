@@ -56,7 +56,7 @@ Once that's defined, nearly all of circuit theory comes across, and the dictiona
 
 The capacitance and the time constant we'll get to later in the lesson. For now we need resistors, and each of the three modes of heat transfer gives us one. Take the mode's law, write it as $\Delta T = \dot Q \times (\text{something})$, and the something is the resistance. Conduction we've done. Convection is $\dot Q = hA\,\Delta T$, so its resistance is $1/(hA)$. Radiation between surfaces at nearly the same temperature can be written the same way with the equivalent coefficient $h_{\text{rad}} \approx 4\varepsilon\sigma T^3$ from the last lesson:
 
-$$R_{\text{cond}} = \frac{L}{kA}, \qquad R_{\text{conv}} = \frac{1}{hA}, \qquad R_{\text{rad}} \approx \frac{1}{h_{\text{rad}}A}$$
+$$R_{\text{cond}} = \frac{L}{kA}, \enspace\; R_{\text{conv}} = \frac{1}{hA}, \enspace\; R_{\text{rad}} \approx \frac{1}{h_{\text{rad}}A}$$
 
 They combine the way electrical resistors do, and the reasons are physical ones.
 
@@ -68,7 +68,7 @@ so resistances in series add.
 
 Suppose instead there are two separate paths from the same hot point to the same cold point. That's parallel. Now it's the $\Delta T$ that the two have in common, and each path carries what its own resistance allows, so the heat rates add:
 
-$$\dot Q = \frac{\Delta T}{R_1} + \frac{\Delta T}{R_2} \qquad\text{which is}\qquad \frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2}$$
+$$\dot Q = \frac{\Delta T}{R_1} + \frac{\Delta T}{R_2} \enspace\;\text{which is}\enspace\; \frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2}$$
 
 The path with the lower resistance carries more of the heat. And at any junction where paths meet, the heat arriving equals the heat leaving, which is [[kirchhoffs-current-law|Kirchhoff's current law]] with watts in place of amperes.
 
@@ -104,9 +104,9 @@ solution: |
 
   The blanket leaks a known flux over a known area: $\dot Q_m = {{qm}} \times {{Atank}} = {{Qm}}\,\text{W}$.
 
-  The strut is a conducting bar with $\Delta T = 300 - 90 = 210\,\text{K}$ along it. In meters and square meters, $\dot Q_s = k A_s \Delta T/L = 15 \times {{As}}\times10^{-4} \times 210/({{L}}/100) = {{Qs:5}}\,\text{W}$.
+  The strut is a conducting bar with $\Delta T = 300 - 90 = 210\,\text{K}$ along it. In meters and square meters, $\dot Q_s = k A_s \Delta T/L = 15 \times {{As}}\times10^{-4} \times 210/({{L}}/100) = {{Qs}}\,\text{W}$.
 
-  The strut's share of the total is ${{Qs:5}}/({{Qm}} + {{Qs:5}}) = {{frac:3}}\%$.
+  The strut's share of the total is ${{Qs}}/({{Qm}} + {{Qs}}) \approx {{frac:3}}\%$.
 
   Beside foam in air a strut like this would be negligible. Once the insulation is good it starts to count, the more so because a real tank has several supports and pipes like it, and that's why cryogenic tanks are hung on long, thin supports of low conductivity.
 ```
@@ -115,7 +115,7 @@ solution: |
 
 A real wall is a stack of layers. Take a propellant tank. The liquid lies against a metal wall, the wall is covered with foam, and outside the foam there's air. Heat from the air has to get through the air's own film at the surface, then the foam, then the metal, one after another, so this is a series circuit.
 
-For a flat wall there's a convenient shortcut. Every layer has the same area $A$, so we may as well work per square meter and never mention $A$ at all. The resistance per unit area is $R'' = L/k$ for a solid layer and $1/h$ for a surface film, in $\text{m}^2\text{K/W}$, and dividing the temperature difference by the sum gives the heat flux $q$ in watts per square meter directly:
+For a flat wall there's a convenient shortcut. Every layer has the same area $A$, so we may as well work per square meter and never mention $A$ at all. The resistance per unit area, as it's called, is $R'' = L/k$ for a solid layer and $1/h$ for a surface film. It's the resistance of one square meter, in $\text{m}^2\text{K/W}$, and a layer of area $A$ has $R''/A$. Dividing the temperature difference by the sum gives the heat flux $q$ in watts per square meter directly:
 
 $$q = \frac{T_{\text{hot}} - T_{\text{cold}}}{\sum R''_i}$$
 
@@ -123,7 +123,7 @@ This only works if the heat goes straight through, so that every layer really do
 
 Once we have $q$, the temperature at each boundary comes from walking through the wall and subtracting the drops, $q R''_i$, one resistor at a time. The drawing does this for a LOX tank wall with $25\,\text{mm}$ of foam, standing in still air. Look at the profile above the wall. It's flat across the aluminum, climbs steeply through the foam, and climbs the rest of the way across the air film, and each of those steps is in proportion to the resistor drawn underneath it.
 
-::figure[A tank wall in section with its thermal circuit below it, layer for layer. The foam is by far the largest resistance, so it takes most of the 210 K drop. The aluminum takes less than a hundredth of a kelvin.]{src="figures/thermal-circuits-wall.svg" alt="Cross-section of a LOX tank wall: liquid at 90 K, a 4 mm aluminum wall, 25 mm of foam, and an air film leading to air at 300 K. Above it, the temperature profile is flat across the aluminum, rises steeply through the foam to about 278 K, and rises the last 22 K across the air film. Below it, the matching circuit of three resistors in series: aluminum 0.00003, foam 0.83 and air film 0.1 square-meter kelvin per watt."}
+::figure[A tank wall in section with its thermal circuit below it, layer for layer. The foam is by far the largest resistance, so it takes most of the 210 K drop. The aluminum takes less than a hundredth of a kelvin.]{src="figures/thermal-circuits-wall.svg" alt="Cross-section of a LOX tank wall: liquid at 90 K, a 4 mm aluminum wall, 25 mm of foam, and an air film leading to air at 300 K. Above it, the temperature profile is flat across the aluminum, rises steeply through the foam to 277.5 K, and rises the last 22.5 K across the air film. Below it, the matching circuit of three resistors in series: aluminum 0.00003, foam 0.83 and air film 0.1 square-meter kelvin per watt."}
 
 You can build a wall like this yourself in the interactive figure below. Start with bare aluminum and watch where the temperature drop goes.
 
@@ -135,7 +135,7 @@ In the interactive figure, the bare aluminum wall is only a few millimeters thic
 ---
 The aluminum has almost no resistance, so there's almost no drop across it, and its outer surface is very nearly at the temperature of the liquid. That's far below freezing. The air-side film is then the only resistance of any size between 300 K and about 90 K, so it takes nearly the whole drop, and moisture from the air freezes onto the cold metal.
 
-Foam adds a large resistance: $0.025\,\text{m}/0.03 \approx 0.8\,\text{m}^2\text{K/W}$, against about $0.07$ for the air film. Now the foam takes most of the drop, the outer surface comes up close to the air temperature, and the heat flux falls by a factor of ten or more.
+Foam adds a large resistance: $0.025/0.03 \approx 0.8\,\text{m}^2\text{K/W}$, against about $0.07$ for the air film. Now the foam takes most of the drop, the outer surface comes up close to the air temperature, and the heat flux falls by a factor of ten or more.
 :::
 
 ```problem
@@ -163,13 +163,13 @@ unit: W/m²
 tolerance: 0.03
 hint: Add up the three resistances per unit area, then divide the temperature difference by the total.
 solution: |
-  Work per square meter. The aluminum has $R'' = 0.004/120 = {{Ra:3}}$, the foam $R'' = {{Lf}}\times10^{-3}/0.03 = {{Rf:5}}$, and the air film $R'' = 1/{{hout}} = {{Ro:3}}$, all in $\text{m}^2\text{K/W}$.
+  Work per square meter. The aluminum has $R'' = 0.004/120 = {{Ra:3}}$, the foam $R'' = {{Lf}}\times10^{-3}/0.03 = {{Rf}}$, and the air film $R'' = 1/{{hout}} = {{Ro}}$, all in $\text{m}^2\text{K/W}$.
 
-  They're in series, so they add to $R'' = {{Rtot:3}}\,\text{m}^2\text{K/W}$, and the flux is the temperature difference over that sum, taken before any rounding:
+  They're in series, so they add to $R'' \approx {{Rtot}}\,\text{m}^2\text{K/W}$, and the flux is the temperature difference over that:
 
-  $$q = \frac{300 - {{Tl}}}{0.004/120 + {{Lf}}\times10^{-3}/0.03 + 1/{{hout}}} = {{q:3}}\,\text{W/m}^2$$
+  $$q = \frac{300 - {{Tl}}}{ {{Rtot}} } \approx {{q:3}}\,\text{W/m}^2$$
 
-  Look at the three numbers you added. Nearly all of the resistance is the foam, and the aluminum contributes almost nothing.
+  Look at the three numbers you added. Most of the resistance is the foam, and the aluminum contributes almost nothing.
 ```
 
 ```problem
@@ -192,11 +192,11 @@ unit: K
 tolerance: 0.01
 hint: Find the heat flux first. The air film then takes a drop of $q/h$ out of the total difference.
 solution: |
-  The resistances per unit area are ${{Ra:3}}$ for the aluminum, ${{Rf:5}}$ for the foam and ${{Ro:3}}$ for the air, in $\text{m}^2\text{K/W}$. The total difference is $300 - 90 = 210\,\text{K}$, so the flux is $q = 210/({{Ra:3}} + {{Rf:5}} + {{Ro:3}}) = {{q:4}}\,\text{W/m}^2$.
+  The resistances per unit area are ${{Ra:3}}$ for the aluminum, ${{Rf}}$ for the foam and ${{Ro}}$ for the air, in $\text{m}^2\text{K/W}$. The total difference is $300 - 90 = 210\,\text{K}$, so the flux is $q = 210/({{Ra:3}} + {{Rf}} + {{Ro}}) = {{q:3}}\,\text{W/m}^2$.
 
-  That same flux crosses the air film, which takes a drop of $q R''_{\text{air}} = {{q:4}} \times {{Ro:3}}$ kelvin. Start from the air at $300\,\text{K}$ and come down by that much to reach the foam surface:
+  That same flux crosses the air film, which takes a drop of $q R''_{\text{air}} = {{q:3}} \times {{Ro}}$ kelvin. Start from the air at $300\,\text{K}$ and come down by that much to reach the foam surface:
 
-  $$T_s = 300 - q/h = {{Ts:4}}\,\text{K}$$
+  $$T_s = 300 - {{q:3}} \times {{Ro}} = {{Ts:3}}\,\text{K}$$
 
   Compare this with the freezing point of water, $273\,\text{K}$. If the surface is below it, frost forms. More foam moves $T_s$ up toward $300\,\text{K}$.
 ```
@@ -285,7 +285,7 @@ $$C_{th}\frac{dT}{dt} = -\frac{T - T_\infty}{R_{th}}$$
 
 You've seen this before. Multiply both sides by $R_{th}$ and it reads $R_{th}C_{th}\,\dot T = -(T - T_\infty)$, a rate of change proportional to the gap still to be closed. That's the first-order equation we solved in [First-Order Differential Equations](lesson:first-order-odes), $\tau\dot x = x_{ss} - x$, whose solution is $x = x_{ss} + (x_0 - x_{ss})e^{-t/\tau}$. Here $x$ is $T$, the [[steady-state|steady state]] is $T_\infty$, and whatever multiplies the derivative is the [[time-constant|time constant]]. So we can write the answer down:
 
-$$T(t) = T_\infty + (T_0 - T_\infty)\,e^{-t/\tau}, \qquad \tau = R_{th}C_{th}$$
+$$T(t) = T_\infty + (T_0 - T_\infty)e^{-t/\tau}, \quad \tau = R_{th}C_{th}$$
 
 It's also, symbol for symbol, a capacitor discharging through a resistor, which we'll get to in [Capacitors and RC Circuits](lesson:capacitors-rc).
 
@@ -338,11 +338,11 @@ hints:
 solution: |
   Start with the time constant:
 
-  $$\tau = \frac{mc}{hA} = \frac{ {{m}} \times {{c}} }{ {{h}} \times {{A}} } = {{tau:4}}\,\text{s}$$
+  $$\tau = \frac{mc}{hA} = \frac{ {{m}} \times {{c}} }{ {{h}} \times {{A}} } = {{tau}}\,\text{s}$$
 
   The gap starts at ${{T0}} - 20$ kelvin and shrinks as $e^{-t/\tau}$. Being within $10\,\text{K}$ means the gap is down to 10, so $e^{-t/\tau} = 10/({{T0}} - 20)$. Take the logarithm of both sides and solve for $t$, with $\tau$ left unrounded:
 
-  $$t = \tau \ln\frac{ {{T0}} - 20 }{10} = \frac{ {{m}} \times {{c}} }{ {{h}} \times {{A}} }\,\ln\frac{ {{T0}} - 20 }{10} = {{t:4}}\,\text{s} = {{tmin:3}}\,\text{min}$$
+  $$t = \tau \ln\frac{ {{T0}} - 20 }{10} = \frac{ {{m}} \times {{c}} }{ {{h}} \times {{A}} }\,\ln\frac{ {{T0}} - 20 }{10} = {{t}}\,\text{s} = {{tmin:3}}\,\text{min}$$
 ```
 
 ```problem
@@ -366,7 +366,7 @@ solution: |
 
 I slipped an assumption into that model: the whole lump is at one temperature $T$. When are we allowed to say that?
 
-It's fine if heat can move around inside the body much more easily than it can get out through the surface. Then the inside keeps up with the outside and the whole thing cools together. If it's the other way round, the surface cools and the middle stays warm, and no single $T$ describes the body.
+It's fine if heat can move around inside the body much more easily than it can get out through the surface. Then the inside keeps up with the outside and the whole thing cools together. If it's the other way around, the surface cools and the middle stays warm, and no single $T$ describes the body.
 
 We can put a number on "much more easily" with the circuit picture. Heat leaving from deep inside crosses two resistances in series. First it conducts through the solid, over some typical distance $L_c$, and that's a conduction resistance $L_c/(kA_s)$. Then it crosses the surface film, $1/(hA_s)$. The same heat crosses both, so the temperature drops across them are in the ratio of the resistances. The lump is nearly uniform when the drop inside is small next to the drop across the film, which is to say when this ratio is small:
 

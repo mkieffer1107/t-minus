@@ -26,11 +26,11 @@ notes: "Widget serial-waveforms (UART / I²C / SPI for a typed byte, slot steppe
   I²C frame is the part in lab-imu."
 ---
 
-A flight computer that steers by its IMU wants a fresh reading every millisecond. One reading from a typical six-axis IMU is 14 bytes: three accelerations, a temperature and three rotation rates, at two bytes each. So that one chip has 14,000 bytes a second to hand over, and the barometer, the GPS, the radio and the SD card haven't said anything yet.
+A flight computer that steers by its [[inertial-measurement-unit|IMU]] wants a fresh reading every millisecond. One reading from a typical six-axis IMU is 14 bytes: three accelerations, a temperature and three rotation rates, at two bytes each. So that one chip has 14,000 bytes a second to hand over, and the barometer, the GPS, the radio and the SD card haven't said anything yet.
 
 How do the bytes get across? Inside the [[microcontroller]] they move along parallel buses dozens of wires wide, a wire for every bit. Between chips we can't afford that. There are usually only two, three or four wires, so the bits have to go one after another down the same wire, which is what *serial* means. And once the bits are in single file, somebody has to settle how the receiver knows where a byte begins, when to look at each bit, and which chip is being spoken to. Those choices decide how fast the bits can go, how far, and how many chips can share the wires.
 
-Four schemes cover nearly everything we'll meet: UART, I²C, SPI and CAN. We'll take them in that order, and I'd like you to keep the IMU's 14,000 bytes a second in mind as we go, because the first two can't really carry it. The drawing shows how each one is wired, and it's worth coming back to as each is described.
+Four schemes cover nearly everything we'll meet: UART, I²C, SPI and CAN. We'll take them in that order, and I'd like you to keep the IMU's 14,000 bytes a second in mind as we go, because the first can't carry it at its everyday speeds, and the second only by giving up a large part of its time. The drawing shows how each one is wired, and it's worth coming back to as each is described.
 
 ::figure[The wiring of the four buses. A UART joins two chips; I²C and SPI share lines among the chips on one board, I²C by address and SPI by a select line per chip; CAN joins boxes across a vehicle on one twisted pair.]{src="figures/serial-buses-wiring.svg" alt="UART: two chips with crossed TX and RX wires. I²C: several addressed chips on two shared lines with pull-ups. SPI: shared clock and data lines plus one chip-select per chip. CAN: nodes on a twisted pair with 120-ohm terminators."}
 
@@ -40,7 +40,7 @@ The oldest and simplest is the [[uart]] (universal asynchronous receiver-transmi
 
 That leaves the receiver one problem. It knows how long a bit lasts, but how does it know when a byte starts? The answer is in how a byte is framed. The line idles high. To send a byte, the transmitter first pulls the line low for one bit time, and that low bit carries no data: it's the *start bit*, and its falling edge is the signal the receiver has been waiting for. Then come the eight data bits, least significant first. Then the transmitter holds the line high for at least one more bit time, the *stop bit*, which puts the line back where a new start edge can be seen.
 
-The receiver does its half like this. When it sees the falling edge, it starts its own clock. It waits one and a half bit times, which carries it past the start bit and into the middle of the first data bit, and reads the line there. Then it reads again every bit time after that, so each sample lands in the middle of a bit, as far as it can be from the edges where the line is changing. This common format is called 8N1: eight data bits, no parity bit, one stop bit. The drawing shows one such frame and the instants at which the receiver samples it.
+The receiver does its half like this. When it sees the falling edge, it starts its own clock. It waits one and a half bit times, which carries it past the start bit and into the middle of the first data bit, and reads the line there. Then it reads again every bit time after that, so each sample lands in the middle of a bit, as far as it can be from the edges where the line is changing. This common format is called 8N1: eight data bits, no [[parity-bit]], one stop bit. The drawing shows one such frame and the instants at which the receiver samples it.
 
 ::figure[One 8N1 frame. The receiver starts its own clock at the falling edge of the start bit and samples every later bit in its middle (dots in color); the last sample, in the stop bit, comes 9.5 bit times after that edge.]{src="figures/serial-buses-uart-frame.svg" alt="A UART frame: idle high, a low start bit, eight data bits D0 to D7, a high stop bit; sample points in the middle of each bit, the first 1.5 bit times and the last 9.5 bit times after the start edge."}
 
@@ -93,7 +93,7 @@ derived:
   cap: baud / 10
   util: 100 * chars / cap
 prompt: |
-  A GPS module sends ${{n}}$ text sentences of about ${{len}}$ characters each, ${{rate}}$ times a second, over a ${{baud}}$-baud 8N1 UART. What percentage of the link's capacity does this use? (An answer above 100% means the module can't keep up.)
+  At every update a GPS module sends ${{n}}$ text sentences of about ${{len}}$ characters each, over a ${{baud}}$-baud 8N1 UART. If it updates at ${{rate}}\,\text{Hz}$, what percentage of the link's capacity does this use? (An answer above 100% means the module can't keep up.)
 answer: util
 unit: "%"
 hints:
@@ -136,7 +136,7 @@ derived:
   stop: nd + 1.5
   eps: 100 * 0.5 / stop
 prompt: |
-  A UART frame has a start bit, ${{nd}}$ data bits and a stop bit. The receiver samples each bit in its middle, timing everything from the start edge. What's the largest combined clock mismatch between transmitter and receiver, in percent, for which the stop bit is still sampled inside the stop bit?
+  A UART frame has a start bit, ${{nd}}$ data bits and a stop bit. The receiver samples each bit in its middle, timing everything from the start edge. What's the largest combined clock mismatch between transmitter and receiver, in percent, for which the last sample still lands inside the stop bit?
 answer: eps
 unit: "%"
 hints:
@@ -152,7 +152,7 @@ solution: |
 
 ## I²C: many chips, two wires
 
-A UART joins two chips, and a board with six sensors would need six of them. The [[i2c-bus]] (pronounced "I-squared-C") lets one controller talk to dozens of chips over the same two wires: a clock line, SCL, and a data line, SDA. Since everybody hears everything, each message has to begin by saying who it's for. Every chip has a 7-bit address, fixed by the manufacturer, usually with one or two pins that change it so that two of the same part can share a bus. The IMU in [the IMU lab](lesson:lab-imu) answers at 0x68, or at 0x69 if its AD0 pin is tied high.
+A UART joins two chips, and a board with six sensors would need six of them. The [[i2c-bus|I²C bus]] (pronounced "I-squared-C") lets one controller talk to dozens of chips over the same two wires: a clock line, SCL, and a data line, SDA. Since everybody hears everything, each message has to begin by saying who it's for. Every chip has a 7-bit address, fixed by the manufacturer, usually with one or two pins that change it so that two of the same part can share a bus. The IMU in [the IMU lab](lesson:lab-imu) answers at 0x68, or at 0x69 if its AD0 pin is tied high.
 
 Here's how the controller writes a byte to one chip. This time there is a clock wire, and the controller drives it, so nobody has to guess when to sample. While the clock is running, SDA only ever changes when SCL is low. That leaves a change of SDA while SCL is *high* free to mean something special, and I²C uses it to mark the two ends of a message. The controller opens with START, letting SDA fall while SCL is high, and every chip on the bus starts listening. It clocks out seven address bits and then an eighth bit that says whether it wants to read or write.
 
@@ -183,6 +183,7 @@ params:
   rate: {choice: [250, 500, 1000]}
 derived:
   clocks: 9 * (3 + nb) + 3
+  tms: clocks / f
   tus: clocks / f * 1000
   pct: 100 * tus * 1e-6 * rate
 prompt: |
@@ -197,11 +198,11 @@ solution: |
 
   $$9 \times (3 + {{nb}}) + 3 = {{clocks}}\ \text{clocks}$$
 
-  At ${{f}}\,\text{kHz}$ that takes ${{clocks}} / {{f}}\,\text{kHz} = {{tus:3}}\,\mu\text{s}$. The loop comes around every $1/{{rate}}\,\text{s}$, so the read uses
+  At ${{f}}\,\text{kHz}$ that takes ${{clocks}} / {{f}}\,\text{kHz} = {{tms:3}}\,\text{ms}$, or ${{tus:3}}\,\mu\text{s}$. The loop comes around every $1/{{rate}}\,\text{s}$, so the read uses
 
-  $${{tus:3}}\,\mu\text{s} \times {{rate}}\,\text{Hz} = {{pct:3}}\,\%$$
+  $${{tus:3}}\times10^{-6}\,\text{s} \times {{rate}}\,\text{Hz} = {{pct:3}}\,\%$$
 
-  of every period. Above 100% the loop can't run at that rate at all. Well below it, the rest of the bus time is free for other sensors. A 1 kHz IMU loop on a 400 kHz bus spends over a third of its time on this one read, which is why fast IMUs are usually read over SPI.
+  of every period. Above 100% the loop can't run at that rate at all. Well below it, the rest of the bus time is free for other sensors. Reading all 14 bytes of an IMU a thousand times a second takes over a third of the time on a 400 kHz bus, which is why fast IMUs are usually read over SPI.
 ```
 
 ## What the pull-up costs
@@ -234,7 +235,7 @@ The specification says how long the rise may take:
 
 | Mode | Clock | Longest rise time |
 |---|---|---|
-| Standard | 100 kHz | $1000\,\text{ns}$ |
+| Standard | 100 kHz | $1{,}000\,\text{ns}$ |
 | Fast | 400 kHz | $300\,\text{ns}$ |
 
 We can't do much about $C_{bus}$ once the board is laid out, so the resistor is what we choose. Setting the rise time $0.85\,RC_{bus}$ equal to its limit gives the largest resistor that's fast enough, a ceiling on $R$.
@@ -256,7 +257,7 @@ Start with the ceiling, which comes from the rise time. At 400 kHz the line has 
 
 The floor comes from the sink current: $R_{min} = (3.3 - 0.4)\,\text{V} / 3\,\text{mA} = 967\,\Omega$.
 
-So anything from about 1 kΩ to 2.2 kΩ works, and 4.7 kΩ is well above the ceiling. How bad is it? With 4.7 kΩ the rise time is $0.847 \times 4.7\,\text{k}\Omega \times 150\,\text{pF} = 597\,\text{ns}$, twice the limit. The bus may still work on the bench, since chips often do better than the specification promises. But it's out of specification, and it'll be the first thing to fail when the wires get longer or the board gets cold. At 100 kHz, where the line has $1000\,\text{ns}$ to rise, 4.7 kΩ is comfortable.
+So anything from about 1 kΩ to 2.2 kΩ works, and 4.7 kΩ is well above the ceiling. How bad is it? With 4.7 kΩ the rise time is $0.847 \times 4.7\,\text{k}\Omega \times 150\,\text{pF} = 597\,\text{ns}$, twice the limit. The bus may still work on the bench, since chips often do better than the specification promises. But it's out of specification, and it'll be the first thing to fail when the wires get longer or one more sensor joins the bus. At 100 kHz, where the line has $1{,}000\,\text{ns}$ to rise, 4.7 kΩ is comfortable.
 :::
 
 ```problem
@@ -283,8 +284,8 @@ level: 2
 params:
   cbus: {range: [50, 400], step: 10}
 cases:
-  - {mode: standard-mode (100 kHz), tr: 1000}
-  - {mode: fast-mode (400 kHz), tr: 300}
+  - {mode: standard mode (100 kHz), tr: 1000}
+  - {mode: fast mode (400 kHz), tr: 300}
 derived:
   rmax: tr * 1e-9 / (log(7 / 3) * cbus * 1e-12) / 1000
 prompt: |
@@ -295,9 +296,11 @@ hints:
   - The line rises as $1 - e^{-t/RC}$. Find the times at which it reaches 0.3 and 0.7 of the supply.
   - The difference is $RC\ln(7/3) \approx 0.847\,RC$.
 solution: |
-  The line takes $t_r = RC\ln(7/3) = 0.847\,RC$ to get from 30% to 70%. The largest resistor is the one that uses up the whole allowance, so set $t_r$ equal to the limit and solve for $R$:
+  The line takes $t_r = RC\ln(7/3) = 0.8473\,RC$ to get from 30% to 70%. The largest resistor is the one that uses up the whole allowance, so set $t_r$ equal to the limit and solve for $R$:
 
-  $$R_{max} = \frac{ {{tr}}\times10^{-9} }{0.847 \times {{cbus}}\times10^{-12} } = {{rmax:3}}\,\text{k}\Omega$$
+  $$R_{max} = \frac{ {{tr}}\,\text{ns} }{0.8473 \times {{cbus}}\,\text{pF} } = {{rmax:3}}\,\text{k}\Omega$$
+
+  Nanoseconds over picofarads come out in kilohms, since $10^{-9}/10^{-12} = 10^3$.
 ```
 
 ```problem
@@ -319,11 +322,11 @@ solution: |
 
 ## SPI: a clock, two data lines and a select
 
-I²C's speed is held down by two things, the pull-up's slow rise and the clocks spent on addresses and acknowledgments. The [[spi-bus]] (serial peripheral interface) gets rid of both, and pays in wires. The controller drives a clock, SCLK, and every clock cycle moves one bit *in each direction*: out on MOSI (controller out, peripheral in) and back on MISO (controller in, peripheral out). There are no addresses. Each chip has its own [[chip-select]] line, CS, and the controller pulls that line low to talk to that chip alone. A chip whose CS is high ignores the clock and lets go of MISO, and that's what lets several chips share SCLK, MOSI and MISO without fighting over them.
+I²C's speed is held down by two things, the pull-up's slow rise and the clocks spent on addresses and acknowledgments. The [[spi-bus|SPI bus]] (serial peripheral interface) gets rid of both, and pays in wires. The controller drives a clock, SCLK, and every clock cycle moves one bit *in each direction*: out on MOSI (controller out, peripheral in) and back on MISO (controller in, peripheral out). There are no addresses. Each chip has its own [[chip-select]] line, CS, and the controller pulls that line low to talk to that chip alone. A chip whose CS is high ignores the clock and lets go of MISO, and that's what lets several chips share SCLK, MOSI and MISO without fighting over them.
 
 Because only one chip is ever selected, every line can be driven hard both up and down, with no pull-ups and no slow RC rise. So SPI runs at several megahertz, and often at tens of megahertz on a single board. That settles the IMU we started with. A read is one byte to name the register and then the 14 data bytes, 15 bytes of 8 clocks each, and at 8 MHz those 120 clocks take 15 µs out of each millisecond.
 
-What did we give up? There's no ACK, so the controller can't tell whether anybody is listening. It would clock in a row of meaningless bits from an empty socket and never know. Firmware gets around this by reading a known "who am I" register at start-up and checking that the right answer comes back. The two ends also have to agree on the *mode*: whether the clock idles low or high, and on which edge the data is sampled. Switch the figure above to SPI and you'll see mode 0, in which the clock idles low, data are sampled on the rising edge, and the most significant bit goes first.
+What did we give up? There's no ACK, so the controller can't tell whether anybody is listening. It would clock in a row of meaningless bits from an empty socket and never know. Firmware gets around this by reading a known "who am I" register at start-up and checking that the right answer comes back. The two ends also have to agree on the *mode*: whether the clock idles low or high, and on which edge the data are sampled. Switch the figure above to SPI and you'll see mode 0, in which the clock idles low and the data are sampled on the rising edge. The most significant bit goes first.
 
 And there are the wires. The first chip needs four, each further chip needs one more chip select, and the controller has to find a free pin for every one of them.
 
@@ -344,7 +347,7 @@ hint: Each byte is 8 clocks, and every clock moves a bit. There's no acknowledge
 solution: |
   The transfer is the address byte and the data, ${{nb}} + 1 = {{bytes}}$ bytes. With no acknowledge, each one is just 8 clocks, and the time is the number of clocks divided by the clock rate:
 
-  $$t = \frac{8 \times {{bytes}}}{ {{fm}}\times10^6\,\text{Hz} } = {{tus:3}}\,\mu\text{s}$$
+  $$t = \frac{8 \times {{bytes}}}{ {{fm}}\times10^6\,\text{Hz} } = {{tus:3}}\times10^{-6}\,\text{s} = {{tus:3}}\,\mu\text{s}$$
 ```
 
 ## Long wires and choosing a bus
@@ -369,7 +372,7 @@ Here are the four side by side.
 |---|---|---|---|---|
 | UART | 2 + ground | 9.6–1,000 kbit/s | 2 | GPS, radio modem, debug console |
 | I²C | 2 + ground | 100–400 kbit/s | many | slow sensors on one board: barometer, magnetometer, temperature |
-| SPI | 3 + 1 per chip | 1–50 Mbit/s | a few | fast sensors and memory: IMU, ADC, SD card |
+| SPI | 3 + 1 per chip + ground | 1–50 Mbit/s | a few | fast sensors and memory: IMU, ADC, SD card |
 | CAN, RS-485 | 2 (twisted) + ground | up to ~1 Mbit/s | many | between boxes across a vehicle |
 
 :::rule[Choosing]

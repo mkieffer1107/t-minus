@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260">
-  <title>A vehicle climbing straight up at airspeed V meets a horizontal wind w. Seen from the vehicle, the air comes at it from above and to one side: the vehicle's own motion, minus V, plus the wind give a relative wind inclined to the vehicle's axis by the angle of attack alpha, with tangent alpha equal to w over V.</title>
+  <title>A vehicle climbing straight up at speed v meets a horizontal wind w. Seen from the vehicle, the air comes at it from above and to one side: the vehicle's own motion, minus v, plus the wind give a relative wind inclined to the vehicle's axis by the angle of attack alpha, with tangent alpha equal to w over v.</title>
   <defs>
     <marker id="ah-vl-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="ah-vl-w-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
@@ -19,9 +19,9 @@
   <path d="M440.0,90.0 A40,40 0 0 0 454.0,87.5" class="thin"/>
   <text x="445" y="121" class="sym">α</text>
   <text x="430" y="134" text-anchor="end">air from the vehicle's</text>
-  <text x="430" y="150" text-anchor="end">own climb, <tspan font-style="italic">V</tspan></text>
+  <text x="430" y="150" text-anchor="end">own climb, <tspan font-style="italic">v</tspan></text>
   <text x="470" y="232" text-anchor="middle">wind <tspan font-style="italic">w</tspan></text>
   <text x="488" y="120" class="t1">relative wind</text>
-  <text x="560" y="60">tan <tspan font-style="italic">α</tspan> = <tspan font-style="italic">w</tspan> / <tspan font-style="italic">V</tspan></text>
+  <text x="560" y="60">tan <tspan font-style="italic">α</tspan> = <tspan font-style="italic">w</tspan> / <tspan font-style="italic">v</tspan></text>
   <text x="560" y="80" class="quiet">angle exaggerated</text>
 </svg>

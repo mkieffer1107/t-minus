@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 680 434">
   <title>A geostationary transfer orbit drawn to scale around the Earth, with sixteen dots marking the satellite's position at equal intervals of time, about 39 minutes apart. Near perigee, close to the Earth, the dots are spread far apart; near apogee, on the far side, they crowd together. The minor axis divides the orbit into a near half and a far half, and eleven of the sixteen dots fall in the far half.</title>
   <ellipse cx="340" cy="205" rx="280.0" ry="191.8" class="thin"/>
-  <line x1="340" y1="1.2" x2="340" y2="408.8" class="faint dash"/>
+  <line x1="340" y1="-7" x2="340" y2="408.8" class="faint dash"/>
   <circle cx="544.0" cy="205" r="73.1" class="tone1 ink"/>
   <text x="544.0" y="209" text-anchor="middle" class="quiet">Earth</text>
   <circle cx="620.0" cy="205.0" r="3.2" class="f1"/>
@@ -22,7 +22,7 @@
   <circle cx="489.0" cy="367.4" r="3.2" class="f1"/>
   <text x="628" y="197">perigee</text>
   <text x="52" y="197" text-anchor="end">apogee</text>
-  <text x="328" y="9" text-anchor="end" class="quiet">far half</text>
-  <text x="352" y="9" class="quiet">near half</text>
+  <text x="328" y="4" text-anchor="end" class="quiet">far half</text>
+  <text x="352" y="4" class="quiet">near half</text>
   <text x="20" y="408" class="quiet">to scale; one dot every 1/16 of the period</text>
 </svg>

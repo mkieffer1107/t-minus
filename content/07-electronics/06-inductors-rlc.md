@@ -85,7 +85,7 @@ That has the same form as the kinetic energy $\tfrac12 mv^2$, and for the same r
 
 Inductance also turns up where nobody put a coil. Every wire and every trace on a circuit board has some, very roughly a nanohenry per millimeter, and at high speed that's enough to matter. Say a chip suddenly draws 100 mA more, with the current rising in 1 ns, through 10 nH of trace (about a centimeter). The trace needs
 
-$$L\,\frac{di}{dt} = 10^{-8}\,\text{H} \times \frac{0.1\,\text{A}}{10^{-9}\,\text{s}} = 10^{-8} \times 10^{8} = 1\,\text{V}$$
+$$L\,\frac{di}{dt} = 10^{-8}\,\text{H} \times \frac{0.1\,\text{A}}{10^{-9}\,\text{s}} = 1\,\text{V}$$
 
 across it to pass that spike, and a volt is nearly a third of a 3.3 V supply. That's why the [decoupling capacitors](lesson:capacitors-rc) of the last lesson have to sit right at the pin. The chip takes its sudden current from the capacitor beside it, and the long inductive path back to the supply only has to refill the capacitor slowly.
 
@@ -111,11 +111,11 @@ hint: Use $v = L\,di/dt$. Millihenries times amperes per millisecond gives volts
 solution: |
   The ramp is steady, so $di/dt$ is just the change in current over the time it takes:
 
-  $$\frac{di}{dt} = \frac{ {{I}}\,\text{A} }{ {{t}}\,\text{ms} } = {{rate:3}}\,\text{A/ms}$$
+  $$\frac{di}{dt} = \frac{ {{I}}\,\text{A} }{ {{t}}\,\text{ms} } = {{rate}}\,\text{A/ms}$$
 
   Multiply by the inductance. The milli in mH and the milli in ms cancel, so the answer comes out in volts:
 
-  $$v = L\,\frac{di}{dt} = {{L}}\,\text{mH} \times {{rate:3}}\,\text{A/ms} = {{v:3}}\,\text{V}$$
+  $$v = L\,\frac{di}{dt} = {{L}}\,\text{mH} \times {{rate}}\,\text{A/ms} \approx {{v:3}}\,\text{V}$$
 ```
 
 ## Switching a coil on
@@ -136,7 +136,7 @@ It's the same equation, now for the current. Reading it off, the [[steady-state|
 
 $$i(t) = \frac{V}{R}\left(1 - e^{-tR/L}\right)$$
 
-So the current climbs toward its Ohm's-law value along the capacitor's curve, 63 % of the way after one $\tau$ and as good as there after $5\tau$. A larger $L$ means more inertia and a slower climb. A larger $R$ does two things at once: the final current is smaller, and it's reached sooner.
+So the current climbs toward its Ohm's-law value along the capacitor's curve, 63% of the way after one $\tau$ and as good as there after $5\tau$. A larger $L$ means more inertia and a slower climb. A larger $R$ does two things at once: the final current is smaller, and it's reached sooner.
 
 Try it on a coil of 100 mH with 100 Ω of winding, on 12 V. The time constant is $L/R = 0.1\,\text{H}/100\,\Omega = 1\,\text{ms}$ and the final current is $12\,\text{V}/100\,\Omega = 120\,\text{mA}$, so the current is at about 76 mA after a millisecond and has settled after five. A valve's plunger doesn't move until the current is big enough to pull it, so this lag is part of every opening.
 
@@ -167,7 +167,7 @@ solution: |
 
   The current is heading for $V/R = {{V}}\,\text{V}/{{R}}\,\Omega = {{ifin:4}}\,\text{mA}$, and it starts from zero, so
 
-  $$i = \frac{V}{R}\left(1 - e^{-t/\tau}\right) = {{ifin:4}} \times \left(1 - e^{-{{k}}}\right) = {{i:4}}\,\text{mA}$$
+  $$i = \frac{V}{R}\left(1 - e^{-t/\tau}\right) = {{ifin:4}}\,\text{mA} \times \left(1 - e^{-{{k}}}\right) \approx {{i:3}}\,\text{mA}$$
 
   A valve doesn't open until its current reaches the pull-in level, so this lag is part of the valve's opening time.
 ```
@@ -186,7 +186,7 @@ The supply voltage isn't in that formula at all. A modest current through a poor
 
 Here's the coil from a moment ago. L1 is 100 mH, with R1 = 100 Ω of winding resistance, and it's carrying $12\,\text{V}/100\,\Omega = 120\,\text{mA}$. R2 = 10 kΩ stands for the leakage path across the switch. Before you touch anything, what should the kick be? The 120 mA has to go through R2, so the switch node should jump to $0.12\,\text{A} \times 10{,}000\,\Omega = 1.2\,\text{kV}$.
 
-Click S1 to open it, and watch the **Peak voltage** read-out and the scope. You'll see about 1 kV, a little short of our figure, and the shortfall is the simulator's doing. It samples every 2 µs, and the spike dies with $\tau = L/(R_1 + R_2) \approx 10\,\mu\text{s}$, so the very top is gone before the first sample. (The switch-node read-out itself settles within about 50 µs at 11.9 V, which is the supply shared between R2 and the coil's 100 Ω.)
+Click S1 to open it, and watch the **Peak voltage** readout and the scope. The peak reads 1.20 kV, and the readout holds it for about four seconds. The spike itself is over almost at once, because it dies with $\tau = L/(R_1 + R_2) \approx 10\,\mu\text{s}$. (The switch-node readout settles within about 100 µs at 11.9 V, which is the supply shared between R2 and the coil's 100 Ω.)
 
 The cure is to give the current somewhere harmless to go, and the part that does it is a diode connected across the coil.
 
@@ -200,7 +200,7 @@ While S1 is closed, the bottom of the coil is near 0 V and the top is at +12 V. 
 When S1 opens, the coil goes on pushing current *down* into the bottom node, and the voltage there shoots up. As soon as it's about 0.7 V above the supply the diode is forward biased and conducts, and the coil's current loops back around through the diode instead of forcing its way through R2. So the stripe on the diode (the cathode) goes to the positive supply.
 :::
 
-Now try it. Close S1 again, close S2 to put diode D1 across the coil, and open S1. This time the peak stops at about 12.8 V, one diode drop above the supply. The coil's current circulates through D1 and the winding and dies away over a millisecond or so, since the only resistance left in its loop is R1 and $L/R_1 = 1\,\text{ms}$.
+Now try it. Close S1 again, close S2 to put diode D1 across the coil, and open S1. This time the peak stops at about 12.8 V, one diode drop above the supply. The coil's current circulates through D1 and the winding and dies away over a couple of milliseconds, since the only resistance left in its loop is R1 and $L/R_1 = 1\,\text{ms}$.
 
 :::rule[Every coil gets a flyback diode]
 Any relay, solenoid valve or brushed motor switched by a transistor needs a [[flyback-diode]] across it, with the cathode to the positive supply and the anode to the transistor side. The diode carries the coil's current after switch-off, the spike is clamped to about $V_\text{supply} + 0.7\,\text{V}$, and the energy is spent in the coil's own resistance. The price is that the current decays slowly, with time constant $L/R$, so a valve closes a little later. Where the release time matters, a Zener diode or a resistor in series with the diode allows a higher clamp voltage and a faster decay. The [MOSFET lesson](lesson:transistors-mosfet) builds this into a drive circuit.
@@ -227,11 +227,11 @@ hints:
   - Just after the switch opens, the coil current is still what it was just before.
   - That current now flows through the ${{Rp}}\,\text{k}\Omega$ path.
 solution: |
-  Before the switch opens, the current has settled at its Ohm's-law value, $I = V/R_c = {{V}}/{{Rc}} = {{I:3}}\,\text{A}$.
+  Before the switch opens, the current has settled at its Ohm's-law value, $I = V/R_c = {{V}}/{{Rc}} = {{I:4}}\,\text{A}$.
 
   The coil's current can't jump, so for an instant all of it flows through the path resistance:
 
-  $$V_\text{kick} \approx I\,R_\text{path} = {{I:3}}\,\text{A} \times {{Rp}}\,\text{k}\Omega = {{vk:3}}\,\text{V}$$
+  $$V_\text{kick} \approx I\,R_\text{path} = {{I:4}}\,\text{A} \times {{Rp}}\,\text{k}\Omega = {{vk:3}}\,\text{V}$$
 
   With the switch on the ground side of the coil, as is usual, that's the voltage of the switch node above ground. The coil holds $\tfrac12 LI^2 = {{E:3}}\,\text{mJ}$, and nearly all of it is delivered to whatever is in that path within a fraction of a millisecond. A flyback diode would have clamped this to about ${{vcl}}\,\text{V}$.
 ```
@@ -249,7 +249,7 @@ rubric:
   - An inductor's current can't change instantly, so at switch-off it forces current through whatever path is left
   - That makes a voltage spike (about $I \times R_\text{path}$, often hundreds of volts) across the transistor, which can destroy it
   - The diode across the coil, cathode to the positive supply, gives the current a loop to decay in and clamps the spike near the supply voltage
-  - A resistor stores no energy, so its current stops at once
+  - (For the heater) A resistor stores no energy, so its current stops at once
 solution: |
   The coil stores energy $\tfrac12 LI^2$ in its field, and its current can't change instantly. When the transistor that switches it turns off, the coil keeps pushing current into the transistor's node, and the voltage there rises until something conducts. That's often far beyond the transistor's rating, and the transistor breaks down.
 
@@ -285,7 +285,7 @@ So the circuit is a mass on a spring with the letters changed, and it oscillates
 
 We'll collect what the mass on a spring has to give us in the next section. First I'd like you to see the circuit oscillate in the simplest case, with no resistance and no source.
 
-Charge a capacitor and connect it across an inductor. The capacitor's voltage pushes current into the coil, but the coil's current can't jump, so it builds up gradually while the capacitor drains. By the time the capacitor is empty there's nothing left pushing, and the current is at its largest. Now the coil, like a moving mass, keeps the current flowing, and that current piles charge onto the capacitor the other way round, until the capacitor is full again with its polarity reversed and the current has stopped. Then the whole thing runs backward.
+Charge a capacitor and connect it across an inductor. The capacitor's voltage pushes current into the coil, but the coil's current can't jump, so it builds up gradually while the capacitor drains. By the time the capacitor is empty there's nothing left pushing, and the current is at its largest. Now the coil, like a moving mass, keeps the current flowing, and that current piles charge onto the capacitor the other way around, until the capacitor is full again with its polarity reversed and the current has stopped. Then the whole thing runs backward.
 
 ::figure[One cycle of an LC circuit with no resistance. The energy starts in the capacitor's electric field, is all in the inductor's magnetic field a quarter cycle later, returns to the capacitor with the polarity reversed, and comes back.]{src="figures/inductors-rlc-lc-cycle.svg" alt="Four frames of the same loop of a capacitor and a coil. At t equals 0 the top plate is positive and no current flows. At a quarter period the capacitor is empty and the current is largest, with a magnetic field in the coil. At half a period the bottom plate is positive and no current flows. At three quarters of a period the current is largest in the opposite direction."}
 
@@ -343,7 +343,7 @@ $$\zeta = \frac{R}{2L\omega_n} = \frac{R}{2L}\sqrt{LC} = \frac{R}{2}\sqrt{\frac{
 These are the mechanical $\omega_n = \sqrt{k/m}$ and $\zeta = c/(2\sqrt{km})$ with $m$, $c$, $k$ replaced by $L$, $R$, $1/C$, as the table said they'd be.
 
 :::key[Series RLC]
-$$\omega_n = \frac{1}{\sqrt{LC}}, \qquad \zeta = \frac{R}{2}\sqrt{\frac{C}{L}}, \qquad Q = \frac{1}{2\zeta} = \frac{1}{R}\sqrt{\frac{L}{C}}$$
+$$\begin{aligned} \omega_n &= \frac{1}{\sqrt{LC}} \\[6pt] \zeta &= \frac{R}{2}\sqrt{\frac{C}{L}} \\[6pt] Q &= \frac{1}{2\zeta} = \frac{1}{R}\sqrt{\frac{L}{C}} \end{aligned}$$
 
 The [[resonant-frequency]] is $f_0 = \omega_n/2\pi$. Critical damping ($\zeta = 1$) needs $R = 2\sqrt{L/C}$; with less resistance the circuit rings.
 :::
@@ -358,7 +358,7 @@ Whether you want $Q$ high or low depends on the job. A radio tuner wants it high
 
 ::widget{name="circuit-lab" circuit="rlc-ring"}
 
-V1 is a 0–5 V square wave at 50 Hz, so each edge is a step for the RLC circuit. With R1 = 20 Ω, L1 = 10 mH and C1 = 1 µF, watch $V_C$ on the scope overshoot and ring. Drag R1 up until the overshoot just disappears (the goal is checked off within 10 % of critical). Then lower R1 again, drag L1 or C1, and watch the ringing frequency change. The critical resistance moves too, so find it again.
+V1 is a 0–5 V square wave at 50 Hz, so each edge is a step for the RLC circuit. With R1 = 20 Ω, L1 = 10 mH and C1 = 1 µF, watch $V_C$ on the scope overshoot and ring. Drag R1 up until the overshoot just disappears (the goal is checked off within 10% of critical). Then lower R1 again, drag L1 or C1, and watch the ringing frequency change. The critical resistance moves too, so find it again.
 
 :::example[Predicting the ringing]
 For the simulator's starting values, $R = 20\,\Omega$, $L = 10\,\text{mH}$, $C = 1\,\mu\text{F}$, predict the ringing frequency, the damping ratio, $Q$, the overshoot on a 0 → 5 V step, and the resistance for critical damping.
@@ -369,11 +369,11 @@ Start with the natural frequency, $\omega_n = 1/\sqrt{LC}$. The product is $LC =
 
 For the damping we need $\zeta = \tfrac{R}{2}\sqrt{C/L}$. The square root is $\sqrt{10^{-6}/10^{-2}} = 0.01\,\text{S}$, so $\zeta = \tfrac{20}{2} \times 0.01 = 0.1$ and $Q = 1/(2\zeta) = 5$. A damping ratio that small promises a big overshoot.
 
-How big? From the step response of a second-order system in [the forced-response lesson](lesson:forced-response), the first peak overshoots by a fraction $e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ of the step. Here that's $e^{-0.316} = 0.73$, so $V_C$ peaks near $5 + 0.73 \times 5 \approx 8.6\,\text{V}$. A capacitor rated for 6.3 V in a "5 V" circuit would be overstressed by its own ringing.
+How big? From the step response of a second-order system in [the forced-response lesson](lesson:forced-response), the first peak overshoots by a fraction $e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ of the step. Here that's $e^{-0.316} \approx 0.73$, so $V_C$ peaks near $5 + 0.73 \times 5 \approx 8.6\,\text{V}$. A capacitor rated for 6.3 V in a "5 V" circuit would be overstressed by its own ringing.
 
 Critical damping needs $R = 2\sqrt{L/C} = 2 \times 100 = 200\,\Omega$, ten times what's there.
 
-The simulator agrees. It shows a peak of 8.64 V, rising crossings of 5 V every 0.63 ms (1.59 kHz), and no overshoot at 200 Ω.
+The simulator agrees. It shows a peak of 8.64 V, rising crossings of 5 V every 0.63 ms (1.58 kHz, just under $f_0$, because the damping slows the ringing a little), and no overshoot at 200 Ω.
 :::
 
 ```problem
@@ -404,9 +404,9 @@ solution: |
 
   $Q$ is that divided by the resistance:
 
-  $$Q = \frac{1}{R}\sqrt{\frac LC} = \frac{ {{root:4}} }{ {{R}} } = {{Q:3}}$$
+  $$Q = \frac{1}{R}\sqrt{\frac LC} = \frac{ {{root:4}} }{ {{R}} } \approx {{Q:3}}$$
 
-  The damping ratio is $\zeta = 1/(2Q) = {{zeta:3}}$.
+  The damping ratio is $\zeta = 1/(2Q) \approx {{zeta:2}}$.
 ```
 
 ```problem
@@ -456,11 +456,11 @@ hints:
 solution: |
   The envelope is $e^{-\zeta\omega_n t}$ with $\zeta\omega_n = \dfrac{R}{2L}$, so it falls to $1/e$ after
 
-  $$t_e = \frac{2L}{R} = \frac{2 \times {{L}}\times10^{-3}\,\text{H}}{ {{R}}\,\Omega } = {{Tems:3}}\,\text{ms}$$
+  $$t_e = \frac{2L}{R} = \frac{2 \times {{L}}\times10^{-3}\,\text{H}}{ {{R}}\,\Omega } = {{Tems:4}}\,\text{ms}$$
 
-  For the ringing frequency, $\omega_n = 1/\sqrt{LC} = {{wn:4}}\,\text{rad/s}$ and $\zeta = {{zeta:3}}$, so $f_d = \omega_n\sqrt{1-\zeta^2}/2\pi = {{fd:4}}\,\text{Hz}$. The number of cycles is the frequency times the time:
+  For the ringing frequency, $\omega_n = 1/\sqrt{LC} = {{wn:5}}\,\text{rad/s}$ and $\zeta = {{zeta:4}}$, so $f_d = \omega_n\sqrt{1-\zeta^2}/2\pi \approx {{fd:4}}\,\text{Hz}$. The number of cycles is the frequency times the time:
 
-  $$N = f_d\,t_e = {{fd:4}} \times {{Te:4}} = {{N:3}}\ \text{cycles}$$
+  $$N = f_d\,t_e = {{fd:4}}\,\text{Hz} \times {{Tems:4}}\,\text{ms} \approx {{N:3}}\ \text{cycles}$$
 
   Compare the rule of thumb $Q/\pi = {{Qpi:3}}$. For light damping it works the other way too: count the cycles of ringing on a scope trace, multiply by $\pi$, and you've measured $Q$.
 ```

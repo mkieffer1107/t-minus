@@ -12,13 +12,13 @@
   <rect x="244.0" y="264.0" width="12" height="12" class="tone1 ink"/>
   <circle cx="150" cy="170" r="3.5" class="solid"/>
   <path d="M518.5,138.5 A142.1,142.1 0 0 1 453.5,191.7" class="thin dash"/>
-  <path d="M540.2,152.8 A168.1,168.1 0 0 1 463.3,215.8" class="ink c1"/>
+  <path d="M564.4,95.0 A168.1,168.1 0 0 1 463.3,215.8" class="ink c1"/>
   <rect x="394.0" y="54.0" width="12" height="12" class="tone1 ink"/>
   <path d="M522.5,199.8 A184.4,184.4 0 0 1 465.5,133.3" class="thin dash"/>
   <path d="M507.4,221.0 A210.4,210.4 0 0 1 442.3,145.0" class="ink c1"/>
   <rect x="624.0" y="44.0" width="12" height="12" class="tone1 ink"/>
   <path d="M464.9,204.0 A141.4,141.4 0 0 1 524.0,144.9" class="thin dash"/>
-  <path d="M441.9,191.9 A167.4,167.4 0 0 1 511.9,121.9" class="ink c1"/>
+  <path d="M441.9,191.9 A167.4,167.4 0 0 1 571.9,103.6" class="ink c1"/>
   <rect x="584.0" y="264.0" width="12" height="12" class="tone1 ink"/>
   <circle cx="490" cy="170" r="3.5" class="solid"/>
   <text x="60" y="44" text-anchor="middle">beacon 1</text>

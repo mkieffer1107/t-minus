@@ -15,9 +15,9 @@
 
   <!-- bodies -->
   <circle cx="260" cy="170" r="26" class="tone2 ink"/>
-  <text x="260" y="175" text-anchor="middle" class="sym">m₁</text>
+  <text x="260" y="175" text-anchor="middle" class="sym">m<tspan dy="3" font-size="10">1</tspan></text>
   <circle cx="460" cy="170" r="11" class="tone1 ink"/>
-  <text x="484" y="160" class="sym">m₂</text>
+  <text x="484" y="160" class="sym">m<tspan dy="3" font-size="10">2</tspan></text>
 
   <!-- barycenter mark -->
   <circle cx="300" cy="170" r="3.2" class="solid"/>
@@ -34,12 +34,12 @@
   <line x1="260" y1="200" x2="260" y2="300" class="faint dash"/>
   <line x1="300" y1="176" x2="300" y2="300" class="faint dash"/>
   <line x1="460" y1="184" x2="460" y2="300" class="faint dash"/>
-  <text x="280" y="284" text-anchor="middle" class="sym">r₁</text>
-  <text x="380" y="284" text-anchor="middle" class="sym">r₂</text>
+  <text x="280" y="284" text-anchor="middle" class="sym">r<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="380" y="284" text-anchor="middle" class="sym">r<tspan dy="3" font-size="10">2</tspan></text>
 
   <!-- side notes -->
-  <text x="520" y="240" class="sym">r₁ = r · m₂ / (m₁ + m₂)</text>
-  <text x="520" y="262" class="sym">r₂ = r · m₁ / (m₁ + m₂)</text>
+  <text x="520" y="240" class="sym">r<tspan dy="3" font-size="10">1</tspan><tspan dy="-3"> = r · m</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3"> / (m</tspan><tspan dy="3" font-size="10">1</tspan><tspan dy="-3"> + m</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3">)</tspan></text>
+  <text x="520" y="262" class="sym">r<tspan dy="3" font-size="10">2</tspan><tspan dy="-3"> = r · m</tspan><tspan dy="3" font-size="10">1</tspan><tspan dy="-3"> / (m</tspan><tspan dy="3" font-size="10">1</tspan><tspan dy="-3"> + m</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3">)</tspan></text>
   <text x="520" y="294" class="quiet">masses 4 : 1 here,</text>
   <text x="520" y="310" class="quiet">so r₂ = 4 r₁</text>
 </svg>

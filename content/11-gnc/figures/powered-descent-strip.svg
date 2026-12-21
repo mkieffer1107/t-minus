@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
-  <title>Left: a free-body diagram of the stage, thrust F up and weight mg down, with net upward force F minus mg and deceleration F over m minus g. Right: five frames of the stage at equal steps of time during the burn, at heights drawn to scale. At 0 seconds it is at 1,530 meters moving down at 250 meters per second; at 3 seconds 880 meters and 189 meters per second; at 6 seconds 400 meters and 128; at 9 seconds 110 meters and 67; at 12.3 seconds it stands on the ground at zero speed.</title>
+  <title>Left: a free-body diagram of the stage, thrust F up and weight mg down, with net upward force F minus mg and deceleration F over m minus g. Right: five frames of the stage during the burn, every three seconds and at touchdown, at heights drawn to scale. At 0 seconds it is at 1,530 meters moving down at 250 meters per second; at 3 seconds 880 meters and 189 meters per second; at 6 seconds 400 meters and 128; at 9 seconds 110 meters and 67; at 12.3 seconds it stands on the ground at zero speed.</title>
   <defs>
     <marker id="pdst-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="pdst-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
     <marker id="pdst-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
   </defs>
   <text x="20" y="22" class="tag">forces during the burn</text>
-  <text x="230" y="22" class="tag">the burn, at equal steps of time</text>
+  <text x="230" y="22" class="tag">the burn, every 3 seconds</text>
 
   <!-- free-body diagram -->
   <rect x="52" y="120" width="16" height="54" class="tone1 ink"/>
@@ -19,7 +19,7 @@
   <text x="20" y="266">net upward:</text>
   <text x="20" y="282"><tspan font-style="italic">F</tspan> − <tspan font-style="italic">mg</tspan></text>
   <text x="20" y="306" class="quiet">deceleration</text>
-  <text x="20" y="322"><tspan font-style="italic">a</tspan> = <tspan font-style="italic">F</tspan>/<tspan font-style="italic">m</tspan> − <tspan font-style="italic">g</tspan></text>
+  <text x="20" y="322"><tspan font-style="italic">a</tspan><tspan dy="3" font-size="9">net</tspan><tspan dy="-3"> = </tspan><tspan font-style="italic">F</tspan>/<tspan font-style="italic">m</tspan> − <tspan font-style="italic">g</tspan></text>
 
   <!-- altitude axis and ground -->
   <line x1="200" y1="330" x2="664" y2="330" class="ink"/>

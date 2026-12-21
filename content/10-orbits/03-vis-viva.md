@@ -25,7 +25,7 @@ notes: "ε = −μ/2a; v² = μ(2/r − 1/a). Reference numbers checked: 400 km 
   bodies via cases. Widget: conic-explorer with mode=speed."
 ---
 
-A launch vehicle has just let a communications satellite go on a geostationary transfer orbit, the long ellipse we put numbers on in [the last lesson](lesson:conic-orbits). At perigee, 250 km up, it's moving at 10.2 km/s. About five and a quarter hours later it reaches apogee, almost 36,000 km up, and by then it has slowed to 1.6 km/s, which is less than a quarter of the speed of the International Space Station. To stay out there, going round on the geostationary circle, it needs 3.07 km/s, and its own engine has to make up the difference.
+A launch vehicle has just let a communications satellite go on a geostationary transfer orbit, the long ellipse we put numbers on in [the last lesson](lesson:conic-orbits). At perigee, 250 km up, it's moving at 10.2 km/s. About five and a quarter hours later it reaches apogee, almost 36,000 km up, and by then it has slowed to 1.6 km/s, which is less than a quarter of the speed of the International Space Station. To stay out there, going around on the geostationary circle, it needs 3.07 km/s, and its own engine has to make up the difference.
 
 That's odd when you think about it. The satellite has reached the very height it was sent to, and it's moving at about half the speed it needs to stay there. Picture a second satellite, already on the geostationary circle, passing through that same point. Same place, same pull of gravity, and it's going nearly twice as fast. So whatever decides how fast an orbiting body moves, it isn't only where the body is.
 
@@ -37,7 +37,7 @@ Start with the one orbit we already understand completely, the circle. The energ
 
 $$\varepsilon = \frac{v^2}{2} - \frac{\mu}{r}$$
 
-stays the same all the way round its orbit (it's the [[specific-orbital-energy]] of [the two-body problem](lesson:two-body-problem)), and on a circle of radius $r$ the speed is $v_\text{circ} = \sqrt{\mu/r}$, from [gravitation](lesson:gravitation). So the kinetic term is $v^2/2 = \mu/2r$, exactly half the depth of the well, and the total is
+stays the same all the way around its orbit (it's the [[specific-orbital-energy]] of [the two-body problem](lesson:two-body-problem)), and on a circle of radius $r$ the speed is $v_\text{circ} = \sqrt{\mu/r}$, from [gravitation](lesson:gravitation). So the kinetic term is $v^2/2 = \mu/2r$, exactly half the depth of the well, and the total is
 
 $$\varepsilon = \frac{\mu}{2r} - \frac{\mu}{r} = -\frac{\mu}{2r}$$
 
@@ -83,7 +83,7 @@ $$\varepsilon = -\frac{398{,}600}{2 \times 20{,}000} = -9.965\,\text{km}^2/\text
 
 or about $-10\,\text{MJ/kg}$. (With $\mu$ in km³/s² and lengths in km, energies come out in km²/s², and one km²/s² is $10^6\,\text{m}^2/\text{s}^2$, which is one MJ/kg.)
 
-So if you know an orbit's energy you know its size, and the other way round. Add energy with a burn of the engine and $a$ grows; take energy away and it shrinks. For a given amount of energy, where on the orbit you add it and which way the engine points decide the shape of the new orbit, but not its size.
+So if you know an orbit's energy you know its size, and the other way around. Add energy with a burn of the engine and $a$ grows; take energy away and it shrinks. For a given amount of energy, where on the orbit you add it and which way the engine points decide the shape of the new orbit, but not its size.
 
 ## The vis-viva equation
 
@@ -99,7 +99,7 @@ $$v^2 = \mu\left(\frac{2}{r} - \frac{1}{a}\right)$$
 This gives the speed at radius $r$ on any orbit of semi-major axis $a$. For a hyperbola $a$ is negative.
 :::
 
-Each of the two terms means something. The $2\mu/r$ is the depth of the well where the spacecraft is right now, doubled because we multiplied through by 2 to clear the half in $\tfrac12 v^2$. The $-\mu/a$ is twice the orbit's total energy, $2\varepsilon$, and the orbit carries that with it everywhere it goes. So the speed squared is a big positive term that depends on where you are, plus a negative one that's the same all the way round and depends only on the size of the orbit. The units work out too: with $\mu$ in km³/s² and lengths in km, each term is in km²/s², a speed squared.
+Each of the two terms means something. The $2\mu/r$ is the depth of the well where the spacecraft is right now, doubled because we multiplied through by 2 to clear the half in $\tfrac12 v^2$. The $-\mu/a$ is twice the orbit's total energy, $2\varepsilon$, and the orbit carries that with it everywhere it goes. So the speed squared is a big positive term that depends on where you are, plus a negative one that's the same all the way around and depends only on the size of the orbit. The units work out too: with $\mu$ in km³/s² and lengths in km, each term is in km²/s², a speed squared.
 
 Now notice what isn't in it. Nothing in the equation knows which way the spacecraft is heading, and nothing in it knows the eccentricity. You can see what that means in the drawing, which puts the two orbits of the last section, the 20,000 km circle and the ellipse from 6,700 to 33,300 km, around the Earth to scale. They cross where the ellipse is exactly 20,000 km from the center, at $r = a$. At that point the two spacecraft have the same $r$ and the same $a$, so they have the same speed, $\sqrt{\mu/a} = \sqrt{398{,}600/20{,}000} = 4.46\,\text{km/s}$, even though one is flying level and the other is climbing or diving across the circle.
 
@@ -117,7 +117,7 @@ Let $a$ grow without limit and the $1/a$ term goes away, leaving $v = \sqrt{2\mu
 Now take any other bound orbit. Wherever it crosses the radius $r$ it's slower than the escape speed there, because $1/a$ is positive. And if you subtract the circular speed squared, $v^2 - \mu/r = \mu(1/r - 1/a)$, you can see that it's faster than circular where $r < a$ and slower where $r > a$.
 :::
 
-The figure lets you check that on any orbit you like. Slide the spacecraft round and compare its speed with the circular and escape speeds at the same radius, then push $e$ past 1 and see it beat the escape speed everywhere.
+The figure lets you check that on any orbit you like. Slide the spacecraft around and compare its speed with the circular and escape speeds at the same radius, then push $e$ past 1 and see it beat the escape speed everywhere.
 
 ::widget{name="conic-explorer" mode="speed"}
 
@@ -160,7 +160,7 @@ quick: true
 cases:
   - {body: the Earth, mu: 398600, R: 6371}
   - {body: Mars, mu: 42830, R: 3390}
-  - {body: the Moon, mu: 4905, R: 1737}
+  - {body: the Moon, mu: 4903, R: 1737}
 params:
   zf: {range: [0.03, 0.2], step: 0.01}
   ka: {range: [1.3, 3], step: 0.1}
@@ -194,7 +194,7 @@ prompts:
   - |
     A satellite on a circular orbit fires its engine briefly, pointing forward along its velocity. Using the vis-viva equation and $\varepsilon = -\mu/2a$, explain what happens to its orbit: its size, its period, and where its new nearest and farthest points lie.
   - |
-    A spacecraft on a circular orbit makes a short burn directly *backward*, against its motion. Explain with the vis-viva equation what its new orbit looks like and where its nearest and farthest points now lie.
+    A spacecraft on a circular orbit makes a short burn directly *backward*, against its motion. Explain with the vis-viva equation how the size and the period of its orbit change, and where its nearest and farthest points now lie.
 rubric:
   - The burn changes the speed at a fixed radius, so it changes $v^2/2$ and therefore $\varepsilon$ and $a$ (a forward burn raises both, a backward burn lowers both)
   - The position does not change during the burn and the velocity remains horizontal there, so the burn point becomes an apsis (periapsis for a forward burn, apoapsis for a backward one)
@@ -207,11 +207,11 @@ solution: |
 
 ## Kepler's third law
 
-On a circle the period is easy. It's the distance round divided by the speed, which we worked out in [gravitation](lesson:gravitation):
+On a circle the period is easy. It's the distance around divided by the speed, which we worked out in [gravitation](lesson:gravitation):
 
 $$T = \frac{2\pi r}{\sqrt{\mu/r}} = 2\pi\sqrt{\frac{r^3}{\mu}}$$
 
-On an ellipse that doesn't work, because the speed changes the whole way round and there's no one speed to divide by. We'd have to add up the time spent on every little piece of the path, which is an integral I'd rather not do. Fortunately one thing on an ellipse does stay constant, and that's the rate at which the line from the planet to the spacecraft sweeps out area. It's [[keplers-second-law|Kepler's second law]], which we got from angular momentum in [the two-body problem](lesson:two-body-problem):
+On an ellipse that doesn't work, because the speed changes the whole way around and there's no one speed to divide by. We'd have to add up the time spent on every little piece of the path, which is an integral I'd rather not do. Fortunately one thing on an ellipse does stay constant, and that's the rate at which the line from the planet to the spacecraft sweeps out area. It's [[keplers-second-law|Kepler's second law]], which we got from angular momentum in [the two-body problem](lesson:two-body-problem):
 
 $$\frac{dA}{dt} = \frac{h}{2}$$
 
@@ -245,13 +245,13 @@ $$T = 2\pi\sqrt{\frac{24{,}393^3}{398{,}600}} = 37{,}900\,\text{s} \approx 10.5\
 
 Perigee to apogee is half an orbit, a little over five and a quarter hours, and that's how long the satellite spent climbing.
 
-Kepler published $T^2 \propto a^3$ in 1619, having found it by comparing the periods and distances of the planets. Newton's version supplies the constant, and it brings a small correction with it. The $\mu$ in [[keplers-third-law|Kepler's third law]] is, strictly, $G(m_1 + m_2)$, as we found in the two-body lesson, so the period depends slightly on the mass of the orbiting body too. For a spacecraft the effect is far too small to see. For Jupiter it's just there: Jupiter's own mass raises the Sun–Jupiter $\mu$ by 0.1%, and so shortens its period by 0.05%. Turned round, the same dependence is how astronomers measure the masses of binary stars. There the two masses are comparable, and timing the orbit and measuring its size gives their sum.
+Kepler published $T^2 \propto a^3$ in 1619, having found it by comparing the periods and distances of the planets. Newton's version supplies the constant, and it brings a small correction with it. The $\mu$ in [[keplers-third-law|Kepler's third law]] is, strictly, $G(m_1 + m_2)$, as we found in the two-body lesson, so the period depends slightly on the mass of the orbiting body too. For a spacecraft the effect is far too small to see. For Jupiter it's just there: Jupiter's own mass raises the Sun–Jupiter $\mu$ by 0.1%, and so shortens its period by 0.05%. Turned around, the same dependence is how astronomers measure the masses of binary stars. There the two masses are comparable, and timing the orbit and measuring its size gives their sum.
 
 :::rule[Reference orbits]
 | Orbit | $r$ (km) | $v$ (km/s) | $T$ |
 |---|:--:|:--:|:--:|
 | 400 km circular | 6,771 | 7.67 | 92.4 min |
-| Geostationary | 42,164 | 3.07 | 86,164 s, one sidereal day |
+| Geostationary | 42,164 | 3.07 | 86,164 s |
 | 100 km lunar orbit | 1,837 | 1.63 | 118 min |
 
 You'll often see 92.6 min quoted for the 400 km orbit. That figure measures the 400 km from the equatorial radius, 6,378 km, where the table uses the mean radius, 6,371 km. The geostationary period is one *sidereal* day, one turn of the Earth relative to the stars, which is about four minutes short of 24 h. Use 86,400 s instead and the orbit comes out 77 km too high.
@@ -263,7 +263,7 @@ level: 1
 cases:
   - {body: the Earth, mu: 398600, R: 6371}
   - {body: Mars, mu: 42830, R: 3390}
-  - {body: the Moon, mu: 4905, R: 1737}
+  - {body: the Moon, mu: 4903, R: 1737}
 params:
   f1: {range: [0.03, 0.15], step: 0.01}
   f2: {range: [0.3, 3], step: 0.1}
@@ -289,7 +289,7 @@ solution: |
 
   Then Kepler's third law, with $a$ in km and $\mu$ in km³/s² so that the period comes out in seconds:
 
-  $$T = 2\pi\sqrt{\frac{a^3}{\mu}} = 2\pi\sqrt{\frac{ {{a}}^3}{ {{mu}} }} = {{T:4}}\,\text{s} = {{Th:3}}\,\text{h}$$
+  $$T = 2\pi\sqrt{\frac{a^3}{\mu}} = 2\pi\sqrt{\frac{ {{a}}^3}{ {{mu}} }} = {{T:.0f}}\,\text{s} = {{Th:3}}\,\text{h}$$
 ```
 
 ```problem
@@ -310,13 +310,13 @@ answer: a
 unit: km
 tolerance: 0.005
 hints:
-  - Turn Kepler's third law round so that it gives $a$.
+  - Turn Kepler's third law around so that it gives $a$.
 solution: |
-  Turn $T = 2\pi\sqrt{a^3/\mu}$ round for $a$. Divide by $2\pi$ and square both sides, which gives $a^3/\mu = (T/2\pi)^2$, then multiply by $\mu$ and take the cube root:
+  Turn $T = 2\pi\sqrt{a^3/\mu}$ around to get $a$. Divide by $2\pi$ and square both sides, which gives $a^3/\mu = (T/2\pi)^2$, then multiply by $\mu$ and take the cube root:
 
   $$a = \left(\mu\left(\frac{T}{2\pi}\right)^2\right)^{1/3} = \left({{mu}} \times \left(\frac{ {{Tsid:int}} }{2\pi}\right)^2\right)^{1/3} = {{a:5}}\,\text{km}$$
 
-  That's an altitude of about ${{z:3}}\,\text{km}$. The period to use is the sidereal day, not the solar day, because the orbit stays fixed relative to the stars, so the planet has to turn once relative to the stars, not relative to the Sun, for the satellite to come round over the same point.
+  That's an altitude of about ${{z:3}}\,\text{km}$. The period to use is the sidereal day, not the solar day, because the orbit stays fixed relative to the stars, so the planet has to turn once relative to the stars, not relative to the Sun, for the satellite to come around over the same point.
 ```
 
 ```problem
@@ -341,11 +341,11 @@ hints:
   - The period fixes $a$, and nothing else.
   - Then $r_a = 2a - r_p$.
 solution: |
-  The period fixes the semi-major axis and nothing else, so start there, with Kepler's third law turned round and the period in seconds:
+  The period fixes the semi-major axis and nothing else, so start there, with Kepler's third law turned around and the period in seconds:
 
-  $$a = \left(\mu\left(\frac{T}{2\pi}\right)^2\right)^{1/3} = \left(398{,}600 \times \left(\frac{ {{T}} }{2\pi}\right)^2\right)^{1/3} = {{a}}\,\text{km}$$
+  $$a = \left(\mu\left(\frac{T}{2\pi}\right)^2\right)^{1/3} = \left(398{,}600 \times \left(\frac{ {{T}} }{2\pi}\right)^2\right)^{1/3} = {{a:5}}\,\text{km}$$
 
-  The perigee radius is $r_p = {{R}} + {{zp}} = {{rp}}\,\text{km}$, and since $a$ is the average of the two radii, the apogee radius is $r_a = 2a - r_p = {{ra}}\,\text{km}$, an altitude of ${{za}}\,\text{km}$.
+  The perigee radius is $r_p = {{R}} + {{zp}} = {{rp}}\,\text{km}$, and since $a$ is the average of the two radii, the apogee radius is $r_a = 2a - r_p \approx {{ra:.0f}}\,\text{km}$, an altitude of ${{za:.0f}}\,\text{km}$.
 
   You could have picked any perigee you liked without changing the period. Molniya satellites use exactly that freedom: their 12-hour orbit is stretched so that the long, slow passage through apogee lies over high northern latitudes.
 ```
@@ -361,9 +361,9 @@ $$\varepsilon = \tfrac12 v_\infty^2$$
 That leftover speed is called the [[hyperbolic-excess-velocity]], $v_\infty$, and it's the number interplanetary mission designers ask a launch vehicle to provide. Put it together with $\varepsilon = -\mu/2a$ and you get $v_\infty^2 = -\mu/a$, which is positive, as it has to be, because $a$ is negative. Now look at the vis-viva equation on a hyperbola, $v^2 = 2\mu/r - \mu/a$. Its first term is the square of the escape speed at $r$, since $v_\text{esc} = \sqrt{2\mu/r}$ from [gravitation](lesson:gravitation), and its second term is the $v_\infty^2$ we've just found. So the speed squared splits into those two pieces.
 
 :::key[Hyperbolic excess velocity]
-$$v_\infty^2 = 2\varepsilon = -\frac{\mu}{a}, \qquad v^2 = v_\text{esc}^2 + v_\infty^2 \;\text{ at any radius}$$
+$$v_\infty^2 = 2\varepsilon = -\frac{\mu}{a}, \qquad v^2 = v_\text{esc}^2 + v_\infty^2$$
 
-The second form is the vis-viva equation with $-1/a = v_\infty^2/\mu$ and $2\mu/r = v_\text{esc}^2$.
+The second form holds at any radius. It's the vis-viva equation with $-1/a = v_\infty^2/\mu$ and $2\mu/r = v_\text{esc}^2$.
 :::
 
 It's the squares of the speeds that add, not the speeds themselves, and that's because energies add. The kinetic energy the spacecraft has at radius $r$, which in practice means just after its departure burn, has to pay for the whole climb out of the well, $\tfrac12 v_\text{esc}^2$ per kilogram, and still leave $\tfrac12 v_\infty^2$ over at the far end.
@@ -384,7 +384,7 @@ level: 2
 cases:
   - {body: the Earth, mu: 398600, R: 6371, zlo: 200, zhi: 600, vlo: 2.5, vhi: 4.5}
   - {body: Mars, mu: 42830, R: 3390, zlo: 200, zhi: 500, vlo: 2.2, vhi: 3.5}
-  - {body: the Moon, mu: 4905, R: 1737, zlo: 50, zhi: 150, vlo: 0.6, vhi: 1.2}
+  - {body: the Moon, mu: 4903, R: 1737, zlo: 50, zhi: 150, vlo: 0.6, vhi: 1.2}
 params:
   u: {range: [0, 1], step: 0.1}
   w: {range: [0, 1], step: 0.1}
@@ -409,13 +409,13 @@ hints:
 solution: |
   Start with the two speeds at the parking orbit's radius, $r = {{R}} + {{z}} = {{r}}\,\text{km}$: the circular speed, which the spacecraft already has, and the escape speed:
 
-  $$v_\text{circ} = \sqrt{\mu/r} = {{vc:4}}\,\text{km/s}, \qquad v_\text{esc} = \sqrt{2\mu/r} = {{vesc:4}}\,\text{km/s}$$
+  $$v_\text{circ} = \sqrt{\mu/r} = {{vc:.3f}}\,\text{km/s}, \qquad v_\text{esc} = \sqrt{2\mu/r} = {{vesc:.3f}}\,\text{km/s}$$
 
   A short burn changes the speed without moving the spacecraft, so just after it the spacecraft is still at $r$, and to be left with $v_\infty$ far away it needs
 
-  $$v = \sqrt{v_\text{esc}^2 + v_\infty^2} = \sqrt{ {{vesc:4}}^2 + {{vinf}}^2 } = {{vb:4}}\,\text{km/s}$$
+  $$v = \sqrt{v_\text{esc}^2 + v_\infty^2} = \sqrt{ {{vesc:.3f}}^2 + {{vinf}}^2 } \approx {{vb:.3f}}\,\text{km/s}$$
 
-  The burn only has to make up the difference, so $\Delta v = {{vb:4}} - {{vc:4}} = {{dv:3}}\,\text{km/s}$. Set that beside the ${{vinf}}\,\text{km/s}$ of excess speed it buys.
+  The burn only has to make up the difference, so $\Delta v = {{vb:.3f}} - {{vc:.3f}} = {{dv:.2f}}\,\text{km/s}$. Set that beside the ${{vinf}}\,\text{km/s}$ of excess speed it buys.
 ```
 
 ```problem
@@ -424,7 +424,7 @@ level: 3
 cases:
   - {body: Mars, mu: 42830, R: 3390, vlo: 2, vhi: 6}
   - {body: the Earth, mu: 398600, R: 6371, vlo: 3, vhi: 9}
-  - {body: the Moon, mu: 4905, R: 1737, vlo: 0.8, vhi: 2.5}
+  - {body: the Moon, mu: 4903, R: 1737, vlo: 0.8, vhi: 2.5}
 params:
   u: {range: [0, 1], step: 0.1}
   zf: {range: [0.05, 0.5], step: 0.05}
@@ -451,7 +451,7 @@ solution: |
 
   $$e = 1 - \frac{r_p}{a} = 1 + \frac{r_p v_\infty^2}{\mu} = {{e:4}}$$
 
-  The asymptotes lie where $\cos\nu = -1/e$, so the probe's direction of travel is turned through $2\arcsin(1/e) = {{turn:3}}°$. Slow, close passes turn the path the most, and that turning is what a [gravity assist](lesson:gravity-assist) uses.
+  The asymptotes lie where $\cos\nu = -1/e$, so the probe's direction of travel is turned through $2\arcsin(1/e) \approx {{turn:3}}°$. Slow, close passes turn the path the most, and that turning is what a [gravity assist](lesson:gravity-assist) uses.
 ```
 
 :::recap
@@ -459,5 +459,5 @@ solution: |
 - The vis-viva equation, $v^2 = \mu(2/r - 1/a)$, gives the speed at any point of any orbit. Setting $r = a$ gives the circular speed, and letting $a \to \infty$ gives the escape speed.
 - Kepler's third law, $T = 2\pi\sqrt{a^3/\mu}$, also depends only on $a$. For 400 km LEO: 7.67 km/s and 92.4 min. For GEO: 42,164 km, 3.07 km/s and one sidereal day.
 - Unbound orbits have $a < 0$ and keep $v_\infty = \sqrt{-\mu/a}$ far from the planet; at any radius $v^2 = v_\text{esc}^2 + v_\infty^2$.
-- A short burn forward or backward on a circular orbit changes $a$, and the burn point becomes an apsis of the new orbit.
+- A short burn forward or backward on a circular orbit changes $a$, and the burn point becomes the nearest or the farthest point of the new orbit.
 :::

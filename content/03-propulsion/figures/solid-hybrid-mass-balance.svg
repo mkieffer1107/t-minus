@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
-  <title>A solid motor cut along its length: a case filled with a propellant grain that has a cylindrical port down its center, and a nozzle at the aft end. Gas is generated all along the burning surface of the port, of area A_b, at the rate rho_p A_b r, while the surface recedes into the propellant at the burn rate r. The gas leaves through the throat, of area A_t, at the rate p_c A_t over c-star. The chamber pressure settles where the two rates are equal.</title>
+  <title>A solid motor cut along its length: a case filled with a propellant grain that has a cylindrical port down its center, and a nozzle at the aft end. Gas is generated all along the burning surface of the port, at a rate equal to the propellant's density times the burning area times the burn rate, while the surface recedes into the propellant at the burn rate r. The gas leaves through the throat, at a rate equal to the chamber pressure times the throat area, divided by the characteristic velocity c-star. The chamber pressure settles where the two rates are equal.</title>
   <defs>
     <marker id="ah-mb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
     <marker id="ah-mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
@@ -18,8 +18,8 @@
   <line x1="466" y1="86" x2="466" y2="140" class="ink"/>
   <line x1="466" y1="200" x2="466" y2="254" class="ink"/>
   <!-- nozzle -->
-  <path d="M540,152 L548,154 C570,150 610,124 650,112" class="ink"/>
-  <path d="M540,188 L548,186 C570,190 610,216 650,228" class="ink"/>
+  <path d="M540,152 C545,157.5 552,156 560,152 C585,140 615,122 650,112" class="ink"/>
+  <path d="M540,188 C545,182.5 552,184 560,188 C585,200 615,218 650,228" class="ink"/>
 
   <!-- burning surface -->
   <line x1="90" y1="140" x2="466" y2="140" class="ink c1"/>
@@ -45,10 +45,10 @@
 
   <text x="490" y="36">throat, area A<tspan dy="3" font-size="9">t</tspan><tspan dy="-3">:</tspan></text>
   <text x="490" y="52">gas leaves at p<tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> A</tspan><tspan dy="3" font-size="9">t</tspan><tspan dy="-3"> / c*</tspan></text>
-  <line x1="544" y1="58" x2="544" y2="150" class="thin"/>
+  <line x1="549" y1="58" x2="549" y2="153" class="thin"/>
 
   <text x="270" y="122" text-anchor="middle">propellant grain</text>
   <text x="270" y="290" text-anchor="middle" class="quiet">case</text>
   <line x1="270" y1="278" x2="270" y2="262" class="thin"/>
-  <text x="650" y="300" text-anchor="end" class="quiet">port drawn wide for clarity</text>
+  <text x="650" y="300" text-anchor="end" class="quiet">hole drawn wide for clarity</text>
 </svg>

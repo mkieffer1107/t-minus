@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290">
-  <title>BPSK seen along the I axis. The two allowed symbols sit at minus and plus the square root of E_b, and the receiver's noise spreads each into a bell-shaped distribution with standard deviation the square root of N_0 over 2. The decision boundary is at zero. When plus root E_b is sent, an error happens if the noise carries the received value across zero; the shaded tail of its bell, beyond a distance root E_b, is the bit-error probability Q of root 2 E_b over N_0.</title>
+  <title>BPSK seen along the I axis. The two allowed symbols sit at minus and plus the square root of the energy per bit, and the receiver's noise spreads each into a bell-shaped distribution whose standard deviation is the square root of half the noise density. The decision boundary is at zero. When the plus symbol is sent, an error happens if the noise carries the received value across zero; the shaded tail of its bell, the part beyond the boundary, is the bit-error probability.</title>
   <defs>
     <marker id="mbp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
   </defs>

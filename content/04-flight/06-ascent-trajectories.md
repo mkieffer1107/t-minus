@@ -30,7 +30,7 @@ If you think of space as a place that's up, this is a strange way to get there. 
 
 ## The equations of ascent
 
-I'm going to make the rocket as simple as I can. It's a point mass, it moves in a plane that passes through the center of the Earth, and the Earth is a sphere that isn't rotating. Then three numbers say where the rocket is and what it's doing: its distance from the center of the Earth, $r = R + h$, its speed $v$, and the direction it's moving in.
+I'm going to make the rocket as simple as I can. It's a point mass, it moves in a plane that passes through the center of the Earth, and the Earth is a sphere that isn't rotating. Then three numbers say how high the rocket is and what it's doing: its distance from the center of the Earth, $r = R + h$, its speed $v$, and the direction it's moving in.
 
 For the direction we use the [[flight-path-angle]], $\gamma$, which is the angle of the velocity above the local horizontal. So $\gamma = 90^\circ$ is straight up and $\gamma = 0$ is level flight. (This is the same Greek letter that stands for the heat-capacity ratio of a gas, which is unlucky, but you can always tell from the context which one is meant. In this lesson it's an angle.)
 
@@ -48,7 +48,7 @@ Said in words, the rocket gains speed at the rate the thrust gives it, less what
 
 That leaves the other part of gravity, the one across the path. Its size is $g\cos\gamma$, and since thrust and drag both lie along the velocity, there's nothing to oppose it. It pushes the rocket sideways, toward the ground, and that bends the path downward.
 
-How fast does it bend? We've had the answer since circular motion, and we only need to read it backward. A body going round a circle at speed $v$, with its velocity turning at the rate $\omega$ radians per second, needs a sideways acceleration of $v\omega$ (that's the [[centripetal-acceleration]], $v^2/r$, with $v = \omega r$). Turn that around: give a body a sideways acceleration $a_\perp$ and its velocity turns at the rate $a_\perp/v$. Notice the speed in the denominator. A fast body is hard to turn. On a path at $45^\circ$, gravity's sideways part is $9.81 \times 0.707 = 6.9\,\text{m/s}^2$, and at $200\,\text{m/s}$ that turns the velocity by $6.9/200 = 0.035\,\text{rad/s}$, about $2^\circ$ every second. At $2{,}000\,\text{m/s}$ the same pull manages a fifth of a degree per second.
+How fast does it bend? We've had the answer since circular motion, and we only need to read it backward. A body going around a circle at speed $v$, with its velocity turning at the rate $\omega$ radians per second, needs a sideways acceleration of $v\omega$ (that's the [[centripetal-acceleration]], $v^2/r$, with $v = \omega r$). Turn that around: give a body a sideways acceleration $a_\perp$ and its velocity turns at the rate $a_\perp/v$. Notice the speed in the denominator. A fast body is hard to turn. On a path at $45^\circ$, gravity's sideways part is $9.81 \times 0.707 = 6.9\,\text{m/s}^2$, and at $200\,\text{m/s}$ that turns the velocity by $6.9/200 = 0.035\,\text{rad/s}$, about $2^\circ$ every second. At $2{,}000\,\text{m/s}$ the same pull manages a fifth of a degree per second.
 
 So in a fixed frame, the velocity's direction turns downward at $g\cos\gamma/v$. That isn't quite the rate of change of $\gamma$, though, and the reason is easy to miss. We measure $\gamma$ from the *local horizontal*, and the local horizontal isn't a fixed direction. It turns as the rocket moves around the curve of the Earth.
 
@@ -75,14 +75,20 @@ So now we have $\dot v$ and $\dot\gamma$, the speed and the angle, and those are
 The height grows at the vertical part of the velocity, $v\sin\gamma$. The distance covered along the ground grows at the horizontal part, $v\cos\gamma$, but scaled down by $R/r$. That factor is there because the rocket is flying on a bigger circle than the ground is: a horizontal kilometer flown at radius $r$ sweeps a smaller angle around the Earth's center than a kilometer at the surface would, and so it passes over a shorter stretch of ground. And the mass falls as the propellant is burned. In [the specific-impulse lesson](lesson:specific-impulse) we defined $I_{sp} = F/(\dot m\,g_0)$, so an engine with thrust $F$ uses propellant at the rate $\dot m = F/(I_{sp}\,g_0)$, and the rocket's mass goes down at that rate.
 
 :::key[Planar ascent equations]
-$$\dot v = \frac{F - D}{m} - g\sin\gamma, \qquad v\,\dot\gamma = -\left(g - \frac{v^2}{r}\right)\cos\gamma$$
-
-$$\dot h = v\sin\gamma, \qquad \dot x = v\cos\gamma\,\frac{R}{r}, \qquad \frac{dm}{dt} = -\frac{F}{I_{sp}\,g_0}$$
+$$
+\begin{aligned}
+\dot v &= \frac{F - D}{m} - g\sin\gamma \\[8pt]
+v\,\dot\gamma &= -\left(g - \frac{v^2}{r}\right)\cos\gamma \\[8pt]
+\dot h &= v\sin\gamma \\[8pt]
+\dot x &= v\cos\gamma\,\frac{R}{r} \\[8pt]
+\frac{dm}{dt} &= -\frac{F}{I_{sp}\,g_0}
+\end{aligned}
+$$
 
 Here $x$ is the distance along the ground track, the [[downrange-distance]]. The thrust is along the velocity.
 :::
 
-Look at the bracket in the second equation, because there's an orbit hiding in it. The term $v^2/r$ is the centripetal acceleration a body needs to go round a circle of radius $r$ at speed $v$. It's subtracted from $g$, so the faster the rocket goes, the less gravity there is left over to bend its path down. And at $v = \sqrt{gr}$ the two cancel exactly. Try that near the surface: $\sqrt{9.81 \times 6.371\times10^6} \approx 7{,}900\,\text{m/s}$, which is the speed of a circular orbit. At that speed $\dot\gamma = 0$, so a level path stays level, all the way round. That's what being in orbit means.
+Look at the bracket in the second equation, because there's an orbit hiding in it. The term $v^2/r$ is the centripetal acceleration a body needs to go around a circle of radius $r$ at speed $v$. It's subtracted from $g$, so the faster the rocket goes, the less gravity there is left over to bend its path down. And at $v = \sqrt{gr}$ the two cancel exactly. Try that near the surface: $\sqrt{9.81 \times 6.371\times10^6} \approx 7{,}900\,\text{m/s}$, which is the speed of a circular orbit. At that speed $\dot\gamma = 0$, so a level path stays level, all the way around. That's what being in orbit means.
 
 ```problem
 id: effective-gravity
@@ -94,6 +100,7 @@ params:
 derived:
   r: R_earth + z * 1000
   g: mu_earth / r^2
+  cent: v^2 / r
   geff: g - v^2 / r
 prompts:
   - |
@@ -102,11 +109,11 @@ prompts:
     At an altitude of ${{z}}\,\text{km}$ and a horizontal speed of ${{v}}\,\text{m/s}$, find $g - v^2/r$, the quantity that bends the flight path.
 answer: geff
 unit: m/s²
-hint: Work out $r = R + z$ first, then $g = \mu/r^2$ with $\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, and subtract $v^2/r$.
+hint: Work out $r = R + h$ first, then $g = \mu/r^2$ with $\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, and subtract $v^2/r$.
 solution: |
-  Everything here is measured from the center of the Earth, so start with the radius: $r = 6{,}371\,\text{km} + {{z}}\,\text{km} = {{r:6}}\,\text{m}$. Gravity at that radius is $g = \mu/r^2 = {{g:4}}\,\text{m/s}^2$, and the centripetal term is $v^2/r = {{v}}^2 / {{r:6}}$. Subtract the second from the first:
+  Everything here is measured from the center of the Earth, so start with the radius: $r = 6{,}371\,\text{km} + {{z}}\,\text{km} = {{r:6}}\,\text{m}$. Gravity at that radius is $g = \mu/r^2 = {{g:5}}\,\text{m/s}^2$, and the centripetal term is $v^2/r = {{v}}^2 / {{r:6}} = {{cent:5}}\,\text{m/s}^2$. Subtract the second from the first:
 
-  $$g - \frac{v^2}{r} = {{geff:3}}\,\text{m/s}^2$$
+  $$g - \frac{v^2}{r} = {{g:5}} - {{cent:5}} = {{geff:3}}\,\text{m/s}^2$$
 
   The faster the vehicle moves, the less gravity bends its path, and at about $7.8\,\text{km/s}$ the bending stops. (A negative value would mean the path bends upward, because the vehicle is going faster than circular speed.)
 ```
@@ -145,7 +152,7 @@ prompt: |
 answer: rate
 unit: °/s
 hints:
-  - Use $v\,\dot\gamma = -(g - v^2/r)\cos\gamma$ with $r = R + z$ and $g = \mu/r^2$.
+  - Use $v\,\dot\gamma = -(g - v^2/r)\cos\gamma$ with $r = R + h$ and $g = \mu/r^2$.
   - The equation gives rad/s. Convert to degrees per second.
 solution: |
   Start with the radius and the gravity there: $r = {{r:6}}\,\text{m}$ and $g = \mu/r^2 = {{g:4}}\,\text{m/s}^2$. Then divide the second ascent equation by $v$ and put the numbers in:
@@ -176,7 +183,9 @@ The tilt grows at the fractional rate $g/v$, and $v$ is changing as the rocket s
 
 This one separates. Divide both sides by $\varepsilon$ and multiply by $dt$, so that everything about $\varepsilon$ is on the left and everything about $t$ is on the right. Then integrate each side from the moment of the kick, where $\varepsilon = \varepsilon_0$ and $t = t_0$, and take the exponential of both sides to undo the logarithms:
 
-$$\frac{d\varepsilon}{\varepsilon} = \frac{g}{a}\,\frac{dt}{t} \quad\Longrightarrow\quad \ln\frac{\varepsilon}{\varepsilon_0} = \frac{g}{a}\ln\frac{t}{t_0} \quad\Longrightarrow\quad \varepsilon = \varepsilon_0\left(\frac{t}{t_0}\right)^{g/a}$$
+$$\frac{d\varepsilon}{\varepsilon} = \frac{g}{a}\,\frac{dt}{t} \quad\Longrightarrow\quad \ln\frac{\varepsilon}{\varepsilon_0} = \frac{g}{a}\ln\frac{t}{t_0}$$
+
+$$\varepsilon = \varepsilon_0\left(\frac{t}{t_0}\right)^{g/a}$$
 
 It's a power law. With $a \approx 0.5\,g$ the exponent is 2, so the tilt *quadruples* each time the elapsed time doubles. A one-degree kick at 10 s becomes about 4° at 20 s and 9° at 30 s. The tilt doesn't stay small, and the rocket leans over by itself.
 :::
@@ -204,11 +213,11 @@ unit: degrees
 hints:
   - The tilt obeys $\varepsilon = \varepsilon_0\,(t/t_0)^{g/a}$.
 solution: |
-  The exponent comes first: $g/a = 9.81/{{a}} = {{p:3}}$. The time has grown by a factor of ${{ratio}}$, so
+  The exponent comes first: $g/a = 9.81/{{a}} = {{p}}$. The time has grown by a factor of ${{ratio}}$, so
 
-  $$\varepsilon = \varepsilon_0\,(t/t_0)^{g/a} = {{eps0}} \times {{ratio}}^{ {{p:3}} } = {{eps:3}}^\circ$$
+  $$\varepsilon = \varepsilon_0\,(t/t_0)^{g/a} = {{eps0}} \times {{ratio}}^{ {{p}} } \approx {{eps:3}}^\circ$$
 
-  Don't push this law too far. It rests on the small-angle approximation, which holds only while $\varepsilon$ stays well below about 20°.
+  Don't push this law too far. It rests on the small-angle approximation, which holds only while $\varepsilon$ stays below about 20°.
 ```
 
 ## Why fly it this way
@@ -237,7 +246,7 @@ $$\dot v = \frac{F - D}{m} - g\sin\gamma$$
 
 takes speed away every second, and how much depends on the angle. A rocket that climbed vertically for the whole of a 150 s burn would lose $g\,t_b \approx 1.5\,\text{km/s}$, which is a lot to throw away when the goal is 7.7. The more the rocket leans, the smaller the loss, because less of gravity points against the motion. So gravity loss says lean over, and the sooner the better.
 
-Drag loss pulls the other way. A rocket that flies flat while it's still low is flying fast through dense air, and drag takes away $\int D/m\,dt$ of speed. On a normal ascent that's small, only $0.05$ to $0.15\,\text{km/s}$. But it climbs quickly if the vehicle stays low and fast, and long before the lost speed matters, the structural and heating limits become hard to meet.
+Drag loss pulls the other way. A rocket that flies flat while it's still low is flying fast through dense air, and drag takes away $\int D/m\,dt$ of speed. On a normal ascent that's small, only $0.05$ to $0.15\,\text{km/s}$. But it grows quickly if the vehicle stays low and fast, and long before the lost speed matters, the structural and heating limits become hard to meet.
 
 There's a third loss, which a pure gravity turn doesn't have. Any thrust that isn't directed along the velocity is partly wasted, and that's steering loss. Real flight programs do add steering later in the flight, and they pay perhaps $0.05$ to $0.35\,\text{km/s}$ for it.
 

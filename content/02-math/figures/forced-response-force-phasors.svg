@@ -12,9 +12,9 @@
   <text x="196" y="220" class="sym" text-anchor="middle">−mΩ²X</text>
   <line x1="143" y1="202" x2="143" y2="190" class="faint dash"/>
   <line x1="143" y1="190" x2="143" y2="152.5" class="ink" marker-end="url(#forced-response-force-phasors-ah)"/>
-  <text x="151" y="164" class="sym">jcΩX</text>
+  <text x="151" y="164" class="sym">jΩcX</text>
   <line x1="40" y1="190" x2="142" y2="152" class="ink c1" marker-end="url(#forced-response-force-phasors-ah1)"/>
-  <text x="80" y="162" class="sym t1">F₀</text>
+  <text x="80" y="162" class="sym t1">F<tspan dy="3" font-size="10">0</tspan></text>
   <path d="M80,190 A40,40 0 0 0 77.4,176" class="thin"/>
   <text x="58" y="182" class="num" text-anchor="end">21°</text>
   <line x1="40" y1="236" x2="120" y2="236" class="ink c2" marker-end="url(#forced-response-force-phasors-ah2)"/>
@@ -29,9 +29,9 @@
   <text x="510" y="220" class="sym" text-anchor="middle">−mΩ²X</text>
   <line x1="370" y1="202" x2="370" y2="190" class="faint dash"/>
   <line x1="372" y1="190" x2="372" y2="81" class="ink" marker-end="url(#forced-response-force-phasors-ah)"/>
-  <text x="382" y="140" class="sym">jcΩX</text>
+  <text x="382" y="140" class="sym">jΩcX</text>
   <line x1="358" y1="190" x2="358" y2="81" class="ink c1" marker-end="url(#forced-response-force-phasors-ah1)"/>
-  <text x="350" y="140" class="sym t1" text-anchor="end">F₀</text>
+  <text x="350" y="140" class="sym t1" text-anchor="end">F<tspan dy="3" font-size="10">0</tspan></text>
   <line x1="370" y1="236" x2="507" y2="236" class="ink c2" marker-end="url(#forced-response-force-phasors-ah2)"/>
   <text x="515" y="240" class="sym t2">X</text>
 </svg>

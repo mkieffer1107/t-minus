@@ -48,13 +48,13 @@ You might expect the diffusion to carry on until the two sides are thoroughly mi
 
 We want the current through the junction as a function of the voltage across it, and the place to look is the energy of an electron as it moves along the device.
 
-::figure[The junction at rest. Fixed ions in the depletion region set up a field and an energy step for electrons. The few electrons that climb the step are balanced by the minority electrons that fall down it, and holes do the mirror image.]{src="figures/diodes-junction.svg" alt="A p-n junction at rest. Top: p-type silicon with mobile holes on the left, n-type silicon with mobile electrons on the right, and between them a depletion region holding only fixed negative and positive ions, whose field points from n to p. Bottom: an electron's energy along the same line, high on the p side and low on the n side, a step of about 0.7 eV. A few energetic electrons from the n side climb the step; minority electrons made by heat on the p side fall down it, the current I_s."}
+::figure[The junction at rest. Fixed ions in the depletion region set up a field and an energy step for electrons. The few electrons that climb the step are balanced by the minority electrons that fall down it, and holes do the mirror image.]{src="figures/diodes-junction.svg" alt="A p-n junction at rest. Top: p-type silicon with mobile holes on the left, n-type silicon with mobile electrons on the right, and between them a depletion region holding only fixed negative and positive ions, whose field points from n to p. Bottom: an electron's energy along the same line, high on the p side and low on the n side, a step of about 0.7 eV. A few energetic electrons from the n side climb the step; minority electrons made by heat on the p side fall down it, the current I s."}
 
-The upper half of the figure is the junction we just built, and the lower half is the energy an electron has at each point beneath it. The electrons on the n side sit at the bottom of a step about 0.7 eV high. Even with nothing connected to the device, two streams of electrons are crossing that step all the time, in opposite directions.
+The upper half of the figure is the junction we just built, and the lower half is the energy an electron has at each point along it. The electrons on the n side sit at the bottom of a step about 0.7 eV high. Even with nothing connected to the device, two streams of electrons are crossing that step all the time, in opposite directions.
 
 The first stream climbs. The electrons on the n side have thermal energy, a few of them happen to have a lot of it, and those few are carried up and over the step.
 
-The second stream falls. Heat keeps generating a few minority electrons on the p side, and any of them that wanders to the edge of the depletion region is swept down the step by its field. Now, an electron falling down a step doesn't care how high the step is. So this second current depends only on how fast heat makes minority carriers, and we call it $I_s$.
+The second stream falls. Heat keeps generating a few free electrons on the p side too (minority carriers, since holes far outnumber them there), and any of them that wanders to the edge of the depletion region is swept down the step by its field. Now, an electron falling down a step doesn't care how high the step is. So this second current depends only on how fast heat makes minority carriers, and we call it $I_s$.
 
 With no voltage applied, nothing flows on average, so the two streams have to cancel, and that tells us the climbing current is equal to $I_s$ as well. Holes do the same thing in mirror image, and their two streams behave in the same way, so I'll talk only about the electrons.
 
@@ -66,15 +66,15 @@ $$e^{-(E - qV)/k_BT} = e^{-E/k_BT}\;e^{qV/k_BT}$$
 
 which is the old fraction multiplied by $e^{qV/k_BT}$. So the climbing current goes from $I_s$ to $I_s e^{qV/k_BT}$. The net current is the difference of the two streams, $I = I_s e^{qV/k_BT} - I_s$.
 
-::figure[Forward bias lowers the step and lets an exponentially growing number of electrons over it. Reverse bias raises it until none climb, and only the small current $I_s$ is left, flowing back.]{src="figures/diodes-bias.svg" alt="The junction under forward and reverse bias. Forward bias (p side positive) narrows the depletion region and lowers the energy step by qV, so many electrons from the n side climb it and the current grows exponentially with the voltage. Reverse bias (p side negative) widens the depletion region and raises the step by qV, so no electron climbs it and only the small current I_s of minority electrons falls back the other way."}
+::figure[Forward bias lowers the step and lets an exponentially growing number of electrons over it. Reverse bias raises it until none climb, and only the small current $I_s$ is left, flowing back.]{src="figures/diodes-bias.svg" alt="The junction under forward and reverse bias. Forward bias (p side positive) narrows the depletion region and lowers the energy step by qV, so many electrons from the n side climb it and the current grows exponentially with the voltage. Reverse bias (p side negative) widens the depletion region and raises the step by qV, so no electron climbs it and only the small current I s of minority electrons falls back the other way."}
 
 Take out the common factor $I_s$, give the combination $k_BT/q$ the name $V_T$, and that difference is the [[diode]] equation, due to Shockley:
 
-$$I = I_s\left(e^{V/(nV_T)} - 1\right), \qquad V_T = \frac{k_BT}{q} \approx 25.9\,\text{mV at } 300\,\text{K}$$
+$$I = I_s\left(e^{V/(nV_T)} - 1\right), \qquad V_T = \frac{k_BT}{q}$$
 
 There's an $n$ in there that our argument didn't produce. What we derived is the case $n = 1$. Real diodes follow the same law with an ideality factor $n$ between 1 and 2, and the values above 1 come from electrons and holes that recombine inside the depletion region. That's a refinement this course doesn't develop.
 
-Let's read the equation back. The thermal voltage $V_T$ is the thermal energy $k_BT$ written as a voltage, so the exponent is an energy divided by an energy, as it has to be, and every $nV_T$ of forward voltage multiplies the current by another factor of $e$. At $V = 0$ the two terms cancel and no current flows, which is where we started. For a reverse voltage of more than a few $V_T$ the exponential vanishes and $I \to -I_s$. The raised step has stopped all the climbing, and only the falling current is left.
+Let's read the equation back. The thermal voltage $V_T$ is the thermal energy $k_BT$ written as a voltage, about $25.9\,\text{mV}$ at $300\,\text{K}$, so the exponent is an energy divided by an energy, as it has to be, and every $nV_T$ of forward voltage multiplies the current by another factor of $e$. At $V = 0$ the two terms cancel and no current flows, which is where we started. For a reverse voltage of more than a few $V_T$ the exponential vanishes and $I \to -I_s$. The raised step has stopped all the climbing, and only the falling current is left.
 
 How big is $I_s$? For a small silicon diode it's around $10^{-14}\,\text{A}$, which is why a reverse-biased diode counts as off. I should say that the reverse current you'd measure on a real part is larger than that, picoamps to nanoamps, because carriers are also generated inside the depletion region and leak across the surface of the chip.
 
@@ -114,9 +114,9 @@ hints:
 solution: |
   The diode is conducting, so we can drop the $-1$ and the current goes as $e^{V/V_T}$. Divide the new current by the old one and everything cancels except the change in voltage, $I_2/I_1 = e^{\Delta V/V_T}$:
 
-  $$\frac{I_2}{I_1} = e^{ {{dv}}\,\text{mV} / 25.85\,\text{mV} } = {{ratio:3}}$$
+  $$\frac{I_2}{I_1} = e^{ {{dv}}\,\text{mV} / 25.85\,\text{mV} } = {{ratio:4}}$$
 
-  so $I_2 = {{ratio:3}} \times {{i1}}\,\text{mA} = {{i2:3}}\,\text{mA}$.
+  so $I_2 = {{ratio:4}} \times {{i1}}\,\text{mA} \approx {{i2:3}}\,\text{mA}$.
 
   A small change of voltage makes a large change of current. That's why you never connect a diode or an LED directly across a voltage source.
 ```
@@ -141,7 +141,7 @@ A [[light-emitting-diode]] is a diode made of a compound semiconductor with a di
 
 Real parts vary by a few tenths of a volt, so take $V_F$ from the datasheet.
 
-Suppose we want to light one from a 5 V rail. The natural first idea is to connect it straight across the supply, and that's the one thing you never do. The current is exponential in the voltage, so a few tenths of a volt too much would multiply the current many times over. An LED is always driven through a current-limiting resistor in series, and the constant-drop model sizes that resistor in one step.
+Suppose we want to light one from a 5 V rail. The natural first idea is to connect it straight across the supply, and that's the one thing you never do. The current is exponential in the voltage, so a few tenths of a volt too much would multiply the current many times over. An LED is normally driven through a current-limiting resistor in series, and the constant-drop model sizes that resistor in one step.
 
 The LED and the resistor are in series, so they carry the same current. Go around the loop: the LED takes its $V_F$, so the resistor has to take the rest of the supply, $V_S - V_F$. We know the voltage across the resistor and the current we want through it, and [[ohms-law|Ohm's law]], $R = V/I$, gives the resistance:
 
@@ -227,11 +227,11 @@ hints:
   - Find the current before the sag and the current during it.
   - In this model the LED voltage stays at 3.0 V, so the whole sag comes out of the resistor's voltage.
 solution: |
-  Before the sag the resistor has the rail less the LED's 3.0 V across it, so $I_1 = ({{vs}} - 3.0)/{{r}} = {{i1:3}}\,\text{mA}$.
+  Before the sag the resistor has the rail less the LED's 3.0 V across it, so $I_1 = ({{vs}} - 3.0)\,\text{V}/{{r}}\,\Omega = {{i1:3}}\,\text{mA}$.
 
-  During the sag the LED still takes its 3.0 V, so the resistor loses the whole ${{sag}}\,\text{V}$, and $I_2 = ({{vs}} - {{sag}} - 3.0)/{{r}} = {{i2:3}}\,\text{mA}$.
+  During the sag the LED still takes its 3.0 V, so the resistor loses the whole ${{sag}}\,\text{V}$, and $I_2 = ({{vs}} - {{sag}} - 3.0)\,\text{V}/{{r}}\,\Omega = {{i2:3}}\,\text{mA}$.
 
-  The current falls by $1 - I_2/I_1 = {{drop:3}}\,\%$. That's a much larger fraction than the ${{sag}}\,\text{V}$ sag is of the rail, because the resistor's share of the voltage was small to begin with.
+  The resistance is the same both times and cancels, so the current falls by $1 - I_2/I_1 = {{sag}}/({{vs}} - 3.0) = {{drop:3}}\,\%$. That's a much larger fraction than the ${{sag}}\,\text{V}$ sag is of the rail, because the resistor's share of the voltage was small to begin with.
 ```
 
 ## Rectifiers
@@ -250,7 +250,7 @@ A capacitor's charge and voltage are tied together by $Q = CV$ (from [the capaci
 
 $$\Delta V \approx \frac{I_\text{load}}{f\,C}$$
 
-That's all the formula says: more current drains the capacitor faster, and a larger capacitor or a higher frequency makes the same drain cost less voltage. Try it on the circuit in front of you. The load draws 8.5 mA, so we get $8.5\,\text{mA}/(50\,\text{Hz} \times 100\,\mu\text{F}) = 1.7\,\text{V}$, against the 1.5 V the simulator shows. We've overestimated slightly, and I can tell you where: the capacitor begins to recharge before a full period has passed, so it's never on its own for quite as long as $1/f$. With C = 1000 µF the ripple is about 0.17 V.
+That's all the formula says: more current drains the capacitor faster, and a larger capacitor or a higher frequency makes the same drain cost less voltage. Try it on the circuit in front of you. The load draws 8.5 mA, so we get $8.5\,\text{mA}/(50\,\text{Hz} \times 100\,\mu\text{F}) = 1.7\,\text{V}$, against the 1.5 V the simulator shows. We've overestimated slightly, and I can tell you where: the capacitor begins to recharge before a full period has passed, so it's never on its own for quite as long as $1/f$. With C = 1,000 µF the ripple is about 0.17 V.
 
 ```problem
 id: ripple-estimate
@@ -274,11 +274,11 @@ hints:
   - The capacitor charges to the input peak less one diode drop, and that voltage sets the load current.
   - Between peaks the capacitor supplies that current for about one period, $1/f$.
 solution: |
-  First we need the load current. The capacitor charges to about ${{vpk}} - 0.7 = {{vdc}}\,\text{V}$, so the load draws $I \approx {{vdc}}/{{rl}} = {{il:3}}\,\text{A}$.
+  First we need the load current. The capacitor charges to about ${{vpk}} - 0.7 = {{vdc}}\,\text{V}$, so the load draws $I \approx {{vdc}}/{{rl}} = {{il:4}}\,\text{A}$.
 
   Over one period the capacitor supplies that current alone and loses a charge $\Delta Q = I/f$. Divide by $C$ to turn the lost charge into lost voltage:
 
-  $$\Delta V \approx \frac{I}{fC} = \frac{ {{il:3}} }{ {{f}} \times {{c}}\times10^{-6} } = {{dv:3}}\,\text{V}$$
+  $$\Delta V \approx \frac{I}{fC} = \frac{ {{il:4}} }{ {{f}} \times {{c}}\times10^{-6} } \approx {{dv:3}}\,\text{V}$$
 
   This overestimates the ripple slightly, because the capacitor starts recharging before a full period has passed.
 ```
@@ -293,7 +293,7 @@ Add a series resistor and you have a simple regulator. The resistor drops the ex
 
 Follow the current through it. With 9 V in, R1 = 220 Ω and a 1 kΩ load, R1 carries 17.6 mA. Of that, 5.1 mA goes to the load and 12.4 mA goes through DZ, which dissipates 64 mW. Drag the input from 7 to 15 V and Vout moves by only about 0.1 V, so it's doing its job.
 
-Now lower the load resistance and watch it stop. The most that R1 can deliver while Vout stays at 5.1 V is $(9 - 5.1)/220 = 17.7\,\text{mA}$. Below about 290 Ω the load wants more than that, so there's nothing left over for the Zener. It stops conducting, and Vout sags.
+Now lower the load resistance and watch it stop. The most that R1 can deliver while Vout stays at 5.1 V is $(9 - 5.1)\,\text{V}/220\,\Omega = 17.7\,\text{mA}$. Below about 290 Ω the load wants more than that, so there's nothing left over for the Zener. It stops conducting, and Vout sags.
 
 That failure tells us how to design one.
 
@@ -335,7 +335,7 @@ The first is flyback. As the [inductors lesson](lesson:inductors-rlc) showed, a 
 
 ::widget{name="circuit-lab" circuit="rl-kick"}
 
-Open S1 and see what the coil does unprotected. The switch node leaps to about 1,200 V (the coil's 120 mA forced through 10 kΩ), and the 120 mA current dies within a few tens of microseconds through the 10 kΩ leakage path ($\tau = L/R \approx 0.1\,\text{H}/10\,\text{k}\Omega = 10\,\mu\text{s}$). Now close S2 to connect the diode, and repeat. This time the node stops at 12.8 V, and the current circulates through D1 and the coil's own 100 Ω, dying away over a couple of milliseconds.
+Open S1 and see what the coil does unprotected. The switch node leaps to 1.2 kV (watch the **Peak voltage** readout), because the coil's 120 mA is forced through the 10 kΩ leakage path across the open switch, and the current dies within a few tens of microseconds ($\tau = L/R \approx 0.1\,\text{H}/10\,\text{k}\Omega = 10\,\mu\text{s}$). Now close S2 to connect the diode, close S1 so that the current builds up again, and open it once more. This time the node stops at 12.8 V, and the current circulates through D1 and the coil's own 100 Ω, dying away over a couple of milliseconds.
 
 That slower decay is what the diode costs us: the valve closes later. If you need a faster release, a Zener in series with the diode lets the node rise to a chosen, safe voltage, and the current dies sooner.
 
@@ -343,7 +343,7 @@ The second job is protection against reverse polarity, and it's the simplest cir
 
 ::widget{name="circuit-lab" circuit="reverse-polarity"}
 
-Flip S1 to reverse the battery, and the board sees essentially 0 V. Close S2 to bypass D1 and flip again, and now the board sees −9 V. The protection isn't free, though. It costs 0.77 V at 82 mA, for as long as the board runs. A Schottky diode halves that, and a MOSFET, which we'll meet two lessons from now, can do the same job with a drop of only millivolts.
+Flip S1 to reverse the battery, and the board sees essentially 0 V. Leave the battery reversed and close S2, which bypasses D1, and now the board sees −9 V. The protection isn't free, though. It costs 0.77 V at 82 mA, for as long as the board runs. A Schottky diode halves that, and a MOSFET, which we'll meet two lessons from now, can do the same job with a drop of only millivolts.
 
 The third job is OR-ing two supplies, with one diode from each to a single load. Whichever source is at the higher voltage conducts. The other diode then has the higher voltage on its cathode, so it's reverse biased, and the battery can't feed current back into a USB port or a bench supply.
 

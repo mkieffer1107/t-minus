@@ -45,7 +45,7 @@ Here $\theta$ is the pitch, $\delta$ the [[engine-gimbal]] angle and $\alpha$ th
 
 ::figure[The pitch plane of a rocket leaning by $\theta$ from its flight path. The normal force at the center of pressure, ahead of the CG, turns the nose further away; the sideways part of the gimbaled thrust, a distance $l_{cg}$ below the CG, turns it back. The rate gyro, flight computer and actuator close the loop. Angles exaggerated.]{src="figures/tvc-control-loop.svg" alt="A rocket leaning from its vertical flight path, with the normal force at the center of pressure ahead of the center of gravity turning the nose away and the side component of the gimbaled thrust below the center of gravity turning it back; a rate gyro feeds the flight computer, which commands the gimbal actuator."}
 
-With no wind and a straight flight path, the air meets the rocket at exactly the angle it leans, so $\alpha \approx \theta$ and the equation is in $\theta$ and $\delta$ alone. Take the Laplace transform from rest, so that each time derivative becomes a factor of $s$, then move the $\mu_\alpha\theta$ term to the left and divide:
+With no wind and a straight flight path, the air meets the rocket at exactly the angle it leans, so $\alpha = \theta$ and the equation is in $\theta$ and $\delta$ alone. Take the Laplace transform from rest, so that each time derivative becomes a factor of $s$, then move the $\mu_\alpha\theta$ term to the left and divide:
 
 $$s^2\theta = \mu_c\,\delta + \mu_\alpha\,\theta \quad\Longrightarrow\quad G(s) = \frac{\theta(s)}{\delta(s)} = \frac{\mu_c}{s^2 - \mu_\alpha}$$
 
@@ -91,9 +91,9 @@ answer: t2
 unit: s
 hint: The unstable pole is at $s = +\sqrt{\mu_\alpha}$, so the error grows as $e^{\sqrt{\mu_\alpha}\,t}$.
 solution: |
-  The unstable pole sits at $\sqrt{ {{mua}} } = {{p:3}}\,\text{s}^{-1}$, so the error grows as $e^{ {{p:3}}\,t }$. It has doubled when that exponential reaches 2, which is when the exponent reaches $\ln 2$:
+  The unstable pole sits at $\sqrt{ {{mua}} } = {{p}}\,\text{s}^{-1}$, so the error grows as $e^{ {{p}}\,t }$. It has doubled when that exponential reaches 2, which is when the exponent reaches $\ln 2$:
 
-  $$t_2 = \frac{\ln 2}{ {{p:3}} } = {{t2:3}}\,\text{s}$$
+  $$t_2 = \frac{\ln 2}{ {{p}} } \approx {{t2:3}}\,\text{s}$$
 
   Whatever the controller does, it has to do it well inside that time.
 ```
@@ -119,13 +119,13 @@ hints:
 solution: |
   First the engine's leverage, with the thrust in newtons:
 
-  $$\mu_c = \frac{ {{F}}{,}000 \times 3.0}{ {{I}} } = {{muc:3}}\,\text{s}^{-2}\ \text{per rad}$$
+  $$\mu_c = \frac{ {{F}}{,}000 \times 3.0}{ {{I}} } = {{muc}}\,\text{s}^{-2}\ \text{per rad}$$
 
   Holding a steady attitude means the engine's moment cancels the air's, so $\mu_c\,\delta = \mu_\alpha\,\alpha$ in size. With the gimbal at its stop, that gives the most angle of attack it can hold:
 
-  $$\alpha_{\max} = \delta_{\max}\,\frac{\mu_c}{\mu_\alpha} = {{dmax}} \times \frac{ {{muc:3}} }{ {{mua}} } = {{amax:3}}^\circ$$
+  $$\alpha_{\max} = \delta_{\max}\,\frac{\mu_c}{\mu_\alpha} = {{dmax}}^\circ \times \frac{ {{muc}} }{ {{mua}} } \approx {{amax:3}}^\circ$$
 
-  Past that, the gimbal is pinned and the rocket turns away. That's why launch teams measure the upper-level winds before a launch and steer to keep $\alpha$ small near max-q.
+  Past that, the gimbal is pinned and the rocket turns away. That's why launch teams measure the upper-level winds before a launch and steer to keep $\alpha$ small near Max-Q.
 ```
 
 ## A PD attitude loop
@@ -204,9 +204,9 @@ hints:
 solution: |
   Match the closed loop, $\ddot\theta + \mu_c K_d\dot\theta + (\mu_c K_p - \mu_\alpha)\theta = 0$, against the standard form $\ddot\theta + 2\zeta\omega_n\dot\theta + \omega_n^2\theta = 0$. The $\theta$ terms say $\omega_n^2 = \mu_c K_p - \mu_\alpha$, so
 
-  $$K_p = \frac{\omega_n^2 + \mu_\alpha}{\mu_c} = \frac{ {{wn}}^2 + {{mua}} }{ {{muc}} } = {{kp:3}}$$
+  $$K_p = \frac{\omega_n^2 + \mu_\alpha}{\mu_c} = \frac{ {{wn}}^2 + {{mua}} }{ {{muc}} } = {{kp}}$$
 
-  The $\dot\theta$ terms give the rate gain the same way, $K_d = 2\zeta\omega_n/\mu_c = {{kd:3}}\,\text{s}$. Of that $K_p$, ${{kmin:3}}$ (which is $\mu_\alpha/\mu_c$) goes only to canceling the instability.
+  The $\dot\theta$ terms give the rate gain the same way, $K_d = 2\zeta\omega_n/\mu_c = {{kd}}\,\text{s}$. Of that $K_p$, ${{kmin}}$ (which is $\mu_\alpha/\mu_c$) goes only to canceling the instability.
 ```
 
 ## The bandwidth window
@@ -231,13 +231,13 @@ Now read it. With the crossover well above $\sqrt{\mu_\alpha}$ the bracket is bi
 
 $$\frac{\omega_c^2}{\mu_\alpha} \ge \frac{2}{\cos\varphi} - 1$$
 
-which is 2.1 to 3. Take the square root and $\omega_c$ must be at least $1.4$ to $1.7\sqrt{\mu_\alpha}$, and designers round that up to $2\sqrt{\mu_\alpha}$. The loop has to react several times faster than the rocket diverges.
+which is 2.1 to 3. Take the square root and $\omega_c$ must be at least $1.4$ to $1.7\sqrt{\mu_\alpha}$, and designers round that up to $2\sqrt{\mu_\alpha}$. The loop has to react at least about twice as fast as the rocket diverges.
 
 The ceiling comes from lag. The actuator lags by $\arctan\omega_c\tau_a$, which is about $\omega_c\tau_a$ while it's small, and a delay lags by $\omega_c\tau$. Both grow with frequency, and both come out of the controller's lead, which can't usefully go much past about 70°. The lead is $\arctan(\omega K_d/K_p)$, so more than that needs a very large rate gain, and a large rate gain passes the gyro's noise straight to the gimbal. Keeping 40° of margin leaves about 30° for the lags, which is about $0.5\,\text{rad}$:
 
 $$\omega_c\,(\tau_a + \tau) \lesssim 0.5 \quad\Longrightarrow\quad \omega_c \lesssim \frac{0.5}{\tau_a + \tau}$$
 
-A flexible rocket adds a third ceiling, about a fifth of its first bending frequency, for reasons the next section explains. All three together:
+A flexible rocket adds a second ceiling, about a fifth of its first bending frequency, for reasons the next section explains. The floor and the two ceilings together:
 
 :::key[The TVC bandwidth window]
 $$2\sqrt{\mu_\alpha} \;\lesssim\; \omega_c \;\lesssim\; \frac{0.5}{\tau_a + \tau}\ \ \text{and}\ \ \lesssim \frac{\omega_{\text{bend}}}{5}$$
@@ -267,13 +267,13 @@ unit: rad/s
 solution: |
   Turn the bandwidth into a time constant, and add the delay in seconds:
 
-  $$\tau_a = \frac{1}{2\pi \times {{fa}}} = {{tauA:3}}\,\text{s}, \qquad \tau_a + \tau = {{tauA:3}} + {{dms}}/1000 = {{tau:3}}\,\text{s}$$
+  $$\tau_a = \frac{1}{2\pi \times {{fa}}} = {{tauA}}\,\text{s}, \qquad \tau_a + \tau = {{tauA}} + {{dms}}/1{,}000 = {{tau}}\,\text{s}$$
 
   Then the rule gives the ceiling:
 
-  $$\omega_c \lesssim \frac{0.5}{ {{tau:3}} } = {{whi:3}}\,\text{rad/s}$$
+  $$\omega_c \lesssim \frac{0.5}{ {{tau}} } \approx {{whi:3}}\,\text{rad/s}$$
 
-  To see whether that leaves any room, set it beside the floor. A vehicle with $\mu_\alpha = {{mua}}\,\text{s}^{-2}$ needs at least $2\sqrt{\mu_\alpha} = {{wlo:3}}\,\text{rad/s}$, so the window spans a factor of ${{ratio:2}}$. Below about 1 the window has closed, and no PD design fits.
+  To see whether that leaves any room, set it beside the floor. A vehicle with $\mu_\alpha = {{mua}}\,\text{s}^{-2}$ needs at least $2\sqrt{\mu_\alpha} = {{wlo}}\,\text{rad/s}$, so the window spans a factor of ${{ratio:2}}$. Below about 1 the window has closed, and no PD design fits.
 ```
 
 ```problem
@@ -291,7 +291,7 @@ rubric:
   - The maximum is also set by the first bending mode (and slosh), which must stay outside the loop's bandwidth or be filtered at the cost of phase
   - Halving gains lowers crossover toward $2\sqrt{\mu_\alpha}$, reducing the downward gain margin; it can destabilize rather than help
 solution: |
-  The rocket runs away through a pole at $+\sqrt{\mu_\alpha}$, so the loop has to react several times faster than that: the crossover must sit above about $2\sqrt{\mu_\alpha}$, and $K_p$ above $\mu_\alpha/\mu_c$, or the spring in $\omega_n^2 = \mu_c K_p - \mu_\alpha$ goes negative. That's also why simply halving the gains, in the hope of more margin, can be dangerous. The loop is only conditionally stable, so too little gain is as fatal as too much, and halving pushes the crossover down toward the floor, leaving too little downward gain margin, or none at all.
+  The rocket runs away through a pole at $+\sqrt{\mu_\alpha}$, so the loop has to react at least about twice as fast as that: the crossover must sit above about $2\sqrt{\mu_\alpha}$, and $K_p$ above $\mu_\alpha/\mu_c$, or the spring in $\omega_n^2 = \mu_c K_p - \mu_\alpha$ goes negative. That's also why simply halving the gains, in the hope of more margin, can be dangerous. The loop is only conditionally stable, so too little gain is as fatal as too much, and halving pushes the crossover down toward the floor, leaving too little downward gain margin, or none at all.
 
   The ceiling comes from everything whose phase lag grows with frequency: the actuator's bandwidth, the sample-and-hold and computation delay, and the filters. On top of that, the first bending mode and slosh have to stay clear of the crossover or be notched out, at a further cost in phase. A good design sits between the two limits, and it's checked at every flight condition, because both limits move as the rocket flies.
 ```
@@ -304,7 +304,7 @@ How badly can that go? A mode this lightly damped has a resonant peak of $1/(2\z
 
 ::figure[Left: the first bending mode of a launch vehicle, exaggerated. The ends and the middle swing in opposite directions about two nodes, and a gyro between them reads the swinging slope of the structure as rotation. Right: slosh, the liquid in a tank moving like a pendulum in the vehicle's acceleration.]{src="figures/tvc-control-bending-slosh.svg" alt="A vehicle bent in its first mode about two nodes, with a rate gyro on the bent body whose local slope changes; beside it a tank with a tilted liquid surface and the equivalent pendulum of length about R over 1.84 in the effective gravity."}
 
-There are two defenses. *Phase stabilization* places the sensor so that the bending feedback arrives with a phase that damps the mode instead of driving it. *Gain stabilization* takes the mode out of the loop with a [[notch-filter]], which passes everything except a narrow band around the frequency it's aimed at:
+There are two defenses. *Phase stabilization* places the sensor so that the bending feedback arrives with a phase that damps the mode instead of driving it. *Gain stabilization* takes the mode out of the loop with a [[notch-filter]], which passes everything except a narrow band around the frequency $\omega_b$ it's aimed at:
 
 $$N(s) = \frac{s^2 + 2\zeta_z\,\omega_b\,s + \omega_b^2}{s^2 + 2\zeta_p\,\omega_b\,s + \omega_b^2}, \qquad \zeta_z \ll \zeta_p$$
 
@@ -318,18 +318,18 @@ With $\zeta_z = 0.02$ and $\zeta_p = 0.5$ that's a cut by a factor of 25 (28 dB)
 
 Here's how all of it looks on a big vehicle, beside the test rocket:
 
-| | Test rocket in a dash | Falcon-9-like at max-q |
+| | Test rocket in a dash | Falcon-9-like at Max-Q |
 |---|---|---|
-| $\mu_c$, $\mu_\alpha$ ($\text{s}^{-2}$) | 10, 4 | ≈ 1.2, ≈ 0.079 |
+| $\mu_c$ and $\mu_\alpha$, in $\text{s}^{-2}$ | 10, 4 | ≈ 1.2, ≈ 0.079 |
 | Time to double | 0.35 s | ≈ 2.5 s |
 | Floor $2\sqrt{\mu_\alpha}$ | 4 rad/s | ≈ 0.6 rad/s |
 | Ceiling from actuator + delay | 16 rad/s (10 Hz, 15 ms) | ≈ 8 rad/s (≈ 5 Hz, 30 ms) |
 | First bending mode | tens of Hz | ≈ 2 Hz (≈ 13 rad/s) |
 | Usable window | 4–16 rad/s | ≈ 0.6–2.5 rad/s |
 
-The numbers for the large vehicle are illustrative round numbers of the right size for a Falcon 9 first stage, not published data ($I \approx 1.5\times10^8\,\text{kg·m}^2$, thrust ≈ 6,000 kN, $l_{cg} \approx 30\,\text{m}$, $q \approx 30\,\text{kPa}$, $S = 10.5\,\text{m}^2$, $C_{N\alpha} \approx 2.5$, CP roughly 15 m ahead of the CG, as in [the 6-DOF lesson](lesson:rocket-6dof)), and they change through the flight.
+The numbers for the large vehicle are illustrative round numbers of the right size for a Falcon 9 first stage, not published data ($I \approx 1.5\times10^8\,\text{kg·m}^2$, thrust ≈ 6,000 kN, $l_{cg} \approx 30\,\text{m}$, $q \approx 30\,\text{kPa}$, $S = 10.5\,\text{m}^2$, $C_{N\alpha} \approx 2.5$, CP roughly 15 m ahead of the CG, as in [the rigid-body lesson](lesson:rocket-6dof)), and they change through the flight.
 
-The big vehicle is slower in every respect. It diverges about seven times more slowly, so its floor is down at 0.6 rad/s, and its actuator and delay alone would allow 8. But its first bending mode is near 2 Hz, and a fifth of that, 2.5 rad/s, is the ceiling that wins. The window narrows to a factor of about four, with slosh near 0.6 Hz (4 rad/s) sitting just above it. That's the factor of four from the start of the lesson, and it's the flexible structure that sets it.
+The big vehicle is slower in every respect. It diverges about seven times more slowly, so its floor is down at 0.6 rad/s, and its actuator and delay alone would allow 8. But its first bending mode is near 2 Hz, and a fifth of that, 2.5 rad/s, is the ceiling that wins. (The 2 Hz is an assumption like the rest. The uniform tube of [vibrations and modes](lesson:vibrations-modes) gives under 1 Hz at this point in the flight, and real vehicles of this size sit at one to a few hertz; a lower mode would squeeze the window further.) The window narrows to a factor of about four, with slosh near 0.6 Hz (4 rad/s) sitting just above it. That's the factor of four from the start of the lesson, and it's the flexible structure that sets it.
 
 ```problem
 id: notch-phase-cost
@@ -345,6 +345,8 @@ derived:
   php: atan(2 * zp * r / (1 - r^2))
   lagrad: php - phz
   lag: deg(lagrad)
+  phzd: deg(phz)
+  phpd: deg(php)
 require: r < 0.4
 prompt: |
   A large launch vehicle's first bending mode is at ${{fb}}\,\text{Hz}$. You add the notch $N(s) = \dfrac{s^2 + 2(0.02)\omega_b s + \omega_b^2}{s^2 + 2({{zp}})\omega_b s + \omega_b^2}$, centered on it. How many degrees of phase lag does the notch add at the crossover frequency $\omega_c = {{wc}}\,\text{rad/s}$?
@@ -355,15 +357,15 @@ hints:
   - At $s = j\omega$, each quadratic is $(\omega_b^2 - \omega^2) + j\,2\zeta\omega_b\omega$. Divide through by $\omega_b^2$ and use $r = \omega/\omega_b$.
   - The phase of each factor is $\arctan\!\big(2\zeta r/(1 - r^2)\big)$, and the notch's phase is the numerator's minus the denominator's.
 solution: |
-  First the bending frequency in rad/s, and how far below it the crossover sits: $\omega_b = 2\pi \times {{fb}} = {{wb:3}}\,\text{rad/s}$, so $r = {{wc}}/{{wb:3}} = {{r:3}}$.
+  First the bending frequency in rad/s, and how far below it the crossover sits: $\omega_b = 2\pi \times {{fb}} = {{wb}}\,\text{rad/s}$, so $r = {{wc}}/{{wb}} \approx {{r:.4f}}$.
 
-  The two quadratics differ only in their $\zeta$, so each has the phase $\arctan\!\big(2\zeta r/(1 - r^2)\big)$ with its own $\zeta$. The numerator, with $\zeta_z = 0.02$, gives $\arctan\!\big(2 \times 0.02 \times {{r:3}}/(1 - {{r:3}}^2)\big) = {{phz:3}}\,\text{rad}$.
+  The two quadratics differ only in their $\zeta$, so each has the phase $\arctan\!\big(2\zeta r/(1 - r^2)\big)$ with its own $\zeta$. The numerator, with $\zeta_z = 0.02$, gives $\arctan\!\big(2 \times 0.02 \times {{r:.4f}}/(1 - {{r:.4f}}^2)\big) \approx {{phzd:.2f}}^\circ$.
 
-  The denominator, with $\zeta_p = {{zp}}$, gives $\arctan\!\big(2 \times {{zp}} \times {{r:3}}/(1 - {{r:3}}^2)\big) = {{php:3}}\,\text{rad}$.
+  The denominator, with $\zeta_p = {{zp}}$, gives $\arctan\!\big(2 \times {{zp}} \times {{r:.4f}}/(1 - {{r:.4f}}^2)\big) \approx {{phpd:.2f}}^\circ$.
 
   The notch's phase is the numerator's minus the denominator's, so it lags by
 
-  $$\text{lag} = {{php:3}} - {{phz:3}} = {{lagrad:3}}\,\text{rad} = {{lag:3}}^\circ$$
+  $$\text{lag} = {{phpd:.2f}}^\circ - {{phzd:.2f}}^\circ \approx {{lag:.1f}}^\circ$$
 
   That's phase margin, which is hard to come by, spent on keeping a structural mode out of the loop.
 ```
@@ -403,11 +405,11 @@ answer: kp2
 hints:
   - $\omega_n^2 = \mu_c K_p - \mu_\alpha$.
 solution: |
-  First see what happens if nobody touches the gains. The original was $K_p = ({{wn}}^2 + {{mua}})/{{muc1}} = {{kp1:3}}$, and with the new $\mu_c$ it gives $\omega_n = \sqrt{ {{muc2}} \times {{kp1:3}} - {{mua}} } = {{wnbad:3}}\,\text{rad/s}$. That's a faster loop than we designed, and the extra speed eats into the actuator and bending margins.
+  First see what happens if nobody touches the gains. The original was $K_p = ({{wn}}^2 + {{mua}})/{{muc1}} = {{kp1}}$, and with the new $\mu_c$ it gives $\omega_n = \sqrt{ {{muc2}} \times {{kp1}} - {{mua}} } \approx {{wnbad:3}}\,\text{rad/s}$. That's a faster loop than we designed, and the extra speed eats into the actuator and bending margins.
 
   To reschedule, solve $\omega_n^2 = \mu_c K_p - \mu_\alpha$ again with the new $\mu_c$:
 
-  $$K_p = \frac{\omega_n^2 + \mu_\alpha}{\mu_c} = \frac{ {{wn}}^2 + {{mua}} }{ {{muc2}} } = {{kp2:3}}$$
+  $$K_p = \frac{\omega_n^2 + \mu_\alpha}{\mu_c} = \frac{ {{wn}}^2 + {{mua}} }{ {{muc2}} } = {{kp2}}$$
 ```
 
 ```problem
@@ -434,7 +436,7 @@ solution: |
 
   The engine thrust has canceled, and only geometry is left:
 
-  $$\delta = \frac{ {{re}} }{ ({{n}} - 1) \times {{lcg}} } = {{d:3}}\,\text{rad} = {{ddeg:3}}^\circ$$
+  $$\delta = \frac{ {{re}} }{ ({{n}} - 1) \times {{lcg}} } = {{d}}\,\text{rad} \approx {{ddeg:3}}^\circ$$
 
   The angle is small because $l_{cg}$ is long, so for the attitude loop an engine-out is survivable. The bigger loss is the thrust.
 ```

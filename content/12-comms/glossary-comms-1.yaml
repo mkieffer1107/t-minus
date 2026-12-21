@@ -14,6 +14,8 @@
   kind: term
   short: |
     A named range of radio frequencies, such as L (1–2 GHz), S (2–4), C (4–8), X (8–12), Ku (12–18) or Ka (27–40 GHz), using the IEEE letter convention.
+  long: |
+    Space allocations keep a letter a little beyond its IEEE limits: the deep-space X-band uplink is near 7.2 GHz, and satellite Ku-band downlinks start at 10.7 GHz.
 - id: polarization
   term: polarization
   kind: term
@@ -64,7 +66,7 @@
   aka: [carrier]
   kind: term
   short: |
-    A steady sinusoid at frequency $f_c$ whose amplitude, frequency or phase is varied to carry information. Multiplying by it moves a signal's spectrum to $f_c$ without changing its width.
+    A steady sinusoid at frequency $f_c$ whose amplitude, frequency or phase is varied to carry information. Multiplying by it copies a signal's spectrum onto both sides of $f_c$, so a signal of bandwidth $B$ fills a passband $2B$ wide.
 - id: passband
   term: passband
   kind: term
@@ -134,7 +136,7 @@
   aka: [system noise temperature, T_sys]
   kind: term
   short: |
-    The temperature a matched resistor would need to produce the same noise power as the whole receiving system. $T_{\text{sys}}$ adds sky, feed-loss and amplifier contributions; $T = 290(F-1)$ for noise figure $F$.
+    The temperature a matched resistor would need to produce the same noise power as the whole receiving system. $T_{\text{sys}}$ adds sky, feed-loss and amplifier contributions; $T = 290(F-1)$ for a noise figure $F$ written as a plain ratio, not in decibels.
 - id: signal-to-noise-ratio
   term: signal-to-noise ratio
   aka: [SNR, S/N]

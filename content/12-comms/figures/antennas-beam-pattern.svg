@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
-  <title>The gain of a uniformly lit circular dish plotted against the angle off its axis, in decibels below the peak. The angle is measured in units of the wavelength over the diameter. A tall main beam sits on the axis, 1.02 units wide between its half-power points, 3 decibels down. It falls to a null at 1.22 units either side. Beyond the nulls are side lobes, the first 17.6 decibels below the peak and the second about 24 below.</title>
+  <title>The gain of a uniformly lit circular dish plotted against the angle off its axis, in decibels below the peak. The angle is measured in units of the wavelength over the diameter. A tall main beam sits on the axis, 1.03 units wide between its half-power points, 3 decibels down. It falls to a null at 1.22 units on either side. Beyond the nulls are side lobes, the first 17.6 decibels below the peak and the second about 24 below.</title>
   <line x1="70" y1="90.0" x2="640" y2="90.0" class="faint"/>
   <line x1="70" y1="150.0" x2="640" y2="150.0" class="faint"/>
   <line x1="70" y1="210.0" x2="640" y2="210.0" class="faint"/>
@@ -32,7 +32,7 @@
   <line x1="314.3" y1="43.0" x2="314.3" y2="53.0" class="thin"/><line x1="395.7" y1="43.0" x2="395.7" y2="53.0" class="thin"/>
   <line x1="397.7" y1="48.0" x2="425.7" y2="48.0" class="faint"/>
   <text x="429.7" y="49.0">half-power width</text>
-  <text x="429.7" y="64.0"><tspan class="num">1.02</tspan> <tspan class="sym">λ/D</tspan>, 3 dB down</text>
+  <text x="429.7" y="64.0"><tspan class="num">1.03</tspan> <tspan class="sym">λ/D</tspan>, 3 dB down</text>
   <text x="355.0" y="20" text-anchor="middle" class="t1">main beam</text>
   <text x="355" y="249" text-anchor="middle">nulls at ±<tspan class="num">1.22</tspan> <tspan class="sym">λ/D</tspan></text>
   <line x1="484.4" y1="131.6" x2="496" y2="126" class="faint"/>

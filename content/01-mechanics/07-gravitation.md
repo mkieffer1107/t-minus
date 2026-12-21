@@ -28,7 +28,7 @@ notes: "Emphasize mu over G and M separately (mu known far more precisely). g(h)
 
 Four hundred kilometers above the ground, aboard the International Space Station, gravity is still about 89% as strong as it is where you're sitting. That sounds wrong until you remember how big the Earth is. Its radius is 6,371 km, so the station is only a few percent farther from the center of the Earth than you are, and the pull has hardly weakened at all. And yet the crew float. If gravity up there is nearly what it is down here, why aren't they standing on the floor?
 
-The answer comes out of Newton's [[inverse-square-law|law of gravitation]], and so do the two speeds that matter most for leaving the Earth: about 7.7 km/s to stay in a low orbit, going round and round, and about 11 km/s to leave the Earth altogether. On the way we'll meet the one number per planet that the rest of the course leans on, the gravitational parameter.
+The answer comes out of Newton's [[inverse-square-law|law of gravitation]], and so do the two speeds that matter most for leaving the Earth: about 7.7 km/s to stay in a low orbit, going around and around, and about 11 km/s to leave the Earth altogether. On the way we'll meet the one number per planet that the rest of the course leans on, the gravitational parameter.
 
 ## The force law
 
@@ -38,9 +38,9 @@ $$F = \frac{G M m}{r^2}$$
 
 where $G$ is a constant, the same everywhere. The force falls off as the square of the distance, which makes it an [[inverse-square-law]]: double the distance and the force drops to a quarter, triple it and it drops to a ninth.
 
-Newton didn't derive the square. He proposed it and then tested it against the Moon, and his test is one we can repeat with numbers we already have. The Moon is about 60 Earth radii away. If the pull weakens as $1/r^2$, then out there it's $60^2 = 3{,}600$ times weaker than at the ground, and so the Moon should be falling toward the Earth 3,600 times less steeply than a stone you drop from your hand.
+Newton got the square from the planets, out of the way their periods grow with their distance from the Sun. Then he tested it against the Moon, and his test is one we can repeat with numbers we already have. The Moon is about 60 Earth radii away. If the pull weakens as $1/r^2$, then out there it's $60^2 = 3{,}600$ times weaker than at the ground, and so the Moon should be accelerating toward the Earth 3,600 times more gently than a stone you drop from your hand.
 
-How steeply is the Moon falling? It goes round the Earth on a nearly circular path, and in [the last lesson](lesson:circular-motion) we saw that anything moving on a circle accelerates toward the center at the [[centripetal-acceleration]], $v^2/r$. For the Moon what we know is the size of the circle and how long a lap takes, so let's write the speed in those terms. It covers the circumference $2\pi r$ in one period $T$, so $v = 2\pi r/T$, and
+Is it? The Moon goes around the Earth on a nearly circular path, and in [the last lesson](lesson:circular-motion) we saw that anything moving on a circle accelerates toward the center at the [[centripetal-acceleration]], $v^2/r$. For the Moon what we know is the size of the circle and how long a lap takes, so let's write the speed in those terms. It covers the circumference $2\pi r$ in one period $T$, so $v = 2\pi r/T$, and
 
 $$a = \frac{v^2}{r} = \frac{(2\pi r/T)^2}{r} = \frac{4\pi^2 r}{T^2}$$
 
@@ -48,7 +48,7 @@ Now the numbers. The Moon's distance is $r = 384{,}400\,\text{km}$, and its peri
 
 $$a = \frac{4\pi^2\,(3.844\times10^8\,\text{m})}{(2.36\times10^6\,\text{s})^2} = 0.00272\,\text{m/s}^2$$
 
-The stone falls at $9.81\,\text{m/s}^2$, and the ratio $9.81/0.00272$ is 3,600, within about one percent of the prediction. So the force that pulls a stone to the ground is the same force that holds the Moon on its path, weakened by the square of the distance.
+The stone falls at $9.81\,\text{m/s}^2$, and the ratio $9.81/0.00272$ is about 3,610, within one percent of the prediction. So the force that pulls a stone to the ground is the same force that holds the Moon on its path, weakened by the square of the distance.
 
 That's a test of the square, not a reason for it. There is a picture that makes the square feel natural, though it doesn't prove anything: whatever reaches out from the Earth is spread over a sphere around it, and the area of a sphere grows as $r^2$, so at twice the distance the same influence is spread over four times the area.
 
@@ -69,7 +69,7 @@ Notice that $G$ and $M$ only ever turn up together, as a product. That product, 
 | Body | $\mu$ (m³/s²) | Radius $R$ (km) | Surface $g$ (m/s²) |
 |---|:--:|:--:|:--:|
 | Earth | $3.986\times10^{14}$ | 6,371 | 9.8 |
-| Moon | $4.905\times10^{12}$ | 1,737 | 1.6 |
+| Moon | $4.903\times10^{12}$ | 1,737 | 1.6 |
 | Mars | $4.283\times10^{13}$ | 3,390 | 3.7 |
 
 Often we know the gravity at the surface and want it at some height. At an altitude $h$ above a planet of radius $R$, the distance from the center is $r = R + h$, and the gravity there is $\mu/(R+h)^2$. Divide that by the surface value, $\mu/R^2$, and the $\mu$ cancels:
@@ -99,7 +99,7 @@ The crew float because they're *falling*. The station and everything in it are i
 :::
 
 :::note
-With the table's numbers, $\mu/R^2$ for the Earth comes to $9.82\,\text{m/s}^2$, a little above the standard $g_0 = 9.80665\,\text{m/s}^2$. The standard value is a convention, and it's lower mainly because a person standing on the rotating Earth is being carried round in a circle, which uses up part of the gravitational pull (that's the centrifugal term of [the circular-motion lesson](lesson:circular-motion)). In this course $g_0$ is a fixed conversion constant, and the actual local gravitational acceleration is $g = \mu/r^2$.
+With the table's numbers, $\mu/R^2$ for the Earth comes to $9.82\,\text{m/s}^2$, a little above the standard $g_0 = 9.80665\,\text{m/s}^2$. The standard value is a convention, and it's lower mainly because a person standing on the rotating Earth is being carried around in a circle, which uses up part of the gravitational pull (that's the centrifugal term of [the circular-motion lesson](lesson:circular-motion)). In this course $g_0$ is a fixed conversion constant, and the actual local gravitational acceleration is $g = \mu/r^2$.
 :::
 
 ```problem
@@ -108,7 +108,7 @@ level: 1
 quick: true
 cases:
   - {body: Earth, mu: 3.986e14, R: 6371}
-  - {body: the Moon, mu: 4.905e12, R: 1737}
+  - {body: the Moon, mu: 4.903e12, R: 1737}
   - {body: Mars, mu: 4.283e13, R: 3390}
 params:
   h: {range: [100, 2000], step: 50}
@@ -164,9 +164,9 @@ solution: |
 
 ## Falling around the planet
 
-Newton's own picture is still the clearest one. Put a cannon on top of a very tall mountain, above the air, and fire a ball horizontally. It falls as it travels and lands some way off. Fire it faster and it lands farther away. But the Earth is round, so the farther the ball goes, the more the ground curves away beneath it, and at some speed the ball falls toward the ground no faster than the ground drops away. Then it never lands. It keeps falling and keeps missing, all the way round the planet and back to the mountain. That's an orbit: free fall in which the falling body continually misses the planet.
+Newton's own picture is still the clearest one. Put a cannon on top of a very tall mountain, above the air, and fire a ball horizontally. It falls as it travels and lands some way off. Fire it faster and it lands farther away. But the Earth is round, so the farther the ball goes, the more the ground curves away beneath it, and at some speed the ball falls toward the ground no faster than the ground drops away. Then it never lands. It keeps falling and keeps missing, all the way around the planet and back to the mountain. That's an orbit: free fall in which the falling body continually misses the planet.
 
-::figure[Newton's cannon. Each faster shot lands farther round the planet; the fastest falls just as quickly as the surface curves away, and goes round without landing. On the circle the velocity is sideways and gravity points to the center.]{src="figures/gravitation-newtons-cannon.svg" alt="A planet with a very tall mountain. Three cannonballs fired horizontally from the summit at increasing speeds land farther and farther round the planet. A fourth, fired fast enough, follows a circle around the whole planet; on it the velocity is sideways and gravity points to the center."}
+::figure[Newton's cannon. Each faster shot lands farther around the planet; the fastest falls just as quickly as the surface curves away, and goes around without landing. On the circle the velocity is sideways and gravity points to the center.]{src="figures/gravitation-newtons-cannon.svg" alt="A planet with a very tall mountain. Three cannonballs fired horizontally from the summit at increasing speeds land farther and farther around the planet. A fourth, fired fast enough, follows a circle around the whole planet; on it the velocity is sideways and gravity points to the center."}
 
 How fast is "fast enough"? In [the circular-motion lesson](lesson:circular-motion) we got a rough answer by pretending $g$ was a constant $9.81\,\text{m/s}^2$ and setting it equal to $v^2/R$ at the surface. Now we can do it properly, at any radius. To stay on a circle of radius $r$ the satellite has to accelerate toward the center at the [[centripetal-acceleration]]
 
@@ -207,7 +207,7 @@ which is the same 7.9 km/s we got last time from $\sqrt{gR}$. It had to be, beca
 | Geostationary | 42,164 | 3.07 | 23 h 56 min |
 | The Moon | 384,400 | 1.02 | ≈ 27 days |
 
-The period in the last column is the time to go once round, the circumference divided by the speed. Put in $v_\text{circ} = \sqrt{\mu/r}$ and gather the powers of $r$ under one root:
+The period in the last column is the time to go around once, the circumference divided by the speed. Put in $v_\text{circ} = \sqrt{\mu/r}$ and gather the powers of $r$ under one root:
 
 $$T = \frac{2\pi r}{v_\text{circ}} = \frac{2\pi r}{\sqrt{\mu/r}} = 2\pi\sqrt{\frac{r^3}{\mu}}$$
 
@@ -223,7 +223,7 @@ level: 1
 quick: true
 cases:
   - {body: Earth, mu: 3.986e14, R: 6371}
-  - {body: the Moon, mu: 4.905e12, R: 1737}
+  - {body: the Moon, mu: 4.903e12, R: 1737}
   - {body: Mars, mu: 4.283e13, R: 3390}
 params:
   h: {range: [150, 1500], step: 50}
@@ -252,7 +252,7 @@ id: orbit-period
 level: 2
 cases:
   - {body: Earth, mu: 3.986e14, R: 6371}
-  - {body: the Moon, mu: 4.905e12, R: 1737}
+  - {body: the Moon, mu: 4.903e12, R: 1737}
   - {body: Mars, mu: 4.283e13, R: 3390}
 params:
   h: {range: [200, 3000], step: 100}
@@ -271,11 +271,11 @@ hints:
 solution: |
   First the speed. The orbit's radius is $r = {{R}} + {{h}} = {{r}}\,\text{km} = {{rm:e3}}\,\text{m}$, so
 
-  $$v_\text{circ} = \sqrt{\frac{\mu}{r}} = {{v:4}}\,\text{m/s}$$
+  $$v_\text{circ} = \sqrt{\frac{\mu}{r}} = {{v:5}}\,\text{m/s}$$
 
   One revolution covers the circumference $2\pi r$ at that speed, so the time it takes is the distance over the speed:
 
-  $$T = \frac{2\pi r}{v_\text{circ}} = \frac{2\pi \times {{rm:e3}}}{ {{v:4}} } = {{T:4}}\,\text{s} = {{Tmin:3}}\,\text{min}$$
+  $$T = \frac{2\pi r}{v_\text{circ}} = \frac{2\pi \times {{rm:e3}}}{ {{v:5}} } \approx {{T:4}}\,\text{s} = {{Tmin:3}}\,\text{min}$$
 
   You can get the same thing in one step from $T = 2\pi\sqrt{r^3/\mu}$.
 ```
@@ -288,7 +288,7 @@ Carry a mass $m$ outward from radius $r_1$ to radius $r_2$. At each radius on th
 
 $$W = \int_{r_1}^{r_2} \frac{\mu m}{r^2}\,dr = \mu m\left[-\frac{1}{r}\right]_{r_1}^{r_2} = \mu m\left(\frac{1}{r_1} - \frac{1}{r_2}\right)$$
 
-Now look at what happens when we carry the mass farther and farther, letting $r_2$ grow. The $1/r_2$ shrinks toward zero, and the work doesn't grow without limit. It approaches $\mu m/r_1$, a finite amount, and that's the whole energy it takes to carry the mass from $r_1$ out to any distance you like. I find that surprising the first time. Gravity reaches out forever, and yet a finite amount of work gets you away from it, because the force falls off fast enough that the far-off part of the trip costs almost nothing.
+Now look at what happens when we carry the mass farther and farther, letting $r_2$ grow. The $1/r_2$ shrinks toward zero, and the work doesn't grow without limit. It approaches $\mu m/r_1$, a finite amount, and that's the whole energy it takes to carry the mass from $r_1$ out to any distance you like. That's surprising the first time you see it. Gravity reaches out forever, and yet a finite amount of work gets you away from it, because the force falls off fast enough that the far-off part of the trip costs almost nothing.
 
 Gravity is a [[conservative-force]], so this work is stored as potential energy, and only differences in potential energy mean anything physically. That leaves us free to choose where it's zero. On the ground we'd pick the floor. Here one choice makes the result as simple as it can be: we let the energy be zero when the two bodies are infinitely far apart. Then a mass at radius $r$ sits $\mu m/r$ below zero, because that's exactly the work it would take to lift it out to infinity.
 
@@ -324,7 +324,7 @@ $$\varepsilon = \frac{v^2}{2} - \frac{\mu}{r}$$
 
 and as long as gravity is the only force acting (engines off, no air), $\varepsilon$ stays constant. This is just [[energy-conservation]], written with the correct potential. It's measured in joules per kilogram, and for orbits megajoules per kilogram is the convenient size. In the Orbits part it gets a name of its own, the [[specific-orbital-energy]].
 
-Let's put numbers on it. At the Earth's surface the potential term is $-\mu/R = -3.986\times10^{14}/6.371\times10^{6} = -62.6\,\text{MJ/kg}$, and that's the depth of the well. A 400 km orbit is at $r = 6.771\times10^6\,\text{m}$, where the potential term is $-58.9\,\text{MJ/kg}$, and moving at 7.67 km/s gives a kinetic term of $+29.4\,\text{MJ/kg}$. (On a circular orbit the kinetic term is always exactly half the size of the potential term, because $v^2 = \mu/r$ there.)
+Let's put numbers on it. At the Earth's surface the potential term is $-\mu/R = -(3.986\times10^{14})/(6.371\times10^{6}) = -6.26\times10^{7}\,\text{J/kg}$, or $-62.6\,\text{MJ/kg}$, and that's the depth of the well. A 400 km orbit is at $r = 6.771\times10^6\,\text{m}$, where the potential term is $-58.9\,\text{MJ/kg}$, and moving at 7.67 km/s gives a kinetic term of $+29.4\,\text{MJ/kg}$. (On a circular orbit the kinetic term is always exactly half the size of the potential term, because $v^2 = \mu/r$ there.)
 
 | | Potential, $-\mu/r$ (MJ/kg) | Kinetic, $v^2/2$ (MJ/kg) | Total $\varepsilon$ (MJ/kg) |
 |---|:--:|:--:|:--:|
@@ -346,11 +346,11 @@ First a rough guess. With $g$ near $10\,\text{m/s}^2$, the familiar constant-gra
 
 With the motor off and no air, nothing but gravity acts, so $\varepsilon$ is the same at every point of the coast. Let's work it out at burnout, where we know both the speed and the radius. Measured from the center, $r_0 = 6{,}371 + 100 = 6{,}471\,\text{km}$, and
 
-$$\varepsilon = \frac{v_0^2}{2} - \frac{\mu}{r_0} = \frac{(3{,}000)^2}{2} - \frac{3.986\times10^{14}}{6.471\times10^{6}} = 4.50 - 61.60 = -57.10\,\text{MJ/kg}$$
+$$\varepsilon = \frac{v_0^2}{2} - \frac{\mu}{r_0} = \frac{(3{,}000)^2}{2} - \frac{3.986\times10^{14}}{6.471\times10^{6}} = (4.50 - 61.60)\times10^{6} = -5.710\times10^{7}\,\text{J/kg}$$
 
 At the top of the climb the rocket stops for an instant, so its speed is zero and all of $\varepsilon$ is potential energy, $\varepsilon = -\mu/r_\text{max}$. Solve that for the radius:
 
-$$r_\text{max} = \frac{\mu}{-\varepsilon} = \frac{3.986\times10^{14}}{5.710\times10^{7}} = 6{,}981\,\text{km}$$
+$$r_\text{max} = \frac{\mu}{-\varepsilon} = \frac{3.986\times10^{14}}{5.710\times10^{7}} = 6.981\times10^{6}\,\text{m} = 6{,}981\,\text{km}$$
 
 That's measured from the center, so take off the Earth's radius to get an altitude: $h_\text{max} = 6{,}981 - 6{,}371 = 610\,\text{km}$, which is a climb of 510 km above burnout.
 
@@ -373,15 +373,15 @@ derived:
   keMJ: ke / 1e6
   peMJ: 3.986e14 / r0 / 1e6
   eps: ke - 3.986e14 / r0
-  epsMJ: eps / 1e6
   negeps: -eps
   rmaxkm: 3.986e14 / negeps / 1000
+  rmaxm: 3.986e14 / negeps
   hmax: rmaxkm - 6371
   climb: hmax - h0
   gloc: 3.986e14 / r0^2
   flat: ke / gloc / 1000
 prompt: |
-  A sounding rocket's motor burns out ${{h0}}\,\text{km}$ above the Earth while the rocket is climbing vertically at ${{v0}}\,\text{km/s}$. Ignoring the thin air above that height, what peak altitude does it reach? Use $\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$ and $R = 6371\,\text{km}$.
+  A sounding rocket's motor burns out ${{h0}}\,\text{km}$ above the Earth while the rocket is climbing vertically at ${{v0}}\,\text{km/s}$. Ignoring the thin air above that height, what peak altitude does it reach? Use $\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$ and $R = 6{,}371\,\text{km}$.
 answer: hmax
 unit: km
 tolerance: 0.03
@@ -389,15 +389,15 @@ hints:
   - The energy per kilogram, $\varepsilon = v^2/2 - \mu/r$, is the same at burnout and at the top, where $v = 0$.
   - Keep at least four significant figures, because the altitude is a small difference between two large radii.
 solution: |
-  Once the motor is off, only gravity acts, so the energy per kilogram stays the same for the whole coast. Work it out at burnout, where $r_0 = 6371 + {{h0}} = {{r0km}}\,\text{km}$:
+  Once the motor is off, only gravity acts, so the energy per kilogram stays the same for the whole coast. Work it out at burnout, where $r_0 = 6{,}371 + {{h0}} = {{r0km}}\,\text{km}$:
 
-  $$\varepsilon = \frac{v_0^2}{2} - \frac{\mu}{r_0} = \frac{({{v0m}})^2}{2} - \frac{3.986\times10^{14}}{ {{r0:e3}} } = {{keMJ:4}} - {{peMJ:4}} = {{epsMJ:4}}\,\text{MJ/kg}$$
+  $$\varepsilon = \frac{v_0^2}{2} - \frac{\mu}{r_0} = \frac{({{v0m}})^2}{2} - \frac{3.986\times10^{14}}{ {{r0:e3}} } = ({{keMJ:.3f}} - {{peMJ:.3f}})\times10^{6} \approx {{eps:e4}}\,\text{J/kg}$$
 
   At the top the speed is zero, so the energy is all potential, $\varepsilon = -\mu/r_\text{max}$, and we can solve for the radius:
 
-  $$r_\text{max} = \frac{\mu}{-\varepsilon} = \frac{3.986\times10^{14}}{ {{negeps:e4}} } = {{rmaxkm:4}}\,\text{km}$$
+  $$r_\text{max} = \frac{\mu}{-\varepsilon} = \frac{3.986\times10^{14}}{ {{negeps:e4}} } \approx {{rmaxm:e3}}\,\text{m} = {{rmaxkm:4}}\,\text{km}$$
 
-  That's from the center, so take off the Earth's radius: $h_\text{max} = {{rmaxkm:4}} - 6371 = {{hmax:.0f}}\,\text{km}$.
+  That's from the center, so take off the Earth's radius: $h_\text{max} = {{rmaxkm:4}} - 6{,}371 = {{hmax:.0f}}\,\text{km}$.
 
   As a check, that's a climb of ${{climb:3}}\,\text{km}$ above burnout. The constant-$g$ estimate $v_0^2/2g$ gives only ${{flat:3}}\,\text{km}$, and the true climb is larger because gravity weakens on the way up.
 ```
@@ -417,7 +417,7 @@ With $\varepsilon = 0$, the kinetic energy per kilogram has to exactly fill the 
 
 $$\frac{v^2}{2} - \frac{\mu}{r} = 0 \qquad\Longrightarrow\qquad v = \sqrt{\frac{2\mu}{r}}$$
 
-A circular orbit at the same radius has $v^2 = \mu/r$, so escape needs twice the kinetic energy, and therefore $\sqrt2$ times the speed, 41% more. That holds at any radius, around any body. Put the other way round, a satellite in a circular orbit is already halfway to escape in energy: its kinetic energy is half the depth of the well at its radius.
+A circular orbit at the same radius has $v^2 = \mu/r$, so escape needs twice the kinetic energy, and therefore $\sqrt2$ times the speed, 41% more. That holds at any radius, around any body. Put the other way around, a satellite in a circular orbit is already halfway to escape in energy: its kinetic energy is half the depth of the well at its radius.
 :::
 
 :::key[Escape velocity]
@@ -502,20 +502,20 @@ derived:
   dvesc: vesc - vc
   extra: dv - dvesc
 prompt: |
-  A spacecraft is in a circular orbit ${{h}}\,\text{km}$ above the Earth. Its mission needs it to be traveling at ${{vinf}}\,\text{km/s}$ relative to the Earth once it's far away, and it will get there with one short burn along its direction of motion. How large must the $\Delta v$ of that burn be? ($\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, $R = 6371\,\text{km}$.)
+  A spacecraft is in a circular orbit ${{h}}\,\text{km}$ above the Earth. Its mission needs it to be traveling at ${{vinf}}\,\text{km/s}$ relative to the Earth once it's far away, and it will get there with one short burn along its direction of motion. How large must the $\Delta v$ of that burn be? ($\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, $R = 6{,}371\,\text{km}$.)
 answer: dv
 unit: km/s
 hints:
   - Work backward. What speed must it have at this radius, just after the burn, to be left with ${{vinf}}\,\text{km/s}$ at infinity?
   - It already has the circular speed, so the burn only has to supply the difference.
 solution: |
-  Start with what the spacecraft has now. At $r = 6371 + {{h}} = {{rkm}}\,\text{km}$ the circular speed, and the escape speed that's $\sqrt2$ times it, are
+  Start with what the spacecraft has now. At $r = 6{,}371 + {{h}} = {{rkm}}\,\text{km}$ the circular speed, and the escape speed that's $\sqrt2$ times it, are
 
-  $$v_\text{circ} = \sqrt{\frac{\mu}{r}} = {{vc:4}}\,\text{km/s} \qquad v_\text{esc} = \sqrt2\,v_\text{circ} = {{vesc:.3f}}\,\text{km/s}$$
+  $$v_\text{circ} = \sqrt{\frac{\mu}{r}} = {{vc:4}}\,\text{km/s} \qquad v_\text{esc} = \sqrt{\frac{2\mu}{r}} = {{vesc:.3f}}\,\text{km/s}$$
 
   Now work out what it needs. A short burn changes the speed but not the radius, so just after the burn the spacecraft is still at $r$, and to be left with $v_\infty = {{vinf}}\,\text{km/s}$ far away its speed must satisfy $v^2 = v_\infty^2 + v_\text{esc}^2$:
 
-  $$v = \sqrt{ {{vinf}}^2 + {{vesc:.3f}}^2 } = {{vneed:.3f}}\,\text{km/s}$$
+  $$v = \sqrt{ {{vinf}}^2 + {{vesc:.3f}}^2 } \approx {{vneed:.3f}}\,\text{km/s}$$
 
   The burn only has to make up the difference between that and the speed it already has:
 
@@ -543,5 +543,5 @@ solution: |
 
   A rocket under power isn't coasting. Its engine adds energy for as long as it burns, so it can climb out at any speed and never needs 11.2 km/s near the ground. (Leaving slowly is a bad idea for a different reason: every second spent holding the vehicle up against gravity costs propellant, and that's the gravity loss of [the Δv budgets lesson](lesson:delta-v-budgets).)
 
-  Apollo makes a second point. Its spacecraft left low Earth orbit for the Moon at about 10.8 km/s, slightly *below* the local escape speed, and that was right, because the Moon itself goes round the Earth well inside the Earth's gravity well. A trip to the Moon needs a long, thin orbit that's still bound to the Earth, not an escape.
+  Apollo makes a second point. Its spacecraft left low Earth orbit for the Moon at about 10.8 km/s, slightly *below* the local escape speed, and that was right, because the Moon itself goes around the Earth well inside the Earth's gravity well. A trip to the Moon needs a long, thin orbit that's still bound to the Earth, not an escape.
 ```

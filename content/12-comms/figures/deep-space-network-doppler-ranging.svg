@@ -14,7 +14,7 @@
 
   <!-- spacecraft -->
   <rect x="552" y="120" width="20" height="20" class="tone1 ink"/>
-  <path d="M548,116 Q540,130 548,144" class="ink"/>
+  <path d="M543,116 Q557,130 543,144" class="ink"/>
   <text x="560" y="196" text-anchor="middle">transponder</text>
 
   <!-- uplink -->

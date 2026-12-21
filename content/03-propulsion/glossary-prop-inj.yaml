@@ -54,9 +54,9 @@
   short: |
     The square of an evaporating drop's diameter falls at a steady rate, so its lifetime is d₀²/K, the square of its starting size. For fuel drops in a rocket chamber K is about 1 to a few mm²/s.
   long: |
-    Heat conducted to a sphere in still gas is $Q = 2\pi k\,d\,\Delta T$, in proportion to the diameter, and each kilogram evaporated takes the latent heat $L$. With the drop's mass $\rho_l\pi d^3/6$ this gives $d(d^2)/dt = -8k\Delta T/(\rho_l L)$. The vapor flowing out carries heat back with it, and including that gives
+    Heat conducted to a sphere in still gas is $Q = 2\pi k\,d\,\Delta T$, in proportion to the diameter, and each kilogram evaporated takes the latent heat $h_{fg}$. With the drop's mass $\rho_l\pi d^3/6$ this gives $d(d^2)/dt = -8k\Delta T/(\rho_l h_{fg})$. The vapor flowing out carries heat back with it, and including that gives
 
-    $$K = \frac{8k}{\rho_l c_p}\ln(1 + B), \qquad B = \frac{c_p\,\Delta T}{L}$$
+    $$K = \frac{8k}{\rho_l c_p}\ln(1 + B), \qquad B = \frac{c_p\,\Delta T}{h_{fg}}$$
 
     Burning drops of kerosene-like fuels in air at atmospheric pressure measure about 1 mm²/s. Above a liquid's critical pressure there is no sharp surface and no latent heat, and the law is only a rough guide.
   see: [atomization, stay-time]
@@ -131,9 +131,9 @@
 - id: hard-start
   term: hard start
   kind: term
-  formula: '\frac{\Delta p}{p_c} \approx \frac{f\,\tau}{t_s}'
+  formula: '\frac{\Delta p}{p_c} \approx \frac{x\,\tau}{t_s}'
   short: |
     An ignition in which propellant collects in the chamber before the flame takes hold and then burns almost at once, driving the pressure in a spike above its design value.
   long: |
-    Propellant arriving at a fraction $f$ of full flow for a delay $\tau$ collects a mass $f\dot m\tau$, against the $\dot m t_s$ the chamber holds at its design pressure, so the spike is roughly $f\tau/t_s$ times $p_c$. With a stay time of 1.5 ms, 10% flow for 30 ms gives about twice $p_c$. Slow burning vents some through the throat; detonation of pooled liquid can make it far worse.
+    Propellant arriving at a fraction $x$ of full flow for a delay $\tau$ collects a mass $x\dot m\tau$, against the $\dot m t_s$ the chamber holds at its design pressure, so the spike is roughly $x\tau/t_s$ times $p_c$. With a stay time of 1.5 ms, 10% flow for 30 ms gives about twice $p_c$. Slow burning vents some through the throat; detonation of pooled liquid can make it far worse.
   see: [stay-time, torch-igniter]

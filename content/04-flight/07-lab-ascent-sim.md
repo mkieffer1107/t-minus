@@ -20,7 +20,7 @@ terms: []
 notes: SIM LAB. Widget ascent-lab (src/widgets/labs/ascent-lab.tsx, model in _ascent-model.ts, jax-js sweep in _ascent-jax.ts). Planar point mass, round non-rotating Earth, tabulated 1976 standard atmosphere, Falcon-9-like stages from AUTHORING §9, thrust F = F_vac − p·A_e. Cutoff when the semi-major axis reaches that of a 400 km circular orbit; orbit means perigee ≥ 150 km. Default design 352 × 448 km, ideal Δv ≈ 9.79 km/s, losses ≈ 2.06 km/s; optimizer reaches ≈ 1.48 km/s losses at 15 t payload (151 × 649 km); it never returns a design worse than its start; low-losses goal is < 1.6 km/s with payload ≥ 15 t. The optimizer is Nelder-Mead (derivative-free), not gradient-based. The button in the widget is labeled "Optimize from here".
 ---
 
-Put a 15-metric-ton payload on a Falcon 9 and ask the [[rocket-equation|rocket equation]] what the two stages can do, and it says about 10.5 km/s of $\Delta v$. A low orbit needs a speed of 7.7 km/s. So on paper there are almost 3 km/s to spare, and yet in practice most of that is gone by the time the rocket gets there.
+Put a 15-metric-ton payload on a Falcon 9 and ask the [[rocket-equation|rocket equation]] what the two stages can do with their engines' vacuum $I_{sp}$, and it says about 10.5 km/s of $\Delta v$ (10.3 with the first-stage average that [the staging lesson](lesson:staging) used). A low orbit needs a speed of 7.7 km/s. So on paper there are almost 3 km/s to spare, and yet in practice most of that is gone by the time the rocket gets there.
 
 The missing kilometers per second don't all go to one place. Gravity takes some during every second of the climb, the air takes a little, pointing the engine away from the direction of motion takes some, and the nozzle loses thrust to the atmosphere pressing on it. In [the Δv-budget lesson](lesson:delta-v-budgets) we estimated these losses with rules of thumb. In this lab you'll fly the rocket yourself and measure each of them to the meter per second.
 
@@ -34,7 +34,7 @@ You don't fly the rocket by hand. What you do is design a steering program, a ha
 
 - **Vertical rise** is the number of seconds the rocket flies straight up, to clear the tower, before it does anything else.
 - **Pitch kick** is the small tilt that starts the [[gravity-turn]]. After the kick, stage 1 keeps its thrust along its velocity, so it's gravity that does the turning.
-- **Upper-stage pitch** $\theta_2$ and **level-off time** together set a [[linear-tangent-steering]] law for the second stage. At ignition the stage points $\theta_2$ above the horizon. From then on the tangent of that angle falls linearly, and it reaches zero, which is level flight, at the level-off time.
+- **Upper-stage pitch** $\theta_2$ and **level-off time** together set a [[linear-tangent-steering]] law for the second stage. At ignition the stage points $\theta_2$ above the horizon. From then on the tangent of that angle falls linearly, and it reaches zero, which means the stage is pointing level, at the level-off time.
 - **Payload** is the mass you're carrying, and there's an optional **throttle-down** through [[max-q]].
 
 The second stage cuts off ([[seco]]) at the moment the orbit's [[semi-major-axis]] equals that of a 400 km circular orbit. Notice that this fixes the size of the orbit and says nothing about its shape, so the shape is left to the climb. If the rocket arrives level at 400 km, the orbit is a circle. If it arrives lower, or still climbing, the orbit is an ellipse with the same semi-major axis. The lab counts the result as an orbit if the perigee is at least 150 km.
@@ -51,7 +51,7 @@ Start from how the speed changes along the flight path, which we worked out in [
 
 $$\dot v = \frac{F}{m}\cos\alpha - \frac{D}{m} - g\sin\gamma, \qquad F = F_{vac} - p\,A_e,$$
 
-where $\alpha$ is the angle between the thrust and the velocity, $D$ is the drag, and $\gamma$ is the [[flight-path-angle]]. Only the part of the thrust that lies along the velocity adds speed, and that part is $F\cos\alpha$.
+where $D$ is the drag and $\gamma$ is the [[flight-path-angle]]. Only the part of the thrust that lies along the velocity adds speed, and that part is $F\cos\alpha$.
 
 Now we'd like to compare what the engine actually gives with the best it could possibly give, which is its full vacuum thrust pointed straight ahead. So let's write the useful thrust as that ideal amount less whatever is lost. Pointing off the velocity loses a piece: $F\cos\alpha = F - F(1-\cos\alpha)$. And the air pressing on the nozzle has already lost a piece, because $F = F_{vac} - pA_e$. Replace the first $F$ on the right of $F - F(1-\cos\alpha)$ with $F_{vac} - pA_e$ and divide by the mass, and we get $\tfrac{F}{m}\cos\alpha = \tfrac{F_{vac}}{m} - \tfrac{pA_e}{m} - \tfrac{F}{m}(1-\cos\alpha)$. The equation for the speed is then one gain and four losses:
 
@@ -76,7 +76,7 @@ The lab opens with a pitch kick of $0°$, so the first stage goes straight up fo
 
 It reaches space easily. The first stage alone takes it past 100 km, and the trajectory peaks at around 640 km. But it doesn't reach orbit. A vertical climb builds no sideways speed at all, so when the second stage finally turns sideways it has to swing its velocity through almost 90°. It runs out of propellant before it has done that, and the rocket falls back.
 
-For the gravity loss, look at the last integral in the ledger, $\int g\sin\gamma\,dt$. Going straight up, $\sin\gamma = 1$ the whole way, so the loss is just gravity times the burn time, close to $g_0 t_b \approx 9.8 \times 152 \approx 1.5\,\text{km/s}$. The lab shows about 1,480 m/s. That's slightly less, since $g$ decreases with height.
+For the gravity loss, look at the last integral in the ledger, $\int g\sin\gamma\,dt$. Going straight up, $\sin\gamma = 1$ the whole way, so the loss is just gravity times the burn time, close to $g_0 t_b \approx 9.8 \times 152 \approx 1{,}490\,\text{m/s}$. The lab shows about 1,480 m/s. That's slightly less, since $g$ decreases with height.
 :::
 
 ::::step[Go straight up]{auto="reached-space"}
@@ -106,13 +106,13 @@ hints:
 solution: |
   On a vertical climb the loss is $g_0$ times the burn time, so what we need is how long the propellant lasts. That takes the mass flow first, which is the thrust divided by the exhaust velocity $I_{sp} g_0$:
 
-  $$\dot m = \dfrac{F}{I_{sp} g_0} = \dfrac{ {{F}} \times 10^3}{ {{isp}} \times 9.807} = {{mdot}}\,\text{kg/s}$$
+  $$\dot m = \dfrac{F}{I_{sp} g_0} = \dfrac{ {{F}} \times 10^3}{ {{isp}} \times 9.80665} = {{mdot:5}}\,\text{kg/s}$$
 
-  At that rate the propellant is gone after $t_b = \dfrac{ {{mp}} \times 10^3}{ {{mdot}} } = {{tb}}\,\text{s}$.
+  At that rate the propellant is gone after $t_b = \dfrac{ {{mp}} \times 10^3}{ {{mdot:5}} } \approx {{tb:.1f}}\,\text{s}$.
 
-  With $\sin\gamma = 1$ throughout, the gravity loss is $g_0 t_b = 9.807 \times {{tb}} = {{loss}}\,\text{m/s}$.
+  With $\sin\gamma = 1$ throughout, the gravity loss is $g_0 t_b = 9.80665 \times {{tb:.1f}} \approx {{loss:int}}\,\text{m/s}$.
 
-  For the lab's stage (411 t, 8,226 kN, 311 s) this gives about 1,495 m/s. The simulator shows about 1,480 m/s, because gravity is a little weaker at 100 km. Notice what the loss depends on. It's the burn time, and for a given propellant load and specific impulse the burn time is set by the thrust, so a stronger engine burns the propellant faster and loses less to gravity.
+  For the lab's stage (411 t, 8,226 kN, 311 s) this gives about 1,494 m/s. The simulator shows about 1,480 m/s, because gravity is a little weaker at 100 km. Notice what the loss depends on. It's the burn time, and for a given propellant load and specific impulse the burn time is set by the thrust, so a stronger engine burns the propellant faster and loses less to gravity.
 ```
 
 :::think
@@ -130,7 +130,7 @@ Set the kick to $4°$ and replay. Look at the trajectory, at the dynamic-pressur
 ::::step[Reach orbit]{auto="orbit-reached"}
 You've now seen a kick that's too small and one that's too large. Find one between those two extremes that reaches orbit, which means a perigee of at least 150 km. With the upper-stage pitch at $28°$ and the level-off at 300 s, a kick near $2°$ works, and it gives roughly a $350 \times 450\,\text{km}$ orbit.
 
-When you have an orbit, move the mission time to the MECO line and read off the [[meco]] altitude, speed and flight-path angle (the note under the ledger table repeats them). This is the state the first stage hands to the second. A healthy design hands over at roughly 65 to 90 km, at 2.7 to 2.9 km/s, and 18 to 35° above the horizon. The 2° design sits at the high, steep end of that range.
+When you have an orbit, switch the view to **Time histories**, move the mission time to the MECO line and read off the [[meco]] altitude, speed and flight-path angle (the note under the ledger table repeats them). This is the state the first stage hands to the second. A healthy design hands over at roughly 65 to 90 km, at 2.7 to 2.9 km/s, and 18 to 35° above the horizon. The 2° design sits at the high, steep end of that range. (All of these speeds are higher than the 2 to 2.5 km/s of a real Falcon 9 in [the last lesson](lesson:ascent-trajectories), because the lab's first stage burns all of its 411 t, while a real one keeps tens of metric tons back to fly itself home.)
 ::::
 
 ## Audit the Δv
@@ -167,9 +167,9 @@ answer: dv
 unit: m/s
 hint: The whole second stage and the payload ride on the first stage, so they belong in both $m_0$ and $m_f$.
 solution: |
-  We need the mass at liftoff and the mass at MECO. At liftoff everything is on board, so $m_0 = 411 + 25.6 + 107.5 + 4 + {{ml}} = {{m0}}\,\text{t}$. At MECO the 411 t of first-stage propellant is gone and nothing else is, so $m_f = {{mf}}\,\text{t}$. The exhaust velocity is $I_{sp}\,g_0 = 311 \times 9.807 = 3050\,\text{m/s}$, and the rocket equation gives
+  We need the mass at liftoff and the mass at MECO. At liftoff everything is on board, so $m_0 = 411 + 25.6 + 107.5 + 4 + {{ml}} = {{m0}}\,\text{t}$. At MECO the 411 t of first-stage propellant is gone and nothing else is, so $m_f = {{mf}}\,\text{t}$. The exhaust velocity is $I_{sp}\,g_0 = 311 \times 9.80665 = 3{,}049.9\,\text{m/s}$, and the rocket equation gives
 
-  $$\Delta v_1 = 311 \times 9.807 \times \ln\frac{ {{m0}} }{ {{mf}} } = 3050 \times \ln({{ratio:4}}) = {{dv}}\,\text{m/s}$$
+  $$\Delta v_1 = 311 \times 9.80665 \times \ln\frac{ {{m0}} }{ {{mf}} } = 3{,}049.9 \times \ln({{ratio:5}}) = {{dv}}\,\text{m/s}$$
 
   The ledger's stage-1 "ideal" entry shows this same number whatever the steering. Steering changes where the Δv goes. It never changes how much the rocket equation supplies.
 ```
@@ -211,9 +211,9 @@ hints:
   - The gravity loss is $\int g \sin\gamma\,dt$. With averages, that's $g\,t\sin\bar\gamma$.
   - At altitude, $g = \mu / (R + h)^2$.
 solution: |
-  The gravity loss is $\int g\sin\gamma\,dt$, and with average values for $g$ and $\gamma$ that's just $g\,t\sin\bar\gamma$. Gravity at this altitude is a bit weaker than on the ground, so work it out first: $g = \dfrac{\mu}{(R+h)^2} = \dfrac{3.986\times10^{14}}{(6.371\times10^6 + {{h}}\times10^3)^2} = {{g:3}}\,\text{m/s}^2$. Then
+  The gravity loss is $\int g\sin\gamma\,dt$, and with average values for $g$ and $\gamma$ that's just $g\,t\sin\bar\gamma$. Gravity at this altitude is a bit weaker than on the ground, so work it out first: $g = \dfrac{\mu}{(R+h)^2} = \dfrac{3.986\times10^{14}}{(6.371\times10^6 + {{h}}\times10^3)^2} = {{g:4}}\,\text{m/s}^2$. Then
 
-  $$\Delta v_{grav} \approx g\,t \sin\bar\gamma = {{g:3}} \times {{t}} \times \sin {{gam}}° = {{loss:3}}\,\text{m/s}$$
+  $$\Delta v_{grav} \approx g\,t \sin\bar\gamma = {{g:4}} \times {{t}} \times \sin {{gam}}° = {{loss:3}}\,\text{m/s}$$
 
   Compare that with the first stage's loss of roughly 1 km/s. The upper stage burns about twice as long or more, but it's flying nearly level, so it pays far less. This is why a good ascent does most of its climbing early, while the speed is still low.
 ```
@@ -256,21 +256,21 @@ hints:
   - Work out the full-tank $\Delta v$ of each stage before and after. The payload appears in every mass.
   - Most of the change comes from stage 2, whose burnout mass is mostly payload.
 solution: |
-  The total is the rocket equation applied to each stage and added up, $\Delta v = v_{e1}\ln(m_0/m_f)_1 + v_{e2}\ln(m_0/m_f)_2$, with exhaust velocities $311 \times 9.807 = 3050\,\text{m/s}$ and $348 \times 9.807 = 3413\,\text{m/s}$. Before the change, stage 1 runs from ${{a1}}$ to ${{b1}}\,\text{t}$ and stage 2 from ${{a2}}$ to ${{b2}}\,\text{t}$:
+  The total is the rocket equation applied to each stage and added up, $\Delta v = v_{e1}\ln(m_0/m_f)_1 + v_{e2}\ln(m_0/m_f)_2$, with exhaust velocities $311 \times 9.80665 = 3{,}049.9\,\text{m/s}$ and $348 \times 9.80665 = 3{,}412.7\,\text{m/s}$. Before the change, stage 1 runs from ${{a1}}$ to ${{b1}}\,\text{t}$ and stage 2 from ${{a2}}$ to ${{b2}}\,\text{t}$:
 
-  $$\Delta v = 3050\ln\frac{ {{a1}} }{ {{b1}} } + 3413\ln\frac{ {{a2}} }{ {{b2}} } = {{dvA:int}}\,\text{m/s}$$
+  $$\Delta v = 3{,}049.9\ln\frac{ {{a1}} }{ {{b1}} } + 3{,}412.7\ln\frac{ {{a2}} }{ {{b2}} } = {{dvA:int}}\,\text{m/s}$$
 
   The extra payload rides the whole way, so it adds ${{dm}}\,\text{t}$ to every one of those four masses:
 
-  $$\Delta v' = 3050\ln\frac{ {{a1n}} }{ {{b1n}} } + 3413\ln\frac{ {{a2n}} }{ {{b2n}} } = {{dvB:int}}\,\text{m/s}$$
+  $$\Delta v' = 3{,}049.9\ln\frac{ {{a1n}} }{ {{b1n}} } + 3{,}412.7\ln\frac{ {{a2n}} }{ {{b2n}} } = {{dvB:int}}\,\text{m/s}$$
 
-  The rocket loses ${{lost:int}}\,\text{m/s}$. Look at where it loses it. A metric ton added at the top costs far more Δv than a metric ton added to the first stage would, because it sits in the small burnout mass of the upper stage, where it changes the mass ratio a lot. This is the leverage that [staging](lesson:staging) provides, working in reverse for payload.
+  The rocket loses about ${{lost:int}}\,\text{m/s}$. Look at where it loses it. A metric ton added at the top costs far more Δv than a metric ton added to the first stage would, because it sits in the small burnout mass of the upper stage, where it changes the mass ratio a lot. This is the leverage that [staging](lesson:staging) provides, working in reverse for payload.
 ```
 
 ::::step[Let the optimizer try]{auto="optimised"}
 Start from your best design and press **Optimize from here**. The optimizer is a Nelder–Mead search. It flies a few hundred variations of your four steering controls (it leaves the payload and the throttle alone), always moving toward lower total losses while keeping the perigee above 150 km. It never computes a derivative. All it does is compare one flight with another.
 
-Compare its answer with yours. For a 15 t payload it finds total losses of about 1.48 km/s, and so a total ideal Δv of about 9.44 km/s, which looks very close to the course figure. Remember, though, that the course's 9.4 km/s already has the Earth's rotation taken off and this one doesn't, so like for like the optimizer is doing about 0.3 km/s better than the budget. (If your design already sits at that minimum, it says so and leaves the design unchanged.) Before you take its answer, though, look closely at the orbit it ends in.
+Compare its answer with yours. For a 15 t payload it finds total losses of about 1.48 km/s and a total ideal Δv of about 9.44 km/s, which looks very close to the course figure. Remember, though, that the course's 9.4 km/s already has the Earth's rotation taken off and this one doesn't, so like for like the optimizer is doing about 0.25 km/s better than the budget. (If your design already sits at that minimum, it says so and leaves the design unchanged.) Before you take its answer, though, look closely at the orbit it ends in.
 ::::
 
 ```problem
@@ -282,12 +282,12 @@ prompt: |
 rubric:
   - Lower, flatter flight means less time climbing, so less gravity loss; the cheapest trajectory reaches cutoff as low as allowed
   - The cutoff fixes the semi-major axis (the energy), so a low perigee forces a high apogee
-  - A real mission would circularize with a small burn at apogee (about 0.14 km/s here), which is still much less than the roughly 0.6 km/s of losses saved
+  - A real mission would circularize with a small burn at apogee (about 0.14 km/s here), which is still less than the Δv that the low trajectory saved (about 0.35 km/s)
   - (Bonus) The optimizer optimizes only what it is told to; the objective, not the algorithm, decides what "best" means
 solution: |
   Gravity loss piles up during every second spent climbing. The optimizer cuts it by flying lower and flatter, so it reaches cutoff as low as the 150 km perigee rule lets it. But cutoff happens at a fixed orbital energy, which is to say at a fixed semi-major axis of $R + 400\,\text{km}$. The perigee and apogee altitudes have to average to 400 km, so if the perigee is near 150 km, the apogee must be near $2 \times 400 - 150 = 650\,\text{km}$.
 
-  A real mission would coast up to apogee and circularize there. How big is that burn? The [[vis-viva-equation|vis-viva equation]], $v^2 = \mu\,(2/r - 1/a)$, gives the speed at 650 km on this ellipse as about 7.39 km/s, and the circular speed there, $\sqrt{\mu/r}$, is about 7.53 km/s, so the burn is about 0.14 km/s. The low trajectory saved about 0.6 km/s of losses compared with a first, lofted design, so it still comes out well ahead.
+  A real mission would coast up to apogee and circularize there. How big is that burn? The [[vis-viva-equation|vis-viva equation]], $v^2 = \mu\,(2/r - 1/a)$, gives the speed at 650 km on this ellipse as about 7.39 km/s, and the circular speed there, $\sqrt{\mu/r}$, is about 7.53 km/s, so the burn is about 0.14 km/s. Set that against what the low trajectory saved. Its losses are about 0.58 km/s smaller than those of a first, lofted design. But it also cuts off lower down, where the same orbital energy means more speed, so it ends up about 0.23 km/s faster. In Δv spent, then, it saved about 0.35 km/s (9.44 against 9.79), and about 0.2 km/s of that is left after the burn.
 
   All the same, the optimizer did exactly what it was told and no more. Nobody told it we wanted a circular orbit at 400 km, so it didn't give us one. Choosing the objective is the real engineering decision, and running the optimizer is the easy part.
 ```

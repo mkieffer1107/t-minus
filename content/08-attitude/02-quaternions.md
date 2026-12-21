@@ -28,7 +28,7 @@ In 1843 William Rowan Hamilton was walking along a canal in Dublin with a proble
 
 For a long time afterward quaternions were mostly a mathematical curiosity. Today they're the attitude state inside almost every spacecraft, launch vehicle, drone and phone.
 
-They got that job because they get rid of both troubles we ran into in [the last lesson](lesson:rotations-3d). Euler angles have gimbal lock, and a quaternion has no attitude where it fails. A rotation matrix carries nine numbers tied together by six constraints, and a quaternion carries four numbers with one. You do pay something for this: an angle that shows up halved, and a sign that flips when the body turns all the way round. Both look arbitrary when you first meet them, and both come out of one small calculation, which we'll do.
+They got that job because they get rid of both troubles we ran into in [the last lesson](lesson:rotations-3d). Euler angles have gimbal lock, and a quaternion has no attitude where it fails. A rotation matrix carries nine numbers tied together by six constraints, and a quaternion carries four numbers with one. You do pay something for this: an angle that shows up halved, and a sign that flips when the body turns all the way around. Both look arbitrary when you first meet them, and both come out of one small calculation, which we'll do.
 
 ## Three imaginary units
 
@@ -80,7 +80,7 @@ A quaternion with $|q| = 1$ is a [[unit-quaternion]], and for one of those the l
 
 ## Axis and angle
 
-Euler's rotation theorem says that any rotation, however many separate turns it was built from, is a single turn by some angle $\theta$ about some axis $\hat{\mathbf n}$. That pair is the [[axis-angle]] description. (In this lesson $\theta$ is a rotation angle, not the pitch.) What we want is the quaternion that carries out such a turn.
+Euler's rotation theorem says that any rotation, however many separate turns it was built from, is a single turn by some angle $\theta$ about some axis $\hat{\mathbf n}$. That pair is the [[axis-angle|axis–angle]] description. (In this lesson $\theta$ is a rotation angle, not the pitch.) What we want is the quaternion that carries out such a turn.
 
 Complex numbers suggest how to begin. Write the vector we want to turn as a quaternion with no scalar part, $[\,0,\ \mathbf v\,]$, and multiply it by a unit quaternion. Let's try the simplest case we can, $q = [\,c,\ s\,\hat{\mathbf z}\,]$ with $c^2 + s^2 = 1$, acting on $\hat{\mathbf x}$. In the multiplication rule the scalar part is $c\cdot 0 - s\,\hat{\mathbf z}\cdot\hat{\mathbf x} = 0$, and the vector part is $c\,\hat{\mathbf x} + 0 + s\,\hat{\mathbf z}\times\hat{\mathbf x}$, where $\hat{\mathbf z}\times\hat{\mathbf x} = \hat{\mathbf y}$. So
 
@@ -117,6 +117,7 @@ params:
   th: {range: [20, 340], step: 10}
 derived:
   w: cosd(th / 2)
+  w_shown: round(w, 9)
   s: sind(th / 2)
   qx: s * nx
   qy: s * ny
@@ -132,9 +133,9 @@ hint: The vector part is $\sin(\theta/2)\,\hat{\mathbf n}$. Don't forget that it
 solution: |
   The scalar part is the cosine of half the angle, and the vector part is the sine of half the angle times the axis:
 
-  $$q = \big[\cos\tfrac{ {{th}}^\circ }{2},\ \sin\tfrac{ {{th}}^\circ }{2}\,\hat{\mathbf n}\big] = [\,{{w:3}},\ {{s:3}}\,\hat{\mathbf n}\,]$$
+  $$q = \big[\cos\tfrac{ {{th}}^\circ }{2},\ \sin\tfrac{ {{th}}^\circ }{2}\,\hat{\mathbf n}\big] = [\,{{w_shown:3}},\ {{s:3}}\,\hat{\mathbf n}\,]$$
 
-  Multiplying the axis through, $q = [{{w:3}},\ {{qx:3}},\ {{qy:3}},\ {{qz:3}}]$, and the $y$ component is ${{qy:3}}$. It's worth checking that we have a unit quaternion: $w^2 + x^2 + y^2 + z^2 = \cos^2 + \sin^2 = 1$, because the axis has length 1.
+  Multiplying the axis through, $q = [{{w_shown:3}},\ {{qx:3}},\ {{qy:3}},\ {{qz:3}}]$, and the $y$ component is ${{qy:3}}$. It's worth checking that we have a unit quaternion: $w^2 + x^2 + y^2 + z^2 = \cos^2 + \sin^2 = 1$, because the axis has length 1.
 ```
 
 ```problem
@@ -158,7 +159,7 @@ solution: |
 
 So far we've only tried the sandwich on two vectors, one along the axis and one square across it. What about a vector that's neither?
 
-Split it into those two cases, as the figure below does. The part along the axis is $\hat{\mathbf n}(\hat{\mathbf n}\cdot\mathbf v)$, and what's left over is the part across it, $\mathbf v_\perp = \mathbf v - \hat{\mathbf n}(\hat{\mathbf n}\cdot\mathbf v)$. The sandwich is linear in $\mathbf v$, so it acts on each part separately, and our two test cases told us what it does to each. The part along the axis stays where it is. The part across the axis swings round by $\theta$ in the plane perpendicular to $\hat{\mathbf n}$.
+Split it into those two cases, as the figure below does. The part along the axis is $\hat{\mathbf n}(\hat{\mathbf n}\cdot\mathbf v)$, and what's left over is the part across it, $\mathbf v_\perp = \mathbf v - \hat{\mathbf n}(\hat{\mathbf n}\cdot\mathbf v)$. The sandwich is linear in $\mathbf v$, so it acts on each part separately, and our two test cases told us what it does to each. The part along the axis stays where it is. The part across the axis swings around by $\theta$ in the plane perpendicular to $\hat{\mathbf n}$.
 
 To write that swing down we need a second direction in that plane, a quarter turn on from $\mathbf v_\perp$, and $\hat{\mathbf n}\times\mathbf v$ is exactly that: it's perpendicular to both $\hat{\mathbf n}$ and $\mathbf v_\perp$, and it has the same length as $\mathbf v_\perp$. So the part across the axis becomes $\mathbf v_\perp\cos\theta + (\hat{\mathbf n}\times\mathbf v)\sin\theta$, just as $\hat{\mathbf x}$ became $\cos\theta\,\hat{\mathbf x} + \sin\theta\,\hat{\mathbf y}$. Add the part that stayed put, put $\mathbf v - \hat{\mathbf n}(\hat{\mathbf n}\cdot\mathbf v)$ back in for $\mathbf v_\perp$, and we have Rodrigues' rotation formula,
 
@@ -172,9 +173,9 @@ which says in symbols what the drawing shows.
 
 Now push the angle past $360°$ in the figure and watch the numbers. The rocket comes back to where it started, as it has to, but every component of $q$ has changed sign. You can see why from the half angle. A turn by $\theta + 360°$ has scalar part $\cos(\theta/2 + 180°) = -\cos(\theta/2)$, and the sine flips in the same way.
 
-So $q$ and $-q$ are the same attitude, and the unit quaternions cover the rotations twice over. This is called a [[double-cover]]. It costs us one rule, which is that when you compare two attitudes you have to try both $q$ and $-q$. In return there's no singular attitude anywhere, and I think that's a good trade. The drawing follows the two angles side by side: the body turns by $\theta$, while the point that stands for $q$ goes round its own circle by only $\theta/2$.
+So $q$ and $-q$ are the same attitude, and the unit quaternions cover the rotations twice over. This is called a [[double-cover]]. It costs us one rule, which is that when you compare two attitudes you have to try both $q$ and $-q$. In return there's no singular attitude anywhere, and I think that's a good trade. The drawing follows the two angles side by side: the body turns by $\theta$, while the point that stands for $q$ goes around its own circle by only $\theta/2$.
 
-::figure[The double cover. One full turn of the rocket moves the quaternion only halfway round, from $+1$ to $-1$; it takes two full turns to bring $q$ back to where it started.]{src="figures/quaternions-double-cover.svg" alt="A rocket seen from above, turned by 0, 180, 360 and 720 degrees, and under each the quaternion as a point on a circle at half that angle. One full turn of the rocket takes the quaternion from plus one to minus one; two turns bring it back."}
+::figure[The double cover. One full turn of the rocket moves the quaternion only halfway around, from $+1$ to $-1$; it takes two full turns to bring $q$ back to where it started.]{src="figures/quaternions-double-cover.svg" alt="A rocket seen from above, turned by 0, 180, 360 and 720 degrees, and under each the quaternion as a point on a circle at half that angle. One full turn of the rocket takes the quaternion from plus one to minus one; two turns bring it back."}
 
 ```problem
 id: nose-rise
@@ -203,7 +204,7 @@ solution: |
 
   $$\hat{\mathbf n}\times\mathbf v = (0, {{ny}}, {{nz}})\times(1, 0, 0) = (0,\ {{nz}},\ {{cz}})$$
 
-  Put the two pieces together with $\theta = {{th}}^\circ$ and $\mathbf v' = ({{north:3}},\ {{east:3}},\ {{down:3}})$. The down component is ${{down:3}}$, and rising is the opposite of going down, so the nose rises by ${{rise:3}}$ of its length. (A negative answer means it dips.) If you expand $q\otimes[0,\mathbf v]\otimes q^*$ term by term you'll get the same three numbers, with a good deal more work.
+  Put the two pieces together, with $\theta = {{th}}^\circ$, and we get $\mathbf v' = ({{north:3}},\ {{east:3}},\ {{down:3}})$. The down component is ${{down:3}}$, and rising is the opposite of going down, so the nose rises by ${{rise:3}}$ of its length. (A negative answer means it dips.) If you expand $q\otimes[0,\mathbf v]\otimes q^*$ term by term you'll get the same three numbers, with a good deal more work.
 ```
 
 ## Composing rotations
@@ -235,7 +236,7 @@ where every $cs$ and $s^2$ is $0.5$, and the cross product points along $-x$ bec
 
 What turn is that? The scalar part is $\cos(\theta/2) = 0.5$, so $\theta/2 = 60°$ and $\theta = 120°$. The axis is the direction of the vector part, $(-1, 1, 1)/\sqrt3$ in north–east–down components, which points south, east and down in equal measure. I wouldn't have guessed that axis from looking at the two turns, and I doubt you would have. The product found it for us.
 
-We should check that this really puts the nose straight up. The nose is the first column of the rotation matrix, which in terms of the quaternion's components is $\big(1 - 2(y^2 + z^2),\ 2(xy + wz),\ 2(xz - wy)\big)$. With our numbers that's $(1 - 1,\ -0.5 + 0.5,\ -0.5 - 0.5) = (0,\ 0,\ -1)$. Down is positive in these axes, so $-1$ is straight up.
+We should check that this really puts the nose straight up. The nose is the first column of the rotation matrix, which is the sandwich $q\otimes[0, \hat{\mathbf x}]\otimes q^*$. Multiplied out in the quaternion's components, that comes to $\big(1 - 2(y^2 + z^2),\ 2(xy + wz),\ 2(xz - wy)\big)$. With our numbers that's $(1 - 1,\ -0.5 + 0.5,\ -0.5 - 0.5) = (0,\ 0,\ -1)$. Down is positive in these axes, so $-1$ is straight up.
 :::
 
 ```problem
@@ -256,7 +257,7 @@ hints:
   - The angle lives in the scalar part of $q_1 \otimes q_2$, so that's the only part you need.
   - The two vector parts are perpendicular, so their dot product is zero.
 solution: |
-  The angle of a rotation is in the scalar part of its quaternion, so we only need the scalar part of $q_1\otimes q_2$. From the multiplication rule that's $w = \cos\tfrac{a}{2}\cos\tfrac{b}{2} - \mathbf a\cdot\mathbf b$. The two axes ($z$ and $y$) are perpendicular, so the dot product is zero and
+  The angle of a rotation is in the scalar part of its quaternion, so we only need the scalar part of $q_1\otimes q_2$. From the multiplication rule that's $w = w_1w_2 - \mathbf v_1\cdot\mathbf v_2$, and each scalar part is the cosine of half a turn. The two axes ($z$ and $y$) are perpendicular, so the dot product is zero and
 
   $$w = \cos({{a}}^\circ/2) \times \cos({{b}}^\circ/2) = {{w:4}}$$
 
@@ -287,7 +288,7 @@ $$q_e = q^* \otimes q_t$$
 
 A controller that's doing its job keeps this error small, so let's see what $q_e$ looks like then. A turn by a small angle $\epsilon$ about $\hat{\mathbf n}$ is $[\cos\tfrac\epsilon2,\ \sin\tfrac\epsilon2\,\hat{\mathbf n}]$. For a small angle, $\cos\tfrac\epsilon2 \approx 1$ and $\sin\tfrac\epsilon2 \approx \tfrac\epsilon2$, so $q_e \approx [\,1,\ \tfrac12\boldsymbol\epsilon\,]$, where $\boldsymbol\epsilon = \epsilon\,\hat{\mathbf n}$ is the small rotation vector, the angle times the axis. Read that backward. If $\mathbf v_e$ is the vector part of $q_e$, then $2\,\mathbf v_e$ is the error itself, in radians, about each body axis. The controller multiplies $2\,\mathbf v_e$ by a gain and it's done, with no trigonometry and no singularity.
 
-There's one trap in this, and it's the double cover. $q_e$ and $-q_e$ are the same error, but their vector parts point opposite ways. So the controller has to flip the sign of $q_e$ whenever its scalar part is negative. If it doesn't, the vehicle may turn $350°$ the long way round when $10°$ the short way would have done.
+There's one trap in this, and it's the double cover. $q_e$ and $-q_e$ are the same error, but their vector parts point opposite ways. So the controller has to flip the sign of $q_e$ whenever its scalar part is negative. If it doesn't, the vehicle may turn $350°$ the long way around when $10°$ the short way would have done.
 
 ```problem
 id: double-cover-telemetry
@@ -298,7 +299,7 @@ prompt: |
 rubric:
   - The two quaternions are negatives of each other, so they represent the same attitude (double cover), and nothing physical happened
   - The jump is typically a software sign convention, such as forcing the scalar part positive, or a different branch after normalization
-  - A controller that ignores ±q could command a rotation of nearly 360° the long way round (unwinding); it must take the shortest error, for example by forcing the error quaternion's scalar part ≥ 0
+  - A controller that ignores ±q could command a rotation of nearly 360° the long way around (unwinding); it must take the shortest error, for example by forcing the error quaternion's scalar part ≥ 0
 solution: |
   No, it didn't. Every component has changed sign and nothing else has, so the second quaternion is $-q$, and $q$ and $-q$ describe the same attitude. Their half-angles differ by $180°$, and the sandwich $q \otimes [0,\mathbf v]\otimes q^*$ contains $q$ twice, so the two minus signs cancel. The jump happened in the bookkeeping (some software keeps $w \ge 0$, some keeps the sign continuous), and the spacecraft didn't move.
 
@@ -319,7 +320,7 @@ Collect the two terms in $q_0$ over the common denominator. Their numerator is $
 
 $$q(t) = \frac{\sin\big((1-t)\Omega\big)}{\sin\Omega}\,q_0 + \frac{\sin(t\Omega)}{\sin\Omega}\,q_1, \qquad \cos\Omega = q_0\cdot q_1$$
 
-Try the ends. At $t = 0$ the second term is zero and the first is $q_0$, and at $t = 1$ it's the other way round and we get $q_1$. In between, the body turns at a constant rate about a fixed axis, which is the smoothest slew you could ask for.
+Try the ends. At $t = 0$ the second term is zero and the first is $q_0$, and at $t = 1$ it's the other way around and we get $q_1$. In between, the body turns at a constant rate about a fixed axis, which is the smoothest slew you could ask for.
 
 We've now used the four-dimensional dot product of two attitudes without asking what it means for the rotation between them.
 
@@ -330,7 +331,7 @@ Two attitudes are given as unit quaternions $q_1$ and $q_2$. Show that the angle
 
 The rotation between them is the error quaternion again, $q_1^* \otimes q_2$, and the angle of a rotation is in its scalar part. From the multiplication rule, with $q_1^* = [\,w_1,\ -\mathbf v_1\,]$, that scalar part is $w_1 w_2 - (-\mathbf v_1)\cdot\mathbf v_2 = w_1w_2 + \mathbf v_1\cdot\mathbf v_2$. That's the sum of the four products of matching components, which is the 4-D dot product $q_1\cdot q_2$.
 
-So the dot product is $\cos(\theta/2)$ for the turn between the two attitudes, and the angle is $2\arccos|q_1\cdot q_2|$. The absolute value is there because $-q_2$ is the same attitude as $q_2$, and we want the shorter of the two ways round.
+So the dot product is $\cos(\theta/2)$ for the turn between the two attitudes, and the angle is $2\arccos|q_1\cdot q_2|$. The absolute value is there because $-q_2$ is the same attitude as $q_2$, and we want the shorter of the two ways around.
 :::
 
 :::rule[In practice]
@@ -357,6 +358,8 @@ derived:
   z2: sg * 0.8 * sind(b / 2)
   d: w1 * w2 + z1 * z2
   ad: abs(d)
+  d_shown: round(w1, 4) * round(w2, 4) + round(z1, 4) * round(z2, 4)
+  ad_shown: abs(d_shown)
   ang: 2 * acosd(ad)
 prompt: |
   Telemetry gives two attitudes of the same spacecraft, a few minutes apart:
@@ -371,9 +374,9 @@ hints:
 solution: |
   The turn from one attitude to the other is $q_1^*\otimes q_2$, and its scalar part is the 4-D dot product of the two quaternions. Only the first and last components are nonzero in both, so two products survive:
 
-  $$q_1\cdot q_2 = ({{w1:4}})({{w2:4}}) + ({{z1:4}})({{z2:4}}) = {{d:4}}$$
+  $$q_1\cdot q_2 = ({{w1:4}})({{w2:4}}) + ({{z1:4}})({{z2:4}}) = {{d_shown:4}}$$
 
-  That number is $\cos(\theta/2)$, up to its sign, so the angle is $2\arccos|q_1\cdot q_2| = 2\arccos({{ad:4}}) = {{ang:3}}^\circ$.
+  That number is $\cos(\theta/2)$, up to its sign, so the angle is $2\arccos|q_1\cdot q_2| = 2\arccos({{ad_shown:4}}) \approx {{ang:3}}^\circ$.
 
   Don't drop the absolute value. If the dot product comes out negative, one of the two quaternions is on the "other sheet" of the double cover, and without the absolute value we'd get $360°$ minus the true answer.
 ```

@@ -27,7 +27,7 @@ terms:
   - acceptance-test
 notes: R_series = Π R_i; parallel = 1 − Π(1 − R_i). 100,000 parts at five nines each. Mass growth allowance.
   "Test like you fly". Contrast Saturn V all-up testing, Shuttle, and Starship's hardware-rich iteration,
-  fairly. No figure. Added terms fault-tree-analysis and acceptance-test.
+  fairly. Two drawings (reliability block diagrams, a fault tree). Added terms fault-tree-analysis and acceptance-test.
 ---
 
 Here's a vehicle with 100,000 parts, and the mission needs every one of them to work. Each part is 99.999% reliable, which engineers call "five nines", a standard most products never come near. What's the chance that the whole vehicle works? Have a guess before you read on.
@@ -64,7 +64,7 @@ What is the system margin?
 
 Look at the bare estimates first. They add up to 275 kg against an allocation of 300, so there seem to be 25 kg to spare. Now put the allowances on, item by item: $60 \times 1.15 = 69.0$, $55 \times 1.10 = 60.5$, $30 \times 1.25 = 37.5$, $70 \times 1.25 = 87.5$ and $35 \times 1.05 = 36.75$. The propellant stays at 25 with no allowance of its own, because it's recomputed from the dry mass whenever that changes.
 
-The total is $69.0 + 60.5 + 37.5 + 87.5 + 36.75 + 25 = 316.25\,\text{kg}$, so the margin is $300 - 316.25 = -16\,\text{kg}$. It's negative. Once we count the growth we know is coming, this design has to lose mass, and the time to do it is now, while that's still cheap. Finding this out at the first review rather than at the final weighing is what the method is for.
+The total is $69.0 + 60.5 + 37.5 + 87.5 + 36.75 + 25 = 316.25\,\text{kg}$, so the margin is $300 - 316.25 = -16.25\,\text{kg}$. It's negative. Once we count the growth we know is coming, this design has to lose mass, and the time to do it is now, while that's still cheap. Finding this out at the first review rather than at the final weighing is what the method is for.
 :::
 
 The other budgets work the same way. A power budget sets the loads in each operating mode against what [the array and battery](lesson:space-power) supply. A [link budget](lesson:link-budget) ends in a margin of several decibels: the signal is planned to arrive that much stronger than the receiver needs.
@@ -96,6 +96,7 @@ derived:
   grown: cbe * (1 + g / 100)
   margin: alloc - grown
   pct: 100 * margin / alloc
+  growth: cbe * g / 100
 prompts:
   - |
     A spacecraft's current best estimate of its mass is ${{cbe}}\,\text{kg}$, and the project puts a ${{g}}\%$ growth allowance on it. The launch allocation is ${{alloc}}\,\text{kg}$. How much system margin is left, in kilograms?
@@ -105,9 +106,9 @@ answer: margin
 unit: kg
 abs: 1
 solution: |
-  First grow the estimate by the allowance, because that's about what we expect the spacecraft to weigh by the time it's built: ${{cbe}} \times (1 + {{g}}/100) = {{grown:4}}\,\text{kg}$.
+  First grow the estimate by the allowance, because that's about what we expect the spacecraft to weigh by the time it's built. The allowance adds ${{cbe}} \times {{g}}/100 = {{growth}}\,\text{kg}$.
 
-  The margin is what's left of the allocation after that: ${{alloc}} - {{grown:4}} = {{margin:4}}\,\text{kg}$, or ${{pct:3}}\%$ of the allocation. If it comes out negative, the design doesn't close yet, and something has to lose mass.
+  The margin is what's left of the allocation after the estimate and its growth: ${{alloc}} - {{cbe}} - {{growth}} = {{margin}}\,\text{kg}$, or ${{pct}}\%$ of the allocation. If it comes out negative, the design doesn't close yet, and something has to lose mass.
 ```
 
 ```problem
@@ -131,9 +132,9 @@ hints:
 solution: |
   The three uncertainties are independent, so it's their variances that add. Square each, add, and take the root to get the combined $1\sigma$:
 
-  $$\sigma = \sqrt{ {{s1}}^2 + {{s2}}^2 + {{s3}}^2 } = {{rss:3}}\,\text{kg}$$
+  $$\sigma = \sqrt{ {{s1}}^2 + {{s2}}^2 + {{s3}}^2 } = {{rss}}\,\text{kg}$$
 
-  The reserve is ${{k}}$ of those: ${{k}} \times {{rss:3}} = {{reserve:3}}\,\text{kg}$.
+  The reserve is ${{k}}$ of those: ${{k}} \times {{rss}} \approx {{reserve:3}}\,\text{kg}$.
 
   Adding up the worst cases instead, ${{k}}\sigma$ for each subsystem on its own, would demand ${{worst}}\,\text{kg}$. The statistical reserve is smaller because three independent overruns rarely all happen at once. But that's only true if they really are independent. If every team used the same optimistic guess for the mass of its cables, the three overruns share a cause and will tend to arrive together, and the root-sum-square no longer holds.
 ```
@@ -188,7 +189,7 @@ $$R_\text{vote} = R^3 + 3R^2(1-R) = R^3 + 3R^2 - 3R^3 = 3R^2 - 2R^3$$
 For $R = 0.95$ that's $3 \times 0.9025 - 2 \times 0.857375 = 0.993$, a little below the 0.9975 of two units in parallel. So why vote? Because a vote also catches a unit that gives a wrong answer rather than none. Two units that disagree tell you something has gone wrong, but not which one to believe.
 :::
 
-This is [[hardware-redundancy]], and it has three limits. It costs mass and power, and more parts mean more ways for one failure to harm the others. Some things can't be duplicated: a vehicle has one primary structure and one main tank. And it helps only against independent failures, which every multiplication above quietly assumed. Two identical computers running identical software share every software bug, and two engines fed from the same contaminated tank fail together. Common-cause failures like these usually dominate the risk of a well-designed redundant system, and that's why designers diversify, with different suppliers, different algorithms and physical separation.
+This is [[hardware-redundancy]], and it has three limits. It costs mass and power, and more parts mean more ways for one failure to harm the others. Some things can't be duplicated: a vehicle has one primary structure, and one tank for each propellant. And it helps only against independent failures, which every multiplication above quietly assumed. Two identical computers running identical software share every software bug, and two engines fed from the same contaminated tank fail together. Common-cause failures like these usually dominate the risk of a well-designed redundant system, and that's why designers diversify, with different suppliers, different algorithms and physical separation.
 
 ```problem
 id: series-reliability
@@ -252,11 +253,11 @@ abs: 0.5
 hints:
   - Set up $1 - (1 - R)^n \ge R_\text{target}$, solve it for $n$, and round up.
 solution: |
-  We need the chance that every heater fails to be small enough: $(1 - R)^n \le 1 - R_\text{target}$, that is, ${{q:2}}^n \le 1 - {{tshow}}$. Take logarithms of both sides, which gives $n \ln {{q:2}} \le \ln(1 - {{tshow}})$. Both logarithms are negative, since both numbers are less than one, so when we divide by $\ln {{q:2}}$ the inequality turns round:
+  We need the chance that every heater fails to be small enough: $(1 - R)^n \le 1 - R_\text{target}$, that is, ${{q}}^n \le 1 - {{tshow}}$. Take logarithms of both sides, which gives $n \ln {{q}} \le \ln(1 - {{tshow}})$. Both logarithms are negative, since both numbers are less than one, so when we divide by $\ln {{q}}$ the inequality turns around:
 
-  $$n \ge \frac{\ln(1 - {{tshow}})}{\ln {{q:2}}} = {{nexact:3}}$$
+  $$n \ge \frac{\ln(1 - {{tshow}})}{\ln {{q}}} = {{nexact:3}}$$
 
-  You can't install part of a heater, so $n$ is the first whole number that's at least that, $n = {{n}}$ units, which gives $R = 1 - {{q:2}}^{ {{n}} } = {{Rn:6}}$. In practice what limits this is common-cause failure. If all the heaters hang off one power line, adding more of them stops helping.
+  You can't install part of a heater, so $n$ is the first whole number that's at least that, $n = {{n}}$ units, which gives $R = 1 - {{q}}^{ {{n}} } = {{Rn:6}}$. In practice what limits this is common-cause failure. If all the heaters hang off one power line, adding more of them stops helping.
 ```
 
 ## Finding failures before flight
@@ -366,7 +367,7 @@ solution: |
 
   $$ {{R}}^n = 1 - {{C}} \qquad\Longrightarrow\qquad n = \frac{\ln(1 - {{C}})}{\ln {{R}}} = {{n:3}}$$
 
-  So it takes about ${{nint}}$ successful flights in a row, with no failure among them. Push the numbers up and it gets out of hand: showing 0.99 at 95% confidence takes about 300. Demonstrating high reliability by flying alone takes hundreds of flights, which no expendable program could afford. That's why expendable vehicles rest on analysis and qualification, and only reusable vehicles flying at a high rate can hope to show their reliability by flight.
+  So it takes about ${{nint}}$ successful flights in a row, with no failure among them. Push the numbers up and it gets out of hand: showing 0.999 at 95% confidence takes about 3,000. Demonstrating high reliability by flying alone takes hundreds of flights or more, which no expendable program could afford. That's why expendable vehicles rest on analysis and qualification, and only reusable vehicles flying at a high rate can hope to show their reliability by flight.
 ```
 
 ```problem
@@ -380,8 +381,8 @@ prompts:
     One critic says that Starship's lost prototypes prove its approach is reckless. Another says that the Shuttle's two losses prove careful qualification doesn't work. Write a short reply to both.
 rubric:
   - Iteration suits cheap, quickly built, uncrewed articles where failures cost a vehicle rather than the program; qualification suits unique, expensive or crewed articles where the first flight must work
-  - Notes that a failed uncrewed test is information bought deliberately, not necessarily a program failure
-  - Notes that qualification only covers failures someone anticipated (the Shuttle's losses came from accepted anomalies, not untested designs)
+  - (For the two critics) Notes that a failed uncrewed test is information bought deliberately, not necessarily a program failure
+  - (For the two critics) Notes that the Shuttle's losses came from accepted anomalies, not untested designs, and that qualification only covers failures someone anticipated
   - Mentions that demonstrating high reliability by flight needs many flights, which only high-rate or reusable programs can achieve
 solution: |
   First the two programs, a one-off telescope and a reusable stage. The telescope is unique and can't be replaced, so its first flight is its only flight, and it has to work. That calls for qualification-heavy development: a dedicated qualification model, protoflight or acceptance testing of the flight unit, and careful test-like-you-fly campaigns. The reusable stage is a different case. It will be built many times, the early units are cheap compared with the whole program, and every flight teaches something, so a hardware-rich approach that flies early and fixes things quickly reaches high reliability sooner, as long as nobody rides on the early flights.

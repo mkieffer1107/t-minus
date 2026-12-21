@@ -75,7 +75,7 @@ Let's take the simplest plant that has any dynamics at all, a first-order system
 
 $$\tau\,\dot y + y = K u + d$$
 
-Picture a car. Here $y$ is the speed and $u$ is the throttle setting. $K$ is the speed that each percent of throttle eventually gives you, $\tau$ says how sluggish the car is, and $d$ is the change in speed that a hill or a headwind would make once things had settled (negative, since both slow the car down). We met this equation, and its [[time-constant]] $\tau$, in [the lesson on first-order differential equations](lesson:first-order-odes). There we saw that $y$ creeps toward its final value with an exponential, closing about two thirds of whatever gap is left every $\tau$ seconds. Hold the throttle and the hill steady, and the final value is wherever $y$ stops changing: set $\dot y = 0$ and it's $y = Ku + d$.
+Picture a car. Here $y$ is the speed and $u$ is the throttle setting. $K$ is the speed that each percent of throttle eventually gives you, $\tau$ says how sluggish the car is, and $d$ is the change in speed that a hill or a headwind would make once things had settled (negative, since both slow the car down). (The block diagram in the last section adds $d$ to the command, as if it were extra throttle. Here it's counted in km/h, so it has already been through the gain $K$.) We met this equation, and its [[time-constant]] $\tau$, in [the lesson on first-order differential equations](lesson:first-order-odes). There we saw that $y$ creeps toward its final value with an exponential, closing about two thirds of whatever gap is left every $\tau$ seconds. Hold the throttle and the hill steady, and the final value is wherever $y$ stops changing: set $\dot y = 0$ and it's $y = Ku + d$.
 
 Now the controller. The simplest one we could build pushes in proportion to the error,
 
@@ -83,7 +83,7 @@ $$u = K_p\,e = K_p\,(r - y)$$
 
 and the constant $K_p$ is called the proportional gain. If the car is 5 km/h too slow, it opens the throttle five times as far as it would for 1 km/h.
 
-What should we expect when we close the loop? The controller pulls $y$ back toward $r$, and it pulls harder the farther $y$ strays, which is how a stiffer spring behaves. So I'd guess the car settles faster than it would on its own. Let's see whether the algebra agrees, and what else it tells us.
+What should we expect when we close the loop? The controller pulls $y$ back toward $r$, and it pulls harder the farther $y$ strays, which is how a spring behaves. So I'd guess the car settles faster than it would on its own. Let's see whether the algebra agrees, and what else it tells us.
 
 :::think
 Substitute the controller into the plant and collect the terms in $y$ on the left. Then divide through so that the coefficient of $y$ is 1, which puts the equation back in the standard first-order form. What's the new time constant? Where does $y$ settle for constant $r$ and $d$?
@@ -210,11 +210,11 @@ hints:
 solution: |
   With feedback the steady-state loss is $D/(1 + L_0)$, and we want that to be ${{X}}$. So
 
-  $$1 + L_0 = \frac{ {{D}} }{ {{X}} } \qquad\Longrightarrow\qquad L_0 = {{L0:3}}$$
+  $$1 + L_0 = \frac{ {{D}} }{ {{X}} } \qquad\Longrightarrow\qquad L_0 = {{L0}}$$
 
   The loop gain is $KK_p$, so dividing by the car's gain gives the controller's:
 
-  $$K_p = \frac{L_0}{K} = \frac{ {{L0:3}} }{ {{K}} } = {{Kp:3}}\,\%\text{ per km/h}$$
+  $$K_p = \frac{L_0}{K} = \frac{ {{L0}} }{ {{K}} } = {{Kp:3}}\,\%\text{ per km/h}$$
 ```
 
 ```problem
@@ -229,6 +229,8 @@ derived:
   y1: L1 / (1 + L1)
   drop: 100 * (1 - y1 / y0)
   approx: p / (1 + L0)
+  den0: 1 + L0
+  den1: 1 + L1
 prompt: |
   A proportional loop around a first-order plant has loop gain $L_0 = {{L0}}$. Then the plant loses ${{p}}\%$ of its gain $K$ (an engine running weak, say), and the controller is left as it was. By what percentage does the steady-state output for a fixed setpoint fall? Give the exact figure, not the small-change estimate.
 answer: drop
@@ -238,13 +240,13 @@ hints:
 solution: |
   Before the change, $y/r = {{L0}}/(1 + {{L0}}) = {{y0:4}}$.
 
-  After it, the loop gain is ${{L0}} \times (1 - {{p}}/100) = {{L1:4}}$, so $y/r = {{L1:4}}/(1 + {{L1:4}}) = {{y1:4}}$.
+  After it, the loop gain is ${{L0}} \times (1 - {{p}}/100) = {{L1}}$, so $y/r = {{L1}}/(1 + {{L1}}) = {{y1:4}}$.
 
   The fall, as a fraction of where it was:
 
-  $$\text{fall} = 1 - \frac{ {{y1:4}} }{ {{y0:4}} } = {{drop:3}}\,\%$$
+  $$\text{fall} = 1 - \frac{ {{L1}} / {{den1}} }{ {{L0}} / {{den0}} } = {{drop:3}}\,\%$$
 
-  Open loop the output would have fallen by the full ${{p}}\%$. The small-change rule, ${{p}}\%/(1 + L_0) \approx {{approx:2}}\%$, comes close but is a little optimistic, because a change of ${{p}}\%$ isn't small.
+  Open loop the output would have fallen by the full ${{p}}\%$. The small-change rule, ${{p}}\%/(1 + L_0) \approx {{approx:2}}\%$, is about the right size but comes out low, because a change of ${{p}}\%$ isn't small.
 ```
 
 ## When feedback fails: delay
@@ -279,7 +281,7 @@ $$K_{\max} = \frac{\pi}{2T_d}, \qquad \text{oscillating with period } \frac{2\pi
 
 The algebra gets there, but I'd rather you could see why. So let's do it again by following a signal around the loop. We're looking for the gain at which the loop just keeps an oscillation going, neither growing nor dying, so suppose a sinusoid at some frequency $\omega$ is already going around, and see what happens to it on one trip.
 
-The controller multiplies it by $-K$, which turns it upside down. The delay holds it back by $T_d$, which is $\omega T_d$ radians of a cycle. Then the integrator adds it up, and the running total of a sinusoid lags it by a quarter-cycle and is smaller by the factor $1/\omega$ (the integral of $\cos\omega t$ is $\sin\omega t/\omega$). Now count the lags. If they add up to half a cycle,
+The controller multiplies it by $-K$, which turns it upside down. The delay holds it back by $T_d$, which is $\omega T_d$ radians of a cycle. Then the integrator adds it up, and the running total of a sinusoid lags it by a quarter-cycle and is $1/\omega$ times its size (the integral of $\cos\omega t$ is $\sin\omega t/\omega$). Now count the lags. If they add up to half a cycle,
 
 $$\frac{\pi}{2} + \omega T_d = \pi$$
 
@@ -313,7 +315,7 @@ solution: |
 
   $$K_{\max} = \frac{\pi}{2T_d} = \frac{\pi}{2 \times {{Td}} } = {{Kmax:3}}\,\text{s}^{-1}$$
 
-  At that gain the roll angle would oscillate with a period of $4T_d = {{P}}\,\text{ms}$. A sensible design would use a gain several times smaller.
+  At that gain the roll angle would oscillate with a period of $4T_d = {{P}}\,\text{ms}$. A sensible design would use a gain two or three times smaller.
 ```
 
 ```problem
@@ -364,6 +366,7 @@ params:
 derived:
   a: sqrt(3 * 9.81 / (2 * L))
   t2: 1000 * ln(2) / a
+  t2s: ln(2) / a
 prompt: |
   A uniform rod ${{L}}\,\text{m}$ long is balanced on a fingertip. For small tilts it obeys $\ddot\theta = \dfrac{3g}{2L}\,\theta$. How long, in milliseconds, does an uncorrected lean take to double? (Take $g = 9.81\,\text{m/s}^2$.)
 answer: t2
@@ -374,11 +377,11 @@ hints:
 solution: |
   Substituting $\theta = e^{at}$ gives $a^2 = 3g/2L$, and the growing solution takes the positive root:
 
-  $$a = \sqrt{\frac{3 \times 9.81}{2 \times {{L}} }} = {{a:3}}\,\text{s}^{-1}$$
+  $$a = \sqrt{\frac{3 \times 9.81}{2 \times {{L}} }} = {{a:4}}\,\text{s}^{-1}$$
 
   The lean doubles when $e^{at} = 2$, that is every
 
-  $$\frac{\ln 2}{a} = \frac{0.693}{ {{a:3}}\,\text{s}^{-1} } = {{t2:3}}\,\text{ms}$$
+  $$\frac{\ln 2}{a} = \frac{0.6931}{ {{a:4}}\,\text{s}^{-1} } = {{t2s:3}}\,\text{s} = {{t2:3}}\,\text{ms}$$
 
   Compare that with a human eye-to-hand delay of roughly 100 to 200 ms: a rod whose lean doubles much faster than that can't be balanced by hand. Shorter rods are harder, because $a \propto 1/\sqrt{L}$.
 ```
@@ -387,6 +390,6 @@ solution: |
 - Open-loop control applies a command worked out in advance; closed-loop (feedback) control acts on the error $e = r - y$ between setpoint and measurement. For an unstable plant only feedback can work.
 - A block diagram shows the loop as boxes (controller, plant, sensor) joined by signals ($r$, $e$, $u$, $d$, $y$).
 - Proportional feedback on $\tau\dot y + y = Ku + d$ gives the time constant $\tau/(1+L_0)$ and divides disturbances and errors in the plant gain by $1 + L_0$, where $L_0 = KK_p$ is the loop gain. It leaves a steady-state error $r/(1+L_0)$.
-- Delay turns negative feedback into positive feedback when corrections arrive half a period late. For $\dot y = -Ky(t-T_d)$ the limit is $KT_d = \pi/2$.
+- Delay turns negative feedback into positive feedback when corrections arrive half a period late. For $\dot y = -Ky(t-T_d)$, with $K$ now the gain of the whole loop, the limit is $KT_d = \pi/2$.
 - The faster the plant runs away (the pencil), the less delay a loop can afford.
 :::

@@ -30,8 +30,8 @@
   <line x1="20" y1="324" x2="660" y2="324" class="faint"/>
   <text x="656" y="318" text-anchor="end" class="quiet">datum</text>
   <line x1="204" y1="200" x2="204" y2="324" class="thin" marker-start="url(#fluids-streamtube-ah)" marker-end="url(#fluids-streamtube-ah)"/>
-  <text x="212" y="268" class="sym">z₁</text>
+  <text x="212" y="268"><tspan class="sym">z</tspan>₁</text>
   <line x1="470" y1="120" x2="470" y2="324" class="thin" marker-start="url(#fluids-streamtube-ah)" marker-end="url(#fluids-streamtube-ah)"/>
-  <text x="480" y="268" class="sym">z₂</text>
+  <text x="480" y="268"><tspan class="sym">z</tspan>₂</text>
   <text x="330" y="300" text-anchor="middle" class="quiet">the two shaded slugs hold the same mass</text>
 </svg>

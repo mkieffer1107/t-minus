@@ -74,7 +74,7 @@ Check it on air at sea level. Air has $\mathcal{M} = 28.96\,\text{g/mol}$, so $R
 |---|:--:|:--:|:--:|:--:|
 | Air, sea level | 288 | 1.40 | 28.96 | 340 |
 | Air, 11 km | 217 | 1.40 | 28.96 | 295 |
-| Helium | 300 | 1.67 | 4.00 | 1,019 |
+| Helium | 300 | 1.67 | 4.00 | 1,020 |
 | Kerolox combustion gas | ≈ 3,500 | ≈ 1.2 | ≈ 22 | ≈ 1,260 |
 
 Now that we know how fast news travels through a gas, the natural thing to ask of any flow is how its own speed compares. That ratio is the [[mach-number]], the flow speed $v$ divided by the speed of sound at that same spot:
@@ -222,9 +222,9 @@ solution: |
 
   We need $c_p$ for this gas, and it comes from the gas constant:
 
-  $$R = \frac{8{,}314.5}{ {{mm}} } = {{R:4}}\,\text{J/(kg·K)}, \qquad c_p = \frac{ {{g}} \times {{R:4}} }{ {{g}} - 1} = {{cp:4}}\,\text{J/(kg·K)}$$
+  $$R = \frac{8{,}314.5}{ {{mm}} } = {{R:5}}\,\text{J/(kg·K)}, \qquad c_p = \frac{ {{g}} \times {{R:5}} }{ {{g}} - 1} = {{cp:5}}\,\text{J/(kg·K)}$$
 
-  $$v_\text{max} = \sqrt{2 \times {{cp:4}} \times {{T0}}} = {{vmax:4}}\,\text{m/s}$$
+  $$v_\text{max} = \sqrt{2 \times {{cp:5}} \times {{T0}}} = {{vmax:4}}\,\text{m/s}$$
 
   That corresponds to $I_{sp} = {{isp:3}}\,\text{s}$. It's an upper bound that no real nozzle reaches, because getting there would take an infinitely large exit. But it already shows the main result of [nozzle performance](lesson:nozzle-performance), $v \propto \sqrt{T_0/\mathcal{M}}$: a hot, light gas gives the fastest exhaust.
 ```
@@ -236,7 +236,7 @@ The energy equation gave us the temperature, and it had nothing to say about pre
 For an isentropic change we already know how pressure and density follow temperature. The [isentropic relations](lesson:thermo-processes) are $p \propto T^{\gamma/(\gamma-1)}$ and $\rho \propto T^{1/(\gamma-1)}$. So we raise the temperature ratio to those two powers and have the other two ratios straight away:
 
 :::key[The isentropic flow relations]
-$$\frac{T_0}{T} = 1 + \frac{\gamma-1}{2}M^2, \qquad \frac{p_0}{p} = \left(1 + \frac{\gamma-1}{2}M^2\right)^{\frac{\gamma}{\gamma-1}}, \qquad \frac{\rho_0}{\rho} = \left(1 + \frac{\gamma-1}{2}M^2\right)^{\frac{1}{\gamma-1}}$$
+$$\frac{T_0}{T} = 1 + \frac{\gamma-1}{2}M^2, \quad \frac{p_0}{p} = \left(1 + \frac{\gamma-1}{2}M^2\right)^{\frac{\gamma}{\gamma-1}}, \quad \frac{\rho_0}{\rho} = \left(1 + \frac{\gamma-1}{2}M^2\right)^{\frac{1}{\gamma-1}}$$
 :::
 
 $p_0$ is the [[stagnation-pressure]], the pressure the gas would reach if it were brought to rest isentropically. That last word is where it differs from $T_0$. Stop the gas roughly, with friction or through a shock, and you still get all of $T_0$ back, but less of the pressure. So $p_0$ falls wherever there's friction or a shock, and the drop in $p_0$ measures how much of the gas's energy has been wasted.
@@ -289,6 +289,7 @@ derived:
   tr: 1 + (g - 1) / 2 * M^2
   pr: tr ^ (g / (g - 1))
   pc: pe * pr / 100
+  pc_kpa: pe * pr
 require: pc < 400
 prompt: |
   A nozzle speeds combustion gas ($\gamma = {{g}}$) up isentropically to Mach ${{M}}$ at the exit, where the pressure is ${{pe}}\,\text{kPa}$. What chamber pressure does this take, in bar? (Treat the chamber as the stagnation state; $1\,\text{bar} = 100\,\text{kPa}$.)
@@ -300,15 +301,15 @@ hints:
 solution: |
   The chamber pressure is the stagnation pressure, so we need $p_0/p$ at the exit, and that's built on the temperature ratio. Find that first:
 
-  $$\frac{T_0}{T} = 1 + \frac{ {{g}} - 1}{2} \times {{M}}^2 = {{tr:4}}$$
+  $$\frac{T_0}{T} = 1 + \frac{ {{g}} - 1}{2} \times {{M}}^2 = {{tr}}$$
 
-  Raise it to the power $\gamma/(\gamma-1)$ to turn it into a pressure ratio:
+  Raise it to the power $\gamma/(\gamma-1)$ to turn it into a pressure ratio. Carry the temperature ratio in full, because a power this big magnifies any rounding:
 
-  $$\frac{p_0}{p} = {{tr:4}}^{\,{{g}}/({{g}} - 1)} = {{pr:4}}$$
+  $$\frac{p_0}{p} = \left(1 + \frac{ {{g}} - 1}{2} \times {{M}}^2\right)^{ {{g}}/({{g}} - 1)} = {{pr:5}}$$
 
   The chamber has to be at that many times the exit pressure. Multiply, and divide by 100 to go from kPa to bar:
 
-  $$p_c = {{pe}}\,\text{kPa} \times {{pr:4}} = {{pc:4}}\,\text{bar}$$
+  $$p_c = {{pe}} \times {{pr:5}} \approx {{pc_kpa}}\,\text{kPa} \approx {{pc}}\,\text{bar}$$
 ```
 
 ```problem

@@ -31,7 +31,7 @@ In both places the thing we need to know is how fast heat gets from one place to
 
 Put one end of a metal spoon in hot tea and after a minute the handle is warm. Nothing has flowed along the spoon. The atoms at the hot end vibrate harder and jostle their neighbors, those jostle theirs, and the agitation works its way up the handle while the metal stays where it is. (In a metal most of the carrying is done by the free electrons, which is why good conductors of electricity are good conductors of heat, but it's the same handing-on from one neighbor to the next.) That's [[conduction]].
 
-Let's find the law for the simplest case we can think of, a flat wall with one face held at $T_1$ and the other at a lower $T_2$, after things have settled down so that nothing is changing any more. How many watts cross it?
+Let's find the law for the simplest case we can think of, a flat wall with one face held at $T_1$ and the other at a lower $T_2$, after things have settled down so that nothing is changing anymore. How many watts cross it?
 
 It depends on the temperature difference $\Delta T = T_1 - T_2$, and experiment says the dependence is a plain proportion: twice the difference, twice the heat. It depends on the area of the face, $A$, and here we don't need an experiment, because a wall of twice the area is just two walls side by side, each carrying what one wall carries. So the rate is proportional to $A$.
 
@@ -92,7 +92,7 @@ hint: The thickness is given in millimeters, and Fourier's law wants it in meter
 solution: |
   This is Fourier's law as it stands. The only thing to watch is the thickness, which has to go in as meters: $L = {{Lmm}}\,\text{mm} = {{L}}\,\text{m}$. Then
 
-  $$\dot Q = kA\frac{\Delta T}{L} = {{k}} \times {{A}} \times \frac{ {{dT}} }{ {{L}} } = {{Q}}\,\text{W}$$
+  $$\begin{aligned} \dot Q &= kA\frac{\Delta T}{L} \\[3pt] &= {{k}} \times {{A}} \times \frac{ {{dT}} }{ {{L}} } = {{Q}}\,\text{W} \end{aligned}$$
 ```
 
 ## Convection into a moving fluid
@@ -113,7 +113,7 @@ $$\dot Q = h A\,(T_s - T_\infty)$$
 
 The coefficient $h$ is the [[heat-transfer-coefficient]], in $\text{W/(m}^2\text{·K)}$, and it says that each square meter of surface passes $h$ watts for every kelvin of temperature difference.
 
-Does the film picture give sensible numbers? Try still air, where $k_f \approx 0.026\,\text{W/(m·K)}$ from the table, and suppose the film is 3 mm thick. Then $h \approx k_f/\delta = 0.026/0.003 \approx 9\,\text{W/(m}^2\text{·K)}$, and a film of a few millimeters either way gives 5 to 10, which is what's measured for still air. The picture also tells us which way things go: a faster flow scrubs the film thinner, and a thinner film means a bigger $h$. I've cheated a little in drawing the film with a sharp edge. The real one fades out gradually, and working out its effective thickness is the hard part of the whole subject.
+Does the film picture give sensible numbers? Try still air, where $k_f \approx 0.026\,\text{W/(m·K)}$ from the table, and suppose the film is 3 mm thick. Then $h \approx k_f/\delta = 0.026/0.003 \approx 9\,\text{W/(m}^2\text{·K)}$, and anything from 2.5 to 5 mm gives between 5 and 10, which is typical of what's measured for still air. The picture also tells us which way things go: a faster flow scrubs the film thinner, and a thinner film means a bigger $h$. I've cheated a little in drawing the film with a sharp edge. The real one fades out gradually, and working out its effective thickness is the hard part of the whole subject.
 
 Newton's law looks just like Fourier's, a coefficient times an area times a temperature difference, but the two coefficients are very different kinds of number. You can look $k$ up for a material and it's the same wherever that material is used. But $h$ belongs to the whole situation: which fluid, how fast, around what shape, and whether it's boiling. So we hardly ever calculate $h$ from first principles. We get it from an empirical correlation fitted to experiments, or we measure it ourselves.
 
@@ -121,7 +121,7 @@ Newton's law looks just like Fourier's, a coefficient times an area times a temp
 - Still air, natural convection: **5–25**
 - Fast air or gas flow: **25–250** (higher at supersonic speed and high pressure)
 - Water pumped through a pipe: **500–10,000**
-- Boiling liquids: **2,000–100,000**
+- Boiling liquids: **2,000–100,000**, but only a few hundred when a film of vapor blankets a hot wall
 - Hot combustion gas on a rocket-chamber wall: **roughly 10,000 and up**, much higher near the throat
 
 The spread is a factor of a thousand or more. If you don't have data for your case, pick the right order of magnitude and carry on.
@@ -161,9 +161,9 @@ $$q = \varepsilon\,\sigma\,T^4, \qquad \sigma = 5.67\times10^{-8}\,\text{W/(m}^2
 
 Here $T$ is the absolute temperature in kelvin, and $\varepsilon$ is the emissivity of the surface, a number between 0 and 1 that says how close it comes to the perfect emitter. (Two lessons from now we look at emissivity properly. For the moment, $\varepsilon \approx 0.9$ for ordinary paints and $\varepsilon \approx 0.05$ for polished metal.)
 
-Put numbers in to see what a fourth power does. A black surface, $\varepsilon = 1$, at $300\,\text{K}$ gives off $5.67\times10^{-8} \times 300^4 = 459\,\text{W/m}^2$. Heat it to $1{,}000\,\text{K}$ and it gives off $5.67\times10^{-8} \times 10^{12} = 56.7\,\text{kW/m}^2$, over a hundred times as much for a little more than three times the temperature.
+Put numbers in to see what a fourth power does. A black surface, $\varepsilon = 1$, at $300\,\text{K}$ gives off $5.67\times10^{-8} \times 300^4 = 459\,\text{W/m}^2$. Heat it to $1{,}000\,\text{K}$ and it gives off $5.67\times10^{-8} \times 10^{12} = 56{,}700\,\text{W/m}^2$, over a hundred times as much for a little more than three times the temperature.
 
-Where does the fourth power come from? The honest answer is the statistical physics of radiation, which this book doesn't develop, but you can see the outline of it. Radiation in equilibrium at temperature $T$ is a gas of photons, and a typical photon has an energy of order $k_B T$. How many photons are there? The number of modes of the field per unit volume, up to a given energy, grows as the cube of that energy, because the modes fill a three-dimensional space of wave vectors. So the density of photons grows as $T^3$. Each carries an energy of about $k_B T$, so the energy density grows as $T^4$, and the flux is just that energy escaping at the speed of light, so it grows as $T^4$ too. Planck's law supplies the constant, $\sigma = 2\pi^5 k_B^4/(15 h^3 c^2)$.
+Where does the fourth power come from? The honest answer is the statistical physics of radiation, which this book doesn't develop, but you can see the outline of it. Radiation in equilibrium at temperature $T$ is a gas of photons, and a typical photon has an energy of order $k_B T$. How many photons are there? The number of modes of the field per unit volume, up to a given energy, grows as the cube of that energy, because the modes fill a three-dimensional space of wave vectors. So the density of photons grows as $T^3$. Each carries an energy of about $k_B T$, so the energy density grows as $T^4$, and the flux is just that energy escaping at the speed of light, so it grows as $T^4$ too. Planck's law supplies the constant, $\sigma = 2\pi^5 k_B^4/(15 h^3 c^2)$, where $h$ is Planck's constant for once and not our coefficient.
 
 That's what a surface sends out. But it's also sitting in the glow of everything around it, and it absorbs some of that. Say the surroundings are at $T_0$. How much does our surface take in? Here's a way to find out without any new physics. Suppose for a moment the surface were at $T_0$ as well. Then it would be in equilibrium with its surroundings and its temperature wouldn't change, so it would have to be absorbing exactly what it emits, which is $\varepsilon\sigma T_0^4$. (That's for a gray surface, one with the same $\varepsilon$ at every wavelength. [The radiative balance lesson](lesson:radiation-space) refines it.) Now, what a surface absorbs can't depend on its own temperature, only on what's arriving. So it absorbs $\varepsilon\sigma T_0^4$ whatever its temperature is, and the net flux it loses is what it emits minus that:
 
@@ -198,7 +198,7 @@ solution: |
 
   $$\dot Q = \varepsilon\sigma A\,(T^4 - T_0^4) = {{eps}} \times 5.67\times10^{-8} \times {{A}} \times \big({{T}}^4 - 300^4\big)$$
 
-  $$\approx {{Q}}\,\text{W}$$
+  $$\approx {{Q:3}}\,\text{W}$$
 ```
 
 ## Radiation near room temperature
@@ -211,7 +211,7 @@ $$T^4 - T_0^4 = (T - T_0)(T + T_0)(T^2 + T_0^2)$$
 
 and if $T_0$ is nearly $T$, the second factor is about $2T$ and the third about $2T^2$. So $T^4 - T_0^4 \approx 4T^3\,\Delta T$. Put that into $q_{\text{net}} = \varepsilon\sigma\,(T^4 - T_0^4)$ and the flux is $4\varepsilon\sigma T^3\,\Delta T$. That has the shape of Newton's law, a coefficient times a temperature difference, with the coefficient
 
-$$h_{\text{rad}} \approx 4\,\varepsilon\,\sigma\,T^3 \;\approx\; 6\,\varepsilon \;\text{W/(m}^2\text{K)}\quad\text{near 300 K}$$
+$$h_{\text{rad}} \approx 4\,\varepsilon\,\sigma\,T^3 \approx 6\,\varepsilon\,\text{W/(m}^2\text{K)}\ \ \text{near 300 K}$$
 
 The 6 is $4 \times 5.67\times10^{-8} \times 300^3 = 6.1$. Now compare it with the list of $h$ values above, where still air was 5 to 25. A black surface near room temperature loses about as much heat by radiating as it does by convection into still air. So you can't leave radiation out of a room-temperature estimate just because nothing is glowing.
 
@@ -248,7 +248,7 @@ tolerance: 0.03
 solution: |
   Skin is the surface and the room's walls are the surroundings, so this is the net radiation formula with everything in kelvin already:
 
-  $$\dot Q = \varepsilon\sigma A\,(T_s^4 - T_{\text{room}}^4) = 0.98 \times 5.67\times10^{-8} \times {{A}} \times \big({{Ts}}^4 - {{Troom}}^4\big) \approx {{Q}}\,\text{W}$$
+  $$\dot Q = \varepsilon\sigma A\,(T_s^4 - T_{\text{room}}^4) = 0.98 \times 5.67\times10^{-8} \times {{A}} \times \big({{Ts}}^4 - {{Troom}}^4\big) \approx {{Q:3}}\,\text{W}$$
 
   Is that believable? A resting body produces on the order of $100\,\text{W}$ in total, so the estimate is the right size. It's also why you feel the chill of a cold window even when the air is still: you're radiating to the glass. Clothing lowers the temperature of the surface that does the radiating, so the real figure is smaller.
 ```
@@ -270,7 +270,7 @@ The figure below shows all three at once for the same pair of temperatures. Befo
 ::widget{name="heat-modes"}
 
 :::warning[Absolute temperature only]
-Conduction and convection don't mind whether you give them $\Delta T$ in kelvin or in degrees Celsius, because only the difference goes in and the two scales have the same size of degree. Radiation takes the absolute temperature and raises it to the fourth power. Put $27$ where $300$ belongs in $T^4$ and the answer is wrong by a factor of $10^4$. So convert to kelvin first, before raising anything to a power.
+Conduction and convection don't mind whether you give them $\Delta T$ in kelvin or in degrees Celsius, because only the difference goes in and the two scales have the same size of degree. Radiation takes the absolute temperature and raises it to the fourth power. Put $27$ where $300$ belongs in $T^4$ and the answer is wrong by a factor of about 15,000. So convert to kelvin first, before raising anything to a power.
 :::
 
 ```problem
@@ -303,7 +303,7 @@ derived:
   qr: eps * sigma_sb * (Th^4 - Tc^4)
   ratio: qr / qc
 prompt: |
-  A cryogenic liquid at $90\,\text{K}$ is separated from $300\,\text{K}$ surroundings by one of two options: (a) a ${{Lmm}}\,\text{mm}$ layer of foam with $k = 0.03\,\text{W/(m·K)}$, or (b) an evacuated gap across which the two walls exchange radiation with an effective emissivity of ${{eps}}$. What is the ratio of the heat flux through option (b), the bare vacuum, to the heat flux through option (a), the foam?
+  A cryogenic liquid at $90\,\text{K}$ is separated from $300\,\text{K}$ surroundings by one of two options: (a) a layer of foam ${{Lmm}}\,\text{mm}$ thick, with $k = 0.03\,\text{W/(m·K)}$, or (b) an evacuated gap across which the two walls exchange radiation with an effective emissivity of ${{eps}}$. What is the ratio of the heat flux through option (b), the bare vacuum, to the heat flux through option (a), the foam?
 answer: ratio
 tolerance: 0.03
 hints:
@@ -312,9 +312,9 @@ hints:
 solution: |
   (a) The foam is a slab, so Fourier's law per square meter gives its flux, with $\Delta T = 300 - 90 = 210\,\text{K}$ and the thickness in meters: $q_a = k\,\Delta T / L = 0.03 \times 210 / ({{Lmm}}\times 10^{-3}) = {{qc}}\,\text{W/m}^2$.
 
-  (b) Across the vacuum there's only radiation: $q_b = \varepsilon\sigma(300^4 - 90^4) = {{eps}} \times 5.67\times10^{-8} \times (300^4 - 90^4) \approx {{qr:5}}\,\text{W/m}^2$.
+  (b) Across the vacuum there's only radiation: $q_b = \varepsilon\sigma(300^4 - 90^4) = {{eps}} \times 5.67\times10^{-8} \times (300^4 - 90^4) \approx {{qr:4}}\,\text{W/m}^2$.
 
-  The ratio is $q_b/q_a = {{ratio:3}}$.
+  The ratio is $q_b/q_a = {{qr:4}} / {{qc}} \approx {{ratio:3}}$.
 
   So a vacuum between two dull surfaces leaks about as much heat as a few centimeters of foam, and more than a thick layer of it, which isn't what most people expect of a vacuum. (The effective emissivity of two facing walls is lower than that of either one. For two walls of the same emissivity $\varepsilon_1$ it is $\varepsilon_1/(2 - \varepsilon_1)$.) An empty gap only insulates well if the surfaces facing each other across it radiate poorly. Multilayer insulation is built to do exactly that, as we'll see in [Cryogenic Propellants](lesson:cryogenics).
 ```

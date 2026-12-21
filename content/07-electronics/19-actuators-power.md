@@ -234,9 +234,9 @@ At full scale, a gimbaled engine is pushed around by linear actuators. The class
 
 A [[solenoid-valve]] is a coil that pulls a plunger off its seat when it's energized. Electrically that makes it an inductor with some resistance, the same thing as our stalled motor, so we drive it the same way, with a low-side MOSFET and a [[flyback-diode]].
 
-There's one complication, and it comes from the diode doing its job too gently. When the MOSFET turns off, the coil's current keeps circulating through the diode, and with a plain diode it dies away slowly, with the time constant $\tau = L/R$ of the coil. (That $\tau$ is a time, not the torque of a few pages back.) As long as the current is still flowing, the plunger is still being held, so the valve closes late. The cure is to put a Zener or TVS diode in series with the flyback diode. That lets the coil voltage rise further at turn-off, and the coil's energy is dissipated faster.
+There's one complication, and it comes from the diode doing its job too gently. When the MOSFET turns off, the coil's current keeps circulating through the diode, and with a plain diode it dies away slowly, with the time constant $\tau = L/R$ of the coil. (That $\tau$ is a time, not the torque of a few pages back.) As long as the current is still flowing, the plunger is still being held, so the valve closes late. The cure is to put a Zener diode in series with the flyback diode. That lets the coil voltage rise further at turn-off, and the coil's energy is dissipated faster.
 
-An *igniter channel* is the same circuit with higher stakes. At circuit level it's a switch, a MOSFET, that passes a firing current of the order of an ampere through a small resistive igniter. I'd worry much less about whether it fires when asked than about whether it could ever fire when it wasn't asked. Three features take care of that:
+An *igniter channel* is the same circuit with higher stakes. At circuit level it's a switch, a MOSFET, that passes a firing current of the order of an ampere through a small resistive igniter. I'd worry much less about whether it fires when asked than about whether it could ever fire when it wasn't asked. Three features take care of both:
 
 1. A continuity check. A tiny current through a resistor shows whether the igniter is connected. It has to stay far below the igniter's specified *no-fire* current.
 2. An arming interlock. A second switch in series, often a physical key or a relay, cuts the firing supply until the vehicle is deliberately armed, so that one failed transistor can't fire the channel.
@@ -259,7 +259,7 @@ hint: The two resistances are in series, and the igniter's is negligible next to
 solution: |
   The resistor and the igniter are in series, so the same current flows through both, and it's the supply voltage divided by the sum of the two resistances:
 
-  $$I = \frac{V_s}{R_s + R_{ig}} = \frac{ {{Vs}} }{ {{Rs}} + {{Rig}} } = {{I:3}}\,\text{mA}$$
+  $$I = \frac{V_s}{R_s + R_{ig}} = \frac{ {{Vs}}\,\text{V} }{ ({{Rs}} + {{Rig}})\,\Omega } = {{I:3}}\times10^{-3}\,\text{A} = {{I:3}}\,\text{mA}$$
 
   Firing takes of the order of an ampere, which is hundreds to thousands of times more. So the check proves that the circuit is closed without coming anywhere near firing it. The real margin still has to be checked against the no-fire current in the igniter's datasheet.
 ```
@@ -305,6 +305,7 @@ params:
   r: {range: [10, 60], step: 5}
   I: {range: [5, 30], step: 5}
 derived:
+  Rtm: n * r
   Rt: n * r / 1000
   drop: I * Rt
   V: n * E - drop
@@ -316,11 +317,11 @@ unit: V
 hints:
   - Cells in series add their voltages and their resistances.
 solution: |
-  The pack is ${{n}}$ cells in series, so both the voltages and the resistances add: $E_{\text{pack}} = {{n}} \times {{E}}\,\text{V}$ and $R_{\text{int}} = {{n}} \times {{r}}\,\text{m}\Omega = {{Rt:3}}\,\Omega$.
+  The pack is ${{n}}$ cells in series, so both the voltages and the resistances add: $E_{\text{pack}} = {{n}} \times {{E}}\,\text{V}$ and $R_{\text{int}} = {{n}} \times {{r}}\,\text{m}\Omega = {{Rtm}}\,\text{m}\Omega = {{Rt}}\,\Omega$.
 
   The terminal voltage is what's left after the current has dropped its share across that resistance:
 
-  $$V = E_{\text{pack}} - I R_{\text{int}} = {{n}} \times {{E}} - {{I}} \times {{Rt:3}} = {{V:3}}\,\text{V}$$
+  $$V = E_{\text{pack}} - I R_{\text{int}} = {{n}} \times {{E}} - {{I}} \times {{Rt}} = {{V:4}}\,\text{V}$$
 
   The pack has lost ${{drop:3}}\,\text{V}$ to its own resistance, and that's before any wiring is counted.
 ```
@@ -424,6 +425,7 @@ derived:
   Wh: Pin * hrs
   Wdesign: 1.5 * Wh / 0.8
   mAh: Wdesign / 7.4 * 1000
+  Ah: Wdesign / 7.4
 prompt: |
   A small vehicle's electronics must run for ${{hrs}}\,\text{h}$ (mostly waiting on the pad). On average the flight computer uses ${{Pfc}}\,\text{W}$, the radio ${{Prad}}\,\text{W}$ and the servos ${{Psv}}\,\text{W}$, all fed by a buck converter of 85% efficiency from a 2S LiPo (7.4 V nominal). The design rules are to budget 1.5 times the energy and to use only 80% of the pack's rated capacity. What capacity, in mAh, should the pack have?
 answer: mAh
@@ -433,15 +435,15 @@ hints:
   - Add the loads, then divide by the converter's efficiency to get the power drawn from the battery.
   - Energy in Wh is power times hours. Capacity in Ah is energy divided by the pack voltage.
 solution: |
-  Start with what the loads use. Together they take $P_{\text{out}} = {{Pfc}} + {{Prad}} + {{Psv}} = {{Pout:3}}\,\text{W}$. The converter loses some on the way, so the battery has to supply more than that: $P_{\text{in}} = {{Pout:3}}/0.85 = {{Pin:3}}\,\text{W}$.
+  Start with what the loads use. Together they take $P_{\text{out}} = {{Pfc}} + {{Prad}} + {{Psv}} = {{Pout:3}}\,\text{W}$. The converter loses some on the way, so the battery has to supply more than that: $P_{\text{in}} = {{Pout:3}}/0.85 = {{Pin:4}}\,\text{W}$.
 
-  Over ${{hrs}}\,\text{h}$ that's an energy of ${{Pin:3}} \times {{hrs}} = {{Wh:3}}\,\text{Wh}$. Now apply the two design rules. We budget 1.5 times the energy, and since only 80% of the rated capacity may be used, we divide by 0.8:
+  Over ${{hrs}}\,\text{h}$ that's an energy of ${{Pin:4}} \times {{hrs}} = {{Wh:3}}\,\text{Wh}$. Now apply the two design rules. We budget 1.5 times the energy, and since only 80% of the rated capacity may be used, we divide by 0.8:
 
-  $$E_{\text{rated}} = \frac{1.5 \times {{Wh:3}}}{0.8} = {{Wdesign:3}}\,\text{Wh}$$
+  $$E_{\text{rated}} = \frac{1.5 \times {{Wh:4}}}{0.8} \approx {{Wdesign:3}}\,\text{Wh}$$
 
   Capacity is energy divided by the pack voltage:
 
-  $$Q = \frac{ {{Wdesign:3}}\,\text{Wh} }{7.4\,\text{V}} = {{mAh:4}}\,\text{mAh}$$
+  $$Q = \frac{ {{Wdesign:4}}\,\text{Wh} }{7.4\,\text{V}} \approx {{Ah:3}}\,\text{Ah} = {{mAh:3}}\,\text{mAh}$$
 
   That's only the energy half of the budget. The other half still needs checking: the pack's C-rating has to cover the peak current with every servo stalled at once.
 ```

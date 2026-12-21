@@ -48,14 +48,14 @@ The $pA$ terms cancel, and dividing what's left by $A$ gives
 
 $$dp = \rho g\,dz$$
 
-So every meter you go down, the pressure goes up by $\rho g$. (With $z$ measured upward, the same statement reads $dp/dz = -\rho g$.) A liquid's $\rho$ hardly changes with pressure, so we treat it as constant and integrate from the surface, where the pressure is $p_0$, down to a depth $h$:
-
 ::figure[A slab of liquid in a tank. The pressure below it must exceed the pressure above by its weight per unit area, so pressure grows steadily with depth; in an accelerating vehicle the slab must also be pushed upward, and $g$ becomes $n\,g_0$.]{src="figures/fluids-tank-slab.svg" alt="A propellant tank with ullage gas at pressure p zero. A slab of liquid of thickness dz, a depth h below the surface, is pushed down by p A, pushed up by (p plus dp) A, and pulled down by its weight rho g A dz. The vehicle accelerates upward."}
+
+So every meter you go down, the pressure goes up by $\rho g$. (With $z$ measured upward, the same statement reads $dp/dz = -\rho g$.) A liquid's $\rho$ hardly changes with pressure, so we treat it as constant and integrate from the surface, where the pressure is $p_0$, down to a depth $h$:
 
 :::key[Hydrostatic pressure]
 $$p = p_0 + \rho\,g\,h$$
 
-Here $h$ is the depth below the surface and $p_0$ is the pressure acting on the surface (from an ullage gas or the atmosphere). The pressure depends on depth and density, and not on the shape of the container.
+Here $h$ is the depth below the surface and $p_0$ is the pressure acting on the surface (from the atmosphere, or from the gas in the space above the liquid, which is called the [[ullage]]). The pressure depends on depth and density, and not on the shape of the container.
 :::
 
 That last point surprises people: a thin pipe and a wide tank filled to the same depth have the same pressure at the bottom, because nothing about the walls came into the argument.
@@ -144,7 +144,7 @@ A column of liquid oxygen (LOX) stands $15\,\text{m}$ high above the outlet, und
 
 This is the tank from the start of the lesson, where I said the column adds about 5 bar at a g-load of 3, so we should land near 8 bar.
 
-The column's contribution is called the head, and with $g$ replaced by $n g_0$ it's $\rho\,(n g_0)\,h = 1141\times3\times9.807\times15 = 5.04\times10^5\,\text{Pa} = 5.04\,\text{bar}$. Add the ullage pressure pushing on the surface: $p = 3.0 + 5.04 = 8.0\,\text{bar}$, as expected.
+The column's contribution is called the head, and with $g$ replaced by $n g_0$ it's $\rho\,(n g_0)\,h = 1{,}141\times3\times9.807\times15 = 5.04\times10^5\,\text{Pa} = 5.04\,\text{bar}$. Add the ullage pressure pushing on the surface: $p = 3.0 + 5.04 = 8.0\,\text{bar}$, as expected.
 
 On the pad ($n = 1$) the head is only $1.68\,\text{bar}$ and $p = 4.7\,\text{bar}$. So for a given depth of liquid the bottom of the tank is loaded hardest when the g-load is highest. A tank that's feeding the engines drains while the g-load climbs, so its worst moment is whenever the depth times the g-load is largest, and that's what the wall there has to be sized for. This calculation is where the design of [pressure vessels](lesson:pressure-vessels) starts.
 :::
@@ -198,11 +198,11 @@ An engine produces $1\,\text{MN}$ at $I_{sp} = 300\,\text{s}$ with an oxidizer-t
 
 ---
 
-For the mass flow we borrow two results from the propulsion part: the [[specific-impulse|specific impulse]] times $g_0$ is the exhaust velocity, $v_e = 300\times9.807 = 2{,}942\,\text{m/s}$, and the thrust is $F = \dot m\,v_e$ (from the [thrust](lesson:thrust) lesson). So the total mass flow is $\dot m = F/v_e = 10^6/2942 = 340\,\text{kg/s}$.
+For the mass flow we borrow two results from the propulsion part: the [[specific-impulse|specific impulse]] times $g_0$ is the exhaust velocity, $v_e = 300\times9.807 = 2{,}942\,\text{m/s}$, and the thrust is $F = \dot m\,v_e$ (from the [thrust](lesson:thrust) lesson). So the total mass flow is $\dot m = F/v_e = 10^6/2{,}942 = 340\,\text{kg/s}$.
 
 An oxidizer-to-fuel ratio of 2.5 means 2.5 kg of oxygen for every 1 kg of fuel, so the oxygen is $2.5/3.5$ of the total, $243\,\text{kg/s}$. The line's radius is $0.10\,\text{m}$, and continuity, $\dot m = \rho A v$, solved for $v$, gives
 
-$$v = \frac{\dot m}{\rho A} = \frac{243}{1141\times\pi(0.10)^2} = 6.8\,\text{m/s}$$
+$$v = \frac{\dot m}{\rho A} = \frac{243}{1{,}141\times\pi(0.10)^2} = 6.8\,\text{m/s}$$
 
 That's slower than you might guess for a pipe feeding a meganewton engine, and it's typical: feed-line speeds run from a few meters per second to about ten. Faster flow loses more pressure to friction and gives a bigger surge when a valve slams shut.
 :::
@@ -245,7 +245,7 @@ What did that work do? Here's the step that makes this easy. The flow is steady,
 
 Now the [[work-energy-theorem|work–energy theorem]] from [the work and energy lesson](lesson:work-energy): the total work done on something equals its gain in kinetic energy, $W = \Delta K$. Here the work is the pressure's plus gravity's:
 
-$$(p_1 - p_2)\,V - \rho V g\,(z_2 - z_1) = \tfrac12\rho V\left(v_2^2 - v_1^2\right)$$
+$$(p_1 - p_2)V - \rho V g(z_2 - z_1) = \tfrac12\rho V(v_2^2 - v_1^2)$$
 
 Every term has a $V$ in it, so divide it out. Then gather everything about section 1 on the left and everything about section 2 on the right:
 
@@ -259,7 +259,7 @@ $$p + \tfrac12\rho v^2 + \rho g z = \text{constant along a streamline}$$
 Pressure, kinetic energy per unit volume and gravitational potential energy per unit volume are exchanged with one another. Where the fluid moves faster, the pressure is lower.
 :::
 
-That's the [[bernoulli-equation]], and it confirms the guess: in a level pipe, wherever $v$ goes up, $p$ comes down. Every term has the units of pressure, which are also those of energy per volume ($\text{J/m}^3$), so it's the energy equation for [[incompressible-flow]], each kind of energy counted per cubic meter. Check it on a case we know: stop the flow, $v = 0$, and $p + \rho g z$ is constant, so going down by $h$ raises $p$ by $\rho g h$. That's hydrostatics back again.
+That's [[bernoulli-equation]], and it confirms the guess: in a level pipe, wherever $v$ goes up, $p$ comes down. Every term has the units of pressure, which are also those of energy per volume ($\text{J/m}^3$), so it's the energy equation for [[incompressible-flow]], each kind of energy counted per cubic meter. Check it on a case we know: stop the flow, $v = 0$, and $p + \rho g z$ is constant, so going down by $h$ raises $p$ by $\rho g h$. That's hydrostatics back again.
 
 ## Injectors, drains, and where Bernoulli fails
 
@@ -269,7 +269,7 @@ $$\Delta p = \tfrac12\rho v^2 \quad\Longrightarrow\quad v = \sqrt{\frac{2\,\Delt
 
 A tank draining through a hole a depth $h$ below the surface, with ullage pressure $p_u$ on top, works the same way, provided the surface drops slowly compared with the jet. At the surface the gauge pressure is $p_u$, the speed about zero and the height $h$; in the jet the gauge pressure is zero, the speed $v$ and the height zero. Setting the two sums equal,
 
-$$p_u + \rho g h = \tfrac12\rho v^2 \quad\Longrightarrow\quad v = \sqrt{2\left(\frac{p_u}{\rho} + g h\right)}$$
+$$p_u + \rho g h = \tfrac12\rho v^2 \;\Longrightarrow\; v = \sqrt{2\left(\frac{p_u}{\rho} + g h\right)}$$
 
 With no ullage pressure this is $\sqrt{2gh}$, and I like that one: the jet leaves at the speed of a stone dropped from the height of the surface.
 
@@ -278,9 +278,9 @@ An injector orifice sprays LOX into a chamber whose pressure is $60\,\text{bar}$
 
 ---
 
-With $\Delta p = 6\times10^6\,\text{Pa}$, the ideal speed is $v = \sqrt{2\times6\times10^6/1141} = \sqrt{10{,}520} \approx 103\,\text{m/s}$.
+With $\Delta p = 6\times10^6\,\text{Pa}$, the ideal speed is $v = \sqrt{2\times6\times10^6/1{,}141} = \sqrt{10{,}520} \approx 103\,\text{m/s}$.
 
-More upstream pressure makes the jet faster, but only as $\sqrt{\Delta p}$. Speed isn't really why the drop is there, though. A bigger $\Delta p$ makes the injection *stiffer*: the chamber pressure always flickers a little, and if the drop is large those flickers are a small fraction of it and hardly change the flow. That steadies the combustion, and it's the main reason for having a pressure drop at all. A typical design rule puts it at 15–25% of the chamber pressure.
+More upstream pressure makes the jet faster, but only as $\sqrt{\Delta p}$. Speed isn't really why the drop is there, though. A bigger $\Delta p$ makes the injection *stiffer*: the chamber pressure always flickers a little, and if the drop is large those flickers are a small fraction of it and hardly change the flow. That steadies the combustion, and it's the main reason for having a pressure drop at all. A typical design rule puts it at 15–20% of the chamber pressure.
 
 The cost is pump power. The pump has to deliver the chamber pressure *plus* the injector drop *plus* the line losses, and its power grows with the pressure rise (see the [turbopumps and feed systems](lesson:turbopumps-feed) lesson). And real orifices pass less flow than the ideal, which engineers account for with a *discharge coefficient* $C_d \approx 0.6$–$0.8$. Writing $v_\text{eff} = C_d\sqrt{2\Delta p/\rho}$ is a loose way to put it; strictly, the coefficient applies to the mass flow.
 :::
@@ -288,7 +288,7 @@ The cost is pump power. The pump has to deliver the chamber pressure *plus* the 
 :::warning[When Bernoulli's equation fails]
 [[bernoulli-equation|Bernoulli's equation]] assumes steady, inviscid (frictionless), incompressible flow along a single streamline. It fails in three common situations:
 
-- **Viscous losses.** Real pipe flow loses total pressure to friction, roughly in proportion to $\rho v^2 L/d$ (the Darcy–Weisbach relation), and injectors and valves lose more. Bernoulli's equation gives the best case.
+- **Viscous losses.** Real pipe flow loses pressure to friction, roughly in proportion to $\rho v^2 L/d$ for a pipe of length $L$ and diameter $d$ (the Darcy–Weisbach relation), and injectors and valves lose more. Bernoulli's equation gives the best case.
 - **Compressible flow.** In gas flow near or above Mach 0.3 the density changes, and Bernoulli has to be replaced by an energy balance written with enthalpy. Compressible flow is developed in the Propulsion part, building on [the thermodynamics lessons](lesson:thermo-processes).
 - **Unsteady flow.** A valve closed suddenly produces a pressure surge (water hammer) that no steady-flow analysis predicts.
 :::
@@ -329,7 +329,7 @@ answerTex: \sqrt{2\left(\frac{p_u}{\rho} + g h\right)}
 solution: |
   Compare two points with Bernoulli's equation. At the surface the pressure is $p_u$, the speed is about zero and the height is $h$ above the outlet. In the jet the pressure is 0 gauge, the speed is $v$ and the height is 0. Setting the two sums equal and solving for $v$:
 
-  $$p_u + \rho g h = \tfrac12\rho v^2 \quad\Rightarrow\quad v = \sqrt{2\left(\frac{p_u}{\rho} + gh\right)}$$
+  $$p_u + \rho g h = \tfrac12\rho v^2 \;\Rightarrow\; v = \sqrt{2\left(\frac{p_u}{\rho} + gh\right)}$$
 ```
 
 ```problem
@@ -346,20 +346,20 @@ derived:
   mi: mdot / N
   dp: (mi / (cd * A)) ^ 2 / (2 * rho) / 1e5
 prompt: |
-  An engine's oxidizer injector must pass ${{mdot}}\,\text{kg/s}$ of LOX ($\rho = 1141\,\text{kg/m}^3$) through ${{N}}$ identical round orifices, each ${{d}}\,\text{mm}$ in diameter, with $C_d = {{cd}}$. Using $\dot m_i = C_d\,\rho A\sqrt{2\Delta p/\rho}$ for each orifice, what pressure drop is needed, in bar?
+  An engine's oxidizer injector must pass ${{mdot}}\,\text{kg/s}$ of LOX ($\rho = 1{,}141\,\text{kg/m}^3$) through ${{N}}$ identical round orifices, each ${{d}}\,\text{mm}$ in diameter, with $C_d = {{cd}}$. Using $\dot m_i = C_d\,\rho A\sqrt{2\Delta p/\rho}$ for each orifice, what pressure drop is needed, in bar?
 answer: dp
 unit: bar
 hints:
   - Divide the total flow by the number of orifices first.
   - Bring the $\rho$ inside the square root, so the formula reads $\dot m_i = C_d A\sqrt{2\rho\,\Delta p}$, then solve it for $\Delta p$.
 solution: |
-  The orifices share the flow equally, so each one carries $\dot m_i = {{mdot}}/{{N}} = {{mi:5}}\,\text{kg/s}$. Each has an area $A = \pi({{d}}\times10^{-3})^2/4 = {{A:6}}\,\text{m}^2$.
+  The orifices share the flow equally, so each one carries $\dot m_i = {{mdot}}/{{N}} = {{mi}}\,\text{kg/s}$. Each has an area $A = \pi({{d}}\times10^{-3})^2/4 = {{A:5}}\,\text{m}^2$.
 
   Now solve $\dot m_i = C_d A\sqrt{2\rho\,\Delta p}$ for the drop: divide by $C_d A$, square both sides, and divide by $2\rho$:
 
-  $$\Delta p = \frac{1}{2\rho}\left(\frac{\dot m_i}{C_d A}\right)^2 = \frac{1}{2(1141)}\left(\frac{ {{mi:5}} }{ ({{cd}})({{A:6}}) }\right)^2 = {{dp:3}}\times10^5\,\text{Pa} = {{dp:3}}\,\text{bar}$$
+  $$\Delta p = \frac{1}{2\rho}\left(\frac{\dot m_i}{C_d A}\right)^2 = \frac{1}{2(1{,}141)}\left(\frac{ {{mi}} }{ ({{cd}})({{A:5}}) }\right)^2 \approx {{dp:3}}\times10^5\,\text{Pa} = {{dp:3}}\,\text{bar}$$
 
-  If that comes out high compared with 15–25% of the chamber pressure, the designer adds orifices or makes them bigger. Both work strongly, because $\Delta p \propto 1/(N d^2)^2$.
+  If that comes out high compared with 15–20% of the chamber pressure, the designer adds orifices or makes them bigger. Both work strongly, because $\Delta p \propto 1/(N d^2)^2$.
 ```
 
 ```problem
@@ -373,7 +373,7 @@ rubric:
   - Viscous losses in feed lines, valves and injectors make the real pressure drop larger or the flow smaller (discharge coefficient below 1)
   - Gas flow in a nozzle is compressible, and unsteady events such as valve closure produce surges
 solution: |
-  The equation assumes steady, frictionless, incompressible flow along a streamline. In a rocket it overestimates the speed through injectors, valves and long feed lines, because friction turns some of the pressure into heat, which is why the discharge coefficient is below one. It fails entirely for the hot gas in the chamber and nozzle, which expands and accelerates to Mach numbers where its density changes by large factors. And it can't handle a valve closing quickly, which sends a pressure surge back up the line.
+  The equation assumes steady, frictionless, incompressible flow along a streamline. In a rocket it overestimates the speed through injectors, valves and long feed lines, because friction turns some of the pressure into heat, which is part of the reason the discharge coefficient is below one (the jet also narrows as it leaves the hole). It fails entirely for the hot gas in the chamber and nozzle, which expands and accelerates to Mach numbers where its density changes by large factors. And it can't handle a valve closing quickly, which sends a pressure surge back up the line.
 ```
 
 :::recap

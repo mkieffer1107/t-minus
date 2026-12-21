@@ -420,7 +420,7 @@ Use `numeric` for most problems, `expression` when the *form* of the result is t
 
 | Write | Get |
 |---|---|
-| `{{x}}` | 4 significant figures; integers exact; thousands separators; scientific notation when very large or small |
+| `{{x}}` | 4 significant figures; integers exact; a comma for the thousands from 1,000 up, as in prose (every spec below does this); scientific notation when very large or small |
 | `{{x:3}}` | 3 significant figures |
 | `{{x:.2f}}` | fixed, 2 decimals |
 | `{{x:e2}}` | scientific, 2 decimals |
@@ -667,9 +667,14 @@ Use these everywhere so the course reads as one book.
 | Initial / final mass, propellant, mass flow | $m_0$, $m_f$, $m_p$, $\dot m$ | mass ratio is always $m_0/m_f > 1$ |
 | Velocity change | $\Delta v$ | |
 | Gravitational parameter | $\mu = GM$ | |
-| Radius from the centre / altitude | $r$ / $h$ | in the Orbits part altitude is $z$ because $h$ is specific angular momentum |
+| Radius from the center / altitude | $r$ / $h$ | in the Orbits part altitude is $z$ because $h$ is specific angular momentum; a vertical coordinate in a 2-D frame (the labs) may also be $z$ |
+| Latitude | $\phi$ | not $\varphi$, which is a phase or a bank angle |
 | Dynamic pressure, density, pressure | $q$, $\rho$, $p$ | |
 | Mach number, heat-capacity ratio | $M$, $\gamma$ | flight-path angle is also $\gamma$; say which |
+| Molar mass | $\mathcal{M}$ | $M$ is the Mach number; only the Mechanics part, before Mach appears, writes $M$ |
+| Structural coefficient, nozzle expansion ratio | $\varepsilon$ | two standard uses of one letter, in different lessons; emissivity, strain and specific orbital energy are also $\varepsilon$ in their own parts |
+| Launch azimuth | $A_z$ (Flight), $\beta$ (Orbits) | in the Flight part $\beta$ is the ballistic coefficient |
+| System noise temperature, Boltzmann's constant | $T_{\text{sys}}$, $k_B$ | the Comms part writes $k$, as link engineers do |
 | Pitch, angle of attack, gimbal angle | $\theta$, $\alpha$, $\delta$ | |
 | Angular velocity, moment of inertia | $\omega$, $I$ | |
 | Imaginary unit | $j$ | engineering convention; $i$ is current |
@@ -679,20 +684,20 @@ Use these everywhere so the course reads as one book.
 
 **Numbers to reuse**
 
-- Δv to low Earth orbit: **≈ 9.4 km/s** including losses. LEO reference orbit: 400 km circular, 7.67 km/s, 92.6 min (with the equatorial radius 6,378 km; the mean radius 6,371 km gives 92.4 min — the Orbits part uses 6,378 km for orbit geometry, and the vis-viva lesson explains the difference). GEO radius 42,164 km.
-- Earth: $\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, $R = 6371\,\text{km}$ (mean; equatorial 6378 km). Mars: $\mu = 4.283\times10^{13}$, $R = 3390\,\text{km}$, surface $g = 3.71$. Moon: $\mu = 4.905\times10^{12}$, $R = 1737\,\text{km}$.
+- Δv to low Earth orbit: **≈ 9.4 km/s** including losses. LEO reference orbit: 400 km circular, 7.67 km/s, 92.6 min (with the equatorial radius 6,378 km; the mean radius 6,371 km gives 92.4 min; Orbits lessons 01 to 05 and 15 and the sandbox lab use the mean radius, 06 to 14 use 6,378 km, where orbital-maneuvers says so, and the vis-viva lesson explains the difference). GEO radius 42,164 km.
+- Earth: $\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, $R = 6371\,\text{km}$ (mean; equatorial 6378 km). Mars: $\mu = 4.283\times10^{13}$, $R = 3390\,\text{km}$, surface $g = 3.71$. Moon: $\mu = 4.903\times10^{12}$, $R = 1737\,\text{km}$.
 - Earth→Mars Hohmann: $v_\infty \approx 2.94\,\text{km/s}$ at Earth, trans-Mars injection from 400 km LEO ≈ 3.6 km/s, transit ≈ 259 days, windows every 26 months.
 
 **Other vehicles and engines, for variety** — widely quoted round figures, good to a few percent; say "about", and check a primary source before building an argument on any one of them.
 
 | Vehicle | Lift-off mass | Lift-off thrust | Payload | Notes |
 |---|---|---|---|---|
-| Saturn V | ≈ 2,970 t | ≈ 35 MN (5 × F-1) | ≈ 118 t to LEO, ≈ 45 t to the Moon | three stages; S-IC kerosene, S-II and S-IVB hydrogen |
+| Saturn V | ≈ 2,970 t | ≈ 34 MN (5 × F-1) | ≈ 118 t to LEO, ≈ 45 t to the Moon | three stages; S-IC kerosene, S-II and S-IVB hydrogen |
 | Space Shuttle | ≈ 2,030 t | ≈ 30 MN (2 solid boosters ≈ 12.5 MN each + 3 × RS-25) | ≈ 24 t to LEO | orbiter ≈ 78 t dry; boosters gave most of the lift-off thrust |
 | Atlas V 401 | ≈ 334 t | ≈ 3.8 MN (1 × RD-180) | ≈ 9.8 t to LEO, ≈ 4.7 t to GTO | Centaur upper stage with one RL10 |
-| Ariane 5 ECA | ≈ 780 t | ≈ 15 MN (2 solid boosters + Vulcain 2) | ≈ 10 t to GTO | hydrogen core, cryogenic upper stage |
+| Ariane 5 ECA | ≈ 780 t | ≈ 14 MN (2 solid boosters + Vulcain 2) | ≈ 10 t to GTO | hydrogen core, cryogenic upper stage |
 | Soyuz 2 | ≈ 312 t | ≈ 4.1 MN (4 boosters + core) | ≈ 7 t to LEO | kerosene; the core and boosters all light on the pad |
-| Electron | ≈ 13 t | ≈ 0.22 MN (9 × Rutherford) | ≈ 0.3 t to LEO | carbon-composite structure, electric pumps |
+| Electron | ≈ 13 t | ≈ 0.19 MN (9 × Rutherford; 0.22 MN at its peak) | ≈ 0.3 t to LEO | carbon-composite structure, electric pumps |
 
 | Engine | Propellants, cycle | Thrust | $I_{sp}$ |
 |---|---|---|---|
@@ -717,7 +722,7 @@ Use these everywhere so the course reads as one book.
 
 Liftoff mass ≈ 549 t, height 70 m, diameter 3.66 m. Payload to LEO ≈ 22.8 t expendable, ≈ 17.5 t with a droneship landing. Merlin 1D: 845 kN sea level, 914 kN vacuum, throttles to ≈ 40%. A landing first stage is ≈ 28 t.
 
-**Starship, approximate and still changing** — say so whenever you use it. Super Heavy: ≈ 3,400 t propellant, ≈ 200–275 t dry, 33 Raptors at ≈ 2,300 kN each (≈ 75,000 kN). Ship: ≈ 1,200–1,500 t propellant, ≈ 100–130 t dry, 3 sea-level + 3 vacuum Raptors. Stack ≈ 5,000 t, ≈ 121 m tall, 9 m diameter. (These are the course's working figures, close to the first version of 2023–24; the third version, flown from May 2026, is ≈ 124 m tall with ≈ 3,650 t and ≈ 1,600 t of propellant. Say which you mean.) Raptor $I_{sp}$ ≈ 327 s sea level, ≈ 350 s vacuum (≈ 380 s for the vacuum variant); chamber pressure ≈ 300 bar; methane/oxygen at O/F ≈ 3.6.
+**Starship, approximate and still changing** — say so whenever you use it. Super Heavy: ≈ 3,400 t propellant, ≈ 200–275 t dry, 33 Raptors at ≈ 2,300 kN each (≈ 75,000 kN). Ship: ≈ 1,200–1,500 t propellant (1,200 t on the first version, 1,500 t on the second, flown in 2025), ≈ 100–130 t dry, 3 sea-level + 3 vacuum Raptors. Stack ≈ 5,000 t, ≈ 121 m tall, 9 m diameter. (These are the course's working figures, close to the first version of 2023–24; the third version, flown from May 2026, is ≈ 124 m tall with ≈ 3,650 t and ≈ 1,600 t of propellant. Say which you mean.) Raptor $I_{sp}$ ≈ 327 s sea level, ≈ 350 s vacuum (≈ 380 s for the vacuum variant); chamber pressure ≈ 300 bar; methane/oxygen at O/F ≈ 3.6.
 
 **The test rocket: the book's fictional example vehicle** for control, landing and attitude problems. Single gimbaled engine. Readers see only "the test rocket": the older name "Hopper H-1" survives in ids, file names and code, which never change, and must not appear in anything a reader sees.
 
@@ -730,6 +735,7 @@ Liftoff mass ≈ 549 t, height 70 m, diameter 3.66 m. Payload to LEO ≈ 22.8 t 
 | Pitch moment of inertia | ≈ 9,000 kg·m² (mid-flight) |
 | Gimbal-to-CG lever arm | 3.0 m |
 | Gimbal limit, actuator bandwidth | ±8°, ≈ 10 Hz |
+| Control loop | 100 Hz; 15 ms of delay in the lessons (the TVC lab's simulator uses 20 ms, one 50 Hz sample, and says so) |
 
 ## 10. Checking your work
 

@@ -35,7 +35,7 @@ It's the same cell and the same 3.7 V both times, so the voltage on its own can'
 
 Start with a wire that has charge moving along it, and pick a spot. The [[electric-current|current]] is how much charge goes past that spot each second, $I = dq/dt$. One ampere is one coulomb per second, and since an electron carries so little charge, that's about $6.24\times10^{18}$ electrons every second.
 
-One thing about current is worth settling right away. Along a single path with no branches, the current is the *same* everywhere. Charge doesn't pile up anywhere in a wire, so whatever goes in at one end each second has to come out at the other. It isn't used up on the way round, either. What does get used up is energy, and that's the job of the second quantity.
+One thing about current is worth settling right away. Along a single path with no branches, the current is the *same* everywhere. Charge doesn't pile up anywhere in a wire, so whatever goes in at one end each second has to come out at the other. It isn't used up on the way around, either. What does get used up is energy, and that's the job of the second quantity.
 
 [[voltage|Voltage]] is energy per unit of charge. To move a charge $q$ from a point B to a point A against a potential difference $V_{AB}$ you have to do [work](lesson:work-energy) $qV_{AB}$ on it, and if it goes the other way you get that much back. So one volt is one joule per coulomb. A 9 V battery hands 9 J to every coulomb that passes through it, and the circuit takes those 9 J back out, as heat or light or motion, before the coulomb gets home.
 
@@ -49,7 +49,7 @@ Notice that the definition of voltage had two points in it, A and B. A voltage i
 So "the wire is at 10,000 V" is shorthand. It means 10,000 V relative to some agreed reference point, and engineers call that reference ground.
 :::
 
-In a circuit we do the same thing on purpose. We pick one node, call it 0 V, and quote every other voltage relative to it. That node is the [[ground-reference]], drawn as ⏚. In a battery circuit it's usually the negative terminal. On a rocket it's the common return conductor that every avionics box shares, which may or may not be tied to the vehicle's structure, and it doesn't have to be connected to the earth at all. So when a schematic says a node is "at 5 V", read it as $V_{\text{node}} - V_{\text{ground}} = 5\,\text{V}$.
+In a circuit we do the same thing on purpose. We pick one node (a point where wires join), call it 0 V, and quote every other voltage relative to it. That node is the [[ground-reference]], drawn as ⏚. In a battery circuit it's usually the negative terminal. On a rocket it's the common return conductor that every avionics box shares, which may or may not be tied to the vehicle's structure, and it doesn't have to be connected to the earth at all. So when a schematic says a node is "at 5 V", read it as $V_{\text{node}} - V_{\text{ground}} = 5\,\text{V}$.
 
 Now, what is the voltage actually pushing on? You might picture the battery shoving electrons out of one terminal and down the wire to the lamp, and that isn't what happens. The battery's chemistry piles a little extra charge on one terminal and takes some away from the other. That charge, along with a thin layer of surface charge that spreads along the wires the moment they're connected, sets up an electric field inside every conductor in the loop, and the field pushes on the free electrons that are already sitting there. No electron has to make the trip from the battery to the lamp for the lamp to light. The electrons in the filament are pushed by the field in the filament. And the voltage between two points is the work that field does on each coulomb it carries from one point to the other.
 
@@ -100,7 +100,7 @@ Turned around, $I = V/R$, it answers the engineer's first question. You know the
 
 ::widget{name="circuit-lab" circuit="battery-resistor"}
 
-The simulator opens with a 9 V battery, B1, across a 1 kΩ resistor, R1. The read-outs show 9 V across R1 and 9 mA through it, which is $9/1000$ of an ampere as it should be, and the moving dots stand for the current. Drag the **Resistance** slider and watch the dots slow down as $R$ goes up. If you hover over R1 you'll see its voltage, current and power together. Then try to make exactly 1 mA flow. You can keep the 9 V and hunt for the resistance, or you can change the battery.
+The simulator opens with a 9 V battery, B1, across a 1 kΩ resistor, R1. The readouts show 9 V across R1 and 9 mA through it, which is $9/1{,}000$ of an ampere as it should be, and the moving dots stand for the current. Drag the **Resistance** slider and watch the dots slow down as $R$ goes up. If you hover over R1, or tap it on a phone, you'll see its voltage, current and power together. Then try to make exactly 1 mA flow. You can keep the 9 V and hunt for the resistance, or you can change the battery.
 
 ```problem
 id: ohms-current
@@ -119,7 +119,7 @@ prompts:
     A ${{R}}\,\Omega$ resistor has ${{V}}\,\text{V}$ across it. How many milliamps does it carry?
 answer: ImA
 unit: mA
-hint: Ohm's law gives the current as $I = V/R$, in amperes. Multiply by 1000 to get milliamps.
+hint: Ohm's law gives the current as $I = V/R$, in amperes. Multiply by 1,000 to get milliamps.
 solution: |
   We know the voltage and the resistance, so Ohm's law gives the current directly:
 
@@ -181,7 +181,7 @@ That last choice tells you something about the status of [[ohms-law]]. Conservat
 
 The drift picture says why each of them fails. We needed $n$ and $\mu$ to stay constant. In a hot filament the lattice vibrates harder and the collisions come more often, so $\mu$ falls as the current rises. In an LED the number of carriers able to cross the junction is itself set by the voltage, so $n$ isn't a constant. Engineers still write $R = V/I$ for parts like these at one operating point, but the number holds only there and it changes as soon as anything else does.
 
-If you worked through [the thermal circuits lesson](lesson:thermal-circuits), you've used this mathematics already. There it was $\Delta T = \dot Q R_{\text{th}}$, with the temperature difference playing the voltage and the heat flow playing the current.
+If you worked through [the thermal circuits lesson](lesson:thermal-circuits), you've used this mathematics already. There it was $\Delta T = \dot Q R_{th}$, with the temperature difference playing the voltage and the heat flow playing the current.
 
 ## Power and heat
 
@@ -221,7 +221,7 @@ Where does it go? The same current runs through both resistances, so by $P = I^2
 And your fingers? Skin has a resistance of many thousands of ohms, so the same 3.7 V drives almost no current through it.
 :::
 
-A LiPo pack has one more number printed on it, its capacity in milliamp-hours (mAh). A current multiplied by a time is a charge, so the capacity is the charge the pack can deliver from full to empty: $1\,\text{mAh} = 10^{-3}\,\text{A} \times 3600\,\text{s} = 3.6\,\text{C}$. Divide it by the current a load draws and you have how long the pack can run that load.
+A LiPo pack has one more number printed on it, its capacity in milliamp-hours (mAh). A current multiplied by a time is a charge, so the capacity is the charge the pack can deliver from full to empty: $1\,\text{mAh} = 10^{-3}\,\text{A} \times 3{,}600\,\text{s} = 3.6\,\text{C}$. Divide it by the current a load draws and you have how long the pack can run that load.
 
 ```problem
 id: power-forms
@@ -264,7 +264,7 @@ solution: |
 
   $$P = \frac{V^2}{R} = \frac{ ({{V}}\,\text{V})^2 }{ {{R}}\,\Omega } = {{PmW:3}}\,\text{mW}$$
 
-  The rule asks for a rating of at least twice that, which is ${{P2mW:3}}\,\text{mW}$. The smallest standard rating that covers it is **${{rating}}\,\text{W}$**.
+  The rule asks for a rating of at least twice that, which is about ${{P2mW:3}}\,\text{mW}$. The smallest standard rating that covers it is **${{rating}}\,\text{W}$**.
 ```
 
 ```problem
@@ -281,7 +281,7 @@ derived:
   I: V / Rt
   P: V * I
 prompt: |
-  A LiPo pack of ${{cells}}$ cells in series (3.7 V each) has an internal resistance of ${{rc}}\,\text{m}\Omega$ per cell. A dropped tool shorts its terminals with ${{rw}}\,\text{m}\Omega$. Estimate the current, in amps.
+  A ${{cells}}\text{S}$ LiPo pack (the number says how many 3.7 V cells it has in series) has an internal resistance of ${{rc}}\,\text{m}\Omega$ per cell. A dropped tool shorts its terminals with ${{rw}}\,\text{m}\Omega$. Estimate the current, in amps.
 answer: I
 unit: A
 hints:
@@ -292,7 +292,7 @@ solution: |
 
   $$I = \frac{ {{V}} }{ {{Rt:3}} } = {{I:3}}\,\text{A}$$
 
-  That's $P = VI \approx {{P:3}}\,\text{W}$, and the share that falls on the cells' own resistance is heat inside the pack. A real pack would deliver somewhat less, because the cell voltage collapses at currents like these, but it doesn't change the conclusion. The pack needs a fuse.
+  That's $P = VI \approx {{P:2}}\,\text{W}$, and the share that falls on the cells' own resistance is heat inside the pack. A real pack would deliver somewhat less, because the cell voltage collapses at currents like these, but it doesn't change the conclusion. The pack needs a fuse.
 ```
 
 ```problem
@@ -309,20 +309,20 @@ derived:
   P: V * I
   t: cap / 1000 / I * 60
 prompt: |
-  A ${{cells}}\text{S}$ LiPo pack (${{V}}\,\text{V}$ nominal) rated at ${{cap}}\,\text{mAh}$ powers a ${{R}}\,\Omega$ heater that keeps a battery bay warm on the pad. Treating the pack voltage as constant, for how many minutes can it run the heater?
+  A ${{cells}}\text{S}$ LiPo pack (${{cells}}$ cells in series, ${{V}}\,\text{V}$ nominal) rated at ${{cap}}\,\text{mAh}$ powers a ${{R}}\,\Omega$ heater that keeps a battery bay warm on the pad. Treating the pack voltage as constant, for how many minutes can it run the heater?
 answer: t
 unit: min
 hints:
   - A milliamp-hour is a quantity of *charge*. How many coulombs is ${{cap}}\,\text{mAh}$?
   - The time is the charge divided by the current.
 solution: |
-  Start with the current the heater draws, $I = V/R = {{V}}/{{R}} = {{I:3}}\,\text{A}$. While it's on, the heater dissipates $P = VI = {{P:3}}\,\text{W}$.
+  Start with the current the heater draws, $I = V/R = {{V}}/{{R}} = {{I:4}}\,\text{A}$. While it's on, the heater dissipates $P = V^2/R = {{P:3}}\,\text{W}$.
 
-  Now the capacity. A milliamp-hour is a current multiplied by a time, so it's a charge: ${{cap}}\,\text{mAh} = {{cap}} \times 10^{-3}\,\text{A} \times 3600\,\text{s} = {{Q}}\,\text{C}$.
+  Now the capacity. A milliamp-hour is a current multiplied by a time, so it's a charge: ${{cap}}\,\text{mAh} = {{cap}} \times 10^{-3}\,\text{A} \times 3{,}600\,\text{s} = {{Q}}\,\text{C}$.
 
-  The heater takes ${{I:3}}$ of those coulombs every second, so the pack lasts
+  The heater takes ${{I:4}}$ of those coulombs every second, so the pack lasts
 
-  $$t = \frac{Q}{I} = \frac{ {{Q}}\,\text{C} }{ {{I:3}}\,\text{A} }$$
+  $$t = \frac{Q}{I} = \frac{ {{Q}}\,\text{C} }{ {{I:4}}\,\text{A} }$$
 
   The coulombs cancel against the coulombs per second and leave seconds. Divide by 60 to turn them into minutes, and the pack runs the heater for about ${{t:3}}\,\text{min}$.
 
@@ -337,11 +337,11 @@ The last of the engineer's questions is which part to buy, and two bits of notat
 |:--|:--:|:--:|:--:|:--:|:--:|
 | Factor | $10^3$ | $10^6$ | $10^{-3}$ | $10^{-6}$ | $10^{-9}$ |
 
-Schematics often put the prefix where the decimal point would go, so `4k7` means $4.7\,\text{k}\Omega$ and `R47` means $0.47\,\Omega$.
+Schematics often put the prefix where the decimal point would go, or an R if there's no prefix, so `4k7` means $4.7\,\text{k}\Omega$ and `R47` means $0.47\,\Omega$.
 
 Now suppose your calculation says you need $1{,}234\,\Omega$. You can't buy that. Resistors are made in a fixed list of values called the [[e-series]], which divide each decade into equal steps on a *logarithmic* scale, so that the gap between one value and the next is always the same percentage. The E12 series has twelve values per decade, and was originally made at 10% tolerance:
 
-$$10,\ 12,\ 15,\ 18,\ 22,\ 27,\ 33,\ 39,\ 47,\ 56,\ 68,\ 82$$
+$$10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82$$
 
 Each one is about $10^{1/12} \approx 1.21$ times the one before, and the list repeats in every decade: 100, 120, 150 and so on. E24 adds a value between each pair (11, 13, 16, 20, …) for 5% parts. A kit usually holds E12 or E24 values from $10\,\Omega$ to $1\,\text{M}\Omega$.
 
@@ -384,7 +384,7 @@ solution: |
 
   $$R_{\min} = \frac{V}{I_{\max}} = \frac{ {{V}} }{ {{ImA}} \times 10^{-3} } = {{Rmin:4}}\,\Omega$$
 
-  You can't buy that value. Rounding *down* would let the current go over the limit, so we take the next E12 value up, which is **${{Rbuy}}\,\Omega$**. The current is then ${{V}}\,\text{V}/{{Rbuy}}\,\Omega = {{Iact:3}}\,\text{mA}$, safely under ${{ImA}}\,\text{mA}$.
+  You can't buy that value. Rounding *down* would let the current go over the limit, so we take the next E12 value up, which is **${{Rbuy}}\,\Omega$**. The current is then ${{V}}\,\text{V}/{{Rbuy}}\,\Omega = {{Iact:4}}\,\text{mA}$, which is under the ${{ImA}}\,\text{mA}$ limit.
 ```
 
 :::recap

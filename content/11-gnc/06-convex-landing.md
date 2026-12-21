@@ -38,11 +38,11 @@ Lars Blackmore, a co-author in that line of work, went on to lead the Falcon 9 l
 
 [Polynomial guidance](lesson:landing-guidance) picked a time-to-go, worked out the acceleration that would bring the vehicle to the pad at rest in exactly that time, and only then checked whether the engine could produce it. Let's turn the question around and ask which of all the trajectories the vehicle can really fly uses the least propellant.
 
-The propellant is the cost, and an engine burns it at a rate set by its thrust. The [[effective-exhaust-velocity|exhaust velocity]] is defined so that thrust is mass flow times exhaust velocity, $F = \dot m\,v_e$, so a thrust of magnitude $\lVert\mathbf T\rVert$ newtons uses up $\lVert\mathbf T\rVert/v_e$ kilograms a second, and the whole landing uses $\int\lVert\mathbf T\rVert/v_e\,dt$. Since $v_e$ is a constant of the engine, dividing by it can't change which trajectory is cheapest, so we drop it and minimize $\int\lVert\mathbf T\rVert\,dt$.
+The propellant is the cost, and an engine burns it at a rate set by its thrust. The [[effective-exhaust-velocity|exhaust velocity]] is defined so that thrust is mass flow times exhaust velocity, $F = \dot m\,v_e$. In this lesson I'll write the thrust vector as $\mathbf T$, the way the papers on this method do, so its size $\lVert\mathbf T\rVert$ is the $F$ of the other lessons. A thrust of $\lVert\mathbf T\rVert$ newtons uses up $\lVert\mathbf T\rVert/v_e$ kilograms a second, and the whole landing uses $\int\lVert\mathbf T\rVert/v_e\,dt$. Since $v_e$ is a constant of the engine, dividing by it can't change which trajectory is cheapest, so we drop it and minimize $\int\lVert\mathbf T\rVert\,dt$.
 
 The vehicle obeys Newton's second law with gravity, $\ddot{\mathbf r} = \mathbf T/m + \mathbf g$, and its mass goes down at the rate we just found, $\dot m = -\lVert\mathbf T\rVert/v_e$.
 
-The limits are the list from the end of [the last lesson](lesson:landing-guidance), each written now as an inequality on the thrust vector. The engine's [[throttle-range|throttle range]] keeps the size of the thrust between a minimum $\rho_1$ and a maximum $\rho_2$. The thrust mustn't tilt more than $\theta_{max}$ from vertical. Its upward component is $\hat{\mathbf z}\cdot\mathbf T = \lVert\mathbf T\rVert\cos\theta$, with $\hat{\mathbf z}$ the unit vector pointing up, so requiring that to be at least $\lVert\mathbf T\rVert\cos\theta_{max}$ is the same as requiring $\theta \le \theta_{max}$. The vehicle must stay inside the [[glideslope-constraint|glideslope]] cone, its altitude at least $\tan\gamma_{gs}$ times its horizontal distance from the pad. And at the final time $t_f$ it must be at the pad, which we put at the origin, with zero velocity. All together:
+The limits are the list from the end of [the last lesson](lesson:landing-guidance), written now as conditions on the thrust vector and on the path. The engine's [[throttle-range|throttle range]] keeps the size of the thrust between a minimum $\rho_1$ and a maximum $\rho_2$. The thrust mustn't tilt more than $\theta_{max}$ from vertical. Its upward component is $\hat{\mathbf z}\cdot\mathbf T = \lVert\mathbf T\rVert\cos\theta$, with $\hat{\mathbf z}$ the unit vector pointing up, so requiring that to be at least $\lVert\mathbf T\rVert\cos\theta_{max}$ is the same as requiring $\theta \le \theta_{max}$. The vehicle must stay inside the [[glideslope-constraint|glideslope]] cone, its altitude at least $\tan\gamma_{gs}$ times its horizontal distance from the pad. And at the final time $t_f$ it must be at the pad, which we put at the origin, with zero velocity. All together:
 
 $$
 \begin{aligned}
@@ -56,7 +56,7 @@ $$
 
 What we're solving for is a whole function, the thrust history $\mathbf T(t)$ from now to touchdown, and choosing a function to make a cost as small as possible is an [[optimal-control]] problem. A computer can't search over every function, so we chop the burn into $N$ short intervals, typically a few dozen to a hundred, and make the thrust in each one a separate unknown. Three components of thrust per interval comes to a few hundred unknowns, an ordinary [[constraint|constrained]] optimization of the kind in [the optimization lesson](lesson:optimization), only bigger. The final time $t_f$ is handled by a search from outside: solve for several values of $t_f$ and keep the cheapest.
 
-That's the real difference from polynomial guidance. The limits are part of the problem from the start, so whatever the solver hands back already satisfies them, and nothing needs clipping afterward.
+The real difference from polynomial guidance is that the limits are part of the problem from the start, so whatever the solver hands back already satisfies them, and nothing needs clipping afterward.
 
 ## Why the optimum is bang-bang
 
@@ -85,11 +85,11 @@ Why nothing in between? On minimum thrust the vehicle gains speed toward the gro
 A control that only ever sits at one of its limits is called [[bang-bang-control|bang-bang]], and the landing isn't a special case. When the cost and the dynamics are both linear in the thrust magnitude, the optimizer is doing the same small thing at every instant: choosing a number between $\rho_1$ and $\rho_2$ to make a straight-line function of it as small as possible. A straight line on an interval is lowest at one end. Which end can change as the flight goes on, and that's a switch. Pontryagin's principle, the central result of optimal control, makes this precise and lets us count the switches.
 
 :::derivation[Where max–min–max comes from]
-I'll hold the mass constant to keep the algebra short. Pontryagin's principle works much like the [[lagrange-multiplier|Lagrange multipliers]] of the optimization lesson, except that the constraints are now equations of motion that hold at every instant, so each gets a multiplier that varies with time, called a costate: $\boldsymbol\lambda_r(t)$ for $\dot{\mathbf r} = \mathbf v$ and $\boldsymbol\lambda_v(t)$ for $\dot{\mathbf v} = \mathbf T/m + \mathbf g$. The rate at which cost piles up, plus each costate times the rate of change of its state, makes the Hamiltonian,
+I'll hold the mass constant to keep the algebra short. Pontryagin's principle works much like the [[lagrange-multiplier|Lagrange multipliers]] of the optimization lesson, except that the constraints are now equations of motion that hold at every instant, so each gets a multiplier that varies with time, a costate, like the prices in [ascent guidance](lesson:ascent-guidance): $\boldsymbol\lambda_r(t)$ for $\dot{\mathbf r} = \mathbf v$ and $\boldsymbol\lambda_v(t)$ for $\dot{\mathbf v} = \mathbf T/m + \mathbf g$. The rate at which cost piles up, plus each costate times the rate of change of its state, makes the Hamiltonian,
 
 $$H = \lVert\mathbf{T}\rVert + \boldsymbol\lambda_r\cdot\mathbf{v} + \boldsymbol\lambda_v\cdot(\mathbf{T}/m + \mathbf{g})$$
 
-and the principle says two things: the optimal $\mathbf{T}$ minimizes $H$ at each instant, and each costate changes at minus the derivative of $H$ with respect to its own state.
+and the principle says two things: the optimal $\mathbf{T}$ minimizes $H$ at each instant (in the ascent it maximized $H$, because there we counted worth and here we count cost), and each costate changes at minus the derivative of $H$ with respect to its own state.
 
 The costates come first. $H$ doesn't contain $\mathbf r$, so $\dot{\boldsymbol\lambda}_r = -\partial H/\partial\mathbf{r} = 0$ and $\boldsymbol\lambda_r$ is constant. $H$ contains $\mathbf v$ only in $\boldsymbol\lambda_r\cdot\mathbf v$, so $\dot{\boldsymbol\lambda}_v = -\partial H/\partial\mathbf{v} = -\boldsymbol\lambda_r$, also constant, which makes $\boldsymbol\lambda_v(t) = \boldsymbol\lambda_v(0) - \boldsymbol\lambda_r\,t$ a **linear function of time**.
 
@@ -111,16 +111,16 @@ level: 1
 quick: true
 prompts:
   - |
-    A vertical landing burn starts at descent speed `v0` and lasts a time `t`, ending at rest. Ignoring drag, how much $\Delta v$ (the total $\int F/m\,dt$) does the engine deliver? Use `g` for gravity.
+    A vertical landing burn starts at descent speed `v0` and lasts a time `t`, ending at rest. Ignoring drag, how much $\Delta v$ (the integral of thrust over mass, $\int \lVert\mathbf T\rVert/m\,dt$) does the engine deliver? Use `g` for gravity.
   - |
     Write the $\Delta v$ an engine must deliver to stop a vehicle falling at `v0` if the burn lasts a time `t` (vertical, no drag, gravity `g`).
 vars: {v0: [10, 300], t: [5, 40], g: [1, 10]}
 answer: v0 + g*t
 answerTex: v_0 + g\,t
 solution: |
-  Take up as positive, so the vehicle starts at velocity $-v_0$ and ends at $0$. Along the vertical, $\dot v = F/m - g$. Integrate both sides over the burn: the left gives the change in velocity, and the right gives what the engine delivered minus what gravity took away in the time $t$,
+  Take up as positive, so the vehicle starts at velocity $-v_0$ and ends at $0$. Along the vertical, with the thrust $\lVert\mathbf T\rVert$ pointing up, $\dot v = \lVert\mathbf T\rVert/m - g$. Integrate both sides over the burn: the left gives the change in velocity, and the right gives what the engine delivered minus what gravity took away in the time $t$,
 
-  $$0 - (-v_0) = \int F/m\,dt - g\,t \quad\Longrightarrow\quad \Delta v = v_0 + g\,t$$
+  $$0 - (-v_0) = \int \lVert\mathbf T\rVert/m\,dt - g\,t \quad\Longrightarrow\quad \Delta v = v_0 + g\,t$$
 
   You can't avoid the first term, since that speed has to go somewhere. The second is the gravity loss, and it's the reason fuel-optimal landings are short and hard.
 ```
@@ -131,14 +131,14 @@ The figure flies the test rocket both ways: the one-dimensional optimum, solved 
 
 ::widget{name="bang-bang-landing"}
 
-At the default settings, even the best $t_{go}$ that keeps polynomial guidance inside the throttle range costs about 17% more propellant than the optimum, and a comfortable-looking 20 s costs nearly 50% more.
+At the default descent speed, even the best $t_{go}$ that keeps polynomial guidance inside the throttle range costs about 17% more propellant than the optimum, and a comfortable-looking 20 s costs nearly 50% more.
 
 :::example[Min–max versus constant deceleration]
-The test rocket, the small single-engine vehicle that takes off and lands vertically and serves as the example vehicle of the control lessons, is 400 m up, descending at 30 m/s, with its engine lit. Take its mass as a constant $1{,}700\,\text{kg}$, its thrust as lying between $\rho_1 = 12\,\text{kN}$ and $\rho_2 = 30\,\text{kN}$, and $v_e = 250 \times 9.81 = 2{,}452\,\text{m/s}$. Find the fuel-optimal switch time and propellant, and compare them with a landing at constant deceleration.
+The test rocket, the small single-engine vehicle that takes off and lands vertically and serves as the example vehicle of the control lessons, is 400 m up, descending at 30 m/s, with its engine lit. Take its mass as a constant $1{,}700\,\text{kg}$, its thrust as lying between $\rho_1 = 12\,\text{kN}$ and $\rho_2 = 30\,\text{kN}$, and $v_e = 250 \times 9.81 \approx 2{,}452\,\text{m/s}$. Find the fuel-optimal switch time and propellant, and compare them with a landing at constant deceleration.
 
 ---
 
-The figure opens on this case, though it lets the mass fall as propellant burns, so its readouts differ a little. The gentle landing takes far longer, so we expect it to cost more. Let's see how much.
+The figure starts from this height and speed, though it lets the mass fall as propellant burns, so its readouts differ a little. The gentle landing takes far longer, so we expect it to cost more. Let's see how much.
 
 Each arc of the optimum has a constant acceleration. On minimum thrust the engine holds up less than the weight, so the vehicle still speeds up downward, at $a_1 = 9.81 - 12{,}000/1{,}700 = 2.75\,\text{m/s}^2$. On maximum thrust it slows at $a_2 = 30{,}000/1{,}700 - 9.81 = 7.84\,\text{m/s}^2$.
 
@@ -148,15 +148,15 @@ $$(30 + 2.75\,t_1)^2 = 2 \times 7.84 \times (400 - 30\,t_1 - 1.375\,t_1^2)$$
 
 Multiplied out, that's $900 + 165\,t_1 + 7.56\,t_1^2 = 6{,}272 - 470\,t_1 - 21.56\,t_1^2$. Gathering everything on one side gives, to three figures, the quadratic $29.1\,t_1^2 + 635\,t_1 - 5{,}370 = 0$, and its positive root is the one that makes sense for a time:
 
-$$t_1 = \frac{-635 + \sqrt{635^2 + 4 \times 29.1 \times 5{,}370}}{2 \times 29.1} = 6.5\,\text{s}$$
+$$t_1 = \frac{-635 + \sqrt{635^2 + 4 \times 29.1 \times 5{,}370}}{2 \times 29.1} = 6.51\,\text{s}$$
 
 From that come the speed at the switch and the braking time at full thrust:
 
-$$t_1 = 6.5\,\text{s}, \qquad v_1 = 47.9\,\text{m/s}, \qquad t_2 = v_1/a_2 = 6.1\,\text{s}$$
+$$v_1 = 30 + 2.75 \times 6.51 = 47.9\,\text{m/s}, \qquad t_2 = v_1/a_2 = 47.9/7.84 = 6.11\,\text{s}$$
 
-Thrust times time is impulse, and dividing it by $v_e$ gives kilograms, so the propellant is $(12{,}000 \times 6.5 + 30{,}000 \times 6.1)/2{,}452 \approx 107\,\text{kg}$ (with the times carried to one more figure).
+Thrust times time is impulse, and dividing it by $v_e$ gives kilograms, so the propellant is $(12{,}000 \times 6.51 + 30{,}000 \times 6.11)/2{,}452 \approx 107\,\text{kg}$.
 
-The gentle landing decelerates at $v^2/(2h) = 1.125\,\text{m/s}^2$, the zero-jerk case of polynomial guidance. Its average speed is half of 30 m/s, so it takes $2h/v = 26.7\,\text{s}$, at a thrust of $1{,}700 \times (9.81 + 1.125) = 18.6\,\text{kN}$ to supply the deceleration and hold up the weight. That uses $18{,}600 \times 26.7/2{,}452 \approx 202\,\text{kg}$.
+The gentle landing decelerates at $v^2/(2h) = 1.125\,\text{m/s}^2$, the zero-jerk case of polynomial guidance. Its average speed is half of 30 m/s, so it takes $2h/v = 26.7\,\text{s}$, at a thrust of $1{,}700 \times (9.81 + 1.125) = 18{,}590\,\text{N}$ to supply the deceleration and hold up the weight. That uses $18{,}590 \times 26.7/2{,}452 \approx 202\,\text{kg}$.
 
 So the gentle landing uses almost twice the propellant. Both landings remove the same 30 m/s, but the optimum flies for 12.6 s and pays about 124 m/s of gravity loss, while the gentle landing flies for 26.7 s and pays 262 m/s.
 :::
@@ -182,15 +182,15 @@ hints:
   - Work out the net downward acceleration on minimum thrust, $a_1$, and the net deceleration on full thrust, $a_2$.
   - At the switch, the speed $v_1$ and the height $h_1$ have to satisfy $v_1^2 = 2a_2h_1$. Write both in terms of $t_1$ and solve the quadratic.
 solution: |
-  First the two accelerations. On minimum thrust, $a_1 = 9.81 - 12{,}000/{{m}} = {{a1:3}}\,\text{m/s}^2$, so the vehicle is still speeding up. On full thrust it slows at $a_2 = 30{,}000/{{m}} - 9.81 = {{a2:3}}\,\text{m/s}^2$.
+  First the two accelerations. On minimum thrust, $a_1 = 9.81 - 12{,}000/{{m}} = {{a1}}\,\text{m/s}^2$, so the vehicle is still speeding up. On full thrust it slows at $a_2 = 30{,}000/{{m}} - 9.81 = {{a2}}\,\text{m/s}^2$.
 
   At the switch, $v_1 = v_d + a_1t_1$ and $h_1 = h - v_dt_1 - \tfrac12 a_1t_1^2$. You could put these into $v_1^2 = 2a_2h_1$ and solve the quadratic for $t_1$, as in the worked example, but there's a shorter road to the speed. Eliminating $t_1$ between the two expressions gives the constant-acceleration relation $v_1^2 = v_d^2 + 2a_1(h - h_1)$, and the switch condition says $h_1 = v_1^2/(2a_2)$. Substitute that, collect the $v_1^2$ terms, and rearrange:
 
-  $$v_1^2 = \frac{a_2(v_d^2 + 2a_1h)}{a_1 + a_2} = v_d^2 - \frac{a_1(v_d^2 - 2a_2h)}{a_1 + a_2} \quad\Longrightarrow\quad v_1 = {{v1:3}}\,\text{m/s}$$
+  $$v_1^2 = \frac{a_2(v_d^2 + 2a_1h)}{a_1 + a_2} = v_d^2 - \frac{a_1(v_d^2 - 2a_2h)}{a_1 + a_2} \quad\Longrightarrow\quad v_1 = {{v1:5}}\,\text{m/s}$$
 
-  The vehicle gained that speed at $a_1$, starting from $v_d$, so the time it took is
+  (I've kept five figures, because the next step subtracts, and a subtraction uses some of them up.) The vehicle gained that speed at $a_1$, starting from $v_d$, so the time it took is
 
-  $$t_1 = \frac{v_1 - v_d}{a_1} = \frac{ {{v1:3}} - {{vd}} }{ {{a1:3}} } = {{t1:3}}\,\text{s}$$
+  $$t_1 = \frac{v_1 - v_d}{a_1} = \frac{ {{v1:5}} - {{vd}} }{ {{a1}} } \approx {{t1:3}}\,\text{s}$$
 
   The full-thrust arc then lasts $v_1/a_2 = {{t2:3}}\,\text{s}$.
 ```
@@ -222,17 +222,17 @@ unit: kg
 tolerance: 0.04
 hints:
   - For the optimum, find the time on minimum thrust, $t_1$, and the time on full thrust, $t_2$, as in the worked example. The propellant is $(\rho_1t_1 + \rho_2t_2)/v_e$.
-  - The constant deceleration is $v_d^2/(2h)$, held for a time $2h/v_d$, with a thrust of $m(g + v_d^2/2h)$.
+  - The constant deceleration is $v_d^2/(2h)$, held for a time $2h/v_d$, with a thrust of $m\big(g + v_d^2/(2h)\big)$.
 solution: |
-  The optimum first. The accelerations are $a_1 = {{a1:3}}$ and $a_2 = {{a2:3}}\,\text{m/s}^2$, the speed at the switch is $v_1 = {{v1:3}}\,\text{m/s}$, and so the two arcs last $t_1 = {{t1:3}}\,\text{s}$ and $t_2 = {{t2:3}}\,\text{s}$. The impulse of each arc divided by $v_e$ gives the propellant:
+  The optimum first. The accelerations are $a_1 = {{a1}}$ and $a_2 = {{a2}}\,\text{m/s}^2$, the speed at the switch is $v_1 = {{v1:4}}\,\text{m/s}$, and so the two arcs last $t_1 = {{t1:4}}\,\text{s}$ and $t_2 = {{t2:4}}\,\text{s}$. The impulse of each arc divided by $v_e = 250 \times 9.807 = {{ve:4}}\,\text{m/s}$ gives the propellant:
 
-  $$m_{p,opt} = \frac{12{,}000 \times {{t1:3}} + 30{,}000 \times {{t2:3}}}{ {{ve:4}} } = {{popt:3}}\,\text{kg}$$
+  $$m_{p,opt} = \frac{12{,}000 \times {{t1:4}} + 30{,}000 \times {{t2:4}}}{ {{ve:4}} } \approx {{popt:3}}\,\text{kg}$$
 
-  Now the constant deceleration. The engine has to hold up the weight and supply the deceleration, a thrust of ${{m}}\,(9.81 + {{vd}}^2/(2 \times {{h}})) = {{Fcd:4}}\,\text{N}$, and it keeps that up for $2h/v_d = {{tcd:3}}\,\text{s}$:
+  Now the constant deceleration. The engine has to hold up the weight and supply the deceleration, a thrust of ${{m}}\,(9.81 + {{vd}}^2/(2 \times {{h}})) = {{Fcd:4}}\,\text{N}$, and it keeps that up for $2h/v_d = {{tcd}}\,\text{s}$:
 
-  $$m_{p,cd} = \frac{ {{Fcd:4}} \times {{tcd:3}} }{ {{ve:4}} } = {{pcd:3}}\,\text{kg}$$
+  $$m_{p,cd} = \frac{ {{Fcd:4}} \times {{tcd}} }{ {{ve:4}} } \approx {{pcd:3}}\,\text{kg}$$
 
-  So the gentle landing costs ${{extra:3}}\,\text{kg}$ more, and all of it is gravity loss from flying longer.
+  With more figures kept in each, the gentle landing costs ${{pcd:.2f}} - {{popt:.2f}} = {{extra:3}}\,\text{kg}$ more, and all of it is gravity loss from flying longer.
 ```
 
 ## The obstacle: a ring of allowed thrust
@@ -253,7 +253,7 @@ Take $\mathbf{T}$ and $-\mathbf{T}$, both of magnitude $\rho_2$. Their midpoint 
 In one dimension, with the thrust pointing only up, the allowed set is the interval $[\rho_1, \rho_2]$, which has no hole and is convex. The difficulty appears only once the thrust can point in more than one direction, which is exactly when the vehicle needs to steer.
 :::
 
-The other limits cause no trouble. The tilt limit is a cone, which is convex, and so is the glideslope. Only the hole spoils the convexity, and it's there for a plain physical reason: the engine can't run below its [[minimum-throttle|minimum throttle]]. The left half of the drawing in the next section shows the ring, with a chord whose midpoint falls in the hole.
+The other limits cause no trouble. The tilt limit is a cone, which is convex, and so is the glideslope. Of all the limits, only the hole spoils the convexity, and it's there for a plain physical reason: the engine can't run below its [[minimum-throttle|minimum throttle]]. The left half of the drawing in the next section shows the ring, with a chord whose midpoint falls in the hole.
 
 ```problem
 id: annulus-midpoint
@@ -283,7 +283,7 @@ solution: |
 
 The fix is to add one new variable at each time step, a number $\Gamma$ called a **slack**, and rewrite the thrust constraints and the cost in terms of it:
 
-$$\lVert\mathbf{T}\rVert \le \Gamma, \qquad \rho_1 \le \Gamma \le \rho_2, \qquad \text{cost} = \int\Gamma\,dt$$
+$$\lVert\mathbf{T}\rVert \le \Gamma, \quad\; \rho_1 \le \Gamma \le \rho_2, \quad\; \text{cost} = \int\Gamma\,dt$$
 
 I think of $\Gamma$ as the thrust we pay for and $\mathbf T$ as the thrust we get. The throttle limits and the propellant bill both apply to what we pay for, and the one link between the two is that we can't get more than we paid for.
 
@@ -301,7 +301,7 @@ So it looks as if the solver might now hand back a thrust history the engine can
 Paying for $\Gamma$ while using a shorter $\mathbf{T}$ amounts to buying thrust and throwing it away, and an optimizer only does that if it has nothing better to do with the propellant. Açıkmeşe and Ploen proved that for the landing problem, under mild conditions that hold in practice, the optimum never does it: at the solution, $\lVert\mathbf{T}\rVert = \Gamma$ everywhere. So the relaxed answer is a legal thrust history, and it's also optimal for the original problem. Nothing is lost in the relaxation, which is where the name [[lossless-convexification]] comes from.
 :::
 
-The proof uses Pontryagin's principle, as the max–min–max derivation did, along with some conditions on the problem that have to be checked, and it's beyond this book. That derivation does give a hint of it. With the cost charged on $\Gamma$, the thrust direction enters the Hamiltonian only through $\boldsymbol\lambda_v\cdot\mathbf T$, and for a given amount paid for, that's most negative with $\mathbf T$ pointing along $-\boldsymbol\lambda_v$ at its full length $\Gamma$, on the surface of the cone. A shorter thrust could only do as well where $\boldsymbol\lambda_v$ is zero, and that's the case the proof's conditions have to deal with. When they hold, the optimum of the filled cone lies on its surface, and a solver working on that convex problem hands back an answer the real engine can fly.
+The proof uses Pontryagin's principle, as the max–min–max derivation did, along with some conditions on the problem that have to be checked, and it's beyond this book. That derivation does give a hint of it. With the cost charged on $\Gamma$, the thrust vector enters the Hamiltonian only through $\boldsymbol\lambda_v\cdot\mathbf T$, and for a given amount paid for, that's most negative with $\mathbf T$ pointing along $-\boldsymbol\lambda_v$ at its full length $\Gamma$, on the surface of the cone. A shorter thrust could only do as well where $\boldsymbol\lambda_v$ is zero, and that's the case the proof's conditions have to deal with. When they hold, the optimum of the filled cone lies on its surface, and a solver working on that convex problem hands back an answer the real engine can fly.
 
 ```problem
 id: why-lossless

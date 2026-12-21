@@ -75,9 +75,9 @@ A spacecraft is coasting on a parabolic escape trajectory: it's going just fast 
 
 Far away, the spacecraft is barely moving at all, so the burn simply gives it $v_\infty = 1\,\text{km/s}$ and that's what it leaves with.
 
-At periapsis, $r = 6778\,\text{km}$, and on a parabolic trajectory the speed there is exactly the escape speed:
+At periapsis, $r = 6{,}778\,\text{km}$, and on a parabolic trajectory the speed there is exactly the escape speed:
 
-$$v_\text{esc} = \sqrt{\frac{2\mu}{r}} = \sqrt{\frac{2 \times 398{,}600}{6778}} = 10.85\,\text{km/s}$$
+$$v_\text{esc} = \sqrt{\frac{2\mu}{r}} = \sqrt{\frac{2 \times 398{,}600}{6{,}778}} = 10.85\,\text{km/s}$$
 
 After the burn it has $11.85\,\text{km/s}$ at the same radius, so
 
@@ -96,7 +96,7 @@ level: 2
 cases:
   - {body: Earth, mu: 398600, R: 6378}
   - {body: Mars, mu: 42830, R: 3390}
-  - {body: the Moon, mu: 4905, R: 1737}
+  - {body: the Moon, mu: 4903, R: 1737}
 params:
   z: {range: [200, 600], step: 50}
   dv: {range: [0.5, 2], step: 0.1}
@@ -117,11 +117,11 @@ hints:
   - Energy conservation on the way out gives $v_\infty^2 = v^2 - v_\text{esc}^2$, with both speeds taken at the radius of the burn.
   - Before the burn $v = v_\text{esc}$; after it, $v = v_\text{esc} + \Delta v$.
 solution: |
-  The burn radius is measured from the center, $r = {{R}} + {{z}} = {{r}}\,\text{km}$, and there the escape speed is $v_\text{esc} = \sqrt{2\mu/r} = {{vesc:4}}\,\text{km/s}$. The spacecraft starts at that speed, so after the burn it has $v = {{vnew:4}}\,\text{km/s}$, and
+  The burn radius is measured from the center, $r = {{R}} + {{z}} = {{r}}\,\text{km}$, and there the escape speed is $v_\text{esc} = \sqrt{2\mu/r} = {{vesc:.3f}}\,\text{km/s}$. The spacecraft starts at that speed, so after the burn it has $v = {{vnew:.3f}}\,\text{km/s}$, and
 
-  $$v_\infty = \sqrt{ {{vnew:4}}^2 - {{vesc:4}}^2 } = {{vinf:3}}\,\text{km/s}$$
+  $$v_\infty = \sqrt{ {{vnew:.3f}}^2 - {{vesc:.3f}}^2 } \approx {{vinf:3}}\,\text{km/s}$$
 
-  That's ${{gain:3}}$ times the burn itself, which is the Oberth effect at work. The deeper the well, and so the faster the spacecraft at periapsis, the bigger that multiplier gets.
+  That's about ${{gain:2}}$ times the burn itself, which is the Oberth effect at work. The deeper the well, and so the faster the spacecraft at periapsis, the bigger that multiplier gets.
 ```
 
 ```problem
@@ -186,7 +186,7 @@ quick: true
 cases:
   - {body: Earth, mu: 398600, R: 6378}
   - {body: Mars, mu: 42830, R: 3390}
-  - {body: the Moon, mu: 4905, R: 1737}
+  - {body: the Moon, mu: 4903, R: 1737}
 params:
   z: {range: [200, 1000], step: 50}
   di: {range: [5, 40], step: 1}
@@ -204,9 +204,9 @@ answer: dv
 unit: km/s
 hint: Get the circular speed first, then use the isosceles triangle.
 solution: |
-  The circular speed at $r = {{r}}\,\text{km}$ is $v = \sqrt{\mu/r} = \sqrt{ {{mu}} / {{r}} } = {{v:4}}\,\text{km/s}$. The burn is the base of the isosceles triangle with that speed for its sides:
+  The circular speed at $r = {{r}}\,\text{km}$ is $v = \sqrt{\mu/r} = \sqrt{ {{mu}} / {{r}} } = {{v:5}}\,\text{km/s}$. The burn is the base of the isosceles triangle with that speed for its sides:
 
-  $$\Delta v = 2v\sin\frac{\Delta i}{2} = 2 \times {{v:4}} \times \sin {{half}}° = {{dv:3}}\,\text{km/s}$$
+  $$\Delta v = 2v\sin\frac{\Delta i}{2} = 2 \times {{v:5}} \times \sin {{half}}° = {{dv:3}}\,\text{km/s}$$
 ```
 
 ```problem
@@ -221,16 +221,16 @@ derived:
   dvk: dvm / 1000
   di: 2 * asind(dvk / (2 * v))
 prompt: |
-  A satellite on a ${{z}}\,\text{km}$ circular Earth orbit ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6378\,\text{km}$) has ${{dvm}}\,\text{m/s}$ of $\Delta v$ left. If it spent all of it on a pure plane change, through how many degrees could it rotate its orbit?
+  A satellite on a ${{z}}\,\text{km}$ circular Earth orbit ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6{,}378\,\text{km}$) has ${{dvm}}\,\text{m/s}$ of $\Delta v$ left. If it spent all of it on a pure plane change, through how many degrees could it rotate its orbit?
 answer: di
 unit: °
 hint: Turn $\Delta v = 2v\sin(\Delta i/2)$ around to give $\Delta i$.
 solution: |
-  First the circular speed, $v = \sqrt{398{,}600/{{r}}} = {{v:4}}\,\text{km/s}$. Then divide the plane-change formula by $2v$, take the arcsine and double it, remembering to put the $\Delta v$ in km/s to match:
+  First the circular speed, $v = \sqrt{398{,}600/{{r}}} = {{v:5}}\,\text{km/s}$. Then divide the plane-change formula by $2v$, take the arcsine and double it, remembering to put the $\Delta v$ in km/s to match:
 
-  $$\Delta i = 2\arcsin\frac{\Delta v}{2v} = 2\arcsin\frac{ {{dvk}} }{2 \times {{v:4}} } = {{di:3}}°$$
+  $$\Delta i = 2\arcsin\frac{\Delta v}{2v} = 2\arcsin\frac{ {{dvk}} }{2 \times {{v:5}} } = {{di:3}}°$$
 
-  That's roughly $130\,\text{m/s}$ per degree, and it's why plane changes are the most expensive thing a satellite can do.
+  That's roughly $130\,\text{m/s}$ per degree, and it's why plane changes are among the most expensive things a satellite can do.
 ```
 
 ```problem
@@ -253,18 +253,18 @@ derived:
   three: 2 * dvr + 2 * va * sind(di / 2)
   save: direct - three
 prompt: |
-  A spacecraft on a 400 km circular Earth orbit ($r_1 = 6778\,\text{km}$, $\mu = 398{,}600\,\text{km}^3/\text{s}^2$) must change its inclination by ${{di}}°$ and end up back on the same circular orbit. Option A is a single pure plane change made immediately. Option B is a prograde burn to raise the apoapsis to ${{k}}\,r_1$, the plane change at apoapsis, and a burn at periapsis to lower the apoapsis again. How many km/s does option B save?
+  A spacecraft on a 400 km circular Earth orbit ($r_1 = 6{,}778\,\text{km}$, $\mu = 398{,}600\,\text{km}^3/\text{s}^2$) must change its inclination by ${{di}}°$ and end up back on the same circular orbit. Option A is a single pure plane change made immediately. Option B is a prograde burn to raise the apoapsis to ${{k}}\,r_1$, the plane change at apoapsis, and a burn at periapsis to lower the apoapsis again. How many km/s does option B save?
 answer: save
 unit: km/s
 hints:
   - "Option B has three burns: the apoapsis raise, the plane change at apoapsis (at the slow apoapsis speed), and a retrograde burn the same size as the first."
   - The apoapsis raise is the first burn of a Hohmann transfer to $r_a = {{k}}\,r_1$.
 solution: |
-  **Option A.** The circular speed is $v_1 = {{v1:4}}\,\text{km/s}$, so the direct rotation costs $\Delta v = 2 v_1 \sin({{di}}°/2) = {{direct:4}}\,\text{km/s}$.
+  **Option A.** The circular speed is $v_1 = {{v1:.4f}}\,\text{km/s}$, so the direct rotation costs $\Delta v = 2 v_1 \sin({{di}}°/2) = {{direct:.3f}}\,\text{km/s}$.
 
-  **Option B.** The intermediate ellipse runs from $r_1$ out to $r_a = {{ra}}\,\text{km}$, so $a = {{a}}\,\text{km}$, and the vis-viva equation, $v = \sqrt{\mu\,(2/r - 1/a)}$, gives its speed at periapsis ($r = r_1$), $v_p = {{vp:4}}\,\text{km/s}$, and at apoapsis ($r = r_a$), $v_a = {{va:4}}\,\text{km/s}$. We pay $v_p - v_1$ to get onto the ellipse and the same again to get off it, plus a plane change at the slow end:
+  **Option B.** The intermediate ellipse runs from $r_1$ out to $r_a = {{ra}}\,\text{km}$, so $a = {{a}}\,\text{km}$, and the vis-viva equation, $v = \sqrt{\mu\,(2/r - 1/a)}$, gives its speed at periapsis ($r = r_1$), $v_p = {{vp:.4f}}\,\text{km/s}$, and at apoapsis ($r = r_a$), $v_a = {{va:.4f}}\,\text{km/s}$. We pay $v_p - v_1$ to get onto the ellipse and the same again to get off it, plus a plane change at the slow end:
 
-  $$\Delta v_B = 2(v_p - v_1) + 2 v_a \sin\frac{\Delta i}{2} = 2({{dvr:4}}) + 2({{va:4}})\sin {{half}}° = {{three:4}}\,\text{km/s}$$
+  $$\Delta v_B = 2(v_p - v_1) + 2 v_a \sin\frac{\Delta i}{2} = 2({{dvr:.4f}}) + 2({{va:.4f}})\sin {{half}}° \approx {{three:.3f}}\,\text{km/s}$$
 
   So option B saves ${{save:3}}\,\text{km/s}$. For big plane changes it pays to travel somewhere slow to do the rotation; for small ones (below roughly 40–50°) the climb costs more than it saves.
 ```
@@ -323,9 +323,9 @@ derived:
   sep: (v2 - v1) + 2 * v2 * sind(lat / 2)
 prompts:
   - |
-    A satellite is launched due east from {{site}} (latitude ${{lat}}°$) into a GTO with perigee altitude ${{zp}}\,\text{km}$ and apogee at $42{,}164\,\text{km}$ radius, inclined at ${{lat}}°$. What single apogee burn places it on an equatorial geostationary orbit? Answer in km/s. ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6378\,\text{km}$.)
+    A satellite is launched due east from {{site}} (latitude ${{lat}}°$) into a GTO with perigee altitude ${{zp}}\,\text{km}$ and apogee at $42{,}164\,\text{km}$ radius, inclined at ${{lat}}°$. What single apogee burn places it on an equatorial geostationary orbit? Answer in km/s. ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6{,}378\,\text{km}$.)
   - |
-    A GTO from {{site}} has perigee altitude ${{zp}}\,\text{km}$, apogee radius $42{,}164\,\text{km}$ and inclination ${{lat}}°$. Find the $\Delta v$ (in km/s) of one combined burn at apogee that circularizes the orbit and removes all of the inclination. ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6378\,\text{km}$.)
+    A GTO from {{site}} has perigee altitude ${{zp}}\,\text{km}$, apogee radius $42{,}164\,\text{km}$ and inclination ${{lat}}°$. Find the $\Delta v$ (in km/s) of one combined burn at apogee that circularizes the orbit and removes all of the inclination. ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6{,}378\,\text{km}$.)
 answer: dv
 unit: km/s
 hints:
@@ -334,7 +334,7 @@ hints:
 solution: |
   The perigee radius is $r_p = {{rp}}\,\text{km}$, so the transfer orbit's semi-major axis is $a = {{a}}\,\text{km}$. Vis-viva at apogee gives the speed the satellite arrives with, and the circular speed at the same radius is what it needs:
 
-  $$v_1 = \sqrt{\mu\left(\frac{2}{r_a} - \frac1a\right)} = {{v1:4}}\,\text{km/s}, \qquad v_2 = \sqrt{\frac{\mu}{r_a}} = {{v2:4}}\,\text{km/s}$$
+  $$v_1 = \sqrt{\mu\left(\frac{2}{r_a} - \frac1a\right)} = {{v1:.4f}}\,\text{km/s}, \qquad v_2 = \sqrt{\frac{\mu}{r_a}} = {{v2:.4f}}\,\text{km/s}$$
 
   The two are ${{lat}}°$ apart, so the burn is the third side of the triangle:
 
@@ -347,11 +347,11 @@ solution: |
 
 We've been taking it for granted that a GTO launched from the Cape comes out inclined at 28.5°, which is the Cape's own latitude. Why should the place a rocket starts from have anything to do with the tilt of the orbit it ends up in?
 
-Every orbit's plane passes through the center of the Earth, since that's what the satellite is falling around. And when the vehicle reaches orbit it's still roughly above its launch site, at latitude $\varphi$, so the plane has to pass through that point too. I'm being a little loose there, because by then the rocket is well downrange. But it got there by climbing along the plane without turning aside, so the plane passed through the launch site at the moment of launch all the same, even though the turning Earth carries the site out of it straight afterward. Now think about what inclination means on the ground: an orbit inclined at $i$ swings north and south of the equator but never gets past latitude $i$. If it's to pass over a site at latitude $\varphi$, then $i$ can't be less than $\varphi$.
+Every orbit's plane passes through the center of the Earth, since that's what the satellite is falling around. And when the vehicle reaches orbit it's still roughly above its launch site, at latitude $\phi$, so the plane has to pass through that point too. I'm being a little loose there, because by then the rocket is well downrange. But it got there by climbing along the plane without turning aside, so the plane passed through the launch site at the moment of launch all the same, even though the turning Earth carries the site out of it straight afterward. Now think about what inclination means on the ground: an orbit inclined at $i$ swings north and south of the equator but never gets past latitude $i$. If it's to pass over a site at latitude $\phi$, then $i$ can't be less than $\phi$.
 
-So from latitude $\varphi$ you can reach any inclination from $i = \varphi$, by launching due east, up to $180° - \varphi$, by launching due west, but nothing below $\varphi$ unless something turns the plane. That turn can be made during the ascent, as a so-called dogleg, which wastes some of the rocket's performance, or in orbit at the prices we've just worked out.
+So from latitude $\phi$ you can reach any inclination from $i = \phi$, by launching due east, up to $180° - \phi$, by launching due west, but nothing below $\phi$ unless something turns the plane. That turn can be made during the ascent, as a so-called dogleg, which wastes some of the rocket's performance, or in orbit at the prices we've just worked out.
 
-The [next lesson](lesson:launch-windows) turns this argument into an equation for the direction to launch in, the [[launch-azimuth]] $\beta$, with $\cos i = \cos\varphi\,\sin\beta$. Due east is $\beta = 90°$, which makes $\sin\beta = 1$ and gives back $i = \varphi$.
+The [next lesson](lesson:launch-windows) turns this argument into an equation for the direction to launch in, the [[launch-azimuth]] $\beta$, with $\cos i = \cos\phi\,\sin\beta$. Due east is $\beta = 90°$, which makes $\sin\beta = 1$ and gives back $i = \phi$.
 
 ```problem
 id: latitude-floor
@@ -367,7 +367,7 @@ rubric:
   - Getting lower means turning the plane, either by a dogleg during the ascent, which costs the launch vehicle performance, or by a plane change in orbit costing $2v\sin(\Delta i/2)$
   - A plane change costs least where the speed is lowest, and less again when it is folded into a burn that is needed anyway (by the law of cosines), like the apogee burn into GEO; even there, the more degrees it removes, the more it costs
 solution: |
-  The orbital plane has to contain both the center of the Earth and the point where the vehicle reaches orbit, and since the rocket climbs to that point from the launch site without turning aside, it also contained the launch site at the moment of launch. An orbit inclined at $i$ never gets to latitudes above $i$, so from latitude $\varphi$ the lowest inclination you can reach is $\varphi$, by launching due east.
+  The orbital plane has to contain both the center of the Earth and the point where the vehicle reaches orbit, and since the rocket climbs to that point from the launch site without turning aside, it also contained the launch site at the moment of launch. An orbit inclined at $i$ never gets to latitudes above $i$, so from latitude $\phi$ the lowest inclination you can reach is $\phi$, by launching due east.
 
   To get any lower, something has to rotate the plane. A dogleg during the ascent spends the launch vehicle's performance, and a plane change in orbit costs $2v\sin(\Delta i/2)$, which is very large in LEO and smallest where the spacecraft is slowest. On the way to GEO, the cheap place to do it is the apogee of the transfer orbit, folded into the circularizing burn. From the Cape that combined burn comes to about 1.82 km/s; from Kourou, near the equator, about 1.47 km/s.
 ```

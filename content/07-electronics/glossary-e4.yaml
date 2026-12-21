@@ -104,7 +104,7 @@
   aka: [GBW, GBP, unity-gain bandwidth]
   kind: term
   short: |
-    For most op-amps, closed-loop gain times bandwidth is roughly constant. A 1 MHz GBW part gives about 100 kHz of bandwidth at gain 10, or 1 kHz at gain 1000.
+    For most op-amps, closed-loop gain times bandwidth is roughly constant. A 1 MHz GBW part gives about 100 kHz of bandwidth at gain 10, or 1 kHz at gain 1,000.
   long: |
     The open-loop gain of an internally compensated op-amp falls as $1/f$ above a low corner frequency, reaching 1 at the GBW frequency. A closed-loop amplifier with noise gain $1/\beta$ therefore has a −3 dB bandwidth of about $\text{GBW}\cdot\beta$. A separate limit is the slew rate, the maximum rate of change of the output in V/µs, which restricts large, fast signals.
   see: [operational-amplifier, bandwidth]

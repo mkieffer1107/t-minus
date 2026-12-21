@@ -38,7 +38,7 @@
     | Sun | $1.327\times10^{20}$ |
     | Earth | $3.986\times10^{14}$ |
     | Mars | $4.283\times10^{13}$ |
-    | Moon | $4.905\times10^{12}$ |
+    | Moon | $4.903\times10^{12}$ |
 
     The product is used rather than its factors because of how each is measured. Tracking satellites and planets determines $GM$ directly, to a few parts in a billion for the Earth. $G$ itself has to be measured in the laboratory and is known only to about two parts in 100,000, so any mass in kilograms inherits that uncertainty. Multiplying a rounded $G$ by a rounded $M$ discards accuracy to no purpose.
 
@@ -183,7 +183,7 @@
     With no external torque, $\mathbf{L}$ is constant. Spacecraft engineering uses this in several ways:
 
     - When $I\omega$ is fixed, deploying booms or solar arrays slows a spin, and pulling mass inward speeds it up.
-    - Weights released on long cables (a yo-yo despin) take up a spacecraft's angular momentum and carry it away when the cables are cut.
+    - Weights released on long cables (a yo-yo despin) take up a spacecraft's angular momentum and carry it away when the cables are let go.
     - Gravity points at the planet's center and exerts no torque about it, so $m\,r\,v_\perp$ is constant around an orbit, and a satellite moves fast when close and slowly when far. Per kilogram this is the [[specific-angular-momentum]] $h$ of orbital mechanics.
 
     The unit is kg·m²/s, the same as N·m·s.

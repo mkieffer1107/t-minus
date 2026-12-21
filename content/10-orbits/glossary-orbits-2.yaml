@@ -1,4 +1,4 @@
-# Glossary entries for the orbits-2 batch: manoeuvres, plane changes, launch windows,
+# Glossary entries for the orbits-2 batch: maneuvers, plane changes, launch windows,
 # rendezvous and perturbations. See AUTHORING.md → Glossary.
 
 # ── orbital-maneuvers ──────────────────────────────────────────────
@@ -145,11 +145,11 @@
   term: launch azimuth
   kind: equation
   short: |
-    The compass heading of a launch at orbit insertion, measured clockwise from north. From latitude $\varphi$, reaching inclination $i$ needs $\sin\beta = \cos i/\cos\varphi$ (inertial azimuth).
+    The compass heading of a launch at orbit insertion, measured clockwise from north. From latitude $\phi$, reaching inclination $i$ needs $\sin\beta = \cos i/\cos\phi$ (inertial azimuth).
   long: |
-    $$\cos i = \cos\varphi\,\sin\beta$$
+    $$\cos i = \cos\phi\,\sin\beta$$
 
-    Due east ($\beta = 90°$) gives the minimum inclination $i = \varphi$. Each reachable inclination has two azimuths, $\beta$ and $180° - \beta$ (north-east and south-east). For the ISS ($51.64°$) from Cape Canaveral ($28.5°$), $\beta \approx 44.9°$. Relative to the rotating ground the rocket aims a little further from east, because the Earth's eastward surface speed $\omega_E R\cos\varphi$ must be subtracted as a vector.
+    Due east ($\beta = 90°$) gives the minimum inclination $i = \phi$. Each reachable inclination has two azimuths, $\beta$ and $180° - \beta$ (north-east and south-east). For the ISS ($51.64°$) from Cape Canaveral ($28.5°$), $\beta \approx 44.9°$. Relative to the rotating ground the rocket aims a little further from east, because the Earth's eastward surface speed $\omega_E R\cos\phi$ must be subtracted as a vector.
   see: [launch-window, inclination]
 
 - id: parking-orbit

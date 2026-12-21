@@ -41,6 +41,6 @@
   <text x="326" y="98" text-anchor="middle">command</text>
   <text x="375" y="16" text-anchor="middle">disturbance <tspan class="sym">d</tspan></text>
   <text x="634" y="70" text-anchor="middle">output <tspan class="sym">y</tspan></text>
-  <text x="510" y="188" class="quiet" text-anchor="middle">measurement</text>
+  <text x="215" y="163" class="quiet" text-anchor="middle">measurement</text>
   <text x="215" y="188" class="quiet" text-anchor="middle">fed back and subtracted</text>
 </svg>

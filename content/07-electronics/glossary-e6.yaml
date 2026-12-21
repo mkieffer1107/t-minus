@@ -52,7 +52,7 @@
   short: |
     A valve opened by an electromagnet that pulls a plunger off its seat. Electrically it is an inductor with resistance, switched by a transistor with a flyback path.
   long: |
-    Energizing the coil lifts the plunger, and a spring closes the valve when the current stops. Many valves need a larger *pull-in* current to open than the *hold* current needed to stay open, so drivers sometimes reduce the current with PWM after opening. Because the coil is an inductor, switching it off needs a [[flyback-diode]]. A plain diode lets the current decay slowly, with time constant $L/R$, which delays closing; a Zener or TVS diode in series with it lets the coil voltage rise higher and closes the valve faster.
+    Energizing the coil lifts the plunger, and a spring closes the valve when the current stops. Many valves need a larger *pull-in* current to open than the *hold* current needed to stay open, so drivers sometimes reduce the current with PWM after opening. Because the coil is an inductor, switching it off needs a [[flyback-diode]]. A plain diode lets the current decay slowly, with time constant $L/R$, which delays closing; a Zener diode in series with it lets the coil voltage rise higher and closes the valve faster.
   see: [flyback-diode, inductive-kick, low-side-switch]
 
 - id: lithium-polymer-battery
@@ -116,7 +116,7 @@
   short: |
     A switching regulator that steps a voltage down by chopping the input into an inductor and capacitor. Efficiencies of 85–95% are typical, and its input current is less than its output current.
   long: |
-    A transistor switches the input on for a fraction $D$ of each cycle, and an inductor and capacitor average the result, giving $V_{\text{out}} \approx D\,V_{\text{in}}$, with feedback adjusting $D$. Ideal switches and inductors dissipate nothing, so the only losses are switching and resistive ones. Power is nearly conserved, $V_{\text{in}}I_{\text{in}} \approx V_{\text{out}}I_{\text{out}}/\eta$. The price is ripple and switching noise at frequencies from tens of kHz to MHz, which must be filtered away from sensitive sensors.
+    A transistor switches the input on for a fraction $D$ of each cycle, and an inductor and capacitor average the result, giving $V_{\text{out}} \approx D\,V_{\text{in}}$, with feedback adjusting $D$. Ideal switches and inductors dissipate nothing, so the only losses are switching and resistive ones. Power is nearly conserved, $V_{\text{in}}I_{\text{in}} = V_{\text{out}}I_{\text{out}}/\eta$, with the efficiency $\eta$ close to 1. The price is ripple and switching noise at frequencies from tens of kHz to MHz, which must be filtered away from sensitive sensors.
   see: [voltage-regulator, pulse-width-modulation, inductor]
 
 - id: power-budget

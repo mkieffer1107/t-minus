@@ -27,11 +27,11 @@ notes: "Physics background, so go a level deeper than the radio lessons: Einstei
 
 Say a spacecraft at the Moon's distance wants to put 0.5 W of light onto a receiver on the Earth, 384,000 km away. With a flashlight and a lens, the best it could do is smear that half watt over a disc many thousands of kilometers across, and a receiver anywhere inside the disc would catch almost none of it. Send the same half watt from a laser, out through a telescope about the size of a coffee mug, and most of it lands inside a circle about 8 km wide.
 
-Both are light, in the same band of wavelengths, and the laser doesn't have to be any brighter. What it has is *order*. A [[laser]] makes enormous numbers of photons that are exact copies of one another, and a beam made of copies spreads only as much as diffraction forces it to, which from a mug-sized telescope is about ten millionths of a radian. We'll check that number at the end, and the [next lesson](lesson:optical-comms) builds a communications link on it.
+Both are light, in the same band of wavelengths, and the laser doesn't have to be any more powerful. What it has is *order*. A [[laser]] makes enormous numbers of photons that are exact copies of one another, and a beam made of copies spreads only as much as diffraction forces it to, which from a mug-sized telescope is about ten millionths of a radian. We'll check that number at the end, and the [next lesson](lesson:optical-comms) builds a communications link on it.
 
 ## Three things an atom can do with a photon
 
-Take an atom with two energy levels, $E_1$ below and $E_2$ above, separated by $E_2 - E_1 = h\nu$. (Or a molecule, or the electrons in a semiconductor: anything with two levels and a gap.) A photon of frequency $\nu$ has exactly the energy to bridge that gap, and there are three things that can happen between it and the atom.
+Take an atom with two energy levels, $E_1$ below and $E_2$ above, separated by $E_2 - E_1 = h\nu$. (Or a molecule, or the electrons in a semiconductor: anything with two levels and a gap.) A photon of frequency $\nu$ (the $f$ of the radio lessons; optics writes it $\nu$) has exactly the energy to bridge that gap, and there are three things that can happen between it and the atom.
 
 Two of them you know. An atom in the lower level can swallow the photon and jump up, which is *absorption*. An atom in the upper level will, sooner or later, drop down on its own and throw out a photon, at a random moment, in a random direction and with a random phase. That's *spontaneous emission*. It goes on at a rate $A_{21}$ per atom whether there's any light around or not, and it's how a candle, a light bulb and the Sun make their light.
 
@@ -71,7 +71,7 @@ The first says that absorption and stimulated emission are the same process run 
 $$\frac{B_{21}\rho}{A_{21}} = \frac{1}{e^{h\nu/kT}-1}.$$
 :::
 
-That last ratio deserves a number. A photon at 1550 nm, the wavelength of telecom lasers, carries $h\nu = 0.80\,\text{eV}$, and at room temperature $kT = 0.026\,\text{eV}$. So $h\nu/kT \approx 31$, and the ratio is about $e^{-31} \approx 4\times10^{-14}$. Turn that over: in ordinary thermal light, an excited atom is some $10^{13}$ times more likely to emit on its own than to be stimulated. Heat the source up to a lamp filament's 3000 K or so and the ratio at this wavelength climbs, but only to a few percent, because $h\nu$ is still three times $kT$. So the light of a hot filament is almost all spontaneous, random in phase and going every which way, with the stimulated part swamped.
+So in thermal light, stimulated emission goes on at $1/(e^{h\nu/kT}-1)$ times the rate of spontaneous emission, and that ratio deserves a number. A photon at 1,550 nm, the wavelength of telecom lasers, carries $h\nu = 0.80\,\text{eV}$, and at room temperature $kT = 0.026\,\text{eV}$. So $h\nu/kT \approx 31$, and the ratio is about $e^{-31} \approx 3\times10^{-14}$. Turn that over: at room temperature an excited atom is some $10^{13}$ times more likely to emit on its own than to be stimulated. Heat the source up to a lamp filament's 3,000 K or so and the ratio at this wavelength climbs, but only to a few percent, because $h\nu$ is still three times $kT$. So the light of a hot filament is almost all spontaneous, random in phase and going every which way, with the stimulated part swamped.
 
 ```problem
 id: photon-energy
@@ -88,13 +88,13 @@ prompts:
     A laser emits at ${{lam}}\,\text{nm}$. Find the energy of one of its photons in eV.
 answer: E
 unit: eV
-hint: Use $E = hc/\lambda$, or the handy shortcut $E\,[\text{eV}] \approx 1240 / \lambda\,[\text{nm}]$.
+hint: Use $E = hc/\lambda$, or the handy shortcut $E\,[\text{eV}] \approx 1{,}240 / \lambda\,[\text{nm}]$.
 solution: |
   A photon's energy is $h\nu$, and its frequency is $c/\lambda$, so with the wavelength in meters
 
   $$E = \frac{hc}{\lambda} = \frac{6.626\times10^{-34} \times 2.998\times10^{8}}{ {{lam}}\times10^{-9}}\,\text{J}$$
 
-  That's in joules. One electron-volt is $1.602\times10^{-19}\,\text{J}$, so dividing by that gives $E = {{E:3}}\,\text{eV}$. The shortcut gets there in one line: $1240/{{lam}} = {{E:3}}$.
+  That's in joules. One electron-volt is $1.602\times10^{-19}\,\text{J}$, so dividing by that gives $E = {{E:3}}\,\text{eV}$. The shortcut gets there in one line: $1{,}240/{{lam}} = {{E:3}}$.
 ```
 
 ```problem
@@ -116,20 +116,25 @@ hints:
 solution: |
   Everything depends on how the photon energy compares with $kT$, so work that out first:
 
-  $$\frac{h\nu}{kT} = \frac{hc}{\lambda k T} = {{x:4}}$$
+  $$\frac{h\nu}{kT} = \frac{hc}{\lambda k T} = \frac{6.626\times10^{-34} \times 2.998\times10^{8}}{ {{lam}}\times10^{-9} \times 1.3806\times10^{-23} \times {{T}} } \approx {{x:4}}$$
 
   Then Einstein's ratio for thermal light is
 
-  $$\frac{B_{21}\rho}{A_{21}} = \frac{1}{e^{ {{x:4}} } - 1} = {{pct:3}}\,\%$$
+  $$\frac{B_{21}\rho}{A_{21}} = \frac{1}{e^{ {{x:4}} } - 1} \approx {{pct:3}}\,\%$$
 
-  That's a long way from the $4\times10^{-14}$ we found at room temperature: hot enough, and at long enough wavelengths, $h\nu/kT$ drops to a few or even below 1, and the stimulated rate stops being negligible. It still can't make a laser. In thermal equilibrium the lower level is always the fuller one per state, so absorption always outruns stimulated emission and the light is never amplified.
+  That's a long way from the $3\times10^{-14}$ we found at room temperature: hot enough, and at long enough wavelengths, $h\nu/kT$ drops to a few or even below 1, and the stimulated rate stops being negligible. It still can't make a laser. In thermal equilibrium the lower level is always the fuller one per state, so absorption always outruns stimulated emission and the light is never amplified.
 ```
 
 ## Getting more atoms up than down
 
-Send a beam of light at frequency $\nu$ through a slab of these atoms. Atoms in the upper level copy its photons, at a rate proportional to $B_{21}N_2$, and atoms in the lower level swallow them, at a rate proportional to $B_{12}N_1$. (Spontaneous emission adds a little too, but in every direction, so hardly any of it joins the beam.) Whether the beam grows depends on the difference. Use Einstein's first relation to swap $B_{12}$ for $(g_2/g_1)B_{21}$, and $B_{21}g_2$ comes out as a common factor:
+Send a beam of light at frequency $\nu$ through a slab of these atoms, with $N_2$ of them in the upper level and $N_1$ in the lower. Atoms in the upper level copy its photons, at a rate proportional to $B_{21}N_2$, and atoms in the lower level swallow them, at a rate proportional to $B_{12}N_1$, where the two $B$s are Einstein's coefficients for stimulated emission and for absorption. (Spontaneous emission adds a little too, but in every direction, so hardly any of it joins the beam.) Whether the beam grows depends on the difference. Use Einstein's first relation, $g_1B_{12} = g_2B_{21}$ (the $g$s count the quantum states in each level), to swap $B_{12}$ for $(g_2/g_1)B_{21}$, and $B_{21}g_2$ comes out as a common factor:
 
-$$B_{21}N_2 - B_{12}N_1 = B_{21}N_2 - \frac{g_2}{g_1}B_{21}N_1 = B_{21}\,g_2\left(\frac{N_2}{g_2} - \frac{N_1}{g_1}\right)$$
+$$
+\begin{aligned}
+B_{21}N_2 - B_{12}N_1 &= B_{21}N_2 - \frac{g_2}{g_1}B_{21}N_1 \\
+&= B_{21}\,g_2\left(\frac{N_2}{g_2} - \frac{N_1}{g_1}\right)
+\end{aligned}
+$$
 
 So the net gain is proportional to
 
@@ -151,9 +156,9 @@ The way out is to pump on one transition and lase on another, so that the light 
 
 In a *three-level* laser the pump lifts atoms from the ground state $E_0$ up to a broad band of levels $E_3$. From there the atoms fall quickly, without giving off light, into a level $E_2$ that holds on to them for a long time, microseconds to milliseconds (a *metastable* level). The laser transition is $E_2 \to E_0$, all the way back down to the ground state, and that's the trouble with this design. The ground state is where nearly every atom starts, so before there's any inversion at all, more than half of all the atoms have to be lifted out of it, and that takes a great deal of pump power. It works, though. The first laser, Maiman's ruby laser of 1960, was built this way.
 
-A *four-level* laser adds one more level, $E_1$, a little above the ground state. The laser transition is now $E_2 \to E_1$, and $E_1$ drains into $E_0$ about as fast as it fills. So the lower laser level is essentially always *empty*, any atoms at all in $E_2$ make an inversion, and the pump has far less to do before the laser starts. Neodymium lasers, at 1064 nm, work this way. The drawing sets the two schemes side by side, with dots for the atoms in each level.
+A *four-level* laser adds one more level, $E_1$, a little above the ground state. The laser transition is now $E_2 \to E_1$, and an atom that lands in $E_1$ drops on into $E_0$ almost at once. So the lower laser level is essentially always *empty*, any atoms at all in $E_2$ make an inversion, and the pump has far less to do before the laser starts. Neodymium lasers, at 1,064 nm, work this way. The drawing sets the two schemes side by side, with dots for the atoms in each level.
 
-Semiconductor lasers, which include the diodes near 1550 nm that carry telecom traffic, reach inversion differently, with a current that drives electrons and holes into a junction. The principle is the same, though: the pump fills a state, and the light drains it.
+Semiconductor lasers, which include the diodes near 1,550 nm that carry telecom traffic, reach inversion differently, with a current that drives electrons and holes into a junction. The principle is the same, though: the pump fills a state, and the light drains it.
 
 ::figure[Three-level and four-level lasers. Orange is the laser transition, blue the pump, and the dashed arrows are fast decays that give off no light. Ending the laser transition on an empty level $E_1$ instead of the full ground level is what lowers the threshold.]{src="figures/laser-physics-levels.svg" alt="Energy-level diagrams of a three-level and a four-level laser. In both, a pump lifts atoms from the ground level E0 to a broad band E3, from which they drop quickly without emitting light to a long-lived level E2. In the three-level laser the laser transition ends on the ground level, so more than half the atoms must be lifted before E2 holds more than E0. In the four-level laser it ends on E1, which drains at once to the ground and stays empty, so a few atoms in E2 already make an inversion."}
 
@@ -192,7 +197,7 @@ for an empty cavity of length $L$. For a 10 cm cavity that's $3\times10^8/0.2$, 
 
 ::figure[A laser cavity. The light inside is a standing wave with a whole number of half-wavelengths between the mirrors. It goes through the pumped gain medium twice on each round trip, and the small fraction that leaks out through the right-hand mirror is the beam.]{src="figures/laser-physics-cavity.svg" alt="A laser cavity: a fully reflecting mirror R1 on the left and a slightly leaky mirror R2 on the right, a distance L apart, with a gain medium between them that a pump excites from below. The light inside is a standing wave with a whole number of half-wavelengths between the mirrors. One round trip multiplies its intensity by R1 R2 e to the 2 gamma L; the light that leaks through R2 is the output beam."}
 
-How much gain is enough? Follow some light once round the cavity in the drawing, starting at one of the mirrors.
+How much gain is enough? Follow some light once around the cavity in the drawing, starting at one of the mirrors.
 
 :::think
 The mirrors have reflectivities $R_1$ and $R_2$, the cavity has length $L$, and one pass through the gain medium multiplies the intensity by $e^{\gamma L}$, where $\gamma$ is the gain coefficient per meter. At what $\gamma$ does the light come back from one round trip exactly as strong as it left? And what happens above and below that value?
@@ -248,7 +253,7 @@ Take the time part first. How long the phase stays predictable depends on how pu
 
 $$\ell_c \approx \frac{c}{\Delta\nu}.$$
 
-An LED, whose light is spread over tens of terahertz, has a coherence length of a few micrometers. A good telecom laser has a linewidth of 100 kHz, and $3\times10^8/10^5$ gives $\ell_c \approx 3\,\text{km}$.
+An LED, whose light is spread over tens of terahertz, has a coherence length of ten micrometers or so. A good telecom laser has a linewidth of 100 kHz, and $3\times10^8/10^5$ gives $\ell_c \approx 3\,\text{km}$.
 
 Three kilometers of phase memory is what lets us treat light the way we treat radio. A receiver can beat the incoming light against a reference laser of its own and read off its phase, which is the optical counterpart of the [QPSK and QAM](lesson:modulation) of the radio lessons. The other half, coherence across the width of the beam, is what lets a laser beam be focused tightly and stay narrow.
 
@@ -276,9 +281,9 @@ $$w(z) = w_0\sqrt{1 + (z/z_R)^2}, \qquad z_R = \frac{\pi w_0^2}{\lambda}.$$
 
 The distance $z_R$ is called the *Rayleigh range*, and it's how far the beam stays about as narrow as its waist. At $z = z_R$ the square root is $\sqrt2$, so the radius has grown by 41% and the area has doubled. Far beyond it, for $z \gg z_R$, the 1 under the root hardly matters and the radius grows in a straight line, $w \approx \theta z$. The drawing shows the outline and its two straight asymptotes.
 
-::figure[The outline of a Gaussian beam. Within a Rayleigh range of the waist it is nearly parallel; far away it spreads along straight lines through the waist at the half-angle $\theta = \lambda/\pi w_0$.]{src="figures/laser-physics-gaussian-beam.svg" alt="The outline of a Gaussian beam along its axis. At the waist its radius is w0. Within a Rayleigh range z_R of the waist it stays nearly parallel, and at z_R its radius has grown to the square root of 2 times w0. Far away the outline follows two straight lines through the waist, at the half-angle theta equal to lambda over pi w0, so the radius grows as theta z."}
+::figure[The outline of a Gaussian beam. Within a Rayleigh range of the waist it is nearly parallel; far away it spreads along straight lines through the waist at the half-angle $\theta = \lambda/\pi w_0$.]{src="figures/laser-physics-gaussian-beam.svg" alt="The outline of a Gaussian beam along its axis. At the waist its radius is w0. Within a Rayleigh range of the waist it stays nearly parallel, and one Rayleigh range away its radius has grown to the square root of 2 times w0. Far away the outline follows two straight lines through the waist, at the half-angle theta equal to lambda over pi w0, so the radius grows as theta z."}
 
-That angle is the [[diffraction-limit]]. No beam of that wavelength and waist can spread less, and a real one, from imperfect optics, spreads more. If it puts you in mind of the uncertainty principle, it should, because the spread of directions in a beam is the Fourier transform of its field across the waist. The field (the square root of the intensity) goes as $e^{-x^2/w_0^2}$, so its transform goes as $e^{-k_x^2w_0^2/4}$, and the intensity at each angle, its square, as $e^{-k_x^2w_0^2/2}$. That falls to $1/e^2$ at $k_x = 2/w_0$, and a sideways wavenumber out of a total $k = 2\pi/\lambda$ is an angle $k_x/k = (2/w_0)(\lambda/2\pi) = \lambda/\pi w_0$, exactly the divergence. So a beam squeezed into a smaller space spreads over more directions, and turned round, that's the rule an engineer uses: to make a beam spread less, make it wider where it leaves, which means a bigger telescope.
+That angle is the [[diffraction-limit]]. No beam of that wavelength and waist can spread less, and a real one, from imperfect optics, spreads more. If it puts you in mind of the uncertainty principle, it should, because the spread of directions in a beam is the Fourier transform of its field across the waist. The field (the square root of the intensity) goes as $e^{-x^2/w_0^2}$, so its transform goes as $e^{-k_x^2w_0^2/4}$, and the intensity at each angle, its square, as $e^{-k_x^2w_0^2/2}$. That falls to $1/e^2$ at $k_x = 2/w_0$, and a sideways wavenumber out of a total $k = 2\pi/\lambda$ is an angle $k_x/k = (2/w_0)(\lambda/2\pi) = \lambda/\pi w_0$, exactly the divergence. So a beam squeezed into a smaller space spreads over more directions, and turned around, that's the rule an engineer uses: to make a beam spread less, make it wider where it leaves, which means a bigger telescope.
 
 ```problem
 id: rayleigh-range
@@ -302,10 +307,10 @@ solution: |
 Two things set that angle, the aperture and the wavelength, and the wavelength is where light wins.
 
 :::key[The size-angle trade]
-$\theta \approx \lambda/(\pi w_0)$. The divergence shrinks as the transmitting aperture grows and as the wavelength gets shorter. Light at 1550 nm has a wavelength about 20,000 times shorter than X-band radio (3.6 cm), so the same aperture gives a beam about 20,000 times narrower.
+$\theta \approx \lambda/(\pi w_0)$. The divergence shrinks as the transmitting aperture grows and as the wavelength gets shorter. Light at 1,550 nm has a wavelength about 20,000 times shorter than X-band radio (3.6 cm), so the same aperture gives a beam about 20,000 times narrower.
 :::
 
-:::example[A 10 cm telescope at 1550 nm]
+:::example[A 10 cm telescope at 1,550 nm]
 A laser terminal sends its light out through a 10 cm telescope. Take the beam waist to be about the telescope's radius, $w_0 \approx 5\,\text{cm}$. What are the divergence, the Rayleigh range, and the size of the spot at the Moon's distance, $3.84\times10^{5}\,\text{km}$?
 
 ---
@@ -318,11 +323,11 @@ which is $0.00057°$ as a half-angle, or about $0.0011°$ across the whole beam.
 
 How far out do we have to be before that angle is the whole story? That's the Rayleigh range,
 
-$$z_R = \frac{\pi w_0^2}{\lambda} = \frac{\pi\times 0.0025}{1.55\times10^{-6}} \approx 5.1\,\text{km}$$
+$$z_R = \frac{\pi w_0^2}{\lambda} = \frac{\pi\times 0.05^2}{1.55\times10^{-6}} \approx 5{,}100\,\text{m} = 5.1\,\text{km}$$
 
 so beyond a few tens of kilometers the far-field formula $w = \theta z$ is accurate, and the Moon is a very long way beyond that. There the beam radius is
 
-$$w = \theta R = 9.9\times10^{-6} \times 3.84\times10^{8}\,\text{m} \approx 3.8\,\text{km}$$
+$$w = \theta R = 9.9\times10^{-6} \times 3.84\times10^{5}\,\text{km} \approx 3.8\,\text{km}$$
 
 and the light covers a circle about 7.6 km across, the spot from the start of the lesson.
 
@@ -370,16 +375,16 @@ derived:
   th: 1.55e-6 / (pi * w0)
   w: th * R
 prompt: |
-  A terminal at 1550 nm transmits through a telescope of diameter ${{D}}\,\text{cm}$, giving a diffraction-limited Gaussian beam with a waist radius equal to half the diameter. What is the beam radius, in km, at {{where}}, a distance of ${{R}}\,\text{km}$?
+  A terminal at 1,550 nm transmits through a telescope of diameter ${{D}}\,\text{cm}$, giving a diffraction-limited Gaussian beam with a waist radius equal to half the diameter. What is the beam's radius, in km, when it reaches {{where}}, ${{R}}\,\text{km}$ away?
 answer: w
 unit: km
 hints:
   - The waist radius is $D/2$ and the divergence is $\theta = \lambda/\pi w_0$.
   - These ranges are far beyond the Rayleigh range, so $w \approx \theta R$.
 solution: |
-  The waist radius is half the diameter, $w_0 = {{D}}\,\text{cm}/2 = {{w0:3}}\,\text{m}$, so the divergence is
+  The waist radius is half the diameter, $w_0 = {{D}}\,\text{cm}/2 = {{w0}}\,\text{m}$, so the divergence is
 
-  $$\theta = \frac{1.55\times10^{-6}}{\pi \times {{w0:3}}} = {{th:3}}\,\text{rad}$$
+  $$\theta = \frac{1.55\times10^{-6}}{\pi \times {{w0}}} = {{th:3}}\,\text{rad}$$
 
   The Rayleigh range of a telescope this size is tens of kilometers at most, and this distance is far beyond it, so the beam has long since settled into spreading along straight lines. Its radius is the angle times the distance:
 
@@ -397,7 +402,7 @@ derived:
   ratio: lr / 1.55e-6
   dB: 20 * log10(ratio)
 prompt: |
-  Two terminals use the same antenna diameter. One is a radio link at ${{f}}\,\text{GHz}$, the other a laser at 1550 nm. Antenna gain scales as $(D/\lambda)^2$. How many dB more gain does the optical terminal have?
+  Two terminals use the same antenna diameter. One is a radio link at ${{f}}\,\text{GHz}$, the other a laser at 1,550 nm. Antenna gain scales as $(D/\lambda)^2$. How many dB more gain does the optical terminal have?
 answer: dB
 unit: dB
 tolerance: 0.01
@@ -405,15 +410,15 @@ hints:
   - With the same $D$, the ratio of the gains is $(\lambda_\text{radio}/\lambda_\text{opt})^2$.
   - Convert a power ratio to decibels with $10\log_{10}$.
 solution: |
-  With the same diameter, $D$ cancels from the ratio of the gains and only the wavelengths are left. The radio wavelength is $\lambda = c/f = {{lr:3}}\,\text{m}$, so
+  With the same diameter, $D$ cancels from the ratio of the gains and only the wavelengths are left. The radio wavelength is $\lambda = c/f = {{lr:4}}\,\text{m}$, so
 
-  $$\frac{G_\text{opt}}{G_\text{radio}} = \left(\frac{ {{lr:3}} }{1.55\times10^{-6}}\right)^2 = ({{ratio:4}})^2$$
+  $$\frac{G_\text{opt}}{G_\text{radio}} = \left(\frac{ {{lr:4}} }{1.55\times10^{-6}}\right)^2 \approx ({{ratio:3}})^2$$
 
   and in decibels
 
-  $$10\log_{10}\!\left(({{ratio:4}})^2\right) = {{dB:3}}\,\text{dB}$$
+  $$10\log_{10}\!\left(({{ratio:3}})^2\right) = {{dB:3}}\,\text{dB}$$
 
-  Depending on the radio band, the advantage is roughly 75 to 100 dB, the largest single number in this part of the course. The optical link doesn't get to keep all of it. Some is spent again on pointing, some on the atmosphere, and some on the fact that light is detected by counting photons, and that accounting is the subject of the [next lesson](lesson:optical-comms).
+  Depending on the radio band, the advantage is roughly 75 to 100 dB, the largest single improvement in this part of the course. The optical link doesn't get to keep all of it. Some is spent again on pointing, some on the atmosphere, and some on the fact that light is detected by counting photons, and that accounting is the subject of the [next lesson](lesson:optical-comms).
 ```
 
 :::recap
@@ -421,5 +426,5 @@ solution: |
 - Net gain needs a population inversion. A two-level system saturates at $N_2 = N_1$, so a laser needs three or four levels, and four-level schemes have the lowest threshold.
 - Two mirrors turn the amplifier into an oscillator. The threshold is where round-trip gain equals round-trip loss, $\gamma_{th} = \alpha + \tfrac{1}{2L}\ln\tfrac{1}{R_1R_2}$, and above threshold the gain clamps at that value.
 - The cavity selects one direction and a few frequencies, so the output is coherent, a Gaussian beam with divergence $\theta = \lambda/(\pi w_0)$.
-- A 10 cm aperture at 1550 nm diverges by about 10 µrad, tens of thousands of times less than a radio beam from a similar aperture.
+- A 10 cm aperture at 1,550 nm diverges by about 10 µrad, tens of thousands of times less than a radio beam from a similar aperture.
 :::

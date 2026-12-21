@@ -44,15 +44,15 @@ Every sensor on a rocket is like this to some degree. It measures one particular
 
 ## What an accelerometer feels
 
-Let's open the chip. Inside a MEMS accelerometer there's a small block of silicon, the proof mass, hung on silicon springs so that it can move a little along one direction. Comb-shaped fingers stick out of it and sit between fixed fingers on the chip, and each pair of neighbors is a tiny capacitor. When the mass shifts, the gaps change and the capacitances change with them, and that's what the electronics read. The drawing shows one axis of such a sensor from above.
+Let's open the chip. Inside a MEMS accelerometer (a micro-electromechanical system, which is to say moving parts etched into silicon) there's a small block of silicon, the proof mass, hung on silicon springs so that it can move a little along one direction. Comb-shaped fingers stick out of it and sit between fixed fingers on the chip, and each pair of neighbors is a tiny capacitor. When the mass shifts, the gaps change and the capacitances change with them, and that's what the electronics read. The drawing shows one axis of such a sensor from above.
 
 ::figure[One axis of a MEMS accelerometer, seen from above. The proof mass (in color) hangs on springs from anchors fixed to the chip. Its fingers interleave with fixed ones, and when the springs stretch, the gaps between the fingers change and so do the capacitances.]{src="figures/sensors-mems-accelerometer.svg" alt="Top view of a MEMS accelerometer: a proof mass between two springs anchored to the chip, with comb fingers on the mass interleaved with fixed fingers above and below; the spring stretch is x = m f / k along the sensitive axis."}
 
-So the chip has no way of seeing the mass's acceleration directly. The one thing it can measure is how far the springs are stretched, and we need to know what that stretch tells us. Suppose the springs have to supply a force $f$ on each kilogram of the proof mass to make it keep up with the chip. On a mass $m$ that's a force $mf$, and a spring of stiffness $k$ stretched by $x$ pulls with a force $kx$ (Hooke's law), so
+So the chip has no way of seeing the mass's acceleration directly. The one thing it can measure is how far the springs are stretched, and we need to know what that stretch tells us. Suppose the springs have to supply a force $f$ on each kilogram of the proof mass to make it keep up with the chip. On a mass $m$ that's a force $mf$, and springs whose combined stiffness is $k$, stretched by $x$, pull with a force $kx$ (Hooke's law), so
 
 $$kx = mf \quad\Longrightarrow\quad x = \frac{m\,f}{k}$$
 
-The stretch, and with it the capacitance, is proportional to $f$. So everything comes down to which forces the springs have to supply, and you can work that out yourself.
+The stretch, and with it the change in capacitance, is proportional to $f$. So everything comes down to which forces the springs have to supply, and you can work that out yourself.
 
 :::think
 Treat the accelerometer as a mass on a spring inside a box. What does it read (a) sitting on the launch pad, (b) coasting in orbit, or falling from a drop tower, (c) on a rocket climbing vertically with thrust equal to three times its weight, with negligible drag?
@@ -65,7 +65,7 @@ Treat the accelerometer as a mass on a spring inside a box. What does it read (a
 
 (c) Thrust pushes on the box, and the spring has to push the mass along with it. The accelerometer reads thrust/mass $= 3g$, while the rocket's real acceleration is $3g - g = 2g$.
 
-In all three, gravity acts on the box and on the mass equally, so it never stretches the spring. This is the equivalence principle at work: no instrument sealed inside the box can feel gravity at all.
+In all three, gravity acts on the box and on the mass equally, so gravity alone never stretches the spring. What stretches it in (a) is the ground pushing up on the box, and in (c) the thrust. This is the equivalence principle at work: no instrument sealed inside the box can feel gravity at all.
 :::
 
 Now let's get the same thing as a formula, from Newton's second law applied to the proof mass alone. Two forces act on it. One is gravity, $m\mathbf g$. The other is the force of the springs, $\mathbf F_s$, and that's the only one the chip can measure. Together they give the mass its acceleration, and once the mass has settled and is riding along with the chip, its acceleration is the vehicle's acceleration $\mathbf a$:
@@ -125,7 +125,7 @@ The [[gyroscope]] in a flight computer has no spinning wheel in it. What a MEMS 
 
 Now turn the chip. Seen from outside, the mass is just trying to keep moving in a straight line while the chip rotates underneath it. So relative to the chip it drifts off sideways, at right angles to the direction it's being shaken in. A second set of springs and fingers picks up that sideways motion capacitively, the way the accelerometer does.
 
-Seen from the chip, which is a rotating frame, the same sideways push has a name. If the chip rotates at $\boldsymbol\Omega$, the mass feels the [Coriolis force](lesson:circular-motion)
+Seen from the chip, which is a rotating frame, that sideways drift looks like the work of a push, and the push has a name. If the chip rotates at $\boldsymbol\Omega$, the mass feels the [Coriolis force](lesson:circular-motion)
 
 $$\mathbf F = -2m\,\boldsymbol\Omega\times\mathbf v$$
 
@@ -190,7 +190,7 @@ solution: |
 
 ## Altitude and position: barometer and GNSS
 
-Air pressure falls as you climb, so if you can measure the pressure you can work out how high you are. We already have the relation. In [the atmosphere lesson](lesson:atmosphere) we found that an isothermal atmosphere with [[scale-height]] $H \approx 8.4\,\text{km}$ has a pressure that falls off exponentially with height, and we can turn that around to give the height. Divide by $p_0$, take the logarithm of both sides, and flip the sign:
+Air pressure falls as you climb, so if you can measure the pressure you can work out how high you are. We already have the relation. In [the atmosphere lesson](lesson:atmosphere) we found that an isothermal atmosphere with [[scale-height]] $H \approx 8.4\,\text{km}$ has a pressure that falls off exponentially with height, and we can turn that around to give the height. Divide by $p_0$, take the logarithm of both sides, and multiply by $-H$:
 
 $$p = p_0\,e^{-h/H} \quad\Longrightarrow\quad h = H\ln\frac{p_0}{p}$$
 
@@ -221,7 +221,7 @@ hint: Turn $p = p_0 e^{-h/H}$ around to give $h$.
 solution: |
   Solve $p = p_0 e^{-h/H}$ for the height and put the reading in. Both pressures are in kPa, so the units cancel in the ratio:
 
-  $$h = H\ln\frac{p_0}{p} = 8400 \times \ln\frac{101.3}{ {{p}} } = {{h:4}}\,\text{m}$$
+  $$h = H\ln\frac{p_0}{p} = 8{,}400 \times \ln\frac{101.3}{ {{p}} } = {{h:4}}\,\text{m}$$
 ```
 
 ```problem
@@ -241,18 +241,18 @@ hints:
   - Differentiate $p = p_0 e^{-h/H}$ to get $|dp/dh|$ at that altitude.
   - $\delta h = \delta p / |dp/dh|$.
 solution: |
-  We need to know how many pascals a meter is worth at that height. The pressure at ${{hkm}}\,\text{km}$ is $p = 101{,}300\,e^{-{{hkm}}/8.4} = {{ph:4}}\,\text{Pa}$, and the slope there is $|dp/dh| = p/H$. Dividing the pressure noise by the slope turns it into altitude noise:
+  We need to know how many pascals a meter is worth at that height. The pressure at ${{hkm}}\,\text{km}$ is $p = 101{,}300\,e^{-{{hkm}}/8.4} = {{ph:5}}\,\text{Pa}$, and the slope there is $|dp/dh| = p/H$. Dividing the pressure noise by the slope turns it into altitude noise:
 
-  $$\delta h = \frac{\delta p\,H}{p} = \frac{ {{dp}} \times 8400}{ {{ph:4}} } = {{dh:3}}\,\text{m}$$
+  $$\delta h = \frac{\delta p\,H}{p} = \frac{ {{dp}} \times 8{,}400}{ {{ph:5}} } = {{dh:3}}\,\text{m}$$
 
-  The same sensor gets worse as it climbs, by a factor of $e$ every $8.4\,\text{km}$, because there's less pressure left to change.
+  The same sensor gets worse as it climbs, by a factor of $e$ every scale height, because there's less pressure left to change. That's $8.4\,\text{km}$ in this model. In the real, colder air above $11\,\text{km}$ it's nearer $6.3\,\text{km}$, so a real sensor degrades faster.
 ```
 
 ## Temperature, pressure and strain
 
 An engine test stand wants to know different things: the pressure in the chamber and the tanks, the thrust, the temperatures. It uses a different family of sensors to find them, and most of that family have one thing in common, which is that what comes out of them is a few millivolts. An [op-amp](lesson:opamps) has to amplify it before anything else can be done.
 
-Start with temperature. A [[thermocouple]] is two different metals welded together at the hot end, and nothing else. It produces a voltage set by the temperature difference between that junction and the far end, where the two wires meet copper. For the common type K it's about $41\,\mu\text{V}/^\circ\text{C}$, and type K is usable to over $1000^\circ\text{C}$. Notice that the voltage tells you a *difference*. To turn it into a temperature you have to measure the far end's temperature separately, which is called cold-junction compensation, and there are dedicated chips that do both jobs.
+Start with temperature. A [[thermocouple]] is two different metals welded together at the hot end, and nothing else. It produces a voltage set by the temperature difference between that junction and the far end, where the two wires meet copper. For the common type K it's about $41\,\mu\text{V}/^\circ\text{C}$, and type K is usable to over $1{,}000^\circ\text{C}$. Notice that the voltage tells you a *difference*. To turn it into a temperature you have to measure the far end's temperature separately, which is called cold-junction compensation, and there are dedicated chips that do both jobs.
 
 A [[resistance-temperature-detector]] (RTD) is a platinum resistor, and here the resistance itself is the reading. The usual one, a Pt100, is $100\,\Omega$ at $0^\circ\text{C}$ and rises by about $0.385\,\Omega/^\circ\text{C}$. It's slower and more fragile than a thermocouple, but more accurate.
 
@@ -260,7 +260,7 @@ For force and pressure the trick is to measure how much a piece of metal stretch
 
 $$\frac{\Delta R}{R} = GF\,\varepsilon$$
 
-where the gauge factor $GF$ is about 2. That's a tiny change. A strain of $1000\,\mu\varepsilon$ changes a $350\,\Omega$ gauge by $350 \times 2 \times 0.001 = 0.7\,\Omega$. We'd be trying to see $0.7\,\Omega$ sitting on top of 350. So the gauge goes into a [[wheatstone-bridge]], whose output is only the *change*. With one active gauge the output is $V_{out} \approx V_{ex}\,GF\,\varepsilon/4$, and we can derive that with the tools of [circuit analysis](lesson:circuit-analysis).
+where the gauge factor $GF$ is about 2. That's a tiny change. A strain of $1{,}000\,\mu\varepsilon$ changes a $350\,\Omega$ gauge by $350 \times 2 \times 0.001 = 0.7\,\Omega$. We'd be trying to see $0.7\,\Omega$ sitting on top of 350. So the gauge goes into a [[wheatstone-bridge]], whose output is only the *change*. With one active gauge and an excitation voltage $V_{ex}$ across the bridge, the output is $V_{out} \approx V_{ex}\,GF\,\varepsilon/4$, and we can derive that with the tools of [circuit analysis](lesson:circuit-analysis).
 
 :::derivation[The quarter-bridge output]
 The bridge is two voltage dividers across the same excitation $V_{ex}$, and the output is the difference between their midpoints. Take them one at a time.
@@ -271,10 +271,10 @@ $$V_{out} = V_{ex}\left(\frac{1+\delta}{2+\delta} - \frac{1}{2}\right) = V_{ex}\
 
 The last step drops the $\delta$ in the denominator, which is fair since $\delta$ is of order $10^{-3}$. Where does the 4 come from? It's the slope of a divider made of two equal resistors: change one of them by a fraction $\delta$ and the midpoint moves by a quarter of $\delta$ times the excitation.
 
-Now numbers. With $V_{ex} = 5\,\text{V}$, $GF = 2$ and $1000\,\mu\varepsilon$, we have $\delta = 0.002$ and the output is $5 \times 0.002/4 = 2.5\,\text{mV}$.
+Now numbers. With $V_{ex} = 5\,\text{V}$, $GF = 2$ and $1{,}000\,\mu\varepsilon$, we have $\delta = 0.002$ and the output is $5\,\text{V} \times 0.002/4 = 0.0025\,\text{V} = 2.5\,\text{mV}$.
 :::
 
-Once you have the strain gauge, the last two sensors come almost for free. A **pressure transducer** is a metal or silicon diaphragm that bulges under pressure, with strain gauges on it, usually wired as a full bridge and often with the amplifier built in (an output of $0.5$–$4.5\,\text{V}$ over the range is common). A **load cell** for measuring thrust applies the same idea to a metal beam.
+Once you have the strain gauge, the last two sensors come almost for free. A **pressure transducer** is a metal or silicon diaphragm that bulges under pressure, with strain gauges on it, usually wired as a full bridge (all four arms are gauges) and often with the amplifier built in (an output of $0.5$–$4.5\,\text{V}$ over the range is common). A **load cell** for measuring thrust applies the same idea to a metal beam.
 
 ```problem
 id: bridge-output
@@ -295,9 +295,9 @@ hints:
 solution: |
   One active gauge gives a quarter of the excitation times the fractional change in resistance, $GF\,\varepsilon$. Write the strain as ${{ue}}\times10^{-6}$:
 
-  $$V_{out} \approx \frac{V_{ex}\,GF\,\varepsilon}{4} = \frac{ {{vex}} \times {{gf}} \times {{ue}}\times10^{-6} }{4} = {{vout:3}}\,\text{mV}$$
+  $$V_{out} \approx \frac{V_{ex}\,GF\,\varepsilon}{4} = \frac{ {{vex}} \times {{gf}} \times {{ue}}\times10^{-6} }{4} = {{vout:3}}\times10^{-3}\,\text{V} = {{vout:3}}\,\text{mV}$$
 
-  That's a few millivolts riding on a few volts of excitation, so it needs an instrumentation amplifier with a gain of several hundred before an ADC can make good use of it.
+  That's a few millivolts at most, riding on a few volts of excitation, so it needs an instrumentation amplifier with a gain of several hundred before an ADC can make good use of it.
 ```
 
 ## Reading a datasheet line
@@ -306,10 +306,10 @@ Every sensor datasheet has a table like this one. I've filled it in with numbers
 
 | Parameter | Accelerometer | Gyro |
 |---|---|---|
-| Range (selectable) | ±2 to ±16 g | ±250 to ±2000 °/s |
+| Range (selectable) | ±2 to ±16 g | ±250 to ±2,000 °/s |
 | Sensitivity at the smallest range | 16,384 counts/g | 131 counts/(°/s) |
 | Zero offset ([bias](term:sensor-bias)) | ±50 mg | ±20 °/s |
-| Sensitivity tolerance | ±3 % | ±3 % |
+| Sensitivity tolerance | ±3% | ±3% |
 | [Noise density](term:sensor-noise-density) | 400 µg/√Hz | 0.005 °/s/√Hz |
 
 Let's go down the rows. The *range* is the largest reading before the output saturates. The *resolution* is one count, which is the full span divided by $2^{16}$ for a 16-bit output. You can check that against the table: at ±2 g the span is 4 g, and 65,536 counts spread over 4 g is the 16,384 counts per g in the second row. So choosing a larger range costs you resolution, since the same counts are spread over more.
@@ -332,6 +332,7 @@ params:
   nd: {choice: [100, 150, 200, 300, 400]}
   bw: {choice: [20, 50, 100, 200, 500]}
 derived:
+  rug: nd * sqrt(bw)
   rms: nd * sqrt(bw) / 1000
 prompt: |
   An accelerometer's noise density is ${{nd}}\,\mu g/\sqrt{\text{Hz}}$, and its output is filtered to a bandwidth of ${{bw}}\,\text{Hz}$. What rms noise should we expect on a still sensor, in milli-g?
@@ -341,7 +342,7 @@ hint: Multiply the noise density by the square root of the bandwidth.
 solution: |
   The rms noise is the density times the square root of the bandwidth. The $\sqrt{\text{Hz}}$ cancels and leaves micro-g, which we divide by 1,000 to get milli-g:
 
-  $$\sigma = {{nd}}\,\mu g/\sqrt{\text{Hz}} \times \sqrt{ {{bw}}\,\text{Hz} } = {{rms:3}}\,\text{m}g$$
+  $$\sigma = {{nd}}\,\mu g/\sqrt{\text{Hz}} \times \sqrt{ {{bw}}\,\text{Hz} } = {{rug:3}}\,\mu g = {{rms:3}}\,\text{m}g$$
 ```
 
 ## What calibration can fix
@@ -389,7 +390,7 @@ solution: |
 
 One more property of a digital sensor matters as much as its noise. The sensor doesn't watch the world continuously. It samples, at some rate $f_s$, and nothing faster than the [[nyquist-frequency]] $f_s/2$ survives intact.
 
-You might hope that a faster signal is simply lost. It's worse than that. It *aliases*, which means it shows up in the data at a different frequency, $|f - k f_s|$ for the nearest whole number $k$.
+You might hope that a faster signal is simply lost. It's worse than that. It *aliases*, which means it shows up in the data at a different frequency, $|f - k f_s|$, where $k$ is the whole number nearest to $f/f_s$.
 
 To see why, look at what the samples of two sine waves are. The sampling instants are $t_n = n/f_s$. A sine at frequency $f$ has the value $\sin(2\pi f t_n) = \sin(2\pi f n/f_s)$ there. Now take one at $f - kf_s$, and its samples are
 
@@ -402,7 +403,7 @@ An IMU is sampled at 1,000 Hz, and the engine shakes the vehicle at 990 Hz. What
 
 ---
 
-It sees $|990 - 1 \times 1000| = 10\,\text{Hz}$, a slow and entirely convincing wobble that doesn't exist. A control loop will try to correct it, and now the engine is being swung about to fight a motion that isn't happening.
+It sees $|990 - 1 \times 1{,}000| = 10\,\text{Hz}$, a slow and entirely convincing wobble that doesn't exist. A control loop will try to correct it, and now the engine is being swung about to fight a motion that isn't happening.
 
 [[aliasing|Aliasing]] can't be undone after sampling, because by then the false 10 Hz and a real 10 Hz are the same numbers. So the remedy has to come before the sampler: an anti-aliasing low-pass filter (most MEMS IMUs have a selectable digital one), and a sample rate well above the vibration that matters. We come back to this in [digital control](lesson:digital-control).
 :::

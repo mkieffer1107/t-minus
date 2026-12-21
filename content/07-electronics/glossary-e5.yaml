@@ -9,7 +9,7 @@
   long: |
     One wire carries data in each direction (from the TX pin of one chip to the RX pin of the other), and the two chips share a ground. The line idles high. A byte is sent as a start bit (low), the data bits least significant first, an optional parity bit, and one or more stop bits (high). In the common 8N1 format a byte costs 10 bit times, so the throughput is at most baud/10 bytes per second.
 
-    Because the receiver resynchronizes only on each start edge, the two clocks must agree to within a few percent. Microcontroller UARTs use logic levels (0 to 3.3 V or 5 V). RS-232 uses about ±12 V with inverted polarity and must not be connected to them directly.
+    Because the receiver resynchronizes only on each start edge, the two clocks must agree to within a few percent. Microcontroller UARTs use logic levels (0 to 3.3 V or 5 V). RS-232 uses about ±5 to ±12 V with inverted polarity and must not be connected to them directly.
   see: [baud-rate, differential-signaling]
 
 - id: baud-rate
@@ -31,7 +31,7 @@
   long: |
     A transaction begins with START (SDA falls while SCL is high), sends the 7-bit address and a read/write bit, and continues with data bytes, most significant bit first. After every byte the receiver pulls SDA low for a ninth clock, the acknowledge (ACK). STOP (SDA rises while SCL is high) ends the transaction.
 
-    Standard mode runs at 100 kHz and fast mode at 400 kHz, and faster modes exist. A released line is pulled up only by a resistor charging the bus capacitance, so the rise time $t_r \approx 0.85\,RC_{bus}$ (from 30% to 70%) limits the speed. It may be at most 1000 ns in standard mode and 300 ns in fast mode, with at most 400 pF on the bus.
+    Standard mode runs at 100 kHz and fast mode at 400 kHz, and faster modes exist. A released line is pulled up only by a resistor charging the bus capacitance, so the rise time $t_r \approx 0.85\,RC_{bus}$ (from 30% to 70%) limits the speed. It may be at most 1,000 ns in standard mode and 300 ns in fast mode, with at most 400 pF on the bus.
   see: [open-drain, spi-bus, uart]
 
 - id: spi-bus
@@ -59,7 +59,7 @@
   short: |
     An output that can only pull its line low (through a transistor to ground) or let go of it. A pull-up resistor supplies the high level, so several outputs can share one wire without conflict.
   long: |
-    The line is high only when every output sharing it has let go, an arrangement called a "wired-AND". This is what makes shared buses, acknowledgments and clock stretching possible, as in I²C. The cost is speed. When the line is released, the pull-up resistor charges the line's capacitance with time constant $RC$, so rising edges are slow, while falling edges, driven by a transistor, are fast. (With a bipolar transistor the same arrangement is called open-collector.)
+    The line is high only when every output sharing it has let go, an arrangement called a "wired-AND". This is what makes shared buses, acknowledgments and clock stretching (a slow chip holding the clock line low until it's ready) possible, as in I²C. The cost is speed. When the line is released, the pull-up resistor charges the line's capacitance with time constant $RC$, so rising edges are slow, while falling edges, driven by a transistor, are fast. (With a bipolar transistor the same arrangement is called open-collector.)
   see: [i2c-bus, pull-up-resistor]
 
 - id: differential-signaling
@@ -200,14 +200,14 @@
   short: |
     A thin metal-foil resistor glued to a part. Stretching the part by a strain $\varepsilon$ changes the resistance by $\Delta R/R = GF\,\varepsilon$, with gauge factor $GF \approx 2$. Strain gauges are the basis of load cells and pressure transducers.
   long: |
-    The change is tiny ($1000\,\mu\varepsilon$ is $0.2\%$), so gauges (commonly 120 Ω or 350 Ω) are wired into a Wheatstone bridge, whose output is only the imbalance. With one active gauge and excitation $V_{ex}$, $V_{out} \approx V_{ex}\,GF\,\varepsilon/4$; with four active gauges arranged so that their changes add, $V_{out} \approx V_{ex}\,GF\,\varepsilon$. The millivolt output needs an instrumentation amplifier. Temperature changes the resistance as well, which is one reason for using bridges with gauges in several arms.
+    The change is tiny ($1{,}000\,\mu\varepsilon$ is $0.2\%$), so gauges (commonly 120 Ω or 350 Ω) are wired into a Wheatstone bridge, whose output is only the imbalance. With one active gauge and excitation $V_{ex}$, $V_{out} \approx V_{ex}\,GF\,\varepsilon/4$; with four active gauges arranged so that their changes add, $V_{out} \approx V_{ex}\,GF\,\varepsilon$. The millivolt output needs an instrumentation amplifier. Temperature changes the resistance as well, which is one reason for using bridges with gauges in several arms.
   see: [wheatstone-bridge]
 
 - id: thermocouple
   term: thermocouple
   kind: device
   short: |
-    Two different metals joined at a junction, in which a temperature difference along the wires produces a small voltage (about 41 µV/°C for type K). Thermocouples are rugged and fast, and usable above 1000 °C.
+    Two different metals joined at a junction, in which a temperature difference along the wires produces a small voltage (about 41 µV/°C for type K). Thermocouples are rugged and fast, and usable above 1,000 °C.
   long: |
     The voltage depends on the difference between the hot junction and the "cold" junction, where the thermocouple wires meet the copper of the circuit, so the cold-junction temperature must be measured separately and added back (cold-junction compensation). Type K (chromel–alumel) is the general-purpose choice. Dedicated converter chips amplify, compensate and digitize in one package.
   see: [resistance-temperature-detector]

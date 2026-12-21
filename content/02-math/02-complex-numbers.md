@@ -43,7 +43,7 @@ $$|z| = \sqrt{a^2 + b^2} \qquad \angle z = \theta = \operatorname{atan2}(b, a)$$
 The length $|z|$ is called the **magnitude**, and the angle $\theta$, measured counterclockwise from the positive real axis, is the **phase** (mathematicians say argument). Together they're the [[magnitude-and-phase]]. Going back is trigonometry on the same right triangle: $a = |z|\cos\theta$ and $b = |z|\sin\theta$. As shorthand we'll write $z = |z|\angle\theta$, so $2\angle 30^\circ$ is the arrow of length 2 pointing $30^\circ$ above the real axis.
 
 :::warning[Use atan2, not atan]
-$\arctan(b/a)$ only ever gives back angles between $-90^\circ$ and $90^\circ$, so it can't tell $3 + 4j$ from $-3 - 4j$: both have $b/a = 4/3$. You have to look at which quadrant the point is in. The point $-3 + 4j$ is up and to the left, at $180^\circ - 53.1^\circ = 126.9^\circ$, but $\arctan(4/(-3))$ says $-53.1^\circ$, down and to the right.
+$\arctan(b/a)$ only ever gives back angles between $-90^\circ$ and $90^\circ$, so it can't tell $3 + 4j$ from $-3 - 4j$: both have $b/a = 4/3$. You have to look at which quadrant the point is in, and $\operatorname{atan2}(b, a)$, which takes the two numbers separately, does that for you. The point $-3 + 4j$ is up and to the left, at $180^\circ - 53.1^\circ = 126.9^\circ$, but $\arctan(4/(-3))$ says $-53.1^\circ$, down and to the right.
 :::
 
 There's one more operation we'll need. The [[complex-conjugate]] of $z$ flips the sign of the imaginary part, $\bar z = a - bj$, which reflects the point in the real axis. Multiply a number by its conjugate and the imaginary parts cancel:
@@ -72,7 +72,7 @@ hint: The real and imaginary parts are the two sides of a right triangle, and th
 solution: |
   The arrow is the hypotenuse of a right triangle whose sides are the real part and the imaginary part, so Pythagoras gives its length:
 
-  $$|z| = \sqrt{ {{a}}^2 + {{b}}^2 } = \sqrt{ {{s2}} } \approx {{r:4}}$$
+  $$|z| = \sqrt{ {{a}}^2 + {{b}}^2 } = \sqrt{ {{s2}} } = {{r}}$$
 ```
 
 ```problem
@@ -93,7 +93,7 @@ hints:
 solution: |
   The real part is negative and the imaginary part positive, so the point is up and to the left, in the second quadrant, between $90^\circ$ and $180^\circ$.
 
-  The plain arctangent, $\arctan(b/a)$ with the signs as written, gives ${{naive:4}}^\circ$, which points into the fourth quadrant, exactly the opposite way. Adding $180^\circ$ turns it round:
+  The plain arctangent, $\arctan(b/a)$ with the signs as written, gives ${{naive:4}}^\circ$, which points into the fourth quadrant, exactly the opposite way. Adding $180^\circ$ turns it around:
 
   $$\theta = 180^\circ + ({{naive:4}}^\circ) = {{th:4}}^\circ$$
 ```
@@ -130,7 +130,7 @@ Try the rule on a case you can multiply out by hand. Take $z_1 = z_2 = 1 + j$. W
 $(1 + j)^2 = 1 + 2j + j^2 = 1 + 2j - 1 = 2j$. Each factor has magnitude $\sqrt{1^2 + 1^2} = \sqrt 2$ and points at $45^\circ$. The product $2j$ has magnitude $2$, which is $\sqrt2 \times \sqrt2$, and it points straight up, at $90^\circ = 45^\circ + 45^\circ$. In the next section Euler's formula gives a second, purely algebraic reason for the rule.
 :::
 
-This is what ties complex numbers to oscillation. An oscillation is a rotation repeated over and over, and we've just seen that rotation is multiplication, so repeated rotation is repeated multiplication.
+This is what ties complex numbers to oscillation. An oscillation is the shadow of a steady rotation, as a figure in the next section shows, and we've just seen that rotation is multiplication, so repeated rotation is repeated multiplication.
 
 ```problem
 id: product-angle
@@ -160,7 +160,7 @@ Repeated multiplication is what exponentials do, so let's see what happens when 
 
 $$e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \cdots$$
 
-Nothing in that series needs $x$ to be real; it's just additions and multiplications. So put in $x = j\theta$, with $\theta$ real. Every term now has a power of $j$ in it, and the powers of $j$ go round in a cycle of four:
+Nothing in that series needs $x$ to be real; it's just additions and multiplications. So put in $x = j\theta$, with $\theta$ real. Every term now has a power of $j$ in it, and the powers of $j$ go around in a cycle of four:
 
 $$j^1 = j \qquad j^2 = -1 \qquad j^3 = -j \qquad j^4 = 1$$
 
@@ -173,7 +173,7 @@ Write out the first six terms of $e^{j\theta}$ using that cycle, and sort them i
 
 $$e^{j\theta} = 1 + j\theta - \frac{\theta^2}{2!} - j\frac{\theta^3}{3!} + \frac{\theta^4}{4!} + j\frac{\theta^5}{5!} - \cdots$$
 
-The real terms are $1 - \dfrac{\theta^2}{2!} + \dfrac{\theta^4}{4!} - \cdots$, which is the series for $\cos\theta$. The imaginary terms are $j\left(\theta - \dfrac{\theta^3}{3!} + \dfrac{\theta^5}{5!} - \cdots\right)$, which is $j\sin\theta$.
+The real terms are $1 - \theta^2/2! + \theta^4/4! - \cdots$, which is the series for $\cos\theta$. The imaginary terms are $j\,(\theta - \theta^3/3! + \theta^5/5! - \cdots)$, which is $j\sin\theta$.
 :::
 
 Six terms only show the pattern getting started. To see that it never breaks, look at the general term. Every term of the series is $(j\theta)^n/n!$, and it's the power of $j$ that decides where the term goes.
@@ -196,7 +196,12 @@ $$e^{j\alpha}\,e^{j\beta} = e^{j(\alpha+\beta)}$$
 
 That hands you the trigonometric identities without memorizing any. Write both sides out with [[eulers-formula|Euler's formula]]. The left side is
 
-$$(\cos\alpha + j\sin\alpha)(\cos\beta + j\sin\beta) = (\cos\alpha\cos\beta - \sin\alpha\sin\beta) + j\,(\sin\alpha\cos\beta + \cos\alpha\sin\beta)$$
+$$
+\begin{aligned}
+&(\cos\alpha + j\sin\alpha)(\cos\beta + j\sin\beta) \\
+&\qquad = (\cos\alpha\cos\beta - \sin\alpha\sin\beta) + j\,(\sin\alpha\cos\beta + \cos\alpha\sin\beta)
+\end{aligned}
+$$
 
 where the $-\sin\alpha\sin\beta$ is $j\sin\alpha \times j\sin\beta$ with $j^2 = -1$. The right side is $\cos(\alpha+\beta) + j\sin(\alpha+\beta)$. Two complex numbers are equal only if their real parts are equal and their imaginary parts are equal, so
 
@@ -237,7 +242,7 @@ solution: |
 
 ## Phasors: sinusoids as arrows
 
-Now back to the shaker table. Any steady sinusoid, $x(t) = A\cos(\omega t + \varphi)$, is the real part of an arrow going round, because Euler's formula with the angle $\omega t + \varphi$ gives
+Now back to the shaker table. Any steady sinusoid, $x(t) = A\cos(\omega t + \varphi)$, is the real part of an arrow going around, because Euler's formula with the angle $\omega t + \varphi$ gives
 
 $$Ae^{j(\omega t + \varphi)} = A\cos(\omega t + \varphi) + jA\sin(\omega t + \varphi)$$
 
@@ -245,13 +250,13 @@ The rule of exponents then splits the exponential into a factor that stays put a
 
 $$x(t) = \operatorname{Re}\!\left\{ A e^{j\varphi}\, e^{j\omega t} \right\}$$
 
-The first factor, $X = A e^{j\varphi}$, holds the amplitude and the phase of the signal and doesn't change with time. It's called the [[phasor]]. The second factor, $e^{j\omega t}$, is the turning, and it's the same for every signal at the frequency $\omega$, so we can leave it out while we calculate and put it back at the end.
+The first factor, $X = A e^{j\varphi}$, holds the amplitude and the phase of the signal and doesn't change with time. It's called the [[phasor]]. The second factor, $e^{j\omega t}$, is the turning, and it's the same for every signal at the frequency $\omega$, so we can leave it out while we calculate and put it back at the end. (The two together, the arrow that spins in the figure, make a *rotating* phasor.)
 
 Two things follow, and between them they do most of the work. The first is about adding signals. The real part of a sum is the sum of the real parts. So if $x_1 = \operatorname{Re}\{X_1e^{j\omega t}\}$ and $x_2 = \operatorname{Re}\{X_2e^{j\omega t}\}$, then
 
 $$x_1 + x_2 = \operatorname{Re}\{(X_1 + X_2)\,e^{j\omega t}\}$$
 
-so to add two sinusoids of the same frequency, we add their phasors. In a picture, the two arrows turn together. Put one at the tip of the other and the arrow to the far tip turns with them without changing shape, and at every moment its shadow on the real axis is the sum of their shadows. The figure freezes one instant.
+so to add two sinusoids of the same frequency, we add their phasors. In a picture, the two arrows turn together. Put one at the tip of the other and the arrow to the far tip turns with them without changing length, and at every moment its shadow on the real axis is the sum of their shadows. The figure freezes one instant.
 
 For the shaker table, the first signal has phasor $3$. The second is a quarter cycle ahead, a phase of $90^\circ$, so its phasor is $4e^{j90^\circ} = 4(\cos 90^\circ + j\sin 90^\circ) = 4j$. Add them: $3 + 4j$. Its magnitude is $\sqrt{9 + 16} = 5$ and its phase is $\arctan(4/3) = 53.1^\circ$. So the total vibration is $5\cos(\omega t + 53.1^\circ)$, in units of $g$, the $5\,g$ we were promised.
 
@@ -280,17 +285,17 @@ derived:
   im: A2 * sind(phi)
   amp: hypot(re, im)
 prompt: |
-  Two vibration sources at the same frequency contribute $x_1 = {{A1}}\cos\omega t$ and $x_2 = {{A2}}\cos(\omega t + {{phi}}^\circ)$, both in $\text{m/s}^2$. What is the amplitude of $x_1 + x_2$?
+  Two vibration sources at the same frequency contribute $x_1 = ({{A1}}\,\text{m/s}^2)\cos\omega t$ and $x_2 = ({{A2}}\,\text{m/s}^2)\cos(\omega t + {{phi}}^\circ)$. What is the amplitude of $x_1 + x_2$?
 answer: amp
 unit: m/s²
 hints:
   - Add the phasors $A_1 + A_2e^{j\varphi}$, then take the magnitude.
 solution: |
-  The phasors are $A_1 = {{A1}}$ and $A_2e^{j\varphi} = {{A2}}\angle {{phi}}^\circ$.
+  The phasors are $A_1 = {{A1}}$ and $A_2e^{j\varphi} = {{A2}}\angle {{phi}}^\circ$, both in $\text{m/s}^2$.
 
-  Add real parts and imaginary parts separately. The real part of the sum is ${{A1}} + {{A2}}\cos {{phi}}^\circ = {{re:4}}$ and the imaginary part is ${{A2}}\sin {{phi}}^\circ = {{im:4}}$, and the amplitude is the length of that arrow:
+  Add real parts and imaginary parts separately. The real part of the sum is ${{A1}} + {{A2}} \times \cos {{phi}}^\circ = {{re:4}}$ and the imaginary part is ${{A2}} \times \sin {{phi}}^\circ = {{im:4}}$, and the amplitude is the length of that arrow:
 
-  $$|{\rm sum}| = \sqrt{ ({{re:4}})^2 + ({{im:4}})^2 } = {{amp:4}}\,\text{m/s}^2$$
+  $$|{\rm sum}| = \sqrt{ ({{re:4}})^2 + ({{im:4}})^2 } \approx {{amp:4}}\,\text{m/s}^2$$
 
   As a check, it lies between $|A_1 - A_2|$ and $A_1 + A_2$.
 ```
@@ -307,7 +312,7 @@ $$(j\omega)^2 X = -\omega^2 X$$
 
 But the real signal is only the *real part* of $Xe^{j\omega t}$, and we've differentiated the whole thing. That's allowed, because differentiating a complex function means differentiating its real and imaginary parts separately, and they never mix.
 
-Now read the phasors with the multiplication rule. Multiplying by $j\omega$ scales by $\omega$ and turns by $90^\circ$, so the velocity has amplitude $\omega A$ and runs a quarter cycle ahead of the position. Multiplying by $-\omega^2 = \omega^2\angle 180^\circ$ scales by $\omega^2$ and turns by half a cycle, so the acceleration has amplitude $\omega^2 A$ and is exactly opposite to the position: when the panel is farthest out it's being pulled back hardest. You can check the velocity the old way: the derivative of $A\cos(\omega t + \varphi)$ is $-\omega A\sin(\omega t + \varphi) = \omega A\cos(\omega t + \varphi + 90^\circ)$.
+Now read the phasors with the multiplication rule. Multiplying by $j\omega$ scales by $\omega$ and turns by $90^\circ$, so the velocity has amplitude $\omega A$ and runs a quarter cycle ahead of the position. Multiplying by $-\omega^2 = \omega^2\angle 180^\circ$ scales by $\omega^2$ and turns by half a cycle, so the acceleration has amplitude $\omega^2 A$ and is exactly opposite to the position: when a vibrating panel is farthest out it's being pulled back hardest. You can check the velocity the old way: the derivative of $A\cos(\omega t + \varphi)$ is $-\omega A\sin(\omega t + \varphi) = \omega A\cos(\omega t + \varphi + 90^\circ)$.
 
 :::rule[Vibration is specified by acceleration]
 A displacement amplitude of $1\,\text{mm}$ at $10\,\text{Hz}$ is a gentle sway. Its acceleration amplitude is $\omega^2 A = (2\pi\cdot10)^2\times 10^{-3} \approx 3.9\,\text{m/s}^2$, about $0.4\,g$. The same $1\,\text{mm}$ at $100\,\text{Hz}$ gives $100$ times as much, about $40\,g$. Acceleration grows with the *square* of the frequency, and that's why high-frequency vibration damages electronics even when the displacements are tiny, and why vibration engineers quote acceleration rather than displacement.
@@ -358,11 +363,11 @@ hints:
 solution: |
   In phasor form the equation is $j\omega\tau Y + Y = U$, so $Y/U = 1/(1 + j\omega\tau)$.
 
-  Here $\omega\tau = {{w}} \times {{tau}} = {{wt:4}}$, and the magnitude of the ratio is 1 over the magnitude of the bottom:
+  Here $\omega\tau = {{w}} \times {{tau}} = {{wt}}$, and the magnitude of the ratio is 1 over the magnitude of the bottom:
 
-  $$\left|\frac{Y}{U}\right| = \frac{1}{\sqrt{1 + {{wt:4}}^2}} = {{gain:4}}$$
+  $$\left|\frac{Y}{U}\right| = \frac{1}{\sqrt{1 + {{wt}}^2}} = {{gain:4}}$$
 
-  The output also lags the input, by $\arctan({{wt:4}}) = {{lag:3}}^\circ$.
+  The output also lags the input, by $\arctan({{wt}}) = {{lag:3}}^\circ$.
 ```
 
 ```problem
@@ -384,7 +389,7 @@ hints:
 solution: |
   The acceleration amplitude is $\omega^2 A$, with $\omega$ in radians per second and $A$ in meters. One cycle is $2\pi$ radians, so $\omega = 2\pi f = {{w:4}}\,\text{rad/s}$, and $A = {{d}}\times10^{-3}\,\text{m}$. Then
 
-  $$a_{\max} = \omega^2 A = {{w:4}}^2 \times {{d}}\times 10^{-3} = {{acc:4}}\,\text{m/s}^2 = {{ag:3}}\,g_0$$
+  $$a_{\max} = \omega^2 A = (2\pi \times {{f}})^2 \times {{d}}\times 10^{-3} = {{acc:4}}\,\text{m/s}^2 = {{ag:3}}\,g_0$$
 
   The acceleration goes as $f^2$, so doubling the frequency at the same displacement multiplies the load by four.
 ```

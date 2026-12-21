@@ -10,14 +10,14 @@
   <!-- left vehicle -->
   <line x1="170" y1="34" x2="170" y2="410" class="faint dash"/>
   <path d="M140,300 L140,64 Q142,46 170,36 Q198,46 200,64 L200,300 Z" class="tone1 ink"/>
-  <path d="M144,300 L152,300 L155,318 L141,318 Z" class="tone2 ink"/>
-  <path d="M188,300 L196,300 L199,318 L185,318 Z" class="tone2 ink"/>
+  <path d="M144,300 L152,300 L155,318 L141,318 Z" transform="rotate(10 148 300)" class="tone2 ink"/>
+  <path d="M188,300 L196,300 L199,318 L185,318 Z" transform="rotate(10 192 300)" class="tone2 ink"/>
   <circle cx="170" cy="80" r="7" class="paper ink"/>
   <path d="M170,80 L170,73 A7,7 0 0 1 177,80 Z M170,80 L170,87 A7,7 0 0 1 163,80 Z" class="solid"/>
   <text x="132" y="84" text-anchor="end">center of mass</text>
-  <line x1="136.9" y1="385" x2="148" y2="322" class="ink" marker-end="url(#ah-lev)"/>
-  <line x1="180.9" y1="385" x2="192" y2="322" class="ink" marker-end="url(#ah-lev)"/>
-  <text x="126" y="370" text-anchor="end" class="sym">F</text>
+  <line x1="133.1" y1="385" x2="144.2" y2="322" class="ink" marker-end="url(#ah-lev)"/>
+  <line x1="177.1" y1="385" x2="188.2" y2="322" class="ink" marker-end="url(#ah-lev)"/>
+  <text x="124" y="370" text-anchor="end" class="sym">F</text>
   <text x="200" y="404" class="quiet">angle δ drawn larger than life</text>
   <!-- lever arm l -->
   <line x1="232" y1="80" x2="232" y2="300" class="ink c1"/>
@@ -35,10 +35,10 @@
   <path d="M528,300 L536,300 L539,318 L525,318 Z" class="tone2 ink"/>
   <circle cx="510" cy="80" r="7" class="paper ink"/>
   <path d="M510,80 L510,73 A7,7 0 0 1 517,80 Z M510,80 L510,87 A7,7 0 0 1 503,80 Z" class="solid"/>
-  <line x1="488" y1="410" x2="488" y2="322" class="ink" marker-end="url(#ah-lev)"/>
-  <line x1="532" y1="370" x2="532" y2="322" class="ink" marker-end="url(#ah-lev)"/>
-  <text x="480" y="396" text-anchor="end" class="sym">F + ΔF/2</text>
-  <text x="540" y="366" class="sym">F − ΔF/2</text>
+  <line x1="488" y1="364" x2="488" y2="322" class="ink" marker-end="url(#ah-lev)"/>
+  <line x1="532" y1="408" x2="532" y2="322" class="ink" marker-end="url(#ah-lev)"/>
+  <text x="480" y="362" text-anchor="end" class="sym">F − ΔF/2</text>
+  <text x="540" y="394" class="sym">F + ΔF/2</text>
   <!-- lever arm y -->
   <line x1="510" y1="284" x2="532" y2="284" class="ink c1"/>
   <line x1="510" y1="278" x2="510" y2="290" class="ink c1"/>

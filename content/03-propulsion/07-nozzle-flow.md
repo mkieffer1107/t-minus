@@ -45,7 +45,7 @@ $$\frac{d\rho}{\rho} = -M^2\,\frac{dv}{v}$$
 so a 1% gain in speed costs $M^2$ percent of the density, which is next to nothing at Mach 0.1 and 4% at Mach 2.
 
 :::think
-Take the logarithm of $\rho v A = \text{const}$ and differentiate it to get a relation between $d\rho/\rho$, $dv/v$ and $dA/A$. Then use $d\rho/\rho = -M^2\,dv/v$ to get rid of the density. How does the area have to change for the gas to speed up ($dv > 0$)?
+Take the logarithm of $\rho v A = \text{const}$ and differentiate it to get a relation between $d\rho/\rho$, $dv/v$ and $dA/A$. Then use $d\rho/\rho = -M^2\,dv/v$ to get rid of the density. How does the area have to change for the gas to speed up $(dv > 0)$?
 
 ---
 
@@ -146,11 +146,11 @@ hint: The critical pressure ratio is $p^*/p_0 = \left(2/(\gamma + 1)\right)^{\ga
 solution: |
   A choked throat sits at a fixed fraction of the reservoir pressure, the critical pressure ratio. For this gas $\gamma = {{g}}$, so
 
-  $$\frac{p^*}{p_0} = \left(\frac{2}{ {{g}} + 1}\right)^{ {{g}}/({{g}} - 1)} = {{ratio:4}}$$
+  $$\frac{p^*}{p_0} = \left(\frac{2}{ {{g}} + 1}\right)^{ {{g}}/({{g}} - 1)} = {{ratio:5}}$$
 
   Multiply by the reservoir pressure to get the throat pressure:
 
-  $$p^* = {{p0}} \times {{ratio:4}} = {{pstar:4}}\,\text{bar}$$
+  $$p^* = {{p0}} \times {{ratio:5}} = {{pstar:3}}\,\text{bar}$$
 
   Any back pressure at or below this value chokes the throat, and from there on the mass flow doesn't depend on the back pressure at all.
 ```
@@ -160,7 +160,7 @@ solution: |
 Once the throat is choked we know the Mach number there exactly, and that's enough to work out the mass flow of the whole engine. Every kilogram has to go through the throat, where the area is $A_t$, the density is $\rho^*$ and the gas moves at the local speed of sound $a^*$. So $\dot m = \rho^* a^* A_t$, and all we have to do is write $\rho^*$ and $a^*$ in terms of things we control, the chamber pressure $p_0$ and temperature $T_0$.
 
 :::think
-Before doing it, guess the form of the answer. The throat density will be some fixed fraction of the chamber density, which the ideal gas law gives as $\rho_0 = p_0/(R T_0)$. The throat speed will be some fixed fraction of a speed of sound in the chamber, which goes as $\sqrt{R T_0}$. How must $\dot m$ depend on $p_0$, $A_t$, $R$ and $T_0$? Do the units come out as kilograms per second?
+Before doing it, guess the form of the answer. The throat density will be some fixed fraction of the chamber density, which the ideal gas law gives as $\rho_0 = p_0/(R T_0)$. The throat speed will be some fixed fraction of the speed of sound in the chamber, which goes as $\sqrt{R T_0}$. How must $\dot m$ depend on $p_0$, $A_t$, $R$ and $T_0$? Do the units come out as kilograms per second?
 
 ---
 
@@ -247,7 +247,7 @@ solution: |
 
   Now put everything in, with the pressure in pascals:
 
-  $$\dot m = \Gamma\,\frac{p_0 A_t}{\sqrt{R T_0}} = {{Gam:3}} \times \frac{ {{pc}} \times 10^5 \times {{At:4}} }{\sqrt{ {{R:4}} \times {{Tc}} }} = {{mdot:4}}\,\text{kg/s}$$
+  $$\dot m = \Gamma\,\frac{p_0 A_t}{\sqrt{R T_0}} = {{Gam:4}} \times \frac{ {{pc}} \times 10^5 \times {{At:4}} }{\sqrt{ {{R:4}} \times {{Tc}} }} \approx {{mdot:3}}\,\text{kg/s}$$
 ```
 
 ```problem
@@ -265,8 +265,9 @@ derived:
   Gam: sqrt(g) * (2 / (g + 1)) ^ ((g + 1) / (2 * (g - 1)))
   At: mdot * sqrt(R * Tc) / (Gam * pc * 1e5)
   Dcm: 100 * sqrt(4 * At / pi)
+  Dm: Dcm / 100
 prompt: |
-  A kerolox engine is to give ${{F}}\,\text{kN}$ of thrust at $I_{sp} = {{isp}}\,\text{s}$, with a chamber pressure of ${{pc}}\,\text{bar}$. Take the chamber gas as $T_c = 3{,}500\,\text{K}$, $\mathcal{M} = 22\,\text{g/mol}$, $\gamma = 1.2$ ($\Gamma = 0.649$). What throat diameter is needed, in centimeters?
+  A kerolox engine is to give ${{F}}\,\text{kN}$ of thrust at $I_{sp} = {{isp}}\,\text{s}$, with a chamber pressure of ${{pc}}\,\text{bar}$. Take the chamber gas as $T_c = 3{,}500\,\text{K}$, $\mathcal{M} = 22\,\text{g/mol}$, $\gamma = 1.2$ ($\Gamma = 0.6485$). What throat diameter is needed, in centimeters?
 answer: Dcm
 unit: cm
 hints:
@@ -275,13 +276,13 @@ hints:
 solution: |
   The mass flow comes first. Thrust is $\dot m\,I_{sp}\,g_0$, and with the thrust in newtons,
 
-  $$\dot m = \dfrac{ {{F}} \times 1000}{ {{isp}} \times 9.807} = {{mdot:4}}\,\text{kg/s}$$
+  $$\dot m = \dfrac{ {{F}} \times 1{,}000}{ {{isp}} \times 9.80665} = {{mdot:4}}\,\text{kg/s}$$
 
   Now solve the choked-flow equation $\dot m = \Gamma\,p_c A_t/\sqrt{R T_0}$ for the throat area. For this gas $R = 8{,}314.5/22 = 378\,\text{J/(kg·K)}$, so $\sqrt{R T_0} = \sqrt{378 \times 3{,}500} = 1{,}150\,\text{m/s}$, and
 
-  $$A_t = \frac{\dot m\sqrt{R T_0}}{\Gamma\,p_c} = \frac{ {{mdot:4}} \times 1{,}150}{0.649 \times {{pc}} \times 10^5} = {{At:3}}\,\text{m}^2$$
+  $$A_t = \frac{\dot m\sqrt{R T_0}}{\Gamma\,p_c} = \frac{ {{mdot:4}} \times 1{,}150}{0.6485 \times {{pc}} \times 10^5} \approx {{At:3}}\,\text{m}^2$$
 
-  A circle of that area has diameter $D_t = \sqrt{4A_t/\pi} = {{Dcm:3}}\,\text{cm}$.
+  A circle of that area has diameter $D_t = \sqrt{4A_t/\pi} = \sqrt{4 \times {{At:4}}/\pi} \approx {{Dm:3}}\,\text{m}$, or ${{Dcm:3}}\,\text{cm}$.
 
   A higher chamber pressure gives a smaller throat, and so a smaller and lighter engine, for the same thrust.
 ```
@@ -346,7 +347,7 @@ Notice too that every area ratio greater than 1 has *two* solutions, one subsoni
 
 ## Choosing the exit
 
-The [[area-ratio]] at the exit, $\varepsilon = A_e/A_t$, usually called the expansion ratio, is the main design choice for a nozzle. It fixes the exit Mach number, and through the isentropic relations the exit Mach number fixes the exit pressure and temperature as fractions of the chamber values. Here's what the area–Mach relation gives on the supersonic side:
+The [[area-ratio]] at the exit, $\varepsilon = A_e/A_t$, usually called the expansion ratio, is the main design choice for a nozzle. (This $\varepsilon$ has nothing to do with the structural coefficient of [staging](lesson:staging); both uses of the letter are standard, and they never meet in one formula.) The ratio fixes the exit Mach number, and through the isentropic relations the exit Mach number fixes the exit pressure and temperature as fractions of the chamber values. Here's what the area–Mach relation gives on the supersonic side:
 
 | $M$ | 1.5 | 2 | 2.5 | 3 | 3.5 | 4 | 4.5 | 5 |
 |---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -385,13 +386,13 @@ hint: Evaluate the bracket $\tfrac{2}{\gamma+1}\left(1 + \tfrac{\gamma-1}{2}M^2\
 solution: |
   The area–Mach relation is easiest taken in pieces.
 
-  The bracket first: $\dfrac{2}{ {{g}} + 1}\left(1 + \dfrac{ {{g}} - 1}{2} \times {{M}}^2\right) = {{base:4}}$
+  The bracket first: $\dfrac{2}{ {{g}} + 1}\left(1 + \dfrac{ {{g}} - 1}{2} \times {{M}}^2\right) = {{base:5}}$
 
-  Then the exponent: $\dfrac{ {{g}} + 1}{2({{g}} - 1)} = {{ex:4}}$
+  Then the exponent: $\dfrac{ {{g}} + 1}{2({{g}} - 1)} = {{ex}}$
 
   Raise the bracket to the exponent and divide by the Mach number:
 
-  $$\frac{A_e}{A_t} = \frac{ {{base:4}}^{\,{{ex:4}}} }{ {{M}} } = {{ar:4}}$$
+  $$\frac{A_e}{A_t} = \frac{ {{base:5}}^{\,{{ex}}} }{ {{M}} } \approx {{ar:3}}$$
 ```
 
 :::recap
@@ -423,11 +424,11 @@ hints:
 solution: |
   Ask first what throttling can change. The exit Mach number is fixed by the area ratio and $\gamma$ alone, so it stays at ${{Me}}$, and that means $p_e/p_c$ stays fixed too. The isentropic relation $p_0/p = \left(1 + \tfrac{\gamma-1}{2}M^2\right)^{\gamma/(\gamma-1)}$ gives it, with $(\gamma-1)/2 = 0.1$ and $\gamma/(\gamma-1) = 6$ for $\gamma = 1.2$:
 
-  $$\frac{p_c}{p_e} = \left(1 + 0.1 \times {{Me}}^2\right)^6 = {{tr:4}}^6 = {{pr:4}}$$
+  $$\frac{p_c}{p_e} = \left(1 + 0.1 \times {{Me}}^2\right)^6 = {{tr:4}}^6 = {{pr:5}}$$
 
-  At full throttle $p_e = {{pc}} \times 100\,\text{kPa} / {{pr:4}} = {{pe:3}}\,\text{kPa}$. Throttled to ${{f}}\,\%$, every pressure in the nozzle scales with the chamber pressure:
+  At full throttle $p_e = {{pc}} \times 100\,\text{kPa} / {{pr:5}} \approx {{pe:4}}\,\text{kPa}$. Throttled to ${{f}}\,\%$, every pressure in the nozzle scales with the chamber pressure:
 
-  $$p_e = {{f}}\,\% \times {{pe:3}} = {{pe2:3}}\,\text{kPa}$$
+  $$p_e = {{f}}\,\% \times {{pe:4}} \approx {{pe2:3}}\,\text{kPa}$$
 
   The flow pattern inside the nozzle hasn't changed, and only the pressure level has dropped. Near the ground, throttling can take the exit pressure well below ambient, which is the difficulty we met in the throttling problem of [the thrust lesson](lesson:thrust), and it's the cause of the flow separation discussed in the next lesson.
 ```

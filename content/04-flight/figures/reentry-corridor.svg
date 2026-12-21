@@ -16,6 +16,6 @@
   <text x="60" y="300" class="t1">and heating too high</text>
   <line x1="427.3" y1="187.0" x2="447.3" y2="262" class="thin"/>
   <text x="447.3" y="278" class="t2 strong">entry corridor</text>
-  <text x="660" y="322" text-anchor="end" class="quiet">heights greatly exaggerated</text>
+  <text x="652" y="322" text-anchor="end" class="quiet">heights greatly exaggerated</text>
   <text x="48" y="20" class="quiet">from orbit</text>
 </svg>

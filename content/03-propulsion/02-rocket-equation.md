@@ -41,7 +41,7 @@ It's a small difference, and the whole lesson grows out of it. Propellant burned
 
 A rocket does the same thing with gas, in a very large number of very small throws, so let's work out one small throw with symbols. Take a rocket of mass $m$ coasting in empty space, far from any gravity. I'm going to watch it from a frame that moves along with it, so that at this instant the rocket is at rest, because then the momentum we start with is simply zero. The rocket ejects a small mass of exhaust, $dm_e$, backward at speed $v_e$ relative to itself. (This $v_e$ is the [[effective-exhaust-velocity]] of [the last lesson](lesson:thrust), the thrust divided by the mass flow, $v_e = F/\dot m$.) The rocket gains a small forward speed $dv$ in return, and we want to know how big it is. The drawing shows the moment before and the moment after.
 
-::figure[One small ejection, seen from a frame moving with the rocket. Before it the total momentum is zero. After it the rocket's forward momentum and the exhaust element's backward momentum must cancel.]{src="figures/rocket-equation-before-after.svg" alt="A rocket seen from a frame moving with it. Before: mass m, at rest, total momentum zero. After ejecting a small mass of exhaust: the rocket, now of mass m minus dm_e, moves forward at dv, and the exhaust element moves backward at v_e; the two momenta are equal and opposite, so the total is still zero."}
+::figure[One small ejection, seen from a frame moving with the rocket. Before it the total momentum is zero. After it the rocket's forward momentum and the exhaust element's backward momentum must cancel.]{src="figures/rocket-equation-before-after.svg" alt="A rocket seen from a frame moving with it. Before: mass m, at rest, total momentum zero. After ejecting a small mass of exhaust: the rocket, lighter by that mass, moves forward at dv, and the exhaust element moves backward at the exhaust velocity; the two momenta are equal and opposite, so the total is still zero."}
 
 :::think
 In the co-moving frame the total momentum before the ejection is zero, and no outside force acts, so it's still zero afterward. Write the total momentum afterward in terms of $m$, $dm_e$, $v_e$ and $dv$, and set it equal to zero. What does that tell you about $dv$ and $dm_e$?
@@ -91,7 +91,7 @@ Two things were assumed on the way, and I should say what they were. One is that
 
 Why a logarithm? Go back to the differential form. Each small throw adds speed in proportion to the *fraction* of the present mass it removes. So burning the rocket down from 100 t to 50 t buys exactly as much speed as burning it from 50 t to 25 t: both halve the mass, and both give $v_e \ln 2$, about $0.69\,v_e$. A quantity that goes up by equal steps every time its argument is divided by the same factor is a logarithm, and nothing else behaves that way. The units come out right too, because the logarithm is a pure number, so $\Delta v$ has the units of $v_e$.
 
-Konstantin Tsiolkovsky, a schoolteacher in provincial Russia, published this result in 1903, the year of the Wright brothers' first flight. Nothing had yet been built that it could be applied to.
+Konstantin Tsiolkovsky, a schoolteacher in provincial Russia, published this result in 1903, the year of the Wright brothers' first flight. The only rockets anyone had flown by then burned powder, and none of them had come anywhere near space.
 
 If you've just come from [first-order differential equations](lesson:first-order-odes), the differential form may have looked familiar. Turn $dv = -v_e\,dm/m$ over and it reads
 
@@ -116,16 +116,16 @@ derived:
   dv: ve * ln(m0 / mf)
 prompts:
   - |
-    A stage starts its burn at ${{m0}}\,\text{t}$ and ends it at ${{mf:5}}\,\text{t}$. Its effective exhaust velocity is ${{ve}}\,\text{m/s}$. What $\Delta v$ does the burn deliver?
+    A stage starts its burn at ${{m0}}\,\text{t}$ and ends it at ${{mf}}\,\text{t}$. Its effective exhaust velocity is ${{ve}}\,\text{m/s}$. What $\Delta v$ does the burn deliver?
   - |
-    An engine with $v_e = {{ve}}\,\text{m/s}$ burns until the vehicle's mass has dropped from ${{m0}}\,\text{t}$ to ${{mf:5}}\,\text{t}$. Find the $\Delta v$.
+    An engine with $v_e = {{ve}}\,\text{m/s}$ burns until the vehicle's mass has dropped from ${{m0}}\,\text{t}$ to ${{mf}}\,\text{t}$. Find the $\Delta v$.
 answer: dv
 unit: m/s
 hint: Only the *ratio* of the two masses matters, so the units of mass cancel and you can leave them in metric tons.
 solution: |
   The equation only wants the ratio of the two masses, so get that first. Both are in metric tons and the units cancel:
 
-  $$\frac{m_0}{m_f} = \frac{ {{m0}} }{ {{mf:5}} } = {{ratio}}$$
+  $$\frac{m_0}{m_f} = \frac{ {{m0}} }{ {{mf}} } \approx {{ratio}}$$
 
   Then take its logarithm and multiply by the exhaust velocity:
 
@@ -153,7 +153,7 @@ solution: |
 
 $$\Delta v = v_e \ln\frac{m_0}{m_f}$$
 
-Look first at what isn't in it. There's no thrust, no burn time, and nothing about the size of the engine. You'd expect a bigger engine to do more, so let's see why it doesn't. What a bigger engine does is throw the propellant out faster, at the same speed. Each kilogram still leaves at $v_e$ and still hands over the same momentum, so the total comes to the same thing, only sooner. In empty space a small thruster running for a week and a large engine running for a minute produce the same $\Delta v$, provided they have the same exhaust velocity and use up the same fraction of the vehicle.
+Look first at what isn't in it. There's no thrust, no burn time, and nothing about the size of the engine. You'd expect a bigger engine to do more, so let's see why it doesn't. What a bigger engine does is throw out more kilograms each second, at the same speed. Each kilogram still leaves at $v_e$ and still hands over the same momentum, so the total comes to the same thing, only sooner. In empty space a small thruster running for a week and a large engine running for a minute produce the same $\Delta v$, provided they have the same exhaust velocity and use up the same fraction of the vehicle.
 
 (Near a planet that's no longer the whole story, because gravity acts all through the burn and a slow burn loses more to it. That correction is the subject of [Δv budgets](lesson:delta-v-budgets).)
 
@@ -238,9 +238,9 @@ Only the ratio $\Delta v/v_e$ appears. What matters is how many exhaust velociti
 | 3 | 20.1 | 95% | 5% |
 | 4 | 54.6 | 98% | 2% |
 
-Each step down the table multiplies the mass ratio by $e$, and the last column, which is everything on the vehicle that isn't propellant, gets squeezed accordingly.
+Each additional $v_e$ multiplies the mass ratio by $e$, and the last column, which is everything on the vehicle that isn't propellant, gets squeezed accordingly.
 
-So where does the Earth put us? The best chemical engines, burning hydrogen and oxygen, reach $v_e \approx 4.5\,\text{km/s}$, and engines burning kerosene or methane reach 3.3 to 3.7 km/s. Reaching a low orbit costs about $9.4\,\text{km/s}$ of $\Delta v$ once the losses to gravity and drag are included. Divide one by the other and the Earth asks for a $\Delta v/v_e$ between 2 and 3. That puts every orbital rocket in the rows of the table where 86 to 95% of the vehicle is propellant, and it's the answer to the question we started with. So the Saturn V wasn't wasteful. With chemical engines and a planet this size, something like nine tenths of any rocket that reaches orbit has to be propellant.
+So where does the Earth put us? The best chemical engines, burning hydrogen and oxygen, reach $v_e \approx 4.5\,\text{km/s}$, and engines burning kerosene or methane reach 3.0 to 3.7 km/s. Reaching a low orbit costs about $9.4\,\text{km/s}$ of $\Delta v$ once the losses to gravity and drag are included. Divide one by the other and the Earth asks for a $\Delta v/v_e$ of about 2 to 3. That puts every orbital rocket in the rows of the table where 86 to 95% of the vehicle is propellant, and it's the answer to the question we started with. So the Saturn V wasn't wasteful. With chemical engines and a planet this size, something like nine tenths of any rocket that reaches orbit has to be propellant.
 
 :::intuition[How little is left over]
 The last column of the table has to hold the tanks, the engines, the structure, the guidance equipment and the payload. For comparison, a full soda can is about 95% drink by mass. So an orbital rocket has to be built about as lightly as a soda can, and it still has to survive several $g$ of acceleration, cryogenic propellants and supersonic airflow. If the Earth had the same density and twice the diameter, orbital speed would be twice as great, $\Delta v/v_e$ would exceed 4, and a chemical rocket to orbit would be very nearly impossible to build.
@@ -257,6 +257,7 @@ derived:
   ratio: exp(dv / ve)
   m0: mf * ratio
   mp: m0 - mf
+  mp_shown: sig(m0, 4) - mf
 prompts:
   - |
     A spacecraft must end a maneuver with a mass of ${{mf}}\,\text{t}$ (dry mass plus payload). The maneuver requires $\Delta v = {{dv}}\,\text{m/s}$ and the engine's exhaust velocity is ${{ve}}\,\text{m/s}$. How much propellant must it burn?
@@ -270,15 +271,15 @@ hints:
 solution: |
   We know the mass at the end of the burn and want the mass at the start, so turn the rocket equation around to give the mass ratio:
 
-  $$\frac{m_0}{m_f} = e^{\Delta v / v_e} = e^{ {{dv}} / {{ve}} } = {{ratio:6}}$$
+  $$\frac{m_0}{m_f} = e^{\Delta v / v_e} = e^{ {{dv}} / {{ve}} } = {{ratio:5}}$$
 
   The vehicle has to start the burn that many times heavier than it ends it:
 
-  $$m_0 = {{ratio:6}} \times {{mf}} = {{m0:.2f}}\,\text{t}$$
+  $$m_0 = {{ratio:5}} \times {{mf}} \approx {{m0}}\,\text{t}$$
 
   and the propellant is whatever was there at the start and isn't at the end:
 
-  $$m_p = m_0 - m_f = {{m0:.2f}} - {{mf}} = {{mp:.2f}}\,\text{t}$$
+  $$m_p = m_0 - m_f = {{m0}} - {{mf}} = {{mp_shown}}\,\text{t}$$
 ```
 
 ```problem
@@ -313,13 +314,13 @@ hints:
   - Half the $\Delta v$ means half the logarithm. What mass ratio has been reached at that moment?
   - Express both the propellant burned so far and the total propellant as fractions of $m_0$.
 solution: |
-  Half the $\Delta v$ means half the logarithm: $\ln(m_0/m) = \tfrac12 \ln({{r}})$. Halving a logarithm takes the square root of its argument, so at that moment $m_0/m = \sqrt{ {{r}} }$, which is to say $m = {{mid:4}}\,m_0$.
+  Half the $\Delta v$ means half the logarithm: $\ln(m_0/m) = \tfrac12 \ln({{r}})$. Halving a logarithm takes the square root of its argument, so at that moment $m_0/m = \sqrt{ {{r}} }$, which is to say $m = {{mid}}\,m_0$.
 
-  Now write both amounts of propellant as fractions of $m_0$. Burned so far: $m_0 - m = (1 - {{mid:4}})\,m_0$.
+  Now write both amounts of propellant as fractions of $m_0$. Burned so far: $m_0 - m = (1 - {{mid}})\,m_0$.
 
   Total, over the whole burn: $m_0 - m_f = \left(1 - \tfrac{1}{ {{r}} }\right) m_0$.
 
-  $$\frac{\text{burned}}{\text{total}} = \frac{1 - {{mid:4}}}{1 - 1/{{r}}} = {{frac:3}} \approx {{pct:3}}\,\%$$
+  $$\frac{\text{burned}}{\text{total}} = \frac{1 - {{mid}}}{1 - 1/{{r}}} \approx {{frac:3}} = {{pct:3}}\,\%$$
 
   More than half the propellant goes into the first half of the $\Delta v$. Late in the burn the vehicle is light, so each kilogram of propellant buys more speed, and that's also why the acceleration climbs steeply just before engine cutoff.
 ```
@@ -358,7 +359,7 @@ $$\Delta v = 3{,}413 \times \ln(6.66) = 3{,}413 \times 1.896 \approx 6{,}470\,\t
 
 That's inside the guess. It also fits the job the stage has to do. The first stage hands over at roughly $2.3\,\text{km/s}$, having already paid most of the losses to gravity and drag, and a low orbit requires about $7.8\,\text{km/s}$ of actual speed, so a second stage worth about $6.5\,\text{km/s}$ can finish the ascent with a little to spare.
 
-Did you notice where the payload went? It was counted in both $m_0$ and $m_f$. A heavier payload lowers the mass ratio from both ends at once, and that's why the performance of an upper stage is so sensitive to what it carries.
+Did you notice where the payload went? It was counted in both $m_0$ and $m_f$. A heavier payload adds the same amount to both. That's a small change to the big mass and a large one to the small mass, so the mass ratio falls, and that's why the performance of an upper stage is so sensitive to what it carries.
 :::
 
 The table leaves us with a question. A mass ratio of 20 would reach orbit in one piece, so why is no launch vehicle built as a single stage with that ratio? The trouble is that the tanks and engines needed to hold and burn that much propellant weigh more than the 5% of the vehicle that would be left for them. The way out is to throw tanks and engines away during the flight, as soon as they're empty, so that the propellant still on board no longer has to accelerate them. That's [staging](lesson:staging), which gets a lesson of its own later, and it's why launch vehicles are built in sections.

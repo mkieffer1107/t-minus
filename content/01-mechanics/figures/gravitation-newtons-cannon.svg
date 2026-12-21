@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 362">
-  <title>A planet with a very tall mountain. Three cannonballs fired horizontally from the summit at increasing speeds land farther and farther round the planet. A fourth, fired fast enough, follows a circle around the whole planet; on it the velocity is sideways and gravity points to the center.</title>
+  <title>A planet with a very tall mountain. Three cannonballs fired horizontally from the summit at increasing speeds land farther and farther around the planet. A fourth, fired fast enough, follows a circle around the whole planet; on it the velocity is sideways and gravity points to the center.</title>
   <defs>
     <marker id="gravitation-newtons-cannon-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="gravitation-newtons-cannon-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
@@ -24,6 +24,6 @@
   <text x="222" y="212" class="sym">g</text>
   <circle cx="200" cy="195" r="3.2" class="solid"/>
   <text x="340" y="198" text-anchor="middle" class="quiet">planet</text>
-  <text x="340" y="354" text-anchor="middle" class="t1">fast enough: it falls all the way round and never lands</text>
+  <text x="340" y="354" text-anchor="middle" class="t1">fast enough: it falls all the way around and never lands</text>
   <text x="24" y="24" class="quiet">mountain and speeds not to scale</text>
 </svg>

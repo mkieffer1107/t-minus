@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
-  <title>Five rows, one for each quarter of the time T, showing a vehicle moving sideways from a start line to a target line a distance d away, both at rest. Its acceleration arrow points toward the target at the start, shrinks to nothing halfway, and points back at the end; its velocity arrow grows from zero to a maximum of 1.5 d over T halfway and shrinks to zero at the target. The vehicle leans toward the target at first and away from it at the end.</title>
+  <title>Five rows, a quarter of the time T apart, showing a vehicle moving sideways from a start line to a target line a distance d away, both at rest. Its acceleration arrow points toward the target at the start, shrinks to nothing halfway, and points back at the end; its velocity arrow grows from zero to a maximum of 1.5 d over T halfway and shrinks to zero at the target. The vehicle leans toward the target at first and away from it at the end.</title>
   <defs>
     <marker id="lgrr-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
     <marker id="lgrr-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f2"/></marker>
@@ -39,5 +39,5 @@
   <text x="580" y="220" class="quiet">the vehicle leans</text>
   <text x="580" y="235" class="quiet">toward the target,</text>
   <text x="580" y="250" class="quiet">then away from it</text>
-  <text x="20" y="324" class="quiet">a sideways divert of distance d in time T, at five equal steps of time; lean exaggerated</text>
+  <text x="20" y="324" class="quiet">a sideways divert of distance d in time T, at five equally spaced moments; lean exaggerated</text>
 </svg>

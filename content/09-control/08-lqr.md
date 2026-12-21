@@ -108,7 +108,7 @@ Before we do any integrals, guess. What happens to the cost $J = \int_0^\infty (
 
 ---
 
-Just above $a/b$ the decay rate $bk - a$ is tiny, so the error hangs about for a very long time, and the first term of the cost, which adds up $x^2$ over all that time, gets huge. (Below $a/b$ the error grows, and the cost is infinite.)
+Just above $a/b$ the decay rate $bk - a$ is tiny, so the error hangs around for a very long time, and the first term of the cost, which adds up $x^2$ over all that time, gets huge. (Below $a/b$ the error grows, and the cost is infinite.)
 
 With an enormous gain the error is gone almost at once, so the first term is small. But the first push, $u = -kx_0$, is enormous too, and the second term charges for its square. So the cost is large at both ends and has a lowest point somewhere in between. That lowest point is the gain we want.
 :::
@@ -123,7 +123,7 @@ $$J(k) = \frac{(q + rk^2)\,x_0^2}{2(bk - a)}$$
 
 and the guess comes true. The error part, $q x_0^2/2(bk-a)$, falls as the gain rises, because a stiffer loop gets rid of the error sooner. The effort part, $rk^2x_0^2/2(bk-a)$, ends up growing in proportion to $k$ at large gain: the first push, $kx_0$, is charged as its square, so as $k^2$, while the time it lasts, about $1/bk$, shrinks only as $1/k$. The figure draws the two parts and their sum, and the sum is a bowl. And since $x_0^2$ multiplies the whole thing, the bottom of the bowl is at the same gain whatever the starting error, which is just as well, because the controller can't know how hard the next gust will hit.
 
-::figure[The cost of the scalar regulator against its gain, for $a = 2$, $b = 10$, $q/r = 2.56$. The error cost falls, the effort cost rises, and their sum has one lowest point. Below are the responses at the three marked gains, where the shaded areas are what the two terms of the cost add up.]{src="figures/lqr-cost-bowl.svg" alt="Cost J against gain k: a falling error cost plus a rising effort cost make a bowl with its minimum at the optimal gain; below k = a/b the loop is unstable. Beneath, responses at a low, the optimal and a high gain."}
+::figure[The cost of the scalar regulator against its gain, for $a = 2$, $b = 10$, $q/r = 2.56$. The error cost falls, the effort cost rises (after a dip close to $a/b$), and their sum has one lowest point. Below are the responses at the three marked gains; the two terms of the cost add up the squares of the shaded error and push.]{src="figures/lqr-cost-bowl.svg" alt="Cost J against gain k: a falling error cost plus a rising effort cost make a bowl with its minimum at the optimal gain; below k = a/b the loop is unstable. Beneath, responses at a low, the optimal and a high gain."}
 
 ## The bottom of the bowl
 
@@ -153,7 +153,7 @@ $$k = \frac{a + \sqrt{a^2 + b^2 q/r}}{b}, \qquad \text{closed-loop pole } s = a 
 
 The units check out. Because $qx^2$ and $ru^2$ are added, $q/r$ has the units of $u^2/x^2$, and $b$, which turns a control into a rate of change of $x$, has the units of $x$ per second per unit of $u$. So in $b^2q/r$ the $u$'s and $x$'s cancel and leave $\text{s}^{-2}$, like $a^2$, and the pole is a rate in $\text{s}^{-1}$, as it should be.
 
-Now read the pole back. It depends only on $q/r$, as the think block about doubling $Q$ and $R$ led us to expect. If control is cheap, $q/r \to \infty$, the pole heads off toward $-\infty$, and that's a fast and violent controller. If control is expensive, $q/r \to 0$, the square root shrinks to $a$ and the pole settles at $-a$, the mirror image of the plant's unstable pole at $+a$. However sparing we make it, LQR never leaves the plant unstable. It finds the gentlest push that does the job, $k = (a + a)/b = 2a/b$, and that turns the growth $e^{at}$ into the decay $e^{-at}$.
+Now read the pole back. The weights come into it only as the ratio $q/r$, as the question about doubling $Q$ and $R$ led us to expect. If control is cheap, $q/r \to \infty$, the pole heads off toward $-\infty$, and that's a fast and violent controller. If control is expensive, $q/r \to 0$, the square root shrinks to $a$ and the pole settles at $-a$, the mirror image of the plant's unstable pole at $+a$. However sparing we make it, LQR never leaves the plant unstable. It finds the gentlest push that does the job, $k = (a + a)/b = 2a/b$, and that turns the growth $e^{at}$ into the decay $e^{-at}$.
 
 Why not a gain only just above $a/b$, which would also stop the growth? Because then the error dies away very slowly, and the control, being proportional to the error, has to be paid for all that time. Even the effort part of $J(k)$ on its own is smallest at $2a/b$.
 
@@ -207,13 +207,13 @@ hint: Use the scalar LQR result, $k = \big(a + \sqrt{a^2 + b^2 q/r}\big)/b$, and
 solution: |
   Work out the square root first, since it's also the size of the closed-loop pole:
 
-  $$\sqrt{a^2 + b^2 q/r} = \sqrt{ {{a}}^2 + {{b}}^2 \times {{qr}} } = {{lam}}$$
+  $$\sqrt{a^2 + b^2 q/r} = \sqrt{ {{a}}^2 + {{b}}^2 \times {{qr}} } \approx {{lam}}$$
 
   Then add $a$ and divide by $b$:
 
-  $$k = \frac{ {{a}} + {{lam}} }{ {{b}} } = {{k}}$$
+  $$k = \frac{ {{a}} + {{lam}} }{ {{b}} } \approx {{k:3}}$$
 
-  As a check, the closed-loop pole is $a - bk = -{{lam}}\,\text{s}^{-1}$, in the left half-plane, as it always is.
+  As a check, the closed-loop pole is $a - bk \approx -{{lam}}\,\text{s}^{-1}$, in the left half-plane, as it always is.
 ```
 
 ```problem
@@ -255,11 +255,11 @@ solution: |
 
   $$P = \frac{2a + \sqrt{4a^2 + 4 b^2 q / r}}{2 b^2 / r} = \frac{r}{b^2}\left(a + \sqrt{a^2 + b^2 q/r}\right)$$
 
-  With our numbers $\sqrt{a^2 + b^2 q/r} = {{lam}}$, so
+  With our numbers $\sqrt{a^2 + b^2 q/r} \approx {{lam}}$, so
 
-  $$P = \frac{ {{r}} }{ {{b}}^2 } \times ({{a}} + {{lam}}) = {{P}}$$
+  $$P = \frac{ {{r}} }{ {{b}}^2 } \times ({{a}} + {{lam}}) \approx {{P:3}}$$
 
-  The gain follows as $k = bP/r = {{k}}$, which is what the direct formula gives, as it should be.
+  The gain follows as $k = bP/r \approx {{k:3}}$, which is what the direct formula gives, as it should be.
 ```
 
 ```problem
@@ -278,11 +278,11 @@ answer: qr
 hints:
   - The scalar LQR pole is at $-\sqrt{a^2 + b^2 q/r}$. Set its magnitude equal to the target and solve for $q/r$.
 solution: |
-  The scalar LQR pole is at $-\sqrt{a^2 + b^2 q/r}$, so we need $\sqrt{a^2 + b^2 q/r} = \lambda$. Square both sides, subtract $a^2$ and divide by $b^2$:
+  Write the target as $s = -\lambda$, so $\lambda = {{lam}}\,\text{s}^{-1}$. The scalar LQR pole is at $-\sqrt{a^2 + b^2 q/r}$, so we need $\sqrt{a^2 + b^2 q/r} = \lambda$. Square both sides, subtract $a^2$ and divide by $b^2$:
 
   $$\frac{q}{r} = \frac{\lambda^2 - a^2}{b^2} = \frac{ {{lam}}^2 - {{a}}^2 }{ {{b}}^2 } = {{qr:3}}$$
 
-  The gain is then $k = (a + \lambda)/b = {{k:3}}$. In the scalar case, then, LQR and pole placement are the same design seen from two sides (as long as the pole you ask for lies to the left of $-a$, since $q/r$ can't be negative). With many states there are infinitely many gains, each placing the poles somewhere different, and the weights choose which one we get.
+  The gain is then $k = (a + \lambda)/b = {{k:3}}$. In the scalar case, then, LQR and pole placement are the same design seen from two sides (as long as the pole you ask for lies to the left of $-a$, since $q/r$ can't be negative). With many states there are many poles to place, and the weights choose them all at once.
 ```
 
 ```problem
@@ -302,7 +302,7 @@ rubric:
 solution: |
   Let $r \to \infty$ in the scalar result. The term $b^2q/r$ vanishes, so $\sqrt{a^2 + b^2 q/r} \to \sqrt{a^2} = |a|$. The pole tends to $-|a|$, and the gain $k = \big(a + \sqrt{a^2 + b^2q/r}\big)/b$ tends to $(a + |a|)/b$.
 
-  Here the two cases part company. For a stable plant ($a < 0$) we have $|a| = -a$, so $k \to 0$: the plant comes back to zero on its own, and control would only add cost. For an unstable plant ($a > 0$) we get $k \to 2a/b$ and a pole at $-a$, the mirror image of the unstable one. A gain below $a/b$ would leave the state growing, and a growing state makes the integral infinite, so even "infinitely expensive" control has to stabilize. Raising $R$ makes the controller gentler, but it never leaves an unstable plant uncontrolled.
+  What that comes to depends on the sign of $a$. For a stable plant ($a < 0$) we have $|a| = -a$, so $k \to 0$: the plant comes back to zero on its own, and control would only add cost. For an unstable plant ($a > 0$) we get $k \to 2a/b$ and a pole at $-a$, the mirror image of the unstable one. A gain below $a/b$ would leave the state growing, and a growing state makes the integral infinite, so even "infinitely expensive" control has to stabilize. Raising $R$ makes the controller gentler, but it never leaves an unstable plant uncontrolled.
 ```
 
 ## Where the Riccati equation comes from
@@ -311,7 +311,7 @@ $P$ is more than a change of variable. It opens a second road to the same answer
 
 To answer that we need to know what the future is going to cost. Call the best cost from the present state onward the *cost-to-go*, $V(x)$, and guess that it's $V(x) = Px^2$. Why proportional to $x^2$? The system is linear, so the best response from an error of $2x$ is exactly twice the best response from $x$, control and all, and the cost is built of squares, so it comes out four times as big. I'll take this guess as given, and say at the end what that costs us.
 
-Now take a short interval $dt$. The push $u$ costs $(qx^2 + ru^2)\,dt$. The state moves by $dx = (ax + bu)\,dt$, and because it has moved, the cost-to-go changes by $dV = (dV/dx)\,dx = 2Px\,(ax + bu)\,dt$. The best push is the one that makes the cost paid now plus the change in future cost as small as possible:
+Now take a short interval $dt$ and push with some $u$. The interval costs us $(qx^2 + ru^2)\,dt$. The state moves by $dx = (ax + bu)\,dt$, and because it has moved, the cost-to-go changes by $dV = (dV/dx)\,dx = 2Px\,(ax + bu)\,dt$. The best push is the one that makes the cost paid now plus the change in future cost as small as possible:
 
 $$\big(qx^2 + ru^2\big)\,dt + 2Px\,(ax + bu)\,dt$$
 
@@ -319,7 +319,7 @@ Only two of the terms contain $u$, namely $ru^2$ and $2Pbxu$. Differentiate thos
 
 $$u = -\frac{bP}{r}\,x$$
 
-There's the gain, $k = bP/r$, and the push has come out proportional to the error, which is the linear state feedback promised when we wrote down the cost. Each factor in the gain now has a reason: $P$ is what each unit of error will cost from here on, $b$ is how strongly the control moves the error, and $1/r$ is how readily we pay for control.
+There's the gain, $k = bP/r$, and the push has come out proportional to the error, which is the linear state feedback promised when we wrote down the cost. Each factor in the gain now has a reason: $P$ is what an error of 1 will cost from here on, $b$ is how strongly the control moves the error, and $1/r$ is how readily we pay for control.
 
 One more fact pins down $P$. If we're on the best path, the cost-to-go is just the part of the bill still outstanding. Each second we pay $qx^2 + ru^2$ of it, so it has to shrink by exactly that much each second:
 
@@ -371,7 +371,7 @@ There's some small print: two conditions have to hold before LQR can promise a s
 
 ## LQR on the test rocket
 
-Let's put the test rocket's pitch axis through it, at high speed. In [the state-feedback lesson](lesson:state-feedback) the pitch obeyed
+Let's put the test rocket's pitch axis through it, in the same fast dash through the lower atmosphere as before. In [the state-feedback lesson](lesson:state-feedback) the pitch obeyed
 
 $$\ddot\theta = \mu_\alpha\,\theta + \mu_c\,\delta, \qquad \mu_\alpha = 4\,\text{s}^{-2}, \quad \mu_c = 10\,\text{s}^{-2} \text{ per radian}$$
 
@@ -403,9 +403,9 @@ For single-input state feedback with a perfect measurement of the state, LQR gua
 
 ## Gain scheduling
 
-Every LQR design is made for one linear model, and a rocket isn't one model. The engine's leverage is $\mu_c = F l_{cg}/I$, the thrust times the lever arm from the gimbal to the center of mass, over the moment of inertia, and as propellant burns the mass and the moment of inertia fall and the center of mass moves. As the vehicle climbs, the dynamic pressure rises to max-q and falls again, and $\mu_\alpha$ changes with it. Both change by large factors during a flight, so the model we designed for at liftoff isn't the one we're flying a minute later.
+Every LQR design is made for one linear model, and a rocket isn't one model. The engine's leverage is $\mu_c = F l_{cg}/I$, the thrust times the lever arm from the gimbal to the center of mass, over the moment of inertia, and as propellant burns the mass and the moment of inertia fall and the center of mass moves. As the vehicle climbs, the dynamic pressure rises to Max-Q and falls again, and $\mu_\alpha$ changes with it. Both change by large factors during a flight, so the model we designed for at liftoff isn't the one we're flying a minute later.
 
-One design can't cover all of that, so we make several, and that's [[gain-scheduling]]. We pick a handful of flight conditions along the planned trajectory: liftoff, max-q, a few points in between, and near burnout. At each one we linearize the model, as if the vehicle were frozen there, and design a controller for it. The gains go into a table, indexed by something the flight computer knows during the flight, such as the time since liftoff, the Mach number, an estimate of the dynamic pressure or the propellant remaining. In flight the computer looks up where it is and interpolates between the neighboring rows, as the drawing shows for an ascent.
+One design can't cover all of that, so we make several, and that's [[gain-scheduling]]. We pick a handful of flight conditions along the planned trajectory: liftoff, Max-Q, a few points in between, and near burnout. At each one we linearize the model, as if the vehicle were frozen there, and design a controller for it. The gains go into a table, indexed by something the flight computer knows during the flight, such as the time since liftoff, the Mach number, an estimate of the dynamic pressure or the propellant remaining. In flight the computer looks up where it is and interpolates between the neighboring rows, as the drawing shows for an ascent.
 
 ::figure[Gain scheduling along an ascent. A controller is designed at each marked flight condition, and in flight the computer looks up the present condition in the table and interpolates between rows.]{src="figures/lqr-gain-schedule.svg" alt="An ascent with five design points from liftoff to near burnout, each a row of a gain table; the present moment lies between rows 3 and 4."}
 
@@ -416,7 +416,7 @@ $$\ddot\theta + \mu_c k_2\,\dot\theta + \mu_c k_1\,\theta = 0$$
 with characteristic polynomial $s^2 + \mu_c k_2\,s + \mu_c k_1$. The gains only ever appear multiplied by $\mu_c$, so the poles stay put as long as the products $\mu_c k_1$ and $\mu_c k_2$ do.
 
 :::rule[Scheduling on control effectiveness]
-For an axis that behaves roughly like a double integrator, dividing the gains by $\mu_c$ keeps the closed-loop poles near where they were designed: if the engine's leverage doubles, halve the gains. Check the design at the breakpoints and also between them, and fly the full schedule in simulation, because the plant is changing while the gains are switching.
+For an axis that behaves roughly like a double integrator, dividing the gains by $\mu_c$ keeps the closed-loop poles near where they were designed: if the engine's leverage doubles, halve the gains. Check the design at the tabulated flight conditions (the *breakpoints*) and also between them, and fly the full schedule in simulation, because the plant is changing while the gains are switching.
 :::
 
 I should be honest about what we've done here. Each controller in the table is stable with the vehicle frozen at its own flight condition, but the vehicle is never frozen, and stability at every frozen operating point doesn't strictly guarantee stability while the parameters are changing. So gain scheduling is an engineering compromise. In practice it works when the vehicle changes slowly compared with the closed-loop response, and for a rocket, where the attitude loop settles in about a second and the vehicle changes over tens of seconds to minutes, that condition holds comfortably.
@@ -434,17 +434,17 @@ derived:
   s2: b2 * k1
   k2: s1 / b2
 prompt: |
-  A roll axis behaves as $\dot\omega = b\,u$ with $b = {{b1}}\,\text{s}^{-1}$ at liftoff, and is controlled with $u = -k\omega$, $k = {{k1}}$. Late in the burn the vehicle is lighter and $b$ has risen to ${{b2:3}}\,\text{s}^{-1}$. What gain keeps the closed-loop pole where it was at liftoff?
+  A roll axis behaves as $\dot\omega = b\,u$ with $b = {{b1}}\,\text{s}^{-1}$ at liftoff, and is controlled with $u = -k\omega$, $k = {{k1}}$. Late in the burn the vehicle is lighter and $b$ has risen to ${{b2}}\,\text{s}^{-1}$. What gain keeps the closed-loop pole where it was at liftoff?
 answer: k2
 hint: Putting $u = -k\omega$ into the model gives $\dot\omega = -bk\,\omega$, whose pole is at $s = -bk$.
 solution: |
-  Put the feedback into the model and you get $\dot\omega = -bk\,\omega$, a first-order decay with its pole at $s = -bk$. At liftoff the pole is at $s = -b_1 k_1 = -{{b1}} \times {{k1}} = -{{s1:3}}\,\text{s}^{-1}$.
+  Put the feedback into the model and you get $\dot\omega = -bk\,\omega$, a first-order decay with its pole at $s = -bk$. At liftoff the pole is at $s = -b_1 k_1 = -{{b1}} \times {{k1}} = -{{s1}}\,\text{s}^{-1}$.
 
-  If we left the gain alone, late in the burn the pole would be at $-{{b2:3}} \times {{k1}} = -{{s2:3}}\,\text{s}^{-1}$. That's faster, and closer to the limits of the actuator and the structure.
+  If we left the gain alone, late in the burn the pole would be at $-{{b2}} \times {{k1}} = -{{s2:3}}\,\text{s}^{-1}$. That's faster, and closer to the limits of the actuator and the structure.
 
   To keep the pole where it was, the product $bk$ has to stay the same:
 
-  $$k_2 = \frac{b_1 k_1}{b_2} = \frac{ {{s1:3}} }{ {{b2:3}} } = {{k2:3}}$$
+  $$k_2 = \frac{b_1 k_1}{b_2} = \frac{ {{s1}} }{ {{b2}} } = {{k2:3}}$$
 
   So the schedule divides the gain by the control effectiveness: when $b$ goes up by some factor, $k$ comes down by the same factor.
 ```

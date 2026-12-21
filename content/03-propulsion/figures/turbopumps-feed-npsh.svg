@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
-  <title>Left: a propellant tank with ullage gas at pressure p_ull above the liquid, whose surface is a height h above the pump inlet; the engines push the vehicle with thrust acceleration a (thrust divided by mass), pressing the liquid down, and the feed line loses some pressure to friction. Right: the pressure at the pump inlet built up as a stack, the ullage pressure plus rho a h, less the line loss. The vapor pressure p_v is marked, and the margin between it and the inlet pressure is rho g0 times the available NPSH.</title>
+  <title>Left: a propellant tank with gas at the ullage pressure above the liquid, whose surface is a height h above the pump inlet; the engines push the vehicle with thrust acceleration a (thrust divided by mass), pressing the liquid down, and the feed line loses some pressure to friction. Right: the pressure at the pump inlet built up as a stack, the ullage pressure plus rho a h, less the line loss. The vapor pressure is marked, and the margin between it and the inlet pressure is rho g zero times the available NPSH.</title>
   <defs>
     <marker id="ah-npsh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
   </defs>

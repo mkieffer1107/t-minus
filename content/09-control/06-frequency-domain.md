@@ -30,7 +30,7 @@ notes: "Phase lag of delay = ω T_d. Rule of thumb: 45-60° phase margin, 6 dB g
   pid-control (μ_c K_p = 9, μ_c K_d = 4.2): ω_c = 4.63 rad/s, PM 65°, delay margin 246 ms; 60 ms → PM 49°."
 ---
 
-The PD pitch loop we designed for the test rocket (the small single-engine vehicle that takes off and lands vertically, our example vehicle for all of the control lessons) has its poles at $-2.1 \pm 2.1j$, well into the left half-plane, so on paper it's comfortably stable. Now let's put it on real hardware. The gyro filters its output before we ever see it, the flight computer runs the control law only once every few milliseconds, and the gimbal actuator takes a moment to swing the engine once it's told to. Each of those holds the signal back a little, and together they add a delay of perhaps a few tens of milliseconds. Is the loop still stable? And if it is, how close did it come?
+The PD pitch loop we designed for the test rocket (the small single-engine vehicle that takes off and lands vertically, our example vehicle for all of the control lessons) has its poles at $-2.1 \pm 2.1j$, well into the left half-plane, so on paper it's comfortably stable. Now let's put it on real hardware. The gyro filters its output before we ever see it, the flight computer runs the control law only a hundred times a second, and the gimbal actuator takes a moment to swing the engine once it's told to. Each of those holds the signal back a little, and together they add a delay of perhaps a few tens of milliseconds. Is the loop still stable? And if it is, how close did it come?
 
 You'd think the pole positions would tell us, but they can't, easily. A pure delay hands on whatever it's given, unchanged, $T_d$ seconds late. Feed it an exponential $e^{st}$ and out comes $e^{s(t - T_d)} = e^{-sT_d}\,e^{st}$, the same exponential multiplied by $e^{-sT_d}$, so that factor is the delay's [[transfer-function|transfer function]], just as a derivative, which turns $e^{st}$ into $s\,e^{st}$, has the transfer function $s$. But $e^{-sT_d}$ isn't a ratio of polynomials. Put it in the loop and the characteristic equation stops being a polynomial too: it has infinitely many roots, and [[routh-hurwitz-criterion|Routh–Hurwitz]] has nothing to work on. Nor can we set delay aside as an awkward special case, because back in [the feedback lesson](lesson:feedback) it was delay, and nothing else, that turned a well-behaved loop unstable.
 
@@ -48,7 +48,7 @@ $$1 + L(s) = 0$$
 
 When a loop sits right on the border of stability, a pair of those roots lies on the imaginary axis at $s = \pm j\omega$. Put $s = j\omega$ into the equation and it says $L(j\omega) = -1$ there. So everything from here on is one question, asked in several ways: how close does $L(j\omega)$ come to the point $-1$?
 
-To see $L(j\omega)$ at a glance we draw its [[bode-plot]], as we did for filters in [the AC circuits lesson](lesson:ac-impedance-filters): its magnitude in decibels and its phase in degrees, both plotted against $\log\omega$. They suit a loop especially well, because a loop is a chain of pieces multiplied together, $L = CG$, and the logarithm turns products into sums. A magnitude in decibels is $20\log_{10}$ of the size, so
+To see $L(j\omega)$ at a glance we draw its [[bode-plot]], as we did for filters in [the AC circuits lesson](lesson:ac-impedance-filters): its magnitude in decibels and its phase in degrees, both plotted against $\log\omega$. It suits a loop especially well, because a loop is a chain of pieces multiplied together, $L = CG$, and the logarithm turns products into sums. A magnitude in decibels is $20\log_{10}$ of the size, so
 
 $$20\log_{10}|CG| = 20\log_{10}|C| + 20\log_{10}|G|$$
 
@@ -94,7 +94,7 @@ It's usually quoted in decibels, $20\log_{10}\text{GM}$.
 
 Notice how the two margins are set up. Each is measured at the frequency where the *other* half of the edge condition already holds. At crossover the size is already 1, so the only question left is how much more lag it would take to bring the phase to $-180°$. At $\omega_{180}$ the phase is already $-180°$, so the only question is how much more gain would bring the size up to 1. The figure marks both on a typical loop.
 
-::figure[The two margins on a Bode diagram. The phase margin is read at the frequency where the magnitude crosses 0 dB; the gain margin at the frequency where the phase crosses $-180°$.]{src="figures/frequency-domain-margins.svg" alt="A Bode diagram of a loop with an integrator and two lags. Top panel: the magnitude of L in decibels against frequency on a log scale, falling steadily and crossing the 0 dB line at the crossover frequency omega_c. Bottom panel: the phase of L, starting near minus 90 degrees and falling, crossing the minus 180 degree line at omega_180, which is higher than omega_c. A vertical arrow in the phase panel at omega_c marks the phase margin, the gap between the phase curve and minus 180 degrees. A vertical arrow in the magnitude panel at omega_180 marks the gain margin, the gap between the magnitude curve and 0 dB."}
+::figure[The two margins on a Bode diagram. The phase margin is read at the frequency where the magnitude crosses 0 dB; the gain margin at the frequency where the phase crosses $-180°$.]{src="figures/frequency-domain-margins.svg" alt="A Bode diagram of a loop with an integrator and two lags. Top panel: the magnitude of L in decibels against frequency on a log scale, falling steadily and crossing the 0 dB line at the crossover frequency. Bottom panel: the phase of L, starting near minus 90 degrees and falling, and crossing the minus 180 degree line at a frequency higher than the crossover. A vertical arrow in the phase panel at the crossover frequency marks the phase margin, the gap between the phase curve and minus 180 degrees. A vertical arrow in the magnitude panel, at the frequency where the phase crosses minus 180 degrees, marks the gain margin, the gap between the magnitude curve and 0 dB."}
 
 ## How much margin is enough
 
@@ -119,9 +119,9 @@ $$|L(j\omega)|^2 = \frac{81 + 17.64\,\omega^2}{\omega^4} = 1$$
 
 Multiply through by $\omega^4$ and this is a quadratic in $\omega^2$. Take the positive root, since $\omega^2$ can't be negative:
 
-$$\omega^4 - 17.64\,\omega^2 - 81 = 0 \;\Longrightarrow\; \omega_c^2 = \frac{17.64 + \sqrt{17.64^2 + 4 \times 81}}{2} = 21.4, \qquad \omega_c = 4.63\,\text{rad/s}$$
+$$\omega^4 - 17.64\,\omega^2 - 81 = 0 \;\Longrightarrow\; \omega_c^2 = \frac{17.64 + \sqrt{17.64^2 + 4 \times 81}}{2} = 21.4$$
 
-Now the phase there. The factor $1/s^2$ contributes $-180°$ at every frequency, and the PD term $9 + 4.2j\omega$ contributes the angle of that complex number, $\arctan(4.2\,\omega_c/9) = \arctan(2.16) = 65.2°$. So
+so $\omega_c = 4.63\,\text{rad/s}$. Now the phase there. The factor $1/s^2$ contributes $-180°$ at every frequency, and the PD term $9 + 4.2j\omega$ contributes the angle of that complex number, $\arctan(4.2\,\omega_c/9) = \arctan(2.16) = 65.2°$. So
 
 $$\text{PM} = 180° + (-180° + 65.2°) = 65°$$
 
@@ -148,16 +148,16 @@ prompt: |
 answer: pm
 unit: °
 hints:
-  - Setting $|L(j\omega)| = 1$ gives $\omega^4 - b^2\omega^2 - a^2 = 0$, a quadratic in $\omega^2$.
+  - Write $L$ as $(a + bs)/s^2$. Setting $|L(j\omega)| = 1$ then gives $\omega^4 - b^2\omega^2 - a^2 = 0$, a quadratic in $\omega^2$.
   - At crossover the phase is $-180° + \arctan(b\,\omega_c/a)$.
 solution: |
-  First find the crossover. With $s = j\omega$ the squared size of $L$ is $(a^2 + b^2\omega^2)/\omega^4$, and setting that to 1 gives a quadratic in $\omega^2$, whose positive root is
+  First find the crossover. Write $L$ as $(a + bs)/s^2$, with $a = {{a}}$ and $b = {{b}}$. With $s = j\omega$ its squared size is $(a^2 + b^2\omega^2)/\omega^4$, and setting that to 1 gives a quadratic in $\omega^2$, whose positive root is
 
-  $$\omega_c^2 = \frac{b^2 + \sqrt{b^4 + 4a^2}}{2} \;\Longrightarrow\; \omega_c = {{wc:3}}\,\text{rad/s}$$
+  $$\omega_c^2 = \frac{b^2 + \sqrt{b^4 + 4a^2}}{2} \;\Longrightarrow\; \omega_c = {{wc:4}}\,\text{rad/s}$$
 
   The double integrator contributes $-180°$ at every frequency, so the phase margin is just the lead of the PD term at crossover:
 
-  $$\text{PM} = \arctan\frac{ {{b}} \times {{wc:3}} }{ {{a}} } = {{pm:3}}^\circ$$
+  $$\text{PM} = \arctan\frac{ {{b}} \times {{wc:4}} }{ {{a}} } = {{pm:3}}^\circ$$
 ```
 
 ## Delay removes phase
@@ -174,7 +174,7 @@ $$\text{PM}_{\text{with delay}} = \text{PM} - \omega_c T_d \qquad\Longrightarrow
 $T_{d,\max}$ is the **delay margin**, the extra delay that would bring the loop to the edge. A fast loop has a large $\omega_c$, so it tolerates little delay.
 :::
 
-The second formula is just the first with the margin set to zero and solved for $T_d$. Let's try it on the test rocket. The design had $\text{PM} = 65°$ at $\omega_c = 4.63\,\text{rad/s}$, and in radians the margin, 65.2° before rounding, is $65.2 \times \pi/180 = 1.14$, so the delay margin is $1.14/4.63 = 0.246\,\text{s}$. That's about a quarter of a second, which sounds like a lot. But we don't want to fly at the edge. If we want to keep a 45° margin, the loop can afford to lose only $65° - 45° = 20°$, which is $0.35\,\text{rad}$, and that buys $0.35/4.63 \approx 75\,\text{ms}$ of delay. A few tens of milliseconds of filtering, computing and actuating, the figure we guessed at the start, is already eating a good part of that.
+The second formula is just the first with the margin set to zero and solved for $T_d$. Let's try it on the test rocket. The design had $\text{PM} = 65°$ at $\omega_c = 4.63\,\text{rad/s}$, and in radians the margin, 65.2° before rounding, is $65.2 \times \pi/180 = 1.14$, so the delay margin is $1.14/4.63 = 0.246\,\text{s}$. That's about a quarter of a second, which sounds like a lot. But we don't want to fly at the edge. If we want to keep a 45° margin, the loop can afford to lose only $65° - 45° = 20°$, which is $0.35\,\text{rad}$, and that buys $0.35/4.63 \approx 0.076\,\text{s}$, or 76 ms, of delay. A few tens of milliseconds of filtering, computing and actuating, the amount we guessed at the start, is already eating a good part of that.
 
 ::widget{name="loop-bode-margins"}
 
@@ -213,9 +213,9 @@ answer: lag
 unit: °
 hint: A delay $T_d$ shifts the phase by $-\omega T_d$ radians.
 solution: |
-  The lag is $\omega T_d$, with the delay converted to seconds by dividing by 1000. That gives radians, and multiplying by $180/\pi$ turns it into degrees:
+  The lag is $\omega T_d$, with the delay converted to seconds by dividing by 1,000. That gives radians, and multiplying by $180/\pi$ turns it into degrees:
 
-  $$\omega T_d = {{w}} \times {{Tms}}/1000 = {{lagr:3}}\,\text{rad} = {{lag:3}}^\circ$$
+  $$\omega T_d = {{w}} \times {{Tms}}/1{,}000 = {{lagr}}\,\text{rad} = {{lag:3}}^\circ$$
 ```
 
 ```problem
@@ -229,17 +229,18 @@ derived:
   pm: atand(b * wc / a)
   spare: rad(pm - 45)
   Tms: 1000 * spare / wc
+  Ts: spare / wc
 require: pm > 52
 prompt: |
-  The loop $L(s) = \dfrac{ {{a}} + {{b}}\,s}{s^2}$ has crossover $\omega_c = {{wc:3}}\,\text{rad/s}$ and phase margin ${{pm:3}}^\circ$. How much delay, in milliseconds, can be added before the phase margin falls to $45°$?
+  The loop $L(s) = \dfrac{ {{a}} + {{b}}\,s}{s^2}$ has crossover $\omega_c = {{wc:4}}\,\text{rad/s}$ and phase margin ${{pm:4}}^\circ$. How much delay, in milliseconds, can be added before the phase margin falls to $45°$?
 answer: Tms
 unit: ms
 hints:
   - Delay leaves $\omega_c$ where it is and subtracts $\omega_c T_d$ radians of phase.
 solution: |
-  The phase we can afford to give up is ${{pm:3}}^\circ - 45^\circ$, which in radians is $({{pm:3}} - 45) \times \pi/180 = {{spare:3}}$. Delay doesn't move the crossover, and it costs $\omega_c T_d$ there, so setting that equal to the spare phase and dividing by $\omega_c$,
+  The phase we can afford to give up is ${{pm:4}}^\circ - 45^\circ$. Delay doesn't move the crossover, and it costs $\omega_c T_d$ radians there. So turn the spare phase into radians, set $\omega_c T_d$ equal to it, and divide by $\omega_c$:
 
-  $$T_d = \frac{ {{spare:3}} }{ {{wc:3}} }\,\text{s} = {{Tms:3}}\,\text{ms}$$
+  $$T_d = \frac{({{pm:4}} - 45) \times \pi/180}{ {{wc:4}} } \approx {{Ts:3}}\,\text{s} = {{Tms:3}}\,\text{ms}$$
 ```
 
 ```problem
@@ -263,11 +264,11 @@ hints:
 solution: |
   The integrator gives $-90°$ and the delay $-\omega T_d$, so in radians the phase is $-\pi/2 - \omega T_d$. That reaches $-180°$, which is $-\pi$, when $\omega T_d = \pi/2$:
 
-  $$\omega_{180} = \frac{\pi}{2T_d} = {{w180:4}}\,\text{rad/s}$$
+  $$\omega_{180} = \frac{\pi}{2T_d} = {{w180:5}}\,\text{rad/s}$$
 
-  At that frequency $|L| = K/\omega_{180} = {{K}}/{{w180:4}}$, so the gain could be multiplied by the reciprocal of that before $|L|$ reached 1:
+  At that frequency $|L| = K/\omega_{180} = {{K}}/{{w180:5}}$, so the gain could be multiplied by the reciprocal of that before $|L|$ reached 1:
 
-  $$\text{GM} = \frac{\omega_{180}}{K} = {{gm:3}}, \qquad 20\log_{10}{{gm:3}} = {{gmdb:3}}\,\text{dB}$$
+  $$\text{GM} = \frac{\omega_{180}}{K} = {{gm:4}}, \qquad 20\log_{10}{{gm:4}} \approx {{gmdb:3}}\,\text{dB}$$
 ```
 
 ```problem
@@ -359,7 +360,7 @@ Delay falls outside that result. It takes phase and leaves the magnitude alone, 
 Lead can add phase, but delay takes it away again, and takes more the higher the frequency. However clever the controller, a loop with a delay $T_d$ can't cross over much above about $1/T_d$ and keep a healthy margin. So delay caps the speed of control, and a plant that runs away faster than that cap allows can't be controlled at all.
 :::
 
-Where does the $1/T_d$ come from? At $\omega_c = 1/T_d$ the delay alone costs $\omega_c T_d = 1$ radian, which is 57°. A lead compensator can hand that back, but put $\phi_{\max} = 57°$ into $\sin\phi_{\max} = (\alpha - 1)/(\alpha + 1)$, solve for $\alpha$, and it comes to about 12, so the noise at high frequency comes through twelve times stronger than before. Push the crossover to $2/T_d$ and the delay takes 2 radians, 115°, which is more than one lead compensator can give at all, since its lead never quite reaches 90°. Somewhere around $1/T_d$, then, the phase that delay takes starts to outrun anything a compensator can sensibly put back.
+Where does the $1/T_d$ come from? At $\omega_c = 1/T_d$ the delay alone costs $\omega_c T_d = 1$ radian, which is 57.3°. A lead compensator can hand that back, but put $\phi_{\max} = 57.3°$ into $\sin\phi_{\max} = (\alpha - 1)/(\alpha + 1)$, solve for $\alpha$, and it comes to about 12, so the noise at high frequency comes through twelve times stronger than before. Push the crossover to $2/T_d$ and the delay takes 2 radians, 115°, which is more than one lead compensator can give at all, since its lead never quite reaches 90°. Somewhere around $1/T_d$, then, the phase that delay takes starts to outrun anything a compensator can sensibly put back.
 
 The pencil on a fingertip, from [the feedback lesson](lesson:feedback), is the everyday case of a plant that runs away too fast. Its lean grows as $e^{at}$ with $a \approx 9.9\,\text{s}^{-1}$, so it doubles in about 0.07 s. To catch it, a loop has to respond faster than that, which means a crossover above about 10 rad/s, and in practice comfortably above. But the eye and hand together have a delay of roughly 0.1 to 0.2 s, and that caps their crossover at about $1/T_d$, somewhere between 5 and 10 rad/s. So the pencil needs a faster loop than the hand's own delay allows.
 

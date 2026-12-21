@@ -49,7 +49,7 @@ A 12 V source feeds node 1 through $R_1 = 1\,\text{k}\Omega$. Node 1 has $R_2 = 
 
 Let's work in kilohms and milliamps, because volts divided by kilohms comes out in milliamps and we never have to write a power of ten.
 
-Stand at node 1. Three resistors meet there. $R_1$ goes to the source, whose far end is held at 12 V, $R_2$ goes to ground at 0 V, and $R_3$ goes to node 2. The currents leaving through the three of them have to add up to zero:
+Stand at node 1. Three resistors meet there. $R_1$ goes to the source, which holds its far end at 12 V, $R_2$ goes to ground at 0 V, and $R_3$ goes to node 2. The currents leaving through the three of them have to add up to zero:
 
 $$\frac{V_1 - 12}{1} + \frac{V_1}{2} + \frac{V_1 - V_2}{1} = 0$$
 
@@ -75,10 +75,10 @@ Look at the matrix in the example. Without redoing the algebra, what do its diag
 
 Each diagonal entry $G_{nn}$ is the total conductance connected to node $n$. For node 1 that's $1/1 + 1/2 + 1/1 = 2.5\,\text{mS}$ (conductance is $1/R$, and one over a kilohm is a millisiemens). Each off-diagonal entry $G_{nm}$ is minus the conductance directly between nodes $n$ and $m$, here $-1/R_3 = -1\,\text{mS}$. A resistor between $n$ and $m$ shows up in row $n$ and in row $m$ with the same value, and that's why $G$ is symmetric.
 
-So you can write $G$ down just by looking at the circuit, without writing KCL out at all. The right-hand side holds what the sources inject, and here the 12 V source behind $R_1$ pushes in $12/R_1 = 12\,\text{mA}$.
+So you can write $G$ down just by looking at the circuit, without writing KCL out at all. The right-hand side holds what the sources inject, and here the 12 V source behind $R_1$ pushes in $12/R_1 = 12\,\text{mA}$, the current it would give if node 1 were held at 0 V.
 :::
 
-A circuit simulator, including the one in these lessons, builds this same [[linear-system|linear system]] and solves it, with a few additions. Voltage sources go in as extra equations, with their currents as extra unknowns, which is called "modified nodal analysis". Capacitors and inductors are turned into resistors and sources at each time step. Nonlinear parts such as diodes are linearized, and the system is solved again and again until it converges. Every time you move a slider in circuit-lab, a matrix like ours gets solved.
+A circuit simulator, including the one in these lessons, builds this same [[linear-system|linear system]] and solves it, with a few additions. Voltage sources go in as extra equations, with their currents as extra unknowns, which is called "modified nodal analysis". Capacitors and inductors are turned into resistors and sources at each time step. Nonlinear parts such as diodes are linearized, and the system is solved again and again until it converges. Every time you move a slider in the simulator, a matrix like ours gets solved.
 
 ```problem
 id: node-one
@@ -110,7 +110,7 @@ solution: |
 
   Collect the $V_X$ terms. What multiplies $V_X$ is the total conductance at the node, $G = 1/R_1 + 1/R_2 + 1/R_3 = {{G:4}}\,\text{S}$. The terms without $V_X$ move to the right, where they're the current the two sources inject, $V_1/R_1 + V_2/R_2 = {{Iin:4}}\,\text{A}$. So
 
-  $$V_X = \frac{ {{Iin:4}} }{ {{G:4}} } = {{Vx:4}}\,\text{V}$$
+  $$V_X = \frac{ {{Iin:4}}\,\text{A} }{ {{G:4}}\,\text{S} } \approx {{Vx:3}}\,\text{V}$$
 
   Does that look right? $V_X$ comes out below the larger source voltage, and it has to, because $R_3$ is pulling the node toward 0 V.
 ```
@@ -144,9 +144,13 @@ solution: |
 
   $$\begin{bmatrix} {{a:4}} & -{{b:4}} \\ -{{b:4}} & {{d:4}} \end{bmatrix} \begin{bmatrix} V_1 \\ V_2 \end{bmatrix} = \begin{bmatrix} {{Vs}}/{{R1}} \\ 0 \end{bmatrix}$$
 
-  The determinant is ${{a:4}} \times {{d:4}} - {{b:4}}^2 = {{det:4}}$. Cramer's rule then gives each voltage as a ratio of determinants:
+  The determinant is the product of the two diagonal entries less the square of the off-diagonal one:
 
-  $$V_1 = \frac{({{Vs}}/{{R1}}) \times {{d:4}}}{ {{det:4}} } = {{V1:4}}\,\text{V}, \qquad V_2 = \frac{({{Vs}}/{{R1}}) \times {{b:4}}}{ {{det:4}} } = {{V2:4}}\,\text{V}$$
+  $$\left(\tfrac{1}{ {{R1}} } + \tfrac{1}{ {{R2}} } + \tfrac{1}{ {{R3}} }\right)\left(\tfrac{1}{ {{R3}} } + \tfrac{1}{ {{R4}} }\right) - \left(\tfrac{1}{ {{R3}} }\right)^2 = {{det:4}}$$
+
+  Cramer's rule then gives each voltage as a ratio of determinants:
+
+  $$V_1 = \frac{({{Vs}}/{{R1}}) \times {{d:4}}}{ {{det:4}} } \approx {{V1:3}}\,\text{V}, \qquad V_2 = \frac{({{Vs}}/{{R1}}) \times {{b:4}}}{ {{det:4}} } \approx {{V2:3}}\,\text{V}$$
 
   There's a quick check on these. Node 2 hangs off node 1 through $R_3$ with $R_4$ to ground, so it's a divider of $V_1$, and $V_2$ should equal $V_1 R_4/(R_3 + R_4)$.
 ```
@@ -155,7 +159,7 @@ solution: |
 
 The node equations $G\mathbf{v} = \mathbf{i}$ are linear, and that one fact carries the rest of the lesson.
 
-The solution is $\mathbf{v} = G^{-1}\mathbf{i}$, and the sources appear only in $\mathbf{i}$. Suppose a circuit has two sources. Then $\mathbf{i}$ is the sum of two vectors, what the first source injects and what the second injects, and multiplying a sum by $G^{-1}$ gives the sum of the products. So we can solve the circuit with only the first source present, solve it again with only the second, and add the two answers. That's the [[superposition-principle]].
+The solution is $\mathbf{v} = G^{-1}\mathbf{i}$, and the sources appear only in $\mathbf{i}$. Suppose a circuit has two sources. Then $\mathbf{i}$ is the sum of two vectors, what the first source injects and what the second injects, and multiplying a sum by $G^{-1}$ gives the sum of the products. So we can solve the circuit with only the first source present, solve it again with only the second, and add the two answers. That's called [[superposition-principle|superposition]].
 
 One thing needs care, which is what "only the first source present" means for the other one. We don't pull it out of the circuit. We set its value to zero, and a voltage source set to 0 V holds its two ends at the same voltage, which is just what a wire does. A current source set to 0 A passes no current, so it's a gap.
 
@@ -165,7 +169,7 @@ In a linear circuit, every voltage and current is the sum of the contributions o
 
 ::widget{name="circuit-lab" circuit="superposition-two-sources"}
 
-In this circuit B1 (12 V) and B2 (5 V) both feed node X, through R1 (1 kΩ) and R2 (2.2 kΩ), and R3 (3.3 kΩ) takes the current to ground. With both sources on, $V_X = 8.12\,\text{V}$. Now drag **B2** to 0, and $V_X$ reads 6.83 V. That's what B1 contributes by itself. Put B2 back and drag **B1** to 0, and you get 1.29 V, which is B2's share. And $6.83 + 1.29 = 8.12$, as promised.
+In this circuit B1 (12 V) is connected to node X through R1 (1 kΩ) and B2 (5 V) through R2 (2.2 kΩ), and R3 (3.3 kΩ) runs from X to ground. With both sources on, $V_X = 8.12\,\text{V}$. Now drag **B2** to 0, and $V_X$ reads 6.83 V. That's what B1 contributes by itself. Put B2 back and drag **B1** to 0, and you get 1.29 V, which is B2's share. And $6.83 + 1.29 = 8.12$, as promised.
 
 :::warning[Power does not superpose]
 Power is quadratic in current ($I^2R$), so the power in a resistor is *not* the sum of the powers from each source alone. Try it on R3 above. B1 alone puts $6.83^2/3.3 = 14.1\,\text{mW}$ into it and B2 alone $1.29^2/3.3 = 0.5\,\text{mW}$, but with both on it dissipates $8.12^2/3.3 = 20.0\,\text{mW}$. Superpose currents and voltages, and compute the power from the totals.
@@ -221,7 +225,7 @@ That's a straight line in the $(I, V)$ plane, and two numbers fix it. Now think 
 
 The line also gives a second way to find $R_{\text{th}}$. Short the terminals together, so that $V = 0$, and the line gives the current that flows, the short-circuit current $I_{\text{sc}} = V_{\text{oc}}/R_{\text{th}}$. So $R_{\text{th}} = V_{\text{oc}}/I_{\text{sc}}$.
 
-::figure[A tangled network on the left and one source behind one resistor on the right. Both obey the line $V = V_{\text{th}} - R_{\text{th}}I$, so a load connected at A and B can't tell which one it's connected to.]{src="figures/circuit-analysis-thevenin.svg" alt="Left: a dashed box containing two batteries and three resistors, with terminals A and B; a current I is drawn out of A and the terminal voltage is V. Right: a single source V-th in series with a resistor R-th, with the same terminals, current and voltage, and the equation V equals V-th minus R-th times I."}
+::figure[A tangled network on the left and one source behind one resistor on the right. Both obey the line $V = V_{\text{th}} - R_{\text{th}}I$ ($V_{\text{th}}$ is another name for $V_{\text{oc}}$), so a load connected at A and B can't tell which one it's connected to.]{src="figures/circuit-analysis-thevenin.svg" alt="Left: a dashed box containing two batteries and three resistors, with terminals A and B; a current I is drawn out of A and the terminal voltage is V. Right: a single source V-th in series with a resistor R-th, with the same terminals, current and voltage, and the equation V equals V-th minus R-th times I."}
 
 :::key[Thévenin's theorem]
 Seen from two terminals, any linear network behaves exactly like a source $V_{\text{th}}$ in series with a resistance $R_{\text{th}}$.
@@ -236,7 +240,7 @@ You've met a [[thevenin-equivalent]] already, without the name. In the last less
 
 ::widget{name="circuit-lab" circuit="thevenin-match"}
 
-On the left, B1 (12 V), R1 and R2 (2 kΩ each) and R3 (1.2 kΩ) make a network with output A. On the right there's a bare source VTH and a resistor RTH with output B. Work out $V_{\text{th}}$ and $R_{\text{th}}$ of the left network on paper, set **VTH** and **RTH** to match, and then close both load switches. If your values are right, A and B read the same with the loads off (6.00 V) and with them on (1.88 V on the read-out, 1.875 V exactly).
+On the left, B1 (12 V), R1 and R2 (2 kΩ each) and R3 (1.2 kΩ) make a network with output A. On the right there's a bare source VTH and a resistor RTH with output B. Work out $V_{\text{th}}$ and $R_{\text{th}}$ of the left network on paper, set **VTH** and **RTH** to match, and then close both load switches. If your values are right, A and B read the same with the loads off (6.00 V) and with them on (1.88 V on the readout, 1.875 V exactly).
 
 :::think
 Find $V_{\text{th}}$ and $R_{\text{th}}$ for the left-hand network before touching the sliders.
@@ -268,7 +272,7 @@ answer: VL
 unit: V
 hints:
   - |
-    $V_{th}$ is what the divider puts out with no load. For $R_{th}$, replace the source by a wire and look into the output.
+    $V_{\text{th}}$ is what the divider puts out with no load. For $R_{\text{th}}$, replace the source by a wire and look into the output.
 solution: |
   First the open-circuit voltage, which is just the unloaded divider: $V_{\text{th}} = {{Vin}} \times {{R2}}/({{R1}} + {{R2}}) = {{Vth:4}}\,\text{V}$.
 
@@ -276,7 +280,7 @@ solution: |
 
   Now connect the load to the equivalent. The load and $R_{\text{th}}$ form a divider of $V_{\text{th}}$:
 
-  $$V_L = {{Vth:4}} \times \frac{ {{RL}} }{ {{RL}} + {{Rth:4}} } = {{VL:4}}\,\text{V}$$
+  $$V_L = {{Vth:4}} \times \frac{ {{RL}} }{ {{RL}} + {{Rth:4}} } \approx {{VL:3}}\,\text{V}$$
 ```
 
 ## A battery as a Thévenin source
@@ -297,7 +301,7 @@ $$P_L = I^2 R_L = \frac{E^2 R_L}{(R_L + R_{\text{int}})^2}$$
 
 To find the top of that curve, differentiate with respect to $R_L$ by the product rule, treating $P_L$ as $E^2 R_L$ times $(R_L + R_{\text{int}})^{-2}$:
 
-$$\frac{dP_L}{dR_L} = \frac{E^2}{(R_L + R_{\text{int}})^2} - \frac{2E^2 R_L}{(R_L + R_{\text{int}})^3} = E^2\,\frac{(R_L + R_{\text{int}}) - 2R_L}{(R_L + R_{\text{int}})^3}$$
+$$\begin{aligned} \frac{dP_L}{dR_L} &= \frac{E^2}{(R_L + R_{\text{int}})^2} - \frac{2E^2 R_L}{(R_L + R_{\text{int}})^3} \\[6pt] &= E^2\,\frac{(R_L + R_{\text{int}}) - 2R_L}{(R_L + R_{\text{int}})^3} \end{aligned}$$
 
 This is zero when the numerator is, $(R_L + R_{\text{int}}) - 2R_L = 0$, so $R_L = R_{\text{int}}$.
 
@@ -323,7 +327,7 @@ answer: mOhm
 unit: mΩ
 tolerance: 0.03
 hints:
-  - The reading with no load is $V_{th}$. Under load, the pack's internal resistance and the resistor form a divider.
+  - The reading with no load is $V_{\text{th}}$. Under load, the pack's internal resistance and the resistor form a divider.
   - Find the load current first, $I = V_L/R_L$.
 solution: |
   We know the voltage across the resistor and its resistance, so we know the current, $I = V_L/R_L = {{VL:.3f}}/{{RL}} = {{I:4}}\,\text{A}$. The same current flows inside the pack, and the voltage that went missing, ${{E}} - {{VL:.3f}}$, is what it drops across the internal resistance:
@@ -341,7 +345,7 @@ $$V_{\text{load}} = V_{\text{th}}\,\frac{R_{\text{in}}}{R_{\text{in}} + R_{\text
 
 If $R_{\text{in}}$ is much bigger than $R_{\text{out}}$ the fraction is nearly 1 and the load gets nearly all of the signal. So the rule about [[loading-effect|loading]] a divider from the last lesson is really a rule about everything: **a low output impedance should drive a high input impedance.** A meter with 10 MΩ of input resistance reading a 5 kΩ divider is fine. A flight computer's ADC reading a 100 kΩ thermistor network may not be. ("Impedance" generalizes resistance to AC signals, as [the lesson on AC and impedance](lesson:ac-impedance-filters) explains. For DC the two are the same.)
 
-Sensors bring one more difficulty. Take a platinum resistance temperature detector, a Pt1000 RTD. It's 1000 Ω at 0 °C and changes by only about 3.85 Ω per °C. Put it in a divider with a 1000 Ω resistor on 5 V and a one-degree change moves the output by about 5 mV, out of 2.5 V. If we want to resolve a tenth of a degree we have to see half a millivolt riding on top of 2.5 V. Amplifying doesn't help, because whatever gain we give the half millivolt we also give the 2.5 V.
+Sensors bring one more difficulty. Take a platinum resistance temperature detector, a Pt1000 RTD. It's 1,000 Ω at 0 °C and changes by only about 3.85 Ω per °C. Put it in a divider with a 1,000 Ω resistor on 5 V and a one-degree change moves the output by about 5 mV, out of 2.5 V. If we want to resolve a tenth of a degree we have to see half a millivolt riding on top of 2.5 V. Amplifying doesn't help, because whatever gain we give the half millivolt we also give the 2.5 V.
 
 What we'd like is to subtract the 2.5 V off before we amplify, and the standard way to do that is a [[wheatstone-bridge]]. It's two dividers fed from the same supply, with the output taken *between* their midpoints. One divider is fixed, $R_1$ over $R_2$, and the other has the sensor $R_T$ as its bottom arm under $R_3$. Each midpoint sits at its own divider's fraction of the supply,
 
@@ -351,13 +355,13 @@ and the output is the difference of the two. The fractions are equal when the ra
 
 Now let the sensor change a little. Say all four arms are equal to $R$ and the sensor becomes $R(1 + \Delta)$. Its divider fraction is
 
-$$\frac{R(1 + \Delta)}{R + R(1 + \Delta)} = \frac{1 + \Delta}{2 + \Delta} = \frac12\cdot\frac{1 + \Delta}{1 + \Delta/2} \approx \frac12\,(1 + \Delta)\left(1 - \frac{\Delta}{2}\right) \approx \frac12 + \frac{\Delta}{4}$$
+$$\begin{aligned} \frac{R(1 + \Delta)}{R + R(1 + \Delta)} &= \frac{1 + \Delta}{2 + \Delta} = \frac12\cdot\frac{1 + \Delta}{1 + \Delta/2} \\[6pt] &\approx \frac12\,(1 + \Delta)\left(1 - \frac{\Delta}{2}\right) \\[6pt] &\approx \frac12 + \frac{\Delta}{4} \end{aligned}$$
 
 where I've used $1/(1+x) \approx 1 - x$ for small $x$ and dropped the $\Delta^2$ term. The fixed side is still at exactly $\tfrac12$, so the output has a size of about $V_s\,\Delta/4$. It's proportional to the fractional change in the sensor and to the supply, and it's centered on zero, so an amplifier can magnify it without magnifying any 2.5 V along with it.
 
 ::widget{name="circuit-lab" circuit="wheatstone-bridge"}
 
-All arms are 1 kΩ except the RTD RT, at 1100 Ω (about 26 °C), and $V_{ab}$ reads −119 mV. Drag **R3 (balance)** to 1.1 kΩ and the bridge balances. Now drag R3 back to 1 kΩ, click RT and type `1.001k`. That puts the bridge one ohm off balance, which for a Pt1000 is about a quarter of a degree (RT's label still says 1 kΩ, because it's rounded to three figures). $V_{ab}$ reads −1.25 mV, and our formula agrees: $5\,\text{V} \times 0.001/4 = 1.25\,\text{mV}$.
+All arms are 1 kΩ except the RTD RT, at 1,100 Ω (about 26 °C), and $V_{ab}$ reads −119 mV. Drag **R3 (balance)** to 1.1 kΩ and the bridge balances. Now drag R3 back to 1 kΩ, click RT and type `1.001k`. That puts the bridge one ohm off balance, which for a Pt1000 is about a quarter of a degree (RT's label now reads 1.001 kΩ). $V_{ab}$ reads −1.25 mV, and our formula agrees: $5\,\text{V} \times 0.001/4 = 1.25\,\text{mV}$.
 
 ```problem
 id: bridge-output
@@ -384,11 +388,11 @@ hints:
 solution: |
   The fixed divider has two equal arms, so its midpoint is at half the supply, $V_a = {{Vs}}/2 = {{Va:4}}\,\text{V}$.
 
-  In the sensor's divider the bottom arm is now $R_T = {{RT:5}}\,\Omega$, so $V_b = {{Vs}} \times {{RT:5}}/({{R}} + {{RT:5}}) = {{Vb:6}}\,\text{V}$. The output is the difference between the two midpoints:
+  In the sensor's divider the bottom arm is now $R_T = {{RT:5}}\,\Omega$, so $V_b = {{Vs}} \times {{RT:5}}/({{R}} + {{RT:5}}) = {{Vb:7}}\,\text{V}$. Keep all of those digits, because the next step subtracts most of them away. The output is the difference between the two midpoints:
 
   $$|V_a - V_b| = {{mag:3}}\,\text{mV}$$
 
-  Compare the small-change formula, $V_s\,\Delta R/(4R) = {{approx:3}}\,\text{mV}$. It's close, and it shows the output is proportional to the fractional change and to the excitation voltage. A strain gauge (gauge factor about 2) at 1000 microstrain changes by about 0.2%, so outputs of a few millivolts are typical. The [sensors lesson](lesson:sensors) continues from here.
+  Compare the small-change formula, $V_s\,\Delta R/(4R) = {{approx:3}}\,\text{mV}$. It's close, and it shows the output is proportional to the fractional change and to the excitation voltage. A [[strain-gauge]] (gauge factor about 2) at 1,000 microstrain changes by about 0.2%, so outputs of a few millivolts are typical. The [sensors lesson](lesson:sensors) continues from here.
 ```
 
 ```problem
@@ -396,7 +400,7 @@ id: why-bridge
 type: self
 level: 2
 prompt: |
-  A strain gauge could be read with a single divider (the gauge plus a fixed resistor) by measuring its midpoint. Why does nearly every strain-gauge and RTD front end use a full Wheatstone bridge instead? Give two reasons.
+  A [[strain-gauge]] could be read with a single divider (the gauge plus a fixed resistor) by measuring its midpoint. Why do nearly all strain-gauge circuits, and many RTD ones, use a Wheatstone bridge instead? Give two reasons.
 rubric:
   - The bridge output is centered on zero, so a small change is not riding on a large constant voltage; it can be amplified hard without saturating
   - At balance the output does not depend on the supply voltage, so supply drift and noise largely cancel (they would appear directly at a single divider's midpoint)
@@ -404,7 +408,7 @@ rubric:
 solution: |
   A single divider's midpoint sits near half the supply, and the signal is a change of millivolts on top of that. To resolve it you'd have to measure 2.5 V to a precision of microvolts, and any change in the supply voltage would look exactly like strain.
 
-  The bridge subtracts a matching fixed divider, so the output is near zero and contains only the change, which an instrumentation amplifier can then amplify a thousandfold. At balance the output is zero whatever the supply is, so supply drift largely cancels. And if you put an identical but unstrained gauge in the neighboring arm, the two gauges respond to temperature together and that cancels as well.
+  The bridge subtracts a matching fixed divider, so the output is near zero and contains only the change, which an [[instrumentation-amplifier]] can then amplify a thousandfold. At balance the output is zero whatever the supply is, so supply drift largely cancels. And if you put an identical but unstrained gauge in the neighboring arm, the two gauges respond to temperature together and that cancels as well.
 ```
 
 :::recap

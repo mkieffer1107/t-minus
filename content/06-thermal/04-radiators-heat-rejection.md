@@ -39,7 +39,7 @@ $$q = \varepsilon\,\sigma\,\big(T^4 - T_{\text{sink}}^4\big)$$
 
 Try it on a case where we know the answer. A panel at the same temperature as its surroundings gives $q = 0$, as it must, since nothing cools by radiating to something equally warm.
 
-The [[sink-temperature]] $T_{\text{sink}}$ is the temperature the radiator's environment appears to sit at, as seen from the radiator. Deep space is at about $3\,\text{K}$, and $3^4 = 81$ is nothing beside $300^4 = 8\times10^9$, so for a panel facing deep space we can drop the sink term altogether. Near the Earth it's a different matter. A radiator that sees the planet, or catches sunlight, is looking at something far warmer than $3\,\text{K}$. For a surface that views the Earth, sunlit or just glowing in the infrared, effective sinks of order $200$ to $250\,\text{K}$ are not unusual, and designers turn their radiators to keep the sink as cold as they can.
+The [[sink-temperature]] $T_{\text{sink}}$ is the temperature the radiator's environment appears to sit at, as seen from the radiator. Deep space is at about $3\,\text{K}$, and $3^4 = 81$ is nothing beside $300^4 = 8.1\times10^9$, so for a panel facing deep space we can drop the sink term altogether. Near the Earth it's a different matter. A radiator that sees the planet, or catches sunlight, is looking at something far warmer than $3\,\text{K}$. For a surface that views the Earth, sunlit or just glowing in the infrared, effective sinks of order $200$ to $250\,\text{K}$ are not unusual, and designers turn their radiators to keep the sink as cold as they can.
 
 Now let's size the panel. Once things have settled down, the panel has to shed exactly the heat that's delivered to it. If it shed less, the heat would pile up and the temperature would climb, and if it shed more the temperature would fall, so in the steady state the two are equal. Each face of area $A$ sheds a net $qA$ watts. A panel has $n$ faces that radiate: $n = 1$ if one face is insulated or sunlit, and $n = 2$ if both look at space. So the panel sheds $n\,q\,A$ in all. Set that equal to the heat load $\dot Q$,
 
@@ -50,7 +50,7 @@ and divide both sides by everything that multiplies $A$:
 :::key[Radiator sizing]
 $$A = \frac{\dot Q}{n\,\varepsilon\,\sigma\,\big(T^4 - T_{\text{sink}}^4\big)}$$
 
-Here $A$ is the planform area of the panel, the surface that does the work of a [[radiator]]. A radiator works only because it's hotter than its sink, and this equation says how much of it has to be built.
+Here $A$ is the area of the panel itself, its length times its width; if a second face radiates too, $n$ takes care of it. A [[radiator]] works only because it's hotter than its sink, and this equation says how much of it has to be built.
 :::
 
 :::think
@@ -59,7 +59,7 @@ A radiator at $300\,\text{K}$ with $\varepsilon = 0.85$ faces deep space. How ma
 ---
 One face rejects $0.85 \times 5.67\times10^{-8} \times 300^4 = 0.85 \times 459 \approx 390\,\text{W/m}^2$. The $3\,\text{K}$ sink changes this by about one part in $10^8$, so we were right to drop it. Two faces reject about $780\,\text{W/m}^2$, and a slightly better emissivity adds a few percent, so a two-sided panel at room temperature gets rid of about $0.8\,\text{kW}$ per square meter.
 
-That's the same order as the sunlight falling on a square meter at the Earth's distance (1.36 kW). A laptop dissipating 50 W needs 0.06 m² of such a panel, about the size of a sheet of paper, which sounds harmless. But a 1 MW computer needs more than a thousand square meters. The heat is made all through the volume of the machine and it can leave only through a surface, so heat rejection scales with area and not with volume, and that's why it ends up driving the design of any high-power spacecraft.
+That's the same order as the sunlight falling on a square meter at the Earth's distance (1.36 kW). A laptop dissipating $50\,\text{W}$ needs $0.06\,\text{m}^2$ of such a panel, about the size of a sheet of paper, which sounds harmless. But a $1\,\text{MW}$ computer needs more than a thousand square meters. The heat is made all through the volume of the machine and it can leave only through a surface, so heat rejection scales with area and not with volume, and that's why it ends up driving the design of any high-power spacecraft.
 :::
 
 Let's check this against the ISS. Roughly $70\,\text{kW}$ over roughly $450\,\text{m}^2$ is about $155\,\text{W/m}^2$ of panel, and we just worked out $780\,\text{W/m}^2$ for a two-sided panel at $300\,\text{K}$. The station manages a fifth of that. Is the equation wrong?
@@ -91,11 +91,11 @@ hint: Start with the net flux that leaves each square meter of panel, $n\varepsi
 solution: |
   First find what one square meter of panel gets rid of, counting all its radiating faces:
 
-  $$q = n\,\varepsilon\,\sigma\,(T^4 - T_{\text{sink}}^4) = {{n}} \times {{eps}} \times 5.67\times10^{-8} \times \big({{T}}^4 - {{Ts}}^4\big) = {{flux:4}}\,\text{W/m}^2$$
+  $$\begin{aligned} q &= n\,\varepsilon\,\sigma\,(T^4 - T_{\text{sink}}^4) \\ &= {{n}} \times {{eps}} \times 5.67\times10^{-8} \times \big({{T}}^4 - {{Ts}}^4\big) \\ &\approx {{flux:4}}\,\text{W/m}^2 \end{aligned}$$
 
   The load is in kilowatts, so turn it into watts and divide by that flux to get the area:
 
-  $$A = \frac{\dot Q}{q} = \frac{ {{Q}}\times10^3 }{ {{flux:4}} } = {{A:4}}\,\text{m}^2$$
+  $$A = \frac{\dot Q}{q} = \frac{ {{Q}}\times10^3 }{ {{flux:4}} } \approx {{A:3}}\,\text{m}^2$$
 ```
 
 ## Why hotter radiators are so much smaller
@@ -109,20 +109,20 @@ Look at how the temperature comes into the flux, $q = \varepsilon\sigma(T^4 - T_
 | 350 | 1.45 kW | 69 m² |
 | 400 | 2.47 kW | 41 m² |
 
-A hundred and twenty kelvin takes the panel from 169 m² down to 41. So why not run radiators at $600\,\text{K}$ and make them tiny? Three things get in the way.
+A hundred and twenty kelvin takes the panel from 169 m² down to 41. So why not run radiators at $600\,\text{K}$ and make them tiny? Two things get in the way.
 
 The first is that the heat has to reach the radiator, and heat only flows downhill in temperature. The things we're cooling can't run hot. A processor needs its junction below perhaps $360$ to $380\,\text{K}$, and batteries and crew cabins want to be cooler still. The coolant has to sit below the source, by the temperature drop across every thermal resistance on the way, and the radiator can be no hotter than the coolant.
 
-There is a way round that, which is a heat pump: a machine that lifts heat from a cold source and delivers it to a hotter radiator. But it needs work to do it, and the work turns into heat as well, so there's now more to reject than we started with. The least work it could possibly take is set by the Carnot limit from [the lesson on heat engines](lesson:thermo-processes). There we found that an engine working between $T_h$ and $T_c$ turns at most the fraction $1 - T_c/T_h$ of its heat into work, and a heat pump is that engine run backward, so at best the same fraction of the heat it delivers at $T_h$ has to be supplied as work. To deliver heat at $350\,\text{K}$ that was collected at $300\,\text{K}$, at least $1 - 300/350 = 14\%$ of what reaches the radiator is work we had to put in, and a real machine needs noticeably more.
+There is a way around that, which is a heat pump: a machine that lifts heat from a cold source and delivers it to a hotter radiator. But it needs work to do it, and the work turns into heat as well, so there's now more to reject than we started with. The least work it could possibly take is set by the Carnot limit from [the lesson on heat engines](lesson:thermo-processes). There we found that an engine working between $T_h$ and $T_c$ turns at most the fraction $1 - T_c/T_h$ of its heat into work, and a heat pump is that engine run backward, so at best the same fraction of the heat it delivers at $T_h$ has to be supplied as work. To deliver heat at $350\,\text{K}$ that was collected at $300\,\text{K}$, at least $1 - 300/350 = 14\%$ of what reaches the radiator is work we had to put in, and a real machine needs noticeably more.
 
-The second is the sink. What counts is $T^4 - T_{\text{sink}}^4$, and the closer the radiator's temperature comes to the sink's, the smaller that difference gets. A colder sink makes a better radiator, so the orbit and the way the panel is pointed both matter.
+The second is materials and mass. A hotter loop needs different fluids and different tubing, and the higher-temperature system may well weigh more.
 
-The third is materials and mass. A hotter loop needs different fluids and different tubing, and the higher-temperature system may well weigh more.
+There's also the sink to think of. What counts is $T^4 - T_{\text{sink}}^4$, and the closer the radiator's temperature comes to the sink's, the smaller that difference gets. A colder sink makes a better radiator, so the orbit and the way the panel is pointed both matter.
 
 :::rule[Rough radiator sizing, deep-space sink]
-- At $300\,\text{K}$, two sides, $\varepsilon \approx 0.85$–$0.9$: **about $0.8\,\text{kW per } \text{m}^2$ of panel**, or around $1.2\,\text{m}^2/\text{kW}$.
+- At $300\,\text{K}$, two sides, $\varepsilon \approx 0.85$–$0.9$: about $0.8\,\text{kW per } \text{m}^2$ of panel, or around $1.2\,\text{m}^2/\text{kW}$.
 - Near $300\,\text{K}$, each $50\,\text{K}$ increase roughly doubles the flux, and each $50\,\text{K}$ decrease roughly halves it.
-- A hot sink (sunlit, or looking at the Earth) subtracts directly from $T^4 - T_{\text{sink}}^4$. Keep the panel edge-on to the Sun.
+- A panel that's sunlit or looks at the Earth has a warm sink, and that subtracts directly from its $T^4$. Keep the panel edge-on to the Sun.
 :::
 
 ```problem
@@ -170,7 +170,7 @@ solution: |
 
   Then take the fourth root:
 
-  $$T = {{T:4}}\,\text{K}$$
+  $$T \approx {{T:4}}\,\text{K}$$
 
   If the payload can't live with coolant at that temperature, there are only two ways out: a bigger radiator or a smaller heat load.
 ```
@@ -200,7 +200,7 @@ solution: |
 
 The electronics sit in the middle of the vehicle. The radiator is a big, flat panel out in the open. Something has to connect the two, and a solid bar of metal won't do, because over a meter or two even copper needs a large temperature difference to push kilowatts along it. We need something that moves heat far better than metal conducts it. In the language of [the circuits lesson](lesson:thermal-circuits), we want a very small [[thermal-resistance]] between the source and the radiator. There are two common ways to get one.
 
-The first is to carry the heat in a moving liquid. In a [[pumped-fluid-loop]], a pump drives the liquid round and round a closed circuit. (The ISS uses water inside the crew modules and ammonia in its external loops; other fluids are used elsewhere.) The liquid picks up heat at a cold plate or a heat exchanger, flows out to the radiator panels, gives the heat up to the panel, which radiates it away, and comes back cold for more.
+The first is to carry the heat in a moving liquid. In a [[pumped-fluid-loop]], a pump drives the liquid around and around a closed circuit. (The ISS uses water inside the crew modules and ammonia in its external loops; other fluids are used elsewhere.) The liquid picks up heat at a cold plate or a heat exchanger, flows out to the radiator panels, gives the heat up to the panel, which radiates it away, and comes back cold for more.
 
 How much heat can such a loop carry? The liquid carries it as sensible heat, which means as a rise in its own temperature. Each kilogram that warms by $\Delta T$ has taken in $c_p\,\Delta T$ joules, where $c_p$ is the fluid's [[specific-heat]]. And $\dot m$ kilograms go past the heat source every second. Multiply the joules per kilogram by the kilograms per second and we have joules per second, which is the heat load:
 
@@ -210,11 +210,11 @@ Here $\dot m$ is the mass flow, and $\Delta T$ is the fluid's temperature rise a
 
 The second way has no pump at all. A [[heat-pipe]] is a sealed tube with a small amount of fluid in it and a wick lining its wall, and the figure shows one cut open. At the hot end the liquid evaporates, and to evaporate it has to take in its [[latent-heat]]. The vapor flows down the middle of the tube to the cold end, where it condenses and hands that same heat back. That leaves liquid at the wrong end, and this is what the wick is for: capillary action draws the liquid back along it to the hot end, where it evaporates again. Nothing in there moves except the fluid. And it works in weightlessness, because capillary forces don't depend on gravity.
 
-What makes the heat pipe so good is how small a temperature difference it needs. The heat travels as latent heat, so the vapor doesn't have to cool down to give it up. The vapor at both ends is at nearly the same saturation temperature, and most of the small difference that's left is lost in conducting the heat through the wall and the wet wick at each end. So a heat pipe moves a large amount of heat across a very small temperature difference, and its effective conductivity can be many times that of solid copper. They're common on satellites of every size. The equipment panels of a large communications satellite have dozens of them built in, spreading the heat from the electronics across the radiator.
+What makes the heat pipe so good is how small a temperature difference it needs. The heat travels as latent heat, so the vapor doesn't have to cool down to give it up. The vapor is at nearly the same pressure all along the pipe, so it condenses at nearly the temperature it boiled at, and most of the small difference that's left is lost in conducting the heat through the wall and the wet wick at each end. So a heat pipe moves a large amount of heat across a very small temperature difference, and its effective conductivity can be many times that of solid copper. They're common on satellites of every size. The equipment panels of a large communications satellite have dozens of them built in, spreading the heat from the electronics across the radiator.
 
 ::figure[Heat pipes embedded in a radiator panel, and one of them in section. Liquid boils in the wick at the hot end, the vapor carries its latent heat along the core, and it condenses at the cold end, with the wick drawing the liquid back.]{src="figures/radiators-heat-rejection-panel.svg" alt="Left: a radiator panel seen face-on, with five heat pipes running up through it from an electronics box along its lower edge. Right: one heat pipe cut lengthwise. At the hot end, the evaporator, liquid in the wick boils and absorbs latent heat; the vapor flows along the core to the cold end, the condenser, where it condenses and gives its heat to the panel; capillary action in the wick draws the liquid back."}
 
-However good the links are, none of them is free. In circuit terms every link in the path adds a resistance: the [[contact-resistance]] at each joint, conduction through the cold plate, the film coefficient where the fluid meets its tube, the fin resistance of the panel itself. The same heat flows through all of them one after another, so their temperature drops add in series, and the radiator has to run colder than the chip by the sum. The second drawing shows a path like that.
+However good the links are, none of them is free. In circuit terms every link in the path adds a resistance: the [[contact-resistance]] at each joint, conduction through the cold plate, the film where the fluid meets its tube, and the thin panel itself, along which the heat has to spread to the parts far from any pipe. The same heat flows through all of them one after another, so their temperature drops add in series, and the radiator has to run colder than the chip by the sum. The second drawing shows a path like that.
 
 ::figure[The heat path from a chip to space. Every link is a thermal resistance with a temperature drop, so the panel runs colder than the chip by their sum, and because flux goes as T⁴ that costs radiator area.]{src="figures/radiators-heat-rejection-path.svg" alt="The heat path from a chip to space as a chain of blocks: chip at 360 K, cold plate at 345 K, coolant loop at 335 K, radiator panel at 325 K, and space. Each link in between is a thermal resistance that takes a temperature drop, so the panel ends up 35 K colder than the chip."}
 
@@ -241,7 +241,7 @@ tolerance: 0.02
 solution: |
   Each kilogram of water gives up $c_p\,\Delta T$ joules as it cools across the radiator, so the loop balance is $\dot Q = \dot m\,c_p\,\Delta T$. Divide by $c_p\,\Delta T$ to get the flow, with the load in watts:
 
-  $$\dot m = \frac{\dot Q}{c_p\,\Delta T} = \frac{ {{Q}}\times10^3 }{4186 \times {{dT}}} = {{mdot:3}}\,\text{kg/s}$$
+  $$\dot m = \frac{\dot Q}{c_p\,\Delta T} = \frac{ {{Q}}\times10^3 }{4{,}186 \times {{dT}}} = {{mdot:3}}\,\text{kg/s}$$
 
   Allow only half the temperature drop and you need twice the flow. So the loop's temperature rise isn't something we're handed. It's a design choice.
 ```
@@ -250,12 +250,12 @@ solution: |
 
 Radiators are large and light. How large, we now know how to work out. How light depends on how they're built. The mass of a radiator per square meter of panel is its [[radiator-areal-density]], and for light deployable panels, counting their fluid and structure, a representative range is a few to about ten kilograms per square meter. It depends a good deal on the design, so treat any single figure as an order of magnitude. I'll take $5\,\text{kg/m}^2$ as a placeholder. Then the $100\,\text{kW}$ two-sided panel at $300\,\text{K}$ from our table, $128\,\text{m}^2$ of it, has a mass of about $640\,\text{kg}$.
 
-Now we can take up the question from the start. A computer in orbit that draws one megawatt has to reject $1\,\text{MW}$ of heat, all of it. With two sides, $\varepsilon = 0.85$ and a deep-space sink, a panel at $300\,\text{K}$ rejects the $781\,\text{W/m}^2$ we found earlier, so it takes $10^6/781 = 1{,}280\,\text{m}^2$. At $350\,\text{K}$ it takes about $690\,\text{m}^2$.
+Now we can take up the question from the start. A computer in orbit that draws one megawatt has to reject $1\,\text{MW}$ of heat, all of it. With two sides, $\varepsilon = 0.85$ and a deep-space sink, a panel at $300\,\text{K}$ rejects the $780\,\text{W/m}^2$ we found earlier, so it takes $10^6/780 \approx 1{,}280\,\text{m}^2$. At $350\,\text{K}$ it takes about $690\,\text{m}^2$.
 
-Is that big? Compare it with the other large flat thing this spacecraft needs, the solar array that supplies the megawatt in the first place. Sunlight near the Earth delivers $1{,}361\,\text{W/m}^2$ (the [[solar-constant]]), and cells of roughly $30\%$ efficiency turn about $410\,\text{W}$ of that into electricity. So $1\,\text{MW}$ needs about $2{,}500\,\text{m}^2$ of array, before we allow anything for packing and degradation. The radiator is the same scale of thing as the array: half its area at room temperature, a quarter or so if we can run it at $350\,\text{K}$.
+Is that big? Compare it with the other large flat thing this spacecraft needs, the solar array that supplies the megawatt in the first place. Sunlight near the Earth delivers $1{,}361\,\text{W/m}^2$ (the [[solar-constant]]), and cells of roughly $30\%$ efficiency turn about $410\,\text{W}$ of that into electricity. So $1\,\text{MW}$ needs about $2{,}450\,\text{m}^2$ of array, before we allow anything for packing and degradation. The radiator is the same scale of thing as the array: half its area at room temperature, a quarter or so if we can run it at $350\,\text{K}$.
 
 :::warning[The claim to test]
-Orbit doesn't give you free cooling. Heat can leave only by radiation, through a radiator that has to be built, launched and pointed. Space really is cold, but a cold sink helps only if there's enough surface area to reach it. So the question is whether the cost of the extra radiator and structure is outweighed by what you save from near-continuous sunlight and from not paying for land, and we'll work through that in the systems lesson.
+Orbit doesn't give you free cooling. Heat can leave only by radiation, through a radiator that has to be built, launched and pointed. Space really is cold, but a cold sink helps only if there's enough surface area to reach it. So the question is whether the cost of the extra radiator and structure is outweighed by what you save from near-continuous sunlight and from not paying for land, and we'll work through that in [Data Centers in Orbit](lesson:orbital-data-centers).
 :::
 
 You can try all of this in the figure below. Set a heat load and a temperature and read off the area and mass, then give the panel a warm sink and watch every area grow, a cool panel's most of all, so that running hot is worth even more.
@@ -284,11 +284,13 @@ hints:
   - Get the area first, from the heat load and the two-sided flux.
   - Then multiply the area by the areal density.
 solution: |
-  We need the area before we can get the mass, and the flux before we can get the area. One square meter of panel, radiating from both faces, rejects $2 \times 0.9 \times 5.67\times10^{-8} \times {{T}}^4 = {{flux:4}}\,\text{W/m}^2$.
+  We need the area before we can get the mass, and the flux before we can get the area. One square meter of panel, radiating from both faces, rejects $2 \times 0.9 \times 5.67\times10^{-8} \times {{T}}^4 \approx {{flux:4}}\,\text{W/m}^2$.
 
-  Divide the load, in watts, by that flux for the area: $A = {{P}}\times10^6/{{flux:4}} = {{A:4}}\,\text{m}^2$.
+  Divide the load, in watts, by that flux for the area:
 
-  Each square meter has a mass of ${{rho}}\,\text{kg}$, so the mass is ${{A:4}}\,\text{m}^2 \times {{rho}}\,\text{kg/m}^2 = {{M:4}}\,\text{kg}$, or ${{Mt:3}}\,\text{t}$. For scale, an Atlas V 401 carries about 10 metric tons to low orbit and a Falcon 9 about 17 to 23 metric tons.
+  $$A = \frac{ {{P}}\times10^6 }{2 \times 0.9 \times 5.67\times10^{-8} \times {{T}}^4} \approx {{A:.0f}}\,\text{m}^2$$
+
+  Each square meter has a mass of ${{rho}}\,\text{kg}$, so the mass is ${{A:.0f}}\,\text{m}^2 \times {{rho}}\,\text{kg/m}^2 \approx {{M:3}}\,\text{kg}$, or ${{Mt:3}}\,\text{t}$. For scale, an Atlas V 401 carries about 10 metric tons to low orbit and a Falcon 9 about 17 to 23 metric tons.
 ```
 
 ```problem
@@ -302,15 +304,15 @@ derived:
   Aarr: P * 1e6 / (1361 * 0.3)
   r: Arad / Aarr
 prompt: |
-  A ${{P}}\,\text{MW}$ spacecraft is powered by solar arrays of $30\%$ efficiency in $1361\,\text{W/m}^2$ of sunlight, and it rejects all of that power through a two-sided radiator ($\varepsilon = 0.85$, ${{T}}\,\text{K}$, deep-space sink). What is the ratio of radiator panel area to solar array area?
+  A ${{P}}\,\text{MW}$ spacecraft is powered by solar arrays of $30\%$ efficiency in $1{,}361\,\text{W/m}^2$ of sunlight, and it rejects all of that power through a two-sided radiator ($\varepsilon = 0.85$, ${{T}}\,\text{K}$, deep-space sink). What is the ratio of radiator panel area to solar array area?
 answer: r
 tolerance: 0.03
 solution: |
-  Take the array first. Each square meter turns the fraction $\eta$ of the sunlight $S$ into electricity, so $A_{\text{arr}} = P/(\eta S) = {{P}}\times10^6/(0.3 \times 1361) = {{Aarr:4}}\,\text{m}^2$.
+  Take the array first. Each square meter turns the fraction $\eta$ of the sunlight $S$ into electricity, so $A_{\text{arr}} = P/(\eta S) = {{P}}\times10^6/(0.3 \times 1{,}361) = {{Aarr:4}}\,\text{m}^2$.
 
-  Now the radiator, which has to reject the same power from two faces with no sink to speak of: $A_{\text{rad}} = P/(2\varepsilon\sigma T^4) = {{Arad:4}}\,\text{m}^2$.
+  Now the radiator, which has to reject the same power from two faces with no sink to speak of: $A_{\text{rad}} = P/(2\varepsilon\sigma T^4) = {{P}}\times10^6/(2 \times 0.85 \times 5.67\times10^{-8} \times {{T}}^4) \approx {{Arad:.0f}}\,\text{m}^2$.
 
-  The ratio is ${{r:3}}$. So the radiator's area is a substantial fraction of the array's. On a high-power spacecraft it's a major part of the structure, and it has to be designed alongside the arrays from the start.
+  The ratio is ${{Arad:.0f}}/{{Aarr:4}} \approx {{r:3}}$. So the radiator's area is a substantial fraction of the array's. On a high-power spacecraft it's a major part of the structure, and it has to be designed alongside the arrays from the start.
 ```
 
 ```problem
@@ -336,5 +338,5 @@ solution: |
 - A two-sided panel at $300\,\text{K}$ rejects about $0.8\,\text{kW/m}^2$. The ISS rejects roughly $70\,\text{kW}$ with roughly $450\,\text{m}^2$, less per unit area because its loops run cool and its sink is warm.
 - Flux scales as $T^4$, so hotter radiators are much smaller. The limits are what the payload tolerates and the extra work a heat pump costs.
 - Pumped fluid loops ($\dot Q = \dot m c_p\Delta T$) and heat pipes carry heat to the panel. Every link in the path is a thermal resistance and costs radiator temperature.
-- Radiator mass is area times areal density, a few kg/m². At megawatt scale the radiators approach the solar arrays in area.
+- Radiator mass is area times areal density, a few kg/m². At $300\,\text{K}$ a megawatt needs over a thousand square meters of radiator, about half the area of the solar array that supplies it.
 :::

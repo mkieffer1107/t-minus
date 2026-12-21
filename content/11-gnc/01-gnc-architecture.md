@@ -30,7 +30,7 @@ notes: "Block diagram widget idea: nav, guidance, control, vehicle, sensors, wit
 
 The first stage of a Falcon 9 lets go of the second stage at roughly 70 km altitude, moving at about two kilometers per second, and in the wrong direction for getting home. A few minutes later it sets down on a ship a few hundred kilometers downrange, on a deck about the size of a football field, and nobody has steered it at any point.
 
-Think about what the stage has to know and decide, over and over, to pull that off. Where am I, and how fast am I going? Given that, which way should I point and how hard should I push? And what do the engine gimbals have to do right now to point me that way? Those three questions get answered many times a second, each by its own algorithms, from its own sensors, and on a real program by its own group of engineers. Together they're called [[guidance-navigation-and-control]], or GNC, and they're the subject of this part of the course.
+Think about what the stage has to know and decide, over and over, to pull that off. Where am I, and how fast am I going? Given that, which way should I point and how hard should I push? And what do the engine gimbals have to do right now to point me that way? Those three questions get answered again and again, each by its own algorithms, at its own pace, and on a real program by its own group of engineers. Together they're called [[guidance-navigation-and-control]], or GNC, and they're the subject of this part of the course.
 
 Here I want to lay out how the pieces fit together. The next three lessons fill them in: [inertial navigation](lesson:inertial-navigation), [ascent guidance](lesson:ascent-guidance) and the [landing burn](lesson:powered-descent).
 
@@ -121,7 +121,7 @@ solution: |
 
 So far I've drawn the three boxes in a row, as if the vehicle ran through them once: estimate, decide, act. That isn't how it works. Each box is a loop of its own, the loops sit one inside another, and each runs at its own pace. The arrangement is called [[cascade-control]], and the rule that ties it together is simple: whatever an outer loop puts out becomes the setpoint of the loop inside it. Guidance's commanded attitude is the attitude loop's setpoint, the attitude loop's commanded gimbal angle is the gimbal servo's setpoint, and so on down.
 
-Here are the rates they typically run at, from the inside out.
+Here are the rates they typically run at, from the inside out, with navigation, which supplies the estimates, listed last.
 
 | Loop | Typical update | What it closes on |
 |---|---|---|
@@ -183,7 +183,7 @@ An inner loop with bandwidth $\omega_i$ costs an outer loop crossing over at $\o
 :::
 
 :::rule[The bandwidth ladder]
-Start at the hardware and work outward, coming down by a factor of 5 to 10 at each rung. The test rocket's gimbal actuator has a bandwidth of about 10 Hz, so the attitude loop around it can have about 1 to 2 Hz, the position loop around that about 0.1 to 0.3 Hz, and a few guidance updates a second are plenty. If some requirement pushes two rungs closer together than that, the two loops can no longer be designed one at a time, and designing them together is much harder.
+Start at the hardware and work outward, coming down by a factor of 5 to 10 at each rung. The test rocket's gimbal actuator has a bandwidth of about 10 Hz, so the attitude loop around it can have about 1 to 2 Hz, the position loop around that about 0.1 to 0.4 Hz, and a few guidance updates a second are plenty. If some requirement pushes two rungs closer together than that, the two loops can no longer be designed one at a time, and designing them together is much harder.
 :::
 
 ```problem
@@ -267,6 +267,7 @@ params:
 derived:
   wi: k * wo
   lag1: atand(wo / wi)
+  lag2r: wo * td
   lag2: deg(wo * td)
   left: pm - lag1 - lag2
 prompt: |
@@ -277,13 +278,13 @@ hints:
   - The attitude loop costs $\arctan(\omega_o/\omega_i)$ at crossover.
   - A delay $\tau$ costs $\omega\tau$ radians of phase at frequency $\omega$ (see the [frequency-domain lesson](lesson:frequency-domain)). The delay doesn't change the gain at all and the lag changes it only slightly, so take the crossover to stay where it was.
 solution: |
-  The delay doesn't touch the gain at all, and the lag lowers it by only a few percent at this separation, so the crossover stays at $\omega_o$, near enough, and all we have to do is add up the phase each one takes there. The attitude loop costs $\arctan({{wo:2}}/{{wi:3}}) = {{lag1:3}}^\circ$.
+  The delay doesn't touch the gain at all, and the lag lowers it by only a few percent at this separation, so the crossover stays at $\omega_o$, near enough, and all we have to do is add up the phase each one takes there. The attitude loop costs $\arctan({{wo:2}}/{{wi:3}}) = {{lag1:.2f}}^\circ$.
 
-  The delay costs $\omega_o\tau = {{wo:2}} \times {{td:2}}\,\text{rad} = {{lag2:3}}^\circ$.
+  The delay costs $\omega_o\tau = {{wo:2}} \times {{td:2}} = {{lag2r}}\,\text{rad} = {{lag2:.2f}}^\circ$.
 
   Subtract both from the margin the design started with:
 
-  $$\text{PM} = {{pm}} - {{lag1:3}} - {{lag2:3}} = {{left:3}}^\circ$$
+  $$\text{PM} = {{pm}} - {{lag1:.2f}} - {{lag2:.2f}} \approx {{left:3}}^\circ$$
 
   The ideal design quietly assumed an infinitely fast inner loop. Checking what the real inner loop and the computing delay cost is part of every cascade design.
 ```
@@ -307,7 +308,7 @@ Read down the columns and two things jump out. Navigation does the same job the 
 
 If you want to see how a set of nested loops behaves, push on it and watch what each loop does. So let's hit a launcher with a crosswind gust near [[max-q|maximum dynamic pressure]], the point of the ascent where the air pushes hardest on the vehicle.
 
-:::example[A gust at max-Q]
+:::example[A gust at Max-Q]
 Trace the gust through the GNC system, loop by loop, from the fastest response to the slowest.
 
 ---
@@ -329,7 +330,7 @@ Nothing in physics guarantees time-scale separation. It's a choice the designer 
 - Navigation estimates the state, guidance decides what to do about the target, and control makes the vehicle do it. Between them pass a state estimate, then a command (attitude and throttle), then actuator positions.
 - The loops are nested ([[cascade-control]]): the output of each outer loop is the setpoint of the loop inside it.
 - An inner loop with bandwidth $\omega_i$ costs an outer loop at $\omega_o$ about $\arctan(\omega_o/\omega_i)$ of phase. A separation of 5 to 10 times keeps that cost small.
-- Typical rates: actuators at kHz, attitude at 50–100+ Hz, guidance every 0.5–2 s.
+- Typical rates: actuators at kHz, attitude at 50–100+ Hz, guidance once every 0.5 to 2 s.
 - Modes change through the flight, and guidance changes the most, from an open-loop program in the atmosphere to closed-loop steering above it.
 :::
 

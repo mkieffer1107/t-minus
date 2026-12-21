@@ -38,7 +38,7 @@ But look at the exit temperature. Half of $3{,}500\,\text{K}$ is still very hot 
 
 ## Adiabatic and isentropic expansion
 
-The gas gets through a nozzle in a few milliseconds. Heat does leak out through the walls, but in that time very little gets out compared with the energy the gas carries. So to a good approximation the gas expands without exchanging heat with anything. A process with no heat flowing in or out is called an [[adiabatic-process]].
+The gas gets through a nozzle in a millisecond or two. Heat does leak out through the walls, but in that time very little gets out compared with the energy the gas carries. So to a good approximation the gas expands without exchanging heat with anything. A process with no heat flowing in or out is called an [[adiabatic-process]].
 
 Before doing any algebra we can say which way things will go. A gas that expands pushes on whatever is in its way, so it does work. If no heat comes in to pay for that work, the energy has only one place to come from, the gas's own internal energy, and for an ideal gas internal energy means temperature. So the gas gets colder as it expands. And a colder gas presses less hard, so as the volume goes up, the pressure has to fall faster than it would from the spreading out alone.
 
@@ -79,7 +79,9 @@ The one we'll use most ties temperature straight to pressure. Compare any state 
 I slipped something in at the start, though. Writing the work as $p\,dv$ assumes the gas pushes smoothly, with its own pressure, and that none of the work is lost along the way to friction, turbulence or shock waves. A process like that is called *reversible*, so these relations hold only for one that is adiabatic *and* reversible, which is called an [[isentropic-process]], for a reason that will come out when we get to entropy.
 
 :::key[Isentropic relations]
-$$p\,\rho^{-\gamma} = \text{const},\qquad T\,\rho^{1-\gamma} = \text{const},\qquad \frac{T}{T_0} = \left(\frac{p}{p_0}\right)^{\frac{\gamma-1}{\gamma}} = \left(\frac{\rho}{\rho_0}\right)^{\gamma-1}$$
+$$p\,\rho^{-\gamma} = \text{const},\qquad T\,\rho^{1-\gamma} = \text{const}$$
+
+$$\frac{T}{T_0} = \left(\frac{p}{p_0}\right)^{\frac{\gamma-1}{\gamma}} = \left(\frac{\rho}{\rho_0}\right)^{\gamma-1}$$
 :::
 
 Look at the exponents. The pressure goes as $\rho^{\gamma}$ and the temperature as $\rho^{\gamma-1}$, so when the gas expands its pressure falls fastest, its density less quickly, and its temperature least of all. For hot exhaust $\gamma$ is close to 1, about $1.2$, and then $(\gamma-1)/\gamma$ is only $1/6$, so the temperature barely responds compared with the pressure. A drop in pressure by a factor of 100 cools the gas by a factor of only $100^{1/6} \approx 2.2$. That's the table at the top of the lesson: $100\,\text{bar}$ down to $1\,\text{bar}$, and $3{,}500\,\text{K}$ down to a little under half.
@@ -203,7 +205,7 @@ $$\eta_\text{Carnot} = 1 - \frac{T_c}{T_h}$$
 
 The [[carnot-efficiency]] is an upper bound for any engine working between those two temperatures, since reaching it would take a perfectly reversible cycle. It depends only on the two temperatures, not on the working fluid. A power-station turbine fed with steam at $850\,\text{K}$ and cooled by a cooling tower at $300\,\text{K}$ can't do better than $1 - 300/850$, or $65\%$, and in practice it delivers around 40%.
 
-A rocket engine fits this picture, though only loosely. Combustion supplies the heat, at around $3{,}500\,\text{K}$. The work is the kinetic energy of the exhaust. And the cold sink is wherever the exhaust ends up, out in the plume. Unlike a power station, it's an *open* engine, which throws its working fluid away instead of cooling it and sending it round again. We'll find in the next section that in an ideal nozzle the fraction of the gas's enthalpy that becomes kinetic energy is $1 - T_e/T_0$. That has the same form as the Carnot efficiency, with the exit temperature $T_e$ standing where the cold sink was, and it already says something useful: the further the gas is expanded, the lower $T_e$ falls, and the more of the enthalpy turns into speed.
+A rocket engine fits this picture, though only loosely. Combustion supplies the heat, at around $3{,}500\,\text{K}$. The work is the kinetic energy of the exhaust. And the cold sink is wherever the exhaust ends up, out in the plume. Unlike a power station, it's an *open* engine, which throws its working fluid away instead of cooling it and sending it around again. We'll find in the next section that in an ideal nozzle the fraction of the gas's enthalpy that becomes kinetic energy is $1 - T_e/T_0$. That has the same form as the Carnot efficiency, with the exit temperature $T_e$ standing where the cold sink was, and it already says something useful: the further the gas is expanded, the lower $T_e$ falls, and the more of the enthalpy turns into speed.
 
 ```problem
 id: carnot
@@ -272,9 +274,9 @@ prompt: |
 rubric:
   - The gas leaves at a finite exit temperature $T_e > 0$ and so still carries enthalpy $c_p T_e$; converting all of it would need $p_e \to 0$, an infinitely long nozzle
   - The ideal-nozzle conversion fraction is $1 - T_e/T_0 = 1 - (p_e/p_0)^{(\gamma-1)/\gamma}$, a limit of the same form as the Carnot efficiency
-  - A real loss such as friction in boundary layers, non-axial exhaust, heat loss or chemistry that does not keep pace with the expansion (all of which create entropy)
+  - A real loss such as friction in boundary layers, non-axial exhaust, heat loss or chemistry that does not keep pace with the expansion
 solution: |
-  The kinetic energy comes from the *drop* in enthalpy, $c_p(T_0 - T_e)$. The gas leaves at a finite temperature $T_e$, so it still holds enthalpy $c_p T_e$, and that goes off in the plume unused. Bringing $T_e$ down toward zero would mean expanding to zero pressure, which takes an infinitely long nozzle. So even an ideal nozzle converts only the fraction $1 - T_e/T_0$, which has the same form as the Carnot efficiency. Real nozzles do worse than that, because friction in the boundary layers, flow that diverges instead of leaving straight back, and chemistry that can't keep up with the expansion all create entropy and lower the exhaust speed.
+  The kinetic energy comes from the *drop* in enthalpy, $c_p(T_0 - T_e)$. The gas leaves at a finite temperature $T_e$, so it still holds enthalpy $c_p T_e$, and that goes off in the plume unused. Bringing $T_e$ down toward zero would mean expanding to zero pressure, which takes an infinitely long nozzle. So even an ideal nozzle converts only the fraction $1 - T_e/T_0$, which has the same form as the Carnot efficiency. Real nozzles do worse than that. Friction in the boundary layers and chemistry that can't keep up with the expansion create entropy and lower the exhaust speed, and flow that diverges instead of leaving straight back wastes part of its speed sideways.
 ```
 
 ## A kerosene engine, worked through
@@ -288,11 +290,11 @@ What should we expect? In the last lesson this same gas carried $h_0 \approx 7.9
 
 First the gas's own constants. $R = 8.314/0.022 = 378\,\text{J/(kg·K)}$, and then $c_p = \gamma R/(\gamma-1) = (1.2/0.2)\times378 = 6\times378 = 2{,}268\,\text{J/(kg·K)}$.
 
-Next the temperature at the exit, from the pressure ratio. The exponent is $(\gamma-1)/\gamma = 0.2/1.2 = 1/6$, so the factor is $(1/100)^{1/6} = 100^{-1/6} = 0.4642$. The exit temperature is therefore $T_e = 3500\times0.4642 = 1{,}625\,\text{K}$, a little under half the chamber temperature.
+Next the temperature at the exit, from the pressure ratio. The exponent is $(\gamma-1)/\gamma = 0.2/1.2 = 1/6$, so the factor is $(1/100)^{1/6} = 100^{-1/6} = 0.4642$. The exit temperature is therefore $T_e = 3{,}500\times0.4642 = 1{,}625\,\text{K}$, a little under half the chamber temperature.
 
 Now the speed, from $v = \sqrt{2c_p(T_0 - T_e)}$ with $T_0 - T_e = T_0(1 - 0.4642)$:
 
-$$v_e = \sqrt{2(2268)(3500)(1 - 0.4642)} = \sqrt{8.5\times10^6} \approx 2{,}920\,\text{m/s}$$
+$$v_e = \sqrt{2(2{,}268)(3{,}500)(1 - 0.4642)} = \sqrt{8.5\times10^6} \approx 2{,}920\,\text{m/s}$$
 
 and the fraction of the enthalpy that became kinetic energy is $1 - 0.4642 = 54\,\%$. Just over half; the rest leaves in the plume as hot gas.
 
@@ -324,7 +326,7 @@ hints:
 solution: |
   First the gas constant, $R = R_u/M = {{R:4}}\,\text{J/(kg·K)}$. Then the bracket, which is the fraction of the enthalpy that turns into speed: $1 - ({{pe}}/{{p0}})^{({{gam}}-1)/{{gam}}} = {{fac:4}}$. The rest stays in the gas, which cools to $T_e = {{Te:4}}\,\text{K}$. Putting it all into the formula,
 
-  $$v_e = \sqrt{\frac{2\gamma}{\gamma-1}\,R T_0\,[\ldots]} = {{ve:4}}\,\text{m/s}$$
+  $$v_e = \sqrt{\frac{2({{gam}})}{ {{gam}}-1 }\,({{R:4}})({{T0}})({{fac:4}})} \approx {{ve:4}}\,\text{m/s}$$
 
   You can check it the other way: the enthalpy drop is $c_p(T_0 - T_e)$, and $v = \sqrt{2\,\Delta h}$ gives the same speed.
 ```
@@ -340,6 +342,7 @@ derived:
   k: (gam - 1) / gam
   fa: 1 - (1 / pa) ^ k
   fb: 1 - (1 / pb) ^ k
+  ratio: sqrt(fb / fa)
   gain: 100 * (sqrt(fb / fa) - 1)
 prompt: |
   An engine expanding to a fixed exit pressure of $1\,\text{bar}$ has its chamber pressure raised from ${{pa}}\,\text{bar}$ to ${{pb}}\,\text{bar}$, with the same chamber temperature, the same gas and $\gamma = {{gam}}$. By what percentage does the ideal exhaust speed rise?
@@ -348,9 +351,9 @@ unit: "%"
 hints:
   - Only the bracket changes, and $v_e$ is proportional to its square root.
 solution: |
-  Everything in front of the bracket stays the same, so the ratio of the two speeds is the square root of the ratio of the two brackets. With $k = (\gamma-1)/\gamma = {{k:4}}$, the brackets are $1 - (1/{{pa}})^{k} = {{fa:4}}$ and $1 - (1/{{pb}})^{k} = {{fb:4}}$, so
+  Everything in front of the bracket stays the same, so the ratio of the two speeds is the square root of the ratio of the two brackets. With $k = (\gamma-1)/\gamma = ({{gam}}-1)/{{gam}}$, the brackets are $1 - (1/{{pa}})^{k} = {{fa:4}}$ and $1 - (1/{{pb}})^{k} = {{fb:4}}$, so
 
-  $$\frac{v_b}{v_a} = \sqrt{\frac{ {{fb:4}} }{ {{fa:4}} }} \quad\Rightarrow\quad \text{gain} = {{gain:3}}\,\%$$
+  $$\frac{v_b}{v_a} = \sqrt{\frac{ {{fb:4}} }{ {{fa:4}} }} = {{ratio:4}} \quad\Rightarrow\quad \text{gain} = {{gain:.1f}}\,\%$$
 
   That's worth having, but notice how small it is next to the jump in pressure. The returns diminish: each further rise in chamber pressure buys less speed, and it costs pump power and structural mass. The lesson on [engine cycles](lesson:engine-cycles) describes how designers pay for it.
 ```

@@ -65,12 +65,12 @@ Take a stage with structural coefficient $\varepsilon$ and give it no payload at
 
 With no payload, the stage starts as structure plus propellant, $m_0 = m_s + m_p$, and ends as bare structure, $m_f = m_s$. So its mass ratio is $(m_s + m_p)/m_s$, and that's just $\varepsilon$ turned upside down, $1/\varepsilon$. The exhaust velocity is $v_e = I_{sp}\,g_0 = 340 \times 9.807 = 3{,}334\,\text{m/s}$, and the rocket equation gives
 
-$$\Delta v_\text{max} = v_e \ln\frac{1}{\varepsilon} = 340 \times 9.807 \times \ln 12.5 = 3{,}334 \times 2.53 \approx 8.4\,\text{km/s}$$
+$$\Delta v_\text{max} = v_e \ln\frac{1}{\varepsilon} = 340 \times 9.807 \times \ln 12.5 \approx 3{,}334 \times 2.53 \approx 8{,}400\,\text{m/s}$$
 
-That's a kilometer per second short of the $9.4\,\text{km/s}$ we need, before a single kilogram of payload has gone on board. Payload can only make it worse, because it's more mass left at burnout.
+That's $8.4\,\text{km/s}$, a kilometer per second short of the $9.4$ we need, before a single kilogram of payload has gone on board. Payload can only make it worse, because it's more mass left at burnout.
 :::
 
-So $v_e \ln(1/\varepsilon)$ is a ceiling, set by how the stage is built and by nothing else. For $\varepsilon = 0.08$ the mass ratio can't pass 12.5, and with a kerosene engine that's $8.4\,\text{km/s}$. This is the case against a [[single-stage-to-orbit]] vehicle, and I should be careful about what the case is. It isn't that such a vehicle is impossible. Build the stage lighter, with $\varepsilon$ down at 0.05, and get $I_{sp}$ up to 350 s, and the empty stage can reach about $10.3\,\text{km/s}$, which clears orbit. But the room that leaves for payload is a percent or two of the liftoff mass, and structural mass always grows during development. A stage that comes out a few percent heavier than planned has eaten the whole payload. Several single-stage designs have been studied seriously, and none has flown to orbit.
+So $v_e \ln(1/\varepsilon)$ is a ceiling, set by how the stage is built and by nothing else. For $\varepsilon = 0.08$ the mass ratio can't pass 12.5, and with a kerosene engine that's $8.4\,\text{km/s}$. This is the case against a [[single-stage-to-orbit]] vehicle, and I should be careful about what the case is. It isn't that such a vehicle is impossible. Build the stage lighter, with $\varepsilon$ down at 0.05, and get $I_{sp}$ up to 350 s, and the empty stage can reach about $10.3\,\text{km/s}$, which clears orbit. But the room that leaves for payload is a percent or two of the liftoff mass, and structural mass always grows during development. Designers allow for 20 to 30% growth in a new design, and a structure that comes out about 30% heavier than planned has eaten the whole payload. Several single-stage designs have been studied seriously, and none has flown to orbit.
 
 To see why the room is so small, let's put the payload back and find the mass ratio. With payload, the stage lifts off at $m_0 = m_L + m_s + m_p$ and burns out at $m_f = m_L + m_s$. Divide the top and the bottom of $m_0/m_f$ by $m_s + m_p$. On top, $m_L/(m_s + m_p)$ is $\lambda$ and the rest is 1. On the bottom, $m_L/(m_s+m_p)$ is $\lambda$ again and $m_s/(m_s + m_p)$ is $\varepsilon$:
 
@@ -111,6 +111,7 @@ params:
 derived:
   ve: isp * g0
   dv: ve * ln(1 / eps) / 1000
+  dv_ms: round(1000 * dv, 0)
 prompt: |
   A single stage has structural coefficient ${{eps}}$ and $I_{sp} = {{isp}}\,\text{s}$. What's the largest $\Delta v$ it could deliver, with no payload at all?
 answer: dv
@@ -119,9 +120,9 @@ hint: With no payload the burnout mass is the structure alone, so the mass ratio
 solution: |
   With nothing on top, the stage burns down from structure plus propellant to bare structure, so its mass ratio is $1/\varepsilon$. The exhaust velocity is $v_e = I_{sp}\,g_0$, and the rocket equation gives
 
-  $$\Delta v_\text{max} = v_e \ln\frac{1}{\varepsilon} = {{isp}} \times 9.807 \times \ln\frac{1}{ {{eps}} } = {{dv:3}}\,\text{km/s}$$
+  $$\Delta v_\text{max} = v_e \ln\frac{1}{\varepsilon} = {{isp}} \times 9.80665 \times \ln\frac{1}{ {{eps}} } = {{dv_ms}}\,\text{m/s}$$
 
-  Set that beside the $9.4\,\text{km/s}$ it takes to reach low Earth orbit, and remember that any payload brings it down.
+  or about ${{dv:3}}\,\text{km/s}$. Set that beside the $9.4\,\text{km/s}$ it takes to reach low Earth orbit, and remember that any payload brings it down.
 ```
 
 ## Two stages
@@ -165,7 +166,7 @@ That surplus is real, and it gets used. Part of it pays for the propellant the f
 Look at how the work was shared, too. The second stage, with its better $I_{sp}$ and lighter structure, did nearly two-thirds of it.
 :::
 
-::figure[The Falcon 9 example drawn with heights in proportion to mass. Dropping 25.6 t of empty first stage lets the second stage start at 126.5 t and burn down to 19 t, a mass ratio no single stage carrying those tanks could reach.]{src="figures/staging-mass-stack.svg" alt="The masses of a two-stage rocket drawn to scale as columns, using the Falcon 9 figures of the example. At liftoff 563 tons: 411 tons of stage 1 propellant, 25.6 tons of stage 1 structure, 107.5 tons of stage 2 propellant, 4 tons of stage 2 structure and 15 tons of payload. When stage 1 is empty, 152 tons remain; after it is dropped, 126.5 tons; in orbit, 19 tons. Stage 1 burns through a mass ratio of 3.70 and stage 2 through 6.66."}
+::figure[The Falcon 9 example drawn with heights in proportion to mass. Dropping 25.6 t of empty first stage lets the second stage start at 126.5 t and burn down to 19 t, a mass ratio no single stage carrying those tanks could reach.]{src="figures/staging-mass-stack.svg" alt="The masses of a two-stage rocket drawn to scale as columns, using the Falcon 9 figures of the example. At liftoff 563 metric tons: 411 tons of stage 1 propellant, 25.6 tons of stage 1 structure, 107.5 tons of stage 2 propellant, 4 tons of stage 2 structure and 15 tons of payload. When stage 1 is empty, 152 tons remain; after it is dropped, 126.5 tons; in orbit, 19 tons. Stage 1 burns through a mass ratio of 3.70 and stage 2 through 6.66."}
 
 The drawing shows where the gain comes from. Think of the whole thing as one vehicle for a moment. It goes from 563 t on the pad to 19 t in orbit, a mass ratio of nearly 30, and we've just seen that no single set of tanks and engines gets anywhere near that. Split in two, neither stage has to do anything out of the ordinary. The first manages a ratio of 3.70 and the second 6.66. The trick is in the step between the second column and the third, where 25.6 t of empty stage is thrown away with no propellant spent on it. Because of that step the two logarithms add, $\ln 3.70 + \ln 6.66$, and two modest mass ratios do the job of one impossible one.
 
@@ -201,11 +202,11 @@ solution: |
 
   **Stage 2** starts at $m_{02} = {{mp2}} + {{ms2}} + {{ml}} = {{m02}}\,\text{t}$ and burns out at its dry mass plus the payload, $m_{f2} = {{mf2}}\,\text{t}$:
 
-  $$\Delta v_2 = {{isp2}} \times 9.807 \times \ln\frac{ {{m02}} }{ {{mf2}} } = {{dv2:4}}\,\text{m/s}$$
+  $$\Delta v_2 = {{isp2}} \times 9.80665 \times \ln\frac{ {{m02}} }{ {{mf2}} } = {{dv2}}\,\text{m/s}$$
 
-  **Stage 1** carries all of that as its payload. It lifts off at $m_{01} = {{mp1}} + {{ms1}} + {{m02}} = {{m01:4}}\,\text{t}$ and burns out, still holding the full second stage, at $m_{f1} = {{mf1:4}}\,\text{t}$:
+  **Stage 1** carries all of that as its payload. It lifts off at $m_{01} = {{mp1}} + {{ms1}} + {{m02}} = {{m01}}\,\text{t}$ and burns out, still holding the full second stage, at $m_{f1} = {{ms1}} + {{m02}} = {{mf1}}\,\text{t}$:
 
-  $$\Delta v_1 = {{isp1}} \times 9.807 \times \ln\frac{ {{m01:4}} }{ {{mf1:4}} } = {{dv1:4}}\,\text{m/s}$$
+  $$\Delta v_1 = {{isp1}} \times 9.80665 \times \ln\frac{ {{m01}} }{ {{mf1}} } = {{dv1}}\,\text{m/s}$$
 
   The two add, for a total of ${{dv:3}}\,\text{km/s}$.
 ```
@@ -329,15 +330,15 @@ hints:
   - Identical stages share the $\Delta v$ equally. Find each stage's mass ratio.
   - Each stage's payload fraction is $(1/R - \varepsilon)/(1 - \varepsilon)$, and the overall fraction is their product.
 solution: |
-  Identical stages do best when they split the $\Delta v$ equally, so each one gives ${{dv}}/{{n}}$ m/s. The exhaust velocity is $v_e = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}$, and turning the rocket equation around gives one over each stage's mass ratio:
+  Identical stages do best when they split the $\Delta v$ equally, so each one gives ${{dv}}/{{n}}$ m/s. The exhaust velocity is $v_e = I_{sp}\,g_0$, and turning the rocket equation around gives one over each stage's mass ratio:
 
-  $$\frac{1}{R} = e^{-{{dv}}/({{n}} \times {{ve:4}})} = {{inv:4}}$$
+  $$\frac{1}{R} = e^{-\Delta v/(N v_e)} = e^{-{{dv}}/({{n}} \times {{isp}} \times 9.80665)} = {{inv:5}}$$
 
   From that and $\varepsilon$ we get each stage's payload fraction:
 
-  $$\pi_i = \frac{ {{inv:4}} - {{eps}} }{1 - {{eps}} } = {{per:4}}$$
+  $$\pi_i = \frac{ {{inv:5}} - {{eps}} }{1 - {{eps}} } \approx {{per}}$$
 
-  Each stage is the payload of the one below, so the fractions multiply, and overall $\pi = {{per:4}}^{ {{n}} } = {{pi:3}}\,\%$.
+  Each stage is the payload of the one below, so the fractions multiply, and overall $\pi_\text{total} = {{per}}^{ {{n}} } \approx {{pi:3}}\,\%$.
 ```
 
 ```problem
@@ -361,13 +362,13 @@ hints:
   - For one stage, the payload fraction is $(e^{-\Delta v/v_e} - \varepsilon)/(1 - \varepsilon)$.
   - For two equal stages, use the same formula with $\Delta v/2$ and square the result.
 solution: |
-  The liftoff mass is the same either way, so the payloads compare as the payload fractions do. Both come from $\pi = (1/R - \varepsilon)/(1 - \varepsilon)$ with $1/R = e^{-\Delta v/v_e}$, and $v_e = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}$.
+  The liftoff mass is the same either way, so the payloads compare as the payload fractions do. Both come from $\pi = (1/R - \varepsilon)/(1 - \varepsilon)$ with $1/R = e^{-\Delta v/v_e}$ and $v_e = I_{sp}\,g_0$.
 
-  **One stage** has to supply all of the $\Delta v$: $\pi_1 = \dfrac{e^{-{{dv}}/{{ve:4}} } - {{eps}}}{1 - {{eps}}} = {{p1:3}}$
+  **One stage** has to supply all of the $\Delta v$: $\pi_\text{one} = \dfrac{e^{-{{dv}}/({{isp}} \times 9.80665)} - {{eps}}}{1 - {{eps}}} = {{p1}}$
 
-  **Two stages** supply half each, and their fractions multiply: $\pi_2 = \left(\dfrac{e^{-{{dv}}/(2 \times {{ve:4}})} - {{eps}}}{1 - {{eps}}}\right)^2 = {{p2:3}}$
+  **Two stages** supply half each, and their fractions multiply: $\pi_\text{two} = \left(\dfrac{e^{-{{dv}}/(2 \times {{isp}} \times 9.80665)} - {{eps}}}{1 - {{eps}}}\right)^2 = {{p2}}$
 
-  The ratio is ${{p2:3}} / {{p1:3}} = {{gain:3}}$.
+  The ratio is ${{p2}} / {{p1}} \approx {{gain:3}}$.
 
   So even with technology good enough for a single stage to make it, cutting the vehicle in two multiplies the payload. That's why single-stage-to-orbit vehicles have stayed on paper.
 ```
@@ -432,7 +433,7 @@ solution: |
 
 So far the stages have been stacked one on another and fired in turn, which is serial staging. There's another way to arrange them. In [[parallel-staging]], boosters are attached to the side of a core stage and everything burns from liftoff. The boosters are smaller or burn faster, so they run dry first and fall away, and the core carries on alone.
 
-A lot of rockets work this way. The Soyuz lights its core and its four boosters together on the pad. The Space Shuttle did the same with its two solid boosters, which gave most of its liftoff thrust. The Atlas V and Ariane 5 have solid boosters too, and the Falcon Heavy is three Falcon 9 cores side by side. The figure shows the two arrangements in flight.
+A lot of rockets work this way. The Soyuz lights its core and its four boosters together on the pad. The Space Shuttle did the same with its two solid boosters, which gave most of its liftoff thrust. The Atlas V and Ariane 6 have solid boosters too, and the Falcon Heavy is three Falcon 9 cores side by side. The figure shows the two arrangements in flight.
 
 ::figure[The two ways of stacking stages. In serial staging each stage lights only when the one below has been dropped. In parallel staging every engine lights on the pad and the boosters fall away when they're empty.]{src="figures/staging-serial-parallel.svg" alt="Serial and parallel staging, each in two frames. Serial: the first stage burns at liftoff; then it drops away and the second stage lights in flight. Parallel: the core and two side boosters all burn from liftoff; then the empty boosters fall away and the core burns on."}
 
@@ -473,9 +474,9 @@ hints:
   - Find each mass flow from $\dot m = F/(I_{sp}\,g_0)$.
   - The combination's $v_e$ is the total thrust divided by the total mass flow.
 solution: |
-  We need the total thrust and the total mass flow. The thrusts are given, and each mass flow comes from $\dot m = F/(I_{sp}\,g_0)$, with the thrust converted to newtons. For the core that's ${{Fc}} \times 1000 / ({{ic}} \times 9.807) = {{mc:4}}\,\text{kg/s}$, and the same sum for the boosters gives ${{mb:4}}\,\text{kg/s}$. Then
+  We need the total thrust and the total mass flow. The thrusts are given, and each mass flow comes from $\dot m = F/(I_{sp}\,g_0)$, with the thrust converted to newtons. For the core that's ${{Fc}} \times 1{,}000 / ({{ic}} \times 9.80665) = {{mc:5}}\,\text{kg/s}$, and the same sum for the boosters gives ${{mb:5}}\,\text{kg/s}$. Then
 
-  $$v_{e,\text{eff}} = \frac{ ({{Fc}} + {{Fb}}) \times 1000 }{ {{mc:4}} + {{mb:4}} } = {{ve:4}}\,\text{m/s}$$
+  $$v_{e,\text{eff}} = \frac{ ({{Fc}} + {{Fb}}) \times 1{,}000 }{ {{mc:5}} + {{mb:5}} } \approx {{ve}}\,\text{m/s}$$
 
   That's ${{isp:3}}\,\text{s}$, closer to the boosters' figure than the core's, because the boosters supply most of the mass flow.
 ```

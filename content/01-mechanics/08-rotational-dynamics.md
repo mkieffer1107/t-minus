@@ -41,7 +41,7 @@ That's the [[torque]]. Written as a vector it's the cross product $\boldsymbol\t
 
 Now group the same product differently, as $F\,(r\sin\phi)$. The factor in parentheses is a distance, and it's one you can see on a drawing. Extend the force into a line, its line of action, and $r\sin\phi$ is how far that line misses the axis. That distance is the lever arm, $d_\perp$:
 
-$$\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F} \qquad\text{with magnitude}\qquad \tau = F\,d_\perp$$
+$$\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F} \quad\text{with magnitude}\quad \tau = F\,d_\perp$$
 
 I find the second form the more useful, because it lets you read a torque off a sketch: find the line the force acts along, see how far it passes from the axis, and multiply by the force.
 
@@ -52,7 +52,7 @@ Now the engine. Its thrust $F$ acts along the engine's own axis, through the gim
 ::figure[A gimbaled engine steers by moving its thrust line off the center of gravity.]{src="figures/gimbal-torque.svg" alt="A rocket with its engine swung sideways through an angle delta. The thrust line passes the center of gravity at a perpendicular distance l sin delta."}
 
 :::key[Gimbal torque]
-$$\tau = F\,\ell\,\sin\delta \;\approx\; F\,\ell\,\delta \qquad (\delta \text{ in radians})$$
+$$\tau = F\,\ell\,\sin\delta \;\approx\; F\,\ell\,\delta \quad (\delta \text{ in radians})$$
 :::
 
 Components give the same answer, and they also show what else the gimbal does. The part of the thrust along the body, $F\cos\delta$, still points through the CG, so it pushes the rocket forward and turns nothing. The part across the body, $F\sin\delta$, is a sideways shove on the tail, acting with the full lever arm $\ell$, and that's $F\ell\sin\delta$ again.
@@ -99,7 +99,7 @@ solution: |
 
   $$\tau = F\,\ell\,\sin\delta = {{F}} \times {{l}} \times \sin({{d}}^\circ) = {{tau:4}}\,\text{kN·m}$$
 
-  As a check, put the angle in radians, $\delta = {{drad:6}}$, and use the small-angle form $F\ell\delta$ instead. It gives ${{approx:4}}\,\text{kN·m}$, the same to well within 1%.
+  As a check, put the angle in radians and use the small-angle form instead: $F\,\ell\,\delta = {{F}} \times {{l}} \times {{d}} \times \pi/180 = {{approx:4}}\,\text{kN·m}$, the same to well within 1%.
 ```
 
 ```problem
@@ -280,15 +280,15 @@ hints:
 solution: |
   First the torque, from the thrust and the lever arm $\ell\sin\delta$:
 
-  $$\tau = F\,\ell\,\sin\delta = {{FN}} \times 3.0 \times \sin({{d}}^\circ) = {{tau:6}}\,\text{N·m}$$
+  $$\tau = F\,\ell\,\sin\delta = {{FN}} \times 3.0 \times \sin({{d}}^\circ) = {{tau:5}}\,\text{N·m}$$
 
   Dividing by the moment of inertia gives the angular acceleration:
 
-  $$\alpha = \frac{\tau}{I} = \frac{ {{tau:6}} }{9{,}000} = {{alpha:5}}\,\text{rad/s}^2 \quad ({{alphadeg:3}}^\circ/\text{s}^2)$$
+  $$\alpha = \frac{\tau}{I} = \frac{ {{tau:5}} }{9{,}000} = {{alpha:4}}\,\text{rad/s}^2 \quad ({{alphadeg:3}}^\circ/\text{s}^2)$$
 
-  The torque is constant, so starting from rest the angle grows as $\theta = \tfrac12\alpha t^2$. Put the angle in radians, $\theta = {{th}}^\circ = {{thrad:5}}\,\text{rad}$, and solve for $t$:
+  The torque is constant, so starting from rest the angle grows as $\theta = \tfrac12\alpha t^2$. Put the angle in radians, $\theta = {{th}}^\circ = {{thrad:4}}\,\text{rad}$, and solve for $t$:
 
-  $$t = \sqrt{\frac{2\theta}{\alpha}} = \sqrt{\frac{2 \times {{thrad:5}}}{ {{alpha:5}} }} = {{t:3}}\,\text{s}$$
+  $$t = \sqrt{\frac{2\theta}{\alpha}} = \sqrt{\frac{2 \times {{thrad:4}}}{ {{alpha:4}} }} \approx {{t:3}}\,\text{s}$$
 
   At that moment the vehicle is still turning at ${{wdeg:3}}^\circ/\text{s}$, and it'll keep turning until the engine is swung the other way.
 ```
@@ -299,7 +299,7 @@ type: expression
 level: 3
 vars: {g: [1, 20], d: [0.5, 5], L: [2, 20]}
 prompt: |
-  A strongback, the frame that cradles a rocket on the pad, is modeled as a uniform rod of length `L`. It's hinged a distance `d` from its center and held horizontal by a latch. If the latch releases, what is its angular acceleration at that instant? Give an expression in `g`, `d` and `L`.
+  A strongback, the frame that cradles a rocket on the pad, is modeled as a uniform rod of length `L`. It's hinged a distance `d` from its center and held horizontal by a latch. If the latch releases, what is the strongback's angular acceleration at that instant? Give an expression in `g`, `d` and `L`.
 answer: g*d/(L^2/12 + d^2)
 answerTex: \frac{g\,d}{\tfrac{1}{12}L^2 + d^2}
 hints:
@@ -319,7 +319,7 @@ solution: |
 
 ## Angular momentum
 
-In straight-line motion the second law has a second form: force is the rate of change of momentum, $F = dp/dt$ with $p = mv$, and when no force acts, the momentum stays the same. Rotation has the same pair. For a body turning about a fixed axis, the twin of momentum is the [[angular-momentum]]
+In straight-line motion the second law has a second form: force is the rate of change of momentum, $F = dp/dt$ with $p = mv$, and when no force acts, the momentum stays the same. Rotation has the same pair. For a body turning about a fixed axis, the twin of momentum is the [[angular-momentum]] (a new use of $L$: we're finished with the rod's length)
 
 $$L = I\omega$$
 
@@ -338,7 +338,7 @@ A probe and its spent upper stage, 1.4 metric tons together, are spinning at 36 
 
 Through the factor $r^2$ in $I = mr^2$.
 
-The weights start out wrapped around the spacecraft's rim, where they count for very little. When they're released they move outward and unwind 12 m of cable. Out there, 3 kg has a moment of inertia of $3 \times 12^2 = 432\,\text{kg·m}^2$, comparable to that of the whole compact spacecraft about its spin axis. As the cables pay out, the angular momentum flows out along them into the weights, and the spacecraft slows. Then the cables are cut, and the spin leaves with the weights.
+The weights start out wrapped around the spacecraft's rim, where they count for very little. When they're released they move outward and unwind 12 m of cable. Out there, 3 kg has a moment of inertia of $3 \times 12^2 = 432\,\text{kg·m}^2$, comparable to that of the whole compact spacecraft about its spin axis. As the cables pay out, the angular momentum flows out along them into the weights, and the spacecraft slows. Then the cables are let go, and the spin leaves with the weights.
 
 This is a yo-yo despin. NASA's Dawn probe did it this way in 2007, with weights and cables of about this size, starting from a somewhat faster spin of a little under 50 rpm.
 :::
@@ -354,7 +354,7 @@ If you follow the yo-yo despin through with angular momentum *and* kinetic energ
 :::derivation[Where the cable length comes from]
 With the weights (total mass $m$) on the rim, the whole assembly has moment of inertia $J = I + mR^2$ and spins at $\omega_0$. Nothing outside acts on it and nothing rubs, so both the angular momentum $J\omega_0$ and the kinetic energy $\tfrac12 J\omega_0^2$ are conserved.
 
-Now jump to the instant the spacecraft stops (the third frame). Each cable leaves the rim tangentially, at a point on the rim that's now at rest, so each weight swings about that point with its velocity $v$ square to the cable, that is, along the radius. The weight's position from the center is $R$ along the radius plus $\ell$ along the tangent, and only $\ell$ is a lever arm for a velocity along the radius. The hub isn't moving, so the weights hold all the angular momentum and all the energy:
+Now jump to the instant the spacecraft stops (the third frame). Each cable leaves the rim tangentially, at a point on the rim that's now at rest, so each weight swings about that point with its velocity $v$ square to the cable, that is, along the radius. The weight's position from the center is $R$ along the radius plus the cable length $\ell$ along the tangent, and only $\ell$ is a lever arm for a velocity along the radius. The hub isn't moving, so the weights hold all the angular momentum and all the energy:
 
 $$J\omega_0 = m\,\ell\,v \qquad\qquad \tfrac12 J\omega_0^2 = \tfrac12 m v^2$$
 
@@ -411,7 +411,7 @@ derived:
   vpr: round(vp, 3)
   va: vpr * rp / ra
 prompt: |
-  A satellite on an elliptical orbit passes its lowest point, ${{hp}}\,\text{km}$ above the Earth, moving at ${{vpr:.3f}}\,\text{km/s}$. Its highest point is ${{ha}}\,\text{km}$ above the Earth. Gravity is the only force acting. Use conservation of angular momentum to find its speed at the highest point. (The Earth's radius is $6371\,\text{km}$.)
+  A satellite on an elliptical orbit passes its lowest point, ${{hp}}\,\text{km}$ above the Earth, moving at ${{vpr:.3f}}\,\text{km/s}$. Its highest point is ${{ha}}\,\text{km}$ above the Earth. Gravity is the only force acting. Use conservation of angular momentum to find its speed at the highest point. (The Earth's radius is $6{,}371\,\text{km}$.)
 answer: va
 unit: km/s
 hints:
@@ -422,7 +422,7 @@ solution: |
 
   The radii have to be measured from the center, not the surface:
 
-  $$r_\text{low} = 6371 + {{hp}} = {{rp}}\,\text{km} \qquad r_\text{high} = 6371 + {{ha}} = {{ra}}\,\text{km}$$
+  $$r_\text{low} = 6{,}371 + {{hp}} = {{rp}}\,\text{km} \qquad r_\text{high} = 6{,}371 + {{ha}} = {{ra}}\,\text{km}$$
 
   $$r_\text{low}\,v_\text{low} = r_\text{high}\,v_\text{high} \qquad\Longrightarrow\qquad v_\text{high} = {{vpr:.3f}} \times \frac{ {{rp}} }{ {{ra}} } = {{va:3}}\,\text{km/s}$$
 
@@ -451,7 +451,7 @@ The correspondence breaks in one place. A body's mass is fixed, but its moment o
 
 $$K_\text{rot} = \tfrac12 I\left(\frac{L}{I}\right)^2 = \frac{L^2}{2I}$$
 
-Now hold $L$ fixed, as it is when no torque acts, and make $I$ bigger. The kinetic energy goes *down*. So when the probe deploys its booms, its angular momentum is conserved but its kinetic energy isn't, and the difference ends up as heat in the hinges and dampers that let the booms out.
+Now hold $L$ fixed, as it is when no torque acts, and make $I$ bigger. The kinetic energy goes *down*. So when a spinning spacecraft deploys its booms, its angular momentum is conserved but its kinetic energy isn't, and the difference ends up as heat in the hinges and dampers that let the booms out.
 
 :::aside[Explorer 1 falls over]
 The first American satellite, Explorer 1 (1958), was a pencil-shaped craft set spinning about its long axis, the axis of *smallest* $I$. Soon after launch it was tumbling end over end. Its flexible whip antennas had been flexing and turning a little of the rotational energy into heat, and for a fixed $L$ the state with the least energy is rotation about the axis of *largest* $I$, as $K_\text{rot} = L^2/2I$ shows. The same behavior comes back in [Euler's equations](lesson:eulers-equations).
@@ -459,9 +459,9 @@ The first American satellite, Explorer 1 (1958), was a pencil-shaped craft set s
 
 :::recap
 - Torque is force times lever arm, $\tau = F d_\perp$. A gimbaled engine gives $\tau = F\ell\sin\delta$ about the CG.
-- $\tau = I\alpha$, with $I = \sum mr^2$. A rocket in pitch is roughly a rod, $\tfrac{1}{12}mL^2$. Move the axis with $I = I_\text{cm} + md^2$.
+- $\tau = I\alpha$, with $I = \sum mr^2$. A rocket in pitch is roughly a rod of length $L$, $\tfrac{1}{12}mL^2$. Move the axis with $I = I_\text{cm} + md^2$.
 - Torque sets the angular *acceleration*. When the torque is removed, the rotation carries on at a constant rate.
-- $L = I\omega$ (or $m\,r\,v_\perp$ for a particle) is conserved when no outside torque acts, which explains yo-yo despin, the slowdown when booms deploy, and the change of speed around every orbit.
+- Angular momentum $L = I\omega$ (or $m\,r\,v_\perp$ for a particle) is conserved when no outside torque acts, which explains yo-yo despin, the slowdown when booms deploy, and the change of speed around every orbit.
 - $K_\text{rot} = \tfrac12 I\omega^2 = L^2/2I$. Angular momentum can be conserved while kinetic energy is lost.
 :::
 
@@ -488,15 +488,15 @@ hints:
   - Convert the spin rate to rad/s first, using $1\,\text{rpm} = 2\pi/60\,\text{rad/s}$.
   - Angular momentum is conserved, which gives the new spin rate. Then compare $\tfrac12 I\omega^2$ before and after.
 solution: |
-  The energy needs the spin rate in rad/s, so convert first: $\omega_1 = {{n1}} \times 2\pi/60 = {{w1:6}}\,\text{rad/s}$. Before deployment the energy is
+  The energy needs the spin rate in rad/s, so convert first: $\omega_1 = {{n1}} \times 2\pi/60 = {{w1:5}}\,\text{rad/s}$. Before deployment the energy is
 
-  $$K_1 = \tfrac12 I_1\omega_1^2 = \tfrac12 \times {{I1}} \times {{w1:6}}^2 = {{K1:4}}\,\text{J}$$
+  $$K_1 = \tfrac12 I_1\omega_1^2 = \tfrac12 \times {{I1}} \times {{w1:5}}^2 \approx {{K1:4}}\,\text{J}$$
 
-  Angular momentum is conserved, so the spin rate falls in proportion, $\omega_2 = \omega_1 I_1/I_2 = {{w2:6}}\,\text{rad/s}$, and afterward the energy is
+  Angular momentum is conserved, so the spin rate falls in proportion, $\omega_2 = \omega_1 I_1/I_2 = {{w2:5}}\,\text{rad/s}$, and afterward the energy is
 
-  $$K_2 = \tfrac12 I_2\omega_2^2 = \tfrac12 \times {{I2}} \times {{w2:6}}^2 = {{K2:4}}\,\text{J}$$
+  $$K_2 = \tfrac12 I_2\omega_2^2 = \tfrac12 \times {{I2}} \times {{w2:5}}^2 \approx {{K2:4}}\,\text{J}$$
 
-  The difference, $K_1 - K_2 = {{lost:4}}\,\text{J}$, is what was lost, ${{pct:3}}\%$ of the energy we started with.
+  The difference, $K_1 - K_2 \approx {{lost:3}}\,\text{J}$, is what was lost, ${{pct:3}}\%$ of the energy we started with.
 
   Since $K = L^2/2I$ and $L$ didn't change, the energy goes as $1/I$. The missing energy went into the deployment hinges and dampers as heat.
 ```

@@ -27,7 +27,7 @@ notes: "Uses the course's Falcon 9 reference numbers (AUTHORING.md §9) througho
   (reserve from recovery Δv gives ~2–3 t of payload) and makes the gap with the published 5.3 t the teaching point.
   Widget falcon9-dv-workbook (built for this lesson). Calibration line: ideal Δv 9,244 m/s from the 22.8 t
   expendable figure with stage-1 average Isp 300 s. Sensitivities: ≈ 0.85 t payload per 100 m/s; ≈ 0.11 t per
-  second of stage-1 Isp; ≈ 0.13 t per metric ton at staging. The text derives the first two from the derivative
+  second of stage-1 Isp; ≈ 0.13 to 0.16 t per metric ton at staging (the average falls as the reserve grows). The text derives the first two from the derivative
   of the rocket equation (0.87 t and 0.11 t at the calibration point)."
 ---
 
@@ -71,13 +71,13 @@ $$m_0 = 107.5 + 4.0 + 22.8 = 134.3\,\text{t}, \qquad m_f = 4.0 + 22.8 = 26.8\,\t
 
 That's a mass ratio of almost exactly 5, and the logarithm of 5 is about 1.6:
 
-$$\Delta v_2 = 3{,}413 \ln\frac{134.3}{26.8} = 3{,}413 \times 1.612 = 5{,}500\,\text{m/s}$$
+$$\Delta v_2 = 3{,}413 \ln\frac{134.3}{26.8} = 3{,}413 \times 1.6117 \approx 5{,}500\,\text{m/s}$$
 
 Now stage 1. Its payload is the whole 134.3 t upper stage, fueled and carrying the satellite, so that goes into both of its masses:
 
 $$m_0 = 411 + 25.6 + 134.3 = 570.9\,\text{t}, \qquad m_f = 25.6 + 134.3 = 159.9\,\text{t}$$
 
-$$\Delta v_1 = 2{,}942 \ln\frac{570.9}{159.9} = 2{,}942 \times 1.273 = 3{,}744\,\text{m/s}$$
+$$\Delta v_1 = 2{,}942 \ln\frac{570.9}{159.9} = 2{,}942 \times 1.2727 = 3{,}744\,\text{m/s}$$
 
 Together that's $9{,}244\,\text{m/s}$ of ideal Δv. How does it compare with what an orbit really costs? The [Δv budgets](lesson:delta-v-budgets) lesson put a 400 km orbit at about $9.4\,\text{km/s}$, losses included, and payload figures are usually quoted for a somewhat lower reference orbit, which costs a little less. So the two agree to within about 2%.
 :::
@@ -104,19 +104,20 @@ derived:
   m0: 107.5 + 4 + P
   mf: 4 + P
   ratio: m0 / mf
+  lnr: ln(ratio)
   dv: 3413 * ln(ratio)
 prompts:
   - |
-    Falcon 9's second stage carries $107.5\,\text{t}$ of propellant and has a dry mass of $4.0\,\text{t}$. Its vacuum exhaust velocity is $3{,}413\,\text{m/s}$. What ideal $\Delta v$ does it give a ${{P}}\,\text{t}$ payload?
+    Falcon 9's second stage carries $107.5\,\text{t}$ of propellant and has a dry mass of $4.0\,\text{t}$. Its vacuum exhaust velocity is $3{,}413\,\text{m/s}$. What ideal $\Delta v$ does it give a payload of ${{P}}\,\text{t}$?
   - |
-    With a ${{P}}\,\text{t}$ payload on top, what $\Delta v$ can the Falcon 9 upper stage deliver? (Propellant $107.5\,\text{t}$, dry mass $4.0\,\text{t}$, $v_e = 3{,}413\,\text{m/s}$.)
+    With a payload of ${{P}}\,\text{t}$ on top, what $\Delta v$ can the Falcon 9 upper stage deliver? (Propellant $107.5\,\text{t}$, dry mass $4.0\,\text{t}$, $v_e = 3{,}413\,\text{m/s}$.)
 answer: dv
 unit: m/s
 hint: The payload rides along for the whole burn, so it's in both $m_0$ and $m_f$.
 solution: |
   The payload rides along for the whole burn, so it's in the mass at ignition and the mass at burnout alike: $m_0 = 107.5 + 4.0 + {{P}} = {{m0}}\,\text{t}$ and $m_f = 4.0 + {{P}} = {{mf}}\,\text{t}$. Then the rocket equation gives
 
-  $$\Delta v_2 = 3{,}413 \ln\frac{ {{m0}} }{ {{mf}} } = 3{,}413 \times \ln({{ratio:4}}) = {{dv}}\,\text{m/s}$$
+  $$\Delta v_2 = 3{,}413 \ln\frac{ {{m0}} }{ {{mf}} } = 3{,}413 \times {{lnr:5}} \approx {{dv}}\,\text{m/s}$$
 
   Set that beside the 5,500 m/s the stage gives the 22.8 t expendable payload. The payload is most of what this stage has left at burnout, so its Δv swings a long way with the payload, and a lighter one lets the stage do much more.
 ```
@@ -134,7 +135,7 @@ derived:
   ve: isp * g0
   dv: ve * ln(m0 / mf)
 prompt: |
-  Falcon 9's first stage holds $411\,\text{t}$ of propellant and has a dry mass of $25.6\,\text{t}$. Above it sits the second stage ($107.5\,\text{t}$ propellant, $4.0\,\text{t}$ dry) with a ${{P}}\,\text{t}$ payload. Taking an average first-stage $I_{sp}$ of ${{isp}}\,\text{s}$ and no recovery reserve, what ideal $\Delta v$ does the first stage deliver?
+  Falcon 9's first stage holds $411\,\text{t}$ of propellant and has a dry mass of $25.6\,\text{t}$. Above it sits the second stage ($107.5\,\text{t}$ propellant, $4.0\,\text{t}$ dry) with a payload of ${{P}}\,\text{t}$. Taking an average first-stage $I_{sp}$ of ${{isp}}\,\text{s}$ and no recovery reserve, what ideal $\Delta v$ does the first stage deliver?
 answer: dv
 unit: m/s
 hints:
@@ -145,7 +146,7 @@ solution: |
 
   That rides in both of the first stage's masses, $m_0 = 411 + 25.6 + {{m2}} = {{m0}}\,\text{t}$ at liftoff and $m_f = 25.6 + {{m2}} = {{mf}}\,\text{t}$ at burnout. Turn the $I_{sp}$ into an exhaust velocity and use the rocket equation:
 
-  $$\Delta v_1 = {{isp}} \times 9.807 \times \ln\frac{ {{m0}} }{ {{mf}} } = {{ve:4}} \times \ln\frac{ {{m0}} }{ {{mf}} } = {{dv}}\,\text{m/s}$$
+  $$\Delta v_1 = {{isp}} \times 9.807 \times \ln\frac{ {{m0}} }{ {{mf}} } \approx {{ve:5}} \times \ln\frac{ {{m0}} }{ {{mf}} } \approx {{dv}}\,\text{m/s}$$
 
   Notice that the booster supplies less than half of the ideal Δv, although it burns almost four times as much propellant as the upper stage.
 ```
@@ -168,9 +169,14 @@ The minus sign says that payload costs Δv, as it should. And $m_f$ is the small
 
 Now the numbers from the example. With the masses in metric tons, each bracket gives the Δv lost per metric ton of payload:
 
-$$\text{stage 2:}\quad 3{,}413\left(\frac{1}{26.8} - \frac{1}{134.3}\right) = 102\,\text{m/s}, \qquad \text{stage 1:}\quad 2{,}942\left(\frac{1}{159.9} - \frac{1}{570.9}\right) = 13\,\text{m/s}$$
+$$
+\begin{aligned}
+\text{stage 2:}\quad & 3{,}413\left(\frac{1}{26.8} - \frac{1}{134.3}\right) = 102\,\text{m/s} \\[4pt]
+\text{stage 1:}\quad & 2{,}942\left(\frac{1}{159.9} - \frac{1}{570.9}\right) = 13\,\text{m/s}
+\end{aligned}
+$$
 
-So a metric ton of payload costs about 115 m/s of ideal Δv, almost all of it on the upper stage. Turn that around and 100 m/s of ideal Δv is worth about $100/115 = 0.87\,\text{t}$ of payload. The workbook solves the full equations instead of the linear approximation, and it reports 0.85 t, so the approximation is a good one.
+So a metric ton of payload costs about 115 m/s of ideal Δv, almost all of it on the upper stage. Turn that around and 100 m/s of ideal Δv is worth about $100/115 = 0.87\,\text{t}$ of payload. The workbook solves the full equations instead of the linear approximation, and there you gain 100 m/s of margin by taking 0.85 t off the payload, so the approximation is a good one.
 
 The same reasoning prices the first stage's $I_{sp}$, and that one's easier, because $I_{sp}$ sits out in front of everything:
 
@@ -214,9 +220,9 @@ For the burn times, recall from [thrust](lesson:thrust) that an engine's thrust 
 
 | | Thrust (kN) | $v_e = I_{sp}\,g_0$ (m/s) | $\dot m = F/v_e$ (kg/s) | Burn time $m_p/\dot m$ (s) |
 |---|:--:|:--:|:--:|:--:|
-| Stage 1, sea-level figures | 7,607 | 282 × 9.807 = 2,766 | 2,751 | 149 |
+| Stage 1, sea-level figures | 7,607 | 282 × 9.807 = 2,766 | 2,750 | 149 |
 | Stage 1, vacuum figures | 8,226 | 311 × 9.807 = 3,050 | 2,697 | 152 |
-| Stage 2 | 981 | 3,413 | 287 | 374 |
+| Stage 2 | 981 | 3,413 | 287.4 | 374 |
 
 The two rows for stage 1 ought to give the same flow, because it's the same nine engines and the air changes their thrust, not how fast propellant goes through them. They're 2% apart, which is rounding showing through again. Either way, 411 t lasts about **150 s**, close to the two and a half minutes to first-stage cutoff you'll see on a typical launch broadcast. The upper stage burns its 107.5 t for about **374 s**, a little over six minutes.
 
@@ -226,7 +232,7 @@ $$a = \frac{F}{m} = \frac{8{,}226\,\text{kN}}{159.9\,\text{t}} = 51.4\,\text{m/s
 
 That's **5.2 g** if nothing throttles back, and every structure in the vehicle feels it as a load. To find the load on the interstage, the section that joins the two stages, cut the vehicle just above it and look at the upper part on its own. The upper stage's engine isn't running yet and we neglect drag, so the only thing pushing the 134.3 t upper stage forward is the interstage below it. (Gravity pulls on every part of the vehicle in proportion to its mass, so it accelerates the two halves alike and puts no load on the joint between them.) Newton's second law for the upper part alone gives the force:
 
-$$N = m_2\,a = 134.3\,\text{t} \times 51.4\,\text{m/s}^2 \approx 6.9\,\text{MN}$$
+$$N = m_2\,a = 134.3\,\text{t} \times 51.4\,\text{m/s}^2 \approx 6{,}900\,\text{kN} = 6.9\,\text{MN}$$
 
 of compression. That's the kind of [[equivalent-axial-load]] the [vehicle loads](lesson:vehicle-loads) lesson sizes structure for. The engines can throttle, though, so in a real flight the peak is set by the flight plan and by what the payload can stand, not by the engines.
 
@@ -254,6 +260,8 @@ params:
 derived:
   mdot: F * 1000 / (isp * g0)
   t: mp * 1000 / mdot
+  Fn: F * 1000
+  mkg: mp * 1000
 require: t > 60 && t < 600
 prompts:
   - |
@@ -266,11 +274,11 @@ hint: The mass flow is $\dot m = F/(I_{sp}\,g_0)$.
 solution: |
   Thrust is mass flow times exhaust velocity, and the exhaust velocity is $I_{sp}\,g_0$, so the mass flow is the thrust, in newtons, divided by that:
 
-  $$\dot m = \frac{F}{I_{sp}\,g_0} = \frac{ {{F}}\,000 }{ {{isp}} \times 9.807 } = {{mdot:4}}\,\text{kg/s}$$
+  $$\dot m = \frac{F}{I_{sp}\,g_0} = \frac{ {{Fn}} }{ {{isp}} \times 9.807 } \approx {{mdot:4}}\,\text{kg/s}$$
 
   The propellant, in kilograms, lasts its mass divided by the flow:
 
-  $$t = \frac{m_p}{\dot m} = \frac{ {{mp}}\,000 }{ {{mdot:4}} } = {{t:3}}\,\text{s}$$
+  $$t = \frac{m_p}{\dot m} = \frac{ {{mkg}} }{ {{mdot:4}} } \approx {{t:3}}\,\text{s}$$
 ```
 
 ```problem
@@ -284,8 +292,9 @@ derived:
   a: 8226 / mf
   ag: a / g0
   N: m2 * a / 1000
+  NkN: m2 * a
 prompt: |
-  Just before first-stage cutoff, Falcon 9's nine engines give $8{,}226\,\text{kN}$ in near vacuum. The stage has $25.6\,\text{t}$ of dry mass and is still carrying the upper stage ($107.5\,\text{t}$ propellant, $4.0\,\text{t}$ dry) and a ${{P}}\,\text{t}$ payload. Neglect drag and any leftover first-stage propellant. What compressive force, in MN, does the interstage carry at this moment?
+  Just before first-stage cutoff, Falcon 9's nine engines give $8{,}226\,\text{kN}$ in near vacuum. The stage has $25.6\,\text{t}$ of dry mass and is still carrying the upper stage ($107.5\,\text{t}$ propellant, $4.0\,\text{t}$ dry) and a payload of ${{P}}\,\text{t}$. Neglect drag and any leftover first-stage propellant. What compressive force, in MN, does the interstage carry at this moment?
 answer: N
 unit: MN
 hints:
@@ -294,11 +303,11 @@ hints:
 solution: |
   First the acceleration of the whole vehicle. What's left of it is the first stage's dry mass, the upper stage and the payload, $25.6 + 111.5 + {{P}} = {{mf}}\,\text{t}$, so
 
-  $$a = \frac{8{,}226\,\text{kN}}{ {{mf}}\,\text{t} } = {{a:3}}\,\text{m/s}^2 = {{ag:3}}\,g$$
+  $$a = \frac{8{,}226\,\text{kN}}{ {{mf}}\,\text{t} } = {{a:4}}\,\text{m/s}^2 = {{ag:3}}\,g$$
 
   The interstage is what pushes everything above it, ${{m2}}\,\text{t}$, along at that acceleration:
 
-  $$N = {{m2}}\,\text{t} \times {{a:3}}\,\text{m/s}^2 = {{N:3}}\,\text{MN}$$
+  $$N = {{m2}}\,\text{t} \times {{a:4}}\,\text{m/s}^2 \approx {{NkN:3}}\,\text{kN} = {{N:3}}\,\text{MN}$$
 
   A lighter payload raises the acceleration but lowers the mass being pushed, and the two nearly cancel, so the force barely changes. The payload itself feels more g, though, which is why payload guides quote acceleration limits.
 ```
@@ -319,7 +328,7 @@ $$\frac{m_0}{m_f} = e^{\Delta v_{rec}/v_e}$$
 
 So the stage has to begin them with a mass of $m_{land}\,e^{\Delta v_{rec}/v_e}$, and everything above the 28 t is propellant it must save for them, the reserve:
 
-$$m_r = m_{land}\left(e^{\Delta v_{rec}/v_e} - 1\right) = 28 \left(e^{1300/2942} - 1\right) \approx 15.6\,\text{t}$$
+$$m_r = m_{land}\left(e^{\Delta v_{rec}/v_e} - 1\right) = 28 \left(e^{1{,}300/2{,}942} - 1\right) \approx 15.6\,\text{t}$$
 
 for a middle value of 1.3 km/s. (The exponent is 0.442, and $e^{0.442} = 1.556$.)
 
@@ -348,7 +357,7 @@ derived:
   loss: 22.8 - P
   per: loss / mr
 prompt: |
-  A Falcon 9 booster landing on a ship at sea needs about ${{dvr}}\,\text{m/s}$ for its entry and landing burns. Its mass during those burns ends at about $28\,\text{t}$, with $v_e = 2{,}942\,\text{m/s}$. Estimate how many metric tons of payload this costs, compared with the 22.8 t expendable flight. Treat the total ideal Δv as fixed. Use the expendable stage-1 burnout mass of $159.9\,\text{t}$ and the expendable stage-2 Δv, $3{,}413 \ln(134.3/26.8)$.
+  A Falcon 9 booster landing on a ship at sea needs about ${{dvr}}\,\text{m/s}$ for its entry and landing burns. It finishes them at a mass of about $28\,\text{t}$, and its engines have $v_e = 2{,}942\,\text{m/s}$. Estimate how many metric tons of payload this costs, compared with the 22.8 t expendable flight. Treat the total ideal Δv as fixed and keep stage 1 at its expendable masses: use the expendable stage-1 burnout mass of $159.9\,\text{t}$ and the expendable stage-2 Δv, $3{,}413 \ln(134.3/26.8)$. (This comes out a little above the workbook's figure, because the workbook lets stage 1 get lighter along with the payload.)
 answer: loss
 unit: t
 tolerance: 0.04
@@ -357,17 +366,17 @@ hints:
   - Stage 1 then loses $v_e \ln(1 + m_r/159.9)$. Stage 2 has to supply that too, which fixes its mass ratio $R$.
   - With $R = (111.5 + P)/(4 + P)$, solve for $P$.
 solution: |
-  Start with the reserve, from the rocket equation run backward from the 28 t landing mass: $m_r = 28\,(e^{ {{dvr}}/2942 } - 1) = {{mr:3}}\,\text{t}$.
+  Start with the reserve, from the rocket equation run backward from the 28 t landing mass: $m_r = 28\,(e^{ {{dvr}}/2{,}942 } - 1) = {{mr}}\,\text{t}$.
 
-  That propellant is still aboard at separation, so it raises the stage-1 burnout mass from 159.9 t to $159.9 + {{mr:3}}$ t, and stage 1 loses
+  That propellant is still aboard at separation, so it raises the stage-1 burnout mass from 159.9 t to $159.9 + {{mr}}$ t, and stage 1 loses
 
-  $$\Delta v_{lost} = 2{,}942 \ln\!\left(1 + \frac{ {{mr:3}} }{159.9}\right) = {{dvl:3}}\,\text{m/s}$$
+  $$\Delta v_{lost} = 2{,}942 \ln\!\left(1 + \frac{ {{mr}} }{159.9}\right) \approx {{dvl:3}}\,\text{m/s}$$
 
   The total is fixed, so stage 2 has to make this up. It now has to deliver ${{dv2e:4}} + {{dvl:3}}$ m/s, which sets its mass ratio, and the mass ratio sets the payload:
 
-  $$R = e^{({{dv2e:4}} + {{dvl:3}})/3413} = {{R:4}}, \qquad P = \frac{111.5 - 4R}{R - 1} = {{P:3}}\,\text{t}$$
+  $$R = e^{({{dv2e:4}} + {{dvl:3}})/3{,}413} = {{R:3}}, \qquad P = \frac{111.5 - 4R}{R - 1} \approx {{P:3}}\,\text{t}$$
 
-  So the payload lost is $22.8 - {{P:3}} = {{loss:2}}\,\text{t}$, or ${{per:2}}$ t for every metric ton of reserve. That's a little more than the 1/7 to 1/8 of booster recovery, which was worked out for a reserve of about 40 t, and the first metric tons of a reserve cost the most. The published difference is 5.3 t, more than this for every reasonable recovery Δv.
+  So the payload lost is $22.8 - {{P:3}} = {{loss:2}}\,\text{t}$, or ${{per:2}}$ t for every metric ton of reserve. That's a little more than the workbook gives, because here stage 1 keeps its expendable masses while the payload shrinks. It's also more than the 0.13 t of booster recovery, which is an average over a reserve of about 40 t, and the first metric tons cost the most. The published difference is 5.3 t, more than this for every reasonable recovery Δv.
 ```
 
 ## Where the model falls short
@@ -392,7 +401,7 @@ And last, the published numbers themselves. The two payloads may assume differen
 
 That last item deserves more weight than it might seem to. Every number in this lesson is a public approximation, and an error of 2% in an $I_{sp}$, or of 1% in the Δv the orbit needs, moves the answer by most of a metric ton. The model is still worth a great deal. Before any calibration it came within 2% of what a low orbit costs, it gets the burn times right, and it tells us which inputs are worth arguing about. A real performance analysis would also put a [[performance-margin]] on top of everything here: a reserve of propellant or Δv held back for things that don't go to plan, commonly somewhere between a fraction of a percent and about one percent of the Δv.
 
-The same accounting applies to any launch vehicle. An expendable one such as Atlas V or Ariane 5 keeps nothing back for coming home and is quoted at its full capability. The Space Shuttle recovered its solid boosters by parachute and flew its orbiter home, and so on every flight it carried the orbiter's roughly 78 t of dry mass all the way to orbit. Every way of getting hardware back has a price, and you work it out the same way each time: from how much mass it keeps aboard, and from where in the stack that mass sits. A metric ton that rides all the way to orbit costs a metric ton of payload, while a metric ton left in Falcon 9's booster at staging costs about 0.13 t.
+The same accounting applies to any launch vehicle. An expendable one such as Atlas V or Ariane 5 keeps nothing back for coming home and is quoted at its full capability. The Space Shuttle recovered its solid boosters by parachute and flew its orbiter home, and so on every flight it carried the orbiter's roughly 78 t of dry mass all the way to orbit. Every way of getting hardware back has a price, and you work it out the same way each time: from how much mass it keeps aboard, and from where in the stack that mass sits. A metric ton that rides all the way to orbit costs a metric ton of payload, while a metric ton left in Falcon 9's booster at staging costs only 0.13 to 0.16 t.
 
 :::rule[A performance engineer's habits]
 - Calibrate a simple model on one published point, then use it for *differences*.
@@ -411,7 +420,7 @@ prompts:
   - |
     A colleague concludes from a quick rocket-equation estimate that Falcon 9 "loses only 2 t" to booster recovery and that the published figures are wrong. Write a short reply explaining what the quick estimate leaves out.
 rubric:
-  - The recovered booster stages earlier and slower, so the low-thrust upper stage (T/W ≈ 0.74) suffers more gravity loss; a fixed ideal-Δv line cannot capture this
+  - The recovered booster stages earlier and slower, so the low-thrust upper stage (thrust-to-weight ≈ 0.74) suffers more gravity loss; a fixed ideal-Δv line cannot capture this
   - Landing margins and residuals make the reserve larger than the bare Δv implies; legs and fins add dry mass the expendable vehicle can leave off
   - The published masses do not reconcile exactly, and the two payloads may assume different orbits, margins or versions
   - Payload is a small difference of large numbers, so ~1–2% input errors move it by metric tons
@@ -423,7 +432,7 @@ solution: |
 
 :::recap
 - Work from the top: the upper stage's mass ratio sets its Δv, and the whole loaded upper stage is the booster's payload. With the reference figures Falcon 9 has about $9.2\,\text{km/s}$ of ideal Δv at 22.8 t.
-- Calibrate on one published point and use the model for differences. Differentiating the rocket equation gives about 0.85 t of payload per 100 m/s and 0.11 t per second of stage-1 $I_{sp}$; a metric ton kept at staging costs about 0.13 t.
+- Calibrate on one published point and use the model for differences. Here 100 m/s is worth about 0.85 t of payload and a second of stage-1 $I_{sp}$ about 0.11 t; a metric ton kept at staging costs about 0.13 to 0.16 t, less per metric ton the more is kept.
 - Liftoff thrust-to-weight is about 1.4; stage 1 burns for about 150 s and can reach about 5 g; the upper stage starts at a thrust-to-weight of 0.74 and burns for about six minutes.
 - A forward estimate of recovery at sea explains only 2 to 3 t of the published 5.3 t. Staging conditions, margins, hardware and unreconciled public data make up the rest.
 :::

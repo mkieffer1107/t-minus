@@ -40,7 +40,7 @@ Trying to reproduce it, and by a wide margin. This is one of the best-replicated
 That's why the course asks first and explains afterward. But the boxes only work if you take them seriously. Pause, commit to an answer (the **Write my answer first** button gives you somewhere to put it), and only then reveal.
 :::
 
-The third is a quick check: a single problem placed right after an idea, which tells you at once whether the idea landed. It doesn't count toward any score. Try the one below, and while you're there, notice that the answer box is also a calculator.
+The third is a quick check: a single problem placed right after an idea, which tells you at once whether the idea landed. It doesn't count toward mastering the lesson. Try the one below, and while you're there, notice that the answer box is also a calculator.
 
 ```problem
 id: weight-expression
@@ -51,7 +51,7 @@ params:
 derived:
   w: m * 9.81
 prompt: |
-  What is the weight, in newtons, of a ${{m}}\,\text{kg}$ mass at Earth's surface? Take $g = 9.81\,\text{m/s}^2$.
+  What is the weight, in newtons, of a mass of ${{m}}\,\text{kg}$ at Earth's surface? Take $g = 9.81\,\text{m/s}^2$.
 
   *You can type the number, or you can type the calculation itself and let the box work it out (for a 2 kg mass, `2*9.81` would do).*
 answer: w
@@ -79,7 +79,7 @@ solution: |
 
 ## Practice until it sticks
 
-Getting to the end of the reading doesn't finish a lesson. Every lesson closes with a short **practice**: five to seven problems, drawn from all of its sections and given in the order the sections came, with the easier problems of each section first. The numbers are different every time you see a problem, so there's no point memorizing an answer. The only thing you can carry from one attempt to the next is the method, which is the thing we wanted you to carry.
+Getting to the end of the reading doesn't finish a lesson. Every lesson closes with a short **practice**: usually five to seven problems, drawn from all of its sections and given in the order the sections came, with the easier problems of each section first. The numbers are different every time you see a problem, so there's no point memorizing an answer. The only thing you can carry from one attempt to the next is the method, which is the thing we wanted you to carry.
 
 You get two tries at each problem, and the credit goes like this.
 
@@ -182,11 +182,11 @@ That's how the course teaches. The rest is where things are in the app.
 
 **Home** is a picture: the Earth filling the window, a spacecraft drawn in ink in front of it, the name, and two buttons. One of the buttons takes you to the next thing to do, which is the reviews if any are due and otherwise the next lesson. The other opens **Contents**, which lists every part and every lesson, each marked with how far you've got, and tells you how you stand against your target date.
 
-**Map** shows the same lessons as a graph, with every lesson as a mark and a line for every prerequisite. You don't have to go in order. Any lesson that's unlocked is yours to take, and I'd encourage you to move between parts now and then, because it keeps the material fresh.
+**Map** shows the same lessons as a graph: every lesson is a mark, and lines run up from it to the lessons that build on it. You don't have to go in order. Any lesson that's unlocked is yours to take, and I'd encourage you to move between parts now and then, because it keeps the material fresh.
 
 **Practice** makes up a mixed session of ten questions from everything you've read so far, mastered or not. Most are problems with new numbers, and a few are multiple-choice questions on the vocabulary, which is the only multiple choice in the course. It changes neither what's mastered nor when your reviews come due.
 
-**Labs** holds the hands-on sessions. Some are experiments that you run in a simulator and then build on a real bench, and some are coding labs, where you write a function, run it, and the app checks it before the step is ticked off. **Figures** shows every drawing and interactive figure in the book on one page, and clicking one takes you to it in its lesson. **Glossary** has every term in full, **Progress** is your record of work, and **Settings** holds your preferences. Two shortcuts are handy: ⌘K (Ctrl+K on Windows and Linux) searches the whole course, and ⌘B (Ctrl+B) hides the sidebar.
+**Labs** holds the hands-on sessions. Some are experiments that you run in a simulator and then build on a real bench, others stay in the simulator, and in the coding lab you write a function, run it, and the app checks it before the step is ticked off. The two design projects are there as well. **Figures** shows every drawing and interactive figure in the book on one page, and clicking one takes you to it in its lesson. **Glossary** has every term in full, **Progress** is your record of work, and **Settings** holds your preferences. Two shortcuts are handy: ⌘K (Ctrl+K on Windows and Linux) searches the whole course, and ⌘B (Ctrl+B) hides the sidebar.
 
 You can set a **target date** on the Contents page. Once you have, the page works out how many minutes of new material a day will keep you on schedule, and there's a problem in this lesson's practice on how it does that.
 
@@ -216,7 +216,7 @@ solution: |
 
 :::recap
 - Answering before you read the answer is what makes an idea stay: retrieval strengthens memory more than re-reading.
-- A lesson is mastered by scoring 80% on first tries in its practice; below that, it rests and returns later with new numbers.
+- A lesson is mastered by scoring 80% in its practice (a second try earns half, and repeats don't count); below that, it rests and returns later with new numbers.
 - Mastered lessons come back as short reviews at widening intervals, and advanced lessons give partial review credit to the ones beneath them.
 - Progress is counted in lessons mastered and hours of material; a part ends with a part review, and a target date sets the daily pace.
 :::

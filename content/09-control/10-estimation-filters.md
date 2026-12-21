@@ -106,12 +106,12 @@ solution: |
 
   $$\sigma_y = \sigma\sqrt{\frac{\alpha}{2-\alpha}} = {{sigma}} \times \sqrt{\frac{ {{alpha}} }{ 2 - {{alpha}} }} = {{sy:3}}^\circ$$
 
-  The price is lag. If the samples come at ${{fs}}\,\text{Hz}$, the filter's time constant is about $T/\alpha = {{tau:3}}\,\text{s}$, and it trails any steady motion by about that much time.
+  The price is lag. If the samples come at ${{fs}}\,\text{Hz}$, the filter's time constant is about $T/\alpha = {{tau}}\,\text{s}$, and it trails any steady motion by about that much time.
 ```
 
 ## The complementary filter
 
-The way out is to stop asking either sensor to do the whole job. The gyro is good over short times and bad over long ones, and the accelerometer is the other way round. So let the gyro carry the motion, and use the accelerometer only to pull the result back whenever it starts to drift. Written as an update, that's the [[complementary-filter]]:
+The way out is to stop asking either sensor to do the whole job. The gyro is good over short times and bad over long ones, and the accelerometer is the other way around. So let the gyro carry the motion, and use the accelerometer only to pull the result back whenever it starts to drift. Written as an update, that's the [[complementary-filter]]:
 
 $$\hat\theta_k = \beta\,\big(\hat\theta_{k-1} + \omega_k T\big) + (1-\beta)\,\theta_{\text{acc},k}$$
 
@@ -182,9 +182,9 @@ hints:
 solution: |
   Once the error stops changing, what the bias adds in one step equals what the correction takes away, $(1-\beta)\,e = \beta\,bT$. Solve for $e$:
 
-  $$e = \frac{\beta T}{1-\beta}\,b = \frac{ {{beta}} \times {{T:3}} }{ 1 - {{beta}} } \times {{b}} = {{tau:3}}\,\text{s} \times {{b}}^\circ/\text{s} = {{err:3}}^\circ$$
+  $$e = \frac{\beta T}{1-\beta}\,b = \frac{ {{beta}} \times {{T}} }{ 1 - {{beta}} } \times {{b}} = {{tau}}\,\text{s} \times {{b}}^\circ/\text{s} = {{err:3}}^\circ$$
 
-  The error is the bias times the filter's time constant. A longer time constant trusts the gyro for longer, so its bias has more time to do damage.
+  The error is, very nearly, the bias times the filter's time constant, $T/(1-\beta)$. A longer time constant trusts the gyro for longer, so its bias has more time to do damage.
 ```
 
 ## The best possible blend
@@ -258,7 +258,7 @@ The first two are the $K$ and $\hat x$ of the blend under new names. The third i
 
 $$\frac{P^-R}{P^- + R} = \left(1 - \frac{P^-}{P^- + R}\right)P^- = (1-K)\,P^-$$
 
-A filter that has only just started, or whose model is poor, has $P^-$ much bigger than $R$, so $K$ is close to 1 and it follows the sensor. A filter that's already sure of itself has $P^-$ much smaller than $R$, so $K$ is close to 0 and one noisy reading hardly moves it. Each prediction makes the filter less certain, by adding $Q$, each measurement makes it more certain, by the factor $1-K$, and the two steps go round and round, as the drawing shows.
+A filter that has only just started, or whose model is poor, has $P^-$ much bigger than $R$, so $K$ is close to 1 and it follows the sensor. A filter that's already sure of itself has $P^-$ much smaller than $R$, so $K$ is close to 0 and one noisy reading hardly moves it. Each prediction makes the filter less certain, by adding $Q$, each measurement makes it more certain, by the factor $1-K$, and the two steps go around and around, as the drawing shows.
 
 ::figure[One cycle of the one-dimensional Kalman filter. The prediction moves the estimate and widens its band; the update lands between the prediction and the measurement, with a band narrower than either. Not to scale.]{src="figures/estimation-filters-cycle.svg" alt="Four frames: an estimate with an uncertainty band; the predicted estimate moved and its band widened; a measurement arriving with its own band; the updated estimate between the two with a narrower band. An arrow marks the cycle repeating."}
 
@@ -296,27 +296,27 @@ derived:
   xm: x0 + u
   Pm: P0 + Q
   K: Pm / (Pm + R)
-  z: xm + dz
+  z: round(xm + dz, 2)
   x1: xm + K * (z - xm)
   P1: (1 - K) * Pm
 require: abs(dz) > 0.3
 prompt: |
-  A one-dimensional Kalman filter has the estimate $\hat x = {{x0}}$ with variance $P = {{P0}}$. This step the model predicts a change $u = {{u}}$, with process noise $Q = {{Q}}$. Then a measurement $z = {{z:3}}$ arrives, with noise variance $R = {{R}}$. What is the updated estimate $\hat x$?
+  A one-dimensional Kalman filter has the estimate $\hat x = {{x0}}$ with variance $P = {{P0}}$. This step the model predicts a change $u = {{u}}$, with process noise $Q = {{Q}}$. Then a measurement $z = {{z}}$ arrives, with noise variance $R = {{R}}$. What is the updated estimate $\hat x$?
 answer: x1
 abs: 0.01
 hints:
   - Predict first, $\hat x^- = \hat x + u$ and $P^- = P + Q$.
   - Then the gain is $K = P^-/(P^- + R)$, and $\hat x = \hat x^- + K(z - \hat x^-)$.
 solution: |
-  First the prediction. The estimate moves by $u$ and the variance grows by $Q$: $\hat x^- = {{x0}} + ({{u}}) = {{xm:3}}$, and $P^- = {{P0}} + {{Q}} = {{Pm:3}}$.
+  First the prediction. The estimate moves by $u$ and the variance grows by $Q$: $\hat x^- = {{x0}} + ({{u}}) = {{xm}}$, and $P^- = {{P0}} + {{Q}} = {{Pm}}$.
 
-  Then the gain, from the predicted variance and the sensor's: $K = {{Pm:3}}/({{Pm:3}} + {{R}}) = {{K:3}}$.
+  Then the gain, from the predicted variance and the sensor's: $K = {{Pm}}/({{Pm}} + {{R}}) = {{K:4}}$.
 
   Then the update, which moves the prediction a fraction $K$ of the way toward the measurement:
 
-  $$\hat x = {{xm:3}} + {{K:3}} \times \big({{z:3}} - ({{xm:3}})\big) = {{x1:3}}$$
+  $$\hat x = {{xm}} + {{K:4}} \times \big({{z}} - ({{xm}})\big) \approx {{x1:.3f}}$$
 
-  and the variance falls to $P = (1 - {{K:3}}) \times {{Pm:3}} = {{P1:3}}$.
+  and the variance falls to $P = (1 - {{K:4}}) \times {{Pm}} \approx {{P1:.3f}}$.
 ```
 
 ## Where the gain settles
@@ -365,13 +365,13 @@ hints:
 solution: |
   Substitute $P = P^-R/(P^- + R)$ into $P^- = P + Q$ and multiply both sides by $(P^- + R)$. The $P^-R$ terms cancel and leave a quadratic, and since a variance can't be negative we take its positive root:
 
-  $$(P^-)^2 - Q\,P^- - QR = 0 \quad\Longrightarrow\quad P^- = \frac{Q + \sqrt{Q^2 + 4QR}}{2} = {{Pm:3}}$$
+  $$(P^-)^2 - Q\,P^- - QR = 0 \quad\Longrightarrow\quad P^- = \frac{Q + \sqrt{Q^2 + 4QR}}{2} \approx {{Pm}}$$
 
   Then the gain:
 
-  $$K = \frac{P^-}{P^- + R} = \frac{ {{Pm:3}} }{ {{Pm:3}} + {{R}} } = {{K:3}}$$
+  $$K = \frac{P^-}{P^- + R} = \frac{ {{Pm}} }{ {{Pm}} + {{R}} } \approx {{K:3}}$$
 
-  The equivalent complementary filter has $\beta = {{beta:3}}$. The gain depends only on the ratio $Q/R$, which compares how fast the world changes with how poor the sensor is.
+  The equivalent complementary filter has $\beta = 1 - K \approx {{beta:3}}$. The gain depends only on the ratio $Q/R$, which compares how fast the world changes with how poor the sensor is.
 ```
 
 :::recap
@@ -388,7 +388,7 @@ type: self
 level: 2
 prompts:
   - |
-    Using the figure, describe what happens to the estimate when you tell a Kalman filter that its sensor is far better than it really is (set $R$ much too small). Then describe the opposite mistake. Which one is more dangerous in a control loop, and why?
+    Describe what happens to the estimate when you tell a Kalman filter that its sensor is far better than it really is (set $R$ much too small). Then describe the opposite mistake. Which one is more dangerous in a control loop, and why?
   - |
     A Kalman filter's estimate is very smooth, but it lags behind real changes, and its error is often several times the $\sigma$ it claims for itself. Which noise setting is probably wrong, and in which direction? What would you change?
 rubric:

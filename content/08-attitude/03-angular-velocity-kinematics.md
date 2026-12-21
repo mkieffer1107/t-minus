@@ -33,7 +33,7 @@ So the attitude is built up from the turning: the computer adds up gyro readings
 
 Start with one of the vehicle's own axes. In [rotations in 3-D](lesson:rotations-3d) we wrote the three body axes ($x$ out of the nose, $y$ out of the right side, $z$ out of the belly) in reference components and stood them side by side as the columns of the attitude matrix $R$, so that $\mathbf v_{\text{ref}} = R\,\mathbf v_b$. As the vehicle turns those columns change, and we want $\dot R$.
 
-A body axis $\hat{\mathbf b}$ is a unit vector fixed in the body, so it can't change its length, and all it can do is swing round. We met this in [circular motion](lesson:circular-motion): a vector of fixed length turning at a rate $\omega$ changes at $\omega$ times its length, at right angles to itself. In three dimensions the turning also has an axis, and we package the axis and the rate into one vector, the [[angular-velocity-vector]] $\boldsymbol\omega$, which points along the instantaneous axis of rotation and has the rate in rad/s as its length. Then
+A body axis $\hat{\mathbf b}$ is a unit vector fixed in the body, so it can't change its length, and all it can do is swing around. We met this in [circular motion](lesson:circular-motion): a vector of fixed length turning at a rate $\omega$ changes at $\omega$ times its length, at right angles to itself. In three dimensions the turning also has an axis, and we package the axis and the rate into one vector, the [[angular-velocity-vector]] $\boldsymbol\omega$, which points along the instantaneous axis of rotation and has the rate in rad/s as its length. Then
 
 $$\dot{\hat{\mathbf b}} = \boldsymbol\omega\times\hat{\mathbf b}$$
 
@@ -53,7 +53,7 @@ $$\boldsymbol\omega\times\hat{\mathbf b}_j = R\,(\boldsymbol\omega_b\times\mathb
 Now $\boldsymbol\omega_b\times\mathbf e_j$ is $[\boldsymbol\omega_b\times]$ times $\mathbf e_j$, which is column $j$ of that matrix. So column $j$ of $\dot R$ is $R$ times column $j$ of $[\boldsymbol\omega_b\times]$, and standing the three columns side by side gives $\dot R = R\,[\boldsymbol\omega_b\times]$.
 :::
 
-That's the matrix way of saying "every body axis swings round at $\boldsymbol\omega$". Notice that $\boldsymbol\omega_b$, in body components, multiplies $R$ on the right, the side where body components go in. The quaternion will do the same.
+That's the matrix way of saying "every body axis swings around at $\boldsymbol\omega$". Notice that $\boldsymbol\omega_b$, in body components, multiplies $R$ on the right, the side where body components go in. The quaternion will do the same.
 
 The three components of $\boldsymbol\omega_b = (\omega_x, \omega_y, \omega_z)$ are the [[body-rates]]: the roll rate, the pitch rate and the yaw rate, each about the vehicle's own axis. (Aircraft texts call them $p$, $q$ and $r$, and I'll keep $q$ for the quaternion.) A gyro bolted to the body measures exactly these, so they're the natural input to everything that follows.
 
@@ -69,13 +69,19 @@ $$\boldsymbol\omega_b = \dot\phi\begin{pmatrix}1\\0\\0\end{pmatrix} + \dot\theta
 
 Try it where you know the answer. With the wings and the nose level, $\phi = \theta = 0$, every sine vanishes and each gyro reads its own Euler rate, as we'd have guessed. Tilt the vehicle and the rates mix. The first row says that a vehicle pitched up and turning in heading sees part of that turn on its roll gyro, though it isn't rolling at all, and the first problem below puts numbers on it.
 
-The figure shows why. The three axes about which the Euler angles turn aren't perpendicular to one another, and as the nose rises toward the vertical, the yaw axis and the roll axis close up onto one line.
+The figure shows why. The three axes about which the Euler angles turn aren't all perpendicular to one another, and as the nose rises toward the vertical, the yaw axis and the roll axis close up onto one line.
 
 ::figure[The three axes about which the Euler angles turn. The yaw axis is the vertical, the pitch axis is horizontal, and the roll axis is the nose. The vertical and the nose are $90° - \theta$ apart, so they aren't perpendicular, and at $\theta = 90°$ they coincide.]{src="figures/angular-velocity-kinematics-euler-axes.svg" alt="A rocket pitched nose-up. Three axes are drawn through it: the vertical, about which the yaw angle turns; a horizontal axis across the rocket, about which the pitch angle turns; and the rocket's nose axis, about which the roll angle turns. The angle between the vertical and the nose is marked 90 degrees minus theta."}
 
-The gyros give us body rates, so to integrate Euler angles we'd need the relation the other way round. The second and third rows contain only $\dot\theta$ and $\dot\psi$, so they can be solved for those two (one of this lesson's practice problems does it), and then the first row gives $\dot\phi$:
+The gyros give us body rates, so to integrate Euler angles we'd need the relation the other way around. The second and third rows contain only $\dot\theta$ and $\dot\psi$, so they can be solved for those two (one of this lesson's practice problems does it), and then the first row gives $\dot\phi$:
 
-$$\dot\phi = \omega_x + (\omega_y\sin\phi + \omega_z\cos\phi)\tan\theta, \quad \dot\theta = \omega_y\cos\phi - \omega_z\sin\phi, \quad \dot\psi = \frac{\omega_y\sin\phi + \omega_z\cos\phi}{\cos\theta}$$
+$$
+\begin{aligned}
+\dot\phi &= \omega_x + (\omega_y\sin\phi + \omega_z\cos\phi)\tan\theta \\[4pt]
+\dot\theta &= \omega_y\cos\phi - \omega_z\sin\phi \\[4pt]
+\dot\psi &= \frac{\omega_y\sin\phi + \omega_z\cos\phi}{\cos\theta}
+\end{aligned}
+$$
 
 At $\theta = \pm 90°$ the $\cos\theta$ is zero, and perfectly finite body rates demand infinite Euler-angle rates. That's the gimbal lock of [rotations in 3-D](lesson:rotations-3d) come back, this time in the rates. A rocket standing on the pad is at exactly $\theta = 90°$, so a flight computer integrating Euler angles would be dividing by zero before liftoff.
 
@@ -160,7 +166,7 @@ $$\dot q = \tfrac12\, q \otimes [\,0,\ \boldsymbol\omega_b\,]$$
 The body rates measured by the gyros drive the attitude quaternion directly.
 :::
 
-This is the [[quaternion-kinematics]] equation. It has no sines or cosines and nothing in a denominator, so there's no attitude at which it blows up, and it's linear in $q$. That's why attitude estimators are written in quaternions. To see the linearity, write it out with the multiplication rule from the last lesson,
+This is the [[quaternion-kinematics]]. It has no sines or cosines and nothing in a denominator, so there's no attitude at which it blows up, and it's linear in $q$. That's why attitude estimators are written in quaternions. To see the linearity, write it out with the multiplication rule from the last lesson,
 
 $$[\,a,\ \mathbf a\,] \otimes [\,b,\ \mathbf b\,] = \big[\,ab - \mathbf a\cdot\mathbf b,\ \ a\,\mathbf b + b\,\mathbf a + \mathbf a\times\mathbf b\,\big]$$
 
@@ -196,13 +202,18 @@ hints:
 solution: |
   The rate is constant and about one fixed axis, so the exact update is a single turn. Its angle is ${{wy}}\times{{dt}} = {{b:3}}^\circ$ about the body $y$ axis, so $\Delta q = [\cos({{b:3}}^\circ/2),\ (0, \sin({{b:3}}^\circ/2), 0)] = [{{c1:6}},\ (0, {{s1:6}}, 0)]$.
 
-  It's a turn about a body axis, so it goes on the right, $q_{k+1} = q_k\otimes\Delta q$, with $q_k = [{{c0:4}},\ (0, 0, {{s0:4}})]$. The multiplication rule gives the vector part as $a\,\mathbf b + b\,\mathbf a + \mathbf a\times\mathbf b$:
+  It's a turn about a body axis, so it goes on the right, $q_{k+1} = q_k\otimes\Delta q$, with $q_k = [{{c0:5}},\ (0, 0, {{s0:5}})]$. The multiplication rule gives the vector part as $a\,\mathbf b + b\,\mathbf a + \mathbf a\times\mathbf b$:
 
-  $${{c0:4}}\,(0, {{s1:5}}, 0) + {{c1:6}}\,(0, 0, {{s0:4}}) + (0, 0, {{s0:4}})\times(0, {{s1:5}}, 0)$$
+  $$
+  \begin{aligned}
+  &{{c0:5}}\,(0, {{s1:5}}, 0) + {{c1:6}}\,(0, 0, {{s0:5}}) \\
+  &\quad + (0, 0, {{s0:5}})\times(0, {{s1:5}}, 0)
+  \end{aligned}
+  $$
 
-  The first two terms have nothing in $x$. The cross product of a $z$ vector with a $y$ vector points along $-x$, because $\hat{\mathbf z}\times\hat{\mathbf y} = -\hat{\mathbf x}$, so it's $(-{{s0:4}}\times{{s1:5}},\ 0,\ 0)$. The scalar part is $ab - \mathbf a\cdot\mathbf b$, and the two vector parts are perpendicular, so it's just the product of the two scalars. Altogether
+  The first two terms have nothing in $x$. The cross product of a $z$ vector with a $y$ vector points along $-x$, because $\hat{\mathbf z}\times\hat{\mathbf y} = -\hat{\mathbf x}$, so it's $(-{{s0:5}}\times{{s1:5}},\ 0,\ 0)$. The scalar part is $ab - \mathbf a\cdot\mathbf b$, and the two vector parts are perpendicular, so it's just the product of the two scalars. Altogether
 
-  $$q_{k+1} = [\,{{qw:5}},\ {{qx:5}},\ {{qy:5}},\ {{qz:5}}\,]$$
+  $$q_{k+1} = [\,{{qw:4}},\ {{qx:4}},\ {{qy:4}},\ {{qz:4}}\,]$$
 
   and the $x$ component is ${{qx:4}}$. Nothing turned about $x$ in the body, but after the yaw the body's $y$ axis points partly along the reference $x$ axis. So a pitch about it is, seen from the reference frame, partly a turn about reference $x$, and the cross term of the product is what records that.
 ```
@@ -211,7 +222,7 @@ solution: |
 
 The first inertial systems kept their gyros on a platform inside motor-driven gimbals, which turned the platform back whenever a gyro sensed it starting to move, so that it held one orientation while the vehicle rotated around it. The Saturn V was guided from a platform like that. Modern systems bolt the gyros to the vehicle ("strap them down") and do in software what the gimbals did in hardware. That's [[strapdown-integration]]: at every IMU sample the computer applies the measured rotation to the attitude quaternion. Doing it sample after sample, for the whole flight, is [[attitude-propagation]].
 
-What the IMU hands over at each sample usually isn't the rate, as you might expect. Most IMUs report an *angle increment*, the rate integrated over the sample interval,
+What the IMU hands over at each sample isn't always the rate. A cheap chip does report the rate, but the IMUs that guide rockets mostly report an *angle increment*, the rate integrated over the sample interval,
 
 $$\Delta\boldsymbol\theta_k = \int_{t_k}^{t_{k+1}} \boldsymbol\omega_b\,dt$$
 
@@ -221,7 +232,7 @@ $$q_{k+1} = q_k \otimes \big[\cos\tfrac{|\Delta\boldsymbol\theta|}{2},\ \sin\tfr
 
 The renormalizing is the single division from the quaternion lesson, which puts back the length that rounding error slowly takes away.
 
-This is exact if the rotation axis didn't move during the interval, because then $\Delta\boldsymbol\theta$ is just that axis times the angle turned. If the axis wandered, $\Delta\boldsymbol\theta$ is still the integral of the rate, but it's no longer the rotation that happened, and how far off it can be is the subject of the final section.
+The update is exact if the rotation axis didn't move during the interval, because then $\Delta\boldsymbol\theta$ is just that axis times the angle turned. If the axis wandered, $\Delta\boldsymbol\theta$ is still the integral of the rate, but it's no longer the rotation that happened, and how far off it can be is the subject of the final section.
 
 ```problem
 id: first-order-under-rotation
@@ -234,8 +245,8 @@ derived:
   wq: 1 / sqrt(1 + beta ^ 2 / 4)
   ang: 2 * atan(beta / 2)
   bdeg: w * dt
-  errrad: beta - ang
   errdeg: deg(beta - ang)
+  angdeg: deg(ang)
 prompt: |
   A crude flight program propagates attitude with one explicit Euler step of $\dot q = \tfrac12 q\otimes[0,\boldsymbol\omega]$ and then renormalizes. Starting from $q = [1, 0, 0, 0]$, the vehicle rolls at a constant ${{w}}\,°/\text{s}$ for one step of ${{dt}}\,\text{s}$. By how many degrees does the propagated attitude fall short of the true roll angle?
 answer: errdeg
@@ -247,13 +258,13 @@ hints:
   - |
     Renormalizing doesn't change the ratio of the vector part to the scalar part, and that ratio is $\tan(\text{angle}/2)$.
 solution: |
-  First, what should have happened. The vehicle rolls at ${{w}}\,°/\text{s}$ for ${{dt}}\,\text{s}$, so the true roll in one step is $\beta = {{w}}\times{{dt}} = {{bdeg}}° = {{beta:6}}\,\text{rad}$. (We're about to subtract two nearly equal angles, so keep plenty of digits.)
+  First, what should have happened. The vehicle rolls at ${{w}}\,°/\text{s}$ for ${{dt}}\,\text{s}$, so the true roll in one step is $\beta = {{w}}\times{{dt}} = {{bdeg}}°$. (We're about to subtract two nearly equal angles, so keep plenty of digits.)
 
-  Now what the program does. One [Euler step](lesson:numerical-integration) from the identity adds $\Delta t$ times the rate there, $\tfrac12[1, \mathbf 0]\otimes[0, \boldsymbol\omega] = [0, \tfrac12\boldsymbol\omega]$, so $q_1 = [1,\ \tfrac12\beta,\ 0,\ 0]$. That isn't a unit quaternion. Renormalizing divides both parts by the same number, which leaves their ratio alone, and for a turn by $\alpha$ that ratio is $\sin(\alpha/2)/\cos(\alpha/2) = \tan(\alpha/2)$. So the angle the program ends up storing satisfies $\tan(\alpha/2) = \beta/2$:
+  Now what the program does. One [Euler step](lesson:numerical-integration) from the identity adds $\Delta t$ times the rate there, $\tfrac12[1, \mathbf 0]\otimes[0, \boldsymbol\omega] = [0, \tfrac12\boldsymbol\omega]$, so $q_1 = [1,\ \tfrac12\beta,\ 0,\ 0]$. That isn't a unit quaternion. Renormalizing divides both parts by the same number, which leaves their ratio alone, and for a turn by $\alpha$ that ratio is $\sin(\alpha/2)/\cos(\alpha/2) = \tan(\alpha/2)$. So the angle the program ends up storing satisfies $\tan(\alpha/2) = \beta/2$, with $\beta$ in radians on the right:
 
-  $$\alpha = 2\arctan({{beta:6}}/2) = {{ang:7}}\,\text{rad}$$
+  $$\alpha = 2\arctan\left(\frac{1}{2}\times{{bdeg}}\times\frac{\pi}{180}\right) = {{angdeg:7}}^\circ$$
 
-  The shortfall is $\beta - \alpha = {{errrad:3}}\,\text{rad} = {{errdeg:3}}°$ per step. To see how it scales, expand the arctangent for a small argument, $\arctan x \approx x - x^3/3$, which gives $\alpha \approx \beta - \beta^3/12$. So the shortfall is about $\beta^3/12$, and halving the step cuts it eightfold on each step (and fourfold over a fixed stretch of flight, which then takes twice as many steps). That's why flight software uses the exact, trigonometric increment, or a fast update rate.
+  The shortfall is $\beta - \alpha = {{bdeg}}° - {{angdeg:7}}° = {{errdeg:3}}°$ per step. To see how it scales, expand the arctangent for a small argument, $\arctan x \approx x - x^3/3$, which gives $\alpha \approx \beta - \beta^3/12$. So the shortfall is about $\beta^3/12$, and halving the step cuts it eightfold on each step (and fourfold over a fixed stretch of flight, which then takes twice as many steps). That's why flight software uses the exact, trigonometric increment, or a fast update rate.
 ```
 
 ## Two kinds of error
@@ -271,13 +282,13 @@ A small test rocket uses a MEMS IMU whose pitch gyro has an uncorrected bias of 
 
 A rough guess first. Five degrees an hour is a twelfth of a degree a minute, and the flight lasts a minute.
 
-**The short flight.** The bias is per hour and the flight is in seconds, so convert: $5\,°/\text{h} = 5/3600 = 1.39\times10^{-3}\,°/\text{s}$. A constant bias integrates to $b\,t$, so after $60\,\text{s}$
+**The short flight.** The bias is per hour and the flight is in seconds, so convert: $5\,°/\text{h} = 5/3{,}600\,°/\text{s} = 1.39\times10^{-3}\,°/\text{s}$. A constant bias integrates to $b\,t$, so after $60\,\text{s}$
 
 $$\Delta\theta = b\,t = 1.39\times10^{-3}\times60 = 0.083°$$
 
 which is the twelfth of a degree we guessed, and does no harm on a flight this short.
 
-**The ascent.** Ten times as long gives ten times the error, $0.83°$ after $600\,\text{s}$. That sounds small too, until you ask what it does to the velocity. A pointing error of $0.83°$ is $0.0145$ radians, and at orbital insertion it turns a velocity of $7.8\,\text{km/s}$ by about $7{,}800\times0.0145 \approx 110\,\text{m/s}$ in the wrong direction, which is far too much. That's why launch vehicles carry navigation-grade gyros or update their attitude from GPS and star trackers.
+**The ascent.** Ten times as long gives ten times the error, $0.83°$ after $600\,\text{s}$. That sounds small too, until you ask what it does to the velocity. A pointing error of $0.83°$ is $0.0145$ radians, and if the rocket gained its whole $7.8\,\text{km/s}$ pointing that far off, the velocity would be wrong by about $7{,}800\times0.0145 \approx 110\,\text{m/s}$, sideways. The error builds up from zero during the ascent, so the real figure is nearer half that, which is still far too much. That's why launch vehicles carry navigation-grade gyros or update their attitude from GPS and star trackers.
 :::
 
 ```problem
@@ -307,7 +318,7 @@ solution: |
 
 ## Coning: when the axis moves
 
-The second kind of error is in the arithmetic, and it shows up when the axis moves during the interval. The update treats each angle increment as one turn about a fixed axis, and when the axis is really swinging round that's wrong, because rotations don't commute. By how much?
+The second kind of error is in the arithmetic, and it shows up when the axis moves during the interval. The update treats each angle increment as one turn about a fixed axis, and when the axis is really swinging around, that's wrong, because rotations don't commute. By how much?
 
 The quaternion product will tell us. Take two small turns in succession about body axes, with rotation vectors $\mathbf a$ and then $\mathbf b$ (each the angle in radians times the axis). To first order each is $[1, \tfrac12\mathbf a]$, as we found for $q(t + dt)$, and the multiplication rule gives
 
@@ -331,7 +342,7 @@ It has a $z$ component, although nothing ever turned about $z$. Adding the incre
 
 In flight the turns are tiny, and their cross terms matter because of a motion, called coning, that produces them with the same sign over and over, so that they pile up.
 
-Picture the nose tracing a small circle, so that the body axis sweeps out a narrow cone, as in the figure. That happens when the pitch and the yaw oscillate at the same frequency a quarter-cycle apart, as they can on a vibrating vehicle. The pitch and yaw gyros each see a sinusoid that averages to zero. But the rate vector lies across the body axis and goes round with the motion, so each short increment points a little further round than the one before, and the cross product of two of them lies along the axis of the cone, with the same sign every time. So the pitch and yaw motion together carry a steady turn about the cone axis, which on a narrow cone is nearly the roll axis. In true coning the roll gyro reads a small steady rate that exactly cancels it, and the attitude, on average, goes nowhere.
+Picture the nose tracing a small circle, so that the body axis sweeps out a narrow cone, as in the figure. That happens when the pitch and the yaw oscillate at the same frequency a quarter-cycle apart, as they can on a vibrating vehicle. The pitch and yaw gyros each see a sinusoid that averages to zero. But the rate vector lies across the body axis and goes around with the motion, so each short increment points a little further around than the one before, and the cross product of two of them lies along the axis of the cone, with the same sign every time. So the pitch and yaw motion together carry a steady turn about the cone axis, which on a narrow cone is nearly the roll axis. In true coning the roll gyro reads a small steady rate that exactly cancels it, and the attitude, on average, goes nowhere.
 
 ::figure[Coning. The nose sweeps a small cone while the angular velocity, lying almost entirely across the body axis, turns around with it. The pitch and yaw gyros see sinusoids a quarter-cycle apart, and the turns they describe don't commute.]{src="figures/angular-velocity-kinematics-coning.svg" alt="A body axis tilted by a small angle from a fixed cone axis, with its tip tracing a circle around it. Ghost positions of the body axis are drawn around the cone. The angular velocity vector lies nearly perpendicular to the body axis and rotates around with the motion."}
 

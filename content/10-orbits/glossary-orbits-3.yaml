@@ -10,7 +10,7 @@
   short: |
     Orbits from roughly 300 to 2,000 km altitude, with periods of about 90 to 127 minutes. They are the cheapest to reach and the closest to the ground, and they hold the ISS, imaging satellites and the large broadband constellations.
   long: |
-    The lower edge is set by drag (below ≈ 300 km an orbit decays within weeks), and the upper edge by convention and by the inner Van Allen belt. A 400 km circular orbit has a speed of 7.67 km/s and a period of 92.4 minutes (92.6 if the 400 km is measured from the equatorial radius, 6,378 km, and not the mean radius, 6,371 km). At such low altitudes each satellite's footprint is small, so a global service in LEO needs a large [Walker constellation](term:walker-constellation).
+    The lower edge is set by drag (below ≈ 300 km an orbit decays within weeks), and the upper edge by convention. The inner Van Allen belt begins around 1,000 km, so the upper part of LEO is already a harsher radiation environment. A 400 km circular orbit has a speed of 7.67 km/s and a period of 92.4 minutes (92.6 if the 400 km is measured from the equatorial radius, 6,378 km, and not the mean radius, 6,371 km). At such low altitudes each satellite's footprint is small, so a global service in LEO needs a large [Walker constellation](term:walker-constellation).
   see: [medium-earth-orbit, geostationary-orbit, orbital-shell]
 
 - id: medium-earth-orbit
@@ -39,9 +39,9 @@
   term: Molniya orbit
   kind: term
   short: |
-    A highly elliptical 12-hour orbit ($e \approx 0.74$) inclined at 63.4°, with its apogee high over the northern hemisphere, where the satellite spends about eight hours of each orbit.
+    A highly elliptical 12-hour orbit ($e \approx 0.74$) inclined at 63.4°, with its apogee high over the northern hemisphere. The satellite spends about eight of the twelve hours near it.
   long: |
-    A period of half a sidereal day gives $a = 26{,}562$ km, and a perigee near 600 km altitude then puts the apogee near 39,800 km. The inclination is the [[critical-inclination]], at which $J_2$ does not rotate the line of apsides, so the apogee stays over the northern hemisphere. The Soviet Union developed the orbit for communications at latitudes where GEO satellites sit too low in the sky.
+    A period of half a sidereal day gives $a = 26{,}562$ km, and a perigee near 500 km altitude then puts the apogee near 39,900 km. The inclination is the [[critical-inclination]], at which $J_2$ does not rotate the line of apsides, so the apogee stays over the northern hemisphere. The Soviet Union developed the orbit for communications at latitudes where GEO satellites sit too low in the sky.
   see: [critical-inclination, keplers-second-law]
 
 - id: walker-constellation
@@ -51,7 +51,7 @@
   short: |
     A constellation of $T$ satellites in $P$ equally spaced circular orbital planes of the same inclination $i$, with $T/P$ satellites in each plane and a phasing parameter $F$. It is written $i : T/P/F$.
   long: |
-    The planes' ascending nodes are $360°/P$ apart, the satellites within a plane are $360°P/T$ apart, and a satellite leads its counterpart in the previous plane by $F \times 360°/T$, with $F = 0 \ldots P-1$. All the planes share one altitude and inclination, so that [[nodal-regression]] turns the whole pattern together. An example is Starlink's first shell, $53° : 1584/72/F$ at 550 km. In the "delta" form the nodes span 360°; a "star" pattern (Iridium, OneWeb) spreads near-polar planes over 180°.
+    The planes' ascending nodes are $360°/P$ apart, the satellites within a plane are $360°P/T$ apart, and a satellite leads its counterpart in the previous plane by $F \times 360°/T$, with $F = 0 \ldots P-1$. All the planes share one altitude and inclination, so that [[nodal-regression]] turns the whole pattern together. An example is Starlink's first shell, $53° : 1584/72/F$, deployed at 550 km. In the "delta" form the nodes span 360°; a "star" pattern (Iridium, OneWeb) spreads near-polar planes over 180°.
   see: [orbital-shell, coverage-footprint]
 
 - id: coverage-footprint
@@ -131,7 +131,7 @@
 
     $$\Delta v = \sqrt{v_\infty^2 + \frac{2\mu}{r}} - \sqrt{\frac{\mu}{r}}$$
 
-    With $v_\infty = 2.94$ km/s and $r = 6778$ km this is $11.24 - 7.67 = 3.57$ km/s. Making the burn deep in the Earth's gravity well exploits the [[oberth-effect]].
+    With $v_\infty = 2.94$ km/s and $r = 6{,}778$ km this is $11.24 - 7.67 = 3.57$ km/s. Making the burn deep in the Earth's gravity well exploits the [[oberth-effect]].
   see: [departure-hyperbola, characteristic-energy, oberth-effect]
 
 - id: capture-burn
@@ -143,7 +143,7 @@
   long: |
     $$\Delta v = \sqrt{v_\infty^2 + \frac{2\mu}{r_p}} - v_\text{orbit}(r_p)$$
 
-    where $v_\text{orbit}(r_p)$ is the periapsis speed of the desired capture orbit. At Mars with $v_\infty = 2.65$ km/s, capture into a 400 km circular orbit costs ≈ 2.1 km/s, and into a loose ellipse under 1 km/s. [[aerocapture|Aerocapture]] and aerobraking use the atmosphere in place of propellant.
+    Here $v_\text{orbit}(r_p)$ is the periapsis speed of the desired capture orbit. At Mars with $v_\infty = 2.65$ km/s, capture into a 400 km circular orbit costs ≈ 2.1 km/s, and into a loose ellipse under 1 km/s. [[aerocapture|Aerocapture]] and aerobraking use the atmosphere in place of propellant.
   see: [departure-hyperbola, trans-mars-injection]
 
 - id: departure-hyperbola
@@ -270,12 +270,12 @@
 
 - id: halo-orbit
   term: halo orbit
-  aka: [Lissajous orbit, NRHO]
+  aka: [NRHO]
   kind: term
   short: |
     A periodic three-dimensional orbit around an L1, L2 or L3 point in the rotating frame. JWST, Gaia and SOHO have flown halo or Lissajous orbits around Sun–Earth L1 or L2.
   long: |
-    Seen from the smaller body, a halo orbit traces a loop around the Lagrange point, hundreds of thousands of kilometers across in the case of Sun–Earth L2. Because the point is unstable the orbit is unstable too, and small station-keeping burns every few weeks, totaling a few m/s per year, maintain it. Lissajous orbits are the quasi-periodic relatives that do not close. The near-rectilinear halo orbit (NRHO) planned for the lunar Gateway is a very elongated member of the Earth–Moon L2 family.
+    Seen from the smaller body, a halo orbit traces a loop around the Lagrange point, hundreds of thousands of kilometers across in the case of Sun–Earth L2. Because the point is unstable the orbit is unstable too, and small station-keeping burns every few weeks, totaling a few m/s per year, maintain it. Lissajous orbits are the quasi-periodic relatives that do not close. The near-rectilinear halo orbit (NRHO) chosen for the lunar Gateway station, on hold since March 2026, is a very elongated member of the Earth–Moon L2 family.
   see: [lagrange-point, station-keeping]
 
 - id: effective-potential

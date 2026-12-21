@@ -29,7 +29,7 @@ notes: "Linearize about spin on each axis, then eigenvalues (callback). Energy d
 
 In 1985, aboard the Salyut 7 space station, the cosmonaut Vladimir Dzhanibekov unscrewed a wingnut and watched it spin off the end of its bolt. It traveled a short way spinning steadily, and then, with nothing touching it, it flipped over through half a turn. It spun on for a while the other way up, flipped back, and kept doing that, again and again.
 
-You can see the same thing at home. Toss a book into the air so that it turns end over end, about the axis that runs across the width of its cover, and it twists over as it goes round. Spin it about its long axis, or flat about the axis through its cover, and it doesn't. So why is the middle axis different?
+You can see the same thing at home. Toss a book into the air so that it turns end over end, about the axis that runs across the width of its cover, and it twists over as it goes around. Spin it about its long axis, or flat about the axis through its cover, and it doesn't. So why is the middle axis different?
 
 Nothing is wrong with the wingnut, or with physics. The equations that explain it, [[eulers-equations|Euler's equations]], fit on three lines, and every attitude simulator and every attitude controller is built on them.
 
@@ -65,7 +65,7 @@ It gets simpler if we line the body axes up with the [[principal-axes]]. Then th
 
 $$\omega_2\,(I_3\omega_3) - \omega_3\,(I_2\omega_2) = (I_3 - I_2)\,\omega_2\omega_3$$
 
-and the first line of the vector equation reads $I_1\dot\omega_1 + (I_3 - I_2)\,\omega_2\omega_3 = \tau_1$. Move the product across to the right-hand side, which turns $(I_3 - I_2)$ round into $(I_2 - I_3)$. The other two lines come out the same way, with every label moved along one place, 1 to 2, 2 to 3 and 3 to 1:
+and the first line of the vector equation reads $I_1\dot\omega_1 + (I_3 - I_2)\,\omega_2\omega_3 = \tau_1$. Move the product across to the right-hand side, which turns $(I_3 - I_2)$ into $(I_2 - I_3)$. The other two lines come out the same way, with every label moved along one place, 1 to 2, 2 to 3 and 3 to 1:
 
 :::key[Euler's equations (principal axes)]
 $$\begin{aligned} I_1\dot\omega_1 &= (I_2 - I_3)\,\omega_2\omega_3 + \tau_1 \\ I_2\dot\omega_2 &= (I_3 - I_1)\,\omega_3\omega_1 + \tau_2 \\ I_3\dot\omega_3 &= (I_1 - I_2)\,\omega_1\omega_2 + \tau_3 \end{aligned}$$
@@ -139,7 +139,7 @@ How fast does the wobble grow? Put the spin on axis 2 and run the same steps wit
 
 $$\ddot\epsilon = -\,\Omega^2\,\frac{(I_2 - I_3)(I_2 - I_1)}{I_3 I_1}\,\epsilon$$
 
-With $I_1 < I_2 < I_3$ the first bracket is negative. Use the minus sign in front to turn it round into $(I_3 - I_2)$, and everything left is positive:
+With $I_1 < I_2 < I_3$ the first bracket is negative. Use the minus sign in front to turn it into $(I_3 - I_2)$, and everything left is positive:
 
 $$\ddot\epsilon = \lambda^2\epsilon, \qquad \lambda = \Omega\sqrt{\frac{(I_2 - I_1)(I_3 - I_2)}{I_1 I_3}}$$
 
@@ -179,11 +179,11 @@ hints:
   - Convert rpm to rad/s first.
   - Use the linearized result with axis 2 as the spin axis; the two other moments are $I_1$ and $I_3$.
 solution: |
-  First the spin rate in radians per second. A revolution is $2\pi$ radians and a minute is 60 seconds, so $\Omega = {{rpm}}\times2\pi/60 = {{W:4}}\,\text{rad/s}$.
+  First the spin rate in radians per second. A revolution is $2\pi$ radians and a minute is 60 seconds, so $\Omega = {{rpm}}\times2\pi/60 = {{W:5}}\,\text{rad/s}$.
 
   Axis 2 has the middle moment, so the wobble obeys $\ddot\epsilon = +\lambda^2\epsilon$ and grows, with
 
-  $$\lambda = \Omega\sqrt{\frac{(I_2 - I_1)(I_3 - I_2)}{I_1 I_3}} = {{W:4}}\times\sqrt{\frac{({{i2}} - {{i1}})({{i3}} - {{i2}})}{ {{i1}}\times{{i3}} }} = {{lam:3}}\,\text{s}^{-1}$$
+  $$\lambda = \Omega\sqrt{\frac{(I_2 - I_1)(I_3 - I_2)}{I_1 I_3}} = {{W:5}}\times\sqrt{\frac{({{i2}} - {{i1}})({{i3}} - {{i2}})}{ {{i1}}\times{{i3}} }} = {{lam:3}}\,\text{s}^{-1}$$
 
   So a wobble grows by a factor of $e$ every ${{te:3}}$ seconds, which is less than one spin period. No spin about the intermediate axis lasts long.
 ```
@@ -275,9 +275,9 @@ solution: |
 
 ## Precession, nutation and spin stabilization
 
-Many spacecraft and most stages are close to axisymmetric, round in cross-section, so their two transverse moments are equal: $I_1 = I_2 = I_t$ (transverse), and $I_3 = I_a$ (axial). Look at what that does to Euler's third equation with no torque, $I_3\dot\omega_3 = (I_1 - I_2)\,\omega_1\omega_2$. The bracket is zero, so $\dot\omega_3 = 0$, and the spin about the symmetry axis never changes. The first two equations then have a constant where $\omega_3$ was, and they say that the transverse part of $\boldsymbol\omega$, the part across the axis, goes round in the body at a steady rate. (One of this lesson's practice problems works out how fast.)
+Many spacecraft and most stages are close to axisymmetric, round in cross-section, so their two transverse moments are equal: $I_1 = I_2 = I_t$ (transverse), and $I_3 = I_a$ (axial). Look at what that does to Euler's third equation with no torque, $I_3\dot\omega_3 = (I_1 - I_2)\,\omega_1\omega_2$. The bracket is zero, so $\dot\omega_3 = 0$, and the spin about the symmetry axis never changes. The first two equations then have a constant where $\omega_3$ was, and they say that the transverse part of $\boldsymbol\omega$, the part across the axis, goes around in the body at a steady rate. (One of this lesson's practice problems works out how fast.)
 
-What does that look like from outside? $\mathbf L$ is fixed in space, because there's no torque. Its component along the symmetry axis is $I_a\,\omega_3$, which is constant, and its component across the axis is $I_t\,\omega_t$, where $\omega_t$ is the size of the transverse rate. That rate only turns round, so its size is constant too. The symmetry axis therefore keeps a fixed angle to $\mathbf L$ while it sweeps steadily around it on a cone. This coning of a spinning body with no torque on it is [[nutation]]. (A physics course may have called it free precession; spacecraft engineers say nutation.) The half-angle of the cone is the angle between the axis and $\mathbf L$, and the two components give it at once:
+What does that look like from outside? $\mathbf L$ is fixed in space, because there's no torque. Its component along the symmetry axis is $I_a\,\omega_3$, which is constant, and its component across the axis is $I_t\,\omega_t$, where $\omega_t$ is the size of the transverse rate. That rate only goes around, so its size is constant too. The symmetry axis therefore keeps a fixed angle to $\mathbf L$ while it sweeps steadily around it on a cone. This coning of a spinning body with no torque on it is [[nutation]]. (A physics course may have called it free precession; spacecraft engineers say nutation.) The half-angle of the cone is the angle between the axis and $\mathbf L$, and the two components give it at once:
 
 $$\tan\theta_n = \frac{I_t\,\omega_t}{I_a\,\omega_3}$$
 
@@ -291,7 +291,7 @@ $$\Omega_p = \frac{\tau}{L}$$
 
 This is [[precession]], and two things about it are odd the first time you meet them. The axis doesn't tip the way you pushed it: the tip of $\mathbf L$ moves along the torque vector, which is at right angles to the push that made the torque, so press down on one end of a spinning axle and it swings sideways. And it moves slowly if $L$ is large.
 
-That slowness is the basis of [[spin-stabilization]]. Spin a spacecraft up so that $L$ is large, and small disturbance torques can only nudge its axis around very slowly, with no sensors, computers or power involved. There's a second benefit. A torque fixed in the body, from a motor whose thrust is slightly off its axis, say, turns round with the spin, pushing one way for half a turn and the opposite way for the other half, so it averages to nearly zero. For both reasons solid kick motors were spun up before firing, and many early satellites spun for the whole mission.
+That slowness is the basis of [[spin-stabilization]]. Spin a spacecraft up so that $L$ is large, and small disturbance torques can only nudge its axis around very slowly, with no sensors, computers or power involved. There's a second benefit. A torque fixed in the body, from a motor whose thrust is slightly off its axis, say, goes around with the spin, pushing one way for half a turn and the opposite way for the other half, so it averages to nearly zero. For both reasons solid kick motors were spun up before firing, and many early satellites spun for the whole mission.
 
 :::rule[Spin stabilization in practice]
 - Typical spin rates run from a few to about $100\,\text{rpm}$. Spinning upper stages are spun up before a solid-motor burn so that the thrust misalignment averages out.
@@ -321,13 +321,13 @@ hints:
   - The angular momentum is $L = I_a\Omega$, with $\Omega$ in rad/s.
   - The axis precesses at $\Omega_p = \tau/L$.
 solution: |
-  First the angular momentum. The spin rate is $\Omega = {{rpm}}\times2\pi/60 = {{W:4}}\,\text{rad/s}$, so $L = I_a\Omega = {{ia}}\times{{W:4}} = {{L:4}}\,\text{N·m·s}$.
+  First the angular momentum. The spin rate is $\Omega = {{rpm}}\times2\pi/60 = {{W:5}}\,\text{rad/s}$, so $L = I_a\Omega = {{ia}}\times{{W:5}} \approx {{L:5}}\,\text{N·m·s}$.
 
   The torque is in micronewton-meters, so it needs a factor of $10^{-6}$ to be in N·m:
 
-  $$\Omega_p = \frac{\tau}{L} = \frac{ {{tau}}\times10^{-6} }{ {{L:4}} } = {{rate:3}}\,\text{rad/s}$$
+  $$\Omega_p = \frac{\tau}{L} = \frac{ {{tau}}\times10^{-6} }{ {{L:5}} } \approx {{rate:4}}\,\text{rad/s}$$
 
-  ${{deg0}}^\circ$ is ${{drad:4}}$ rad, and at that rate it takes ${{drad:4}}/{{rate:3}}\,\text{s}$, or about ${{days:3}}$ days. An occasional thruster pulse to re-point the axis is all it needs.
+  ${{deg0}}^\circ$ is ${{drad:5}}$ rad, and at that rate it takes ${{drad:5}}/({{rate:4}})\,\text{s}$, or about ${{days:3}}$ days. An occasional thruster pulse to re-point the axis is all it needs.
 ```
 
 ```problem
@@ -347,13 +347,13 @@ solution: |
 
   $$I_t\dot\omega_1 = (I_t - I_a)\,\Omega\,\omega_2, \qquad I_t\dot\omega_2 = (I_a - I_t)\,\Omega\,\omega_1$$
 
-  Divide each by $I_t$ and they read $\dot\omega_1 = -\lambda\omega_2$ and $\dot\omega_2 = \lambda\omega_1$, with $\lambda = \Omega\,(I_a - I_t)/I_t$. Those are the equations of a vector $(\omega_1, \omega_2)$ turning at the rate $\lambda$: try $\omega_1 = \cos\lambda t$, $\omega_2 = \sin\lambda t$ and both hold. So the transverse rate goes round in the body at $\lambda$. For a long body, $I_a < I_t$, $\lambda$ is negative, and the wobble runs backward relative to the spin.
+  Divide each by $I_t$ and they read $\dot\omega_1 = -\lambda\omega_2$ and $\dot\omega_2 = \lambda\omega_1$, with $\lambda = \Omega\,(I_a - I_t)/I_t$. Those are the equations of a vector $(\omega_1, \omega_2)$ turning at the rate $\lambda$: try $\omega_1 = \cos\lambda t$, $\omega_2 = \sin\lambda t$ and both hold. So the transverse rate goes around in the body at $\lambda$. For a long body, $I_a < I_t$, $\lambda$ is negative, and the wobble runs backward relative to the spin.
 ```
 
 :::recap
 - In body axes, $\mathbf I\dot{\boldsymbol\omega} + \boldsymbol\omega\times\mathbf I\boldsymbol\omega = \boldsymbol\tau$; in principal axes, $I_1\dot\omega_1 = (I_2 - I_3)\omega_2\omega_3 + \tau_1$ and its cyclic permutations.
 - Together with the quaternion kinematics, these make the complete seven-state rotational model of a rigid body.
 - Linearizing about a steady spin shows that the axes of greatest and least inertia are stable and the intermediate axis is unstable.
-- Energy dissipation at constant $L$ drives a real body to spin about its major axis, so spinning spacecraft must spin about it.
+- Energy dissipation at constant $L$ drives a real body to spin about its major axis, so a spacecraft stabilized passively by spin must spin about it.
 - A torque precesses $\mathbf L$ at $\tau/L$. A large $L$ makes a spinning body stiff, and torques fixed in the body average out.
 :::

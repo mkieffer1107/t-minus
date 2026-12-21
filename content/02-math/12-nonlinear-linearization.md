@@ -84,13 +84,13 @@ type: expression
 level: 2
 vars: {m: [1, 500], g: [1, 20], rho: [0.1, 1.2], Cd: [0.3, 1.5], A: [0.1, 5]}
 prompt: |
-  A body of mass `m`, drag coefficient `Cd` and frontal area `A` falls in air of density `rho`. Its drag is $\tfrac12\rho C_d A v^2$. Write the terminal speed in terms of `m`, `rho`, `Cd`, `A` and the local gravity `g`.
+  A body of mass `m`, drag coefficient `Cd` and frontal area `A` falls in air of density `rho`. Its drag is $\tfrac12\rho C_D A v^2$. Write the terminal speed in terms of `m`, `rho`, `Cd`, `A` and the local gravity `g`.
 answer: sqrt(2 * m * g / (rho * Cd * A))
-answerTex: \sqrt{\dfrac{2mg}{\rho C_d A}}
+answerTex: \sqrt{\dfrac{2mg}{\rho C_D A}}
 solution: |
-  Newton's second law for the falling body is $m\dot v = mg - \tfrac12\rho C_d A v^2$. Divide by $m$ and compare with $\dot v = g - kv^2$, and you can read off $k = \rho C_d A/2m$. Setting $\dot v = 0$ then gives
+  Newton's second law for the falling body is $m\dot v = mg - \tfrac12\rho C_D A v^2$. Divide by $m$ and compare with $\dot v = g - kv^2$, and you can read off $k = \rho C_D A/(2m)$. Setting $\dot v = 0$ then gives
 
-  $$v^* = \sqrt{g/k} = \sqrt{\frac{2mg}{\rho C_d A}}$$
+  $$v^* = \sqrt{g/k} = \sqrt{\frac{2mg}{\rho C_D A}}$$
 ```
 
 ## The slope at the equilibrium
@@ -99,7 +99,7 @@ We know the falling body ends up at $v^*$. How quickly does it get there?
 
 To answer that we need more than the sign of $\dot v$ near $v^*$. We need its size. So let's measure the speed from the equilibrium, writing $v = v^* + \delta$, where $\delta$ is a small deviation. Since $v^*$ is a constant, $\delta$ changes exactly as fast as $v$ does, and $\dot\delta = f(v^* + \delta)$ with $f(v) = g - kv^2$. Now use the first-order [[taylor-series|Taylor expansion]] from the [approximations](lesson:approximations) lesson, $f(a + \delta) \approx f(a) + f'(a)\,\delta$, which replaces a curve near the point $a$ by its tangent line there. Here the point is $v^*$:
 
-$$\dot\delta = f(v^* + \delta) \approx \underbrace{f(v^*)}_{0} + f'(v^*)\,\delta, \qquad f'(v) = -2kv$$
+$$\begin{aligned} \dot\delta &= f(v^* + \delta) \approx \underbrace{f(v^*)}_{0} + f'(v^*)\,\delta \\ f'(v) &= -2kv \end{aligned}$$
 
 The first term is zero, because being zero there is what makes $v^*$ an equilibrium. Only the slope term survives. The figure shows what we've done. Near $v^*$ the curve $f(v)$ has been swapped for its tangent, and the tangent crosses zero at $v^*$ going downhill, so a little above the equilibrium the rate is negative and a little below it's positive. Those are the inward-pointing arrows on the speed axis.
 
@@ -111,11 +111,11 @@ $$\tau = -\frac{1}{f'(v^*)}$$
 
 The slope at the equilibrium tells us two things, then. Its sign decides stability: a negative slope gives a decaying exponential, and a positive one would give $e^{+t/|\tau|}$, a deviation that grows. Its size sets the pace.
 
-Let's try it on a skydiver, for whom $k$ is about $0.0032\,\text{m}^{-1}$:
+Let's try it on a skydiver a few kilometers up, for whom $k$ is about $0.0032\,\text{m}^{-1}$:
 
-$$v^* = \sqrt{9.81/0.0032} = 55.4\,\text{m/s}, \qquad f' = -2(0.0032)(55.4) \approx -0.354\,\text{s}^{-1}, \qquad \tau = 2.8\,\text{s}$$
+$$\begin{aligned} v^* &= \sqrt{9.81/0.0032} = 55.4\,\text{m/s} \\ f'(v^*) &= -2(0.0032)(55.4) \approx -0.354\,\text{s}^{-1} \\ \tau &= -1/f'(v^*) = 2.8\,\text{s} \end{aligned}$$
 
-That's about 200 km/h. If a gust leaves the skydiver 5 m/s off that speed, then 2.8 s later the gap is down to 37% of 5, about 1.8 m/s, and after three time constants, about eight and a half seconds, it's a quarter of a meter per second. A few seconds after a small upset, the speed has forgotten it.
+That's about 200 km/h. If a gust leaves the skydiver 5 m/s off that speed, then $2.8\,\text{s}$ later the gap is down to 37% of 5, about 1.8 m/s, and after three time constants, about eight and a half seconds, it's a quarter of a meter per second. A few seconds after a small upset, the speed has forgotten it.
 
 I said small, and I meant it. The tangent stands in for the curve only near $v^*$, so 2.8 s describes the last part of the approach. Someone who has just left the aircraft, at $v = 0$, is nowhere near the tangent point, and the number isn't to be trusted there.
 
@@ -138,7 +138,7 @@ hints:
 solution: |
   First we need the equilibrium. Setting $\dot v = 0$ gives the terminal speed, $v^* = \sqrt{g/k} = {{vstar:4}}\,\text{m/s}$. Then the slope of $f(v) = g - kv^2$ at that speed, which is $f'(v^*) = -2kv^* = {{fp:4}}\,\text{s}^{-1}$.
 
-  A small deviation obeys $\dot\delta = f'(v^*)\,\delta$, so it decays as $e^{f' t}$, and comparing with $e^{-t/\tau}$ gives $\tau = -1/f'(v^*) = {{tau:3}}\,\text{s}$. (In closed form, $\tau = 1/2kv^* = v^*/2g$, since $kv^{*2} = g$.)
+  A small deviation obeys $\dot\delta = f'(v^*)\,\delta$, so it decays as $e^{f' t}$, and comparing with $e^{-t/\tau}$ gives $\tau = -1/f'(v^*) = {{tau:3}}\,\text{s}$. (In closed form, $\tau = 1/(2kv^*) = v^*/(2g)$, since $kv^{*2} = g$.)
 ```
 
 ## The Jacobian
@@ -167,17 +167,17 @@ Where can it sit still? The first equation needs $x_2 = 0$ and the second needs 
 
 Now the Jacobian, one entry at a time. The first rate is $f_1 = x_2$. It doesn't depend on $x_1$, so the top-left entry is 0, and its slope with respect to $x_2$ is 1. The second rate is $f_2 = -(g/L)\sin x_1$. Its slope with respect to $x_1$ is $-(g/L)\cos x_1$, and it doesn't contain $x_2$ at all. So
 
-$$J = \begin{bmatrix} 0 & 1 \\ -\frac{g}{L}\cos x_1 & 0 \end{bmatrix} \;\Rightarrow\; J_{\text{hang}} = \begin{bmatrix} 0 & 1 \\ -g/L & 0\end{bmatrix},\quad J_{\text{inv}} = \begin{bmatrix} 0 & 1 \\ +g/L & 0\end{bmatrix}$$
+$$\begin{gathered} J = \begin{bmatrix} 0 & 1 \\ -\frac{g}{L}\cos x_1 & 0 \end{bmatrix} \\[4pt] J_{\text{hang}} = \begin{bmatrix} 0 & 1 \\ -g/L & 0\end{bmatrix},\quad J_{\text{inv}} = \begin{bmatrix} 0 & 1 \\ +g/L & 0\end{bmatrix} \end{gathered}$$
 
 The two matrices differ by one sign, and it comes from $\cos 0 = 1$ against $\cos\pi = -1$. That sign is the whole difference between the nail and the palm. To see what it does, find the [[eigenvalue|eigenvalues]] from $\det(J - \lambda I) = 0$. Subtracting $\lambda$ from the diagonal and taking (top-left)(bottom-right) minus (top-right)(bottom-left),
 
-$$(-\lambda)(-\lambda) - (1)\left(-\frac{g}{L}\cos x_1\right) = \lambda^2 + \frac{g}{L}\cos x_1 = 0$$
+$$\begin{aligned} (-\lambda)(-\lambda) - (1)\left(-\frac{g}{L}\cos x_1\right) &= 0 \\ \lambda^2 + \frac{g}{L}\cos x_1 &= 0 \end{aligned}$$
 
 For the hanging pendulum this says $\lambda^2 = -g/L$, so $\lambda = \pm j\sqrt{g/L}$. A purely imaginary pair means an oscillation that neither grows nor dies, at $\omega = \sqrt{g/L}$ radians per second, and that's the small-swing pendulum you already know. For the inverted pendulum $\lambda^2 = +g/L$, so $\lambda = \pm\sqrt{g/L}$, both real, one positive and one negative. One exponential grows and one decays, which is the saddle from the state-space lesson's phase portraits. Nearly every starting state has some of the growing one in it, so nearly every starting state falls away.
 
 ::widget{name="pendulum-linearization"}
 
-Start the dot close to $\theta = 0$ and the dashed curve, which is the linear model, lies right under the true one. Drag the dot out toward $\pm\pi$ and the two come apart. Now switch "Linearize about" to the inverted position and start the dot near it. There the linear model runs off along the unstable direction of the saddle, just as the real pendulum falls away, and the two agree until the nonlinearity takes over and the real pendulum swings on round.
+Start the dot close to $\theta = 0$ and the dashed curve, which is the linear model, lies right under the true one. Drag the dot out toward $\pm\pi$ and the two come apart. Now switch "Linearize about" to the inverted position and start the dot near it. There the linear model runs off along the unstable direction of the saddle, just as the real pendulum falls away, and the two agree until the nonlinearity takes over and the real pendulum swings down through the bottom.
 
 :::note[Operating points and inputs]
 Real systems have inputs as well as states, $\dot{\mathbf{x}} = f(\mathbf{x}, \mathbf{u})$. An [[operating-point]] is a pair $(\mathbf{x}^*, \mathbf{u}^*)$ with $f(\mathbf{x}^*, \mathbf{u}^*) = 0$. It's a steady condition that is being held on purpose, such as a hover, with the engine throttled so that thrust just balances weight. Expand in the state and the input together, writing $\boldsymbol\mu = \mathbf{u} - \mathbf{u}^*$ for the small change in the input, and you get $\dot{\boldsymbol\delta} = A\boldsymbol\delta + B\boldsymbol\mu$, with $A = \partial f/\partial\mathbf{x}$ and $B = \partial f/\partial\mathbf{u}$, both evaluated at the operating point. Control design starts from this form.
@@ -214,7 +214,7 @@ What we did for the pendulum works at any equilibrium. Each eigenvalue $\lambda$
 
 The word "local" is doing real work. The verdict holds near the equilibrium, and the last section asks how near.
 
-The third row needs a word, because our own hanging pendulum sits in it: its eigenvalues are $\pm j\sqrt{g/L}$, with real part exactly zero. A linear model in that position neither grows nor decays, so the terms we threw away, small as they are, get the casting vote. For the frictionless pendulum they change nothing, since energy is conserved and the swinging really does go on forever. Any real pendulum has some friction, though. Add a small drag on the angular rate, $\dot x_2 = -(g/L)\sin x_1 - c\,x_2$, and the bottom-right entry of $J_{\text{hang}}$ becomes $-c$. The determinant is now $(-\lambda)(-c - \lambda) + g/L = \lambda^2 + c\lambda + g/L$, and setting it to zero gives
+The third row needs a word, because our own hanging pendulum sits in it: its eigenvalues are $\pm j\sqrt{g/L}$, with real part exactly zero. A linear model in that position neither grows nor decays, so the terms we threw away, small as they are, get the deciding vote. For the frictionless pendulum they change nothing, since energy is conserved and the swinging really does go on forever. Any real pendulum has some friction, though. Add a small drag on the angular rate, $\dot x_2 = -(g/L)\sin x_1 - c\,x_2$, and the bottom-right entry of $J_{\text{hang}}$ becomes $-c$. The determinant is now $(-\lambda)(-c - \lambda) + g/L = \lambda^2 + c\lambda + g/L$, and setting it to zero gives
 
 $$\lambda = -\frac{c}{2} \pm j\sqrt{\frac{g}{L} - \frac{c^2}{4}}$$
 
@@ -233,7 +233,7 @@ derived:
   nj21: -j21
   wd: sqrt(nj21 - c^2 / 4)
 prompt: |
-  A buckled strut is modeled by $\dot x_1 = x_2,\; \dot x_2 = {{a}}x_1 - {{b}}x_1^3 - {{c}}x_2$. It has an equilibrium at the origin and two others at $x_1 = \pm x^*$. Linearize about $x^*$ and find the angular frequency, in rad/s, of the small damped oscillations there.
+  A buckled strut is modeled by $\dot x_1 = x_2,\; \dot x_2 = ax_1 - bx_1^3 - cx_2$, with time in seconds and $a = {{a}}$, $b = {{b}}$, $c = {{c}}$. It has an equilibrium at the origin and two others at $x_1 = \pm x^*$. Linearize about $x^*$ and find the angular frequency, in rad/s, of the small damped oscillations there.
 answer: wd
 unit: rad/s
 hints:
@@ -242,9 +242,9 @@ hints:
 solution: |
   Start with the equilibria. They need $x_2=0$ and $x_1(a - bx_1^2) = 0$, so besides the origin there's $x^* = \sqrt{a/b} = {{xs:3}}$.
 
-  Now the Jacobian at $x^*$. Its lower-left entry is $a - 3bx^{*2} = {{j21:3}}$ (it's always $-2a$, because $bx^{*2} = a$). With $0$ and $1$ in the top row and $-c$ at the bottom right, the characteristic equation is $\lambda^2 + {{c}}\lambda + {{nj21:3}} = 0$, and the quadratic formula gives
+  Now the Jacobian at $x^*$. Its lower-left entry is $a - 3bx^{*2} = {{j21}}$ (it's always $-2a$, because $bx^{*2} = a$). With $0$ and $1$ in the top row and $-c$ at the bottom right, the characteristic equation is $\lambda^2 + c\lambda + 2a = 0$, and the quadratic formula gives
 
-  $$\lambda = -\frac{ {{c}} }{2} \pm j\sqrt{ {{nj21:3}} - {{c}}^2/4} \quad\Rightarrow\quad \omega_d = {{wd:4}}\,\text{rad/s}$$
+  $$\begin{aligned} \lambda &= -\frac{ {{c}} }{2} \pm j\sqrt{ {{nj21}} - {{c}}^2/4} \\ \omega_d &= {{wd:4}}\,\text{rad/s} \end{aligned}$$
 
   The real part is negative, so both outer equilibria are stable spirals. At the origin the lower-left entry is $J_{21} = +a$, which makes it a saddle. Two stable states with an unstable one between them is why a strut can snap from one buckled shape to the other.
 ```
@@ -267,9 +267,9 @@ The operating point we care about is the broom upright with the hand still, $\va
 
 $$\frac{d}{dt}\begin{bmatrix}\varphi\\ \dot\varphi\end{bmatrix} = \underbrace{\begin{bmatrix} 0 & 1 \\ g/L & 0\end{bmatrix}}_{A}\begin{bmatrix}\varphi\\ \dot\varphi\end{bmatrix} + \underbrace{\begin{bmatrix}0\\ -1/L\end{bmatrix}}_{B}u$$
 
-Look at $A$. It's $J_{\text{inv}}$ again, as it had to be, since this is the inverted pendulum with the angle measured from the top. So with the hand still the eigenvalues are $\pm\sqrt{g/L}$, and the growing mode makes a small tilt swell as $e^{t\sqrt{g/L}}$. Put in $L = 1\,\text{m}$. The time for the tilt to grow by a factor of $e$ is $\sqrt{L/g} = 0.32\,\text{s}$, and to grow tenfold takes $\ln 10 = 2.3$ of those, so once the growing mode has taken over, a tilt of one degree becomes ten degrees in about 0.7 s. (If the broom starts from rest, the decaying mode is mixed in at first and the tilt goes as $\cosh(t\sqrt{g/L})$, which takes nearer 1 s to reach tenfold.) That's how long you've got.
+Look at $A$. It's $J_{\text{inv}}$ again, as it had to be, since this is the inverted pendulum with the angle measured from the top. So with the hand still the eigenvalues are $\pm\sqrt{g/L}$, and the growing mode makes a small tilt swell as $e^{t\sqrt{g/L}}$. Put in $L = 1\,\text{m}$. The time for the tilt to grow by a factor of $e$, which is called the *e-folding time*, is $\sqrt{L/g} = 0.32\,\text{s}$, and to grow tenfold takes $\ln 10 = 2.3$ of those, so once the growing mode has taken over, a tilt of one degree becomes ten degrees in about 0.7 s. (If the broom starts from rest, the decaying mode is mixed in at first and the tilt goes as $\cosh(t\sqrt{g/L})$, which takes nearer 1 s to reach tenfold.) That's how long you've got.
 
-What keeps the broom up is the $B$ term. You watch the tilt and how fast it's changing, and you choose $u$ from what you see, and that's all a feedback controller does. The [Control](lesson:state-feedback) part shows how a choice like that moves the eigenvalues over to the left, where the first row of the table is.
+What keeps the broom up is the $B$ term. You watch the tilt and how fast it's changing, and you choose $u$ from what you see, and that's all a feedback controller does. The [Control](lesson:state-feedback) part shows how a choice like that moves the eigenvalues over to the left, which puts the broom in the first row of the table.
 
 :::think
 Is a long broom easier or harder to balance than a short one? Use the growth rate $\sqrt{g/L}$ to decide.
@@ -339,6 +339,7 @@ derived:
   sr: sin(r)
   err: 100 * (r - sr) / sr
   rule: r^2 / 6
+  rulep: 100 * rule
 prompt: |
   The linear model replaces $\sin\theta$ by $\theta$. At $\theta = {{th}}^\circ$, how large is the error $\theta - \sin\theta$ as a percentage of the true value $\sin\theta$? Work it out exactly, without the $\theta^2/6$ estimate.
 answer: err
@@ -346,14 +347,14 @@ unit: "%"
 solution: |
   The approximation needs the angle in radians, so convert first: $\theta = {{r:4}}\,\text{rad}$. The true value is $\sin\theta = {{sr:4}}$, and the error as a fraction of it is
   $$\frac{\theta - \sin\theta}{\sin\theta} = {{err:3}}\,\%$$
-  For comparison, the rule of thumb gives $\theta^2/6 = {{rule:3}}$ as a fraction.
+  For comparison, the rule of thumb gives $\theta^2/6 = {{rule:3}}$, or ${{rulep:3}}\,\%$.
 ```
 
 Being a few percent off is the mild way to go wrong. The ways that hurt are the ones where the linear model leaves out something the real system does, and there are four worth knowing.
 
 1. **The motion gets big.** The linear model of the inverted pendulum says any tilt grows exponentially forever. The real one falls half a turn to the hanging position, a tilt of $\varphi = \pi$, and swings through that stable equilibrium.
 2. **Something saturates.** An engine gimbal can tilt only a few degrees, say $\pm 8^\circ$. A controller designed on the linear model assumes it can have as much $u$ as it asks for. A vehicle that has tilted further than the gimbal can correct is lost, though the linear model still says it can be recovered.
-3. **Behavior that linear systems don't have.** Several equilibria at once (the pendulum has two, hanging and upright), oscillations that settle to a fixed amplitude of their own, which are called limit cycles, and chaos never occur in a linear system. A linearization can't show them to you.
+3. **Behavior that linear systems don't have.** Several separate equilibria at once (the pendulum has two, hanging and upright), oscillations that settle to a fixed amplitude of their own, which are called limit cycles, and chaos never occur in a linear system. A linearization can't show them to you.
 4. **The operating point moves.** A rocket's mass, speed and dynamic pressure change by an order of magnitude during the ascent, so any one linear model is good only for a short stretch of the flight.
 
 :::rule[Practice]

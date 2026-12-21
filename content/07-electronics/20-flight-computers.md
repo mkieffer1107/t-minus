@@ -67,7 +67,7 @@ So the loop is busy for 1.5 ms out of every 5, which is 30% of the processor. Th
 Now the SD card. A 20 ms stall is four whole ticks. For those four ticks the controller isn't running, so the servos just hold the last command they were given, and from the control loop's point of view that's 20 ms of extra delay arriving without warning. Afterward the loop is running late, or it has skipped samples. A faster processor wouldn't help, because the processor isn't what's slow. What helps is moving the card out of the loop. The fast loop copies its log record into a RAM buffer, which takes microseconds, and a low-priority task drains the buffer to the card whenever there's time to spare.
 :::
 
-Suppose that in spite of all this the loop hangs anyway. A bug nobody found sends it round a `while` forever, and the rocket is now flying with a frozen computer. The last line of defense against that is a [[watchdog-timer]]. It's a separate hardware timer that counts down on its own, and if it ever reaches zero it resets the processor. The software's job is to keep restarting it before it gets there, which is called kicking the watchdog.
+Suppose that in spite of all this the loop hangs anyway. A bug nobody found sends it around a `while` forever, and the rocket is now flying with a frozen computer. The last line of defense against that is a [[watchdog-timer]]. It's a separate hardware timer that counts down on its own, and if it ever reaches zero it resets the processor. The software's job is to keep restarting it before it gets there, which is called kicking the watchdog.
 
 Where you put the kick matters. It goes at the end of the main loop, after every task has run, so that if any task hangs the kicks stop. (Put it in a timer interrupt and it'll go on happily kicking while the main loop is dead.) What the watchdog buys is that a computer frozen for good becomes a computer that has a short reset. But think about what the software sees when it comes back up. It looks exactly like power-on, sitting on the pad. That's no good at 300 m and climbing, so the reset only helps if the software can find out which flight phase it was in, and that means the phase has to be kept somewhere that survives a reset.
 
@@ -80,6 +80,7 @@ params:
   tex: {range: [0.2, 1.8], step: 0.1}
 derived:
   T: 1000 / f
+  Ts: 1 / f
   u: 100 * f * tex / 1000
 require: u < 95
 prompts:
@@ -90,20 +91,20 @@ prompts:
 answer: u
 unit: "%"
 solution: |
-  The loop gets one tick to do its work in, so first find how long a tick is. At ${{f}}\,\text{Hz}$ it's $T = 1/{{f}}\,\text{Hz} = {{T:3}}\,\text{ms}$. The loop fills ${{tex}}\,\text{ms}$ of that, so the fraction of the processor it uses is
+  The loop gets one tick to do its work in, so first find how long a tick is. At ${{f}}\,\text{Hz}$ it's $T = 1/({{f}}\,\text{Hz}) = {{Ts}}\,\text{s} = {{T}}\,\text{ms}$. The loop fills ${{tex}}\,\text{ms}$ of that, so the fraction of the processor it uses is
 
-  $$U = \frac{ {{tex}} }{ {{T:3}} } = {{u:3}}\,\%$$
+  $$U = \frac{ {{tex}} }{ {{T}} } = {{u:3}}\,\%$$
 
   Designers keep the worst case well below 100%, so that interrupts, slower tasks and next year's features still fit.
 ```
 
 ## Flight phases as a state machine
 
-The loop does the same four things on every tick, but what it should decide depends on where in the flight it is. On the pad the computer waits, with every igniter channel safe. In boost it steers. Near apogee it fires a parachute charge. You could write that as a tangle of `if` statements and flags, and people do, and it's where the bugs live.
+The loop does the same four things on every tick, but what it should decide depends on where in the flight it is. On the pad the computer waits, with every igniter channel safe. In boost it steers. Near apogee it fires the charge that throws out a small first parachute, the *drogue*, and lower down it fires another for the big one, the *main*. You could write that as a tangle of `if` statements and flags, and people do, and it's where the bugs live.
 
 The clean way to organize it is a [[state-machine]]. You write down a fixed list of states, and the computer is always in exactly one of them. Each state has its own behavior. And for each state there's an explicit condition, called a *guard*, that has to hold before the computer moves on to the next one.
 
-::figure[A model-rocket flight computer as a state machine. Each guard needs more than one piece of evidence, held for some time.]{src="figures/e6-flight-states.svg" alt="A model rocket flight computer as a state machine: pad, boost, coast, apogee, descent, landed. Each arrow carries a guard, the condition that must hold to move on."}
+::figure[A model-rocket flight computer as a state machine. The two guards that matter most, liftoff and apogee, each need two pieces of evidence, held for some time.]{src="figures/e6-flight-states.svg" alt="A model rocket flight computer as a state machine: pad, boost, coast, apogee, descent, landed. Each arrow carries a guard, the condition that must hold to move on."}
 
 Notice that the arrows only go one way. That's forced on us by the hardware, because the transitions are *irreversible*: you can't un-fire a parachute charge. So all the care goes into the guards, and each one has to be hard to satisfy by accident. Let's see how hard that is by trying to write one.
 
@@ -125,9 +126,9 @@ How much does persistence buy? Let's put numbers on it. Say noise pushes any one
 
 If the samples are independent, their chances multiply. Two in a row has probability $p \times p$, three in a row $p^3$, and $N$ in a row
 
-$$p^N = 0.05^5 \approx 3 \times 10^{-7}$$
+$$p^N = 0.05^5 \approx 3.1 \times 10^{-7}$$
 
-At 100 samples a second that's $3 \times 10^{-5}$ false triggers per second, or one every 32,000 seconds or so, which is about nine hours. We went from five times a second to once in nine hours on the pad, and all it cost was a delay of five samples, 50 ms.
+At 100 samples a second that's $3.1 \times 10^{-5}$ false triggers per second, or one every 32,000 seconds or so, which is about nine hours. We went from five times a second to once in nine hours on the pad, and all it cost was a delay of five samples, 50 ms.
 
 ```problem
 id: false-trigger
@@ -150,11 +151,11 @@ hints:
 solution: |
   Think of each sample as the start of a run of ${{N}}$. The samples are independent, so their chances multiply, and the whole run lies over the threshold with probability
 
-  $$p^N = {{p}}^{ {{N}} } = {{pN:3}}$$
+  $$p^N = {{p}}^{ {{N}} } = {{pN}}$$
 
-  Now count how many chances there are. The detector takes ${{f}}$ samples a second for ${{hrs}}\,\text{h}$, so the wait on the pad contains $M = {{f}} \times 3600 \times {{hrs}} = {{M}}$ samples, and the expected number of false detections is
+  Now count how many chances there are. The detector takes ${{f}}$ samples a second for ${{hrs}}\,\text{h}$, so the wait on the pad contains $M = {{f}} \times 3{,}600 \times {{hrs}} = {{M}}$ samples, and the expected number of false detections is
 
-  $$M\,p^N = {{M}} \times {{pN:3}} = {{ex:3}}$$
+  $$M\,p^N = {{M}} \times {{pN}} = {{ex:3}}$$
 
   I should say that assuming independence is optimistic. Vibration and a knocked rail produce *correlated* runs of high readings, where one high sample makes the next one more likely. That's why the guard also asks for a second, physically different piece of evidence, the barometer showing a climb.
 ```
@@ -237,7 +238,7 @@ I slipped the word "independently" into that calculation, and it's the assumptio
 
 Space adds a kind of failure in which nothing is broken at all. A single energetic particle goes through a chip and leaves a trail of electric charge behind it in the silicon. If the trail crosses a memory cell, it can be enough charge to flip the bit stored there. That's called a [[single-event-upset]]. The chip is undamaged and will store the next value perfectly well, but the value it's holding now is wrong, and nothing has announced the fact.
 
-Upsets are the mild case. In a latch-up, the particle switches on a short circuit inside the chip that stays on until the power is removed. And over years in orbit the accumulated dose slowly degrades the transistors themselves. [The space environment](lesson:space-environment) covers where the particles come from. Here I want to go through what the electronics does about them, and most of it you've already seen.
+Upsets are the mild case. In a latch-up, the particle switches on a short circuit inside the chip that stays on until the power is removed. And over years in orbit the accumulated dose slowly degrades the transistors themselves. [The space environment](lesson:space-environment) covers where the particles come from. Here I want to go through what the electronics do about them, and most of it you've already seen.
 
 For memory, the answer is error correction. The memory stores a few extra check bits with every word, enough to find and fix any single wrong bit each time the word is read. That leaves one hole. A word that nobody reads for a long time could collect a second upset, and two wrong bits are more than the code can fix. So the memory is *scrubbed*: a background task reads every word and writes it back, regularly, so that errors get corrected before they can pile up.
 
@@ -258,7 +259,7 @@ derived:
   bits: B * 1000000
   ex: bits * lam * d
 prompt: |
-  A flight computer has ${{B}}\,\text{Mbit}$ of memory. Assume that each bit suffers ${{lam}}$ upsets per day in its orbit (the real rate depends strongly on the part and the orbit). How many upsets should we expect in ${{d}}$ days?
+  A flight computer has ${{B}}\,\text{Mbit}$ of memory (count a megabit as $10^6$ bits). Assume that each bit suffers ${{lam}}$ upsets per day in its orbit (the real rate depends strongly on the part and the orbit). How many upsets should we expect in ${{d}}$ days?
 answer: ex
 solution: |
   Every bit has the same small chance of being hit each day, so the expected number of upsets is the number of bits, times the rate per bit per day, times the number of days. ${{B}}\,\text{Mbit}$ is ${{bits}}$ bits, so
@@ -292,9 +293,9 @@ solution: |
 
   $${{N}} \times 16 \times 1.25 = {{bpf}}\,\text{bits}$$
 
-  The link carries ${{R}}\,\text{kbit/s}$, which is ${{R}} \times 1000$ bits every second, so dividing by the size of a set tells us how many sets get through each second:
+  The link carries ${{R}}\,\text{kbit/s}$, which is ${{R}} \times 1{,}000$ bits every second, so dividing by the size of a set tells us how many sets get through each second:
 
-  $$f = \frac{ {{R}} \times 1000 }{ {{bpf}} } = {{f:3}}\ \text{sets per second}$$
+  $$f = \frac{ {{R}} \times 1{,}000 }{ {{bpf}} } = {{f:3}}\ \text{sets per second}$$
 
   If it's a 200 Hz attitude loop we care about, that isn't enough to send every sample, so the data are decimated. The state machine and the faults go in every frame, and the high-rate channels go at a fraction of their rate.
 ```
@@ -307,17 +308,17 @@ To *fail safe* is to choose, ahead of time, what a failure is going to do. Somet
 
 Take an igniter channel, the circuit that fires a parachute charge or lights a motor. It can fail in two ways: it can fire when it shouldn't, or not fire when it should. The first is the one that hurts people, so that's the one we design against first, and the requirement is strict: *no single failure can fire it*. The drawing shows how that's done. The firing current has to pass through three switches in series, and each one is controlled by something different.
 
-::figure[An igniter channel that fails safe. Firing current reaches the igniter (in color) only if the arming switch, the high-side switch and the low-side switch are all closed; each is opened by a different thing, and the switch gates are pulled down so they stay off through reset.]{src="figures/flight-computers-igniter.svg" alt="Circuit loop: firing battery, a physical arming switch shown open, a high-side MOSFET driven by microcontroller pin 1, the igniter, and a low-side MOSFET driven by pin 2 back to ground; both gates are pulled down by resistors."}
+::figure[An igniter channel that fails safe. Firing current reaches the igniter (in color) only if the arming switch, the high-side switch and the low-side switch are all closed; each is controlled by a different thing, and the lines that drive the two MOSFETs are pulled down so they stay off through reset.]{src="figures/flight-computers-igniter.svg" alt="Circuit loop: firing battery, a physical arming switch shown open, a high-side MOSFET driven by microcontroller pin 1, the igniter, and a low-side MOSFET driven by pin 2 back to ground; the lines from both pins are pulled down by resistors."}
 
-Let's go round the loop. Two of the switches are MOSFETs, typically one on the high side of the igniter and one on the low side, and they're driven by different signals. The reason for two is the way MOSFETs die, which is often as a short circuit, permanently on. With one switch, that fires the igniter. With two in series, a shorted MOSFET leaves the other one still open and nothing happens.
+Let's go around the loop. Two of the switches are MOSFETs, typically one on the high side of the igniter and one on the low side, and they're driven by different signals. The reason for two is the way MOSFETs die, which is often as a short circuit, permanently on. With one switch, that fires the igniter. With two in series, a shorted MOSFET leaves the other one still open and nothing happens.
 
 The third switch is a physical one, the arming switch. Until someone deliberately arms the vehicle it removes the firing supply altogether, so no fault in the electronics can fire anything, because there's nothing to fire it with. Often a short across the igniter is kept in place until then as well.
 
-Then there's the question of what the switches do when nobody is driving them. During reset, brown-out and boot, the microcontroller's pins aren't under the software's control, and a gate left floating can drift on. So each gate has a pull-down resistor that holds its switch off until the pin actively drives it. The defaults are safe. Once the software is running, it arms the channel only in the right state, such as after liftoff has been confirmed, so the state machine is one more interlock.
+Then there's the question of what the switches do when nobody is driving them. During reset, brown-out and boot, the microcontroller's pins aren't under the software's control, and a gate left floating can drift on. So the line from each pin has a pull-down resistor, which holds its switch off until the pin actively drives it. The defaults are safe. Once the software is running, it arms the channel only in the right state, such as after liftoff has been confirmed, so the state machine is one more interlock.
 
 Last, the computer needs to check that an igniter is actually connected, and the only way to check is to pass a current through it. So the test current is limited: the continuity check stays far below the igniter's no-fire current, the largest current it's rated to carry without going off.
 
-That leaves the opposite failure, not firing when it must. It's tempting to deal with it by loosening something, one switch in place of two, and that's exactly what isn't done. Failure to fire is handled by redundancy, never by weakening the safety. On dual-deployment rockets it's common practice to fly two independent altimeters, each with its own battery and its own igniter.
+That leaves the opposite failure, not firing when it must. It's tempting to deal with it by loosening something, one switch in place of two, and that's exactly what isn't done. Failure to fire is handled by redundancy, never by weakening the safety. On large hobby rockets it's common practice to fly two independent altimeters, each with its own battery and its own igniter.
 
 ```problem
 id: fail-safe-igniter
@@ -327,13 +328,13 @@ prompt: |
   Design, at block-diagram level, the igniter channel that fires a model rocket's drogue parachute charge. Explain how the design prevents an inadvertent firing on the pad, and how it still makes sure the parachute comes out if something fails.
 rubric:
   - Two independent series switches (e.g. high-side and low-side), so no single shorted transistor or stuck pin can fire the channel
-  - An arming interlock (physical switch or key) that removes the firing supply on the pad, with gates pulled off by default through reset and brown-out
+  - An arming interlock (physical switch or key) that removes the firing supply until the rocket is deliberately armed, with gates pulled off by default through reset and brown-out
   - Software that only enables firing in the right state (after liftoff and coast are confirmed) with a guarded apogee transition and a backup timer
   - Redundancy against failure to fire, e.g. a second independent altimeter, battery and igniter; a continuity check far below the no-fire current
 solution: |
   There are two failures to design against, and I'd take them one at a time.
 
-  The first is firing early. The firing current passes through two switches in series, a high-side and a low-side MOSFET, driven from different microcontroller pins, so one shorted transistor or one stuck pin can't fire the channel. Each gate is held off by a pull-down resistor, so both switches stay off through reset, brown-out and boot. A physical arming switch in the firing-battery lead keeps the channel dead on the pad, and it's closed only once the rocket is on the rail and people have stepped back. In software, the channel is enabled only after the state machine has seen liftoff (acceleration *and* climbing altitude, held for a while) and reached COAST, and the fire command requires the guarded apogee transition. A continuity check, with a current of the order of a milliamp through a resistor, confirms that the igniter is connected without coming anywhere near its no-fire current.
+  The first is firing early. The firing current passes through two switches in series, a high-side and a low-side MOSFET, driven from different microcontroller pins, so one shorted transistor or one stuck pin can't fire the channel. A pull-down resistor on the line from each pin holds both switches off through reset, brown-out and boot. A physical arming switch in the firing-battery lead keeps the channel dead while the rocket is being handled, and it's closed only once the rocket is on the rail and everyone else has stepped back. In software, the channel is enabled only after the state machine has seen liftoff (acceleration *and* climbing altitude, held for a while) and reached COAST, and the fire command requires the guarded apogee transition. A continuity check, with a current of the order of a milliamp through a resistor, confirms that the igniter is connected without coming anywhere near its no-fire current.
 
   The second is not firing at all. A backup timer fires the charge shortly after the latest plausible apogee if the guard never triggers. For real protection against a hardware failure, a second independent altimeter with its own battery and igniter fires a redundant charge a second or two later.
 

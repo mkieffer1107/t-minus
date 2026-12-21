@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
-  <title>Two feed systems side by side. Left, pressure-fed: a helium bottle and regulator press on thick-walled fuel and oxidizer tanks at about 25 bar, which push the liquids through valves into a chamber at under 20 bar. Right, pump-fed: thin-walled tanks at about 3 bar feed two pumps on one shaft with a turbine between them, and the pumps raise the liquids to 100 to 300 bar for the chamber.</title>
+  <title>Two feed systems side by side. Left, pressure-fed: a helium bottle and regulator press on thick-walled fuel and oxidizer tanks at about 25 bar, which push the liquids through valves into a chamber at under 20 bar. Right, pump-fed: thin-walled tanks at about 3 bar feed two pumps on one shaft with a turbine between them, and the pumps raise the liquids to more than the 100 to 300 bar of the chamber.</title>
   <defs>
     <marker id="ah-feed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
   </defs>
@@ -70,7 +70,7 @@
   <polyline points="590,298 590,334 530,334" class="ink c1"/>
 
   <path d="M490,318 L530,318 L530,348 L520,362 L536,404 L484,404 L500,362 L490,348 Z" class="tone1 ink"/>
-  <text x="546" y="368" class="t1">pump outlets and</text>
-  <text x="546" y="382" class="t1">chamber, 100 to</text>
-  <text x="546" y="396" class="t1">300 bar</text>
+  <text x="546" y="368" class="t1">chamber, 100 to</text>
+  <text x="546" y="382" class="t1">300 bar; pump</text>
+  <text x="546" y="396" class="t1">outlets higher</text>
 </svg>

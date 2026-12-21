@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
-  <title>A row of eight antenna elements, a distance d apart, each fed through a phase shifter. Each element lags its left-hand neighbor by the same phase step beta, so its wavelet, drawn as an arc, has traveled a little less far. The wavelets touch a common straight wavefront that is tilted, so the beam leaves at an angle theta_0 from broadside, the direction straight out of the array. Between neighbors the wavefront is set back by d sin theta_0, which is what the phase step makes up.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350">
+  <title>A row of eight antenna elements, a distance d apart, each fed through a phase shifter. Each element lags its left-hand neighbor by the same phase step beta, so its wavelet, drawn as an arc, has traveled a little less far. The wavelets touch a common straight wavefront that is tilted, so the beam leaves at the steering angle from broadside, the direction straight out of the array. Between neighbors the wavefront is set back by d times the sine of that angle, which is what the phase step makes up.</title>
   <defs>
     <marker id="apa-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
     <marker id="apa-ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>

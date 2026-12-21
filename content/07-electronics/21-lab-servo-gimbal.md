@@ -44,7 +44,7 @@ Thrust, lever arm and inertia only ever turn up together here, so let's call the
 
 $$\ddot\theta = \mu_c\,\delta, \qquad \mu_c = 10\,\text{s}^{-2}\ \text{per radian}$$
 
-Both $\delta$ and $\theta$ are angles, so you can read it in degrees just as well: a degree of gimbal gives ten degrees per second squared. And $\mu_c$ is what the control lessons call the test rocket's control effectiveness, so the gains designed there carry straight over. And notice that nothing else is in the equation. The rocket is hovering in still air, so nothing pulls it back upright: tip it and it stays tipped, start it turning and it keeps turning.
+Both $\delta$ and $\theta$ are angles, so you can read it in degrees just as well: a degree of gimbal gives ten degrees per second squared. And $\mu_c$ is what the control lessons call the test rocket's control effectiveness, so the gains designed there carry straight over. And notice that nothing else is in the equation. The rocket isn't moving through the air, so nothing pulls it back upright: tip it and it stays tipped, start it turning and it keeps turning.
 
 The flight computer runs its loop at a fixed rate $f_s$. Every $T = 1/f_s$ seconds it reads the tilt $\theta$ and the gyro's rate $\dot\theta$, and it commands a gimbal angle
 
@@ -58,7 +58,7 @@ On the bench, the rocket lives in software on the Arduino, and everything else i
 
 ::figure[The bench rig as a loop (in color). The IMU on the servo horn reports the angle the gimbal really reached; the Arduino turns it into the simulated rocket's motion and a new command; the servo moves the horn; and the IMU sees the result on the next tick.]{src="figures/lab-servo-gimbal-loop.svg" alt="A servo with an IMU taped to its horn, wired over I²C to an Arduino containing three blocks in a loop: complementary filter giving the gimbal angle, simulated rocket, and PD law; the command returns as a pulse on pin 9 to the servo, which has its own supply."}
 
-Testing real hardware against a simulated vehicle like this is called [[hardware-in-the-loop]] testing, and it's how real actuators are qualified before they fly. Here it means that the servo's real lag, slew limit and dead band, and the loop's real timing, are all in the loop, whether or not our model knows about them. A real vehicle would need a source of thrust, such as a fan on the gimbal, which is beyond the kit and has hazards of its own.
+Testing real hardware against a simulated vehicle like this is called [[hardware-in-the-loop]] testing, and it's how real actuators are tested before they fly. Here it means that the servo's real lag, slew limit and dead band, and the loop's real timing, are all in the loop, whether or not our model knows about them. A real vehicle would need a source of thrust, such as a fan on the gimbal, which is beyond the kit and has hazards of its own.
 
 ::::step[Meet the rig and wire it]
 Nothing can be tuned until the loop exists. In the simulator that only means taking a first look at it. On the bench it means the wiring.
@@ -70,14 +70,14 @@ The rig starts with $K_p = 0.9$, $K_d = 0$ and a 50 Hz loop. Press **Replay** an
 :::
 
 :::bench[Build it]
-You'll need an Arduino Uno or Nano (or any Arduino-class board), the MPU-6050-class IMU breakout from [the IMU lab](lesson:lab-imu), a micro servo (SG90 or MG90S class), a separate 4.8–6 V supply for the servo (four NiMH AA cells, or a 5 V supply rated for at least 1 A), a 470–1,000 µF electrolytic capacitor rated for 10 V or more, jumper wires and some double-sided foam tape. Wire them up like this.
+You'll need an Arduino Uno or Nano (or any Arduino-class board), the MPU-6050-class IMU breakout from [the IMU lab](lesson:lab-imu), a micro servo (SG90 or MG90S class), a separate 4.8–6 V supply for the servo (four NiMH AA cells, or a 5 V supply rated for at least 1 A), a 470–1,000 µF electrolytic capacitor rated for 10 V or more, jumper wires and some double-sided foam tape. Wire them up like this, with the servo supply switched off or its cells out.
 
 - Servo: the brown or black wire to **servo supply −**, red to **servo supply +**, and the signal wire, which is orange, yellow or white, to Arduino **pin 9**.
 - Join **servo supply −** to Arduino **GND**. The pulse on pin 9 is a voltage, and a voltage only means something measured from a reference, so the two circuits have to share one common ground.
 - Put the capacitor across the servo supply right at the servo's connector, with its striped (−) leg to ground. It feeds the servo's bursts of current from close by.
 - IMU: VCC to **5V** (most GY-521-style boards have their own 3.3 V regulator, but some breakouts are 3.3 V only, so check yours), GND to **GND**, SDA to **A4** and SCL to **A5** on an Uno or Nano (other boards put them elsewhere, so check the pinout).
 
-Clamp or tape the servo down with its shaft horizontal, so that the horn swings in a vertical plane and its angle is a tilt the accelerometer can see. Tape the IMU flat on the horn, chip up, as close to the shaft as it'll go. The farther out it sits, the more the swinging horn accelerates it, and as we found in the IMU lab, the accelerometer takes any acceleration it feels for tilt. Line its $x$ axis (the arrow printed on the breakout) up along the shaft, because the code below reads tilt about $x$. With the servo centered, the horn should be horizontal.
+Clamp or tape the servo down with its shaft horizontal, so that the horn swings in a vertical plane and its angle is a tilt the accelerometer can see. Tape the IMU on top of the horn as in the drawing, with the board level and the chip up, as close to the shaft as it'll go. The farther out it sits, the more the swinging horn accelerates it, and as we found in the IMU lab, the accelerometer takes any acceleration it feels for tilt. Line its $x$ axis (the arrow printed on the breakout) up along the shaft, because the code below reads tilt about $x$. With the servo centered, the horn should be horizontal.
 
 Before you connect anything to the servo supply, measure it with the multimeter, unloaded. Expect about 5.2–5.6 V from four charged NiMH cells, or 5.0–5.2 V from a 5 V supply.
 
@@ -105,6 +105,7 @@ params:
 derived:
   rate: 60 / spec
   tms: 1000 * span / rate
+  ts: span / rate
 prompts:
   - |
     A servo is specified at ${{spec}}\,\text{s}$ per $60^\circ$ with no load. How long, in milliseconds, does it take to swing through ${{span}}^\circ$ at that rate?
@@ -115,7 +116,7 @@ unit: ms
 solution: |
   The datasheet gives the speed as the time to turn $60^\circ$, so first turn that into a rate. Sixty degrees in ${{spec}}$ seconds is $60^\circ / {{spec}}\,\text{s} = {{rate:3}}^\circ/\text{s}$. The time for our move is then the angle divided by the rate:
 
-  $$t = \frac{ {{span}}^\circ }{ {{rate:3}}^\circ/\text{s} } = {{tms:3}}\,\text{ms}$$
+  $$t = \frac{ {{span}}^\circ }{ {{rate:3}}^\circ/\text{s} } = {{ts:3}}\,\text{s} = {{tms:3}}\,\text{ms}$$
 
   That's with no load, at the voltage on the datasheet. Under load, and on a lower supply voltage, the servo will be slower, which is why we measure it.
 ```
@@ -137,7 +138,7 @@ abs: 2
 solution: |
   Between the two commands the pulse changed by $1{,}700 - 1{,}300 = 400\,\mu\text{s}$ and the horn turned ${{dang}}^\circ$, so each degree takes $400\,\mu\text{s} / {{dang}}^\circ = {{usdeg:3}}\,\mu\text{s}$. The map is centered at 1,500 µs, so to go ${{want}}^\circ$ toward the 1,700 µs side we add ${{want}}$ degrees' worth of pulse to the center value:
 
-  $$t_p = 1500 + {{want}} \times {{usdeg:3}} = {{pulse:4}}\,\mu\text{s}$$
+  $$t_p = 1{,}500 + {{want}} \times \frac{400}{ {{dang}} } = {{pulse:4}}\,\mu\text{s}$$
 
   The figure per degree, ${{usdeg:3}}\,\mu\text{s}$, is `US_PER_DEG` in the bench code, and its sign matters as much as its size. If a longer pulse turns the horn the way the IMU calls negative, the constant has to be negative, or the loop will push the wrong way.
 ```
@@ -156,8 +157,8 @@ Every one of those milliseconds of lag is phase lag inside the control loop, and
 :::bench[Build it]
 Write a short test sketch from the IMU lab's reading code and the Servo library, and make three measurements.
 
-1. For the calibration, command `servo.writeMicroseconds(1300)`, wait a second for the horn to settle, and record the accelerometer tilt of the horn. For an IMU whose x axis lies along the shaft that's $\text{atan2}(a_y, a_z)$, because turning about $x$ moves gravity between the $y$ and $z$ axes. Do the same at 1700. Then divide 400 µs by the change in angle to get microseconds per degree, *with its sign*.
-2. For the slew rate, first set the gyro to its ±1000°/s range (register `0x1B` ← `0x10` on an MPU-6050, which gives 32.8 counts per °/s; check your part's register map). The default ±250°/s range would clip, since a servo going flat out can turn faster than that. Then log the gyro rate about the shaft as fast as you can while commanding a jump from 1000 to 2000 µs. The flat top of the rate trace, where the servo is going as fast as it can, is the slew rate. Expect a few hundred °/s for a micro servo.
+1. For the calibration, command `servo.writeMicroseconds(1300)`, wait a second for the horn to settle, and record the accelerometer tilt of the horn. For an IMU whose x axis lies along the shaft that's $\text{atan2}(a_y, a_z)$, because turning about $x$ moves gravity between the $y$ and $z$ axes. Do the same at 1,700. Then divide 400 µs by the change in angle to get microseconds per degree, *with its sign*.
+2. For the slew rate, first set the gyro to its ±1,000°/s range (register `0x1B` ← `0x10` on an MPU-6050, which gives 32.8 counts per °/s; check your part's register map). The default ±250°/s range would clip, since a servo going flat out can turn faster than that. Then log the gyro rate about the shaft as fast as you can while commanding a jump from 1,000 to 2,000 µs. The flat top of the rate trace, where the servo is going as fast as it can, is the slew rate. Expect a few hundred °/s for a micro servo.
 3. For the dead band, step the pulse away from center 2 µs at a time, and note the smallest change that makes the horn move.
 
 ::measure{id="us-per-deg" label="Calibration (signed)" unit="µs/°"}
@@ -168,7 +169,7 @@ Write a short test sketch from the IMU lab's reading code and the Servo library,
 :::
 ::::
 
-There's one more piece of the bench loop to look at before we close it. The horn's angle comes from the IMU, and as the IMU lab showed, its accelerometer alone jitters and its gyro alone drifts. So the bench code blends the two with a [[complementary-filter]], which [estimation](lesson:estimation-filters) will treat in full:
+There's one more piece of the bench loop to look at before we close it. The horn's angle comes from the IMU, and as the IMU lab showed, its accelerometer alone jitters and its gyro alone drifts. So the bench code blends the two with a [[complementary-filter]], which [estimation](lesson:estimation-filters) will treat in full. Here $\hat\theta$ is the estimate of the horn's angle, not of the rocket's tilt:
 
 $$\hat\theta_k = \beta\big(\hat\theta_{k-1} + \omega_k T\big) + (1-\beta)\,\theta_{\text{acc},k}$$
 
@@ -200,7 +201,7 @@ hint: For $\beta$ close to 1, the time constant is $\tau \approx T/(1-\beta)$.
 solution: |
   The sample period is $T = 1/{{f}}\,\text{s}$. Turn $\tau \approx T/(1 - \beta)$ around: multiply both sides by $1 - \beta$ and divide by $\tau$, which gives $1 - \beta = T/\tau$, so
 
-  $$\beta = 1 - \frac{T}{\tau} = 1 - \frac{ {{T:3}} }{ {{tau}} } = {{beta:4}}$$
+  $$\beta = 1 - \frac{T}{\tau} = 1 - \frac{ {{T}} }{ {{tau}} } = {{beta}}$$
 
   Notice that the sample period is in there. A filter tuned at one rate is wrong at another: if the loop rate changes and $\beta$ doesn't, the time constant changes instead.
 ```
@@ -309,7 +310,9 @@ Keep $K_d = 0$ and try $K_p$ = 0.5, then 0.9, then 2. You might expect a low gai
 :::
 
 :::bench[Build it]
-Upload the sketch with `KP = 0.9, KD = 0.0` and your calibration, and open the Serial Plotter. When the command steps to 5°, the simulated rocket swings, the servo swings with it, and the swings grow until the rocket "falls" (|θ| > 45°) and the servo centers. Send `r` to reset it.
+Upload the sketch with `KP = 0.9, KD = 0.0` and your calibration, open the Serial Monitor at 115,200 baud, and watch the horn. When the command steps to 5°, the simulated rocket swings, the servo swings with it, and the swings grow until the rocket "falls" (|θ| > 45°) and the servo centers. The less your servo lags, the more slowly they grow, so give it a minute, and if they hardly grow at all, try `KP = 3`. Send `r` to reset the rocket.
+
+To see the tilt itself, copy the log into a spreadsheet and plot its third column against its first. (In recent versions of the Arduino software, the Serial Monitor has a button that copies all of it.) The Serial Plotter won't show it well. It scales itself to the largest number it's sent, which here is the loop time, a thousand or two, and next to that the tilt looks flat.
 
 Then measure the control rate rather than taking the code's word for it. Put the multimeter on its frequency (Hz) range between pin 13 and GND. The pin toggles once per control update, so one full cycle of its square wave takes two updates, and the meter reads half the control rate. Read the loop time as well, which is the last column of the log.
 
@@ -328,7 +331,7 @@ On paper, P control of the plant $\mu_c/s^2$ puts the closed-loop poles at $\pm 
 
 Because every lag in the loop makes the engine's push arrive late: the servo's 40 ms response, half a sample of hold, any latency we've added. The gimbal is always answering where the rocket was a moment ago.
 
-Follow one swing. The push that slows the rocket is proportional to its tilt, so it ought to be strongest at the far end of the swing. Delayed, it's still building after the rocket has turned around, so for part of every cycle it pushes the rocket the way it's already going, like pushing a child's swing slightly after the top. A push that lags the swing does positive work on it in each cycle, so energy goes in and the amplitude grows.
+Follow one swing. The push that slows the rocket is proportional to its tilt, so it ought to be strongest at the far end of the swing. Delayed, it's still building after the rocket has turned around, so it pushes harder on the way back, where it speeds the rocket up, than on the way out, where it slows it down, like pushing a child's swing slightly after the top. A push that lags the swing does positive work on it in each cycle, so energy goes in and the amplitude grows.
 
 In loop terms, the plant $\mu_c/s^2$ contributes exactly $-180^\circ$ of phase, $-90^\circ$ for each integrator, and P adds nothing. So any lag at all pushes the total past $-180^\circ$ at [[crossover-frequency|crossover]], and the phase margin is negative. Only derivative action, which leads, can buy the margin back.
 :::
@@ -403,7 +406,7 @@ solution: |
 
   $$\sqrt{1 - {{z}}^2} = {{r:3}}, \qquad M_p = e^{-\pi \times {{z}} / {{r:3}} } = {{frac:3}} = {{os:3}}\,\%$$
 
-  The rig won't match this exactly, because the servo's 40 ms lag isn't in the formula. For $\zeta$ up to 0.7 the lag eats into the phase margin and the simulator overshoots by somewhat more: with $\zeta = 0.7$ and $\omega_n = 6$ the ideal 4.6% becomes about 5.6%. At $\zeta = 0.8$ it goes the other way. The lag hardly changes the damping there, it slows the last part of the approach a little, and the simulator comes in under the ideal 1.5%. On the bench, expect more than the simulator shows, since the servo's pulse frame and dead band add lag that the model doesn't have.
+  The rig won't match this exactly, because the servo's 40 ms lag isn't in the formula. For $\zeta$ up to 0.7 the lag eats into the phase margin and the simulator overshoots by somewhat more: with $\zeta = 0.7$ and $\omega_n = 6$ the ideal 4.6% becomes about 5.6%. At $\zeta = 0.8$ it goes the other way. The lag hardly changes the damping there, it slows the last part of the approach a little, and the simulator comes in under the ideal 1.5%. On the bench it'll be different again, a little more or a little less, because your servo isn't exactly a 40 ms lag.
 ```
 
 ::::step[Add D and meet the spec]{auto="gimbal-tuned"}
@@ -416,9 +419,9 @@ Look at the gimbal trace while you're there. At the start of the step it now hit
 :::
 
 :::bench[Build it]
-Set `KP = 3.6, KD = 0.84`, upload, and log a few steps. Copy the Serial Monitor's output into a spreadsheet (or read the Serial Plotter carefully). From one 0 → 5° step, pick out two things: the peak tilt, and the last moment at which the tilt is outside the band from 4.75 to 5.25°.
+Set `KP = 3.6, KD = 0.84`, upload, and log a few steps. Copy the log into a spreadsheet again and plot the tilt against the time. From one 0 → 5° step, pick out two things: the peak tilt, and the last moment at which the tilt is outside the band from 4.75 to 5.25°.
 
-The overshoot is how far the peak went past 5°, as a fraction of the step, (peak − 5)/5 × 100%. The settling time is that last moment outside the band minus the time of the step. Expect a few percent more overshoot than the simulator gave. You may also hear the servo buzz, or see the tilt wander back and forth by a fraction of a degree around 5° and never quite come to rest. That's the servo's dead band at work, and its size is worth noting.
+The overshoot is how far the peak went past 5°, as a fraction of the step, (peak − 5)/5 × 100%. The settling time is that last moment outside the band minus the time of the step. Expect an overshoot near the simulator's, but not the same. The 40 ms lag in the simulator only stands in for your servo: a quicker servo overshoots less than that, and a slower one more. You may also hear the servo buzz, or see the tilt wander back and forth by a fraction of a degree around 5° and never quite come to rest. That's the servo's dead band at work, and its size is worth noting.
 
 ::measure{id="overshoot" label="Measured overshoot" unit="%"}
 
@@ -442,7 +445,7 @@ Whichever way you choose, watch the gimbal trace as it goes. Once the oscillatio
 :::bench[Build it]
 Increase `LAT_TICKS` one at a time (each tick is 10 ms), uploading and logging a step each time, and find the smallest latency at which the oscillation no longer dies away. Keep your fingers clear of the horn. If the servo buzzes hard against a limit for more than a few seconds, power it off, because a stalled servo heats up quickly.
 
-Expect instability at a *smaller* added latency than in the simulator, because the bench loop already contains lags that the simulator leaves out: the servo's 20 ms pulse frame, the IMU filter and the servo's dead band.
+Don't expect exactly the simulator's 80 ms. The bench loop has a delay that the simulator leaves out, the wait for the servo's next 20 ms pulse. But it also updates its command at 100 Hz, where the simulator ran at 50, and your servo may be quicker or slower than a 40 ms lag. Anywhere from about 60 to 130 ms is believable.
 
 ::measure{id="unstable-latency" label="Smallest added latency that destabilizes the loop" unit="ms"}
 :::
@@ -454,7 +457,7 @@ $$\Delta\phi = \omega_c\,\tau$$
 
 which is the rule [digital control](lesson:digital-control) will use to choose a loop rate. Our tuned rig crosses over near $9\,\text{rad/s}$, and there 80 ms of delay is $9 \times 0.08 = 0.72\,\text{rad}$, about $41^\circ$.
 
-A sampled loop always carries one delay that's easy to forget. The computer holds each command until the next update, a [[zero-order-hold|zero-order hold]], and as digital control will show, a staircase like that runs half a step behind the smooth curve through its middle. So the hold behaves like half a sample of delay, $T/2$, and costs $\omega_c T/2$ of margin.
+A sampled loop always carries one delay that's easy to forget. The computer holds each command until the next update, a [[zero-order-hold|zero-order hold]], and a staircase like that runs half a step behind the smooth curve through its middle. So the hold behaves like half a sample of delay, $T/2$, and costs $\omega_c T/2$ of margin.
 
 The other way of breaking the loop, raising the gain, is the same rule seen from the other side. More gain pushes the crossover up, and at a higher $\omega_c$ the same delays cost more phase.
 
@@ -467,6 +470,7 @@ params:
   L: {choice: [10, 20, 40, 60]}
 derived:
   tdel: L / 1000 + 0.5 / f
+  Ls: L / 1000
   phr: wc * tdel
   ph: deg(phr)
 prompt: |
@@ -477,11 +481,11 @@ hints:
   - The hold acts like a delay of half a sample, $T/2$.
   - A delay $\tau$ costs $\omega_c\tau$ radians of phase at crossover.
 solution: |
-  The hold acts like half a sample of delay, and delays in series add, so put the latency and the hold together. The total effective delay is $\tau = {{L}}\,\text{ms} + \tfrac12 \times \tfrac{1}{ {{f}} }\,\text{s} = {{tdel:3}}\,\text{s}$. A delay costs $\omega_c\tau$ radians at crossover:
+  The hold acts like half a sample of delay, and delays in series add, so put the latency and the hold together. The total effective delay is $\tau = {{Ls}}\,\text{s} + \tfrac12 \times \tfrac{1}{ {{f}} }\,\text{s} = {{tdel}}\,\text{s}$. A delay costs $\omega_c\tau$ radians at crossover:
 
-  $$\Delta\phi = \omega_c\tau = {{wc}} \times {{tdel:3}} = {{phr:3}}\,\text{rad} = {{ph:3}}^\circ$$
+  $$\Delta\phi = \omega_c\tau = {{wc}} \times {{tdel}} = {{phr:3}}\,\text{rad} = {{ph:3}}^\circ$$
 
-  The tuned rig ($K_p = 3.6$, $K_d = 0.84$) crosses over near $9\,\text{rad/s}$ (9.3, more exactly) with roughly 40° of margin to spend, which is why 80 ms of latency, about 43° there, is enough to break it.
+  The tuned rig ($K_p = 3.6$, $K_d = 0.84$) crosses over near $9\,\text{rad/s}$ with roughly 40° of margin to spend, which is why 80 ms of latency, about 41° there, is enough to break it.
 ```
 
 ::::step[Slow the loop, then retune]{auto="gimbal-slow-retuned"}
@@ -494,7 +498,7 @@ Now, *at 6 Hz or below*, retune for a step that settles with at most 15% oversho
 :::
 
 :::bench[Build it]
-Set `CTRL_DIV = 20` with the brisk gains, which makes a 5 Hz control law while the IMU and the rocket still run at 100 Hz, and log a step. Then retune and log again. The filter still runs every tick, so `BETA` stays as it is. Check the rate with the multimeter; pin 13 should read 2.5 Hz.
+Set `CTRL_DIV = 20` with the brisk gains, which makes a 5 Hz control law while the IMU and the rocket still run at 100 Hz, and log a step. Then retune and log again. The filter still runs every tick, so `BETA` stays as it is. Check the rate with the multimeter; pin 13 should read 2.5 Hz. If your meter doesn't go that low, count the flashes of the board's own LED, which is on pin 13: 25 in ten seconds.
 
 ::measure{id="slow-rate" label="Slow control rate" unit="Hz"}
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310">
-  <title>Two rockets flying at the same small angle of attack, with the relative wind arriving from ahead. Left: the center of pressure is behind the center of gravity, so the sideways force pushes the tail and turns the nose back toward the wind; the moment is restoring. Right: the center of pressure is ahead of the center of gravity, so the same force pushes the nose further away from the wind; the moment is overturning.</title>
+  <title>Two rockets flying at the same small angle of attack, with the relative wind arriving from ahead. Left: the center of pressure is behind the center of gravity, so the sideways force pushes the tail and turns the nose back toward the wind; the moment is restoring. Right: the center of pressure is ahead of the center of gravity, so the same force pushes the nose further away from the wind; the moment is diverging.</title>
   <defs>
     <marker id="st-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="st-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
@@ -40,7 +40,7 @@
   <text x="500.0" y="28" text-anchor="middle" class="tag">CP ahead of CG</text>
   <text x="160" y="262" text-anchor="middle">restoring: the nose</text>
   <text x="160" y="278" text-anchor="middle">turns back into the wind</text>
-  <text x="500" y="262" text-anchor="middle">overturning: the nose</text>
+  <text x="500" y="262" text-anchor="middle">diverging: the nose</text>
   <text x="500" y="278" text-anchor="middle">turns further away</text>
   <text x="660" y="304" text-anchor="end" class="quiet">relative wind from the right</text>
 </svg>

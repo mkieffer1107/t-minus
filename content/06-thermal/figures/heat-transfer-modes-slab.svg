@@ -14,8 +14,8 @@
   <line x1="130" y1="86" x2="210" y2="184" class="ink c1"/>
   <circle cx="130" cy="86" r="2.6" class="f1"/>
   <circle cx="210" cy="184" r="2.6" class="f1"/>
-  <text x="120" y="90" class="sym t1" text-anchor="end">T₁</text>
-  <text x="220" y="188" class="sym t1">T₂</text>
+  <text x="120" y="90" class="sym t1" text-anchor="end">T<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="220" y="188" class="sym t1">T<tspan dy="3" font-size="10">2</tspan></text>
   <text x="120" y="140" text-anchor="end" class="quiet">hot</text>
   <text x="220" y="140" class="quiet">cold</text>
   <line x1="122" y1="226" x2="218" y2="226" class="ink" marker-end="url(#ah-htm-slab)"/>
@@ -33,8 +33,8 @@
   <circle cx="410" cy="86" r="2.6" class="f1"/>
   <circle cx="490" cy="135" r="2.6" class="f1"/>
   <circle cx="570" cy="184" r="2.6" class="f1"/>
-  <text x="400" y="90" class="sym t1" text-anchor="end">T₁</text>
-  <text x="580" y="188" class="sym t1">T₂</text>
+  <text x="400" y="90" class="sym t1" text-anchor="end">T<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="580" y="188" class="sym t1">T<tspan dy="3" font-size="10">2</tspan></text>
   <line x1="496" y1="129" x2="590" y2="110" class="thin"/>
   <text x="596" y="108" class="t1">halfway</text>
   <line x1="402" y1="226" x2="578" y2="226" class="ink" marker-end="url(#ah-htm-slab)"/>

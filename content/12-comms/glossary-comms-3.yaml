@@ -46,7 +46,7 @@
   short: |
     A fixed phase relationship in light, across time (temporal coherence) or across the beam (spatial coherence). Laser light is coherent because stimulated photons are copies of each other.
   long: |
-    Temporal coherence is measured by the coherence time $\approx 1/\Delta\nu$ and the coherence length $\ell_c \approx c/\Delta\nu$ for linewidth $\Delta\nu$. A 100 kHz laser has $\ell_c \approx 3$ km; an LED has a few micrometers. Coherent receivers need it to detect phase.
+    Temporal coherence is measured by the coherence time $\approx 1/\Delta\nu$ and the coherence length $\ell_c \approx c/\Delta\nu$ for linewidth $\Delta\nu$. A 100 kHz laser has $\ell_c \approx 3$ km; an LED, about ten micrometers. Coherent receivers need it to detect phase.
   see: [laser, gaussian-beam]
 
 - id: gaussian-beam
@@ -74,7 +74,7 @@
   short: |
     The angle by which a beam spreads in the far field, usually quoted as the half-angle at the $1/e^2$ intensity points. For a diffraction-limited Gaussian beam it is $\lambda/\pi w_0$.
   long: |
-    At range $R$ the beam radius is $w \approx \theta R$. A 10 cm aperture at 1550 nm gives $\theta \approx 10\,\mu\text{rad}$, a spot of about 3.8 km radius at the Moon. Radio beams from similar apertures are thousands to tens of thousands of times wider, depending on the band.
+    At range $R$ the beam radius is $w \approx \theta R$. A 10 cm aperture at 1,550 nm gives $\theta \approx 10\,\mu\text{rad}$, a spot of about 3.8 km radius at the Moon. Radio beams from similar apertures are thousands to tens of thousands of times wider, depending on the band.
   see: [gaussian-beam, diffraction-limit]
 
 - id: gain-medium
@@ -193,7 +193,7 @@
   short: |
     A number that says how much satellite geometry magnifies ranging errors into position errors. Position error is roughly DOP times the range error; satellites spread across the sky give a small DOP.
   long: |
-    With geometry matrix $G$ (rows $[-\mathbf{e}_i^\top, 1]$) and independent range errors $\sigma$, the covariance is $\sigma^2(G^\top G)^{-1}$. $\text{PDOP} = \sqrt{\operatorname{tr}\text{ of the position block}}$. In a 2-D toy with a known clock and two lines of sight $\varphi$ apart, $\text{HDOP} = \sqrt2/\sin\varphi$.
+    With geometry matrix $G$ (rows $[-\mathbf{e}_i^\top, 1]$) and independent range errors $\sigma$, the covariance is $\sigma^2(G^\top G)^{-1}$. PDOP is the square root of the trace of the position block of $(G^\top G)^{-1}$. In a 2-D toy with a known clock and two lines of sight $\varphi$ apart, $\text{HDOP} = \sqrt2/\sin\varphi$.
   see: [pseudorange]
 
 - id: pseudorandom-noise-code
@@ -220,7 +220,7 @@
   short: |
     A way of sharing one frequency by giving each transmitter its own spreading code with low cross-correlation. The receiver selects one by correlating with that code.
   long: |
-    GPS satellites all transmit at 1575.42 MHz; C/A Gold codes keep cross-correlation about 24 dB below the matched peak.
+    GPS satellites all transmit at 1,575.42 MHz; C/A Gold codes keep cross-correlation about 24 dB below the matched peak.
   see: [pseudorandom-noise-code, multiple-access]
 
 - id: relativistic-clock-correction
@@ -228,7 +228,7 @@
   kind: equation
   formula: '\frac{\Delta f}{f} = -\frac{v^2}{2c^2} + \frac{\mu}{c^2}\left(\frac{1}{R_E} - \frac{1}{r}\right)'
   short: |
-    The built-in adjustment for GNSS satellite clocks: special relativity slows them by about 7 µs/day, general relativity speeds them by about 45 µs/day, a net +38 µs/day (about 11 km/day of range) that is removed before launch.
+    The built-in adjustment for GNSS satellite clocks: special relativity slows them by 7.2 µs/day, general relativity speeds them by 45.7 µs/day, a net of about +38 µs/day (11 km/day of range) that is removed before launch.
   long: |
     Fractional rate offset: $-\dfrac{v^2}{2c^2} + \dfrac{\mu}{c^2}\left(\dfrac{1}{R_E} - \dfrac{1}{r}\right)$. At GPS radius 26,571 km this is about $+4.5\times10^{-10}$. The satellite oscillators are set slightly slow on the ground to cancel it. A small periodic term from orbit eccentricity is corrected by the receiver.
   see: [atomic-clock, gnss]

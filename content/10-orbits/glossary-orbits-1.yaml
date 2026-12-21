@@ -360,12 +360,12 @@
 
 - id: vernal-equinox
   term: vernal equinox direction
-  aka: [♈, first point of Aries, March equinox direction]
+  aka: [♈︎, first point of Aries, March equinox direction]
   kind: term
   short: |
     The direction from the Earth to the Sun at the March equinox, where the equator and the ecliptic cross. It is the $x$ axis of the equatorial inertial frame and the zero point for right ascension.
   long: |
-    The symbol ♈ is the ram of Aries, where the direction pointed two thousand years ago; precession of the Earth's axis has since moved it into Pisces, at about 50 arcseconds a year. Precise work therefore names the epoch of the frame (J2000, or the modern ICRF), but for orbit geometry it is a fixed direction among the stars.
+    The symbol ♈︎ is the ram of Aries, where the direction pointed two thousand years ago; precession of the Earth's axis has since moved it into Pisces, at about 50 arcseconds a year. Precise work therefore names the epoch of the frame (J2000, or the modern ICRF), but for orbit geometry it is a fixed direction among the stars.
   see: [right-ascension-of-ascending-node, orbital-elements]
 
 - id: ground-track

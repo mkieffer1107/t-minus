@@ -143,7 +143,7 @@ Apply the definition to $\dot x(t)$ and integrate by parts, this time keeping th
 
 ---
 
-$$\mathcal{L}\{\dot x\} = \int_0^\infty \dot x\,e^{-st}\,dt = \Big[x\,e^{-st}\Big]_0^\infty + s\int_0^\infty x\,e^{-st}\,dt$$
+$$\begin{aligned} \mathcal{L}\{\dot x\} &= \int_0^\infty \dot x\,e^{-st}\,dt \\ &= \Big[x\,e^{-st}\Big]_0^\infty + s\int_0^\infty x\,e^{-st}\,dt \end{aligned}$$
 
 The $+s$ in front of the last integral is the $-s$ from differentiating $e^{-st}$, turned around by the minus sign in the parts formula. Now the bracket. At the upper limit the exponential makes it vanish. At the lower limit $e^{0} = 1$, so it equals $x(0)$, and being the lower limit it comes in with a minus sign. The integral that's left is the definition of $X(s)$, so
 
@@ -154,10 +154,10 @@ It makes sense that the starting value has to appear. The integral only looks at
 
 For a second derivative we don't need to integrate again. Use the rule twice, treating $\dot x$ as the function being differentiated, whose own starting value is $\dot x(0)$:
 
-$$\mathcal{L}\{\ddot x\} = s\big(sX(s) - x(0)\big) - \dot x(0) = s^2X(s) - s\,x(0) - \dot x(0)$$
+$$\begin{aligned} \mathcal{L}\{\ddot x\} &= s\big(sX(s) - x(0)\big) - \dot x(0) \\ &= s^2X(s) - s\,x(0) - \dot x(0) \end{aligned}$$
 
 :::key[The derivative rule]
-$$\mathcal{L}\{\dot x\} = sX(s) - x(0) \qquad\qquad \mathcal{L}\{\ddot x\} = s^2X(s) - s\,x(0) - \dot x(0)$$
+$$\begin{aligned} \mathcal{L}\{\dot x\} &= sX(s) - x(0) \\ \mathcal{L}\{\ddot x\} &= s^2X(s) - s\,x(0) - \dot x(0) \end{aligned}$$
 
 Differentiation in time becomes multiplication by $s$, and the initial conditions come along automatically.
 :::
@@ -168,7 +168,7 @@ Let's try it on something where we know the answer: the gimbal actuator, modeled
 
 For the first step, the derivative rule turns the left side into $\tau\big(sX - 0\big) + X$, and the step on the right becomes $1/s$ from the table. For the second, collect the $X$ terms and divide:
 
-$$(\tau s + 1)\,X(s) = \frac{1}{s} \qquad\Longrightarrow\qquad X(s) = \frac{1}{s\,(\tau s + 1)}$$
+$$(\tau s + 1)\,X(s) = \frac{1}{s} \quad\Longrightarrow\quad X(s) = \frac{1}{s\,(\tau s + 1)}$$
 
 In one sense the differential equation is solved already, because we know $X(s)$, and all it took was a division. But the third step is still to do, and this $X(s)$ isn't in the table.
 
@@ -186,7 +186,7 @@ hints:
 solution: |
   Take it one term at a time. The derivative rule gives $\mathcal{L}\{\dot x\} = sX(s) - x_0$, and $x$ itself transforms to $X(s)$:
 
-  $$\mathcal{L}\{\tau\dot x + x\} = \tau\big(sX(s) - x_0\big) + X(s) = (\tau s + 1)\,X(s) - \tau x_0$$
+  $$\begin{aligned} \mathcal{L}\{\tau\dot x + x\} &= \tau\big(sX(s) - x_0\big) + X(s) \\ &= (\tau s + 1)\,X(s) - \tau x_0 \end{aligned}$$
 
   The initial condition has turned into one extra term, and it's a known number. You can move it over to the right-hand side, where it acts just like an input.
 ```
@@ -195,7 +195,7 @@ solution: |
 
 We're stuck with $X(s) = \dfrac{1}{s(\tau s + 1)}$, which isn't in the table. But $\dfrac1s$ is in the table, and so is $\dfrac{1}{s + 1/\tau}$. So if we could split our fraction into a sum of those two, we could read each piece off separately, and linearity says the answer is the sum. Splitting a fraction this way is the method of [[partial-fractions]].
 
-First divide numerator and denominator by $\tau$, so that each factor has the form "$s$ plus a constant" as in the table. Then propose the split, with two numbers $A$ and $B$ that we don't know yet:
+First divide numerator and denominator by $\tau$, so that each factor is $s$ plus a constant, as in the table. Then propose the split, with two numbers $A$ and $B$ that we don't know yet:
 
 $$X(s) = \frac{1/\tau}{s\,(s + 1/\tau)} = \frac{A}{s} + \frac{B}{s + 1/\tau}$$
 
@@ -207,7 +207,7 @@ That looks like a trick, and here's why it works. Multiply the whole split equat
 
 With $A$ and $B$ in hand, each piece can be read from the table:
 
-$$X(s) = \frac{1}{s} - \frac{1}{s + 1/\tau} \qquad\Longrightarrow\qquad x(t) = 1 - e^{-t/\tau}$$
+$$X(s) = \frac{1}{s} - \frac{1}{s + 1/\tau} \quad\Longrightarrow\quad x(t) = 1 - e^{-t/\tau}$$
 
 That's the first-order step response we expected, and we got it without integrating anything.
 
@@ -222,15 +222,15 @@ $$\underbrace{s^2X - s}_{\ddot x} + 3\underbrace{(sX - 1)}_{\dot x} + 2X = 0$$
 
 Now solve for $X$. Keep the terms with $X$ on the left and move everything else, the $-s$ and the $-3$, to the right:
 
-$$(s^2 + 3s + 2)\,X = s + 3 \qquad\Longrightarrow\qquad X(s) = \frac{s + 3}{(s+1)(s+2)}$$
+$$\begin{aligned} (s^2 + 3s + 2)\,X &= s + 3 \\ \Longrightarrow\quad X(s) &= \frac{s + 3}{(s+1)(s+2)} \end{aligned}$$
 
 That isn't in the table, so it gets split. Write $X = \dfrac{A}{s+1} + \dfrac{B}{s+2}$ and use the cover-up method, covering each factor in turn:
 
-$$A = \left.\frac{s+3}{s+2}\right|_{s=-1} = \frac{2}{1} = 2 \qquad\qquad B = \left.\frac{s+3}{s+1}\right|_{s=-2} = \frac{1}{-1} = -1$$
+$$\begin{aligned} A &= \left.\frac{s+3}{s+2}\right|_{s=-1} = \frac{2}{1} = 2 \\ B &= \left.\frac{s+3}{s+1}\right|_{s=-2} = \frac{1}{-1} = -1 \end{aligned}$$
 
 Both pieces are the exponential row of the table, so we can go back to time:
 
-$$X(s) = \frac{2}{s+1} - \frac{1}{s+2} \qquad\Longrightarrow\qquad x(t) = 2e^{-t} - e^{-2t}$$
+$$\begin{aligned} X(s) &= \frac{2}{s+1} - \frac{1}{s+2} \\ \Longrightarrow\quad x(t) &= 2e^{-t} - e^{-2t} \end{aligned}$$
 
 It's the same answer the eigenvectors gave. Look at where each part of it came from. The denominator $s^2 + 3s + 2$ is the characteristic polynomial, and its roots $-1$ and $-2$ are the eigenvalues we found in the state-space lesson, so the equation alone decided the two exponents. The initial conditions only got into the numerator, and the numerator only set the coefficients 2 and $-1$.
 :::
@@ -239,7 +239,7 @@ Two cases need a small change to the method.
 
 The first is complex roots. Take $1/(s^2 + 2s + 5)$, whose denominator has the roots $-1 \pm 2j$. You could split it into two complex fractions and put them back together at the end, but it's less work to leave the quadratic whole and make it look like the damped-sine row of the table, $\omega/\big((s+a)^2 + \omega^2\big)$. Complete the square, $s^2 + 2s + 5 = (s+1)^2 + 4$, so $a = 1$ and $\omega = 2$. The table wants an $\omega$ on top, so multiply and divide by 2:
 
-$$\frac{1}{s^2 + 2s + 5} = \frac{1}{(s+1)^2 + 2^2} = \frac12\cdot\frac{2}{(s+1)^2 + 2^2} \qquad\Longrightarrow\qquad \tfrac12\,e^{-t}\sin 2t$$
+$$\begin{aligned} \frac{1}{s^2 + 2s + 5} &= \frac{1}{(s+1)^2 + 2^2} \\ &= \frac12\cdot\frac{2}{(s+1)^2 + 2^2} \\ &\Longrightarrow\quad \tfrac12\,e^{-t}\sin 2t \end{aligned}$$
 
 The second is repeated roots. A factor $(s+a)^2$ needs two terms in the split, $\dfrac{A}{s+a} + \dfrac{B}{(s+a)^2}$, and by the fourth row of the table the second one transforms back to $B\,t\,e^{-at}$. This is the critically damped case, and it's the same $t\,e^{-at}$ that had to be brought in by hand in [the second-order lesson](lesson:second-order-odes).
 
@@ -309,11 +309,11 @@ solution: |
 
   The second term is in the table already. The first needs partial fractions, and the cover-up method gives $+{{u}}$ over $s$ and $-{{u}}$ over $s + 1/\tau$:
 
-  $$Y(s) = \frac{ {{u}} }{s} - \frac{ {{u}} }{s + 1/\tau} + \frac{20}{s + 1/\tau} \qquad\Longrightarrow\qquad y(t) = {{u}} + (20 - {{u}})\,e^{-t/\tau}$$
+  $$\begin{aligned} Y(s) &= \frac{ {{u}} }{s} - \frac{ {{u}} }{s + 1/\tau} + \frac{20}{s + 1/\tau} \\ y(t) &= {{u}} + (20 - {{u}})\,e^{-t/\tau} \end{aligned}$$
 
-  Last, put in the time. $t = {{t1}}\,\text{s}$ is ${{r}}$ time constants, so $e^{-t/\tau} = {{ex}}$:
+  Last, put in the time. At $t = {{t1}}\,\text{s}$ the exponent is $-t/\tau = -{{r}}$, and $e^{-{{r}}} = {{ex:5}}$:
 
-  $$y = {{u}} + (20 - {{u}}) \times {{ex}} = {{y}}\,^\circ\text{C}$$
+  $$\begin{aligned} y &= {{u}} + (20 - {{u}}) \times {{ex:5}} \\ &= {{y}}\,^\circ\text{C} \end{aligned}$$
 
   The sensor still has ${{ex:2}}$ of the original difference left to close. That's worth knowing about any slow sensor: while the temperature is rising fast, it reads low.
 ```
@@ -334,6 +334,10 @@ derived:
   e1: exp(-p1 * t1)
   e2: exp(-p2 * t1)
   xt: 1 + B * e1 + C * e2
+  p1t: p1 * t1
+  p2t: p2 * t1
+  Be: -B * e1
+  Ce: C * e2
 prompt: |
   A positioning servo obeys $\ddot x + {{c}}\,\dot x + {{k}}\,x = {{k}}\,u$, with time in seconds. It starts at rest at $x = 0$, and at $t = 0$ the command $u$ steps from 0 to 1. Using the Laplace transform, find $x$ at $t = {{t1}}\,\text{s}$.
 answer: xt
@@ -344,11 +348,11 @@ hints:
 solution: |
   Transform first. The servo starts at rest at zero, so both initial conditions are zero and each derivative is just a factor of $s$. The input is a unit step, $1/s$. Then divide by the quadratic, which factors as $(s + {{p1}})(s + {{p2}})$:
 
-  $$(s^2 + {{c}}s + {{k}})\,X = \frac{ {{k}} }{s} \qquad\Longrightarrow\qquad X(s) = \frac{ {{k}} }{s\,(s + {{p1}})(s + {{p2}})}$$
+  $$\begin{aligned} (s^2 + {{c}}s + {{k}})\,X &= \frac{ {{k}} }{s} \\ \Longrightarrow\quad X(s) &= \frac{ {{k}} }{s\,(s + {{p1}})(s + {{p2}})} \end{aligned}$$
 
   Three factors underneath mean three partial fractions, $X = \dfrac{A}{s} + \dfrac{B}{s + {{p1}}} + \dfrac{C}{s + {{p2}}}$. Use the cover-up method on each, covering one factor and putting its root into the other two:
 
-  $$A = \frac{ {{k}} }{({{p1}})({{p2}})} = 1 \qquad B = \frac{ {{k}} }{(-{{p1}})(-{{p1}} + {{p2}})} = {{B}} \qquad C = \frac{ {{k}} }{(-{{p2}})(-{{p2}} + {{p1}})} = {{C}}$$
+  $$\begin{aligned} A &= \frac{ {{k}} }{({{p1}})({{p2}})} = 1 \\ B &= \frac{ {{k}} }{(-{{p1}})(-{{p1}} + {{p2}})} = {{B}} \\ C &= \frac{ {{k}} }{(-{{p2}})(-{{p2}} + {{p1}})} = {{C}} \end{aligned}$$
 
   Each piece is in the table, so back in time
 
@@ -356,7 +360,7 @@ solution: |
 
   and at $t = {{t1}}\,\text{s}$
 
-  $$x = 1 + ({{B}})({{e1}}) + ({{C}})({{e2}}) = {{xt}}$$
+  $$\begin{aligned} x &= 1 + B\,e^{-{{p1t}}} + C\,e^{-{{p2t}}} \\ &= 1 - {{Be:.5f}} + {{Ce:5}} = {{xt}} \end{aligned}$$
 
   As a check, the three coefficients add to zero, which is the servo starting at $x = 0$. And since both roots are real, there's nothing to make it oscillate, so the response climbs to 1 without overshooting.
 ```
@@ -365,7 +369,7 @@ solution: |
 
 Every time we've transformed an equation so far, the initial conditions have come along as extra terms. Let's see what's left when there aren't any. Set them to zero, so the system starts at rest, and transform the mass, spring and damper with a force on it, $m\ddot x + c\dot x + kx = F$:
 
-$$(ms^2 + cs + k)\,X(s) = F(s) \qquad\Longrightarrow\qquad X(s) = \frac{1}{ms^2 + cs + k}\,F(s)$$
+$$\begin{aligned} (ms^2 + cs + k)\,X(s) &= F(s) \\ \Longrightarrow\quad X(s) &= \frac{1}{ms^2 + cs + k}\,F(s) \end{aligned}$$
 
 Look at the form of that. The transform of the output is the transform of the input, multiplied by a fixed fraction, and the fraction doesn't depend on what the input is. It belongs to the system. It's called the system's [[transfer-function]]:
 
@@ -391,9 +395,9 @@ hints:
 solution: |
   With zero initial conditions the derivative rule has no extra terms, so $\ddot\theta \to s^2\Theta$ and $\dot\theta \to s\Theta$. Transform both sides and divide:
 
-  $$(Is^2 + cs + k)\,\Theta(s) = b\,\Delta(s) \qquad\Longrightarrow\qquad G(s) = \frac{\Theta(s)}{\Delta(s)} = \frac{b}{Is^2 + cs + k}$$
+  $$\begin{aligned} (Is^2 + cs + k)\,\Theta(s) &= b\,\Delta(s) \\ G(s) = \frac{\Theta(s)}{\Delta(s)} &= \frac{b}{Is^2 + cs + k} \end{aligned}$$
 
-  The denominator is the characteristic polynomial of the ODE, and its roots are the poles. And $G(0) = b/k$ is the steady pitch angle you get per unit of steady gimbal angle.
+  The denominator is the characteristic polynomial of the ODE, and the next section is about its roots. Put $s = 0$ and $G$ becomes $b/k$, which is the steady pitch angle per unit of steady gimbal angle, as you can see by dropping the derivatives from the equation.
 ```
 
 ## Poles and zeros
@@ -408,7 +412,7 @@ A [[zero]] is a value of $s$ at which $G(s) = 0$: a root of the numerator.
 
 You've met the poles twice already. They're the characteristic roots of [the second-order lesson](lesson:second-order-odes), and they're the eigenvalues of $A$ in [state space](lesson:state-space). That's three names for the same numbers, one from each way of writing the equation.
 
-Why do they matter so much? Think about what partial fractions do. Every pole $p$ becomes a term $\dfrac{c}{s - p}$ in the split, and by the exponential row of the table that transforms back to $c\,e^{pt}$. So the poles alone tell us which shapes will appear in the response, before we've inverted anything. It's what we noticed with the very first transform, where $1/(s+a)$ blew up at the exponent of $e^{-at}$.
+Why do they matter so much? Think about what partial fractions do. Every pole $p$ becomes a term $\dfrac{c}{s - p}$ in the split, and by the exponential row of the table that transforms back to $c\,e^{pt}$. So the poles alone tell us which shapes will appear in the response, before we've inverted anything. It's what we noticed when we transformed the exponential, where $1/(s+a)$ blew up at the exponent of $e^{-at}$.
 
 ::figure[The position of a pole fixes the shape of its term in the response. Complex poles come in conjugate pairs, and each pair gives one real oscillation.]{src="figures/s-plane-poles.svg" alt="The complex s-plane, real part across and imaginary part up, with the right half-plane shaded. Poles are marked with crosses, each beside a small sketch of the term it gives. On the real axis, a pole far to the left gives a fast decay, one nearer the origin a slow decay, one at the origin a constant, and one in the right half-plane a runaway. Conjugate pairs, one cross above the axis and one below, give a decaying oscillation in the left half-plane, a steady oscillation on the imaginary axis and a growing oscillation in the right half-plane. Arrows note that farther left means faster decay and higher means faster oscillation."}
 
@@ -451,7 +455,7 @@ solution: |
 
   The imaginary part is the ringing frequency in radians per second. One cycle is $2\pi$ radians, so divide by $2\pi$ to get hertz:
 
-  $$f = \frac{ {{im}} }{2\pi} = {{f}}\,\text{Hz}$$
+  $$f = \frac{ {{im}} }{2\pi} = {{f:3}}\,\text{Hz}$$
 
   The real part hasn't been wasted. It gives the envelope $e^{ {{re}}\,t}$, so the ringing dies away with a time constant of $1/|{{re}}| = {{tau:3}}\,\text{s}$.
 ```
@@ -482,7 +486,7 @@ solution: |
   - the real pole at $-{{fast}}$ gives $e^{-{{fast}}t}$, with a time constant of $1/{{fast}}\,\text{s} \approx {{tfast:2}}\,\text{ms}$;
   - the complex pair $-{{sg}} \pm {{w}}j$ gives one decaying oscillation, $e^{-{{sg}}t}\cos({{w}}t + \phi)$.
 
-  The fast exponential is over almost at once. What's left after that is the oscillation, ringing at ${{w}}\,\text{rad/s}$ (a period of about ${{period:2}}\,\text{s}$) inside an envelope with time constant $1/{{sg}} = {{tslow:2}}\,\text{s}$. The complex pair lies nearest the imaginary axis, so it's the one that dominates.
+  The fast exponential is over almost at once. What's left after that is the oscillation, ringing at ${{w}}\,\text{rad/s}$ (a period of about ${{period:2}}\,\text{s}$) inside an envelope with time constant $1/|\operatorname{Re}p| = {{tslow:2}}\,\text{s}$. The complex pair lies nearest the imaginary axis, so it's the one that dominates.
 
   Every pole has a negative real part, so the system is stable.
 

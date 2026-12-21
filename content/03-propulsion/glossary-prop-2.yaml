@@ -30,7 +30,7 @@
   short: |
     The temperature the combustion products reach if all the chemical energy released goes into heating them and none is lost to the surroundings. For rocket propellants it is about 3,000 to 3,800 K, and it sets the chamber temperature $T_c$.
   long: |
-    It is calculated by chemical-equilibrium programs that balance the energy and allow the products to dissociate. Dissociation (H₂O and CO₂ partly splitting into OH, H, O and CO) absorbs energy and limits the flame temperature of every chemical propellant to roughly 3,500 to 3,800 K, with a flat peak near the [[stoichiometric-ratio]].
+    It is calculated by chemical-equilibrium programs that balance the energy and allow the products to dissociate. Dissociation (H₂O and CO₂ partly splitting into OH, H, O and CO) absorbs energy and limits the flame temperature of every chemical propellant to roughly 3,800 K at most, with a flat peak near the [[stoichiometric-ratio]].
   see: [mixture-ratio, characteristic-velocity]
 
 - id: hypergolic-propellant
@@ -127,7 +127,7 @@
   short: |
     A closed engine cycle with no combustion chamber for the turbine: the fuel (usually hydrogen) is heated in the cooling jacket, drives the turbine as a gas, and is then burned in the main chamber. The RL10 uses it.
   long: |
-    It is clean and reliable, but the turbine power is limited by the heat the chamber walls absorb. That heat grows roughly as $\dot m^{2/3}$ while the pump power grows as $\dot m$, so closed expander engines are limited to modest thrust (≈ 100 to 200 kN). Variants called "expander bleed" cycles dump part of the turbine gas in order to reach larger sizes.
+    It is clean and reliable, but the turbine power is limited by the heat the chamber walls absorb. That heat grows roughly as $\dot m^{2/3}$ while the pump power grows as $\dot m$, so closed expander engines are limited to modest thrust (≈ 100 to 200 kN). Variants called "expander bleed" cycles dump the turbine gas in order to reach larger sizes.
   see: [engine-cycle, regenerative-cooling]
 
 - id: turbopump

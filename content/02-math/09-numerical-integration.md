@@ -26,7 +26,7 @@ notes: "Widget: integrate an orbit with Euler vs RK4 vs leapfrog at adjustable d
   altitude/angular momentum elsewhere). Added terms order-of-accuracy and stiff-system."
 ---
 
-Almost nothing in this course can be solved on paper. A rocket climbing through thinning air, getting lighter every second while its thrust changes, has no neat closed-form answer, and neither do three bodies pulling on one another, or a lander running its control loop. For all of these the only way to get the trajectory is to compute it. We start from where things are now, work out how fast they're changing, move forward a little, and then do it again, many thousands of times.
+Hardly any real flight can be solved on paper. A rocket climbing through thinning air, getting lighter every second while its thrust changes, has no neat closed-form answer, and neither do three bodies pulling on one another, or a lander running its control loop. For all of these the only way to get the trajectory is to compute it. We start from where things are now, work out how fast they're changing, move forward a little, and then do it again, many thousands of times.
 
 You'd think that with small enough steps it hardly matters how each step is taken. It matters enormously. Simulate the space station in its 400 km orbit with the most obvious method and a 10-second step, and by the end of a single orbit the station is more than 900 km too high. Change the rule for taking the step, only a little, keep the same 10 seconds, and it's out by less than two centimeters. Every simulator and every lab in this course depends on that difference, so I want to show you where it comes from.
 
@@ -90,6 +90,7 @@ derived:
   v1: v0 + dt * r0
   r1: g - k * v1
   v2: v1 + dt * r1
+  vt: g / k
 prompts:
   - |
     A capsule is falling under a small drogue parachute. Its downward speed obeys $\dot v = g - kv$ with $g = 9.81\,\text{m/s}^2$ and $k = {{k}}\,\text{s}^{-1}$, and at $t = 0$ it's ${{v0}}\,\text{m/s}$. Take **two** forward-Euler steps of $\Delta t = {{dt}}\,\text{s}$. What speed does the simulation report?
@@ -106,11 +107,11 @@ solution: |
 
   $$v_1 = {{v0}} + {{dt}} \times ({{r0}}) = {{v1}}\,\text{m/s}$$
 
-  **Step 2.** Now the speed has changed, so the rate has too. Work it out again at the new speed, $9.81 - {{k}} \times {{v1}} = {{r1}}\,\text{m/s}^2$, and hold that for the second step:
+  **Step 2.** Now the speed has changed, so the rate has too. Work it out again at the new speed, $9.81 - {{k}} \times {{v1}} = {{r1:.2f}}\,\text{m/s}^2$, and hold that for the second step:
 
-  $$v_2 = {{v1}} + {{dt}} \times ({{r1}}) = {{v2}}\,\text{m/s}$$
+  $$v_2 = {{v1}} + {{dt}} \times ({{r1:.2f}}) = {{v2:3}}\,\text{m/s}$$
 
-  The speed is heading for the terminal value $9.81/{{k}}\,\text{m/s}$, where the rate would be zero.
+  The speed is heading for the terminal value, $9.81/{{k}} = {{vt:3}}\,\text{m/s}$, where the rate would be zero.
 ```
 
 ```problem
@@ -151,7 +152,7 @@ A method has [[order-of-accuracy|order]] $p$ if its error at a fixed time is pro
 :::
 
 :::think
-A fourth-order method costs four evaluations of $f$ per step, against Euler's one. If we halve its step, what happens to its error, and to the work? How much extra work would Euler need for the same improvement?
+A typical fourth-order method costs four evaluations of $f$ per step, against Euler's one. If we halve its step, what happens to its error, and to the work? How much extra work would Euler need for the same improvement?
 
 ---
 
@@ -203,7 +204,7 @@ solution: |
 
   Take the $p$-th root. With $p = {{p}}$ the step has to shrink by a factor ${{f}}^{1/{{p}}} = {{shrink}}$:
 
-  $$\Delta t_\text{new} = \frac{ {{dt1}} }{ {{shrink}} } = {{dt2}}\,\text{s}$$
+  $$\Delta t_\text{new} = \frac{ {{dt1}} }{ {{f}}^{1/{{p}}} } = {{dt2}}\,\text{s}$$
 
   So the improvement costs {{method}} ${{shrink}}$ times as many steps.
 ```
@@ -236,7 +237,7 @@ hints:
 solution: |
   **Euler.** Set $0.19\,\Delta t = {{eps:e0}}$ and solve: $\Delta t = {{dte:e2}}$. Covering one unit of time then takes ${{ne:3}}$ steps, and the same number of evaluations.
 
-  **RK4.** Set $0.0033\,\Delta t^4 = {{eps:e0}}$ and take the fourth root: $\Delta t = ({{eps:e0}}/0.0033)^{1/4} = {{dtr:3}}$. That's ${{nr:3}}$ steps, and at four evaluations each, $4 \times {{nr:3}} = {{evr:3}}$ evaluations.
+  **RK4.** Set $0.0033\,\Delta t^4 = {{eps:e0}}$ and take the fourth root: $\Delta t = ({{eps:e0}}/0.0033)^{1/4} = {{dtr:3}}$. That's $1/{{dtr:3}} = {{nr:3}}$ steps, and at four evaluations each, $4/{{dtr:3}} = {{evr:3}}$ evaluations.
 
   $$\frac{\text{Euler evaluations}}{\text{RK4 evaluations}} = \frac{ {{ne:3}} }{ {{evr:3}} } \approx {{ratio:3}}$$
 
@@ -276,7 +277,7 @@ One Euler step multiplies an undamped oscillation by $1 + j\omega\Delta t$. What
 
 The real part is 1 and the imaginary part is $\omega\Delta t$, so
 
-$$|1 + j\omega\Delta t| = \sqrt{1 + \omega^2\Delta t^2} \;>\; 1 \quad\text{for every } \Delta t > 0$$
+$$|1 + j\omega\Delta t| = \sqrt{1 + \omega^2\Delta t^2} \;>\; 1$$
 
 It's bigger than 1 however small the step is. So the amplitude grows on every step, and Euler is unstable for every undamped oscillation there is. No step is small enough to cure it; a smaller step only makes it slower.
 
@@ -320,11 +321,11 @@ hints:
 solution: |
   Start with the actuator's time constant:
 
-  $$\tau = \frac{1}{2\pi \times {{fbw}}} = {{taums:3}}\,\text{ms}$$
+  $$\tau = \frac{1}{2\pi \times {{fbw}}} = {{tau}}\,\text{s} = {{taums}}\,\text{ms}$$
 
-  The rule of thumb makes the step a tenth of that, $\Delta t = \tau/10 = {{dtms:3}}\,\text{ms}$. The number of steps is the flight time divided by the step, with both in seconds:
+  The rule of thumb makes the step a tenth of that, $\Delta t = \tau/10 = {{dtms}}\,\text{ms}$. The number of steps is the flight time divided by the step, with both in seconds:
 
-  $$\frac{ {{T}} }{ {{dt:3}} } \approx {{steps:3}}\ \text{steps}$$
+  $$\frac{ {{T}} }{ {{dt}} } \approx {{steps:4}}\ \text{steps}$$
 
   For comparison, forward Euler would go unstable above $\Delta t = 2\tau = {{dtmaxms:3}}\,\text{ms}$. Either way it's the fastest part of the model that sets the cost of the whole simulation.
 ```
@@ -339,6 +340,7 @@ derived:
   wdt: 2 * pi / nper
   factor: sqrt(1 + wdt^2)
   growth: factor ^ nper
+  half: nper / 2
   pct: 100 * (growth - 1)
 prompt: |
   A frictionless pendulum swinging at ${{f}}\,\text{Hz}$ is simulated with forward Euler using ${{nper}}$ steps per period. Each step multiplies the amplitude by $|1 + j\omega\Delta t|$. By what factor has the simulated amplitude grown after **one full period**?
@@ -349,15 +351,15 @@ hints:
 solution: |
   One period lasts $2\pi/\omega$, and it's split into ${{nper}}$ steps, so each step is $\Delta t = 2\pi/({{nper}}\,\omega)$ and
 
-  $$\omega\Delta t = \frac{2\pi}{ {{nper}} } = {{wdt}}$$
+  $$\omega\Delta t = \frac{2\pi}{ {{nper}} } = {{wdt:5}}$$
 
   whatever the frequency is. Each step multiplies the amplitude by
 
-  $$|1 + j\omega\Delta t| = \sqrt{1 + ({{wdt}})^2} = {{factor:6}}$$
+  $$|1 + j\omega\Delta t| = \sqrt{1 + {{wdt:5}}^2} = {{factor:5}}$$
 
   and a period is ${{nper}}$ steps, so over one period
 
-  $$({{factor:6}})^{ {{nper}} } = {{growth}}$$
+  $$\begin{aligned} \Big(\sqrt{1 + {{wdt:5}}^2}\Big)^{ {{nper}} } &= \big(1 + {{wdt:5}}^2\big)^{ {{half}} } \\ &= {{growth}} \end{aligned}$$
 
   The simulated pendulum has gained ${{pct:3}}\%$ in amplitude in one swing, with nothing physical to cause it. A real frictionless pendulum would have gained nothing at all.
 ```
@@ -366,7 +368,7 @@ solution: |
 
 What's wrong with Euler, at bottom, is that it looks at the slope once, at the start of the step, and by the end of the step that slope is out of date. On a curving solution it's out of date in a consistent way, so Euler always overshoots to the outside of the bend, as the left half of the figure below shows. The obvious fix is to look at the slope more than once: sample it at several points inside the step and combine what we find.
 
-The classical fourth-order [[runge-kutta]] method, which everyone calls RK4, takes four samples, each one built on the one before:
+The classical fourth-order [[runge-kutta]], which everyone calls RK4, takes four samples, each one built on the one before:
 
 1. $k_1$, the slope at the start.
 2. $k_2$, the slope at the midpoint, which we reach by following $k_1$ for half a step.
@@ -414,7 +416,7 @@ $$x_{n+1} = \Big(1 + z + \frac{z^2}{2} + \frac{z^3}{6} + \frac{z^4}{24}\Big)\,x_
 
 That bracket is the Taylor series of the exact factor $e^{z}$, stopped after the $z^4$ term. Euler's factor, $1 + z$, stopped after the $z$ term. With $z = -0.5$ the bracket gives $0.60677$, which you'll meet again in the example in the next section.
 
-The same factor settles two claims made elsewhere in the lesson. For a decaying mode, $z$ is real and negative, and the factor's magnitude stays below 1 until $z \approx -2.79$; that's the stability limit $\Delta t \approx 2.8\,\tau$ quoted in the rule for choosing a step. For an undamped oscillation, $z = j\omega\Delta t$, and the magnitude works out to about $1 - (\omega\Delta t)^6/144$. That's slightly *less* than 1 on every step, so RK4 loses a little amplitude each step and never gains any. It's the slow energy loss, always of one sign, that the last section of this lesson is about. Since a cycle takes $2\pi/\omega\Delta t$ steps, the loss per cycle goes as $(\omega\Delta t)^5$.
+The same factor settles two claims made elsewhere in the lesson. For a decaying mode, $z$ is real and negative, and the factor's magnitude stays below 1 until $z \approx -2.79$; that's the stability limit $\Delta t \approx 2.8\,\tau$ quoted in the rule for choosing a step. For an undamped oscillation, $z = j\omega\Delta t$, and the magnitude works out to about $1 - (\omega\Delta t)^6/144$. That's slightly *less* than 1 on every step, so RK4 loses a little amplitude each step and never gains any. It's the slow energy loss, always of one sign, that the last section of this lesson is about. Since a cycle takes $2\pi/(\omega\Delta t)$ steps, the loss per cycle goes as $(\omega\Delta t)^5$.
 :::
 
 ## One step, two methods
@@ -464,6 +466,7 @@ derived:
   k2: -a * (x0 + dt / 2 * k1)
   k3: -a * (x0 + dt / 2 * k2)
   k4: -a * (x0 + dt * k3)
+  sum: k1 + 2 * k2 + 2 * k3 + k4
   avg: (k1 + 2 * k2 + 2 * k3 + k4) / 6
   x1: x0 + dt * avg
   exact: x0 * exp(-a * dt)
@@ -482,17 +485,17 @@ solution: |
   $$
   \begin{aligned}
   k_1 &= -{{a}} \times {{x0}} = {{k1}} \\
-  k_2 &= -{{a}}\,\big({{x0}} + \tfrac12({{dt}})({{k1}})\big) = {{k2}} \\
-  k_3 &= -{{a}}\,\big({{x0}} + \tfrac12({{dt}})({{k2}})\big) = {{k3}} \\
-  k_4 &= -{{a}}\,\big({{x0}} + ({{dt}})({{k3}})\big) = {{k4}}
+  k_2 &= -{{a}}\,\big({{x0}} + \tfrac12({{dt}})\,k_1\big) = {{k2}} \\
+  k_3 &= -{{a}}\,\big({{x0}} + \tfrac12({{dt}})\,k_2\big) = {{k3}} \\
+  k_4 &= -{{a}}\,\big({{x0}} + ({{dt}})\,k_3\big) = {{k4}}
   \end{aligned}
   $$
 
   Then take the one real step, along the weighted average:
 
-  $$x_1 = {{x0}} + {{dt}} \times \frac{k_1 + 2k_2 + 2k_3 + k_4}{6} = {{x0}} + {{dt}} \times ({{avg}}) = {{x1}}$$
+  $$\begin{aligned} x_1 &= {{x0}} + {{dt}} \times \frac{k_1 + 2k_2 + 2k_3 + k_4}{6} \\ &= {{x0}} + {{dt}} \times \frac{ {{sum}} }{6} = {{x1}} \end{aligned}$$
 
-  The exact value is ${{x0}}\,e^{-{{a}} \times {{dt}}} = {{exact:4}}$, and a single Euler step would have given ${{eul:4}}$. Even on a step this coarse, RK4 comes close.
+  The exact value is ${{x0}}\,e^{-{{a}} \times {{dt}}} = {{exact:4}}$, and a single Euler step would have given ${{eul}}$. Even on a step this coarse, RK4 comes close.
 ```
 
 ## Energy drift and symplectic steps
@@ -528,13 +531,13 @@ That doesn't make RK4 the worse method in general. For a few orbits at a fine st
 One more idea completes the toolkit. Raise the eccentricity in the figure and all three methods suffer, because the body now moves several times faster at its closest approach, and a step that was fine far out is much too coarse there. **Adaptive** methods handle this by estimating their own error on every step, usually by comparing two Runge–Kutta formulas of different order, and shrinking or stretching $\Delta t$ to hold that error at a tolerance you choose. The default solvers in MATLAB (`ode45`) and SciPy (`solve_ivp`) work this way.
 
 :::rule[What is used where]
-- **Vehicle dynamics, control loops and the labs in this course:** fixed-step RK4. The cost is predictable, and the step can be matched to the clock of the control computer.
+- **Vehicle dynamics and control loops:** fixed-step RK4. The cost is predictable, and the step can be matched to the clock of the control computer.
 - **Precise orbit prediction over days:** high-order adaptive methods.
 - **Very long runs of frictionless dynamics** (planetary systems, many-body problems): symplectic methods.
 - **Rarely worth it:** forward Euler. With a very small step it can be accurate enough, but RK4 almost always gives more accuracy for less work.
 :::
 
-You'll use all of this directly in [the ascent simulator](lesson:lab-ascent-sim), where the step size decides whether the simulated rocket reaches orbit or the simulation quietly gives a wrong answer, and again when [propagating attitude](lesson:angular-velocity-kinematics).
+You'll use all of this directly in [the orbit sandbox](lesson:lab-orbit-sandbox), where you can switch the integrator from RK4 to Euler and watch the orbit grow, and again when [propagating attitude](lesson:angular-velocity-kinematics).
 
 :::recap
 - Any system written as $\dot{\mathbf{x}} = f(t, \mathbf{x})$ can be advanced step by step. Euler assumes the slope stays constant over the step: $\mathbf{x} \leftarrow \mathbf{x} + \Delta t\,f$.

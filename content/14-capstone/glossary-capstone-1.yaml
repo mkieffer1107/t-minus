@@ -39,7 +39,7 @@
   short: |
     A two-stage methane–oxygen launch system under development by SpaceX, designed to be fully reusable: the Super Heavy booster plus an upper stage, also called Starship or the ship, which reaches orbit and returns belly-first. Its design is still changing.
   long: |
-    Approximate public figures, revised often. For the first version, flown in 2023 and 2024: stack about 5,000 t and 121 m tall, 9 m in diameter; booster about 3,400 t of propellant and 33 Raptors; ship about 1,200 to 1,500 t of propellant and six Raptors (three sea-level, three vacuum). The third version, flown from May 2026, is about 124 m tall and carries roughly 3,650 t in the booster and 1,600 t in the ship. The stated goal is of order 100 t to low orbit with both stages recovered.
+    Approximate public figures, revised often. For the first version, flown in 2023 and 2024: stack about 5,000 t and 121 m tall, 9 m in diameter; booster about 3,400 t of propellant and 33 Raptors; ship about 1,200 t of propellant (about 1,500 t on the second version, flown in 2025) and six Raptors (three sea-level, three vacuum). The third version, flown from May 2026, is about 124 m tall and carries roughly 3,650 t in the booster and 1,600 t in the ship. The stated goal is of order 100 t to low orbit with both stages recovered.
   see: [super-heavy-booster, raptor-engine, full-reusability]
 
 - id: super-heavy-booster
@@ -47,7 +47,7 @@
   aka: [Super Heavy booster]
   kind: device
   short: |
-    The first stage of Starship: a 9 m stainless-steel stage with 33 Raptor engines and about 75 MN of liftoff thrust, designed to fly back to the launch site and be caught by arms on the launch tower.
+    The first stage of Starship: a stainless-steel stage 9 m in diameter, with 33 Raptor engines and about 75 MN of liftoff thrust, designed to fly back to the launch site and be caught by arms on the launch tower.
   see: [starship, tower-catch, hot-stage-ring]
 
 - id: raptor-engine
@@ -98,7 +98,7 @@
   short: |
     The end of a belly-first descent, informally called the flip-and-burn: the ship lights its engines and swings from horizontal to vertical in a few seconds, using gimbaled thrust, then makes a short landing burn.
   long: |
-    The rotation is driven by the [[control-moment]] $F\,l_{cg}\sin\delta$ of the gimbaled engines (with help from the flaps) acting on a moment of inertia of order $10^7\,\text{kg·m}^2$. The flip, the braking burn and the engine starts all have to fit into the few seconds the ship takes to fall a few hundred meters at terminal speed. The details are not fully public and change between vehicles.
+    The rotation is driven by the [[control-moment]] $F\,l_{cg}\sin\delta$ of the gimbaled engines (with help from the flaps) acting on a moment of inertia of order $10^7\,\text{kg·m}^2$. The flip, the braking burn and the engine starts all have to fit into the last several hundred meters of the fall, some ten to twenty seconds. The details are not fully public and change between vehicles.
   see: [belly-flop-maneuver, thrust-vector-control, header-tank]
 
 - id: hot-stage-ring

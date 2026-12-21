@@ -25,7 +25,7 @@ notes: "Opening: energy per kilogram to reach orbit (~33 MJ/kg) versus the chemi
 
 Putting one kilogram into low Earth orbit takes about $33\,\text{MJ}$. Nearly 30 of those megajoules are kinetic energy, the energy of moving at $7.67\,\text{km/s}$, and the other 4 or so pay for the climb to $400\,\text{km}$. Now take a kilogram of kerosene and oxygen, mixed in the proportion in which they burn. It releases roughly $10\,\text{MJ}$. So a kilogram of propellant holds less than a third of the energy a kilogram of payload needs.
 
-You could read that two ways. Either a rocket can never get to orbit, or it needs only about three kilograms of propellant for every kilogram of payload. Both are wrong, and badly: the real figure is more like fifteen. The energy in the propellant isn't what limits a rocket, and to see what does, we need the accounting of work and energy set up properly, and then we need to watch what happens to that accounting on a vehicle that throws most of its own mass away.
+You could read that two ways. Either a rocket can never get to orbit, or it needs only about three kilograms of propellant for every kilogram of payload. Both are wrong, and badly: the real figure is at least fifteen. The energy in the propellant isn't what limits a rocket, and to see what does, we need the accounting of work and energy set up properly, and then we need to watch what happens to that accounting on a vehicle that throws most of its own mass away.
 
 ## Work, kinetic energy and the theorem that links them
 
@@ -79,7 +79,7 @@ solution: |
 
 Some forces have a special property: the work they do between two points doesn't depend on the path you take between them. Gravity is like this. Lift a box onto a shelf straight up or by a long zigzag, and gravity does the same work on it either way. A force like that is called [[conservative-force|conservative]], and for such a force we can define a potential energy $U(\mathbf{r})$ with $\mathbf{F} = -\nabla U$. Then the work done between two points is just a difference of $U$ at the two ends, and the path stops mattering.
 
-Near the ground gravity is uniform and $U = mgh$. A rocket goes far enough that the force weakens on the way, and then the potential becomes $-GMm/r$, which is the subject of [gravitation](lesson:gravitation), but nothing in what follows depends on which form we use.
+Near the ground gravity is uniform and $U = mgh$. A rocket goes far enough that the force weakens on the way, and then the potential energy becomes $-GMm/r$, which is the subject of [gravitation](lesson:gravitation), but nothing in what follows depends on which form we use.
 
 Now here's what makes potential energy worth having. If only conservative forces act, the sum of kinetic and potential energy stays constant, and the reason takes two lines. By the definition of $U$, the work a conservative force does going from one point to another is the drop in potential energy, $W = -\Delta U$. By the work–energy theorem, that same work is the change in kinetic energy, $W = \Delta K$. Set the two equal and you get $\Delta K = -\Delta U$, or $\Delta K + \Delta U = 0$. Whatever the body gains in one account, it loses from the other.
 
@@ -89,7 +89,7 @@ $$\tfrac12 m v^2 + U = \text{constant}$$
 If non-conservative forces such as drag and friction act, the sum decreases by exactly the work they do, and that energy appears as heat. Total energy, including heat, is [[energy-conservation|conserved]]; mechanical energy is not.
 :::
 
-Drag and friction are called *dissipative*, and so, as the thermodynamics lessons will show, is any process that involves heat or turbulence. The work they do depends on the path, and you can't get it back: there's no potential energy to store it in, so it ends up as heat. That's why coming back from orbit is mostly a problem of getting rid of heat, as the next example shows.
+Drag and friction are called *dissipative*. The work they do depends on the path, and you can't get it back: there's no potential energy to store it in, so it ends up as heat. That's why coming back from orbit is mostly a problem of getting rid of heat, as the next example shows.
 
 :::example[Energy of a returning capsule]
 A $5{,}000\,\text{kg}$ capsule enters the atmosphere at $7.5\,\text{km/s}$ and is eventually slowed to a descent under parachutes at about $100\,\text{m/s}$. How much energy does the atmosphere take from it, and how does that compare with TNT ($4.184\,\text{GJ}$ per metric ton)?
@@ -100,7 +100,7 @@ There's potential energy as well as kinetic here, so first let's see whether it 
 
 The energy the air takes is then just the kinetic energy the capsule loses between the two speeds:
 
-$$E = \tfrac12 m\,(v_0^2 - v_1^2) = \tfrac12 (5000)\big(7500^2 - 100^2\big) \approx 1.4\times10^{11}\,\text{J} = 140\,\text{GJ}$$
+$$E = \tfrac12 m\,(v_0^2 - v_1^2) = \tfrac12 (5{,}000)\big(7{,}500^2 - 100^2\big) \approx 1.4\times10^{11}\,\text{J} = 140\,\text{GJ}$$
 
 Notice that the final $100\,\text{m/s}$ hardly counts. Its square is ten thousand, against fifty-six million for the entry speed.
 
@@ -116,6 +116,7 @@ params:
   v1: {range: [50, 200], step: 50}
 derived:
   e: 0.5 * m * ((v0 * 1000) ^ 2 - v1 ^ 2) / 1e9
+  ej: 0.5 * m * ((v0 * 1000) ^ 2 - v1 ^ 2)
 prompt: |
   A ${{m}}\,\text{kg}$ capsule enters the atmosphere at ${{v0}}\,\text{km/s}$ and ends its descent at ${{v1}}\,\text{m/s}$. Ignoring the change in potential energy, how much energy is dissipated, in GJ?
 answer: e
@@ -124,7 +125,7 @@ hint: With potential energy left out, the energy dissipated is just the kinetic 
 solution: |
   The air takes whatever kinetic energy the capsule loses between the two speeds. Convert the entry speed to meters per second, take the difference of the squares, and divide by $10^9$ to get gigajoules:
 
-  $$E = \tfrac12 m (v_0^2 - v_1^2) = \tfrac12 ({{m}})\big(({{v0}}\times10^3)^2 - {{v1}}^2\big) = {{e}}\,\text{GJ}$$
+  $$E = \tfrac12 m (v_0^2 - v_1^2) = \tfrac12 ({{m}})\big(({{v0}}\times10^3)^2 - {{v1}}^2\big) = {{ej:e4}}\,\text{J} = {{e}}\,\text{GJ}$$
 ```
 
 ## Power, and the power of a rocket
@@ -155,7 +156,7 @@ Now read it at fixed thrust. The power you have to supply goes up in proportion 
 
 For a big chemical engine the numbers are enormous. A Raptor at sea level makes about $2{,}300\,\text{kN}$ of thrust at $I_{sp} \approx 327\,\text{s}$. Multiply the specific impulse by $g_0$ to get the exhaust speed, $v_e = 327\times9.807 \approx 3{,}200\,\text{m/s}$, and then
 
-$$P_\text{jet} \approx \tfrac12 (2.3\times10^6)(3{,}200) \approx 3.7\,\text{GW}$$
+$$P_\text{jet} \approx \tfrac12 (2.3\times10^6)(3{,}200) \approx 3.7\times10^{9}\,\text{W} = 3.7\,\text{GW}$$
 
 That's from an engine that would fit in the back of a truck. Thirty-three of them, as on the Super Heavy booster, make about $120\,\text{GW}$, more than a hundred large power stations put out, for a few minutes. (These figures are approximate, and Starship's are still changing.)
 
@@ -169,6 +170,7 @@ derived:
   ve: isp * g0
   mdot: F * 1000 / ve
   P: 0.5 * F * 1000 * ve / 1e6
+  Pw: 0.5 * F * 1000 * ve
 prompt: |
   An engine produces ${{F}}\,\text{kN}$ of thrust at a specific impulse of ${{isp}}\,\text{s}$. What jet power does it deliver to its exhaust, in MW? (Use $v_e = I_{sp}\,g_0$.)
 answer: P
@@ -177,9 +179,9 @@ hints:
   - Get the exhaust speed $v_e$ from $I_{sp}$ first.
   - Then use $P = \tfrac12 F v_e$.
 solution: |
-  First the exhaust speed, $v_e = I_{sp}\,g_0 = {{isp}}\times9.80665 = {{ve:4}}\,\text{m/s}$. Then the jet power is half the thrust times that speed, with the thrust in newtons:
+  First the exhaust speed, $v_e = I_{sp}\,g_0 = {{isp}}\times9.80665 = {{ve:5}}\,\text{m/s}$. Then the jet power is half the thrust times that speed, with the thrust in newtons:
 
-  $$P = \tfrac12 F v_e = \tfrac12\,({{F}}\times10^3)({{ve:4}}) = {{P:4}}\,\text{MW}$$
+  $$P = \tfrac12 F v_e = \tfrac12\,({{F}}\times10^3)({{ve:5}}) \approx {{Pw:e3}}\,\text{W} = {{P:4}}\,\text{MW}$$
 
   As a check, the mass flow is $\dot m = F/v_e = {{mdot:3}}\,\text{kg/s}$, and $\tfrac12 \dot m v_e^2$ gives the same power.
 ```
@@ -289,5 +291,5 @@ rubric:
   - Much of the chemical energy ends up as kinetic energy and heat in the exhaust, not in the vehicle
   - The 33 MJ is a minimum for the payload alone; gravity and drag losses, and the stage structure, add to it
 solution: |
-  The 33 MJ/kg is only the energy that ends up in the payload. The propellant also has to accelerate other propellant that's still on board, so the mass ratio is set by the rocket equation, $e^{\Delta v/v_e}\approx 16$ for orbit, and about 15 kg of propellant is burned for each kilogram of payload. On the way, most of the energy released leaves as kinetic energy and heat in the exhaust, and some goes into gravity and drag losses. So comparing energies gives a lower bound on the propellant, not a prediction of it.
+  The 33 MJ/kg is only the energy that ends up in the payload. The propellant also has to accelerate other propellant that's still on board, so the mass ratio is set by the rocket equation, $e^{\Delta v/v_e}\approx 16$ for orbit, and about 15 kg of propellant is burned for each kilogram that reaches orbit. On the way, most of the energy released leaves as kinetic energy and heat in the exhaust, and some goes into gravity and drag losses. So comparing energies gives a lower bound on the propellant, not a prediction of it.
 ```

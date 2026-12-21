@@ -89,7 +89,7 @@ abs: 0.5
 hints:
   - The top-right entry sits in row 1 and column 2, so it's row 1 of $A$ dotted with column 2 of $B$.
 solution: |
-  The top-right entry is in row 1, column 2, so we need row 1 of $A$, which is $({{a}}, {{b}})$, dotted with column 2 of $B$, which is $({{f}}, {{h}})^T$. Multiply the matching entries and add:
+  The top-right entry is in row 1, column 2, so we need row 1 of $A$, which is $({{a}}, {{b}})$, dotted with column 2 of $B$, which is $({{f}}, {{h}})$. Multiply the matching entries and add:
 
   $$(AB)_{12} = ({{a}})\cdot({{f}}) + ({{b}})\cdot({{h}}) = {{top_right}}$$
 
@@ -134,7 +134,7 @@ $$\mathbf F_w = R(\theta)\,F\begin{bmatrix}\cos\delta \\ \sin\delta\end{bmatrix}
 
 The middle step is just row times vector, and the last step is the angle-addition formulas again. The angles add, which is what you'd expect: the thrust points $\delta$ beyond a body axis that already points $\theta$ above the horizon. Try it with $F = 30\,\text{kN}$, $\theta = 70^\circ$ and $\delta = 5^\circ$. The thrust points $75^\circ$ above the horizon, so its vertical part is $30\sin75^\circ = 29.0\,\text{kN}$ and its horizontal part $30\cos75^\circ = 7.8\,\text{kN}$.
 
-Flight software does exactly this, in three dimensions, with $3\times3$ rotation matrices (or with quaternions). And it's easy to get wrong. Using the transpose where you meant the matrix, or the other way round, turns from world to body when you wanted body to world, and that's a well-known way of steering a vehicle in the wrong direction. The [reference frames](lesson:reference-frames) lesson goes through this carefully.
+Flight software does exactly this, in three dimensions, with $3\times3$ rotation matrices (or with quaternions). And it's easy to get wrong. Using the transpose where you meant the matrix, or the other way around, turns from world to body when you wanted body to world, and that's a well-known way of steering a vehicle in the wrong direction. The [reference frames](lesson:reference-frames) lesson goes through this carefully.
 
 ```problem
 id: rotate-vector
@@ -164,9 +164,9 @@ solution: |
 
   The new $x$-component is the first row dotted with the vector:
 
-  $$x' = {{x}}\cos {{th}}^\circ - {{y}}\sin {{th}}^\circ = {{rx:4}}$$
+  $$x' = {{x}} \times \cos {{th}}^\circ - {{y}} \times \sin {{th}}^\circ = {{rx:4}}$$
 
-  The second row gives the other component, $y' = {{ry:4}}$. A good check is that the length hasn't changed, since a rotation only turns things: $\sqrt{ ({{rx:4}})^2 + ({{ry:4}})^2 } = \sqrt{ {{x}}^2 + {{y}}^2 }$.
+  The second row gives the other component, $y' = {{ry:4}}$. A good check is that the length hasn't changed, since a rotation only turns things: $\sqrt{ ({{rx:4}})^2 + ({{ry:4}})^2 } \approx \sqrt{ {{x}}^2 + {{y}}^2 }$.
 ```
 
 ```problem
@@ -180,7 +180,7 @@ derived:
   fy: F * sind(th + dl)
   fx: F * cosd(th + dl)
 prompt: |
-  A rocket engine produces ${{F}}\,\text{kN}$ of thrust. The body axis points ${{th}}^\circ$ above the horizontal, and the engine is gimbaled a further ${{dl}}^\circ$ *nose-upward* relative to that axis. How large is the **vertical** component of the thrust in world axes?
+  A rocket engine produces ${{F}}\,\text{kN}$ of thrust. The body axis points ${{th}}^\circ$ above the horizontal, and the engine is gimbaled so that its thrust points a further ${{dl}}^\circ$ above that axis. How large is the **vertical** component of the thrust in world axes?
 answer: fy
 unit: kN
 hints:
@@ -199,7 +199,7 @@ Go back to the grid figure in the first section and look at the shaded parallelo
 
 The easy case first. If $b = c = 0$ the matrix is diagonal: $\hat{\mathbf x}$ goes to $(a, 0)$ and $\hat{\mathbf y}$ goes to $(0, d)$. The unit square becomes an $a$ by $d$ rectangle, and its area is $ad$.
 
-Now let the columns lean. In general they're $(a, c)$ and $(b, d)$, and the parallelogram between them is slanted, so its area is awkward to get at directly. The way round it, in the drawing below, is to put the parallelogram in a box. The rectangle that just encloses it has width $a + b$ and height $c + d$. The space between the rectangle and the parallelogram is made of pieces we can measure: two right triangles with legs $a$ and $c$, of area $\tfrac12 ac$ each, two with legs $b$ and $d$, of area $\tfrac12 bd$ each, and two small $b$ by $c$ rectangles in the corners, of area $bc$ each. Take them all away from the big rectangle, and multiply out the first product to see what cancels:
+Now let the columns lean. In general they're $(a, c)$ and $(b, d)$, and the parallelogram between them is slanted, so its area is awkward to get at directly. The way around it, in the drawing below, is to put the parallelogram in a box. The rectangle that just encloses it has width $a + b$ and height $c + d$. The space between the rectangle and the parallelogram is made of pieces we can measure: two right triangles with legs $a$ and $c$, of area $\tfrac12 ac$ each, two with legs $b$ and $d$, of area $\tfrac12 bd$ each, and two small $b$ by $c$ rectangles in the corners, of area $bc$ each. Take them all away from the big rectangle, and multiply out the first product to see what cancels:
 
 $$(a+b)(c+d) - ac - bd - 2bc = (ac + ad + bc + bd) - ac - bd - 2bc = ad - bc$$
 
@@ -215,7 +215,7 @@ The factor by which the matrix multiplies areas, with a sign that records whethe
 
 The two terms have a meaning each. The $ad$ is the rectangle of the diagonal case, and the $bc$ is what the slant of the two columns takes away from it. Lean the columns toward each other until they're parallel and the two terms become equal, and the area vanishes. I should own up to one thing: the drawing assumes positive entries, with the first column lying below the second. For other arrangements the same bookkeeping gives the same formula up to a sign, and the sign turns out to mean something.
 
-Areas are multiplied by $|\det A|$, and the sign records orientation. A negative determinant means the plane has been turned over, like a mirror image. Press **Flip** in the figure: it sends $\hat{\mathbf x}$ to $(-1, 0)$ and leaves $\hat{\mathbf y}$ alone, so $\det = (-1)(1) - 0 = -1$. Areas are unchanged and the plane is reversed. A rotation has $\det = \cos^2\theta + \sin^2\theta = 1$, which it must, since it moves things around without changing their size. And a determinant of zero means the two column arrows lie along the same line, so the whole plane is squashed flat onto that line. (**Squash** does this: its columns are $(1, 0.5)$ and $(2, 1)$, one twice the other, and $1\cdot1 - 2\cdot0.5 = 0$.) Once that happens, information has been lost. Many different points have landed on the same spot, and no transformation can sort them out again.
+Areas are multiplied by $|\det A|$, and the sign records orientation. A negative determinant means the plane has been turned over, like a mirror image. Press **Flip** in the grid figure: it sends $\hat{\mathbf x}$ to $(-1, 0)$ and leaves $\hat{\mathbf y}$ alone, so $\det = (-1)(1) - 0 = -1$. Areas are unchanged and the plane is reversed. A rotation has $\det = \cos^2\theta + \sin^2\theta = 1$, which it must, since it moves things around without changing their size. And a determinant of zero means the two column arrows lie along the same line, so the whole plane is squashed flat onto that line. (**Squash** does this: its columns are $(1, 0.5)$ and $(2, 1)$, one twice the other, and $1\cdot1 - 2\cdot0.5 = 0$.) Once that happens, information has been lost. Many different points have landed on the same spot, and no transformation can sort them out again.
 
 For a $3\times3$ matrix the determinant is the signed *volume* of the box spanned by the three columns. To compute it we expand along the top row. Each entry of that row is multiplied by the $2\times2$ determinant of what's left when its own row and column are struck out, and the three terms are taken with alternating signs, plus, minus, plus:
 
@@ -303,10 +303,10 @@ Before inverting anything, look at the determinant: $\det A = 0.866\cdot0.866 - 
 
 $$\begin{bmatrix}F_1\\F_2\end{bmatrix} = \begin{bmatrix}0.866 & 0.5 \\ -0.5 & 0.866\end{bmatrix}\begin{bmatrix}100\\80\end{bmatrix} = \begin{bmatrix}126.6\\19.3\end{bmatrix}\,\text{N}$$
 
-Both numbers came out positive, and that matters, because a thruster can push but it can't pull. The force we asked for points between the two thruster directions, so both thrusters push. If we'd asked for a force outside the wedge between them, one of the answers would have come out negative, and no real setting of the thrusters could have met the request.
+Both numbers came out positive, and that matters, because a thruster can push but it can't pull. The force we asked for points between the two thruster directions, so both thrusters push. If we'd asked for a force outside the wedge between them, at least one of the answers would have come out negative, and no real setting of the thrusters could have met the request.
 :::
 
-Now the case where this goes wrong. Suppose the two thrusters lie along the same line, both at $30^\circ$, say, or one at $30^\circ$ and the other at $210^\circ$, pointing the opposite way. Then the columns of $A$ are parallel, $\det A = 0$, and there's no inverse. What happens to the request depends on where it points. If the force we want lies along that line, there are infinitely many ways to split it between the two thrusters. If it doesn't, no combination of thrusts will ever produce it, because everything they can do lies along the one line. The same holds for any $2\times2$ system:
+Now the case where this goes wrong. Suppose the two thrusters lie along the same line, both at $30^\circ$, say, or one at $30^\circ$ and the other at $210^\circ$, pointing the opposite way. Then the columns of $A$ are parallel, $\det A = 0$, and there's no inverse. (Such a matrix is called *singular*.) What happens to the request depends on where it points. If the force we want lies along that line, there are infinitely many ways to split it between the two thrusters. If it doesn't, no combination of thrusts will ever produce it, because everything they can do lies along the one line. The same holds for any $2\times2$ system:
 
 | $\det A$ | Solutions of $A\mathbf x = \mathbf b$ |
 |---|---|
@@ -342,7 +342,9 @@ hints:
 solution: |
   Put the two unit direction vectors in as the columns of $A$, and work out the determinant. By the angle-subtraction formula it collapses to a single sine:
 
-  $$A = \begin{bmatrix}\cos {{a1}}^\circ & \cos {{a2}}^\circ\\ \sin {{a1}}^\circ & \sin {{a2}}^\circ\end{bmatrix}, \qquad \det A = \cos{{a1}}^\circ \sin{{a2}}^\circ - \cos{{a2}}^\circ\sin{{a1}}^\circ = \sin({{a2}}^\circ - {{a1}}^\circ) = {{det:4}}$$
+  $$A = \begin{bmatrix}\cos {{a1}}^\circ & \cos {{a2}}^\circ\\ \sin {{a1}}^\circ & \sin {{a2}}^\circ\end{bmatrix}$$
+
+  $$\det A = \cos{{a1}}^\circ \sin{{a2}}^\circ - \cos{{a2}}^\circ\sin{{a1}}^\circ = \sin({{a2}}^\circ - {{a1}}^\circ) = {{det}}$$
 
   The thrusters needn't be perpendicular this time, so we use the general inverse. $F_1$ is the first row of $A^{-1}$, which is $(d, -b)/\det A$, dotted with the required force:
 

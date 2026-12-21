@@ -53,7 +53,7 @@ The part I'd like you to notice is what happens after the core has written to th
 
 The boards you can buy span a wide range. The ATmega328P on a classic Arduino Uno runs at 16 MHz with 32 KB of flash and 2 KB of RAM. ESP32 and STM32 chips, and the ones on Teensy boards, run at tens to hundreds of megahertz with tens to hundreds of kilobytes of RAM or more, and many of them have hardware floating point. The ideas in this lesson apply to all of them. The register names and the exact numbers don't, so keep your part's reference manual open while you work.
 
-One warning about the [[gpio]] pins before we go on. A pin can source or sink only a few milliamps to a few tens of milliamps, and on a 3.3 V part it may not tolerate 5 V at all. So a pin is a signal and never a power supply. It switches the gate of a MOSFET, and the MOSFET carries the current. It never drives a servo, a motor or an igniter directly.
+One warning about the [[gpio]] pins before we go on. A pin can source or sink only a few milliamps to a few tens of milliamps, and on a 3.3 V part it may not tolerate 5 V at all. So a pin is a signal and never a power supply. It switches the gate of a MOSFET, and the MOSFET carries the current. It never powers a servo, a motor or an igniter directly.
 
 ## Turning volts into numbers
 
@@ -69,7 +69,7 @@ So what number comes out? The code is how many whole steps fit below the input, 
 $$\text{LSB} = \frac{V_\text{ref}}{2^N}, \qquad \text{code} = \left\lfloor \frac{V_\text{in}}{\text{LSB}} \right\rfloor, \qquad V \approx \text{code} \times \text{LSB}$$
 :::
 
-Put numbers in. A 12-bit ADC with $V_\text{ref} = 3.3\,\text{V}$ has $2^{12} = 4096$ steps, so one LSB is $3.3/4096 = 0.806\,\text{mV}$.
+Put numbers in. A 12-bit ADC with $V_\text{ref} = 3.3\,\text{V}$ has $2^{12} = 4{,}096$ steps, so one LSB is $3.3/4{,}096 = 0.806\,\text{mV}$.
 
 Rounding to a step is called [[quantization]], and it throws something away. The true voltage is somewhere inside the step and we no longer know where, so if we report the bottom of the step we can be wrong by up to one LSB, and if we report the middle we're wrong by at most ±½ LSB. When the signal is busy, moving across many steps from one reading to the next, this error behaves like a little added noise with an RMS value of $\text{LSB}/\sqrt{12}$, a bit under a third of a step. For our converter that's $0.806/\sqrt{12} = 0.23\,\text{mV}$.
 
@@ -109,9 +109,9 @@ solution: |
 
   $$\text{LSB} = \frac{ {{vref}} }{2^{ {{n}} }} = \frac{ {{vref}} }{ {{full}} } = {{lsb:4}}\,\text{V}$$
 
-  The code says how many of those steps fit below the input, so multiply:
+  The code says how many of those steps fit below the input, so multiply, keeping the step as a fraction so that nothing is rounded early:
 
-  $$V = {{code}} \times {{lsb:4}} = {{v:4}}\,\text{V}$$
+  $$V = {{code}} \times \frac{ {{vref}} }{ {{full}} } = {{v:4}}\,\text{V}$$
 ```
 
 ## Resolution isn't accuracy
@@ -127,7 +127,7 @@ We know what a count is worth in volts, so we need the link between volts and ne
 
 One count is $0.806\,\text{mV}$, and each newton moves the voltage by 6.12 mV, so a count is worth $0.806 / 6.12 = 0.132\,\text{N}$.
 
-For the code, go forward through the chain. At 200 N the amplifier gives $200 \times 6.12\,\text{mV} = 1.224\,\text{V}$, and dividing by the step, $1.224 / 0.000806$, gives 1519 once we round down. (Carry the full digits here. With the rounded figures shown you'd land just under 1519, and unrounded it's 1519.9.)
+For the code, go forward through the chain. At 200 N the amplifier gives $200 \times 3.0/490 = 1.2245\,\text{V}$. Dividing by the step, $1.2245 / 0.00080566 = 1{,}519.9$, and the converter rounds down, so the code is 1,519. (Carry the extra digits here. With the rounded 6.12 mV and 0.806 mV you'd get 1,518.)
 
 Would a cheaper converter do? With a 10-bit ADC there are a quarter as many steps, so each count is worth four times as much, 0.53 N. That's adequate for a 400 N motor, but it's coarse for the tail-off of a small one.
 :::
@@ -148,14 +148,14 @@ prompt: |
 answer: p
 unit: bar
 hints:
-  - Turn the code into volts first. One LSB is $5/1024$ V.
+  - Turn the code into volts first. One LSB is $5/1{,}024$ V.
   - The sensor's 4 V span covers the whole pressure range, and it starts from 0.5 V, not from zero.
 solution: |
-  Go from counts to volts, then from volts to pressure. A 10-bit converter has 1024 steps, so the voltage is $V = {{code}} \times 5/1024 = {{v:4}}\,\text{V}$.
+  Go from counts to volts, then from volts to pressure. A 10-bit converter has 1,024 steps, so the voltage is $V = {{code}} \times 5/1{,}024 = {{v:5}}\,\text{V}$.
 
   The sensor reads 0.5 V at zero pressure, so take that off first. What's left is how far we are up a 4 V span that stands for ${{pmax}}$ bar:
 
-  $$p = \frac{ {{v:4}} - 0.5 }{4} \times {{pmax}} = {{p:3}}\,\text{bar}$$
+  $$p = \frac{ {{v:5}} - 0.5 }{4} \times {{pmax}} = {{p:3}}\,\text{bar}$$
 
   The 0.5 V offset is there on purpose. With it, a reading near 0 V can't be an empty tank, so it must be a broken wire.
 ```
@@ -191,7 +191,7 @@ Here's a case. An engine vibrates at 180 Hz and we sample at 100 Hz. The nearest
 
 ::widget{name="adc-sampler"}
 
-Set **Bits** to 3 and the held output jumps in steps of 0.41 V. At 12 bits the staircase disappears inside the line. Then, with the sample rate at 40 Hz, raise **Signal frequency** past 20 Hz and watch the apparent frequency come back down: at 38 Hz the samples trace out a 2 Hz sine.
+Set **Bits** to 3 and the held output can only sit on levels 0.41 V apart. At 12 bits the levels are too close together to see, and the stairs that are left come from chopping up time: each value is held until the next sample. Then, with the sample rate at 40 Hz, raise **Signal frequency** past 20 Hz and watch the apparent frequency come back down: at 38 Hz the samples trace out a 2 Hz sine.
 
 ```problem
 id: alias-vibration
@@ -322,7 +322,12 @@ Every flight computer, from a hobby board to the one in a launch vehicle, has th
 ```cpp
 // Illustrative Arduino-style C++: a 500 Hz loop paced by the microsecond timer.
 const uint32_t PERIOD_US = 2000;
-uint32_t next = micros();
+uint32_t next;
+
+void setup() {
+  // start the sensors and servos, and then, last of all:
+  next = micros();                             // the first tick is now
+}
 
 void loop() {
   while ((int32_t)(micros() - next) < 0) { }   // wait for the tick (wrap-safe comparison)
@@ -391,7 +396,7 @@ solution: |
 
 The loop above has a strange-looking comparison in it, `(int32_t)(micros() - next) < 0`, where you'd have expected `micros() < next`. It's there because of the first of two numerical traps, and both of them bite time variables first.
 
-The first is integer overflow. An $N$-bit unsigned counter doesn't go on forever. It wraps from $2^N - 1$ to 0. Arduino's `micros()` is a 32-bit count of microseconds, so it wraps every $2^{32}\,\mu\text{s} \approx 71.6\,\text{min}$, and `millis()`, a 32-bit count of milliseconds, wraps every 49.7 days. Now think about a test written as `now > deadline`. Just before the wrap the deadline is a small number, because it's already past the wrap, and `now` is a huge one, so the test says the deadline has passed when it hasn't. Subtract first, as the loop does, and the wrap cancels out of the difference, so the comparison keeps working. The same trap is waiting in sums of sensor readings. A signed 16-bit sum overflows at 32,767, so we sum into a 32-bit variable.
+The first is integer overflow. An $N$-bit unsigned counter doesn't go on forever. It wraps from $2^N - 1$ to 0. Arduino's `micros()` is a 32-bit count of microseconds, so it wraps every $2^{32}\,\mu\text{s} \approx 71.6\,\text{min}$, and `millis()`, a 32-bit count of milliseconds, wraps every 49.7 days. Now think about a test written as `now > deadline`. Just before the wrap the deadline is a small number, because it's already past the wrap, and `now` is a huge one, so the test says the deadline has passed when it hasn't. Subtract first, as the loop does, and the wrap cancels out of the difference, so the comparison keeps working. The same trap is waiting in sums of sensor readings. A signed 16-bit sum overflows past 32,767, so we sum into a 32-bit variable.
 
 The second is the choice between fixed and floating point. Integers are exact and fast, but we have to keep track of the scale ourselves. We might store millivolts where we'd have said volts, or use *fixed point*, in which an integer is understood to mean its value × $2^{-15}$. A 32-bit `float` looks after the scale for us, and the price is that it carries only 24 bits of precision. Once a time variable in microseconds passes $2^{24}$, which is about 16.8 s, neighboring floats are 2 µs apart, so adding 1 µs to it either does nothing or adds 2, and the gaps go on doubling from there. So keep time as an integer count, and use floats for the physics over short intervals. And on a chip without a floating-point unit, floats are emulated in software, many times more slowly.
 

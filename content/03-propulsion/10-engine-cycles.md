@@ -37,7 +37,7 @@ The simplest way to get liquid out of a tank is to push on it. A [[pressure-fed-
 
 The trouble is that a liquid only flows from a higher pressure to a lower one. So the tank has to be at a higher pressure than the chamber, higher by the pressure drop across the injector plus whatever is lost in the lines. And a tank that holds more pressure needs more metal in its wall. How much more is something we can work out.
 
-Take a thin spherical tank of radius $R$ and wall thickness $t$, with a pressure $p$ inside, and in your head cut it in half through the center. Look at one of the halves. The gas pushes outward on every patch of the inside of the wall. The sideways parts of those pushes cancel in pairs, and what's left adds up to the pressure times the area of the cut, $p\,\pi R^2$, pointing away from the cut. So the half is being pushed off its partner with that force, and the only thing holding it on is the wall itself, at the place where we cut it.
+Take a thin spherical tank of radius $R$ and wall thickness $t$, with a pressure $p$ inside, and in your head cut it in half through the center. Look at one of the halves. The gas pushes outward on every patch of the inside of the wall. The parts of those pushes that run along the cut cancel in pairs, and what's left adds up to the pressure times the area of the cut, $p\,\pi R^2$, pointing away from the cut. So the half is being pushed off its partner with that force, and the only thing holding it on is the wall itself, at the place where we cut it.
 
 That cut edge is a ring $2\pi R$ around and $t$ thick, so it has $2\pi R\,t$ of metal area. Call the force that each square meter of that metal carries $\sigma$. That's the *stress* in the wall, and it has the units of pressure. The ring then holds with a force $\sigma\,2\pi R\,t$. The half isn't going anywhere, so the two forces are equal:
 
@@ -61,11 +61,11 @@ Look at what's left. Pressure and volume come in only as their product, and the 
 
 Now put the engine's numbers in. A pressure-fed engine with a chamber at $100\,\text{bar}$ would need tanks at $120\,\text{bar}$ or so, around 40 times heavier than tanks at $3\,\text{bar}$, and on a large stage that's out of the question. So pressure-fed engines are run at low chamber pressures, roughly 5 to 20 bar, and they're used where simplicity and reliability are worth more than mass: in spacecraft thrusters, small upper stages and landers.
 
-A pump changes the arithmetic. The tanks stay at a few bar, thin and light, and the pressure is raised just before the propellant goes into the engine. The machine that does it is a [[turbopump]], which is a pump and a turbine on one shaft, the turbine driving the pump. And the pump has the same mass whether the stage holds 10 metric tons of propellant or 1,000. So above small sizes, pumping is always the better choice.
+A pump changes the arithmetic. The tanks stay at a few bar, thin and light, and the pressure is raised just before the propellant goes into the engine. The machine that does it is a [[turbopump]], which is a pump and a turbine on one shaft, the turbine driving the pump. And a pump's mass depends on how fast the propellant flows, not on how much of it the tanks hold. So above small sizes, pumping is always the better choice.
 
 The drawing puts the two arrangements side by side. In the pressure-fed system every liter of the tanks is held at more than the chamber pressure. In the pump-fed system only the short stretch of pipe between the pumps and the chamber is.
 
-::figure[Two ways to deliver propellant. Pressure feeding needs heavy tanks at more than the chamber pressure. Pumping keeps the tanks at a few bar and raises the pressure only in the last meter of pipe, and the price is a turbine that has to be driven by hot gas.]{src="figures/engine-cycles-feed-systems.svg" alt="Two feed systems side by side. Left, pressure-fed: a helium bottle and regulator press on thick-walled fuel and oxidizer tanks at about 25 bar, which push the liquids through valves into a chamber at under 20 bar. Right, pump-fed: thin-walled tanks at about 3 bar feed two pumps on one shaft with a turbine between them, and the pumps raise the liquids to 100 to 300 bar for the chamber."}
+::figure[Two ways to deliver propellant. Pressure feeding needs heavy tanks at more than the chamber pressure. Pumping keeps the tanks at a few bar and raises the pressure only in the last meter of pipe, and the price is a turbine that has to be driven by hot gas.]{src="figures/engine-cycles-feed-systems.svg" alt="Two feed systems side by side. Left, pressure-fed: a helium bottle and regulator press on thick-walled fuel and oxidizer tanks at about 25 bar, which push the liquids through valves into a chamber at under 20 bar. Right, pump-fed: thin-walled tanks at about 3 bar feed two pumps on one shaft with a turbine between them, and the pumps raise the liquids to more than the 100 to 300 bar of the chamber."}
 
 ```problem
 id: tank-mass
@@ -74,18 +74,18 @@ params:
   V: {range: [20, 120], step: 10}
   p: {range: [15, 40], step: 5}
 derived:
-  m: 1.5 * p * 1e5 * V * 2800 / 2.5e8
-  mlow: 1.5 * 3e5 * V * 2800 / 2.5e8
+  m: 1.5 * p * 1e5 * V * 2700 / 2.5e8
+  mlow: 1.5 * 3e5 * V * 2700 / 2.5e8
 prompt: |
-  A pressure-fed stage stores its propellant in spherical aluminum tanks with a total volume of ${{V}}\,\text{m}^3$ at ${{p}}\,\text{bar}$. Take $\rho_w = 2{,}800\,\text{kg/m}^3$ and a working stress of $250\,\text{MPa}$. What is the total tank mass, in kg?
+  A pressure-fed stage stores its propellant in spherical aluminum tanks with a total volume of ${{V}}\,\text{m}^3$ at ${{p}}\,\text{bar}$. Take $\rho_w = 2{,}700\,\text{kg/m}^3$ and a working stress of $250\,\text{MPa}$. What is the total tank mass, in kg?
 answer: m
 unit: kg
 hints:
   - The mass of a thin spherical tank is $m = \tfrac32\,pV\rho_w/\sigma$. It depends only on the product $pV$, so several tanks with the same total volume weigh the same as one.
 solution: |
-  The tank mass depends only on pressure times volume and on the material, so we don't need to know how many tanks there are or how big each one is. Put the pressure in pascals ($1\,\text{bar} = 10^5\,\text{Pa}$) and the stress in pascals too:
+  The tank mass depends only on pressure times volume and on the material, so we don't need to know how many tanks there are or how big each one is. Put the pressure in pascals $(1\,\text{bar} = 10^5\,\text{Pa})$ and the stress in pascals too:
 
-  $$m = \frac32\,pV\,\frac{\rho_w}{\sigma} = 1.5 \times {{p}}\times10^5 \times {{V}} \times \frac{2800}{2.5\times10^8} = {{m:3}}\,\text{kg}$$
+  $$m = \frac32\,pV\,\frac{\rho_w}{\sigma} = 1.5 \times {{p}}\times10^5 \times {{V}} \times \frac{2{,}700}{2.5\times10^8} = {{m:3}}\,\text{kg}$$
 
   For comparison, the same tanks at the $3\,\text{bar}$ of a pump-fed stage would have a mass of ${{mlow:3}}\,\text{kg}$. (Real tanks also need a minimum wall thickness just to be handled, so the low-pressure figure is optimistic, but it's the ratio between the two that matters.)
 ```
@@ -123,14 +123,14 @@ $$P_f = \frac{\dot m\,\Delta p}{\rho\,\eta} = \frac{73 \times 4\times10^7}{71 \t
 
 And the oxygen pump, with $300\,\text{bar} = 3\times10^7\,\text{Pa}$:
 
-$$P_{ox} = \frac{441 \times 3\times10^7}{1141 \times 0.75} = 1.5\times10^7\,\text{W} \approx 15\,\text{MW}$$
+$$P_{ox} = \frac{441 \times 3\times10^7}{1{,}141 \times 0.75} = 1.5\times10^7\,\text{W} \approx 15\,\text{MW}$$
 
 So the hydrogen pump handles a sixth of the oxygen's mass flow and needs about three and a half times the power. Together they come to the 70 MW this lesson opened with. Is the estimate any good? Quoted figures for the RS-25's high-pressure fuel turbopump are around 70,000 horsepower (≈ 50 MW), so we're about right. All of that power has to come from a turbine, and where the turbine gets it is the subject of the rest of the lesson.
 :::
 
-We can run the same calculation for Raptor, though I have to guess at some of the inputs, because the exact figures aren't public. It burns about $548\,\text{kg/s}$ of oxygen and $152\,\text{kg/s}$ of methane. For the pressure rise I'll assume $500\,\text{bar}$, since the pump outlets have to be well above the 300-bar chamber, and for the efficiency $\eta = 0.7$. With densities of $1{,}141\,\text{kg/m}^3$ for the oxygen and $423\,\text{kg/m}^3$ for the methane,
+We can run the same calculation for Raptor, though I have to guess at some of the inputs, because the exact figures aren't public. It burns about $548\,\text{kg/s}$ of oxygen and $152\,\text{kg/s}$ of methane. For the pressure rise I'll assume $500\,\text{bar}$, since the pump outlets have to be well above the 300-bar chamber, and for the efficiency $\eta = 0.7$. With densities of $1{,}141\,\text{kg/m}^3$ for the oxygen and $422\,\text{kg/m}^3$ for the methane,
 
-$$P_{ox} = \frac{548 \times 5\times10^7}{1141 \times 0.7} \approx 34\,\text{MW}, \qquad P_f = \frac{152 \times 5\times10^7}{423 \times 0.7} \approx 26\,\text{MW}$$
+$$P_{ox} = \frac{548 \times 5\times10^7}{1{,}141 \times 0.7} \approx 34\times10^6\,\text{W}, \qquad P_f = \frac{152 \times 5\times10^7}{422 \times 0.7} \approx 26\times10^6\,\text{W}$$
 
 That's roughly $34 + 26 = 60\,\text{MW}$, all of it from an engine about 1.3 m across. Notice that the methane pump needs nearly as much power as the oxygen pump for just over a quarter of the mass flow. It's the hydrogen story again in a milder form, because methane is less than half as dense as oxygen.
 
@@ -141,7 +141,7 @@ quick: true
 cases:
   - {liq: liquid oxygen, rho: 1141}
   - {liq: RP-1, rho: 810}
-  - {liq: liquid methane, rho: 423}
+  - {liq: liquid methane, rho: 422}
   - {liq: liquid hydrogen, rho: 71}
 params:
   mdot: {range: [50, 500], step: 10}
@@ -149,6 +149,7 @@ params:
   eta: {choice: [0.65, 0.7, 0.75]}
 derived:
   P: mdot * dp * 1e5 / (rho * eta) / 1e6
+  PW: P * 1e6
 prompts:
   - |
     A pump raises the pressure of ${{mdot}}\,\text{kg/s}$ of {{liq}} ($\rho = {{rho}}\,\text{kg/m}^3$) by ${{dp}}\,\text{bar}$ with an efficiency of ${{eta}}$. What shaft power does it need, in MW?
@@ -159,9 +160,9 @@ unit: MW
 hints:
   - 1 bar is $10^5\,\text{Pa}$.
 solution: |
-  The efficiency goes underneath, because the shaft has to supply more than the ideal power. With the pressure rise in pascals ($1\,\text{bar} = 10^5\,\text{Pa}$) the answer comes out in watts, and dividing by $10^6$ gives megawatts:
+  The efficiency goes underneath, because the shaft has to supply more than the ideal power. With the pressure rise in pascals $(1\,\text{bar} = 10^5\,\text{Pa})$ the answer comes out in watts, and dividing by $10^6$ gives megawatts:
 
-  $$P = \frac{\dot m\,\Delta p}{\rho\,\eta} = \frac{ {{mdot}} \times {{dp}}\times10^5}{ {{rho}} \times {{eta}} } = {{P:3}}\,\text{MW}$$
+  $$P = \frac{\dot m\,\Delta p}{\rho\,\eta} = \frac{ {{mdot}} \times {{dp}}\times10^5}{ {{rho}} \times {{eta}} } = {{PW:e2}}\,\text{W} = {{P:3}}\,\text{MW}$$
 ```
 
 ## Powering the pumps: the gas generator
@@ -216,14 +217,14 @@ solution: |
 
   $$I_{sp} = (1-f)\,I_{main} + f\,I_{gg} = (1-{{f}})\times{{Imain}} + {{f}}\times{{Igg}} = {{Ieff:4}}\,\text{s}$$
 
-  The open cycle costs ${{loss:2}}\,\text{s}$ compared with the main chamber alone, and that's roughly what the engine pays for being simple.
+  The open cycle costs about ${{loss:2}}\,\text{s}$ compared with the main chamber alone, and that's roughly what the engine pays for being simple.
 ```
 
 ## Expanders and electric motors
 
 Burning propellant isn't the only way to get a hot gas, and the [[expander-cycle]] gets one without any combustion chamber for the turbine at all. The wall of the main chamber has to be cooled anyway, and it's cooled by running liquid hydrogen through a jacket of passages around it. The hydrogen takes up the heat that would otherwise wreck the wall, and comes out of the jacket as a warm gas at high pressure. That's a perfectly good gas for spinning a turbine. So it goes through the turbine, and then into the chamber, where it's burned like any other fuel. Nothing is thrown away.
 
-The RL10 works like this. It has flown on the Centaur and other upper stages since the 1960s, and it delivers 450 to 465 s, depending on the version.
+The RL10 works like this. It has flown on the Centaur and other upper stages since the 1960s, and it delivers 450 to $465\,\text{s}$, depending on the version.
 
 The catch is that the turbine can only have as much power as the walls pick up in heat, and that doesn't keep pace as the engine grows.
 
@@ -238,10 +239,10 @@ $$\text{heat available} \propto \dot m^{2/3}, \qquad \text{pump power needed} \p
 
 Their ratio falls as $\dot m^{-1/3}$. Ten times the flow leaves $10^{-1/3} \approx 0.46$, less than half, of the relative supply. This is the square-cube law again: a large chamber has less wall for each kilogram of gas passing through it.
 
-So closed expander engines stay small, at most about 100 to 200 kN, which is the size of the RL10 family. (Japan's LE-9 reaches about 1.5 MN with an open variant, the "expander bleed" cycle, which dumps part of its turbine gas.)
+So closed expander engines stay small, at most about 100 to 200 kN, the size of the RL10 and of Ariane 6's Vinci. (Japan's LE-9 reaches about 1.5 MN with an open variant, the "expander bleed" cycle, which dumps its turbine gas.)
 :::
 
-There's one more way to turn a pump, and it does away with the turbine altogether. The Rutherford engine of Rocket Lab's Electron drives its pumps with electric motors run from batteries. There's no hot gas anywhere in the feed system, and a motor is much easier to control than a turbine. What limits it is the battery. A turbine draws its energy from propellant the rocket is carrying anyway, but a battery has to hold every joule the pumps will use over the whole burn, so its mass grows with the power times the burn time. That restricts the idea to small engines, and one of this lesson's practice problems shows how sharply.
+There's one more way to turn a pump, and it does away with the turbine altogether. The Rutherford engine of Rocket Lab's Electron drives its pumps with electric motors run from batteries. There's no hot gas anywhere in the feed system, and a motor is much easier to control than a turbine. What limits it is the battery. A turbine draws its energy from propellant the rocket is carrying anyway, but a battery has to hold every joule the pumps will use over the whole burn, so its mass grows with the power times the burn time. So far that has kept the idea to small engines, where a turbine would be tiny and inefficient and the battery has less to beat. One of this lesson's practice problems works out the battery for a larger one.
 
 ```problem
 id: expander-scaling
@@ -280,22 +281,22 @@ hints:
 solution: |
   We go from power to energy to mass. First the shaft power the pumps need, with $150\,\text{bar} = 1.5\times10^7\,\text{Pa}$:
 
-  $$P = \frac{\dot m\,\Delta p}{\rho\,\eta} = \frac{ {{mdot}} \times 1.5\times10^7}{1000 \times 0.65} = {{P:3}}\,\text{W}$$
+  $$P = \frac{\dot m\,\Delta p}{\rho\,\eta} = \frac{ {{mdot}} \times 1.5\times10^7}{1{,}000 \times 0.65} = {{P:5}}\,\text{W}$$
 
   The battery has to supply that power for the whole burn, and a little more, because the motors turn only 90% of what they draw into shaft work. So the energy taken from the battery is
 
-  $$E = \frac{P\,t}{0.9} = \frac{ {{P:3}} \times {{t}} }{0.9} = {{E:3}}\,\text{J}$$
+  $$E = \frac{P\,t}{0.9} = \frac{ {{P:5}} \times {{t}} }{0.9} \approx {{E}}\,\text{J}$$
 
   Each kilogram of battery stores $0.2\,\text{kWh}$, which is $0.2 \times 3.6\times10^6\,\text{J}$, so the mass is
 
-  $$\frac{E}{0.2 \times 3.6\times10^6\,\text{J/kg}} = {{mbat:3}}\,\text{kg}$$
+  $$\frac{E}{0.2 \times 3.6\times10^6\,\text{J/kg}} \approx {{mbat:3}}\,\text{kg}$$
 
-  Notice what the battery mass depends on: the engine's flow and the burn time, both. A turbopump's mass grows only with its power. For a flow the size of a Merlin's this means metric tons of batteries, more than the mass of the whole engine. At the scale of the Rutherford (under $10\,\text{kg/s}$) it's affordable, and Electron is reported to jettison spent battery packs during its upper-stage burn.
+  Notice what the battery mass depends on: the engine's flow and the burn time, both. A turbopump's mass grows only with its power. For a flow the size of a Merlin's this means metric tons of batteries, more than the mass of the whole engine. At the scale of the Rutherford (under $10\,\text{kg/s}$) it's only tens of kilograms, and Electron is reported to jettison spent battery packs during its upper-stage burn.
 ```
 
 ## Closing the cycle: staged combustion
 
-Go back to the gas generator's complaint. Its turbine gas, hot and still full of fuel, had to be thrown away because it came out of the turbine at less than the chamber pressure. What if we arranged for it to come out *above* the chamber pressure?
+Go back to our complaint about the gas generator. Its turbine gas, hot and still full of fuel, had to be thrown away because it came out of the turbine at less than the chamber pressure. What if we arranged for it to come out *above* the chamber pressure?
 
 Then it could go into the main chamber and burn with everything else, and that's the [[staged-combustion-cycle]]. The burner that feeds the turbine is now called a [[preburner]]. It burns most or all of one propellant with a little of the other. The hot, high-pressure gas it makes drives the turbine. And the turbine exhaust, which is still rich in unburned propellant, is injected into the main chamber and burned with the rest. Nothing is dumped, and a cycle like this is called *closed*.
 
@@ -313,7 +314,7 @@ I said a preburner burns most of one propellant with a little of the other, and 
 
 The RS-25 uses fuel-rich preburners. Their gas is steam with a great deal of hydrogen in it. It's clean, and because hydrogen has a very high heat capacity it carries a lot of energy at a temperature the turbine can survive.
 
-Try the same thing with kerosene and it goes badly. Fuel-rich kerosene gas is full of soot, and it would foul the turbine (this is the [[coking]] problem from [the previous lesson](lesson:combustion)). So the Soviet kerosene engines from which the RD-180 descends went the other way and were made oxygen-rich. The BE-4, which burns methane, also uses an oxygen-rich preburner. This cures the soot and brings a hazard of its own, because hot oxygen-rich gas at hundreds of bar burns most metals. Making turbines that survive it took special alloys and coatings.
+Try the same thing with kerosene and it goes badly. Fuel-rich kerosene gas is full of soot (this is the [[coking]] problem from [the previous lesson](lesson:combustion)). A gas generator like Merlin's can live with that, because it burns only a few percent of the propellant and throws the gas away. A preburner would turn nearly all the kerosene into sooty gas, and that would foul the turbine and then the main injector. So the Soviet kerosene engines from which the RD-180 descends went the other way and were made oxygen-rich. The BE-4, which burns methane, also uses an oxygen-rich preburner. This cures the soot and brings a hazard of its own, because hot oxygen-rich gas at hundreds of bar burns most metals. Making turbines that survive it took special alloys and coatings.
 
 ```problem
 id: rich-choice
@@ -343,7 +344,7 @@ So for a given power, the more gas you send through the turbine, the less each k
 
 The second is a seal that's no longer needed. In the RS-25 the oxygen pump is driven by fuel-rich gas, so hot hydrogen-rich gas and liquid oxygen sit on the same shaft, separated by a purged seal, and a leak there would destroy the engine. In a full-flow engine each turbopump handles only one propellant. The oxygen pump is driven by oxygen-rich gas and the fuel pump by fuel-rich gas, so a leak along either shaft mixes a propellant with more of itself.
 
-The third is gas-gas injection. Both propellants reach the main injector as hot gas, and two gases mix and burn quickly and completely.
+The third is gas–gas injection. Both propellants reach the main injector as hot gas, and two gases mix and burn quickly and completely.
 
 Against all this you have to set what it takes to build: two preburners, two hot-gas systems, and the metallurgy of oxygen-rich gas, which took decades to develop.
 
@@ -364,11 +365,11 @@ unit: K
 hints:
   - The power drawn from a gas stream that cools by $\Delta T$ is $\dot m\,c_p\,\Delta T$.
 solution: |
-  The turbine's power is $P = \dot m\,c_p\,\Delta T$, and we want the temperature drop, so divide the power by $\dot m\,c_p$. In SI units the power is ${{P}}\times10^6\,\text{W}$ and $c_p$ is $1100\,\text{J/(kg·K)}$:
+  The turbine's power is $P = \dot m\,c_p\,\Delta T$, and we want the temperature drop, so divide the power by $\dot m\,c_p$. In SI units the power is ${{P}}\times10^6\,\text{W}$ and $c_p$ is $1{,}100\,\text{J/(kg·K)}$:
 
-  $$\Delta T = \frac{P}{\dot m\,c_p} = \frac{ {{P}}\times10^6}{ {{mt}} \times 1100} = {{dT:3}}\,\text{K}$$
+  $$\Delta T = \frac{P}{\dot m\,c_p} = \frac{ {{P}}\times10^6}{ {{mt}} \times 1{,}100} = {{dT:3}}\,\text{K}$$
 
-  Now suppose only ${{frac}}$ of that flow went through the turbine, as in a partial-flow design. The same power from less gas means a drop of ${{dT2:3}}\,\text{K}$, and the turbine would need much hotter gas at its inlet or a much larger pressure ratio. Full-flow turbines can run cool because the work is spread over all of the propellant.
+  Now suppose only ${{frac}}$ of that flow went through the turbine, as in a partial-flow design. The same power from less gas means a drop of about ${{dT2:3}}\,\text{K}$, and the turbine would need much hotter gas at its inlet or a much larger pressure ratio. Full-flow turbines can run cool because the work is spread over all of the propellant.
 ```
 
 :::recap
@@ -376,5 +377,5 @@ solution: |
 - Pump power is $P = \dot m\,\Delta p/(\rho\eta)$: tens of megawatts for a large engine, most of it for the hydrogen where hydrogen is used.
 - The gas generator (F-1, J-2, Vulcain 2, Merlin) is simple and open, and costs a few percent of $I_{sp}$. The expander (RL10) is closed and clean, but wall heating limits it to modest thrust. Electric pumps (Rutherford) are limited by battery mass to small engines.
 - Staged combustion (fuel-rich in the RS-25, oxygen-rich in the RD-180 and BE-4) sends the turbine exhaust into the chamber, which allows a higher chamber pressure with nothing dumped, at the cost of harder engineering.
-- Full flow (Raptor) passes all of both propellants through the turbines, nearly all of each through its own, giving cooler turbines, no seal between the propellants and gas-gas combustion.
+- Full flow (Raptor) passes all of both propellants through the turbines, nearly all of each through its own, giving cooler turbines, no seal between the propellants and gas–gas combustion.
 :::

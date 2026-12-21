@@ -51,13 +51,13 @@ This is the [[hydrostatic-pressure|hydrostatic law]] read backward. A column of 
 
 Meters, for a pump on a rocket? There's a good reason for it, and it comes from how a centrifugal pump does its work. The pump has a spinning wheel with blades on it, the impeller, which takes liquid in near its axis and flings it outward. What I want to show you is that the energy the impeller gives to each kilogram depends on how fast its rim is moving and on nothing else. It doesn't matter what the liquid is.
 
-Follow one kilogram through. It comes in near the axis with hardly any swirl. It leaves at the rim, at radius $r_t$, and by then the blades are carrying it round at up to the speed of the rim itself, the tip speed $u = \omega r_t$, where $\omega$ is the angular speed of the shaft. So the impeller has given that kilogram an angular momentum of up to $u\,r_t$. Giving angular momentum to a stream takes torque, and the power a shaft delivers is its torque times $\omega$, so the work done on each kilogram is at most
+Follow one kilogram through. It comes in near the axis with hardly any swirl. It leaves at the rim, at radius $r_t$, and by then the blades are carrying it around at up to the speed of the rim itself, the tip speed $u = \omega r_t$, where $\omega$ is the angular speed of the shaft. So the impeller has given that kilogram an angular momentum of up to $u\,r_t$. Giving angular momentum to a stream takes torque, and the power a shaft delivers is its torque times $\omega$, so the work done on each kilogram is at most
 
 $$\omega \cdot u\,r_t = u \cdot \omega r_t = u^2$$
 
 Look for the density in that. It isn't there. An impeller with a given tip speed puts the same energy into a kilogram of hydrogen as into a kilogram of oxygen, and energy per kilogram, divided by $g_0$, is a height. So one impeller at one speed lifts every liquid through the same head, though it gives each of them a different pressure. That's why pump engineers think in heads.
 
-The $u^2$ is an ideal, and a real impeller gets about half of it. Roughly half of the ideal energy shows up as pressure straight away, from the centrifugal field the spinning liquid sets up. The other half is the speed of the liquid leaving the rim, and a diffuser downstream turns that into pressure only in part. The blades also never quite carry the liquid round at the full tip speed. What's left as useful head is described by a head coefficient $\psi$:
+The $u^2$ is an ideal, and a real impeller gets about half of it. Roughly half of the ideal energy shows up as pressure straight away, from the centrifugal field the spinning liquid sets up. The other half is the speed of the liquid leaving the rim, and a diffuser downstream turns that into pressure only in part. The blades also never quite carry the liquid around at the full tip speed. What's left as useful head is described by a head coefficient $\psi$:
 
 $$g_0 H \approx \psi\,u^2$$
 
@@ -84,9 +84,9 @@ Compare the head needed to raise liquid oxygen ($1{,}141\,\text{kg/m}^3$) by $30
 
 ---
 
-For oxygen, $H = 3\times10^7/(1141 \times 9.81) = 2{,}680\,\text{m}$. Turn $g_0 H = \psi u^2$ around to get the tip speed, $u = \sqrt{g_0 H/\psi} = \sqrt{9.81 \times 2680/0.5} \approx 230\,\text{m/s}$. That's comfortably inside what an impeller can stand, so one stage does it.
+For oxygen, $H = 3\times10^7/(1{,}141 \times 9.81) = 2{,}680\,\text{m}$. Turn $g_0 H = \psi u^2$ around to get the tip speed, $u = \sqrt{g_0 H/\psi} = \sqrt{9.81 \times 2{,}680/0.5} \approx 230\,\text{m/s}$. That's comfortably inside what an impeller can stand, so one stage does it.
 
-For hydrogen, $H = 4\times10^7/(71 \times 9.81) = 57{,}000\,\text{m}$, a column six times the height of Everest. A single stage would need $u \approx 1{,}060\,\text{m/s}$, and no impeller would survive that. But the heads of stages in series add, and each stage's head goes as $u^2$. So if we share the head among three stages, each one needs $1060/\sqrt3 \approx 610\,\text{m/s}$, which is just possible. The RS-25's high-pressure fuel pump has three stages.
+For hydrogen, $H = 4\times10^7/(71 \times 9.81) = 57{,}000\,\text{m}$, a column six times the height of Everest. A single stage would need $u \approx 1{,}060\,\text{m/s}$, and no impeller would survive that. But the heads of stages in series add, and each stage's head goes as $u^2$. So if we share the head among three stages, each one needs $1{,}060/\sqrt3 \approx 610\,\text{m/s}$, which is just possible. The RS-25's high-pressure fuel pump has three stages.
 :::
 
 ```problem
@@ -96,7 +96,7 @@ quick: true
 cases:
   - {liq: liquid oxygen, rho: 1141}
   - {liq: RP-1, rho: 810}
-  - {liq: liquid methane, rho: 423}
+  - {liq: liquid methane, rho: 422}
   - {liq: liquid hydrogen, rho: 71}
 params:
   dp: {range: [100, 450], step: 25}
@@ -112,7 +112,7 @@ unit: m
 solution: |
   Head is the pressure rise divided by $\rho g_0$, with the pressure in pascals ($1\,\text{bar} = 10^5\,\text{Pa}$):
 
-  $$H = \frac{\Delta p}{\rho g_0} = \frac{ {{dp}}\times10^5}{ {{rho}} \times 9.807} = {{H:3}}\,\text{m}$$
+  $$H = \frac{\Delta p}{\rho g_0} = \frac{ {{dp}}\times10^5}{ {{rho}} \times 9.807} \approx {{H:3}}\,\text{m}$$
 ```
 
 ```problem
@@ -138,7 +138,7 @@ solution: |
 
   One stage at its limiting tip speed gives $H_s = 0.5 \times {{u}}^2/9.807 = {{Hs:3}}\,\text{m}$.
 
-  Dividing, $H/H_s = {{ratio:3}}$, and you can't build a fraction of a stage, so it takes ${{n}}$ stages. An oxygen pump for the same pressure rise would need a sixteenth of the head, and one stage would do.
+  Dividing, $H/H_s \approx {{ratio:2}}$, and you can't build a fraction of a stage, so it takes ${{n}}$ stages. An oxygen pump for the same pressure rise would need a sixteenth of the head, and one stage would do.
 ```
 
 ## Cavitation and NPSH
@@ -151,7 +151,7 @@ So what we need to know is how far above its vapor pressure the liquid is when i
 
 Let's build it up one piece at a time. Take a tank whose liquid surface is a height $h$ above the pump, on a vehicle whose thrust acceleration, its thrust divided by its mass, is $a$. Above the liquid there's a pocket of gas, the [[ullage]], at a pressure $p_{ull}$, and that presses on the surface. Below the surface there's a column of liquid of height $h$, which presses down on the inlet because the thrust is pushing the tank up underneath it: the hydrostatic $\rho g h$, with the acceleration $a$ in place of $g$, so $\rho a h$. People call that the "acceleration head". Then the feed line takes a little away in friction, $\Delta p_{loss}$. So the pressure arriving at the pump is $p_{ull} + \rho a h - \Delta p_{loss}$, and the margin is what's left when we subtract $p_v$ from it. The drawing shows the same stack.
 
-::figure[What presses the liquid into the pump. The ullage gas and the accelerated column of liquid add up, the line takes a little away, and whatever is left above the vapor pressure is the available NPSH, shown here as a pressure.]{src="figures/turbopumps-feed-npsh.svg" alt="Left: a propellant tank with ullage gas at pressure p_ull above the liquid, whose surface is a height h above the pump inlet; the engines push the vehicle with thrust acceleration a (thrust divided by mass), pressing the liquid down, and the feed line loses some pressure to friction. Right: the pressure at the pump inlet built up as a stack, the ullage pressure plus rho a h, less the line loss. The vapor pressure p_v is marked, and the margin between it and the inlet pressure is rho g0 times the available NPSH."}
+::figure[What presses the liquid into the pump. The ullage gas and the accelerated column of liquid add up, the line takes a little away, and whatever is left above the vapor pressure is the available NPSH, shown here as a pressure.]{src="figures/turbopumps-feed-npsh.svg" alt="Left: a propellant tank with gas at the ullage pressure above the liquid, whose surface is a height h above the pump inlet; the engines push the vehicle with thrust acceleration a (thrust divided by mass), pressing the liquid down, and the feed line loses some pressure to friction. Right: the pressure at the pump inlet built up as a stack, the ullage pressure plus rho a h, less the line loss. The vapor pressure is marked, and the margin between it and the inlet pressure is rho g zero times the available NPSH."}
 
 The last step is to divide by $\rho g_0$, which turns the margin from a pressure into a height of liquid, the same way we turned the pump's pressure rise into a head.
 
@@ -161,7 +161,7 @@ $$\text{NPSH}_a = \frac{p_{ull} + \rho\,a\,h - \Delta p_{loss} - p_v}{\rho\,g_0}
 Here $p_{ull}$ is the pressure of the ullage gas above the liquid, $\rho a h$ is the acceleration head of the liquid column, and $\Delta p_{loss}$ is the friction loss in the feed line. Each pump design has a *required* NPSH, and the available NPSH must exceed it with a margin.
 :::
 
-Let's try it with numbers. Say an oxygen tank ($\rho = 1{,}141\,\text{kg/m}^3$) has $3\,\text{bar}$ in its ullage and $10\,\text{m}$ of liquid above the pump, the thrust acceleration is $1.3\,g_0$, the line loses $0.3\,\text{bar}$, and the oxygen's vapor pressure is $1.0\,\text{bar}$. The acceleration head is $1141 \times 1.3 \times 9.81 \times 10 \approx 1.46\times10^5\,\text{Pa}$, about $1.5\,\text{bar}$. The margin is $3 + 1.46 - 0.3 - 1.0 = 3.16\,\text{bar}$, and dividing by $\rho g_0$ gives $3.16\times10^5/(1141 \times 9.81) \approx 28\,\text{m}$. Most of the pressure at the inlet was the ullage gas.
+Let's try it with numbers. Say an oxygen tank ($\rho = 1{,}141\,\text{kg/m}^3$) has $3\,\text{bar}$ in its ullage and $10\,\text{m}$ of liquid above the pump, the thrust acceleration is $1.3\,g_0$, the line loses $0.3\,\text{bar}$, and the oxygen's vapor pressure is $1.0\,\text{bar}$. The acceleration head is $1{,}141 \times 1.3 \times 9.81 \times 10 \approx 1.46\times10^5\,\text{Pa}$, about $1.5\,\text{bar}$. The margin is $3 + 1.46 - 0.3 - 1.0 = 3.16\,\text{bar}$, and dividing by $\rho g_0$ gives $3.16\times10^5/(1{,}141 \times 9.81) \approx 28\,\text{m}$. Most of the pressure at the inlet was the ullage gas.
 
 It's easy to put the wrong acceleration into $\rho a h$. What presses the column down is the vehicle's thrust acceleration, and gravity doesn't come into it: about $1.3\,g_0$ at liftoff, and perhaps $3$ to $4\,g_0$ near burnout. You might think that makes the end of the burn the safe part. But near burnout the tank is almost empty and $h$ is small, so the acceleration head is shrinking even as $a$ grows, and the most dangerous moment is often late in the burn.
 
@@ -186,13 +186,13 @@ unit: m
 hints:
   - Add the ullage pressure and the acceleration head $\rho a h$, then take off the line loss and the vapor pressure. Divide what's left by $\rho g_0$.
 solution: |
-  Start with the column of liquid. Its acceleration head is $\rho a h = 1141 \times {{n}} \times 9.807 \times {{h}}$ pascals, which is ${{acc:3}}\,\text{bar}$.
+  Start with the column of liquid. Its acceleration head is $\rho a h = 1{,}141 \times {{n}} \times 9.807 \times {{h}}$ pascals, or about ${{acc:4}}\,\text{bar}$.
 
-  Now stack up the pressures at the inlet and take off the vapor pressure. The margin, as a pressure, is ${{pu}} + {{acc:3}} - {{loss}} - 1.0 = {{npsp:3}}\,\text{bar}$.
+  Now stack up the pressures at the inlet and take off the vapor pressure. The margin, as a pressure, is ${{pu}} + {{acc:4}} - {{loss}} - 1.0 = {{npsp:4}}\,\text{bar}$.
 
   Divide by $\rho g_0$ to write it as a head:
 
-  $$\text{NPSH}_a = \frac{ {{npsp:3}}\times10^5}{1141 \times 9.807} = {{H:3}}\,\text{m}$$
+  $$\text{NPSH}_a = \frac{ {{npsp:4}}\times10^5}{1{,}141 \times 9.807} \approx {{H:3}}\,\text{m}$$
 ```
 
 ```problem
@@ -215,13 +215,13 @@ hints:
   - Turn the required NPSH into a pressure margin, $\rho g_0 H$.
   - Then rearrange the NPSH equation for $p_{ull}$.
 solution: |
-  The pump needs a margin above the vapor pressure of $\rho g_0 H = 1141 \times 9.807 \times {{Hreq}}$ pascals, which is ${{need:3}}\,\text{bar}$.
+  The pump needs a margin above the vapor pressure of $\rho g_0 H = 1{,}141 \times 9.807 \times {{Hreq}}$ pascals, which is about ${{need:4}}\,\text{bar}$.
 
-  The short column of liquid helps a little. Its acceleration head at this moment is $1141 \times {{n}} \times 9.807 \times {{h}}$ pascals, or ${{acc:3}}\,\text{bar}$.
+  The short column of liquid helps a little. Its acceleration head at this moment is $1{,}141 \times {{n}} \times 9.807 \times {{h}}$ pascals, or about ${{acc:4}}\,\text{bar}$.
 
   Set the margin $p_{ull} + \rho a h - \Delta p_{loss} - p_v$ equal to what the pump needs and solve for the ullage pressure:
 
-  $$p_{ull} = {{need:3}} + p_v + \Delta p_{loss} - \rho a h = {{need:3}} + 1.0 + {{loss}} - {{acc:3}} = {{pu:3}}\,\text{bar}$$
+  $$p_{ull} = \rho g_0 H + p_v + \Delta p_{loss} - \rho a h = {{need:4}} + 1.0 + {{loss}} - {{acc:4}} \approx {{pu:3}}\,\text{bar}$$
 
   As the column gets shorter the tank pressure has to make up for it. That's one reason real stages raise their ullage pressure during the burn, or follow a planned schedule for it.
 ```
@@ -239,7 +239,7 @@ The figure below is a turbopump of this kind cut open along its shaft. Raise the
 We now have most of the answer to the question from the start. The tanks of a pump-fed stage are pressurized, to roughly 2 to 4 bar, and there are three separate reasons for it.
 
 1. **NPSH.** The pressure gives the pump inlet its margin above the vapor pressure.
-2. **Stiffness.** Internal pressure puts the thin tank walls in tension, and a wall in tension resists buckling under thrust and bending loads. A sealed drinks can is hard to crush for the same reason, and an open one is easy.
+2. **Stiffness.** Internal pressure puts the thin tank walls in tension, and a wall in tension resists buckling under thrust and bending loads. A sealed soda can is hard to crush for the same reason, and an open one is easy.
 3. **Replacing the propellant.** The liquid is draining out at hundreds of liters per second, and the ullage is growing by the same volume. If gas didn't flow in to fill it, the pressure would collapse.
 
 Where does all that gas come from? There are two sources in use.
@@ -274,7 +274,7 @@ unit: kg
 solution: |
   Use the ideal gas law for the mass, with the pressure in pascals and the molar mass in kilograms per mole:
 
-  $$m = \frac{pV\mathcal{M}}{R_u T} = \frac{ {{p}}\times10^5 \times {{V}} \times {{Mg}}\times10^{-3}}{8.314 \times {{T}}} = {{m:3}}\,\text{kg}$$
+  $$m = \frac{pV\mathcal{M}}{R_u T} = \frac{ {{p}}\times10^5 \times {{V}} \times {{Mg}}\times10^{-3}}{8.314 \times {{T}}} \approx {{m:3}}\,\text{kg}$$
 
   The stage carries this gas all the way to burnout, so it counts against $\Delta v$ just as dry mass does.
 ```
@@ -358,11 +358,11 @@ The *low-frequency* kind is called "chugging". It runs at tens to hundreds of he
 
 The *high-frequency* kind doesn't involve the feed system at all. The combustion couples with the acoustic modes of the chamber itself, at frequencies in the kilohertz. This one is the engine-killer. The oscillating gas scours away the cool boundary layer that protects the wall, and it can melt an injector in a fraction of a second.
 
-What sets the frequency? The mode that usually gives trouble is the first tangential one, in which a pressure crest swings round and round the chamber. We can get most of the answer without solving anything. The crest travels at about the speed of sound in the hot gas, $a$, and one trip round a chamber of diameter $D$ is a circumference, $\pi D$. So the period should be of the order of $\pi D/a$ and the frequency of the order of $a/(\pi D)$. The exact result is
+What sets the frequency? The mode that usually gives trouble is the first tangential one, in which a pressure crest swings around and around the chamber. We can get most of the answer without solving anything. The crest travels at about the speed of sound in the hot gas, $a$, and one trip around a chamber of diameter $D$ is a circumference, $\pi D$. So the period should be of the order of $\pi D/a$ and the frequency of the order of $a/(\pi D)$. The exact result is
 
 $$f \approx 1.84\,\frac{a}{\pi D}$$
 
-The factor 1.84 comes from solving the wave equation in a circular cylinder, and I won't do that here (it's the first zero of the derivative of the Bessel function $J_1$). For a chamber half a meter across with $a \approx 1{,}200\,\text{m/s}$, that's $1.84 \times 1200/(\pi \times 0.5) \approx 1{,}400\,\text{Hz}$, or about 1.4 kHz.
+The factor 1.84 comes from solving the wave equation in a circular cylinder, and I won't do that here (it's the first zero of the derivative of the Bessel function $J_1$). For a chamber half a meter across with $a \approx 1{,}200\,\text{m/s}$, that's $1.84 \times 1{,}200/(\pi \times 0.5) \approx 1{,}400\,\text{Hz}$, or about 1.4 kHz.
 
 Nobody has a reliable way to predict from the drawings whether an engine will do this, and the history shows it. The F-1 needed on the order of two thousand full-scale tests, with small bombs set off in the chamber to provoke an instability on purpose, before baffles on its injector face made it reliably stable. Why burning can feed a wave at all, and how the F-1 was cured, are in [injection and ignition](lesson:injection-ignition).
 
@@ -396,11 +396,11 @@ hints:
 solution: |
   First the speed of sound in the hot gas, with the molar mass turned into kilograms per mole:
 
-  $$a = \sqrt{\frac{ {{gam}} \times 8.314 \times {{T}} }{ {{M}}\times10^{-3} }} = {{a:4}}\,\text{m/s}$$
+  $$a = \sqrt{\frac{ {{gam}} \times 8.314 \times {{T}} }{ {{M}}\times10^{-3} }} \approx {{a:4}}\,\text{m/s}$$
 
-  Then the mode, which is roughly one trip round the circumference at that speed:
+  Then the mode, which is roughly one trip around the circumference at that speed. With the factor to one more figure, 1.841, it's
 
-  $$f \approx \frac{1.841 \times {{a:4}} }{\pi \times {{D}} } = {{f:3}}\,\text{Hz}$$
+  $$f \approx \frac{1.841 \times {{a:4}} }{\pi \times {{D}} } \approx {{f:3}}\,\text{Hz}$$
 
   A mode near a kilohertz means hundreds or thousands of pressure cycles every second, each one driving heat into the wall, and that's why high-frequency instability does its damage so quickly.
 ```

@@ -26,7 +26,7 @@ notes: "A rocket in a crosswind is a beam. Thin tube: I ≈ π r³ t, so materia
   deflection (beam-diagrams)."
 ---
 
-Take a plastic ruler, hold it flat between two fingers, and press down on its middle. It bends easily. Now turn the same ruler on its edge and press again, and it hardly moves. It's the same piece of plastic and all you've done is turn it through a right angle. By the time we've worked out why, we'll have found that it's several hundred times stiffer on edge than it is lying flat.
+Take a plastic ruler, hold it flat between two fingers, and press down on its middle. It bends easily. Now turn the same ruler on its edge and press again, and it hardly moves. It's the same piece of plastic and all you've done is turn it through a right angle. By the time we've worked out why, we'll have found that it's a few hundred times stiffer on edge than it is lying flat.
 
 A Falcon 9 is 70 m tall and 3.66 m across, so it's about 19 times as long as it is wide. When a crosswind leans on it, or when its engines gimbal to steer, it bends the same way the ruler does. So the ruler is worth a careful look, and what it tells us will also explain why rockets, aircraft wings and bicycle frames are all built out of hollow tubes.
 
@@ -126,17 +126,17 @@ derived:
   b: L - a
   M: P * a * b / L
 prompt: |
-  A simply supported beam with a span of ${{L}}\,\text{m}$ carries a point load of ${{P}}\,\text{kN}$ at ${{a:3}}\,\text{m}$ from the left support. What is the largest bending moment in the beam?
+  A simply supported beam with a span of ${{L}}\,\text{m}$ carries a point load of ${{P}}\,\text{kN}$ at ${{a}}\,\text{m}$ from the left support. What is the largest bending moment in the beam?
 answer: M
 unit: kN·m
 hints:
   - The moment is largest under the load. Start by finding how hard the left support pushes up, $R_A = P\,b/L$.
 solution: |
-  We need the left support's reaction first. Take moments about the right support, so that the right reaction drops out. The left reaction $R_A$ has a lever arm $L$ and the load has a lever arm $b = L - a = {{b:3}}\,\text{m}$, so $R_A L = P\,b$ and $R_A = {{P}}\times{{b:3}}/{{L}}$.
+  We need the left support's reaction first. Take moments about the right support, so that the right reaction drops out. The left reaction $R_A$ has a lever arm $L$ and the load has a lever arm $b = L - a = {{b}}\,\text{m}$, so $R_A L = P\,b$ and $R_A = {{P}}\times{{b}}/{{L}}$.
 
   Now cut the beam under the load and keep the left piece. The only force on it is $R_A$, a distance $a$ from the cut, so the moment there is $R_A\,a$:
 
-  $$M = \frac{P\,a\,b}{L} = \frac{ {{P}} \times {{a:3}} \times {{b:3}} }{ {{L}} } = {{M:4}}\,\text{kN·m}$$
+  $$M = \frac{P\,a\,b}{L} = \frac{ {{P}} \times {{a}} \times {{b}} }{ {{L}} } = {{M:4}}\,\text{kN·m}$$
 ```
 
 ## Where $\sigma = My/I$ comes from
@@ -149,7 +149,7 @@ To turn that picture into numbers we need one assumption, and it's that *plane s
 
 Now let the beam bend into an arc of radius $R$. It's handier to talk about the curvature, $\kappa = 1/R$, which is large when the bend is tight. We'll measure a height $y$ across the beam, starting from the layer that doesn't change length, which is called the [[neutral-axis]] (we don't know yet where in the section it is), with $y$ positive toward the outside of the bend.
 
-Take a short slice of the bent beam between two plane sections, as on the left of the figure below. The two sections aren't parallel any more. Extend them and they meet at the center of curvature, at some small angle $\theta$ to each other. The neutral axis crosses the slice along an arc of radius $R$, so its length is $R\theta$. And since the neutral axis is the layer that didn't change length, $R\theta$ is also how long every fiber of this slice was before the beam was bent.
+Take a short slice of the bent beam between two plane sections, as on the left of the figure below. The two sections aren't parallel anymore. Extend them and they meet at the center of curvature, at some small angle $\theta$ to each other. The neutral axis crosses the slice along an arc of radius $R$, so its length is $R\theta$. And since the neutral axis is the layer that didn't change length, $R\theta$ is also how long every fiber of this slice was before the beam was bent.
 
 ::figure[A slice of a bent beam. Fibers farther from the center of curvature lie on longer arcs, so the stretch, and the stress with it, grows in a straight line with height above the neutral axis.]{src="figures/beams-bending-slice.svg" alt="Left: a short slice of a bent beam, bounded by two plane sections that meet at the center of curvature. The neutral axis has radius R; a fiber a height y above it has radius R plus y and is stretched by the fraction y over R. Right: the resulting stress across the depth, zero at the neutral axis and growing linearly, tension on the outside of the bend and compression on the inside."}
 
@@ -183,17 +183,21 @@ $E$ and $\kappa$ aren't zero, so it's $\int y\,dA$ that has to vanish. That inte
 
 The second condition is that the stresses have to add up to the bending moment. The force $\sigma\,dA$ on each patch acts at a lever arm $y$ from the neutral axis, so its contribution to the moment is $\sigma\,y\,dA$. Add those up over the section and put in $\sigma = E\kappa y$:
 
-$$M = \int \sigma\,y\,dA = E\kappa\int y^2\,dA = E\kappa\,I \qquad\text{with}\qquad I \equiv \int y^2\,dA$$
+$$M = \int \sigma\,y\,dA = E\kappa\int y^2\,dA = E\kappa\,I$$
 
-Everything about the shape of the cross-section has collected into one number, $I$, which is called the [[second-moment-of-area]]. It's an area weighted by the square of its distance from the neutral axis, so it comes in m⁴. Solve for the curvature and we have $\kappa = M/EI$. Then put that back into $\sigma = E\kappa y$. The $E$ cancels, and what's left is the result.
+where
+
+$$I \equiv \int y^2\,dA$$
+
+Everything about the shape of the cross-section has collected into one number, $I$, which is called the [[second-moment-of-area]]. It's an area weighted by the square of its distance from the neutral axis, so it comes in $\text{m}^4$. Solve for the curvature and we have $\kappa = M/EI$. Then put that back into $\sigma = E\kappa y$. The $E$ cancels, and what's left is the result.
 
 :::key[Bending stress]
-$$\sigma = \frac{M\,y}{I} \qquad\qquad \sigma_{max} = \frac{M}{S},\quad S = \frac{I}{y_{max}}$$
+$$\sigma = \frac{M\,y}{I} \qquad \sigma_{max} = \frac{M}{S},\quad S = \frac{I}{y_{max}}$$
 
 The [[bending-stress]] is zero on the neutral axis and grows linearly to the outer surface, with tension on one side and compression on the other. $S$ is the [[section-modulus]]. The relation $\kappa = M/(EI)$ says that the curvature is the moment divided by the flexural rigidity $EI$.
 :::
 
-Let's make sure we believe it. The units work: N·m times m, divided by m⁴, is N/m², which is a stress. Double the moment and the stress doubles, as you'd expect. And look at what the formula knows about the shape of the beam. It knows $I$ and nothing else.
+Let's make sure we believe it. The units work: N·m times m, divided by $\text{m}^4$, is N/m², which is a stress. Double the moment and the stress doubles, as you'd expect. And look at what the formula knows about the shape of the beam. It knows $I$ and nothing else.
 
 The part to take away is where the stress is. It grows with $y$, so the material near the neutral axis is carrying very little, and it's close to wasted, while the outer skin does most of the work. If you want a structure that's stiff and light, put its material as far from the axis as you can.
 
@@ -213,7 +217,7 @@ Now the ruler. Say it's 25 mm wide and 1.5 mm thick. Lying flat, $b = 25$ and $h
 
 $$\frac{I_{edge}}{I_{flat}} = \frac{1.5 \times 25^3}{25 \times 1.5^3} = \left(\frac{25}{1.5}\right)^2 \approx 280$$
 
-A ratio of about 280 means the ruler is nearly three hundred times stiffer on its edge, with not a gram of plastic added. It's less stressed that way round as well. The peak stress is at $y = h/2$, so $\sigma_{max} = M(h/2)/(bh^3/12) = 6M/(bh^2)$, and under the same moment that comes out about 17 times lower on edge than flat.
+A ratio of about 280 means the ruler is nearly three hundred times stiffer on its edge, with not a gram of plastic added. It's less stressed that way around as well. The peak stress is at $y = h/2$, so $\sigma_{max} = M(h/2)/(bh^3/12) = 6M/(bh^2)$, and under the same moment that comes out about 17 times lower on edge than flat.
 
 If putting the material far from the axis is what counts, the natural thing is to take it all out of the middle and move it to the outside, and what you get is a tube. Take a thin-walled one, of radius $r$ and wall thickness $t$ much smaller than $r$, so that all of the material is at distance $r$ from the center. We want $\int y^2\,dA$ again, where $y$ is still the height above the neutral axis, which runs through the center. Go around the ring by an angle $\theta$. The point at angle $\theta$ is at height $y = r\sin\theta$, and a little piece of wall spanning $d\theta$ has length $r\,d\theta$ and thickness $t$, so its area is $dA = t\,r\,d\theta$. Adding up,
 
@@ -229,7 +233,7 @@ Now divide one by the other:
 
 $$\frac{I_{tube}}{I_{rod}} = \frac{\pi r^3 t}{\pi r^2 t^2} = \frac{r}{t}$$
 
-The tube beats the rod by the ratio of its radius to its wall thickness, so the thinner and wider you dare to make it, the better it does. For a Falcon 9 tank, $r/t \approx 1830/4.7 \approx 390$, both in millimeters. The tank is nearly four hundred times stiffer in bending than the same metal would be as a solid rod, and that's why a liquid-propellant vehicle is almost entirely thin tube.
+The tube beats the rod by the ratio of its radius to its wall thickness, so the thinner and wider you dare to make it, the better it does. For a Falcon 9 tank, $r/t \approx 1{,}830/4.7 \approx 390$, both in millimeters. The tank is nearly four hundred times stiffer in bending than the same metal would be as a solid rod, and that's one reason a liquid-propellant vehicle is almost entirely thin tube.
 
 :::rule[Tubes and the line load]
 The outermost fiber of a thin tube is at $y = r$, so under a bending moment $M$ its peak stress is $M r/(\pi r^3 t) = M/(\pi r^2 t)$. Multiply that by the wall thickness and you get a force per unit length of circumference, the line load $N = M/(\pi r^2)$, in N/m. Shell designers work with this quantity, and it comes back in [vehicle loads](lesson:vehicle-loads).
@@ -250,16 +254,16 @@ prompt: |
 answer: sigma
 unit: MPa
 hints:
-  - Find $I = bh^3/12$ in mm⁴. Convert the moment to N·mm before you use it ($1\,\text{kN·m} = 10^6\,\text{N·mm}$).
+  - Find $I = bh^3/12$ in $\text{mm}^4$. Convert the moment to N·mm before you use it ($1\,\text{kN·m} = 10^6\,\text{N·mm}$).
   - The stress is largest at the outer surface, $y = h/2$.
 solution: |
   We need the second moment of area first. Working in millimeters,
 
-  $$I = \frac{b h^3}{12} = \frac{ {{b}} \times {{h}}^3 }{12} = {{I:4}}\,\text{mm}^4$$
+  $$I = \frac{b h^3}{12} = \frac{ {{b}} \times {{h}}^3 }{12} \approx {{I:5}}\,\text{mm}^4$$
 
   The stress is largest at the surface, half the depth from the center line. With the moment in N·mm, which is ${{M}}\times10^6$, the answer comes out in N/mm², and that's the same thing as MPa:
 
-  $$\sigma_{max} = \frac{M\,(h/2)}{I} = \frac{ {{M}}\times10^6 \times {{h:3}}/2 }{ {{I:4}} } = {{sigma:4}}\,\text{MPa}$$
+  $$\sigma_{max} = \frac{M\,(h/2)}{I} = \frac{ {{M}}\times10^6 \times {{h}}/2 }{ {{I:5}} } \approx {{sigma:4}}\,\text{MPa}$$
 ```
 
 ```problem
@@ -318,7 +322,7 @@ $$EI\,y' = P\left(Lx - \frac{x^2}{2}\right)$$
 
 There should be a constant of integration, but the beam is gripped in the wall and leaves it flat, so $y' = 0$ at $x = 0$ and the constant is zero. Integrate again. This time the constant is zero because the beam hasn't moved at the wall, $y(0) = 0$:
 
-$$EI\,y = P\left(\frac{L x^2}{2} - \frac{x^3}{6}\right) \quad\Longrightarrow\quad \delta_{tip} = \frac{P L^3}{3EI}$$
+$$EI\,y = P\left(\frac{L x^2}{2} - \frac{x^3}{6}\right) \;\Longrightarrow\; \delta_{tip} = \frac{P L^3}{3EI}$$
 
 The left-hand equation is the shape of the whole beam. For the tip, put $x = L$. The bracket becomes $L^3/2 - L^3/6 = L^3/3$, which gives the result on the right, and that's where the first row of the table, with its 3, came from.
 
@@ -339,15 +343,15 @@ $$w = q\,C_D\,D = 240 \times 1.2 \times 3.66 \approx 1{,}050\,\text{N/m}$$
 
 With about 1,050 N on every meter, the table's result for a uniform load on a cantilever gives the moment at the base:
 
-$$M = \frac{wL^2}{2} = \frac{1050 \times 70^2}{2} \approx 2.57\,\text{MN·m}$$
+$$M = \frac{wL^2}{2} = \frac{1{,}050 \times 70^2}{2} \approx 2.57\times10^6\,\text{N·m} = 2.57\,\text{MN·m}$$
 
 For the stress and the deflection we need the section's second moment of area, $I = \pi r^3 t = \pi \times 1.83^3 \times 0.0047 = 0.0905\,\text{m}^4$. The peak stress is the thin-tube result from the rule above,
 
-$$\sigma = \frac{M}{\pi r^2 t} = \frac{2.57\times10^6}{\pi \times 1.83^2 \times 0.0047} \approx 52\,\text{MPa}$$
+$$\sigma = \frac{M}{\pi r^2 t} = \frac{2.57\times10^6}{\pi \times 1.83^2 \times 0.0047} \approx 52\times10^6\,\text{Pa} = 52\,\text{MPa}$$
 
 and 52 MPa is less than a tenth of the alloy's yield strength. The base moment of 2.57 MN·m sounds enormous, but a tube this wide carries it easily. The deflection at the top, from the second row of the table, is
 
-$$\delta = \frac{wL^4}{8EI} = \frac{1050 \times 70^4}{8 \times 76\times10^9 \times 0.0905} \approx 0.46\,\text{m}$$
+$$\delta = \frac{wL^4}{8EI} = \frac{1{,}050 \times 70^4}{8 \times 76\times10^9 \times 0.0905} \approx 0.46\,\text{m}$$
 
 So both guesses hold up. The rocket is strong enough for this wind with a wide margin, and yet its top sways by 0.46 m, about half a meter.
 
@@ -377,19 +381,19 @@ prompt: |
 answer: dtip
 unit: mm
 hints:
-  - Use $I = \pi r^3 t$ in mm⁴ and $E$ in MPa, with the length in mm and the load in N. Then the deflection comes out in mm.
+  - Use $I = \pi r^3 t$ in $\text{mm}^4$ and $E$ in MPa, with the length in mm and the load in N. Then the deflection comes out in mm.
 solution: |
   The safest thing with units is to put everything in newtons and millimeters. Start with the shape:
 
-  $$I = \pi r^3 t = \pi \times {{r}}^3 \times {{t}} = {{I:4}}\,\text{mm}^4$$
+  $$I = \pi r^3 t = \pi \times {{r}}^3 \times {{t}} \approx {{I:5}}\,\text{mm}^4$$
 
   Then the flexural rigidity. ${{E}}\,\text{GPa}$ is ${{E}}{,}000\,\text{MPa}$, which is N/mm², so
 
-  $$EI = {{E}}{,}000 \times {{I:4}} = {{EI:4}}\,\text{N·mm}^2$$
+  $$EI = {{E}}{,}000 \times {{I:5}} \approx {{EI:4}}\,\text{N·mm}^2$$
 
   Now the tip deflection of a cantilever with a tip load, with the load in newtons and the length in millimeters:
 
-  $$\delta = \frac{P L^3}{3EI} = \frac{ {{P}}\times1000 \times ({{L}}\times1000)^3}{3 \times {{EI:4}}} = {{dtip:4}}\,\text{mm}$$
+  $$\delta = \frac{P L^3}{3EI} = \frac{ {{P}}\times1{,}000 \times ({{L}}\times1{,}000)^3}{3 \times {{EI:4}}} \approx {{dtip:3}}\,\text{mm}$$
 ```
 
 ```problem
@@ -413,13 +417,13 @@ hints:
 solution: |
   The vehicle is a cantilever with a uniform load, so the moment at the base is $wL^2/2$. In newtons and meters,
 
-  $$M = \frac{wL^2}{2} = \frac{ {{w}}\times10^3 \times {{L}}^2 }{2} = {{M:4}}\,\text{N·m}$$
+  $$M = \frac{wL^2}{2} = \frac{ {{w}}\times10^3 \times {{L}}^2 }{2} = {{M}}\,\text{N·m}$$
 
   For a thin tube the peak stress is $M/(\pi r^2 t)$. The wall goes in as ${{t}}\times10^{-3}\,\text{m}$, which gives pascals, and dividing by $10^6$ turns them into MPa:
 
-  $$\sigma_{max} = \frac{M}{\pi r^2 t} = \frac{ {{M:4}} }{ \pi \times {{r}}^2 \times {{t}}\times10^{-3} } = {{sigma:4}}\,\text{MPa}$$
+  $$\sigma_{max} = \frac{M}{\pi r^2 t} = \frac{ {{M}} }{ \pi \times {{r}}^2 \times {{t}}\times10^{-3} } \approx {{sigma:4}}\times10^6\,\text{Pa} = {{sigma:4}}\,\text{MPa}$$
 
-  Notice the $r^2$ underneath. Doubling the radius would divide this stress by four, for twice the mass.
+  Notice the $r^2$ underneath. Under the same load, doubling the radius would divide this stress by four, for twice the mass.
 ```
 
 ```problem

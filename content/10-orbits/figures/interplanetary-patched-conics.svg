@@ -11,16 +11,17 @@
   <circle cx="190" cy="212" r="9" class="tone2 ink"/>
   <text x="190" y="238" text-anchor="middle" class="quiet">Sun</text>
   <path d="M190.0,304.0 L195.9,303.8 L201.9,303.4 L207.8,302.6 L213.6,301.5 L219.4,300.0 L225.1,298.3 L230.7,296.3 L236.2,294.0 L241.6,291.3 L246.8,288.4 L251.9,285.3 L256.8,281.8 L261.5,278.1 L266.0,274.2 L270.3,270.0 L274.4,265.6 L278.3,261.0 L281.9,256.1 L285.3,251.1 L288.4,245.9 L291.2,240.6 L293.8,235.1 L296.0,229.5 L298.0,223.8 L299.7,217.9 L301.1,212.0 L302.2,206.1 L303.0,200.0 L303.4,194.0 L303.6,187.9 L303.4,181.8 L303.0,175.8 L302.2,169.7 L301.1,163.8 L299.7,157.8 L298.0,152.0 L296.0,146.3 L293.8,140.7 L291.2,135.2 L288.4,129.8 L285.3,124.7 L281.9,119.7 L278.3,114.8 L274.4,110.2 L270.3,105.8 L266.0,101.6 L261.5,97.7 L256.8,94.0 L251.9,90.5 L246.8,87.3 L241.6,84.4 L236.2,81.8 L230.7,79.5 L225.1,77.5 L219.4,75.7 L213.6,74.3 L207.8,73.2 L201.9,72.4 L195.9,72.0 L190.0,71.8" class="ink c1" marker-end="url(#pcn-ah1)"/>
-  <text x="313.6" y="183.9" class="t1">2  transfer ellipse</text>
-  <text x="313.6" y="198.9" class="t1">around the Sun</text>
+  <line x1="336" y1="188" x2="305" y2="188" class="thin"/>
+  <text x="340" y="185" class="t1">2  transfer ellipse</text>
+  <text x="340" y="200" class="t1">around the Sun</text>
   <text x="106" y="216" class="quiet">Earth's orbit</text>
   <text x="88" y="100" text-anchor="end" class="quiet">orbit of Mars</text>
   <circle cx="190" cy="304" r="5" class="tone1 ink"/>
   <circle cx="190" cy="304" r="11" class="thin dash"/>
   <circle cx="190" cy="71.8" r="4" class="tone1 ink"/>
   <circle cx="190" cy="71.8" r="11" class="thin dash"/>
-  <text x="174" y="309" text-anchor="end">Earth</text>
-  <text x="174" y="76.8" text-anchor="end">Mars</text>
+  <text x="176" y="322" text-anchor="end">Earth</text>
+  <text x="176" y="61" text-anchor="end">Mars</text>
   <!-- magnifier leaders -->
   <line x1="201" y1="304" x2="448" y2="318" class="faint dash"/>
   <line x1="201" y1="71.8" x2="448" y2="104" class="faint dash"/>

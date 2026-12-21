@@ -29,17 +29,17 @@ Those patterns are called **modes**, and finding them comes down to one calculat
 
 ## Directions that keep their line
 
-Take a matrix $A$ and a vector $\mathbf v$ and multiply them. We saw in [the last lesson](lesson:linear-algebra) that a matrix moves the whole plane, so in general $A\mathbf v$ points somewhere else: the vector has been turned as well as stretched. But many matrices have a few special directions where that doesn't happen. A vector pointing along one of them comes out on the same line it went in on, only longer, or shorter, or flipped round to point the other way. All the matrix does to it is multiply it by a number, which we'll call $\lambda$:
+Take a matrix $A$ and a vector $\mathbf v$ and multiply them. We saw in [the last lesson](lesson:linear-algebra) that a matrix moves the whole plane, so in general $A\mathbf v$ points somewhere else: the vector has been turned as well as stretched. But many matrices have a few special directions where that doesn't happen. A vector pointing along one of them comes out on the same line it went in on, only longer, or shorter, or flipped around to point the other way. All the matrix does to it is multiply it by a number, which we'll call $\lambda$:
 
 $$A\mathbf v = \lambda\mathbf v$$
 
 A nonzero vector $\mathbf v$ that does this is an [[eigenvector]] of $A$, and the stretch factor $\lambda$ is its [[eigenvalue]]. ("Eigen" is German for "own", so these are the matrix's own directions.) If $\mathbf v$ works, so does $2\mathbf v$ or $-5\mathbf v$, since $A(c\mathbf v) = c\,A\mathbf v = \lambda\,(c\mathbf v)$, so what an eigenvector really gives us is a *direction*, and which arrow along it we pick is up to us.
 
-The drawing shows one. The symmetric matrix $A = \begin{bmatrix}2&1\\1&2\end{bmatrix}$, which we'll keep using through the lesson, turns the circle of unit vectors into an ellipse. A vector along the $x$-axis, $\mathbf u = (1, 0)$, goes to the first column, $(2, 1)$, which is off the line it started on. Now try the diagonal: $A(1, 1) = (2 + 1,\ 1 + 2) = (3, 3)$, the same line and three times as long, so $(1, 1)$ is an eigenvector with eigenvalue 3. And $(1, -1)$ goes to $(2 - 1,\ 1 - 2) = (1, -1)$, exactly itself, eigenvalue 1. Those two lines are the axes of the ellipse, and along them the matrix does nothing but stretch.
+The drawing shows an example. The symmetric matrix $A = \begin{bmatrix}2&1\\1&2\end{bmatrix}$, which we'll keep using through the lesson, turns the circle of unit vectors into an ellipse. A vector along the $x$-axis, $\mathbf u = (1, 0)$, goes to the first column, $(2, 1)$, which is off the line it started on. Now try the diagonal: $A(1, 1) = (2 + 1,\ 1 + 2) = (3, 3)$, the same line and three times as long, so $(1, 1)$ is an eigenvector with eigenvalue 3. And $(1, -1)$ goes to $(2 - 1,\ 1 - 2) = (1, -1)$, exactly itself, eigenvalue 1. Those two lines are the axes of the ellipse, and along them the matrix does nothing but stretch.
 
 ::figure[What a matrix does to the circle of unit vectors. Most vectors, such as $\mathbf u$, are turned as well as stretched. The eigenvectors $\mathbf v_1$ and $\mathbf v_2$ stay on their own lines and are only scaled, by their eigenvalues 3 and 1.]{src="figures/eigenvalues-directions.svg" alt="A circle of unit vectors and the ellipse that the symmetric matrix with rows (2, 1) and (1, 2) turns it into. Along the diagonal direction (1, 1) the vector is stretched three times and stays on its line; along (1, minus 1) it is left unchanged. A vector along the x-axis is carried to (2, 1), off its original line."}
 
-In the figure below you can try this yourself. Turn $\mathbf v$ round and watch for the moments when the two arrows line up. The symmetric matrix has two such directions. The rotation has none, because it turns every direction, and that's a first hint of what we'll find for complex eigenvalues.
+In the figure below you can try this yourself. Turn $\mathbf v$ around and watch for the moments when the two arrows line up. The symmetric matrix has two such directions. The rotation has none, because it turns every direction, and that's a first hint of what we'll find for complex eigenvalues.
 
 ::widget{name="eigenvector-finder"}
 
@@ -127,7 +127,7 @@ solution: |
 
   $$\lambda^2 - ({{tr}})\lambda + ({{dt}}) = 0 \quad\Rightarrow\quad \lambda = \frac{ {{tr}} \pm \sqrt{ {{disc}} } }{2}$$
 
-  So the eigenvalues are ${{lam:4}}$ and ${{lam2:4}}$, and the larger is ${{lam:4}}$. As a check, the two add up to the trace.
+  So the eigenvalues are ${{lam}}$ and ${{lam2}}$, and the larger is ${{lam}}$. As a check, the two add up to the trace.
 ```
 
 ```problem
@@ -148,14 +148,14 @@ require:
   - disc >= 1
   - abs(m) > 0.3
 prompt: |
-  The matrix $A = \begin{bmatrix}{{a}}&{{b}}\\{{c}}&{{d}}\end{bmatrix}$ has a real eigenvalue $\lambda = {{lam:4}}$ (the larger of its two). The corresponding eigenvector can be written $(1, m)$. Find $m$.
+  The matrix $A = \begin{bmatrix}{{a}}&{{b}}\\{{c}}&{{d}}\end{bmatrix}$ has a real eigenvalue $\lambda = {{lam}}$ (the larger of its two). The corresponding eigenvector can be written $(1, m)$. Find $m$.
 answer: m
 hints:
   - Write out the first row of $(A - \lambda I)\mathbf v = \mathbf 0$ with $\mathbf v = (1, m)$.
 solution: |
   The eigenvector satisfies $(A - \lambda I)\mathbf v = \mathbf 0$, and since the determinant of $A - \lambda I$ is zero, one row of it is enough. The first row, with $\mathbf v = (1, m)$, reads $(a - \lambda)\cdot1 + b\,m = 0$. Solve it for $m$:
 
-  $$m = \frac{\lambda - a}{b} = \frac{ {{lam:4}} - ({{a}}) }{ {{b}} } = {{m:4}}$$
+  $$m = \frac{\lambda - a}{b} = \frac{ {{lam}} - ({{a}}) }{ {{b}} } = {{m:3}}$$
 
   The second row, $c + (d - \lambda)m = 0$, has to give the same $m$, and that makes a good check.
 ```
@@ -323,18 +323,19 @@ params:
   k: {int: [5, 60]}
   c: {range: [0.5, 4], step: 0.5}
 derived:
-  disc: c ^ 2 - 4 * k
+  c2: c ^ 2
+  k4: 4 * k
   w: sqrt(k - c ^ 2 / 4)
   sg: -c / 2
 prompt: |
-  A unit mass on a spring and damper obeys $\ddot x + {{c}}\,\dot x + {{k}}\,x = 0$. Written as $\dot{\mathbf x} = A\mathbf x$ with $\mathbf x = (x, \dot x)$, it has $A = \begin{bmatrix}0&1\\-{{k}}&-{{c}}\end{bmatrix}$, whose eigenvalues are complex. At what angular frequency, in rad/s, does the system oscillate?
+  A unit mass on a spring and damper obeys $\ddot x + c\,\dot x + k\,x = 0$, with $c = {{c}}$ and $k = {{k}}$ in SI units. Written as $\dot{\mathbf x} = A\mathbf x$ with $\mathbf x = (x, \dot x)$, it has $A = \begin{bmatrix}0&1\\-{{k}}&-{{c}}\end{bmatrix}$, whose eigenvalues are complex. At what angular frequency, in rad/s, does the system oscillate?
 answer: w
 unit: rad/s
 hints:
   - The imaginary part of $\lambda$ is the oscillation frequency.
   - $\operatorname{tr}A = -{{c}}$ and $\det A = {{k}}$. Use $\lambda = \tfrac12\left(\operatorname{tr}A \pm \sqrt{(\operatorname{tr}A)^2 - 4\det A}\right)$.
 solution: |
-  The trace is $-{{c}}$ and the determinant ${{k}}$, so the characteristic equation is $\lambda^2 + {{c}}\lambda + {{k}} = 0$. Its discriminant is ${{c}}^2 - 4({{k}}) = {{disc:4}}$, which is negative, so the roots are a complex pair. Half the trace gives the real part and the square root of what's left gives the imaginary part:
+  The trace is $-{{c}}$ and the determinant ${{k}}$, so the characteristic equation is $\lambda^2 + c\lambda + k = 0$. Its discriminant is $c^2 - 4k = {{c2}} - {{k4}}$, which is negative, so the roots are a complex pair. Half the trace gives the real part and the square root of what's left gives the imaginary part:
 
   $$\lambda = {{sg:3}} \pm j\sqrt{ {{k}} - {{c}}^2/4 } = {{sg:3}} \pm {{w:4}}\,j$$
 
@@ -362,16 +363,16 @@ solution: |
 
 ## Principal axes: eigenvectors of symmetric matrices
 
-One family of matrices gets a section of its own, because rocket engineers meet it all the time. A **symmetric** matrix ($A = A^T$) always has real eigenvalues, and its eigenvectors belonging to different eigenvalues are perpendicular, as $(1, 1)$ and $(1, -1)$ were for our matrix. For a $2\times2$ symmetric matrix, with $b = c$, the first claim takes a line. The discriminant of the characteristic polynomial is $(a + d)^2 - 4(ad - b^2) = a^2 - 2ad + d^2 + 4b^2 = (a - d)^2 + 4b^2$, a sum of squares, which is never negative. For bigger matrices the proof needs more machinery, and I'll ask you to take it on trust. Symmetric matrices turn up naturally: stiffness matrices, whose eigenvectors are a structure's mode shapes, and the **inertia matrix** of a rigid body.
+One family of matrices gets a section of its own, because rocket engineers meet it all the time. A **symmetric** matrix ($A = A^T$) always has real eigenvalues, and its eigenvectors belonging to different eigenvalues are perpendicular, as $(1, 1)$ and $(1, -1)$ were for our matrix. For a $2\times2$ symmetric matrix, with $b = c$, the first claim takes a line. The discriminant of the characteristic polynomial is $(a + d)^2 - 4(ad - b^2) = a^2 - 2ad + d^2 + 4b^2 = (a - d)^2 + 4b^2$, a sum of squares, which is never negative. For bigger matrices the proof needs more machinery, and I'll ask you to take it on trust. Symmetric matrices turn up naturally: stiffness matrices, whose eigenvectors are a structure's mode shapes when its masses are all equal, and the **inertia matrix** of a rigid body.
 
 For a body spinning about some axis, $\mathbf L = I\boldsymbol\omega$, where $I$ is the inertia matrix. In general $\mathbf L$ is *not* parallel to $\boldsymbol\omega$, and that's why an unbalanced wheel shakes. An eigenvector of $I$ is exactly a direction where they are parallel. So the eigenvectors of $I$ are the [[principal-axes|principal axes]], the axes about which angular momentum and angular velocity are parallel, and its eigenvalues are the [[principal-moments|principal moments of inertia]]. Spacecraft are designed, and their thrusters sized, in terms of these; see [torque, inertia and angular momentum](lesson:rotational-dynamics).
 
 :::example[Principal axes in a plane]
-The inertia matrix of a bracket, in its body axes and in $\text{kg}\,\text{m}^2$, is $I = \begin{bmatrix}8&2\\2&5\end{bmatrix}$; the off-diagonal entries are the products of inertia, with their sign. Find the principal moments and principal axes.
+The inertia matrix of a bracket, in its body axes and in $\text{kg·m}^2$, is $I = \begin{bmatrix}8&2\\2&5\end{bmatrix}$; the off-diagonal entries are the products of inertia, with their sign. Find the principal moments and principal axes.
 
 ---
 
-The principal moments are the eigenvalues. The trace is $13$ and the determinant $40 - 4 = 36$, so $\lambda^2 - 13\lambda + 36 = 0$ and $\lambda = \tfrac12(13 \pm \sqrt{169 - 144}) = \tfrac12(13 \pm 5)$, which is $9$ or $4$ $\text{kg}\,\text{m}^2$. Notice that 9 is above both diagonal entries and 4 below both: the products of inertia push the principal moments apart.
+The principal moments are the eigenvalues. The trace is $13$ and the determinant $40 - 4 = 36$, so $\lambda^2 - 13\lambda + 36 = 0$ and $\lambda = \tfrac12(13 \pm \sqrt{169 - 144}) = \tfrac12(13 \pm 5)$, which is $9$ or $4\,\text{kg·m}^2$. Notice that 9 is above both diagonal entries and 4 below both: the products of inertia push the principal moments apart.
 
 For $\lambda = 9$, $(I - 9I_d)\mathbf v = \begin{bmatrix}-1&2\\2&-4\end{bmatrix}\mathbf v = \mathbf 0$ (with $I_d$ the identity, so it isn't confused with the inertia matrix). The top row says $v_1 = 2v_2$, so $\mathbf v = (2, 1)$, an axis $\arctan\tfrac12 = 26.6^\circ$ from the $x$-axis. For $\lambda = 4$, $\begin{bmatrix}4&2\\2&1\end{bmatrix}\mathbf v = \mathbf 0$ gives $2v_1 + v_2 = 0$, so $\mathbf v = (1, -2)$.
 
@@ -397,19 +398,19 @@ derived:
 require:
   - small > 2
 prompt: |
-  A component has the inertia matrix $I = \begin{bmatrix}{{Ixx}}&{{P}}\\{{P}}&{{Iyy}}\end{bmatrix}\ \text{kg\,m}^2$ in its body axes. What is its **largest principal moment** of inertia?
+  A component has the inertia matrix $I = \begin{bmatrix}{{Ixx}}&{{P}}\\{{P}}&{{Iyy}}\end{bmatrix}\ \text{kg·m}^2$ in its body axes. What is its **largest principal moment** of inertia?
 answer: big
-unit: kg m²
+unit: kg·m²
 hints:
   - The principal moments are the eigenvalues. Use the trace and the determinant.
 solution: |
-  The principal moments are the eigenvalues of $I$, so we need its trace and determinant: $\operatorname{tr}I = {{Ixx}} + {{Iyy}}$ and $\det I = {{Ixx}}\cdot{{Iyy}} - {{P}}^2$. Half the trace, which we'll need in a moment, is ${{mean:4}}$.
+  The principal moments are the eigenvalues of $I$, so we need its trace and determinant: $\operatorname{tr}I = {{Ixx}} + {{Iyy}}$ and $\det I = {{Ixx}}\cdot{{Iyy}} - {{P}}^2$. Half the trace, which we'll need in a moment, is ${{mean}}$.
 
   The quadratic formula applied to $\lambda^2 - (\operatorname{tr}I)\lambda + \det I = 0$ gives half the trace, plus or minus the square root of (half the trace squared, minus the determinant). For a symmetric matrix that square root tidies up, because $\left(\tfrac{I_{xx} + I_{yy}}{2}\right)^2 - (I_{xx}I_{yy} - P^2) = \left(\tfrac{I_{xx} - I_{yy}}{2}\right)^2 + P^2$. So
 
-  $$\lambda = \frac{I_{xx} + I_{yy}}{2} \pm \sqrt{\left(\frac{I_{xx} - I_{yy}}{2}\right)^2 + P^2} = {{mean:4}} \pm \sqrt{ ({{half:4}})^2 + {{P}}^2 }$$
+  $$\lambda = \frac{I_{xx} + I_{yy}}{2} \pm \sqrt{\left(\frac{I_{xx} - I_{yy}}{2}\right)^2 + P^2} = {{mean}} \pm \sqrt{ ({{half}})^2 + {{P}}^2 }$$
 
-  The principal moments are ${{big:4}}$ and ${{small:4}}\ \text{kg\,m}^2$, and the largest is ${{big:4}}\ \text{kg\,m}^2$. The off-diagonal term is what pushes them apart: the larger principal moment is bigger than both diagonal entries, and the smaller is below both.
+  The principal moments are ${{big:4}}$ and ${{small:4}}\,\text{kg·m}^2$, and the largest is ${{big:4}}\,\text{kg·m}^2$. The off-diagonal term is what pushes them apart: the larger principal moment is bigger than both diagonal entries, and the smaller is below both.
 ```
 
 :::recap

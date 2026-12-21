@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
-  <title>Left: two identical brooms stand on the ends of a tray held in one hand, leaning by different angles theta_1 and theta_2. Moving the tray pushes both alike, so it cannot change the difference between their leans, which grows on its own: the pair is uncontrollable. Right: a short broom and a long broom on the same tray. Because they fall at different rates, the same motion of the tray affects them differently, and both can be held up: the pair is controllable.</title>
+  <title>Left: two identical brooms stand on the ends of a tray held in one hand, leaning by different angles. Moving the tray pushes both alike, so it cannot change the difference between their leans, which grows on its own: the pair is uncontrollable. Right: a short broom and a long broom on the same tray. Because they fall at different rates, the same motion of the tray affects them differently, and both can be held up: the pair is controllable.</title>
   <defs><marker id="tbr-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker></defs>
   <text x="20" y="22" class="tag">identical brooms</text>
   <rect x="60" y="222" width="240" height="7" rx="2" class="tone2 ink"/>
@@ -14,8 +14,8 @@
     <path d="M277.5,88 L282.5,88 L291,72 L269,72 z" class="tone1 ink c1"/>
   </g>
   <line x1="280" y1="222" x2="280" y2="66" class="faint dash"/>
-  <text x="104" y="114" class="sym t1">θ₁</text>
-  <text x="252" y="114" text-anchor="end" class="sym t1">θ₂</text>
+  <text x="104" y="114" class="sym t1">θ<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="252" y="114" text-anchor="end" class="sym t1">θ<tspan dy="3" font-size="10">2</tspan></text>
   <line x1="140" y1="266" x2="220" y2="266" class="ink" marker-start="url(#tbr-ah)" marker-end="url(#tbr-ah)"/>
   <text x="180" y="286" text-anchor="middle" class="quiet">the tray moves both alike</text>
   <text x="20" y="44" class="t1">θ₁ − θ₂ grows whatever the hand does</text>

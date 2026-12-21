@@ -26,7 +26,7 @@ terms:
 notes: "Orbital KE ≈ 29 MJ/kg (33 MJ/kg including the climb from the ground). Allen–Eggers derived fully: v = vE exp(−ρH/(2β sinγ)), a_max = vE² sinγ/(2eH), independent of β, at ρ = β sinγ/H and v = 0.61 vE. Sutton–Graves q = k√(ρ/rn) v³ with k ≈ 1.74e-4 SI quoted, not derived; heat flux peak at ρ = β sinγ/(3H); heat load k vE² √(π H β/(rn sinγ)). Widget ballistic-entry compares the numerical integration with Allen–Eggers. Starship numbers are illustrative assumptions."
 ---
 
-A satellite in low orbit moves at $7.7\,\text{km/s}$, and at that speed each kilogram of it carries about $29\,\text{MJ}$ of kinetic energy. Coming home, which is called [[atmospheric-entry]], means getting rid of all of it.
+A satellite in low orbit moves at $7.67\,\text{km/s}$, and at that speed each kilogram of it carries about $29\,\text{MJ}$ of kinetic energy. Coming home, which is called [[atmospheric-entry]], means getting rid of all of it.
 
 To get a feel for how much that is, here it is next to two other things you can do to a kilogram of matter.
 
@@ -40,7 +40,7 @@ So if the energy of the orbit ended up in the vehicle, there'd be enough to boil
 
 ## Thirty megajoules per kilogram
 
-Let's get the number properly first. The kinetic energy of one kilogram is $\tfrac12 v^2$, and at $7{,}670\,\text{m/s}$ that's $\tfrac12 (7{,}670)^2 = 29.4\,\text{MJ/kg}$. That isn't quite all of it, because the vehicle is also $400\,\text{km}$ above the ground, and on the way down it gives up about $3.7\,\text{MJ/kg}$ of gravitational potential energy, which has to be got rid of as well. Call it $33\,\text{MJ/kg}$ in all. (The Earth's rotation and the exact orbit move this by a few percent.)
+Let's get the number properly first. The kinetic energy of one kilogram is $\tfrac12 v^2$, and at $7{,}670\,\text{m/s}$ that's $\tfrac12 (7{,}670)^2 = 29.4\times10^6\,\text{J/kg}$, or $29.4\,\text{MJ/kg}$. That isn't quite all of it, because the vehicle is also $400\,\text{km}$ above the ground, and on the way down it gives up about $3.7\,\text{MJ/kg}$ of gravitational potential energy, which has to be got rid of as well. Call it $33\,\text{MJ/kg}$ in all. (The Earth's rotation and the exact orbit move this by up to ten percent.)
 
 Where does it go? Almost all of it goes into the air. A vehicle moving at Mach 25 squeezes the air ahead of it through a strong shock, as we saw in [the lesson on shocks](lesson:supersonic-shocks), and the air behind that shock is as hot as the surface of the Sun, or hotter. The vehicle shoves this hot air aside and leaves it behind as a glowing wake, and most of the energy stays in the wake. What stays with the vehicle is a small fraction, a few percent or less for a well-designed shape, and that fraction is the heating the heat shield has to handle.
 
@@ -54,7 +54,7 @@ params:
   v: {range: [7000, 8000], step: 100}
 derived:
   ke: 0.5 * v^2 / 1e6
-  tnt: ke / 4.184
+  tnt: ke / 4.2
 prompts:
   - |
     A satellite in low orbit moves at ${{v}}\,\text{m/s}$. What kinetic energy per kilogram must be dissipated, in $\text{MJ/kg}$, to bring it to rest?
@@ -66,7 +66,7 @@ hint: The kinetic energy of one kilogram is $\tfrac12 v^2$.
 solution: |
   Each kilogram carries $\tfrac12 v^2$. With $v$ in m/s that comes out in joules per kilogram, and dividing by $10^6$ turns it into megajoules:
 
-  $$e = \tfrac12 v^2 = \tfrac12 \times {{v}}^2 = {{ke:3}}\,\text{MJ/kg}$$
+  $$e = \tfrac12 v^2 = \tfrac12 \times {{v}}^2 = {{ke:3}}\times10^6\,\text{J/kg} = {{ke:3}}\,\text{MJ/kg}$$
 
   That's ${{tnt:2}}$ times what the same mass of TNT releases ($4.2\,\text{MJ/kg}$).
 ```
@@ -95,7 +95,9 @@ $$\frac{dv}{v} = \frac{\rho_0\,e^{-h/H}}{2\beta\sin\gamma}\,dh$$
 
 Now integrate from the top of the atmosphere, where there's no air and $v = v_E$, down to wherever the body is now. The left side gives $\ln v - \ln v_E = \ln(v/v_E)$. On the right, the integral of $e^{-h/H}$ with respect to $h$ is $-H e^{-h/H}$, which is zero at the top where $h$ is very large, so all that's left is its value at the body's own height, $-H\rho_0 e^{-h/H}$. And that's just $-H\rho$, with $\rho$ the density where the body is. So
 
-$$\ln\frac{v}{v_E} = -\frac{\rho H}{2\beta\sin\gamma} \qquad\Longrightarrow\qquad v = v_E\exp\!\left(-\frac{\rho H}{2\beta\sin\gamma}\right)$$
+$$\ln\frac{v}{v_E} = -\frac{\rho H}{2\beta\sin\gamma}$$
+
+$$v = v_E\exp\!\left(-\frac{\rho H}{2\beta\sin\gamma}\right)$$
 
 and the second form comes from taking the exponential of both sides.
 
@@ -129,12 +131,18 @@ Look at what happened to $\beta$. It canceled. The peak deceleration doesn't dep
 
 I wouldn't have guessed that, and here's how to see it without the algebra. A heavier vehicle needs denser air to slow it, and it finds that air lower down. When it gets there, it feels the same deceleration the lighter one felt higher up.
 
-Two more things come out of the same formula. At the peak, the exponent in $v = v_E\exp(-\rho H/(2\beta\sin\gamma))$ is $\rho_c H/(2\beta\sin\gamma) = \tfrac12$, so the speed has fallen to $v_E e^{-1/2} = 0.61\,v_E$, whatever the vehicle. And the units check: $v_E^2/H$ is $(\text{m/s})^2/\text{m} = \text{m/s}^2$.
+Two more things come out of the same formula. At the peak, the exponent in $v = v_E\exp(-\rho H/(2\beta\sin\gamma))$ is $-\rho_c H/(2\beta\sin\gamma) = -\tfrac12$, so the speed has fallen to $v_E e^{-1/2} = 0.61\,v_E$, whatever the vehicle. And the units check: $v_E^2/H$ is $(\text{m/s})^2/\text{m} = \text{m/s}^2$.
 
 ::figure[Every ballistic entry has this shape once height is measured from the altitude of the peak, in scale heights. The speed is still 61% of the entry speed at the peak, and nearly all of the slowing happens within a few scale heights of it.]{src="figures/reentry-allen-eggers.svg" alt="Speed as a fraction of entry speed and deceleration as a fraction of its peak, against height in scale heights from the peak. The speed curve stays near 1 high up, passes 0.61 at the peak and falls to almost nothing two scale heights below. The deceleration curve is a hump about four scale heights tall."}
 
 :::key[Allen–Eggers ballistic entry]
-$$a_{max} = \frac{v_E^2\sin\gamma}{2eH}, \qquad v_{at\ peak} = \frac{v_E}{\sqrt e} = 0.61\,v_E, \qquad \rho^* = \frac{\beta\sin\gamma}{H}$$
+$$
+\begin{aligned}
+a_{max} &= \frac{v_E^2\sin\gamma}{2eH} \\[8pt]
+v_{at\ peak} &= \frac{v_E}{\sqrt e} = 0.61\,v_E \\[8pt]
+\rho^* &= \frac{\beta\sin\gamma}{H}
+\end{aligned}
+$$
 
 The [[peak-deceleration]] depends only on the entry speed and angle, and not on the mass, size or shape of the vehicle. A heavier body reaches its peak lower down.
 :::
@@ -172,18 +180,23 @@ A ballistic capsule enters from low orbit at $v_E = 7{,}800\,\text{m/s}$ and $\g
 
 The peak deceleration needs only the speed, the angle and the scale height, with $H$ in meters:
 
-$$a_{max} = \frac{7{,}800^2 \times \sin 6^\circ}{2e \times 7{,}000} = \frac{6.08\times10^7 \times 0.1045}{3.81\times10^4} = 167\,\text{m/s}^2 = 17\,g_0$$
+$$
+\begin{aligned}
+a_{max} &= \frac{7{,}800^2 \times \sin 6^\circ}{2e \times 7{,}000} = \frac{6.08\times10^7 \times 0.1045}{3.81\times10^4} \\[8pt]
+&= 167\,\text{m/s}^2 = 17\,g_0
+\end{aligned}
+$$
 
-To find where that happens we need the density at the peak first, and this is where $\beta$ comes in: $\rho^* = \beta\sin\gamma/H = 400 \times 0.1045/7{,}000 = 6.0\times10^{-3}\,\text{kg/m}^3$. Then the exponential atmosphere, turned around, gives the altitude with that density:
+To find where that happens we need the density at the peak first, and this is where $\beta$ comes in: $\rho^* = \beta\sin\gamma/H = 400 \times 0.1045/7{,}000 = 5.97\times10^{-3}\,\text{kg/m}^3$. Then the exponential atmosphere, turned around, gives the altitude with that density:
 
 $$h^* = H\ln(\rho_0/\rho^*) = 7 \times \ln(205) = 37\,\text{km}$$
 
 By then the capsule is down to $7.8/\sqrt e = 4.7\,\text{km/s}$, which is about Mach 15.
 
-So the hardest slowing happens 37 km up, in air two hundred times thinner than the air at the ground. And 17 g is more than a crew can tolerate comfortably. Crewed entries are flown at shallower angles, or with lift, to bring the peak down to 3 to 8 g. The interactive figure further on lets you try other angles and other vehicles.
+So the hardest slowing happens 37 km up, in air two hundred times thinner than the air at the ground. And 17 g is more than a crew can tolerate comfortably. Crewed capsules are flown at shallower angles, or with lift, to bring the peak down to 3 to 8 g. The interactive figure further on lets you try other angles and other vehicles.
 :::
 
-How far can we trust the model? I made four approximations to get it: a straight path, a constant $\gamma$, no gravity, and a single scale height for the whole atmosphere. For steeper entries, above about 5 degrees, the result agrees with a numerical integration of the full equations to within 10 or 20%.
+How far can we trust the model? I made three approximations to get it: a straight path at a constant $\gamma$, no gravity, and a single scale height for the whole atmosphere. For steeper entries, above about 5 degrees, the result agrees with a numerical integration of the full equations to within 10 or 20%.
 
 The shallow entries typical of a return from low orbit, at 1 to 3 degrees, are another matter. There the slowing takes long enough for gravity to bend the path downward as the vehicle loses speed, so it meets the dense air more steeply than it came in, and the true peak is higher than the formula gives. In the calculations behind the interactive figure the true peak is about one and a half times the formula's at 2 degrees, and about three times it at 1 degree. What does survive is the scaling: the peak deceleration hardly depends on $\beta$.
 
@@ -206,9 +219,9 @@ unit: g
 hints:
   - The peak is $a_{max} = v_E^2\sin\gamma/(2eH)$. Notice that you weren't told the body's mass or shape, and you don't need them.
 solution: |
-  The peak deceleration depends only on the entry speed, the angle and the scale height. Put $H$ in meters, ${{Hm}}\,\text{m}$, and then divide the result by $g_0 = 9.81\,\text{m/s}^2$ to get it in $g$:
+  The peak deceleration depends only on the entry speed, the angle and the scale height. Put $H$ in meters, ${{Hm}}\,\text{m}$, and then divide the result by $g_0 = 9.80665\,\text{m/s}^2$ to get it in $g$:
 
-  $$a_{max} = \frac{ {{vE}}^2\,\sin {{gam}}^\circ }{2e \times {{Hm}}} = {{a:3}}\,\text{m/s}^2 = {{ag:3}}\,g_0$$
+  $$a_{max} = \frac{ {{vE}}^2\,\sin {{gam}}^\circ }{2e \times {{Hm}}} = {{a:4}}\,\text{m/s}^2 = {{ag:3}}\,g_0$$
 ```
 
 ```problem
@@ -232,11 +245,11 @@ hints:
 solution: |
   First find the density at which the deceleration peaks, with $H$ in meters:
 
-  $$\rho^* = \frac{\beta\sin\gamma}{H} = \frac{ {{beta}} \times \sin {{gam}}^\circ }{ {{Hm}} } = {{rhoStar:3}}\,\text{kg/m}^3$$
+  $$\rho^* = \frac{\beta\sin\gamma}{H} = \frac{ {{beta}} \times \sin {{gam}}^\circ }{ {{Hm}} } = {{rhoStar:4}}\,\text{kg/m}^3$$
 
   Then ask how high up the air has that density. Solving $\rho = \rho_0 e^{-h/H}$ for $h$ gives
 
-  $$h^* = H\ln\frac{\rho_0}{\rho^*} = {{Hkm}} \times \ln\frac{1.225}{ {{rhoStar:3}} } = {{h:3}}\,\text{km}$$
+  $$h^* = H\ln\frac{\rho_0}{\rho^*} = {{Hkm}} \times \ln\frac{1.225}{ {{rhoStar:4}} } = {{h:3}}\,\text{km}$$
 
   A heavier body does its slowing lower down, in denser air, although the peak deceleration is the same.
 ```
@@ -259,9 +272,9 @@ unit: degrees
 hints:
   - Set $a_{max} = v_E^2\sin\gamma/(2eH)$ equal to the limit and solve for $\sin\gamma$.
 solution: |
-  The peak deceleration is $a_{max} = v_E^2\sin\gamma/(2eH)$, and the steepest angle allowed is the one that puts it exactly at the limit, $a_{lim} = {{glim}} \times 9.81\,\text{m/s}^2$. Solve for $\sin\gamma$, with $H$ in meters:
+  The peak deceleration is $a_{max} = v_E^2\sin\gamma/(2eH)$, and the steepest angle allowed is the one that puts it exactly at the limit, $a_{lim} = {{glim}} \times 9.80665\,\text{m/s}^2$. Solve for $\sin\gamma$, with $H$ in meters:
 
-  $$\sin\gamma = \frac{2eH\,a_{lim}}{v_E^2} = \frac{2e \times {{Hm}} \times {{glim}} \times 9.81}{ {{vE}}^2 } = {{s:4}}$$
+  $$\sin\gamma = \frac{2eH\,a_{lim}}{v_E^2} = \frac{2e \times {{Hm}} \times {{glim}} \times 9.80665}{ {{vE}}^2 } = {{s:4}}$$
 
   so $\gamma = {{gam:3}}^\circ$. The angles that are allowed are small, a degree or a few degrees, which is why entry guidance has to be precise. (Don't lean on the number, though. The formula leaves out gravity and the curve of the Earth, and at angles this shallow both matter. From low orbit the full equations give a peak well above the formula's, as we saw. At lunar-return speed a ballistic path this shallow isn't captured at all, and it skips back out.)
 ```
@@ -291,12 +304,12 @@ Put the two together:
 
 $$\dot q \sim \frac{\mu v^2}{\delta} \sim v^2\sqrt{\frac{\rho\,\mu\,v}{r_n}} = \sqrt{\frac{\rho}{r_n}}\;\sqrt{\mu}\;v^{5/2}$$
 
-The $\sqrt{\rho/r_n}$ of the correlation is there already. We're half a power of the speed short, and we have no constant. Both come from the properties of air at these temperatures: the viscosity of the gas behind the shock rises as the gas gets hotter, and the hotter it is the faster the vehicle was going. Sutton and Graves fitted the combined effect for air, which is why their law is a correlation and why it holds only for the gas it was fitted to.
+The $\sqrt{\rho/r_n}$ of the correlation is there already. We're half a power of the speed short, and we have no constant. Both come from the properties of air at these temperatures: the viscosity of the gas behind the shock rises as the gas gets hotter, and the faster the vehicle goes, the hotter that gas is. Sutton and Graves fitted the combined effect for air, which is why their law is a correlation and why it holds only for the gas it was fitted to.
 :::
 
 ## Why blunt bodies stay cooler
 
-The factor $1/\sqrt{r_n}$ says that a rounder, broader nose is heated less. If you came to this from airplanes that sounds the wrong way round, so here is the picture behind it.
+The factor $1/\sqrt{r_n}$ says that a rounder, broader nose is heated less. If you came to this from airplanes that sounds the wrong way around, so here is the picture behind it.
 
 :::intuition[Why a blunt body stays cooler]
 A sharp nose turns the flow through a small angle, and the shock lies close to the surface. The hot layer is thin, the temperature gradient at the wall is steep, and heat flows in quickly. A blunt face pushes a strong, curved bow shock well out ahead of the body. Much of the energy goes into the shock layer and gets left behind in the wake, and the hot gas the wall does meet is farther away and moving slowly. In the formula all of this is the factor $1/\sqrt{r_n}$. Going from a rounded tip of radius 5 cm to a heat shield of radius 5 m cuts the stagnation heating by a factor of 10. A [[blunt-body]] also has high drag, so it slows down higher, in thinner air.
@@ -309,13 +322,24 @@ At 70 km the air density is $8.3\times10^{-5}\,\text{kg/m}^3$. A capsule whose h
 
 The heat flux is the Sutton–Graves law with the numbers in, all in SI units:
 
-$$\dot q = 1.74\times10^{-4}\sqrt{\frac{8.3\times10^{-5}}{4.7}}\;(7{,}500)^3 = 1.74\times10^{-4} \times 4.2\times10^{-3} \times 4.22\times10^{11} = 3.1\times10^5\,\text{W/m}^2$$
+$$
+\begin{aligned}
+\dot q &= 1.74\times10^{-4}\sqrt{\frac{8.3\times10^{-5}}{4.7}}\;(7{,}500)^3 \\[8pt]
+&= 1.74\times10^{-4} \times 4.2\times10^{-3} \times 4.22\times10^{11} \\[8pt]
+&= 3.1\times10^5\,\text{W/m}^2
+\end{aligned}
+$$
 
 That's $31\,\text{W/cm}^2$, the unit heat-shield people usually quote. Compare it with the energy arriving at the face, $\tfrac12\rho v^3 = \tfrac12 \times 8.3\times10^{-5} \times 4.22\times10^{11} \approx 1.8\times10^7\,\text{W/m}^2$. Less than 2% of it gets to the wall, even at the hottest point, which fits the "few percent or less" from the start of the lesson.
 
 Now the temperature. Suppose the wall gets rid of the heat by glowing, and re-radiates all it receives. A surface at temperature $T$ radiates $\varepsilon\sigma T^4$ per square meter, with $\sigma = 5.67\times10^{-8}\,\text{W/(m}^2\text{K}^4)$, so the wall warms up until $\dot q = \varepsilon\sigma T^4$, and
 
-$$T = \left(\frac{3.1\times10^5}{0.85 \times 5.67\times10^{-8}}\right)^{1/4} = (6.4\times10^{12})^{1/4} \approx 1{,}600\,\text{K}$$
+$$
+\begin{aligned}
+T &= \left(\frac{3.1\times10^5}{0.85 \times 5.67\times10^{-8}}\right)^{1/4} \\[8pt]
+&= (6.4\times10^{12})^{1/4} \approx 1{,}600\,\text{K}
+\end{aligned}
+$$
 
 That's hot, but there are materials that will take it. Now try a sharp tip, $r_n = 5\,\text{cm}$, under the same conditions. The flux is $\sqrt{4.7/0.05} = 9.7$ times larger, about $300\,\text{W/cm}^2$, and the temperature at which the wall can radiate that away rises to about $2{,}800\,\text{K}$, which is above the melting point of most structural materials. So the heat shield is made a broad dish.
 :::
@@ -330,8 +354,9 @@ params:
 derived:
   rho: 1.225 * exp(-alt / 7.2)
   q: 1.74e-4 * sqrt(rho / rn) * v^3 / 1e4
+  qSI: q * 1e4
 prompt: |
-  A vehicle with a nose radius of ${{rn}}\,\text{m}$ flies at ${{v}}\,\text{m/s}$ where the air density is ${{rho:3}}\,\text{kg/m}^3$. Using $\dot q = 1.74\times10^{-4}\sqrt{\rho/r_n}\,v^3$ (SI), what is the stagnation-point heat flux, in $\text{W/cm}^2$?
+  A vehicle with a nose radius of ${{rn}}\,\text{m}$ flies at ${{v}}\,\text{m/s}$ where the air density is ${{rho:4}}\,\text{kg/m}^3$. Using $\dot q = 1.74\times10^{-4}\sqrt{\rho/r_n}\,v^3$ (SI), what is the stagnation-point heat flux, in $\text{W/cm}^2$?
 answer: q
 unit: W/cm²
 hints:
@@ -339,9 +364,9 @@ hints:
 solution: |
   Everything is already in SI units, so the numbers go straight in. The formula gives watts per square meter, and dividing by $10^4$ turns that into watts per square centimeter:
 
-  $$\dot q = 1.74\times10^{-4}\sqrt{\frac{ {{rho:3}} }{ {{rn}} }}\;{{v}}^3 = {{q:3}}\,\text{W/cm}^2$$
+  $$\dot q = 1.74\times10^{-4}\sqrt{\frac{ {{rho:4}} }{ {{rn}} }}\;{{v}}^3 = {{qSI:3}}\,\text{W/m}^2 = {{q:3}}\,\text{W/cm}^2$$
 
-  Halving the nose radius would raise this by $\sqrt 2$, and doubling the speed would raise it by 8.
+  Halving the nose radius would raise this by a factor of $\sqrt 2$, and doubling the speed would raise it by a factor of 8.
 ```
 
 ```problem
@@ -394,7 +419,7 @@ $$\rho = \frac{\rho_c}{3} = \frac{\beta\sin\gamma}{3H}$$
 one third of the density at which the deceleration peaks.
 :::
 
-A density three times lower is found $H\ln 3 \approx 8\,\text{km}$ higher. So the heating peaks about 8 km *above* the deceleration, and the vehicle is still moving fast when it gets there: the exponent in $v$ is only $\tfrac16$, and the speed is $e^{-1/6} \approx 85\%$ of the entry speed. On the way down the crew gets the worst of the heat first and the worst of the $g$ a little later.
+A density three times lower is found $H\ln 3 \approx 8\,\text{km}$ higher. So the heating peaks about 8 km *above* the deceleration, and the vehicle is still moving fast when it gets there: the exponent in $v$ is only $-\tfrac16$, and the speed is $e^{-1/6} \approx 85\%$ of the entry speed. On the way down the crew gets the worst of the heat first and the worst of the $g$ a little later.
 
 For the peak value, put $\rho = \rho_c/3$ back in. The square root becomes $\sqrt{\rho_c/3}$ and the exponential becomes $e^{-1/2} = 1/\sqrt e$, so
 
@@ -439,7 +464,7 @@ The first is to add lift. A capsule whose center of gravity is set a little off 
 | Vehicle | $L/D$ at entry | Peak deceleration |
 |---|:--:|:--:|
 | Apollo capsule, returning from the Moon | about 0.3 | 5.6 to 7.2 g as flown |
-| Space Shuttle | of order 1 | within about 3 g |
+| Space Shuttle | of order 1 | about 1.5 g |
 
 An $L/D$ of 0.3 doesn't sound like much, but the Apollo capsules could steer with it in the vertical plane, by rolling to point the lift vector up or down, and that was enough to hold the deceleration to those few $g$. The Shuttle was a glider at hypersonic speed. It could fly a long path and reach landing sites well off to the side of its track, with a cross-range of more than a thousand kilometers.
 
@@ -461,17 +486,17 @@ The upper stage of Starship is the extreme example. It returns **belly-first**, 
 
 | | Nose-first | Belly-first |
 |---|:--:|:--:|
-| Reference area $A$ | about 64 m² (circular cross-section, 9 m diameter) | a few hundred m² (assume 300) |
-| Drag coefficient $C_D$ | about 0.4 | about 1.3 |
-| $\beta = m/(C_D A)$ | about 5,900 kg/m² | about 380 kg/m² |
+| Reference area $A$ | about 64 m² (circular cross-section, 9 m diameter) | about 450 m² (its side, 9 m by 50 m) |
+| Drag coefficient $C_D$ | about 0.4 | about 1.1 |
+| $\beta = m/(C_D A)$ | about 5,900 kg/m² | about 300 kg/m² |
 
-Flown belly-first, the vehicle has a ballistic coefficient some 15 times lower. In the simple model its peak deceleration is unchanged, but it comes $H\ln 15 \approx 19\,\text{km}$ higher, and its peak stagnation heating is smaller by a factor of $\sqrt{15} \approx 3.9$. The heating is also spread over a large windward surface covered with tiles, where nose-first it would be concentrated at the nose. (I chose these numbers to show the trend. The real vehicle is flown with lift and active control, and its published details are still changing.)
+Flown belly-first, the vehicle has a ballistic coefficient some 20 times lower. In the simple model its peak deceleration is unchanged, but it comes $H\ln 20 \approx 21\,\text{km}$ higher, and its peak stagnation heating is smaller by a factor of $\sqrt{20} \approx 4.5$. The heating is also spread over a large windward surface covered with tiles, where nose-first it would be concentrated at the nose. (I chose these numbers to show the trend. The real vehicle is flown with lift and active control, and its published details are still changing.)
 
 Why does a large vehicle need this at all? Because of the square-cube law. Make a vehicle twice as large in every dimension and its mass goes up 8 times while its area goes up only 4 times, so $\beta = m/(C_D A)$ doubles. A big vehicle is hard to slow down high in the atmosphere just because it's big, and turning it broadside to the flow gets back the factor that its size lost.
 
 :::rule[Entry design in three lines]
 - **The peak deceleration is set by the entry angle and speed**, not by the vehicle: $a_{max}\propto v_E^2\sin\gamma$. The angle is chosen within the corridor.
-- **The peak heating is set by $\beta$ and the nose radius**: $\dot q_{max}\propto\sqrt{\beta/r_n}\;v_E^3$. A lower $\beta$ and a blunter nose both reduce it.
+- **The peak heating is set by $\beta$ and the nose radius**: $\dot q_{max}\propto\sqrt{\beta\sin\gamma/r_n}\;v_E^3$. A lower $\beta$ and a blunter nose both reduce it.
 - **The total heat is set by the time spent in the hot gas**: $Q\propto\sqrt{\beta/(r_n\sin\gamma)}$. Lift lengthens the path and raises the total.
 :::
 

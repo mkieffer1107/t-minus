@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280">
-  <title>A target in a circular orbit above the Earth, with its local frame attached: x points straight up, away from the Earth, along the R-bar; y points along the direction of flight, along the V-bar; z points out of the page, along the orbit normal. A few minutes later the target has moved on and the frame has turned with it. A chaser in a slightly lower circular orbit, behind the target, moves a little faster and slides ahead.</title>
+  <title>A target in a circular orbit above the Earth, with its local frame attached: x points straight up, away from the Earth, along the R-bar; y points along the direction of flight, along the V-bar; z points into the page, along the orbit normal. A few minutes later the target has moved on and the frame has turned with it. A chaser in a slightly lower circular orbit, behind the target, moves a little faster and slides ahead.</title>
   <defs>
     <marker id="lvlh-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="lvlh-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
@@ -14,7 +14,7 @@
   <path d="M20,214.1 A830,830 0 0 1 660,214.1" class="thin dash"/>
   <text x="190" y="112" class="quiet">target's orbit</text>
   <line x1="220" y1="116" x2="225" y2="136" class="thin"/>
-  <text x="340" y="177" text-anchor="middle" class="quiet">chaser's orbit, Δx lower</text>
+  <text x="340" y="171" text-anchor="middle" class="quiet">chaser's orbit, Δx lower</text>
 
   <!-- target and its frame -->
   <line x1="340" y1="130" x2="340" y2="56" class="ink" marker-end="url(#lvlh-ah)"/>
@@ -22,12 +22,12 @@
   <rect x="335" y="125" width="10" height="10" class="paper ink"/>
   <text x="350" y="62" class="sym">x</text>
   <text x="362" y="62" class="quiet">R-bar: up</text>
-  <text x="430" y="134" class="sym">y</text>
-  <text x="442" y="134" class="quiet">V-bar: flight</text>
+  <text x="430" y="128" class="sym">y</text>
+  <text x="442" y="128" class="quiet">V-bar: flight</text>
   <circle cx="372" cy="96" r="6" class="paper ink"/>
-  <circle cx="372" cy="96" r="1.6" class="solid"/>
+  <path d="M367.8,91.8 L376.2,100.2 M376.2,91.8 L367.8,100.2" class="thin"/>
   <text x="384" y="100" class="sym">z</text>
-  <text x="396" y="100" class="quiet">out of the page</text>
+  <text x="396" y="100" class="quiet">into the page</text>
   <text x="329" y="124" text-anchor="end" class="strong">target</text>
 
   <!-- the same frame a few minutes later -->

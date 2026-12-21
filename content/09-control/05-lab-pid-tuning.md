@@ -35,7 +35,7 @@ The first rig is the test rocket cut down to one dimension, so all it can do is 
 
 $$\ddot z = \frac{F}{m} - g$$
 
-I've held the mass fixed at $m = 2{,}000\,\text{kg}$. A real rocket gets lighter as it burns, and quickly: hovering, the test rocket's engine burns about 8 kg every second, so a real minute of hovering would cost it a quarter of its mass. I'm ignoring that on purpose. A fixed mass keeps the arithmetic clean, and it means the loop you are tuning doesn't change underneath you while you tune it.
+I've held the mass fixed at $m = 2{,}000\,\text{kg}$. A real rocket gets lighter as it burns, and quickly: hovering, the test rocket's engine burns about 8 kg every second, so a real minute of hovering would cost it more than a fifth of its mass. I'm ignoring that on purpose. A fixed mass keeps the arithmetic clean, and it means the loop you are tuning doesn't change underneath you while you tune it.
 
 The engine gives $30\,\text{kN}$ at full throttle and can throttle down to 40% of that, $12\,\text{kN}$, but no lower. So the most it can accelerate the rocket upward is $30{,}000/2{,}000 - 9.81 = 15 - 9.81 = 5.2\,\text{m/s}^2$, and because it can't go below 40%, the most it can let the rocket accelerate downward is $9.81 - 12{,}000/2{,}000 = 9.81 - 6 = 3.8\,\text{m/s}^2$. Both limits will matter later in the lab.
 
@@ -107,7 +107,7 @@ Switch **Anti-windup** on, step the setpoint back down to 10 m, and repeat the 2
 
 So where did that overshoot come from? It wasn't a tuning error, since switching on anti-windup with the gains left alone took most of it away. For the first two seconds or so of the climb the error stayed large, and the integrator added all of it up, although the engine was already at full throttle and couldn't give a newton more. By the time the rocket reached the setpoint, the integral term held far more than the $g$ that hovering needs. That stored excess is called [[integral-windup|windup]], and the only way to drain an integrator is to feed it error of the opposite sign. For the rocket, that means sitting above the setpoint for a while, and that's the overshoot you watched.
 
-Anti-windup doesn't take all of it away. A PID with an integrator overshoots a little more than PD does even when nothing saturates, because of that extra pole and zero, and anti-windup removes only the part the limit added.
+Anti-windup doesn't take all of it away. A PID overshoots more than PD does even when nothing saturates, because of that extra pole and zero, and anti-windup works only while the throttle is pinned.
 
 ```problem
 id: p-only-sag
@@ -254,9 +254,9 @@ hints:
 solution: |
   Nothing moves the base, so its acceleration is $a = 0$ and the small-lean equation is $\ddot\theta = (g/L)\theta$. Trying $\theta = e^{st}$ gives $s^2 = g/L$, so the poles are $s = \pm\sqrt{g/L}$, and the one that matters is the positive one:
 
-  $$p = \sqrt{\frac{9.807}{ {{L}} }} = {{p:3}}\,\text{s}^{-1}$$
+  $$p = \sqrt{\frac{9.807}{ {{L}} }} \approx {{p:4}}\,\text{s}^{-1}$$
 
-  The lean grows as $e^{pt}$ and doubles when $e^{pt} = 2$, so it doubles every $t_2 = \ln 2 / p = 0.693 / {{p:3}} = {{t2:3}}\,\text{s}$. Longer brooms are easier to balance, because each doubling takes longer: $t_2$ goes as $\sqrt L$.
+  The lean grows as $e^{pt}$ and doubles when $e^{pt} = 2$, so it doubles every $t_2 = \ln 2 / p = 0.6931 / {{p:4}} \approx {{t2:3}}\,\text{s}$. Longer brooms are easier to balance, because each doubling takes longer: $t_2$ goes as $\sqrt L$.
 ```
 
 ```problem
@@ -276,7 +276,7 @@ hint: The characteristic polynomial is $L s^3 + K_d s^2 + (K_p - g) s + K_i$. A 
 solution: |
   Line the polynomial $L s^3 + K_d s^2 + (K_p - g)s + K_i$ up with the cubic: $a_3 = L$, $a_2 = K_d$, $a_1 = K_p - g$ and $a_0 = K_i$. All four are positive as long as $K_p > g$, so the condition left from Routh–Hurwitz is $a_2a_1 > a_3a_0$, which is $K_d(K_p - g) > L K_i$. Solve it for $K_i$:
 
-  $$K_{i,\max} = \frac{K_d\,(K_p - g)}{L} = \frac{ {{kd}} \times ({{kp}} - 9.807)}{ {{L}} } = {{kimax:3}}\,\text{m/s}^3\ \text{per rad}$$
+  $$K_{i,\max} = \frac{K_d\,(K_p - g)}{L} = \frac{ {{kd}} \times ({{kp}} - 9.807)}{ {{L}} } \approx {{kimax:3}}\,\text{m/s}^3\ \text{per rad}$$
 
   Push $K_i$ past this and the integral's phase lag wins: the broom swings back and forth with growing amplitude until it falls.
 ```
@@ -308,20 +308,12 @@ For $\omega_n = 1.2$ and $\zeta = 0.75$, what response do we expect, and what li
 
 The gains first: $K_p = 1.2^2 = 1.44\,\text{s}^{-2}$, and $K_d = 2 \times 0.75 \times 1.2 = 1.80\,\text{s}^{-1}$.
 
-For the overshoot we need $\zeta/\sqrt{1-\zeta^2}$. With $\zeta = 0.75$, $1 - \zeta^2 = 0.4375$, whose square root is $0.661$, so the ratio is $0.75/0.661 = 1.134$ and $M_p = e^{-\pi \times 1.134} = e^{-3.56} = 2.8\%$. The settling time is $4/(\zeta\omega_n) = 4/0.9 = 4.4\,\text{s}$. Both sit comfortably inside the 5% and 6 s of the specification.
+For the overshoot we need $\zeta/\sqrt{1-\zeta^2}$. With $\zeta = 0.75$, $1 - \zeta^2 = 0.4375$, whose square root is $0.6614$, so the ratio is $0.75/0.6614 = 1.134$ and $M_p = e^{-\pi \times 1.134} \approx e^{-3.56} \approx 2.8\%$. The settling time is $4/(\zeta\omega_n) = 4/0.9 = 4.4\,\text{s}$. Both sit comfortably inside the 5% and 6 s of the specification.
 
-What have we left out? The linear model doesn't know the throttle has limits. At the instant of a 5 m step the controller asks for $K_p \times 5 = 7.2\,\text{m/s}^2$, and the engine can give only $5.2\,\text{m/s}^2$. So the thrust clips for a fraction of a second, and the real response comes out a little slower than the linear prediction: the simulator gives about 2.6% and 4.7 s. A 2 m step asks for only $2.9\,\text{m/s}^2$ and never clips, and then the prediction is close.
+What have we left out? The linear model doesn't know the throttle has limits. At the instant of a 5 m step the controller asks for $K_p \times 5 = 7.2\,\text{m/s}^2$, and the engine can give only $5.2\,\text{m/s}^2$. So the thrust clips, but only for a fraction of a second, and the response hardly notices: the simulator gives about 2.6% and 4.7 s. (The extra 0.3 s isn't the engine's doing. $4/(\zeta\omega_n)$ is a rule of thumb, and here it comes out a little short.) A 20 m step asks for about $29\,\text{m/s}^2$ and keeps the throttle pinned for about three seconds, and then the prediction fails: the overshoot is about 5% and the settling takes 6 s.
 :::
 
 Now look back at the gains you found by hand in step 2. If they were close to these, what you were doing by feel was pole placement. What the formulas $K_p = \omega_n^2$ and $K_d = 2\zeta\omega_n$ add is a place to start, and a way to see what you trade when you leave it. Raise $K_p$ alone and the loop gets faster, since $\omega_n = \sqrt{K_p}$, but less damped, since $\zeta = K_d/(2\sqrt{K_p})$. Raise $K_d$ alone and only the damping changes.
-
-:::recap
-- PD on a double integrator gives $s^2 + K_d s + K_p$: $K_p$ sets the speed ($\omega_n^2$) and $K_d$ the damping ($2\zeta\omega_n$). P alone oscillates, and lag makes the oscillation grow.
-- Without feed-forward, P alone sags by $g/K_p$. The integral removes the error by learning the hover thrust, at the cost of some extra overshoot.
-- An actuator limit together with an integrator gives windup and a large overshoot. Anti-windup stops integrating while the actuator is pinned.
-- D on a noisy measurement amplifies the noise. Filter it, or estimate the velocity better.
-- An unstable plant such as the broom needs $K_p$ large enough to overcome the instability ($K_p > g$) and D for damping. I adds lag and can destabilize it.
-:::
 
 ```problem
 id: pd-gains-for-spec
@@ -363,3 +355,11 @@ solution: |
 
   Read it from the left. The first $g$ of gain only cancels gravity's tipping, and it's what sits above that which gives the broom any stiffness. (Matching the $s$ terms the same way gives $K_d = 2\zeta\omega_n L$.)
 ```
+
+:::recap
+- PD on a double integrator gives $s^2 + K_d s + K_p$: $K_p$ sets the speed ($\omega_n^2$) and $K_d$ the damping ($2\zeta\omega_n$). P alone oscillates, and lag makes the oscillation grow.
+- Without feed-forward, P alone sags by $g/K_p$. The integral removes the error by learning the hover thrust, at the cost of some extra overshoot.
+- An actuator limit together with an integrator gives windup and a large overshoot. Anti-windup stops integrating while the actuator is pinned.
+- D on a noisy measurement amplifies the noise. Filter it, or estimate the velocity better.
+- An unstable plant such as the broom needs $K_p$ large enough to overcome the instability ($K_p > g$) and D for damping. I adds lag and can destabilize it.
+:::

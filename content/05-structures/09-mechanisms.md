@@ -36,29 +36,9 @@ The trouble starts when you ask how you know one will work. Each device fires on
 
 The other way is pneumatic. A latch is released and stored gas does the pushing, and the whole thing can be cycled on the ground as often as you like. According to public descriptions the Falcon 9 uses pneumatic pushers for both stage and fairing separation, which suits a vehicle that's meant to be reused and tested.
 
-```problem
-id: mech-self
-type: self
-level: 2
-prompts:
-  - |
-    The Falcon 9 separates its stages with pneumatic pushers, and many other vehicles use explosive bolts. Give two advantages and two disadvantages of pyrotechnic separation, and explain why the designer of a reusable vehicle might stay away from it. Then explain why a landing leg absorbs the landing with a crush core and not a spring, and what sets the stroke the core needs.
-  - |
-    Explain why a crush-core landing leg is preferred to a spring for absorbing the energy of a landing, and say what sets the stroke it needs. Then give two advantages and two disadvantages of pyrotechnic stage separation, and say why the designer of a reusable vehicle might use pneumatic pushers instead.
-rubric:
-  - Pyro advantages include light weight, compactness, speed and few moving parts to fail
-  - Pyro disadvantages include one-shot use, shock transmitted into the structure and electronics, and the inability to test the flight unit
-  - Reuse favors devices that can be tested and recycled; pneumatic ones can be
-  - A crush core dissipates the energy, so the stage does not rebound, and its stroke is set by the touchdown speed and the allowed deceleration
-solution: |
-  Pyrotechnic devices are small, light, fast and mechanically simple. But each one works once, it sends a shock of thousands of $g$ through the structure and electronics near it, and the unit that flies can't be fired in a test beforehand. On a reusable vehicle, where the idea is to test and inspect everything, a pneumatic release that can be cycled again and again is attractive, and it costs some mass and complexity.
-
-  A spring gives the energy back, so the stage can bounce or tip over. A crush core turns the kinetic energy into permanent deformation, at a nearly constant force. The stroke is $s = v^2/(2a)$, so it's set by the touchdown speed and the deceleration the structure can take, and the mass sets the force.
-```
-
 ## The push
 
-How hard do the pushers have to push? I'd treat the separation as an explosion in slow motion. While the pushers act, nothing outside the two stages pushes on them (I'm ignoring drag and whatever thrust is left in the engines, and I'll come back to those). So their total momentum can't change. Let's watch from the frame in which that total is zero, the one moving along with the stack just before release.
+How hard do the pushers have to push? I'd treat the separation as an explosion in slow motion. While the pushers act, nothing outside the two stages pushes on them (I'm ignoring drag and whatever thrust is left in the engines, and I'll come back to those). Gravity does pull on them, but it accelerates both alike, so it drops out if we watch from a frame that falls along with the stack. In that frame the total momentum is zero just before release, and it has to stay zero.
 
 Call the masses $m_1$ and $m_2$. Afterward they move in opposite directions at speeds $v_1$ and $v_2$, and what the designer specifies is how fast the gap opens, the separation speed $v_{sep}$. That gives us two statements. The momenta have to cancel, and the two speeds add up to the rate the gap opens:
 
@@ -80,7 +60,7 @@ Both terms contain $m_1 m_2/(m_1+m_2)^2$. Take that out and what's left in the b
 
 $$E = \tfrac12\,\frac{m_1 m_2\,(m_2 + m_1)}{(m_1+m_2)^2}\,v_{sep}^2 = \tfrac12\,\frac{m_1 m_2}{m_1+m_2}\,v_{sep}^2$$
 
-That combination of masses has a name, the reduced mass, and with it the result is short:
+That combination of masses has a name, the reduced mass, and it's written $\mu$. (It isn't the gravitational parameter $\mu = GM$. The two only share a letter.) With it the result is short:
 
 $$E = \tfrac12\,\mu\,v_{sep}^2,\qquad \mu = \frac{m_1 m_2}{m_1 + m_2}$$
 
@@ -89,11 +69,11 @@ It says that pushing two masses apart to a relative speed $v_{sep}$ costs exactl
 The last step is from energy to force. A pusher that presses with a constant force $F$ while it extends through a stroke $s$ does work $F s$, and that work is the energy it supplies. So $E = F s$, and $F = E/s$.
 
 :::example[Separating a stack the size of a Falcon 9]
-At first-stage cutoff a stage of $28\,\text{t}$ separates from a $130\,\text{t}$ upper stage with $v_{sep} = 1.5\,\text{m/s}$ (an illustrative value; real ones are of the order of a meter per second). Four pushers each act over a $0.15\,\text{m}$ stroke. What force does each deliver?
+Take a flight on which the first stage is thrown away, so it burns nearly all its propellant. At cutoff it's down to $28\,\text{t}$, and it separates from a $130\,\text{t}$ upper stage with $v_{sep} = 1.5\,\text{m/s}$ (an illustrative value; real ones are of the order of a meter per second). Four pushers each act over a $0.15\,\text{m}$ stroke. What force does each deliver?
 
 ---
 
-Start with the reduced mass, $\mu = 28\times130/158 = 23.0\,\text{t}$. Notice it's a bit less than the lighter of the two, which it always is. The energy the pushers need to supply is then $E = \tfrac12(23{,}000)(1.5)^2 = 25.9\,\text{kJ}$.
+Start with the reduced mass, $\mu = 28\times130/158 = 23.0\,\text{t}$. Notice it's less than the lighter of the two, which it always is. The energy the pushers need to supply is then $E = \tfrac12(23{,}000)(1.5)^2 \approx 25{,}900\,\text{J} = 25.9\,\text{kJ}$.
 
 That energy goes in over the stroke, so the total force is $E/s = 25.9\,\text{kJ}/0.15\,\text{m} = 173\,\text{kN}$, and each of the four pushers delivers about $43\,\text{kN}$. The whole push is over in about $0.2\,\text{s}$, because the gap opens at an average of half of $1.5\,\text{m/s}$ and has $0.15\,\text{m}$ to cover.
 
@@ -139,6 +119,7 @@ params:
   n: {choice: [2, 3, 4, 6]}
 derived:
   mu: m1 * m2 / (m1 + m2)
+  muk: mu * 1000
   E: 0.5 * mu * 1000 * v^2 / 1000
   Ft: E / s
   F: Ft / n
@@ -153,11 +134,15 @@ hints:
 solution: |
   Start with the reduced mass, and from it the energy the pushers have to supply. With the mass in kilograms the energy comes out in joules:
 
-  $$\mu = \frac{ {{m1}}\times{{m2}} }{ {{m1}} + {{m2}} } = {{mu:3}}\ \text{t},\qquad E = \tfrac12({{mu:3}}\times10^3)({{v}})^2 = {{E:3}}\ \text{kJ}$$
+  $$\mu = \frac{ {{m1}}\times{{m2}} }{ {{m1}} + {{m2}} }\times10^3 = {{muk:int}}\ \text{kg}$$
+
+  $$E = \tfrac12({{muk:int}})({{v}})^2 \approx {{E:4}}\times10^3\ \text{J} = {{E:4}}\ \text{kJ}$$
 
   That energy is delivered as a force acting over the stroke, so dividing by the stroke gives the total force, and dividing that by ${{n}}$ gives each pusher's part:
 
-  $$F_{total} = \frac{E}{s} = \frac{ {{E:3}} }{ {{s}} } = {{Ft:3}}\ \text{kN},\qquad F_{each} = \frac{ {{Ft:3}} }{ {{n}} } = {{F:3}}\ \text{kN}$$
+  $$F_{total} = \frac{E}{s} = \frac{ {{E:4}} }{ {{s}} } \approx {{Ft:3}}\ \text{kN}$$
+
+  $$F_{each} = \frac{E}{s\,n} = \frac{ {{E:4}} }{ {{s}}\times{{n}} } \approx {{F:3}}\ \text{kN}$$
 ```
 
 ```problem
@@ -177,7 +162,7 @@ solution: |
 
 ## Hot staging
 
-An ordinary separation leaves a problem behind once the push is over. With the booster's engines off, the upper stage is under little or no acceleration, and its propellant is floating loose in the tanks. The engine can't be lit until the liquid has settled over the pump inlets. That takes a small settling acceleration, supplied by what's called an ullage burn (the ullage is the gas space in the tank), and a wait while it does its work, and all that time the stage is coasting and losing speed to gravity.
+An ordinary separation leaves a problem behind once the push is over. With the booster's engines off, the upper stage is in free fall, or close to it, and its propellant is floating loose in the tanks. The engine can't be lit until the liquid has settled over the pump inlets. That takes a small settling acceleration, supplied by what's called an ullage burn (the ullage is the gas space in the tank), and a wait while it does its work, and all that time the stage is coasting and losing speed to gravity.
 
 [[hot-staging|Hot staging]], which Starship uses, gets around this by lighting the upper stage's engines before separation, while the stage is still attached. Their own thrust keeps the propellant settled, so there's no coast and none of the gravity loss that goes with one.
 
@@ -199,9 +184,9 @@ $$F = m\left(\frac{v^2}{2s} + g\right)$$
 
 The bracket is a force per unit mass, an acceleration, and it has two parts. The $g$ is just holding the stage up. The $v^2/2s$ is the net deceleration of the stage, and you may recognize it as $v^2 = 2as$ from constant-acceleration kinematics, solved for $a$. That net deceleration is what the structure and the payload feel on top of their ordinary weight, so it's the number a designer watches, and it shows that a longer stroke makes a gentler stop.
 
-The figure shows where this force goes. The stage's weight and momentum come down through the body, into the struts and out through the legs to the ground, and the crush core sits in the strut, which is the member that shortens by the stroke.
+The figure shows where this force goes. The stage's weight and momentum come down through the body, into the struts and out through the legs to the ground, and the crush core sits in the strut, which is the member that shortens by the stroke. (The formula takes the core to be upright. In a slanted strut it crushes by less than the stage sinks, and has to push that much harder.)
 
-::figure[A landing leg in three frames: folded flat for the climb, swung down and braced before landing, and at touchdown, where the crush core in the strut collapses by the stroke s and the body sinks as the stage stops.]{src="figures/mechanisms-landing-leg.svg" alt="A landing leg in three frames. Stowed, the legs lie folded flat against the booster's body through the climb. Deployed, each leg swings down about a hinge at the base of the body and is braced by a strut to a point higher on the body. At touchdown, the crush core inside the strut collapses at a nearly constant force, the strut shortens by the stroke s, and the body sinks by a similar distance as the stage comes to rest."}
+::figure[A landing leg in three frames: folded flat for the climb, swung down and braced before landing, and at touchdown, where the crush core in the strut collapses by the stroke s and the body sinks as the stage stops.]{src="figures/mechanisms-landing-leg.svg" alt="A landing leg in three frames. Stowed, the legs lie folded flat against the booster's body through the climb. Deployed, each leg swings down about a hinge at the base of the body and is braced by a strut to a point higher on the body. At touchdown, the crush core inside the strut collapses at a nearly constant force, the strut shortens by the stroke s, and the body sinks as the stage comes to rest."}
 
 :::think
 A leg is to be designed for a touchdown speed of 6 m/s, and the stage's structure allows a net deceleration of 2 g. Which quantity is set by the requirement, and what stroke is needed?
@@ -238,11 +223,11 @@ hints:
 solution: |
   First the net deceleration, which is what it takes to bring ${{v}}\,\text{m/s}$ to zero in ${{s}}\,\text{m}$:
 
-  $$a = \frac{v^2}{2s} = \frac{ {{v}}^2 }{2\times{{s}}} = {{an:3}}\ \text{m/s}^2 = {{a:3}}\,g$$
+  $$a = \frac{v^2}{2s} = \frac{ {{v}}^2 }{2\times{{s}}} = {{an:4}}\ \text{m/s}^2 \approx {{a:3}}\,g$$
 
   The legs supply that and carry the weight as well. With the mass in kilograms the force is in newtons:
 
-  $$F = m(a+g) = ({{m}}\times10^3)({{an:3}} + 9.807) = {{F:3}}\ \text{kN}$$
+  $$F = m(a+g) = ({{m}}\times10^3)({{an:4}} + 9.807) \approx {{F:3}}\times10^3\ \text{N} = {{F:3}}\ \text{kN}$$
 ```
 
 ```problem
@@ -268,9 +253,29 @@ solution: |
   The mass never came into it. The stroke is set by $v$ and the allowed deceleration alone.
 ```
 
+```problem
+id: mech-self
+type: self
+level: 2
+prompts:
+  - |
+    The Falcon 9 separates its stages with pneumatic pushers, and many other vehicles use explosive bolts. Give two advantages and two disadvantages of pyrotechnic separation, and explain why the designer of a reusable vehicle might stay away from it. Then explain why a landing leg absorbs the landing with a crush core and not a spring, and what sets the stroke the core needs.
+  - |
+    Explain why a crush-core landing leg is preferred to a spring for absorbing the energy of a landing, and say what sets the stroke it needs. Then give two advantages and two disadvantages of pyrotechnic stage separation, and say why the designer of a reusable vehicle might use pneumatic pushers instead.
+rubric:
+  - Pyro advantages include light weight, compactness, speed and few moving parts to fail
+  - Pyro disadvantages include one-shot use, shock transmitted into the structure and electronics, and the inability to test the flight unit
+  - Reuse favors devices that can be tested and recycled; pneumatic ones can be
+  - A crush core dissipates the energy, so the stage does not rebound, and its stroke is set by the touchdown speed and the allowed deceleration
+solution: |
+  Pyrotechnic devices are small, light, fast and mechanically simple. But each one works once, it sends a shock of thousands of $g$ through the structure and electronics near it, and the unit that flies can't be fired in a test beforehand. On a reusable vehicle, where the idea is to test and inspect everything, a pneumatic release that can be cycled again and again is attractive, and it costs some mass and complexity.
+
+  A spring gives the energy back, so the stage can bounce or tip over. A crush core turns the kinetic energy into permanent deformation, at a nearly constant force. The stroke is $s = v^2/(2a)$, so it's set by the touchdown speed and the deceleration the structure can take, and the mass sets the force.
+```
+
 ## Grid fins
 
-A booster falling back through the atmosphere has to steer itself, with its engines off, to a landing site a few meters across. At supersonic speed its own body makes a poor wing. So boosters steer with [[grid-fin]]s, which are small lattices (a frame filled with thin walls, like an egg crate) hinged near the top of the stage.
+A booster falling back through the atmosphere has to steer itself, with its engines off, to a landing site a few tens of meters across. At supersonic speed its own body makes a poor wing. So boosters steer with [[grid-fin]]s, which are small lattices (a frame filled with thin walls, like an egg crate) hinged near the top of the stage.
 
 The force one of them makes has the form every aerodynamic force is written in, a pressure times an area times a dimensionless coefficient:
 
@@ -284,7 +289,7 @@ The first reason is the hinge moment, the torque the actuator has to hold. The a
 
 The second is that a lattice goes on working at high angles of attack. A flat plate stalls at a modest angle. In a grid fin the cells guide the flow, so it keeps producing force at large deflections.
 
-The third is that it's compact. The fins fold flat against the body on the way up and are deployed before entry.
+The third is that it's compact. On the Falcon 9 the fins fold flat against the body on the way up and are deployed before entry.
 
 The drawback is near Mach 1. A grid fin does well supersonically, but in the transonic range the flow inside the cells can choke, and the drag goes up sharply. A booster passes through that range quickly, so designers accept it.
 
@@ -312,11 +317,13 @@ hints:
 solution: |
   Turn the angle into radians to get the coefficient, then multiply by $q$ and the area. With $q$ in kPa and the area in $\text{m}^2$ the force is in kN:
 
-  $$C_N = 3\times{{d}}^\circ\times\frac{\pi}{180} = {{CN:3}},\qquad F = qAC_N = ({{q}})({{A}})({{CN:3}}) = {{F:3}}\ \text{kN per fin}$$
+  $$C_N = 3\alpha = 3\times{{d}}\times\frac{\pi}{180} = {{CN:5}}$$
+
+  $$F = qAC_N = ({{q}})({{A}})({{CN:5}}) \approx {{F:4}}\ \text{kN per fin}$$
 
   There are two fins, both acting at the same lever arm:
 
-  $$M = 2F\times{{lev}} = {{Mt:3}}\ \text{kN\,m}$$
+  $$M = 2F\times{{lev}} = 2\times{{F:4}}\times{{lev}} \approx {{Mt:3}}\ \text{kN·m}$$
 
   The force goes in proportion to $q$, so the fins do very little at high altitude and take over as the air thickens, and that's when the engines are off and nothing else is steering.
 ```

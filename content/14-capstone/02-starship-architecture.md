@@ -71,7 +71,7 @@ Exactly one metric ton. Look at where $m_d$ and $P$ turn up: only ever as the su
 It makes physical sense as well. Nothing on the stage can tell a kilogram of payload from a kilogram of heat shield. Both are accelerated through the whole of the upper stage's burn, both are part of its burnout mass, and both sit in the booster's burnout mass as part of the loaded upper stage. So the [[dry-mass-sensitivity]] of the stage that reaches orbit, the change in payload for each metric ton of dry mass added, is $-1$.
 :::
 
-That $-1$ is the whole logic of [[full-reusability|full reusability]]. A recovered *booster* is cheap to carry, because whatever it keeps for the trip home is diluted: its burnout mass also holds the entire loaded upper stage, so one more metric ton there hardly changes its mass ratio. On Falcon 9 a metric ton kept aboard at staging cost about 0.13 t of payload. A recovered *upper stage* gets no such help. It pays for everything it needs to come home one for one, out of the payload.
+That $-1$ is the whole logic of [[full-reusability|full reusability]]. A recovered *booster* is cheap to carry, because whatever it keeps for the trip home is diluted: its burnout mass also holds the entire loaded upper stage, so one more metric ton there hardly changes its mass ratio. On Falcon 9 a metric ton kept aboard at staging cost about 0.13 to 0.16 t of payload. A recovered *upper stage* gets no such help. It pays for everything it needs to come home one for one, out of the payload.
 
 The Shuttle shows the same arithmetic on a larger scale. Its orbiter, about 78 t dry with its wings, heat shield and landing gear, went to orbit on every flight, and the payload it took along was about 24 t, roughly 1.2% of the 2,030 t that left the pad. The Saturn V, which threw everything away, put about 118 t into low orbit, 4% of its liftoff mass.
 
@@ -90,7 +90,7 @@ derived:
   dv: isp * g0 * ln(m0 / mf)
 prompts:
   - |
-    A Starship-like upper stage carries ${{mp}}\,\text{t}$ of propellant, has a dry mass of ${{md}}\,\text{t}$ and an effective $I_{sp}$ of ${{isp}}\,\text{s}$. What ideal $\Delta v$ can it give a ${{P}}\,\text{t}$ payload?
+    A Starship-like upper stage carries ${{mp}}\,\text{t}$ of propellant, has a dry mass of ${{md}}\,\text{t}$ and an effective $I_{sp}$ of ${{isp}}\,\text{s}$. What ideal $\Delta v$ can it give a payload of ${{P}}\,\text{t}$?
   - |
     Find the ideal $\Delta v$ of a ship with ${{mp}}\,\text{t}$ of propellant, ${{md}}\,\text{t}$ of dry mass, ${{P}}\,\text{t}$ of payload and $I_{sp} = {{isp}}\,\text{s}$.
 answer: dv
@@ -98,7 +98,7 @@ unit: m/s
 solution: |
   The payload rides through the whole burn, so it belongs in both masses. At ignition everything is aboard, $m_0 = {{mp}} + {{md}} + {{P}} = {{m0}}\,\text{t}$, and at burnout the propellant is gone, $m_f = {{md}} + {{P}} = {{mf}}\,\text{t}$. Then, with $v_e = I_{sp}\,g_0$,
 
-  $$\Delta v = {{isp}} \times 9.807 \times \ln\frac{ {{m0}} }{ {{mf}} } = {{dv}}\,\text{m/s}$$
+  $$\Delta v = {{isp}} \times 9.807 \times \ln\frac{ {{m0}} }{ {{mf}} } \approx {{dv}}\,\text{m/s}$$
 ```
 
 ```problem
@@ -121,11 +121,11 @@ hints:
   - On the way up, the landing propellant behaves exactly like dry mass.
   - Use $P = m_p/(R-1) - m_d$ with the right $m_d$.
 solution: |
-  First the mass ratio the Δv demands. The exhaust velocity is $v_e = 365 \times 9.807 = {{ve:4}}\,\text{m/s}$, and the rocket equation turned around gives $R = e^{\Delta v/v_e} = e^{ {{dv}}/{{ve:4}} } = {{R:4}}$.
+  First the mass ratio the Δv demands. The exhaust velocity is $v_e = 365 \times 9.807 \approx {{ve:4}}\,\text{m/s}$, and the rocket equation turned around gives $R = e^{\Delta v/v_e} = e^{ {{dv}}/(365 \times 9.807)} \approx {{R:4}}$.
 
   Now, what counts as dry? Everything that is neither propellant burned on the way up nor payload. The landing propellant is still aboard at burnout, so it counts: ${{md}} + 15$ t.
 
-  $$P = \frac{1{,}200}{ {{R:4}} - 1} - ({{md}} + 15) = {{P:3}}\,\text{t}$$
+  $$P = \frac{1{,}200}{ {{R:4}} - 1} - ({{md}} + 15) \approx {{P:3}}\,\text{t}$$
 
   Ten more metric tons of ship dry mass would make it exactly ten metric tons less.
 ```
@@ -144,7 +144,7 @@ The share falls as the stage gets bigger. On a small ship the equipment for comi
 
 ::figure[The burnout mass of a fully reusable upper stage in the scaling model, per metric ton of propellant. The mass ratio fixes the height of every bar; the reuse kit, which grows with surface area, takes a larger share of a small stage and leaves less for the payload.]{src="figures/starship-architecture-reuse-scale.svg" alt="Four bars of equal height, each the burnout mass of a reusable upper stage as a percentage of its propellant, for 150, 600, 1,200 and 2,400 metric tons of propellant. Tanks and engines take 5 percent in each. The reuse kit takes 10.0, 6.3, 5.0 and 4.0 percent. The payload takes the rest: 5.9, 9.5, 10.8 and 11.9 percent, or about 8.8, 57, 130 and 285 tons."}
 
-The figure works this out for a simple scaling model, which comes back as a problem in the lesson's practice. A reusable ship with an eighth of Starship's propellant delivers about 9 t instead of 130 t, so an eighth of the vehicle gets you less than a tenth of the payload.
+The figure works this out for a simple scaling model, which comes back as a problem in the lesson's practice. A reusable ship with an eighth of Starship's propellant delivers about 9 t, where the full-size ship in the same model delivers 130 t, so an eighth of the vehicle gets you less than a tenth of the payload. (The baseline in the next section takes 15 t more of its own mass to orbit than this model does, and comes to 115 t.)
 
 That's half the argument. The other half is demand. SpaceX's stated goals are Mars and of order a hundred metric tons per flight, which need large payloads, and a fully reusable system delivers only about 2% of its liftoff mass to orbit. A hundred metric tons at 2% is 5,000 t on the pad. Both halves point to thousands of metric tons at liftoff.
 
@@ -175,9 +175,9 @@ solution: |
 
   $$\frac{m_p}{R-1} = \frac{ {{mp}} }{4.8} = {{base:4}}\,\text{t}$$
 
-  Out of that come $0.05 \times {{mp}} = {{tank:3}}\,\text{t}$ of tanks and engines and $0.53 \times {{mp}}^{2/3} = {{kit:3}}\,\text{t}$ of reuse kit, and the payload is what's left:
+  Out of that come $0.05 \times {{mp}} = {{tank:3}}\,\text{t}$ of tanks and engines and $0.53 \times {{mp}}^{2/3} = {{kit:4}}\,\text{t}$ of reuse kit, and the payload is what's left:
 
-  $$P = {{base:4}} - {{tank:3}} - {{kit:3}} = {{P:3}}\,\text{t}$$
+  $$P = {{base:4}} - {{tank:3}} - {{kit:4}} \approx {{P:3}}\,\text{t}$$
 
   That's ${{frac:2}}\,\%$ of the propellant. For comparison, at 1,200 t (where the model is calibrated so that the kit is half the dry mass) it gives about 130 t, or 10.8%, and at 150 t about 9 t, or 5.9%. Make a fully reusable ship smaller and its payload shrinks faster than the ship does.
 ```
@@ -198,7 +198,7 @@ Both stages come home, so neither can burn everything on the way up. The booster
 
 $$m_r = m_d\left(e^{\Delta v/v_e} - 1\right)$$
 
-I'll use the sea-level figure here, the lower one, which errs toward a bigger reserve: $v_e = 327 \times 9.807 = 3{,}207\,\text{m/s}$. The exponent is $2000/3207 = 0.624$, and $e^{0.624} = 1.866$, so $m_r = 250\,(e^{2000/3207} - 1) = 250 \times 0.866 \approx 216\,\text{t}$, which we'll round to 220 t. All of it is still aboard at staging. The ship keeps a smaller reserve of its own: it takes 15 t of landing propellant all the way to orbit.
+I'll use the sea-level figure here, the lower one, which errs toward a bigger reserve: $v_e = 327 \times 9.807 = 3{,}207\,\text{m/s}$. The exponent is $2{,}000/3{,}207 = 0.624$, and $e^{0.624} = 1.866$, so $m_r = 250\,(e^{2{,}000/3{,}207} - 1) = 250 \times 0.866 \approx 216\,\text{t}$, which we'll round to 220 t. All of it is still aboard at staging. The ship keeps a smaller reserve of its own: it takes 15 t of landing propellant all the way to orbit.
 
 Last, the requirement: 9.5 km/s of ideal Δv. This is the least certain input of all. Falcon 9 calibrated at 9.24 km/s in the last lesson. Starship's upper stage starts its burn with a thrust-to-weight near 1, against 0.74 for Falcon 9's, which by itself should lower the gravity loss. But the two vehicles stage at different speeds and fly different trajectories, so there's no reason to expect the same figure. I've allowed a little more as margin, and I couldn't defend the exact amount.
 
@@ -213,7 +213,7 @@ $$m_0 = 1{,}200 + 120 + 15 + 115 = 1{,}450\,\text{t}, \qquad m_f = 120 + 15 + 11
 
 That's a mass ratio of 5.80, and
 
-$$\Delta v_{ship} = 365 \times 9.807 \times \ln 5.80 = 3{,}579 \times 1.758 = 6{,}292\,\text{m/s}$$
+$$\Delta v_{ship} = 365 \times 9.807 \times \ln 5.80 \approx 3{,}579 \times 1.758 = 6{,}292\,\text{m/s}$$
 
 Now the booster. Its payload is the whole loaded ship, 1,450 t, so it lifts off at $3{,}400 + 250 + 1{,}450 = 5{,}100\,\text{t}$. At staging it still has its dry mass and the 220 t it's keeping for the trip home, so it weighs $250 + 220 + 1{,}450 = 1{,}920\,\text{t}$, and its mass ratio is $5{,}100/1{,}920 = 2.66$:
 
@@ -244,7 +244,7 @@ hint: Run the rocket equation backward from the empty stage, $m_r = m_d\,(e^{\De
 solution: |
   The return burns end with the booster empty, at its dry mass, so work backward from there. The exhaust velocity is $v_e = 327 \times 9.807 = {{ve:4}}\,\text{m/s}$. The burns need a mass ratio of $e^{\Delta v/v_e}$, so the booster has to start them at $m_d\,e^{\Delta v/v_e}$, and the reserve is the difference:
 
-  $$m_r = {{md}}\,\left(e^{ {{dv}}/{{ve:4}} } - 1\right) = {{mr:3}}\,\text{t}$$
+  $$m_r = {{md}}\,\left(e^{ {{dv}}/{{ve:4}} } - 1\right) \approx {{mr:3}}\,\text{t}$$
 
   That's about ${{frac:2}}\,\%$ of a 3,400 t load. It costs the booster some Δv, but booster mass is cheap in payload: in the baseline each metric ton kept aboard at staging costs about 0.13 t of payload, as on Falcon 9.
 ```
@@ -279,7 +279,7 @@ and the booster's burn runs from 5,100 t to 1,920 t with $v_e = 3{,}285\,\text{m
 
 $$3{,}285\left(\frac{1}{1{,}920} - \frac{1}{5{,}100}\right) = 1.07\,\text{m/s}$$
 
-With $\delta m$ and the masses all in metric tons, the tons cancel and these come out in m/s. Together, then, a metric ton of payload costs $11.8 + 1.07 = 12.9\,\text{m/s}$. Turn that around and 100 m/s of required Δv is worth $100/12.9 = 7.7\,\text{t}$ of payload, close to the 7.6 t in the table, which the figure gets by solving the full equations instead of using the derivative.
+With $\delta m$ and the masses all in metric tons, the tons cancel and these come out in m/s. Together, then, a metric ton of payload costs $11.8 + 1.07 = 12.9\,\text{m/s}$. Turn that around and 100 m/s of required Δv is worth $100/12.9 \approx 7.7\,\text{t}$ of payload, close to the 7.6 t in the table, which the figure gets by solving the full equations instead of using the derivative.
 
 A metric ton of booster dry mass also rides through the booster's whole burn, so it costs the same 1.07 m/s. But the ship never carries it. To make up those 1.07 m/s we have to take payload off, and each metric ton of payload removed gives back 12.9 m/s, so the payload falls by $1.07/12.9 = 0.083\,\text{t}$.
 
@@ -296,7 +296,7 @@ Three of Starship's choices look like separate decisions: the propellant, the en
 
 Take the propellant first, [[methalox|methane and oxygen]]. In [combustion](lesson:combustion) we found methane sitting between kerosene and hydrogen in nearly every respect. It gives roughly 10 to 20 s more $I_{sp}$ than kerosene. And it doesn't [[coking|coke]]. Heated kerosene breaks down and leaves carbon behind in the cooling channels and on the turbines, and methane doesn't, so the engines and turbines stay clean between flights, which is exactly what you want in an engine that's meant to fly again.
 
-Methane is also far denser than hydrogen, which keeps the tanks a reasonable size. Raptor runs at a mixture ratio (O/F) of about 3.6, so every kilogram of methane goes in with 3.6 kg of oxygen. Liquid methane has a density of 423 kg/m³ and liquid oxygen 1,141, so those take up 2.36 and 3.16 liters. That's 4.6 kg of propellant in 5.52 liters, and the bulk density at an O/F of 3.6 comes to about 830 kg/m³. Hydrogen and oxygen together manage only about 360, so the same mass of them would need more than twice the tank.
+Methane is also far denser than hydrogen, which keeps the tanks a reasonable size. Raptor runs at a mixture ratio (O/F) of about 3.6, so every kilogram of methane goes in with 3.6 kg of oxygen. Liquid methane has a density of 422 kg/m³ and liquid oxygen 1,141, so those take up 2.37 and 3.16 liters. That's 4.6 kg of propellant in 5.53 liters, and the bulk density at an O/F of 3.6 comes to about 830 kg/m³. Hydrogen and oxygen together manage only about 360, so the same mass of them would need more than twice the tank.
 
 Methane boils at 112 K and oxygen at 90 K, close enough that the two tanks can share a common bulkhead and insulation. And both can be made on Mars from water and carbon dioxide, which is part of the stated long-term plan.
 
@@ -357,21 +357,21 @@ Only the thrust in excess of the weight accelerates the vehicle. Here's how that
 | Vehicle | Liftoff thrust (kN) | Liftoff mass (t) | $F/mg$ | Acceleration (m/s²) |
 |---|:--:|:--:|:--:|:--:|
 | Saturn V | ≈ 33,900 (5 × F-1) | ≈ 2,970 | ≈ 1.16 | ≈ 1.6 |
-| Falcon 9 | 7,607 | ≈ 571 | ≈ 1.36 | ≈ 3.5 |
+| Falcon 9 | 7,607 | ≈ 571 with payload | ≈ 1.36 | ≈ 3.5 |
 | Starship | ≈ 75,000 | ≈ 5,100 | ≈ 1.5 | ≈ 4.9 |
 
 Saturn V's mass varied from flight to flight, and Starship's figures are approximate and changing, so don't lean on the last digit of any of these.
 
 A vehicle that accelerates faster spends fewer seconds holding itself up against gravity, so its [[gravity-loss]] is lower. Then why didn't Saturn V carry more engines? Because it couldn't afford them: they were heavy, expensive and thrown away on every flight. On Starship the engines sit on the booster, where mass is cheap (about 0.08 t of payload per metric ton, from our table), and they're meant to come back. Having so many of them also gives some tolerance of an engine failure, since losing one of 33 takes away only 3% of the thrust.
 
-The price of all that thrust is paid elsewhere. A vehicle that climbs faster is moving faster through the thick lower air, so it meets a higher [[dynamic-pressure|dynamic pressure]], $q = \tfrac12\rho v^2$, at [max-q](lesson:max-q). And 75 MN has to be carried from the engines through a [[thrust-structure]] into the tanks, as in [vehicle loads](lesson:vehicle-loads).
+The price of all that thrust is paid elsewhere. A vehicle that climbs faster is moving faster through the thick lower air, so it meets a higher [[dynamic-pressure|dynamic pressure]], $q = \tfrac12\rho v^2$, at [Max-Q](lesson:max-q). And 75 MN has to be carried from the engines through a [[thrust-structure]] into the tanks, as in [vehicle loads](lesson:vehicle-loads).
 
 ```problem
 id: liftoff-tw
 level: 1
 cases:
   - {vehicle: Starship, n: 33, Fe: 2300, mb: 5000}
-  - {vehicle: Saturn V, n: 5, Fe: 6770, mb: 2950}
+  - {vehicle: Saturn V, n: 5, Fe: 6770, mb: 2970}
   - {vehicle: Falcon 9, n: 9, Fe: 845, mb: 570}
 params:
   k: {range: [0.96, 1.04], step: 0.01}
@@ -385,7 +385,7 @@ prompt: |
 answer: tw
 tolerance: 0.01
 solution: |
-  Add up the engines for the thrust, ${{n}} \times {{Fe}} = {{F}}\,\text{kN}$, and multiply the mass by $g_0$ for the weight, ${{m}} \times 9.807 = {{W:4}}\,\text{kN}$ (metric tons times m/s² give kilonewtons). Then
+  Add up the engines for the thrust, ${{n}} \times {{Fe}} = {{F}}\,\text{kN}$, and multiply the mass by $g_0$ for the weight, ${{m}} \times 9.807 \approx {{W:4}}\,\text{kN}$ (metric tons times m/s² give kilonewtons). Then
 
   $$\frac{F}{mg} = \frac{ {{F}} }{ {{W:4}} } = {{tw:3}}$$
 

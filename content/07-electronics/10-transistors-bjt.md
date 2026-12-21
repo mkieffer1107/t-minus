@@ -43,7 +43,7 @@ It doesn't get the time, because the base is thin. It's about a micron across or
 
 ::figure[Inside an NPN transistor. The emitter injects electrons into the thin base, nearly all of them diffuse across it, and the collector sweeps them up. The base current pays only for the few that recombine in the base and the few holes that leak back into the emitter.]{src="figures/transistors-bjt-carriers.svg" alt="A bar of silicon in three layers: a heavily doped n-type emitter on the left, a thin p-type base in the middle, and an n-type collector on the right. The base-emitter junction is forward biased and its depletion region narrow; the base-collector junction is reverse biased and its depletion region wide. Streams of electrons run from the emitter through the base into the collector. One electron recombines with a hole in the base, and a few holes leak from the base back into the emitter; these two small leaks are the base current. Out of every hundred electrons that leave the emitter, about ninety-nine reach the collector."}
 
-Don't trust the proportions of the figure, which isn't to scale. In a real transistor the base is about a micron thick or less, a small fraction of the thickness of the collector region beneath it.
+Don't trust the proportions of the figure, which isn't to scale. In a real transistor that micron of base is a small fraction of the thickness of the collector region beneath it.
 
 :::think
 The base–collector junction is reverse biased, and a reverse-biased diode blocks current. So why do these electrons get through to the collector?
@@ -57,7 +57,7 @@ You can see the whole trip at once by plotting the energy of an electron along t
 
 Nothing stops an electron from falling down a drop, however deep it is. Raising the collector voltage makes the drop longer, but it doesn't bring any more electrons to the edge, so all the collector voltage sets is how far each one falls. That's why, once the collector is well above the base, the collector current hardly depends on the collector voltage at all.
 
-::figure[The energy of an electron from emitter to collector. The forward-biased base–emitter junction is a low step that sets how many electrons enter the base, and the reverse-biased base–collector junction is a long drop that takes every electron reaching it.]{src="figures/transistors-bjt-energy.svg" alt="The energy of an electron plotted along an NPN transistor. In the emitter the level is low and crowded with electrons. At the base-emitter junction there is a low step up, set by V_BE, which a fraction of the electrons climb. Across the thin base the level is flat and the electrons cross it by diffusion. At the base-collector junction the level drops a long way, and the electrons fall down it into the collector."}
+::figure[The energy of an electron from emitter to collector. The forward-biased base–emitter junction is a low step that sets how many electrons enter the base, and the reverse-biased base–collector junction is a long drop that takes every electron reaching it.]{src="figures/transistors-bjt-energy.svg" alt="The energy of an electron plotted along an NPN transistor. In the emitter the level is low and crowded with electrons. At the base-emitter junction there is a low step up, set by the base-emitter voltage, which a fraction of the electrons climb. Across the thin base the level is flat and the electrons cross it by diffusion. At the base-collector junction the level drops a long way, and the electrons fall down it into the collector."}
 
 ## Base current and current gain
 
@@ -82,7 +82,7 @@ $$\frac{I_C}{I_B} = \frac{\alpha}{1-\alpha}$$
 For a transistor that loses one electron in a hundred, $\alpha = 0.99$ and the ratio is $0.99/0.01 = 99$. For one that loses one in two hundred, $\alpha = 0.995$ and it's $0.995/0.005 = 199$. Look at how touchy that is. The difference between the two transistors is half a percent of the electrons, and it doubles the ratio. That's why the ratio varies so much from one part to the next, and we'll have to design around it. It's called $\beta$:
 
 :::key[The transistor in one line]
-$$I_C = \beta\, I_B, \qquad I_E = I_C + I_B = (\beta + 1)\, I_B$$
+$$I_C = \beta I_B, \;\; I_E = I_C + I_B = (\beta + 1) I_B$$
 
 The [[current-gain]] $\beta$ (on datasheets, $h_{FE}$) is typically 50 to 300. It varies from part to part, with current and with temperature. The simulator uses $\beta = 100$.
 :::
@@ -135,7 +135,7 @@ Plotted as $I_C$ against $V_{CE}$ this is a straight line called the **load line
 
 Begin at the default, $V_{in} = 1.5\,\text{V}$ and $R_B = 47\,\text{k}\Omega$, with a 5 V supply and $R_C = 470\,\Omega$. The base sits one junction drop above ground, about 0.67 V here, so the rest of $V_{in}$ is across $R_B$ and the base current is
 
-$$I_B = \frac{V_{in} - V_{BE}}{R_B} \approx \frac{1.5 - 0.67}{47\,\text{k}\Omega} = 17.7\,\mu\text{A}$$
+$$I_B = \frac{V_{in} - V_{BE}}{R_B} \approx \frac{(1.5 - 0.67)\,\text{V}}{47\,\text{k}\Omega} = 17.7\,\mu\text{A}$$
 
 The figure shows $I_C = 1.77\,\text{mA}$, exactly $100\,I_B$. Now move $V_{in}$ and watch the operating point slide along the line, through three regions.
 
@@ -143,9 +143,9 @@ With $V_{in}$ below about 0.5 V the base–emitter junction isn't conducting, so
 
 In the middle is the [[active-region|active region]]. Here $I_C = \beta I_B$, and the curves are flat, which is the fact from the energy picture: $I_C$ hardly depends on $V_{CE}$. The transistor acts as a current source controlled by $I_B$, and this is the region amplifiers use.
 
-To find the third region, raise $V_{in}$ to 5 V and then lower $R_B$ to 4.7 kΩ. The base current is now $(5 - 0.7)/4.7\,\text{k}\Omega \approx 0.91\,\text{mA}$, and $\beta I_B$ would be 91 mA. But the load line doesn't go that high. Even with the whole supply across the load, it passes at most $5\,\text{V}/470\,\Omega = 10.6\,\text{mA}$. The transistor can't pass more current than the load allows, so $V_{CE}$ collapses to 0.07 V and both junctions end up forward biased. This is [[saturation-region|saturation]], and the switch is fully on. Notice that $I_C = \beta I_B$ has stopped being true. In saturation the load sets the collector current, and the base is supplying more than the transistor can use.
+To find the third region, raise $V_{in}$ to 5 V and then lower $R_B$ to 4.7 kΩ. The base current is now $(5 - 0.7)\,\text{V}/4.7\,\text{k}\Omega \approx 0.91\,\text{mA}$, and $\beta I_B$ would be 91 mA. But the load line doesn't go that high. Even with the whole supply across the load, it passes at most $5\,\text{V}/470\,\Omega = 10.6\,\text{mA}$. The transistor can't pass more current than the load allows, so $V_{CE}$ collapses to 0.07 V and both junctions end up forward biased. This is [[saturation-region|saturation]], and the switch is fully on. Notice that $I_C = \beta I_B$ has stopped being true. In saturation the load sets the collector current, and the base is supplying more than the transistor can use.
 
-Now watch the power read-out, $P = V_{CE} I_C$, which is the heat the collector current leaves in the transistor. (The base current leaves some too, $V_{BE} I_B$, but in the active region $I_B$ is a hundredth of $I_C$ and that adds a few percent at most. In saturation it's another matter, and we'll come back to it.) The read-out is near zero at both ends of the load line, since in cutoff there's no current and in saturation almost no voltage. In between it rises to a peak, and we can say exactly where. Along the load line $I_C = (V_{CC} - V_{CE})/R_C$, so the power is
+Now watch the power readout, $P = V_{CE} I_C$, which is the heat the collector current leaves in the transistor. (The base current leaves some too, $V_{BE} I_B$, but in the active region $I_B$ is a hundredth of $I_C$ and that adds a few percent at most. In saturation it's another matter, and we'll come back to it.) The readout is near zero at both ends of the load line, since in cutoff there's no current and in saturation almost no voltage. In between it rises to a peak, and we can say exactly where. Along the load line $I_C = (V_{CC} - V_{CE})/R_C$, so the power is
 
 $$P = V_{CE}\,\frac{V_{CC} - V_{CE}}{R_C}$$
 
@@ -184,11 +184,11 @@ hints:
   - Find the base current from the base loop, then assume the transistor is in its active region.
   - Check the assumption at the end. $V_{CE}$ has to come out well above about 0.2 V.
 solution: |
-  Start at the base. The base sits 0.7 V above ground, so the rest of the input voltage is across the base resistor: $I_B = ({{vin}} - 0.7)/{{rb}}\,\text{k}\Omega = {{ibu:3}}\,\mu\text{A}$.
+  Start at the base. The base sits 0.7 V above ground, so the rest of the input voltage is across the base resistor: $I_B = ({{vin}} - 0.7)\,\text{V}/{{rb}}\,\text{k}\Omega = {{ibu:4}}\,\mu\text{A}$.
 
-  We don't know yet which region the transistor is in, so let's assume it's active and check afterward. Then $I_C = \beta I_B = {{beta}} \times {{ibu:3}}\,\mu\text{A} = {{icm:3}}\,\text{mA}$.
+  We don't know yet which region the transistor is in, so let's assume it's active and check afterward. Then $I_C = \beta I_B = {{beta}} \times {{ibu:4}}\,\mu\text{A} \approx {{icm:3}}\,\text{mA}$.
 
-  That current flows through the load, and what the load doesn't drop is left across the transistor: $V_{CE} = V_{CC} - I_C R_C = {{vcc}} - {{icm:3}}\,\text{mA} \times {{rc}}\,\Omega = {{vce:3}}\,\text{V}$.
+  That current flows through the load, and what the load doesn't drop is left across the transistor: $V_{CE} = V_{CC} - I_C R_C = {{vcc}}\,\text{V} - {{icm:3}}\,\text{mA} \times {{rc}}\,\Omega = {{vce:3}}\,\text{V}$.
 
   That's well above the saturation voltage, so the assumption was right and the transistor is in its active region.
 ```
@@ -218,11 +218,11 @@ The circuit below drives a green LED (2.2 V) and a 330 Ω resistor from 5 V. The
 
 ---
 
-The load first. Of the 5 V, the LED takes 2.2 V and the saturated transistor about 0.1 V, and the rest is across the 330 Ω resistor, so the collector current is $I_C = (5 - 2.2 - 0.1)/330 = 8.2\,\text{mA}$.
+The load first. Of the 5 V, the LED takes 2.2 V and the saturated transistor about 0.1 V, and the rest is across the 330 Ω resistor, so the collector current is $I_C = (5 - 2.2 - 0.1)\,\text{V}/330\,\Omega = 8.2\,\text{mA}$.
 
 With a forced β of 10, the base current is $I_B = 8.2\,\text{mA}/10 = 0.82\,\text{mA}$. A pin supplies that comfortably.
 
-The base resistor has the 5 V of the pin less the 0.7 V of the junction across it, so $R_B = (5 - 0.7)/0.82\,\text{mA} = 5.2\,\text{k}\Omega$, which we round down to 4.7 kΩ.
+The base resistor has the 5 V of the pin less the 0.7 V of the junction across it, so $R_B = (5 - 0.7)\,\text{V}/0.82\,\text{mA} = 5.2\,\text{k}\Omega$, which we round down to 4.7 kΩ.
 
 In the simulator, 4.7 kΩ gives $I_B = 0.91\,\text{mA}$, $I_C = 8.3\,\text{mA}$ and $V_{CE} = 0.065\,\text{V}$, so the transistor is saturated. It dissipates only $0.065\,\text{V} \times 8.3\,\text{mA} = 0.54\,\text{mW}$ between collector and emitter, but the base current adds $0.71\,\text{V} \times 0.91\,\text{mA} = 0.65\,\text{mW}$ (0.71 V is the simulator's $V_{BE}$ here), so the total is 1.2 mW.
 
@@ -265,13 +265,13 @@ hints:
   - The load sets the collector current. The transistor only has to allow it.
   - Divide by the forced β, not the datasheet β.
 solution: |
-  The load sets the collector current. It has the supply less the 0.1 V across the saturated transistor, so $I_C = ({{vcc}} - 0.1)/{{rload}} = {{ic:3}}\,\text{A}$.
+  The load sets the collector current. It has the supply less the 0.1 V across the saturated transistor, so $I_C = ({{vcc}} - 0.1)/{{rload}} = {{ic:4}}\,\text{A}$.
 
-  At a forced β of 10 the base current is a tenth of that, $I_B = {{ib:3}}\,\text{A}$. The base resistor has the drive voltage less the 0.7 V of the junction across it, so
+  At a forced β of 10 the base current is a tenth of that, $I_B = {{ib:4}}\,\text{A}$. The base resistor has the drive voltage less the 0.7 V of the junction across it, so
 
-  $$R_B = \frac{ {{vdrive}} - 0.7 }{ {{ib:3}} } = {{rb:3}}\,\Omega$$
+  $$R_B = \frac{ {{vdrive}} - 0.7 }{ {{ib:4}} } \approx {{rb:3}}\,\Omega$$
 
-  In a real design you'd round down to the next standard value. And if $I_B$ comes out above about 10 mA, a pin can't supply it, and a MOSFET is the better choice.
+  In a real design you'd round down to the next standard value. And if $I_B$ comes out above about 10 mA, many pins can't supply it, and a MOSFET is the better choice.
 ```
 
 ```problem
@@ -312,7 +312,7 @@ prompts:
 rubric:
   - The pin can supply neither 12 V nor 100 mA
   - In a low-side NPN switch the load current comes from the 12 V supply; the pin provides only the base current
-  - With forced β ≈ 10 the base needs about 10 mA through roughly $(3.3 - 0.7)/10\,\text{mA} \approx 260\,\Omega$, which is at the pin's limit and makes a MOSFET attractive
+  - With forced β ≈ 10 the base needs about 10 mA through roughly $(3.3 - 0.7)\,\text{V}/10\,\text{mA} = 260\,\Omega$, which is at the pin's limit and makes a MOSFET attractive
 solution: |
   The pin can produce only 3.3 V and at most a few tens of milliamps, so it can neither reach the load's voltage nor supply its current. Put an NPN transistor in as a low-side switch and the load's 100 mA comes from the 12 V supply, through the load and the collector, while the pin supplies only the base current. Saturating the transistor with a forced β of 10 takes about 10 mA, through $R_B \approx (3.3 - 0.7)/0.01 \approx 260\,\Omega$. That's right at a pin's limit, which is why a logic-level MOSFET, which needs no steady gate current, is usually the better choice.
 ```
@@ -340,11 +340,21 @@ Treat the transistor as a 0.7 V drop together with the rule $I_E = (\beta+1) I_B
 
 Go around the base loop, from the source through $R_S$, across the junction and down through the load, and [add up the voltages](lesson:kirchhoff-dividers):
 
-$$V_{in} - I_B R_S - 0.7 - V_{out} = 0, \qquad\text{with}\qquad V_{out} = (\beta+1)\, I_B R_L$$
+$$
+\begin{gathered}
+V_{in} - I_B R_S - 0.7 - V_{out} = 0 \\
+\text{with}\quad V_{out} = (\beta+1)\, I_B R_L
+\end{gathered}
+$$
 
 We want $V_{out}$, so get rid of $I_B$. From the second equation $I_B = V_{out}/((\beta+1)R_L)$, and putting that into the first and collecting the two terms in $V_{out}$ gives
 
-$$V_{in} - 0.7 = V_{out}\left(\frac{R_S}{(\beta+1)R_L} + 1\right) = V_{out}\,\frac{R_S + (\beta+1)R_L}{(\beta+1)R_L}$$
+$$
+\begin{aligned}
+V_{in} - 0.7 &= V_{out}\left(\frac{R_S}{(\beta+1)R_L} + 1\right) \\
+&= V_{out}\,\frac{R_S + (\beta+1)R_L}{(\beta+1)R_L}
+\end{aligned}
+$$
 
 Turn the fraction over to solve:
 
@@ -375,7 +385,7 @@ solution: |
 :::recap
 - In a BJT the forward-biased base–emitter junction injects minority carriers into a thin base. Almost all of them reach the collector, and the small base current replaces the fraction lost on the way, so $I_C = \beta I_B$.
 - The load line shows the three regions: cutoff (off), active ($I_C = \beta I_B$, used by amplifiers) and saturation ($V_{CE} \approx 0.1\,\text{V}$, with $I_C$ set by the load).
-- A switch must sit at an end of the load line. Halfway along, it dissipates up to $V_{CC}^2/4R_C$.
+- A switch must sit at an end of the load line. In between, it dissipates up to $V_{CC}^2/4R_C$.
 - A switch is sized for a forced β of about 10: $I_B = I_C/10$ and $R_B = (V_\text{drive} - 0.7)/I_B$.
 - An emitter follower gives $V_{out} \approx V_{in} - 0.65\,\text{V}$ while the source supplies only $1/(\beta+1)$ of the load current, which makes it a buffer.
 :::

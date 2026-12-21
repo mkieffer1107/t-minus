@@ -28,9 +28,9 @@ notes: "r_Hill ≈ a (m/3M)^(1/3): Sun–Earth L1/L2 ≈ 1.5 million km. Widget:
   rotating-frame-potential is presented as the Jacobi constant."
 ---
 
-The James Webb Space Telescope goes round the Sun once a year, in step with the Earth, but it does it from 1.5 million km farther out. That shouldn't work. By [[keplers-third-law|Kepler's third law]] a year goes as $r^{3/2}$, so an orbit 1% bigger (1.5 million km is 1% of the Earth's 150 million) should take 1.5% longer, about five and a half days. Something is pulling the telescope round faster than the Sun alone would, and it's the Earth. The telescope is on the far side of us, so the Earth's pull adds to the Sun's, by exactly enough to keep it in step.
+The James Webb Space Telescope goes around the Sun once a year, in step with the Earth, but it does it from 1.5 million km farther out. That shouldn't work. By [[keplers-third-law|Kepler's third law]] a year goes as $r^{3/2}$, so an orbit 1% bigger (1.5 million km is 1% of the Earth's 150 million) should take 1.5% longer, about five and a half days. Something is pulling the telescope around faster than the Sun alone would, and it's the Earth. The telescope is on the far side of us, so the Earth's pull adds to the Sun's, by exactly enough to keep it in step.
 
-For any two bodies going round each other there are five places like that, where a small third body can ride along with the pair. None of them lies on a conic orbit. They exist only because two bodies pull at once, so to find them we have to take on the three-body problem, the one Newton is reported to have said made his head ache.
+For any two bodies going around each other there are five places like that, where a small third body can ride along with the pair. None of them lies on a conic orbit. They exist only because two bodies pull at once, so to find them we have to take on the three-body problem, the one Newton is reported to have said made his head ache.
 
 ## Adding one more body
 
@@ -77,7 +77,7 @@ A spacecraft at rest in the rotating frame feels no Coriolis force, since that n
 Three lie on the line through the primaries: **L1** between them, **L2** beyond the smaller body and **L3** beyond the larger. To pin them down you set the slope of $U$ along the line to zero, and clearing the fractions leaves a polynomial of the fifth degree. That gets solved numerically, and [[newtons-method|Newton's method]], which we used on [Kepler's equation](lesson:keplers-equation), finds each root in a few steps. The other two, **L4** and **L5**, sit 60° ahead of the smaller body and 60° behind it, each making an equilateral triangle with the two primaries.
 
 :::think
-Why equilateral triangles? Take a point the distance $a$ from *both* primaries, and work in the inertial frame, where all we need is for gravity to bend its path round a circle at the primaries' rate $\omega$. Which way does the total pull on it point, and is it the right size?
+Why equilateral triangles? Take a point the distance $a$ from *both* primaries, and work in the inertial frame, where all we need is for gravity to bend its path around a circle at the primaries' rate $\omega$. Which way does the total pull on it point, and is it the right size?
 
 ---
 
@@ -85,16 +85,16 @@ The pull toward $M$ has size $GM/a^2$ and points along $\mathbf r_M - \mathbf r$
 
 $$\frac{G}{a^3}\left[M(\mathbf r_M - \mathbf r) + m(\mathbf r_m - \mathbf r)\right] = \frac{G(M+m)}{a^3}(\mathbf r_\text{cm} - \mathbf r)$$
 
-The middle step is just the definition of the center of mass, $M\mathbf r_M + m\mathbf r_m = (M+m)\,\mathbf r_\text{cm}$, and the factor in front is $\omega^2$. So the net pull points exactly at the center of mass, with magnitude $\omega^2 |\mathbf r - \mathbf r_\text{cm}|$, which is precisely the inward pull needed to go round the center of mass at rate $\omega$. A body there, moving with the frame, stays with the frame. Nothing in this used the ratio of the masses, so it holds for any pair.
+The middle step is just the definition of the center of mass, $M\mathbf r_M + m\mathbf r_m = (M+m)\,\mathbf r_\text{cm}$, and the factor in front is $\omega^2$. So the net pull points exactly at the center of mass, with magnitude $\omega^2 |\mathbf r - \mathbf r_\text{cm}|$, which is precisely the inward pull needed to go around the center of mass at rate $\omega$. A body there, moving with the frame, stays with the frame. Nothing in this used the ratio of the masses, so it holds for any pair.
 :::
 
 ## The distance to L1 and L2
 
 L1 and L2 are where spacecraft actually go, and when one primary is much lighter than the other, $m \ll M$, as the Earth is next to the Sun, we can find them with pencil and paper. The right half of the figure is the sum of pulls we just found at L4. The left half is the balance at L1.
 
-::figure[Left: at L1 the two pulls oppose each other, and their difference is just the inward pull needed to go round at the primaries' rate. Right: at L4, equally far from both bodies, the two pulls add up to a pull aimed at the center of mass (+), as circular motion requires. Mass ratio 9 : 1, not to scale.]{src="figures/three-body-balance.svg" alt="Two force balances in the rotating frame. Left, at L1 between a large body M and a small body m: M pulls toward itself, m pulls the other way, and the difference between the two pulls is exactly the inward pull needed to go round with the bodies at their angular rate. Right, at L4, a point the same distance a from both bodies: the two pulls, in proportion to the two masses, add up to a single pull that points at the center of mass, the center of the circular motion, which is why L4 sits at the corner of an equilateral triangle."}
+::figure[Left: at L1 the two pulls oppose each other, and their difference is just the inward pull needed to go around at the primaries' rate. Right: at L4, equally far from both bodies, the two pulls add up to a pull aimed at the center of mass (+), as circular motion requires. Mass ratio 9 : 1, not to scale.]{src="figures/three-body-balance.svg" alt="Two force balances in the rotating frame. Left, at L1 between a large body M and a small body m: M pulls toward itself, m pulls the other way, and the difference between the two pulls is exactly the inward pull needed to go around with the bodies at their angular rate. Right, at L4, a point the same distance a from both bodies: the two pulls, in proportion to the two masses, add up to a single pull that points at the center of mass, the center of the circular motion, which is why L4 sits at the corner of an equilateral triangle."}
 
-Call L1's distance from the small body $r$. A spacecraft at L1 has to go round at the primaries' rate, on a circle of radius about $a - r$ around the large body. (Strictly the circle is around the center of mass, but with $m \ll M$ that's nearly at the large body's center.) That takes an inward pull of $\omega^2(a - r)$ per kilogram, and what supplies it is the large body's pull minus the small body's pull the other way. With $m \ll M$ we can also take $\omega^2 \approx GM/a^3$. So
+Call L1's distance from the small body $r$. A spacecraft at L1 has to go around at the primaries' rate, on a circle of radius about $a - r$ around the large body. (Strictly the circle is around the center of mass, but with $m \ll M$ that's nearly at the large body's center.) That takes an inward pull of $\omega^2(a - r)$ per kilogram, and what supplies it is the large body's pull minus the small body's pull the other way. With $m \ll M$ we can also take $\omega^2 \approx GM/a^3$. So
 
 $$\frac{GM}{(a - r)^2} - \frac{Gm}{r^2} = \omega^2 (a - r)$$
 
@@ -106,7 +106,7 @@ The big $GM/a^2$ terms cancel. They had to, because at $r = 0$ this is just the 
 
 $$\frac{Gm}{r^2} = \frac{3GMr}{a^3}$$
 
-The small body's pull, on the left, has to balance two effects. Twice $GMr/a^3$ is the large body's tide: L1 is nearer the large body than the small body is, so it's pulled harder. Once more is centrifugal: L1 goes round a smaller circle at the same rate, so it needs less inward pull, by $\omega^2 r$. Multiply both sides by $r^2 a^3/3GM$ to get $r^3 = (m/3M)\,a^3$, take the cube root, and we have the radius of the [[hill-sphere]], the region inside which the small body's gravity beats the large body's tide:
+The small body's pull, on the left, has to balance two effects. Twice $GMr/a^3$ is the large body's tide: L1 is nearer the large body than the small body is, so it's pulled harder. Once more is centrifugal: L1 goes around a smaller circle at the same rate, so it needs less inward pull, by $\omega^2 r$. Multiply both sides by $r^2 a^3/3GM$ to get $r^3 = (m/3M)\,a^3$, take the cube root, and we have the radius of the [[hill-sphere]], the region inside which the small body's gravity beats the large body's tide:
 
 $$r_H \approx a\left(\frac{m}{3M}\right)^{1/3}$$
 
@@ -121,7 +121,7 @@ Set up the same balance at L2, a distance $r$ beyond the small body, and expand 
 
 ---
 
-At L2 the spacecraft goes round on a circle of radius $a + r$, and both bodies pull it inward, so the pulls add:
+At L2 the spacecraft goes around on a circle of radius $a + r$, and both bodies pull it inward, so the pulls add:
 
 $$\frac{GM}{(a + r)^2} + \frac{Gm}{r^2} = \omega^2 (a + r) \qquad\Longrightarrow\qquad \frac{GM}{a^2}\left(1 - \frac{2r}{a}\right) + \frac{Gm}{r^2} \approx \frac{GM}{a^2}\left(1 + \frac{r}{a}\right)$$
 
@@ -181,7 +181,7 @@ answer: a * cbrt(m / (3 * M))
 answerTex: r \approx a\left(\frac{m}{3M}\right)^{1/3}
 hints:
   - |
-    A spacecraft at L1 goes round the large body at the primaries' rate, so $GM/(a-r)^2 - Gm/r^2 = \omega^2 (a - r)$, with $\omega^2 = GM/a^3$.
+    A spacecraft at L1 goes around the large body at the primaries' rate, so $GM/(a-r)^2 - Gm/r^2 = \omega^2 (a - r)$, with $\omega^2 = GM/a^3$.
   - |
     Expand for small $r/a$, using $(1 - r/a)^{-2} \approx 1 + 2r/a$.
 solution: |
@@ -206,7 +206,7 @@ where $J$ is the [[jacobian|Jacobian]] at the point. Each [[eigenvalue]] $\lambd
 
 L1, L2 and L3 are always unstable. Each is a saddle of the effective potential, a maximum along the line of the primaries and a minimum across it. You might hope the Coriolis force could rescue a saddle the way it'll rescue L4 and L5 in a moment, but it can't: the linearization at each of these points has one pair of real eigenvalues, $\pm\lambda$, whatever the masses, and the positive one grows. For Sun–Earth L1 and L2 it multiplies a disturbance by $e$ about every 23 days. That's slow, which makes [[station-keeping]] easy: small burns every few weeks, a few meters per second a year in all, keep it under control.
 
-L4 and L5 are stranger. They're the tops of two hills of $U$, and you'd expect a spacecraft parked on a hilltop to roll off. But as soon as it starts to move it has a velocity, and the Coriolis force turns that velocity sideways. Instead of running downhill the spacecraft gets swung round, and it can end up circling the top of the hill. Whether it does depends only on the mass ratio, written $\mu = m/(M+m)$, the small body's share of the total. Linearize at L4, measure time in units of $1/\omega$ so that $\lambda$ is a pure number, and you find that the eigenvalues have to satisfy
+L4 and L5 are stranger. They're the tops of two hills of $U$, and you'd expect a spacecraft parked on a hilltop to roll off. But as soon as it starts to move it has a velocity, and the Coriolis force turns that velocity sideways. Instead of running downhill the spacecraft gets swung around, and it can end up circling the top of the hill. Whether it does depends only on the mass ratio, written $\mu = m/(M+m)$, the small body's share of the total. Linearize at L4, measure time in units of $1/\omega$ so that $\lambda$ is a pure number, and you find that the eigenvalues have to satisfy
 
 $$\lambda^4 + \lambda^2 + \tfrac{27}{4}\mu(1-\mu) = 0$$
 
@@ -229,14 +229,14 @@ The larger body has to outweigh the smaller by about 25 to 1 (Routh, 1875).
 | Earth–Moon | 81 | stable |
 | Pluto–Charon | about 8 | unstable |
 
-That's the linear model's verdict, and the [linearization lesson](lesson:nonlinear-linearization) warned that when the eigenvalues are purely imaginary, the terms we threw away get the last word. Settling it properly takes far harder mathematics, but nature has run the experiment. More than ten thousand known Trojan asteroids cluster around Jupiter's L4 and L5 points, and NASA's Lucy mission is visiting some of them. The Earth has at least two small Trojans of its own.
+That's the linear model's verdict, and the [linearization lesson](lesson:nonlinear-linearization) warned that when the eigenvalues are purely imaginary, the terms we threw away get the last word. Settling it properly takes far harder mathematics, but nature has run the experiment. More than ten thousand known Trojan asteroids cluster around Jupiter's L4 and L5 points, and NASA's Lucy spacecraft is on its way to some of them, with its first flyby due in August 2027. The Earth has at least two small Trojans of its own.
 
 ```problem
 id: l4-stability
 level: 2
 cases:
   - {pair: Pluto and Charon, M: 1.303e22, m: 1.586e21}
-  - {pair: Earth and the Moon, M: 5.972e24, m: 7.342e22}
+  - {pair: Earth and the Moon, M: 5.972e24, m: 7.346e22}
   - {pair: Saturn and Titan, M: 5.683e26, m: 1.345e23}
   - {pair: a binary asteroid, M: 4.8e11, m: 3.2e10}
 derived:
@@ -285,7 +285,7 @@ solution: |
 
 ## Halo orbits and the missions that use them
 
-No spacecraft actually stays *at* L1 or L2, and that includes JWST, though I put it there at the start. Spacecraft fly [[halo-orbit|halo orbits]] instead: periodic loops around the point in the rotating frame, hundreds of thousands of kilometers across. They exist because the motion near L1 and L2 has oscillating modes besides its unstable one, and in those the Coriolis force turns a drift into a loop, as it did at L4. JWST takes about six months to go once round. SOHO has watched the Sun from a halo orbit around L1 since 1996, Gaia mapped the stars from around L2 until 2025, and Euclid observes from there now.
+No spacecraft actually stays *at* L1 or L2, and that includes JWST, though I put it there at the start. Spacecraft fly [[halo-orbit|halo orbits]] instead: periodic loops around the point in the rotating frame, hundreds of thousands of kilometers across. They exist because the motion near L1 and L2 has oscillating modes besides its unstable one, and in those the Coriolis force turns a drift into a loop, as it did at L4. JWST takes about six months to go once around. SOHO has watched the Sun from a halo orbit around L1 since 1996, Gaia mapped the stars from around L2 until 2025, and Euclid observes from there now.
 
 Why fly a loop that size, rather than sit as close to the point as the thrusters allow? The first reason is sunlight. Seen from L2, the Earth sits in front of the Sun and hides most of its disc, so a spacecraft on the point would be in permanent partial eclipse. That would starve its solar panels and upset a thermal design built for steady sunlight. A halo orbit wide enough to keep the Earth off the Sun's face gives JWST the full sunlight its sunshield and power system need.
 
@@ -294,7 +294,7 @@ The second is radio. From the Earth, L1 lies exactly in the direction of the Sun
 The third is the cost of getting there. A ball rolled up a hill at exactly the right speed slows as it climbs and creeps to rest at the very top, with no brake needed. An unstable orbit has paths like that: a family of trajectories, called its stable manifold, that wind into it with no thrust at all. A spacecraft launched onto one of them coasts into the halo orbit without a large braking burn. And once it's there, staying costs only the few meters per second a year we met above.
 
 :::aside[A halo orbit for the Moon]
-NASA's planned lunar Gateway uses an extreme member of the Earth–Moon L2 halo family, a near-rectilinear halo orbit. It takes about 6.5 days to go round, swinging from roughly 3,000 km over the Moon's north pole to about 70,000 km over its south pole. From there the Earth is always in view, eclipses are rare, and the orbit is cheap to reach both from the Earth and from the lunar surface. The small CAPSTONE spacecraft went there in 2022 to test it.
+NASA planned to fly its lunar Gateway station, on hold since March 2026, in an extreme member of the Earth–Moon L2 halo family, a near-rectilinear halo orbit. It takes about 6.5 days to go around, swinging from roughly 1,600 km over the Moon's north pole to about 70,000 km over its south pole. From there the Earth is always in view, eclipses are rare, and the orbit is cheap to reach both from the Earth and from the lunar surface. The small CAPSTONE spacecraft went there in 2022 to test it.
 :::
 
 The zero-velocity curves, the narrow passages they leave open at L1 and L2, and the manifolds that lead into and out of the orbits around those points are the basis of low-energy trajectory design. It finds routes that [[patched-conics|patched conics]] can't, because patched conics only ever let one body pull at a time. The [orbit sandbox](lesson:lab-orbit-sandbox) goes back to that two-body world and puts the maneuvers of this part in your hands.
@@ -310,14 +310,14 @@ derived:
   thS: 696000 / (1.496e8 + dkm)
   frac: 100 * min(1, (thE / thS)^2)
 prompt: |
-  A spacecraft sits on the Sun–Earth line, ${{d}}$ million km beyond the Earth. Seen from there, what percentage of the area of the Sun's disc does the Earth cover? Use $R_\oplus = 6371\,\text{km}$, $R_\odot = 696{,}000\,\text{km}$ and $1\,\text{AU} = 1.496\times10^8\,\text{km}$, and treat the two discs as concentric.
+  A spacecraft sits on the Sun–Earth line, ${{d}}$ million km beyond the Earth. Seen from there, what percentage of the area of the Sun's disc does the Earth cover? Use $R_\oplus = 6{,}371\,\text{km}$, $R_\odot = 696{,}000\,\text{km}$ and $1\,\text{AU} = 1.496\times10^8\,\text{km}$, and treat the two discs as concentric.
 answer: frac
 unit: "%"
 hints:
   - For small angles, a sphere's angular radius is its radius divided by its distance.
   - The spacecraft is $1\,\text{AU} + d$ from the Sun. The fraction of the Sun's disc that's covered is the ratio of the two discs' areas, which is the square of the ratio of their angular radii.
 solution: |
-  The Earth is ${{dkm}}\,\text{km}$ from the spacecraft, so its angular radius is its radius over that distance, $6371 / {{dkm}} = {{thE:4}}\,\text{rad}$.
+  The Earth is ${{dkm}}\,\text{km}$ from the spacecraft, so its angular radius is its radius over that distance, $6{,}371 / {{dkm}} = {{thE:4}}\,\text{rad}$.
 
   The Sun is farther away, $1\,\text{AU}$ plus the same distance, so its angular radius is $696{,}000 / (1.496\times10^8 + {{dkm}}) = {{thS:4}}\,\text{rad}$.
 
@@ -338,10 +338,10 @@ prompts:
   - |
     A colleague asks why L2 missions "orbit an empty point in space" rather than staying on it. Answer in three or four sentences.
 rubric:
-  - L2 is an unstable equilibrium, so staying near it always needs station-keeping, and a periodic halo orbit makes that cheap
+  - L2 is an unstable equilibrium, so a spacecraft needs station-keeping there either way, but a halo orbit is a natural path around the point and takes only a few m/s a year to hold
   - At L2 itself the Earth would block most of the Sun (a partial eclipse), starving the power system and upsetting the thermal design
   - Halo orbits can be reached along stable manifolds with little or no insertion burn
-  - (Bonus) The offset also helps communications and keeps the Earth, the Moon and the Sun on one side of the sunshield
+  - (Bonus) The offset also helps communications, and the Earth, the Moon and the Sun all still stay on one side of the sunshield
 solution: |
   L2 is a saddle point of the effective potential, so nothing can stay there unattended. The spacecraft's position has to be controlled whatever it does, and a natural periodic orbit around the point needs only tiny corrections every few weeks.
 

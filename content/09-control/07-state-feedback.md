@@ -34,7 +34,7 @@ $$\ddot\theta = \mu_\alpha\,\theta + \mu_c\,\delta$$
 
 with $\mu_\alpha = N_\alpha l_{cp}/I$ the aerodynamic instability and $\mu_c = F l_{cg}/I$ the leverage of the engine, both angular accelerations per radian, so both in $\text{s}^{-2}$. (I've taken the angle of attack to equal the pitch angle measured from the flight direction, which is fair over the second or two that matter here.) Center the gimbal, $\delta = 0$, and what's left, $\ddot\theta = \mu_\alpha\theta$, says that a tilt drives an angular acceleration in its own direction. It's the broom's equation exactly, with a gimbal where the hand was.
 
-[PD control](lesson:pid-control) could hold it up, and with only two gains you could tune it by feel. But a real vehicle has more than two states. The actuator has dynamics of its own, propellant sloshes in the tanks, the airframe flexes, and guidance cares about position as well as attitude. "Add a little more derivative" tells you nothing about what to do with twelve coupled knobs. State space does. We'll feed back every state at once, each through its own gain, and choose the gains to put the closed-loop poles exactly where we want them. There's a catch, or really two: the one input we have must be able to push every state somewhere, and we must be able to see every state we're feeding back.
+[PD control](lesson:pid-control) could hold it up, and with only two gains you could tune it by feel. But a real vehicle has more than two states. The actuator has dynamics of its own, propellant sloshes in the tanks, the airframe flexes, and guidance cares about position as well as attitude. "Add a little more derivative" tells you nothing about what to do with twelve coupled knobs. State space does. We'll feed back every state at once, each through its own gain, and choose the gains to put the closed-loop poles exactly where we want them. There's a catch, or really two: the one input we have must be able to reach every state, and we must be able to see every state we're feeding back.
 
 ## Feeding back the whole state
 
@@ -67,9 +67,13 @@ $B$ is a column and $K$ a row, so their product is a $2 \times 2$ matrix, and on
 
 $$BK = \begin{bmatrix} 0 \\ \mu_c \end{bmatrix}\begin{bmatrix} K_\theta & K_\omega \end{bmatrix} = \begin{bmatrix} 0 & 0 \\ \mu_c K_\theta & \mu_c K_\omega \end{bmatrix}$$
 
-Subtract that from $A$, then form $sI$ minus the result:
+Subtract that from $A$:
 
-$$A - BK = \begin{bmatrix} 0 & 1 \\ \mu_\alpha - \mu_c K_\theta & -\mu_c K_\omega \end{bmatrix}, \qquad sI - A + BK = \begin{bmatrix} s & -1 \\ \mu_c K_\theta - \mu_\alpha & s + \mu_c K_\omega \end{bmatrix}$$
+$$A - BK = \begin{bmatrix} 0 & 1 \\ \mu_\alpha - \mu_c K_\theta & -\mu_c K_\omega \end{bmatrix}$$
+
+Then form $sI$ minus the result:
+
+$$sI - A + BK = \begin{bmatrix} s & -1 \\ \mu_c K_\theta - \mu_\alpha & s + \mu_c K_\omega \end{bmatrix}$$
 
 The determinant is the diagonal product, $s(s + \mu_c K_\omega)$, minus the off-diagonal one, $(-1)(\mu_c K_\theta - \mu_\alpha)$:
 
@@ -84,11 +88,11 @@ $$\ddot\theta + \mu_c K_\omega\,\dot\theta + (\mu_c K_\theta - \mu_\alpha)\,\the
 
 Try $\theta = e^{st}$, divide out the exponential, and it's $s^2 + \mu_c K_\omega s + (\mu_c K_\theta - \mu_\alpha) = 0$ again. This is a mass on a spring with a damper. The rate gain supplies the damping, the angle gain supplies the spring, and the air takes part of the spring away. The figure draws the loop: two integrators inside the vehicle turn the angular acceleration into rate and then angle, and the controller taps both and feeds each back through its own gain.
 
-::figure[State feedback on the pitch. The vehicle turns the gimbal angle into angular acceleration, which integrates into rate and then angle; the controller measures both states and feeds each back through its own gain.]{src="figures/state-feedback-loop.svg" alt="Block diagram of state feedback on the rocket's pitch. Inside a dashed outline labeled the vehicle, the gimbal angle delta passes through a gain mu_c into a summing junction, whose output, the angular acceleration, passes through two integrators in turn to give the pitch rate and then the pitch angle. An inner path from the pitch angle through a gain mu_alpha returns to the junction: the aerodynamic instability. Inside a second dashed outline labeled the controller, the pitch rate passes through a gain K_omega and the pitch angle through a gain K_theta; both are subtracted at a second junction to form the gimbal command. The text beside it reads delta equals minus K_theta theta minus K_omega theta-dot: every state measured, one gain for each."}
+::figure[State feedback on the pitch. The vehicle turns the gimbal angle into angular acceleration, which integrates into rate and then angle; the controller measures both states and feeds each back through its own gain.]{src="figures/state-feedback-loop.svg" alt="Block diagram of state feedback on the rocket's pitch. Inside a dashed outline labeled the vehicle, the gimbal angle passes through a gain, the engine's leverage, into a summing junction, whose output, the angular acceleration, passes through two integrators in turn to give the pitch rate and then the pitch angle. An inner path from the pitch angle returns to the junction through a gain of its own, the aerodynamic instability. Inside a second dashed outline labeled the controller, the pitch rate passes through the rate gain and the pitch angle through the angle gain; both are subtracted at a second junction to form the gimbal command. The text beside it says that the gimbal angle is minus the angle gain times the pitch angle, minus the rate gain times the pitch rate: every state measured, one gain for each."}
 
 Look at that constant term, $\mu_c K_\theta - \mu_\alpha$. The angle gain has to *cancel* the aerodynamic instability before any of it is left over to act as a spring. Suppose it falls short, $K_\theta < \mu_\alpha/\mu_c$, so that the constant term is negative. For any quadratic $s^2 + a_1 s + a_0$, multiplying out $(s - s_1)(s - s_2)$ shows that $a_0 = s_1 s_2$, the product of the roots. A complex pair has a positive product, $|s_1|^2$, so a negative $a_0$ means two real roots of opposite sign, and the positive one stays in the right half-plane however much damping $K_\omega$ adds.
 
-That's new. In vacuum any positive gains were stable on paper, and the danger, once [delay](lesson:frequency-domain) came in, was too much gain. An unstable plant puts a floor under the gain as well.
+In vacuum any positive gains were stable on paper, and the danger, once [delay](lesson:frequency-domain) came in, was too much gain. An unstable plant puts a floor under the gain as well.
 
 Feeding back every state like this is called [[full-state-feedback]]. It assumes that every state is measured, and we'll come back to that in the last section.
 
@@ -129,7 +133,11 @@ Now turn it around. Decide where the poles should go, write out the polynomial t
 Two poles with natural frequency $\omega_n$ and [[damping-ratio|damping ratio]] $\zeta$ are the roots of $s^2 + 2\zeta\omega_n s + \omega_n^2$. Set our closed-loop polynomial, $s^2 + \mu_c K_\omega s + (\mu_c K_\theta - \mu_\alpha)$, equal to it. Equal polynomials have equal coefficients, so the $s$ terms give one equation and the constants another, each with just one gain in it:
 
 :::key[Pole placement for the inverted pendulum]
-$$\mu_c K_\omega = 2\zeta\omega_n, \qquad \mu_c K_\theta - \mu_\alpha = \omega_n^2 \qquad\Longrightarrow\qquad K_\theta = \frac{\omega_n^2 + \mu_\alpha}{\mu_c}, \quad K_\omega = \frac{2\zeta\omega_n}{\mu_c}$$
+$$\mu_c K_\omega = 2\zeta\omega_n, \qquad \mu_c K_\theta - \mu_\alpha = \omega_n^2$$
+
+so
+
+$$K_\theta = \frac{\omega_n^2 + \mu_\alpha}{\mu_c}, \qquad K_\omega = \frac{2\zeta\omega_n}{\mu_c}$$
 :::
 
 The vacuum design of [PID control](lesson:pid-control), for the double integrator, was $K_p = \omega_n^2/\mu_c$ and $K_d = 2\zeta\omega_n/\mu_c$. So the rate gain hasn't changed at all. Only the angle gain has, and what it picked up is an extra $\mu_\alpha/\mu_c$, exactly the part needed to cancel the instability; with $\mu_\alpha = 0$ we're back to the vacuum design. The units agree: $\omega_n^2$ and $\mu_\alpha$ are both in $\text{s}^{-2}$, and dividing by $\mu_c$, also in $\text{s}^{-2}$, leaves $K_\theta$ as radians of gimbal per radian of pitch.
@@ -184,11 +192,11 @@ hints:
   - The polynomial with those roots is $(s + {{sg}})^2 + {{wd}}^2 = s^2 + 2({{sg}})s + ({{sg}}^2 + {{wd}}^2)$.
   - Match its constant term to $\mu_c K_\theta - \mu_\alpha$.
 solution: |
-  Poles at $-{{sg}} \pm {{wd}}j$ are the roots of $(s + {{sg}})^2 + {{wd}}^2$, which multiplies out to $s^2 + {{twosg}}\,s + {{wn2:4}}$. So $\omega_n^2 = {{sg}}^2 + {{wd}}^2 = {{wn2:4}}$, the square of the poles' distance from the origin.
+  Poles at $-{{sg}} \pm {{wd}}j$ are the roots of $(s + {{sg}})^2 + {{wd}}^2$, which multiplies out to $s^2 + {{twosg}}\,s + {{wn2}}$. So $\omega_n^2 = {{sg}}^2 + {{wd}}^2 = {{wn2}}$, the square of the poles' distance from the origin.
 
   The closed loop's constant term is $\mu_c K_\theta - \mu_\alpha$. Set it equal and solve for the gain:
 
-  $$\mu_c K_\theta - \mu_\alpha = \omega_n^2 \;\Longrightarrow\; K_\theta = \frac{ {{wn2:4}} + {{mua}} }{ {{muc}} } = {{Kt:3}}$$
+  $$\mu_c K_\theta - \mu_\alpha = \omega_n^2 \;\Longrightarrow\; K_\theta = \frac{ {{wn2}} + {{mua}} }{ {{muc}} } = {{Kt:3}}$$
 
   The $s$ terms give the other gain the same way, $K_\omega = 2 \times {{sg}}/{{muc}} = {{Kw:3}}\,\text{s}$.
 ```
@@ -219,7 +227,7 @@ derived:
   muc: 10 * f / 100
   th: muc * dmax / mua
 prompt: |
-  The test rocket has $\mu_c = 10\,\text{s}^{-2}$ at full thrust. It's flying at ${{f}}\%$ throttle (with the same moment of inertia) through air that gives $\mu_\alpha = {{mua}}\,\text{s}^{-2}$, and its gimbal is limited to $\pm{{dmax}}^\circ$. A gust leaves it at rest with a tilt $\theta_0$. Above what tilt, in degrees, can no controller bring it back?
+  A rocket much like the test rocket has $\mu_c = 10\,\text{s}^{-2}$ at full thrust. It's flying at ${{f}}\%$ throttle (with the same moment of inertia) through air that gives $\mu_\alpha = {{mua}}\,\text{s}^{-2}$, and its gimbal is limited to $\pm{{dmax}}^\circ$. A gust leaves it at rest with a tilt $\theta_0$. Above what tilt, in degrees, can no controller bring it back?
 answer: th
 unit: °
 hints:
@@ -232,12 +240,12 @@ solution: |
 
   $$\theta_0 < \frac{\mu_c\,\delta_{\max}}{\mu_\alpha} = \frac{ {{muc}} \times {{dmax}} }{ {{mua}} } = {{th:3}}^\circ$$
 
-  Throttling down shrinks this boundary in proportion, which is one reason a vehicle's control authority is budgeted, as in [thrust vector control](lesson:tvc-control).
+  Throttling down shrinks this boundary in proportion. The boundary is the vehicle's control authority, and we'll meet it again in [thrust vector control](lesson:tvc-control).
 ```
 
 ## Controllability: can the input reach every state?
 
-Pole placement promised poles wherever we like. For the pitch model it delivered, because each gain landed in a coefficient of its own, but nothing guarantees that in general. The promise needs one condition: the input must be able to influence every state, directly or through the dynamics. That condition is called [[controllability]].
+Pole placement promised poles wherever we like. For the pitch model it delivered, because each gain landed in a coefficient of its own, but nothing guarantees that in general. The promise needs one condition: the input must be able to drive the state anywhere, directly or through the dynamics. That condition is called [[controllability]].
 
 :::think
 Balance two identical brooms, one at each end of a tray held in one hand. The single input is the motion of the tray, and each broom obeys $\ddot\theta_i = a^2\theta_i + b\,u$ with the same $a$ and $b$. Can the pair be controlled? Look at the difference $\theta_1 - \theta_2$.
@@ -255,7 +263,7 @@ If the brooms have different lengths, so that $a_1 \ne a_2$, the input affects t
 
 Add the two equations instead and the input comes in twice, so the hand can steer the average lean as it likes. The difference is another matter. It behaves like a single broom with no hand at all, with poles at $\pm a$ that no gain will move. With brooms of different lengths, as on the right of the figure, the same push affects each at a different rate, and the difference comes within reach.
 
-::figure[Two brooms on one tray. When they are identical, the tray pushes both alike and cannot touch the difference between their leans; when their lengths differ, the same push affects each differently and both can be held up.]{src="figures/state-feedback-two-brooms.svg" alt="Left: two identical brooms stand on the ends of a tray held in one hand, leaning by different angles theta_1 and theta_2. Moving the tray pushes both alike, so it cannot change the difference between their leans, which grows on its own: the pair is uncontrollable. Right: a short broom and a long broom on the same tray. Because they fall at different rates, the same motion of the tray affects them differently, and both can be held up: the pair is controllable."}
+::figure[Two brooms on one tray. When they are identical, the tray pushes both alike and cannot touch the difference between their leans; when their lengths differ, the same push affects each differently and both can be held up.]{src="figures/state-feedback-two-brooms.svg" alt="Left: two identical brooms stand on the ends of a tray held in one hand, leaning by different angles. Moving the tray pushes both alike, so it cannot change the difference between their leans, which grows on its own: the pair is uncontrollable. Right: a short broom and a long broom on the same tray. Because they fall at different rates, the same motion of the tray affects them differently, and both can be held up: the pair is controllable."}
 
 With two brooms we could spot the trouble by eye. With twenty states we need a test, and we can find one by following a push from the input through the dynamics. Start from rest, $\mathbf{x} = 0$, and hold the input at a constant $u$ for a moment. At the first instant $\dot{\mathbf{x}} = Bu$, since $\mathbf{x}$ is still zero. Differentiate the state equation, and with $u$ constant the $Bu$ term drops out, leaving $\ddot{\mathbf{x}} = A\dot{\mathbf{x}}$, which starts at $ABu$. Once more and the third derivative starts at $A^2Bu$. So the Taylor series of the motion is
 
@@ -306,7 +314,7 @@ solution: |
 
 State feedback needs the whole state, and a rocket doesn't hand it over. Its gyros measure angular rate. Its angle comes from integrating that rate, with help from other sensors. Its angle of attack, slosh and bending are hardly measured at all. A state that isn't measured has to be inferred.
 
-Write the measurements as $y = H\mathbf{x}$ (the letter $C$ is taken by the controller). A system is [[observability|observable]] if the history of $y$, together with the inputs we know we sent, pins down the whole state. The test mirrors the one for controllability: the matrix
+Write the measurements as $z = H\mathbf{x}$ (the letter $C$ is taken by the controller). A system is [[observability|observable]] if the history of $z$, together with the inputs we know we sent, pins down the whole state. The test mirrors the one for controllability: the matrix
 
 $$\mathcal{O} = \begin{bmatrix} H \\ HA \\ \vdots \\ HA^{n-1} \end{bmatrix}$$
 
@@ -314,11 +322,11 @@ must have full rank. Measure only $\theta$ in the pitch model and $H = [1\ \ 0]$
 
 A [[state-observer]] does the inferring as the rocket flies. It runs a copy of the model on the flight computer, fed the same commands as the vehicle, and keeps nudging the copy toward agreement with the sensors:
 
-$$\dot{\hat{\mathbf{x}}} = A\hat{\mathbf{x}} + Bu + \mathbf{l}\,(y - H\hat{\mathbf{x}})$$
+$$\dot{\hat{\mathbf{x}}} = A\hat{\mathbf{x}} + Bu + \mathbf{l}\,(z - H\hat{\mathbf{x}})$$
 
-The first two terms are just the model. The last is the nudge: $y - H\hat{\mathbf{x}}$ is the gap between what the sensors read and what the copy says they ought to read, and the gain $\mathbf{l}$ sets how hard each estimated state is pulled by it.
+The first two terms are just the model. The last is the nudge: $z - H\hat{\mathbf{x}}$ is the gap between what the sensors read and what the copy says they ought to read, and the gain $\mathbf{l}$ sets how hard each estimated state is pulled by it.
 
-Does the copy settle onto the truth? Subtract its equation from the vehicle's own, $\dot{\mathbf{x}} = A\mathbf{x} + Bu$. The input cancels, because the observer knows it. And since the sensors see the true state, $y - H\hat{\mathbf{x}} = H(\mathbf{x} - \hat{\mathbf{x}})$. So the estimation error $\mathbf{e} = \mathbf{x} - \hat{\mathbf{x}}$ obeys
+Does the copy settle onto the truth? Subtract its equation from the vehicle's own, $\dot{\mathbf{x}} = A\mathbf{x} + Bu$. The input cancels, because the observer knows it. And since the sensors see the true state, $z - H\hat{\mathbf{x}} = H(\mathbf{x} - \hat{\mathbf{x}})$. So the estimation error $\mathbf{e} = \mathbf{x} - \hat{\mathbf{x}}$ obeys
 
 $$\dot{\mathbf{e}} = A\mathbf{e} - \mathbf{l}H\mathbf{e} = (A - \mathbf{l}H)\,\mathbf{e}$$
 
@@ -338,7 +346,7 @@ type: self
 level: 3
 prompts:
   - |
-    Suppose the only sensor is a rate gyro, so $y = \dot\theta$ and $H = [0\ \ 1]$. Is the pitch model $\ddot\theta = \mu_\alpha\theta + \mu_c\delta$ observable when $\mu_\alpha > 0$? What about a spacecraft in vacuum, with $\mu_\alpha = 0$? Use the observability matrix, and then explain the answer physically.
+    Suppose the only sensor is a rate gyro, so $z = \dot\theta$ and $H = [0\ \ 1]$. Is the pitch model $\ddot\theta = \mu_\alpha\theta + \mu_c\delta$ observable when $\mu_\alpha > 0$? What about a spacecraft in vacuum, with $\mu_\alpha = 0$? Use the observability matrix, and then explain the answer physically.
 rubric:
   - Builds the observability matrix from $H$ and $HA$ and finds its determinant is $-\mu_\alpha$
   - Observable for $\mu_\alpha \neq 0$, because the measured angular acceleration (rate of change of the gyro reading), minus the known control part, reveals the angle
@@ -356,7 +364,7 @@ solution: |
 :::recap
 - With $\dot{\mathbf{x}} = A\mathbf{x} + Bu$ and $u = -K\mathbf{x}$, the closed loop is $\dot{\mathbf{x}} = (A - BK)\mathbf{x}$, and its poles are the eigenvalues of $A - BK$.
 - For $\ddot\theta = \mu_\alpha\theta + \mu_c\delta$: $K_\theta = (\omega_n^2 + \mu_\alpha)/\mu_c$ and $K_\omega = 2\zeta\omega_n/\mu_c$. State feedback on $[\theta, \dot\theta]$ is PD control, and part of $K_\theta$ only cancels the instability.
-- Actuator limits set a point of no return, $\theta_0 < \mu_c\delta_{\max}/\mu_\alpha$ from rest, that no choice of poles can overcome.
+- Actuator limits set a point of no return, $\theta_0 = \mu_c\delta_{\max}/\mu_\alpha$ from rest, that no choice of poles can overcome.
 - A system is controllable exactly when $[B\ AB\ \cdots\ A^{n-1}B]$ has full rank, and then its poles can be placed anywhere.
-- Unmeasured states are estimated by an observer, a model corrected by the measurement error; observability is the matching rank test. The Kalman filter is the optimal observer.
+- Unmeasured states are estimated by an observer, a model corrected by the gap between the sensors' readings and its own predictions; observability is the matching rank test. The Kalman filter is the optimal observer.
 :::

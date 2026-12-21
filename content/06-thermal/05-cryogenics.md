@@ -30,7 +30,7 @@ A launch vehicle being fueled stands in a cloud of white vapor. Frost grows on i
 
 On the pad nobody minds much, because the tanks are topped up until the last minutes of the count. In orbit there's no supply line. A vehicle that has to wait weeks for its next burn must keep its propellant cold and liquid all that time, and keep it at the outlet, where the pump can draw it.
 
-We put up with this because liquid oxygen, methane and hydrogen give the best performance of any chemical propellants, and they're liquids only while they're kept very cold.
+We put up with this because liquid oxygen, methane and hydrogen give the best performance of any chemical propellants in use, and they're liquids only while they're kept very cold.
 
 ## Cold liquids and latent heat
 
@@ -38,9 +38,9 @@ Bring a pan of water to a boil and then turn the flame up. The water doesn't get
 
 A cryogenic propellant sits in its tank in just that condition, all the time. Liquid oxygen (LOX) boils at $90\,\text{K}$ at atmospheric pressure, and everything around the tank is at something like $300\,\text{K}$, so heat is always getting in, and whatever gets in boils some of the liquid. The energy it takes to turn one kilogram of a liquid into vapor is its [[latent-heat|latent heat]] of vaporization, written $h_{fg}$. For oxygen it's $213\,\text{kJ/kg}$.
 
-The heat gets in by every path there is, and the drawing shows them: radiation and conduction through the insulation, conduction down the struts that hold the tank up, and along every pipe and wire that enters it.
+The heat gets in by every path there is, and the drawing shows them: radiation and conduction through the insulation, conduction along the struts that hold the tank up, and along every pipe and wire that enters it.
 
-::figure[A cryogenic tank in section. Heat leaks in through the insulation, down the supports and along the pipes. It boils liquid, and the vapor collects in the ullage space until the vent lets it out.]{src="figures/cryogenics-tank.svg" alt="Cross-section of an insulated cryogenic tank. Liquid fills the lower part and vapor the ullage space above it. The wall is wrapped in a blanket of many thin layers. Heat-leak arrows point inward through the blanket, down two support struts and along the feed line at the bottom. A vent valve at the top releases boil-off vapor."}
+::figure[A cryogenic tank in section. Heat leaks in through the insulation, along the supports and along the pipes. It boils liquid, and the vapor collects in the ullage space until the vent lets it out.]{src="figures/cryogenics-tank.svg" alt="Cross-section of an insulated cryogenic tank. Liquid fills the lower part and vapor the ullage space above it. The wall is wrapped in a blanket of many thin layers. Heat-leak arrows point inward through the blanket, along two support struts and along the feed line at the bottom. A vent valve at the top releases boil-off vapor."}
 
 Call the total of those paths $\dot Q_{\text{leak}}$, in watts, which is joules per second. Once things are steady, all of it goes into boiling propellant. Each second $\dot Q_{\text{leak}}$ joules arrive, and each kilogram needs $h_{fg}$ of them before it's vapor, so the mass boiled each second is one divided by the other:
 
@@ -50,13 +50,13 @@ This is the [[boil-off]] rate. Try it on a single watt leaking into liquid oxyge
 
 The vapor collects in the gas space above the liquid, called the ullage, and unless it's vented the pressure in the tank climbs. That's the hissing vent on the pad.
 
-Here are the three propellants side by side.
+Here are the three propellants side by side, each at its boiling point at 1 atm.
 
-| Propellant | Boiling point at 1 atm (K) | Liquid density (kg/m³) | $h_{fg}$ (kJ/kg) |
+| Propellant | Boils at | Density (kg/m³) | $h_{fg}$ (kJ/kg) |
 |:--|:--:|:--:|:--:|
-| Liquid oxygen (LOX) | 90 | 1,141 | 213 |
-| Liquid methane | 112 | 423 | 510 |
-| Liquid hydrogen (LH₂) | 20 | 71 | 446 |
+| Liquid oxygen (LOX) | 90 K | 1,141 | 213 |
+| Liquid methane | 112 K | 422 | 510 |
+| Liquid hydrogen (LH₂) | 20 K | 71 | 446 |
 
 :::think
 Going by the last column, a watt of leak boils less than half as many kilograms of hydrogen as of oxygen. So why is hydrogen known as the hard one to store? The other two columns have the answer.
@@ -100,9 +100,9 @@ solution: |
 
 How well does it do? In that lesson, conduction through a slab of thickness $L$ and area $A$ was $\dot Q = kA\,\Delta T/L$. Divide by the area and we have the flux through each square meter, $q = k\,\Delta T/L$. Take a $50\,\text{mm}$ layer between air at $300\,\text{K}$ and liquid oxygen at $90\,\text{K}$:
 
-$$q = \frac{k\,\Delta T}{L} = \frac{0.03 \times (300 - 90)}{0.050} \approx 130\,\text{W/m}^2$$
+$$q = \frac{0.03 \times (300 - 90)}{0.050} = 126\,\text{W/m}^2$$
 
-At about $130\,\text{W/m}^2$, a tank with $50\,\text{m}^2$ of surface takes in $6.3\,\text{kW}$. Put that through $\dot m = \dot Q/h_{fg}$ and it's $6{,}300/213{,}000 \approx 0.03\,\text{kg/s}$, which over a day comes to about $2.5$ metric tons of LOX. That's acceptable for a few hours on the pad and far too much for a week in orbit.
+At $126\,\text{W/m}^2$, a tank with $50\,\text{m}^2$ of surface takes in $6{,}300\,\text{W}$. Put that through $\dot m = \dot Q/h_{fg}$ and it's $6{,}300/213{,}000 \approx 0.030\,\text{kg/s}$, which over a day comes to about $2.6$ metric tons of LOX. That's acceptable for a few hours on the pad and far too much for a week in orbit.
 
 Foam has other drawbacks in space. It adds mass, it can crack or shed under thermal cycling and vibration, and the gas in its cells leaks out in vacuum and changes its properties.
 
@@ -127,11 +127,11 @@ unit: kg/h
 tolerance: 0.03
 hint: Work in three steps. The heat flux through the foam is $q = k\Delta T/L$, the heat rate is $\dot Q = qA$, and the boil-off is $\dot Q/h_{fg}$.
 solution: |
-  First the flux through each square meter of foam, from the conduction law with the thickness in meters: $q = 0.03 \times (300 - {{Tc}})/({{Lmm}}\times10^{-3}) = {{q:3}}\,\text{W/m}^2$.
+  First the flux through each square meter of foam, from the conduction law with the thickness in meters: $q = 0.03 \times (300 - {{Tc}})/({{Lmm}}\times10^{-3}) = {{q}}\,\text{W/m}^2$.
 
-  Multiply by the area to get the whole leak: $\dot Q = qA = {{Q:4}}\,\text{W}$.
+  Multiply by the area to get the whole leak: $\dot Q = qA = {{q}} \times {{A}} \approx {{Q}}\,\text{W}$.
 
-  All of that goes into boiling liquid. Dividing by the latent heat gives kilograms per second, and an hour has $3{,}600$ seconds, so the boil-off is $\dot Q/h_{fg} = {{mh:4}}\,\text{kg/h}$.
+  All of that goes into boiling liquid. Dividing by the latent heat gives kilograms per second, and an hour has $3{,}600$ seconds, so the boil-off is $({{Q}}/{{hfg}}) \times 3{,}600 \approx {{mh:3}}\,\text{kg/h}$.
 ```
 
 ## Multilayer insulation
@@ -146,7 +146,7 @@ Give both surfaces the same [[emissivity]] $\varepsilon$. For an opaque gray sur
 
 Now follow what surface 1 emits. It crosses to surface 2, which absorbs a fraction $\varepsilon$ and sends $1-\varepsilon$ back. Surface 1 reflects $1-\varepsilon$ of that returning beam, so a fraction $(1-\varepsilon)^2$ of the original arrives at surface 2 a second time, and again surface 2 absorbs $\varepsilon$ of what arrives. Each round trip costs the beam another factor of $(1-\varepsilon)^2$. So the fraction that ends up in surface 2 is a geometric series with that ratio, and the sum of $1 + x + x^2 + \cdots$ is $1/(1-x)$:
 
-$$\varepsilon\big[1 + (1-\varepsilon)^2 + (1-\varepsilon)^4 + \cdots\big] = \frac{\varepsilon}{1 - (1-\varepsilon)^2} = \frac{1}{2-\varepsilon}$$
+$$\begin{gathered} \varepsilon\big[1 + (1-\varepsilon)^2 + (1-\varepsilon)^4 + \cdots\big] \\ = \frac{\varepsilon}{1 - (1-\varepsilon)^2} = \frac{1}{2-\varepsilon} \end{gathered}$$
 
 The last step comes from multiplying out the denominator: $1 - (1-\varepsilon)^2 = 2\varepsilon - \varepsilon^2 = \varepsilon(2-\varepsilon)$, and the $\varepsilon$ cancels.
 
@@ -208,11 +208,11 @@ hints:
   - $N$ shields make $N + 1$ gaps in series, and the same flux crosses each one.
   - With $T_h = 300$ and $T_c$ given, work out $\sigma(T_h^4 - T_c^4)$ first.
 solution: |
-  Start with the factor that one gap between two shiny surfaces contributes: $\varepsilon/(2-\varepsilon) = {{eps}}/(2 - {{eps}}) = {{g:3}}$.
+  Start with the factor that one gap between two shiny surfaces contributes: $\varepsilon/(2-\varepsilon) = {{eps}}/(2 - {{eps}}) = {{g}}$.
 
   That factor times $\sigma(T_h^4 - T_c^4)$ is what a single gap would pass. The ${{N}}$ shields make ${{N}} + 1$ gaps in series, so we divide by that:
 
-  $$q = \frac{ {{g:3}} \times 5.67\times10^{-8} \times (300^4 - {{Tc}}^4) }{ {{N}} + 1 } = {{q:3}}\,\text{W/m}^2$$
+  $$q = \frac{ {{g}} \times 5.67\times10^{-8} \times (300^4 - {{Tc}}^4) }{ {{N}} + 1 } \approx {{q:3}}\,\text{W/m}^2$$
 
   This is the ideal value, for a perfectly clean blanket. Installed blankets typically pass several times more.
 ```
@@ -245,7 +245,7 @@ tolerance: 0.02
 solution: |
   The tank's volume doesn't change, so the extra mass is that volume times the change in density:
 
-  $$\Delta m = V\,(\rho_1 - \rho_0) = {{V}} \times ({{rho1}} - 1141) = {{dm}}\,\text{kg}$$
+  $$\Delta m = V\,(\rho_1 - \rho_0) = {{V}} \times ({{rho1}} - 1{,}141) = {{dm}}\,\text{kg}$$
 
   That's a ${{pct:3}}\%$ gain in propellant mass with no change to the tank.
 ```
@@ -254,9 +254,9 @@ solution: |
 
 Insulation deals with the heat that leaks in from outside. There's another source that's easy to overlook, and it's the hardware itself. A warm pipe, pump or tank that meets liquid oxygen first has to be cooled to the liquid's temperature, and every joule the metal gives up boils propellant. This is [[chilldown|chill-down]], and it costs more propellant than you'd guess.
 
-Take the stainless-steel propellant line we met in [Thermal Circuits](lesson:thermal-circuits), which weighed $7.2\,\text{kg/m}$, with a mean specific heat of $c \approx 400\,\text{J/(kg·K)}$. Cooling a mass $m$ of it by $\Delta T$ releases $mc\,\Delta T$ joules, and each kilogram of oxygen that boils carries off $h_{fg}$. From $293\,\text{K}$ to $90\,\text{K}$ is a drop of $203\,\text{K}$, so each meter of line boils
+Take the stainless-steel propellant line we met in [Thermal Circuits](lesson:thermal-circuits), which weighed $7.2\,\text{kg/m}$, with a mean specific heat of $c \approx 400\,\text{J/(kg·K)}$. Cooling a mass $m$ of it by $\Delta T$ releases $mc\,\Delta T$ joules, and each kilogram of oxygen that boils carries off $h_{fg}$. From $293\,\text{K}$ to $90\,\text{K}$ is a drop of $203\,\text{K}$, so the oxygen boiled by each meter of line is
 
-$$\frac{m\,c\,\Delta T}{h_{fg}} = \frac{7.2 \times 400 \times 203}{213{,}000} \approx 2.7\,\text{kg of LOX per meter}$$
+$$\frac{m\,c\,\Delta T}{h_{fg}} = \frac{7.2 \times 400 \times 203}{213{,}000} \approx 2.7\,\text{kg}$$
 
 That's an upper bound. The vapor that boils off is still cold, and as it flows on down the warm line it carries away more heat while it warms, so the real consumption is lower. Chill-down is done deliberately, often by bleeding a little propellant through the line. In orbit the vented vapor has to be disposed of somewhere.
 
@@ -311,7 +311,7 @@ id: fraction-per-day
 level: 3
 cases:
   - {liq: "LOX", hfg: 213000, rho: 1141}
-  - {liq: "liquid methane", hfg: 510000, rho: 423}
+  - {liq: "liquid methane", hfg: 510000, rho: 422}
   - {liq: "liquid hydrogen", hfg: 446000, rho: 70.8}
 params:
   r: {range: [1, 4], step: 0.5}
@@ -330,11 +330,11 @@ hints:
   - The leak comes in through the surface, so $\dot Q = q\,4\pi r^2$. The propellant mass is $\rho\,\tfrac43\pi r^3$.
   - The mass boiled in a day is $\dot Q \times 86{,}400/h_{fg}$. Divide it by the mass in the tank.
 solution: |
-  The leak comes in through the surface and the propellant fills the volume, so we need both. The area is $A = 4\pi r^2 = {{A:4}}\,\text{m}^2$ and the volume is $V = \tfrac43\pi r^3 = {{V:4}}\,\text{m}^3$, so the leak is $\dot Q = qA = {{Q:4}}\,\text{W}$.
+  The leak comes in through the surface and the propellant fills the volume, so we need both. The area is $A = 4\pi r^2 = {{A:4}}\,\text{m}^2$ and the volume is $V = \tfrac43\pi r^3 = {{V:4}}\,\text{m}^3$, so the leak is $\dot Q = qA = {{q}} \times 4\pi \times {{r}}^2 = {{Q:4}}\,\text{W}$.
 
   The mass boiled in a day is $\dot Q \times 86{,}400/h_{fg}$, and the tank holds $\rho V$. Their ratio is the fraction lost:
 
-  $$\frac{\dot Q \times 86{,}400}{h_{fg}\,\rho\,V} = {{frac:3}}\%\text{ per day}$$
+  $$\frac{\dot Q \times 86{,}400}{h_{fg}\,\rho\,V} = \frac{ {{Q:4}} \times 86{,}400}{ {{hfg}} \times {{rho}} \times {{V:4}} } \approx {{frac:3}}\%\text{ per day}$$
 
   For the same tank and the same flux, hydrogen loses roughly eight times the daily fraction that oxygen does, because its density is so low. In symbols the fraction per day is $3q\times 86{,}400/(r\,h_{fg}\rho)$, which falls as the radius grows, so larger tanks lose a smaller fraction.
 ```
@@ -363,11 +363,11 @@ hints:
 solution: |
   The coefficient of performance, COP, is the heat lifted per unit of work. The best possible value is the Carnot one, and this cooler reaches the fraction ${{eta}}$ of it:
 
-  $$\text{COP}_{\text{Carnot}} = \frac{T_c}{T_h - T_c} = \frac{ {{Tc}} }{ 300 - {{Tc}} }, \qquad \text{COP} = {{eta}} \times \text{COP}_{\text{Carnot}} = {{cop:3}}$$
+  $$\text{COP}_{\text{Carnot}} = \frac{T_c}{T_h - T_c} = \frac{ {{Tc}} }{ 300 - {{Tc}} }, \qquad \text{COP} = {{eta}} \times \text{COP}_{\text{Carnot}} \approx {{cop:4}}$$
 
   The work is then the heat to be lifted divided by the COP:
 
-  $$W = \frac{\dot Q}{\text{COP}} = \frac{ {{Q}} }{ {{cop:3}} } = {{W:4}}\,\text{W}$$
+  $$W = \frac{\dot Q}{\text{COP}} = \frac{ {{Q}} }{ {{cop:4}} } \approx {{W:3}}\,\text{W}$$
 
   Colder tanks cost far more work for each watt lifted, and all of that work has to be radiated away as well.
 ```
@@ -394,7 +394,7 @@ solution: |
 
 :::recap
 - Boil-off follows from an energy balance, $\dot m = \dot Q_{\text{leak}}/h_{fg}$, with $h_{fg} \approx 213$, $510$ and $446\,\text{kJ/kg}$ for LOX, methane and LH₂.
-- Foam is cheap and works well in air, but it's heavy and performs poorly in vacuum. In vacuum, MLI divides the radiative flux by $N + 1$, at the cost of careful installation and protection on the ground.
+- Foam is cheap and works well in air, but it's heavy, and in vacuum MLI does far better. A blanket of $N$ shields divides the radiative flux by $N + 1$, at the cost of careful installation and protection on the ground.
 - Subcooling (LOX near $66\,\text{K}$ on the Falcon 9, about $8$ to $10\%$ denser) puts more propellant in the same tank.
 - Warm hardware boils off propellant during chill-down, and in weightlessness the liquid must be settled before it's pumped.
 - In long storage, larger tanks lose a smaller fraction per day, and hydrogen is the hardest to keep. Cryocoolers can stop boil-off but cost power and radiator area. See [Orbital Refilling](lesson:orbital-refilling).

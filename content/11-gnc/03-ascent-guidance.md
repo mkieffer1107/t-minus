@@ -33,13 +33,13 @@ notes: "tan θ = a − b t for max horizontal velocity at fixed altitude (sketch
 
 On 11 April 1970, about five and a half minutes into the flight of Apollo 13, the center engine of the Saturn V's second stage shut down, roughly two minutes early. Nobody steered the rocket around the failure, not the crew and not the ground. The guidance computer noticed that the vehicle was gaining speed more slowly than it should, burned the four remaining engines longer, then burned the third stage longer as well, and put the spacecraft into its parking orbit.
 
-No plan made before launch covered a center engine lost at 330 seconds, and none was needed. The computer was solving the whole problem again every couple of seconds, starting from wherever the vehicle actually was, so a weaker stage simply gave it a different answer.
+The computer held no path worked out in advance for a center engine lost at 330 seconds, and it needed none. It was solving the whole problem again every couple of seconds, starting from wherever the vehicle actually was, so a weaker stage simply gave it a different answer.
 
 And yet for the first few minutes of that same flight, the computer had deliberately not been working this way at all. It had been flying a list of angles written down before launch, and if the rocket had strayed from the planned path it would have made no attempt to bring it back.
 
 ## Open loop in the air, closed loop above it
 
-Low down, the first stage's main job is to get through the air without breaking. In [ascent trajectories](lesson:ascent-trajectories) we flew a [[gravity-turn]]: a small pitch-over just after liftoff, and from then on the nose held along the velocity while gravity slowly bent the path over toward the horizontal. That's an efficient way to climb, but in the dense lower atmosphere it matters for a more urgent reason. The sideways load on the vehicle grows with $q\alpha$, the [[dynamic-pressure|dynamic pressure]] times the [[angle-of-attack|angle of attack]], and near [max-Q](lesson:max-q) a few degrees of $\alpha$ is enough to bend the rocket beyond what its structure can carry. With the nose along the velocity, $\alpha$ stays near zero and so does the load.
+Low down, the first stage's main job is to get through the air without breaking. In [ascent trajectories](lesson:ascent-trajectories) we flew a [[gravity-turn]]: a small pitch-over just after liftoff, and from then on the nose held along the velocity while gravity slowly bent the path over toward the horizontal. That's an efficient way to climb, but in the dense lower atmosphere it matters for a more urgent reason. The sideways load on the vehicle grows with $q\alpha$, the [[dynamic-pressure|dynamic pressure]] times the [[angle-of-attack|angle of attack]], and near [Max-Q](lesson:max-q) a few degrees of $\alpha$ is enough to bend the rocket beyond what its structure can carry. With the nose along the velocity, $\alpha$ stays near zero and so does the load.
 
 So the first-stage guidance is [[open-loop-guidance|open loop]]. It's a [[pitch-program]], a schedule of pitch angle against time, worked out before launch so that a vehicle following it flies at close to zero angle of attack. The autopilot steers the rocket to follow the schedule and damps out the gusts, but nothing looks at where the rocket has actually got to and tries to correct its path. The schedule isn't always settled weeks ahead, though. Launch providers commonly update it on launch day from measurements of the winds aloft; how they do it varies, and the details are generally not public.
 
@@ -53,7 +53,7 @@ The schedule was worked out for a nominal rocket on a nominal day. The real thru
 Closing the loop from liftoff has the opposite problem. A guidance law corrects a trajectory error by pointing the thrust a little away from the velocity, and in the air, pointing away from the velocity means flying at an angle of attack. Down where $q$ is large, a small correction to the path turns into a large bending load. And there's nothing to gain by it, because an error picked up at 30 km can be put right later, once the air is thin, for very little propellant.
 :::
 
-Above the dense atmosphere, then (for many launchers, from about staging onward), guidance switches to [[closed-loop-guidance|closed loop]]. Every cycle it takes the state that navigation reports and works out, from scratch, the best path from there to the target orbit. That's what got Apollo 13 into orbit, and the widget further down lets you switch it off and see what happens without it.
+Above the dense atmosphere, then (for many launchers, from about staging onward), guidance switches to [[closed-loop-guidance|closed loop]]. Every cycle it takes the state that navigation reports and works out, from scratch, the best path from there to the target orbit. That's what got Apollo 13 into orbit, and the figure further down lets you switch it off and see what happens without it.
 
 ```problem
 id: why-two-modes
@@ -63,11 +63,11 @@ prompt: |
   A colleague proposes running the orbit-targeting guidance from liftoff, "so dispersions get corrected as early as possible". Give two reasons this is a bad idea in the lower atmosphere.
 rubric:
   - Correcting the trajectory means pointing the thrust away from the velocity, that is, flying at an angle of attack
-  - In dense air, angle of attack times dynamic pressure produces bending loads, and near max-Q the structure cannot take much
+  - In dense air, angle of attack times dynamic pressure produces bending loads, and near Max-Q the structure cannot take much
   - Errors made low down can be corrected cheaply later, once the air is thin, so there is little to gain
   - Above the atmosphere, closed loop is needed to absorb dispersions in thrust, Isp and mass, and engine failures
 solution: |
-  To correct a trajectory error, guidance has to thrust at an angle to the velocity, and in the air that's an angle of attack. The bending load goes as $q\alpha$, and near max-Q the structure can't afford much of it.
+  To correct a trajectory error, guidance has to thrust at an angle to the velocity, and in the air that's an angle of attack. The bending load goes as $q\alpha$, and near Max-Q the structure can't afford much of it.
 
   There's also no need to try. A dispersion picked up at 30 km costs very little to correct once the air is thin, so closed-loop guidance can wait and absorb all the errors that have built up together, later in the flight.
 ```
@@ -138,7 +138,7 @@ Compare that with flying at one constant pitch. A constant pitch puts the same f
 
 We can check the law on cases where we already know the answer. Suppose we didn't care what altitude the burn ended at. Then altitude would carry no price, $\nu_y = 0$, which makes $B = 0$, and the best pitch is constant. That's right, because with altitude free, vertical speed is worth the same whenever it's bought, and there's no reason to change the angle. Now suppose we didn't care about the vertical speed either. Then $\nu_w = 0$ too, so $A = 0$, and the stage thrusts horizontally the whole way, which is plainly how to collect the most horizontal speed. One more case: the price of vertical speed falls by $\nu_y$ every second and ends the burn at $\nu_w$, so over a burn much shorter than $\nu_w/\nu_y$ it hardly changes, and neither does the pitch. The law matters most for long burns, like a second stage that runs for several minutes.
 
-::figure[Steering along an ascent. In the dense air the vehicle flies a gravity turn with its nose along the velocity; above it, closed-loop guidance points the nose by the linear-tangent law, well above the path at first and slightly below the horizontal at cutoff.]{src="figures/ascent-guidance-steering.svg" alt="A dotted ascent path rising from the pad and bending over toward the horizontal. Two vehicles low on the path point along it, in the dense air below a dashed boundary, flying a pitch program open loop. Five vehicles above the boundary, at equal intervals of time, point at 40, 31, 21, 8 and minus 5 degrees above the horizontal, the angle measured from a horizontal reference; the last points slightly below the horizontal just before cutoff at the target altitude."}
+::figure[Steering along an ascent. In the dense air the vehicle flies a gravity turn with its nose along the velocity; above it, closed-loop guidance points the nose by the linear-tangent law, above the path at first and slightly below the horizontal at cutoff.]{src="figures/ascent-guidance-steering.svg" alt="A dotted ascent path rising from the pad and bending over toward the horizontal. Two vehicles low on the path point along it, in the dense air below a dashed boundary, flying a pitch program open loop. Five vehicles above the boundary, at equal intervals of time, point at 40, 31, 21, 8 and minus 5 degrees above the horizontal, the angle measured from a horizontal reference; the last points slightly below the horizontal just before cutoff at the target altitude."}
 
 I've been working with a flat Earth, and [[linear-tangent-steering|linear-tangent steering]] is exact only there. On the real, round Earth, gravity points toward the center and so turns as the vehicle travels downrange, and the centrifugal relief that grows as the vehicle approaches orbital speed takes away more and more of its pull. Both bend the true optimum a little. But the linear-tangent form stays close enough that it, or a small refinement of it, is at the center of most real ascent guidance.
 
@@ -178,16 +178,16 @@ derived:
   thm: atand(A - B * tm)
   naive: th0 + f * (th1 - th0)
 prompt: |
-  An upper stage flies linear-tangent steering. Its pitch above the horizontal is ${{th0}}^\circ$ at the start of the burn and ${{th1}}^\circ$ at $t = {{T}}\,\text{s}$. What is its pitch, in degrees, at $t = {{tm:3}}\,\text{s}$?
+  An upper stage flies linear-tangent steering. Its pitch above the horizontal is ${{th0}}^\circ$ at the start of the burn and ${{th1}}^\circ$ at $t = {{T}}\,\text{s}$. What is its pitch, in degrees, at $t = {{tm}}\,\text{s}$?
 answer: thm
 unit: °
 hint: It's the *tangent* of the pitch that changes linearly, not the pitch itself. Find $A$ and $B$ from the two points you know.
 solution: |
-  The tangent is what follows a straight line, so find that line from the two points we have. At $t = 0$ it equals the tangent of the starting pitch, $A = \tan {{th0}}^\circ = {{A:4}}$, and it drops from $\tan {{th0}}^\circ$ to $\tan({{th1}}^\circ)$ over ${{T}}$ seconds, so its slope is $B = \big(\tan({{th0}}^\circ) - \tan({{th1}}^\circ)\big)/{{T}} = {{B:4}}\,\text{s}^{-1}$.
+  The tangent is what follows a straight line, so find that line from the two points we have. At $t = 0$ it equals the tangent of the starting pitch, $A = \tan {{th0}}^\circ = {{A:5}}$, and it drops from $\tan {{th0}}^\circ$ to $\tan({{th1}}^\circ)$ over ${{T}}$ seconds, so its slope is $B = \big(\tan({{th0}}^\circ) - \tan({{th1}}^\circ)\big)/{{T}} = {{B:5}}\,\text{s}^{-1}$.
 
   Now read the line at the time we want and take the arctangent:
 
-  $$\tan\theta = {{A:4}} - {{B:4}} \times {{tm:3}} \qquad\Longrightarrow\qquad \theta = {{thm:3}}^\circ$$
+  $$\tan\theta = {{A:5}} - {{B:5}} \times {{tm}} \qquad\Longrightarrow\qquad \theta \approx {{thm:3}}^\circ$$
 
   A straight line through the angles themselves would have given ${{naive:3}}^\circ$. The difference is real: the law is linear in the tangent, so the pitch history is curved.
 ```
@@ -246,11 +246,11 @@ answer: tgo
 unit: s
 hint: Find $\dot m = F/v_e$ and $\tau = m/\dot m$, then $t_{go} = \tau(1 - e^{-v_{go}/v_e})$.
 solution: |
-  First the mass flow, from the thrust in newtons and the exhaust velocity: $\dot m = {{F:int}}{,}000/{{ve}} = {{mdot:4}}\,\text{kg/s}$. At that rate the whole stage would be gone in $\tau = {{m}}{,}000/{{mdot:4}} = {{tau:4}}\,\text{s}$.
+  First the mass flow, from the thrust in newtons and the exhaust velocity: $\dot m = {{F:int}}{,}000/{{ve}} = {{mdot:5}}\,\text{kg/s}$. At that rate the whole stage would be gone in $\tau = {{m}}{,}000/{{mdot:5}} \approx {{tau:4}}\,\text{s}$.
 
   The time to go is that time multiplied by the fraction of the mass the burn actually uses:
 
-  $$t_{go} = {{tau:4}} \times \big(1 - e^{-{{vgo}}/{{ve}}}\big) = {{tgo:4}}\,\text{s}$$
+  $$t_{go} = {{tau:4}} \times \big(1 - e^{-{{vgo}}/{{ve}}}\big) \approx {{tgo:3}}\,\text{s}$$
 ```
 
 ```problem
@@ -274,18 +274,18 @@ prompt: |
 answer: tgo
 unit: s
 hints:
-  - Use vis-viva for the perigee speed of the target orbit, with $a = (r_p + r_a)/2$.
+  - Use vis-viva for the perigee speed of the target orbit, with its semi-major axis $a = (r_p + r_a)/2$ (not the thrust acceleration $a$).
   - The velocity to go is the difference. Turn it into a time with $t_{go} = \tau(1 - e^{-v_{go}/v_e})$.
 solution: |
   First we need the speed the stage is aiming for. The radii are measured from the Earth's center, $r_p = {{rp:5}}\,\text{m}$ and $r_a = {{ra:5}}\,\text{m}$, and the semi-major axis is their average, $a = {{a:5}}\,\text{m}$. Vis-viva at perigee gives
 
-  $$v_p = \sqrt{\mu\left(\frac{2}{r_p} - \frac{1}{a}\right)} = {{vp:5}}\,\text{m/s}$$
+  $$v_p = \sqrt{\mu\left(\frac{2}{r_p} - \frac{1}{a}\right)} = {{vp:.1f}}\,\text{m/s}$$
 
-  The stage is going ${{v0}}\,\text{m/s}$, so the velocity to go is $v_{go} = {{vp:5}} - {{v0}} = {{vgo:4}}\,\text{m/s}$.
+  The stage is going ${{v0}}\,\text{m/s}$, so the velocity to go is $v_{go} = {{vp:.1f}} - {{v0}} = {{vgo:.1f}}\,\text{m/s}$.
 
-  Now turn that into a time. The mass flow is $\dot m = 981{,}000/3{,}413 = {{mdot:4}}\,\text{kg/s}$ and $\tau = {{m}}{,}000/{{mdot:4}}$, so
+  Now turn that into a time. The mass flow is $\dot m = 981{,}000/3{,}413 = {{mdot:5}}\,\text{kg/s}$ and $\tau = {{m}}{,}000/{{mdot:5}}$, so
 
-  $$t_{go} = \frac{ {{m}}{,}000}{ {{mdot:4}} }\left(1 - e^{-{{vgo:4}}/3413}\right) = {{tgo:4}}\,\text{s}$$
+  $$t_{go} = \frac{ {{m}}{,}000}{ {{mdot:5}} }\left(1 - e^{-{{vgo:.1f}}/3{,}413}\right) \approx {{tgo:3}}\,\text{s}$$
 
   The guidance computer makes this calculation, with gravity and steering included, every cycle, and if all is going well the answer shrinks by about one second every second.
 ```
@@ -309,7 +309,7 @@ The characteristic time, how long that flow would take to burn the entire vehicl
 
 So the time to go is
 
-$$t_{go} = 243.5\,\big(1 - e^{-3000/3413}\big) = 243.5 \times (1 - 0.415) = 142\,\text{s}$$
+$$t_{go} = 243.5\,\big(1 - e^{-3{,}000/3{,}413}\big) = 243.5 \times (1 - 0.415) = 142\,\text{s}$$
 
 That's well short of the 214 s guess, as it should be.
 
@@ -318,7 +318,7 @@ Now the weak engine. With the same $v_e$, 80% of the thrust means 80% of the flo
 
 ::widget{name="upper-stage-guidance"}
 
-The widget starts with a 20% thrust loss at 100 s. Switch closed-loop guidance off, and the stage keeps flying the steering it was given before launch: it reaches orbital speed late and on the wrong path, with a perigee deep inside the Earth, so it falls back into the atmosphere. Switch it back on and the stage solves again. It pitches up to make up for the weaker thrust against gravity, burns about a minute longer, and arrives in the target orbit. Only when the loss is large and early does it run out of propellant.
+The figure starts with a 20% thrust loss at 100 s. Switch closed-loop guidance off, and the stage keeps flying the steering it was given before launch: it reaches orbital speed late and on the wrong path, with a perigee deep inside the Earth, so it falls back into the atmosphere. Switch it back on and the stage solves again. It pitches up to make up for the weaker thrust against gravity, burns about a minute longer, and arrives in the target orbit. Only when the loss is large and early does it run out of propellant.
 
 ```problem
 id: engine-out-tgo
@@ -335,17 +335,18 @@ derived:
   t_all: (m * 1000 / mdot_all) * (1 - exp(-vgo / ve))
   t_out: (m * 1000 / mdot_out) * (1 - exp(-vgo / ve))
   extra: t_out - t_all
+  left: n - 1
 prompt: |
-  A ${{m}}\,\text{t}$ hydrogen-fueled second stage, like the Saturn V's, with ${{n}}$ engines of ${{F1}}\,\text{kN}$ each ($v_e = {{ve}}\,\text{m/s}$), still needs $v_{go} = {{vgo}}\,\text{m/s}$ when one engine fails. Ignoring the extra gravity loss, by how many seconds does closed-loop guidance extend the burn?
+  A ${{m}}\,\text{t}$ hydrogen-fueled second stage has ${{n}}$ engines of ${{F1}}\,\text{kN}$ each (the Saturn V's had five), with $v_e = {{ve}}\,\text{m/s}$. It still needs $v_{go} = {{vgo}}\,\text{m/s}$ when one engine fails. Ignoring the extra gravity loss, by how many seconds does closed-loop guidance extend the burn?
 answer: extra
 unit: s
 hints:
   - The mass and $v_{go}$ haven't changed. Only $\dot m$ has, and with it $\tau$.
   - Because $t_{go} \propto 1/\dot m$, the burn stretches by the factor ${{n}}/({{n}} - 1)$.
 solution: |
-  With all the engines running, $\dot m = {{n}} \times {{F1:int}}{,}000/{{ve}} = {{mdot_all:4}}\,\text{kg/s}$, and $t_{go} = \tau(1 - e^{-v_{go}/v_e})$ with $\tau = m/\dot m$ gives $t_{go} = {{t_all:4}}\,\text{s}$.
+  With all the engines running, $\dot m = {{n}} \times {{F1:int}}{,}000/{{ve}} = {{mdot_all:5}}\,\text{kg/s}$, and $t_{go} = \tau(1 - e^{-v_{go}/v_e})$ with $\tau = m/\dot m$ gives $t_{go} = {{t_all:.2f}}\,\text{s}$.
 
-  With one out, $\dot m = {{mdot_out:4}}\,\text{kg/s}$, so $\tau$ is longer in the same proportion and $t_{go} = {{t_out:4}}\,\text{s}$.
+  With one out, $\dot m = {{left}} \times {{F1:int}}{,}000/{{ve}} = {{mdot_out:5}}\,\text{kg/s}$, so $\tau$ is longer in the same proportion and $t_{go} = {{t_out:.2f}}\,\text{s}$.
 
   The burn grows by ${{extra:3}}\,\text{s}$. The propellant it needs hasn't changed, since it's the same $\Delta v$ from the same mass, and that's why an engine failure like this can be survived, as long as the reserve covers the extra gravity loss of the longer burn.
 ```
@@ -356,7 +357,7 @@ What exactly is guidance aiming at, at the moment the engine stops? An orbit is 
 
 There are four things to get right. The first is the radius of the insertion point, its altitude. The second is the speed there, which for a circular orbit is $\sqrt{\mu/r}$ and in general comes from the [[vis-viva-equation|vis-viva equation]] of [the vis-viva lesson](lesson:vis-viva). The third is the [[flight-path-angle|flight-path angle]] $\gamma$, the angle of the velocity above the local horizontal, which has to be zero for a circular orbit or for an insertion at perigee. The fourth is the orbital plane, meaning its inclination and the longitude of its node, and guidance controls that with yaw steering. Where along the orbit the vehicle happens to be at cutoff usually doesn't matter, and that's the "downrange free" assumption that made the steering come out linear-tangent.
 
-How accurately does each have to be hit? Take the speed first. Say the vehicle arrives at the right radius $r$ with $\gamma = 0$, but a little too fast, by $\delta v$. The orbit can't be circular any more: the insertion point becomes the perigee, and the far side of the orbit rises. To find out by how much, start from vis-viva, which ties the speed at a given radius to the [[semi-major-axis|semi-major axis]] $a$:
+How accurately does each have to be hit? Take the speed first. Say the vehicle arrives at the right radius $r$ with $\gamma = 0$, but a little too fast, by $\delta v$. The orbit can't be circular anymore: the insertion point becomes the perigee, and the far side of the orbit rises. To find out by how much, start from vis-viva, which ties the speed at a given radius to the [[semi-major-axis|semi-major axis]] $a$ (from here on $a$ is the orbit's size, not the thrust acceleration):
 
 $$v^2 = \mu\left(\frac{2}{r} - \frac{1}{a}\right)$$
 
@@ -392,6 +393,7 @@ params:
   dv: {range: [0.5, 5], step: 0.5}
 derived:
   r: R_earth + z * 1000
+  rk: r / 1000
   v: sqrt(mu_earth / r)
   dr: 4 * r * dv / v / 1000
 prompts:
@@ -404,9 +406,9 @@ unit: km
 tolerance: 0.03
 hint: Use $\delta r_{\text{far}} \approx 4r\,\delta v/v$ with $v = \sqrt{\mu/r}$, and measure $r$ from the Earth's center.
 solution: |
-  Measured from the center, $r = 6{,}371\,\text{km} + {{z}}\,\text{km} = {{r:5}}\,\text{m}$, and the circular speed there is $v = \sqrt{\mu/r} = {{v:4}}\,\text{m/s}$. Then
+  Measured from the center, $r = 6{,}371\,\text{km} + {{z}}\,\text{km} = {{rk}}\,\text{km}$, and the circular speed there is $v = \sqrt{\mu/r} = {{v:5}}\,\text{m/s}$. Then
 
-  $$\delta r_{\text{far}} \approx \frac{4\,r\,\delta v}{v} = \frac{4 \times {{r:5}}\,\text{m} \times {{dv}}\,\text{m/s}}{ {{v:4}}\,\text{m/s} } = {{dr:3}}\,\text{km}$$
+  $$\delta r_{\text{far}} \approx \frac{4\,r\,\delta v}{v} = \frac{4 \times {{rk}}\,\text{km} \times {{dv}}\,\text{m/s}}{ {{v:5}}\,\text{m/s} } = {{dr:3}}\,\text{km}$$
 
   The ratio $\delta v/v$ is tiny, but it gets multiplied by four times the radius of the orbit.
 ```
@@ -419,7 +421,7 @@ On a near-circular orbit the radius swings in and out once per revolution. To fi
 
 $$r \approx a\,(1 - e\cos nt)$$
 
-where $n = v/a$ is the mean motion, the rate at which the vehicle goes round. Differentiate to get the radial speed:
+where $n = v/a$ is the mean motion, the rate at which the vehicle goes around. Differentiate to get the radial speed:
 
 $$\dot r = a\,e\,n\,\sin nt$$
 
@@ -459,9 +461,9 @@ unit: km
 tolerance: 0.03
 hint: The eccentricity is about $\delta\gamma$ in radians and the semi-major axis hasn't changed, so the perigee and apogee radii are about $r(1 \mp \delta\gamma)$.
 solution: |
-  Cutting off at circular speed leaves the semi-major axis where it was, $a \approx r = {{r:5}}\,\text{km}$, and the tilt gives the orbit an eccentricity $e \approx \delta\gamma$, with the angle in radians. So the orbit dips below the insertion radius by $r\,\delta\gamma = {{r:5}}\,\text{km} \times {{dg}}^\circ \times \pi/180 = {{dz:3}}\,\text{km}$, and the perigee radius is
+  Cutting off at circular speed leaves the semi-major axis where it was, $a \approx r = {{r}}\,\text{km}$, and the tilt gives the orbit an eccentricity $e \approx \delta\gamma$, with the angle in radians. So the orbit dips below the insertion radius by $r\,\delta\gamma = {{r}}\,\text{km} \times {{dg}}^\circ \times \pi/180 = {{dz:3}}\,\text{km}$, and the perigee radius is
 
-  $$r_p \approx r(1 - e) = {{r:5}} - {{dz:3}}\,\text{km}$$
+  $$r_p \approx r(1 - e) = {{r}} - {{dz:3}}\,\text{km}$$
 
   That makes the perigee altitude about ${{zp:4}}\,\text{km}$, and the apogee about ${{za:4}}\,\text{km}$. The vehicle was inserted at the right altitude and the right speed, and the orbit still swings ${{dz:3}}\,\text{km}$ above and below it.
 ```

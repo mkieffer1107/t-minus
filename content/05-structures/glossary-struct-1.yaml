@@ -19,7 +19,7 @@
   short: |
     The stiffness of a material: stress divided by strain in the elastic range, $E = \sigma/\varepsilon$. It is about 70 GPa for aluminum and 200 GPa for steel.
   long: |
-    The slope of the straight part of the stress–strain curve. Steels are close to 200 GPa whatever their strength, aluminum alloys about 70 GPa and titanium about 110 GPa; for composites it depends on the lay-up. A bar's axial stiffness is $k = EA/L$. Stiffness and strength are independent properties.
+    The slope of the straight part of the stress–strain curve. Steels are close to 200 GPa whatever their strength, aluminum alloys about 70 GPa and titanium about 110 GPa; for composites it depends on how the fibers are laid. A bar's axial stiffness is $k = EA/L$. Stiffness and strength are independent properties.
   see: [hookes-law, stress]
 - id: yield-strength
   term: yield strength
@@ -33,7 +33,7 @@
   aka: [ultimate tensile strength, UTS, σ_u]
   kind: term
   short: |
-    The highest engineering stress on the stress–strain curve, reached just before the material necks and fails.
+    The highest stress on the stress–strain curve (load over original area), reached just before the material necks and fails.
   see: [yield-strength, factor-of-safety]
 - id: factor-of-safety
   term: factor of safety
@@ -164,7 +164,7 @@
   term: proof test
   kind: method
   short: |
-    Pressurizing every flight vessel once to a level above its maximum operating pressure (often around 1.25 times) to confirm it is sound before use.
+    Pressurizing every flight vessel once to a level above its maximum operating pressure (about 1.05 to 1.1 times for a propellant tank, about 1.25 times for a gas bottle) to confirm it is sound before use.
   see: [meop, burst-pressure]
 - id: meop
   term: maximum expected operating pressure
@@ -191,7 +191,7 @@
   term: shell buckling
   kind: term
   short: |
-    The wrinkling or dimpling collapse of a thin cylinder or sphere under compression. Classically $\sigma_{cr} \approx 0.6\,E\,t/r$ for a cylinder, but real shells fail at a fraction of that.
+    The wrinkling or dimpling collapse of a thin cylinder or sphere under compression. Classically $\sigma_{cl} \approx 0.6\,E\,t/r$ for a cylinder, but real shells fail at a fraction of that.
   long: |
     A perfect thin cylinder buckles at $\sigma_{cl} = Et/(r\sqrt{3(1-\nu^2)}) \approx 0.6\,Et/r$. Imperfections of the order of the wall thickness reduce that sharply, which is allowed for by a [[knockdown-factor]]. The engineering estimate is $\sigma_{cr} \approx 0.6\gamma Et/r$ with $\gamma$ about 0.2 to 0.5 for unpressurized cylinders; NASA SP-8007 and test data give design values.
   see: [knockdown-factor, pressure-stabilization, isogrid]
@@ -200,7 +200,7 @@
   aka: [γ]
   kind: term
   short: |
-    The empirical fraction (often 0.2–0.5 for thin cylinders) by which the classical buckling stress of a perfect shell is reduced to allow for imperfections.
+    The empirical fraction (often 0.2–0.5 for thin cylinders) by which the classical buckling stress of a perfect shell is multiplied to allow for imperfections.
   see: [shell-buckling]
 - id: pressure-stabilization
   term: pressure stabilization

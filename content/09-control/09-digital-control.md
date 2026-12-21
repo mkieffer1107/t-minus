@@ -32,7 +32,7 @@ Most of the time you couldn't measure the difference. But take the test rocket's
 
 ## Sampling and the hold
 
-A computer sees the world only at the instants $t_k = kT$, where $T$ is the [[sample-period]] and $f_s = 1/T$ is the sample rate, which for a controller is its [[control-loop-rate]]. Between samples it knows nothing at all. If the rocket twitched and recovered between two readings, as far as the computer is concerned it never happened. So a controller written for a computer isn't a differential equation any more. It's a [[discrete-time-system]], a rule that takes the sequence of measurements $y_0, y_1, y_2, \dots$ and turns it into a sequence of commands $u_0, u_1, u_2, \dots$
+A computer sees the world only at the instants $t_k = kT$, where $T$ is the [[sample-period]] and $f_s = 1/T$ is the sample rate, which for a controller is its [[control-loop-rate]]. Between samples it knows nothing at all. If the rocket twitched and recovered between two readings, as far as the computer is concerned it never happened. So a controller written for a computer isn't a differential equation anymore. It's a [[discrete-time-system]], a rule that takes the sequence of measurements $y_0, y_1, y_2, \dots$ and turns it into a sequence of commands $u_0, u_1, u_2, \dots$
 
 That suits the computer, but the gimbal actuator lives in continuous time. It has to be told what to do at every instant, including all the instants between samples. The usual answer is the simplest one there is: whatever the latest command was, keep it until the next one arrives. That's called a [[zero-order-hold]], or ZOH (zero order because what it holds across each step is a constant, a polynomial of degree zero). So what comes out to the gimbal isn't a smooth curve. It's a staircase.
 
@@ -46,15 +46,15 @@ Each step starts out right, because it was correct at the instant its sample was
 
 ::figure[A signal sampled every $T$ and held. The staircase always shows a value from the start of its step, so on average it is half a step old; the dashed curve through the middles of the steps is the signal delayed by $T/2$.]{src="figures/digital-control-zoh-delay.svg" alt="A smooth sine wave sampled at equal intervals T and held as a staircase; a dashed curve through the middle of each step is the sine shifted later by T/2."}
 
-The drawing shows one thing the argument skipped. For a signal that changes a lot during one step, the curve through the middles comes out a little flattened as well as late.
+The drawing shows one thing the argument skipped. The dashed curve is a little flatter than the signal as well as late, because smoothing out the staircase averages the signal over a step, and a signal that changes a lot during one step loses some of its height in the average.
 
-To a good approximation, then, a hold behaves like a pure [[time-delay]] of $T/2$, and we already know what a delay costs. In [the frequency-domain lesson](lesson:frequency-domain) we found that a delay $\tau$ leaves the size of a sine wave alone and takes away phase. A sine of frequency $\omega$ has a period of $2\pi/\omega$ seconds, so arriving $\tau$ seconds late puts it behind by the fraction $\tau\omega/2\pi$ of a cycle. A whole cycle is $2\pi$ radians, so the lag is
+To a good approximation, then, a hold behaves like a pure [[time-delay]] of $T/2$, and we already know what a delay costs. In [the frequency-domain lesson](lesson:frequency-domain) we found that a delay $T_d$ leaves the size of a sine wave alone and takes away phase. A sine of frequency $\omega$ has a period of $2\pi/\omega$ seconds, so arriving $T_d$ seconds late puts it behind by the fraction $T_d\,\omega/2\pi$ of a cycle. A whole cycle is $2\pi$ radians, so the lag is
 
-$$2\pi \times \frac{\tau\omega}{2\pi} = \omega\tau \ \text{radians}$$
+$$2\pi \times \frac{T_d\,\omega}{2\pi} = \omega T_d \ \text{radians}$$
 
-The hold isn't the only delay in the loop, though. The computer takes some time $T_c$ between reading the sensor and writing the actuator, and delays in series simply add. So at the [[crossover-frequency|crossover frequency]], which is where the [[phase-margin|phase margin]] is read, the loop loses
+The hold isn't the only delay in the loop, though. The computer takes some time $T_c$ between reading the sensor and writing the actuator, and delays in series simply add. So at the [[crossover-frequency|crossover frequency]] $\omega_c$, which is where the [[phase-margin|phase margin]] is read, the loop loses
 
-$$\Delta\phi \approx \omega_c\left(\frac{T}{2} + T_c\right) \quad\text{radians at the crossover frequency } \omega_c$$
+$$\Delta\phi \approx \omega_c\left(\frac{T}{2} + T_c\right) \ \text{radians}$$
 
 How big is $T_c$? Less than a sample if the arithmetic is quick, but how much less depends on how busy the computer happens to be on that tick, and a delay that changes from one tick to the next is hard to account for. So a common and safe arrangement is to compute the command during one tick and apply it at the start of the next, every time. Then $T_c = T$ exactly, and the total delay is $1.5\,T$.
 
@@ -82,11 +82,11 @@ prompts:
     How many degrees of phase does a zero-order hold at ${{fs}}\,\text{Hz}$ take away at a crossover frequency of ${{wc}}\,\text{rad/s}$?
 answer: lagdeg
 unit: °
-hint: The hold acts like a delay of $T/2$, and a delay $\tau$ costs $\omega\tau$ radians.
+hint: The hold acts like a delay of $T/2$, and a delay $T_d$ costs $\omega T_d$ radians.
 solution: |
-  The sample period is $T = 1/{{fs}} = {{T:3}}\,\text{s}$, and the hold acts like a delay of half of that, $T/2 = {{T:3}}/2\,\text{s}$. A delay costs $\omega\tau$ radians, and we want it at the crossover:
+  The sample period is $T = 1/{{fs}} = {{T}}\,\text{s}$, and the hold acts like a delay of half of that, $T/2 = {{T}}/2\,\text{s}$. A delay $T_d$ costs $\omega T_d$ radians, and we want it at the crossover:
 
-  $$\Delta\phi = \omega_c \frac{T}{2} = {{wc}} \times \frac{ {{T:3}} }{2} = {{lag:3}}\,\text{rad} = {{lagdeg:3}}^\circ$$
+  $$\Delta\phi = \omega_c \frac{T}{2} = {{wc}} \times \frac{ {{T}} }{2} = {{lag}}\,\text{rad} = {{lagdeg:3}}^\circ$$
 ```
 
 ## Difference equations and the z-transform
@@ -158,9 +158,9 @@ answer: a
 tolerance: 0.01
 hint: Use $a = (2\tau - T)/(2\tau + T)$, with $\tau$ and $T$ in the same unit.
 solution: |
-  First the sample period, in milliseconds to match $\tau$: $T = 1/{{fs}}\,\text{s} = {{T:3}}\,\text{ms}$. Then
+  First the sample period, in milliseconds to match $\tau$: $T = 1/{{fs}}\,\text{s} = {{T}}\,\text{ms}$. Then
 
-  $$a = \frac{2\tau - T}{2\tau + T} = \frac{ 2 \times {{tau}} - {{T:3}} }{ 2 \times {{tau}} + {{T:3}} } = {{a:3}}$$
+  $$a = \frac{2\tau - T}{2\tau + T} = \frac{ 2 \times {{tau}} - {{T}} }{ 2 \times {{tau}} + {{T}} } = {{a:3}}$$
 
   The other coefficient is $b = T/(2\tau + T) = {{b:3}}$. As a check, $a + 2b = 1$, which is what lets a constant input through with a gain of 1.
 ```
@@ -174,10 +174,13 @@ every T seconds:
     y  = read_sensor()
     e  = r - y
     P  = Kp * e
-    D  = a * D - Kd * (1 - a) * (y - y_prev) / T    # filtered derivative of the measurement, a = tau/(tau + T)
+    # filtered derivative of the measurement,
+    # with a = tau / (tau + T)
+    D  = a * D - Kd * (1 - a) * (y - y_prev) / T
     u_raw = P + I + D
     u  = clamp(u_raw, -u_max, u_max)
-    if u == u_raw or sign(e) != sign(u_raw):          # anti-windup: only integrate when it can help
+    # anti-windup: only integrate when it can help
+    if u == u_raw or sign(e) != sign(u_raw):
         I = I + Ki * T * e
     write_actuator(u)
     y_prev = y
@@ -210,20 +213,20 @@ require: abs(u) >= 0.3
 prompt: |
   A PID loop runs at ${{fs}}\,\text{Hz}$ with $K_p = {{Kp}}$, $K_i = {{Ki}}\,\text{s}^{-1}$ and $K_d = {{Kd}}\,\text{s}$. It computes
   $$u_k = K_p e_k + I_k - K_d\,\frac{y_k - y_{k-1}}{T}, \qquad I_k = I_{k-1} + K_i T e_k$$
-  The setpoint is $r = {{r}}$, the last measurement was $y_{k-1} = {{yprev}}$, the new one is $y_k = {{y:3}}$, and $I_{k-1} = {{Iprev}}$. What is $u_k$?
+  The setpoint is $r = {{r}}$, the last measurement was $y_{k-1} = {{yprev}}$, the new one is $y_k = {{y}}$, and $I_{k-1} = {{Iprev}}$. What is $u_k$?
 answer: u
 hints:
   - Find $e_k$ first, then update $I$, then work out the derivative term.
 solution: |
-  The sample period is $T = 1/{{fs}} = {{T:3}}\,\text{s}$, and the error is $e_k = {{r}} - {{y:3}} = {{e:4}}$.
+  The sample period is $T = 1/{{fs}} = {{T}}\,\text{s}$, and the error is $e_k = {{r}} - {{y}} = {{e}}$.
 
-  The integral picks up one more step of error: $I_k = {{Iprev}} + {{Ki}} \times {{T:3}} \times {{e:4}} = {{I:4}}$.
+  The integral picks up one more step of error: $I_k = {{Iprev}} + {{Ki}} \times {{T}} \times {{e}} = {{I}}$.
 
-  The derivative term uses the measurement, not the error: $-{{Kd}} \times ({{y:3}} - {{yprev}})/{{T:3}} = {{D:4}}$.
+  The derivative term uses the measurement, not the error: $-{{Kd}} \times ({{y}} - {{yprev}})/{{T}} = {{D}}$.
 
   Adding the three terms,
 
-  $$u_k = {{Kp}} \times {{e:4}} + {{I:4}} + ({{D:4}}) = {{u:4}}$$
+  $$u_k = {{Kp}} \times {{e}} + {{I}} + ({{D}}) = {{u}}$$
 
   The derivative term is negative because the measurement is rising, and it pushes against that rise. It's the damping, worked out from two samples.
 ```
@@ -260,16 +263,16 @@ So where does a continuous pole end up when we sample it? A pole at $s$ means a 
 A sampled system is stable when all its poles lie inside the unit circle, $|z| < 1$. A continuous pole $s$ sampled every $T$ becomes $z = e^{sT}$, so $|z| = e^{\sigma T}$ with $\sigma = \operatorname{Re}(s)$, and the left half-plane maps to the inside of the circle.
 :::
 
-Take the loop in the interactive figure above, whose continuous poles are at $s = -4.2 \pm 4.3j$. At 20 Hz, $T = 0.05\,\text{s}$, and the poles map to $|z| = e^{-4.2 \times 0.05} = 0.81$. The interactive figure's readout of the largest $|z|$ comes from the exact sampled loop, hold and all, and at 20 Hz it says 0.79, so mapping the continuous poles gets close. It isn't the whole story, though, because the controller only ever sees the rocket through the staircase. As $T$ grows the lag of the hold counts for more and more, the true poles part company with $e^{sT}$, and at about 4.1 Hz they cross the circle. That's the 4 Hz from the start of the lesson.
+Take the loop in the interactive figure above, whose continuous poles are at $s = -4.2 \pm 4.3j$. At 20 Hz, $T = 0.05\,\text{s}$, and the poles map to $|z| = e^{-4.2 \times 0.05} = 0.81$. The interactive figure's readout of the largest $|z|$ comes from the exact sampled loop, hold and all, and at 20 Hz it says 0.79, so mapping the continuous poles gets close. It isn't the whole story, though, because the controller only ever reaches the rocket through the staircase. As $T$ grows the lag of the hold counts for more and more, the true poles part company with $e^{sT}$, and at about 4.1 Hz they cross the circle. That's the 4 Hz from the start of the lesson.
 
 :::think
-Simulate the stable plant $\dot x = -\lambda x$ with forward Euler, $x_{k+1} = x_k + T\dot x_k$. Where is the discrete pole, and how large can $T$ get before the simulation blows up?
+Simulate the stable plant $\dot x = -c\,x$, with $c > 0$, by forward Euler, $x_{k+1} = x_k + T\dot x_k$. Where is the discrete pole, and how large can $T$ get before the simulation blows up?
 
 ---
 
-Put the plant into the update. Since $\dot x_k = -\lambda x_k$, we get $x_{k+1} = x_k - \lambda T x_k = (1 - \lambda T)\,x_k$, so the pole is $z = 1 - \lambda T$. Stability needs $|1 - \lambda T| < 1$. With $\lambda T$ positive, $1 - \lambda T$ is always below 1, so the only condition that bites is $1 - \lambda T > -1$, which is $T < 2/\lambda$. A perfectly stable system goes unstable in simulation if the step is too coarse. That's the [[numerical-stability]] limit we met in [the numerical integration lesson](lesson:numerical-integration).
+Put the plant into the update. Since $\dot x_k = -c\,x_k$, we get $x_{k+1} = x_k - cT x_k = (1 - cT)\,x_k$, so the pole is $z = 1 - cT$. Stability needs $|1 - cT| < 1$. With $cT$ positive, $1 - cT$ is always below 1, so the only condition that bites is $1 - cT > -1$, which is $T < 2/c$. A perfectly stable system goes unstable in simulation if the step is too coarse. That's the [[numerical-stability]] limit we met in [the numerical integration lesson](lesson:numerical-integration).
 
-The map shows why. Forward Euler sets $z = 1 + sT$, and the points with $|1 + sT| < 1$ form a disk of radius $1/T$ centered on $s = -1/T$, not the whole left half-plane. A stable pole outside that disk, like $-\lambda$ with $\lambda > 2/T$, is sent outside the unit circle. Tustin, as we saw, takes the whole left half-plane inside, so it can't do this to a stable controller.
+The map shows why. Forward Euler sets $z = 1 + sT$, and the points with $|1 + sT| < 1$ form a disk of radius $1/T$ centered on $s = -1/T$, not the whole left half-plane. A stable pole outside that disk, like $-c$ with $c > 2/T$, is sent outside the unit circle. Tustin, as we saw, takes the whole left half-plane inside, so it can't do this to a stable controller.
 :::
 
 ```problem
@@ -287,9 +290,9 @@ answer: mag
 tolerance: 0.005
 hint: $z = e^{sT}$, and $|e^{(\sigma + j\omega)T}| = e^{\sigma T}$.
 solution: |
-  The sample period is $T = {{T:3}}\,\text{s}$. The imaginary part of $s$ only turns $z$ around the origin, so only the real part sets the size:
+  The sample period is $T = {{T}}\,\text{s}$. The imaginary part of $s$ only turns $z$ around the origin, so only the real part sets the size:
 
-  $$|z| = e^{-{{sr}} \times {{T:3}}} = {{mag:4}}$$
+  $$|z| = e^{-{{sr}} \times {{T}}} = {{mag:4}}$$
 
   That's inside the unit circle, as a stable pole's image has to be. Sample faster and every pole moves toward $z = 1$.
 ```
@@ -320,7 +323,7 @@ So how fast should the loop run? Two rules set the floor.
 
 The first is the bandwidth rule: sample at least 10 to 20 times the closed-loop bandwidth, in hertz, so that the staircase looks smooth to the plant. The second is the phase rule: the delay $T/2 + T_c$ shouldn't use up more than a small part of the phase margin at crossover, say 5 to 15°.
 
-Let's try both on the test rocket. The loop in the interactive figure is its pitch loop as we'll design it in [the TVC lesson](lesson:tvc-control), and it crosses over at about $9\,\text{rad/s}$. In hertz that's $9/2\pi$, or $1.4\,\text{Hz}$, so the bandwidth rule asks for at least 15 to 30 Hz. Now the phase rule, at 100 Hz with a full sample of computation delay. The sample period is 10 ms, the delay is $1.5\,T = 15\,\text{ms}$, and the loop loses $9 \times 0.015 = 0.135\,\text{rad}$, about $8^\circ$. That's inside the budget, and it's the reason the [TVC loop designer](lesson:tvc-control) starts with 15 ms of delay.
+Let's try both on the test rocket. The loop in the interactive figure is its pitch loop as we'll design it in [the TVC lesson](lesson:tvc-control), and it crosses over at about $9\,\text{rad/s}$. In hertz that's $9/2\pi$, or $1.4\,\text{Hz}$, so the bandwidth rule asks for about 15 to 30 Hz. Now the phase rule, at 100 Hz with a full sample of computation delay. The sample period is 10 ms, the delay is $1.5\,T = 15\,\text{ms}$, and the loop loses $9 \times 0.015 = 0.135\,\text{rad}$, about $8^\circ$. That's inside the budget, and it's the reason the [TVC loop designer](lesson:tvc-control) starts with 15 ms of delay.
 
 The phase rule also settles the puzzle from the start. Before any sampling this loop has a phase margin of about 62°, all of it from the lead of its PD controller (the TVC lesson works it out). In [the frequency-domain lesson](lesson:frequency-domain) we turned a phase margin into the most delay a loop can take, its delay margin:
 
@@ -342,6 +345,7 @@ derived:
   phirad: rad(phi)
   T: phirad / (1.5 * wc)
   fs: 1 / T
+  fc: wc / (2 * pi)
 prompts:
   - |
     A loop crosses over at ${{wc}}\,\text{rad/s}$. The flight software computes each command during one sample and applies it at the start of the next, and the hold adds a further half sample. If sampling may cost at most ${{phi}}^\circ$ of phase margin, what is the minimum loop rate?
@@ -353,13 +357,13 @@ hints:
   - The total effective delay is one sample of computation plus half a sample of hold, $1.5\,T$.
   - Set $\omega_c \times 1.5\,T$ equal to the budget in radians.
 solution: |
-  The budget in radians is ${{phi}}^\circ = {{phirad:3}}\,\text{rad}$. The effective delay is a sample of computing plus half a sample of hold, $1.5\,T$, and at crossover it costs $\omega_c$ times that, so
+  The budget in radians is ${{phi}}^\circ = {{phirad:4}}\,\text{rad}$. The effective delay is a sample of computing plus half a sample of hold, $1.5\,T$, and at crossover it costs $\omega_c$ times that, so
 
-  $$\omega_c \times 1.5\,T = {{phirad:3}} \quad\Longrightarrow\quad T = \frac{ {{phirad:3}} }{1.5 \times {{wc}}} = {{T:3}}\,\text{s}$$
+  $$\omega_c \times 1.5\,T = {{phirad:4}} \quad\Longrightarrow\quad T = \frac{ {{phirad:4}} }{1.5 \times {{wc}}} \approx {{T:3}}\,\text{s}$$
 
-  $$f_s = 1/T = {{fs:3}}\,\text{Hz}$$
+  $$f_s = \frac{1}{T} = \frac{1.5 \times {{wc}}}{ {{phirad:4}} } \approx {{fs:3}}\,\text{Hz}$$
 
-  That's about ${{fs:2}}$ Hz against a crossover of only ${{wc}}/2\pi$ Hz, so here it's the phase rule, not the bandwidth rule, that sets the rate.
+  The crossover is at only ${{wc}}/(2\pi) = {{fc:2}}\,\text{Hz}$, and 10 to 20 times that is less than this rate, so here it's the phase rule, not the bandwidth rule, that decides.
 ```
 
 :::recap
@@ -367,5 +371,5 @@ solution: |
 - Sampling costs a phase of $\omega_c(T/2 + T_c)$ at crossover, which has to be budgeted like any other delay.
 - Controllers are discretized by substituting for $s$: forward or backward Euler, or Tustin, $s \to \frac{2}{T}\frac{z-1}{z+1}$, which preserves stability.
 - A discrete system is stable when every pole has $|z| < 1$; the map $z = e^{sT}$ takes the left half-plane inside the unit circle.
-- Sample at 10 to 20 times the closed-loop bandwidth and check the phase budget. Real flight loops run at hundreds of hertz.
+- Sample at 10 to 20 times the closed-loop bandwidth and check the phase budget. Attitude loops on small vehicles run at hundreds of hertz.
 :::

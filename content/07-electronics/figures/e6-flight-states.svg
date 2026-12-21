@@ -11,7 +11,7 @@
   <line x1="111.2" y1="81.0" x2="111.2" y2="118" class="faint dot"/>
   <text x="111.2" y="132" text-anchor="middle" class="t2">accel &gt; 3 g</text>
   <text x="111.2" y="146" text-anchor="middle" class="t2">for 0.1 s</text>
-  <text x="111.2" y="160" text-anchor="middle" class="t2">and baro rising</text>
+  <text x="111.2" y="160" text-anchor="middle" class="t2">and altitude rising</text>
   <rect x="124.4" y="46" width="88" height="58" rx="4" class="tone1 ink"/>
   <text x="168.4" y="65" text-anchor="middle" class="strong">BOOST</text>
   <text x="168.4" y="81" text-anchor="middle">control on</text>
@@ -26,7 +26,7 @@
   <text x="282.8" y="95" text-anchor="middle">watch baro</text>
   <line x1="328.8" y1="75.0" x2="351.2" y2="75.0" class="ink" marker-end="url(#e6-arr)"/>
   <line x1="340.0" y1="81.0" x2="340.0" y2="118" class="faint dot"/>
-  <text x="340.0" y="132" text-anchor="middle" class="t2">baro falling 0.5 s</text>
+  <text x="340.0" y="132" text-anchor="middle" class="t2">altitude falling 0.5 s</text>
   <text x="340.0" y="146" text-anchor="middle" class="t2">and speed ≈ 0</text>
   <text x="340.0" y="160" text-anchor="middle" class="t2">or timer</text>
   <rect x="353.2" y="46" width="88" height="58" rx="4" class="tone1 ink"/>
@@ -47,6 +47,6 @@
   <text x="626.0" y="65" text-anchor="middle" class="strong">LANDED</text>
   <text x="626.0" y="81" text-anchor="middle">beacon</text>
   <text x="626.0" y="95" text-anchor="middle">save log</text>
-  <text x="340" y="184" text-anchor="middle" class="quiet">Transitions only go forward. Each guard combines independent evidence,</text>
-  <text x="340" y="200" text-anchor="middle" class="quiet">must persist, and has a timer as a backup.</text>
+  <text x="340" y="184" text-anchor="middle" class="quiet">Transitions only go forward. The two that matter most, liftoff and apogee,</text>
+  <text x="340" y="200" text-anchor="middle" class="quiet">each need two independent pieces of evidence, held for some time.</text>
 </svg>

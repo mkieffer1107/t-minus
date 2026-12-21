@@ -27,7 +27,7 @@ notes: "Notation fixed for the rest of the part: plant G(s), controller C(s), lo
   design the Bode figure uses). Reuses figures/feedback-block-diagram.svg; no widget."
 ---
 
-Follow one command around the pitch loop of the test rocket, the small single-engine vehicle that takes off and lands vertically, which we fly all through the control lessons. The flight computer asks for a gimbal angle. The actuator that swings the engine is a first-order lag, so the engine gets there, but a few tens of milliseconds late. The tilted thrust gives the vehicle an angular acceleration, which integrates once into a pitch rate and again into a pitch angle. A gyro measures the pitch and hands it back to the computer, which compares it with the pitch it wanted and asks for a new gimbal angle, and round it goes.
+Follow one command around the pitch loop of the test rocket, the small single-engine vehicle that takes off and lands vertically, which we fly all through the control lessons. The flight computer asks for a gimbal angle. The actuator that swings the engine is a first-order lag, so the engine gets there, but a few tens of milliseconds late. The tilted thrust gives the vehicle an angular acceleration, which integrates once into a pitch rate and again into a pitch angle. A gyro measures the pitch and hands it back to the computer, which compares it with the pitch it wanted and asks for a new gimbal angle, and around it goes.
 
 The actuator and the rocket are each a [[differential-equation|differential equation]], the controller may well be one too, and they're joined in a ring, so whatever comes out at the end goes straight back in at the start. In [the feedback lesson](lesson:feedback) we untangled a ring like this by putting the controller into the plant's differential equation and solving. That took a paragraph for one first-order plant, and the actuator and the rocket together are already third order. The [Laplace transform](lesson:laplace-transform) has shown us a better way, where each box becomes a fraction in $s$. Closing a ring takes one more line of algebra, and then the whole pitch loop is a single fraction.
 
@@ -55,7 +55,7 @@ $$\ddot\theta = \frac{F\,l_{cg}}{I}\,\delta = \mu_c\,\delta$$
 
 The constant $\mu_c = Fl_{cg}/I$ is called the control effectiveness. It's the angular acceleration per radian of gimbal, and newton-meters over kilogram-meters squared leave it in $\text{s}^{-2}$. The test rocket at full thrust has 30 kN acting on a lever arm of 3.0 m, against a pitch moment of inertia of about 9,000 kg·m², so $\mu_c = 30{,}000 \times 3.0 / 9{,}000 = 10\,\text{s}^{-2}$.
 
-The actuator's time constant comes from how fast it can follow. A first-order lag keeps up with an input that swings back and forth up to an angular frequency of about $1/\tau_a$, and falls behind above it. The test rocket's actuator has a bandwidth of about 10 Hz, which is $2\pi \times 10 \approx 63$ radians per second, so $\tau_a \approx 1/(2\pi \times 10) \approx 16\,\text{ms}$.
+The actuator's time constant comes from how fast it can follow. A first-order lag keeps up with an input that swings back and forth up to an angular frequency of about $1/\tau_a$, and falls behind above it. The test rocket's actuator has a bandwidth of about 10 Hz, which is $2\pi \times 10 \approx 63$ radians per second, so $\tau_a \approx 1/(2\pi \times 10) \approx 0.016\,\text{s}$, or 16 ms.
 
 Each box also has one number for its steady behavior. Hold the input constant and wait until everything settles. Then every derivative is zero, and since each derivative became a factor of $s$, that's the same as putting $s = 0$. The steady output per unit of constant input is just $G(0)$, the box's [[dc-gain]] (the name comes from electronics, where a steady signal is direct current). The actuator's DC gain is 1: hold a command and the engine ends up exactly where it was told. The spring's is $1/k$, because a steady force $F$ stretches it by $F/k$.
 
@@ -132,7 +132,7 @@ Both have one plus the loop gain underneath. On top is the path from the request
 
 Those two rules, boxes in series multiply and a loop closes into $L/(1 + L)$, are all it takes to bring the pitch loop from the opening down to one fraction.
 
-::figure[The pitch loop reduced in two steps. The three boxes in series multiply into the loop gain $L$, and closing the loop around $L$ leaves one fraction from request to output.]{src="figures/transfer-functions-reduction.svg" alt="Three rows show the test rocket's pitch loop being reduced. Row 1: the setpoint enters a summing junction, then three boxes in series, the PD controller K_p plus K_d s, the actuator 1 over (tau_a s plus 1), and the rocket mu_c over s squared, with the output fed back to the junction and subtracted. Row 2: the three boxes have been multiplied into one box, the loop gain L of s, still inside the feedback loop. Row 3: the loop has been closed, leaving a single box L over (1 plus L) from setpoint to output."}
+::figure[The pitch loop reduced in two steps. The three boxes in series multiply into the loop gain $L$, and closing the loop around $L$ leaves one fraction from request to output.]{src="figures/transfer-functions-reduction.svg" alt="Three rows show the test rocket's pitch loop being reduced. Row 1: the setpoint enters a summing junction, then three boxes in series: the PD controller, the proportional gain plus the derivative gain times s; the actuator, 1 over the sum of its time constant times s and 1; and the rocket, the control effectiveness over s squared. The output is fed back to the junction and subtracted. Row 2: the three boxes have been multiplied into one box, the loop gain L of s, still inside the feedback loop. Row 3: the loop has been closed, leaving a single box, L over 1 plus L, from setpoint to output."}
 
 :::key[The closed loop]
 $$T(s) = \frac{Y}{R} = \frac{L}{1 + L}, \qquad S(s) = \frac{E}{R} = \frac{1}{1 + L}, \qquad L = CG$$
@@ -208,7 +208,7 @@ $$s = \frac{-4.2 \pm \sqrt{4.2^2 - 4 \times 9}}{2} = -2.1 \pm j\,\frac{\sqrt{18.
 
 So a pitch disturbance dies away as $e^{-2.1t}$ while it swings at 2.14 rad/s.
 
-The DC gain is $T(0) = 9/9 = 1$. A constant pitch command is followed exactly, which is not what the car did, and the last section shows why.
+The DC gain is $T(0) = 9/9 = 1$. A constant pitch command is followed exactly, which is not what the car did, and the next section shows why.
 
 The numerator has a [[zero]], at $s = -9/4.2 \approx -2.1$. It comes from the controller's $K_d s + K_p$, and because it sits so close to the poles it adds a good deal of overshoot: a unit step overshoots by about 21%, against the 5% that $\zeta = 0.7$ alone would give.
 
@@ -239,7 +239,7 @@ solution: |
 
   $$s^2 + \mu_c K_d\, s + \mu_c K_p = 0$$
 
-  Now match it to the standard form $s^2 + 2\zeta\omega_n s + \omega_n^2$, one coefficient at a time. The constant terms give $\omega_n^2 = \mu_c K_p = {{muc}} \times {{Kp:3}}$, so $\omega_n = {{wnchk:3}}\,\text{rad/s}$. The terms in $s$ give $2\zeta\omega_n = \mu_c K_d = {{muc}} \times {{Kd:3}}$, and dividing by $2\omega_n$,
+  Now match it to the standard form $s^2 + 2\zeta\omega_n s + \omega_n^2$, one coefficient at a time. The constant terms give $\omega_n^2 = \mu_c K_p = {{muc}} \times {{Kp:3}}$, so $\omega_n = {{wnchk:2}}\,\text{rad/s}$. The terms in $s$ give $2\zeta\omega_n = \mu_c K_d = {{muc}} \times {{Kd:3}}$, and dividing by $2\omega_n$,
 
   $$\zeta = \frac{\mu_c K_d}{2\omega_n} = {{zeta:2}}$$
 ```
@@ -303,9 +303,9 @@ hints:
 solution: |
   The error is $E = R/(1 + L)$ with $R = 1/s$, and the loop is stable, so the final value theorem applies and gives $e_\infty = 1/(1 + L(0))$. All we need is the loop's DC gain, which means putting $s = 0$:
 
-  $$L(0) = \frac{ {{K}} \times {{z}} }{ {{p1}} \times {{p2}} } = {{L0:3}}$$
+  $$L(0) = \frac{ {{K}} \times {{z}} }{ {{p1}} \times {{p2}} } = {{L0}}$$
 
-  $$e_\infty = \frac{1}{1 + {{L0:3}}} = {{ess:3}} \approx {{pct:3}}\,\%$$
+  $$e_\infty = \frac{1}{1 + {{L0}} } \approx {{ess:3}} = {{pct:3}}\,\%$$
 
   The loop has no integrator, so $L(0)$ is finite and some error is left. Integral action would remove it.
 ```

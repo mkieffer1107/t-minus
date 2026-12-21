@@ -28,7 +28,7 @@ notes: "N = k T B (−228.6 dBW/K/Hz). C = B log2(1 + S/N). In the power-limited
   SNR with the two regimes shaded."
 ---
 
-Voyager 1 is more than 160 times as far from us as the Sun is, and it's still sending data home. Its transmitter puts out roughly 23 W, and what reaches a dish on the Earth is extraordinarily faint. The ground decodes it anyway, at a rate of the order of a hundred bits per second.
+Voyager 1 is more than 160 times as far from us as the Sun is, and it's still sending data home. Its transmitter puts out roughly 23 W, and what reaches a dish on the Earth is extraordinarily faint. The ground decodes it anyway, at a hundred or two bits per second.
 
 Whether a link like that can work at all comes down to two things. One is how much noise the receiver has to dig the signal out of, and thermodynamics gives a simple answer to that. The other is the best rate anyone could get with that much noise and that much signal, and Shannon's best-known result answers it. His answer has a feature I wouldn't have guessed: beyond a certain point, giving a link more bandwidth hardly helps it at all.
 
@@ -46,7 +46,7 @@ joules every second. I'll admit that's quick, and it takes some faith to apply e
 
 $$N = k\,T\,B$$
 
-where $k = 1.380649\times10^{-23}\,\text{J/K}$ is Boltzmann's constant, $T$ is the temperature in kelvin and $B$ the bandwidth in hertz.
+where $k = 1.380649\times10^{-23}\,\text{J/K}$ is Boltzmann's constant (the $k_B$ of the earlier parts; link engineers drop the subscript), $T$ is the temperature in kelvin and $B$ the bandwidth in hertz.
 
 That counting is classical, and it holds only while the energy of one photon, $hf$, is small beside $kT$. At radio frequencies it is: at 8.4 GHz, a band deep-space probes use, $hf/k$ comes to only 0.4 K, far colder than any receiver. For light it fails completely, and [the optical lessons](lesson:optical-comms) count photons instead.
 
@@ -99,7 +99,7 @@ hint: You can work in watts and convert at the end, or stay in decibels and add,
 solution: |
   Multiply it out in watts first, with Boltzmann's constant, the temperature and the bandwidth:
 
-  $$N = kTB = (1.38\times10^{-23})({{T}})({{B}}) = {{N:3}}\,\text{W}$$
+  $$N = kTB = (1.3806\times10^{-23})({{T}})({{B}}) = {{N:3}}\,\text{W}$$
 
   Then convert to decibels relative to a watt:
 
@@ -156,16 +156,16 @@ That's a bound from above, because we can't pack in more messages than the volum
 
 Say the [[shannon-hartley-theorem|Shannon–Hartley theorem]], $C = B\log_2(1+S/N)$, back in words: the capacity is the bandwidth times a *logarithm* of the [[signal-to-noise-ratio]]. It grows **linearly with bandwidth** but only **logarithmically with power**. At high SNR, where the 1 inside the logarithm hardly matters, doubling the power ($+3\,\text{dB}$) adds $\log_2 2 = 1$ to the logarithm, which buys one more bit per second for each hertz of bandwidth, and no more. Doubling the bandwidth at a fixed $S/N$ doubles the capacity, but keeping $S/N$ fixed while widening the band is harder than it sounds.
 
-Dividing out the bandwidth leaves the capacity per hertz, $\eta = C/B = \log_2(1+S/N)$, called the [[spectral-efficiency]] and measured in bit/s/Hz. Two values make good landmarks. At 0 dB, where the signal and noise are equally strong, $\eta = \log_2 2 = 1$ bit/s/Hz. At 30 dB, where the signal is a thousand times stronger ($S/N = 1000$), $\eta \approx 10$. A thousand times the power has bought ten times the rate. None of this says what to send to reach these rates. That takes a modulation, which is the next lesson, and error-correcting codes, which come [later in this part](lesson:error-correction).
+Dividing out the bandwidth leaves the capacity per hertz, $\eta = C/B = \log_2(1+S/N)$, called the [[spectral-efficiency]] and measured in bit/s/Hz. Two values make good landmarks. At 0 dB, where the signal and noise are equally strong, $\eta = \log_2 2 = 1$ bit/s/Hz. At 30 dB, where the signal is a thousand times stronger ($S/N = 1{,}000$), $\eta \approx 10$. A thousand times the power has bought ten times the rate. None of this says what to send to reach these rates. That takes a modulation, which is the next lesson, and error-correcting codes, which come [later in this part](lesson:error-correction).
 
 :::think
-A link has $S/N = 1$ (0 dB) in a bandwidth of 1 MHz, so its capacity is $10^6\log_2 2 = 1.00\,\text{Mbit/s}$. You may double *either* the bandwidth or the signal power. Which gives the larger capacity? Guess first, then work it out.
+A link has $S/N = 1$ (0 dB) in a bandwidth of 1 MHz, so its capacity is $(1\,\text{MHz})\log_2 2 = 1.00\,\text{Mbit/s}$. You may double *either* the bandwidth or the signal power. Which gives the larger capacity? Guess first, then work it out.
 
 ---
 
-Doubling the power takes $S/N$ to 2, and $C = 10^6\log_2 3 = 1.58\,\text{Mbit/s}$.
+Doubling the power takes $S/N$ to 2, and $C = (1\,\text{MHz})\log_2 3 = 1.58\,\text{Mbit/s}$.
 
-Doubling the bandwidth looks at least as good at first, since $C$ is proportional to $B$. But the noise power is $N = N_0B$ (that's $kTB$ again), so a 2 MHz receiver lets in twice as much noise, and the same signal now has $S/N = 0.5$. Then $C = 2\times10^6\log_2 1.5 = 1.17\,\text{Mbit/s}$. Here the power wins. The extra bandwidth brought extra noise in with it, and when the SNR is low that noise eats most of what the extra hertz had to offer.
+Doubling the bandwidth looks at least as good at first, since $C$ is proportional to $B$. But the noise power is $N = N_0B$ (that's $kTB$ again), so a 2 MHz receiver lets in twice as much noise, and the same signal now has $S/N = 0.5$. Then $C = (2\,\text{MHz})\log_2 1.5 = 1.17\,\text{Mbit/s}$. Here the power wins. The extra bandwidth brought extra noise in with it, and when the SNR is low that noise eats most of what the extra hertz had to offer.
 :::
 
 ```problem
@@ -189,11 +189,11 @@ hint: The formula wants $S/N$ as a plain ratio, not in decibels, so convert it f
 solution: |
   The SNR is given in decibels and the formula needs a plain ratio, so convert first:
 
-  $$\frac{S}{N} = 10^{ {{snr_db}}/10 } = {{snr:4}}$$
+  $$\frac{S}{N} = 10^{ {{snr_db}}/10 } = {{snr}}$$
 
   Now put it into the Shannon–Hartley theorem. With $B$ in MHz, the capacity comes out directly in Mbit/s:
 
-  $$C = B\log_2(1 + S/N) = {{B}}\times\log_2({{snr:4}} + 1) = {{C:4}}\,\text{Mbit/s}$$
+  $$C = B\log_2(1 + S/N) = {{B}}\times\log_2({{snr}} + 1) = {{C:3}}\,\text{Mbit/s}$$
 ```
 
 ```problem
@@ -209,22 +209,22 @@ prompt: |
 answer: dB
 unit: dB
 abs: 0.15
-hint: Turn $\eta = \log_2(1 + S/N)$ round to get the ratio, then convert that to dB.
+hint: Turn $\eta = \log_2(1 + S/N)$ around to get the ratio, then convert that to dB.
 solution: |
   The spectral efficiency is $\eta = \log_2(1 + S/N)$. Undo the logarithm by raising 2 to the power of each side, then take away the 1:
 
-  $$\frac{S}{N} = 2^{\eta} - 1 = 2^{ {{eta}} } - 1 = {{snr:4}}$$
+  $$\frac{S}{N} = 2^{\eta} - 1 = 2^{ {{eta}} } - 1 = {{snr}}$$
 
   In decibels that's
 
-  $$10\log_{10}({{snr:4}}) = {{dB:3}}\,\text{dB}$$
+  $$10\log_{10}({{snr}}) = {{dB:3}}\,\text{dB}$$
 
   At high rates, each additional bit/s/Hz costs about 3 dB more SNR, a doubling of the power.
 ```
 
 ## Two regimes
 
-The think block showed the trap in writing the capacity with $S/N$ in it: change the bandwidth and $S/N$ changes too. So let's pull the bandwidth out where we can see it. Write the noise as $N = N_0B$ and call the received signal power $P$. Then
+The question above about doubling the bandwidth showed the trap in writing the capacity with $S/N$ in it: change the bandwidth and $S/N$ changes too. So let's pull the bandwidth out where we can see it. Write the noise as $N = N_0B$ and call the received signal power $P$. Then
 
 $$C = B\log_2\!\left(1 + \frac{P}{N_0 B}\right)$$
 
@@ -236,7 +236,7 @@ When $P/N_0 B \ll 1$, the signal is buried under the noise in the band, and the 
 
 $$C = \frac{B}{\ln 2}\ln\!\left(1+\frac{P}{N_0B}\right) \;\longrightarrow\; \frac{B}{\ln 2}\,\frac{P}{N_0 B} = \frac{1}{\ln2}\,\frac{P}{N_0} \approx 1.443\,\frac{P}{N_0}$$
 
-Look at what happened to the bandwidth. It canceled. Widening the channel lets in exactly as much extra noise as the extra width could have used, and the capacity levels off at a ceiling of $1.443\,P/N_0$ that **no amount of bandwidth** can get past. The only way to raise the ceiling is more received power, and there the dependence is linear: double $P/N_0$ and the ceiling doubles.
+Look at what happened to the bandwidth. It canceled. Widening the channel lets in just enough extra noise to cancel what the extra width would have gained, and the capacity levels off at a ceiling of $1.443\,P/N_0$ that **no amount of bandwidth** can get past. The only way to raise the ceiling is to raise $P/N_0$, with more received power or a colder receiver, and there the dependence is linear: double $P/N_0$ and the ceiling doubles.
 
 ::widget{name="comms1-capacity"}
 
@@ -251,9 +251,9 @@ Go back to the receiver of the first example, with $T_{\text{sys}} = 50\,\text{K
 
 First $P/N_0$. In decibels a ratio is a difference, so $P/N_0 = -150 - (-211.6) = 61.6\,\text{dB-Hz}$, which is $1.45\times10^{6}\,\text{Hz}$. In a 1 MHz band the signal-to-noise ratio is that divided by the bandwidth, $S/N = 1.45\times10^{6}/10^{6} = 1.45$ (1.6 dB). That's close to the boundary between the regimes, and
 
-$$C = 10^6\log_2(1 + 1.45) = 1.29\,\text{Mbit/s}$$
+$$C = (1\,\text{MHz})\log_2(1 + 1.45) = 1.29\,\text{Mbit/s}$$
 
-With unlimited bandwidth the ceiling would be $1.443\times1.45\times10^{6} = 2.09\,\text{Mbit/s}$, so this channel already delivers 62% of it. What would ten times the spectrum buy? At 10 MHz, $S/N$ drops tenfold to 0.145, and the capacity rises only to about $1.95\,\text{Mbit/s}$: a gain of 50% for ten times the bandwidth. For a bigger step we have to raise $P/N_0$, and 3 dB more received power, a doubling, would double the ceiling.
+With unlimited bandwidth the ceiling would be $1.443\times1.45\times10^{6} = 2.09\times10^{6}\,\text{bit/s}$, or $2.09\,\text{Mbit/s}$, so this channel already delivers 62% of it. What would ten times the spectrum buy? At 10 MHz, $S/N$ drops tenfold to 0.145, and the capacity rises only to about $1.95\,\text{Mbit/s}$: a gain of 50% for ten times the bandwidth. For a bigger step we have to raise $P/N_0$, and 3 dB more received power, a doubling, would double the ceiling.
 :::
 
 ```problem
@@ -299,7 +299,7 @@ rubric:
   - More bandwidth admits proportionally more noise, which cancels the benefit
   - Capacity rises in proportion to received power, so the remedy is to raise $P/N_0$ (larger antennas, lower noise temperature, more transmit power, shorter distance, higher frequency, an optical link)
 solution: |
-  Start from the regime. A link is power-limited when $S/N \ll 1$ in its band, as a deep-space downlink is, and then the approximation $\ln(1+x)\approx x$ turns the Shannon–Hartley theorem into $C \approx 1.443\,P/N_0$, and the bandwidth has dropped out of it. The reason is that the noise is $N = N_0B$: widening the channel lets in more noise in exact proportion to the extra spectrum, so ten times the bandwidth gives about a tenth of the SNR, and the two cancel. Widening the band gains very little.
+  Start from the regime. A link is power-limited when $S/N \ll 1$ in its band, as a deep-space downlink is, and then the approximation $\ln(1+x)\approx x$ turns the Shannon–Hartley theorem into $C \approx 1.443\,P/N_0$, and the bandwidth has dropped out of it. The reason is that the noise is $N = N_0B$: widening the channel lets in more noise in exact proportion to the extra spectrum, so ten times the bandwidth gives a tenth of the SNR, and the two cancel. Widening the band gains very little.
 
   What helps is raising $P/N_0$, because in this regime the capacity is directly proportional to it. That means larger antennas at either end (more gain), a colder receiver (a lower $N_0$), more transmit power, a shorter distance, or a move to a higher frequency or to an optical link, where an aperture of a given size makes a much narrower beam.
 ```
@@ -325,11 +325,11 @@ hints:
 solution: |
   Whatever we do with the bandwidth, the most we can get is the power-limited ceiling, so what we need is $P/N_0$. Start with the noise density, from Boltzmann's constant in decibels and the temperature:
 
-  $N_0 = -228.6 + 10\log_{10}({{T}}) = {{N0:4}}\,\text{dBW/Hz}$.
+  $N_0 = -228.6 + 10\log_{10}({{T}}) = {{N0:5}}\,\text{dBW/Hz}$.
 
-  The ratio is a subtraction in decibels: $P/N_0 = {{P}} - ({{N0:4}}) = {{cn0:4}}\,\text{dB-Hz}$, that is, $10^{ {{cn0:4}}/10 }$ Hz.
+  The ratio is a subtraction in decibels: $P/N_0 = {{P}} - ({{N0:5}}) = {{cn0:4}}\,\text{dB-Hz}$, that is, $10^{ {{cn0:4}}/10 }$ Hz.
 
-  $$C_\infty = 1.443\,\frac{P}{N_0} = {{Cinf:4}}\,\text{bit/s}$$
+  $$C_\infty = 1.443\,\frac{P}{N_0} \approx {{Cinf:3}}\,\text{bit/s}$$
 
   That's an absolute ceiling, reached only by an ideal code at vanishing spectral efficiency. Real systems get a fraction of it, and keep a margin besides.
 ```
@@ -344,7 +344,7 @@ This ratio, [[eb-n0]], is the common measure in link design, and it's tied to th
 
 $$\frac{E_b}{N_0} = \frac{P}{N_0B}\cdot\frac{B}{R_b} = \frac{S/N}{\eta}$$
 
-Now we can ask how little energy per bit could possibly do. Run the link right at capacity, $R_b = C$. Then $\eta = C/B = \log_2(1+S/N)$, and raising 2 to the power of each side turns that round to $S/N = 2^\eta - 1$. Put that into $E_b/N_0 = (S/N)/\eta$:
+Now we can ask how little energy per bit could possibly do. Run the link right at capacity, $R_b = C$. Then $\eta = C/B = \log_2(1+S/N)$, and raising 2 to the power of each side turns that around to $S/N = 2^\eta - 1$. Put that into $E_b/N_0 = (S/N)/\eta$:
 
 $$\frac{E_b}{N_0}\bigg|_{\min} = \frac{2^{\eta} - 1}{\eta}$$
 
@@ -367,7 +367,7 @@ In decibels, $10\log_{10}0.693$ is
 
 $$-1.59\,\text{dB}$$
 
-This is the **[[shannon-limit]]**. Below $E_b/N_0 = -1.59\,\text{dB}$ no coding scheme can communicate reliably, at any rate and in any bandwidth. It's the power-limited ceiling of the last section again, written per bit: that ceiling said $R_b \le C_\infty = 1.443\,P/N_0 = P/(N_0\ln 2)$, and turned round that's $P/(N_0R_b) = E_b/N_0 \geq 0.693$. Modern codes (turbo and LDPC codes) operate within about a decibel of the limit for their code rate, which at low rates is close to this one, and that's how a probe with very little signal can still send its data home.
+This is the **[[shannon-limit]]**. Below $E_b/N_0 = -1.59\,\text{dB}$ no coding scheme can communicate reliably, at any rate and in any bandwidth. It's the power-limited ceiling of the last section again, written per bit: that ceiling said $R_b \le C_\infty = 1.443\,P/N_0 = P/(N_0\ln 2)$, and turned around that's $P/(N_0R_b) = E_b/N_0 \geq 0.693$. Modern codes (turbo and LDPC codes) operate within about a decibel of the limit for their code rate, which at low rates is close to this one, and that's how a probe with very little signal can still send its data home.
 
 ```problem
 id: ebn0-from-cn0
@@ -389,9 +389,9 @@ unit: dB
 abs: 0.15
 hint: $E_b/N_0 = (P/N_0)/R_b$, and dividing becomes subtracting in decibels, so take $10\log_{10}R_b$ away from $P/N_0$ in dB-Hz.
 solution: |
-  Since $E_b/N_0 = (P/N_0)/R_b$, the division turns into a subtraction in decibels. The data rate in decibels is $10\log_{10}({{Rb}}) = {{lrb:3}}$, so
+  Since $E_b/N_0 = (P/N_0)/R_b$, the division turns into a subtraction in decibels. The data rate in decibels is $10\log_{10}({{Rb}}) = {{lrb}}$, so
 
-  $$\frac{E_b}{N_0} = {{cn0}} - 10\log_{10}({{Rb}}) = {{cn0}} - {{lrb:3}} = {{ebn0:3}}\,\text{dB}$$
+  $$\frac{E_b}{N_0} = {{cn0}} - 10\log_{10}({{Rb}}) = {{cn0}} - {{lrb}} = {{ebn0:3}}\,\text{dB}$$
 ```
 
 ```problem
@@ -410,7 +410,7 @@ abs: 0.1
 solution: |
   Put the spectral efficiency into the minimum we derived for a link running right at capacity, then convert to decibels:
 
-  $$\left.\frac{E_b}{N_0}\right|_{\min} = \frac{2^{\eta} - 1}{\eta} = \frac{2^{ {{eta}} } - 1}{ {{eta}} } = {{v:4}} \;\Rightarrow\; {{dB:3}}\,\text{dB}$$
+  $$\left.\frac{E_b}{N_0}\right|_{\min} = \frac{2^{\eta} - 1}{\eta} = \frac{2^{ {{eta}} } - 1}{ {{eta}} } = {{v}} \;\Rightarrow\; {{dB:.2f}}\,\text{dB}$$
 
   Even a perfect code needs this much energy per bit at this spectral efficiency. As $\eta\to0$ it falls toward $-1.59\,\text{dB}$.
 ```

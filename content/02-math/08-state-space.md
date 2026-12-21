@@ -73,7 +73,7 @@ derived:
   a22: -c / m
 prompts:
   - |
-    A mass of ${{m}}\,\text{kg}$ sits on a spring of stiffness ${{k}}\,\text{N/m}$ with a damper of ${{c}}\,\text{N s/m}$. With states $x_1 = x$ and $x_2 = \dot x$, the system matrix is $A = \begin{bmatrix} 0 & 1 \\ A_{21} & A_{22} \end{bmatrix}$. What is $A_{21}$?
+    A mass of ${{m}}\,\text{kg}$ sits on a spring of stiffness ${{k}}\,\text{N/m}$ with a damper of ${{c}}\,\text{N·s/m}$. With states $x_1 = x$ and $x_2 = \dot x$, the system matrix is $A = \begin{bmatrix} 0 & 1 \\ A_{21} & A_{22} \end{bmatrix}$. What is $A_{21}$?
   - |
     Put ${{m}}\,\ddot x + {{c}}\,\dot x + {{k}}\,x = F$ (SI units) into state-space form with $x_1 = x$ and $x_2 = \dot x$. What number goes in the bottom-left corner of $A$?
 answer: a21
@@ -113,7 +113,7 @@ The two first-order equations are $\dot\theta = \omega$, by definition, and $\do
 
 $$\frac{d}{dt}\begin{bmatrix}\theta \\ \omega\end{bmatrix} = \begin{bmatrix} 0 & 1 \\ 0 & 0\end{bmatrix}\begin{bmatrix}\theta \\ \omega\end{bmatrix} + \begin{bmatrix} 0 \\ F\ell/I \end{bmatrix}\delta$$
 
-Put in the test rocket's numbers at full thrust, $30\,\text{kN}$ on a lever arm of $3.0\,\text{m}$ with a moment of inertia of $9{,}000\,\text{kg\,m}^2$, and $F\ell/I = 30{,}000 \times 3.0 / 9{,}000 = 10\,\text{s}^{-2}$. One degree of gimbal gives a pitch acceleration of ten degrees per second squared.
+Put in the test rocket's numbers at full thrust, $30\,\text{kN}$ on a lever arm of $3.0\,\text{m}$ with a moment of inertia of $9{,}000\,\text{kg·m}^2$, and $F\ell/I = 30{,}000 \times 3.0 / 9{,}000 = 10\,\text{s}^{-2}$. One degree of gimbal gives a pitch acceleration of ten degrees per second squared.
 
 Now look at the bottom row of $A$. It's two zeros. There's no spring pulling the rocket back to vertical and no damper slowing its turning, so a tilted rocket left to itself stays tilted, and a turning one keeps turning. Whatever keeps it flying straight has to come in through $B$, and how to arrange that is the subject of [the Control part](lesson:feedback).
 :::
@@ -219,7 +219,7 @@ The "almost" is there because a start with nothing at all along the growing mode
 
 ## Stability from the trace and determinant
 
-For a 2×2 matrix we don't even need the eigenvalues themselves. Take a general one, $A = \begin{bmatrix} p & q \\ r & s \end{bmatrix}$, and expand $\det(A - \lambda I)$. It's $(p - \lambda)(s - \lambda) - qr$, and multiplying out gives $\lambda^2 - (p + s)\lambda + (ps - qr)$. The coefficient in the middle is the trace, the sum of the diagonal entries, and the constant is the determinant, so
+For a 2×2 matrix we don't even need the eigenvalues themselves. Take a general one, $A = \begin{bmatrix} p & q \\ r & s \end{bmatrix}$, and expand $\det(A - \lambda I)$. It's $(p - \lambda)(s - \lambda) - qr$, and multiplying out gives $\lambda^2 - (p + s)\lambda + (ps - qr)$. The $p + s$ in the middle is the trace, the sum of the diagonal entries, and the constant is the determinant, so
 
 $$\lambda^2 - (\operatorname{tr}A)\,\lambda + \det A = 0$$
 
@@ -282,6 +282,7 @@ derived:
   re: tr / 2
   im: sqrt(det - tr^2 / 4)
   period: 2 * pi / im
+  decay: -re
   tau: -1 / re
 prompt: |
   Two coupled states obey $\dot{\mathbf{x}} = A\mathbf{x}$ with
@@ -305,9 +306,9 @@ solution: |
 
   The imaginary part is the angular frequency of the oscillation, so the period is
 
-  $$T = \frac{2\pi}{ {{im}} } = {{period}}\,\text{s}$$
+  $$T = \frac{2\pi}{ {{im}} } \approx {{period:3}}\,\text{s}$$
 
-  The real part sets the envelope, $e^{ {{re}}\,t}$, which shrinks by a factor of $e$ every ${{tau:3}}\,\text{s}$.
+  The real part sets the envelope, which shrinks by a factor of $e$ every $1/{{decay}} = {{tau}}\,\text{s}$.
 ```
 
 ```problem
@@ -382,7 +383,7 @@ A point in the phase plane is a complete state, and the state settles the future
 A time plot shows only $x_1$. Two solutions can be at the same position at the same moment, but they get there with different velocities, so in the phase plane they're at different points. That's exactly why position alone isn't a state.
 :::
 
-The saddle is worth a closer look, because it's the portrait of every system that needs active control to stay put. Choose "Inverted" in the figure. One eigenvector is a stable direction and the other an unstable one. A state that starts exactly on the stable line slides into the origin, but any other state, however close to that line, is carried off in the end by the unstable mode. A pencil balanced on its tip has this portrait near upright, and so do [an inverted pendulum](lesson:nonlinear-linearization) and a [rocket without fins flying through air](lesson:rocket-stability).
+The saddle is worth a closer look, because it's the portrait of anything that tips over unless it's actively held up. Choose "Inverted" in the figure. One eigenvector is a stable direction and the other an unstable one. A state that starts exactly on the stable line slides into the origin, but any other state, however close to that line, is carried off in the end by the unstable mode. A pencil balanced on its tip has this portrait near upright, and so do [an inverted pendulum](lesson:nonlinear-linearization) and a [rocket without fins flying through air](lesson:rocket-stability).
 
 ```problem
 id: read-the-portrait
@@ -424,7 +425,7 @@ which is two equations in two unknowns, a small [[linear-system]] for $c_1$ and 
 
 The figure draws that split for the door closer we're about to work out. The two eigenvectors are two lines through the origin. To reach the starting state, go $c_1$ times $\mathbf{v}_1$ along the first line, then $c_2$ times $\mathbf{v}_2$ parallel to the second, which is the parallelogram rule for adding vectors. As time passes, each leg shrinks toward the origin by its own exponential, and the state is always the far corner of the parallelogram the two legs make.
 
-::figure[The starting state of the door closer, $(1, 0)$, split along the two eigenvectors: two times $\mathbf{v}_1$ plus minus one times $\mathbf{v}_2$. The leg along $\mathbf{v}_2$ shrinks as $e^{-2t}$, twice as fast as the leg along $\mathbf{v}_1$, so the actual path (dotted) bends round and finishes along the slow eigenvector.]{src="figures/state-space-mode-split.svg" alt="Phase plane with position across and velocity up. Two lines through the origin mark the eigenvector directions, v1 with slope minus one and v2 with slope minus two. From the origin an arrow runs along v1 to the point (2, minus 2), labeled 2 v1; from there an arrow parallel to v2 runs to the starting state (1, 0), labeled minus v2. A dotted curve leaves (1, 0), dips below the axis and approaches the origin along the v1 line. A smaller pair of legs drawn the same way ends on the curve at t = 0.5."}
+::figure[The starting state of the door closer, $(1, 0)$, split along the two eigenvectors as $2\mathbf{v}_1 - \mathbf{v}_2$. The leg along $\mathbf{v}_2$ shrinks as $e^{-2t}$, twice as fast as the leg along $\mathbf{v}_1$, so the actual path (dotted) bends around and finishes along the slow eigenvector.]{src="figures/state-space-mode-split.svg" alt="Phase plane with position across and velocity up. Two lines through the origin mark the eigenvector directions, v1 with slope minus one and v2 with slope minus two. From the origin an arrow runs along v1 to the point (2, minus 2), labeled 2 v1; from there an arrow parallel to v2 runs to the starting state (1, 0), labeled minus v2. A dotted curve leaves (1, 0), dips below the axis and approaches the origin along the v1 line. A smaller pair of legs drawn the same way ends on the curve at t = 0.5."}
 
 :::example[A door closer, solved by modes]
 An overdamped door closer obeys $\ddot x + 3\dot x + 2x = 0$, where $x$ is the angle the door is open. The door starts open at $x(0) = 1$ and at rest, $\dot x(0) = 0$. Find $x(t)$.
@@ -455,17 +456,17 @@ $$x(t) = 2e^{-t} - e^{-2t}$$
 
 Check it against the start: $x(0) = 2 - 1 = 1$, and differentiating, $\dot x(0) = -2 + 2 = 0$, as required.
 
-The fast mode, $e^{-2t}$, is gone within a couple of seconds. After that the state slides in along the slow eigenvector $\mathbf{v}_1$, and that's why, in the figure, the path bends round and finishes along one line. Every trajectory of a stable node ends up running along that same line.
+The fast mode, $e^{-2t}$, is gone within a couple of seconds. After that the state slides in along the slow eigenvector $\mathbf{v}_1$, and that's why, in the figure, the path bends around and finishes along one line. Every trajectory of a stable node comes in along its slow line like this, except for the few that start exactly on the fast one.
 :::
 
 Complex eigenvalues are handled the same way, with complex weights and complex eigenvectors, but we rarely need to do that arithmetic. A conjugate pair $a \pm jb$ always combines into the real $e^{at}(C_1\cos bt + C_2\sin bt)$, and we can fit $C_1$ and $C_2$ to the starting state directly, as in [the second-order lesson](lesson:second-order-odes).
 
 Two names belong to ideas we've now met. If you use the eigenvectors as your axes, the matrix $A$ becomes diagonal. That's [[diagonalization]], and it's the precise sense in which the modes are independent of each other: in those coordinates each equation contains only its own variable. The whole solution is also often written $\mathbf{x}(t) = e^{At}\mathbf{x}(0)$, where the matrix exponential $e^{At}$ is shorthand for the procedure we just followed: split the state into modes, multiply each by its own $e^{\lambda t}$, and add them up again. It comes back when [the Kalman filter](lesson:kalman-filter) predicts the state one time step ahead.
 
-Most real systems aren't linear, and most have no formula for their solution, so you might wonder how much of this survives. A good deal of it, and the next lessons show how. [Numerical integration](lesson:numerical-integration) takes the function "state in, rate of change out" and steps it forward a little at a time, which works whether the system is linear or not. And [linearization](lesson:nonlinear-linearization) turns a nonlinear system into an $A$ matrix near an operating point, so that everything in this lesson applies there again.
+Most real systems aren't linear, and most have no formula for their solution, so you might wonder how much of this survives. A good deal of it, and the next lessons show how. [Numerical integration](lesson:numerical-integration) takes the function "state in, rate of change out" and steps the state forward a little at a time, which works whether the system is linear or not. And [linearization](lesson:nonlinear-linearization) turns a nonlinear system into an $A$ matrix near an operating point, so that everything in this lesson applies there again.
 
 :::recap
-- Each derivative below the highest becomes a state, so an $n$-th order ODE becomes $n$ first-order equations, $\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}$.
+- The variable and its derivatives below the highest become the states, so an $n$-th order ODE becomes $n$ first-order equations, $\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}$.
 - The eigenvalues of $A$ are the characteristic roots. The real part gives the rate of decay or growth, and the imaginary part the frequency of oscillation.
 - The system is stable when every eigenvalue has a negative real part. For a 2×2 matrix that's the same as $\operatorname{tr}A < 0$ and $\det A > 0$.
 - A phase portrait shows all the trajectories at once, and its type (node, spiral, center or saddle) is set by the eigenvalues.
@@ -512,7 +513,7 @@ solution: |
 
   The position is the top component, and both eigenvectors have a 1 there, so at $t = {{t1}}\,\text{s}$
 
-  $$x = c_1e^{\lambda_1t} + c_2e^{\lambda_2t} = ({{c1}})({{e1}}) + ({{c2}})({{e2}}) = {{xt}}\,\text{cm}$$
+  $$x = c_1e^{\lambda_1t} + c_2e^{\lambda_2t} = ({{c1}})({{e1}}) + ({{c2}})({{e2}}) \approx {{xt:3}}\,\text{cm}$$
 
   Most of what's left is in the slow mode. The fast one has already shrunk to ${{e2:2}}$ of its starting size.
 ```

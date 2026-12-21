@@ -32,7 +32,7 @@ Two people at opposite ends of a long ocean cable are talking on a video call. T
 
 Now send the same call another way. Beam it up to a satellite 550 km overhead, pass it from satellite to satellite on lasers, and bring it back down near the other person. That path is longer than the straight line too, since it has to climb and then come down again, but every kilometer of it is vacuum, and the light goes at full speed. Over a long enough route the path through the sky beats the path under the sea, and we'll work out how long is long enough.
 
-That's one reason to build a network of thousands of low satellites, and building one is hard. Each satellite moves at 7.6 km/s and is over any one user for only a few minutes, and every user needs a beam pointed at them. The orbits these constellations fly are the ones from [the orbit zoo](lesson:orbit-zoo), and their radio links have to close the same [[link-budget|link budget]] as any other, worked out in [its own lesson](lesson:link-budget). A word of caution about the numbers. These systems keep changing, and their operators publish only part of what they do, so the figures here are approximate and as publicly described. Starlink, the largest of them, supplies several.
+That's one reason to build a network of thousands of low satellites, and building one is hard. Each satellite moves at 7.6 km/s and is over any one user for only a few minutes, and every user needs a beam pointed at them. The orbits these constellations fly are the ones from [the orbit zoo](lesson:orbit-zoo), and their radio links have to close the same [[link-budget|link budget]] as any other, worked out in [its own lesson](lesson:link-budget). A word of caution about the numbers. These systems keep changing, and their operators publish only part of what they do, so the figures here are approximate and as publicly described. Starlink, the largest of them, supplies several, among them the 550 km altitude of its first shell. (During 2026 SpaceX has been lowering those satellites to about 480 km. I'll keep to 550.)
 
 ## Three segments
 
@@ -64,7 +64,7 @@ How narrow can a beam be? Think first about what it ought to depend on. A bigger
 
 $$\theta \approx 70°\,\frac{\lambda}{D}$$
 
-Let's try it at 12 GHz, in the user band. The wavelength is $\lambda = c/f = (3\times10^8\,\text{m/s})/(12\times10^9\,\text{Hz}) = 2.5\,\text{cm}$, and an array about 1 m across gives $70° \times 0.025 = 1.75°$, which is $0.030\,\text{rad}$. Straight down, at nadir, the ground is 550 km away, and the spot is the angle in radians times that distance, $0.030\times550 = 17\,\text{km}$ across. Public descriptions put the cells at a few tens of kilometers, so we're at the same scale.
+Let's try it at 12 GHz, in the user band. The wavelength is $\lambda = c/f = (3\times10^8\,\text{m/s})/(12\times10^9\,\text{Hz}) = 2.5\,\text{cm}$, and an array about 1 m across gives $70° \times 0.025 = 1.75°$, which is $0.0305\,\text{rad}$. Straight down, at nadir, the ground is 550 km away, and the spot is the angle in radians times that distance, $0.0305\times550 = 17\,\text{km}$ across. Public descriptions put the cells at a few tens of kilometers, so we're at the same scale.
 
 Narrow beams make [[frequency-reuse]] possible, and that's where the capacity comes from. Two beams far enough apart can transmit on the same frequency without bothering each other, because by the time one beam's energy reaches the other's cell it has fallen away to almost nothing. Neighbors can't share a frequency, but cells a little farther apart can. So we cut the band into $K$ pieces and give each cell one of them, arranged so that no two neighbors match. $K$ is the reuse factor, the number of distinct channels in a cluster of cells. If $B$ is the whole band, each cell gets $B/K$ hertz of it, and yet the whole band is used again and again across the map.
 
@@ -102,18 +102,18 @@ unit: km
 hints:
   - Put the beamwidth in radians. Straight down, the spot's width is that angle times the altitude.
 solution: |
-  Start with the wavelength, $\lambda = c/f = {{lam:3}}\,\text{m}$. The beamwidth is $70\lambda/D$ degrees, and in radians that's $\theta = {{th:3}}\,\text{rad}$.
+  Start with the wavelength, $\lambda = c/f = {{lam:4}}\,\text{m}$. The beamwidth is $70\lambda/D$ degrees, and in radians that's $\theta \approx {{th:4}}\,\text{rad}$.
 
-  Straight down, the beam spreads over the angle times the distance to the ground, so the spot width is $\theta h = {{th:3}}\times{{h}}\,\text{km} = {{spot:3}}\,\text{km}$.
+  Straight down, the beam spreads over the angle times the distance to the ground, so the spot width is $\theta h = {{th:4}}\times{{h}}\,\text{km} \approx {{spot:3}}\,\text{km}$.
 
   Away from nadir the spot gets stretched along the ground, by roughly $1/\sin\varepsilon$ for a beam that arrives at an elevation $\varepsilon$, so the beams near the edge of coverage light larger ellipses.
 ```
 
 ## How much ground one satellite serves
 
-The satellites themselves don't stay put. A satellite at 550 km goes once round the Earth in 95.5 minutes, and a terminal can only use it while it's above some minimum [[elevation-angle|elevation angle]] $\varepsilon$, publicly around 25°, which keeps the signal off the long, low paths through the atmosphere near the horizon. How big a patch of ground can use one satellite? We can guess which way the answer goes before doing any geometry. A higher satellite sees more of the Earth, so the patch should grow with altitude, and a stricter mask should shrink it.
+The satellites themselves don't stay put. A satellite at 550 km goes once around the Earth in 95.5 minutes, and a terminal can only use it while it's above some minimum [[elevation-angle|elevation angle]] $\varepsilon$, publicly around 25°, which keeps the signal off the long, low paths through the atmosphere near the horizon. How big a patch of ground can use one satellite? We can guess which way the answer goes before doing any geometry. A higher satellite sees more of the Earth, so the patch should grow with altitude, and a stricter mask should shrink it.
 
-We met this triangle in [the orbit zoo](lesson:orbit-zoo), and I'll go through it again, because the numbers it gives run through the rest of the lesson. Its corners are the Earth's center $O$, a terminal $T$ at the very edge of the footprint, and the satellite $S$, as in the drawing below. We know two of the sides, $OT = R_E$ and $OS = R_E + h$. And we know one angle. At $T$ the line to the satellite rises $\varepsilon$ above the local horizon, and the horizon is perpendicular to the radius $OT$, so the angle inside the triangle at $T$ is $90° + \varepsilon$.
+We met the triangle that answers this in [the orbit zoo](lesson:orbit-zoo), and I'll go through it again, because the numbers it gives run through the rest of the lesson. The labels change a little: the user U is now a terminal $T$, the altitude $z$ is $h$ again (as everywhere outside the Orbits part), and the angle at the center, $\lambda$ there, gets a subscript, $\lambda_c$, so that it can't be confused with a wavelength. The corners are the Earth's center $O$, a terminal $T$ at the very edge of the footprint, and the satellite $S$, as in the drawing below. We know two of the sides, $OT = R_E$ and $OS = R_E + h$. And we know one angle. At $T$ the line to the satellite rises $\varepsilon$ above the local horizon, and the horizon is perpendicular to the radius $OT$, so the angle inside the triangle at $T$ is $90° + \varepsilon$.
 
 Two sides and the angle opposite one of them is exactly what the law of sines needs. It says that the sine of each angle, divided by the side opposite it, is the same at all three corners. The side $OT = R_E$ faces the angle at the satellite, which we'll call $\eta$ (the nadir angle, measured from straight down), and the side $OS = R_E + h$ faces the $90° + \varepsilon$ at the terminal. So, using $\sin(90° + \varepsilon) = \cos\varepsilon$,
 
@@ -127,7 +127,7 @@ Does it behave? Put $\varepsilon = 0$, so that the line of sight just grazes the
 
 The third side of the triangle, $TS$, is the slant range $d$ from the terminal to a satellite at the edge of coverage. The law of sines gives that too, from the side opposite $\lambda_c$: $d = R_E\sin\lambda_c/\sin\eta$. At 550 km and $25°$ it comes to about 1,120 km, roughly twice the altitude.
 
-::figure[The footprint triangle. The angle at the terminal is $90° + \varepsilon$. The law of sines gives the nadir angle $\eta$ at the satellite, and the angle left over at the Earth's center is the footprint half-angle $\lambda_c$.]{src="figures/satellite-networks-footprint.svg" alt="The geometry of one satellite's footprint. A triangle joins the Earth's center O, a terminal T at the edge of the footprint, and the satellite S above the center of the footprint. At T the line to the satellite rises at the elevation mask angle epsilon above the local horizon, so the angle of the triangle at T is 90 degrees plus epsilon. The angle at S is the nadir angle eta and the angle at O is the footprint half-angle lambda_c; they add to 180 degrees. The side TS is the slant range d. The footprint is the arc of ground between the two edges."}
+::figure[The footprint triangle. The angle at the terminal is $90° + \varepsilon$. The law of sines gives the nadir angle $\eta$ at the satellite, and the angle left over at the Earth's center is the footprint half-angle $\lambda_c$.]{src="figures/satellite-networks-footprint.svg" alt="The geometry of one satellite's footprint. A triangle joins the Earth's center O, a terminal T at the edge of the footprint, and the satellite S above the center of the footprint. At T the line to the satellite rises at the elevation mask angle epsilon above the local horizon, so the angle of the triangle at T is 90 degrees plus epsilon. The angle at S is the nadir angle eta and the angle at O is the footprint half-angle lambda c; the three add to 180 degrees. The side TS is the slant range d. The footprint is the arc of ground between the two edges."}
 
 ## Passes and handovers
 
@@ -138,7 +138,7 @@ A satellite at $h = 550\,\text{km}$ passes directly over a terminal whose minimu
 
 ---
 
-First the footprint's half-angle. The fraction inside the arccosine is $R_E\cos\varepsilon/(R_E+h) = 6371\times0.9063/6921 = 0.8343$, whose arccosine is $33.5°$, so $\lambda_c = 33.5° - 25° = 8.5°$. On the ground that's about 940 km on each side of the track.
+First the footprint's half-angle. The fraction inside the arccosine is $R_E\cos\varepsilon/(R_E+h) = 6{,}371\times0.9063/6{,}921 = 0.8343$, whose arccosine is $33.46°$, so $\lambda_c = 33.46° - 25° = 8.46°$. On the ground that's about 940 km on each side of the track.
 
 Going straight over, the satellite is usable from one edge of the footprint to the other, so it sweeps $2\lambda_c = 16.9°$ of its orbit. A whole orbit, $360°$, takes one [[orbital-period|period]],
 
@@ -167,26 +167,27 @@ derived:
   lc: acos(Re * cosd(eps) / (Re + h)) - rad(eps)
   T: 2 * pi * sqrt((Re + h) ^ 3 / mu)
   t: 2 * lc / (2 * pi) * T
+  lcd: deg(lc)
 prompt: |
-  A satellite in a circular orbit at ${{h}}\,\text{km}$ passes straight over a ground terminal that can only use it above ${{eps}}°$ elevation. For how many seconds can the terminal use it? Ignore the Earth's rotation, and use $R_E = 6371\,\text{km}$ and $\mu = 398{,}600\,\text{km}^3/\text{s}^2$.
+  A satellite in a circular orbit at ${{h}}\,\text{km}$ passes straight over a ground terminal that can only use it above ${{eps}}°$ elevation. For how many seconds can the terminal use it? Ignore the Earth's rotation, and use $R_E = 6{,}371\,\text{km}$ and $\mu = 398{,}600\,\text{km}^3/\text{s}^2$.
 answer: t
 unit: s
 tolerance: 0.03
 hints:
   - The footprint's half-angle at the Earth's center is $\lambda_c = \arccos\!\big(R_E\cos\varepsilon/(R_E+h)\big) - \varepsilon$.
-  - The satellite is usable while it sweeps $2\lambda_c$ of an orbit that takes one period $T$ to go all the way round.
+  - The satellite is usable while it sweeps $2\lambda_c$ of an orbit that takes one period $T$ to go all the way around.
 solution: |
   First the half-angle of the footprint, measured at the Earth's center:
 
-  $$\lambda_c = \arccos\!\left(\frac{6371\cos {{eps}}°}{6371+{{h}}}\right) - {{eps}}° = {{lc:3}}\ \text{rad}$$
+  $$\lambda_c = \arccos\!\left(\frac{6{,}371\cos {{eps}}°}{6{,}371+{{h}}}\right) - {{eps}}° = {{lcd:5}}° \approx {{lc:4}}\ \text{rad}$$
 
   Then the period of the orbit:
 
-  $$T = 2\pi\sqrt{\frac{(6371+{{h}})^3}{398600}} = {{T:4}}\,\text{s}$$
+  $$T = 2\pi\sqrt{\frac{(6{,}371+{{h}})^3}{398{,}600}} = {{T:4}}\,\text{s}$$
 
   The satellite is usable while it crosses the footprint from edge to edge, an angle $2\lambda_c$ out of the $2\pi$ of a whole orbit, so it's usable for that fraction of a period:
 
-  $$t = \frac{2\lambda_c}{2\pi}T = {{t:3}}\,\text{s}$$
+  $$t = \frac{2\lambda_c}{2\pi}T \approx {{t:3}}\,\text{s}$$
 
   Higher orbits and lower elevation masks give longer passes, but then each satellite has a bigger area to cover, and covers it more thinly.
 ```
@@ -240,7 +241,7 @@ hint: The signal travels $2h$ at the speed of light, $c = 299{,}792\,\text{km/s}
 solution: |
   The signal goes up $h$ and comes down $h$, all at the speed of light:
 
-  $$t = \frac{2h}{c} = \frac{2\times{{h}}}{299{,}792\,\text{km/s}} = {{t:3}}\,\text{ms}$$
+  $$t = \frac{2h}{c} = \frac{2\times{{h}}\,\text{km}}{299{,}792\,\text{km/s}} = {{t:3}}\,\text{ms}$$
 
   A request and its reply each make that crossing, so the round trip takes twice as long.
 ```
@@ -256,17 +257,17 @@ derived:
   tl: (d * (6371 + 550) / 6371 + 2 * 550) / 299792.458 * 1000
   diff: tf - tl
 prompt: |
-  Two cities are $d = {{d}}\,\text{km}$ apart along a great circle. The fiber route between them is ${{f:2}}$ times longer than that, and light in it travels at $0.67c$. A LEO constellation at $h = 550\,\text{km}$ carries the same traffic over laser links, straight up, along the shell and straight down, a path $d(R_E+h)/R_E + 2h$ long (take $R_E = 6371\,\text{km}$), at $c$. How many milliseconds sooner does the satellite route deliver the signal, one way?
+  Two cities are $d = {{d}}\,\text{km}$ apart along a great circle. The fiber route between them is ${{f}}$ times as long as that, and light in it travels at $0.67c$. A LEO constellation at $h = 550\,\text{km}$ carries the same traffic over laser links, straight up, along the shell and straight down, a path $d(R_E+h)/R_E + 2h$ long (take $R_E = 6{,}371\,\text{km}$), at $c$. How many milliseconds sooner does the satellite route deliver the signal, one way?
 answer: diff
 unit: ms
 hints:
   - Work out each latency on its own, then subtract.
 solution: |
-  Fiber: the path is ${{f:2}}$ times the great circle, at $0.67c$, so $t_f = \dfrac{ {{f:2}}\times{{d}} }{0.67\times299{,}792}\,\text{s} = {{tf:4}}\,\text{ms}$.
+  Fiber: the path is ${{f}}$ times the great circle, at $0.67c$, so $t_f = \dfrac{ {{f}}\times{{d}} }{0.67\times299{,}792}\,\text{s} \approx {{tf:4}}\,\text{ms}$.
 
-  Satellite: the path is ${{d}}\times(6921/6371) + 2\times550 = {{d}}\times1.0863 + 1100\,\text{km}$, all at $c$, giving $t_s = {{tl:4}}\,\text{ms}$.
+  Satellite: the path is ${{d}}\times(6{,}921/6{,}371) + 2\times550 = {{d}}\times1.08633 + 1{,}100\,\text{km}$, all at $c$, giving $t_s = {{tl:4}}\,\text{ms}$.
 
-  Difference: ${{tf:4}} - {{tl:4}} = {{diff:3}}\,\text{ms}$, and that's before any switching delays, which take some of it back.
+  Difference: ${{tf:4}} - {{tl:4}} \approx {{diff:3}}\,\text{ms}$, and that's before any switching delays, which take some of it back.
 ```
 
 All of this assumes delays of milliseconds. Go much farther and the assumption breaks. Mars is 3 to 22 light-minutes away, one way, depending on where the two planets are, and the ordinary internet protocols are built around prompt acknowledgments: send something, hear back that it arrived, send more. Waiting twenty minutes or more for every acknowledgment doesn't work. [[delay-tolerant-networking|Delay-tolerant networking]] gives up on the idea of a connection altogether. Data travels as *store-and-forward bundles*: each node holds what it has until the next link is available and then passes it on, and there's no end-to-end session at all. NASA's bundle protocol has been tested on the International Space Station and in deep space, and it's the natural interplanetary counterpart of the mesh of routers we've been building in orbit.
@@ -288,9 +289,9 @@ Suppose there are 2 GHz of downlink spectrum, an average spectral efficiency $\e
 
 A cell is a circle of radius 8.5 km, so its area is $\pi(8.5)^2 = 227\,\text{km}^2$, and
 
-$$\frac{C}{\text{area}} = \frac{3\times2\times10^{9}}{4\times227} = 6.6\,\text{Mbit/s per km}^2$$
+$$\frac{C}{\text{area}} = \frac{3\times2\times10^{9}\,\text{bit/s}}{4\times227\,\text{km}^2} = 6.6\,\text{Mbit/s per km}^2$$
 
-Per cell it's the same thing without dividing by the area, $3\times2\times10^{9}/4 = 1.5\,\text{Gbit/s}$. That sounds like a lot until you count who's sharing it. In the busy evening hours a cell can have a few hundred subscribers online, and 300 active users splitting 1.5 Gbit/s get 5 Mbit/s each.
+Per cell it's the same thing without dividing by the area, $3\times2\times10^{9}/4\,\text{bit/s} = 1.5\,\text{Gbit/s}$. That sounds like a lot until you count who's sharing it. In the busy evening hours a cell can have a few hundred subscribers online, and 300 active users splitting 1.5 Gbit/s get 5 Mbit/s each.
 
 Notice what isn't in $\eta B/(K A_\text{cell})$: the number of satellites overhead. The capacity per area is set by the spectrum and the cell size, however many satellites there are. Adding satellites helps in only two ways: (a) by putting more satellites in view of a cell, so that different ones can serve it on different channels or beams, and (b) by allowing smaller cells.
 :::
@@ -316,11 +317,11 @@ hints:
 solution: |
   The cell is a circle ${{dc}}$ km across, so its area is $\pi({{dc}}/2)^2 = {{A:4}}\,\text{km}^2$.
 
-  It gets $1/{{K}}$ of the spectrum, at ${{eta}}$ bits per second for every hertz, so it carries ${{eta}}\times{{B}}\times10^{9}/{{K}} = {{cell:4}}\,\text{Mbit/s}$.
+  It gets $1/{{K}}$ of the spectrum, at ${{eta}}$ bits per second for every hertz, so it carries ${{eta}}\times{{B}}\times10^{9}/{{K}}\,\text{bit/s} = {{cell}}\,\text{Mbit/s}$.
 
   Spread that over the cell's area:
 
-  $$\frac{C}{\text{area}} = \frac{ {{cell:4}} }{ {{A:4}} } = {{cap:3}}\,\text{Mbit/s per km}^2$$
+  $$\frac{C}{\text{area}} = \frac{ {{cell}} }{ {{A:4}} } \approx {{cap:3}}\,\text{Mbit/s per km}^2$$
 ```
 
 ```problem
@@ -345,7 +346,7 @@ solution: |
 
 Each factor in $\eta B/(K A_\text{cell})$ runs into a limit of its own long before we'd like it to. I'll take them roughly in order of importance.
 
-The spectrum $B$ comes first, because nobody can make more of it. It's regulated, it's shared with other services and with other constellations, and there's only so much to go round.
+The spectrum $B$ comes first, because nobody can make more of it. It's regulated, it's shared with other services and with other constellations, and there's only so much to go around.
 
 The spectral efficiency $\eta$ is capped by the signal-to-noise ratio and the interference, through Shannon's formula above. A better SNR lets the link use a higher-order [modulation](lesson:modulation), but rain, low elevation angles and neighboring beams all cost SNR. The reuse factor $K$ we've already met: how small it can go is set by how much neighboring beams leak into each other.
 
@@ -396,7 +397,7 @@ $$v_a = \sqrt{\mu\left(\frac{2}{r_a} - \frac{1}{a}\right)} = 7.445\,\text{km/s},
 
 The burn takes away the difference, $v_c - v_a = 144\,\text{m/s}$, about 2% of the orbital speed. It's small because we've hardly changed the orbit. All we asked for was to dip its far side into the air, and lowering the perigee by 500 km changes the semi-major axis by only 250 km out of nearly 7,000.
 
-Now the propellant. [The rocket equation](lesson:rocket-equation), $\Delta v = v_e\ln(m_0/m_f)$, turned around says what fraction of the starting mass is left after the burn, $m_f/m_0 = e^{-\Delta v/v_e}$, so the fraction burned is $1 - e^{-\Delta v/v_e}$. With an ion or Hall thruster at $I_{sp} \approx 1{,}500\,\text{s}$, the exhaust velocity is $v_e = I_{sp}\,g_0 = 14.7\,\text{km/s}$, and the propellant fraction is $1 - e^{-144/14{,}700} \approx 1\%$, about 8 kg for an 800 kg satellite.
+Now the propellant. [The rocket equation](lesson:rocket-equation), $\Delta v = v_e\ln(m_0/m_f)$, turned around says what fraction of the starting mass is left after the burn, $m_f/m_0 = e^{-\Delta v/v_e}$, so the fraction burned is $1 - e^{-\Delta v/v_e}$. With a Hall thruster at $I_{sp} \approx 1{,}500\,\text{s}$, the exhaust velocity is $v_e = I_{sp}\,g_0 = 14.7\,\text{km/s}$, and the propellant fraction is $1 - e^{-144/14{,}700} \approx 1\%$, about 8 kg for an 800 kg satellite.
 :::
 
 In practice an electric thruster can't deliver 144 m/s in one short burn. Its thrust is tiny, so the job takes weeks, and the orbit comes down as a slow spiral rather than with a single impulsive kick, which needs somewhat more $\Delta v$. So treat the impulsive figure as a lower bound. And all of it assumes the satellite still works at the end. One that dies first can't steer itself down at all, and is left to the slow drag we started with, which is why designing for reliability is part of operating responsibly.
@@ -419,7 +420,7 @@ derived:
   ve: Isp * 9.80665
   mp: m * (1 - exp(-dv / ve))
 prompt: |
-  A satellite of ${{m}}\,\text{kg}$ in a circular orbit at ${{alt}}\,\text{km}$ has to lower its perigee to $50\,\text{km}$ altitude with one impulsive burn at apogee. Its thruster has $I_{sp} = {{Isp}}\,\text{s}$. How many kilograms of propellant does the burn need? Use $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and $R_E = 6371\,\text{km}$.
+  A satellite of ${{m}}\,\text{kg}$ in a circular orbit at ${{alt}}\,\text{km}$ has to lower its perigee to $50\,\text{km}$ altitude with one impulsive burn at apogee. Its thruster has $I_{sp} = {{Isp}}\,\text{s}$. How many kilograms of propellant does the burn need? Use $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and $R_E = 6{,}371\,\text{km}$.
 answer: mp
 unit: kg
 tolerance: 0.04
@@ -427,13 +428,13 @@ hints:
   - Use vis-viva for the speed at apogee of the new ellipse, with $a = (r_a + r_p)/2$.
   - $\Delta v$ is the circular speed minus that speed. Then use $m_p = m(1 - e^{-\Delta v/v_e})$.
 solution: |
-  The new ellipse has its apogee where the satellite is now and its perigee 50 km up: $r_a = {{ra}}\,\text{km}$, $r_p = 6421\,\text{km}$, so $a = {{a:5}}\,\text{km}$.
+  The new ellipse has its apogee where the satellite is now and its perigee 50 km up: $r_a = {{ra}}\,\text{km}$, $r_p = 6{,}421\,\text{km}$, so $a = {{a}}\,\text{km}$.
 
-  The satellite is moving at the circular speed, $v_c = \sqrt{\mu/r_a} = {{vc:4}}\,\text{km/s}$, and at apogee the ellipse needs only $v_a = \sqrt{\mu(2/r_a - 1/a)} = {{va:4}}\,\text{km/s}$.
+  The satellite is moving at the circular speed, $v_c = \sqrt{\mu/r_a} = {{vc:5}}\,\text{km/s}$, and at apogee the ellipse needs only $v_a = \sqrt{\mu(2/r_a - 1/a)} = {{va:5}}\,\text{km/s}$.
 
-  The burn takes away the difference, $\Delta v = {{dv:3}}\,\text{m/s}$. With $v_e = {{ve:4}}\,\text{m/s}$, the rocket equation gives the propellant:
+  The burn takes away the difference, $\Delta v = {{dv:4}}\,\text{m/s}$. With $v_e = {{ve:5}}\,\text{m/s}$, the rocket equation gives the propellant:
 
-  $$m_p = m\left(1 - e^{-\Delta v/v_e}\right) = {{m}}\times\left(1 - e^{-{{dv:3}}/{{ve:4}}}\right) = {{mp:3}}\,\text{kg}$$
+  $$m_p = m\left(1 - e^{-\Delta v/v_e}\right) = {{m}}\times\left(1 - e^{-{{dv:4}}/{{ve:5}}}\right) \approx {{mp:3}}\,\text{kg}$$
 
   That's about one percent of the satellite's mass or less, a small price for leaving the orbit clear.
 ```

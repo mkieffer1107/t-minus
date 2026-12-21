@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200">
-  <title>A block diagram. Payload plus engines, m_L plus b, enter a summing point, pass through a block multiplying by R minus 1, and come out as the propellant m_p. A branch of the propellant passes through a block multiplying by a, giving the structure a m_p, which is fed back into the summing point. A note says each pass around the loop multiplies by a times R minus 1; in the reference upper stage R minus 1 is 4.43, a is 0.041 and the loop gain is 0.18.</title>
+  <title>A block diagram. The payload plus the engines enter a summing point, pass through a block multiplying by R minus 1, and come out as the propellant. A branch of the propellant passes through a block multiplying by a, giving the structure, a times the propellant, which is fed back into the summing point. A note says each pass around the loop multiplies by a times R minus 1; in the reference upper stage R minus 1 is 4.43, a is 0.041 and the loop gain is 0.18.</title>
   <defs>
     <marker id="cl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
   </defs>

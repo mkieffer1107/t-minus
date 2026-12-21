@@ -39,14 +39,14 @@ For radio there's a form of this worth carrying in your head. A gigahertz is $10
 
 Of the two numbers, the wavelength is the one to watch, because it sets the scale of everything geometric in a link: how big an antenna has to be, how wide a beam it makes, how far the wave bends around something in its way.
 
-Quantum mechanics adds one more fact. The energy doesn't arrive smoothly; it comes in photons, each carrying $E = hf$. At $8.4\,\text{GHz}$, the frequency deep-space probes transmit on, that's $(6.626\times10^{-34}\,\text{J·s})(8.4\times10^{9}\,\text{Hz}) = 5.6\times10^{-24}\,\text{J}$ per photon. At $1550\,\text{nm}$, the wavelength of the laser links we'll meet later, a photon carries $1.28\times10^{-19}\,\text{J}$, which is 0.80 eV.
+Quantum mechanics adds one more fact. The energy doesn't arrive smoothly; it comes in photons, each carrying $E = hf$. At $8.4\,\text{GHz}$, the frequency deep-space probes transmit on, that's $(6.626\times10^{-34}\,\text{J·s})(8.4\times10^{9}\,\text{Hz}) = 5.6\times10^{-24}\,\text{J}$ per photon. At $1{,}550\,\text{nm}$, the wavelength of the laser links we'll meet later, a photon carries $1.28\times10^{-19}\,\text{J}$, which is 0.80 eV.
 
 :::think
-How many times more energy does a 1550 nm photon carry than an 8.4 GHz photon? Why might that ratio decide how we count what a receiver hears?
+How many times more energy does a 1,550 nm photon carry than an 8.4 GHz photon? Why might that ratio decide how we count what a receiver hears?
 
 ---
 
-Photon energy is proportional to frequency, so the ratio of the energies is just the ratio of the frequencies. The laser's frequency is $c/\lambda = 2.998\times10^{8}/1.55\times10^{-6} = 193.4\,\text{THz}$, against $8.4\,\text{GHz}$ for the radio, a ratio of about $2.3\times10^{4}$.
+Photon energy is proportional to frequency, so the ratio of the energies is just the ratio of the frequencies. The laser's frequency is $c/\lambda = 2.998\times10^{8}/(1.55\times10^{-6}) = 1.934\times10^{14}\,\text{Hz} = 193.4\,\text{THz}$, against $8.4\,\text{GHz}$ for the radio, a ratio of about $2.3\times10^{4}$.
 
 That changes how you should think about the signal. At radio frequencies even a modest signal delivers an enormous number of photons every second, so many that nobody thinks of them one at a time, and it behaves as a smooth classical wave with Gaussian noise added. At optical frequencies each photon is a noticeable lump of energy, and a faint signal is a trickle of individual photons that the receiver counts one by one. That's why the optical-communications lessons measure a signal in photons per bit.
 :::
@@ -63,17 +63,17 @@ That's exactly the property a spacecraft wants. Its orientation relative to a gr
 
 ## The bands and their uses
 
-Engineers rarely say "8.4 GHz". They say "X-band". The radio spectrum is divided into named [[frequency-band|bands]], and the letters are a historical convention that the IEEE later wrote into a standard. They don't even run in alphabetical order, so they just have to be learned. The limits below are approximate, and you'll see slightly different ones quoted.
+Engineers rarely say "8.4 GHz". They say "X-band". The radio spectrum is divided into named [[frequency-band|bands]], and the letters are a historical convention that the IEEE later wrote into a standard. They don't even run in alphabetical order, so they just have to be learned. The limits below are the IEEE ones, and you'll see slightly different ones quoted. Radio services also keep a band's letter for allocations that stray a little past its limits: the deep-space X-band uplink sits near 7.2 GHz, and satellite TV and Starlink terminals receive their Ku-band from 10.7 GHz up.
 
 | Band | Frequency | Wavelength | Typical space use |
 |:--|:--|:--|:--|
-| L | 1–2 GHz | 15–30 cm | GNSS (GPS L1 at 1.575 GHz), mobile satellite phones |
+| L | 1–2 GHz | 15–30 cm | [GNSS](term:gnss) (GPS L1 at 1.575 GHz), mobile satellite phones |
 | S | 2–4 GHz | 7.5–15 cm | Launch-vehicle and small-satellite telemetry and command, near-Earth links |
-| C | 4–8 GHz | 3.75–7.5 cm | Older geostationary communications, weather-tolerant trunks |
+| C | 4–8 GHz | 3.75–7.5 cm | Older geostationary communications, links that must work through heavy rain |
 | X | 8–12 GHz | 2.5–3.75 cm | Deep space (downlink near 8.4 GHz, uplink near 7.2 GHz), Earth observation |
 | Ku | 12–18 GHz | 1.7–2.5 cm | Satellite TV and broadband; Starlink user terminals |
-| Ka | 27–40 GHz | 0.75–1.1 cm | High-throughput satellites, gateways, deep space (near 32 GHz) |
-| Optical | about 193 THz (1550 nm) | 1.55 µm | Laser links between satellites and, increasingly, to the ground |
+| Ka | 27–40 GHz | 0.75–1.1 cm | High-throughput satellites and their [gateways](term:gateway-station), deep space (near 32 GHz) |
+| Optical | about 193 THz (1,550 nm) | 1.55 µm | Laser links between satellites and, increasingly, to the ground |
 
 So how does a mission choose one? It's a trade among four things: how much spectrum is available, which is roughly a fixed fraction of the carrier frequency; how big an antenna has to be for a given beam; how much the atmosphere and rain absorb; and who else is already using the band.
 
@@ -81,13 +81,13 @@ The first three move with frequency, so read the table as a slope. Going up in f
 
 Against all that, two things get worse. Rain and cloud absorb more as the frequency rises. And the narrow beam that put the power where you wanted it now has to be pointed more accurately, or it misses.
 
-Those costs are why the low bands are still in use. GPS sits at L-band because a handheld receiver needs a wide-angle antenna and a signal that rain barely touches, and its navigation message needs only a few tens of bit/s, so it has no use for a lot of spectrum. Rockets, and the small satellites called cubesats, use S-band for commands because a small antenna with a wide beam still receives the ground station while the vehicle is tumbling.
+Those costs are why the low bands are still in use. GPS sits at L-band because a handheld receiver needs a wide-angle antenna and a signal that rain barely touches, and its navigation message needs only a few tens of bit/s, so it doesn't miss the extra spectrum of the higher bands. Rockets, and the small satellites called cubesats, use S-band for telemetry and commands because a small antenna with a wide beam still reaches the ground station while the vehicle is tumbling.
 
 :::rule[The atmospheric window]
-The atmosphere is nearly transparent to radio from roughly 1 GHz to about 10 GHz. The quiet region is somewhat wider than that, but this is the range you can count on for a ground link in any weather. Above it, the trouble comes in specific places. Water vapor absorbs strongly near 22 GHz, rain attenuation grows quickly above about 10 GHz, and oxygen absorbs strongly around 60 GHz. That last one has a use: a 60 GHz crosslink between satellites can't be heard from the ground. Light in the near infrared gets through a clear sky but is blocked by cloud, so optical ground stations are put at dry sites with clear skies. Because of this [[atmospheric-window]], the ground end of every link comes with two choices, a band and a site.
+The atmosphere is nearly transparent to radio from roughly 1 GHz to about 10 GHz. The quiet region is somewhat wider than that, but this is the range you can count on for a ground link in any weather. Above it, the trouble comes in specific places. Water vapor has an absorption line near 22 GHz, rain attenuation grows quickly above about 10 GHz, and oxygen absorbs strongly around 60 GHz. That last one has a use: a 60 GHz crosslink between satellites can't be heard from the ground. Light in the near infrared gets through a clear sky but is blocked by cloud, so optical ground stations are put at dry sites with clear skies. Because of this [[atmospheric-window]], the ground end of every link comes with two choices, a band and a site.
 :::
 
-The laser links use 1550 nm for a reason that has nothing to do with space. It's the wavelength of telecommunications fiber, so high-quality lasers, modulators and optical amplifiers for it are inexpensive and mature, and at modest powers it's relatively safe for the eye. The short wavelength pays off in the beam: by the same wavelength-over-diameter rule, even an aperture a few centimeters across makes a beam only tens of microradians wide ($1.55\,\mu\text{m}/4\,\text{cm} \approx 40\,\mu\text{rad}$). We come back to lasers in [optical comms](lesson:optical-comms), later in this part.
+The laser links use 1,550 nm for a reason that has nothing to do with space. It's the wavelength of telecommunications fiber, so high-quality lasers, modulators and optical amplifiers for it are inexpensive and mature, and at modest powers it's relatively safe for the eye. The short wavelength pays off in the beam: by the same wavelength-over-diameter rule, even an aperture a few centimeters across makes a beam only tens of microradians wide ($1.55\,\mu\text{m}/4\,\text{cm} \approx 40\,\mu\text{rad}$). We come back to lasers in [optical comms](lesson:optical-comms), later in this part.
 
 ```problem
 id: wavelength-from-band
@@ -96,18 +96,18 @@ quick: true
 params:
   c: 299792458
 cases:
-  - {band: "L (GPS L1)", f: 1.575}
-  - {band: "S", f: 2.2}
-  - {band: "X (deep-space downlink)", f: 8.4}
-  - {band: "Ku", f: 12}
-  - {band: "Ka (deep-space downlink)", f: 32}
+  - {band: "L-band (GPS L1)", f: 1.575}
+  - {band: "S-band", f: 2.2}
+  - {band: "X-band (deep-space downlink)", f: 8.4}
+  - {band: "Ku-band", f: 12}
+  - {band: "Ka-band (deep-space downlink)", f: 32}
 derived:
   lam: c / (f * 1e9) * 100
 prompts:
   - |
-    A link works in {{band}} band, at ${{f}}\,\text{GHz}$. What's its wavelength, in centimeters?
+    A link works in {{band}}, at ${{f}}\,\text{GHz}$. What's its wavelength, in centimeters?
   - |
-    Find the free-space wavelength, in cm, of a carrier at ${{f}}\,\text{GHz}$, in {{band}} band.
+    Find the free-space wavelength, in cm, of a carrier at ${{f}}\,\text{GHz}$, in {{band}}.
 answer: lam
 unit: cm
 hint: Use $\lambda = c/f$, with $c = 3\times10^{8}\,\text{m/s}$ and $f$ in hertz, not gigahertz. That gives meters, so multiply by 100 at the end.
@@ -147,7 +147,7 @@ Take the simplest transmitter there is, one that radiates a power $P_t$ equally 
 
 $$S = \frac{P_t}{4\pi r^2}$$
 
-::figure[A narrow cone from the source cuts a patch from each shell. The patch at twice the distance has four times the area and the same power goes through it, so each square meter there gets a quarter as much.]{src="figures/em-waves-shells.svg" alt="A point source radiating power P. Its wave spreads as a series of spherical shells, drawn here in section. A narrow cone from the source cuts a patch of area A from the shell at distance r and a patch of area 4A from the shell at distance 2r. The same power passes through both patches, so the flux at 2r is a quarter of the flux at r."}
+::figure[A narrow cone from the source cuts a patch from each shell. The patch at twice the distance has four times the area and the same power goes through it, so each square meter there gets a quarter as much.]{src="figures/em-waves-shells.svg" alt="A point source. Its wave spreads as a series of spherical shells, drawn here in section. A narrow cone from the source cuts a patch of area A from the shell at distance r and a patch of area 4A from the shell at distance 2r. The same power P passes through both patches, so the flux at 2r is a quarter of the flux at r."}
 
 So the flux is the transmitted power divided by the area it's had to cover. The square of $r$ is there because the area of a sphere grows as the square of its size, the $4\pi$ is the solid angle of the whole sphere, and the units come out as watts per square meter. Double the distance and the flux falls to a quarter. Notice that nothing has been absorbed on the way. The same energy is just spread more thinly.
 
@@ -178,7 +178,7 @@ $$\text{ratio in dB} = 10\log_{10}\frac{P_2}{P_1}$$
 
 You may have met it in [the filters lesson](lesson:ac-impedance-filters), measuring how much a filter cuts. Why the 10 in front? The original unit, the bel (after Alexander Graham Bell), was the plain base-10 logarithm of the ratio, so a factor of 10 was one bel. That proved too coarse, and the decibel is a tenth of a bel, which is where the factor of 10 comes from.
 
-A decibel figure is a ratio, so to state an absolute power you need something to compare it with. Divide by a reference power first and the ratio becomes a level. With 1 W as the reference the unit is the [[decibel-watt|dBW]]; with 1 mW it's the dBm. A watt is a thousand milliwatts, and $10\log_{10}1000 = 30$, so $0\,\text{dBW} = 1\,\text{W} = 30\,\text{dBm}$.
+A decibel figure is a ratio, so to state an absolute power you need something to compare it with. Divide by a reference power first and the ratio becomes a level. With 1 W as the reference the unit is the [[decibel-watt|dBW]]; with 1 mW it's the dBm. A watt is a thousand milliwatts, and $10\log_{10}1{,}000 = 30$, so $0\,\text{dBW} = 1\,\text{W} = 30\,\text{dBm}$.
 
 Since the log of a product is the sum of the logs, the chain of gains and losses becomes a column of numbers to add. Four anchors are enough to do most of it in your head:
 
@@ -212,7 +212,9 @@ A satellite transmits $100\,\text{W}$ through an isotropic antenna toward the gr
 
 ---
 
-First in watts, straight from the spreading formula, with the distance in meters: $S = \dfrac{100}{4\pi\,(3.5786\times10^{7})^2} = 6.2\times10^{-15}\,\text{W/m}^2$.
+First in watts per square meter, straight from the spreading formula, with the distance in meters:
+
+$$S = \frac{100}{4\pi\,(3.5786\times10^{7})^2} = 6.2\times10^{-15}\,\text{W/m}^2$$
 
 Now the same thing in decibels. Taking $10\log_{10}$ of $P_t/(4\pi r^2)$ splits it into one term for each factor. The power gives a plus, the $4\pi$ a minus, and the $r^2$ gives minus 20 times the log of the distance:
 
@@ -245,7 +247,7 @@ unit: dBm
 abs: 0.2
 hint: First find $10\log_{10}P$, which is the power in dBW, then add 30 to move the reference from 1 W to 1 mW.
 solution: |
-  Start with the power measured against one watt: $10\log_{10}({{P}}) = {{dbw:3}}\,\text{dBW}$. Now change the reference. One watt is 1000 mW, which is $+30\,\text{dB}$ relative to 1 mW, so the same power reads 30 dB higher when it's measured against a milliwatt:
+  Start with the power measured against one watt: $10\log_{10}({{P}}) = {{dbw:3}}\,\text{dBW}$. Now change the reference. One watt is 1,000 mW, which is $+30\,\text{dB}$ relative to 1 mW, so the same power reads 30 dB higher when it's measured against a milliwatt:
 
   $${{dbw:3}} + 30 = {{dbm:3}}\,\text{dBm}$$
 ```
@@ -319,7 +321,7 @@ derived:
   Adb: 10 * log10(A)
   dB: 10 * log10(Pr)
 prompt: |
-  A deep-space probe radiates ${{P}}\,\text{W}$ equally in all directions (an unrealistic isotropic antenna; a real antenna adds gain). A ${{D}}\,\text{m}$ ground dish with an aperture efficiency of 0.6 collects the signal from ${{rAU}}\,\text{AU}$ away. What power does it receive, in dBW?
+  A deep-space probe radiates ${{P}}\,\text{W}$ equally in all directions (an unrealistic isotropic antenna; a real antenna adds gain). A ${{D}}\,\text{m}$ ground dish with an aperture efficiency of 0.6 (its effective area is 0.6 of its physical area) collects the signal from ${{rAU}}\,\text{AU}$ away. What power does it receive, in dBW?
 answer: dB
 unit: dBW
 abs: 0.4
@@ -327,21 +329,21 @@ hints:
   - Find the flux first, with $r$ in meters ($1\,\text{AU} = 1.496\times10^{11}\,\text{m}$). The dish's effective area is then $0.6\,\pi D^2/4$.
   - You can add the dB values of the flux and the area instead of multiplying watts.
 solution: |
-  First the flux arriving at the Earth. Put the distance in meters, $r = {{rAU}}\times1.496\times10^{11}\,\text{m}$, and $S = P/(4\pi r^2)$ gives ${{S:3}}\,\text{W/m}^2$, or ${{Sdb:4}}\,\text{dBW/m}^2$.
+  First the flux arriving at the Earth. Put the distance in meters, $r = {{rAU}}\times1.496\times10^{11}\,\text{m}$, and $S = P/(4\pi r^2)$ gives ${{S:3}}\,\text{W/m}^2$, or ${{Sdb:.2f}}\,\text{dBW/m}^2$.
 
-  Next the area that collects it. The dish's physical area is $\pi D^2/4$, and only 0.6 of that is effective, so $A_e = 0.6\,\pi ({{D}})^2/4 = {{A:4}}\,\text{m}^2$, or ${{Adb:3}}\,\text{dB}$ relative to 1 m².
+  Next the area that collects it. The dish's physical area is $\pi D^2/4$, and only 0.6 of that is effective, so $A_e = 0.6\,\pi ({{D}})^2/4 = {{A:4}}\,\text{m}^2$, or ${{Adb:.2f}}\,\text{dB}$ relative to 1 m².
 
   The received power is the flux times the effective area, and in decibels a product is a sum:
 
-  $$P_r = S A_e \;\Rightarrow\; {{Sdb:4}} + {{Adb:3}} = {{dB:4}}\,\text{dBW}$$
+  $$P_r = S A_e \;\Rightarrow\; {{Sdb:.2f}} + {{Adb:.2f}} \approx {{dB:4}}\,\text{dBW}$$
 
   That's a vanishingly small power, far below a picowatt. It's the reason deep-space receivers are built to be the quietest in the world, and the reason a real spacecraft concentrates its power into a beam.
 ```
 
 :::recap
 - A wave obeys $c = f\lambda$, and each photon carries $hf$, so an optical photon carries about $2\times10^4$ times the energy of an X-band photon.
-- The band letters (L, S, C, X, Ku, Ka) and optical 1550 nm trade beam width, available spectrum, atmospheric loss and pointing difficulty. Higher bands give narrower beams and more spectrum, at the price of rain fade and harder pointing.
-- Isotropic spreading gives $S = P/(4\pi r^2)$, and every doubling of distance costs 6 dB.
+- The band letters (L, S, C, X, Ku, Ka) and optical 1,550 nm trade beam width, available spectrum, atmospheric loss and pointing difficulty. Higher bands give narrower beams and more spectrum, at the price of rain fade and harder pointing.
+- Isotropic spreading gives $S = P_t/(4\pi r^2)$, and every doubling of distance costs 6 dB.
 - Decibels turn multiplication into addition. A ratio is $10\log_{10}$ of the power ratio; dBW is relative to 1 W, dBm to 1 mW, and $0\,\text{dBW} = 30\,\text{dBm}$.
 - Next comes [what bandwidth means](lesson:signals-bandwidth), and after it how much information a channel can carry.
 :::

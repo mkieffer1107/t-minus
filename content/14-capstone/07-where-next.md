@@ -36,7 +36,7 @@ in newton-seconds. The letters start at A, a little motor with at most 2.5 N·s,
 
 Small model rockets on commercially made motors need no certification in most places. H is where [[high-power-rocketry]] begins, and from there on you fly only what your certification level allows. You earn each level by building a rocket and flying it successfully in front of witnesses, and in the NAR and Tripoli system the higher levels ask for more:
 
-| Level | Motors | Besides a successful witnessed flight |
+| Level | Motors | Besides the witnessed flight |
 |:--:|:--|:--|
 | 1 | H and I | nothing more |
 | 2 | J to L | a written test |
@@ -79,9 +79,9 @@ solution: |
 
 ## Build a controlled rocket
 
-If the part of the course you liked best was control, there's a project that uses nearly all of it: a model rocket steered by its own motor. A small commercial motor sits in a two-axis [[engine-gimbal|gimbal]], so it can tilt in pitch and in yaw, and hobby servos do the tilting. Inside the body an [[inertial-measurement-unit|IMU]] measures the attitude, and a microcontroller reads it and tells the servos where to point the motor, running the attitude loop you designed in [thrust vector control](lesson:tvc-control). The drawing shows both.
+If the part of the course you liked best was control, there's a project that uses nearly all of it: a model rocket steered by its own motor. A small commercial motor sits in a two-axis [[engine-gimbal|gimbal]], so it can tilt in pitch and in yaw, and hobby servos do the tilting. Inside the body an [[inertial-measurement-unit|IMU]] measures the attitude, and a microcontroller reads it and tells the servos where to point the motor, running the attitude loop you designed in [thrust vector control](lesson:tvc-control). The drawing shows the rocket and its loop.
 
-::figure[A thrust-vectored model rocket and its loop. The IMU measures the attitude, the microcontroller commands the servos, the servos tilt the motor, and the tilted thrust turns the rocket.]{src="figures/where-next-tvc-model.svg" alt="Left: a model rocket in section, not to scale, with a nose cone, a body tube, an IMU and a microcontroller inside, and at the tail a solid motor held in a two-axis gimbal and tilted by a servo. Right: a loop of four blocks. The IMU feeds the microcontroller, which sends a command to the servos and gimbal, whose tilted thrust changes the rocket's attitude, which the IMU measures. Notes mark noise at the IMU, delay in the loop and saturation at the gimbal limit; the plant is an inverted pendulum with control effectiveness mu_c equal to F l over I."}
+::figure[A thrust-vectored model rocket and its loop. The IMU measures the attitude, the microcontroller commands the servos, the servos tilt the motor, and the tilted thrust turns the rocket.]{src="figures/where-next-tvc-model.svg" alt="Left: a model rocket in section, not to scale, with a nose cone, a body tube, an IMU and a microcontroller inside, and at the tail a solid motor held in a two-axis gimbal and tilted by a servo. Right: a loop of four blocks. The IMU feeds the microcontroller, which sends a command to the servos and gimbal, whose tilted thrust changes the rocket's attitude, which the IMU measures. Notes mark noise at the IMU, delay in the loop and saturation at the gimbal limit; the plant is an inverted pendulum with a control effectiveness equal to F times l over I."}
 
 Everything from that lesson carries over. Tilt the motor by a small angle $\delta$ and its thrust $F$ pushes sideways with a force of about $F\delta$, on a lever arm $l$ from the gimbal to the center of gravity. That's a torque $Fl\,\delta$, and dividing by the moment of inertia $I$ gives the angular acceleration. Add the aerodynamic moment and you have the pitch equation of that lesson,
 
@@ -104,7 +104,7 @@ rubric:
   - Lists concrete needs (association membership, certified motors, a club launch site, tools, parts)
   - Identifies the main hazards or failure modes and how the safety code or a bench test addresses them
 solution: |
-  Here's one good answer: "I'll join my national association and earn Level 1. What I want to learn is how real rockets fail: stability, recovery, motor retention. I'll need a kit or a design of my own in OpenRocket, a certified H motor, and a club launch with a waiver. The failures I think are likeliest are the recovery deploying at the wrong moment and an unstable flight from a mistake in the CG and CP. So I'll check the stability margin in OpenRocket, ground-test the ejection, and follow the safety code on distances and wind."
+  Here's one good answer: "I'll join my national association and earn Level 1. What I want to learn is how real rockets fail: stability, recovery, motor retention. I'll need a kit or a design of my own in OpenRocket, a certified H motor, and a club launch with airspace permission. The failures I think are likeliest are the recovery deploying at the wrong moment and an unstable flight from a mistake in the CG and CP. So I'll check the stability margin in OpenRocket, ground-test the ejection, and follow the safety code on distances and wind."
 ```
 
 ## Books and tools
@@ -134,7 +134,7 @@ rubric:
   - States a specific open question rooted in a lesson of the course
   - Describes a way to practice, not just read (problems, simulation, a project)
 solution: |
-  For example: "Orbits, starting with Curtis. In the interplanetary lesson we assumed tangent transfers between circular orbits, and I want to understand how real trajectories are found, with Lambert's problem, and how a porkchop plot is built. I'll work the chapter problems and then reproduce an Earth–Mars porkchop plot in GMAT."
+  For example: "Orbits, starting with Curtis. The [Lambert lesson](lesson:lamberts-porkchop) only outlined how to find the orbit that joins two planets on two given dates, and I want to follow the whole derivation and write the solver myself. I'll work the chapter problems, then reproduce an Earth–Mars porkchop plot and check a few points of it in GMAT."
 ```
 
 ```problem
@@ -146,9 +146,9 @@ prompt: |
 rubric:
   - Identifies a specific simplification (tank-mass factor, average Isp, 9.4 km/s losses, rod inertia, no aerodynamics in the TVC check)
   - Explains why it matters to the result
-  - Names a concrete way to improve it (a trajectory simulation in RocketPy for losses, Sutton for engine performance, a structural analysis of buckling, a control model with $\mu_\alpha$ at max-q)
+  - Names a concrete way to improve it (a trajectory simulation in RocketPy for losses, Sutton for engine performance, a structural analysis of buckling, a control model with $\mu_\alpha$ at Max-Q)
 solution: |
-  For example: "The 9.4 km/s including losses is a guess for my vehicle. Its gravity and drag losses really depend on its thrust-to-weight and its size. I'd simulate the ascent in RocketPy, or reuse the course's ascent lab with my own masses and thrust, and replace the budget figure with the losses I compute. That would also give me the max-q condition I need for a real check of TVC authority."
+  For example: "The 9.4 km/s including losses is a guess for my vehicle. Its gravity and drag losses really depend on its thrust-to-weight and its size. I'd simulate the ascent in RocketPy, or reuse the course's ascent lab with my own masses and thrust, and replace the budget figure with the losses I compute. That would also give me the Max-Q condition I need for a real check of TVC authority."
 ```
 
 :::recap

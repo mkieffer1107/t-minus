@@ -53,11 +53,11 @@ Since $\cos^2\theta = \tfrac12(1 + \cos 2\theta)$, the first term averages to $I
 Plot each symbol on the complex plane, $I$ across and $Q$ up, and every symbol the transmitter is allowed to send is a dot. The whole picture is the scheme's [[constellation-diagram]].
 
 :::think
-The receiver's oscillator is out of step with the transmitter's by a phase $\theta$, so every received symbol comes out multiplied by $e^{-j\theta}$. Suppose $\theta = 90^\circ$. What does that do to the constellation, and what does it mean for the design of the receiver?
+The receiver's oscillator is out of step with the transmitter's by a phase $\delta$, so every received symbol comes out multiplied by $e^{-j\delta}$. Suppose $\delta = 90^\circ$. What does that do to the constellation, and what does it mean for the design of the receiver?
 
 ---
 
-Multiplying by $e^{-j\theta}$ turns every point through $-\theta$, so the whole constellation **rotates**, a quarter turn for 90°. A QPSK constellation, which has one dot in each quadrant, looks exactly the same afterward. But each dot now sits where a different one used to be and stands for a different pair of bits, so the data come out wrong with nothing in the picture to show it.
+Multiplying by $e^{-j\delta}$ turns every point through $-\delta$, so the whole constellation **rotates**, a quarter turn for 90°. A constellation with one dot in each quadrant, like the QPSK of the next section, looks exactly the same afterward. But each dot now sits where a different one used to be and stands for a different pair of bits, so the data come out wrong with nothing in the picture to show it.
 
 So the receiver needs a *carrier recovery* loop that locks onto the transmitter's phase, often helped by known pilot symbols, and the signal has to be arranged so that any remaining ambiguity in the rotation can be resolved. Differential coding, which puts the bits in the change of phase from one symbol to the next, is one way.
 :::
@@ -70,7 +70,7 @@ BPSK leaves the $Q$ axis empty, though, and $Q$ is a second channel in the same 
 
 Why stop at two levels per axis? With four, $\pm1$ and $\pm3$, the points make a 4×4 square grid. They now sit at different distances from the origin as well as at different angles, so both the amplitude and the phase vary, and the scheme is called [[quadrature-amplitude-modulation|QAM]], quadrature amplitude modulation. 16-QAM carries 4 bits per symbol, and 64-QAM, an 8×8 grid, carries 6. In general a symbol is a choice of one point out of $M$, and as we found in the [information lesson](lesson:information-entropy), a choice among $M$ equally likely possibilities is worth $k = \log_2 M$ bits.
 
-Which bits go on which point matters, because nearly all of the receiver's mistakes are of one kind: the noise nudges a symbol just over into a neighbor's territory. So the points are labeled so that neighbors differ in exactly one bit, which is called **Gray coding**, and the commonest error costs one bit and no more. Round the four points of QPSK, the labels 00, 01, 11, 10 do it. Plain binary order, 00, 01, 10, 11, would put 01 beside 10, and one slip between them would cost both bits.
+Which bits go on which point matters, because nearly all of the receiver's mistakes are of one kind: the noise nudges a symbol just over into a neighbor's territory. So the points are labeled so that neighbors differ in exactly one bit, which is called **Gray coding**, and the commonest error costs one bit and no more. Around the four points of QPSK, the labels 00, 01, 11, 10 do it. Plain binary order, 00, 01, 10, 11, would put 01 beside 10, and one slip between them would cost both bits.
 
 Now for the reason anyone bothers with more points. In the [signals lesson](lesson:signals-bandwidth) we found that the bandwidth a signal occupies is set by how fast its pulses come, the [[symbol-rate]] $R_s$, in symbols per second, or baud. With raised-cosine pulses of roll-off factor $\alpha$ (typically 0.2 to 0.35 in satellite standards), a signal on a carrier takes up
 
@@ -107,7 +107,7 @@ hint: The phase is the angle of the complex number, $\arctan(Q/I)$. Its length, 
 solution: |
   The carrier's phase is the angle of the symbol in the $I$–$Q$ plane. Both parts are positive, so the point is in the first quadrant and the plain arctangent gives the right angle:
 
-  $$\varphi = \arg(s) = \arctan\frac{ {{Q}} }{ {{I}} } = {{ph:4}}^\circ$$
+  $$\varphi = \arg(s) = \arctan\frac{ {{Q}} }{ {{I}} } = {{ph}}^\circ$$
 
   The amplitude is the length of the same arrow, $|s| = \sqrt{ {{I}}^2 + {{Q}}^2 } = {{mag:4}}$. Move to another point of the grid and, in general, both of them change. That's the difference between QAM and PSK, where only the phase moves.
 ```
@@ -131,7 +131,7 @@ answer: Rb
 unit: Mbit/s
 hint: Each symbol is a choice of one point out of $M$, which is worth $\log_2 M$ bits.
 solution: |
-  Each symbol picks one of ${{M}}$ points, which is worth $\log_2 {{M}} = {{k}}$ bits, and ${{Rs}}$ million symbols go out every second, so
+  Each symbol picks one of ${{M}}$ points, so the number of bits it carries is $\log_2 {{M}} = {{k}}$. With ${{Rs}}$ million symbols going out every second,
 
   $$R_b = R_s\log_2 M = {{Rs}}\times{{k}} = {{Rb}}\,\text{Mbit/s}$$
 ```
@@ -155,9 +155,9 @@ unit: MHz
 hints:
   - The bandwidth depends on the symbol rate, not the bit rate. Find the symbol rate from the bit rate and the bits per symbol, then use $B = R_s(1+\alpha)$.
 solution: |
-  The bandwidth is set by the symbol rate, so that's what we need first. ${{M}}$-QAM carries $\log_2 {{M}} = {{k}}$ bits per symbol, so the symbol rate is the bit rate divided by ${{k}}$, $R_s = {{Rb}}/{{k}} = {{Rs:4}}\,\text{Msym/s}$. The roll-off then widens the signal by the factor $1 + \alpha$:
+  The bandwidth is set by the symbol rate, so that's what we need first. ${{M}}$-QAM carries $\log_2 {{M}} = {{k}}$ bits per symbol, so the symbol rate is the bit rate divided by ${{k}}$, $R_s = {{Rb}}/{{k}} = {{Rs}}\,\text{Msym/s}$. The roll-off then widens the signal by the factor $1 + \alpha$:
 
-  $$B = R_s(1+\alpha) = {{Rs:4}}\times{{a1}} = {{B:4}}\,\text{MHz}$$
+  $$B = R_s(1+\alpha) = \frac{ {{Rb}} }{ {{k}} }\times{{a1}} = {{B}}\,\text{MHz}$$
 ```
 
 ```problem
@@ -177,16 +177,16 @@ prompt: |
 answer: Rb
 unit: Mbit/s
 solution: |
-  The bandwidth fixes the symbol rate. Turn $B = R_s(1+\alpha)$ round to get $R_s = B/(1+\alpha) = {{B}}/{{a1}} = {{Rs:4}}\,\text{Msym/s}$.
+  The bandwidth fixes the symbol rate. Turn $B = R_s(1+\alpha)$ around to get $R_s = B/(1+\alpha) = {{B}}/{{a1}} = {{Rs}}\,\text{Msym/s}$.
 
-  Each symbol carries ${{k}}$ bits, so the transmitted bit rate is $R_s k = {{Rs:4}}\times{{k}}$, and only a fraction $r = {{r}}$ of those are data:
+  Each symbol carries ${{k}}$ bits, so the transmitted bit rate is $R_s k = {{Rs}}\times{{k}}$, and only a fraction $r = {{r}}$ of those are data:
 
-  $$R_b = {{Rs:4}}\times{{k}}\times{{r}} = {{Rb:4}}\,\text{Mbit/s}$$
+  $$R_b = {{Rs}}\times{{k}}\times{{r}} = {{Rb:3}}\,\text{Mbit/s}$$
 ```
 
 ## The price: spacing, noise and $E_b/N_0$
 
-Then why not put 1024 points on every link? Ten bits per symbol would be five times what QPSK carries in the same bandwidth.
+Then why not put 1,024 points on every link? Ten bits per symbol would be five times what QPSK carries in the same bandwidth.
 
 The trouble is power. The signal's average power is proportional to the average of $I^2 + Q^2$, so with the power fixed, the points have to share a fixed patch of the plane, and the more of them there are, the closer they sit. Meanwhile noise adds a random nudge to every symbol, so what arrives is a cloud scattered around each point. The receiver decides on whichever allowed point is *nearest*, which puts a boundary halfway between each pair of neighbors, and a symbol is read wrong whenever the noise carries it across one.
 
@@ -194,7 +194,7 @@ For BPSK we can work the error rate out exactly, and the rest of the lesson is b
 
 BPSK sends one bit per symbol, so each symbol's energy is the energy per bit, $E_b$, and the two points sit at $\pm\sqrt{E_b}$ on the $I$ axis. The receiver only needs the sign of what it gets, so the decision boundary is the $Q$ axis, a distance $\sqrt{E_b}$ from each point. Say we sent $+\sqrt{E_b}$. It's read wrong if the noise on $I$ comes out more negative than $-\sqrt{E_b}$, which is the shaded tail of the bell in the drawing.
 
-::figure[BPSK along the $I$ axis. Noise spreads each symbol into a bell; when $+\sqrt{E_b}$ is sent, the shaded part of its bell that lies beyond the boundary at zero is the probability of a wrong bit.]{src="figures/modulation-bpsk-tail.svg" alt="BPSK seen along the I axis. The two allowed symbols sit at minus and plus the square root of E_b, and the receiver's noise spreads each into a bell-shaped distribution with standard deviation the square root of N_0 over 2. The decision boundary is at zero. When plus root E_b is sent, an error happens if the noise carries the received value across zero; the shaded tail of its bell, beyond a distance root E_b, is the bit-error probability Q of root 2 E_b over N_0."}
+::figure[BPSK along the $I$ axis. Noise spreads each symbol into a bell; when $+\sqrt{E_b}$ is sent, the shaded part of its bell that lies beyond the boundary at zero is the probability of a wrong bit.]{src="figures/modulation-bpsk-tail.svg" alt="BPSK seen along the I axis. The two allowed symbols sit at minus and plus the square root of the energy per bit, and the receiver's noise spreads each into a bell-shaped distribution whose standard deviation is the square root of half the noise density. The decision boundary is at zero. When the plus symbol is sent, an error happens if the noise carries the received value across zero; the shaded tail of its bell, the part beyond the boundary, is the bit-error probability."}
 
 How likely is that? For a Gaussian it depends only on how many standard deviations away the boundary is, and here that's
 
@@ -206,7 +206,7 @@ $$\text{BER}_{\text{BPSK}} = Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)$$
 
 Neither the power nor the bit rate appears in it on its own, only their combination [[eb-n0|$E_b/N_0$]]: with received power $P$ and bit rate $R_b$, each bit gets $E_b = P/R_b$ joules, so $E_b/N_0 = P/(N_0R_b)$. That's why the last lesson made so much of it.
 
-Try it on numbers. At $E_b/N_0 = 9.6\,\text{dB}$, a ratio of 9.12, the argument is $\sqrt{2\times9.12} = 4.27$, and the tail out there is about $10^{-5}$: one bit in a hundred thousand wrong. Cut the energy per bit roughly in half, to 6.8 dB, a ratio of 4.79, and the argument falls to $\sqrt{9.57} = 3.09$, where the tail is $10^{-3}$. Halving the energy has multiplied the errors by a hundred, because the tail of a Gaussian falls away so steeply.
+Try it on numbers. At $E_b/N_0 = 9.6\,\text{dB}$, a ratio of 9.12, the argument is $\sqrt{2\times9.12} = 4.27$, and the tail out there is about $10^{-5}$: one bit in a hundred thousand wrong. Cut the energy per bit roughly in half, to 6.8 dB, a ratio of 4.786, and the argument falls to $\sqrt{2\times4.786} = 3.09$, where the tail is $10^{-3}$. Halving the energy has multiplied the errors by a hundred, because the tail of a Gaussian falls away so steeply.
 
 QPSK is the same calculation done twice. Its four points sit at $(\pm\sqrt{E_b}, \pm\sqrt{E_b})$, two bits and an energy of $2E_b$ per symbol, half on each axis. The receiver reads one bit from the sign on $I$ and the other from the sign on $Q$, and since the noise on the two axes is independent, each decision is exactly the BPSK problem. So **QPSK's bit-error rate, as a function of $E_b/N_0$, is identical to BPSK's**.
 
@@ -248,13 +248,13 @@ solution: |
 
 Now crowd the points together. The figure puts QPSK and 16-QAM side by side, at the same average power and with the same noise.
 
-::figure[QPSK and 16-QAM at the same average power, with the same noise. The 16-QAM points are packed less than half as far apart, so the noise clouds crowd the dashed decision boundaries.]{src="figures/modulation-noise-clouds.svg" alt="Two constellations with the same average power and the same noise, drawn on the I–Q plane. QPSK has four points, one in each quadrant, with the decision boundaries along the axes; each point's cloud of noisy received symbols sits well inside its own quadrant. 16-QAM has sixteen points on a four-by-four grid, less than half as far apart; the same noise clouds now come close to the dashed decision boundaries between neighbors, so errors are much more likely."}
+::figure[QPSK and 16-QAM at the same average power, with the same noise. The 16-QAM points are packed less than half as far apart ($d$ is the spacing when the average symbol energy is 1), so the noise clouds crowd the dashed decision boundaries.]{src="figures/modulation-noise-clouds.svg" alt="Two constellations with the same average power and the same noise, drawn on the I–Q plane. QPSK has four points, one in each quadrant, with the decision boundaries along the axes; each point's cloud of noisy received symbols sits well inside its own quadrant. 16-QAM has sixteen points on a four-by-four grid, less than half as far apart; the same noise clouds now come close to the dashed decision boundaries between neighbors, so errors are much more likely."}
 
 To say how much worse 16-QAM is, we need the spacing of a square grid with a given average energy. Take one axis first. It has $L = \sqrt M$ levels, a distance $d$ apart and symmetric about zero, at $\pm d/2$, $\pm 3d/2$, and so on out to $\pm(L-1)d/2$: $d/2$ times the odd numbers. The squares of the first $n$ odd numbers add up to $n(4n^2-1)/3$, and there are $n = L/2$ of them, so their average is $(L^2-1)/3$. (For $L = 4$ the squares are 1 and 9, averaging 5, and $(16-1)/3 = 5$.) So the mean square of the levels on one axis is
 
 $$\left(\frac d2\right)^2\frac{L^2-1}{3} = \frac{d^2(L^2-1)}{12}$$
 
-A symbol's energy is $I^2 + Q^2$, and the two axes are alike, so the average symbol energy $E_s$ is twice that. Put in $L^2 = M$ and turn it round for the spacing:
+A symbol's energy is $I^2 + Q^2$, and the two axes are alike, so the average symbol energy $E_s$ is twice that. Put in $L^2 = M$ and turn it around for the spacing:
 
 $$E_s = \frac{d^2(M-1)}{6} \qquad\Longrightarrow\qquad d = \sqrt{\frac{6E_s}{M-1}}$$
 
@@ -267,7 +267,7 @@ At the same average power, how much closer together are the points of 16-QAM tha
 
 Only the ratio matters, so take $E_s = 1$ in $d = \sqrt{6E_s/(M-1)}$. QPSK ($M=4$) has $d = \sqrt2 = 1.414$, and 16-QAM has $d = \sqrt{6/15} = 0.632$. The ratio is $0.447$, a little under half.
 
-The receiver's margin against the noise is the distance from a point to its boundary, and power goes as distance squared, so the noise margin per symbol shrinks by $20\log_{10}0.447 = -7.0\,\text{dB}$. That's $10\log_{10}\frac{M-1}{3}$ with $M=16$.
+The receiver's margin against the noise is the distance from a point to its boundary, and power goes as distance squared, so the noise margin per symbol changes by $20\log_{10}0.447 = -7.0\,\text{dB}$. The loss is $10\log_{10}\frac{M-1}{3}$ with $M=16$.
 
 Per *bit* the loss is smaller, because 16-QAM carries four bits per symbol where QPSK carries two, so at the same energy per bit its symbols have twice the energy. That gives back 3.0 dB, and the net cost is $7.0 - 3.0 = 4.0\,\text{dB}$ in $E_b/N_0$.
 :::
@@ -363,7 +363,7 @@ The SNR of a real link doesn't sit still. It changes with rain fade, with the sa
 
 One more thing keeps QAM off some links, and it's in the transmitter's power amplifier. An amplifier is most efficient run at full output, where it no longer amplifies faithfully: push the input harder and the output hardly grows. PSK doesn't mind, because all its symbols have the same amplitude, a *constant envelope*, so a satellite can run its amplifier flat out. A QAM signal's amplitude changes from symbol to symbol, and an amplifier that squashes the big ones pulls the outer points of the grid inward. So it has to be "backed off" a few decibels to stay linear, which wastes some of the power the design was trying to use. Ring-shaped APSK constellations, with the points on concentric circles, are a compromise designed for this problem.
 
-:::rule[Rule of thumb]
+:::rule[Matching the constellation to the link]
 In the power-limited regime, use BPSK or QPSK with the strongest code you can afford. In the bandwidth-limited regime, spend spare SNR on more constellation points. Check each rung of the ladder against the measured $E_b/N_0$ and keep a margin of a decibel or two.
 :::
 

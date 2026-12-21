@@ -24,7 +24,7 @@ terms:
 notes: "sin μ = 1/M by the envelope of sound circles. Normal shock relations are derived in a collapsible block from mass, momentum and energy (quadratic in density ratio, trivial root r = 1). Entropy increase forbids expansion shocks (callback to thermo-processes). Oblique shock via the normal component M sin β; θ-β-M relation stated. Wave drag qualitatively plus Newtonian C_D = 2 sin² δ for a hypersonic cone. No widget: the budget of new figures went to stability, the gravity turn and entry."
 ---
 
-When a Falcon 9 booster comes back to land, people nearby hear a sharp triple crack, and they hear it some time after the stage has already gone by overhead. It isn't engine noise. The booster was falling faster than its own sound, and what reaches the ground is its shock waves, trailing behind it the way a wake trails behind a boat.
+When a Falcon 9 booster comes back to land, people nearby hear a sharp triple crack, and by the time it reaches them the stage is already on the ground, or very nearly. It isn't engine noise. The booster was falling faster than its own sound, and what reaches the ground is its shock waves, trailing behind it the way a wake trails behind a boat.
 
 On the way up, the same rocket is doing about Mach 1.5 when the air loads on it are at their highest, at [Max-Q](lesson:max-q). Up to now we've taken it for granted that air flows smoothly around a body and starts getting out of the way well before the body arrives. Above Mach 1 neither of those is true, and I want to find out what the air does instead.
 
@@ -103,9 +103,14 @@ Before the algebra, let's work out what the answer has to look like. Behind the 
 Here's what the three conservation laws give. The derivation is in the block further down, with every step.
 
 :::key[Normal-shock relations]
-$$M_2^2 = \frac{(\gamma-1)M_1^2 + 2}{2\gamma M_1^2 - (\gamma-1)}, \qquad \frac{p_2}{p_1} = 1 + \frac{2\gamma}{\gamma+1}\left(M_1^2 - 1\right)$$
-
-$$\frac{\rho_2}{\rho_1} = \frac{(\gamma+1)M_1^2}{(\gamma-1)M_1^2 + 2}, \qquad \frac{T_2}{T_1} = \frac{p_2/p_1}{\rho_2/\rho_1}$$
+$$
+\begin{aligned}
+M_2^2 &= \frac{(\gamma-1)M_1^2 + 2}{2\gamma M_1^2 - (\gamma-1)} \\[6pt]
+\frac{p_2}{p_1} &= 1 + \frac{2\gamma}{\gamma+1}\left(M_1^2 - 1\right) \\[6pt]
+\frac{\rho_2}{\rho_1} &= \frac{(\gamma+1)M_1^2}{(\gamma-1)M_1^2 + 2} \\[6pt]
+\frac{T_2}{T_1} &= \frac{p_2/p_1}{\rho_2/\rho_1}
+\end{aligned}
+$$
 :::
 
 The temperature ratio is just the ideal gas law, $p = \rho R T$, used on each side: $T = p/(\rho R)$, so the ratio of temperatures is the ratio of pressures divided by the ratio of densities.
@@ -203,13 +208,13 @@ So the conservation laws allow two jumps, a compression and an expansion, and th
 :::
 
 :::example[The air ahead of a Falcon 9 nose at Max-Q]
-At Max-Q the vehicle is flying at Mach 1.56 at 12 km, where the ambient pressure is 19.4 kPa and the temperature is 217 K. A bow shock stands ahead of a blunt part of the nose, and its strongest part, straight ahead of the nose, is a normal shock. What are the pressure and temperature just behind that part?
+At Max-Q the vehicle is flying at Mach 1.56 at 12 km, where the ambient pressure is 19.4 kPa and the temperature is 217 K. The tip of the nose is rounded, so a curved shock stands a little way ahead of it, and straight ahead of the tip that shock is square to the flow: a normal shock. What are the pressure and temperature just behind it there?
 
 ---
 
 At Mach 1.5 the table gave a pressure ratio of about 2.5 and a temperature ratio of about 1.3, so we expect a little more than that. The pressure ratio, with $\gamma = 1.4$, is
 
-$$\frac{p_2}{p_1} = 1 + 1.167\,(1.56^2 - 1) = 1 + 1.167 \times 1.434 = 2.67$$
+$$\begin{aligned} \frac{p_2}{p_1} &= 1 + 1.167\,(1.56^2 - 1) \\ &= 1 + 1.167 \times 1.434 = 2.67 \end{aligned}$$
 
 so $p_2 = 2.67 \times 19.4 = 52\,\text{kPa}$.
 
@@ -217,7 +222,7 @@ For the temperature we need the density ratio as well. With $M_1^2 = 2.434$ it's
 
 The Mach number behind the shock is $0.68$, and the stagnation pressure falls by only about 9%.
 
-So at Mach 1.5 the shock is a gentle one. The pressure goes up by a factor of 2.7 and the air warms by 80 K, from the cold of 12 km to about room temperature. That's nothing next to what we'll meet in [reentry](lesson:reentry), where the Mach number is more than ten times higher and an ideal-gas shock would raise the temperature by a factor of more than a hundred. The mild heating on the way up is one reason launchers can be built of aluminum or stainless steel and don't have to be covered in ceramic tiles.
+So at Mach 1.5 the shock is a gentle one. The pressure goes up by a factor of 2.7 and the air warms by nearly 80 K, from the cold of 12 km to about room temperature. That's nothing next to what we'll meet in [reentry](lesson:reentry), where the Mach number is more than ten times higher and an ideal-gas shock would raise the temperature by a factor of more than a hundred. The mild heating on the way up is one reason launchers can be built of aluminum or stainless steel and don't have to be covered in ceramic tiles.
 :::
 
 ```problem
@@ -240,11 +245,11 @@ hint: Use $p_2/p_1 = 1 + \frac{2\gamma}{\gamma+1}(M_1^2 - 1)$. For air, $2\gamma
 solution: |
   The pressure ratio depends only on the upstream Mach number. For air,
 
-  $$\frac{p_2}{p_1} = 1 + \frac{2.8}{2.4}\left({{M1}}^2 - 1\right) = {{ratio:4}}$$
+  $$\frac{p_2}{p_1} = 1 + \frac{2.8}{2.4}\left({{M1}}^2 - 1\right) = {{ratio}}$$
 
   Multiply the upstream pressure by that ratio:
 
-  $$p_2 = {{ratio:4}} \times {{p1}} = {{p2:3}}\,\text{kPa}$$
+  $$p_2 = {{ratio}} \times {{p1}} \approx {{p2:3}}\,\text{kPa}$$
 ```
 
 ```problem
@@ -264,7 +269,7 @@ hint: For air, $M_2^2 = \dfrac{0.4M_1^2 + 2}{2.8M_1^2 - 0.4}$.
 solution: |
   Put $M_1 = {{M1}}$ into the relation for air:
 
-  $$M_2^2 = \frac{0.4 \times {{M1}}^2 + 2}{2.8 \times {{M1}}^2 - 0.4} = \frac{ {{num:4}} }{ {{den:4}} }$$
+  $$M_2^2 = \frac{0.4 \times {{M1}}^2 + 2}{2.8 \times {{M1}}^2 - 0.4} = \frac{ {{num}} }{ {{den}} }$$
 
   Take the square root and $M_2 = {{M2:3}}$. It's subsonic, as it has to be behind a normal shock.
 ```
@@ -289,13 +294,13 @@ hints:
 solution: |
   The temperature comes from the ideal gas law, so we need the pressure ratio and the density ratio first.
 
-  The pressure ratio is $p_2/p_1 = 1 + \tfrac{2.8}{2.4}({{M1}}^2 - 1) = {{pr:4}}$.
+  The pressure ratio is $p_2/p_1 = 1 + \tfrac{2.8}{2.4}({{M1}}^2 - 1) = {{pr}}$.
 
-  The density ratio is $\rho_2/\rho_1 = \dfrac{2.4 \times {{M1}}^2}{0.4 \times {{M1}}^2 + 2} = {{rr:4}}$.
+  The density ratio is $\rho_2/\rho_1 = \dfrac{2.4 \times {{M1}}^2}{0.4 \times {{M1}}^2 + 2} = {{rr}}$.
 
   Since $T = p/(\rho R)$, the temperature goes up by the first ratio divided by the second:
 
-  $$T_2 = T_1\,\frac{p_2/p_1}{\rho_2/\rho_1} = {{T1}} \times \frac{ {{pr:4}} }{ {{rr:4}} } = {{T2:3}}\,\text{K}$$
+  $$T_2 = T_1\,\frac{p_2/p_1}{\rho_2/\rho_1} = {{T1}} \times \frac{ {{pr}} }{ {{rr}} } \approx {{T2:3}}\,\text{K}$$
 ```
 
 ```problem
@@ -389,11 +394,11 @@ hints:
 solution: |
   The shock only acts on the component of the flow that crosses it, so first find the normal Mach number:
 
-  $$M_{n,1} = M_1\sin\beta = {{M1}} \times \sin {{beta}}^\circ = {{Mn:4}}$$
+  $$M_{n,1} = M_1\sin\beta = {{M1}} \times \sin {{beta}}^\circ = {{Mn:5}}$$
 
   Then use the normal-shock pressure ratio for air with $M_{n,1}$ in place of $M_1$:
 
-  $$\frac{p_2}{p_1} = 1 + \frac{2.8}{2.4}\left(M_{n,1}^2 - 1\right) = {{pr:4}}$$
+  $$\frac{p_2}{p_1} = 1 + \frac{2.8}{2.4}\left(M_{n,1}^2 - 1\right) = 1 + \frac{2.8}{2.4}\left({{Mn:5}}^2 - 1\right) = {{pr:3}}$$
 ```
 
 ## Bow shocks and expansion fans
@@ -418,18 +423,18 @@ Those three structures between them account for the pressure forces on the vehic
 
 - At low subsonic speed, $C_D \approx 0.3$.
 - Near Mach 0.8 the air speeding up over the shoulder of the nose first reaches $M = 1$ locally, although the vehicle itself is still subsonic, and small patches of shock appear. The drag starts to climb.
-- Through [[transonic]] speeds, 0.8 to 1.2, the shocks grow and move about. The bow shock forms, and the drag coefficient reaches its peak, roughly double the subsonic value.
+- Through [[transonic|transonic]] speeds, Mach 0.8 to 1.2, the shocks grow and move about. The bow shock forms, and the drag coefficient reaches its peak, roughly double the subsonic value.
 - Beyond Mach 1.2 the shocks lean back toward the Mach cone and the coefficient falls, toward a value somewhat above the subsonic one.
 
-The extra drag is called [[wave-drag]]. It's pressure drag: the pressure on the front faces, which the shocks have compressed, is higher than the pressure behind them. The work the vehicle does against it ends up as the entropy produced in the shocks, which is the loss of stagnation pressure we saw in the table. It has nothing to do with viscosity, and it's only large in the range of speeds where the shocks are strong.
+The extra drag is called [[wave-drag]]. It's pressure drag: the pressure on the front faces, where the shocks have compressed the air, is higher than the pressure at the back. The work the vehicle does against it goes into heating the air in the shocks, and the entropy produced there is the loss of stagnation pressure we saw in the table. It has nothing to do with viscosity, and at speeds too low for shocks there isn't any.
 
 For a pointed nose we can estimate it, with an idea that goes back to Newton. At hypersonic speed the shock lies so close to the surface that the air behaves almost like a stream of separate particles. Each one flies straight until it hits the surface, loses the part of its momentum that's normal to the surface, and keeps the part along it. This is called Newtonian theory, and the bookkeeping is the same as for dynamic pressure in [the aero-forces lesson](lesson:aero-forces).
 
 Take one square meter of surface tilted at an angle $\delta$ to the stream. Seen from upstream it looks smaller, an area of only $\sin\delta$, so the air that hits it each second is $\rho v\sin\delta$ kilograms. Each of those kilograms arrives with a velocity $v\sin\delta$ normal to the surface and loses all of it. The momentum taken out per second, per square meter, is the pressure rise on the surface:
 
-$$p - p_\infty = (\rho v\sin\delta)(v\sin\delta) = \rho v^2\sin^2\delta = 2q\sin^2\delta$$
+$$\begin{aligned} p - p_\infty &= (\rho v\sin\delta)(v\sin\delta) \\ &= \rho v^2\sin^2\delta = 2q\sin^2\delta \end{aligned}$$
 
-Divide by $q$ and we have a pressure coefficient:
+Here $p_\infty$ is the pressure of the undisturbed air. Divide by $q$ and we have a pressure coefficient:
 
 $$C_p = \frac{p - p_\infty}{q} = 2\sin^2\delta$$
 
@@ -463,9 +468,9 @@ answer: D
 unit: kN
 hint: Find $C_D$ first, then the base area $\pi d^2/4$, then $D = C_D\,q\,A$.
 solution: |
-  The drag is $D = C_D\,q\,A$, so we need the coefficient and the area. The coefficient is $C_D = 2\sin^2({{delta}}^\circ) = {{cd:4}}$ and the base area is $A = \pi \times {{d}}^2/4 = {{A:4}}\,\text{m}^2$. With $q$ in kilopascals and $A$ in square meters the product comes out in kilonewtons:
+  The drag is $D = C_D\,q\,A$, so we need the coefficient and the area. The coefficient is $C_D = 2\sin^2({{delta}}^\circ) = {{cd:4}}$ and the base area is $A = \pi \times {{d}}^2/4 = {{A:5}}\,\text{m}^2$. With $q$ in kilopascals and $A$ in square meters the product comes out in kilonewtons:
 
-  $$D = C_D\,q\,A = {{cd:4}} \times {{q}} \times {{A:4}} = {{D:3}}\,\text{kN}$$
+  $$D = C_D\,q\,A = {{cd:4}} \times {{q}} \times {{A:5}} \approx {{D:3}}\,\text{kN}$$
 ```
 
 Then why does anybody build a blunt nose? Because drag isn't the only thing a shock does. Behind a strong shock the air is hot, and a blunt body holds its shock off at a distance, which keeps the hottest gas away from the surface. We'll see how much that matters in [reentry](lesson:reentry). A launcher spends very little time at hypersonic speed in dense air, and what it needs is low drag, so it gets a slender nose. A capsule coming back at Mach 25 needs to survive, and it wants the drag anyway, so it gets a blunt one.
@@ -502,7 +507,7 @@ solution: |
 :::recap
 - Above Mach 1, disturbances are confined to a Mach cone of half-angle $\mu$, with $\sin\mu = 1/M$.
 - A normal shock slows the flow to subsonic speed and raises $p$, $\rho$ and $T$ by amounts fixed by $M_1$. The density jump is limited to $(\gamma+1)/(\gamma-1) = 6$.
-- Shocks must compress, because entropy rises across them and the stagnation pressure therefore falls.
+- Shocks always compress, because the entropy can't go down across them. The entropy they add shows up as a loss of stagnation pressure.
 - An oblique shock is a normal shock acting on $M_1\sin\beta$, and so is much weaker. A blunt body has a detached bow shock, and a convex corner produces an expansion fan.
-- Wave drag peaks in the transonic range. Noses are slender for ascent and blunt for entry.
+- Wave drag peaks in the transonic range. Noses are slender for ascent and blunt for reentry.
 :::

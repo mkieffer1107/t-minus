@@ -25,9 +25,9 @@ notes: "dp/dh = -ρ g with p = ρ R T gives a first-order ODE (callback). H ≈ 
   ~5.5 km. Widget: density/pressure/temperature vs altitude, standard atmosphere vs exponential model."
 ---
 
-Shrink the Earth to a classroom globe 30 cm across, and 99% of its atmosphere becomes a film about 0.7 mm thick, roughly the thickness of a coat of varnish.
+Shrink the Earth to a classroom globe 30 cm across, and 99% of its atmosphere becomes a film about 0.7 mm thick, roughly the thickness of a credit card.
 
-A Falcon 9 is through most of that film in a minute, and by the time its first stage shuts down, about two and a half minutes after liftoff, it's above 99.99% of it. Yet while the rocket is inside the film, the film decides when the engines throttle down, when the vehicle pitches over and when it can throw away its fairing, and on the way home the film is the only brake that costs no propellant.
+A Falcon 9 has most of that air below it after a minute, and by the time its first stage shuts down, about two and a half minutes after liftoff, it's above 99.99% of it. Yet while the rocket is inside the film, the film decides when the engines throttle down, when the vehicle pitches over and when it can throw away its fairing, and on the way home the film is the only brake that costs no propellant.
 
 To work with the atmosphere we need one short derivation and one number. We'll get both from a question that sounds too simple to ask: why doesn't the air fall to the ground?
 
@@ -65,7 +65,7 @@ $$\frac{dp}{dh} = -\frac{g}{RT}\,p$$
 
 Look at what kind of equation this has become. The rate at which the pressure falls is proportional to the pressure itself. We've met that shape before, in [first-order ODEs](lesson:first-order-odes), where the excess temperature $y$ of a cooling part died away at a rate proportional to itself:
 
-$$\frac{dy}{dt} = -\frac{y}{\tau} \qquad\text{with the solution}\qquad y = y_0\,e^{-t/\tau}$$
+$$\frac{dy}{dt} = -\frac{y}{\tau} \quad\text{with the solution}\quad y = y_0\,e^{-t/\tau}$$
 
 Ours has the height $h$ where that one had the time $t$, and the pressure $p$ where it had $y$.
 
@@ -98,7 +98,12 @@ I've slipped in an assumption, and you should know about it: the temperature was
 :::key[The barometric formula]
 For an atmosphere at constant temperature,
 
-$$p(h) = p_0\,e^{-h/H}, \qquad \rho(h) = \rho_0\,e^{-h/H}, \qquad H = \frac{RT}{g}$$
+$$
+\begin{gathered}
+p(h) = p_0\,e^{-h/H}, \qquad \rho(h) = \rho_0\,e^{-h/H}, \\[4pt]
+H = \frac{RT}{g}
+\end{gathered}
+$$
 
 $H$ is the [[scale-height]]. At sea level $p_0 = 101.3\,\text{kPa}$ and $\rho_0 = 1.225\,\text{kg/m}^3$. This result is called the [[barometric-formula]].
 :::
@@ -182,11 +187,11 @@ hints:
 solution: |
   The rocket's altitude is $h = vt$. Put that into the barometric formula and the decay with height becomes a decay in *time*, with a time constant we can read off:
 
-  $$p = p_0\,e^{-vt/H} = p_0\,e^{-t/\tau}, \qquad \tau = \frac{H}{v} = \frac{ {{H}} \times 1000}{ {{v}} } = {{tau:5}}\,\text{s}$$
+  $$p = p_0\,e^{-vt/H} = p_0\,e^{-t/\tau}, \qquad \tau = \frac{H}{v} = \frac{ {{H}} \times 1{,}000}{ {{v}} } = {{tau}}\,\text{s}$$
 
   The pressure is down to ${{pct}}\%$ when $e^{-t/\tau} = {{pct}}/100$. Take the logarithm of both sides and solve for $t$:
 
-  $$t = \tau \ln\frac{100}{ {{pct}} } = {{tau:5}} \times {{lnr:5}} = {{t:3}}\,\text{s}$$
+  $$t = \tau \ln\frac{100}{ {{pct}} } = {{tau}} \times {{lnr:4}} \approx {{t:3}}\,\text{s}$$
 
   This number matters to whoever designs the fairing and the interstage, because the air trapped inside them has to get out on the same timescale. If the vents are too small it can't escape fast enough, and the pressure difference loads the structure from the inside.
 ```
@@ -222,7 +227,7 @@ At what altitude is half of the atmosphere's mass below us? Use the 7-kilometer 
 
 The pressure at any height is the weight of the air still above. If half the mass is below us, half is still above, so the pressure has halved:
 
-$$e^{-h/H} = \tfrac12 \quad\Longrightarrow\quad h = H\ln 2 = 7 \times 0.693 \approx 4.9\,\text{km}$$
+$$\begin{aligned} e^{-h/H} &= \tfrac12 \\ h &= H\ln 2 = 7 \times 0.693 \approx 4.9\,\text{km} \end{aligned}$$
 
 The rule rounds that to 5. The true figure is about 5.5 km. Either way, more than half of all the air on Earth is below the summit of Denali, and an airliner cruises above roughly three quarters of it.
 :::
@@ -236,7 +241,7 @@ The same reasoning gives the other landmarks, and these are the true ones, worth
 | 99% | 31 km |
 | 99.9% | 48 km |
 
-The 99% line at 31 km is where the varnish on the globe came from.
+The 99% line at 31 km is where the film on the globe came from.
 
 ```problem
 id: scale-height-worlds
@@ -352,7 +357,7 @@ answer: rhog
 unit: g/m³
 hints:
   - First find the pressure in pascals from $p = p_0 e^{-h/H}$.
-  - Then $\rho = p/(RT)$, which comes out in kg/m³. Multiply by 1000 for grams.
+  - Then $\rho = p/(RT)$, which comes out in kg/m³. Multiply by 1,000 for grams.
 solution: |
   First the pressure, which is what the exponential is good at. Work in pascals so the gas law comes out in SI units:
 
@@ -418,13 +423,13 @@ On a real day the density at a given altitude can differ from the standard by se
 
 The exponential never reaches zero. So the atmosphere has no top, and any line we draw across it and call the edge of space is a convention.
 
-::figure[The Earth's surface, the air, the 100 km line and the Space Station's orbit, all at the same scale. Ninety-nine percent of the air lies in the thin shaded band at the bottom; the station flies four times higher than the 100 km line and still meets a trace of gas.]{src="figures/atmosphere-to-scale.svg" alt="A 2,000-kilometer stretch of the Earth's surface drawn to scale, with the layer that holds 99 percent of the air (below 31 km), the 100 km Karman line and the 400 km orbit of the Space Station at their true heights. The layer of air is a hairline, and the station orbits four times higher than the Karman line."}
+::figure[The Earth's surface, the air, the 100 km line and the Space Station's orbit, all at the same scale. Ninety-nine percent of the air lies in the thin shaded band at the bottom; the station flies four times higher than the 100 km line and still meets a trace of gas.]{src="figures/atmosphere-to-scale.svg" alt="A 2,000-kilometer stretch of the Earth's surface drawn to scale, with the layer that holds 99 percent of the air (below 31 km), the 100 km Kármán line and the 400 km orbit of the Space Station at their true heights. The layer of air is a thin band, and the station orbits four times higher than the Kármán line."}
 
-The drawing puts this lesson's numbers at their true scale over a 2,000-kilometer stretch of ground. At that scale the air a launch vehicle has to worry about is a hairline, and the Earth curves away over the width of the picture by about as much as the 100 km line stands above the ground.
+The drawing puts this lesson's numbers at their true scale over a 2,000-kilometer stretch of ground. At that scale the air a launch vehicle has to worry about is a thin band, and the Earth curves away over the width of the picture by about as much as the 100 km line stands above the ground.
 
 The best-known convention is the [[karman-line]], at 100 km. Theodore von Kármán's argument for it was about wings. The thinner the air, the faster a wing has to fly to hold an aircraft up. Go high enough and the speed it needs comes close to orbital speed, and at orbital speed a vehicle stays up with no wings at all, because it's falling around the Earth. Above that altitude, he argued, aeronautics gives way to astronautics.
 
-The trouble is that the altitude where this happens depends on the vehicle. Kármán's own estimate, in the 1950s, came out nearer 84 km. The FAI, the body that certifies aviation records, rounded it up to 100 km. The United States awards astronaut wings above 50 miles, which is 80 km. Neither number is wrong, because neither marks a physical edge.
+The trouble is that the altitude where this happens depends on the vehicle. Kármán's own estimate, in the 1950s, came out nearer 84 km. The FAI, the body that certifies aviation records, rounded it up to 100 km. The United States awards astronaut wings above 50 miles, which is 80 km. None of these numbers is wrong, because none of them marks a physical edge.
 
 There are two things the line does *not* mean, and people take it to mean both.
 
@@ -437,9 +442,9 @@ Compare the energy needed to lift one kilogram to 100 km with the kinetic energy
 
 ---
 
-Lifting a kilogram through a height $h$ takes $gh \approx 9.8 \times 100{,}000 \approx 1\,\text{MJ}$.
+Lifting a kilogram through a height $h$ takes $gh \approx 9.8 \times 100{,}000 = 980{,}000\,\text{J}$, about 1 MJ.
 
-A kilogram in orbit has kinetic energy $\tfrac12 v^2 = \tfrac12 \times 7{,}800^2 \approx 30\,\text{MJ}$.
+A kilogram in orbit has kinetic energy $\tfrac12 v^2 = \tfrac12 \times 7{,}800^2 \approx 30{,}400{,}000\,\text{J}$, about 30 MJ.
 
 So getting up to space is about 3% of the job. The other 97% is moving sideways fast enough to stay there. A vehicle that only climbs to 100 km comes straight back down a few minutes later.
 :::
@@ -496,5 +501,5 @@ rubric:
 solution: |
   The Kármán line is a boundary people agreed on, and nothing physical happens there. The air thins exponentially and never quite ends, and the 100 km figure comes from an argument about where wings stop being useful. There's still gas above the line. It's very little, but at 400 km it's enough to slow the Space Station so that it sinks by a couple of kilometers a month and has to be reboosted.
 
-  Crossing the line also isn't the same as reaching orbit, because height on its own doesn't keep anything up. A capsule that coasts up to 100 km is almost at rest for a moment at the top and then falls straight back. To stay up it needs about $7.8\,\text{km/s}$ of horizontal speed, and that takes roughly thirty times more energy per kilogram than the climb itself. The Station has that speed, and its reboosts only put back what the thin air takes away.
+  Crossing the line also isn't the same as reaching orbit, because height on its own doesn't keep anything up. A capsule that coasts up to 100 km is almost at rest for a moment at the top and then falls straight back. To stay up it needs about $7.8\,\text{km/s}$ of horizontal speed, and that takes roughly thirty times more energy per kilogram than the climb itself. The Station has about that speed, $7.67\,\text{km/s}$ at its height, and its reboosts only put back what the thin air takes away.
 ```

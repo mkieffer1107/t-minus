@@ -74,11 +74,17 @@ That tells us how to use a DCM somebody hands us. To build one ourselves we star
 
 Take a turn by $a$ about $z$. The $z$ axis is the one thing that doesn't move, so the third column is $(0, 0, 1)$. The $x$ axis swings in the $x$–$y$ plane toward $y$ and ends at $(\cos a, \sin a, 0)$. The $y$ axis started a quarter turn ahead of $x$ and it's still a quarter turn ahead, so it ends at $(-\sin a, \cos a, 0)$. Stand the three up as columns and that's $R_z(a)$. The same reasoning about the other two axes gives the rest:
 
-$$R_x(a) = \begin{bmatrix}1&0&0\\0&\cos a&-\sin a\\0&\sin a&\cos a\end{bmatrix} \quad R_y(a) = \begin{bmatrix}\cos a&0&\sin a\\0&1&0\\-\sin a&0&\cos a\end{bmatrix} \quad R_z(a) = \begin{bmatrix}\cos a&-\sin a&0\\\sin a&\cos a&0\\0&0&1\end{bmatrix}$$
+$$
+\begin{aligned}
+R_x(a) &= \begin{bmatrix}1&0&0\\0&\cos a&-\sin a\\0&\sin a&\cos a\end{bmatrix} \\[10pt]
+R_y(a) &= \begin{bmatrix}\cos a&0&\sin a\\0&1&0\\-\sin a&0&\cos a\end{bmatrix} \\[10pt]
+R_z(a) &= \begin{bmatrix}\cos a&-\sin a&0\\\sin a&\cos a&0\\0&0&1\end{bmatrix}
+\end{aligned}
+$$
 
 You've seen $R_z$ before. It's the 2-D rotation from [reference frames](lesson:reference-frames) with a 1 added for the axis it leaves alone, and $R_x$ is the same pattern moved to the other corner.
 
-$R_y$ is the one that looks wrong. Its minus sign sits at the lower left, where the other two have theirs at the upper right, and it's tempting to "fix" it. Don't, because the signs are correct, and the reason is the order of the axes. They go round in the cycle $x \to y \to z \to x$. The plane perpendicular to $z$ is the $x$–$y$ plane, and a positive turn about $z$ carries $x$ toward $y$. Step the cycle on by one and the plane perpendicular to $y$ is the $z$–$x$ plane, in that order, so a positive turn about $y$ carries $z$ toward $x$. You can read that off the third column of $R_y$: the $z$ axis lands at $(\sin a, 0, \cos a)$, tipped toward $+x$.
+$R_y$ is the one that looks wrong. Its minus sign sits at the lower left, where the other two have theirs at the upper right, and it's tempting to "fix" it. Don't, because the signs are correct, and the reason is the order of the axes. They go around in the cycle $x \to y \to z \to x$. The plane perpendicular to $z$ is the $x$–$y$ plane, and a positive turn about $z$ carries $x$ toward $y$. Step the cycle back by one and the plane perpendicular to $y$ is the $z$–$x$ plane, in that order, so a positive turn about $y$ carries $z$ toward $x$. You can read that off the third column of $R_y$: the $z$ axis lands at $(\sin a, 0, \cos a)$, tipped toward $+x$.
 
 ```problem
 id: body-to-ned
@@ -90,10 +96,12 @@ params:
   yb: {range: [0.2, 1.5], step: 0.1}
 derived:
   north: cosd(psi) * xb - sind(psi) * yb
+  north_shown: round(north, 9)
   east: sind(psi) * xb + cosd(psi) * yb
+require: abs(east) >= 0.1
 prompts:
   - |
-    A star tracker is mounted ${{xb}}\,\text{m}$ forward of the center of mass and ${{yb}}\,\text{m}$ to the right, in body axes. The vehicle is level, with a yaw (heading) of ${{psi}}^\circ$, so $R = R_z({{psi}}^\circ)$. How far east of the center of mass is the tracker?
+    A star tracker is mounted ${{xb}}\,\text{m}$ forward of the center of mass and ${{yb}}\,\text{m}$ to the right, in body axes. The vehicle is level, with a yaw (heading) of ${{psi}}^\circ$, so $R = R_z({{psi}}^\circ)$. How far east of the center of mass is the tracker (negative if it's to the west)?
   - |
     A level vehicle has heading ${{psi}}^\circ$, which means $R = R_z({{psi}}^\circ)$. A point on it has body coordinates $({{xb}}, {{yb}}, 0)\,\text{m}$. What's its east coordinate relative to the center of mass?
 answer: east
@@ -104,7 +112,7 @@ solution: |
 
   $$E = \sin({{psi}}^\circ)\times{{xb}} + \cos({{psi}}^\circ)\times{{yb}} = {{east:3}}\,\text{m}$$
 
-  (The north coordinate comes out as ${{north:3}}\,\text{m}$. The length $\sqrt{N^2+E^2}$ is still $\sqrt{ {{xb}}^2 + {{yb}}^2 }$, as it has to be, because a rotation doesn't change lengths.)
+  (The north coordinate comes out as ${{north_shown:3}}\,\text{m}$. The length $\sqrt{N^2+E^2}$ is still $\sqrt{ {{xb}}^2 + {{yb}}^2 }$, as it has to be, because a rotation doesn't change lengths.)
 ```
 
 ```problem
@@ -134,7 +142,7 @@ solution: |
 
 ## Order matters
 
-Lay a book flat on the table. Give it a quarter turn about one of its edges and then a quarter turn about the vertical, and look at how it sits. Now put it back and make the same two turns in the other order. It ends up sitting differently.
+Lay a book flat on the table. Give it a quarter turn about its spine and then a quarter turn about its bottom edge, and look at how it sits. Now put it back and make the same two turns in the other order. It ends up sitting differently.
 
 The matrices say the same thing. Two rotations one after the other compose by matrix multiplication, and matrix multiplication doesn't commute, so we shouldn't expect rotations to either.
 
@@ -180,7 +188,7 @@ solution: |
 
 ## Yaw, pitch and roll
 
-Nine numbers with six constraints is a clumsy way to tell a person which way a vehicle is pointing. Three numbers are the minimum for three degrees of freedom, and the most familiar three are [[euler-angles]], which are three successive rotations about coordinate axes. The aerospace standard is the 3-2-1 sequence called [[yaw-pitch-roll]]. Starting from alignment with NED, the vehicle turns through
+Nine numbers with six constraints is a clumsy way to tell a person which way a vehicle is pointing. Three numbers are the minimum for three degrees of freedom, and the most familiar three are [[euler-angles]], the angles of three successive rotations about coordinate axes. The aerospace standard is the 3-2-1 sequence (axis $z$, then $y$, then $x$) called [[yaw-pitch-roll]]. Starting from alignment with NED, the vehicle turns through
 
 1. the yaw $\psi$ about body $z$ (the heading, measured from north toward east),
 2. the pitch $\theta$ about the new body $y$ (positive nose up),
@@ -196,7 +204,7 @@ $$R = R_z(\psi)\,R_y(\theta)\,R_x(\phi) = \begin{bmatrix} c_\psi c_\theta & c_\p
 
 with $c_\psi = \cos\psi$, $s_\psi = \sin\psi$ and so on. I wouldn't memorize this, and nobody multiplies it out by hand more than once. But let's see how one column of it comes about, because the first column is the one we use most.
 
-The first column is where the nose ends up, and the nose starts along $(1, 0, 0)$. The product acts on that from the right, so the roll matrix gets it first. The roll is a turn about the nose, and it leaves the nose alone. Next the pitch tips it up to $(\cos\theta, 0, -\sin\theta)$, where the "down" component is negative because nose-up is positive. Then the yaw turns that about the vertical, swinging its horizontal part from north toward east by $\psi$ and leaving its vertical part as it was:
+The first column is where the nose ends up, and the nose starts along $(1, 0, 0)$. The three matrices act on that one at a time, the rightmost first, so the roll matrix gets it first. The roll is a turn about the nose, and it leaves the nose alone. Next the pitch tips it up to $(\cos\theta, 0, -\sin\theta)$, where the "down" component is negative because nose-up is positive. Then the yaw turns that about the vertical, swinging its horizontal part from north toward east by $\psi$ and leaving its vertical part as it was:
 
 $$\begin{bmatrix}1\\0\\0\end{bmatrix} \;\xrightarrow{\;R_x(\phi)\;}\; \begin{bmatrix}1\\0\\0\end{bmatrix} \;\xrightarrow{\;R_y(\theta)\;}\; \begin{bmatrix}\cos\theta\\0\\-\sin\theta\end{bmatrix} \;\xrightarrow{\;R_z(\psi)\;}\; \begin{bmatrix}\cos\psi\cos\theta\\\sin\psi\cos\theta\\-\sin\theta\end{bmatrix}$$
 
@@ -225,11 +233,12 @@ derived:
   r31: -sind(th)
   r32: cosd(th) * sind(ph)
   r33: cosd(th) * cosd(ph)
+  r33_shown: round(r33, 9)
   roll: deg(atan2(r32, r33))
   pitch: -asind(r31)
 prompt: |
   A navigation system reports the bottom row of the attitude matrix (3-2-1 convention) as
-  $$R_{31} = {{r31:4}}, \quad R_{32} = {{r32:4}}, \quad R_{33} = {{r33:4}}$$
+  $$R_{31} = {{r31:4}}, \quad R_{32} = {{r32:4}}, \quad R_{33} = {{r33_shown:4}}$$
   What is the roll angle, in degrees, between $-180°$ and $180°$?
 answer: roll
 unit: °
@@ -240,7 +249,7 @@ hints:
 solution: |
   The bottom row is $(-s_\theta,\ c_\theta s_\phi,\ c_\theta c_\phi)$. Start with the pitch, because we need to know the sign of $\cos\theta$: $\theta = -\arcsin({{r31:4}}) = {{pitch:3}}^\circ$, so $\cos\theta > 0$ and it doesn't change the signs of the other two entries. Then
 
-  $$\phi = \operatorname{atan2}(R_{32}, R_{33}) = \operatorname{atan2}({{r32:4}},\ {{r33:4}}) = {{roll:3}}^\circ$$
+  $$\phi = \operatorname{atan2}(R_{32}, R_{33}) = \operatorname{atan2}({{r32:4}},\ {{r33_shown:4}}) = {{roll:3}}^\circ$$
 
   If $R_{33} < 0$, the vehicle is rolled more than $90°$ from upright, and a plain $\arctan(R_{32}/R_{33})$ would have put it $180°$ off.
 ```
@@ -254,6 +263,7 @@ params:
 derived:
   c: cosd(psi) * cosd(th)
   ang: acosd(c)
+  c_shown: round(c, 9)
 prompt: |
   A vehicle has yaw $\psi = {{psi}}^\circ$ and pitch $\theta = {{th}}^\circ$ (3-2-1 sequence; the roll doesn't matter here). What is the angle between its nose and due north?
 answer: ang
@@ -264,7 +274,7 @@ hints:
 solution: |
   The nose direction is the first column of $R$, $(c_\psi c_\theta,\ s_\psi c_\theta,\ -s_\theta)$. Both it and north, $(1,0,0)$, are unit vectors, so their dot product is the cosine of the angle between them, and the dot product just picks out the first entry:
 
-  $$\cos\beta = \cos {{psi}}^\circ\,\cos {{th}}^\circ = {{c:4}} \qquad\Longrightarrow\qquad \beta = {{ang:3}}^\circ$$
+  $$\cos\beta = \cos {{psi}}^\circ\,\cos {{th}}^\circ = {{c_shown:4}} \qquad\Longrightarrow\qquad \beta = {{ang:.1f}}^\circ$$
 
   This is a direction cosine in the literal sense. It's the $(1,1)$ entry of the DCM.
 ```
@@ -288,7 +298,7 @@ solution: |
 
 ## Gimbal lock
 
-Set the pitch to $90°$ in the figure and move the yaw slider, then the roll slider. They do the same thing, spinning the rocket about its upright nose, only in opposite directions.
+Put the figure back in the order yaw → pitch → roll, set the pitch to $90°$, and move the yaw slider, then the roll slider. They do the same thing, spinning the rocket about its upright nose, only in opposite directions.
 
 :::think
 Put $\theta = 90°$ into the yaw-pitch-roll matrix ($s_\theta = 1$, $c_\theta = 0$) and simplify with the angle-difference identities, $\sin(\phi - \psi) = s_\phi c_\psi - c_\phi s_\psi$ and $\cos(\phi - \psi) = c_\phi c_\psi + s_\phi s_\psi$. What combination of $\psi$ and $\phi$ survives?
@@ -308,7 +318,7 @@ Three angles are left doing the work of two. This is [[gimbal-lock]], and the na
 
 ::figure[A three-ring gimbal, the hardware that Euler angles describe. At a pitch of 90° the roll axis falls onto the yaw axis and the outer and middle rings lie in one plane, so no ring can turn the vehicle about the remaining horizontal axis.]{src="figures/rotations-3d-gimbal-lock.svg" alt="Two drawings of a three-ring gimbal holding a rocket. Left, at a general attitude: the outer ring turns about the vertical (yaw), the middle ring about a horizontal axis (pitch), the inner ring about the rocket's nose (roll), and the three axes point in three different directions. Right, with the pitch at 90 degrees: the nose points straight up, the roll axis lies along the yaw axis, and the outer and middle rings lie in the same plane, so two rings now give the same motion and one direction of turning is lost."}
 
-A gimbaled inertial platform is a small table that the rings are supposed to keep pointing the same way in space while the vehicle turns around it. When the outer and inner gimbal axes line up, there's a rotation of the vehicle that no ring can absorb. The platform can't follow a rotation about the missing axis, so it gets dragged round with the vehicle and loses its reference.
+A gimbaled inertial platform is a small table that the rings are supposed to keep pointing the same way in space while the vehicle turns around it. When the outer and inner gimbal axes line up, there's a rotation of the vehicle that no ring can absorb. The rings can't follow a rotation about the missing axis, so the platform gets dragged around with the vehicle and loses its reference.
 
 In software there are no rings to jam, but the singularity is still there. At $\theta = \pm 90°$ the angles aren't unique, as we've just seen. And close to it things are nearly as bad, because we'll find in [angular velocity](lesson:angular-velocity-kinematics) that the angle rates needed to follow a perfectly smooth motion grow as $1/\cos\theta$.
 
@@ -321,7 +331,7 @@ You might hope to cure this by choosing a different sequence, and you can't. The
 :::
 
 :::aside[A fourth gimbal for Christmas]
-Apollo's inertial platform had only three gimbals, to save mass, so the guidance computer lit a warning when the middle gimbal angle passed $70°$ and froze the platform at $85°$. Crews had to fly around the forbidden attitudes and, after a lock, realign the platform on stars. During Apollo 11, Michael Collins joked about asking for a fourth gimbal for Christmas. Later inertial platforms added one, and strapdown systems using quaternions got rid of the problem altogether.
+Apollo's inertial platform had only three gimbals, to keep it small and simple, so the guidance computer lit a warning when the middle gimbal angle passed $70°$ and froze the platform at $85°$. Crews had to fly around the forbidden attitudes and, after a lock, realign the platform on stars. During Apollo 11, Michael Collins joked about asking for a fourth gimbal for Christmas. Later inertial platforms added one, and strapdown systems using quaternions got rid of the problem altogether.
 :::
 
 ```problem
@@ -336,7 +346,7 @@ derived:
   d: phi1 - psi1
   phi2: phi1 - psi1 + psi2
 prompt: |
-  A vehicle points straight up: pitch $\theta = 90°$ in the 3-2-1 convention, with yaw $\psi = {{psi1}}^\circ$ and roll $\phi = {{phi1}}^\circ$. A second set of angles has the same pitch and yaw $\psi = {{psi2}}^\circ$. What roll angle makes it the *identical* attitude?
+  A vehicle points straight up: pitch $\theta = 90°$ in the 3-2-1 convention, with yaw $\psi = {{psi1}}^\circ$ and roll $\phi = {{phi1}}^\circ$. A second set of angles has the same pitch but a yaw of $\psi = {{psi2}}^\circ$. What roll angle makes it the *identical* attitude?
 answer: phi2
 unit: °
 abs: 0.5

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 314">
   <title>An ellipse whose long axis is the principal axis of least inertia and whose short axis is the axis of greatest inertia. An angular velocity vector omega runs from the center to a point on the ellipse, and the angular momentum L at that point is drawn perpendicular to the ellipse, pointing in a different direction from omega. At the end of the long axis, omega and L point the same way.</title>
   <defs>
     <marker id="ite-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
@@ -17,7 +17,7 @@
   <path d="M364.1,92.7 L355.7,89.4 L352.4,97.8" class="thin"/>
   <line x1="250" y1="172" x2="429" y2="172" class="ink" marker-end="url(#ite-ah)"/>
   <line x1="431" y1="172" x2="490" y2="172" class="ink c1" marker-end="url(#ite-ah1)"/>
-  <text x="452" y="194" class="t1">here L ∥ ω</text>
+  <text x="452" y="194" class="t1">here L is along ω</text>
   <text x="470" y="60" class="quiet">all ω with the same</text>
   <text x="470" y="76" class="quiet">kinetic energy</text>
   <text x="210" y="306" text-anchor="middle" class="quiet">semi-axes  √(2T / I)</text>

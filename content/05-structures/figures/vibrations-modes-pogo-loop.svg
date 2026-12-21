@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310">
   <title>The pogo feedback loop. The structure vibrates along its axis; the vibration shakes the propellant in the feedline, so the pressure at the pump inlet oscillates; that changes the flow into the engine and the thrust; the oscillating thrust pushes on the structure in step with its motion, closing the loop. An accumulator, a cushion of gas on the feedline, detunes and damps the line and breaks the loop.</title>
   <defs>
-    <marker id="ah-vm-pg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+    <marker id="ah-vm-pg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
   </defs>
 
   <rect x="30" y="125" width="200" height="60" rx="6" class="tone1 ink"/>
@@ -21,7 +21,7 @@
   <path d="M440,90 L440,218" class="ink c1" marker-end="url(#ah-vm-pg)"/>
   <text x="432" y="150" text-anchor="end">changes the flow</text>
   <text x="432" y="165" text-anchor="end">into the engine</text>
-  <path d="M398,250 L130,250 L130,187" class="ink c1" marker-end="url(#ah-vm-pg)"/>
+  <path d="M400,250 L130,250 L130,187" class="ink c1" marker-end="url(#ah-vm-pg)"/>
   <text x="264" y="270" text-anchor="middle">pushes the structure, in step</text>
 
   <line x1="565" y1="90" x2="565" y2="122" class="ink c2"/>

@@ -11,7 +11,7 @@
   long: |
     Trapped particles spiral along magnetic field lines, bounce between the northern and southern mirror points and drift around the Earth. Roughly, the inner belt spans about 1,000–6,000 km altitude and the outer belt about 13,000–60,000 km; both boundaries move with solar activity.
 
-    Orbits inside the belts (medium Earth orbit, transfer orbits) accumulate dose quickly and need shielding and hardened parts. Low orbits sit underneath them except where the inner belt dips down in the [[south-atlantic-anomaly]]. The belts are named after James Van Allen, whose instrument on Explorer 1 (1958) discovered them.
+    Orbits inside the belts (medium Earth orbit, transfer orbits) accumulate dose quickly and need shielding and hardened parts. Orbits below about 1,000 km sit underneath them, except where the inner belt dips down in the [[south-atlantic-anomaly]]. The belts are named after James Van Allen, whose instrument on Explorer 1 (1958) discovered them.
   see: [south-atlantic-anomaly, total-ionizing-dose]
 
 - id: total-ionizing-dose
@@ -102,7 +102,7 @@
   short: |
     An assembly of photovoltaic cells, wired in series strings and parallel groups, mounted on panels or flexible blankets, that converts sunlight into a spacecraft's electrical power.
   long: |
-    Output is $P = S\,\eta\,A\cos\theta \times k$, where $S$ is the solar flux ($1361\,\text{W/m}^2$ at 1 AU, falling as $1/d^2$), $\eta$ the cell efficiency, $A$ the area, $\theta$ the angle off the Sun line and $k$ a combined factor for packing, wiring, temperature and radiation degradation. Arrays are sized for end of life. Good arrays at the Earth's distance deliver roughly 300–350 W per square meter of panel at the start of life, and they are judged by their [[specific-power]] in W/kg.
+    Output is $P = S\,\eta\,A\cos\theta \times k$, where $S$ is the solar flux ($1{,}361\,\text{W/m}^2$ at 1 AU, falling as $1/d^2$), $\eta$ the cell efficiency, $A$ the area, $\theta$ the angle off the Sun line and $k$ a combined factor for packing, wiring, temperature and radiation degradation. Arrays are sized for end of life. Good arrays at the Earth's distance deliver roughly 300–350 W per square meter of panel at the start of life, and they are judged by their [[specific-power]] in W/kg.
   see: [photovoltaic-cell, specific-power, maximum-power-point-tracking]
 
 - id: photovoltaic-cell
@@ -136,7 +136,7 @@
   short: |
     The fraction of a battery's rated capacity removed in one discharge. Cycle life falls steeply as it rises, so low-orbit satellites, cycling about 16 times a day, typically limit it to 20–40%.
   long: |
-    Battery capacity is sized as $C = P_\text{load}\,t_e / (\eta_d \times \text{DoD})$, with $t_e$ the eclipse time and $\eta_d$ the discharge efficiency. A low-orbit satellite sees tens of thousands of cycles over its life and is held to shallow depths; a geostationary satellite sees fewer than a hundred eclipses a year and can use 70–80%. The price of shallow cycling is carrying several times more battery than the energy actually used per orbit.
+    Battery capacity is sized as $C = P_\text{load}\,t_e / (\eta_d \times \text{DoD})$, with $t_e$ the eclipse time and $\eta_d$ the discharge efficiency. A low-orbit satellite sees tens of thousands of cycles over its life and is held to shallow depths; a geostationary satellite sees fewer than a hundred eclipses a year and can use 70–80%. The price of shallow cycling is carrying a battery that holds several times the energy actually used per orbit.
   see: [eclipse-fraction]
 
 - id: radioisotope-thermoelectric-generator
@@ -186,7 +186,7 @@
   aka: [dawn-dusk Sun-synchronous orbit, terminator orbit]
   kind: term
   short: |
-    A Sun-synchronous orbit whose plane follows the line between day and night, so the Sun stays roughly perpendicular to the plane (beta angle near 90°). The satellite sees sunlight on all or nearly all of every orbit.
+    A Sun-synchronous orbit whose plane follows the line between day and night, so the Sun always stands well out of the orbit plane (a beta angle between about 60° and 90° over the year). The satellite is in sunlight all or nearly all of the time.
   long: |
     Earth's equatorial bulge makes a near-polar orbit's plane precess; at an inclination of about 97–99° for low orbits the precession matches the Earth's yearly motion around the Sun, so the plane keeps a fixed orientation to the Sun. Placing the ascending node at 06:00 or 18:00 local time gives the dawn–dusk case.
 

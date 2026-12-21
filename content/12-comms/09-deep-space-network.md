@@ -44,7 +44,7 @@ How much does the bigger dish buy? From the antenna lesson, a dish's gain is
 
 $$G = \eta\left(\frac{\pi D}{\lambda}\right)^2$$
 
-so at the same frequency and efficiency the gain goes as the square of the diameter, which is to say as the collecting area. The 70 m dish has $(70/34)^2 = 4.2$ times the area of a 34 m dish, and $10\log_{10}4.2 = 6.3\,\text{dB}$ more gain: about 74 dBi against 68 dBi at X-band. Its beam is half as wide, because beamwidth goes as $\lambda/D$. The drawing puts the two side by side at the same scale.
+so at the same frequency and efficiency the gain goes as the square of the diameter, which is to say as the collecting area. The 70 m dish has $(70/34)^2 = 4.24$ times the area of a 34 m dish, and $10\log_{10}4.24 = 6.3\,\text{dB}$ more gain: about 74 dBi against 68 dBi at X-band. Its beam is half as wide, because beamwidth goes as $\lambda/D$. The drawing puts the two side by side at the same scale.
 
 ::figure[A 70 m and a 34 m antenna drawn to the same scale. A little more than doubling the diameter gives 4.2 times the area, which is 6.3 dB of gain and a beam about half as wide.]{src="figures/deep-space-network-dish-scale.svg" alt="A 70 m dish and a 34 m dish drawn side by side to the same scale, both pointing straight up. The 70 m dish has 4.2 times the collecting area, which is 6.3 dB more gain: about 74 dBi against 68 dBi at X-band, with a beam about 0.04 degrees wide against 0.07 degrees."}
 
@@ -62,7 +62,7 @@ $$\frac{G}{T} = 74.3 - 10\log_{10}290 = 74.3 - 24.6 = 49.7\,\text{dB/K}$$
 
 The DSN gets its system temperature down to about 20 K, and then
 
-$$\frac{G}{T} \approx 74.3 - 10\log_{10}20 = 74.3 - 13.0 \approx 61\,\text{dB/K}$$
+$$\frac{G}{T} = 74.3 - 10\log_{10}20 = 74.3 - 13.0 = 61.3\,\text{dB/K}$$
 
 So the cooling alone is worth 11.6 dB, a factor of 14.5, which is just $290/20$. Getting that from the dish instead would take 14.5 times the area, a dish nearly four times as wide, about 270 m across, and nobody is going to build that. For comparison, the home satellite-TV dish in the last lesson had $G/T = 14.6\,\text{dB/K}$. A DSN antenna beats it by about 47 dB, which is nearly 50,000 times.
 
@@ -83,7 +83,7 @@ Suppose the LNA has gain $G_1$ and adds noise equivalent to a temperature $T_1$ 
 
 $$T_1 + \frac{T_2}{G_1}$$
 
-Put numbers in. An LNA gain of a thousand or so is ordinary, and a later stage at several hundred kelvin, say $T_2 = 300\,\text{K}$, then adds $300/1000 = 0.3\,\text{K}$, well under a kelvin. So the LNA sets the noise of the whole receiver, and it's the part worth cooling. DSN receivers use transistor amplifiers cooled to roughly 10 to 20 K by closed-cycle helium refrigerators; in the past they used masers, cooled to a few kelvin. The noise from the sky is a floor that no receiver can get below, and the cooled amplifier brings everything else down to about the same size.
+Put numbers in. An LNA gain of a thousand or so is ordinary, and a later stage at several hundred kelvin, say $T_2 = 300\,\text{K}$, then adds $300/1{,}000 = 0.3\,\text{K}$, well under a kelvin. So the LNA sets the noise of the whole receiver, and it's the part worth cooling. DSN receivers use transistor amplifiers cooled to roughly 10 to 20 K by closed-cycle helium refrigerators; in the past they used masers, cooled to a few kelvin. The noise from the sky is a floor that no receiver can get below, and the cooled amplifier brings everything else down to about the same size.
 
 Bad weather pushes the other way. Rain absorbs some of the signal, and anything that absorbs radiation also emits it, so a rainstorm in the beam both weakens the carrier and radiates thermal noise into the dish, raising $T_{\text{sys}}$. At Ka-band especially, the sensitivity of a DSN station depends on the weather over it.
 
@@ -136,7 +136,7 @@ How much sensitivity does arraying add over the 70 m dish alone? Assume that all
 
 With the same efficiency and noise temperature everywhere, sensitivity goes with total collecting area, and area goes as $D^2$. So all we need is the ratio of areas:
 
-$$\frac{A_{\text{array}}}{A_{70}} = \frac{70^2 + 3\times34^2}{70^2} = \frac{4900 + 3468}{4900} = 1.71$$
+$$\frac{A_{\text{array}}}{A_{70}} = \frac{70^2 + 3\times34^2}{70^2} = \frac{4{,}900 + 3{,}468}{4{,}900} = 1.71$$
 
 and in decibels,
 
@@ -170,7 +170,7 @@ Take one spacecraft, one antenna and one ground station, and change nothing but 
 
 $$P_r = P_t\,G_t\,G_r\left(\frac{\lambda}{4\pi d}\right)^2$$
 
-and the distance $d$ appears in only one place, squared in the denominator. So the carrier power $C$ falls as $1/d^2$. The noise density $N_0 = kT_{\text{sys}}$ doesn't care where the spacecraft is, so $C/N_0$ falls as $1/d^2$ too.
+and the distance $d$ appears in only one place, squared in the denominator. So the received carrier power, $C = P_r$, falls as $1/d^2$. The noise density $N_0 = kT_{\text{sys}}$ doesn't care where the spacecraft is, so $C/N_0$ falls as $1/d^2$ too.
 
 Now follow that into the rate. Each bit gets energy $E_b = C/R_b$, so $E_b/N_0 = (C/N_0)/R_b$, and the decoder needs a fixed $E_b/N_0$ to reach its error rate. The fastest rate the link can carry is the one that just meets that requirement,
 
@@ -184,21 +184,21 @@ $$R_{\max} \propto \frac{1}{d^2}$$
 At twice the distance we receive a quarter of the data. A factor of 10 in distance costs 20 dB in rate.
 :::
 
-The Voyager 1 budget from the last lesson makes a good yardstick. It came to about 144 bit/s at 160 AU with a 3 dB margin, from a 23 W transmitter and a 3.7 m dish into a 70 m dish. Now take that *same hypothetical spacecraft*, keep its X-band link exactly as it is, and bring it in closer. At distance $d$ its rate is $144\,\text{bit/s} \times (160\,\text{AU}/d)^2$. At Mars, 1.5 AU away, that's $144 \times (160/1.5)^2 = 144 \times 11{,}400$, about 1.6 Mbit/s. The light-time column is the distance times 8.3 minutes per AU, which we'll work out at the end of the lesson.
+The Voyager 1 budget from the last lesson makes a good yardstick. It came to about 144 bit/s at 160 AU with a 3 dB margin, from a 23 W transmitter and a 3.7 m dish into a 70 m dish. Now take that *same hypothetical spacecraft*, keep its X-band link exactly as it is, and bring it in closer. At distance $d$ its rate is $144\,\text{bit/s} \times (160\,\text{AU}/d)^2$. At Mars, 1.5 AU away, that's $144 \times (160/1.5)^2 = 144 \times 11{,}400$, about 1.6 Mbit/s. The light time is for the trip one way, the distance times 8.3 minutes per AU, which we'll work out at the end of the lesson.
 
-| Distance (AU) | Example | One-way light time | Data rate for this transmitter |
+| Distance | Example | Light time | Data rate |
 |:--:|---|:--:|:--:|
-| 1.5 | Mars, typical | 12.5 min | ≈ 1.6 Mbit/s |
-| 5.2 | Jupiter | 43 min | ≈ 140 kbit/s |
-| 9.5 | Saturn | 79 min | ≈ 41 kbit/s |
-| 33 | Pluto | 4.6 h | ≈ 3.4 kbit/s |
-| 160 | Voyager 1 | 22 h | ≈ 144 bit/s |
+| 1.5 AU | Mars, typical | 12.5 min | ≈ 1.6 Mbit/s |
+| 5.2 AU | Jupiter | 43 min | ≈ 140 kbit/s |
+| 9.5 AU | Saturn | 79 min | ≈ 41 kbit/s |
+| 33 AU | Pluto | 4.6 h | ≈ 3.4 kbit/s |
+| 160 AU | Voyager 1, as budgeted | 22 h | ≈ 144 bit/s |
 
 Real missions depart widely from these figures, because each one picks its own transmitter power, dish size, frequency and coding. New Horizons, the mission to Pluto, sent data at rates of the order of a kilobit per second and needed more than a year to return everything from its flyby, which is in line with the scaling. What the table does show is how steeply the rate falls. From Mars out to Voyager is a factor of about 100 in distance and about 10,000 in data rate.
 
 ::widget{name="link-budget-calculator" preset="voyager"}
 
-Move the distance slider in the calculator above and watch two read-outs together, the "rate at 0 dB margin" for what the link can carry and the light time for how long each signal takes. Then set the receive gain to 68 dBi, which is a 34 m dish, and see how much rate you lose. It should be the 6.3 dB we found between the two dish sizes, a rate about a quarter as big.
+Move the distance slider in the calculator above and watch two readouts together, the "rate at 0 dB margin" for what the link can carry and the light time for how long each signal takes. Then set the receive gain to 68 dBi, which is a 34 m dish, and see how much rate you lose. It should be the 6.3 dB we found between the two dish sizes, a rate about a quarter as big.
 
 ```problem
 id: rate-scaling
@@ -233,7 +233,7 @@ Picture a source moving straight away from us at speed $v$, sending out wave cre
 
 $$\Delta f \approx f\,\frac{v}{c}$$
 
-That's only the first-order term in $v/c$, but for a spacecraft $v/c$ is $10^{-4}$ or less, so first order is all we need.
+That's only the first-order term in $v/c$, but for a spacecraft $v/c$ is about $10^{-4}$ or less, so first order is all we need.
 
 To use that shift we'd have to know exactly what frequency the spacecraft sent, which is a lot to ask of the oscillator on board. [[doppler-tracking|Two-way tracking]] gets around this. The ground station transmits a carrier at frequency $f$, and the spacecraft's transponder locks onto it and sends it back (at a fixed turn-around ratio, which we'll ignore). The spacecraft is receding, so it hears the uplink already lowered, at $f(1 - v/c)$. It retransmits exactly that frequency, and because it's still receding, the station hears the downlink lowered once more:
 
@@ -272,7 +272,7 @@ id: doppler-v
 level: 1
 quick: true
 params:
-  fg: {choice: [2.1, 7.2, 8.4, 34.5]}
+  fg: {choice: [2.1, 7.2, 34.5]}
   df: {range: [50, 5000], step: 50}
   clight: 299792458
 derived:
@@ -287,7 +287,7 @@ hints:
 solution: |
   The shift is applied on the uplink and again on the downlink, so divide by twice the carrier frequency:
 
-  $$v = \frac{c\,\Delta f}{2f} = \frac{2.998\times10^{8} \times {{df}}}{2 \times {{fg}}\times10^{9}} = {{v:4}}\,\text{m/s}$$
+  $$v = \frac{c\,\Delta f}{2f} = \frac{2.998\times10^{8} \times {{df}}}{2 \times {{fg}}\times10^{9}} \approx {{v:4}}\,\text{m/s}$$
 ```
 
 ## Where on the sky: delta-DOR
@@ -332,18 +332,18 @@ tolerance: 0.03
 hints:
   - Find the angular error in radians first, then multiply by the distance.
 solution: |
-  First the angle. The timing error times $c$ is a distance, and dividing by the baseline turns it into radians: $\delta\theta = \dfrac{c\,\delta\tau}{B} = \dfrac{2.998\times10^{8}\times {{dt}}\times10^{-9}}{ {{B}}\times10^{3}} = {{nrad:3}}\,\text{nrad}$.
+  First the angle. The timing error times $c$ is a distance, and dividing by the baseline turns it into radians: $\delta\theta = \dfrac{c\,\delta\tau}{B} = \dfrac{2.998\times10^{8}\times {{dt}}\times10^{-9}}{ {{B}}\times10^{3}} \approx {{dth:4}}\,\text{rad}$, which is ${{nrad:3}}\,\text{nrad}$.
 
-  Then the angle becomes a distance across the line of sight when we multiply it by the range: $r\,\delta\theta = {{r}} \times 1.496\times10^{11} \times {{dth:3}} = {{pos:3}}\,\text{m}$.
+  Then the angle becomes a distance across the line of sight when we multiply it by the range: $r\,\delta\theta = {{r}} \times 1.496\times10^{11} \times {{dth:4}} \approx {{pos:3}}\,\text{m}$.
 
-  Nanoradians of angle become hundreds of meters at interplanetary distances, which is why delta-DOR is used for the most precise orbit determination.
+  Each nanoradian of angle is only about 150 m for every AU of distance, which is why delta-DOR is used for the most precise orbit determination.
 ```
 
 ## Light time: the delay no one can engineer away
 
 There's one thing about the link that no dish or receiver can improve. Radio travels at $c$, and one astronomical unit is $1.496\times10^{11}\,\text{m}$, so
 
-$$t_{\text{light}} = \frac{d}{c} = \frac{1.496\times10^{11}\,\text{m}}{2.998\times10^{8}\,\text{m/s}} \approx 499\,\text{s per AU} = 8.3\,\text{min per AU}$$
+$$t_{\text{light}} = \frac{d}{c} = \frac{1.496\times10^{11}\,\text{m}}{2.998\times10^{8}\,\text{m/s}} \approx 499\,\text{s per AU} \approx 8.3\,\text{min per AU}$$
 
 That's the [[light-time]], and 8.3 minutes per AU is the number I'd remember. To Mars it varies with the positions of the two planets in their orbits, and the round trip is twice the one-way figure:
 
@@ -353,7 +353,7 @@ That's the [[light-time]], and 8.3 minutes per AU is the number I'd remember. To
 | Mars at closest approach (about 0.37 AU) | about 3 min |
 | Mars near the far side of the Sun (about 2.7 AU) | about 22 min |
 | Jupiter | 35 to 52 min |
-| Voyager 1 | more than 22 h |
+| Voyager 1 (about 173 AU at the end of 2026) | 24 h |
 
 That delay shapes how every deep-space mission is operated. The plainest consequence is that nobody can steer a spacecraft live. A command from Earth takes minutes to arrive and its result takes minutes more to come back, so Mars rovers are driven by plans. The team studies the previous day's pictures, writes a day's sequence of commands and uploads it, and the rover carries it out on its own.
 
@@ -361,7 +361,7 @@ The dangerous phases have to be autonomous. Curiosity's entry, descent and landi
 
 For the same reason a spacecraft has to look after itself when something goes wrong, and so spacecraft carry fault protection. One that detects a fault puts itself into a safe state and waits for the ground, because the ground can't respond for an hour, or a day.
 
-Time needs careful bookkeeping, too. Every telemetry value is stamped with the *time it was sent*. The time the DSN receives it and the time the engineers react to it both differ from that by the light time, so what's on the screen in the control room is always some minutes old.
+Time needs careful bookkeeping, too. Every telemetry value is stamped on board with the *time it was measured*. The DSN receives it at least one light time after that, and the engineers react to it later still, so what's on the screen in the control room is always some minutes old.
 
 And every so often the Sun gets in the way. About every 26 months it lies nearly between the Earth and Mars, which is called solar conjunction, and the solar corona scrambles the signal. Missions commonly stop commanding for a couple of weeks and wait it out.
 
@@ -381,7 +381,11 @@ answer: mn
 unit: min
 tolerance: 0.02
 solution: |
-  The signal travels at $c$, so the time is the distance divided by $c$: $t = d/c = {{d}} \times 1.496\times10^{11} / 2.998\times10^{8} = {{s:4}}\,\text{s}$, which is ${{mn:4}}\,\text{min}$.
+  The signal travels at $c$, so the time is the distance divided by $c$:
+
+  $$t = \frac{d}{c} = \frac{ {{d}} \times 1.496\times10^{11} }{2.998\times10^{8}} \approx {{s:4}}\,\text{s}$$
+
+  which is about ${{mn:3}}\,\text{min}$.
 ```
 
 ```problem
@@ -399,7 +403,7 @@ rubric:
   - (For the lander) Describes what the ground can do (monitor, prepare, log, react afterward) and why it cannot intervene
   - (For the rover) The rover needs onboard hazard detection and a safe-stop behavior, and operations are planned in advance in daily sequences
 solution: |
-  One AU is about 499 s of light time, so for the lander at 1.3 AU the delay is about $648\,\text{s}$, or $10.8\,\text{min}$. That's longer than the whole 7-minute landing. By the time the first sign of atmospheric entry reaches Earth, the lander is already down or lost. So the landing has to be fully pre-programmed and autonomous: the spacecraft senses its own state, deploys the parachute and fires the descent engines on its own timetable. All the ground team can do is watch the telemetry as it arrives, late.
+  One AU is about 499 s of light time, so for the lander at 1.3 AU the delay is about $649\,\text{s}$, or $10.8\,\text{min}$. That's longer than the whole 7-minute landing. By the time the first sign of atmospheric entry reaches Earth, the lander is already down or lost. So the landing has to be fully pre-programmed and autonomous: the spacecraft senses its own state, deploys the parachute and fires the descent engines on its own timetable. All the ground team can do is watch the telemetry as it arrives, late.
 
   For the rover at 2.0 AU the one-way delay is $998\,\text{s}$, about $16.6\,\text{min}$. The team learns that it has stopped 16.6 min after the event, and a new command sent at once takes effect another 16.6 min later, more than half an hour in all (longer if the response has to be planned). So the rover has to detect hazards itself, stop safely and wait, and routine operations become a daily cycle of planning, uploading, executing and downloading.
 ```

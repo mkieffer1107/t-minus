@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
-  <title>Two force diagrams with arrows to scale. Left, the whole vehicle at liftoff: thrust of 7,607 kN up is longer than the weight of 5,386 kN down, leaving a net 2,221 kN upward. Right, the second stage with its payload: thrust of 981 kN up is shorter than the weight of 1,240 kN down.</title>
+  <title>Two force diagrams, each with its arrows to scale. Left, the whole vehicle at liftoff: thrust of 7,607 kN up is longer than the weight of 5,386 kN down, leaving a net 2,221 kN upward. Right, the second stage with its payload: thrust of 981 kN up is shorter than the weight of 1,240 kN down.</title>
   <defs>
     <marker id="atw-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="atw-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
@@ -42,6 +42,6 @@
 
   <text x="380" y="340" class="strong">Second stage</text>
   <text x="470" y="340">F / W = 0.79</text>
-  <text x="660" y="24" text-anchor="end" class="quiet">arrows 6× longer</text>
-  <text x="660" y="39" text-anchor="end" class="quiet">than on the left</text>
+  <text x="660" y="24" text-anchor="end" class="quiet">arrows drawn at 6× the scale</text>
+  <text x="660" y="39" text-anchor="end" class="quiet">of the left panel</text>
 </svg>

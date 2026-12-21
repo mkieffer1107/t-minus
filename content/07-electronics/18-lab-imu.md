@@ -26,7 +26,7 @@ notes: "SIM + BENCH LAB. Widget imu-bench (drag/slider tilt, shake, re-zero, sub
   lab-servo-gimbal (e6) builds on this lab's wiring and sketch."
 ---
 
-A phone, a camera drone and a hobby rocket's flight computer all carry the same few square millimeters of silicon: an accelerometer and a gyro, three axes of each, read over a two-wire bus. In [Flight Sensors](lesson:sensors) we worked out on paper what these sensors measure and how they go wrong. Now we're going to read one, in the simulator or on the bench or both, and catch it going wrong.
+A phone, a camera drone and a hobby rocket's flight computer all carry the same few square millimeters of silicon: an accelerometer and a gyro, three axes of each, read over a serial bus. In [Flight Sensors](lesson:sensors) we worked out on paper what these sensors measure and how they go wrong. Now we're going to read one, in the simulator or on the bench or both, and catch it going wrong.
 
 What we're after is the board's tilt, and we'll get it twice, once from each sensor. The two answers won't agree. One of them jitters, and it gets thrown all over the place whenever the board moves, but it always comes back to the right value. The other is smooth and follows every movement, and it slowly wanders off and never comes back. We'll measure why each one does what it does, in numbers, and those numbers are what the [complementary filter](lesson:estimation-filters) needs when it comes to combine the two.
 
@@ -54,14 +54,14 @@ You'll need an MPU-6050 breakout (a GY-521 or something like it), an Arduino Uno
 | GND | GND | |
 | SCL | A5 (or the pin marked SCL) | I²C clock |
 | SDA | A4 (or the pin marked SDA) | I²C data |
-| AD0 | leave unconnected | pulled low on most boards → address 0x68; tie to VCC for 0x69 |
+| AD0 | leave unconnected | pulled low on most boards → address 0x68; tie to 3.3V, never 5V, for 0x69 |
 | INT, XDA, XCL | leave unconnected | not used here |
 
 If your board isn't an Uno or a Nano, use whichever pins its documentation calls SDA and SCL.
 :::
 
 :::warning[3.3 V and 5 V]
-The MPU-6050 chip itself mustn't see more than about 3.5 V on its supply. A breakout *with* a regulator can take 5 V on VCC, because the regulator drops it to 3.3 V before it reaches the chip, but a bare chip or a breakout without a regulator can't. So before you plug anything in, look for the small three-legged regulator on the board, or check the seller's listing.
+The MPU-6050 chip itself mustn't see more than about 3.5 V on its supply. A breakout *with* a regulator can take 5 V on VCC, because the regulator drops it to 3.3 V before it reaches the chip, but a bare chip or a breakout without a regulator can't. So before you plug anything in, look for the regulator on the board (a small black part with three or five legs), or check the seller's listing.
 
 The two bus lines are less tidy. The breakout's I²C pull-ups go to 3.3 V, which is a little below the 3.5 V that the Uno's I²C pins are guaranteed to read as a high, and meanwhile the Arduino's own weak internal pull-ups are tugging the lines toward 5 V. A GY-521 on an Uno usually works anyway. If you want to do it properly, use a 3.3 V microcontroller or put an I²C level shifter in between.
 
@@ -123,7 +123,7 @@ void loop() {
 
 The first line it prints should be `WHO_AM_I = 0x68`, which is the chip telling us its name. Some clone chips report a different value and otherwise work fine. If you get `0xFFFFFFFF` (that's −1, which is what `Wire.read()` returns when no byte arrived), or nothing at all, the chip didn't answer, and the first thing I'd check is whether SDA and SCL are swapped.
 
-After that come the readings. With the board flat and still, $a_z$ should be near $+16{,}384$ and $a_x$ and $a_y$ near zero, each within a few hundred counts of where it ought to be (the datasheet allows an offset of up to about $\pm 50\,\text{m}g$, which is roughly $\pm 800$ counts). The gyro readings sit near zero too, but not at it. They're typically a few hundred counts off, and that offset is going to matter a great deal later on.
+After that come the readings. With the board flat and still, $a_z$ should be near $+16{,}384$ and $a_x$ and $a_y$ near zero, each within a few hundred counts of where it ought to be (the datasheet allows an offset of about $\pm 50\,\text{m}g$ on $x$ and $y$, which is roughly $\pm 800$ counts, and $\pm 80\,\text{m}g$ on $z$). The gyro readings sit near zero too, but not at it. They're typically a few hundred counts off, and that offset is going to matter a great deal later on.
 
 ::measure{id="az-flat" label="az with the board flat and still" unit="counts"}
 :::
@@ -192,7 +192,7 @@ quick: true
 params:
   th: {range: [10, 80], step: 5}
 derived:
-  axc: 16384 * sind(th)
+  axc: round(16384 * sind(th), 0)
   azc: 16384 * cosd(th)
 prompt: |
   Work this out before you tilt the board. An ideal MPU-6050 on its $\pm 2\,g$ range (16,384 counts per $g$) is held still, tilted ${{th}}^\circ$ about its $y$ axis with $+x$ raised. What raw $a_x$ should it report, in counts? (Ignore bias and noise.)
@@ -234,7 +234,7 @@ So far the board has been sitting still. Now shake it (press the **Shake for 2 s
 
 ---
 
-It's measuring what it always measures, the specific force. But the push from the table is no longer the only thing in it, because the board is now accelerating, and that acceleration goes into the reading too. Shake it sideways at 0.5 $g$ and 0.5 $g$ gets added to $a_x$, which swings the computed "tilt" by tens of degrees while the board has hardly tilted at all.
+It's measuring what it always measures, the specific force. But the push that holds the board up against gravity is no longer the only thing in it. The board is now accelerating, and the push that accelerates it goes into the reading too. Shake it sideways at 0.5 $g$ and 0.5 $g$ gets added to $a_x$, which swings the computed "tilt" by tens of degrees while the board has hardly tilted at all.
 
 Turning does the same thing more quietly. The chip isn't sitting on the pivot. It's some distance $r$ out from it, so when the board turns the chip is carried around an arc, and it feels a tangential acceleration $r\ddot\theta$ whenever the turn speeds up or slows down and a centripetal acceleration $r\dot\theta^2$ for as long as it's turning.
 
@@ -328,6 +328,7 @@ level: 2
 params:
   bw: {choice: [260, 184, 94, 44, 21]}
 derived:
+  sug: 400 * sqrt(bw)
   smg: 0.4 * sqrt(bw)
   scounts: 0.0004 * sqrt(bw) * 16384
 prompt: |
@@ -340,9 +341,9 @@ hints:
 solution: |
   The noise is spread evenly over frequency, so how much of it we see depends on how wide a band the filter lets through. The rms noise is the density times the square root of the bandwidth:
 
-  $$\sigma = 400\,\mu g/\sqrt{\text{Hz}} \times \sqrt{ {{bw}}\,\text{Hz} } = {{smg:3}}\,\text{m}g$$
+  $$\sigma = 400\,\mu g/\sqrt{\text{Hz}} \times \sqrt{ {{bw}}\,\text{Hz} } = {{sug:4}}\,\mu g = {{smg:4}}\,\text{m}g$$
 
-  In counts that's ${{smg:3}}\times10^{-3} \times 16{,}384 = {{scounts:3}}$ counts. On the MPU-6050 the filter is off by default, which leaves about 260 Hz of bandwidth. Setting it lower quiets the output, and what you pay for the quiet is lag. Don't be surprised if your own board is a little noisier than this, because the datasheet's figure is a typical one and real boards often are.
+  In counts that's ${{smg:4}}\times10^{-3} \times 16{,}384 = {{scounts:3}}$ counts. On the MPU-6050 the filter is off by default, which leaves about 260 Hz of bandwidth. Setting it lower quiets the output, and what you pay for the quiet is lag. Don't be surprised if your own board is a little noisier than this, because the datasheet's figure is a typical one and real boards often do worse.
 ```
 
 ::::step[Watch the gyro drift]{auto="imu-drift-10"}
@@ -397,20 +398,20 @@ hint: The chip is still, so the whole reading is bias. First convert it to $^\ci
 solution: |
   The chip isn't turning, so everything it reads is bias, and in real units that's ${{counts}}/131 = {{b:3}}\,^\circ/\text{s}$. A rate error that stays constant integrates to an angle error that grows in a straight line, $\delta\theta = b\,t$. We want the time at which that reaches ${{lim}}^\circ$, so we divide the angle by the rate:
 
-  $$t = \frac{ {{lim}}^\circ }{ {{b:3}}\,^\circ/\text{s} } = {{t:3}}\,\text{s}$$
+  $$t = \frac{ {{lim}}^\circ }{ ({{counts}}/131)\,^\circ/\text{s} } = {{t:3}}\,\text{s}$$
 ```
 
 ::::step[Subtract the bias]{auto="imu-drift-fixed"}
 :::sim[In the simulator]
 We know the bias, so let's take it out. Switch on **Subtract measured bias** (you need to have measured it first). This re-zeroes the gyro angle, and from then on what gets integrated is $g_y - b$, the reading with the measured bias $b$ removed. Keep the board still for 20 s. The step checks itself off if the gyro angle is still within $1^\circ$ of the accelerometer angle at the end.
 
-Don't stop there, though. Keep watching for a minute or two and you'll see the gyro angle start to creep away again. The simulated bias wanders slowly, as a real one does with temperature and time, so the number we subtracted is a little more out of date every second.
+Don't stop there, though. Keep watching for a minute or two and you'll see the gyro angle start to creep away again, by half a degree or so. The simulated bias wanders slowly, as a real one does with temperature and time. The simulator goes on measuring it for as long as the board is still, but an average over the last half minute is always a little out of date.
 
 ::measure{id="residual-drift" label="Gyro − accelerometer angle after 60 s with the bias subtracted" unit="°"}
 :::
 
 :::bench[On the bench]
-Delete the `biasGy = 0;` line, so that the averaging in `setup()` gets to set the bias after all. Upload with the board flat and still, and leave it still for a minute. The drift should fall by one or two orders of magnitude, to a degree or less per minute where before it was tens of degrees.
+Delete the `biasGy = 0;` line from the end of `setup()`, so that the averaging above it gets to set the bias after all. Upload with the board flat and still, and leave it still for a minute. The drift should fall by one or two orders of magnitude, to a degree or less per minute where before it was tens of degrees.
 
 Then warm the breakout with your fingers for half a minute. The bias shifts with temperature, the value we measured at startup no longer fits, and you can watch the drift come back.
 

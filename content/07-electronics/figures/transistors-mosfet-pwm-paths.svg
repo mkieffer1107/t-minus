@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 372">
-  <title>A low-side switch drawn twice: a 12 V supply, a coil (inductance L in series with resistance R) with a diode across it, and a MOSFET to ground. MOSFET on: current flows from the supply through the coil and the MOSFET, and rises. MOSFET off: current circulates round the coil and the diode, and falls.</title>
+  <title>A low-side switch drawn twice: a 12 V supply, a coil (inductance L in series with resistance R) with a diode across it, and a MOSFET to ground. MOSFET on: current flows from the supply through the coil and the MOSFET, and rises. MOSFET off: current circulates around the coil and the diode, and falls.</title>
   <defs>
     <marker id="transistorsmosfetpwmpaths-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="transistorsmosfetpwmpaths-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>

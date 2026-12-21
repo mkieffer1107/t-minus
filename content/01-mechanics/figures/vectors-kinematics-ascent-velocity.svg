@@ -12,8 +12,8 @@
   <!-- liftoff -->
   <line x1="60" y1="300" x2="60" y2="236" class="ink c1" marker-end="url(#asv-ah1)"/>
   <circle cx="60" cy="300" r="3" class="solid"/>
-  <text x="74" y="294" class="strong">liftoff</text>
-  <text x="74" y="309" class="quiet">velocity straight up</text>
+  <text x="74" y="278" class="strong">liftoff</text>
+  <text x="74" y="293" class="quiet">velocity straight up</text>
 
   <!-- partway: velocity at 45 degrees and its components -->
   <line x1="110.5" y1="182" x2="195.4" y2="182" class="thin dash"/>

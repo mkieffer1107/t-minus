@@ -1,8 +1,8 @@
 ---
 id: throttling-gimbaling
 title: Throttling, Gimbaling and Restarts
-summary: What a propulsive landing requires of an engine beyond what the ascent required; deep throttling, a steerable
-  thrust vector and restarting in flight.
+summary: "What a propulsive landing requires of an engine beyond what the ascent required: deep throttling, a steerable
+  thrust vector and restarting in flight."
 minutes: 34
 prereqs:
   - turbopumps-feed
@@ -50,7 +50,7 @@ Start with the injector. The propellant gets into the chamber through small orif
 
 $$\dot m = C_d A\sqrt{2\rho\,\Delta p_{inj}}$$
 
-where $\rho$ is the liquid's density and $C_d$ is the orifice's discharge coefficient. We want this the other way round, the drop that goes with a given flow. Square both sides to get rid of the root, then divide by $2\rho\,C_d^2A^2$:
+where $\rho$ is the liquid's density and $C_d$ is the orifice's discharge coefficient. We want this the other way around, the drop that goes with a given flow. Square both sides to get rid of the root, then divide by $2\rho\,C_d^2A^2$:
 
 $$\Delta p_{inj} = \frac{\dot m^2}{2\rho\,C_d^2A^2}$$
 
@@ -67,7 +67,7 @@ The flow falls to 0.4 of its full value. The injector drop goes as the flow squa
 
 $$\frac{\Delta p_{inj}}{p_c} = 0.20 \times \frac{0.16}{0.4} = 0.20 \times 0.4 = 8\%$$
 
-It goes down, and by exactly the throttle setting. That's general: the drop falls as $\dot m^2$ and the chamber pressure as $\dot m$, so their ratio falls as $\dot m$.
+It goes down: it's multiplied by exactly the throttle setting. That's general: the drop falls as $\dot m^2$ and the chamber pressure as $\dot m$, so their ratio falls as $\dot m$.
 
 And 8% is well below the 15 to 20% the designers wanted. With the injector that soft, a pressure oscillation in the chamber can act back on the flow through the orifices, the changed flow feeds the oscillation, and the two can grow together into [[combustion-instability]]. The low-frequency form of it, which is the one you get this way, is known as "chugging".
 :::
@@ -102,9 +102,9 @@ solution: |
 
 ## How far down an engine goes
 
-What do engineers do about all this? The main answer is to stop the injector's holes being a fixed size. If the orifice area $A$ shrinks as the flow falls, the pressure drop across it can be kept up, and the $\dot m^2$ argument no longer applies. The usual way to do it is the [[pintle-injector]], which has a movable sleeve that closes down the opening as the engine is throttled (it's described in [injection and ignition](lesson:injection-ignition)).
+What do engineers do about all this? The main answer is an injector whose holes aren't a fixed size. If the orifice area $A$ shrinks as the flow falls, the pressure drop across it can be kept up, and the $\dot m^2$ argument no longer applies. The usual way to do it is the [[pintle-injector]], which has a movable sleeve that closes down the opening as the engine is throttled (it's described in [injection and ignition](lesson:injection-ignition)).
 
-The descent engine of the Apollo lunar module used one, and it could be throttled continuously down to about 10% of full thrust. Merlin uses a pintle injector as well.
+The descent engine of the Apollo lunar module used one, and it could be throttled down to about 10% of full thrust. Merlin uses a pintle injector as well.
 
 So an engine's [[throttle-range]] isn't something you find out after it's built. It's decided in the design and paid for in hardware, and different engines have made very different choices:
 
@@ -117,7 +117,7 @@ So an engine's [[throttle-range]] isn't something you find out after it's built.
 (The RS-25's range ran from about 67% up to 109% of its rated thrust.) That lowest setting is the engine's [[minimum-throttle|minimum throttle]], and for the Merlin that 40% is the number the landing has to live with.
 
 :::note
-I cheated a little in the opening when I took 40% of the sea-level thrust. At sea level the throttled thrust is a bit lower than the simple percentage suggests, because the ambient-pressure penalty $p_a A_e$ doesn't shrink with the throttle setting. It's the vacuum thrust that scales. For Merlin, $F_{SL} \approx 0.4 F_{vac} - p_a A_e \approx 0.4 \times 914 - 69 \approx 300\,\text{kN}$, and not 338. That's still more than the 275 kN the landing stage weighs, so the conclusion stands.
+I cheated a little in the opening when I took 40% of the sea-level thrust. At sea level the throttled thrust is a bit lower than the simple percentage suggests, because the ambient-pressure penalty $p_a A_e$ doesn't shrink with the throttle setting. It's the vacuum thrust that scales. For Merlin, $F_{SL} \approx 0.4 F_{vac} - p_a A_e \approx 0.4 \times 914 - 69 \approx 300\,\text{kN}$, somewhat less than 338. Either is more than the 275 kN the landing stage weighs, so the conclusion stands, and later lessons keep the round 338 kN.
 :::
 
 ```problem
@@ -133,6 +133,7 @@ derived:
   m: round(mlo + f * (mhi - mlo), 0)
   mkg: m * scale
   Fmin: Fmax * 1000 * thr / 100
+  FkN: Fmax * thr / 100
   W: mkg * g0
   acc: (Fmin - W) / mkg
 require: abs(acc) > 0.05
@@ -146,13 +147,13 @@ hints:
   - The minimum thrust is the throttle fraction times the full thrust.
   - The net force is the thrust minus the weight $m g_0$.
 solution: |
-  First find the least thrust the engine can give, $F_{min} = {{thr}}\% \times {{Fmax}}\,\text{kN} = {{Fmin:4}}\,\text{N}$.
+  First find the least thrust the engine can give, $F_{min} = {{thr}}\% \times {{Fmax}}\,\text{kN} = {{FkN}}\,\text{kN} = {{Fmin}}\,\text{N}$.
 
-  Against that we have the weight, $W = {{mkg}} \times 9.807 = {{W:4}}\,\text{N}$.
+  Against that we have the weight, $W = {{mkg}} \times 9.807 \approx {{W:4}}\,\text{N}$.
 
   The net upward force is the difference, and dividing it by the mass gives the acceleration:
 
-  $$a = \frac{F_{min} - W}{m} = \frac{ {{Fmin:4}} - {{W:4}} }{ {{mkg}} } = {{acc:3}}\,\text{m/s}^2$$
+  $$a = \frac{F_{min} - W}{m} = \frac{ {{Fmin}} - {{W:4}} }{ {{mkg}} } \approx {{acc:.2f}}\,\text{m/s}^2$$
 
   If the answer is positive, even the lowest thrust *accelerates the vehicle upward*. It can't hover, and it has to time its burn so that it reaches zero speed exactly at the ground. If the answer is negative, the vehicle can throttle down to a hover.
 ```
@@ -182,7 +183,7 @@ The test rocket is a small single-engine rocket that takes off and lands vertica
 
 We start with the side force. The angle is $\delta = 8° = 0.1396\,\text{rad}$, and $F_{side} = 30{,}000 \times \sin 8° = 4{,}175\,\text{N}$. That's about a seventh of the thrust, pushing sideways on the tail.
 
-It acts 3.0 m from the center of mass, so the torque is $\tau = F_{side}\,l = 4{,}175 \times 3.0 = 12{,}500\,\text{N·m}$.
+It acts 3.0 m from the center of mass, so the torque is $\tau = F_{side}\,l = 4{,}175 \times 3.0 \approx 12{,}500\,\text{N·m}$.
 
 Divide by the moment of inertia for the pitch acceleration, $\ddot\theta = 12{,}500 / 9{,}000 = 1.39\,\text{rad/s}^2$, or about $80°/\text{s}^2$. That's a lot. Held for one second it would have the rocket turning at 80° per second.
 
@@ -204,6 +205,7 @@ params:
   l: 3.0
 derived:
   F: F0 * thr / 100
+  FkN: F / 1000
   Fs: F * sind(d)
   tau: Fs * l
 prompts:
@@ -214,13 +216,13 @@ prompts:
 answer: tau
 unit: N·m
 solution: |
-  The engine is throttled, so first get the thrust it's actually making, $F = {{thr}}\% \times 30\,\text{kN} = {{F}}\,\text{N}$.
+  The engine is throttled, so first get the thrust it's actually making, $F = {{thr}}\% \times 30\,\text{kN} = {{FkN}}\,\text{kN} = {{F}}\,\text{N}$.
 
   Tilting that by the gimbal angle gives a side force $F\sin\delta = {{F}} \times \sin {{d}}° = {{Fs:4}}\,\text{N}$.
 
   The side force acts ${{l}}\,\text{m}$ from the center of mass, so the torque is
 
-  $$\tau = F\,l\sin\delta = {{Fs:4}} \times {{l}} = {{tau:4}}\,\text{N·m}$$
+  $$\tau = F\,l\sin\delta = {{Fs:4}} \times {{l}} \approx {{tau:3}}\,\text{N·m}$$
 ```
 
 ```problem
@@ -243,11 +245,11 @@ hint: Find the torque $F l \sin\delta$, then $\ddot\theta = \tau / I$, and conve
 solution: |
   The thrust at this throttle setting is ${{F}}\,\text{N}$, and its side component, acting 3.0 m from the center of mass, gives the torque:
 
-  $$\tau = F\,l\sin\delta = {{F}} \times 3.0 \times \sin {{d}}° = {{tau:4}}\,\text{N·m}$$
+  $$\tau = F\,l\sin\delta = {{F}} \times 3.0 \times \sin {{d}}° = {{tau:5}}\,\text{N·m}$$
 
   Divide by the moment of inertia to get the angular acceleration. It comes out in radians, so convert to degrees at the end:
 
-  $$\ddot\theta = \frac{\tau}{I} = \frac{ {{tau:4}} }{ {{I}} } = {{alpha:3}}\,\text{rad/s}^2 = {{adeg:3}}\,°/\text{s}^2$$
+  $$\ddot\theta = \frac{\tau}{I} = \frac{ {{tau:5}} }{ {{I}} } \approx {{alpha:4}}\,\text{rad/s}^2 \approx {{adeg:3}}\,°/\text{s}^2$$
 ```
 
 ```problem
@@ -304,7 +306,7 @@ There's a second thing against it. An engine's thrust changes slowly compared wi
 
 The drawing puts the two lever arms side by side, to the proportions of that example.
 
-::figure[Two ways to make the same pitching torque on a two-engine stage, drawn to the proportions of the example. Gimbaling works through the length of the vehicle, $l$, and differential throttling only through the spacing of the engines, $y$.]{src="figures/throttling-gimbaling-lever-arms.svg" alt="Two outlines of the same two-engine stage, with the center of mass marked 10 meters ahead of the engines. Left: both thrust lines are tilted by a small angle delta, and their side forces act at the engines, a lever arm l of 10 meters from the center of mass. Right: the thrusts stay parallel to the axis but one is larger than the other by delta F, and the difference acts at the engine offset y of 1 meter from the centerline."}
+::figure[Two ways to make the same pitching torque on a two-engine stage, drawn to the proportions of the example. Gimbaling works through the long lever arm $l$, and differential throttling only through the short one, $y$.]{src="figures/throttling-gimbaling-lever-arms.svg" alt="Two outlines of the same two-engine stage, with the center of mass marked 10 meters ahead of the engines. Left: both thrust lines are tilted by a small angle delta, and their side forces act at the engines, a lever arm l of 10 meters from the center of mass. Right: the thrusts stay parallel to the axis but one is larger than the other by delta F, and the difference acts at the engine offset y of 1 meter from the centerline."}
 
 ```problem
 id: differential-equivalent
@@ -326,11 +328,11 @@ hints:
   - Two engines each gimbaled by $\delta$ give $\tau = 2F l\sin\delta \approx 2F\delta l$.
   - A thrust difference $\Delta F$ between engines at $\pm y$ gives $\tau = \Delta F\,y$.
 solution: |
-  The throttles have to supply the torque the gimbals would have, so set the two equal, $\Delta F\,y = 2F\delta l$. The angle has to be in radians, $\delta = {{d}}° = {{dr:3}}\,\text{rad}$. Then divide by $Fy$:
+  The throttles have to supply the torque the gimbals would have, so set the two equal, $\Delta F\,y = 2F\delta l$. The angle has to be in radians, $\delta = {{d}}° = {{dr:4}}\,\text{rad}$. Then divide by $Fy$:
 
-  $$\frac{\Delta F}{F} = \frac{2\delta l}{y} = \frac{2 \times {{dr:3}} \times {{l}} }{ {{y}} } = {{frac:3}}$$
+  $$\frac{\Delta F}{F} = \frac{2\delta l}{y} = \frac{2 \times {{dr:4}} \times {{l}} }{ {{y}} } \approx {{frac:3}}$$
 
-  That's ${{pct:3}}\%$ of one engine's thrust. The ratio $l/y$, the vehicle's length divided by the spacing of its engines, is why a small gimbal angle does more than a large difference in throttle.
+  That's ${{pct:3}}\%$ of one engine's thrust. The ratio $l/y$, one lever arm divided by the other, is why a small gimbal angle does as much as a large difference in throttle.
 ```
 
 ## Restarting in flight
@@ -347,7 +349,7 @@ The drawing shows the sequence.
 
 ::figure[Settling the propellant before a restart. In free fall the liquid wanders and gas can cover the outlet. A small forward acceleration from the settling thrusters makes the liquid fall to the aft end of the tank and cover the outlet before the engine starts.]{src="figures/throttling-gimbaling-ullage-settling.svg" alt="Three frames of a propellant tank with its outlet at the bottom. First, coasting: the liquid floats in blobs and clings to the walls, and a gas bubble sits over the outlet. Second, small thrusters accelerate the stage forward and the liquid moves toward the aft end. Third, the liquid has collected at the aft end and covers the outlet, and the engine can start."}
 
-The second problem is that the hardware has to be cold. Cryogenic propellant that meets warm pumps and lines boils, and vapor in a pump causes cavitation. So before a start the engine bleeds some propellant through the hardware, for no purpose except to *chill it down*.
+The second problem is that the hardware has to be cold. Cryogenic propellant that meets warm pumps and lines boils, and a pump full of vapor stops pumping. So before a start the engine bleeds some propellant through the hardware, for no purpose except to *chill it down*.
 
 The third is what lights the fire, and [injection and ignition](lesson:injection-ignition) has the details. Merlin uses TEA-TEB, a mixture of triethylaluminum and triethylborane that ignites on contact with oxygen, with a characteristic green flash. It's simple, but each start uses up a charge from a limited supply, so the number of starts is limited too. The other common way is a torch igniter driven by a spark, which is used on engines such as the RL10 and, according to SpaceX, on Raptor. That needs only electricity, and it allows many restarts. And hypergolic propellants, which ignite when they touch each other, need no igniter at all.
 
@@ -370,11 +372,11 @@ hint: In the frame of the tank, the liquid "falls" backward with the stage's acc
 solution: |
   The thrusters together push the whole stage, so it accelerates at
 
-  $$a = \frac{ {{n}} \times {{Ft}} }{ {{m}}\times10^3 } = {{a:3}}\,\text{m/s}^2$$
+  $$a = \frac{ {{n}} \times {{Ft}} }{ {{m}}\times10^3 } = {{a:4}}\,\text{m/s}^2$$
 
   In the frame of the tank that's an effective gravity, and the liquid falls through ${{L}}\,\text{m}$ under it. From $L = \tfrac12 a t^2$,
 
-  $$t = \sqrt{\frac{2L}{a}} = \sqrt{\frac{2 \times {{L}} }{ {{a:3}} }} = {{t:3}}\,\text{s}$$
+  $$t = \sqrt{\frac{2L}{a}} = \sqrt{\frac{2 \times {{L}} }{ {{a:4}} }} \approx {{t:3}}\,\text{s}$$
 
   Real settling is less tidy than this. The liquid sloshes and arrives in separate masses, so designers add a margin. But the order of magnitude is right.
 ```
@@ -396,7 +398,7 @@ rubric:
 solution: |
   **Restart in flight.** The propellant has to be settled over the outlets, the cryogenic pumps chilled down, and something has to light the engine. Merlin's TEA-TEB charges are limited in number.
 
-  **Throttle deeply.** The injector pressure drop, as a fraction of $p_c$, falls in proportion to the throttle setting, and that invites combustion instability. The pumps run away from their design point, and the nozzle may separate at low $p_c$.
+  **Throttle deeply.** The injector pressure drop, as a fraction of $p_c$, falls in proportion to the throttle setting, and that invites combustion instability. The pumps run far from their design point, and the nozzle may separate at low $p_c$.
 
   **Steer precisely at low thrust.** The gimbal torque $F\delta l$ shrinks with the throttle setting, just when the vehicle has to make fine corrections near the ground.
 

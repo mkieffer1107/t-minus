@@ -26,7 +26,7 @@
   <line x1="636.7" y1="130" x2="636.7" y2="73.4" class="faint dash"/>
   <circle cx="636.7" cy="73.4" r="4.2" class="solid"/>
   <line x1="270.0" y1="232" x2="343.3" y2="232" class="thin" marker-start="url(#sba-ah)" marker-end="url(#sba-ah)"/>
-  <text x="306.7" y="252" text-anchor="middle">1/1200 s</text>
+  <text x="306.7" y="252" text-anchor="middle">1/1,200 s</text>
   <text x="50" y="24" class="quiet">real vibration, 1,500 Hz</text>
   <text x="636.6696" y="24" text-anchor="end" class="t1">what the samples show, 300 Hz</text>
   <text x="50" y="270" class="quiet">dots: the samples, 1,200 per second</text>

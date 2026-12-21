@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
   <title>A parabolic dish antenna in cross-section. A plane wavefront arrives from a distant source on the right; parallel rays strike the paraboloid reflector and all reflect to a single point, the focus, where a small feed horn faces back into the dish. Every ray travels the same distance from the wavefront to the focus, so all the contributions arrive in step. The aperture diameter D and focal length F are marked.</title>
   <defs>
     <marker id="ad-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>

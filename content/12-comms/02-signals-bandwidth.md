@@ -39,13 +39,13 @@ A signal's [[spectrum]], from [the Fourier lesson](lesson:fourier), says how muc
 
 The first is a signal whose spectrum sits around zero frequency. A voice is like that, and so is the voltage coming out of a sensor, and so is a stream of 1s and 0s sent down a wire as high and low voltages. These are [[baseband-signal|baseband]] signals. Since the spectrum starts at zero, the only question is how high it reaches, so the bandwidth $B$ is just the highest frequency in it, and the signal occupies the range from $0$ to $B$.
 
-The second is a signal whose spectrum sits around some high frequency $f_c$, which is where a radio signal lives. A spacecraft transmitting a signal 10 MHz wide at 8.4 GHz occupies the stretch from 8.395 to 8.405 GHz: a [[passband]] of width $B = 10\,\text{MHz}$, centered on $f_c$. The 8.4 GHz is the frequency of the [[carrier-wave]], a steady sinusoid that on its own carries no message. Its only job is to move the signal up to a frequency an antenna can radiate (the last section shows how). So a passband signal comes with two numbers, where it sits and how wide it is, and only the second is its bandwidth.
+The second is a signal whose spectrum sits around some high frequency $f_c$, which is where a radio signal lives. A spacecraft transmitting a signal 10 MHz wide at 8.4 GHz occupies the stretch from 8.395 to 8.405 GHz: a [[passband]] of width $B = 10\,\text{MHz}$, centered on $f_c$. The 8.4 GHz is the frequency of the [[carrier-wave]], a steady sinusoid that on its own carries no message. Its only job is to move the signal up to a frequency an antenna can radiate (the last section of this lesson shows how). So a passband signal comes with two numbers, where it sits and how wide it is, and only the second is its bandwidth.
 
 Both definitions quietly assume that the spectrum has an edge, a frequency where it stops, and real spectra don't have one. They fade away gradually, often in ripples that go on and on, so every figure for a bandwidth hides a choice of where to call the edge. Engineers make that choice in several ways:
 
 | Definition | Meaning |
 |:--|:--|
-| Null-to-null | Distance between the first spectral zeros either side of the peak |
+| Null-to-null | Distance between the first spectral zeros on either side of the peak |
 | 3 dB | Where the power falls to half the peak ($-3\,\text{dB}$) |
 | Occupied | The band holding, say, 99% of the power |
 | Noise-equivalent | The width of an ideal rectangular filter that passes the same noise power |
@@ -64,7 +64,7 @@ $$X(f) = \int_{-\tau/2}^{\tau/2} e^{-j2\pi f t}\,dt = \frac{e^{j\pi f\tau} - e^{
 
 The last step only multiplies top and bottom by $\tau$, to bring out the shape $\sin u/u$, which is called the sinc function. It's 1 at $u = 0$, so the spectrum starts at $\tau$, the area of the pulse. It first reaches zero when $\pi f\tau = \pi$, which is at $f = 1/\tau$, just where the argument about one whole cycle put it.
 
-::figure[A pulse and its spectrum, side by side. Halving the pulse width moves the first zero of the spectrum from $1/\tau$ out to $2/\tau$: the shorter pulse needs twice the range of frequencies.]{src="figures/signals-bandwidth-pulse-spectrum.svg" alt="Two rectangular pulses and their spectra, side by side. On the left, a pulse of width tau and, below it, a pulse half as wide. On the right, the magnitude of each spectrum: the wide pulse has a narrow spectrum whose first zero is at 1 over tau; the narrow pulse has a spectrum twice as wide, with its first zero at 2 over tau."}
+::figure[A pulse and the magnitude of its spectrum, side by side. Halving the pulse width moves the first zero of the spectrum from $1/\tau$ out to $2/\tau$: the shorter pulse needs twice the range of frequencies.]{src="figures/signals-bandwidth-pulse-spectrum.svg" alt="Two rectangular pulses and their spectra, side by side. On the left, a pulse of width tau and, below it, a pulse half as wide. On the right, the magnitude of each spectrum: the wide pulse has a narrow spectrum whose first zero is at 1 over tau; the narrow pulse has a spectrum twice as wide, with its first zero at 2 over tau."}
 
 Squeeze the pulse and the spectrum spreads out; stretch it and the spectrum pulls in. The drawing shows two widths, and in the figure below you can try any width you like.
 
@@ -108,7 +108,7 @@ Nyquist turned that blur into a limit. He showed that a baseband channel of band
 
 The word "symbol" will be everywhere from here on, so let me pin it down. A [[symbol]] is one of the distinct waveforms a transmitter can send in one signaling interval. On a wire it might be a pulse of $+1$ volt or $-1$ volt; on a radio link, later in the course, it might be a burst of carrier at one of four phases. The symbol rate is counted in symbols per second, also called baud.
 
-Where does the $2B$ come from? We can find it by running the rectangle and the sinc the other way round. A moment ago the rectangle was in time and the sinc came out in frequency. Now put the rectangle in frequency: a spectrum that's flat from $-B$ to $B$ and zero outside. That's the most a channel of bandwidth $B$ can pass, every one of its frequencies at full strength and nothing beyond. What pulse has that spectrum? Getting back from frequency to time is the same kind of integral with the sign of the exponent flipped, and over a symmetric range the flip makes no difference. So it's the integral we just did, with $t$ and $f$ trading places and the width $\tau$ replaced by $2B$:
+Where does the $2B$ come from? We can find it by running the rectangle and the sinc the other way around. A moment ago the rectangle was in time and the sinc came out in frequency. Now put the rectangle in frequency: a spectrum that's flat from $-B$ to $B$ and zero outside. That's the most a channel of bandwidth $B$ can pass, every one of its frequencies at full strength and nothing beyond. What pulse has that spectrum? Getting back from frequency to time is the same kind of integral with the sign of the exponent flipped, and over a symmetric range the flip makes no difference. So it's the integral we just did, with $t$ and $f$ trading places and the width $\tau$ replaced by $2B$:
 
 $$\int_{-B}^{B} e^{j2\pi f t}\,df = \frac{\sin(2\pi B t)}{\pi t} = 2B\,\frac{\sin(2\pi Bt)}{2\pi Bt}$$
 
@@ -180,7 +180,7 @@ rubric:
   - Bandwidth is a width in frequency (Hz), not a bit rate
   - A faster symbol rate means shorter pulses, and shorter pulses have wider spectra (width about $1/\tau$)
   - Bits per second also depend on how many bits each symbol carries, which is a choice of modulation
-  - Bandwidth limits the symbol rate (about $B$ complex symbols per second in a passband), so together with the bits per symbol it sets the ceiling on the bit rate
+  - Bandwidth limits the symbol rate (about $B$ symbols per second in a passband), so together with the bits per symbol it sets the ceiling on the bit rate
 solution: |
   Bandwidth is a width in frequency, measured in hertz. What it limits is how many symbols per second you can send, because a faster signal is made of shorter pulses, and shorter pulses have proportionally wider spectra. A 100 MHz passband, for example, carries at most about 100 million symbols a second. So the bandwidth does set a ceiling on the rate. But the bit rate is the symbol rate multiplied by the number of bits each symbol carries, so a 100 MHz link might carry anything from tens of megabits per second to several hundred, depending on the modulation and the noise. The everyday shorthand "100 MHz means 100 Mbit/s" mixes up a width with a rate.
 ```
@@ -216,14 +216,14 @@ A flight accelerometer is sampled at $f_s = 1{,}200\,\text{Hz}$. The engine has 
 
 A sample rate of 1,200 Hz can only represent frequencies up to $f_s/2 = 600\,\text{Hz}$, and 1,500 Hz is well above that, so we know it will fold down somewhere below 600. To find where, take the multiple of $f_s$ nearest the vibration. $1{,}500/1{,}200 = 1.25$, which rounds to $k = 1$, so the nearest multiple is $1\times1{,}200$ and
 
-$$f_{\text{alias}} = |1500 - 1200| = 300\,\text{Hz}$$
+$$f_{\text{alias}} = |1{,}500 - 1{,}200| = 300\,\text{Hz}$$
 
 The engineers on the ground see a clean 300 Hz vibration, with the full amplitude of the real one, at a frequency where nothing is vibrating. The cure is to filter out everything above 600 Hz in analog hardware *before* the sampler (or to sample faster and filter digitally), and to know the bandwidth of the sensor itself.
 :::
 
 ::figure[A 1,500 Hz vibration sampled at 1,200 Hz. Between samples the real wave completes one and a quarter cycles, so each sample catches it a quarter-cycle further on, exactly as it would catch a 300 Hz wave.]{src="figures/signals-bandwidth-alias.svg" alt="A 1,500 hertz vibration, drawn as a fast wave, sampled 1,200 times a second. The sample points, marked as dots, fall exactly on a slow 300 hertz wave, drawn in color. From the samples alone the two cannot be told apart."}
 
-The sampling theorem can also be read the other way round, and that reading is the one we'll lean on later. A signal of bandwidth $B$ is completely described by $2B$ numbers per second: that's how many independent degrees of freedom it has per unit time. It's also the reason Nyquist's $2B$ symbols per second is a ceiling, since you can't fit more independent symbols into a signal than it has independent values. The idea comes back in [the channel capacity lesson](lesson:channel-capacity), where we ask how many bits each of those numbers can carry once there's noise on top.
+The sampling theorem can also be read the other way around, and that reading is the one we'll lean on later. A signal of bandwidth $B$ is completely described by $2B$ numbers per second: that's how many independent degrees of freedom it has per unit time. It's also the reason Nyquist's $2B$ symbols per second is a ceiling, since you can't fit more independent symbols into a signal than it has independent values. The idea comes back in [the channel capacity lesson](lesson:channel-capacity), where we ask how many bits each of those numbers can carry once there's noise on top.
 
 ```problem
 id: alias-frequency
@@ -248,7 +248,7 @@ hints:
 solution: |
   The multiple of $f_s = {{fs}}\,\text{Hz}$ closest to ${{f}}\,\text{Hz}$ has $k = {{k}}$, so
   $$f_{\text{alias}} = |{{f}} - {{k}}\times{{fs}}| = {{fa}}\,\text{Hz}$$
-  The tone is above the Nyquist frequency $f_s/2 = {{nyq}}\,\text{Hz}$, so the samples can't show it where it really is, and it folds down to there.
+  The tone is above the Nyquist frequency $f_s/2 = {{nyq}}\,\text{Hz}$, so the samples can't show it where it really is, and it folds down to ${{fa}}\,\text{Hz}$.
 ```
 
 ```problem
@@ -276,9 +276,9 @@ solution: |
 
   With one bit per symbol the symbol rate is also $R_b$, and an ideal baseband channel of bandwidth $B$ carries $2B$ symbols per second, so
 
-  $$B = \frac{R_b}{2} = {{B:4}}\,\text{kHz}$$
+  $$B = \frac{R_b}{2} = {{B}}\,\text{kHz}$$
 
-  Put the pieces together and $B = N\,n\,B_s$. Digitizing multiplies the bandwidth you need by the number of channels and by the bits per sample. That's the price of a digital stream, and it's why the later lessons work so hard to carry more than one bit per symbol.
+  Put the pieces together and $B = N\,n\,B_s$, for $N$ channels of bandwidth $B_s$ at $n$ bits per sample. The $N$ would be there in any case, since every channel needs its own share. The $n$ is the price of a digital stream, and it's why the later lessons work so hard to carry more than one bit per symbol.
 ```
 
 ## Carriers: moving the spectrum
@@ -320,7 +320,7 @@ tolerance: 0.03
 solution: |
   Multiplying by the carrier makes two sidebands, so the passband is $2\times{{B}} = {{W}}\,\text{MHz}$ wide. As a fraction of the carrier, with both in hertz,
 
-  $$\frac{ {{W}}\times10^{6} }{ {{fc}}\times10^{9} }\times100 = {{frac:3}}\,\%$$
+  $$\frac{ {{W}}\times10^{6} }{ {{fc}}\times10^{9} }\times100\,\% = {{frac:3}}\,\%$$
 
   Even a wide signal is a thin sliver of its carrier frequency. The carrier decides where the signal sits and has no bearing on how wide it is.
 ```
@@ -330,6 +330,6 @@ solution: |
 - A pulse of width $\tau$ has a bandwidth of about $1/\tau$, so a fast signal is a wide one.
 - An ideal baseband channel of bandwidth $B$ carries at most $2B$ symbols per second; with roll-off $\alpha$, a passband signal occupies $R_s(1+\alpha)$.
 - Sampling faster than $2B$ captures a band-limited signal exactly; sampling slower makes tones alias to $|f - kf_s|$.
-- A carrier shifts the whole spectrum to $f_c$ without changing its width.
+- A carrier copies the spectrum onto both sides of $f_c$, so a message of bandwidth $B$ fills a passband $2B$ wide, wherever $f_c$ is.
 - The next lesson asks [how much information](lesson:information-entropy) a symbol can actually hold.
 :::

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200">
-  <title>A rocket seen from a frame moving with it. Before: mass m, at rest, total momentum zero. After ejecting a small mass of exhaust: the rocket, now of mass m minus dm_e, moves forward at dv, and the exhaust element moves backward at v_e; the two momenta are equal and opposite, so the total is still zero.</title>
+  <title>A rocket seen from a frame moving with it. Before: mass m, at rest, total momentum zero. After ejecting a small mass of exhaust: the rocket, lighter by that mass, moves forward at dv, and the exhaust element moves backward at the exhaust velocity; the two momenta are equal and opposite, so the total is still zero.</title>
   <defs>
     <marker id="ah-reb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="ah-reb-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>

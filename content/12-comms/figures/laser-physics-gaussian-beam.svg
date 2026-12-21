@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250">
-  <title>The outline of a Gaussian beam along its axis. At the waist its radius is w0. Within a Rayleigh range z_R of the waist it stays nearly parallel, and at z_R its radius has grown to the square root of 2 times w0. Far away the outline follows two straight lines through the waist, at the half-angle theta equal to lambda over pi w0, so the radius grows as theta z.</title>
+  <title>The outline of a Gaussian beam along its axis. At the waist its radius is w0. Within a Rayleigh range of the waist it stays nearly parallel, and one Rayleigh range away its radius has grown to the square root of 2 times w0. Far away the outline follows two straight lines through the waist, at the half-angle theta equal to lambda over pi w0, so the radius grows as theta z.</title>
 
   <line x1="30" y1="120" x2="650" y2="120" class="faint dash"/>
 

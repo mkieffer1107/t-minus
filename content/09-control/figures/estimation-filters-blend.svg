@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260">
   <title>Two bell curves: a wide one for the prediction, centered at x one, and a narrower one for the measurement, centered at x two. Their optimal blend is a third bell curve, narrower and taller than either, centered between them and closer to the more precise measurement; it sits a fraction K of the way from x one to x two.</title>
   <defs>
     <marker id="gfu-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
@@ -11,8 +11,8 @@
   <line x1="250.0" y1="180" x2="250.0" y2="194" class="thin"/>
   <line x1="460.0" y1="180" x2="460.0" y2="194" class="thin"/>
   <line x1="384.4" y1="180" x2="384.4" y2="194" class="thin c1"/>
-  <text x="250.0" y="210" text-anchor="middle" class="sym">x₁</text>
-  <text x="460.0" y="210" text-anchor="middle" class="sym t2">x₂</text>
+  <text x="250.0" y="210" text-anchor="middle" class="sym">x<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="460.0" y="210" text-anchor="middle" class="sym t2">x<tspan dy="3" font-size="10">2</tspan></text>
   <text x="384.4" y="210" text-anchor="middle" class="sym t1">x̂</text>
   <line x1="250.0" y1="226" x2="384.4" y2="226" class="thin" marker-end="url(#gfu-ah)"/>
   <text x="317.2" y="242" text-anchor="middle"><tspan class="sym">K</tspan> (<tspan class="sym">x</tspan>₂ − <tspan class="sym">x</tspan>₁)</text>

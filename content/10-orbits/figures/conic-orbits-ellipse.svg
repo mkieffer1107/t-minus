@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430">
-  <title>An ellipse of eccentricity 0.6 with the planet at one focus. Marked on it: the periapsis and apoapsis at the two ends of the long axis, the line of apsides through them, the center, and the empty second focus. The semi-major axis a runs from the center to either end; the semi-minor axis b runs from the center to the top. The focus lies a distance a e from the center. The line from the focus to the top of the minor axis also has length a. The semi-latus rectum p rises from the focus perpendicular to the axis. A spacecraft is shown at distance r from the focus, at true anomaly nu measured from periapsis. Below, the periapsis radius r_p and apoapsis radius r_a are dimensioned from the focus.</title>
+  <title>An ellipse of eccentricity 0.6 with the planet at one focus. Marked on it: the periapsis and apoapsis at the two ends of the long axis, the line of apsides through them, the center, and the empty second focus. The semi-major axis a runs from the center to either end; the semi-minor axis b runs from the center to the top. The focus lies a distance a e from the center. The line from the focus to the top of the minor axis also has length a. The semi-latus rectum p rises from the focus perpendicular to the axis. A spacecraft is shown at distance r from the focus, at true anomaly nu measured from periapsis. Below, the periapsis and apoapsis radii are dimensioned from the focus.</title>
   <defs>
     <marker id="co-el-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
   </defs>
@@ -51,7 +51,8 @@
   <!-- rp and ra from the focus -->
   <line x1="110" y1="214" x2="110" y2="404" class="faint dash"/>
   <line x1="462" y1="220" x2="462" y2="404" class="faint dash"/>
-  <line x1="550" y1="214" x2="550" y2="404" class="faint dash"/>
+  <line x1="550" y1="214" x2="550" y2="302" class="faint dash"/>
+  <line x1="550" y1="322" x2="550" y2="404" class="faint dash"/>
   <line x1="110" y1="398" x2="462" y2="398" class="thin" marker-start="url(#co-el-ah)" marker-end="url(#co-el-ah)"/>
   <line x1="462" y1="398" x2="550" y2="398" class="thin" marker-start="url(#co-el-ah)" marker-end="url(#co-el-ah)"/>
   <text x="286" y="418" text-anchor="middle" class="sym">r<tspan dy="3" font-size="9">a</tspan><tspan dy="-3"> = a(1 + e)</tspan></text>

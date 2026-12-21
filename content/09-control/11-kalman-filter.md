@@ -34,7 +34,7 @@ The barometer measures altitude directly, but its readings jitter by a meter or 
 
 The accelerometer has the opposite problem. Its reading is smooth and quick, but to get altitude from it we have to integrate twice, and any small error gets integrated along with it. A bias, a constant offset $b$ of only $0.05\,\text{m/s}^2$, becomes a velocity error $bt$ and an altitude error $\tfrac12 b t^2$, which is $2.5\,\text{m}$ after 10 seconds and 90 m after a minute. Unlike the barometer's jitter, it doesn't average away, and it keeps on growing.
 
-In 1960 Rudolf Kálmán published a recipe for combining sensors like these optimally, and within a decade a version of it was navigating Apollo to the Moon. We built the one-dimensional filter in [the last lesson](lesson:estimation-filters). Here it grows into matrices, because we want the altitude and the velocity at once, and with the matrices comes something that looks at first as if it shouldn't work: the barometer, which measures only altitude, ends up correcting the velocity as well.
+In 1960 Rudolf Kálmán published a recipe for combining sensors like these optimally, and within a decade a version of it was riding to the Moon in Apollo's onboard computer. We built the one-dimensional filter in [the last lesson](lesson:estimation-filters). Here it grows into matrices, because we want the altitude and the velocity at once, and with the matrices comes something that looks at first as if it shouldn't work: the barometer, which measures only altitude, ends up correcting the velocity as well.
 
 ## The model: state, dynamics, measurement
 
@@ -81,16 +81,16 @@ hint: A constant error in the acceleration integrates once into a velocity error
 solution: |
   A constant error $b$ in the acceleration integrates once into a velocity error $bt$, and a second time into an altitude error $\tfrac12 bt^2$:
 
-  $$\Delta h = \tfrac12 b t^2 = 0.5 \times {{b}} \times {{t}}^2 = {{dh:3}}\,\text{m}$$
+  $$\Delta h = \tfrac12 b t^2 = 0.5 \times {{b}} \times {{t}}^2 = {{dh}}\,\text{m}$$
 
-  By then the velocity is already off by $bt = {{dv:3}}\,\text{m/s}$, which is enough to fire an apogee charge at the wrong moment. An error that grows as $t^2$ is why an inertial sensor needs something absolute, here the barometer, to hold it to the truth.
+  By then the velocity is off too, by $bt = {{dv}}\,\text{m/s}$, so the moment it seems to pass through zero, when the parachute charge fires, is wrong as well. An error that grows as $t^2$ is why an inertial sensor needs something absolute, here the barometer, to hold it to the truth.
 ```
 
 ## Predict: how uncertainty moves
 
 In one dimension the filter's uncertainty was one number, the variance $P$. Now there are two errors, one in altitude and one in velocity, and besides a variance for each there's something new: the two errors can be linked.
 
-Picture the errors the estimate might have as a cloud of points in a plane, altitude error across and velocity error up. The cloud's width is the altitude variance, its height the velocity variance, and it can lean. In symbols, with the error $\mathbf{e} = \mathbf{x} - \hat{\mathbf{x}}$ (the truth minus our estimate), the [[covariance-matrix]] is the average of $\mathbf{e}\mathbf{e}^\mathsf{T}$, entry by entry:
+Picture the errors the estimate might have as a cloud of points in a plane, altitude error across and velocity error up. The cloud's width shows the altitude variance, its height the velocity variance, and it can lean. In symbols, with the error $\mathbf{e} = \mathbf{x} - \hat{\mathbf{x}}$ (the truth minus our estimate), the [[covariance-matrix]] is the average of $\mathbf{e}\mathbf{e}^\mathsf{T}$, entry by entry:
 
 $$P = \mathrm{E}[\mathbf{e}\mathbf{e}^\mathsf{T}] = \begin{bmatrix} \sigma_h^2 & \sigma_{hv} \\ \sigma_{hv} & \sigma_v^2 \end{bmatrix}$$
 
@@ -151,9 +151,9 @@ solution: |
 
   Multiplying by $F^\mathsf{T}$ on the right adds $T$ times the second column to the first, so the top-left entry picks up $T$ times $P_{hv} + T\,P_{vv}$:
 
-  $$P^-_{hh} = P_{hh} + 2T\,P_{hv} + T^2 P_{vv} = {{ph}} + 2 \times {{T}} \times {{phv}} + {{T}}^2 \times {{pv}} = {{mhh:4}}\,\text{m}^2$$
+  $$P^-_{hh} = P_{hh} + 2T\,P_{hv} + T^2 P_{vv} = {{ph}} + 2 \times {{T}} \times {{phv}} + {{T}}^2 \times {{pv}} = {{mhh}}\,\text{m}^2$$
 
-  The covariance becomes $P^-_{hv} = P_{hv} + T P_{vv} = {{mhv:3}}$, and $P^-_{vv}$ doesn't change. The velocity's uncertainty has leaked into the altitude, and the two errors are more strongly linked than they were.
+  The covariance becomes $P^-_{hv} = P_{hv} + T P_{vv} = {{mhv}}\,\text{m}^2/\text{s}$, and $P^-_{vv}$ doesn't change. The velocity's uncertainty has leaked into the altitude, and the two errors are more strongly linked than they were.
 ```
 
 ## Update: how much of the surprise to believe
@@ -241,7 +241,7 @@ Finally $P = (I - KH)P^-$, where
 
 $$I - KH = \begin{bmatrix} 1 - K_h & 0 \\ -K_v & 1 \end{bmatrix}$$
 
-Its top row scales the top row of $P^-$ by $1 - K_h$: $P_{hh} = (1 - 0.688)(2.210) = 0.688$ and $P_{hv} = (1 - 0.688)(1.1005) = 0.343$. (They equal the gains because $1 - K_h = R/S$, which makes each entry $R$ times the matching gain, and $R = 1$.) The bottom-right is $P^-_{vv} - K_v P^-_{hv}$, so $P_{vv} = 1.010 - 0.343 \times 1.1005 = 0.633$.
+Its top row scales the top row of $P^-$ by $1 - K_h$, which is $R/S = 1/3.210 = 0.3115$: $P_{hh} = 0.3115 \times 2.210 = 0.688$ and $P_{hv} = 0.3115 \times 1.1005 = 0.343$. (They equal the gains because each entry is $R$ times the matching gain, and $R = 1$.) The bottom-right is $P^-_{vv} - K_v P^-_{hv}$, so $P_{vv} = 1.010 - 0.343 \times 1.1005 = 0.633$.
 
 Both guesses held. The altitude took 0.68 m of the 0.99 m surprise, and the velocity, which the barometer never measured, moved by 0.34 m/s while its variance fell from 1.01 to 0.63. Velocity is [[observability|observable]] through the model.
 :::
@@ -268,11 +268,11 @@ hints:
 solution: |
   The velocity is corrected by its own gain times the surprise, and the gain needs the innovation's variance first:
 
-  $$S = {{mhh}} + {{R}} = {{S:3}}\,\text{m}^2, \qquad K_v = \frac{ {{mhv}} }{ {{S:3}} } = {{Kv:3}}\,\text{s}^{-1}$$
+  $$S = {{mhh}} + {{R}} = {{S}}\,\text{m}^2, \qquad K_v = \frac{ {{mhv}} }{ {{S}} } = {{Kv}}\,\text{s}^{-1}$$
 
   Then the correction is
 
-  $$\Delta\hat v = K_v\,y = {{Kv:3}} \times ({{y}}) = {{dv:3}}\,\text{m/s}$$
+  $$\Delta\hat v = K_v\,y = {{Kv}} \times ({{y}}) \approx {{dv:3}}\,\text{m/s}$$
 
   It has the same sign as the surprise, because the altitude and velocity errors are positively correlated: a reading above the prediction suggests we've been underestimating both.
 ```
@@ -300,7 +300,7 @@ solution: |
 
 ## Tuning, and the extended Kalman filter
 
-Once the model is written down, the equations follow, and nobody chooses them. What the engineer chooses is $Q$ and $R$, and that choice, [[filter-tuning]], is where the real work lies. $R$ can usually be measured: log the barometer on the bench while nothing moves and take the variance. $Q$ is harder, because it has to cover everything the model leaves out. That's the accelerometer's noise, but also vibration, a bias that wanders, and the rocket's tilt, since the accelerometer measures along the body and our model treats that direction as straight up.
+Once the model is written down, the equations follow, and nobody chooses them. What the engineer chooses is $Q$ and $R$, and that choice, [[filter-tuning]], is where the real work lies. (These are not [LQR](lesson:lqr)'s weights, though the letters are the same on purpose: there they priced error and effort, here they say how much to distrust the model and the sensor.) $R$ can usually be measured: log the barometer on the bench while nothing moves and take the variance. $Q$ is harder, because it has to cover everything the model leaves out. That's the accelerometer's noise, but also vibration, a bias that wanders, and the rocket's tilt, since the accelerometer measures along the body and our model treats that direction as straight up.
 
 So $Q$ is chosen and then checked, and the filter can do the checking itself, through its innovations. If the tuning is right, they should look like honest noise: zero on average, uncorrelated from step to step, and the size the filter expects. That size is $S$, the filter's own prediction of the variance of $y$, so if the filter is right, $y^2$ averages $S$ and the normalized value $y^2/S$ averages about 1.
 
@@ -348,10 +348,10 @@ solution: |
 ```
 
 :::recap
-- Predict: $\hat{\mathbf{x}}^- = F\hat{\mathbf{x}} + G\mathbf{u}$ and $P^- = FPF^\mathsf{T} + Q$. The uncertainty grows, and the dynamics link the errors of different states.
+- Predict: $\hat{\mathbf{x}}^- = F\hat{\mathbf{x}} + G\,a$ and $P^- = FPF^\mathsf{T} + Q$. The uncertainty grows, and the dynamics link the errors of different states.
 - Update: the innovation is $y = z - H\hat{\mathbf{x}}^-$, with $S = HP^-H^\mathsf{T} + R$, $K = P^-H^\mathsf{T}S^{-1}$, $\hat{\mathbf{x}} = \hat{\mathbf{x}}^- + Ky$ and $P = (I - KH)P^-$.
 - Through the covariance, a measurement of altitude also corrects the velocity. The accelerometer predicts and the barometer anchors.
-- Tune $R$ from sensor data and $Q$ until the innovations are consistent ($y^2/S \approx 1$). Too small a $Q$ makes the filter overconfident.
+- Tune $R$ from sensor data, and $Q$ until the innovations are consistent, with $y^2/S$ averaging about 1. Too small a $Q$ makes the filter overconfident.
 - The EKF linearizes nonlinear dynamics and measurements about the current estimate at every step.
 :::
 

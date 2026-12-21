@@ -33,11 +33,11 @@ notes: "Why the entry burn (cut speed before dense air: heating ∝ v³). Propel
 
 A Falcon 9 can put about 22.8 metric tons into low Earth orbit if its first stage is thrown away after use. Land that stage on a ship at sea instead, and the figure drops to about 17.5 metric tons. So bringing the booster home costs nearly a quarter of the payload, and the operator accepts that, because the booster is most of what the rocket costs, and some boosters have now flown more than thirty times.
 
-Where do those five metric tons go? You might guess the landing burn, the dramatic part at the very end, which we worked out in [powered descent](lesson:powered-descent). But that turns out to be the cheap part. The expensive maneuvers happen minutes earlier, around 100 kilometers up, and every one of them follows from physics we already have.
+Where do those five metric tons go? You might guess the landing burn, the dramatic part at the very end, which we worked out in [powered descent](lesson:powered-descent). But that turns out to be the cheap part. The expensive maneuvers happen earlier, 40 to 100 kilometers up, and every one of them follows from physics we already have.
 
 ## The sequence of maneuvers
 
-Picture the booster at the moment the second stage leaves it. It's roughly 65–70 km up and moving at something like 1.6–2.3 km/s, and most of that motion is carrying it away from the launch site, because that's the way the rocket was going. Its engines point backward along its path, which is the wrong way round for slowing down. So the first thing it does is flip: small cold-gas thrusters turn the whole stage around until the engines face the direction of travel.
+Picture the booster at the moment the second stage leaves it. It's roughly 65–70 km up and moving at something like 1.6–2.3 km/s, and most of that motion is carrying it away from the launch site, because that's the way the rocket was going. Its engines point backward along its path, which is the wrong way around for slowing down. So the first thing it does is flip: small cold-gas thrusters turn the whole stage around until the engines face the direction of travel.
 
 What comes next depends on where it's going to land. If it's going back to the launch site, it has to undo all of that downrange motion and then some, so it lights three engines for a [[boostback-burn|boostback burn]], which cancels the downrange velocity and sends the stage back the way it came. (A stage headed for a ship sometimes flies a partial boostback too.) Then the engines go quiet. The stage is still rising, and it coasts up over an apogee of very roughly 100–140 km with its grid fins deployed, and starts to fall.
 
@@ -70,6 +70,8 @@ Here's what the simulation gets for each burn. The boostback comes out where the
 | Boostback (RTLS) | 3 | reverse ≈ 1.3 km/s of downrange velocity and come back | ≈ 1.6–1.7 km/s |
 | Entry | 3 | cut speed before the dense air | ≈ 0.25 (RTLS) – 1 km/s (ship) |
 | Landing | 1 | stop from near-terminal speed, plus gravity loss | ≈ 0.5 km/s |
+
+(A real stage coming back to the launch site spends more on its entry burn than this simulated one, nearer 0.5 km/s.)
 
 The landing line is the burn of [powered descent](lesson:powered-descent), whose Δv was
 
@@ -106,7 +108,7 @@ solution: |
 
   The rocket equation turns that into a mass ratio, the mass ratio gives the mass left after the burn, and the propellant is whatever is missing:
 
-  $$\frac{m_0}{m_f} = e^{ {{dv:4}}/2950 } = {{ratio:3}} \quad\Longrightarrow\quad m_f = {{mf:3}}\,\text{t}, \qquad m_p = {{mp:3}}\,\text{t}$$
+  $$\frac{m_0}{m_f} = e^{ {{dv:4}}/2{,}950 } \approx {{ratio:4}} \quad\Longrightarrow\quad m_f = {{mf:3}}\,\text{t}, \qquad m_p = {{mp:3}}\,\text{t}$$
 
   Set that next to a booster that weighs about 26 t empty. It's a big load, and every kilogram of it has to be carried all the way up to separation first.
 ```
@@ -121,20 +123,20 @@ $$\dot q \propto \sqrt{\frac{\rho}{r_n}}\;v^3$$
 
 where $\rho$ is the density of the air and $r_n$ is the radius of the nose. That's the Sutton–Graves correlation, an engineering fit for air, and the [reentry lesson](lesson:reentry) traced its factors to the thin, hot layer of gas at the nose, through which only a small share of the oncoming energy reaches the wall. For us only one thing about it matters, which is that it climbs with the cube of the speed. The aerodynamic load is the [[dynamic-pressure]], $q = \tfrac12\rho v^2$, which goes as the square.
 
-Now follow a booster down from a 140 km apogee. It reaches the upper atmosphere at well over 2 km/s, heading steeply down into air that gets denser exponentially as it falls. Left alone, it would arrive in the dense air at close to full speed.
+Now follow a booster down from a 140 km apogee. It reaches the upper atmosphere at well over 2 km/s, heading down at about 30° into air that gets denser exponentially as it falls. Left alone, it would arrive in the dense air at close to full speed.
 
-The cube is what makes the burn worth its propellant. Take 40% off the speed, and at the same density what's left of the heating rate is $0.6^3 \approx 22\%$. And the slowing down now happens high up, in the burn itself, where the air is thin, so the stage never meets the dense air at high speed at all. The two effects together are large. In the simulated ship landing, switching the entry burn off raises the peak dynamic pressure about threefold and the peak heating index four- to fivefold.
+The cube is what makes the burn worth its propellant. Take 40% off the speed, and at the same density what's left of the heating rate is $0.6^3 \approx 22\%$. And the slowing down now happens high up, in the burn itself, where the air is thin, so the stage never meets the dense air at high speed at all. The two effects together are large. In the simulated ship landing, switching the entry burn off raises the peak dynamic pressure about threefold and the peak heating index four- to fivefold. The stage doesn't even land then: it's still doing about 1.7 km/s when the landing burn lights, and it hits the surface at about 180 m/s.
 
-That matters a great deal, because a first stage has nothing like a capsule's heat shield. What leads the way down is the engine end, nozzles and plumbing, and that has to come through intact if the stage is going to fly again. The entry burn has a second use there, because its plume sits out in front of the stage, between the engines and the oncoming air, and helps to shield them.
+The heating matters a great deal, because a first stage has nothing like a capsule's heat shield. What leads the way down is the engine end, nozzles and plumbing, and that has to come through intact if the stage is going to fly again. The entry burn has a second use there, because its plume sits out in front of the stage, between the engines and the oncoming air, and helps to shield them.
 
 :::think
 The propellant is aboard either way. So why not skip the entry burn and just make the landing burn bigger?
 
 ---
 
-Because by the time the landing burn could start, the harm is done. Peak heating and peak dynamic pressure come tens of kilometers up, during the unpowered fall, long before the landing burn lights. A burn that's going to protect the stage has to come before the dense air.
+Because by the time the landing burn could start, the harm is done. Peak heating and peak dynamic pressure come ten to twenty kilometers up, during the unpowered fall, and the landing burn lights only in the last four or five. A burn that's going to protect the stage has to come before the dense air.
 
-Splitting the braking in two has a bonus as well. Between the two burns the air does most of the slowing down, at no cost in propellant: in the simulation the speed drops from about 1.4 km/s to about 0.4 km/s with the engines off.
+Splitting the braking in two has a bonus as well. Between the two burns the air does most of the slowing down, at no cost in propellant: in the simulation the speed drops from about 1.4 km/s to about 0.4 km/s with the engines off. (The simulation holds the drag coefficient fixed. A real booster has more drag at supersonic speeds, and it's down to about 0.3 km/s when its landing burn lights.)
 :::
 
 ```problem
@@ -165,7 +167,7 @@ solution: |
 
 ## Steering without engines: grid fins and body lift
 
-Between the entry and landing burns the engines are off for a minute or more, and the stage still has to steer. The ship or the pad is small, and winds and the errors left over from the earlier burns keep pushing the stage off course. With no engine running, whatever steering it does has to come from the air.
+Between the entry and landing burns the engines are off for about a minute, and the stage still has to steer. The ship or the pad is small, and winds and the errors left over from the earlier burns keep pushing the stage off course. With no engine running, whatever steering it does has to come from the air.
 
 The hardware for it is four [[grid-fin|grid fins]], lattice paddles mounted near the top of the stage. On the way down the top is the trailing end, which is where you want them, because fins at the back keep a body pointing forward, the way the feathers on an arrow do. So they hold the stage steady engines-first, and when they're deflected they tilt it. Why a lattice and not an ordinary flat fin? A lattice of small cells keeps working at supersonic and hypersonic speeds, and it gives a large control force from a compact part that folds flat against the body during the ascent. On the later Falcon 9s the fins are titanium, so that they survive the heating without ablating.
 
@@ -179,7 +181,7 @@ $$L = \frac{L}{D}\,D \approx \frac{L}{D}\,mg$$
 
 Divide by the mass and the sideways acceleration is $(L/D)\,g$. For a cylinder at a small tilt $L/D$ is small, perhaps 0.1–0.3, so the push is gentle: with $L/D = 0.2$ it's $0.2 \times 9.81 \approx 2\,\text{m/s}^2$. But it can be kept up for the whole fall. Held for a minute, starting with no sideways speed, it moves the stage
 
-$$s = \tfrac12 a t^2 = \tfrac12 \times 2 \times 60^2 \approx 3.6\,\text{km}$$
+$$s = \tfrac12 a t^2 = \tfrac12 \times 2 \times 60^2 = 3{,}600\,\text{m} = 3.6\,\text{km}$$
 
 sideways, without spending any propellant.
 
@@ -201,11 +203,11 @@ hints:
   - At terminal speed $D \approx mg$, so the lift is $L = (L/D)\,mg$.
   - For a constant sideways acceleration starting from rest, $s = \tfrac12 a t^2$.
 solution: |
-  Near terminal speed the drag is about the weight, so the lift is $(L/D)\,mg$, and dividing by the mass gives the sideways acceleration: $a = (L/D)\,g = {{ld}} \times 9.81 = {{a:3}}\,\text{m/s}^2$.
+  Near terminal speed the drag is about the weight, so the lift is $(L/D)\,mg$, and dividing by the mass gives the sideways acceleration: $a = (L/D)\,g = {{ld}} \times 9.81 = {{a:4}}\,\text{m/s}^2$.
 
   That acceleration is steady and the stage starts with no sideways speed, so the distance is the usual one for constant acceleration from rest:
 
-  $$s = \tfrac12 a t^2 = \tfrac12 \times {{a:3}} \times {{t}}^2 = {{s:3}}\,\text{m} \approx {{skm:3}}\,\text{km}$$
+  $$s = \tfrac12 a t^2 = \tfrac12 \times {{a:4}} \times {{t}}^2 \approx {{s:3}}\,\text{m} = {{skm:3}}\,\text{km}$$
 
   That's steering for no propellant at all, and it's what cleans up the errors left by the boostback and entry burns, so that the landing burn has only a small divert to make.
 ```
@@ -263,31 +265,31 @@ Here's the plan. Both missions need the same total Δv, so we work out that tota
 
 Start with the expendable case, 22.8 t of payload. The second stage starts with its propellant, its dry mass and the payload, $107.5 + 4 + 22.8 = 134.3\,\text{t}$, and burns down to $26.8\,\text{t}$:
 
-$$\Delta v_2 = 3{,}413 \ln(134.3/26.8) = 5{,}500\,\text{m/s}$$
+$$\Delta v_2 = 3{,}413 \ln(134.3/26.8) \approx 5{,}500\,\text{m/s}$$
 
 The first stage starts with everything, $411 + 25.6 + 134.3 = 570.9\,\text{t}$, and burns its 411 t of propellant to get down to $570.9 - 411 = 159.9\,\text{t}$:
 
 $$\Delta v_1 = 2{,}942 \ln(570.9/159.9) = 3{,}744\,\text{m/s}$$
 
-So the total is $9{,}245\,\text{m/s}$. That's the ideal $\Delta v$, what the rocket equation gives with no losses at all, and it comes out a little short of the 9.4 km/s to orbit, losses included, that we use elsewhere. A gap like that is about what you'd expect from round public figures and one average exhaust velocity per stage. It doesn't matter here, because all we're going to do is compare two cases, and the same rough model sits on both sides.
+So the total is $9{,}244\,\text{m/s}$. That's the ideal $\Delta v$, what the rocket equation gives with no losses at all, and it comes out a little short of the 9.4 km/s to orbit, losses included, that we use elsewhere. A gap like that is about what you'd expect from round public figures and one average exhaust velocity per stage. It doesn't matter here, because all we're going to do is compare two cases, and the same rough model sits on both sides.
 
 Now the ship landing, with 17.5 t. The second stage runs from $129.0$ to $21.5\,\text{t}$, a mass ratio of 6.0, which is up from 5.0 because a lighter payload lets the same stage do more:
 
 $$\Delta v_2 = 3{,}413 \ln 6.0 = 6{,}115\,\text{m/s}$$
 
-That leaves the first stage only $9{,}245 - 6{,}115 = 3{,}130\,\text{m/s}$ to supply. To turn that back into masses, divide by $v_e$ and take the exponential, which gives the mass ratio. The first stage now starts at $411 + 25.6 + 129.0 = 565.6\,\text{t}$, so
+That leaves the first stage only $9{,}244 - 6{,}115 = 3{,}129\,\text{m/s}$ to supply. To turn that back into masses, divide by $v_e$ and take the exponential, which gives the mass ratio. The first stage now starts at $411 + 25.6 + 129.0 = 565.6\,\text{t}$, so
 
-$$\frac{m_0}{m_f} = e^{3130/2942} = 2.90 \quad\Longrightarrow\quad m_f = \frac{565.6}{2.90} = 195.2\,\text{t}$$
+$$\frac{m_0}{m_f} = e^{3{,}129/2{,}942} = 2.897 \quad\Longrightarrow\quad m_f = \frac{565.6}{2.897} = 195.2\,\text{t}$$
 
 If the first stage had burned all of its propellant, it would have burned out at its dry mass plus the second stage, $25.6 + 129.0 = 154.6\,\text{t}$. The difference is what it was still carrying at separation:
 
 $$m_r \approx 195.2 - 154.6 \approx 41\,\text{t}$$
 
-So about 40 t of extra mass at separation costs 5.3 t of payload, roughly **0.13 t of payload per metric ton kept in stage 1**. I wouldn't lean too hard on the 41 t itself. Not all of it is propellant, since the legs and grid fins add a few metric tons of dry mass; the recovery trajectory isn't the same as the expendable one; and a two-stage model with a single average $I_{sp}$ per stage is crude. For comparison, the simulated ship recovery in the figure burns about 20 t in its entry and landing burns.
+So about 40 t of extra mass at separation costs 5.3 t of payload, roughly **0.13 t of payload per metric ton kept in stage 1**. I wouldn't lean too hard on the 41 t itself. Some of the 5.3 t isn't the reserve's doing at all, because the expendable flights behind the 22.8 t leave off the legs and grid fins, a few metric tons that our 25.6 t includes; the recovery trajectory isn't the same as the expendable one; and a two-stage model with a single average $I_{sp}$ per stage is crude. For comparison, the simulated ship recovery in the figure burns about 20 t in its entry and landing burns.
 :::
 
 :::rule[Recovery bookkeeping]
-- On Falcon 9, a metric ton carried to staging costs roughly 1/7 to 1/8 of a metric ton of payload. Mass in stage 1 is cheap; mass in the upper stage is not.
+- On Falcon 9, a metric ton carried to staging costs roughly 1/6 to 1/8 of a metric ton of payload, the first few metric tons the most. Mass in stage 1 is cheap; mass in the upper stage is not.
 - Recovery on a ship costs roughly a quarter of the expendable payload. RTLS costs more, commonly estimated at a third or more, which is why it's flown for light payloads; a light payload also lets the stage separate earlier and more slowly.
 :::
 
@@ -306,6 +308,7 @@ derived:
   P: (107.5 + 4 * (1 - R)) / (R - 1)
   loss: 22.8 - P
   pert: loss / mr
+  dv2s: 3413 * ln(134.3 / 26.8)
 prompt: |
   Falcon 9 (stage 1: 411 t propellant, 25.6 t dry, average $v_e = 2{,}942\,\text{m/s}$; stage 2: 107.5 t propellant, 4.0 t dry, $v_e = 3{,}413\,\text{m/s}$) carries 22.8 t when its first stage is expended. A recovery mode leaves ${{mr}}\,\text{t}$ unburned in stage 1 at separation. Estimate the new payload in two steps: find the $\Delta v$ that stage 1 loses (using the expendable burnout mass), then find the payload for which stage 2 makes it up. Neglect the small change in stage 1's starting mass when the payload changes.
 answer: P
@@ -318,15 +321,15 @@ hints:
 solution: |
   First, what stage 1 loses. Its expendable burnout mass is 159.9 t, so
 
-  $$\Delta v_{lost} = 2{,}942\,\ln\!\left(1 + \frac{ {{mr}} }{159.9}\right) = {{dvl:3}}\,\text{m/s}$$
+  $$\Delta v_{lost} = 2{,}942\,\ln\!\left(1 + \frac{ {{mr}} }{159.9}\right) = {{dvl:4}}\,\text{m/s}$$
 
-  Stage 2 has to make that up on top of its own expendable ${{dv2:4}}\,\text{m/s}$, so its mass ratio has to rise to
+  Stage 2 has to make that up on top of its own expendable $3{,}413\ln(134.3/26.8) = {{dv2s:5}}\,\text{m/s}$, so its mass ratio has to rise to
 
-  $$R = e^{({{dv2:4}} + {{dvl:3}})/3413} = {{R:4}}$$
+  $$R = e^{({{dv2s:5}} + {{dvl:4}})/3{,}413} \approx {{R:4}}$$
 
   Now find the payload that gives stage 2 that mass ratio. It starts at $111.5 + P$ (propellant and dry mass, plus the payload) and burns out at $4 + P$, so $(111.5 + P) = R(4 + P)$. Multiply out the right side and gather the terms in $P$ on one side, which gives $111.5 - 4R = P\,(R - 1)$. Then write $111.5$ as $107.5 + 4$ and divide by $R - 1$:
 
-  $$P = \frac{107.5 + 4(1 - R)}{R - 1} = {{P:3}}\,\text{t}$$
+  $$P = \frac{107.5 + 4(1 - R)}{R - 1} = {{P:4}}\,\text{t}$$
 
   That's ${{loss:3}}\,\text{t}$ less than the expendable payload, so each metric ton kept in stage 1 cost about ${{loss:3}}/{{mr}} = {{pert:2}}\,\text{t}$ of payload.
 ```
@@ -342,7 +345,7 @@ Three kinds of recovery are flown today, and each trades payload against somethi
 | Turnaround | fast: lands near the hangar | days at sea, then transport | fastest: back on the launch mount |
 | Risk if it goes wrong | debris near the site | loses a stage at sea | can damage the launch tower |
 
-The last column is the newest. A [[tower-catch]], first done with the Super Heavy booster in October 2024, gets rid of the landing legs altogether. On a booster that large the legs would be a lot of mass to carry up and bring back, all of it paid for in payload, and catching the stage puts it straight back where it gets refueled. What it costs is precision: the booster has to stop within a few meters of a pair of arms. As it's been publicly described, the booster flies a trajectory aimed safely offshore and diverts to the tower only after a go decision late in the flight. That's exactly the kind of divert that [convex guidance](lesson:convex-landing) is designed for.
+The last column, the [[tower-catch]], is the newest. First done with the Super Heavy booster in October 2024, it gets rid of the landing legs altogether. On a booster that large the legs would be a lot of mass to carry up and bring back, all of it paid for in payload, and catching the stage puts it straight back where it gets refueled. What it costs is precision: the booster has to come to a stop between the tower's two arms, to within about a meter. As it's been publicly described, the booster comes down offshore unless the flight director gives a go before the boostback burn ends, and if an automatic check fails after that, it diverts back out to sea. That's exactly the kind of divert that [convex guidance](lesson:convex-landing) is designed for.
 
 ```problem
 id: choose-recovery
@@ -365,9 +368,9 @@ solution: |
 ```
 
 :::recap
-- Recovery is a sequence of burns, boostback (RTLS, about 1.5–2 km/s), entry (about 0.25–1 km/s) and landing (about 0.5 km/s including gravity loss), with long unpowered coasts between them.
+- Recovery is a sequence of burns, boostback (RTLS, about 1.5–2 km/s), entry (a few hundred m/s to about 1 km/s) and landing (about 0.5 km/s including gravity loss), with long unpowered coasts between them.
 - The entry burn exists because heating scales as $v^3$ and load as $v^2$, so the speed must be cut before the dense air.
 - Grid fins steer and stabilize the stage as it falls engines-first; tilting it produces body lift, which gives kilometers of cross-range without propellant.
 - A reserve $m_r$ costs $v_{e1}\ln(1 + m_r/m_f)$ of stage 1 $\Delta v$. On Falcon 9 that is roughly 0.13 t of payload per metric ton at staging, and about 40 t of extra mass explains the drop from 22.8 t to 17.5 t.
-- RTLS costs the most and is reserved for light payloads, landings at sea cost less, and tower catches do away with the legs but demand precision to within meters.
+- RTLS costs the most and is reserved for light payloads, landings at sea cost less, and tower catches do away with the legs but demand precision to about a meter.
 :::

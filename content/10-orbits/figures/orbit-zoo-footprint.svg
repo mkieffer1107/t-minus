@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 344">
   <title>The triangle behind a satellite's coverage. O is the Earth's center, S the satellite at radius R plus z directly above the sub-satellite point, and U a user at the edge of the coverage footprint on the surface. At U the line to the satellite rises an angle epsilon above the local horizon, the elevation angle, so the angle inside the triangle at U is 90 degrees plus epsilon. The angle at S between straight down and the user is eta, and the angle at O is lambda, the half-angle of the footprint. The slant range d is the side from U to S, and the footprint along the ground runs a distance R lambda on each side of the sub-satellite point.</title>
   <path d="M131.2,330 A170,170 0 1 1 468.8,330 Z" class="tone1 ink"/>
-  <path d="M209.7,166.0 A170,170 0 0 1 300.0,140.0" class="ink c1 dash"/>
+  <path d="M209.7,166.0 A170,170 0 0 1 300.0,140.0" class="ink c1"/>
   <path d="M300.0,140.0 A170,170 0 0 1 390.3,166.0" class="ink c1"/>
   <!-- triangle -->
   <line x1="300" y1="310" x2="300" y2="50" class="ink"/>

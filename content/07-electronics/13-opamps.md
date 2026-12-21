@@ -1,7 +1,7 @@
 ---
 id: opamps
 title: Op-Amps
-summary: How negative feedback turns an op-amp's huge, sloppy gain into a precise one, and how the amplifiers, buffers and comparators built that way get a real sensor's signal ready for an ADC.
+summary: How negative feedback turns an op-amp's huge, sloppy gain into a precise one, and how amplifiers, buffers and comparators get a real sensor's signal ready for an ADC.
 minutes: 42
 prereqs:
   - circuit-analysis
@@ -53,7 +53,12 @@ Substitute $V_- = \beta V_\text{out}$ into $V_\text{out} = A(V_\text{in} - V_-)$
 
 The op-amp sees $V_\text{in} - \beta V_\text{out}$ across its inputs and multiplies it by $A$. Multiply out the bracket, and notice that the output is now on both sides. Bring it all to the left:
 
-$$V_\text{out} = A V_\text{in} - A\beta V_\text{out} \quad\Longrightarrow\quad V_\text{out}(1 + A\beta) = A V_\text{in}$$
+$$
+\begin{aligned}
+V_\text{out} &= A V_\text{in} - A\beta V_\text{out} \\
+V_\text{out}(1 + A\beta) &= A V_\text{in}
+\end{aligned}
+$$
 
 Divide by $V_\text{in}$ and by $1 + A\beta$, and then pull out a factor of $1/\beta$ so we can see what's left over:
 
@@ -124,7 +129,7 @@ $$V_\text{out} = -\frac{R_f}{R_\text{in}}\,V_\text{in}$$
 
 There's a picture of this that I find easier to hold on to than the algebra. The same current runs through both resistors, and the same current means the same volts lost per ohm. So if you walk along the chain from the input end to the output end, the voltage falls in one straight line, and that line has to pass through zero at the − input. It behaves like a lever on a pivot, and the figure draws it that way. The input sets the slope, $V_\text{in}/R_\text{in}$ volts per ohm, and $R_f$ ohms past the pivot the line has reached $R_f V_\text{in}/R_\text{in}$ below zero. So the gain is a ratio of two resistors again, and it's negative because the output is on the other side of the pivot.
 
-::figure[The inverting amplifier as a lever. With the resistors drawn to length in proportion to their resistance, the voltage along them is a straight line pivoting at the virtual ground, so the output swings 2.2 times as far as the input, the other way.]{src="figures/opamps-lever.svg" alt="An inverting amplifier with R_in of 10 kilohms and R_f of 22 kilohms drawn end to end, their lengths in proportion. Above them the voltage along the chain is a straight line: +1 V at the input end, 0 V at the junction with the − input, which acts as a pivot, and −2.2 V at the output end. The same current flows through both resistors."}
+::figure[The inverting amplifier as a lever. With the resistors drawn to length in proportion to their resistance, the voltage along them is a straight line pivoting at the virtual ground, so the output swings 2.2 times as far as the input, the other way.]{src="figures/opamps-lever.svg" alt="An inverting amplifier with its input resistor of 10 kilohms and its feedback resistor of 22 kilohms drawn end to end, their lengths in proportion. Above them the voltage along the chain is a straight line: +1 V at the input end, 0 V at the junction with the − input, which acts as a pivot, and −2.2 V at the output end. The same current flows through both resistors."}
 
 ::widget{name="circuit-lab" circuit="opamp-inverting"}
 
@@ -163,7 +168,7 @@ solution: |
 
   So the output is the input times that:
 
-  $$V_\text{out} = {{g:4}} \times {{vin}} = {{vout:3}}\,\text{V}$$
+  $$V_\text{out} = {{g:4}} \times {{vin}}\,\text{V} \approx {{vout:3}}\,\text{V}$$
 
   That's inside the ±12 V rails, so the output isn't clipped and the answer stands.
 ```
@@ -190,7 +195,7 @@ hints:
 solution: |
   The ideal gain is $-R_f/R_\text{in} = -{{rf}}/{{rin}} = -{{g:4}}$, so the ideal output is
 
-  $$-{{g:4}} \times {{vin}} = {{ideal:4}}\,\text{V}$$
+  $$-\frac{ {{rf}} }{ {{rin}} } \times {{vin}}\,\text{V} = {{ideal:4}}\,\text{V}$$
 
   The output can only reach $\pm{{vr}}\,\text{V}$, so it gives the ideal value if that lies between the rails and stops at the rail if it doesn't: $V_\text{out} = {{vout:4}}\,\text{V}$. Whenever the ideal value lies beyond the rail, the op-amp is saturated. Feedback has lost control, and the − input is no longer at virtual ground.
 ```
@@ -227,9 +232,9 @@ hints:
   - Without the buffer, the load is in parallel with the bottom resistor.
   - With the buffer, the divider is unloaded.
 solution: |
-  Without the buffer, the load sits in parallel with the bottom resistor, so the bottom of the divider is ${{r}} \parallel {{rl}} = {{rp:4}}\,\text{k}\Omega$ and
+  Without the buffer, the load sits in parallel with the bottom resistor, so the bottom of the divider is ${{r}} \parallel {{rl}} = {{rp:5}}\,\text{k}\Omega$ and
 
-  $$V_\text{load} = {{vs}} \times \frac{ {{rp:4}} }{ {{r}} + {{rp:4}} } = {{vload:4}}\,\text{V}$$
+  $$V_\text{load} = {{vs}} \times \frac{ {{rp:5}} }{ {{r}} + {{rp:5}} } = {{vload:4}}\,\text{V}$$
 
   With the buffer, the divider sees only the op-amp's input, which takes no current, so it gives its unloaded ${{vs}}/2 = {{vbuf:4}}\,\text{V}$, and the buffer copies that to the load. The rise is ${{diff:3}}\,\text{V}$.
 ```
@@ -242,7 +247,7 @@ A [[wheatstone-bridge]] is two dividers side by side, fed from the same excitati
 
 $$V_\text{ex}\,\frac{R + \Delta R}{2R + \Delta R}$$
 
-and the other one stays where it was. How far did it move? For $\Delta R \ll R$ we can work to first order. The numerator has grown by the fraction $\Delta R/R$, and the denominator by the fraction $\Delta R/2R$, half as much. So the quotient rises by the difference, the fraction $\Delta R/2R$ of its 2.5 V, which is about $V_\text{ex}\,\Delta R/(4R)$. For a 1 kΩ bridge on 5 V, 10 Ω of strain moves the mid-point by 12.5 mV by this estimate, and the exact formula gives 12.4 mV.
+and the other one stays where it was. How far did it move? For $\Delta R \ll R$ we can work to first order. The numerator has grown by the fraction $\Delta R/R$, and the denominator by the fraction $\Delta R/2R$, half as much. So the quotient rises by the difference, the fraction $\Delta R/2R$ of its 2.5 V, which is about $V_\text{ex}\,\Delta R/(4R)$. For a 1 kΩ bridge on 5 V, a ΔR of 10 Ω moves the mid-point by 12.5 mV by this estimate, and the exact formula gives 12.4 mV.
 
 So the signal is a dozen millivolts of *difference* between two nodes that both sit near 2.5 V. An amplifier that multiplied either node's voltage by a few hundred would be asking for hundreds of volts. We want the difference amplified and the 2.5 V the two sides share ignored.
 
@@ -252,7 +257,7 @@ We can guess the answer before doing any algebra. The inverting path should give
 
 $$V_\text{out} = V_\text{ref} + \frac{R_f}{R_a}\,(V_2 - V_1)$$
 
-Try it on the case we care about. Set $V_1 = V_2$ and the bracket is zero, so the output sits at $V_\text{ref}$ whether the two inputs are both at 2.5 V or both at 4. Anything the two inputs have in common cancels.
+Try it on the case we care about. Set $V_1 = V_2$ and the bracket is zero, so the output sits at $V_\text{ref}$ whether the two inputs are both at 2.5 V or both at 4. Anything the two inputs have in common, their *common-mode voltage*, cancels.
 
 :::derivation[The difference amplifier, step by step]
 Start on the + side. No current goes into the input, so $R_a$ and $R_f$ are a divider strung between $V_2$ and $V_\text{ref}$, and its mid-point is the average of the two ends, each weighted by the resistor on the *other* side:
@@ -270,12 +275,12 @@ Look at what made that cancellation work. It needed the $R_f/R_a$ on the + side 
 
 ::widget{name="circuit-lab" circuit="bridge-difference-amp"}
 
-Here $R_f/R_a = 1\,\text{M}\Omega/10\,\text{k}\Omega = 100$ and $V_\text{ref} = 2.5\,\text{V}$, so with the bridge balanced the output sits in the middle of a 0 to 5 V ADC range, and it moves up as the gauge stretches. Drag **ΔR**. At 10 Ω the bridge output reads 11.8 mV and $V_\text{out}$ is 3.68 V. Strain the gauge until $V_\text{out}$ reaches 3.5 V to check off the goal.
+Here $R_f/R_a = 1\,\text{M}\Omega/10\,\text{k}\Omega = 100$ and $V_\text{ref} = 2.5\,\text{V}$, so with the bridge balanced the output sits in the middle of a 0 to 5 V ADC range, and it moves up as the gauge stretches. (This gauge is in the upper half of its divider, so its mid-point goes down as it stretches, by the same amount. But that mid-point is the $V_1$ side, which counts negative, so the output still goes up.) Drag **ΔR**. At 10 Ω the bridge output reads 11.8 mV and $V_\text{out}$ is 3.68 V. Strain the gauge until $V_\text{out}$ reaches 3.5 V to check off the goal.
 
 Did you catch that 11.8? We worked out 12.4 mV a minute ago.
 
 :::warning[The bridge is a source with resistance too]
-An unloaded bridge with ΔR = 10 Ω gives 12.4 mV, not 11.8 mV. The amplifier is loading it. Each side of the bridge has about 500 Ω of Thévenin resistance, and that sits in series with the 10 kΩ input resistor, so the effective gain from the *unloaded* bridge is $1\,\text{M}/10.5\,\text{k} \approx 95$ and not 100. The matching of the resistors matters as well. With 1% resistors the two ratios can differ by a few percent, and then some of the common-mode voltage leaks into the output, in proportion to how far it sits from $V_\text{ref}$. Here both are at 2.5 V, so there's nothing to leak. Reference the output to ground instead and the whole 2.5 V counts. At this gain it can look like an extra millivolt at the input, which is a tenth of a 12 mV signal, and it changes whenever the common-mode voltage does.
+An unloaded bridge with ΔR = 10 Ω gives 12.4 mV, not 11.8 mV. The amplifier is loading it. Each side of the bridge has about 500 Ω of Thévenin resistance, and that sits in series with the 10 kΩ input resistor, so the effective gain from the *unloaded* bridge is $1\,\text{M}\Omega/10.5\,\text{k}\Omega \approx 95$ and not 100. The matching of the resistors matters as well. With 1% resistors the two ratios can differ by a few percent, and then some of the common-mode voltage leaks into the output, in proportion to how far it sits from $V_\text{ref}$. Here both are at 2.5 V, so there's nothing to leak. Reference the output to ground instead and the whole 2.5 V counts. At this gain it can look like an extra millivolt at the input, which is nearly a tenth of a 12 mV signal, and it changes whenever the common-mode voltage does.
 :::
 
 ## The thrust-stand amplifier
@@ -322,13 +327,13 @@ hints:
   - Divide the output by the gain to get the bridge output in millivolts.
   - Full scale is (rating × excitation) millivolts at the capacity, which is capacity × $g_0$ newtons.
 solution: |
-  Work backward from the output. Undo the amplifier first: the bridge output is ${{vout:4}}\,\text{V} / {{g}} = {{vbr:4}}\,\text{mV}$.
+  Work backward from the output. Undo the amplifier first: the bridge output is ${{vout:4}}\,\text{V} / {{g}} \approx {{vbr:3}}\,\text{mV}$.
 
-  Now find what full scale looks like. The bridge gives ${{s}}\,\text{mV/V} \times {{vex}}\,\text{V} = {{fs:4}}\,\text{mV}$ at capacity, and capacity is a force of ${{cap}}\,\text{kg} \times 9.807\,\text{m/s}^2 = {{ffs:4}}\,\text{N}$.
+  Now find what full scale looks like. The bridge gives ${{s}}\,\text{mV/V} \times {{vex}}\,\text{V} = {{fs}}\,\text{mV}$ at capacity, and capacity is a force of ${{cap}}\,\text{kg} \times 9.807\,\text{m/s}^2 = {{ffs:4}}\,\text{N}$.
 
-  The cell is linear, so the load is the same fraction of full scale as the signal is, ${{vbr:4}}/{{fs:4}} = {{f}}$:
+  The cell is linear, so the load is the same fraction of full scale as the signal is, ${{vbr:3}}/{{fs}} \approx {{f}}$:
 
-  $$F = {{f}} \times {{ffs:4}} = {{force:4}}\,\text{N}$$
+  $$F = {{f}} \times {{ffs:4}}\,\text{N} \approx {{force:3}}\,\text{N}$$
 ```
 
 ## Comparators and the rails
@@ -389,7 +394,7 @@ solution: |
 
 ## What a real op-amp will not do
 
-The op-amp in the simulator is ideal apart from its finite gain, $A = 10^5$, and its output rails. It has no bandwidth limit, no slew-rate limit and no input offset. Real ones have all of these, and three figures on the datasheet decide whether our thrust-stand amplifier works.
+The op-amp in the simulator is ideal apart from its finite gain, $A = 10^5$, and its output rails. It has no bandwidth limit, no slew-rate limit (a cap on how fast the output can change) and no input offset. Real ones have all of these, and three figures on the datasheet decide whether our thrust-stand amplifier works.
 
 The first is the **gain–bandwidth product**. I've been writing $A$ as if it were one number, and it's only that huge at low frequency. Above a few hertz it falls off as $1/f$, so gain times frequency stays roughly constant. That constant is the [[gain-bandwidth-product]], GBW, and $A(f) \approx \text{GBW}/f$.
 

@@ -32,7 +32,7 @@ Half a watt is very little power. What made it enough is the number we got at th
 
 $$\theta = \frac{\lambda}{\pi w_0}$$
 
-so a 10 cm telescope ($w_0 \approx 5\,\text{cm}$) at 1550 nm sends out a beam that spreads by only about 10 µrad, and light that spreads that little is still concentrated when it arrives.
+so a 10 cm telescope ($w_0 \approx 5\,\text{cm}$) at 1,550 nm sends out a beam that spreads by only about 10 µrad, and light that spreads that little is still concentrated when it arrives.
 
 That narrowness is why [[optical-communication]] works, and it's also what makes it hard. By the time the beam has come back from the Moon it's only a few kilometers wide. Somewhere inside those few kilometers is a receiving telescope a few tens of centimeters across, and the beam has to be kept on it by a spacecraft that drifts and vibrates.
 
@@ -58,7 +58,7 @@ The $r\,dr$ is asking for a substitution. Let $u = 2r^2/w^2$. Then $du = 4r\,dr/
 
 $$P = I_0\,\frac{\pi w^2}{2}\int_0^\infty e^{-u}\,du = I_0\,\frac{\pi w^2}{2}$$
 
-because the last integral is just 1. Turn that round and the intensity on the axis is $I_0 = 2P/(\pi w^2)$. It's as if the whole power were spread evenly over a disc of area $\pi w^2/2$.
+because the last integral is just 1. Turn that around and the intensity on the axis is $I_0 = 2P/(\pi w^2)$. It's as if the whole power were spread evenly over a disc of area $\pi w^2/2$.
 
 Now divide the beam's intensity by the isotropic one:
 
@@ -74,7 +74,7 @@ The receiving end is an ordinary aperture. In [the antenna lesson](lesson:antenn
 
 $$G_r = \frac{4\pi A_r}{\lambda^2}$$
 
-A 40 cm telescope has $A_r = \pi\,(0.2\,\text{m})^2 = 0.126\,\text{m}^2$, and at 1550 nm that gives $G_r = 6.6\times10^{11}$, or 118 dBi. The third ingredient is the [[free-space-path-loss|free-space loss]], $(\lambda/4\pi R)^2$, the same as for radio, and at the Moon's distance it's $-310\,\text{dB}$.
+A 40 cm telescope has $A_r = \pi\,(0.2\,\text{m})^2 = 0.126\,\text{m}^2$, and at 1,550 nm that gives $G_r = 6.6\times10^{11}$, or 118 dBi. The third ingredient is the [[free-space-path-loss|free-space loss]], $(\lambda/4\pi R)^2$, the same as for radio, and at the Moon's distance it's $-310\,\text{dB}$.
 
 ## The link budget, in photons
 
@@ -82,28 +82,38 @@ We have the three pieces of the [[friis-equation|Friis equation]], $P_r = P_t\,G
 
 $$P_r = P_t\cdot\frac{8}{\theta^2}\cdot\frac{4\pi A_r}{\lambda^2}\cdot\frac{\lambda^2}{16\pi^2R^2} = P_t\,\frac{2A_r}{\pi\,\theta^2R^2}$$
 
-The $\lambda^2$ in the receiving gain cancels the one in the path loss, and the numbers in front come down to $8 \times 4\pi/16\pi^2 = 2/\pi$. What's left is something we could have written straight from the picture. The beam arrives with radius $w = \theta R$, and the receiving telescope is tiny compared with that, so it sits in the bright middle, where the intensity is $2P_t/(\pi w^2)$, and collects that intensity times its own area. Everything else that takes a share of the light (the optics, the pointing, the atmosphere, a detector that misses some of the photons) goes into one efficiency factor $\eta$:
+The $\lambda^2$ in the receiving gain cancels the one in the path loss, and the numbers in front come down to $8 \times 4\pi/16\pi^2 = 2/\pi$. What's left is something we could have written straight from the picture. The beam arrives with radius $w = \theta R$, and the receiving telescope is tiny compared with that, so it sits in the bright middle, where the intensity is $2P_t/(\pi w^2)$, and collects that intensity times its own area. Everything else that takes a share of the light (the rim of the telescope cutting off the edge of the beam, the optics, the pointing, the atmosphere, a detector that misses some of the photons) goes into one efficiency factor $\eta$:
 
 $$P_r = \eta\,P_t\,\frac{2A_r}{\pi w^2}, \qquad w = \theta R$$
 
 So the received power is the transmitted power times the fraction of the beam that lands on the receiving telescope. That fraction is tiny. The drawing shows how tiny at the Moon's distance, and how much bigger the spot from a radio dish would be.
 
-::figure[Beams from the Moon to scale at the Earth. A 1 m X-band dish lights an area larger than the planet; a 10 cm laser telescope lights a spot 7.6 km across, and the 40 cm receiver in its middle still catches only about $6\times10^{-9}$ of the power.]{src="figures/optical-comms-spot-scale.svg" alt="Beams from the Moon drawn to scale at the Earth. On the left, the Earth is 12,742 km across and the spot of a 1 m X-band dish is about 17,000 km across, larger than the planet; the spot of a 10 cm laser telescope is a point at its center. On the right, that point enlarged about 1,800 times: the laser spot is about 7.6 km across, and the 40 cm receiving telescope at its center is far too small to draw."}
+::figure[Beams from the Moon to scale at the Earth (the two dots only mark places; to scale they'd be too small to see). A 1 m X-band dish lights an area larger than the planet; a 10 cm laser telescope lights a spot 7.6 km across, and the 40 cm receiver in its middle still catches only about $6\times10^{-9}$ of the power.]{src="figures/optical-comms-spot-scale.svg" alt="Beams from the Moon drawn to scale at the Earth. On the left, the Earth is 12,742 km across and the spot of a 1 m X-band dish is about 17,000 km across, larger than the planet; the spot of a 10 cm laser telescope is a point at its center. On the right, that point enlarged about 1,800 times: the laser spot is about 7.6 km across, and the 40 cm receiving telescope at its center is far too small to draw."}
 
-Out at the receiver, though, I'd stop counting in watts and count photons, because there turn out to be very few of them. At 1550 nm each photon carries $h\nu = hc/\lambda = 1.28\times10^{-19}\,\text{J}$, so dividing the received power by that gives the number of photons arriving each second, and dividing again by the bit rate $R_b$ gives the number that carry each bit:
+Out at the receiver, though, I'd stop counting in watts and count photons, because there turn out to be very few of them. At 1,550 nm each photon carries $h\nu = hc/\lambda = 1.28\times10^{-19}\,\text{J}$, so dividing the received power by that gives the number of photons arriving each second, and dividing again by the bit rate $R_b$ gives the number that carry each bit:
 
-$$\text{photon rate} = \frac{P_r}{h\nu}, \qquad n_b = \frac{P_r}{h\nu\,R_b} \quad\text{photons per bit}.$$
+$$
+\begin{aligned}
+\text{photon rate} &= \frac{P_r}{h\nu} \\
+n_b &= \frac{P_r}{h\nu\,R_b}\ \text{photons per bit}
+\end{aligned}
+$$
 
 In the radio lessons the figure that decided whether a link worked was [[eb-n0|$E_b/N_0$]], built on the energy per bit, $E_b = P_r/R_b$. Photons per bit are that same energy per bit, counted in quanta.
 
 :::example[A lunar laser link]
-A lunar orbiter transmits $P_t = 0.5\,\text{W}$ at 1550 nm through a 10 cm telescope (waist 5 cm). A ground telescope 40 cm in diameter receives at $R = 384{,}400\,\text{km}$. Take $\eta = 0.25$ (−6 dB) for all other losses. What are the received power and the number of photons per bit at 622 Mbit/s? These numbers follow the spirit of the publicly described lunar demonstration, not its exact figures.
+A lunar orbiter transmits $P_t = 0.5\,\text{W}$ at 1,550 nm through a 10 cm telescope (waist 5 cm). A ground telescope 40 cm in diameter receives at $R = 384{,}400\,\text{km}$. Take $\eta = 0.25$ (−6 dB) for all other losses. What are the received power and the number of photons per bit at 622 Mbit/s? These numbers follow the spirit of the publicly described lunar demonstration, not its exact figures.
 
 ---
 
-We already have the divergence, $\theta = 9.9\,\mu\text{rad}$, so start with the size of the spot. At the Moon's distance its radius is $w = \theta R = 3.79\,\text{km}$. The telescope sits in the middle of that spot, and with $w$ in meters it catches
+We already have the divergence, which to two more figures is $\theta = 9.868\,\mu\text{rad}$, so start with the size of the spot. At the Moon's distance its radius is $w = \theta R = 3.793\,\text{km}$. The telescope sits in the middle of that spot, and with $w$ in meters it catches
 
-$$P_r = 0.25 \times 0.5 \times \frac{2 \times 0.126}{\pi \times (3790)^2} = 7.0\times10^{-10}\,\text{W}$$
+$$
+\begin{aligned}
+P_r &= 0.25 \times 0.5 \times \frac{2 \times 0.1257}{\pi \times (3{,}793)^2} \\
+&= 6.95\times10^{-10}\,\text{W}
+\end{aligned}
+$$
 
 As a check, let's do it the radio engineer's way and add up decibels. The half watt is $-3.0\,\text{dBW}$, and to it we add the two gains, the path loss and the 6 dB of other losses:
 
@@ -113,7 +123,7 @@ That's $10^{-9.16}\,\text{W} = 6.9\times10^{-10}\,\text{W}$, the same answer to 
 
 Now count the photons. Dividing the power by the energy of one,
 
-$$\frac{7.0\times10^{-10}}{1.28\times10^{-19}} = 5.4\times10^{9}\ \text{photons/s}$$
+$$\frac{6.95\times10^{-10}}{1.28\times10^{-19}} = 5.4\times10^{9}\ \text{photons/s}$$
 
 which sounds like a lot until we share them out among 622 million bits a second:
 
@@ -148,24 +158,34 @@ derived:
   Eph: h_planck * 299792458 / 1.55e-6
   nb: Pr / (Eph * rate * 1e9)
 prompt: |
-  A 1550 nm optical link between {{where}} spans ${{R}}\,\text{km}$. The transmitter sends ${{Pt}}\,\text{W}$ through a telescope ${{Dt}}\,\text{cm}$ across (waist radius equal to half the diameter), and the receiving telescope is ${{Dr}}\,\text{cm}$ across. All other losses together give $\eta = 0.3$. How many photons arrive per bit at ${{rate}}\,\text{Gbit/s}$?
+  A 1,550 nm optical link between {{where}} spans ${{R}}\,\text{km}$. The transmitter sends ${{Pt}}\,\text{W}$ through a telescope ${{Dt}}\,\text{cm}$ across (waist radius equal to half the diameter), and the receiving telescope is ${{Dr}}\,\text{cm}$ across. All other losses together give $\eta = 0.3$. How many photons arrive per bit at ${{rate}}\,\text{Gbit/s}$?
 answer: nb
 unit: photons/bit
 hints:
   - Find the divergence $\theta = \lambda/\pi w_0$, then the spot radius $w = \theta R$, then the received power $P_r = \eta P_t\,2A_r/(\pi w^2)$.
   - Divide the power by the photon energy $hc/\lambda$ to get photons per second, then by the bit rate.
 solution: |
-  The waist is half the telescope's diameter, $w_0 = {{w0:3}}\,\text{m}$, so the beam diverges at $\theta = {{th:3}}\,\text{rad}$, and by the time it has covered the distance its radius is $w = \theta R = {{w:3}}\,\text{m}$.
+  The waist is half the telescope's diameter, $w_0 = {{w0}}\,\text{m}$, so the beam diverges at $\theta = {{th:3}}\,\text{rad}$, and by the time it has covered the distance its radius is $w = \theta R = {{w:4}}\,\text{m}$.
 
-  The receiving telescope's area is $A_r = \pi({{Dr}}/200)^2 = {{Ar:3}}\,\text{m}^2$ (half the diameter, turned into meters, squared). It sits in the middle of the spot and collects
+  The receiving telescope's area is $A_r = \pi({{Dr}}/200)^2 = {{Ar:4}}\,\text{m}^2$ (half the diameter, turned into meters, squared). It sits in the middle of the spot and collects
 
-  $$P_r = 0.3 \times {{Pt}} \times \frac{2 \times {{Ar:3}}}{\pi \times {{w:3}}^2} = {{Pr:3}}\,\text{W}.$$
+  $$
+  \begin{aligned}
+  P_r &= 0.3 \times {{Pt}} \times \frac{2 \times {{Ar:4}}}{\pi \times {{w:4}}^2} \\
+  &\approx {{Pr:3}}\,\text{W}
+  \end{aligned}
+  $$
 
-  One photon carries ${{Eph:3}}\,\text{J}$, so dividing by that gives photons per second, and dividing again by ${{rate}}\,\text{Gbit/s}$ shares them out among the bits:
+  One photon carries ${{Eph:4}}\,\text{J}$, so dividing by that gives photons per second, and dividing again by ${{rate}}\,\text{Gbit/s}$ shares them out among the bits:
 
-  $$n_b = \frac{ {{Pr:3}} }{ {{Eph:3}} \times {{rate}}\times10^{9}} = {{nb:3}}\ \text{photons per bit}.$$
+  $$
+  \begin{aligned}
+  n_b &= \frac{ {{Pr:3}} }{ {{Eph:4}} \times {{rate}}\times10^{9}} \\
+  &\approx {{nb:2}}\ \text{photons per bit}
+  \end{aligned}
+  $$
 
-  A practical receiver needs 5 to 10 photons per bit. If your answer is much bigger than that, the link has margin to spend on pointing error, and on weather if it passes through the air.
+  How many does a receiver need? Somewhere between one and ten, depending on how it detects them and what code it uses. If your answer is much bigger than that, the link has margin to spend on pointing error, and on weather if it passes through the air. If it's well below one, the link can't carry this bit rate.
 ```
 
 ```problem
@@ -183,7 +203,7 @@ derived:
   Eph: h_planck * 299792458 / 1.55e-6
   rate: Pr / (Eph * nreq) / 1e6
 prompt: |
-  A deep-space terminal sends $P_t = 4\,\text{W}$ at 1550 nm through a 22 cm telescope (waist 11 cm) to a ground telescope 5 m in diameter. Assume $\eta = 0.1$ for all other losses and that the receiver needs ${{nreq}}$ photons per bit. What is the highest bit rate, in Mbit/s, at a range of ${{Rm}}$ million km? (The parameters are illustrative, in the spirit of the publicly described demonstration.)
+  A deep-space terminal sends $P_t = 4\,\text{W}$ at 1,550 nm through a 22 cm telescope (waist 11 cm) to a ground telescope 5 m in diameter. Assume $\eta = 0.1$ for all other losses and that the receiver needs ${{nreq}}$ photons per bit. What is the highest bit rate, in Mbit/s, at a range of ${{Rm}}$ million km? (The parameters are illustrative, in the spirit of the publicly described demonstration.)
 answer: rate
 unit: Mbit/s
 hints:
@@ -205,7 +225,7 @@ solution: |
 
 Ten microradians is a very small angle. It's one centimeter at a distance of a kilometer, about the angle a coin makes when you look at it from two kilometers away. And the spacecraft that has to aim a beam that narrow knows its own orientation only to something like 100 µrad, or worse, and it vibrates.
 
-So what does a pointing error cost? Say the beam is aimed off by a small angle $\delta$. Then at range $R$ the receiver isn't in the middle of the spot any more. It's a distance $\delta R$ from the middle of a spot of radius $\theta R$. Put $r = \delta R$ and $w = \theta R$ into the Gaussian profile:
+So what does a pointing error cost? Say the beam is aimed off by a small angle $\delta$. Then at range $R$ the receiver isn't in the middle of the spot anymore. It's a distance $\delta R$ from the middle of a spot of radius $\theta R$. Put $r = \delta R$ and $w = \theta R$ into the Gaussian profile:
 
 $$\frac{I}{I_0} = e^{-2r^2/w^2} = e^{-2\delta^2R^2/\theta^2R^2} = e^{-2\delta^2/\theta^2}$$
 
@@ -235,7 +255,13 @@ hint: Convert the factor to dB with $10\log_{10}$, noting that $10\log_{10}e = 4
 solution: |
   The intensity falls by the factor $e^{-2(\delta/\theta)^2}$. Taking $10\log_{10}$ brings the exponent down, and $10\log_{10}e = 4.343$, so the square of the ratio gets multiplied by $2 \times 4.343 = 8.686$:
 
-  $$\frac{I}{I_0} = e^{-2({{dl}}/{{th}})^2} \quad\Rightarrow\quad 10\log_{10}\frac{I_0}{I} = 8.686 \times \left(\frac{ {{dl}} }{ {{th}} }\right)^2 = {{loss:3}}\,\text{dB}$$
+  $$
+  \begin{aligned}
+  \frac{I}{I_0} &= e^{-2({{dl}}/{{th}})^2} \\
+  10\log_{10}\frac{I_0}{I} &= 8.686 \times \left(\frac{ {{dl}} }{ {{th}} }\right)^2 \\
+  &= {{loss:3}}\,\text{dB}
+  \end{aligned}
+  $$
 ```
 
 So how do you get a 10 µrad beam onto a partner when you only know which way you're facing to 100 µrad? Not in one go. It's done in three stages, which together are called [[pointing-acquisition-tracking]], or PAT.
@@ -377,7 +403,7 @@ solution: |
 
 ## Weather, diversity and where it flies
 
-Between a satellite and the ground the light has to get through the air. In clear air at 1550 nm it loses only a little. Turbulence makes trouble of a milder kind: pockets of air at slightly different temperatures bend the light by slightly different amounts, so the received power flickers (scintillation) and the beam wanders about, and adaptive optics and fast receivers deal with that. Clouds are another matter. A cloud blocks the beam completely, and nothing deals with an overcast sky.
+Between a satellite and the ground the light has to get through the air. In clear air at 1,550 nm it loses only a little. Turbulence makes some trouble: pockets of air at slightly different temperatures bend the light by slightly different amounts, so the received power flickers (scintillation) and the beam wanders about, and adaptive optics and fast receivers deal with that. Clouds are another matter. A cloud blocks the beam completely, and nothing deals with an overcast sky.
 
 So instead of fighting the cloud we go around it, with several [[optical-ground-station]] sites spaced far enough apart that their weather is largely independent. If each site is clear with probability $p$, it's clouded out with probability $1 - p$, and if the $N$ sites really are independent, the chance that all of them are clouded out at once is the product, $(1-p)^N$. The link is available unless that happens, so the probability that at least one site is clear is
 
@@ -394,21 +420,21 @@ params:
 derived:
   A: 100 * (1 - (1 - p) ^ N)
 prompt: |
-  A single optical ground station has a clear sky ${{p:2}}$ of the time. Assuming independent weather at each of ${{N}}$ such stations, what is the probability, in percent, that at least one is clear?
+  A single optical ground station has a clear sky ${{p}}$ of the time. Assuming independent weather at each of ${{N}}$ such stations, what is the probability, in percent, that at least one is clear?
 answer: A
 unit: "%"
 tolerance: 0.01
 hints:
   - Find the probability that every station is clouded out, then subtract it from 1.
 solution: |
-  One station is blocked with probability $1 - {{p:2}}$. The weather at each is independent, so the chance that all ${{N}}$ are blocked at once is the product of ${{N}}$ such factors, $(1-{{p:2}})^{ {{N}} }$, and the link is up whenever that doesn't happen:
+  One station is blocked with probability $1 - {{p}}$. The weather at each is independent, so the chance that all ${{N}}$ are blocked at once is the product of ${{N}}$ such factors, $(1-{{p}})^{ {{N}} }$, and the link is up whenever that doesn't happen:
 
-  $$A = 1 - (1-{{p:2}})^{ {{N}} } = {{A:4}}\,\%$$
+  $$A = 1 - (1-{{p}})^{ {{N}} } = {{A}}\,\%$$
 
   The first few extra stations give most of the availability. Reaching "five nines" takes many more, and real correlation in the weather makes it harder still.
 ```
 
-Above the atmosphere none of this applies. An [[inter-satellite-link]] has no clouds and no turbulence in the way, only vacuum and geometry, and that's where lasers have become routine. As publicly described, the satellites of the largest low-orbit broadband constellation carry optical terminals linking each one to its neighbors, at rates of the order of 100 Gbit/s per link in the newer designs and over distances of a few thousand kilometers. Take one shell of such a constellation: 72 orbital planes with 22 satellites in each, at 550 km. Each orbit has a circumference of $2\pi \times (6{,}371 + 550)\,\text{km} \approx 43{,}500\,\text{km}$, and shared among 22 satellites that puts neighbors in the same plane about 1,980 km apart along the orbit, or 1,970 km in the straight line the laser crosses. Run the budget from the start of the lesson for 0.5 W and 10 cm telescopes at that range, and the spot is only about 40 m across when it arrives, and the receiver gets about 500 photons per bit at 100 Gbit/s before other losses. That's many times what a receiver needs, so margin isn't the difficulty here. Pointing is: thousands of terminals, holding on to partners that, in neighboring planes, move at kilometers per second relative to them, for years on end.
+Above the atmosphere none of this applies. An [[inter-satellite-link]] has no clouds and no turbulence in the way, only vacuum and geometry, and that's where lasers have become routine. As publicly described, the satellites of Starlink, the largest low-orbit broadband constellation, carry optical terminals linking each one to its neighbors, at rates of the order of 100 Gbit/s per link in the newer designs and over distances of a few thousand kilometers. Take its first [[orbital-shell|shell]], 72 orbital planes with 22 satellites in each, at 550 km. Each orbit has a circumference of $2\pi \times (6{,}371 + 550)\,\text{km} \approx 43{,}500\,\text{km}$, and shared among 22 satellites that puts neighbors in the same plane about 1,980 km apart along the orbit, or 1,970 km in the straight line the laser crosses. Run the budget from the start of the lesson for 0.5 W and 10 cm telescopes at that range, and the spot is only about 40 m across when it arrives, and the receiver gets about 500 photons per bit at 100 Gbit/s before other losses. That's many times what a receiver needs, so margin isn't the difficulty here. Pointing is: thousands of terminals, holding on to partners that, in neighboring planes, move at hundreds of meters per second relative to them, for years on end.
 
 In deep space the photons are scarce again. NASA's Deep Space Optical Communications experiment (DSOC), flown on the Psyche spacecraft, publicly reported laser downlinks of hundreds of Mbit/s from tens of millions of kilometers, with a flight telescope of roughly 20 cm and the 5 m Palomar telescope as the receiver, and lower rates at greater distances. The scaling that matters comes straight out of our budget: the received power goes as $1/w^2 = 1/(\theta R)^2$, and at a fixed number of photons per bit the rate follows the power, so $R_b \propto 1/R^2$. NASA described the goal as roughly ten to a hundred times the data rate of radio for comparable mass and power.
 
@@ -435,5 +461,5 @@ solution: |
 - The beam is a few kilometers wide at the Moon's distance, and a pointing error costs $8.7(\delta/\theta)^2$ dB. Pointing, acquisition and tracking close the loop with a beacon and a fast steering mirror.
 - The transmitter must aim ahead of the partner's apparent position by $2v_\perp/c$, about 50 µrad in LEO, several beam widths.
 - At a few photons per bit, detection is photon counting. PPM puts $\log_2 M$ bits on the position of a pulse and trades bandwidth for photon efficiency.
-- Clouds are handled with ground-station diversity, $A = 1-(1-p)^N$. Between satellites there is no atmosphere, which is why laser crosslinks in broadband constellations, together with deep-space demonstrations, are where optical links are used.
+- Clouds are handled with ground-station diversity, $A = 1-(1-p)^N$. Between satellites there is no atmosphere, which is why laser crosslinks are already routine in broadband constellations. From deep space, optical links are at the stage of demonstrations.
 :::

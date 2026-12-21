@@ -26,7 +26,7 @@ notes: "CODING LAB (code-step blocks, MicroPython in the browser). Steps build o
 
 The [numerical-integration lesson](lesson:numerical-integration) made a claim with numbers attached. Simulate the space station with forward Euler and a 10-second step, and it ends its first orbit more than 900 km too high. Keep the 10 seconds, switch the stepping rule to RK4, and it's off by less than two centimeters along its path, and by a fraction of a millimeter in radius, which is the error we'll print. Numbers like that are easy to believe and easy to forget, and I don't think they become yours until your own code prints them. So in this lab we'll write both methods ourselves, in a few dozen lines of Python, and get those numbers out of our own code.
 
-Each step below asks you for one function. The editor starts you off with the function's signature and a docstring that says what it has to return. **Run** (or ⌘/Ctrl+Enter) executes the code and shows what it prints and plots. **Check** runs hidden tests against it and reports on each one, and when they all pass the step ticks itself.
+Each step below asks you for a function or two. The editor starts you off with the signature and a docstring that says what the function has to return. **Run** (or ⌘/Ctrl+Enter) executes the code and shows what it prints and plots. **Check** runs hidden tests against it and reports on each one, and when they all pass the step ticks itself.
 
 The steps build on each other. Once your `euler_step` passes, step 2 calls your version of it, and you don't have to paste it in again. Until a step passes, the later steps fall back on its reference solution so you can take them in any order. The interpreter is MicroPython, a small Python 3 that runs in the page. It has `math` and everything else we use here, and `plot(xs, ys, label="…")` draws under the editor.
 
@@ -169,7 +169,7 @@ hints:
 ::::
 
 :::think
-The plot from step 2 shows Euler with $\Delta t = 0.5$ sitting below the exact curve at every point. Before you run step 3, predict the error at $t = 1$ for $\Delta t = 0.2$, $0.1$ and $0.05$, at least roughly. What should each halving of the step do to it?
+The plot from step 2 shows Euler with $\Delta t = 0.5$ sitting below the exact curve at every point after the first. Before you run step 3, predict the error at $t = 1$ for $\Delta t = 0.2$, $0.1$ and $0.05$, at least roughly. What should each halving of the step do to it?
 
 ---
 
@@ -181,7 +181,7 @@ Euler is first order. That means its error at a fixed time is proportional to $\
 | $0.1$ | $1.9\times10^{-2}$ |
 | $0.05$ | $9.4\times10^{-3}$ |
 
-The ratios aren't exactly 2 (they're 2.09 and 2.04). The error also has smaller terms in $\Delta t^2$ and beyond, and those fade as the step shrinks.
+The ratios aren't exactly 2 (worked out from the unrounded errors, they're 2.09 and 2.04). The error also has smaller terms in $\Delta t^2$ and beyond, and those fade as the step shrinks.
 :::
 
 ::::step[Measure Euler's error]
@@ -273,7 +273,8 @@ starter: |
   def axpy(x, a, k):
       """Return a new list x + a*k, element by element.
 
-      x and k are lists of the same length and a is a number. Leave x unchanged.
+      x and k are lists of the same length and a is a number.
+      Leave x unchanged.
       """
       return x
 
@@ -373,9 +374,9 @@ starter: |
   import math
 
   def rk4_step(f, t, x, dt):
-      """One step of the classical fourth-order Runge-Kutta method for a state
-      vector x (a list). Use axpy to form the states at which k2, k3 and k4
-      are sampled, and return a new list."""
+      """One step of the classical fourth-order Runge-Kutta method for a
+      state vector x (a list). Use axpy to form the states at which k2, k3
+      and k4 are sampled, and return a new list."""
       return x
 
 
@@ -446,7 +447,7 @@ Here $\mathbf{r} = (x, y)$, $r$ is its length, and $\mu$ is the Earth's [[gravit
 
 How will we know how well an integrator has done? We need something the true motion holds fixed, and an orbit has one: its specific energy, the energy per kilogram of satellite,
 
-$$E = \frac{v^2}{2} - \frac{\mu}{r}$$
+$$\varepsilon = \frac{v^2}{2} - \frac{\mu}{r}$$
 
 which a real orbit keeps exactly constant. Whatever change we find in it from one orbit to the next was put there by the integrator. We'll start the satellite in a circular orbit 400 km up, like the space station's.
 
@@ -457,7 +458,7 @@ Before you run step 6, predict the sign of the energy change after each orbit, f
 
 Euler gains energy on every step. An orbit is an undamped oscillation, and one Euler step multiplies each oscillating mode by a factor of magnitude $\sqrt{1 + \omega^2\Delta t^2} > 1$, as the lesson showed. So the satellite climbs, by more than 900 km in the first orbit.
 
-RK4's factor has magnitude slightly *below* 1, so it loses energy. It loses the same small amount on every orbit, so the loss grows in proportion to the number of orbits. With a 60 s step the orbit's size (its semi-major axis, $a = -\mu/2E$) shrinks by about 1.7 m per orbit.
+RK4's factor has magnitude slightly *below* 1, so it loses energy. It loses the same small amount on every orbit, so the loss grows in proportion to the number of orbits. With a 60 s step the orbit's size (its semi-major axis, $a = -\mu/2\varepsilon$) shrinks by about 1.7 m per orbit.
 :::
 
 ::::step[A satellite around the Earth]
@@ -581,7 +582,7 @@ checks:
       _P = 2 * _m.pi * _m.sqrt(_r0 ** 3 / 3.986e14)
       _ts, _ss = integrate(rk4_step, gravity, [_r0, 0.0, 0.0, _m.sqrt(3.986e14 / _r0)], _P, 60.0)
       _a = -3.986e14 / (2 * energy(_ss[-1]))
-      assert -1.8 < _a - _r0 < -1.6, "the semi-major axis -MU/(2E) changed by %.3f m in one orbit; expected about -1.7 m" % (_a - _r0)
+      assert -1.8 < _a - _r0 < -1.6, "the semi-major axis -MU/(2*energy) changed by %.3f m in one orbit; expected about -1.7 m" % (_a - _r0)
 hints:
   - "Unpack the state with `x, y, vx, vy = s`, and compute `r = math.sqrt(x*x + y*y)` once."
   - "The acceleration is `[-MU * x / r**3, -MU * y / r**3]`; the energy is `0.5 * (vx*vx + vy*vy) - MU / r`."
@@ -609,7 +610,7 @@ solution: |
 
   RK4's factor is very slightly less than one, about $1 - (\omega\Delta t)^6/144$, so it takes a tiny amount of energy away on every step. The sign never changes, so the loss piles up steadily, orbit after orbit.
 
-  Halving the step halves Euler's gain, since Euler is first order, and it divides RK4's loss per orbit by about $2^5 = 32$. A real force like thrust or drag wouldn't change when the step is halved. So the halving test shows at once that both effects belong to the integrators.
+  Halving the step roughly halves Euler's gain, since Euler is first order, and it divides RK4's loss per orbit by about $2^5 = 32$. A real force like thrust or drag wouldn't change when the step is halved. So the halving test shows at once that both effects belong to the integrators.
 ```
 
 ## Measuring the order of accuracy
@@ -618,7 +619,7 @@ The last step turns the lesson's error table into a measurement. A method's [[or
 
 The awkward part is $C$, which you don't know either. But run the same problem twice, once with $\Delta t$ and once with half of it, and look at the two errors:
 
-$$\text{error}(\Delta t) = C\,\Delta t^p, \qquad \text{error}(\Delta t/2) = C\left(\frac{\Delta t}{2}\right)^p = \frac{C\,\Delta t^p}{2^p}$$
+$$\begin{aligned} \text{error}(\Delta t) &= C\,\Delta t^p \\ \text{error}(\Delta t/2) &= C\left(\frac{\Delta t}{2}\right)^p = \frac{C\,\Delta t^p}{2^p} \end{aligned}$$
 
 Divide the first by the second. The $C\,\Delta t^p$ cancels and only $2^p$ is left, so
 
@@ -637,9 +638,9 @@ starter: |
   import math
 
   def decay_error(step, dt):
-      """Integrate dx/dt = -x as the one-element state [x], from [1.0] at t = 0
-      to t = 1, with the given method and step. Return the size of the error
-      against exp(-1)."""
+      """Integrate dx/dt = -x as the one-element state [x], from [1.0] at
+      t = 0 to t = 1, with the given method and step. Return the size of the
+      error against exp(-1)."""
       return 0.0
 
 
@@ -706,7 +707,7 @@ hints:
 ::::
 
 :::recap
-- A one-step method is a function `step(f, t, x, dt)`. The integration loop doesn't care which one it's given, which is why every simulator in the course can swap Euler for RK4 in one line.
+- A one-step method is a function `step(f, t, x, dt)`. The integration loop doesn't care which one it's given, so you can swap Euler for RK4 by changing one argument.
 - Count the steps once with `round(t_end / dt)` and compute each time as `i * dt`. Adding `dt` repeatedly accumulates rounding error.
 - Return a new state list from every step. Changing a list in place makes the history hold one list many times.
 - Euler's measured order on the decay is 1 and RK4's is 4. Measuring the order on a problem with a known answer is the standard test of an integrator.
@@ -725,9 +726,9 @@ derived:
   pm: log2(e1 / e2)
 prompts:
   - |
-    A new integrator is tested on $\dot x = -x$ up to $t = 1$. With $\Delta t = 0.1$ its error is ${{e1}}$, and with $\Delta t = 0.05$ it's ${{e2:3}}$. What order of accuracy do these two runs measure? Give the measured value to two decimal places, not the nearest whole number.
+    A new integrator is tested on $\dot x = -x$ up to $t = 1$. With $\Delta t = 0.1$ its error is ${{e1}}$, and with $\Delta t = 0.05$ it's ${{e2}}$. What order of accuracy do these two runs measure? Give the measured value to two decimal places, not the nearest whole number.
   - |
-    Two runs of a simulation, on a problem with a known answer, give errors of ${{e1}}$ at $\Delta t = 0.2$ and ${{e2:3}}$ at $\Delta t = 0.1$. What order of accuracy do the two runs measure? Give the measured value to two decimal places, not the nearest whole number.
+    Two runs of a simulation, on a problem with a known answer, give errors of ${{e1}}$ at $\Delta t = 0.2$ and ${{e2}}$ at $\Delta t = 0.1$. What order of accuracy do the two runs measure? Give the measured value to two decimal places, not the nearest whole number.
 answer: pm
 tolerance: 0.03
 hints:
@@ -735,7 +736,7 @@ hints:
 solution: |
   The second run has half the step of the first, and halving the step divides an error $C\,\Delta t^p$ by $2^p$. So the ratio of the two errors is $2^p$:
 
-  $$p = \log_2\frac{ {{e1}} }{ {{e2:3}} } = {{pm:3}}$$
+  $$p = \log_2\frac{ {{e1}} }{ {{e2}} } = {{pm:.2f}}$$
 
   So the method is of order {{p}}. The measured value isn't exactly {{p}} because the error also has higher-order terms, and at these step sizes they haven't yet died away.
 ```
@@ -758,9 +759,9 @@ hints:
 solution: |
   The loss per orbit scales as $\Delta t^5$. So cutting the step from $60\,\text{s}$ to ${{dt}}\,\text{s}$ divides the loss by
 
-  $$\left(\frac{60}{ {{dt}} }\right)^5 = {{ratio:4}}$$
+  $$\left(\frac{60}{ {{dt}} }\right)^5 = {{ratio}}$$
 
-  and that gives $1.7\,\text{m} / {{ratio:4}} = {{lossmm:3}}\,\text{mm}$ per orbit. With a 10 s step it comes to about $0.2\,\text{mm}$, which is what step 6 printed.
+  and $1.7\,\text{m}$ is $1{,}700\,\text{mm}$, so that gives $1{,}700/{{ratio}} = {{lossmm:3}}\,\text{mm}$ per orbit. With a 10 s step it comes to about $0.2\,\text{mm}$, which is what step 6 printed.
 
   Halve the step on this simulation and the drift falls by a factor of 32 each time, which is how you'd recognize it as the integrator's doing and not physics.
 ```

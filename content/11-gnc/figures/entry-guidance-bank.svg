@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
-  <title>Left: the vehicle seen along its velocity, with the lift vector L rolled by a bank angle phi from the vertical, resolved into a vertical part L cos phi and a sideways part L sin phi; a dashed mirror vector at minus phi has the same vertical part and the opposite sideways part. Right: the vehicle seen from the side on a path curving with Earth. Gravity of 9.6 meters per second squared points down; pointing up, the relief from the curved path, V squared over r equal to 5.6, and the vertical lift, 4.0, add up to match it.</title>
+  <title>Left: the vehicle seen along its velocity, with the lift vector L rolled by a bank angle phi from the vertical, resolved into a vertical part L cos phi and a sideways part L sin phi; a dashed mirror vector at minus phi has the same vertical part and the opposite sideways part. Right: the vehicle seen from the side on a path curving with Earth. Gravity of 9.6 meters per second squared points down; pointing up, the relief from the curved path, v squared over r equal to 5.6, and the vertical lift, 4.0, add up to match it.</title>
   <defs>
     <marker id="egbk-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="egbk-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
@@ -31,7 +31,7 @@
   <text x="540" y="242.8" class="num">9.6</text>
   <line x1="496" y1="170" x2="496" y2="125.3" class="ink" marker-end="url(#egbk-ah)"/>
   <line x1="496" y1="125.3" x2="496" y2="93.2" class="ink c1" marker-end="url(#egbk-ah1)"/>
-  <text x="488" y="151.6" text-anchor="end"><tspan font-style="italic">V</tspan>²/<tspan font-style="italic">r</tspan> = 5.6</text>
+  <text x="488" y="151.6" text-anchor="end"><tspan font-style="italic">v</tspan>²/<tspan font-style="italic">r</tspan> = 5.6</text>
   <text x="488" y="165.6" text-anchor="end" class="quiet">relief from curving</text>
   <text x="488" y="113.3" text-anchor="end" class="t1">lift: 4.0</text>
   <text x="532" y="97.2">together they</text>

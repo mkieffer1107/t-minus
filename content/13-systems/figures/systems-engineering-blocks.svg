@@ -9,9 +9,9 @@
     <rect x="170" y="52" width="60" height="36" rx="3"/>
     <rect x="270" y="52" width="60" height="36" rx="3"/>
   </g>
-  <text x="100" y="75" text-anchor="middle" class="sym">R₁</text>
-  <text x="200" y="75" text-anchor="middle" class="sym">R₂</text>
-  <text x="300" y="75" text-anchor="middle" class="sym">R₃</text>
+  <text x="100" y="75" text-anchor="middle" class="sym">R<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="200" y="75" text-anchor="middle" class="sym">R<tspan dy="3" font-size="10">2</tspan></text>
+  <text x="300" y="75" text-anchor="middle" class="sym">R<tspan dy="3" font-size="10">3</tspan></text>
   <text x="420" y="75"><tspan class="sym">R</tspan> = <tspan class="sym">R</tspan>₁<tspan class="sym">R</tspan>₂<tspan class="sym">R</tspan>₃</text>
   <text x="420" y="92" class="quiet">every block must work</text>
 
@@ -24,8 +24,8 @@
   </g>
   <circle cx="120" cy="195" r="2.6" class="solid"/>
   <circle cx="280" cy="195" r="2.6" class="solid"/>
-  <text x="200" y="170" text-anchor="middle" class="sym">R₁</text>
-  <text x="200" y="230" text-anchor="middle" class="sym">R₂</text>
+  <text x="200" y="170" text-anchor="middle" class="sym">R<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="200" y="230" text-anchor="middle" class="sym">R<tspan dy="3" font-size="10">2</tspan></text>
   <text x="420" y="200"><tspan class="sym">R</tspan> = 1 − (1 − <tspan class="sym">R</tspan>₁)(1 − <tspan class="sym">R</tspan>₂)</text>
   <text x="420" y="217" class="quiet">any one block will do</text>
 

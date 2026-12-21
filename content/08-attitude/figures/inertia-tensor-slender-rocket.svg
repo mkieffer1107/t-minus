@@ -5,8 +5,8 @@
   </defs>
   <path d="M76,100.4 L604,100.4 L604,179.6 L76,179.6 Z" class="tone1"/>
   <path d="M76,100.4 L604,100.4 L604,179.6 L76,179.6 Z" class="ink"/>
-  <line x1="36" y1="140" x2="638" y2="140" class="thin dash"/>
-  <text x="642" y="144">roll axis</text>
+  <line x1="36" y1="140" x2="626" y2="140" class="thin dash"/>
+  <text x="630" y="144">roll axis</text>
   <line x1="340" y1="48.4" x2="340" y2="219.6" class="thin dash"/>
   <text x="340" y="42.4" text-anchor="middle">pitch axis</text>
   <circle cx="340" cy="140" r="6" class="paper"/>

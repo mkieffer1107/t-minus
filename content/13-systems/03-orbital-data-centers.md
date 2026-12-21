@@ -47,11 +47,11 @@ Now the array. In [space power](lesson:space-power) we found the area it takes t
 
 $$A = \frac{P}{S\,\eta\,\cos\theta\,k}$$
 
-where $S = 1361\,\text{W/m}^2$ is the sunlight above the atmosphere, $\eta$ the efficiency of the cells, $\theta$ the array's tilt away from the Sun and $k$ a factor for losses and degradation. Our array is kept facing the Sun, so the cosine is 1, and it has to deliver $P_e$:
+where $S = 1{,}361\,\text{W/m}^2$ is the sunlight above the atmosphere, $\eta$ the efficiency of the cells, $\theta$ the array's tilt away from the Sun and $k$ a factor for losses and degradation. Our array is kept facing the Sun, so the cosine is 1, and it has to deliver $P_e$:
 
 $$A_\text{arr} = \frac{P_e}{S\,\eta\,k}$$
 
-That assumes it never goes into shadow, which takes a particular orbit, and that's the next page.
+That assumes it never goes into shadow, which takes a particular orbit, and that's the next section.
 
 Every one of those watts has to leave again as heat. In [the radiator lesson](lesson:radiators-heat-rejection) we found that each face of a panel at temperature $T$, facing surroundings at an effective $T_\text{sink}$, gets rid of a net $\varepsilon\sigma\big(T^4 - T_\text{sink}^4\big)$ per square meter, with $\varepsilon$ the [[emissivity]] of the surface and $\sigma$ the [[stefan-boltzmann-law|Stefan–Boltzmann]] constant. A flat panel radiates from both faces, which doubles that, and dividing the heat by what each square meter rejects gives the area:
 
@@ -63,7 +63,7 @@ The sink isn't at 3 K either. The panel can be turned edge-on to the Sun so that
 
 Now numbers, for one megawatt of compute ($P_e = 1.1\,\text{MW}$), 30% cells, $k = 0.8$ and $\varepsilon = 0.9$. Make a guess first: which surface will be bigger, the one that collects the power or the one that throws it away?
 
-Each square meter of array delivers $1361 \times 0.30 \times 0.8 = 326.6\,\text{W}$, so
+Each square meter of array delivers $1{,}361 \times 0.30 \times 0.8 = 326.6\,\text{W}$, so
 
 $$A_\text{arr} = \frac{1.1\times10^6\,\text{W}}{326.6\,\text{W/m}^2} = 3{,}370\,\text{m}^2$$
 
@@ -79,7 +79,7 @@ so the radiator needs $1.1\times10^6/907 = 1{,}210\,\text{m}^2$. It's the smalle
 | 320 | 0.91 kW/m² | 1,210 m² | 3,370 m² |
 | 350 | 1.37 kW/m² | 800 m² | 3,370 m² |
 
-Going from 290 K to 350 K is a rise of only 21% in temperature, and because of the fourth power it cuts the radiator's area by more than half. Either way, both surfaces come out at thousands of square meters for every megawatt. The array alone covers about half a soccer field per megawatt, and the drawing puts the 320 K case to scale.
+Going from 290 K to 350 K is a rise of only 21% in temperature, and because of the fourth power it cuts the radiator's area by more than half. Either way, the two surfaces together come to thousands of square meters for every megawatt. The array alone covers about half a soccer field per megawatt, and the drawing puts the 320 K case to scale.
 
 ::figure[One megawatt of orbital computing to scale: the solar array and the radiator it needs at 320 K, beside a soccer field. The radiator is smaller than the array but of the same order.]{src="figures/orbital-data-centers-scale.svg" alt="A plan drawn to scale. On the left, the outline of a soccer field, 105 by 68 meters. On the right, the two solar-array wings of a one-megawatt orbital computer, 3,370 square meters in all, a small bus between them, and its radiator panel of 1,210 square meters at 320 K, laid flat for comparison. The array alone covers about half the field."}
 
@@ -88,7 +88,7 @@ The array is already a large, flat panel with two faces. Why not run coolant beh
 
 ---
 
-Because it's already busy being a radiator, for its own heat. A cell absorbs around 90% of the sunlight falling on it and turns only 30% into electricity, so the other 60%, roughly $0.6 \times 1361 \approx 800\,\text{W}$ on every square meter, stays behind as heat that the array has to shed itself. That alone holds it near 300 K. Pile the compute heat on top and the array runs hotter, and solar cells lose a fraction of a percent of their output for every kelvin they warm up. Designs can share structure between the two, but the radiating area doesn't come free.
+Because it's already busy being a radiator, for its own heat. A cell absorbs around 90% of the sunlight falling on it and turns only 30% into electricity, so the other 60%, roughly $0.6 \times 1{,}361 \approx 800\,\text{W}$ on every square meter, stays behind as heat that the array has to shed itself. That alone holds it near 300 K. Pile the compute heat on top and the array runs hotter, and solar cells lose a fraction of a percent of their output for every kelvin they warm up. Designs can share structure between the two, but the radiating area doesn't come free.
 :::
 
 ```problem
@@ -113,11 +113,11 @@ hint: First find what one square meter of panel rejects from its two faces, $2\v
 solution: |
   Start with one square meter of panel. It radiates from both faces, so the net flux it gets rid of is
 
-  $$q = 2 \times 0.9 \times 5.67\times10^{-8} \times \big({{T}}^4 - {{Ts}}^4\big) = {{q:4}}\,\text{W/m}^2$$
+  $$q = 2 \times 0.9 \times 5.67\times10^{-8} \times \big({{T}}^4 - {{Ts}}^4\big) \approx {{q:4}}\,\text{W/m}^2$$
 
   The panel has to reject ${{P}}\,\text{MW}$, and each square meter takes care of $q$ of it, so the area is the heat divided by the flux:
 
-  $$A = \frac{ {{P}}\times10^6 }{ {{q:4}} } = {{A:4}}\,\text{m}^2$$
+  $$A = \frac{ {{P}}\times10^6 }{ {{q:4}} } \approx {{A:3}}\,\text{m}^2$$
 ```
 
 ```problem
@@ -131,13 +131,13 @@ derived:
   Pe: 1.1 * P
   A: Pe * 1e6 / (1361 * eta * 0.8)
 prompt: |
-  A computer in a dawn–dusk orbit draws ${{P}}\,\text{MW}$, and the rest of the spacecraft adds 10% on top of that. Its arrays use ${{etapct}}\%$ cells, face the Sun, and lose a factor $k = 0.8$ to packing and degradation. How much array area does it need?
+  A computer in a dawn–dusk orbit draws ${{P}}\,\text{MW}$, and the rest of the spacecraft adds 10% on top of that. Its arrays use ${{etapct}}\%$ cells, face the Sun, and have a loss factor of $k = 0.8$ for packing and degradation. How much array area does it need?
 answer: A
 unit: m²
 solution: |
-  The array has to power the computers and everything else, so the electrical power it must supply is $P_e = 1.1 \times {{P}} = {{Pe:4}}\,\text{MW}$. It faces the Sun, so there's no cosine to worry about:
+  The array has to power the computers and everything else, so the electrical power it must supply is $P_e = 1.1 \times {{P}} = {{Pe}}\,\text{MW}$. It faces the Sun, so there's no cosine to worry about:
 
-  $$A = \frac{P_e}{S\,\eta\,k} = \frac{ {{Pe:4}}\times10^6 }{1361 \times {{eta}} \times 0.8} = {{A:4}}\,\text{m}^2$$
+  $$A = \frac{P_e}{S\,\eta\,k} = \frac{ {{Pe}}\times10^6 }{1{,}361 \times {{eta}} \times 0.8} = {{A:4}}\,\text{m}^2$$
 
   A dawn–dusk orbit has little or no eclipse to get through, so there's no battery, and no extra array to recharge one, which is the reason for choosing it.
 ```
@@ -148,7 +148,7 @@ type: expression
 level: 2
 vars: {eta: [0.15, 0.4], T: [280, 400]}
 prompt: |
-  All of the array's electrical output ends up as heat in the radiator. The array faces the Sun at 1 AU (use $S = 1361$), has a loss factor of $0.8$ and cells of efficiency `eta`. The radiator is two-sided, with $\varepsilon = 0.9$, runs at temperature `T` and faces deep space, so you can neglect the sink. Write the ratio of the radiator's area to the array's area. (Use $\sigma = 5.67\times10^{-8}$ as a number.)
+  All of the array's electrical output ends up as heat in the radiator. The array faces the Sun at 1 AU (use $S = 1{,}361$), has a loss factor of $0.8$ and cells of efficiency `eta`. The radiator is two-sided, with $\varepsilon = 0.9$, runs at temperature `T` and faces deep space, so you can neglect the sink. Write the ratio of the radiator's area to the array's area. (Use $\sigma = 5.67\times10^{-8}$ as a number.)
 answer: 1361 * eta * 0.8 / (2 * 0.9 * 5.670e-8 * T^4)
 answerTex: \frac{S\,\eta\,k}{2\varepsilon\sigma T^4}
 solution: |
@@ -158,7 +158,7 @@ solution: |
 
   Divide the second by the first, and $P_e$ cancels:
 
-  $$\frac{A_\text{rad}}{A_\text{arr}} = \frac{S\,\eta\,k}{2\varepsilon\sigma T^4} = \frac{1361 \times \eta \times 0.8}{2 \times 0.9 \times \sigma\, T^4}$$
+  $$\frac{A_\text{rad}}{A_\text{arr}} = \frac{S\,\eta\,k}{2\varepsilon\sigma T^4} = \frac{1{,}361 \times \eta \times 0.8}{2 \times 0.9 \times \sigma\, T^4}$$
 
   Notice which way $\eta$ pushes it. Better cells shrink the array, but the radiator still has to reject all of $P_e$ and stays the same size, so the ratio goes up with $\eta$. Only a hotter radiator brings it down.
 ```
@@ -167,7 +167,7 @@ solution: |
 
 I've been assuming the array sees the Sun all the time, and in most orbits it doesn't. With the Sun in the plane of the orbit, a satellite 400 km up spends 36 minutes of every 92 in the Earth's shadow, as we found in [space power](lesson:space-power). Carrying a megawatt through that would take an enormous battery: 1.1 MW for 36 minutes is 660 kWh, stored and given back on every orbit, with the array made bigger to recharge it.
 
-So these concepts fly a [[dawn-dusk-orbit]], a [Sun-synchronous](term:sun-synchronous-orbit) orbit whose plane follows the line between day and night. What decides whether an orbit meets the shadow is the [[beta-angle]] $\beta$, the angle between the direction of the Sun and the plane of the orbit, and a dawn–dusk orbit holds it near 90°. The space power lesson showed that a circular orbit of radius $r$ around a planet of radius $R$ is never eclipsed while
+So these concepts fly a [[dawn-dusk-orbit]], a [Sun-synchronous](term:sun-synchronous-orbit) orbit whose plane follows the line between day and night. What decides whether an orbit meets the shadow is the [[beta-angle]] $\beta$, the angle between the direction of the Sun and the plane of the orbit, and a dawn–dusk orbit keeps it large. The space power lesson showed that a circular orbit of radius $r$ around a planet of radius $R$ is never eclipsed while
 
 $$\beta > \arcsin\frac{R}{r}$$
 
@@ -187,7 +187,7 @@ $$\beta = \arcsin\frac{6{,}371}{6{,}971} = \arcsin 0.914 = 66^\circ$$
 Below about 66° this orbit clips the shadow on every revolution, and the lower $\beta$ goes, the longer each eclipse lasts.
 :::
 
-And $\beta$ does fall that low. The Sun drifts north and south of the equator with the seasons, $\beta$ drifts with it, and near one of the solstices it gets down to roughly 58–60°. So a low dawn–dusk orbit still clips the shadow for a few months around that solstice, as in the β = 60° view of the drawing. Staying in sunlight all year means flying higher, where the radiation is worse.
+And $\beta$ does fall that low. The Sun drifts north and south of the equator with the seasons, $\beta$ drifts with it, and near one of the solstices it gets down to roughly 58–60°. So a low dawn–dusk orbit still clips the shadow for a few months around that solstice, as in the β = 60° view of the drawing, and with no battery the computers have to be turned down each time. Staying in sunlight all year means flying higher, where the radiation is worse.
 
 ```problem
 id: eclipse-free-altitude
@@ -198,7 +198,7 @@ derived:
   r: 6371 / sind(bmin)
   z: r - 6371
 prompt: |
-  Over a year, the beta angle of a particular dawn–dusk orbit never falls below ${{bmin}}^\circ$. Using the cylindrical-shadow model and $R = 6371\,\text{km}$, what is the lowest circular-orbit altitude at which it is never eclipsed?
+  Over a year, the beta angle of a particular dawn–dusk orbit never falls below ${{bmin}}^\circ$. Using the cylindrical-shadow model and $R = 6{,}371\,\text{km}$, what is the lowest circular-orbit altitude at which it is never eclipsed?
 answer: z
 unit: km
 hints:
@@ -206,9 +206,9 @@ hints:
 solution: |
   The orbit misses the shadow when $\sin\beta > R/r$, which is the same as $r > R/\sin\beta$. The worst time of year is when $\beta$ is smallest, so that's the case to design for. The radius comes out measured from the Earth's center, and taking off the Earth's radius gives the altitude:
 
-  $$r = \frac{6371}{\sin {{bmin}}^\circ} = {{r:4}}\,\text{km} \qquad\Longrightarrow\qquad z = r - 6371 = {{z:4}}\,\text{km}$$
+  $$r = \frac{6{,}371}{\sin {{bmin}}^\circ} = {{r:5}}\,\text{km} \qquad\Longrightarrow\qquad z = r - 6{,}371 = {{z:4}}\,\text{km}$$
 
-  That's above the 500–700 km where most Sun-synchronous satellites fly, and up toward the lower edge of the inner radiation belt. The alternative is to stay low, accept a few months of short eclipses around one solstice each year, and turn the computing down while they last.
+  That's above the 500–700 km where most Sun-synchronous satellites fly, and up around the lower edge of the inner radiation belt. The alternative is to stay low, accept a few months of short eclipses around one solstice each year, and turn the computing down while they last.
 ```
 
 ## Mass and launches
@@ -233,7 +233,7 @@ Take the three big items one at a time. The array has to supply $P_e = 1.1\,\tex
 
 $$m_\text{arr} = \frac{1.1\times10^6\,\text{W}}{100\,\text{W/kg}} = 11{,}000\,\text{kg} = 11.0\,\text{t}$$
 
-The radiator at 320 K needs the $1{,}210\,\text{m}^2$ from the table, at 5 kg per square meter, so $m_\text{rad} = 1210 \times 5 = 6{,}050\,\text{kg}$, about $6.1\,\text{t}$. The computers draw the full megawatt at 100 W/kg, which makes them $10^6/100 = 10{,}000\,\text{kg}$, or $10.0\,\text{t}$. Those three add up to 27.1 t, and the bus adds a quarter of that again:
+The radiator at 320 K needs the $1{,}210\,\text{m}^2$ from the table, at 5 kg per square meter, so $m_\text{rad} = 1{,}210 \times 5 = 6{,}050\,\text{kg}$, about $6.1\,\text{t}$. The computers draw the full megawatt at 100 W/kg, which makes them $10^6/100 = 10{,}000\,\text{kg}$, or $10.0\,\text{t}$. Those three add up to 27.1 t, and the bus adds a quarter of that again:
 
 $$m_\text{tot} = 27.1 + 0.25 \times 27.1 = 27.1 + 6.8 \approx 34\,\text{t}$$
 
@@ -253,26 +253,28 @@ params:
   rho: {choice: [3, 5, 8, 10]}
 derived:
   Pe: 1.1 * P
+  marrkg: Pe * 1e6 / alpha
   marr: Pe * 1e6 / alpha / 1000
   Arad: Pe * 1e6 / 900
   mrad: Arad * rho / 1000
+  mcompkg: P * 1e6 / 100
   mcomp: P * 1e6 / 100 / 1000
   sub: marr + mrad + mcomp
   tot: 1.25 * sub
   launches: tot / 100
 prompt: |
-  A ${{P}}\,\text{MW}$ orbital computer has a 10% bus power overhead. Its array delivers ${{alpha}}\,\text{W/kg}$. Its radiator rejects $900\,\text{W}$ per square meter of panel and has a mass of ${{rho}}\,\text{kg/m}^2$. The computers draw $100\,\text{W}$ per kilogram of their own mass, and structure and the other bus systems add 25% to the sum of those three. What is the total mass in orbit, in metric tons?
+  An orbital computer of ${{P}}\,\text{MW}$ has a 10% bus power overhead. Its array delivers ${{alpha}}\,\text{W/kg}$. Its radiator rejects $900\,\text{W}$ per square meter of panel and has a mass of ${{rho}}\,\text{kg/m}^2$. The computers draw $100\,\text{W}$ per kilogram of their own mass, and structure and the other bus systems add 25% to the sum of those three. What is the total mass in orbit, in metric tons?
 answer: tot
 unit: t
 hints:
   - The array and the radiator both handle the full electrical power, $1.1 P$.
   - The radiator's area is the power divided by the flux, and its mass is that area times the areal density.
 solution: |
-  The array and the radiator both handle the full electrical power, $P_e = {{Pe:4}}\,\text{MW}$, while the computers count only their own ${{P}}\,\text{MW}$. Take the three big items in turn, dividing kilograms by 1,000 to get tons:
+  The array and the radiator both handle the full electrical power, $P_e = 1.1 \times {{P}} = {{Pe}}\,\text{MW}$, while the computers count only their own ${{P}}\,\text{MW}$. Take the three big items in turn, dividing kilograms by 1,000 to get metric tons:
 
-  - Array: ${{Pe:4}}\times10^6 / {{alpha}} = {{marr:4}}\,\text{t}$
-  - Radiator: ${{Pe:4}}\times10^6 / 900 = {{Arad:4}}\,\text{m}^2$ of panel, which at ${{rho}}\,\text{kg/m}^2$ is ${{mrad:4}}\,\text{t}$
-  - Computers: ${{P}}\times10^6 / 100 = {{mcomp:4}}\,\text{t}$
+  - Array: ${{Pe}}\times10^6 / {{alpha}} = {{marrkg:4}}\,\text{kg} = {{marr:4}}\,\text{t}$
+  - Radiator: ${{Pe}}\times10^6 / 900 = {{Arad:4}}\,\text{m}^2$ of panel, which at ${{rho}}\,\text{kg/m}^2$ is ${{mrad:4}}\,\text{t}$
+  - Computers: ${{P}}\times10^6 / 100 = {{mcompkg}}\,\text{kg} = {{mcomp}}\,\text{t}$
 
   Those add up to ${{sub:4}}\,\text{t}$. The bus adds a quarter on top, which makes the total ${{tot:4}}\,\text{t}$, about ${{launches:2}}$ launches of 100 t each.
 ```
@@ -289,7 +291,7 @@ $$c_\text{orbit} = \frac{m_\text{tot}\,c_L + (m_\text{tot} - m_\text{comp})\,c_H
 
 Try it on the example. Its 34 t per megawatt is 34 kg per kilowatt, of which 10 kg is computers and 24 kg isn't. With \$1,000/kg for launch, \$500/kg for hardware and a five-year life,
 
-$$c_\text{orbit} = \frac{34 \times 1000 + 24 \times 500}{5} = \frac{34{,}000 + 12{,}000}{5} \approx 9{,}200\ \text{dollars per kW-year}$$
+$$c_\text{orbit} = \frac{34 \times 1{,}000 + 24 \times 500}{5} = \frac{34{,}000 + 12{,}000}{5} = 9{,}200\ \text{dollars per kW-year}$$
 
 which is about six and a half times the ground figure.
 
@@ -305,12 +307,12 @@ Where did those two prices come from? I picked them, and nobody knows what eithe
 
 So the \$1,000 I assumed for launch is already well below what a Falcon 9 costs today, and \$500 for hardware is far below what satellites have usually cost to build.
 
-Here's the whole model, with the example's assumptions built in, so you can push on each one and watch the ratio of the two costs.
+Here's the whole model, with the example's assumptions built in, so you can push on the main ones and watch the ratio of the two costs.
 
 ::widget{name="orbital-datacenter"}
 
 :::rule[What the answer depends on]
-Roughly in order of influence: first the launch price, the hardware price per kilogram and the hardware life, which between them set the whole numerator and denominator of $c_\text{orbit}$. Then the mass per kilowatt, which comes down to how the computers are packaged and the specific power of the array. Then the radiator temperature. The price of electricity on the ground matters mainly as the figure to beat. The model breaks even only when launch and hardware both come down to about \$100/kg, and nobody has achieved that yet.
+Roughly in order of influence: first the launch price and the hardware price per kilogram, which could each still change by a factor of ten or more, and the hardware life, which divides the whole bill. Then the mass per kilowatt, which comes down to how the computers are packaged and the specific power of the array. Then the radiator temperature. The price of electricity on the ground matters mainly as the figure to beat. The model breaks even only when launch and hardware both come down to about \$100/kg, and nobody has achieved that yet.
 :::
 
 ```problem
@@ -363,9 +365,9 @@ hints:
 solution: |
   Orbit breaks even when its cost per kW-year equals the ground's. Set the two equal, multiply both sides by ${{Y}}$, move the hardware term to the other side and divide by 34:
 
-  $$\frac{34\,c_L + 24 \times {{H}}}{ {{Y}} } = 1400 \qquad\Longrightarrow\qquad c_L = \frac{1400 \times {{Y}} - 24 \times {{H}}}{34} = \frac{ {{num}} }{34} = {{L:3}}\ \text{dollars/kg}$$
+  $$\frac{34\,c_L + 24 \times {{H}}}{ {{Y}} } = 1{,}400 \qquad\Longrightarrow\qquad c_L = \frac{1{,}400 \times {{Y}} - 24 \times {{H}}}{34} = \frac{ {{num}} }{34} = {{L:3}}\ \text{dollars/kg}$$
 
-  Now try the other lifetimes. The answer moves as much with $Y$ as with either price, because a satellite that works twice as long halves every per-year cost. So the hardware life, which is set by radiation and by how quickly the chips go out of date, matters as much as the launch price.
+  Now try other lifetimes. The answer moves as much with $Y$ as with either price, because a satellite that works twice as long halves every per-year cost. So the hardware life, which is set by radiation and by how quickly the chips go out of date, matters as much as the launch price.
 ```
 
 ## What the first-order model leaves out
@@ -374,13 +376,13 @@ The arithmetic was the easy part. The model quietly treats four hard problems as
 
 Radiation comes first. From [the space environment](lesson:space-environment), commercial chips tolerate a [[total-ionizing-dose|total dose]] of a few to a few tens of krad, and a low orbit delivers very roughly a krad a year behind modest shielding, which is workable for five years if the margins hold. The daily problem is [[single-event-effect|single-event effects]]. Among billions of bits of memory some flip every day, and a calculation can't just carry on quietly with corrupted numbers. [[radiation-tolerant-computing]] deals with that through error-correcting memory, checkpoints and redundant computation, and it pays for the reliability with extra hardware and power. At least one company has published proton-beam tests of its accelerators. Tests like that are encouraging, but they aren't conclusive.
 
-Then there's maintenance. Operators of the largest clusters on the ground report a hardware interruption every few hours, and each one is fixed by a technician replacing a board. In orbit nobody replaces anything. The operator launches spares, accepts a computer that slowly loses capacity as its parts fail, and in the end replaces whole satellites.
+Then there's maintenance. Operators of the largest clusters on the ground report a hardware interruption every few hours, and there's always a technician on hand to replace the board that failed. In orbit nobody replaces anything. The operator launches spares, accepts a computer that slowly loses capacity as its parts fail, and in the end replaces whole satellites.
 
-Third, the data has to get around. Training a large model needs enormous bandwidth between the accelerators, terabytes per second for each one, and a terabyte per second is 8,000 Gbit/s. A laser crosslink of the kind in [optical comms](lesson:optical-comms) carries of order 100 Gbit/s, something like a hundred times less. So chips that have to talk to each other that much must share one satellite or fly in close formation. Getting data down to the ground is a problem of its own, because laser downlinks are blocked by cloud and so many ground stations are needed. Inference, which sends small queries up and small answers back, suits orbit far better.
+Third, the data has to get around. Training a large model needs enormous bandwidth between the accelerators, terabytes per second for each one, and a terabyte per second is 8,000 Gbit/s. A laser crosslink of the kind in [optical comms](lesson:optical-comms) carries of order 100 Gbit/s, something like a hundred times less. So chips that have to talk to each other that much must share one satellite or fly in close formation. Getting data down to the ground is a problem of its own, because laser downlinks are blocked by cloud, and it takes many ground stations to get around that. Inference, which sends small queries up and small answers back, suits orbit far better.
 
 Last, and least, latency. Light covers 700 km in about 2.3 ms, so even on a slanting path the delay is a few milliseconds each way, which doesn't matter for most work. What does matter is that a satellite in low orbit sees any one ground station for only minutes at a time, so traffic has to be relayed through the rest of the constellation.
 
-Two of these, radiation and the lack of repair, come down to one number in our cost model, the hardware life $Y$. And they undo something I set aside earlier. I left the chips out because they cost the same wherever they are, but that's only true if they last as long.
+Two of these, radiation and the lack of repair, come down to one number in our cost model, the hardware life $Y$. And they reopen something I set aside earlier. I left the chips out because they cost the same wherever they are, but that's only true if they last as long.
 
 :::think
 Suppose radiation shortens the life of the chips in orbit from five years to four. Given that the chips cost tens of thousands of dollars per kilowatt, is that a bigger or a smaller effect than the whole cost of the ground facility?
@@ -400,10 +402,11 @@ prompts:
   - |
     You have to decide whether to fund a 10 MW orbital computing demonstration. List the three assumptions you'd most want tested, and for each one say what measurement or demonstration would test it.
 rubric:
-  - Solar power is continuous in a dawn–dusk orbit (no grid, no fuel), but the array must be built and launched; cooling is not free, since all heat must be radiated, needing large two-sided panels at a temperature limited by the chips
+  - (For the pitch) Solar power is continuous in a dawn–dusk orbit (no grid, no fuel), but the array must be built and launched; cooling is not free, since all heat must be radiated, needing large two-sided panels at a temperature limited by the chips
   - Names the dominant numbers (launch price per kg, hardware price per kg, hardware lifetime set by radiation and obsolescence) and mass per kW
   - Identifies at least one non-cost risk, such as single-event effects, no maintenance, inter-chip bandwidth or downlink capacity
-  - Frames the conclusion as conditional on those numbers rather than a flat yes or no
+  - (For the pitch) Frames the conclusion as conditional on those numbers rather than a flat yes or no
+  - (For the demonstration) Gives each assumption a test that could come out against it, such as beam-testing the chips, or measuring in orbit the panel's temperature and its kilograms per square meter
 solution: |
   The pitch that space offers free solar power and free cooling gets something right. In a dawn–dusk orbit the Sun shines nearly all the time, so there's no grid connection, no fuel bill and no battery, and the sky really is cold.
 

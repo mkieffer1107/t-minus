@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
-  <title>The energy of an electron plotted along an NPN transistor. In the emitter the level is low and crowded with electrons. At the base-emitter junction there is a low step up, set by V_BE, which a fraction of the electrons climb. Across the thin base the level is flat and the electrons drift across it by diffusion. At the base-collector junction the level drops a long way, and the electrons fall down it into the collector.</title>
+  <title>The energy of an electron plotted along an NPN transistor. In the emitter the level is low and crowded with electrons. At the base-emitter junction there is a low step up, set by the base-emitter voltage, which a fraction of the electrons climb. Across the thin base the level is flat and the electrons cross it by diffusion. At the base-collector junction the level drops a long way, and the electrons fall down it into the collector.</title>
   <defs>
     <marker id="transistorsbjtenergy-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="transistorsbjtenergy-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>

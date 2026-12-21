@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 316">
-  <title>An inverting amplifier with R_in of 10 kilohms and R_f of 22 kilohms drawn end to end, their lengths in proportion. Above them the voltage along the chain is a straight line: +1 V at the input end, 0 V at the junction with the − input, which acts as a pivot, and −2.2 V at the output end. The same current flows through both resistors.</title>
+  <title>An inverting amplifier with its input resistor of 10 kilohms and its feedback resistor of 22 kilohms drawn end to end, their lengths in proportion. Above them the voltage along the chain is a straight line: +1 V at the input end, 0 V at the junction with the − input, which acts as a pivot, and −2.2 V at the output end. The same current flows through both resistors.</title>
   <defs>
     <marker id="opampslever-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="opampslever-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>

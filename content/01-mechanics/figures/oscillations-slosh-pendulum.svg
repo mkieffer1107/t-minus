@@ -18,7 +18,7 @@
   <text x="300" y="161" class="t1">pendulum</text>
   <text x="182" y="212">free surface</text>
   <text x="196" y="300" class="quiet">liquid</text>
-  <text x="196" y="100" class="quiet">ullage gas</text>
+  <text x="196" y="100" class="quiet">gas</text>
   <line x1="290" y1="384" x2="410" y2="384" class="thin" marker-start="url(#oscillations-slosh-pendulum-ah)" marker-end="url(#oscillations-slosh-pendulum-ah)"/>
   <text x="350" y="404" text-anchor="middle" class="sym">R</text>
   <line x1="436" y1="220" x2="436" y2="370" class="thin" marker-start="url(#oscillations-slosh-pendulum-ah)" marker-end="url(#oscillations-slosh-pendulum-ah)"/>

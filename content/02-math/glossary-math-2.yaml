@@ -1,4 +1,4 @@
-# Glossary entries for the math-2 batch: Fourier, linearization, probability, optimization.
+# Glossary entries for the last lessons of the Engineer's Mathematics part (fourier to optimization). See AUTHORING.md → Glossary.
 
 # ───────────────────────────── fourier ─────────────────────────────
 
@@ -95,7 +95,7 @@
   long: |
     $$\dot{\mathbf{x}} = f(\mathbf{x}) \;\Rightarrow\; \dot{\boldsymbol\delta} \approx J\boldsymbol\delta, \quad J_{ij} = \left.\frac{\partial f_i}{\partial x_j}\right|_{\mathbf{x}^*}$$
 
-    The [[eigenvalue]]s of $J$ give the local stability. With inputs, $A = \partial f/\partial\mathbf{x}$ and $B = \partial f/\partial\mathbf{u}$ evaluated at an [[operating-point]] give the standard linear form $\dot{\boldsymbol\delta} = A\boldsymbol\delta + B\boldsymbol\mu$.
+    The [[eigenvalue]]s of $J$ give the local stability. With inputs, $A = \partial f/\partial\mathbf{x}$ and $B = \partial f/\partial\mathbf{u}$ evaluated at an [[operating-point]] give the standard linear form $\dot{\boldsymbol\delta} = A\boldsymbol\delta + B\boldsymbol\mu$, where $\boldsymbol\delta$ and $\boldsymbol\mu$ are the small changes of the state and the input from that point.
   see: [equilibrium-point, local-stability, state-space]
 
 - id: operating-point

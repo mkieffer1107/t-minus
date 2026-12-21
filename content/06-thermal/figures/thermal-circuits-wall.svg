@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
-  <title>Cross-section of a LOX tank wall: liquid at 90 K, a 4 mm aluminum wall, 25 mm of foam, and an air film leading to air at 300 K. Above it, the temperature profile is flat across the aluminum, rises steeply through the foam to about 278 K, and rises the last 22 K across the air film. Below it, the matching circuit of three resistors in series: aluminum 0.00003, foam 0.83 and air film 0.1 square-meter kelvin per watt.</title>
+  <title>Cross-section of a LOX tank wall: liquid at 90 K, a 4 mm aluminum wall, 25 mm of foam, and an air film leading to air at 300 K. Above it, the temperature profile is flat across the aluminum, rises steeply through the foam to 277.5 K, and rises the last 22.5 K across the air film. Below it, the matching circuit of three resistors in series: aluminum 0.00003, foam 0.83 and air film 0.1 square-meter kelvin per watt.</title>
   <defs>
     <marker id="ah-tc-wall" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <pattern id="hatch-tc-wall" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="faint"/></pattern>
@@ -14,9 +14,9 @@
   <path d="M60,200 L204,200 L354,75 C380,64 402,61 424,60 L600,60" class="ink c1"/>
   <circle cx="204" cy="200" r="2.6" class="f1"/>
   <circle cx="354" cy="75" r="2.6" class="f1"/>
-  <text x="364" y="96" class="num t1">278 K</text>
-  <text x="300" y="160" class="t1">187 K across the foam</text>
-  <text x="440" y="96" class="t1">22 K across the film</text>
+  <text x="364" y="96" class="num t1">277.5 K</text>
+  <text x="300" y="160" class="t1">187.5 K across the foam</text>
+  <text x="440" y="96" class="t1">22.5 K across the film</text>
   <line x1="436" y1="92" x2="398" y2="66" class="thin"/>
   <text x="70" y="188" class="t1">flat through the aluminum</text>
 

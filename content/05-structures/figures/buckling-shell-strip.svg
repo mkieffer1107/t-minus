@@ -21,14 +21,14 @@
   <line x1="520" y1="165" x2="449.3" y2="198.0" class="thin"/>
   <text x="482" y="195" class="sym">r</text>
   <line x1="520" y1="165" x2="588.2" y2="107.8" class="thin"/>
-  <text x="512" y="118" text-anchor="end"><tspan class="sym">r</tspan> + <tspan class="sym">w</tspan></text>
+  <text x="553" y="126" text-anchor="end"><tspan class="sym">r</tspan> + <tspan class="sym">w</tspan></text>
   <line x1="520.0" y1="54.0" x2="520.0" y2="73.0" class="ink c2" marker-end="url(#sbk-ah2)"/>
   <line x1="409.0" y1="165.0" x2="428.0" y2="165.0" class="ink c2" marker-end="url(#sbk-ah2)"/>
   <line x1="520.0" y1="276.0" x2="520.0" y2="257.0" class="ink c2" marker-end="url(#sbk-ah2)"/>
   <line x1="631.0" y1="165.0" x2="612.0" y2="165.0" class="ink c2" marker-end="url(#sbk-ah2)"/>
   <text x="520" y="46" text-anchor="middle" class="t2">stretched ring pulls back</text>
   <text x="520" y="308" text-anchor="middle" class="tag">from above, at the bulge</text>
-  <text x="534" y="212" text-anchor="middle" class="quiet">circumference</text>
-  <text x="534" y="227" text-anchor="middle" class="quiet">grows by <tspan class="sym">w/r</tspan></text>
+  <text x="520" y="212" text-anchor="middle" class="quiet">circumference</text>
+  <text x="520" y="227" text-anchor="middle" class="quiet">grows by <tspan class="sym">w/r</tspan></text>
   <text x="340" y="24" text-anchor="middle" class="quiet">not to scale</text>
 </svg>

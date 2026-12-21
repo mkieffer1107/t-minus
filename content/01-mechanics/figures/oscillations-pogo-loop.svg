@@ -24,6 +24,6 @@
   <line x1="470" y1="246" x2="470" y2="262" class="ink"/>
   <circle cx="470" cy="272" r="10" class="paper ink"/>
   <text x="488" y="276">accumulator: detunes, damps</text>
-  <text x="340" y="150" text-anchor="middle" class="quiet">a loop that closes</text>
-  <text x="340" y="165" text-anchor="middle" class="quiet">at the frequencies where it oscillates</text>
+  <text x="340" y="150" text-anchor="middle" class="quiet">strong only where structure</text>
+  <text x="340" y="165" text-anchor="middle" class="quiet">and feed line resonate together</text>
 </svg>

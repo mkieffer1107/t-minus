@@ -58,7 +58,7 @@ A pressure sensor reads $100\,\text{kPa}$ with $\sigma = 2\,\text{kPa}$. A fligh
 
 ---
 
-A reading of 106 is $+3\sigma$. The table says 0.3% of readings fall outside $\pm3\sigma$ (0.27%, to one more digit), but that counts both sides and the rule only cares about the high one, so halve it: about 0.13%, or 1 reading in 740.
+A reading of 106 is $+3\sigma$. The table says 0.3% of readings fall outside $\pm3\sigma$ (0.27%, to one more digit), but that counts both sides and the rule only cares about the high one, so halve it: 0.135%, or 1 reading in 740.
 
 That sounds rare until you count the readings. If the sensor reports 100 times a second, a healthy sensor trips the rule about once every 7 seconds. So a threshold needs more margin than $3\sigma$, or logic that waits for several readings in a row before it acts. And real noise often has heavier tails than a Gaussian, so the $3\sigma$ figure is a property of the model and no guarantee about the sensor.
 :::
@@ -82,7 +82,7 @@ prompt: |
 answer: hi
 tolerance: 0.01
 solution: |
-  From the table, ${{pct}}\%$ is the band out to $\pm{{k}}\sigma$. So the upper end sits ${{k}}$ standard deviations above the mean, at $\mu + {{k}}\sigma = {{mu}} + {{k}}\times{{sigma}} = {{hi}}$ (and the lower end is at {{lo}}).
+  From the table, ${{pct}}\%$ is the band out to $\pm{{k}}\sigma$. So the upper end sits ${{k}}\sigma$ above the mean, at $\mu + {{k}}\sigma = {{mu}} + {{k}}\times{{sigma}} = {{hi}}$ (and the lower end is at {{lo}}).
 ```
 
 ## Combining errors
@@ -95,7 +95,7 @@ $$(\delta x + \delta y)^2 = \delta x^2 + \delta y^2 + 2\,\delta x\,\delta y$$
 
 Now average over many trials. The first two terms average to the two variances. If the errors are independent, the average of the product $\delta x\,\delta y$ is the product of the two averages, and the average deviation from a mean is zero. So the cross term drops out, and for independent errors it's the **variances** that add:
 
-$$\sigma_{x+y}^2 = \sigma_x^2 + \sigma_y^2 \quad\Rightarrow\quad \sigma_{\text{total}} = \sqrt{\sigma_1^2 + \sigma_2^2 + \dots}$$
+$$\begin{aligned} \sigma_{x+y}^2 &= \sigma_x^2 + \sigma_y^2 \\ \Rightarrow\quad \sigma_{\text{total}} &= \sqrt{\sigma_1^2 + \sigma_2^2 + \dots} \end{aligned}$$
 
 This is the [[root-sum-square]], RSS for short, and people also say the errors add "in quadrature". For our star tracker it gives $\sqrt{100 + 100} \approx 14$ arcseconds.
 
@@ -111,7 +111,7 @@ Average 100 readings and the result is 10 times steadier than one reading.
 
 Slide $N$ up and watch the running average settle toward the true value, with the band $\sigma/\sqrt N$ closing in around it. Press "New noise" a few times at a fixed $N$: the average lands in a different place each time, and how far it lands from the truth is what the band predicts.
 
-The square root is a hard bargain, though. Ten times as many samples cut the scatter by only $\sqrt{10} = 3.2$, so each extra decimal digit of precision costs a hundred times more data or time. And the rule has a limit that's easy to forget: it needs the errors to be *independent*. A bias, which is the same error every time, sails straight through the average untouched.
+The square root is a hard bargain, though. Ten times as many samples cut the scatter by a factor of only $\sqrt{10} = 3.2$, so each extra decimal digit of precision costs a hundred times more data or time. And the rule has a limit that's easy to forget: it needs the errors to be *independent*. A bias, which is the same error every time, sails straight through the average untouched.
 
 ```problem
 id: rss-budget
@@ -153,7 +153,7 @@ answer: N
 abs: 1
 hint: The average of $N$ independent readings has standard deviation $\sigma/\sqrt N$.
 solution: |
-  The average has standard deviation $\sigma/\sqrt N$, and we need that to be no more than ${{t}}$. Solve $\sigma/\sqrt N \le {{t}}$ for $N$ by multiplying across and squaring: $N \ge (\sigma/{{t}})^2 = ({{s}}/{{t}})^2 = {{nraw:4}}$. You can't take a fraction of a reading, so $N$ is the smallest whole number at least that big: $N = {{N}}$.
+  The average has standard deviation $\sigma/\sqrt N$, and we need that to be no more than ${{t}}$. Solve $\sigma/\sqrt N \le {{t}}$ for $N$ by multiplying across and squaring: $N \ge (\sigma/{{t}})^2 = ({{s}}/{{t}})^2 = {{nraw:.2f}}$. You can't take a fraction of a reading, so $N$ is the smallest whole number at least that big: $N = {{N}}$.
 ```
 
 ```problem
@@ -178,7 +178,7 @@ $$\mathrm{cov}(x,y) = \mathbb{E}[(x-\mu_x)(y-\mu_y)]$$
 
 and keeping it in the squared sum gives the variance of a sum, and by the same algebra with a minus sign, of a difference:
 
-$$\sigma_{x+y}^2 = \sigma_x^2 + \sigma_y^2 + 2\,\mathrm{cov}(x,y), \qquad \sigma_{x-y}^2 = \sigma_x^2 + \sigma_y^2 - 2\,\mathrm{cov}(x,y)$$
+$$\begin{aligned} \sigma_{x+y}^2 &= \sigma_x^2 + \sigma_y^2 + 2\,\mathrm{cov}(x,y) \\ \sigma_{x-y}^2 &= \sigma_x^2 + \sigma_y^2 - 2\,\mathrm{cov}(x,y) \end{aligned}$$
 
 Look at the second one: errors that rise and fall together partly cancel when you subtract. The covariance is often quoted as a correlation coefficient $\rho = \mathrm{cov}(x,y)/(\sigma_x\sigma_y)$, a pure number that runs from $-1$ through 0 for independent errors to $+1$ for errors that move in step.
 
@@ -205,7 +205,7 @@ The [rocket equation](lesson:rocket-equation) gives a stage's velocity change fr
 
 We need the two partial derivatives, and they're easier to take if the logarithm of the ratio is split into a difference, $\Delta v = v_e(\ln m_0 - \ln m_f)$. The derivative of $\ln m$ is $1/m$, so $\partial\Delta v/\partial m_0 = v_e/m_0$ and $\partial\Delta v/\partial m_f = -v_e/m_f$. The minus sign goes away when we square, and $v_e$ comes out of the root:
 
-$$\sigma_{\Delta v} = v_e\sqrt{\left(\frac{\sigma_{m_0}}{m_0}\right)^2 + \left(\frac{\sigma_{m_f}}{m_f}\right)^2} = 3413\sqrt{(0.00395)^2 + (0.00526)^2} = 3413\times0.00658 = 22\,\text{m/s}$$
+$$\begin{aligned} \sigma_{\Delta v} &= v_e\sqrt{\left(\frac{\sigma_{m_0}}{m_0}\right)^2 + \left(\frac{\sigma_{m_f}}{m_f}\right)^2} \\ &= 3{,}413\sqrt{(0.00395)^2 + (0.00526)^2} \\ &= 3{,}413\times0.00658 = 22\,\text{m/s} \end{aligned}$$
 
 So it's the burnout mass that dominates, even though its error is the smaller one in kilograms. What enters under the root is each mass's *relative* error, and 100 kg out of 19,000 is a bigger fraction than 500 out of 126,500. Weighing the dry stage more carefully would help more than metering the propellant more carefully.
 :::
@@ -275,7 +275,7 @@ $$\min_{\mathbf{p}}\ \|\mathbf{y} - A\mathbf{p}\|^2 = \sum_i (y_i - a - bt_i)^2$
 
 At a minimum the derivative with respect to each unknown is zero. Differentiating with respect to $a$ brings down a factor of $-2$ from each term, and with respect to $b$ a factor of $-2t_i$. Drop the $-2$ and we have two conditions:
 
-$$\sum_i (y_i - a - bt_i) = 0, \qquad \sum_i t_i\,(y_i - a - bt_i) = 0$$
+$$\sum_i (y_i - a - bt_i) = 0, \quad \sum_i t_i\,(y_i - a - bt_i) = 0$$
 
 The bracket is the residual of point $i$. The first sum multiplies each residual by 1 and adds, and the second multiplies each by $t_i$. But the ones and the times are the two columns of $A$, so the two sums are the dot products of the residual vector $\mathbf{y} - A\mathbf{p}$ with the columns of $A$, and the columns of $A$ are the rows of $A^T$. Together they say $A^T(\mathbf{y} - A\mathbf{p}) = 0$. Multiply out and move one term across, and we have the **normal equations**,
 
@@ -287,7 +287,7 @@ Now the numbers. Multiplying out with our three rows,
 
 $$A^TA = \begin{bmatrix}3 & 3\\ 3 & 5\end{bmatrix}, \qquad A^T\mathbf{y} = \begin{bmatrix}9.2\\ 13.3\end{bmatrix}$$
 
-The determinant is $3\cdot5 - 3\cdot3 = 6$, and the formula for a $2\times2$ inverse gives $a = (5\cdot9.2 - 3\cdot13.3)/6 = 1.02$ and $b = (3\cdot 13.3 - 3\cdot 9.2)/6 = 2.05$. So the fitted speed is $2.05\,\text{km/s}$, between the 1.8 and the 2.3 we started with. The residuals are $(+0.08, -0.17, +0.08)$ and they sum to zero. That's the first of our two conditions, and it holds whenever the model has a constant term.
+The determinant is $3\cdot5 - 3\cdot3 = 6$, and the formula for a $2\times2$ inverse gives $a = (5\cdot9.2 - 3\cdot13.3)/6 = 1.02$ and $b = (3\cdot 13.3 - 3\cdot 9.2)/6 = 2.05$. So the fitted speed is $2.05\,\text{km/s}$, between the 1.8 and the 2.3 we started with. The residuals are $(+0.08, -0.17, +0.08)$, and before rounding they sum to zero. That's the first of our two conditions, and it holds whenever the model has a constant term.
 
 ::figure[The three range readings and the least-squares line through them, drawn to scale on the left. On the right are the residuals, magnified ten times. The line is placed so that the sum of the squared residuals is as small as it can be, and the residuals add to zero.]{src="figures/probability-noise-least-squares.svg" alt="Left: points at 1.1, 2.9 and 5.2 kilometers at 0, 1 and 2 seconds with the fitted line of slope 2.05 kilometers per second. Right: the residuals magnified ten times, plus 0.08, minus 0.17 and plus 0.08."}
 
@@ -308,10 +308,10 @@ prompt: |
 answer: pred
 unit: km
 hints:
-  - For three equally spaced points the least-squares slope comes down to $b = (y_3 - y_1)/2$.
+  - For three points one second apart the least-squares slope comes down to $b = (y_3 - y_1)/2$.
   - The fitted line always goes through the mean point, which here is $(\bar t, \bar y) = (1, \bar y)$.
 solution: |
-  The times are those of the radar example, so $A^TA = \begin{bmatrix}3&3\\3&5\end{bmatrix}$ again, and the normal equations come down to $b = (y_3 - y_1)/2 = {{b:4}}\,\text{km/s}$. The line goes through $(1, \bar y)$ with $\bar y = {{ybar:4}}$, so the intercept is $a = \bar y - b = {{a:4}}$.
+  The times are those of the radar example, so $A^TA = \begin{bmatrix}3&3\\3&5\end{bmatrix}$ again, and the normal equations come down to $b = (y_3 - y_1)/2 = {{b}}\,\text{km/s}$. The line goes through $(1, \bar y)$ with $\bar y = {{ybar:4}}$, so the intercept is $a = \bar y - b = {{a:4}}$.
 
   The prediction is $a + 3b = {{pred:4}}\,\text{km}$.
 ```

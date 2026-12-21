@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
-  <title>Circuit loop: firing battery, a physical arming switch shown open, a high-side MOSFET driven by microcontroller pin 1, the igniter, and a low-side MOSFET driven by pin 2 back to ground; both gates are pulled down by resistors.</title>
+  <title>Circuit loop: firing battery, a physical arming switch shown open, a high-side MOSFET driven by microcontroller pin 1, the igniter, and a low-side MOSFET driven by pin 2 back to ground; the lines from both pins are pulled down by resistors.</title>
   <defs><marker id="fci-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker></defs>
   <line x1="70" y1="90" x2="70" y2="150" class="ink"/>
   <line x1="70" y1="190" x2="70" y2="250" class="ink"/>
@@ -16,7 +16,7 @@
   <circle cx="200" cy="90" r="3" class="paper ink"/>
   <line x1="203" y1="90" x2="260" y2="90" class="ink"/>
   <text x="175" y="56" text-anchor="middle">arming switch</text>
-  <text x="175" y="114" text-anchor="middle" class="quiet">open on the pad</text>
+  <text x="175" y="114" text-anchor="middle" class="quiet">open until armed</text>
   <rect x="260" y="72" width="90" height="36" rx="3" class="tone1 ink"/>
   <text x="305" y="95" text-anchor="middle" class="strong">high side</text>
   <line x1="350" y1="90" x2="440" y2="90" class="ink"/>

@@ -15,7 +15,7 @@
   <path d="M120,272 L160,272 L176,279.6 C230,250 420,170 544,156.4 L544,423.6 C420,410 230,330 176,300.4 L160,308 L120,308 Z" class="tone1"/>
   <path d="M544,156.4 C420,170 230,250 176,279.6 L160,272 L120,272 L120,308 L160,308 L176,300.4 C230,330 420,410 544,423.6" class="ink"/>
   <text x="556" y="282">ideal C<tspan dy="3" font-size="9">F</tspan><tspan dy="-3"> 1.98</tspan></text>
-  <text x="556" y="298" class="quiet">ideal I<tspan dy="3" font-size="9">sp</tspan><tspan dy="-3"> 358 s</tspan></text>
+  <text x="556" y="298" class="quiet">ideal I<tspan dy="3" font-size="9">sp</tspan><tspan dy="-3"> 359 s</tspan></text>
 
   <!-- the shared chamber -->
   <rect x="112" y="54" width="72" height="262" rx="6" class="thin dash c1"/>

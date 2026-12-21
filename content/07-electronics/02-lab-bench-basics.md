@@ -87,15 +87,15 @@ Never touch an ammeter's leads across a voltage source, or across anything whose
 Read three resistors with the ohmmeter, and see why the part has to be unpowered.
 
 :::sim[Simulate it]
-This circuit is what an ohmmeter has inside it. The current source I1 pushes 1 mA through RX and the meter reads the voltage that results, so 1 V on the read-out means $1\,\text{k}\Omega$, and with RX at 4.7 kΩ it reads 4.70 V. Drag the **RX** slider and check that the reading follows it.
+This circuit is what an ohmmeter has inside it. The current source I1 pushes 1 mA through RX and the meter reads the voltage that results, so 1 V on the readout means $1\,\text{k}\Omega$, and with RX at 4.7 kΩ it reads 4.70 V. Drag the **RX** slider and check that the reading follows it.
 
-Now spoil the measurement. Switch on **Power the circuit**, which closes S1. The 5 V battery B2 now drives a current of its own through RX, against the meter's 1 mA, and the read-out shows −3.30 V, which the meter would report as a "resistance" of −3.3 kΩ. That's nonsense, and the meter has no way to know it, because a voltage is all it ever sees.
+Now set RX back to 4.7 kΩ and spoil the measurement. Switch on **Power the circuit**, which closes S1. The 5 V battery B2 now drives a current of its own through RX, against the meter's 1 mA, and the readout shows −3.30 V, which the meter would report as a "resistance" of −3.3 kΩ. That's nonsense, and the meter has no way to know it, because a voltage is all it ever sees.
 
 ::widget{name="circuit-lab" circuit="ohmmeter"}
 :::
 
-:::bench[Build it]
-Set the meter to Ω (auto-ranging, or the 2 kΩ range for the first two). Measure the $220\,\Omega$, $1\,\text{k}\Omega$ and $10\,\text{k}\Omega$ resistors on their own, not in a circuit.
+:::bench[Measure it]
+Set the meter to Ω (auto-ranging, or the 2 kΩ range for the first two and the 20 kΩ range for the third). Measure the $220\,\Omega$, $1\,\text{k}\Omega$ and $10\,\text{k}\Omega$ resistors on their own, not in a circuit.
 
 Watch your fingers while you do it. Hold each resistor by one leg only, or lay it on the bench, because if you pinch both legs you've put your body in parallel with the part. A body's resistance is very roughly 100 kΩ to a few MΩ, which doesn't matter next to 220 Ω but visibly spoils the 10 kΩ reading. You should find each value within its tolerance band, which is usually ±5% (a gold band on the resistor) or ±1% (a brown band).
 
@@ -126,9 +126,9 @@ abs: 0.1
 solution: |
   Take the difference between the measured and the marked value, and divide by the marked value:
 
-  $$\frac{R_m - R_n}{R_n} = \frac{ {{Rm:4}} - {{Rn}} }{ {{Rn}} } = {{pct:2}}\,\%$$
+  $$\frac{R_m - R_n}{R_n} = \frac{ {{Rm:4}} - {{Rn}} }{ {{Rn}} } = {{pct:.1f}}\%$$
 
-  Within tolerance means anywhere between $-5\%$ and $+5\%$, so set your ${{pct:2}}\,\%$ against that band: inside it the part is good, and outside it the part is out of tolerance. If a reading comes out just outside the band, don't blame the resistor first. A meter or contact problem (or a warm resistor) is the more common cause, so re-seat the leads and measure again.
+  Within tolerance means anywhere between $-5\%$ and $+5\%$, so set your ${{pct:.1f}}\%$ against that band: inside it the part is good, and outside it the part is out of tolerance. If a reading comes out just outside the band, don't blame the resistor first. A meter or contact problem (or a warm resistor) is the more common cause, so re-seat the leads and measure again.
 ```
 
 ## Voltage across, current through
@@ -143,7 +143,7 @@ and the resistor turns $P = VI = 5\,\text{V} \times 5\,\text{mA} = 25\,\text{mW}
 Put a resistor across the supply and measure the voltage across it, with the meter in parallel.
 
 :::sim[Simulate it]
-Set the battery B1 to 5 V and leave R1 at 1 kΩ. In the simulator the hover read-out does the voltmeter's job for you, so hover over R1, then over B1, and compare. The two voltages are equal, and they have to be, because the two ends of R1 are wired straight to the two ends of B1. Then check off this step.
+Set the battery B1 to 5 V and leave R1 at 1 kΩ. In the simulator the hover readout does the voltmeter's job for you, so hover over R1 (on a phone, tap it), then over B1, and compare. The two voltages are equal, and they have to be, because the two ends of R1 are wired straight to the two ends of B1. Then check off this step.
 
 ::widget{name="circuit-lab" circuit="battery-resistor"}
 :::
@@ -169,7 +169,7 @@ Now do it the wrong way. Switch on **Ammeter across the battery**. The meter rea
 :::
 
 :::bench[Build it]
-This time the circuit has to be opened so the meter can go into it. Unplug the supply. Pull the resistor's leg out of the **+** rail and put it into an empty column, say **a25**, leaving its other leg in the **−** rail. The resistor now hangs from the − rail with its top end connected to nothing, and the meter is going to fill that gap.
+This time the circuit has to be opened so the meter can go into it. Unplug the supply. Pull the resistor's leg out of the **+** rail and put it into an empty column, say **a25**, leaving its other leg in the **−** rail. The resistor now hangs from the − rail with its free leg connected to nothing, and the meter is going to fill that gap.
 
 Move the meter's red lead to the **mA** jack and set the dial to DC mA (A⎓). (On a meter without auto-ranging, pick the 200 mA range.) Push a short jumper into **b25**, which is the same column as the resistor's free leg. Touch the red probe to a jumper in the **+** rail and the black probe to the free end of the jumper in b25, so that the current flows from the rail, through the meter, and into the resistor. Plug in. You should read about $V_{\text{supply}}/R_{\text{1k}}$, close to 5 mA (4.7–5.0 mA on a USB supply that measured 4.7–5.0 V).
 
@@ -293,13 +293,13 @@ Then find out what the resistor was protecting the LED from. Drag R1 down to its
 Unplug the supply and take the 1 kΩ resistor out. Keep the rail jumpers from the voltage step. Build this layout (switch the breadboard map above to **LED circuit** to see it):
 
 1. Red jumper from the top **+** rail to **a10**.
-2. The 220 Ω resistor from **b10** to **b14** (either way round).
+2. The 220 Ω resistor from **b10** to **b14** (either way around).
 3. The LED's **anode** (the longer leg) in **c14**, its **cathode** (shorter leg, flat side of the rim) in **c16**.
 4. Black jumper from **a16** to the top **−** rail.
 
 Follow the path once before you plug in: + rail, column 10, through the resistor to column 14, through the LED to column 16, and back to the − rail. Plug in, and the LED lights.
 
-Take the two voltages first, since they don't need the circuit opened. With the meter on DC volts, measure across the LED (red probe on its anode leg in column 14, black on its cathode leg in column 16), and then across the resistor (red on its leg in column 10, black on its leg in column 14). You should find 1.8–2.1 V across a red LED (the LED's datasheet gives its forward voltage) and the rest of the supply, about 3 V, across the resistor.
+Take the two voltages first, since they don't need the circuit opened. With the meter on DC volts, measure across the LED (red probe on its anode leg in column 14, black on its cathode leg in column 16), and then across the resistor (red on its leg in column 10, black on its leg in column 14). You should find 1.8–2.2 V across a red LED (the LED's datasheet gives its forward voltage) and the rest of the supply, about 3 V, across the resistor.
 
 For the current the meter has to go into the path, and the easiest place to open it is at the red jumper. Unplug, pull the red jumper's end out of **a10**, and put the meter on mA in its place: the red probe on that jumper's free end (its other end is still in the **+** rail) and the black probe on a short jumper pushed into **a10**. Plug in and read the current, which should be roughly 13–14 mA. Then unplug, put the red jumper back in a10, and move the meter's red lead back to the V/Ω jack.
 
@@ -358,17 +358,17 @@ prompt: |
 rubric:
   - LED polarity. Reversed, the LED blocks; the voltage across it reads nearly the full supply and no current flows
   - Both legs of one part in the same column (shorted), or a part not bridging the right columns. The voltage across the LED reads 0 V
-  - A broken path (a jumper in the wrong row, or a split rail), found by measuring each node's voltage from the − rail and seeing where it changes unexpectedly
+  - A broken path (a jumper in the wrong column, or a split rail), found by measuring each node's voltage from the − rail and seeing where it changes unexpectedly
 solution: |
   Start with the quick checks and work toward the slow ones, measuring node voltages with the black probe on the − rail.
 
   1. Polarity. A reversed LED blocks, so the current is zero and the voltage across the LED reads almost the whole supply, about 4.9 V. Turn it around.
   2. Placement. If both LED legs are in one column the LED is shorted and there's 0 V across it. No current flows, so the resistor drops nothing and that column reads the full supply. Move one leg.
-  3. Continuity of the path. Measure the voltage at each column along the path (the + rail, column 10, column 14, column 16). It should step down at the resistor and again at the LED. If two columns on either side of a part read the same, that part is carrying no current. A column that reads nothing sensible isn't connected at all (a jumper in the wrong row, or a split rail). Unplug and fix it.
+  3. Continuity of the path. Measure the voltage at each column along the path (the + rail, column 10, column 14, column 16). It should step down at the resistor and again at the LED. If two columns on either side of a part read the same, that part is carrying no current. A column that reads nothing sensible isn't connected at all (a jumper in the wrong column, or a split rail). Unplug and fix it.
 ```
 
 :::recap
-- A breadboard joins each column's a–e and f–j holes, and the rails run the length of the board (some are split in the middle). Check with the continuity beeper.
+- A breadboard joins the holes of each column in two groups, a–e and f–j, and the rails run the length of the board (some are split in the middle). Check with the continuity beeper.
 - Resistance is measured on an unpowered part, voltage in parallel, and current in series by breaking the circuit.
 - An ammeter is almost a wire. It must never be put across a source, and the red lead goes back to V/Ω after every current measurement.
 - An LED needs a series resistor $R = (V_s - V_f)/I$: about 220 Ω for a red LED at 13–14 mA from 5 V.

@@ -122,7 +122,7 @@
     "one sample earlier", which turns difference equations into algebra.
   long: |
     Discrete transfer functions are ratios of polynomials in $z$, and their poles must lie inside the unit circle for
-    stability. Sampling maps $z = e^{sT}$. Continuous controllers are converted by substituting for $s$:
+    stability. Sampling every $T$ seconds takes a continuous pole $s$ to $z = e^{sT}$. Continuous controllers are converted by substituting for $s$:
     $(z-1)/T$ (forward Euler), $(z-1)/(Tz)$ (backward Euler) or $\tfrac{2}{T}\tfrac{z-1}{z+1}$ (Tustin).
   see: [tustin-transform, laplace-transform, discrete-time-system]
 

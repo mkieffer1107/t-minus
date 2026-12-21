@@ -34,7 +34,7 @@ notes: "The Merlin-like chamber of nozzle-performance throughout (R = 378, T_c =
   c* = 1,770 m/s, 0.26 m throat). Stay time t_s = L*/(Gamma^2 c*), about 1.5 ms, then the four jobs that must fit in it:
   injector elements (unlike-doublet momentum balance), breakup (Weber number), evaporation (d-squared law, with the
   blowing correction in a collapsed derivation; working K = 2 mm^2/s), mixing (c* efficiency, r_core = r/(1-f)).
-  Instability by the Rayleigh criterion and the F-1 (NASA history page). Ignition and the hard start, dp/p_c = f tau/t_s.
+  Instability by the Rayleigh criterion and the F-1 (NASA history page). Ignition and the hard start, dp/p_c = x tau/t_s.
   Ends on the green flame: TEA-TEB at start; copper late in a burn (SN8 2020; Starship Flight 15, 13 Nov 2026, Musk's
   post of 14 Nov as one person's account). Sources and open questions: docs/handoff/lesson-injection-ignition.md."
 ---
@@ -69,7 +69,7 @@ Now numbers. For our kerosene chamber $\Gamma^2 c^* = 0.421 \times 1{,}770 = 745
 
 $$t_s = \frac{1.1\,\text{m}}{745\,\text{m/s}} = 1.5\times10^{-3}\,\text{s} = 1.5\,\text{ms}$$
 
-That's where the opening's figure came from. A hydrogen engine, with $c^* \approx 2{,}300\,\text{m/s}$ and $L^* \approx 0.8\,\text{m}$, gives $0.8/(0.421 \times 2{,}300) = 0.83\,\text{ms}$. Hydrogen engines get by with about half the time, and we'll see why when we come to the drops.
+That's where the opening's figure came from. A hydrogen engine, with $c^* \approx 2{,}300\,\text{m/s}$ and $L^* \approx 0.8\,\text{m}$, gives $0.8/(0.421 \times 2{,}300) = 8.3\times10^{-4}\,\text{s}$, or 0.83 ms. Hydrogen engines get by with about half the time, and we'll see why when we come to the drops.
 
 The $L^*$ an engine needs isn't something anyone derives. The ranges in the books come from experience with engines that worked:
 
@@ -94,11 +94,11 @@ which is a throat $\sqrt{4 \times 0.0547/\pi} = 0.264\,\text{m}$ across, the one
 
 $$\ell = \frac{0.0602}{0.159} = 0.38\,\text{m}$$
 
-So the cylinder is a little shorter than it is wide. And for all the 300 kg a second passing through it, it holds very little. The gas density is $\rho = p_c/(RT_c) = 97\times10^5/(378 \times 3{,}500) = 7.33\,\text{kg/m}^3$, so the chamber holds $\rho V_c = 7.33 \times 0.0602 = 0.44\,\text{kg}$ of gas, which is $\dot m\,t_s = 300 \times 0.00147$, as it should be.
+So the cylinder is a little shorter than it is wide. And for all the 300 kg a second passing through it, it holds very little. The gas density is $\rho = p_c/(RT_c) = 97\times10^5/(378 \times 3{,}500) = 7.33\,\text{kg/m}^3$, so the chamber holds $\rho V_c = 7.33 \times 0.0602 = 0.44\,\text{kg}$ of gas, which is $\dot m\,t_s = 300 \times 0.00148$, as it should be.
 :::
 
 :::think
-The chamber is 0.38 m long, and the speed of sound in the hot gas is $a = \sqrt{\gamma RT_c} = \sqrt{1.2 \times 378 \times 3{,}500} = 1{,}260\,\text{m/s}$. A natural guess for the time the gas spends inside is the length divided by that speed, $0.38/1{,}260 = 0.3\,\text{ms}$, five times shorter than the stay time. What's wrong with the guess?
+The chamber is 0.38 m long, and the speed of sound in the hot gas is $a = \sqrt{\gamma RT_c} = \sqrt{1.2 \times 378 \times 3{,}500} = 1{,}260\,\text{m/s}$. A natural guess for the time the gas spends inside is the length divided by that speed, $0.38/1{,}260 = 3\times10^{-4}\,\text{s}$ or 0.3 ms, five times shorter than the stay time. What's wrong with the guess?
 
 ---
 
@@ -106,7 +106,7 @@ The gas doesn't move at the speed of sound in the chamber. It only gets to Mach 
 
 $$u = \frac{\dot m}{\rho A_c} = \frac{300}{7.33 \times 0.159} = 257\,\text{m/s}$$
 
-about Mach 0.2. At that speed 0.38 m takes $0.38/257 = 1.5\,\text{ms}$, the stay time again. The gas ambles down the chamber and only hurries through the last few centimeters before the throat.
+about Mach 0.2. At that speed 0.38 m takes $0.38/257 = 1.5\times10^{-3}\,\text{s}$, the stay time again. The gas ambles down the chamber and only hurries through the last few centimeters before the throat.
 :::
 
 ```problem
@@ -123,6 +123,7 @@ derived:
   G2: 0.649^2
   den: G2 * cs
   ts: 1000 * Ls / den
+  tsec: Ls / den
 prompts:
   - |
     A chamber burning {{prop}} has a characteristic length $L^* = {{Ls}}\,\text{m}$ and a characteristic velocity $c^* = {{cs}}\,\text{m/s}$. Taking $\Gamma = 0.649$ ($\gamma = 1.2$), how long does the gas stay in the chamber, in milliseconds?
@@ -135,7 +136,7 @@ hints:
 solution: |
   The stay time is the characteristic length divided by $\Gamma^2 c^*$:
 
-  $$t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ {{Ls}} }{ 0.4212 \times {{cs}} } = \frac{ {{Ls}} }{ {{den:4}} }\,\text{s} = {{ts:3}}\,\text{ms}$$
+  $$t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ {{Ls}} }{ 0.4212 \times {{cs}} } = \frac{ {{Ls}} }{ {{den:4}} } \approx {{tsec:e2}}\,\text{s} = {{ts:3}}\,\text{ms}$$
 
   A millisecond or so, whatever the propellant: everything the injector starts has to be finished in that time.
 ```
@@ -165,13 +166,13 @@ hints:
 solution: |
   The throat first, from the definition of $c^*$:
 
-  $$A_t = \frac{\dot m\,c^*}{p_c} = \frac{ {{mdot}} \times 1{,}770 }{ {{pc}} \times 10^5 } = {{At:4}}\,\text{m}^2$$
+  $$A_t = \frac{\dot m\,c^*}{p_c} = \frac{ {{mdot}} \times 1{,}770 }{ {{pc}} \times 10^5 } = {{At:5}}\,\text{m}^2$$
 
-  The chamber volume is $V_c = L^* A_t = {{Ls}} \times {{At:4}} = {{V:4}}\,\text{m}^3$. The cylinder's cross-section is $\pi \times {{Dc}}^2/4 = {{Ac:4}}\,\text{m}^2$, so its length is
+  The chamber volume is $V_c = L^* A_t = {{Ls}} \times {{At:5}} \approx {{V:4}}\,\text{m}^3$. The cylinder's cross-section is $\pi \times {{Dc}}^2/4 = {{Ac:4}}\,\text{m}^2$, so its length is
 
-  $$\ell = \frac{V_c}{A_c} = \frac{ {{V:4}} }{ {{Ac:4}} } = {{len:3}}\,\text{m}$$
+  $$\ell = \frac{V_c}{A_c} = \frac{ {{V:4}} }{ {{Ac:4}} } \approx {{len:3}}\,\text{m}$$
 
-  The chamber is ${{cr:3}}$ times the area of the throat. A real chamber would be a little shorter, because the converging section holds some of the volume.
+  The chamber is about ${{cr:3}}$ times the area of the throat. A real chamber would be a little shorter, because the converging section holds some of the volume.
 ```
 
 ## Injector elements
@@ -228,7 +229,7 @@ hints:
 solution: |
   The sideways momentum must cancel, so $\sin\alpha_o = (\dot m_f v_f)/(\dot m_o v_o)\,\sin\alpha_f$. The mass flows are in the ratio $1/r$ and, at equal pressure drop, the speeds in the ratio $\sqrt{\rho_o/\rho_f} = \sqrt{ {{rho_o}}/{{rho_f}} } = {{sq:4}}$. So
 
-  $$\sin\alpha_o = \frac{ {{sq:4}} }{ {{r}} }\,\sin {{af}}^\circ = {{k:4}} \times {{sf:4}} = {{so:4}}, \qquad \alpha_o = {{ao:3}}^\circ$$
+  $$\sin\alpha_o = \frac{ {{sq:4}} }{ {{r}} }\,\sin {{af}}^\circ \approx {{k:4}} \times {{sf:4}} \approx {{so:4}}, \qquad \alpha_o = {{ao:3}}^\circ$$
 
   The oxidizer jet carries more momentum, so it has to come in closer to the axis than the fuel jet.
 ```
@@ -237,7 +238,7 @@ solution: |
 
 Follow one blob of kerosene, freshly torn off a jet, sitting in hot gas that streams past it at a speed $u$ relative to it. What decides whether it stays whole or comes apart?
 
-Two pressures are at work on it. The gas pushes on the blob's front face with a pressure of the order of its dynamic pressure, $\tfrac12\rho_g u^2$, where $\rho_g$ is the density of the gas, and that tries to flatten it. Surface tension holds it together. The pressure inside a round drop of diameter $d$ is higher than outside by $4\sigma/d$, where $\sigma$ is the surface tension (that's the Laplace pressure, $2\sigma/r$ with $r = d/2$), and that pressure is what keeps it round. If the push of the gas is small next to the Laplace pressure, the drop wobbles and stays whole. If it's comparable, the drop flattens, blows out into a thin bag and bursts into smaller drops. So the number that matters is the ratio of the two,
+Two pressures are at work on it. The gas pushes on the blob's front face with a pressure of the order of its dynamic pressure, $\tfrac12\rho_g u^2$, where $\rho_g$ is the density of the gas, and that tries to flatten it. Surface tension holds it together. The pressure inside a round drop of diameter $d$ is higher than outside by $4\sigma/d$, where $\sigma$ is the surface tension (that's the Laplace pressure, $2\sigma/(d/2) = 4\sigma/d$), and that pressure is what keeps it round. If the push of the gas is small next to the Laplace pressure, the drop wobbles and stays whole. If it's comparable, the drop flattens, blows out into a thin bag and bursts into smaller drops. So the number that matters is the ratio of the two,
 
 $$\frac{\tfrac12\rho_g u^2}{4\sigma/d} = \frac{\rho_g u^2 d}{8\sigma}$$
 
@@ -276,6 +277,7 @@ derived:
   rho: p * 1e5 * M / 1000 / (Ru * T)
   q: rho * u^2
   dmax: 1e6 * 12 * sg / q
+  dm: 12 * sg / q
 require: dmax > 3 && dmax < 100
 prompt: |
   Near an injector face the gas is at ${{p}}\,\text{bar}$ and ${{T}}\,\text{K}$, with a molar mass of ${{M}}\,\text{g/mol}$. Fuel drops with a surface tension of ${{sg}}\,\text{N/m}$ move through it at ${{u}}\,\text{m/s}$ relative to the gas. Taking a critical Weber number of 12, what is the largest drop that survives, in micrometers?
@@ -287,11 +289,11 @@ hints:
 solution: |
   First the density of the gas, with the pressure in pascals and the molar mass in kg/mol:
 
-  $$\rho_g = \frac{p\mathcal{M}}{R_u T} = \frac{ {{p}}\times10^5 \times {{M}}\times10^{-3} }{8.314 \times {{T}} } = {{rho:3}}\,\text{kg/m}^3$$
+  $$\rho_g = \frac{p\mathcal{M}}{R_u T} = \frac{ {{p}}\times10^5 \times {{M}}\times10^{-3} }{8.314 \times {{T}} } \approx {{rho:4}}\,\text{kg/m}^3$$
 
   Then set the Weber number to its critical value and solve for $d$:
 
-  $$d_{max} = \frac{12\,\sigma}{\rho_g u^2} = \frac{12 \times {{sg}} }{ {{rho:3}} \times {{u}}^2 } = {{dmax:3}}\,\mu\text{m}$$
+  $$d_{max} = \frac{12\,\sigma}{\rho_g u^2} = \frac{12 \times {{sg}} }{ {{rho:4}} \times {{u}}^2 } \approx {{dm:e2}}\,\text{m} = {{dmax:3}}\,\mu\text{m}$$
 
   Faster gas or denser gas makes this smaller; a liquid with a higher surface tension holds together in bigger drops.
 ```
@@ -300,19 +302,19 @@ solution: |
 
 A drop of kerosene some tens of micrometers across is now sitting in gas at 3,000 K or more. Heat flows into it, the liquid at its surface boils off, and the drop shrinks. How long does it take to disappear?
 
-Start with how fast heat gets in. Say the gas far from the drop is hotter than the drop's surface by $\Delta T$, and for now let the gas sit still around the drop, so the heat arrives by conduction alone. In steady state the same heat flow $Q$ passes through every spherical shell around the drop, from far away in to its surface. Through a shell of radius $r$, Fourier's law says $Q = 4\pi r^2\,k\,dT/dr$, where $k$ is the [[thermal-conductivity|thermal conductivity]] of the gas. So $dT/dr = Q/(4\pi k r^2)$, and integrating from the surface, $r_s = d/2$, out to infinity, where the temperature has risen by $\Delta T$,
+Start with how fast heat gets in. Say the gas far from the drop is hotter than the drop's surface by $\Delta T$, and for now let the gas sit still around the drop, so the heat arrives by conduction alone. In steady state the same heat flow $Q$ passes through every spherical shell around the drop, from far away in to its surface. Through a shell of radius $r$ (a radius here, not the mixture ratio), Fourier's law says $Q = 4\pi r^2\,k\,dT/dr$, where $k$ is the [[thermal-conductivity|thermal conductivity]] of the gas. So $dT/dr = Q/(4\pi k r^2)$, and integrating from the surface, $r_s = d/2$, out to infinity, where the temperature has risen by $\Delta T$,
 
 $$\Delta T = \frac{Q}{4\pi k}\int_{r_s}^{\infty}\frac{dr}{r^2} = \frac{Q}{4\pi k\,r_s} \qquad\Longrightarrow\qquad Q = 4\pi k\,r_s\,\Delta T = 2\pi k\,d\,\Delta T$$
 
 Look at that: the heat flow goes as the drop's diameter, not its surface area. A small drop has less surface, but the temperature falls from $T_\infty$ to $T_s$ over a distance of about its own radius, so the gradient at its surface is steeper, and the two effects leave $Q \propto d$.
 
-Each kilogram that evaporates takes the [[latent-heat|latent heat]] $L$ with it, so the drop loses mass at $Q/L$. Its mass is $\rho_l\,\pi d^3/6$, with $\rho_l$ the density of the liquid, and the rate of change of that is $\rho_l\,(\pi/2)\,d^2\,\dot d$. Set the loss equal to $Q/L$:
+Each kilogram that evaporates takes the [[latent-heat|latent heat]] $h_{fg}$ with it, so the drop loses mass at $Q/h_{fg}$. Its mass is $\rho_l\,\pi d^3/6$, with $\rho_l$ the density of the liquid, and the rate of change of that is $\rho_l\,(\pi/2)\,d^2\,\dot d$. Set the loss equal to $Q/h_{fg}$:
 
-$$\rho_l\,\frac{\pi}{2}\,d^2\,\frac{dd}{dt} = -\frac{2\pi k\,d\,\Delta T}{L}$$
+$$\rho_l\,\frac{\pi}{2}\,d^2\,\frac{dd}{dt} = -\frac{2\pi k\,d\,\Delta T}{h_{fg}}$$
 
-Divide both sides by $\rho_l\,\pi d/2$ and one power of $d$ is left on the left, $d\,\dot d = -4k\Delta T/(\rho_l L)$. That left side is half the derivative of $d^2$, so
+Divide both sides by $\rho_l\,\pi d/2$ and one power of $d$ is left on the left, $d\,\dot d = -4k\Delta T/(\rho_l h_{fg})$. That left side is half the derivative of $d^2$, so
 
-$$\frac{d(d^2)}{dt} = -\frac{8k\,\Delta T}{\rho_l L} \equiv -K$$
+$$\frac{d(d^2)}{dt} = -\frac{8k\,\Delta T}{\rho_l h_{fg}} \equiv -K$$
 
 and the right-hand side doesn't depend on $d$ at all. The square of the diameter falls at a steady rate, which is the [[d-squared-law]]:
 
@@ -322,26 +324,26 @@ $$d^2 = d_0^2 - K t, \qquad t_\text{life} = \frac{d_0^2}{K}$$
 A drop's lifetime goes as the square of its starting diameter.
 :::
 
-Now put in kerosene. The gas around the drop conducts at about $k = 0.15\,\text{W/(m·K)}$, roughly six times air at room temperature, because it's hot. Take $\Delta T = 3{,}000\,\text{K}$, $\rho_l = 800\,\text{kg/m}^3$ and $L = 0.3\,\text{MJ/kg}$:
+Now put in kerosene. The gas around the drop conducts at about $k = 0.15\,\text{W/(m·K)}$, roughly six times air at room temperature, because it's hot. Take $\Delta T = 3{,}000\,\text{K}$, $\rho_l = 800\,\text{kg/m}^3$ and $h_{fg} = 0.3\,\text{MJ/kg}$:
 
 $$K = \frac{8 \times 0.15 \times 3{,}000}{800 \times 3\times10^5} = 1.5\times10^{-5}\,\text{m}^2/\text{s} = 15\,\text{mm}^2/\text{s}$$
 
-That's too big, and I can say why. The vapor leaving the drop flows outward, and it carries heat back out with it, against the conduction coming in, so only part of the heat that sets off toward the drop arrives. Doing the conduction with that outward flow included (the derivation is below) multiplies $K$ by $\ln(1 + B)/B$, where $B = c_p\Delta T/L$ compares the heat needed to warm the vapor with the heat needed to make it. With $c_p \approx 2{,}000\,\text{J/(kg·K)}$, $B = 2{,}000 \times 3{,}000/(3\times10^5) = 20$, and $\ln(1 + B)/B = 3.04/20 = 0.15$, which brings $K$ down to about $2\,\text{mm}^2/\text{s}$. I've also left out the time it takes to warm a cold drop up to its boiling point before any of this starts. For comparison, burning drops of kerosene-like fuels in air at atmospheric pressure measure about $1\,\text{mm}^2/\text{s}$. I'll use $K \approx 2\,\text{mm}^2/\text{s}$ as a working figure for a chamber, and I wouldn't trust it to better than a factor of two either way.
+That's too big, and I can say why. The vapor leaving the drop flows outward, and it carries heat back out with it, against the conduction coming in, so only part of the heat that sets off toward the drop arrives. Doing the conduction with that outward flow included (the derivation is below) multiplies $K$ by $\ln(1 + B)/B$, where $B = c_p\Delta T/h_{fg}$ compares the heat needed to warm the vapor with the heat needed to make it. With $c_p \approx 2{,}000\,\text{J/(kg·K)}$, $B = 2{,}000 \times 3{,}000/(3\times10^5) = 20$, and $\ln(1 + B)/B = 3.04/20 = 0.15$, which brings $K$ down to about $2\,\text{mm}^2/\text{s}$. I've also left out the time it takes to warm a cold drop up to its boiling point before any of this starts. For comparison, burning drops of kerosene-like fuels in air at atmospheric pressure measure about $1\,\text{mm}^2/\text{s}$. I'll use $K \approx 2\,\text{mm}^2/\text{s}$ as a working figure for a chamber, and I wouldn't trust it to better than a factor of two either way.
 
 :::derivation[Where the factor ln(1 + B)/B comes from]
 Let the vapor leave the drop at a mass flow $\dot m_v$, the same through every shell. Across a shell the conducted heat now has two jobs: it warms the outflowing vapor, and what reaches the surface evaporates more liquid. Measuring the vapor's heat from the surface temperature, the heat conducted inward through radius $r$ must equal what the vapor carries out plus what the surface uses:
 
-$$4\pi r^2 k\,\frac{dT}{dr} = \dot m_v\left[c_p(T - T_s) + L\right]$$
+$$4\pi r^2 k\,\frac{dT}{dr} = \dot m_v\left[c_p(T - T_s) + h_{fg}\right]$$
 
 At the surface, $T = T_s$, this says all the conducted heat goes into evaporation, as before. Separate the variables:
 
-$$\frac{dT}{c_p(T - T_s) + L} = \frac{\dot m_v}{4\pi k}\,\frac{dr}{r^2}$$
+$$\frac{dT}{c_p(T - T_s) + h_{fg}} = \frac{\dot m_v}{4\pi k}\,\frac{dr}{r^2}$$
 
-and integrate from the surface, where $T = T_s$, to far away, where $T = T_s + \Delta T$. The left side gives $\frac{1}{c_p}\ln\dfrac{c_p\Delta T + L}{L} = \frac{1}{c_p}\ln(1 + B)$ and the right side gives $\dot m_v/(4\pi k\,r_s)$. So
+and integrate from the surface, where $T = T_s$, to far away, where $T = T_s + \Delta T$. The left side gives $\frac{1}{c_p}\ln\dfrac{c_p\Delta T + h_{fg}}{h_{fg}} = \frac{1}{c_p}\ln(1 + B)$ and the right side gives $\dot m_v/(4\pi k\,r_s)$. So
 
 $$\dot m_v = \frac{4\pi k\,r_s}{c_p}\ln(1+B) = \frac{2\pi k\,d}{c_p}\ln(1+B)$$
 
-where before we had $2\pi k\,d\,\Delta T/L = (2\pi k\,d/c_p)\,B$. The same steps as above then give $K = \dfrac{8k}{\rho_l c_p}\ln(1 + B)$, and when $B$ is small, $\ln(1 + B) \approx B$ and we're back to $8k\Delta T/(\rho_l L)$.
+where before we had $2\pi k\,d\,\Delta T/h_{fg} = (2\pi k\,d/c_p)\,B$. The same steps as above then give $K = \dfrac{8k}{\rho_l c_p}\ln(1 + B)$, and when $B$ is small, $\ln(1 + B) \approx B$ and we're back to $8k\Delta T/(\rho_l h_{fg})$.
 :::
 
 ## Drops against the clock
@@ -368,8 +370,8 @@ params:
   d0: {range: [10, 120], step: 5}
   K: {choice: [1, 1.5, 2, 3]}
 derived:
-  d2: d0^2 / 1e6
   t: d0^2 / (1000 * K)
+  tsec: t / 1000
 prompts:
   - |
     A fuel drop ${{d0}}\,\mu\text{m}$ across evaporates following the d² law with $K = {{K}}\,\text{mm}^2/\text{s}$. How long does it last, in milliseconds?
@@ -380,9 +382,9 @@ unit: ms
 hints:
   - The lifetime is $d_0^2/K$. Put $d_0$ in millimeters so the units cancel.
 solution: |
-  With $d_0 = {{d0}}\,\mu\text{m} = {{d0}}\times10^{-3}\,\text{mm}$, $d_0^2 = {{d2:3}}\,\text{mm}^2$, so
+  In millimeters, to match $K$, the drop is $d_0 = {{d0}}\times10^{-3}\,\text{mm}$ across, so
 
-  $$t = \frac{d_0^2}{K} = \frac{ {{d2:3}} }{ {{K}} }\,\text{s} = {{t:3}}\,\text{ms}$$
+  $$t = \frac{d_0^2}{K} = \frac{({{d0}}\times10^{-3})^2}{ {{K}} } = {{tsec:e3}}\,\text{s} \approx {{t:3}}\,\text{ms}$$
 
   Compare it with a stay time of about 1.5 ms in a kerosene chamber: a drop has to be gone well before the gas reaches the throat.
 ```
@@ -451,7 +453,7 @@ $$\overline{\delta p\,\delta\dot q} = \tfrac12\,P Q\cos\omega\tau$$
 
 So the heat drives the wave when $\cos\omega\tau > 0$, that is, when the delay is within a quarter of a period of zero, or of one whole period, or two, and it damps the wave in between. Whether the wave actually grows depends on whether the driving beats the losses.
 
-What frequencies are we talking about? The tangential mode, a pressure crest swinging around the chamber, we met in [turbopumps and feed systems](lesson:turbopumps-feed): $f \approx 1.84\,a/(\pi D)$. There's also a longitudinal mode, a wave running between the injector face and the throat. The face is a wall, and the throat, choked, reflects a wave nearly as a wall would, so half a wavelength fits between them, $\lambda = 2\ell$, and $f = a/\lambda = a/(2\ell)$. In our chamber the speed of sound is $a = \sqrt{\gamma R T_c} = 1{,}260\,\text{m/s}$, the diameter is 0.45 m and the distance from face to throat is about half a meter:
+What frequencies are we talking about? The tangential mode, a pressure crest swinging around the chamber, we met in [turbopumps and feed systems](lesson:turbopumps-feed): $f_T \approx 1.84\,a/(\pi D)$. There's also a longitudinal mode, a wave running between the injector face and the throat. The face is a wall, and the throat, choked, reflects a wave nearly as a wall would, so half a wavelength fits between them, $\lambda = 2\ell$, and $f_L = a/\lambda = a/(2\ell)$. In our chamber the speed of sound is $a = \sqrt{\gamma R T_c} = 1{,}260\,\text{m/s}$, the diameter is 0.45 m and the distance from face to throat is about half a meter:
 
 $$f_T \approx \frac{1.84 \times 1{,}260}{\pi \times 0.45} = 1{,}640\,\text{Hz}, \qquad f_L \approx \frac{1{,}260}{2 \times 0.5} = 1{,}260\,\text{Hz}$$
 
@@ -463,7 +465,7 @@ The tangential mode of our chamber has a period of $1/1{,}640\,\text{Hz} = 0.61\
 A 30 µm drop lasts about 0.45 ms, a 50 µm drop over a millisecond, and the gas stays 1.5 ms. The processes that turn liquid into burned gas take from a fraction of a period to a few periods. A passing pressure peak changes how fast they run, since it compresses and heats the gas around the drops, and the change in heat release comes out a delay later that's comparable to the period. So nothing makes the delay safely small, or safely half a period. Whether an engine sings depends on its drop sizes, its jet speeds and where along the chamber the heat comes out, which is to say on the details of its injector.
 :::
 
-The same kind of loop, with slower parts, gives the low-frequency instability called chugging, where the feed lines and the chamber push on each other through the injector, and [[pogo-oscillation|pogo]], where the whole vehicle joins in ([oscillations](lesson:oscillations)). Each is a feedback loop with a delay in it, and each grows when what comes back round arrives in step.
+The same kind of loop, with slower parts, gives the low-frequency instability called chugging, where the feed lines and the chamber push on each other through the injector, and [[pogo-oscillation|pogo]], where the whole vehicle joins in ([oscillations](lesson:oscillations)). Each is a feedback loop with a delay in it, and each grows when what comes back around arrives in step.
 
 ## Keeping a chamber quiet
 
@@ -489,11 +491,11 @@ The other common answer is a [[torch-igniter|torch igniter]]: a small combustion
 
 Whichever way the flame is made, the timing is what matters. The flame has to be there and burning steadily when the main propellants arrive, so a start runs as a sequence. The pumps and lines are chilled first, so the cryogenic propellants don't boil on warm metal. Then the flame is started, either by lighting a torch and confirming that it's burning or by sending a slug of TEA-TEB in ahead of the fuel, and the main flows are brought up only as fast as the flame can take them. Which propellant leads, and by how much, is chosen engine by engine.
 
-What happens if the flame is late? Suppose the main valves open and propellant starts to come in at a fraction $f$ of its full flow $\dot m$, but the flame doesn't take hold until a time $\tau$ later. In that time a mass $f\dot m\,\tau$ collects in the chamber unburned, as liquid and mist. Then it lights.
+What happens if the flame is late? Suppose the main valves open and propellant starts to come in at a fraction $x$ of its full flow $\dot m$, but the flame doesn't take hold until a time $\tau$ later. In that time a mass $x\dot m\,\tau$ collects in the chamber unburned, as liquid and mist. Then it lights.
 
 Compare that mass with what the chamber normally holds. At full flow it holds $\dot m\,t_s$ of hot gas, which was the definition of the stay time, and that gas makes the design pressure $p_c$. At a given temperature and volume the pressure of a gas is in proportion to its mass, $p = mRT/V$. So if the collected propellant burns to the same hot gas, and burns so quickly that little of it gets out through the throat first, it makes a pressure
 
-$$\frac{\Delta p}{p_c} \approx \frac{f\dot m\,\tau}{\dot m\,t_s} = \frac{f\,\tau}{t_s}$$
+$$\frac{\Delta p}{p_c} \approx \frac{x\dot m\,\tau}{\dot m\,t_s} = \frac{x\,\tau}{t_s}$$
 
 The flow has canceled, and what's left compares two times: how late the flame was, and how long gas stays in the chamber. The stay time is a millisecond and a half, so a delay of a few hundredths of a second is twenty or thirty stay times, and only a trickle of propellant has to come in during it to make a large number. That's a [[hard-start|hard start]].
 
@@ -502,9 +504,9 @@ Our kerosene chamber has $L^* = 1.1\,\text{m}$ and $c^* = 1{,}770\,\text{m/s}$. 
 
 ---
 
-The stay time, from the first section, is $t_s = L^*/(\Gamma^2 c^*) = 1.1/(0.421 \times 1{,}770) = 1.48\,\text{ms}$. Then
+The stay time, from the first section, is $t_s = L^*/(\Gamma^2 c^*) = 1.1/(0.421 \times 1{,}770) = 1.48\times10^{-3}\,\text{s} = 1.48\,\text{ms}$. Then
 
-$$\frac{\Delta p}{p_c} \approx \frac{f\tau}{t_s} = \frac{0.10 \times 30}{1.48} = 2.0$$
+$$\frac{\Delta p}{p_c} \approx \frac{x\tau}{t_s} = \frac{0.10 \times 30}{1.48} = 2.0$$
 
 so about twice the design chamber pressure, before counting the flow still coming in, which adds about another 10%. I've been rough in both directions. If the collected propellant burns more slowly than a stay time, much of it escapes through the throat while it burns and the spike is smaller. If it has mixed as liquid or as a fine mist, it can detonate instead of burning, and then the local pressure is far higher than this, arriving as a shock against the injector face and the walls. Even the gentler figure, twice the design pressure, is more than a chamber is usually built to take, and hard starts are one of the classic ways of breaking engines on the test stand.
 :::
@@ -525,6 +527,7 @@ params:
 derived:
   pct: 100 * f
   ts: 1000 * Ls / (0.649^2 * cs)
+  tsec: ts / 1000
   ratio: f * tau / ts
 require: ratio > 0.8 && ratio < 6
 prompt: |
@@ -536,11 +539,11 @@ hints:
 solution: |
   First the stay time, which says how much gas the chamber normally holds:
 
-  $$t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ {{Ls}} }{0.4212 \times {{cs}} }\,\text{s} = {{ts:3}}\,\text{ms}$$
+  $$t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ {{Ls}} }{0.4212 \times {{cs}} } \approx {{tsec:e3}}\,\text{s} = {{ts:4}}\,\text{ms}$$
 
-  The collected propellant is $f\dot m\tau$, and the chamber at $p_c$ holds $\dot m\,t_s$. Pressure goes with mass, so
+  The collected propellant is $x\dot m\tau$, with $x$ the fraction of full flow, and the chamber at $p_c$ holds $\dot m\,t_s$. Pressure goes with mass, so
 
-  $$\frac{\Delta p}{p_c} \approx \frac{f\tau}{t_s} = \frac{ {{f}} \times {{tau}} }{ {{ts:3}} } = {{ratio:3}}$$
+  $$\frac{\Delta p}{p_c} \approx \frac{x\tau}{t_s} = \frac{ {{f}} \times {{tau}} }{ {{ts:4}} } \approx {{ratio:3}}$$
 
   The flow that is still coming in adds about ${{f}}\,p_c$ more. Slower burning would vent some of it through the throat and lower the peak; a detonation of pooled liquid could raise it far above this estimate.
 ```
@@ -590,5 +593,5 @@ That's one person's account, in a post written the day after, not a published in
 - A drop breaks up above $\text{We} = \rho_g u^2 d/\sigma \approx 12$, so $d_{max} \approx 12\sigma/(\rho_g u^2)$. It evaporates by the d² law, $d^2 = d_0^2 - Kt$ with $K$ of 1 to a few mm²/s, so the drops must be a few tens of micrometers.
 - The c* efficiency, $c^*_\text{meas}/c^*_\text{ideal}$, grades the injector: 95 to 99% in good engines. Fuel spent on the wall leaves the core at $r/(1 - f)$.
 - Heat released in step with the pressure feeds a chamber's acoustic modes (the Rayleigh criterion), at around a kilohertz. Baffles, acoustic cavities, a stiff injector and bomb tests deal with it.
-- Engines are lit by hypergolic contact, TEA-TEB, spark-lit torches or pyrotechnics. A late flame gives $\Delta p/p_c \approx f\tau/t_s$. Green at ignition is boron; green late in a burn is copper burning.
+- Engines are lit by hypergolic contact, TEA-TEB, spark-lit torches or pyrotechnics. A late flame, with a fraction $x$ of the flow arriving for a delay $\tau$, gives $\Delta p/p_c \approx x\tau/t_s$. Green at ignition is boron; green late in a burn is copper burning.
 :::

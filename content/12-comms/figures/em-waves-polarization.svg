@@ -37,8 +37,8 @@
   <circle cx="460.5" cy="70.5" r="2.6" class="f1"/>
   <text x="500" y="68" text-anchor="end" class="sym t1">E</text>
   <path d="M539.4,39.2 A86,86 0 0 1 587.9,83.7" class="thin" marker-end="url(#empol-ah)"/>
-  <text x="586" y="58">turns once</text>
-  <text x="586" y="72">per cycle</text>
+  <text x="592" y="58">turns once</text>
+  <text x="592" y="72">per cycle</text>
   <line x1="455.5" y1="151.0" x2="500.5" y2="177.0" class="ink"/>
   <circle cx="478.0" cy="164.0" r="3.5" class="paper ink"/>
   <line x1="527.3" y1="179.9" x2="560.7" y2="140.1" class="ink"/>

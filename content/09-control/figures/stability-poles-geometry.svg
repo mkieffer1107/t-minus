@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280">
-  <title>The upper pole of a second-order pair in the left half of the s-plane. A right triangle joins the origin, the pole and the point on the real axis below it: the horizontal leg is zeta omega_n, the vertical leg is the damped frequency omega_d, which equals omega_n times the square root of one minus zeta squared, and the hypotenuse is omega_n. The angle theta at the origin, between the hypotenuse and the negative real axis, has cosine zeta. A faint ray from the origin through the pole is a line of constant zeta, and a faint arc through the pole centered on the origin is a circle of constant omega_n.</title>
+  <title>The upper pole of a second-order pair in the left half of the s-plane. A right triangle joins the origin, the pole and the point on the real axis below it: the horizontal leg is zeta times the natural frequency, the vertical leg is the damped frequency, which equals the natural frequency times the square root of one minus zeta squared, and the hypotenuse is the natural frequency. The angle theta at the origin, between the hypotenuse and the negative real axis, has cosine zeta. A faint ray from the origin through the pole is a line of constant zeta, and a faint arc through the pole centered on the origin is a circle of constant natural frequency.</title>
   <defs><marker id="spg-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker></defs>
 
   <line x1="110" y1="240" x2="650" y2="240" class="faint" marker-end="url(#spg-ah)"/>
@@ -21,7 +21,7 @@
   <text x="466" y="226" class="sym">θ</text>
 
   <path d="M394,74 L406,86 M394,86 L406,74" class="ink c1"/>
-  <text x="416" y="98" class="t1">pole at −ζωₙ + jω<tspan dy="3" font-size="9">d</tspan></text>
+  <text x="416" y="91" class="t1">pole at −ζωₙ + jω<tspan dy="3" font-size="9">d</tspan></text>
 
   <text x="470" y="150" class="sym t1">ωₙ</text>
   <text x="460" y="260" text-anchor="middle" class="sym">ζωₙ</text>

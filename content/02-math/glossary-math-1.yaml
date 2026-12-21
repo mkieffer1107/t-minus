@@ -83,7 +83,7 @@
   short: |
     A number computed from a square matrix: the factor by which the matrix scales area (or volume), negative if it reverses orientation. A determinant of zero means the matrix collapses space onto a lower dimension and has no inverse.
   long: |
-    For a $2\times2$ matrix, $\det\begin{bmatrix}a&b\\c&d\end{bmatrix} = ad - bc$. For a $3\times3$ matrix, expanding along the first row gives $a(ei - fh) - b(di - fg) + c(dh - eg)$. Determinants multiply, $\det(AB) = \det A\,\det B$, and a rotation has $\det = 1$.
+    For a $2\times2$ matrix, $\det\begin{bmatrix}a&b\\c&d\end{bmatrix} = ad - bc$. For a $3\times3$ matrix with rows $[a\ b\ c]$, $[d\ e\ f]$ and $[g\ h\ i]$, expanding along the first row gives $a(ei - fh) - b(di - fg) + c(dh - eg)$. Determinants multiply, $\det(AB) = \det A\,\det B$, and a rotation has $\det = 1$.
 
     The eigenvalues multiply to the determinant, and $\det(A - \lambda I) = 0$ is the equation that finds them.
   see: [matrix-inverse, linear-system, eigenvalue]
@@ -151,7 +151,7 @@
   short: |
     A natural pattern of motion of a linear system: a fixed shape (an eigenvector) that evolves in time as $e^{\lambda t}$. A general motion is a sum of modes.
   long: |
-    Each eigenpair of $\dot{\mathbf x} = A\mathbf x$ gives a mode. A guitar string, a launch vehicle's bending and a pair of coupled thermal masses all have modes, each with its own frequency and damping.
+    Each eigenpair of $\dot{\mathbf x} = A\mathbf x$ gives a mode. A guitar string, a launch vehicle's bending and a pair of coupled thermal masses all have modes, each with its own rate of decay and, if it oscillates, its own frequency.
   see: [eigenvalue, eigenvector]
 
 - id: differential-equation
@@ -177,7 +177,7 @@
   short: |
     The time $\tau$ in $e^{-t/\tau}$. After one $\tau$ a first-order system has covered 63% of the gap to its steady state, after $3\tau$ about 95%, and after $5\tau$ about 99%.
   long: |
-    In the equation $\tau\dot x + x = x_{ss}$, the time constant is the storage divided by the rate of leakage: $mc/hA$ for a cooling part, $RC$ for a circuit, $m/b$ for a mass with linear drag. A real pole at $s = -1/\tau$ corresponds to this time constant.
+    In the equation $\tau\dot x + x = x_{ss}$, the time constant is the size of the store divided by how easily it leaks: $mc/hA$ for a cooling part, $RC$ for a circuit, $m/b$ for a mass with linear drag. A real pole at $s = -1/\tau$ corresponds to this time constant.
   see: [steady-state, exponential-decay]
 
 - id: steady-state
@@ -222,7 +222,7 @@
   aka: [wn, omega_n]
   kind: term
   short: |
-    The angular frequency $\omega_n = \sqrt{k/m}$, in rad/s, at which a second-order system would oscillate with no damping. It is also the distance of the characteristic roots from the origin.
+    The angular frequency $\omega_n = \sqrt{k/m}$, in rad/s, at which a second-order system would oscillate with no damping. When the characteristic roots are a complex pair, it is also their distance from the origin.
   see: [damping-ratio, underdamped]
 
 - id: damping-ratio
@@ -232,7 +232,7 @@
   short: |
     The dimensionless number $\zeta = c/(2\sqrt{km})$, the actual damping as a fraction of its critical value. Below 1 the system oscillates as it decays; at 1 it is critically damped; above 1 it creeps toward rest.
   long: |
-    Together with $\omega_n$ it describes any second-order linear system. The overshoot of the step response depends on $\zeta$ alone, $M_p = \exp(-\pi\zeta/\sqrt{1 - \zeta^2})$, and the resonance peak is about $1/(2\zeta)$. In the root plane, $\cos\theta = \zeta$, where $\theta$ is the angle of the roots from the negative real axis.
+    Together with $\omega_n$ it describes any second-order linear system with a restoring force. The overshoot of the step response depends on $\zeta$ alone, $M_p = \exp(-\pi\zeta/\sqrt{1 - \zeta^2})$, and for light damping the resonance peak is about $1/(2\zeta)$. In the root plane, $\cos\theta = \zeta$, where $\theta$ is the angle of the roots from the negative real axis.
   see: [undamped-natural-frequency, underdamped, overdamped, critically-damped]
 
 - id: underdamped

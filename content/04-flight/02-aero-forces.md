@@ -59,7 +59,7 @@ Try $\rho^a v^b A^c$ and match its units against $\text{N} = \text{kg·m/s}^2$.
 So there's only one, $\rho v^2 A$. This is the [[dimensional-analysis]] argument from [the units lesson](lesson:units-estimation), and it's why every formula for an aerodynamic force you'll ever meet has the same form.
 :::
 
-There's one more convention before we give this a name. The scale is always written with a factor of one half in front.
+There's one convention to deal with before we give this a name. The $\rho v^2$ is always written with a factor of one half in front.
 
 :::key[Dynamic pressure]
 $$q = \tfrac12 \rho v^2$$
@@ -67,7 +67,7 @@ $$q = \tfrac12 \rho v^2$$
 $q$ is the [[dynamic-pressure]], in pascals. It's the kinetic energy of the oncoming air per cubic meter, and it's the natural unit for aerodynamic force per unit area.
 :::
 
-The half changes nothing about the physics. Whatever number we put in front, the shape-dependent factor will soak it up, so all the half decides is what the coefficients in the next section will mean. It was chosen because $\tfrac12\rho v^2$ is a quantity with a meaning of its own, and the meaning comes from the [[bernoulli-equation]]. For slow, steady flow at one height, Bernoulli says that along a streamline
+The half changes nothing about the physics. Whatever number we put in front, the shape-dependent factor will soak it up, so all the half decides is what the coefficients in the next section will mean. It was chosen because $\tfrac12\rho v^2$ is a quantity with a meaning of its own, and the meaning comes from [[bernoulli-equation]]. For slow, steady flow at one height, Bernoulli says that along a streamline
 
 $$p + \tfrac12\rho v^2 = \text{constant}$$
 
@@ -78,7 +78,7 @@ Look at what the formula does with speed. $q$ goes up in proportion to the densi
 | Situation | $\rho$ (kg/m³) | $v$ (m/s) | $q$ (kPa) |
 |---|:--:|:--:|:--:|
 | Hand out of a car window at 100 km/h | 1.2 | 28 | 0.5 |
-| Category-5 hurricane | 1.2 | 70 | 3 |
+| Category 5 hurricane | 1.2 | 70 | 3 |
 | Airliner cruising at 11 km | 0.36 | 250 | 11 |
 | Falcon 9 at its highest load during ascent | 0.3 | 460 | ≈ 32 |
 
@@ -103,9 +103,9 @@ prompts:
     Find $q$ for a vehicle traveling at ${{v}}\,\text{m/s}$ at an altitude where $\rho = {{rho}}\,\text{kg/m}^3$.
 answer: q
 unit: kPa
-hint: $q = \tfrac12\rho v^2$ comes out in pascals. Divide by 1000 to get kilopascals.
+hint: $q = \tfrac12\rho v^2$ comes out in pascals. Divide by 1,000 to get kilopascals.
 solution: |
-  Half the density times the speed squared gives pascals, and dividing by 1000 turns them into kilopascals:
+  Half the density times the speed squared gives pascals, and dividing by 1,000 turns them into kilopascals:
 
   $$q = \tfrac12 \rho v^2 = \tfrac12 \times {{rho}} \times {{v}}^2 = {{qPa}}\,\text{Pa} = {{q:3}}\,\text{kPa}$$
 ```
@@ -147,7 +147,7 @@ $$A = \frac{\pi d^2}{4} = \frac{\pi \times 3.66^2}{4} = 10.5\,\text{m}^2$$
 
 Now the drag is the coefficient times $q$ times that area. With $q$ in pascals the force comes out in newtons:
 
-$$D = C_D\,q\,A = 0.5 \times 32{,}000 \times 10.5 \approx 170\,\text{kN}$$
+$$\begin{aligned} D &= C_D\,q\,A = 0.5 \times 32{,}000 \times 10.5 \\ &= 168{,}000\,\text{N} \approx 170\,\text{kN} \end{aligned}$$
 
 That's about 2% of the thrust. (The real figure is somewhat higher, because the payload fairing is wider than the body, but the conclusion doesn't change.)
 
@@ -184,7 +184,7 @@ The values in that table are typical figures, not constants of nature. All the h
 
 Dimensional analysis answers again, and it's the same argument as before with a longer list. Besides $\rho$, $v$ and the body's size $\ell$, the air has two more properties that could matter. One is its viscosity $\mu$, which says how strongly it resists being sheared. The other is its speed of sound $a$. That makes five quantities, and they're built from only three units, the kilogram, the meter and the second.
 
-Three of them, say $\rho$, $v$ and $\ell$, can be multiplied together in the right powers to make any units we like. So we can take each of the other two and divide it by whatever combination of $\rho$, $v$ and $\ell$ has the same units, and what's left is a pure number. There are two quantities to do that to, so we get two pure numbers, and nothing else independent can be built. Five quantities less three units leaves exactly two:
+Three of them, say $\rho$, $v$ and $\ell$, can be multiplied together in the right powers to make any units we like. So we can take each of the other two and divide it by whatever combination of $\rho$, $v$ and $\ell$ has the same units, and what's left is a pure number. There are two quantities to do that to, so we get two pure numbers, and nothing else independent can be built. Five quantities less three units leaves exactly two, and the custom is to write both of them upside down:
 
 $$Re = \frac{\rho v \ell}{\mu} \qquad\qquad M = \frac{v}{a}$$
 
@@ -278,7 +278,7 @@ A Falcon 9 first stage returning to land has a mass of about 28 t and falls engi
 
 The reference area is the same circle as before, $A = 10.5\,\text{m}^2$. At sea level the air density is 1.225 kg/m³, so
 
-$$v_t = \sqrt{\frac{2 \times 28{,}000 \times 9.81}{1.225 \times 1.0 \times 10.5}} = \sqrt{42{,}700} \approx 207\,\text{m/s}$$
+$$\begin{aligned} v_t &= \sqrt{\frac{2 \times 28{,}000 \times 9.81}{1.225 \times 1.0 \times 10.5}} \\ &= \sqrt{42{,}700} \approx 207\,\text{m/s} \end{aligned}$$
 
 That's about 740 km/h, or Mach 0.6. The timescale is
 
@@ -293,7 +293,7 @@ I've been talking as if the terminal velocity were one number for the whole fall
 
 Think about what that does to a falling body. It's always dropping into thicker air, where the terminal velocity is lower than it was a moment ago. So once drag takes hold, the body is always going faster than the local terminal velocity, always being slowed toward a target that keeps sinking ahead of it. It decelerates all the way down and never quite catches up.
 
-The figure shows this. The dashed curve is the local terminal velocity, sinking as the air thickens, and the solid one is a body falling through it. The slider sets the body's ballistic coefficient $\beta$, which we'll meet properly in the next section; for now read it as the body's mass per square meter of $C_D A$.
+The figure shows this. The dashed curve is the local terminal velocity, sinking as the air thickens, and the solid one is a body falling through it. The first slider sets the body's ballistic coefficient $\beta$, which we'll meet properly in the next section; for now read it as the body's mass per square meter of $C_D A$. The figure holds $C_D$ at its low-speed value, though, so the booster it opens with, at $\beta = 2{,}700$, is still near 500 m/s a few kilometers up. A real one has a larger $C_D$ above Mach 1, and it's down to about 300 m/s by the time it's four or five kilometers up.
 
 ::widget{name="terminal-fall"}
 
@@ -371,7 +371,7 @@ The ballistic coefficient comes back in [the reentry lesson](lesson:reentry), wh
 - The dynamic pressure $q = \tfrac12\rho v^2$ sets the scale of every aerodynamic force. It's proportional to the density and to the square of the speed.
 - Drag and lift are $D = C_D\,q\,A$ and $L = C_L\,q\,A$. The coefficients are pure numbers tied to a chosen reference area.
 - A coefficient depends on shape, attitude, Reynolds number and Mach number. For rockets the Mach number matters most.
-- The terminal velocity, $v_t = \sqrt{2mg/(\rho C_D A)}$, is the speed at which drag balances weight. It's higher in thin air, so a falling body decelerates all the way down.
+- The terminal velocity, $v_t = \sqrt{2mg/(\rho C_D A)}$, is the speed at which drag balances weight. It's higher in thin air, so once drag takes hold a falling body decelerates all the way down.
 - The ballistic coefficient $\beta = m/(C_D A)$ sums up the vehicle: the drag deceleration is $q/\beta$, and $\beta$ grows with size.
 :::
 
@@ -397,13 +397,13 @@ hints:
   - $\beta = m/(C_D A)$ with $m$ in kilograms and $A = \pi d^2/4$.
   - The deceleration is $q/\beta$, with $q$ in pascals. Divide by 9.81 to get it in $g$.
 solution: |
-  Start with the cross-section, $A = \pi \times {{d}}^2/4 = {{A:6}}\,\text{m}^2$. The ballistic coefficient is the mass, in kilograms, over $C_D A$:
+  Start with the cross-section, $A = \pi \times {{d}}^2/4 = {{A:5}}\,\text{m}^2$. The ballistic coefficient is the mass, in kilograms, over $C_D A$:
 
-  $$\beta = \frac{m}{C_D A} = \frac{ {{m}}{,}000 }{ {{Cd}} \times {{A:6}} } = {{beta:4}}\,\text{kg/m}^2$$
+  $$\beta = \frac{m}{C_D A} = \frac{ {{m}}{,}000 }{ {{Cd}} \times {{A:5}} } \approx {{beta:4}}\,\text{kg/m}^2$$
 
   The drag deceleration is the dynamic pressure, in pascals, over $\beta$, and dividing by 9.81 puts it in $g$:
 
-  $$a_{\text{drag}} = \frac{q}{\beta} = \frac{ {{q}}{,}000 }{ {{beta:6}} } = {{a:4}}\,\text{m/s}^2 = {{ag:3}}\,g$$
+  $$a_{\text{drag}} = \frac{q}{\beta} = \frac{ {{q}}{,}000 }{ {{beta:4}} } \approx {{a:3}}\,\text{m/s}^2 \approx {{ag:3}}\,g$$
 ```
 
 ```problem
@@ -445,11 +445,11 @@ hints:
 solution: |
   We want the air density at which the terminal velocity is ${{vs}}\,\text{m/s}$. From $\tfrac12\rho v_t^2 = \beta g$,
 
-  $$\rho = \frac{2\beta g}{v_t^2} = \frac{2 \times {{beta}} \times 9.81}{ {{vs}}^2 } = {{rho:5}}\,\text{kg/m}^3$$
+  $$\rho = \frac{2\beta g}{v_t^2} = \frac{2 \times {{beta}} \times 9.81}{ {{vs}}^2 } = {{rho}}\,\text{kg/m}^3$$
 
   Now find the altitude where the air is that dense. Divide $\rho = \rho_0 e^{-h/H}$ by $\rho_0$, take the logarithm, and solve for $h$:
 
-  $$h = H \ln\frac{\rho_0}{\rho} = {{H}} \times \ln\frac{1.225}{ {{rho:5}} } = {{h:3}}\,\text{km}$$
+  $$h = H \ln\frac{\rho_0}{\rho} = {{H}} \times \ln\frac{1.225}{ {{rho}} } \approx {{h:3}}\,\text{km}$$
 
   Above this altitude the air is too thin to hold the stage below the speed of sound. So a returning booster stays supersonic until it's deep in the lower atmosphere, and its grid fins have to work on both sides of Mach 1.
 ```

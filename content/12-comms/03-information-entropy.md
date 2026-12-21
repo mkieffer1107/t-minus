@@ -27,7 +27,7 @@ notes: "Framed by the game of twenty questions. Connect to thermodynamic entropy
 
 In the game of twenty questions one player thinks of something, and the other has twenty yes-or-no questions to find out what it is. A good opening is "is it bigger than a breadbox?" Either answer is about as likely as the other, so whichever comes back, roughly half of the possibilities are gone. A bad opening is "is it Abraham Lincoln?" The answer is nearly always "no", and a "no" you could have predicted tells you almost nothing. An answer is worth more the less you could have guessed it, and if each one halves what's left, twenty of them can single out one thing among $2^{20} \approx 1{,}000{,}000$.
 
-Made exact, that observation is the foundation of every data link. A probe at the edge of the solar system may send only of the order of a hundred bits per second, and every one of those bits spent telling the ground something it already knew is wasted.
+Made exact, that observation is the foundation of every data link. A probe at the edge of the solar system may send only a hundred or two bits per second, and every one of those bits spent telling the ground something it already knew is wasted.
 
 ## Information as surprise
 
@@ -72,7 +72,7 @@ hint: The information is $I = -\log_2 p$. If your calculator only has $\ln$, use
 solution: |
   The information is the surprise, minus the base-2 logarithm of the probability:
 
-  $$I = -\log_2({{p}}) = {{I:4}}\,\text{bits}$$
+  $$I = -\log_2({{p}}) = {{I}}\,\text{bits}$$
 
   As a check on the scale, a probability of 0.5 would give exactly 1 bit, and every halving of the probability below that adds one more.
 ```
@@ -142,7 +142,7 @@ abs: 0.005
 solution: |
   There are two outcomes, with probabilities ${{p}}$ and $1 - {{p}}$, and each contributes its probability times its surprise:
 
-  $$H = -{{p}}\log_2({{p}}) - (1-{{p}})\log_2(1-{{p}}) = {{H:4}}\,\text{bit/symbol}$$
+  $$H = -{{p}}\log_2({{p}}) - (1-{{p}})\log_2(1-{{p}}) = {{H}}\,\text{bit/symbol}$$
 
   The nearer $p$ is to 0 or 1, the more predictable the source and the lower its entropy. At $p = 0.5$ it reaches its largest value, 1 bit.
 ```
@@ -162,6 +162,7 @@ derived:
   h3: -p3 * log2(p3)
   h4: -p4 * log2(p4)
   H: h1 + h2 + h3 + h4
+  Hsum: round(H, 3)
 prompt: |
   A source sends one of four symbols, with probabilities ${{p1}}$, ${{p2}}$, ${{p3}}$ and ${{p4}}$. What is its entropy, in bits per symbol?
 answer: H
@@ -170,7 +171,7 @@ abs: 0.01
 solution: |
   Each symbol contributes its probability times its surprise, $-p\log_2 p$. Adding the four contributions,
 
-  $${{h1:3}} + {{h2:3}} + {{h3:3}} + {{h4:3}} = {{H:4}}\,\text{bit/symbol}$$
+  $${{h1}} + {{h2}} + {{h3}} + {{h4}} = {{Hsum}}\,\text{bit/symbol}$$
 
   To compare, the most four symbols can carry is $\log_2 4 = 2$ bits, and only when all four are equally likely. The more lopsided the probabilities, the further below 2 the entropy comes out.
 ```
@@ -243,9 +244,9 @@ abs: 0.01
 solution: |
   Each symbol spends its codeword's length every time it's sent, and it's sent with its probability, so weight each length by its probability and add:
 
-  $$L = {{p1}}({{l1}}) + {{p2}}({{l2}}) + {{p3}}({{l3}}) + {{p4}}({{l4}}) = {{L:4}}\,\text{bit/symbol}$$
+  $$L = {{p1}}({{l1}}) + {{p2}}({{l2}}) + {{p3}}({{l3}}) + {{p4}}({{l4}}) = {{L}}\,\text{bit/symbol}$$
 
-  The entropy of this source is $H = {{H:4}}$ bits, and no lossless code can average less than that. Against a fixed 2-bit code, this one saves {{save:3}}%.
+  The entropy of this source is $H = {{H}}$ bits, and no lossless code can average less than that. Against a fixed 2-bit code, this one saves {{save}}%.
 ```
 
 ## Huffman's code
@@ -305,7 +306,7 @@ rubric:
 solution: |
   **If you were asked about random bits and text.** Fair, independent coin-toss bits have an entropy of 1 bit per bit. Each one is a full bit of surprise, the most a binary digit can carry, so there's nothing predictable to squeeze out, and no code can average fewer bits. Text is very predictable (after a "q" nearly always comes a "u"), so its entropy per character is far below the number of bits used to store each character, and a compressor recovers the difference.
 
-  **If you were asked about compressing before coding.** In telemetry, compression strips out the redundancy the source naturally has and leaves a stream that's close to maximally surprising. The error-correcting code then adds back a *designed* amount of redundancy, and that's what protects the data against errors in the channel. Do it the other way round and the compressor sees the designed redundancy as just more predictability and squeezes it out, undoing the protection.
+  **If you were asked about compressing before coding.** In telemetry, compression strips out the redundancy the source naturally has and leaves a stream that's close to maximally surprising. The error-correcting code then adds back a *designed* amount of redundancy, and that's what protects the data against errors in the channel. Do it the other way around and the compressor sees the designed redundancy as just more predictability and squeezes it out, undoing the protection.
 ```
 
 ```problem
@@ -329,11 +330,11 @@ hints:
   - The pairs have probabilities $p^2$, $p(1-p)$, $p(1-p)$ and $(1-p)^2$, and the most probable pair gets the shortest codeword.
   - Find the average length per pair, then divide by 2, since each pair is two symbols.
 solution: |
-  The symbols are independent, so their probabilities multiply. The pair $11$ has probability ${{P2:4}}$, each of $10$ and $01$ has ${{P3:4}}$, and $00$ has ${{P4:4}}$. With lengths 1, 2, 3 and 3 in that order, the average per pair is
+  The symbols are independent, so their probabilities multiply. The pair $11$ has probability ${{P2}}$, each of $10$ and $01$ has ${{P3}}$, and $00$ has ${{P4}}$. With lengths 1, 2, 3 and 3 in that order, the average per pair is
 
-  $$L_2 = {{P2:4}}(1) + {{P3:4}}(2) + {{P3:4}}(3) + {{P4:4}}(3) = {{L2:4}}\,\text{bits per pair}$$
+  $$L_2 = {{P2}}(1) + {{P3}}(2) + {{P3}}(3) + {{P4}}(3) = {{L2}}\,\text{bits per pair}$$
 
-  Each pair carries two of the original symbols, so per symbol that's ${{perSym:4}}$ bits. That's down from 1, and closer to the entropy, $H = {{H:4}}$ bits. Longer blocks would come closer still.
+  Each pair carries two of the original symbols, so per symbol that's ${{perSym:3}}$ bits. That's down from 1, and closer to the entropy, $H = {{H:3}}$ bits. Longer blocks would come closer still.
 ```
 
 ## What a telemetry stream costs
@@ -357,7 +358,7 @@ $$H = -0.9\log_2 0.9 - 2(0.04)\log_2 0.04 - 2(0.01)\log_2 0.01 = 0.64\,\text{bit
 
 with 0.14 bits coming from the zeros, 0.37 from the $\pm1$s and 0.13 from the $\pm2$s. Against 16 raw bits that's a ratio of about 25 to 1 in the quiet phases.
 
-The quiet doesn't last. In a violent phase of flight, such as the passage through maximum dynamic pressure (max-q) during ascent, the differences are large and the entropy climbs back up. So the compression ratio changes through the flight, and the telemetry system needs buffers and framing that can carry a variable rate.
+The quiet doesn't last. In a violent phase of flight, such as the passage through maximum dynamic pressure (Max-Q) during ascent, the differences are large and the entropy climbs back up. So the compression ratio changes through the flight, and the telemetry system needs buffers and framing that can carry a variable rate.
 :::
 
 All of this is lossless: the ground gets back exactly the samples that went in. A mission can also choose *lossy* compression, which throws away detail that people or algorithms downstream don't need, as JPEG-style image codecs do. The theory of how many bits a given distortion needs is called rate-distortion theory, and it's beyond this lesson. Either way, the bits that cross the link should be the surprising ones.
@@ -383,13 +384,13 @@ hints:
   - Find the entropy of the difference first. One value has probability $p_0$, and the other four have probability $(1-p_0)/4$ each.
   - Multiply the entropy, in bits per sample, by the number of samples per second.
 solution: |
-  The four nonzero differences share what's left of the probability equally, so each has $q = (1 - {{p0}})/4 = {{q:4}}$. The entropy of the difference is then
+  The four nonzero differences share what's left of the probability equally, so each has $q = (1 - {{p0}})/4 = {{q}}$. The entropy of the difference is then
 
   $$H = -{{p0}}\log_2({{p0}}) - 4\,q\log_2 q = {{H:4}}\,\text{bit/sample}$$
 
   An ideal code averages that many bits per sample, and there are ${{fs}}$ samples every second:
 
-  $$R_{\min} = {{fs}}\times{{H:4}} = {{Rmin:4}}\,\text{bit/s}$$
+  $$R_{\min} = {{fs}}\times{{H:4}} \approx {{Rmin:3}}\,\text{bit/s}$$
 
   The raw 12-bit stream would need ${{raw}}\,\text{bit/s}$, so ideal coding compresses it by about {{ratio:3}} to 1.
 ```

@@ -47,7 +47,7 @@ Here are the kinds that fly, simplest first. The middle column is the [[specific
 | Type | How it works | $I_{sp}$ (vacuum) | Typical thrust | Example uses |
 |---|---|---|---|---|
 | [Cold gas](term:cold-gas-thruster) | stored nitrogen through a valve and nozzle | ≈ 70 s | mN to tens of N | fine pointing, propellant settling |
-| [Monopropellant](term:monopropellant) | hydrazine decomposed on a catalyst | ≈ 220–235 s | 1 N to hundreds of N | satellite RCS, station-keeping |
+| [Monopropellant](term:monopropellant) | hydrazine decomposed on a catalyst | ≈ 200–235 s | 1 N to a few kN | satellite RCS, station-keeping |
 | Bipropellant | hypergolic MMH + N₂O₄ | ≈ 310–330 s | 10 N to several kN | orbit insertion, capsule thrusters |
 | [Hall](term:hall-thruster) | plasma accelerated by crossed E and B fields | ≈ 1,500–2,500 s | 0.05–0.5 N | Starlink, Psyche, GEO satellites |
 | Gridded [ion](term:ion-thruster) | ions accelerated between charged grids | ≈ 3,000–4,000 s | 0.02–0.25 N | Dawn, BepiColombo |
@@ -58,16 +58,16 @@ Start at the top. A cold-gas thruster lets pressurized gas out through a nozzle 
 
 $$\tfrac12 v_e^2 \le c_p T \qquad\Longrightarrow\qquad v_e \le \sqrt{2 c_p T}$$
 
-For nitrogen at 300 K, with $c_p \approx 1{,}040\,\text{J/(kg·K)}$, that's $\sqrt{2 \times 1{,}040 \times 300} \approx 790\,\text{m/s}$, or 80 s of $I_{sp}$. A real thruster can't expand the gas all the way, and gets about 70. So cold gas is a poor performer, but it's clean and simple, and it can deliver tiny pulses that come out the same every time.
+For nitrogen at 300 K, with $c_p \approx 1{,}040\,\text{J/(kg·K)}$, that's $\sqrt{2 \times 1{,}040 \times 300} \approx 790\,\text{m/s}$, or about 80 s of $I_{sp}$. A real thruster can't expand the gas all the way, and gets about 70. So cold gas is a poor performer, but it's clean and simple, and it can deliver tiny pulses that come out the same every time.
 
-The first jump is chemistry. Decompose hydrazine or burn two propellants together and the gas is thousands of degrees hot instead of 300 K, which raises the $I_{sp}$ by a factor of three or four. The second jump, another factor of ten, doesn't come from chemistry at all. An electric thruster takes its energy from the spacecraft's solar panels, and the propellant is there only as mass to be thrown.
+The first jump is chemistry. Decompose hydrazine or burn two propellants together and the gas is at 1,000 to 3,500 K instead of 300 K, which raises the $I_{sp}$ by a factor of three to five. The second jump, another factor of five to ten, doesn't come from chemistry at all. An electric thruster takes its energy from the spacecraft's solar panels, and the propellant is there only as mass to be thrown.
 
 :::think
 A nitrogen cold-gas thruster gets $I_{sp} \approx 70\,\text{s}$ and a hydrazine thruster about 230 s. The hydrazine system is hardly more complicated: it has one tank and one valve, the same as the cold-gas system. Why would anyone still fly cold gas?
 
 ---
 
-Because $I_{sp}$ isn't the only thing you care about. Nitrogen is inert and non-toxic. It can't explode, it doesn't leave combustion products on the optics, and there's nothing hot in the thruster to fail.
+Because $I_{sp}$ isn't the only thing you care about. Nitrogen is inert and non-toxic. It can't explode, it doesn't leave a residue on the optics, and there's nothing hot in the thruster to fail.
 
 And think about how much the better $I_{sp}$ would save. If the job is fine pointing, or a few meters per second of maneuvering, the total impulse is small, so the whole propellant load is small, and cutting a small load to a third saves very little. Simple and safe matter more. It's the same reason many launch-vehicle upper stages use cold-gas thrusters for attitude control and for settling their propellant.
 :::
@@ -78,7 +78,7 @@ level: 2
 params:
   m0: {range: [500, 3000], step: 100}
   dv: {range: [300, 2000], step: 100}
-  isp: {range: [1500, 3000], step: 100}
+  isp: {range: [1500, 2500], step: 100}
   ichem: 225
 derived:
   mpe: m0 * (1 - exp(-dv / (isp * g0)))
@@ -94,7 +94,7 @@ solution: |
   - Hydrazine, $v_e = {{ichem}} \times 9.807$: $m_p = {{mpc:.1f}}\,\text{kg}$
   - Hall thruster, $v_e = {{isp}} \times 9.807$: $m_p = {{mpe:.1f}}\,\text{kg}$
 
-  The saving is ${{mpc:.1f}} - {{mpe:.1f}} = {{saved:.1f}}\,\text{kg}$. That's mass the satellite can give to payload instead, or to extra years of life.
+  The saving is ${{mpc:.1f}} - {{mpe:.1f}} \approx {{saved:.0f}}\,\text{kg}$. That's mass the satellite can give to payload instead, or to extra years of life.
 ```
 
 ## Accelerating ions
@@ -118,16 +118,16 @@ Dawn's NSTAR thrusters accelerated singly charged xenon ions ($m = 131.3\,\text{
 
 ---
 
-A singly charged ion carries one elementary charge, $q = 1.602\times10^{-19}\,\text{C}$. Put the numbers into $v = \sqrt{2qV/m}$:
+A singly charged ion carries one elementary charge, $q = e = 1.602\times10^{-19}\,\text{C}$. Put the numbers into $v = \sqrt{2qV/m}$:
 
-$$v = \sqrt{\frac{2 \times 1.602\times10^{-19} \times 1100}{2.18\times10^{-25}}} = \sqrt{1.62\times10^{9}} \approx 40\,\text{km/s}$$
+$$v = \sqrt{\frac{2 \times 1.602\times10^{-19} \times 1{,}100}{2.18\times10^{-25}}} = \sqrt{1.62\times10^{9}} \approx 4.0\times10^4\,\text{m/s} = 40\,\text{km/s}$$
 
 Dividing by $g_0$ turns that into a specific impulse, $I_{sp} = v/g_0 \approx 4{,}100\,\text{s}$.
 
-That's well above the delivered $I_{sp}$ of about 3,100 s, which is $v_e \approx 30\,\text{km/s}$. Our formula gives the speed of one ion, and $v_e$ is an average over everything that leaves the thruster. Not all of the xenon gets ionized, and the neutral atoms that drift out through the grid holes carry mass away with almost no momentum, which drags the average down. The beam also spreads a little, so some of each ion's momentum points sideways, and some of the ions are doubly charged. Losses of this size are typical. A real thruster delivers roughly 70 to 80% of the ideal ion speed as effective exhaust velocity.
+That's well above the delivered $I_{sp}$ of about 3,100 s, which is $v_e \approx 30\,\text{km/s}$. Our formula gives the speed of one ion, and $v_e$ is an average over everything that leaves the thruster. Not all of the xenon gets ionized, and the neutral atoms that drift out through the grid holes carry mass away with almost no momentum, which drags the average down. The beam also spreads a little, so some of each ion's momentum points sideways. Losses of this size are typical. A real thruster delivers roughly 70 to 80% of the ideal ion speed as effective exhaust velocity.
 :::
 
-The other common electric thruster is the [[hall-thruster]]. It accelerates ions through a potential difference in much the same way, but it has no grids. Instead, a radial magnetic field traps electrons in a current that circulates around the channel, and that one current does both jobs: it ionizes the gas, and it sets up the electric field that accelerates the ions. With no grids there are none to erode. A Hall thruster typically runs at a few hundred volts, so its exhaust is slower than a gridded engine's, and its thrust per kilowatt is higher, for a reason we'll get to in the next section. SpaceX's Starlink satellites use Hall thrusters that ran first on krypton and in the later ones on argon. Both gases are far cheaper than xenon, and what they cost is a lighter ion.
+The other common electric thruster is the [[hall-thruster]]. It accelerates ions through a potential difference in much the same way, but it has no grids. Instead, a radial magnetic field traps electrons in a current that circulates around the channel, and that one current does both jobs: it ionizes the gas, and it sets up the electric field that accelerates the ions. With no grids there are none to erode. A Hall thruster typically runs at a few hundred volts, so its exhaust is slower than a gridded engine's, and its thrust per kilowatt is higher, for a reason we'll get to in the next section. SpaceX's Starlink satellites use Hall thrusters that ran first on krypton and in the later ones on argon. Both gases are far cheaper than xenon. The price is a lighter ion, which comes out faster and so gives less thrust per kilowatt.
 
 ```problem
 id: ion-exhaust-velocity
@@ -151,11 +151,11 @@ prompts:
     An electric thruster accelerates {{gas}} ions ($m = {{A}}\,\text{u}$, charge $+e$) through a potential difference of ${{V}}\,\text{V}$. What is the ideal exhaust speed, in km/s?
 answer: vk
 unit: km/s
-hint: $1\,\text{u} = 1.661\times10^{-27}\,\text{kg}$ and $e = 1.602\times10^{-19}\,\text{C}$.
+hint: $1\,\text{u} = 1.6605\times10^{-27}\,\text{kg}$ and $e = 1.602\times10^{-19}\,\text{C}$.
 solution: |
-  First we need the ion's mass in kilograms, $m = {{A}} \times 1.661\times10^{-27} = {{m:e3}}\,\text{kg}$. The field does work $qV$ on the ion and all of it becomes kinetic energy, $qV = \tfrac12 m v^2$, so
+  First we need the ion's mass in kilograms, $m = {{A}} \times 1.6605\times10^{-27} \approx {{m:e3}}\,\text{kg}$. It carries a single charge, so $q = e$. The field does work $qV$ on the ion and all of it becomes kinetic energy, $qV = \tfrac12 m v^2$, so
 
-  $$v = \sqrt{\frac{2qV}{m}} = \sqrt{\frac{2 \times 1.602\times10^{-19} \times {{V}} }{ {{m:e3}} }} = {{vk:3}}\,\text{km/s}$$
+  $$v = \sqrt{\frac{2qV}{m}} = \sqrt{\frac{2 \times 1.602\times10^{-19} \times {{V}} }{ {{m:e3}} }} = {{v:3}}\,\text{m/s} = {{vk:3}}\,\text{km/s}$$
 
   That's the ideal speed of the ions in the beam. The effective exhaust velocity the thruster actually delivers is lower.
 ```
@@ -181,18 +181,18 @@ A chemical rocket carries its energy in its propellant, so the propellant itself
 
 What's short is power. Every watt that ends up in the exhaust has to come off a solar panel first, and a spacecraft has only so many square meters of panel. Propulsion of this kind is called [[power-limited-propulsion]], and the question to ask about it is how much thrust a watt will buy.
 
-Two things leave the thruster with the exhaust every second, and we want to compare them. One is momentum. If $\dot m$ kilograms go out each second at speed $v_e$, they carry off $\dot m\,v_e$ of momentum each second, and that's the [[thrust]], $F = \dot m\,v_e$. The other is kinetic energy. The same $\dot m$ kilograms carry off $\tfrac12 \dot m\,v_e^2$ joules each second, and joules per second are watts, so this is the power in the jet, $P_{jet} = \tfrac12 \dot m\,v_e^2$.
+Two things leave the thruster with the exhaust every second, and we want to compare them. One is momentum. If $\dot m$ kilograms go out each second at speed $v_e$, they carry off $\dot m\,v_e$ of momentum each second, and that's the [[thrust]], $F = \dot m\,v_e$. The other is kinetic energy. The same $\dot m$ kilograms carry off $\tfrac12 \dot m\,v_e^2$ joules each second, and joules per second are watts, so this is the power in the jet, $P_\text{jet} = \tfrac12 \dot m\,v_e^2$.
 
 :::think
-The exhaust carries off kinetic energy at the rate $P_{jet} = \tfrac12 \dot m\,v_e^2$, and the thrust is $F = \dot m\,v_e$. Get rid of $\dot m$ between the two, to find the thrust that a given jet power can produce. Then write $P_{jet} = \eta P$, where $P$ is the electrical power going into the thruster and $\eta$ its efficiency.
+The exhaust carries off kinetic energy at the rate $P_\text{jet} = \tfrac12 \dot m\,v_e^2$, and the thrust is $F = \dot m\,v_e$. Get rid of $\dot m$ between the two, to find the thrust that a given jet power can produce. Then write $P_\text{jet} = \eta P$, where $P$ is the electrical power going into the thruster and $\eta$ its efficiency.
 
 ---
 
 The thrust equation gives the mass flow, $\dot m = F/v_e$. Put that into the power:
 
-$$P_{jet} = \tfrac12 \frac{F}{v_e} v_e^2 = \tfrac12 F v_e$$
+$$P_\text{jet} = \tfrac12 \frac{F}{v_e} v_e^2 = \tfrac12 F v_e$$
 
-Now set $P_{jet} = \eta P$ and solve for the thrust. Multiply by 2 and divide by $v_e$:
+Now set $P_\text{jet} = \eta P$ and solve for the thrust. Multiply by 2 and divide by $v_e$:
 
 $$\tfrac12 F v_e = \eta P \qquad\Longrightarrow\qquad F = \frac{2\eta P}{v_e}$$
 
@@ -201,19 +201,19 @@ So at a fixed power the thrust goes as one over the exhaust velocity. Double the
 It's worth seeing why without the algebra. Momentum goes as $v$ and kinetic energy goes as $v^2$. Throw a kilogram out twice as fast and it gives you twice the push, but it costs four times the energy, so each newton has become twice as expensive in watts.
 :::
 
-So Dawn's 90 mN came with its fast exhaust, and the only way to more thrust at that $v_e$ would have been more panels.
+So Dawn's 90 mN came with its fast exhaust, and the only way to more thrust at that $v_e$ would have been more power.
 
 :::key[Thrust from power]
 $$F = \frac{2\eta P}{v_e}, \qquad \frac{F}{P} = \frac{2\eta}{v_e}$$
 
-This is the [[thrust-to-power]] ratio. With $\eta \approx 0.5$ to $0.65$ it is about 50 to 65 mN/kW at 2,000 s and 35 to 45 mN/kW at 3,000 s.
+This is the [[thrust-to-power]]. With $\eta \approx 0.5$ to $0.65$ it is about 50 to 65 mN/kW at 2,000 s and 35 to 45 mN/kW at 3,000 s.
 :::
 
-Let's try it on Dawn. The thruster took $P \approx 2.5\,\text{kW}$ at full power, and with $\eta \approx 0.6$ and $v_e \approx 30.4\,\text{km/s}$ the formula gives
+Let's try it on Dawn. The thruster took $P \approx 2.3\,\text{kW}$ at full power, and with $\eta \approx 0.6$ and $v_e \approx 30.4\,\text{km/s}$ the formula gives
 
-$$F \approx \frac{2 \times 0.6 \times 2500}{30{,}400} \approx 0.10\,\text{N}$$
+$$F \approx \frac{2 \times 0.6 \times 2{,}300}{30{,}400} \approx 0.09\,\text{N}$$
 
-The measured maximum was about 90 mN, so we're close. We can also run it backward. A thruster on a Starlink V2 Mini satellite gives, by SpaceX's published figures, about 170 mN at 2,500 s from 4.2 kW. Solving the same equation for the efficiency, $\eta = F v_e / 2P$, and using $v_e = 2{,}500 \times 9.807 \approx 24.5\,\text{km/s}$, we get $\eta \approx 0.5$.
+The measured maximum was about 90 mN, just what the formula gives. We can also run it backward. A thruster on a Starlink V2 Mini satellite gives, by SpaceX's published figures, about 170 mN at 2,500 s from 4.2 kW. Solving the same equation for the efficiency, $\eta = F v_e / 2P$, and using $v_e = 2{,}500 \times 9.807 \approx 24{,}500\,\text{m/s}$, we get $\eta \approx 0.5$.
 
 ```problem
 id: thrust-from-power
@@ -234,22 +234,22 @@ prompts:
 answer: FmN
 unit: mN
 solution: |
-  The formula wants the exhaust velocity, so first turn the specific impulse into one: $v_e = I_{sp} g_0 = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}$.
+  The formula wants the exhaust velocity, so first turn the specific impulse into one: $v_e = I_{sp} g_0 = {{isp}} \times 9.8067 = {{ve:5}}\,\text{m/s}$.
 
   Then, with the power in watts,
 
-  $$F = \frac{2\eta P}{v_e} = \frac{2 \times {{eta}} \times {{P}}\times10^3}{ {{ve:4}} } = {{F:3}}\,\text{N} = {{FmN:3}}\,\text{mN}$$
+  $$F = \frac{2\eta P}{v_e} = \frac{2 \times {{eta}} \times {{P}}\times10^3}{ {{ve:5}} } = {{F:3}}\,\text{N} = {{FmN:3}}\,\text{mN}$$
 ```
 
 ## The best exhaust velocity
 
 If a higher $I_{sp}$ saves propellant, why not keep raising it? Suppose we need a certain thrust and won't let it fall. Then $F = 2\eta P/v_e$ says a higher $v_e$ needs more power, and power has mass. It's in the solar panels, in the electronics that condition the power, and in the radiators that get rid of the waste heat, and the vehicle has to carry all of it.
 
-Let's count both masses. Say the power system weighs $\alpha$ kilograms for every watt it delivers. That's its specific mass, which is the [[specific-power|specific power]] in W/kg turned upside down. And say the mission needs a thrust $F$ kept up for a time $t$.
+Let's count both masses. Say the power system weighs $\alpha$ kilograms for every watt it delivers. That's its specific mass, which is the [[specific-power|specific power]] in W/kg turned upside down (the systems lessons use $\alpha$ for the specific power itself; here it is the inverse). And say the mission needs a thrust $F$ kept up for a time $t$.
 
 The propellant first. The thruster uses $\dot m = F/v_e$ kilograms each second, so over the time $t$ it uses $F t/v_e$. The power system next. The electrical power needed is $P = F v_e/(2\eta)$, which is the thrust equation solved for $P$, so the power system weighs $\alpha P = \alpha F v_e/(2\eta)$. Together,
 
-$$m_\text{prop} + m_\text{power} = \frac{F t}{v_e} + \frac{\alpha F v_e}{2\eta}$$
+$$m_p + m_\text{power} = \frac{F t}{v_e} + \frac{\alpha F v_e}{2\eta}$$
 
 Look at how each term depends on $v_e$. The first falls as $v_e$ goes up and the second rises, so somewhere in between the sum has a minimum. To find it, differentiate with respect to $v_e$ and set the result to zero. The derivative of $1/v_e$ is $-1/v_e^2$, and the second term is just proportional to $v_e$:
 
@@ -263,9 +263,9 @@ Two checks before we use it. Put $v_e^*$ back into the two masses and they come 
 
 Now some numbers. Take a year of thrusting, $t = 3.2\times10^7\,\text{s}$, a power system of $20\,\text{kg/kW}$ (so $\alpha = 0.02\,\text{kg/W}$), and $\eta = 0.6$:
 
-$$v_e^* = \sqrt{\frac{2 \times 0.6 \times 3.2\times10^7}{0.02}} \approx 44\,\text{km/s}$$
+$$v_e^* = \sqrt{\frac{2 \times 0.6 \times 3.2\times10^7}{0.02}} \approx 4.4\times10^4\,\text{m/s} = 44\,\text{km/s}$$
 
-That's an $I_{sp}$ of about 4,500 s, which is gridded-ion-engine territory. The formula also says which way things move. A long mission (large $t$) or a light power system (small $\alpha$) pushes the best $I_{sp}$ up, and a shorter mission pulls it down, toward Hall thrusters and away from gridded ion engines.
+That's an $I_{sp}$ of about 4,500 s, just past the top of gridded-ion-engine territory. The formula also says which way things move. A long mission (large $t$) or a light power system (small $\alpha$) pushes the best $I_{sp}$ up, and a shorter mission pulls it down, toward Hall thrusters and away from gridded ion engines.
 
 :::note
 I've used the simplest version of this argument. It assumes the propellant is a small fraction of the vehicle, and that the thrust and the burn time are fixed in advance. Real mission design also weighs the trip time against everything else. But the conclusion survives all of that: each mission has a best $I_{sp}$, and a higher one isn't always better.
@@ -327,7 +327,7 @@ From the thruster's side, a force along the velocity does work at the rate force
 
 $$a\,v\,dt = -v\,dv \qquad\Longrightarrow\qquad a\,dt = -dv$$
 
-Every meter per second of thrust we apply takes a meter per second *off* the orbital speed. Add it up over the whole spiral:
+Every meter per second of $\Delta v$ we apply takes a meter per second *off* the orbital speed. Add it up over the whole spiral:
 
 $$\Delta v = \int a\,dt = v_1 - v_2$$
 
@@ -338,9 +338,9 @@ Now try it on a real transfer, from a 400 km orbit, where the circular speed is 
 
 So the spiral is the more expensive route in $\Delta v$, and $dE = a\,v\,dt$ shows why. The energy a push adds is proportional to the speed the spacecraft has when it gets the push. The Hohmann transfer does its largest burn down low where the spacecraft is fast, while the spiral spends much of its thrust high in the gravity well, where the spacecraft is slow and each meter per second changes the orbit's energy less.
 
-It still wins on propellant, and by a lot, because what the rocket equation cares about is $\Delta v/v_e$, and the spiral has ten times the exhaust velocity to set against its 20% more $\Delta v$. Many communication satellites that carry only electric propulsion now raise themselves to geostationary orbit this way, and accept a transfer that takes several months. The drawing shows the two routes at their true scale.
+It still wins on propellant, and by a lot, because what the rocket equation cares about is $\Delta v/v_e$, and the spiral has five to ten times the exhaust velocity to set against its 20% more $\Delta v$. Many communication satellites that carry only electric propulsion now raise themselves to geostationary orbit this way, and accept a transfer that takes several months. The drawing shows the two routes at their true scale.
 
-::figure[From a 400 km orbit to geostationary orbit. The Hohmann transfer spends its $\Delta v$ in two short burns at the ends of half an ellipse. The low-thrust spiral spends about 20% more, a little at a time, but with ten times the exhaust velocity it uses far less propellant.]{src="figures/electric-propulsion-spiral.svg" alt="Two ways from a 400 km orbit to geostationary orbit, drawn to scale around the Earth. Left: a Hohmann transfer, half an ellipse with one short burn at each end, 2.4 and 1.5 km/s, about 3.9 km/s in all. Right: a low-thrust spiral, the thruster pushing along the velocity the whole way, costing about 4.6 km/s; five turns are drawn where a real spiral makes hundreds."}
+::figure[From a 400 km orbit to geostationary orbit. The Hohmann transfer spends its $\Delta v$ in two short burns at the ends of half an ellipse. The low-thrust spiral spends about 20% more, a little at a time, but with five to ten times the exhaust velocity it uses far less propellant.]{src="figures/electric-propulsion-spiral.svg" alt="Two ways from a 400 km orbit to geostationary orbit, drawn to scale around the Earth. Left: a Hohmann transfer, half an ellipse with one short burn at each end, 2.4 and 1.5 km/s, about 3.9 km/s in all. Right: a low-thrust spiral, the thruster pushing along the velocity the whole way, costing about 4.6 km/s; five turns are drawn where a real spiral makes a thousand or more."}
 
 ```problem
 id: burn-duration
@@ -365,13 +365,13 @@ hints:
 solution: |
   The thruster runs until it has used the propellant the maneuver needs, so we find that mass and divide it by the rate at which it's used.
 
-  The exhaust velocity is $v_e = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}$. The rocket equation, $\Delta v = v_e \ln(m_0/m_f)$, gives the final mass as $m_f = m_0 e^{-\Delta v/v_e}$, and the propellant is the difference between the two:
+  The exhaust velocity is $v_e = {{isp}} \times 9.8067 = {{ve:5}}\,\text{m/s}$. The rocket equation, $\Delta v = v_e \ln(m_0/m_f)$, gives the final mass as $m_f = m_0 e^{-\Delta v/v_e}$, and the propellant is the difference between the two:
 
-  $$m_p = m_0\left(1 - e^{-\Delta v/v_e}\right) = {{m0}}\left(1 - e^{- {{dv}} / {{ve:4}} }\right) = {{mp:3}}\,\text{kg}$$
+  $$m_p = m_0\left(1 - e^{-\Delta v/v_e}\right) = {{m0}}\left(1 - e^{- {{dv}} / {{ve:5}} }\right) \approx {{mp:4}}\,\text{kg}$$
 
   The thrust is constant, so the mass flow is too, $\dot m = F/v_e$, and the burn time is the propellant divided by it:
 
-  $$t = \frac{m_p}{\dot m} = \frac{m_p v_e}{F} = \frac{ {{mp:3}} \times {{ve:4}} }{ {{FmN}}\times10^{-3} } = {{t:3}}\,\text{s} \approx {{d:3}}\,\text{days}$$
+  $$t = \frac{m_p}{\dot m} = \frac{m_p v_e}{F} = \frac{ {{mp:4}} \times {{ve:5}} }{ {{FmN}}\times10^{-3} } \approx {{t:3}}\,\text{s} \approx {{d:3}}\,\text{days}$$
 ```
 
 ```problem
@@ -385,16 +385,16 @@ derived:
   v2: sqrt(mu_earth / ((6371 + h2) * 1000))
   dv: (v1 - v2) / 1000
 prompt: |
-  A satellite spirals out under low continuous thrust from a circular orbit at ${{h1}}\,\text{km}$ to a circular orbit at ${{h2}}\,\text{km}$. Estimate the $\Delta v$, in km/s. (Earth: $\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, $R = 6371\,\text{km}$.)
+  A satellite spirals out under low continuous thrust from a circular orbit at ${{h1}}\,\text{km}$ to a circular orbit at ${{h2}}\,\text{km}$. Estimate the $\Delta v$, in km/s. (Earth: $\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, $R = 6{,}371\,\text{km}$.)
 answer: dv
 unit: km/s
 hint: For a slow spiral the $\Delta v$ is the difference between the two circular-orbit speeds.
 solution: |
   A slow spiral costs the difference between the two circular speeds, so we need those. The circular speed at radius $r$ is $v = \sqrt{\mu/r}$, with $r$ measured from the Earth's center:
 
-  $$v_1 = \sqrt{\frac{3.986\times10^{14}}{({{h1}} + 6371)\times10^3}} = {{v1:4}}\,\text{m/s}, \qquad v_2 = {{v2:4}}\,\text{m/s}$$
+  $$v_1 = \sqrt{\frac{3.986\times10^{14}}{({{h1}} + 6{,}371)\times10^3}} = {{v1:4}}\,\text{m/s}, \qquad v_2 = {{v2:4}}\,\text{m/s}$$
 
-  $$\Delta v \approx v_1 - v_2 = {{dv:3}}\,\text{km/s}$$
+  $$\Delta v \approx v_1 - v_2 \approx {{dv:3}}\,\text{km/s}$$
 
   A Hohmann transfer between the same two orbits would cost somewhat less $\Delta v$, but it needs a high thrust for its short burns.
 ```
@@ -407,7 +407,7 @@ prompts:
   - |
     A friend proposes launching a satellite from the ground with ion engines, "because they are ten times more efficient". In three or four sentences, explain with numbers why this can't work.
   - |
-    Electric thrusters have ten times the $I_{sp}$ of chemical engines. Why are they used only in space, and only for long missions? Answer in three or four sentences, with an estimate.
+    Electric thrusters have five to ten times the $I_{sp}$ of chemical engines. Why are they used only in space, and only for long missions? Answer in three or four sentences, with an estimate.
 rubric:
   - Thrust is tiny compared with weight (tens to hundreds of mN against kN to MN of weight); the thrust-to-weight ratio is around $10^{-5}$
   - The underlying cause is power; $F = 2\eta P/v_e$, so a high $v_e$ at a realistic power means a low thrust

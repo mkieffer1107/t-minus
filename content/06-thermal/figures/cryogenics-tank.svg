@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410">
-  <title>Cross-section of an insulated cryogenic tank. Liquid fills the lower part and vapor the ullage space above it. The wall is wrapped in a blanket of many thin layers. Heat-leak arrows point inward through the blanket, down two support struts and along the feed line at the bottom. A vent valve at the top releases boil-off vapor.</title>
+  <title>Cross-section of an insulated cryogenic tank. Liquid fills the lower part and vapor the ullage space above it. The wall is wrapped in a blanket of many thin layers. Heat-leak arrows point inward through the blanket, along two support struts and the feed line at the bottom. A vent valve at the top releases boil-off vapor.</title>
   <defs>
     <marker id="ah-cry-tank" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="ah-cry-tank-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
@@ -49,7 +49,7 @@
   </g>
   <text x="40" y="160" class="t1">through the</text>
   <text x="40" y="175" class="t1">blanket</text>
-  <text x="40" y="330" class="t1">down the</text>
+  <text x="40" y="330" class="t1">along the</text>
   <text x="40" y="345" class="t1">supports</text>
   <text x="220" y="404" class="t1">and along pipes and wires</text>
 

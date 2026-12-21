@@ -48,7 +48,7 @@ Now raise the gate above the source. The gate, the oxide and the silicon under i
 
 Two things follow from building a transistor this way. The first is that the gate is one plate of a capacitor, insulated from everything else. Charging it takes a pulse of current, and after that it draws nothing. So a pin can hold a power MOSFET on indefinitely without supplying any current, which is exactly what the BJT couldn't offer.
 
-The second is that a MOSFET that's fully on is a resistor, the [[on-resistance]] $R_{DS(on)}$. A saturated BJT drops a more or less fixed voltage, its $V_{CE(sat)}$, whatever current goes through it. The MOSFET drops $I\,R_{DS(on)}$, and if the resistance is a few hundredths of an ohm that's a few millivolts.
+The second is that a MOSFET that's fully on is a resistor, the [[on-resistance]] $R_{DS(on)}$. A saturated BJT drops a more or less fixed voltage, its $V_{CE(sat)}$, whatever current goes through it. The MOSFET drops $I\,R_{DS(on)}$, and for our half ampere through a few hundredths of an ohm that's only 10 or 20 millivolts.
 
 ## How the gate sets the resistance
 
@@ -60,7 +60,12 @@ The gate and the channel are the two plates of a capacitor, with a capacitance $
 
 Now put a small voltage $V_{DS}$ between drain and source, across a channel of length $L$ from source to drain and width $W$. The field along the channel is $V_{DS}/L$, and the electrons drift at a speed proportional to it, $\mu V_{DS}/L$, where $\mu$ is their mobility. The current is the charge that passes a line drawn across the channel each second. That's the charge sitting on each unit of length, $W C_{ox}(V_{GS} - V_{th})$, times the speed it's moving at:
 
-$$I_D = W C_{ox}(V_{GS} - V_{th}) \times \mu\,\frac{V_{DS}}{L} = \mu C_{ox}\,\frac{W}{L}\,(V_{GS} - V_{th})\,V_{DS}$$
+$$
+\begin{aligned}
+I_D &= W C_{ox}(V_{GS} - V_{th}) \times \mu\,\frac{V_{DS}}{L} \\
+&= \mu C_{ox}\,\frac{W}{L}\,(V_{GS} - V_{th})\,V_{DS}
+\end{aligned}
+$$
 
 Look at how $V_{DS}$ comes in. The current is proportional to it, and something whose current is proportional to the voltage across it is a resistor, with resistance $V_{DS}/I_D$. Gather the constants of the device into one number, $k = \mu C_{ox} W/L$, which comes out in amperes per volt squared, and we have the standard square-law model, the one the simulator uses:
 
@@ -107,6 +112,7 @@ params:
   vgs: {choice: [3.3, 5, 10]}
 derived:
   ron: 1 / (k * (vgs - vth)) * 1000
+  ron_ohm: ron / 1000
 prompt: |
   A MOSFET follows the square-law model with $V_{th} = {{vth}}\,\text{V}$ and $k = {{k}}\,\text{A/V}^2$. It's fully on, with $V_{GS} = {{vgs}}\,\text{V}$ and a small $V_{DS}$. What is its on-resistance in milliohms?
 answer: ron
@@ -115,7 +121,7 @@ hint: In the resistive region the channel's conductance is $k(V_{GS} - V_{th})$,
 solution: |
   Only the overdrive counts, the part of the gate voltage above threshold, and the resistance is one over $k$ times it:
 
-  $$R_{on} = \frac{1}{k(V_{GS} - V_{th})} = \frac{1}{ {{k}} \times ({{vgs}} - {{vth}}) } = {{ron:3}}\,\text{m}\Omega$$
+  $$R_{on} = \frac{1}{k(V_{GS} - V_{th})} = \frac{1}{ {{k}} \times ({{vgs}} - {{vth}}) } = {{ron_ohm:3}}\,\Omega = {{ron:3}}\,\text{m}\Omega$$
 
   More overdrive gives a lower resistance. That's why a part designed for a 10 V gate is only partly on when a 3.3 V pin drives it.
 ```
@@ -165,13 +171,13 @@ hints:
   - The gate capacitance discharges through the pull-down, so this is an RC circuit with $\tau = RC$.
   - Solve $V_0 e^{-t/\tau} = V_{th}$ for $t$.
 solution: |
-  The gate capacitance can only discharge through the pull-down. That's an RC circuit, and its time constant is $\tau = RC = {{rpd}}\,\text{k}\Omega \times {{cg}}\,\text{nF} = {{tau:3}}\,\mu\text{s}$.
+  The gate capacitance can only discharge through the pull-down. That's an RC circuit, and its time constant is $\tau = RC = {{rpd}}\,\text{k}\Omega \times {{cg}}\,\text{nF} = {{tau}}\,\mu\text{s}$.
 
   The gate voltage decays as $V_0 e^{-t/\tau}$, and we want the time at which it reaches the threshold. Divide by $V_0$, take the logarithm, and turn the fraction over to get rid of the minus sign:
 
   $${{v0}}\,e^{-t/\tau} = {{vth}} \quad\Longrightarrow\quad t = \tau \ln\frac{ {{v0}} }{ {{vth}} } = {{t:3}}\,\mu\text{s}$$
 
-  That's far quicker than any valve can move, but only because the resistor is there. Without it, $\tau$ is set by leakage and could be seconds or hours.
+  That's quicker than most valves can move, but only because the resistor is there. Without it, $\tau$ is set by leakage and could be seconds or hours.
 ```
 
 ```problem
@@ -217,11 +223,11 @@ How hot does the switch get? Take first the time it spends fully on. It's a resi
 
 $$P_\text{cond} = I^2 R_{DS(on)}$$
 
-For the valve's 0.49 A and a real 25 mΩ part, that's the 6 mW we started with. The simulator's 0.28 Ω gives 70 mW. But $R_{DS(on)}$ rises as the silicon warms, by about half from 25 °C to 100 °C and to roughly double by 150 °C, so the hot figure is the one to check.
+For the valve's 0.49 A and a real 25 mΩ part, that's the 6 mW we started with. The simulator's 0.28 Ω gives about 70 mW. But $R_{DS(on)}$ rises as the silicon warms, by about half from 25 °C to 100 °C and to roughly double by 150 °C, so the hot figure is the one to check.
 
 Fully off, the MOSFET carries no current and dissipates nothing. The trouble is in getting from one state to the other. Every time it switches, the MOSFET passes through the middle of its load line, with a good share of the supply voltage across it and a good share of the load current through it at once. It gets through quickly, but it does it thousands of times a second.
 
-How much does one crossing cost? Say the edge lasts a time $t_r$, and the load is a coil. The coil's current can't change during so brief an edge, so the MOSFET carries nearly the full $I$ while the voltage across it ramps between nearly zero and $V$. (Or, on the other kind of edge, the diode holds the voltage at $V$ while the current ramps.) Either way the power $vi$ ramps between 0 and $VI$, and a straight ramp averages half its peak, $\tfrac12 VI$. So one edge costs an energy $\tfrac12 VI\,t_r$.
+How much does one crossing cost? Say the edge lasts a time $t_r$, and the load is a coil. The coil's current can't change during so brief an edge, so the MOSFET carries nearly the full $I$ while the voltage across it ramps between nearly zero and $V$. (For the rest of the edge the diode holds the voltage at $V$ while the MOSFET's current ramps.) Either way the power $vi$ ramps between 0 and $VI$, and a straight ramp averages half its peak, $\tfrac12 VI$. So one edge costs an energy $\tfrac12 VI\,t_r$.
 
 There's one rising and one falling edge in each period, and $f$ periods a second, so the **switching loss** is roughly
 
@@ -236,11 +242,16 @@ The valve takes 0.5 A from 12 V. To save power, once it has pulled in it's held 
 
 Start with conduction, and use the hot resistance, since the datasheet's 40 mΩ is for 25 °C. Allowing a factor of 1.5 for heating, $R_{DS(on)} \approx 1.5 \times 40 = 60\,\text{m}\Omega$, so
 
-$$P_\text{cond} = 0.5^2 \times 0.060 = 15\,\text{mW}$$
+$$P_\text{cond} = (0.5\,\text{A})^2 \times 60\,\text{m}\Omega = 15\,\text{mW}$$
 
 For switching, there are two 100 ns edges in each period, so $t_r + t_f$ is 200 ns:
 
-$$P_\text{sw} \approx \tfrac12 \times 12 \times 0.5 \times 200\,\text{ns} \times 20\,\text{kHz} = 12\,\text{mW}$$
+$$
+\begin{aligned}
+P_\text{sw} &\approx \tfrac12 \times 12\,\text{V} \times 0.5\,\text{A} \times 200\,\text{ns} \times 20\,\text{kHz} \\
+&= 12\,\text{mW}
+\end{aligned}
+$$
 
 The total is about 27 mW. A small surface-mount package can typically shed a few hundred milliwatts on a reasonable area of copper (the datasheet's thermal resistance gives the figure), so this part runs barely warm.
 
@@ -290,7 +301,7 @@ hint: Use $P_\text{sw} \approx \tfrac12 V I (t_r + t_f) f$.
 solution: |
   Each edge costs about $\tfrac12 VI$ for as long as it lasts, and there are two edges of ${{tsw}}\,\text{ns}$ in every period:
 
-  $$P_\text{sw} \approx \tfrac12 \times {{v}} \times {{i}} \times (2 \times {{tsw}}\,\text{ns}) \times {{f}}\,\text{kHz} = {{p:3}}\,\text{mW}$$
+  $$P_\text{sw} \approx \tfrac12 \times {{v}}\,\text{V} \times {{i}}\,\text{A} \times (2 \times {{tsw}}\,\text{ns}) \times {{f}}\,\text{kHz} = {{p:3}}\,\text{mW}$$
 
   Compare it with the conduction loss. At low frequencies conduction dominates, and the switching loss grows in proportion to $f$.
 ```
@@ -312,7 +323,7 @@ Suppose we want the 24 Ω valve coil on 12 V to carry half its full current, 0.2
 
 Held half on, the coil takes $0.25 \times 24 = 6\,\text{V}$ of the 12, so the MOSFET is left holding the other 6 V while it passes 0.25 A. It dissipates $P = 6 \times 0.25 = 1.5\,\text{W}$. That's the middle of the load line, the worst place to be.
 
-With PWM, the coil's inductance keeps the current near 0.25 A all the time. While the MOSFET is on it drops $0.25 \times 0.05 = 12.5\,\text{mV}$, and it's on half the time, so $P \approx 0.5 \times 0.25^2 \times 0.05 = 1.6\,\text{mW}$. While it's off it carries nothing, because the diode has the current. The same average current costs about a thousand times less heat.
+With PWM, the coil's inductance keeps the current near 0.25 A all the time. While the MOSFET is on it drops $0.25\,\text{A} \times 0.05\,\Omega = 12.5\,\text{mV}$, and it's on half the time, so $P \approx 0.5 \times (0.25\,\text{A})^2 \times 0.05\,\Omega = 1.6\,\text{mW}$. While it's off it carries nothing, because the diode has the current. The same average current costs about a thousand times less heat.
 :::
 
 ```problem
@@ -325,17 +336,17 @@ params:
 derived:
   iavg: d * v / r
 prompt: |
-  A motor winding of ${{r}}\,\Omega$, with significant inductance, is driven from ${{v}}\,\text{V}$ by a low-side MOSFET switched at a few kHz with duty cycle ${{d}}$. Ignoring the diode drop and $R_{DS(on)}$, what is the average motor current?
+  A motor that's held still is just its winding, here ${{r}}\,\Omega$ with a significant inductance. It's driven from ${{v}}\,\text{V}$ by a low-side MOSFET switched at a few kHz with duty cycle ${{d}}$. Ignoring the diode drop and $R_{DS(on)}$, what is the average motor current?
 answer: iavg
 unit: A
 hints:
   - The inductance smooths the current, so it settles at the average voltage divided by the resistance.
 solution: |
-  The winding has the supply across it for a fraction $D$ of the time and about nothing for the rest, so the average voltage across it is $D V = {{d}} \times {{v}} $ V. The inductance takes none of that on average, so all of it drives current through the resistance:
+  The winding has the supply across it for a fraction $D$ of the time and about nothing for the rest, so the average voltage across it is $D V = {{d}} \times {{v}}\,\text{V}$. The inductance takes none of that on average, so all of it drives current through the resistance:
 
   $$\bar I = \frac{D V}{R} = \frac{ {{d}} \times {{v}} }{ {{r}} } = {{iavg:3}}\,\text{A}$$
 
-  In practice it comes out a little lower. During the off-time the freewheeling current loses a diode drop, and while the MOSFET is on its resistance takes a share.
+  In practice it comes out a little lower. During the off-time the current loses a diode drop on its way around, and while the MOSFET is on its resistance takes a share. And if the motor is let go and turns, it generates a voltage of its own that opposes the supply, and draws much less.
 ```
 
 ## Ripple and the body diode
@@ -344,7 +355,7 @@ The current isn't perfectly steady. It climbs a little while the switch is on an
 
 ::figure[One PWM period in a valve or motor channel. While the MOSFET is on, the supply drives a rising current through the coil. While it's off, the coil keeps the current flowing around through the diode, and it decays slowly.]{src="figures/transistors-mosfet-pwm-paths.svg" alt="A low-side switch drawn twice: a 12 V supply, a coil (inductance L in series with resistance R) with a diode across it, and a MOSFET to ground. MOSFET on: current flows from the supply through the coil and the MOSFET, and rises. MOSFET off: current circulates around the coil and the diode, and falls."}
 
-I'll assume the period is short compared with $L/R$, so the current never gets far from $\bar I = DV/R$. An inductance obeys $v = L\,di/dt$, so its current changes at a rate $v/L$, and all we need is the voltage across the inductance in each half of the period.
+I'll assume the period is short compared with $L/R$, so the current never gets far from $\bar I = DV/R$. An inductance obeys $v = L\,di/dt$, so its current changes at a rate $v/L$, and all we need is the voltage across the inductance in each part of the period.
 
 While the switch is on, the coil has $V$ across it, and the resistance takes $\bar I R$ of that. Put in $\bar I = DV/R$ and the inductance is left with $V - \bar I R = V - DV = V(1 - D)$. So the current climbs at $V(1-D)/L$, and it does so for the on-time, which is the fraction $D$ of the period $1/f$, or $D/f$. Rate times time gives a rise of $V D(1-D)/(Lf)$.
 
@@ -352,17 +363,17 @@ While the switch is off, the coil has nothing across it (I'm ignoring the diode 
 
 ::widget{name="circuit-lab" circuit="mosfet-pwm"}
 
-Try it on the simulator's motor, which is 10 Ω and 10 mH on 12 V. At 25% duty the average motor current is 0.24 A. Set 75% and it reads 0.87 A, a little under the ideal $0.75 \times 12/10 = 0.9\,\text{A}$. The shortfall is the two things we ignored: during the off-time the current flows around through D1 and loses a diode drop, and $R_{on}$ takes a little more. The scope shows the current ramping up and down by about 0.23 A at 1 kHz. Move the frequency to 5 kHz and the ripple shrinks to about 0.05 A while the average stays put.
+Try it on the simulator's motor, which is 10 Ω and 10 mH on 12 V. (Think of it as held still. A motor that's turning generates a voltage of its own, which we'll leave for [a later lesson](lesson:actuators-power).) At 25% duty the average motor current is 0.24 A. Set 75% and it reads 0.87 A, a little under the ideal $0.75 \times 12/10 = 0.9\,\text{A}$. The shortfall is the two things we ignored: during the off-time the current flows around through D1 and loses a diode drop, and $R_{on}$ takes a little more. The scope shows the current ramping up and down by about 0.23 A at 1 kHz. Move the frequency to 5 kHz and the ripple shrinks to about 0.05 A while the average stays put.
 
 :::key[PWM ripple in an inductive load]
 When the period is short compared with $\tau = L/R$, the current ramps at about $(V - \bar I R)/L$ while the switch is on, so the peak-to-peak ripple is
 
 $$\Delta I \approx \frac{V\,D(1-D)}{L\,f}$$
 
-It's largest at $D = 0.5$ and inversely proportional to the frequency. For the simulator's motor, 10 mH on 12 V at 75% duty and 1 kHz, it gives $12 \times 0.75 \times 0.25/(0.01 \times 1000) = 0.23\,\text{A}$, and at 5 kHz 0.045 A, as the scope showed.
+It's largest at $D = 0.5$ and inversely proportional to the frequency. For the simulator's motor, 10 mH on 12 V at 75% duty and 1 kHz, it gives $12 \times 0.75 \times 0.25/(0.01 \times 1{,}000) = 0.23\,\text{A}$, and at 5 kHz 0.045 A, as the scope showed.
 :::
 
-Every power MOSFET also contains a diode that nobody asked for, the [[body-diode]]. It's formed by the device's own structure, and in an N-channel part it points from source to drain. So a MOSFET that's off blocks current in one direction only. Push current the other way and the body diode conducts.
+Every power MOSFET also contains a diode that nobody asked for, the [[body-diode]]. Inside an N-channel part the p body is wired to the source, so of the two junctions we started with only the one at the drain is left, and it points from source to drain. So a MOSFET that's off blocks current in one direction only. Push current the other way and the body diode conducts.
 
 An [[h-bridge]] puts that diode to work. It's four switches arranged so that they can connect a motor across the supply either way around. Each side of the bridge has two switches in series from the supply to ground, and turning both on at once short-circuits the supply. So the controller leaves a brief dead time at each changeover when both switches on that side are off. The motor's inductance still insists on its current during that time, and the body diodes carry it.
 
@@ -377,7 +388,7 @@ params:
 derived:
   di: v * d * (1 - d) / (l * 1e-3 * f * 1000)
 prompt: |
-  A ${{l}}\,\text{mH}$ solenoid is held partly open by PWM at ${{f}}\,\text{kHz}$ and duty ${{d}}$ from a ${{v}}\,\text{V}$ bus. The period is much shorter than the coil's $L/R$. Estimate the peak-to-peak current ripple.
+  A ${{l}}\,\text{mH}$ solenoid valve is held open by PWM at ${{f}}\,\text{kHz}$ and duty ${{d}}$ from a ${{v}}\,\text{V}$ bus. The period is much shorter than the coil's $L/R$. Estimate the peak-to-peak current ripple.
 answer: di
 unit: A
 hints:

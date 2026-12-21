@@ -29,7 +29,7 @@ notes: "Elements ↔ a 3-1-3 rotation sequence (callback to rotations-3d, includ
   r,v → elements in a :::derivation, with a worked numerical example."
 ---
 
-The International Space Station goes round the Earth on an orbit tilted at 51.6° to the equator, and nobody picked that number for scientific reasons. It's roughly the lowest inclination that Russian rockets launched from Baikonur, at 45.9° N, can reach while their spent stages still come down on Russian and Kazakh territory rather than on China. Yet a good deal follows from it. It decides which cities the station passes over, when a launch from Florida can reach it, and how much payload such a launch gives up by heading north-east instead of due east, which is the direction where the Earth's rotation helps most.
+The International Space Station goes around the Earth on an orbit tilted at 51.6° to the equator, and nobody picked that number for scientific reasons. It's roughly the lowest inclination that Russian rockets launched from Baikonur, at 45.9° N, can reach while their spent stages still come down on Russian and Kazakh territory rather than on China. Yet a good deal follows from it. It decides which cities the station passes over, when a launch from Florida can reach it, and how much payload such a launch gives up by heading north-east instead of due east, which is the direction where the Earth's rotation helps most.
 
 The inclination is one of six numbers that describe an orbit. Tracking networks publish orbits every day for tens of thousands of satellites and pieces of debris, and each entry comes down to six numbers and a time. From those six you can work out where the object will be at any moment, and which parts of the world it will pass over.
 
@@ -39,7 +39,7 @@ Why six? At any instant the spacecraft has a position $\mathbf{r}$ and a velocit
 
 The state vector is what a navigation system measures, but it's a poor description of an orbit. All six components change from one second to the next, and none of them means anything you can picture. Hand me a position of $(-4{,}833,\ 3{,}134,\ 4{,}711)\,\text{km}$ and a velocity to go with it, and I couldn't tell you by looking whether the orbit is round or stretched, steep or nearly flat. The classical [[orbital-elements]] repackage the same six degrees of freedom so that each one has a geometric meaning, and five of them stay constant on a two-body orbit.
 
-Most of the elements are angles, so first we need a frame to measure them in. We'll use the geocentric equatorial frame. Its origin is at the Earth's center, its $z$ axis runs along the rotation axis toward the north, its $x$ axis points toward the [[vernal-equinox]] (the direction of the Sun at the March equinox, written ♈), and its $y$ axis completes a right-handed set. It doesn't turn with the Earth. To a good approximation it's fixed relative to the stars, which is why we choose it: an orbit left to itself stays fixed relative to the stars too.
+Most of the elements are angles, so first we need a frame to measure them in. We'll use the geocentric equatorial frame. Its origin is at the Earth's center, its $z$ axis runs along the rotation axis toward the north, its $x$ axis points toward the [[vernal-equinox]] (the direction of the Sun at the March equinox, written ♈︎), and its $y$ axis completes a right-handed set. It doesn't turn with the Earth. To a good approximation it's fixed relative to the stars, which is why we choose it: an orbit left to itself stays fixed relative to the stars too.
 
 | Element | Symbol | Sets | Range |
 |:--|:--:|:--|:--:|
@@ -60,9 +60,9 @@ Here are the three new angles, and the node they're measured from, all drawn on 
 
 Start where the two planes meet. Unless the orbital plane and the equatorial plane are the same plane, they cut each other along a line through the Earth's center, called the *line of nodes*. The spacecraft crosses the equator at the two ends of that line, once going north and once going south. The northbound crossing is the [[ascending-node]], and the angles are measured to it or from it.
 
-The first angle is the tilt. The **[[inclination|inclination]]** $i$ is the angle between the orbital plane and the equator, or equally between the [[specific-angular-momentum|angular momentum]] $\mathbf{h}$, which stands perpendicular to the orbit, and the $z$ axis. Below 90° the orbit is prograde, going round eastward as the Earth's surface does, and above 90° it's retrograde.
+The first angle is the tilt. The **[[inclination|inclination]]** $i$ is the angle between the orbital plane and the equator, or equally between the [[specific-angular-momentum|angular momentum]] $\mathbf{h}$, which stands perpendicular to the orbit, and the $z$ axis. Below 90° the orbit is prograde, going around eastward as the Earth's surface does, and above 90° it's retrograde.
 
-The tilt alone doesn't say which way the plane leans. Tip a dinner plate by 30° and you still have to say which edge went down. The second angle says it, by giving the position of the ascending node. The **[[right-ascension-of-ascending-node|right ascension of the ascending node]]** (RAAN), $\Omega$, is the angle in the equatorial plane, measured eastward from ♈ to the ascending node.
+The tilt alone doesn't say which way the plane leans. Tip a dinner plate by 30° and you still have to say which edge went down. The second angle says it, by giving the position of the ascending node. The **[[right-ascension-of-ascending-node|right ascension of the ascending node]]** (RAAN), $\Omega$, is the angle in the equatorial plane, measured eastward from ♈︎ to the ascending node.
 
 Those two fix the plane. The third angle says which way the ellipse's long axis points within it. The **[[argument-of-periapsis|argument of periapsis]]** $\omega$ is the angle in the orbital plane, measured in the direction of motion, from the ascending node to periapsis.
 
@@ -74,7 +74,7 @@ Some real orbits look like this.
 | ISS | $\approx 6{,}790$ | $\approx 0.0005$ | $51.6°$ |
 | Molniya | $\approx 26{,}600$ | $\approx 0.74$ | $63.4°$ |
 
-The geostationary orbit is a circle in the equator, and the station's is nearly a circle at the 51.6° we started with. The Molniya orbit is a long ellipse with $\omega = 270°$, which puts periapsis three quarters of the way round from the ascending node, at the orbit's southernmost point. Apogee, opposite it, is as far north as the orbit reaches, and that's where the satellite spends most of each orbit, moving slowly.
+The geostationary orbit is a circle in the equator, and the station's is nearly a circle at the 51.6° we started with. The Molniya orbit is a long ellipse with $\omega = 270°$, which puts periapsis three quarters of the way around from the ascending node, at the orbit's southernmost point. Apogee, opposite it, is as far north as the orbit reaches, and that's where the satellite spends most of each orbit, moving slowly.
 
 :::think
 For two very common kinds of orbit, some of these angles stop meaning anything. Which angles, on which orbits, and why?
@@ -83,7 +83,7 @@ For two very common kinds of orbit, some of these angles stop meaning anything. 
 
 Each angle is measured from something, so look for orbits where the something is missing. If $i = 0$ the orbit lies in the equator, the two planes don't cross along any line, and there's no node. $\Omega$, which locates the node, is undefined, and so is $\omega$, which is measured from it. If $e = 0$ the orbit is a circle, which has no periapsis, so $\omega$ is undefined, and so is $\nu$, which is measured from periapsis.
 
-A geostationary orbit is both, and loses three elements at once. Practitioners use combinations that stay defined. For a circular orbit that's the [[argument-of-latitude]] $u = \omega + \nu$, the angle from the node straight to the spacecraft, which never needed periapsis. For an orbit that's circular and equatorial it's the true longitude $\Omega + \omega + \nu$, from ♈ to the spacecraft. Orbit software uses non-singular sets of elements for the same reason.
+A geostationary orbit is both, and loses three elements at once. Practitioners use combinations that stay defined. For a circular orbit that's the [[argument-of-latitude]] $u = \omega + \nu$, the angle from the node straight to the spacecraft, which never needed periapsis. For an orbit that's circular and equatorial it's the true longitude $\Omega + \omega + \nu$, from ♈︎ to the spacecraft. Orbit software uses non-singular sets of elements for the same reason.
 :::
 
 ```problem
@@ -97,7 +97,7 @@ rubric:
   - $\omega$ is measured from the node, so it swings by the opposite amount; their sum, the direction of periapsis, has hardly moved
   - Monitor quantities that remain defined, for example $\Omega + \omega$ (the longitude of periapsis), $\Omega + \omega + \nu$, or the components of the inclination vector, $i\cos\Omega$ and $i\sin\Omega$
 solution: |
-  Almost nothing has happened to the orbit. What has jumped is the way we describe it. A geostationary satellite's inclination is a few hundredths of a degree or less. The ascending node is where the orbit crosses the equator going north, and when the orbit lies that close to the equator, the crossing point is extremely sensitive to small perturbations: when the tilt itself is down to a thousandth of a degree or so, tipping the plane by another thousandth can move the node most of the way round the equator. So $\Omega$ swings wildly. And since $\omega$ is measured *from* the node, it swings back by nearly the same amount. Their sum $\Omega + \omega$, which gives the actual direction of periapsis, has hardly moved.
+  Almost nothing has happened to the orbit. What has jumped is the way we describe it. A geostationary satellite's inclination is a few hundredths of a degree or less. The ascending node is where the orbit crosses the equator going north, and when the orbit lies that close to the equator, the crossing point is extremely sensitive to small perturbations: when the tilt itself is down to a thousandth of a degree or so, tipping the plane by another thousandth can move the node a quarter of the way around the equator, and from 12° back to 287° is only 85°. So $\Omega$ swings wildly. And since $\omega$ is measured *from* the node, it swings back by nearly the same amount. Their sum $\Omega + \omega$, which gives the actual direction of periapsis, has hardly moved.
 
   So the people who fly nearly equatorial, nearly circular orbits watch quantities that stay well defined: the longitude of periapsis $\Omega + \omega$, the true longitude $\Omega + \omega + \nu$, or the inclination vector $(i\cos\Omega,\ i\sin\Omega)$. The trouble is the orbital counterpart of [[gimbal-lock]].
 ```
@@ -139,19 +139,19 @@ In $v_x$ the two $e\sin\nu\cos\nu$ terms cancel, and in $v_y$ the $e\sin^2\nu$ a
 
 $$\mathbf{r}_{pf} = \frac{p}{1 + e\cos\nu}\begin{pmatrix}\cos\nu\\ \sin\nu\\ 0\end{pmatrix}, \qquad \mathbf{v}_{pf} = \sqrt{\frac{\mu}{p}}\begin{pmatrix}-\sin\nu\\ e + \cos\nu\\ 0\end{pmatrix}$$
 
-So the velocity is a vector of fixed length $\sqrt{\mu/p}$, always perpendicular to the radius, plus a constant vector $e\sqrt{\mu/p}$ along $y$. I wouldn't have guessed that the velocity on an ellipse could be that simple. On a circle the constant part vanishes and the speed is the circular speed all the way round. At periapsis, where $\nu = 0$, the velocity points along $y$, at right angles to the radius, with size $(1 + e)\sqrt{\mu/p} = (1 + e)\,h/p$, and since $r_p = p/(1 + e)$ that's $h/r_p$, just as the angular momentum requires.
+So the velocity is a vector of fixed length $\sqrt{\mu/p}$, always perpendicular to the radius, plus a constant vector $e\sqrt{\mu/p}$ along $y$. I wouldn't have guessed that the velocity on an ellipse could be that simple. On a circle the constant part vanishes and the speed is the circular speed all the way around. At periapsis, where $\nu = 0$, the velocity points along $y$, at right angles to the radius, with size $(1 + e)\sqrt{\mu/p} = (1 + e)\,h/p$, and since $r_p = p/(1 + e)$ that's $h/r_p$, just as the angular momentum requires.
 
-Now we carry the orbit into place, with the rotation matrices of [rotations in 3-D](lesson:rotations-3d). Each turns a vector about one axis by an angle $a$, by the right-hand rule:
+Now we carry the orbit into place, with the rotation matrices of [rotations in 3-D](lesson:rotations-3d). Each turns a vector about one axis by an angle $\alpha$, by the right-hand rule:
 
-$$R_x(a) = \begin{bmatrix}1&0&0\\0&\cos a&-\sin a\\0&\sin a&\cos a\end{bmatrix}, \qquad R_z(a) = \begin{bmatrix}\cos a&-\sin a&0\\\sin a&\cos a&0\\0&0&1\end{bmatrix}$$
+$$R_x(\alpha) = \begin{bmatrix}1&0&0\\0&\cos\alpha&-\sin\alpha\\0&\sin\alpha&\cos\alpha\end{bmatrix}, \qquad R_z(\alpha) = \begin{bmatrix}\cos\alpha&-\sin\alpha&0\\\sin\alpha&\cos\alpha&0\\0&0&1\end{bmatrix}$$
 
 Start with the perifocal frame lying on top of the equatorial one, so that the orbit is flat in the equator with periapsis on the $x$ axis. Then make three turns.
 
 First, turn the orbit about $z$ by $\omega$. Periapsis is now an angle $\omega$ ahead of the $x$ axis, which is about to become the line of nodes.
 
-Second, tilt the orbit by $i$ about the $x$ axis, hinging it on the line of nodes. The half that was at positive $y$ rises above the equator, and since the spacecraft goes round counterclockwise, it enters that half as it crosses the positive $x$ axis. So the positive $x$ axis is the ascending node, as we wanted.
+Second, tilt the orbit by $i$ about the $x$ axis, hinging it on the line of nodes. The half that was at positive $y$ rises above the equator, and since the spacecraft goes around counterclockwise, it enters that half as it crosses the positive $x$ axis. So the positive $x$ axis is the ascending node, as we wanted.
 
-Third, turn the whole thing about $z$ by $\Omega$, which swings the line of nodes round the equator from ♈ to where it belongs.
+Third, turn the whole thing about $z$ by $\Omega$, which swings the line of nodes around the equator from ♈︎ to where it belongs.
 
 Each of these turns is about a fixed axis of the equatorial frame, and in [rotations in 3-D](lesson:rotations-3d) we found that a turn about a fixed reference axis multiplies on the left. So the first turn sits next to the vector and the last one goes on the outside:
 
@@ -159,9 +159,9 @@ $$\mathbf{r} = R_z(\Omega)\,R_x(i)\,R_z(\omega)\;\mathbf{r}_{pf}$$
 
 and the velocity goes through the same three matrices. Read from left to right, the same product is three turns about the orbit's own axes as they stand after each turn: $\Omega$ about $z$, then $i$ about the line of nodes, then $\omega$ about the orbit's normal.
 
-The axes are $z$, $x$, $z$, a 3-1-3 sequence of [[euler-angles|Euler angles]], and every three-angle sequence breaks down at some value of its middle angle. For yaw, pitch and roll it was a pitch of 90°. Here it's $i = 0$ (or 180°). With $i = 0$ the first and last turns are about the same axis, so they simply add, and only their sum $\Omega + \omega$ means anything. So the singular elements of the last section are a case of gimbal lock.
+The axes are $z$, $x$, $z$, a 3-1-3 sequence of [[euler-angles|Euler angles]], and every three-angle sequence breaks down at some value of its middle angle. For yaw, pitch and roll it was a pitch of 90°. Here it's $i = 0$ (or 180°). With $i = 0$ the first and last turns are about the same axis, so they simply add, and only their sum $\Omega + \omega$ means anything. So the trouble we met at $i = 0$ in the last section is a case of gimbal lock.
 
-The figure puts all of this on a globe. Move the angle sliders one at a time: $\Omega$ swings the node round the equator, $i$ tilts the plane about the line of nodes, and $\omega$ turns the ellipse within its plane. The map underneath shows the ground track, which we'll come to at the end of the lesson.
+The figure puts all of this on a globe. Move the angle sliders one at a time: $\Omega$ swings the node around the equator, $i$ tilts the plane about the line of nodes, and $\omega$ turns the ellipse within its plane. The map underneath shows the ground track, which we'll come to at the end of the lesson.
 
 ::widget{name="orbit-3d"}
 
@@ -179,7 +179,7 @@ $$\sin\phi = \sin i \,\sin u$$
 The latitude oscillates between $\pm i$ (or $\pm(180° - i)$ for retrograde orbits), reaching its extremes a quarter of a revolution from the ascending node.
 :::
 
-The radius has dropped out, so the latitude depends only on how far round the orbit the spacecraft has gone and on how steeply the plane is tilted. Try it on the station. Thirty degrees past its ascending node, $\sin\phi = \sin 51.6° \times \sin 30° = 0.784 \times 0.5 = 0.392$, a latitude of 23°. A quarter of the way round, $\sin u = 1$ and the latitude is the full 51.6°.
+The radius has dropped out, so the latitude depends only on how far around the orbit the spacecraft has gone and on how steeply the plane is tilted. Try it on the station. Thirty degrees past its ascending node, $\sin\phi = \sin 51.6° \times \sin 30° = 0.784 \times 0.5 = 0.392$, a latitude of 23°. A quarter of the way around, $\sin u = 1$ and the latitude is the full 51.6°.
 
 ```problem
 id: latitude-on-orbit
@@ -203,16 +203,16 @@ abs: 0.3
 hints:
   - $\sin\phi = \sin i \sin u$.
 solution: |
-  The latitude depends only on the tilt of the orbit and on how far round from the node the satellite has gone:
+  The latitude depends only on the tilt of the orbit and on how far around from the node the satellite has gone:
 
   $$\sin\phi = \sin {{inc}}° \times \sin {{u}}° = {{s:4}} \quad\Longrightarrow\quad \phi = {{phi:3}}°$$
 
-  The track never goes beyond $\pm{{lim}}°$, which it reaches at $u = 90°$, a quarter of the way round from the node.
+  The track never goes beyond $\pm{{lim}}°$, which it reaches at $u = 90°$, a quarter of the way around from the node.
 ```
 
 ## From a state vector to elements
 
-The tracking network works the other way round: it measures a position and a velocity, and has to recover the elements. Each element is carried by a vector we can build from $\mathbf{r}$ and $\mathbf{v}$, and once we have that vector, the element is an angle or a length we can read off it.
+The tracking network works the other way around: it measures a position and a velocity, and has to recover the elements. Each element except the semi-major axis is carried by a vector we can build from $\mathbf{r}$ and $\mathbf{v}$, and once we have that vector, the element is an angle or a length we can read off it.
 
 :::derivation[From a state vector to elements]
 We're given $\mathbf{r}$ and $\mathbf{v}$, in km and km/s, in the equatorial frame.
@@ -245,7 +245,7 @@ The argument of periapsis is the angle between $\mathbf{n}$ and $\mathbf{e}$, so
 
 Last, the true anomaly, the angle from periapsis to the spacecraft: $\cos\nu = \mathbf{e}\cdot\mathbf{r}/(e\,r)$. Here the question is whether the spacecraft is climbing away from the planet or falling toward it, and $\mathbf{r}\cdot\mathbf{v} = r\dot r$ answers it. If $\mathbf{r}\cdot\mathbf{v} < 0$, then $r$ is shrinking, the spacecraft is past apoapsis and on its way back in, and $\nu$ becomes $360° - \nu$.
 
-All three quadrant checks are there because $\arccos$ only returns angles between $0°$ and $180°$. The reverse conversion, from elements to a state vector, goes through the perifocal formulas and then the three rotations. In practice a program does both, and production software handles the singular cases ($i \approx 0$, $e \approx 0$) explicitly.
+The reverse conversion, from elements to a state vector, goes through the perifocal formulas and then the three rotations. In practice a program does both, and production software handles the singular cases, $i \approx 0$ and $e \approx 0$, explicitly.
 :::
 
 ## A worked conversion
@@ -273,7 +273,7 @@ and so $a = 398{,}600/(2 \times 24.913) = 8{,}000\,\text{km}$.
 
 For the shape, rather than build the whole eccentricity vector, use the formula from conic orbits with the $\varepsilon$ and $h$ we already have: $e = \sqrt{1 + 2\varepsilon h^2/\mu^2} = \sqrt{1 - 2 \times 24.913 \times 56{,}186^2/398{,}600^2} = 0.100$.
 
-The last two steps go the same way and give $\omega = 30.0°$ and $\nu = 50.0°$. So six numbers with no pattern you could see have turned into an orbit you can picture: an ellipse with $a = 8{,}000$ km and $e = 0.1$, inclined at 40°, whose ascending node lies 70° east of ♈. They come out that round because the state vector was built from round elements in the first place, which makes this a check in itself: the conversion forward and the conversion back agree.
+The last two steps go the same way and give $\omega = 30.0°$ and $\nu = 50.0°$. So six numbers with no pattern you could see have turned into an orbit you can picture: an ellipse with $a = 8{,}000$ km and $e = 0.1$, inclined at 40°, whose ascending node lies 70° east of ♈︎. They come out that round because the state vector was built from round elements in the first place, which makes this a check in itself: the conversion forward and the conversion back agree.
 :::
 
 ```problem
@@ -314,13 +314,13 @@ hints:
 solution: |
   The tilt of the orbit is carried by the angular momentum, which stands perpendicular to the orbital plane, so work that out first, component by component:
 
-  $$\mathbf{h} = \mathbf{r}\times\mathbf{v} = \big(r_y v_z - r_z v_y,\ r_z v_x - r_x v_z,\ r_x v_y - r_y v_x\big) = ({{hx}},\ {{hy}},\ {{hz}})\,\text{km}^2/\text{s}$$
+  $$\mathbf{h} = \mathbf{r}\times\mathbf{v} = \big(r_y v_z - r_z v_y,\ r_z v_x - r_x v_z,\ r_x v_y - r_y v_x\big) = ({{hx:.0f}},\ {{hy:.0f}},\ {{hz:.0f}})\,\text{km}^2/\text{s}$$
 
-  Its length is $|\mathbf{h}| = {{hm}}\,\text{km}^2/\text{s}$. The inclination is the angle between $\mathbf{h}$ and the $z$ axis, and its cosine is the $z$ component over the length:
+  Its length is $|\mathbf{h}| = {{hm:.0f}}\,\text{km}^2/\text{s}$. The inclination is the angle between $\mathbf{h}$ and the $z$ axis, and its cosine is the $z$ component over the length:
 
-  $$\cos i = \frac{h_z}{h} = \frac{ {{hz}} }{ {{hm}} } \quad\Longrightarrow\quad i = {{ians:3}}°$$
+  $$\cos i = \frac{h_z}{h} = \frac{ {{hz:.0f}} }{ {{hm:.0f}} } \quad\Longrightarrow\quad i = {{ians:3}}°$$
 
-  There's no quadrant to check, because the arccosine's range, 0° to 180°, is exactly the range of $i$. An answer above 90° would mean a retrograde orbit, going round westward against the Earth's rotation.
+  There's no quadrant to check, because the arccosine's range, 0° to 180°, is exactly the range of $i$. An answer above 90° would mean a retrograde orbit, going around westward against the Earth's rotation.
 ```
 
 ```problem
@@ -362,20 +362,20 @@ hints:
   - The node vector is $\mathbf{n} = \hat{\mathbf{z}}\times\mathbf{h} = (-h_y,\ h_x,\ 0)$.
   - $\arccos$ never gives more than 180°. Use the sign of $n_y$ to decide which half of the circle the node is in.
 solution: |
-  Start with the angular momentum, $\mathbf{h} = \mathbf{r}\times\mathbf{v} = ({{hx}},\ {{hy}},\ {{hz}})\,\text{km}^2/\text{s}$.
+  Start with the angular momentum, $\mathbf{h} = \mathbf{r}\times\mathbf{v} = ({{hx:.0f}},\ {{hy:.0f}},\ {{hz:.0f}})\,\text{km}^2/\text{s}$.
 
-  The line of nodes is perpendicular to both $\hat{\mathbf{z}}$ and $\mathbf{h}$, so the node vector is their cross product, $\mathbf{n} = (-h_y,\ h_x,\ 0) = ({{nx}},\ {{ny}},\ 0)$, with length ${{nm}}$. $\Omega$ is the angle from the $x$ axis to it:
+  The line of nodes is perpendicular to both $\hat{\mathbf{z}}$ and $\mathbf{h}$, so the node vector is their cross product, $\mathbf{n} = (-h_y,\ h_x,\ 0) = ({{nx:.0f}},\ {{ny:.0f}},\ 0)$, with length ${{nm:.0f}}$. $\Omega$ is the angle from the $x$ axis to it:
 
-  $$\cos\Omega = \frac{n_x}{n} = \frac{ {{nx}} }{ {{nm}} } \quad\Longrightarrow\quad \arccos = {{c0:4}}°$$
+  $$\cos\Omega = \frac{n_x}{n} = \frac{ {{nx:.0f}} }{ {{nm:.0f}} } \quad\Longrightarrow\quad \arccos = {{c0:.1f}}°$$
 
-  That arccosine lies between 0° and 180°, and $\Omega$ might not, so check the quadrant with $n_y = {{ny}}$. If it's positive, the node is in the first half of the circle and $\Omega$ is the arccosine itself. If it's negative, the node is in the second half and $\Omega$ is $360°$ minus the arccosine. Here $\Omega = {{Oans:4}}°$.
+  That arccosine lies between 0° and 180°, and $\Omega$ might not, so check the quadrant with $n_y = {{ny:.0f}}$. If it's positive, the node is in the first half of the circle and $\Omega$ is the arccosine itself. If it's negative, the node is in the second half and $\Omega$ is $360°$ minus the arccosine. Here $\Omega = {{Oans:.1f}}°$.
 ```
 
 ## Ground tracks
 
-The [[ground-track]] is the path, drawn on a map, of the point directly beneath the spacecraft. Two motions make it. The spacecraft goes round its orbital plane, which stays fixed relative to the stars, and the Earth turns eastward beneath that plane at 360° per sidereal day, about 15° an hour. The first motion alone sets the latitude, and the second smears the track sideways from one orbit to the next.
+The [[ground-track]] is the path, drawn on a map, of the point directly beneath the spacecraft. Two motions make it. The spacecraft goes around in its orbital plane, which stays fixed relative to the stars, and the Earth turns eastward beneath that plane at 360° per sidereal day, about 15° an hour. The first motion alone sets the latitude, and the second smears the track sideways from one orbit to the next.
 
-We already have the latitude, $\sin\phi = \sin i\sin u$, so the track swings between $\pm i$, crossing the equator northbound at the ascending node and southbound half an orbit later. Nowhere poleward of latitude $i$ is ever directly beneath the spacecraft. The ISS passes over London, at 51.5° N, just inside its band, but never over Edinburgh at 56° N, although from Edinburgh it's often visible, low in the sky.
+We already have the latitude, $\sin\phi = \sin i\sin u$, so the track swings between $\pm i$, crossing the equator northbound at the ascending node and southbound half an orbit later. Nowhere poleward of latitude $i$ is ever directly beneath the spacecraft. The ISS passes over London, at 51.5° N, just inside its band, but never over Edinburgh at 56° N, although from Edinburgh it's often visible, in the southern half of the sky.
 
 :::think
 The orbital plane stays fixed relative to the stars while the Earth turns eastward beneath it. A satellite crosses the equator northbound over some longitude. One period $T$ later it's back at the ascending node, at the same point in space. Over which longitude does it cross now?
@@ -456,18 +456,18 @@ hints:
   - The required period is $T = T_\text{sid}/{{N}}$.
   - Kepler's third law then gives the radius.
 solution: |
-  The satellite has to go round exactly ${{N}}$ times while the Earth turns once relative to the stars, so its period is $T = 86{,}164/{{N}} = {{T:5}}\,\text{s}$. Now turn $T = 2\pi\sqrt{a^3/\mu}$ round for the radius: divide by $2\pi$, square both sides, multiply by $\mu$ and take the cube root,
+  The satellite has to go around exactly ${{N}}$ times while the Earth turns once relative to the stars, so its period is $T = 86{,}164/{{N}} = {{T:5}}\,\text{s}$. Now turn $T = 2\pi\sqrt{a^3/\mu}$ around to get the radius: divide by $2\pi$, square both sides, multiply by $\mu$ and take the cube root,
 
   $$a = \left(\mu \left(\frac{T}{2\pi}\right)^2\right)^{1/3} = {{a:5}}\,\text{km}$$
 
-  That's measured from the center, so the altitude is $z = {{a:5}} - 6{,}371 = {{z:4}}\,\text{km}$.
+  That's measured from the center, so the altitude is $z = {{a:5}} - {{R}} = {{z:4}}\,\text{km}$.
 
   After ${{N}}$ revolutions the Earth has turned exactly once beneath the orbital plane, and the satellite is back over the same point. In reality the equatorial bulge slowly turns the orbital plane, and the true repeat altitude differs from this value by a few kilometers to some tens of kilometers.
 ```
 
 :::recap
 - Six numbers describe an orbit: either the state vector $(\mathbf{r}, \mathbf{v})$ or the elements $a, e, i, \Omega, \omega, \nu$. On an unperturbed orbit only $\nu$ changes.
-- $a$ and $e$ set the size and shape. $i$ sets the tilt of the plane, $\Omega$ the direction of the tilt (from ♈ to the ascending node), and $\omega$ the position of periapsis within the plane.
+- $a$ and $e$ set the size and shape. $i$ sets the tilt of the plane, $\Omega$ the direction of the tilt (from ♈︎ to the ascending node), and $\omega$ the position of periapsis within the plane.
 - The orbit is placed in space by the 3-1-3 rotation $R_z(\Omega)R_x(i)R_z(\omega)$. At $i = 0$ or $e = 0$ some elements become undefined, and the $i = 0$ case is the orbital form of gimbal lock.
 - From a state vector: $\mathbf{h} = \mathbf{r}\times\mathbf{v}$ gives $i$, the node vector $\mathbf{n} = \hat{\mathbf{z}}\times\mathbf{h}$ gives $\Omega$, the eccentricity vector gives $e$ and $\omega$, and the energy gives $a$.
 - Ground tracks stay within $\pm i$ of latitude ($\sin\phi = \sin i\sin u$) and shift westward by $360° \times T/T_\text{sid}$ on each orbit.

@@ -30,7 +30,7 @@ notes: "Guided project with ::::step blocks and the engine-workbook widget (inpu
 
 An engine design starts from very little. Somebody hands you a requirement, which is a thrust and the place where that thrust is wanted, and that's all you get. How hot the chamber runs, how fast the exhaust leaves, how big the throat has to be and how wide the bell ends up all follow from a handful of choices that you make, fed through relations we've already derived.
 
-In this project you make those choices for an engine that burns methane and oxygen. You'll pick a mixture ratio, a chamber pressure and an expansion ratio, and out of one thrust requirement will come a mass flow, a throat about the size of a dinner plate and a nozzle exit about as wide as a doorway. Then you'll check that the thing works at sea level, make a second version for vacuum, and say why you chose what you chose.
+In this project you make those choices for an engine that burns methane and oxygen. You'll pick a mixture ratio, a chamber pressure and an expansion ratio, and out of one thrust requirement will come a mass flow, a throat that a dinner plate would cover and a nozzle exit about as wide as a doorway. Then you'll check that the thing works at sea level, make a second version for vacuum, and say why you chose what you chose.
 
 There's no single right answer here. Raptor, the BE-4 and every other methane engine are different answers to roughly this exercise, reached under many more constraints than I'm going to put on you.
 
@@ -38,13 +38,13 @@ There's no single right answer here. Raptor, the BE-4 and every other methane en
 
 Nothing in this project is new physics. Every relation comes from [nozzle performance](lesson:nozzle-performance) or [combustion](lesson:combustion). What we haven't done yet is line them up so that each one feeds the next, and the drawing shows the order. I'll go through it box by box and say where each relation comes from, so you don't have to go back and look.
 
-::figure[The design chain. Each box takes one of your choices and passes its results to the next. The check at the end sends you round again if the nozzle would separate or wouldn't fit.]{src="figures/design-an-engine-chain.svg" alt="The design chain as four boxes connected left to right. 1, the gas: you choose O/F, and it gives T_c, the molar mass, gamma and c-star. 2, the nozzle: you choose the expansion ratio, and with gamma it gives p_e over p_c, C_F in vacuum and C_F at the ambient pressure. 3, performance and size: you choose thrust and chamber pressure, and with c-star and C_F it gives I_sp, the throat area, the mass flow and the exit area. 4, the check: is p_e at least 0.4 p_a, and does the exit fit? If not, change the expansion ratio or the chamber pressure and go round again."}
+::figure[The design chain. The first three boxes take your choices, and each passes its results to the next. The check at the end sends you around again if the nozzle would separate or wouldn't fit.]{src="figures/design-an-engine-chain.svg" alt="The design chain as four boxes connected left to right. 1, the gas: you choose the mixture ratio O/F, and it gives the chamber temperature, the molar mass, gamma and c-star. 2, the nozzle: you choose the expansion ratio, and with gamma it gives the ratio of exit pressure to chamber pressure and the thrust coefficient, in vacuum and at the ambient pressure. 3, performance and size: you choose the thrust and the chamber pressure, and with c-star and the thrust coefficient it gives the specific impulse, the throat area, the mass flow and the exit area. 4, the check: is the exit pressure at least 0.4 times the ambient pressure, and does the exit fit? If not, change the expansion ratio or the chamber pressure and go around again."}
 
-We start with the gas, in box 1. The propellants are settled, so the only thing left to choose about the combustion is the [[mixture-ratio]], the kilograms of oxygen that go in for each kilogram of methane. That one number fixes the chamber temperature $T_c$, the mean molar mass $\mathcal{M}$ of what comes out of the flame and, in our model, an effective $\gamma$. Those three together set the [[characteristic-velocity]]:
+We start with the gas, in box 1. The propellants are settled, so the only thing left to choose about the combustion is the [[mixture-ratio]], the kilograms of oxygen that go in for each kilogram of methane. That one number fixes the chamber temperature $T_c$, the mean molar mass $\mathcal{M}$ of what comes out of the flame and, in our model, an effective $\gamma$. (It's a little below the gas's own $\gamma$, which is about 1.15 to 1.25 for hot exhaust, because it also counts the heat the products give back as they recombine in the nozzle.) Those three together set the [[characteristic-velocity]]:
 
-$$c^* = \frac{\sqrt{R\,T_c}}{\Gamma}, \qquad R = \frac{8314.5}{\mathcal{M}}\ \text{J/(kg·K)}, \qquad \Gamma = \sqrt{\gamma}\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{2(\gamma-1)}}$$
+$$c^* = \frac{\sqrt{R\,T_c}}{\Gamma}, \qquad R = \frac{8{,}314.5}{\mathcal{M}}\ \text{J/(kg·K)}, \qquad \Gamma = \sqrt{\gamma}\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{2(\gamma-1)}}$$
 
-Remember what $c^*$ is for. It's defined by the flow a chamber pushes through its throat, $\dot m = p_c A_t/c^*$, so a chamber with a high $c^*$ holds its pressure on fewer kilograms a second. The gas gets into it in two places. One is $\sqrt{R\,T_c}$, which sets the speed of the molecules. The other is $\Gamma$, a function of $\gamma$ and nothing else, which comes from the choked flow at the throat. A hot gas of light molecules has a high $c^*$, and that's the whole argument of the combustion lesson packed into one symbol.
+Remember what $c^*$ is for. It's defined by the flow a chamber pushes through its throat, $\dot m = p_c A_t/c^*$, so a chamber with a high $c^*$ holds its pressure on fewer kilograms a second. The gas comes into the formula in two places. One is $\sqrt{R\,T_c}$, which sets the speed of the molecules. The other is $\Gamma$, a function of $\gamma$ and nothing else, which comes from the choked flow at the throat. A hot gas of light molecules has a high $c^*$, and that's the whole argument of the combustion lesson packed into one symbol.
 
 Box 2 is the nozzle. Here the choice is the [[expansion-ratio]] $\varepsilon = A_e/A_t$, and with $\gamma$ it fixes two things: the exit pressure ratio $p_e/p_c$ and the vacuum [[thrust-coefficient]] $C_{F,vac}$. Both come out of the [area–Mach relation](lesson:nozzle-flow), which has to be solved numerically for the exit Mach number. The workbook below does that for you, and wherever a problem needs these two numbers I'll hand them to you.
 
@@ -83,25 +83,25 @@ Size a methane–oxygen engine for $1{,}000\,\text{kN}$ at sea level, with $p_c 
 
 ---
 
-We go down the chain in order, and the gas comes first. Its specific gas constant is $R = 8314.5/22.4 = 371.2\,\text{J/(kg·K)}$. For $\Gamma$ we need the exponent, $(\gamma+1)/(2(\gamma-1)) = 2.128/0.256 = 8.31$, and then $\Gamma = \sqrt{1.128}\,(2/2.128)^{8.31} = 1.062 \times 0.597 = 0.634$. So
+We go down the chain in order, and the gas comes first. Its specific gas constant is $R = 8{,}314.5/22.4 = 371.2\,\text{J/(kg·K)}$. For $\Gamma$ we need the exponent, $(\gamma+1)/(2(\gamma-1)) = 2.128/0.256 = 8.31$, and then $\Gamma = \sqrt{1.128}\,(2/2.128)^{8.31} = 1.062 \times 0.597 = 0.634$. So
 
-$$c^* = \frac{\sqrt{371.2 \times 3678}}{0.634} = \frac{1168}{0.634} = 1{,}842\,\text{m/s}$$
+$$c^* = \frac{\sqrt{371.2 \times 3{,}678}}{0.634} \approx \frac{1{,}168}{0.634} \approx 1{,}842\,\text{m/s}$$
 
 Next the nozzle. In vacuum its thrust coefficient is 1.915, and at sea level the air takes off $\varepsilon\,p_a/p_c$, with $p_a = 1.013\,\text{bar}$:
 
 $$C_F = 1.915 - 25 \times \frac{1.013}{200} = 1.915 - 0.127 = 1.788$$
 
-Now we can have the specific impulse, $I_{sp} = c^* C_F/g_0$, once with each coefficient. At sea level it's $1842 \times 1.788/9.807 = 336\,\text{s}$, and in vacuum $1842 \times 1.915/9.807 = 360\,\text{s}$.
+Now we can have the specific impulse, $I_{sp} = c^* C_F/g_0$, once with each coefficient. At sea level it's $1{,}842 \times 1.788/9.807 = 336\,\text{s}$, and in vacuum $1{,}842 \times 1.915/9.807 = 360\,\text{s}$.
 
 None of that has used the thrust yet. The thrust sets the size, through the throat. We want 1,000 kN on the pad, so it's the sea-level coefficient that goes in, and the pressure has to be in pascals, $200\,\text{bar} = 2\times10^7\,\text{Pa}$:
 
 $$A_t = \frac{F}{C_F\,p_c} = \frac{10^6}{1.788 \times 2\times10^7} = 0.0280\,\text{m}^2$$
 
-A circle of that area has a diameter $D_t = \sqrt{4A_t/\pi} = 18.9\,\text{cm}$. That's the dinner plate.
+A circle of that area has a diameter $D_t = \sqrt{4A_t/\pi} = 18.9\,\text{cm}$. A dinner plate would cover it.
 
-The mass flow is what the chamber pushes through that throat, $\dot m = p_c A_t/c^* = 2\times10^7 \times 0.0280/1842 = 304\,\text{kg/s}$, about a third of a metric ton every second.
+The mass flow is what the chamber pushes through that throat, $\dot m = p_c A_t/c^* = 2\times10^7 \times 0.0280/1{,}842 = 304\,\text{kg/s}$, about a third of a metric ton every second.
 
-For the exit, $\varepsilon$ is a ratio of areas, so the diameters go as its square root: $D_e = D_t\sqrt{\varepsilon} = 18.9 \times 5 = 94\,\text{cm}$. And that's the doorway.
+For the exit, $\varepsilon$ is a ratio of areas, so the diameters go as its square root: $D_e = D_t\sqrt{\varepsilon} = 18.9 \times 5 \approx 94\,\text{cm}$. And that's the doorway.
 
 Last, the check. The exit pressure is $p_e = 4.91\times10^{-3} \times 200 = 0.98\,\text{bar}$. That's very nearly matched to sea level, far above our limit of $0.4\,p_a$, so the flow doesn't separate.
 
@@ -125,14 +125,14 @@ prompt: |
 answer: cs
 unit: m/s
 hints:
-  - Start with the specific gas constant, $R = 8314.5/\mathcal{M}$.
+  - Start with the specific gas constant, $R = 8{,}314.5/\mathcal{M}$.
   - $\Gamma = \sqrt{\gamma}\,\big(2/(\gamma+1)\big)^{(\gamma+1)/(2(\gamma-1))}$. Keep four significant figures, because the exponent is large.
 solution: |
-  We need $c^* = \sqrt{R\,T_c}/\Gamma$, so we get $R$ first and then $\Gamma$. The specific gas constant is $R = 8314.5/{{Mw}} = {{R:4}}\,\text{J/(kg·K)}$.
+  We need $c^* = \sqrt{R\,T_c}/\Gamma$, so we get $R$ first and then $\Gamma$. The specific gas constant is $R = 8{,}314.5/{{Mw}} = {{R:4}}\,\text{J/(kg·K)}$.
 
   For $\Gamma$, work out the exponent on its own. It's $(\gamma+1)/(2(\gamma-1)) = {{ex:4}}$, which is large, so keep four figures in what follows:
 
-  $$\Gamma = \sqrt{ {{g}} } \times \left(\frac{2}{ {{g}} + 1}\right)^{ {{ex:4}} } = {{Gam:4}}$$
+  $$\Gamma = \sqrt{ {{g}} } \times \left(\frac{2}{ {{g}} + 1}\right)^{ {{ex:4}} } \approx {{Gam:4}}$$
 
   Now put the two together:
 
@@ -158,7 +158,7 @@ unit: s
 solution: |
   The effective exhaust velocity is the chamber's $c^*$ times the nozzle's $C_F$, and dividing it by $g_0$ turns it into seconds:
 
-  $$I_{sp} = \frac{c^* C_F}{g_0} = \frac{ {{cs}} \times {{cf}} }{9.807} = {{isp:4}}\,\text{s}$$
+  $$I_{sp} = \frac{c^* C_F}{g_0} = \frac{ {{cs}} \times {{cf}} }{9.807} \approx {{isp:4}}\,\text{s}$$
 ```
 
 ```problem
@@ -169,6 +169,7 @@ params:
   eps: {range: [10, 150], step: 5}
 derived:
   De: Dt / 100 * sqrt(eps)
+  Decm: Dt * sqrt(eps)
 prompt: |
   A nozzle has a throat diameter of ${{Dt}}\,\text{cm}$ and an expansion ratio of ${{eps}}$. What is its exit diameter, in meters?
 answer: De
@@ -177,7 +178,7 @@ hint: $\varepsilon$ is a ratio of *areas*, so the diameters go as its square roo
 solution: |
   The expansion ratio compares areas, $A_e = \varepsilon A_t$, and an area goes as the square of its diameter. So the diameter grows by only the square root of $\varepsilon$:
 
-  $$D_e = D_t\sqrt{\varepsilon} = {{Dt}}\,\text{cm} \times \sqrt{ {{eps}} } = {{De:3}}\,\text{m}$$
+  $$D_e = D_t\sqrt{\varepsilon} = {{Dt}}\,\text{cm} \times \sqrt{ {{eps}} } = {{Decm:3}}\,\text{cm} = {{De:3}}\,\text{m}$$
 ```
 
 ```problem
@@ -209,7 +210,7 @@ solution: |
 
   $$D_t = \sqrt{\frac{4 A_t}{\pi}} = {{Dt:3}}\,\text{m} = {{Dtcm:3}}\,\text{cm}$$
 
-  We didn't need $c^*$ for the throat. It's what gives the mass flow through it, $\dot m = p_c A_t / c^* = {{mdot:4}}\,\text{kg/s}$.
+  We didn't need $c^*$ for the throat. It's what gives the mass flow through it, $\dot m = p_c A_t / c^* \approx {{mdot:3}}\,\text{kg/s}$.
 ```
 
 ```problem
@@ -220,7 +221,7 @@ cases:
   - {eps: 20, cfv: 1.887}
   - {eps: 25, cfv: 1.915}
   - {eps: 30, cfv: 1.937}
-  - {eps: 40, cfv: 1.970}
+  - {eps: 40, cfv: 1.969}
 params:
   pc: {range: [120, 300], step: 10}
   cs: 1842
@@ -236,15 +237,15 @@ answer: isps
 unit: s
 hint: $C_{F,SL} = C_{F,vac} - \varepsilon\,p_a/p_c$, with $p_a = 1.013\,\text{bar}$.
 solution: |
-  First find what the air takes off the thrust coefficient. The penalty is $\varepsilon\,p_a/p_c = {{eps}} \times 1.013/{{pc}} = {{pen:3}}$, so at sea level
+  First find what the air takes off the thrust coefficient. The penalty is $\varepsilon\,p_a/p_c = {{eps}} \times 1.013/{{pc}} \approx {{pen:3}}$, so at sea level
 
   $$C_{F,SL} = {{cfv}} - {{pen:3}} = {{cfs:4}}$$
 
   and the specific impulse is $c^*$ times that, over $g_0$:
 
-  $$I_{sp,SL} = \frac{ {{cs}} \times {{cfs:4}} }{9.807} = {{isps:4}}\,\text{s}$$
+  $$I_{sp,SL} = \frac{ {{cs}} \times {{cfs:4}} }{9.807} \approx {{isps:3}}\,\text{s}$$
 
-  In vacuum the same engine gives ${{ispv:4}}\,\text{s}$. The difference is what it costs to have the atmosphere pressing on the exit area.
+  In vacuum the same engine gives ${{ispv:3}}\,\text{s}$. The difference is what it costs to have the atmosphere pressing on the exit area.
 ```
 
 ## Your sea-level engine
@@ -388,7 +389,7 @@ rubric:
 solution: |
   Here's one sound answer. Take $p_c = 250\,\text{bar}$, O/F $3.6$ and $\varepsilon = 29$. That gives about 341 s at sea level and 363 s in vacuum (ideal), with a throat of about 17 cm and an exit of about 0.9 m, and $p_e \approx p_a$, so the exit fits and the flow is nowhere near separating.
 
-  The high $p_c$ makes the engine smaller and raises the sea-level $I_{sp}$, because a larger nozzle can be used before its exit pressure falls to the air's. Its cost is pump power and a much harder cooling problem at the throat. The expansion ratio is the one that matches the exit pressure to sea level, which is where the sea-level $I_{sp}$ is highest. The vacuum $I_{sp}$ would keep rising with a larger bell, and an engine meant to burn all the way up through the atmosphere could reasonably go larger. The separation rule would allow about $\varepsilon = 60$ at this pressure, at a cost of about 10 s on the pad, but the 1.1 m exit stops us sooner, at about $\varepsilon = 43$, where the cost is only about 2 s. O/F 3.6 is fuel-rich of stoichiometric but just beyond the $I_{sp}$ peak (about 3.4 to 3.5 here). It gives up less than 1 s of $I_{sp}$ in exchange for denser propellant and smaller tanks, and the chamber still runs cooler and less oxidizing than it would on a stoichiometric mixture.
+  The high $p_c$ makes the engine smaller and raises the sea-level $I_{sp}$, because a larger nozzle can be used before its exit pressure falls to the air's. Its cost is pump power and a much harder cooling problem at the throat. The expansion ratio is the one that matches the exit pressure to sea level, which is where the sea-level $I_{sp}$ is highest. The vacuum $I_{sp}$ would keep rising with a larger bell, and an engine meant to burn all the way up through the atmosphere could reasonably go larger. The separation rule would allow about $\varepsilon = 60$ at this pressure, at a cost of about 9 s on the pad, but the 1.1 m exit stops us sooner, at about $\varepsilon = 43$, where the cost is only about 2 s. O/F 3.6 is fuel-rich of stoichiometric but just beyond the $I_{sp}$ peak (about 3.4 to 3.5 here). It gives up less than 1 s of $I_{sp}$ in exchange for denser propellant and smaller tanks, and the chamber gas is still less oxidizing than it would be with a stoichiometric mixture.
 
   To do better we'd need a real engine cycle (to know how much pressure the pumps can deliver), a cooling analysis and the real losses. Expect 92 to 98% of these ideal values of $I_{sp}$.
 ```

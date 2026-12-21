@@ -27,7 +27,7 @@ notes: "Standard form x'' + 2 zeta wn x' + wn^2 x = 0. Roots in the complex plan
   (foreshadow the s-plane). Widget: root locations ↔ time response, with zeta and wn sliders."
 ---
 
-A landing leg is a spring and a damper working together. The spring, which might be a crushable core or a gas strut, takes up the energy of touchdown, and the damper turns that energy into heat. Make the damper too weak and the vehicle bounces on the pad. Make it too strong and the leg hardly gives at all, so the shock goes straight up into the airframe. Somewhere in between is a leg that brings the vehicle to rest quickly and doesn't bounce, and the engineer's question is where.
+A landing leg is a spring and a damper working together. The spring, which might be a gas strut or the flex of the leg itself, takes up the energy of touchdown, and the damper turns that energy into heat. Make the damper too weak and the vehicle bounces on the pad. Make it too strong and the leg hardly gives at all, so the shock goes straight up into the airframe. Somewhere in between is a leg that brings the vehicle to rest quickly and doesn't bounce, and the engineer's question is where.
 
 "Somewhere in between" can be made exact, and it takes a single dimensionless number to do it, the damping ratio $\zeta$. Together with one frequency, $\omega_n$, it describes a mass on a spring, a pendulum, a circuit with a coil and a capacitor in it, the pitch control loop of a vehicle and the bending of a wing. You met both numbers in [oscillations](lesson:oscillations), where we were after the physical picture. Here we'll solve the equation properly, step by step, in case it's been a while since you last saw $y'' + \dots = 0$. All it needs is the [first-order exponential](lesson:first-order-odes) and [Euler's formula](lesson:complex-numbers).
 
@@ -52,7 +52,7 @@ where the last step uses $m\sqrt{k/m} = \sqrt{m^2k/m} = \sqrt{km}$. With these n
 $$\ddot x + 2\zeta\omega_n\dot x + \omega_n^2\,x = 0, \qquad \omega_n = \sqrt{\frac km},\qquad \zeta = \frac{c}{2\sqrt{km}}$$
 
 :::key[The standard form]
-$\omega_n$ is the [[undamped-natural-frequency]], in rad/s: the angular frequency the system would oscillate at if there were no damping. $\zeta$ is the [[damping-ratio]], a pure number: the actual damping $c$ as a fraction of the **critical** damping $c_\text{crit} = 2\sqrt{km}$. Every second-order linear system can be put in this form, and once it is, these two numbers settle nearly everything about how it behaves.
+$\omega_n$ is the [[undamped-natural-frequency]], in rad/s: the angular frequency the system would oscillate at if there were no damping. $\zeta$ is the [[damping-ratio]], a pure number: the actual damping $c$ as a fraction of the **critical** damping $c_\text{crit} = 2\sqrt{km}$. Every second-order linear system with a restoring force can be put in this form, and once it is, these two numbers settle nearly everything about how it behaves.
 :::
 
 Is that the right way to slice it? One way to find out is to push the equation $m\ddot x + c\dot x + kx = 0$ to its two extremes and see what each constant does on its own.
@@ -97,20 +97,20 @@ require:
   - zeta < 2.5
 prompts:
   - |
-    A sensor mount is modeled as a mass $m = {{m}}\,\text{kg}$ on a spring of stiffness $k = {{k}}\,\text{N/m}$ with a damper of $c = {{cc}}\,\text{N\,s/m}$. What's its damping ratio $\zeta$?
+    A sensor mount is modeled as a mass $m = {{m}}\,\text{kg}$ on a spring of stiffness $k = {{k}}\,\text{N/m}$ with a damper of $c = {{cc}}\,\text{N·s/m}$. What's its damping ratio $\zeta$?
   - |
-    A model of a landing leg has $m = {{m}}\,\text{kg}$, $k = {{k}}\,\text{N/m}$ and $c = {{cc}}\,\text{N\,s/m}$. Find $\zeta$.
+    A model of a landing leg has $m = {{m}}\,\text{kg}$, $k = {{k}}\,\text{N/m}$ and $c = {{cc}}\,\text{N·s/m}$. Find $\zeta$.
 answer: zeta
 hints:
   - Work out the critical damping $c_\text{crit} = 2\sqrt{km}$ first.
 solution: |
   The damping ratio is the actual damping as a fraction of the critical damping, so find that first:
 
-  $$c_\text{crit} = 2\sqrt{km} = 2\sqrt{ {{k}}\times{{m}} } = {{ccrit:4}}\,\text{N\,s/m}$$
+  $$c_\text{crit} = 2\sqrt{km} = 2\sqrt{ {{k}}\times{{m}} } = {{ccrit:4}}\,\text{N·s/m}$$
 
   Then divide the damper's coefficient by it:
 
-  $$\zeta = \frac{c}{c_\text{crit}} = \frac{ {{cc}} }{ {{ccrit:4}} } = {{zeta:3}}$$
+  $$\zeta = \frac{c}{c_\text{crit}} = \frac{ {{cc}} }{ {{ccrit:4}} } \approx {{zeta:3}}$$
 
   (For reference, the natural frequency is $\omega_n = \sqrt{k/m} = {{wn:4}}\,\text{rad/s}$.)
 ```
@@ -156,7 +156,7 @@ How slow? I'd like a formula for the slow root when the damping is heavy, and [t
 
 $$\sqrt{\zeta^2 - 1} \approx \zeta\left(1 - \frac{1}{2\zeta^2}\right) = \zeta - \frac{1}{2\zeta}$$
 
-The slow root is the one with the minus sign, $-\omega_n\left(\zeta - \sqrt{\zeta^2 - 1}\right)$, and the two $\zeta$'s cancel, leaving
+The slow root is the one closer to zero, $-\omega_n\left(\zeta - \sqrt{\zeta^2 - 1}\right)$, and the two $\zeta$'s cancel, leaving
 
 $$s_\text{slow} \approx -\frac{\omega_n}{2\zeta}, \qquad \tau \approx \frac{2\zeta}{\omega_n}$$
 
@@ -200,9 +200,9 @@ solution: |
 
   Its time constant is one over its size:
 
-  $$\tau = \frac{1}{ {{s1:4}} } = {{tau:4}}\,\text{s}$$
+  $$\tau = \frac{1}{ {{s1:4}} } \approx {{tau:3}}\,\text{s}$$
 
-  Compare the heavy-damping approximation, $2\zeta/\omega_n = {{approx:4}}\,\text{s}$, which gets better as $\zeta$ grows. It says that doubling the damping roughly doubles the time constant, so past critical damping a stiffer damper gives a *slower* system.
+  Compare the heavy-damping approximation, $2\zeta/\omega_n = {{approx:3}}\,\text{s}$, which gets better as $\zeta$ grows. It says that doubling the damping roughly doubles the time constant, so past critical damping a stiffer damper gives a *slower* system.
 ```
 
 ## Complex roots and the root plane
@@ -225,11 +225,11 @@ Two limits round this out. With $\zeta = 0$, $\sigma$ is zero too, and we're bac
 
 ::widget{name="ode-root-locations"}
 
-The left panel of the figure above plots the roots in the *root plane*, real part across and imaginary part up, and you can read the response straight off their position. Move the sliders and watch. The real part of a root is $-\zeta\omega_n$, the decay rate, so roots further to the left die away faster. The imaginary part is $\omega_d$, so roots higher up oscillate faster. And the distance from the origin is $\omega_n$, because
+The first panel of the figure above plots the roots in the *root plane*, real part across and imaginary part up, and you can read the response straight off their position. Move the sliders and watch. The real part of a root is $-\zeta\omega_n$, the decay rate, so roots further to the left die away faster. The imaginary part is $\omega_d$, so roots higher up oscillate faster. And the distance from the origin is $\omega_n$, because
 
 $$\sigma^2 + \omega_d^2 = \zeta^2\omega_n^2 + \omega_n^2(1 - \zeta^2) = \omega_n^2$$
 
-So while $\zeta < 1$ the pair sits on a circle of radius $\omega_n$. Drawn for the upper root, that's one right triangle, as in the figure below: the horizontal leg is the decay rate $\zeta\omega_n$, the vertical leg is $\omega_d$, and Pythagoras makes the hypotenuse $\omega_n$. The angle $\theta$ at the origin, measured from the negative real axis, has the adjacent side over the hypotenuse for its cosine, $\zeta\omega_n/\omega_n$, so $\cos\theta = \zeta$. Raise $\zeta$ while holding $\omega_n$ fixed and the root swings around the circle toward the negative real axis, giving up oscillation for decay. At $\zeta = 1$ the two roots meet on the axis, and for $\zeta > 1$ they split apart along it. They don't wander off, though. The product of the roots of $s^2 + 2\zeta\omega_ns + \omega_n^2$ is the constant term, $s_1s_2 = \omega_n^2$, so their geometric mean is still $\omega_n$.
+So while $\zeta < 1$ the pair sits on a circle of radius $\omega_n$. Drawn for the upper root, that's one right triangle, as in the figure below: the horizontal leg is the decay rate $\zeta\omega_n$, the vertical leg is $\omega_d$, and Pythagoras makes the hypotenuse $\omega_n$. The angle $\theta$ at the origin, measured from the negative real axis, has the adjacent side over the hypotenuse for its cosine, $\zeta\omega_n/\omega_n$, so $\cos\theta = \zeta$. Raise $\zeta$ while holding $\omega_n$ fixed and the root swings around the circle toward the negative real axis, giving up oscillation for decay. At $\zeta = 1$ the two roots meet on the axis, and for $\zeta > 1$ they split apart along it. They stay tied to each other, though. The product of the roots of $s^2 + 2\zeta\omega_ns + \omega_n^2$ is the constant term, $s_1s_2 = \omega_n^2$, so their geometric mean is still $\omega_n$.
 
 ::figure[The root of an underdamped system as a right triangle. The legs are the decay rate $\zeta\omega_n$ and the damped frequency $\omega_d$, the hypotenuse is $\omega_n$, and the angle from the negative real axis has $\cos\theta = \zeta$. Drawn for $\zeta = 0.5$.]{src="figures/second-order-odes-root-triangle.svg" alt="The upper root of an underdamped pair in the complex plane, at minus zeta omega-n plus j omega-d. It lies on a circle of radius omega-n about the origin. The right triangle from the origin has a horizontal leg zeta omega-n, a vertical leg omega-d equal to omega-n times the square root of one minus zeta squared, and a hypotenuse omega-n; the angle theta at the origin, measured from the negative real axis, has cosine zeta."}
 
@@ -281,11 +281,11 @@ In the overdamped case the two conditions are $c_1 + c_2 = x_0$ from the positio
 $$c_1 = \frac{v_0 - s_2x_0}{s_1 - s_2}, \qquad c_2 = \frac{s_1x_0 - v_0}{s_1 - s_2}$$
 
 :::example[A sensor mount released from a displacement]
-A $2\,\text{kg}$ sensor on a mount with $k = 800\,\text{N/m}$ and $c = 16\,\text{N\,s/m}$ is pulled aside by $5\,\text{mm}$ and let go from rest. Describe the motion.
+A $2\,\text{kg}$ sensor on a mount with $k = 800\,\text{N/m}$ and $c = 16\,\text{N·s/m}$ is pulled aside by $5\,\text{mm}$ and let go from rest. Describe the motion.
 
 ---
 
-First put it in standard form, to see which kind of response we're dealing with. The natural frequency is $\omega_n = \sqrt{800/2} = 20\,\text{rad/s}$, and the critical damping is $c_\text{crit} = 2\sqrt{800\times2} = 80\,\text{N\,s/m}$. The damper is a fifth of that, $\zeta = 16/80 = 0.2$, so the mount is underdamped and will ring.
+First put it in standard form, to see which kind of response we're dealing with. The natural frequency is $\omega_n = \sqrt{800/2} = 20\,\text{rad/s}$, and the critical damping is $c_\text{crit} = 2\sqrt{800\times2} = 80\,\text{N·s/m}$. The damper is a fifth of that, $\zeta = 16/80 = 0.2$, so the mount is underdamped and will ring.
 
 Next the roots. The decay rate is $\sigma = \zeta\omega_n = 4\,\text{s}^{-1}$, and the damped frequency is $\omega_d = 20\sqrt{1 - 0.04} = 19.6\,\text{rad/s}$, barely below $\omega_n$, so $s = -4 \pm 19.6j$.
 
@@ -330,9 +330,9 @@ hints:
 solution: |
   The characteristic equation factors, $s^2 + {{b}}s + {{q}} = (s + {{r1}})(s + {{r2}})$, so the roots are $s_1 = -{{r1}}$ and $s_2 = -{{r2}}$. They're real and distinct, so the system is overdamped.
 
-  The starting position gives $c_1 + c_2 = 1$, and the starting velocity gives $-{{r1}}c_1 - {{r2}}c_2 = 0$. Solving the pair, $c_1 = \dfrac{ {{r2}} }{ {{r2}} - {{r1}} }$ and $c_2 = \dfrac{ -{{r1}} }{ {{r2}} - {{r1}} }$. So
+  The starting position gives $c_1 + c_2 = 1$, and the starting velocity gives $s_1c_1 + s_2c_2 = 0$. Solving the pair, $c_1 = \dfrac{ {{r2}} }{ {{r2}} - {{r1}} }$ and $c_2 = \dfrac{ -{{r1}} }{ {{r2}} - {{r1}} }$. So
 
-  $$x({{t}}) = \frac{ {{r2}}e^{-{{r1}}\cdot{{t}}} - {{r1}}e^{-{{r2}}\cdot{{t}}} }{ {{r2}} - {{r1}} } = {{x:4}}$$
+  $$x({{t}}) = \frac{ {{r2}} \times e^{-{{r1}} \times {{t}}} - {{r1}} \times e^{-{{r2}} \times {{t}}} }{ {{r2}} - {{r1}} } = {{x:4}}$$
 ```
 
 ```problem
@@ -356,11 +356,11 @@ abs: 0.02
 hints:
   - Compute $\sigma = \zeta\omega_n$ and $\omega_d$, then $A = x_0$ and $B = (v_0 + \sigma x_0)/\omega_d$.
 solution: |
-  First the decay rate and the damped frequency: $\sigma = \zeta\omega_n = {{sg:4}}$ and $\omega_d = \omega_n\sqrt{1 - \zeta^2} = {{wd:4}}\,\text{rad/s}$.
+  First the decay rate and the damped frequency: $\sigma = \zeta\omega_n = {{sg}}\,\text{s}^{-1}$ and $\omega_d = \omega_n\sqrt{1 - \zeta^2} = {{wd:4}}\,\text{rad/s}$.
 
-  Then the constants from the starting conditions, $A = x_0 = {{x0}}$ and $B = (v_0 + \sigma x_0)/\omega_d = ({{v0}} + {{sg:4}}\times{{x0}})/{{wd:4}} = {{B:4}}$. Now put everything into the solution:
+  Then the constants from the starting conditions, $A = x_0 = {{x0}}$ and $B = (v_0 + \sigma x_0)/\omega_d = ({{v0}} + {{sg}}\times{{x0}})/{{wd:4}} \approx {{B:3}}$. Now put everything into the solution:
 
-  $$x({{t}}) = e^{-{{sg:4}}\cdot{{t}}}\left({{x0}}\cos({{wd:4}}\cdot{{t}}) + {{B:4}}\sin({{wd:4}}\cdot{{t}})\right) = {{x:4}}$$
+  $$x({{t}}) = e^{-{{sg}} \times {{t}}}\left({{x0}} \times \cos({{wd:4}} \times {{t}}) + {{B:3}} \times \sin({{wd:4}} \times {{t}})\right) \approx {{x:.2f}}$$
 ```
 
 ```problem
@@ -411,7 +411,7 @@ In a feedback loop the aim is to settle quickly. A $\zeta$ near $0.7$ gives a fa
 $\omega_n$ is the frequency the system *would* oscillate at without damping. The frequency you actually see in an underdamped oscillation is $\omega_d = \omega_n\sqrt{1 - \zeta^2}$, which is somewhat lower. At $\zeta = 0.1$ the difference is half a percent, but at $\zeta = 0.7$ it's 29%. $\omega_n$ is also the distance of the roots from the origin, the radius of the circle in the root-plane figure.
 :::
 
-From here the book takes this equation in two directions. One is to write $v = \dot x$, which turns the single second-order equation into a pair of first-order ones,
+From here the book takes this equation in two directions. One is to write $v = \dot x$, which turns the single second-order equation into a pair of first-order ones for $\mathbf x = (x, v)$,
 
 $$\dot{\mathbf x} = \begin{bmatrix}0&1\\-\omega_n^2&-2\zeta\omega_n\end{bmatrix}\mathbf x$$
 

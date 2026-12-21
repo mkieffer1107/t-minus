@@ -27,7 +27,7 @@ notes: "Free-free beam first bending mode f1 ∝ sqrt(EI/(m L³)). Saturn V pogo
   beam with frequency readouts as stiffness/length change."
 ---
 
-In April 1970, partway through the second-stage burn of Apollo 13, the center engine of the Saturn V's second stage shut itself down about two minutes early. Nothing was wrong with the engine. The vehicle had started to shake along its length, the shaking made the thrust pulse, the pulsing thrust shook the vehicle harder, and round it went until a safety sensor tripped and cut the engine off. The four outer engines burned longer to make up the lost speed, and the mission went on to a different kind of trouble two days later.
+In April 1970, partway through the second-stage burn of Apollo 13, the center engine of the Saturn V's second stage shut itself down about two minutes early. Nothing was wrong with the engine. The vehicle had started to shake along its length, the shaking made the thrust pulse, the pulsing thrust shook the vehicle harder, and around it went until a safety sensor tripped and cut the engine off. The four outer engines burned longer to make up the lost speed, and the mission went on to a different kind of trouble two days later.
 
 That loop is called pogo, and it's what can happen because a rocket isn't a rigid body. It's a long, springy tube, mostly full of liquid, and it vibrates: it bends from side to side, it stretches and shortens along its length, and the liquid in its tanks rocks back and forth. Each of those motions has a frequency of its own, and each makes trouble when something else on the vehicle works at the same frequency. So first we need the frequencies.
 
@@ -78,7 +78,7 @@ $$\phi'''' = \beta^4\phi,\qquad \beta^4 = \frac{\mu\,\omega^2}{EI}$$
 
 So we need functions that come back to themselves after four derivatives, with a factor $\beta^4$. There are four of them: $\sin\beta x$ and $\cos\beta x$, and also $\sinh\beta x$ and $\cosh\beta x$. The general solution is a combination of the four, with four constants to find.
 
-The ends supply the conditions. A free end has nothing attached to it, so it carries no bending moment and no shear force, and since $M \propto \phi''$ and $V \propto \phi'''$ that means $\phi'' = \phi''' = 0$ at both ends. That's four conditions on four constants, and all of them have zero on the right-hand side, so the obvious solution is that every constant is zero and the beam doesn't move. A nonzero solution exists only for special values of $\beta$, the ones that satisfy
+The ends supply the conditions. A free end has nothing attached to it, so it carries no bending moment and no shear force, and since $M \propto \phi''$ and $V \propto \phi'''$ that means $\phi'' = \phi''' = 0$ at both ends. That's four conditions on four constants, and all of them have zero on the right-hand side, so the obvious solution is that every constant is zero and the beam doesn't move. As with [eigenvalues](lesson:eigenvalues), a nonzero solution exists only for special values of $\beta$, the ones that make the determinant of the four equations zero, and multiplied out that says
 
 $$\cos(\beta L)\,\cosh(\beta L) = 1$$
 
@@ -96,7 +96,7 @@ There's one more root, $\beta L = 0$. It gives the two rigid-body "modes", a sid
 So the pure numbers are $(\beta_n L)^2/2\pi$, where the $\beta_n L$ are the roots 4.730, 7.853, 10.996 that the free ends pick out. For the first mode that's $4.730^2/2\pi = 3.56$, and the whole result is short enough to remember:
 
 :::key[Bending frequencies of a free–free beam]
-$$f_n = \frac{(\beta_n L)^2}{2\pi}\sqrt{\frac{EI}{m L^3}},\qquad f_1 = 3.56\sqrt{\frac{EI}{m L^3}}$$
+$$\begin{aligned} f_n &= \frac{(\beta_n L)^2}{2\pi}\sqrt{\frac{EI}{m L^3}} \\ f_1 &= 3.56\sqrt{\frac{EI}{m L^3}} \end{aligned}$$
 
 with $f_2 = 2.76\,f_1$ and $f_3 = 5.40\,f_1$. A stiffer beam (larger $EI$) vibrates faster. A heavier one (larger $m$) or a longer one (larger $L$) vibrates more slowly, as $m^{-1/2}$ and $L^{-3/2}$.
 :::
@@ -123,7 +123,7 @@ hints:
 solution: |
   Everything in $f_n$ except the root is the same for every mode, and the root comes in squared. So take the ratio of the two roots and square it:
 
-  $$f_{ {{n}} } = f_1\left(\frac{\beta_{ {{n}} }L}{\beta_1 L}\right)^2 = {{f1}}\times\left(\frac{ {{lam:.3f}} }{4.730}\right)^2 = {{fn:3}}\ \text{Hz}$$
+  $$f_{ {{n}} } = f_1\left(\frac{\beta_{ {{n}} }L}{\beta_1 L}\right)^2 = {{f1}}\times\left(\frac{ {{lam:.3f}} }{4.730}\right)^2 \approx {{fn:3}}\ \text{Hz}$$
 ```
 
 ```problem
@@ -149,13 +149,13 @@ Let's put a real vehicle in, something the size of a Falcon 9. I'm going to trea
 
 Take the radius as $r = 1.83\,\text{m}$ and the skin as aluminum–lithium, with $E = 76\,\text{GPa}$ and an effective thickness of $t = 5\,\text{mm}$. For a thin-walled tube the second moment of area is $I = \pi r^3 t$, so
 
-$$EI = E\,\pi r^3 t = 76\times10^9\times\pi\times1.83^3\times0.005 = 7.3\,\text{GN\,m}^2$$
+$$EI = E\,\pi r^3 t = 76\times10^9\times\pi\times1.83^3\times0.005 = 7.3\times10^9\,\text{N·m}^2 = 7.3\,\text{GN·m}^2$$
 
 The vehicle is $L = 70\,\text{m}$ long and has a mass of $549\,\text{t}$ at liftoff. Before we calculate, make a guess: does something that big wobble ten times a second, or once?
 
 $$f_1 = 3.56\sqrt{\frac{7.3\times10^9}{(549\times10^3)(70^3)}} = 0.70\,\text{Hz}$$
 
-Less than once a second. Now let the first stage burn its propellant. At burnout the stack has a mass of about $155\,\text{t}$, the stiffness hasn't changed, and since $f_1 \propto m^{-1/2}$ the frequency has gone up to $0.70\sqrt{549/155} = 1.3\,\text{Hz}$.
+Less than once a second. Now let the first stage burn its $411\,\text{t}$ of propellant. At burnout the stack has a mass of about $138\,\text{t}$, the stiffness hasn't changed, and since $f_1 \propto m^{-1/2}$ the frequency has gone up to $0.70\sqrt{549/138} = 1.4\,\text{Hz}$.
 
 How far should we trust these? A real rocket isn't a uniform tube. It has a heavy upper stage at the top and engines at the bottom, and its shell has stringers and rings that add stiffness, so when the actual number matters it comes from a finite-element model. What I'd take from our estimate is the size, since long, slender launch vehicles typically have a first bending mode of the order of one to a few hertz, and the trend: the frequency climbs through the burn as the mass falls.
 
@@ -180,7 +180,7 @@ params:
 derived:
   f1: 4.730040745^2 / (2 * pi) * sqrt(EI * 1e9 / (m * 1000 * L^3))
 prompt: |
-  A launch vehicle in flight is a free–free beam of length ${{L}}\,\text{m}$ and mass ${{m}}\,\text{t}$, with an effective bending stiffness $EI = {{EI}}\,\text{GN\,m}^2$. Treat it as uniform. What is its first bending frequency, in Hz?
+  A launch vehicle in flight is a free–free beam of length ${{L}}\,\text{m}$ and mass ${{m}}\,\text{t}$, with an effective bending stiffness $EI = {{EI}}\,\text{GN·m}^2$. Treat it as uniform. What is its first bending frequency, in Hz?
 answer: f1
 unit: Hz
 hints:
@@ -188,7 +188,7 @@ hints:
 solution: |
   Put everything in SI units first: the stiffness in N·m² (so GN·m² times $10^9$) and the mass in kilograms (t times $10^3$). Then it's the first-mode formula as it stands:
 
-  $$f_1 = 3.56\sqrt{\frac{ {{EI}}\times10^9 }{ ({{m}}\times10^3)({{L}})^3 }} = {{f1:3}}\ \text{Hz}$$
+  $$f_1 = 3.56\sqrt{\frac{ {{EI}}\times10^9 }{ ({{m}}\times10^3)({{L}})^3 }} \approx {{f1:3}}\ \text{Hz}$$
 ```
 
 ```problem
@@ -210,9 +210,9 @@ hints:
 solution: |
   With $EI$ and $L$ fixed, the frequency goes as $m^{-1/2}$, so we only need the ratio of the two masses. The vehicle is lighter at the end, so we expect the frequency to be higher:
 
-  $$\frac{f_f}{f_0} = \sqrt{\frac{m_0}{m_f}} = \sqrt{\frac{ {{m0}} }{ {{mf}} }} = {{ratio:3}}$$
+  $$\frac{f_f}{f_0} = \sqrt{\frac{m_0}{m_f}} = \sqrt{\frac{ {{m0}} }{ {{mf}} }} = {{ratio:4}}$$
 
-  $$f_f = {{f0}}\times{{ratio:3}} = {{ff:3}}\ \text{Hz}$$
+  $$f_f = {{f0}}\times{{ratio:4}} \approx {{ff:3}}\ \text{Hz}$$
 
   So the mode rises through the flight, and on the way up it may cross other frequencies, such as a slosh mode or a mode of the payload.
 ```
@@ -221,7 +221,7 @@ solution: |
 
 So far we've treated the propellant as dead weight riding along in the tube. It isn't. A tank that's mostly liquid has a free surface, and the surface can tip and rock from side to side, the way coffee does in a cup you're carrying.
 
-What brings the surface back to level? In the cup it's gravity. In a rocket it's whatever presses the liquid toward the bottom of the tank, and that is the vehicle's own acceleration. So [[propellant-slosh]] is a pendulum whose "gravity" is the axial acceleration $n g_0$, where $n$ is the load factor, and not the Earth's $g$. In free fall, with the engines off, nothing restores the liquid at all, and it wanders wherever it likes.
+What brings the surface back to level? In the cup it's gravity. In a rocket it's whatever presses the liquid toward the bottom of the tank, and that is gravity and the vehicle's own acceleration together. So [[propellant-slosh]] is a pendulum whose "gravity" is the axial acceleration $n g_0$, where $n$ is the load factor, and not the Earth's $g$. In free fall, with the engines off, nothing restores the liquid at all, and it wanders wherever it likes.
 
 For a cylindrical tank of radius $R$ filled to a depth $h$, the linear theory of waves gives the frequency of the first slosh mode as
 
@@ -239,7 +239,7 @@ and that is $\omega^2 = g/\ell$, the frequency of a pendulum, with a length $\el
 
 Now numbers, for the same vehicle as before. At liftoff $n = 1.41$, so $g_{ax} = 1.41\times9.807 = 13.8\,\text{m/s}^2$, and the tank radius is $R = 1.83\,\text{m}$:
 
-$$\omega^2 = \frac{1.841\times13.8}{1.83} = 13.9\,\text{s}^{-2},\qquad \omega = 3.7\,\text{rad/s},\qquad f = \frac{\omega}{2\pi} = 0.59\,\text{Hz}$$
+$$\begin{aligned} \omega^2 &= \frac{1.841\times13.8}{1.83} = 13.9\,\text{s}^{-2} \\ \omega &= 3.7\,\text{rad/s} \\ f &= \frac{\omega}{2\pi} = 0.59\,\text{Hz} \end{aligned}$$
 
 That's slow. It's about where we found the first bending mode at liftoff, and it's close to the bandwidth of the control loop, which is the last place we want it. In a deep tank only the liquid near the surface really takes part in the sloshing, but in a tank this size that's still several metric tons of it, and as it rocks it pushes sideways on the tank wall, so the attitude control feels it. And where a structural mode loses a fair amount of energy on every cycle, a liquid rocking in a smooth-walled tank loses very little, so slosh can be very lightly damped and keeps going once it has started.
 
@@ -262,20 +262,20 @@ unit: Hz
 hints:
   - The effective gravity is $g_{ax} = n g_0$. The formula gives $\omega$ in rad/s, so finish with $f = \omega/2\pi$.
 solution: |
-  The liquid's "gravity" is the vehicle's acceleration, $g_{ax} = n g_0$. Put that in the deep-tank formula and take the square root:
+  The liquid's "gravity" is the acceleration the vehicle feels, $g_{ax} = n g_0$. Put that in the deep-tank formula and take the square root:
 
-  $$\omega^2 = \frac{1.841\,({{n}})(9.807)}{ {{R}} } = {{w2:4}}\ \text{s}^{-2},\qquad \omega = {{w:3}}\ \text{rad/s}$$
+  $$\omega = \sqrt{\frac{1.841\,g_{ax}}{R}} = \sqrt{\frac{1.841\,({{n}})(9.807)}{ {{R}} }} \approx {{w:4}}\ \text{rad/s}$$
 
   That's in radians per second. Divide by $2\pi$ for hertz:
 
-  $$f = \frac{\omega}{2\pi} = {{f:3}}\ \text{Hz}$$
+  $$f = \frac{\omega}{2\pi} = \frac{ {{w:4}} }{2\pi} \approx {{f:3}}\ \text{Hz}$$
 
   The slosh frequency goes as the square root of the acceleration, so it climbs as the vehicle gets lighter and accelerates harder.
 ```
 
 ## Pogo: coupling between structure and engine
 
-Now back to Apollo 13 and the engine that shut itself down. The bending modes and the slosh are sideways motions. This one runs along the length of the vehicle, and it goes round a loop with four links:
+Now back to Apollo 13 and the engine that shut itself down. The bending modes and the slosh are sideways motions. This one runs along the length of the vehicle, and it goes around a loop with four links:
 
 1. The vehicle's structure vibrates along its axis. The stack is a spring in that direction too, and it shortens and lengthens at frequencies of the order of 5 to 20 Hz.
 2. That motion shakes the propellant in the feedline, the long pipe from the tank down to the engine, so the pressure at the pump inlet goes up and down.
@@ -295,27 +295,6 @@ The Titan II, Apollo 6 and Apollo 13 all suffered from it, and it's a standing i
 :::note
 Pogo involves the axial mode, which has a much higher frequency than the first bending mode, because a stack is far stiffer in compression than in bending. The mode, the frequency band and the cure are all different.
 :::
-
-```problem
-id: pogo-self
-type: self
-level: 2
-prompts:
-  - |
-    Explain in your own words how pogo works. Name each link in the feedback loop, say how pogo differs from an ordinary forced resonance, and say what piece of hardware breaks the loop.
-  - |
-    A colleague says pogo is "just resonance". Trace the loop that drives pogo, explain how it differs from an ordinary forced resonance, and say how an accumulator helps.
-rubric:
-  - A loop with four links (structure vibration, feedline and pump inlet pressure oscillation, thrust oscillation, which shakes the structure in turn)
-  - Different from forced resonance because the forcing is generated by the response itself (positive feedback), so it can grow at the structure's own frequency
-  - An accumulator (gas volume in the feedline) lowers the feedline's natural frequency away from the structure's, and adds damping, breaking the loop
-solution: |
-  The structure vibrates along its axis, and that shakes the propellant in the engine feedline, so the pressure at the pump inlet oscillates. The pressure changes the mass flow into the engine, and so the thrust, and the oscillating thrust pushes on the structure at its own natural frequency and in phase, so each cycle adds energy.
-
-  In an ordinary forced resonance something outside sets the frequency. Here the vehicle supplies its own forcing, so the vibration can grow with no outside input at all.
-
-  An accumulator, a cushion of gas on the feedline, makes the line softer. Its resonance moves well away from the structural mode, so the loop gain at the structural frequency falls, and the accumulator adds damping as well.
-```
 
 ## Breaking the loop
 
@@ -341,11 +320,11 @@ $$\omega^2 = \frac km = \frac{\gamma p A^2}{V}\cdot\frac{1}{\rho\,l\,A} = \frac{
 
 People who work on feed systems write this in a slightly different way, with one name for the liquid's part and one for the gas's:
 
-$$\text{inertance }I_f = \frac{\rho\,l}{A},\qquad \text{compliance } C = \frac{V}{\gamma p},\qquad \omega = \frac{1}{\sqrt{I_f\,C}}$$
+$$\begin{aligned} \text{inertance }I_f &= \frac{\rho\,l}{A} \\ \text{compliance }C &= \frac{V}{\gamma p} \\ \omega &= \frac{1}{\sqrt{I_f\,C}} \end{aligned}$$
 
 Multiply the two together and you get $I_f C = \rho\,l\,V/(\gamma p A)$, which is one over the $\omega^2$ we just found, so it's the same result. The inertance says how hard the liquid in the line is to get moving, and the compliance says how soft the gas spring is.
 
-A larger gas volume is a softer spring and a lower frequency, and the designer chooses $V$ to put the feedline well below the structural mode. I should say that this lumped model, one mass on one spring, is only a first estimate, and real analyses treat the line as a distributed acoustic system. But the hardware is real enough: gas accumulators on the feedlines were the fix applied to the Saturn V's center engine after Apollo 13, and the Space Shuttle's main engines carried them as well.
+A larger gas volume is a softer spring and a lower frequency, and the designer chooses $V$ to put the feedline well below the structural mode. I should say that this lumped model, one mass on one spring, is only a first estimate, and real analyses treat the line as a distributed acoustic system. But the hardware is real enough: a gas accumulator on the oxygen feedline was the fix for the center engine of the Saturn V's second stage after Apollo 13, and each of the Space Shuttle's main engines carried one as well.
 
 ```problem
 id: accumulator-freq
@@ -376,24 +355,47 @@ hints:
 solution: |
   The liquid is the mass and the gas is the spring. Start with the liquid's side, the inertance, which needs the cross-section of the line:
 
-  $$A = \frac{\pi({{d}})^2}{4} = {{A:4}}\ \text{m}^2,\qquad I_f = \frac{ ({{rho}})({{l}}) }{ {{A:4}} } = {{If:4}}\ \text{kg/m}^4$$
+  $$A = \frac{\pi({{d}})^2}{4} = {{A:5}}\ \text{m}^2$$
+
+  $$I_f = \frac{ ({{rho}})({{l}}) }{ {{A:5}} } \approx {{If:4}}\ \text{kg/m}^4$$
 
   Then the gas's side, the compliance, with the pressure turned into pascals:
 
-  $$C = \frac{V}{\gamma p} = \frac{ {{V}} }{1.67\times({{p}}\times10^5)} = {{Cg:3}}\ \text{m}^3/\text{Pa}$$
+  $$C = \frac{V}{\gamma p} = \frac{ {{V}} }{1.67\times({{p}}\times10^5)} = {{Cg:4}}\ \text{m}^3/\text{Pa}$$
 
   The two together give $\omega = 1/\sqrt{I_f C}$, and dividing by $2\pi$ gives hertz:
 
-  $$f = \frac{1}{2\pi\sqrt{I_f C}} = {{f:3}}\ \text{Hz}$$
+  $$f = \frac{1}{2\pi\sqrt{I_f C}} \approx {{f:3}}\ \text{Hz}$$
 
   That's below the structure's axial modes at 5 to 20 Hz, and putting the feedline's frequency there is what the accumulator is for.
+```
+
+```problem
+id: pogo-self
+type: self
+level: 2
+prompts:
+  - |
+    Explain in your own words how pogo works. Name each link in the feedback loop, say how pogo differs from an ordinary forced resonance, and say what piece of hardware breaks the loop.
+  - |
+    A colleague says pogo is "just resonance". Trace the loop that drives pogo, explain how it differs from an ordinary forced resonance, and say how an accumulator helps.
+rubric:
+  - A loop with four links (structure vibration, feedline and pump inlet pressure oscillation, thrust oscillation, which shakes the structure in turn)
+  - Different from forced resonance because the forcing is generated by the response itself (positive feedback), so it can grow at the structure's own frequency
+  - An accumulator (gas volume in the feedline) lowers the feedline's natural frequency away from the structure's, and adds damping, breaking the loop
+solution: |
+  The structure vibrates along its axis, and that shakes the propellant in the engine feedline, so the pressure at the pump inlet oscillates. The pressure changes the mass flow into the engine, and so the thrust, and the oscillating thrust pushes on the structure at its own natural frequency and in phase, so each cycle adds energy.
+
+  In an ordinary forced resonance something outside sets the frequency. Here the vehicle supplies its own forcing, so the vibration can grow with no outside input at all.
+
+  An accumulator, a cushion of gas on the feedline, makes the line softer. Its resonance moves well away from the structural mode, so the loop gain at the structural frequency falls, and the accumulator adds damping as well.
 ```
 
 ## Noise and random vibration
 
 Everything so far has been a slow, large motion at a frequency we could calculate. There's also a fast shaking that nobody can calculate cycle by cycle, and most of it starts as noise.
 
-At liftoff the exhaust plume radiates sound, the pad reflects it back up, and the base of the vehicle sits in a sound field of the order of 140 dB or more. Inside the fairing, where the payload is, the user's guides quote roughly 130 to 140 dB, and the values depend a good deal on the vehicle and the pad. What is 140 dB as a pressure? The sound pressure level is defined as
+At liftoff the exhaust plume radiates sound, the pad reflects it back up, and the base of the vehicle sits in a sound field of 150 dB or more. Inside the fairing, where the payload is, the user's guides quote roughly 130 to 140 dB, and the values depend a good deal on the vehicle and the pad. What is 140 dB as a pressure? The sound pressure level is defined as
 
 $$L = 20\log_{10}\frac{p_{rms}}{20\,\mu\text{Pa}}$$
 
@@ -401,15 +403,15 @@ so to undo it, divide $L$ by 20 and raise ten to that power. For 140 dB that's $
 
 $$p_{rms} = 20\times10^{-6}\times10^{7} = 200\,\text{Pa}$$
 
-That's about 0.2% of atmospheric pressure, which doesn't sound like much until you remember that it's pushing in and out, hundreds of times a second, on every light panel, solar array and fairing wall. This [[acoustic-load]] excites large thin surfaces between about 20 Hz and 2 kHz, and it's the reason launch pads spray water at liftoff, to damp the sound. Later in the flight, aerodynamic buffeting near max-q and the engines themselves add more shaking of the same kind.
+That's about 0.2% of atmospheric pressure, which doesn't sound like much until you remember that it's pushing in and out, hundreds of times a second, on every light panel, solar array and fairing wall. This [[acoustic-load]] excites large thin surfaces between about 20 Hz and 2 kHz, and it's the reason launch pads spray water at liftoff, to damp the sound. Later in the flight, aerodynamic buffeting near Max-Q and the engines themselves add more shaking of the same kind.
 
 What a component bolted to the structure feels as a result is [[random-vibration]], a broadband motion with no single frequency in it. We can't write it down as a function of time, so how do you tell a supplier what their box has to survive? You say how much shaking there is at each frequency. That's a power spectral density (PSD), given in $\text{g}^2/\text{Hz}$: the mean-square acceleration per hertz of bandwidth. Add up the mean square over the whole band and take the square root, and you have the overall root-mean-square acceleration:
 
 $$g_{rms} = \sqrt{\int \text{PSD}(f)\,df}$$
 
-For a flat spectrum the integral is just the level times the width of the band. A flat PSD of $0.04\,\text{g}^2/\text{Hz}$ from 20 to 2000 Hz gives
+For a flat spectrum the integral is just the level times the width of the band. A flat PSD of $0.04\,\text{g}^2/\text{Hz}$ from 20 to 2,000 Hz gives
 
-$$g_{rms} = \sqrt{0.04\times1980} = 8.9\,\text{g}$$
+$$g_{rms} = \sqrt{0.04\times1{,}980} = 8.9\,\text{g}$$
 
 Components are qualified on a shaker table, at levels worked out from the predicted environment plus a margin. The margin is quoted in decibels, and since 3 dB is a factor of two in power, a margin of 3 dB means the PSD is doubled.
 

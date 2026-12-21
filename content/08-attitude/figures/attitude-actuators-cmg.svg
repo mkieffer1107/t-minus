@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
-  <title>A flywheel mounted in a gimbal frame. The wheel's spin axis carries its angular momentum h. The gimbal axis is perpendicular to it, and the gimbal turns at rate Omega_g. The rate of change of h points at right angles to both, and the output torque on the spacecraft is drawn opposite to it.</title>
+  <title>A flywheel mounted in a gimbal frame. The wheel's spin axis carries its angular momentum h. The gimbal axis is perpendicular to it, and the gimbal turns at the rate omega g. The rate of change of h points at right angles to both, and the output torque on the spacecraft is drawn opposite to it.</title>
   <defs>
     <marker id="aac-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="aac-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>

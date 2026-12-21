@@ -4,9 +4,9 @@
   aka: [testing effect, active recall]
   kind: method
   short: |
-    Strengthening a memory by recalling it (answering a question, reproducing a derivation) rather than by reading it again. It is the most reliable method known for making learning last.
+    Strengthening a memory by recalling it (answering a question, reproducing a derivation) rather than by reading it again. It is one of the most reliable ways known to make learning last.
   long: |
-    Many experiments over several decades show that being tested on material produces better long-term retention than spending the same time studying it again. The effect appears even when the test is failed and even when no feedback is given, and it is larger with feedback.
+    Many experiments over several decades show that being tested on material produces better long-term retention than spending the same time studying it again. The effect appears even when no feedback is given, and it is larger with feedback. An attempt that fails helps too, as long as the answer follows it.
 
     The course applies it throughout: stop-and-think questions before explanations, quick checks within the text, a practice at the end of every lesson, and spaced reviews afterward.
   see: [spaced-repetition, mastery-learning]
@@ -16,9 +16,9 @@
   aka: [spacing effect]
   kind: method
   short: |
-    Reviewing material at widening intervals (a day, a few days, a week, a month) so that each review comes at about the time the memory would fade. The same total effort, spread out in this way, is retained much longer than if it were concentrated.
+    Reviewing material at widening intervals (a day, a few days, a week, a month) so that each review comes at about the time the memory would fade. The same total effort, spread out in this way, makes the memory last much longer than if it were concentrated.
   long: |
-    Each successful recall slows forgetting, so the next review can wait longer. In this course a mastered lesson is reviewed after roughly 1, 3, 7, 16 and 35 days. A missed review shortens the next interval and a correct one lengthens it.
+    Each successful recall slows forgetting, so the next review can wait longer. In this course a mastered lesson is reviewed after roughly 1, 3, 7, 16, 35 and 75 days. A missed review shortens the next interval and a correct one lengthens it.
 
     Because lessons build on one another, practicing an advanced lesson also counts as partial review of the earlier lessons it exercises, which keeps the number of reviews small. The idea is borrowed from Math Academy's "fractional implicit repetition".
   see: [retrieval-practice, knowledge-graph]
@@ -27,7 +27,7 @@
   term: mastery learning
   kind: method
   short: |
-    Moving on to new material only after showing command of the material it depends on. In this course a lesson is mastered by scoring 80% on first tries in its practice.
+    Moving on to new material only after showing command of the material it depends on. In this course a lesson is mastered by scoring 80% in the practice at its end.
   long: |
     In a conventional course everyone moves at the same pace, and the gaps each student carries forward accumulate. Mastery learning fixes the standard and lets the time vary instead.
 

@@ -71,7 +71,7 @@ Damping takes some of the excess off. But it's worth taking in what this says: a
 
 ## Overshoot and settling time
 
-Someone designing a control loop doesn't usually want the whole curve. They want a few numbers off it that can go in a specification: how far past the target it goes, how soon it gets there, and how long it takes to calm down. Four numbers do this, and each comes out simply in terms of $\zeta$ and $\omega_n$.
+Someone designing a control loop doesn't usually want the whole curve. They want a few numbers off it that can go in a specification: how far past the target it goes, how soon it gets there, and how long it takes to calm down. Four numbers do this, and they depend on nothing but $\zeta$ and $\omega_n$.
 
 Start with how far past it goes, the [[overshoot]]. The peak is where the curve stops rising, where $\dot x = 0$, so we need the derivative of the step response. Use the product rule on $-e^{-\sigma t}$ times the bracket. Differentiating the envelope brings down a $-\sigma$, which meets the minus sign in front, so the first piece is $+\sigma e^{-\sigma t}\left(\cos\omega_dt + \tfrac{\sigma}{\omega_d}\sin\omega_dt\right)$. Differentiating the bracket gives the second piece, $-e^{-\sigma t}\left(-\omega_d\sin\omega_dt + \sigma\cos\omega_dt\right)$. Now add them and look at the cosines: $\sigma\cos\omega_dt$ from the first piece and $-\sigma\cos\omega_dt$ from the second. They cancel. The sines collect:
 
@@ -106,7 +106,7 @@ The settling time came from the envelope rather than the curve itself, so it's w
 | 0.7 | 4.6% | 2.1 | 6.0 | 5.7 |
 | 1.0 | 0% | 3.4 | 5.8 | 4 |
 
-A few things in it are worth a look. The overshoot falls away fast once $\zeta$ passes 0.5, and at 0.7 it's 4.6%, the "about 5%" the last lesson promised. The estimate $4/(\zeta\omega_n)$, in the last column, is within about 20% up to $\zeta = 0.7$ but optimistic at $\zeta = 1$, where it says 4 and the truth is 5.8. There's no oscillation left for the envelope to describe at critical damping, and the slow real root takes over. And the shortest 2% settling time isn't at $\zeta = 1$ at all. It's somewhere between about 0.7 and 0.9, where the response overshoots a little but the overshoot stays inside the band, so the response counts as settled the first time it gets close. That's one reason for the usual design target of $\zeta \approx 0.7$. The others are that the overshoot there is only about 5%, and that $1/\sqrt2$ is the damping at which the resonance peak has just disappeared.
+A few things in it are worth a look. The overshoot falls away fast once $\zeta$ passes 0.5, and at 0.7 it's 4.6%, the "about 5%" the last lesson promised. The estimate $4/(\zeta\omega_n)$, in the last column, is within about 20% up to $\zeta = 0.7$ but optimistic at $\zeta = 1$, where it says 4 and the truth is 5.8. There's no oscillation left for the envelope to describe at critical damping, and the $te^{-\omega_nt}$ that comes with the double root takes longer to die away. And the shortest 2% settling time isn't at $\zeta = 1$ at all. It's near $\zeta = 0.8$, where the response overshoots a little but the overshoot stays inside the band, so the response counts as settled the first time it gets close. For a band of $\pm5\%$ the best is about 0.7, which is one reason for the usual design target of $\zeta \approx 0.7$. The others are that the overshoot there is only about 5%, and that $1/\sqrt2$ is the damping at which the resonance peak has just disappeared.
 
 ```problem
 id: overshoot-from-zeta
@@ -158,7 +158,7 @@ solution: |
 
 ## A pitch loop to a specification
 
-Here's how those numbers get used. The overshoot depends only on $\zeta$ and the settling time on $\zeta\omega_n$, so a specification of the two pins down both, and a calculation in the other direction tells you what a given design will do.
+Here's how those numbers get used. The overshoot depends only on $\zeta$ and the settling time on $\zeta\omega_n$, so a specification of the two pins down both $\zeta$ and $\omega_n$, and a calculation in the other direction tells you what a given design will do.
 
 :::example[A pitch loop]
 The pitch controller of a small rocket makes the vehicle behave as $\ddot\theta + 2\zeta\omega_n\dot\theta + \omega_n^2\theta = \omega_n^2\theta_c$, with $\omega_n = 2\,\text{rad/s}$ and $\zeta = 0.7$. A pitch step of $10^\circ$ is commanded. What are the overshoot, the peak time and the settling time?
@@ -197,11 +197,11 @@ hints:
   - The overshoot alone fixes $\zeta$, through $\zeta = -\ln M_p/\sqrt{\pi^2 + \ln^2M_p}$.
   - Then use $t_s \approx 4/(\zeta\omega_n)$ to find $\omega_n$.
 solution: |
-  The two specifications come apart neatly, because the overshoot depends only on $\zeta$. So the overshoot gives the damping ratio first: $\ln({{os}}/100) = {{L:4}}$, so $\zeta = {{zeta:3}}$.
+  The two specifications come apart neatly, because the overshoot depends only on $\zeta$. So the overshoot gives the damping ratio first: $\ln({{os}}/100) = {{L:4}}$, so $\zeta = {{zeta:4}}$.
 
   With $\zeta$ known, the settling time gives the natural frequency. Since $t_s \approx 4/(\zeta\omega_n)$,
 
-  $$\omega_n = \frac{4}{\zeta\,t_s} = \frac{4}{ {{zeta:3}}\times{{ts}} } = {{wn:3}}\,\text{rad/s}$$
+  $$\omega_n = \frac{4}{\zeta\,t_s} = \frac{4}{ {{zeta:4}}\times{{ts}} } = {{wn:3}}\,\text{rad/s}$$
 
   In the root plane, the overshoot fixes the *angle* of the roots and the settling time fixes how far to the left they have to sit.
 ```
@@ -226,7 +226,7 @@ Divide through by $\omega_n^2$. The first term becomes $(j\Omega/\omega_n)^2 = -
 
 $$\frac{X}{U} = \frac{1}{1 - r^2 + 2j\zeta r}$$
 
-This complex ratio is the [[frequency-response]]. Its magnitude is the **amplitude ratio**, how many times bigger the oscillation is than the static deflection, and its angle is the **phase**. Both come straight from the denominator $1 - r^2 + 2j\zeta r$. The magnitude of a reciprocal is the reciprocal of the magnitude, and the magnitude of the denominator is $\sqrt{(1 - r^2)^2 + (2\zeta r)^2}$ by Pythagoras, so the amplitude ratio is exactly what the triangle gave us. The angle of a reciprocal is minus the angle, so the response lags the force by the angle of the denominator. That's the new part:
+This complex ratio is the [[frequency-response]]. Its magnitude is the **amplitude ratio**, or **gain**, how many times bigger the oscillation is than the static deflection, and its angle is the **phase**. Both come straight from the denominator $1 - r^2 + 2j\zeta r$. The magnitude of a reciprocal is the reciprocal of the magnitude, and the magnitude of the denominator is $\sqrt{(1 - r^2)^2 + (2\zeta r)^2}$ by Pythagoras, so the amplitude ratio is exactly what the triangle gave us. The angle of a reciprocal is minus the angle, so the response lags the force by the angle of the denominator. That's the new part:
 
 :::key[Steady-state response to a sinusoid]
 $$\left|\frac XU\right| = \frac{1}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}}, \qquad \text{phase lag } \phi = \operatorname{atan2}\!\left(2\zeta r,\ 1 - r^2\right)$$
@@ -271,7 +271,7 @@ derived:
   xs: 1000 * F0 / k
   X: xs * g
 prompt: |
-  A ${{m}}\,\text{kg}$ instrument sits on a mount with stiffness $k = {{k}}\,\text{N/m}$ and damping $c = {{cc:4}}\,\text{N\,s/m}$. A rotating imbalance applies a force $F_0\cos\Omega t$, with $F_0 = {{F0}}\,\text{N}$ and $\Omega = {{Om}}\,\text{rad/s}$. What is the amplitude of the steady-state motion, in millimeters?
+  A ${{m}}\,\text{kg}$ instrument sits on a mount with stiffness $k = {{k}}\,\text{N/m}$ and damping $c = {{cc}}\,\text{N·s/m}$. A rotating imbalance applies a force $F_0\cos\Omega t$, with $F_0 = {{F0}}\,\text{N}$ and $\Omega = {{Om}}\,\text{rad/s}$. What is the amplitude of the steady-state motion, in millimeters?
 answer: X
 unit: mm
 hints:
@@ -285,7 +285,7 @@ solution: |
 
   and the amplitude is the static deflection times the gain:
 
-  $$X = {{g:4}} \times {{xs:4}}\,\text{mm} = {{X:4}}\,\text{mm}$$
+  $$X = {{g:4}} \times {{xs:4}}\,\text{mm} \approx {{X:3}}\,\text{mm}$$
 ```
 
 ```problem
@@ -336,11 +336,11 @@ This is an illustrative model, not a particular vehicle. A structure's first axi
 
 ---
 
-Start with what the force would do if it were applied slowly. The static deflection is $U = F_0/k = 2000/(4\times10^7) = 5\times10^{-5}\,\text{m} = 0.05\,\text{mm}$, which nobody would notice.
+Start with what the force would do if it were applied slowly. The static deflection is $U = F_0/k = 2{,}000/(4\times10^7) = 5\times10^{-5}\,\text{m} = 0.05\,\text{mm}$, which nobody would notice.
 
 But the drive is right on the natural frequency, so $r = 1$ and the gain is $1/(2\zeta) = 50$. The amplitude is fifty times the static deflection, $X = 50\times0.05 = 2.5\,\text{mm}$.
 
-That still sounds small, until you ask what it does to anything bolted to the structure. For a sinusoid, $\ddot x = -\Omega^2x$ ([the phasor lesson](lesson:complex-numbers)), and here $\Omega = 2\pi\times20 = 126\,\text{rad/s}$. So the acceleration amplitude is $\Omega^2X = 15{,}800\times2.5\times10^{-3} = 39.5\,\text{m/s}^2 \approx 4\,g$. A payload riding on this structure gets a $4\,g$ vibration from a force that's a fraction of a percent of the engine's thrust.
+That still sounds small, until you ask what it does to anything bolted to the structure. For a sinusoid, $\ddot x = -\Omega^2x$ ([the phasor lesson](lesson:complex-numbers)), and here $\Omega = 2\pi\times20 = 126\,\text{rad/s}$. So the acceleration amplitude is $\Omega^2X = 15{,}800\times2.5\times10^{-3} = 39.5\,\text{m/s}^2 \approx 4\,g$. A payload riding on this structure gets a $4\,g$ vibration from a force that's a fraction of a percent of a large engine's thrust.
 
 What if the frequencies were 10% apart? At $r = 0.9$ the gain is $1/\sqrt{0.19^2 + 0.018^2} = 5.2$, ten times lower, and the amplitude is $0.26\,\text{mm}$. The peak is narrow: missing the natural frequency by 10% throws away 90% of the amplification.
 
@@ -357,7 +357,7 @@ Both of the engineering remedies come straight out of the gain, $1/\sqrt{(1 - r^
 A forced-response analysis treats the oscillating force as given. In pogo it isn't given. The motion of the structure changes the pressure in the propellant feed lines, which changes the engine's thrust, which pushes on the structure again. That's a feedback loop, and a loop can become unstable rather than merely resonate. The usual remedy is to move the feed system's own frequency away from the structure's, for example with a gas-filled accumulator that acts as a soft spring in the line. The forced-response analysis gives you the amplification; the [vibrations lesson](lesson:vibrations-modes) treats modes and pogo in full.
 :::
 
-The figure draws that loop. Each arrow is a physical link, and the accumulator works by weakening the second one, the link between the motion of the structure and the pressure the pump sees.
+The figure draws that loop. Each arrow is a physical link, and the accumulator works by weakening the second one, the pressure oscillation that the line passes on to the pump.
 
 ::figure[The pogo loop. The vehicle's axial vibration shakes the propellant column in the feed line, which changes the pressure at the pump inlet, which modulates the thrust, which drives the vibration. A gas-filled accumulator in the line softens the second link and detunes the loop.]{src="figures/forced-response-pogo-loop.svg" alt="A closed loop of three blocks. Structure, its axial mode, sends acceleration to the propellant feed line; the feed line sends a pressure oscillation at the pump inlet to the engine; the engine sends a thrust oscillation back to the structure. An accumulator is attached to the feed line block."}
 

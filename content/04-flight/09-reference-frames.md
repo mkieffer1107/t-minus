@@ -23,7 +23,7 @@ terms:
 notes: "Spherical Earth throughout; WGS-84 mentioned. 2-D rotation worked fully with the columns-are-the-new-axes rule; R_z for ECI/ECEF; ENU-to-ECEF matrix from the unit vectors e, n, u; inclination formula cos i = cos φ sin Az derived with the ENU unit vectors as the payoff. 3-D attitude is left to the attitude part. Earth rotation rate 7.2921e-5 rad/s (sidereal day 86,164 s). No widget: the figure budget went to the stability, ascent and entry figures."
 ---
 
-A launch vehicle on its pad at Cape Canaveral is standing still. Or is it? Measured against the concrete it certainly is. But the concrete, the rocket and the whole of Florida are being carried east by the turning of the Earth at about $408\,\text{m/s}$, which is roughly Mach 1.2. Measured against the stars, the rocket is going faster than sound before its engines have lit.
+A launch vehicle on its pad at Cape Canaveral is standing still. Or is it? Measured against the concrete it certainly is. But the concrete, the rocket and the whole of Florida are being carried east by the turning of the Earth at about $409\,\text{m/s}$, which is roughly Mach 1.2. Measured against the stars, the rocket is going faster than sound before its engines have lit.
 
 Both statements are right. They describe the same rocket in two different **frames of reference**, and the computer on board a launch vehicle works in at least four frames at once. The GPS receiver reports position in one of them. The gyroscopes measure rotation in another, and the thrust points along one of that frame's axes. The tracking radar on the ground works in a third, and Newton's laws only hold in a fourth.
 
@@ -33,7 +33,7 @@ A great many bugs in navigation software come down to the same mistake: somebody
 
 Why not pick one frame and stay in it? Because each of the four makes something easy that's awkward in the others, and what we need is a way of moving a vector from one to the next, a [[frame-transformation]]. Let's meet the frames first.
 
-The first is **ECI**, Earth-centered inertial. Its origin is the center of the Earth and its $z$-axis points north along the Earth's rotation axis. The $x$-axis points at a fixed direction in space called the *vernal equinox* (in practice a standard catalog of stars pins it down, and the current standard is called "J2000"), and $y$ completes the right-handed set. This frame doesn't turn relative to the stars, and that's the whole point of it: the [[eci-frame]] is where Newton's laws and orbital motion take their simplest form. I should admit it isn't perfectly inertial. The Earth is going round the Sun, which means it's accelerating toward the Sun at about $6\,\text{mm/s}^2$. For a vehicle near the Earth that's a small effect, and it gets taken care of in the gravity model.
+The first is **ECI**, Earth-centered inertial. Its origin is the center of the Earth and its $z$-axis points north along the Earth's rotation axis. The $x$-axis points at a fixed direction in space called the *vernal equinox* (in practice a standard catalog of stars pins it down, and the current standard is called "J2000"), and $y$ completes the right-handed set. This frame doesn't turn relative to the stars, and that's the whole point of it: the [[eci-frame]] is where Newton's laws and orbital motion take their simplest form. I should admit it isn't perfectly inertial. The Earth is going around the Sun, which means it's accelerating toward the Sun at about $6\,\text{mm/s}^2$. For a vehicle near the Earth that's a small effect, and it gets taken care of in the gravity model.
 
 The second is **ECEF**, Earth-centered, Earth-fixed. It has the same origin and the same $z$-axis, but this frame turns with the Earth. Its $x$-axis points at the spot where the equator meets the Greenwich meridian, and $y$ completes the set. A point on the ground has coordinates here that never change, so the [[ecef-frame]] is the one for maps, launch sites and GPS.
 
@@ -45,7 +45,7 @@ and we'll use that number all the way through the lesson.
 
 The third is the **local-level** frame. Its origin sits at some chosen point, the launch pad or the vehicle itself, and its axes are tied to the ground there: **East, North, Up (ENU)**, or in aircraft and navigation practice **North, East, Down (NED)**. These are the directions somebody standing at that spot would call north and up, and they're what radars, range safety and pilots work in. Notice that the [[local-level-frame]] is a different frame at every place. "Up" at the Cape and "up" at Vandenberg point in different directions in space, so the frame at one is rotated relative to the frame at the other.
 
-The fourth is the **body** frame, fixed to the vehicle with its origin at the center of mass. The aerospace convention is $x$ forward along the vehicle's axis, $y$ to the right and $z$ down. In the [[body-frame]] the vehicle itself is at rest, and the things bolted to it are easy to describe: thrust acts along the body $x$-axis, gimbal angles are defined here, and the strapdown accelerometers and gyroscopes measure here. The angle of attack $\alpha$ from the earlier lessons is the angle between the body $x$-axis and the velocity of the air relative to the vehicle.
+The fourth is the **body** frame, fixed to the vehicle with its origin at the center of mass. The aerospace convention is $x$ forward along the vehicle's axis, $y$ to the right and $z$ down. In the [[body-frame]] the vehicle itself is at rest, and the things bolted to it are easy to describe: thrust acts along the body $x$-axis, gimbal angles are defined here, and the accelerometers and gyroscopes measure here. The angle of attack $\alpha$ from the earlier lessons is the angle between the body $x$-axis and the vehicle's velocity relative to the air.
 
 | Frame | Origin | Fixed to | Used for |
 |---|---|---|---|
@@ -89,23 +89,28 @@ Take Cape Canaveral launch complex 40, at $\phi = 28.56^\circ\,\text{N}$, $\lamb
 
 For the position we need $R = 6{,}371\,\text{km}$, and we need to remember that longitude is measured eastward, so a west longitude goes in as $\lambda = -80.58^\circ$. Then the three components are
 
-$$x = 6371\cos28.56^\circ\cos(-80.58^\circ) = 916\,\text{km}$$
-$$y = 6371\cos28.56^\circ\sin(-80.58^\circ) = -5{,}520\,\text{km}$$
-$$z = 6371\sin28.56^\circ = 3{,}046\,\text{km}$$
+$$x = 6{,}371\cos28.56^\circ\cos(-80.58^\circ) = 916\,\text{km}$$
+$$y = 6{,}371\cos28.56^\circ\sin(-80.58^\circ) = -5{,}520\,\text{km}$$
+$$z = 6{,}371\sin28.56^\circ = 3{,}046\,\text{km}$$
 
-The large negative $y$ makes sense: Florida is nearly a quarter of the way round the world to the west of Greenwich. And the three should still add up to a point on the surface, so check the length: $\sqrt{916^2 + 5520^2 + 3046^2} = 6{,}371\,\text{km}$.
+The large negative $y$ makes sense: Florida is nearly a quarter of the way around the world to the west of Greenwich. And the three should still add up to a point on the surface, so check the length: $\sqrt{916^2 + 5{,}520^2 + 3{,}046^2} = 6{,}371\,\text{km}$.
 
-Now the speed. The rotation carries the pad round a circle, and the radius of that circle is the pad's distance from the axis, $\rho = R\cos\phi$. Something going round a circle of radius $\rho$ at angular rate $\omega$ has speed $v = \omega\rho$ (from [circular motion](lesson:circular-motion)), so
+Now the speed. The rotation carries the pad around a circle, and the radius of that circle is the pad's distance from the axis, $\rho = R\cos\phi$. Something going around a circle of radius $\rho$ at angular rate $\omega$ has speed $v = \omega\rho$ (from [circular motion](lesson:circular-motion)), so
 
-$$v = \omega_E\,R\cos\phi = 7.292\times10^{-5} \times 6.371\times10^6 \times \cos28.56^\circ = 408\,\text{m/s}$$
+$$
+\begin{aligned}
+v = \omega_E\,R\cos\phi &= 7.292\times10^{-5} \times 6.371\times10^6 \times \cos28.56^\circ \\[8pt]
+&= 408\,\text{m/s}
+\end{aligned}
+$$
 
-pointing due east. That's the 408 m/s we started the lesson with. For comparison:
+pointing due east. On the real, slightly flattened Earth the Cape is about 10 km farther from the axis than on our sphere, which adds 1 m/s and gives the $409\,\text{m/s}$ we started the lesson with. For comparison:
 
 | Site | Speed of the ground (m/s) |
 |---|:--:|
 | the equator | 465 |
 | Kourou, $5^\circ$ from the equator | 463 |
-| Cape Canaveral | 408 |
+| Cape Canaveral | 409 |
 | a pole | 0 |
 
 This is the head start that gets credited in [the Δv budget](lesson:delta-v-budgets).
@@ -128,9 +133,9 @@ prompt: |
   The Earth's rotation carries the ground at **{{site}}** (latitude ${{lat}}^\circ$) toward the east. How fast is it going? Take the rotation rate as $7.292\times10^{-5}\,\text{rad/s}$ and the Earth's radius as $6{,}371\,\text{km}$.
 answer: v
 unit: m/s
-hint: The ground goes round a circle, and the radius of that circle isn't $R$. It's the site's distance from the rotation axis, $R\cos\phi$.
+hint: The ground goes around a circle, and the radius of that circle isn't $R$. It's the site's distance from the rotation axis, $R\cos\phi$.
 solution: |
-  The site goes round a circle whose radius is its distance from the rotation axis, $R\cos\phi$, and something on a circle of radius $\rho$ turning at $\omega$ moves at $\omega\rho$. With the radius in meters,
+  The site goes around a circle whose radius is its distance from the rotation axis, $R\cos\phi$, and something on a circle of radius $\rho$ turning at $\omega$ moves at $\omega\rho$. With the radius in meters,
 
   $$v = \omega_E\,R\cos\phi = 7.292\times10^{-5} \times 6.371\times10^6 \times \cos {{lat}}^\circ = {{v:3}}\,\text{m/s}$$
 
@@ -158,7 +163,7 @@ hints:
 solution: |
   The vehicle is $R + h$ from the center. The factor $\cos\phi$ takes the part of that distance lying in the equatorial plane, and $\cos\lambda$ takes the part of *that* lying along the ECEF $x$-axis:
 
-  $$x = (R + h)\cos\phi\cos\lambda = (6371 + {{h}})\cos {{lat}}^\circ\cos({{lon}}^\circ) = {{x:4}}\,\text{km}$$
+  $$x = (R + h)\cos\phi\cos\lambda = (6{,}371 + {{h}})\cos {{lat}}^\circ\cos({{lon}}^\circ) = {{x:4}}\,\text{km}$$
 ```
 
 ## Rotation matrices
@@ -200,7 +205,7 @@ A rocket's body $x$-axis points $20^\circ$ above due east, in the vertical plane
 
 In the body frame the thrust is all along the first axis, $(F, 0)$. We want it in (east, up), so by the columns rule we need the body axes written in (east, up). The nose is tipped up $20^\circ$ from east, so $\hat{\mathbf b}_1 = (\cos20^\circ, \sin20^\circ)$. For the second axis I'll take the direction a quarter turn counterclockwise from the nose, in the same plane, $\hat{\mathbf b}_2 = (-\sin20^\circ, \cos20^\circ)$. (That's "up" as seen from the nose, the opposite of the body $z$-axis, which points down. It makes no difference here, because the thrust has no component along it.) Those two are the columns:
 
-$$\begin{pmatrix}F_E\\ F_U\end{pmatrix} = \begin{pmatrix}\cos20^\circ & -\sin20^\circ\\ \sin20^\circ & \cos20^\circ\end{pmatrix}\begin{pmatrix}7607\\ 0\end{pmatrix} = \begin{pmatrix}7148\\ 2602\end{pmatrix}\,\text{kN}$$
+$$\begin{pmatrix}F_E\\ F_U\end{pmatrix} = \begin{pmatrix}\cos20^\circ & -\sin20^\circ\\ \sin20^\circ & \cos20^\circ\end{pmatrix}\begin{pmatrix}7{,}607\\ 0\end{pmatrix} = \begin{pmatrix}7{,}148\\ 2{,}602\end{pmatrix}\,\text{kN}$$
 
 So 7,148 kN of the thrust pushes east and 2,602 kN pushes up. Compare that upward part with the vehicle's weight at liftoff, which is roughly 5,400 kN. It's less than half. A rocket tipped this far over on the pad wouldn't climb at all. It only flies at an attitude like this much later, when it's a lot lighter and already moving fast.
 :::
@@ -246,9 +251,9 @@ This is exactly the situation the columns rule was made for. The ECEF axes are t
 
 $$\mathbf r_{ECI} = R_z(\theta_E)\,\mathbf r_{ECEF}$$
 
-A site on the ground has ECEF coordinates that never change, and an ECI position that swings round once every sidereal day. Its angle from the ECI $x$-axis, which astronomers call its right ascension, is $\lambda + \theta_E$.
+A site on the ground has ECEF coordinates that never change, and an ECI position that swings around once every sidereal day. Its angle from the ECI $x$-axis, which astronomers call its right ascension, is $\lambda + \theta_E$.
 
-::figure[The Earth seen from above the north pole. The inertial x-axis stays fixed among the stars while the Earth-fixed one turns with the Greenwich meridian. A launch site is carried round the circle of its latitude at speed $\omega_E R\cos\phi$.]{src="figures/reference-frames-eci-ecef.svg" alt="The Earth seen from above the north pole. The ECI x-axis points to a fixed direction among the stars. The ECEF x-axis, through the Greenwich meridian, has turned from it by the angle theta E, which grows at the Earth's rotation rate. A launch site at longitude lambda sits at angle lambda + theta E from the ECI x-axis, on a circle of radius R cos phi, and is carried eastward along that circle at speed omega E R cos phi."}
+::figure[The Earth seen from above the north pole. The inertial x-axis stays fixed among the stars while the Earth-fixed one turns with the Greenwich meridian. A launch site is carried around the circle of its latitude at speed $\omega_E R\cos\phi$.]{src="figures/reference-frames-eci-ecef.svg" alt="The Earth seen from above the north pole. The ECI x-axis points to a fixed direction among the stars. The ECEF x-axis, through the Greenwich meridian, has turned from it by the angle theta E, which grows at the Earth's rotation rate. A launch site at longitude lambda sits at angle lambda + theta E from the ECI x-axis, on a circle of radius R cos phi, and is carried eastward along that circle at speed omega E R cos phi."}
 
 Positions were easy. Velocities take more care, and this is where people go wrong: you can't just rotate the ground-relative velocity into ECI, because the matrix doing the rotating is itself changing with time. To see what that does, differentiate $\mathbf r_{ECI} = R_z(\theta_E)\,\mathbf r_{ECEF}$ with the product rule. There are two terms,
 
@@ -266,7 +271,7 @@ I claim this is a familiar thing in disguise. Write the Earth's rotation as a ve
 
 $$\mathbf v_{ECI} = R_z(\theta_E)\left[\mathbf v_{ECEF} + \boldsymbol\omega_E\times\mathbf r_{ECEF}\right], \qquad \boldsymbol\omega_E = \omega_E\,\hat{\mathbf z}$$
 
-In words: take the velocity relative to the ground, add the velocity of the ground underneath, and then rotate the sum into ECI. The extra term $\omega_E(-y, x, 0)$ has size $\omega_E\sqrt{x^2 + y^2}$, which is $\omega_E$ times the distance from the axis, $\omega_E R\cos\phi$ for a point on the surface, and it points east. For a rocket sitting on the pad $\mathbf v_{ECEF} = 0$, and what's left is the $408\,\text{m/s}$ eastward that the Cape example gave us.
+In words: take the velocity relative to the ground, add the velocity of the ground underneath, and then rotate the sum into ECI. The extra term $\omega_E(-y, x, 0)$ has size $\omega_E\sqrt{x^2 + y^2}$, which is $\omega_E$ times the distance from the axis, $\omega_E R\cos\phi$ for a point on the surface, and it points east. For a rocket sitting on the pad $\mathbf v_{ECEF} = 0$, and what's left is the $409\,\text{m/s}$ eastward that we found for the Cape.
 
 ```problem
 id: spin-angle
@@ -332,7 +337,7 @@ The length of the column is 1 already ($\sin^2\phi$ times one, plus $\cos^2\phi$
 
 $$R_{ECEF\leftarrow ENU} = \begin{pmatrix}-\sin\lambda & -\sin\phi\cos\lambda & \cos\phi\cos\lambda\\ \cos\lambda & -\sin\phi\sin\lambda & \cos\phi\sin\lambda\\ 0 & \cos\phi & \sin\phi\end{pmatrix}$$
 
-Look along the bottom row, because we're about to need it. It holds the $z$-components of the three local axes, which is how much of each points along the Earth's polar axis: none of east, $\cos\phi$ of north, $\sin\phi$ of up. At the equator north is parallel to the polar axis and up is perpendicular to it. At the pole it's the other way round.
+Look along the bottom row, because we're about to need it. It holds the $z$-components of the three local axes, which is how much of each points along the Earth's polar axis: none of east, $\cos\phi$ of north, $\sin\phi$ of up. At the equator north is parallel to the polar axis and up is perpendicular to it. At the pole it's the other way around.
 
 ## Frames at work: launch azimuth
 
@@ -353,20 +358,25 @@ Work out $\hat{\mathbf h} = \hat{\mathbf u}\times\hat{\mathbf v}$ in the local f
 
 Cross $\hat{\mathbf u}$ into the two parts of the velocity one at a time. The third relation says $\hat{\mathbf u}\times\hat{\mathbf e} = \hat{\mathbf n}$, so the east part turns into north. The second says $\hat{\mathbf n}\times\hat{\mathbf u} = \hat{\mathbf e}$, and swapping the order of a cross product flips its sign, so $\hat{\mathbf u}\times\hat{\mathbf n} = -\hat{\mathbf e}$ and the north part turns into minus east:
 
-$$\hat{\mathbf h} = \hat{\mathbf u}\times(\sin A_z\,\hat{\mathbf e} + \cos A_z\,\hat{\mathbf n}) = \sin A_z\,\hat{\mathbf n} - \cos A_z\,\hat{\mathbf e}$$
+$$
+\begin{aligned}
+\hat{\mathbf h} &= \hat{\mathbf u}\times(\sin A_z\,\hat{\mathbf e} + \cos A_z\,\hat{\mathbf n}) \\[8pt]
+&= \sin A_z\,\hat{\mathbf n} - \cos A_z\,\hat{\mathbf e}
+\end{aligned}
+$$
 
 Now the $z$-component. East lies in the equatorial plane and has none. North has $\cos\phi$. So $h_z = \sin A_z\cos\phi$, and
 
 $$\cos i = \cos\phi\,\sin A_z$$
 :::
 
-That one line, $\cos i = \cos\phi\sin A_z$, answers the question. A sine is never more than 1, so $\cos i \leq \cos\phi$, which says the inclination can never be less than the latitude of the launch site. You get the lowest one, $i = \phi$, by launching due east ($A_z = 90^\circ$), and every other azimuth gives something larger. That's the geometry behind it: the orbit's plane has to pass through the center of the Earth and through the launch site, and a plane through a point at latitude $\phi$ can't be tilted less than $\phi$ from the equator.
+That one line, $\cos i = \cos\phi\sin A_z$, answers the question. A sine is never more than 1, so $\cos i \leq \cos\phi$, which says the inclination can never be less than the latitude of the launch site. You get the lowest one, $i = \phi$, by launching due east $(A_z = 90^\circ)$, and every other azimuth gives something larger. Here's the geometry behind it: the orbit's plane has to pass through the center of the Earth and through the launch site, and a plane through a point at latitude $\phi$ can't be tilted less than $\phi$ from the equator.
 
 The Space Station's orbit has $i = 51.6^\circ$, and the Cape is at $\phi = 28.56^\circ$. Solve for the azimuth:
 
-$$\sin A_z = \frac{\cos 51.6^\circ}{\cos 28.56^\circ} = \frac{0.621}{0.878} = 0.707 \quad\Longrightarrow\quad A_z = 45^\circ$$
+$$\sin A_z = \frac{\cos 51.6^\circ}{\cos 28.56^\circ} = \frac{0.621}{0.878} = 0.707$$
 
-Due northeast. I should say that this is the azimuth of the velocity as seen from ECI. The azimuth relative to the ground is a degree or two different, because the Earth's rotation has already given the vehicle some eastward velocity, and [the launch-window lesson](lesson:launch-windows) makes that correction.
+That's $A_z = 45^\circ$, due northeast. I should say that this is the azimuth of the velocity as seen from ECI. The azimuth relative to the ground is a degree or two different, because the Earth's rotation has already given the vehicle some eastward velocity, and [the launch-window lesson](lesson:launch-windows) makes that correction.
 
 ```problem
 id: inclination-from-azimuth
@@ -374,7 +384,6 @@ level: 2
 cases:
   - {site: "Cape Canaveral", lat: 28.56}
   - {site: "Starbase, Texas", lat: 25.99}
-  - {site: "Vandenberg", lat: 34.74}
   - {site: "Kourou", lat: 5.24}
 params:
   az: {range: [45, 90], step: 5}
@@ -430,16 +439,16 @@ prompts:
 rubric:
   - Every vector needs a frame. Newton's laws hold in ECI, while ECEF and the local frame turn with the Earth and the body frame turns with the vehicle
   - On the pad the velocity is zero in ECEF and in the local frame, but about 400 m/s eastward in ECI at Florida's latitude, the rotation rate times the distance from the axis
-  - An inertial navigation works in ECI and starts from that velocity. It rotates the body-frame acceleration into ECI with the attitude, adds gravity, integrates twice, and then rotates the position into ECEF with the Earth rotation angle and into the local frame at the pad
+  - Inertial navigation works in ECI and starts from that velocity. It rotates the body-frame acceleration into ECI with the attitude, adds gravity, integrates twice, and then rotates the position into ECEF with the Earth rotation angle and into the local frame at the pad
 solution: |
-  Start with the rocket on the pad. There it's at rest in ECEF and in the local frame, so in those frames its velocity really is zero. But Newton's laws hold in ECI, and in ECI the ground is carrying the rocket east at $\omega_E R\cos\phi$, about $408\,\text{m/s}$ at the Cape. That's the velocity that counts for the orbit, and it's the one an inertial navigation has to start from.
+  Start with the rocket on the pad. There it's at rest in ECEF and in the local frame, so in those frames its velocity really is zero. But Newton's laws hold in ECI, and in ECI the ground is carrying the rocket east at $\omega_E R\cos\phi$, about $409\,\text{m/s}$ at the Cape. That's the velocity that counts for the orbit, and it's the one inertial navigation has to start from.
 
   The navigation itself uses every frame in the lesson. The accelerometers measure in the body frame, so the first thing we need is the attitude, the rotation from body axes to inertial axes, and that's tracked by integrating the gyroscope outputs. Multiply the body-frame acceleration by that rotation matrix and we have it in ECI. Then we add the gravitational acceleration, which the accelerometers can't feel, and integrate twice, starting from the pad's position and that eastward velocity, to get the inertial velocity and position. To say where that is relative to the pad, we rotate the position into ECEF with $R_z(\theta_E)^T$, subtract the pad's own ECEF position, and rotate the difference into the local ENU frame at the pad with the transpose of the ENU matrix.
 ```
 
 :::recap
 - Every vector needs a frame. The four standard frames are ECI (inertial, for dynamics), ECEF (rotating with the Earth, for maps and GPS), local-level ENU/NED (for the horizon) and body (for thrust and sensors).
-- The Earth turns at $\omega_E = 7.292\times10^{-5}\,\text{rad/s}$ (one sidereal day, 86,164 s). The ground at latitude $\phi$ moves east at $\omega_E R\cos\phi$, which is 408 m/s at the Cape.
+- The Earth turns at $\omega_E = 7.292\times10^{-5}\,\text{rad/s}$ (one sidereal day, 86,164 s). The ground at latitude $\phi$ moves east at $\omega_E R\cos\phi$, which is about 409 m/s at the Cape.
 - On a spherical Earth $\mathbf r_{ECEF} = (R+h)(\cos\phi\cos\lambda,\ \cos\phi\sin\lambda,\ \sin\phi)$. WGS-84 describes the real ellipsoid.
 - The columns of the rotation matrix from $B$ to $A$ are the axes of $B$ written in $A$, and the inverse is the transpose. ECI and ECEF differ by $R_z(\omega_E t + \theta_0)$.
 - Velocities pick up the motion of the ground: $\mathbf v_{ECI} = R_z(\theta_E)\,[\mathbf v_{ECEF} + \boldsymbol\omega_E\times\mathbf r_{ECEF}]$.

@@ -105,7 +105,7 @@ prompts:
   - |
     A thruster pushes with a constant ${{F}}\,\text{N}$ for ${{t}}\,\text{s}$ on a spacecraft of mass ${{m}}\,\text{kg}$. Ignoring the mass of propellant it uses, how much does it change the spacecraft's velocity?
   - |
-    A ${{m}}\,\text{kg}$ satellite fires a ${{F}}\,\text{N}$ thruster for ${{t}}\,\text{s}$. By how much does its speed change?
+    A ${{m}}\,\text{kg}$ satellite fires a ${{F}}\,\text{N}$ thruster for ${{t}}\,\text{s}$. Ignoring the mass of propellant it uses, by how much does its velocity change?
 answer: dv
 unit: m/s
 hint: With a constant force, the impulse is just the force times the time. Then divide by the mass.
@@ -137,14 +137,14 @@ hints:
 solution: |
   The total impulse is the area under the curve. Cut it at the corners and take each piece in turn:
 
-  - $0$ to $0.15\,\text{s}$, a triangle: $\tfrac12(0.15)({{Fp}}) = {{a1:3}}$
+  - $0$ to $0.15\,\text{s}$, a triangle: $\tfrac12(0.15)({{Fp}}) = {{a1}}$
   - $0.15$ to $0.35\,\text{s}$, a trapezoid: $0.20 \times \tfrac{ {{Fp}} + {{Fc}} }{2} = {{a2:3}}$
   - $0.35$ to $1.75\,\text{s}$, a rectangle: $1.40 \times {{Fc}} = {{a3:3}}$
   - $1.75$ to $1.85\,\text{s}$, a triangle: $\tfrac12(0.10)({{Fc}}) = {{a4:3}}$
 
   Adding them up,
 
-  $$I_t = {{J:4}}\,\text{N·s}$$
+  $$I_t = {{J:.3f}}\,\text{N·s}$$
 
   Spread over the $1.85\,\text{s}$ burn, that's an average thrust of $I_t/1.85 = {{Iavg:3}}\,\text{N}$.
 ```
@@ -166,7 +166,7 @@ A collision is the same idea run backward, two bodies meeting instead of parting
 $$v = \frac{m_1v_1 + m_2v_2}{m_1+m_2}$$
 
 :::example[Stage separation]
-At separation the first stage (about 28 t, which is its empty structure with a little propellant still aboard) and the second stage with its payload (about 126.5 t) are moving together. Suppose the pushers drive them apart at a relative speed of $1\,\text{m/s}$, a round number I've picked for illustration. Find each stage's change of velocity, measured in the frame in which they were at rest together.
+Take a Falcon 9 flight on which the first stage is thrown away, so it burns nearly all its propellant. At separation that stage (about 28 t, which is its empty structure with a little propellant still aboard) and the second stage with its payload (about 126.5 t) are moving together. Suppose the pushers drive them apart at a relative speed of $1\,\text{m/s}$, a round number I've picked for illustration. Find each stage's change of velocity, measured in the frame in which they were at rest together.
 
 ---
 
@@ -247,7 +247,7 @@ $$(M - \mu)\,\Delta v + \mu\,(\Delta v - u) = 0$$
 
 Multiply out and the two $\mu\,\Delta v$ terms cancel, one with a minus sign and one with a plus:
 
-$$M\,\Delta v - \mu\,\Delta v + \mu\,\Delta v - \mu u = 0 \qquad\Longrightarrow\qquad M\,\Delta v = \mu\,u \qquad\Longrightarrow\qquad \Delta v = \frac{\mu\,u}{M}$$
+$$M\,\Delta v - \mu\,\Delta v + \mu\,\Delta v - \mu u = 0 \quad\Longrightarrow\quad M\,\Delta v = \mu\,u \quad\Longrightarrow\quad \Delta v = \frac{\mu\,u}{M}$$
 
 The middle form says it in words: the momentum the wrench carries off, measured relative to her, gets shared out over the whole mass $M$ that was there at the moment of the throw. The units work, kilograms times meters per second, divided by kilograms.
 
@@ -313,9 +313,9 @@ hints:
 solution: |
   Each piece has mass $\mu = {{mp}}/3 = {{mu:4}}\,\text{kg}$, and you start with $m_0 = {{m0}}\,\text{kg}$. Each throw gives $\mu u/M$, with $M$ the mass just before it: $m_0$, then $m_0 - \mu$, then $m_0 - 2\mu$. Pull out the common factor $u\mu$ and add:
 
-  $$v = u\,\mu\left(\frac{1}{ {{m0}} } + \frac{1}{ {{ma:4}} } + \frac{1}{ {{mb:4}} }\right) = {{v:4}}\,\text{m/s}$$
+  $$v = u\,\mu\left(\frac{1}{ {{m0}} } + \frac{1}{ {{ma:4}} } + \frac{1}{ {{mb:4}} }\right) \approx {{v:3}}\,\text{m/s}$$
 
-  Compare that with the continuous limit, $u\ln(m_0/m_{dry}) = {{lim:4}}\,\text{m/s}$. Even three throws get you most of the way there.
+  Compare that with the continuous limit, $u\ln(m_0/m_f) = {{lim:3}}\,\text{m/s}$. Even three throws get you most of the way there.
 ```
 
 ```problem

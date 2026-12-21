@@ -49,8 +49,8 @@ The order of a transistor's legs isn't standardized. Many TO-92 2N3904s read **E
 :::warning[Before you power up]
 - Make every change with the power off, which means USB unplugged and the motor supply disconnected.
 - Never let a wire join 5V, or the motor supply's +, directly to GND. On USB that resets the board or trips the port's protection. A battery pack is worse: it heats its wires and can melt the breadboard.
-- If a transistor gets hot to the touch, power off at once. The usual cause is legs in the wrong rows (check the pinout) or a missing base or gate resistor. Either one leaves the transistor carrying current with volts across it.
-- The board's 5V pin is fine for an LED. The motor always gets its own supply, never the 5V pin and never an I/O pin.
+- If a transistor gets hot to the touch, power off at once. The usual cause is legs in the wrong rows (check the pinout), a missing base resistor or a gate connected to nothing. Any of these can leave the transistor carrying current with volts across it.
+- The board's 5V pin is fine for an LED. The motor always gets its own supply, never the 5V pin and never an I/O pin. Don't hold its shaft still while it's powered, because a stalled motor can draw ten times its running current.
 :::
 
 ## A BJT switch, proved saturated
@@ -74,6 +74,7 @@ params:
   r: {choice: [220, 330, 470]}
 derived:
   ic: (5 - vf - 0.1) / r * 1000
+  ib: ic / 10
 prompts:
   - |
     A {{colour}} LED ($V_F = {{vf}}\,\text{V}$) and a ${{r}}\,\Omega$ resistor run from 5 V to the collector of a saturated NPN switch ($V_{CE} = 0.1\,\text{V}$). Predict the LED current in mA.
@@ -85,9 +86,9 @@ hint: Once it's saturated, the transistor is just a 0.1 V drop, and it's the loa
 solution: |
   Go around the collector loop. The 5 V is shared between the LED, the resistor and the transistor, $5 = V_F + I R + V_{CE}$, and solving that for the current gives
 
-  $$I_C = \frac{5 - {{vf}} - 0.1}{ {{r}} } = {{ic:3}}\,\text{mA}$$
+  $$I_C = \frac{(5 - {{vf}} - 0.1)\,\text{V}}{ {{r}}\,\Omega } = {{ic:3}}\,\text{mA}$$
 
-  A forced β of 10 then calls for about ${{ic:2}}/10$ mA of base current.
+  A forced β of 10 then calls for about ${{ib:2}}\,\text{mA}$ of base current.
 ```
 
 So with our 330 Ω and a green LED, the load wants about 8 mA. We'll come at saturation from the wrong side first, with far too little base current, so you can see what a switch that isn't fully on looks like on the meter.
@@ -96,7 +97,7 @@ So with our 330 Ω and a green LED, the load wants about 8 mA. We'll come at sat
 Drive the base hard enough that $V_{CE}$ falls below 0.2 V.
 
 :::sim[Simulate it]
-Close the base switch S1 and drag RB up to 470 kΩ. The LED is dim. The readouts show $I_C = 0.92\,\text{mA}$, which is exactly 100 times $I_B$, and $V_{CE} = 2.6\,\text{V}$. That's the active region: the transistor is passing $\beta I_B$ and no more, and it's holding 2.6 V across itself to do it.
+Close the base switch S1 and drag RB up to 470 kΩ. The LED is dim. The readouts show $I_C = 925\,\mu\text{A}$, which is 100 times $I_B$, and $V_{CE} = 2.6\,\text{V}$. That's the active region: the transistor is passing $\beta I_B$ and no more, and it's holding 2.6 V across itself to do it.
 
 Now lower RB to 4.7 kΩ, the value a forced β of 10 asks for. $I_C$ rises to 8.3 mA and stops there, because that's all the load will take, and $V_{CE}$ falls to 0.065 V. The step is checked off when $V_{CE}$ drops below 0.2 V.
 
@@ -114,7 +115,7 @@ Power on. The LED should be dim or barely visible. With the meter on DC volts, t
 
 ::measure{id="vrb-weak" label="Voltage across the 470 kΩ base resistor" unit="V"}
 
-You should see about 4.3 V across the base resistor. That's the 5 V less one $V_{BE}$, and it puts $I_B$ at about $9\,\mu\text{A}$. (The meter's 10 MΩ input barely disturbs a reading across 470 kΩ.) The other two readings I can't predict for you, because they depend on your transistor's β. At β = 100 you'd get roughly 0.3 V across the 330 Ω and 2.7 V for $V_{CE}$. At β = 300 it's more like 0.9 V and 2.1 V.
+You should see about 4.3 V across the base resistor. That's the 5 V less one $V_{BE}$, and it puts $I_B$ at about $9\,\mu\text{A}$. (The meter's 10 MΩ input barely disturbs a reading across 470 kΩ.) The other two readings I can't predict for you, because they depend on your transistor's β. With a green LED and β = 100 you'd get roughly 0.3 V across the 330 Ω and 2.6 V for $V_{CE}$. At β = 300 it's more like 0.9 V and 2.0 V.
 
 Power off, replace the 470 kΩ with **4.7 kΩ**, and power on. The LED is now fully bright. Measure again:
 
@@ -122,7 +123,7 @@ Power off, replace the 470 kΩ with **4.7 kΩ**, and power on. The LED is now fu
 
 ::measure{id="vbe-sat" label="VBE when saturated" unit="V"}
 
-This time $V_{CE}$ should be below about 0.2 V. The simulator's ideal model gives 0.065 V, and real parts read somewhat higher. $V_{BE}$ should be around 0.7 to 0.8 V. If your 470 kΩ reading of $V_{CE}$ was already quite low, don't worry about it: a high-β part can be close to saturation even on that little base current. A problem in this lab's practice turns your readings into a value of β.
+This time $V_{CE}$ should be below about 0.2 V. The simulator's ideal model gives 0.065 V, and real parts read somewhat higher. $V_{BE}$ should be around 0.7 to 0.8 V. If your 470 kΩ reading of $V_{CE}$ was already under 1 V, measure that resistor with the ohmmeter, because even at β = 300 so little base current should leave about 2 V. A problem in this lab's practice turns your readings into a value of β.
 :::
 ::::
 
@@ -148,13 +149,13 @@ hints:
   - Ohm's law on each resistor gives you the current through it.
   - The base resistor carries $I_B$ and the collector resistor carries $I_C$.
 solution: |
-  Ohm's law on the base resistor gives the base current: $I_B = {{vrb}}\,\text{V} / {{rb}}\,\text{k}\Omega = {{ib:3}}\,\mu\text{A}$.
+  Ohm's law on the base resistor gives the base current: $I_B = {{vrb}}\,\text{V} / {{rb}}\,\text{k}\Omega = {{ib:4}}\,\mu\text{A}$.
 
-  The same on the collector resistor gives the collector current: $I_C = {{vrc}}\,\text{V} / 330\,\Omega = {{ic:3}}\,\text{mA}$.
+  The same on the collector resistor gives the collector current: $I_C = {{vrc}}\,\text{V} / 330\,\Omega = {{ic:4}}\,\text{mA}$.
 
   The transistor is in its active region, so the ratio of the two is β:
 
-  $$\beta = \frac{I_C}{I_B} = \frac{ {{ic:3}}\,\text{mA} }{ {{ib:3}}\,\mu\text{A} } = {{beta:3}}$$
+  $$\beta = \frac{I_C}{I_B} = \frac{ {{ic:4}}\,\text{mA} }{ {{ib:4}}\,\mu\text{A} } \approx {{beta:3}}$$
 
   Now do the same with your own readings. Anything from 100 to 300 is normal for a 2N3904, and that spread is exactly why the switch is designed for a forced β of 10.
 ```
@@ -166,7 +167,7 @@ On the bench, $V_{CE}$ with the 4.7 kΩ resistor was well under 0.2 V. Someone s
 
 Not for a flight board. With 47 kΩ the base current is $4.3\,\text{V}/47\,\text{k}\Omega$, so $I_B \approx 90\,\mu\text{A}$, and at β = 200 the transistor could carry 18 mA. That's comfortably more than the 8 mA load, so *this* part saturates.
 
-But try it in the simulator, whose transistor has β = 100. It sits at $V_{CE} = 0.17\,\text{V}$, only just saturated. A part with a β of 80 won't make it, and neither will this one on a cold day, since β falls as a transistor cools. It falls out of saturation, runs hot and dims the load. A forced β of 10 costs under a milliamp, and it means you never have to care what β is.
+But try it in the simulator, whose transistor has β = 100. It sits at $V_{CE} = 0.17\,\text{V}$, only just saturated. A part with a β of 80 won't make it, and neither will one with a β of 100 on a cold day, since β falls as a transistor cools. It falls out of saturation and dims the load, and with a heavier load it would run hot as well. A forced β of 10 costs under a milliamp, and it means you never have to care what β is.
 :::
 
 ## A MOSFET switch
@@ -183,6 +184,7 @@ params:
   ron: {choice: [25, 35, 50, 280]}
 derived:
   vds: i * ron / 1000
+  vds_uv: i * ron
 prompt: |
   A fully on MOSFET with $R_{DS(on)} = {{ron}}\,\text{m}\Omega$ at the applied gate voltage switches an LED drawing ${{i}}\,\text{mA}$. Predict $V_{DS}$ in millivolts.
 answer: vds
@@ -191,7 +193,7 @@ hint: When it's fully on, the MOSFET is just a resistor.
 solution: |
   The MOSFET is a resistor of $R_{DS(on)}$ carrying the LED's current, so Ohm's law gives the drop across it:
 
-  $$V_{DS} = I R_{DS(on)} = {{i}}\,\text{mA} \times {{ron}}\,\text{m}\Omega = {{vds:3}}\,\text{mV}$$
+  $$V_{DS} = I R_{DS(on)} = {{i}}\,\text{mA} \times {{ron}}\,\text{m}\Omega = {{vds_uv}}\,\mu\text{V} = {{vds:3}}\,\text{mV}$$
 
   For a real power MOSFET, with a few tens of milliohms, the drop is below what many meters can resolve on their 2 V range, so a reading of 0.000 to 0.002 V is the right answer. (280 mΩ is the simulator's model at $V_{GS} = 3.3\,\text{V}$.)
 ```
@@ -210,11 +212,11 @@ Then find out how much gate voltage this MOSFET really needs. Drag the pin volta
 :::bench[Build it]
 Power off and remove the BJT and its base resistor. Place the MOSFET with each leg in its own row. For an IRLZ44N, looking at the printed side with the legs down, the legs are gate, drain and source from left to right. The metal tab is the drain as well, so keep it clear of other wires. For any other part, check its datasheet. Wire **5V → 220 Ω → LED anode (long leg)**, **LED cathode → drain**, **source → GND**, **100 kΩ from gate to source**, and **220 Ω from the gate to a free row**. A jumper from that row to 5V stands for "pin high", and taking it out stands for "pin released".
 
-Power on with the jumper in place. The LED is fully bright, at about $(5 - 1.9)/220 \approx 14\,\text{mA}$ for a red LED. Measure across the MOSFET:
+Power on with the jumper in place. The LED is fully bright, at about $(5 - 1.9)\,\text{V}/220\,\Omega \approx 14\,\text{mA}$ for a red LED. Measure across the MOSFET:
 
 ::measure{id="vds-on" label="VDS with the gate at 5 V" unit="V"}
 
-Expect a few millivolts or less. An IRLZ44N's $R_{DS(on)}$ is about 25 mΩ at 5 V, so 14 mA drops well under 1 mV, and many meters will show 0.000 to 0.003 V. Now pull the jumper. The LED goes off at once, because the pull-down discharges the gate.
+Expect a few millivolts or less. An IRLZ44N's $R_{DS(on)}$ is about 25 mΩ at 5 V, so 14 mA drops well under 1 mV, and many meters will show 0.000 to 0.003 V. Now pull the jumper's end out of 5V. The LED goes off at once, because the pull-down discharges the gate.
 
 Next, find the threshold. Power off and take out the 5V jumper. Wire the 10 kΩ potentiometer's outer legs to 5V and GND and its wiper to the free end of the 220 Ω gate resistor, so that turning the knob sweeps the gate from 0 to 5 V. Power on, turn it slowly up from 0 V until the LED just starts to glow, and measure from gate to source:
 
@@ -225,7 +227,7 @@ You should land somewhere in the datasheet's $V_{GS(th)}$ range, which is 1 to 2
 ::::
 
 :::think
-Take out the 100 kΩ pull-down, touch the gate jumper to 5 V, and then pull the jumper away so that the gate is connected to nothing. What should the LED do, and why? (Try it. At 5 V it's harmless.)
+Suppose you take out the 100 kΩ pull-down, touch the gate jumper to 5 V, and then pull the jumper away so that the gate is connected to nothing. What should the LED do, and why? (Try it. At 5 V it's harmless, as long as you first take out the potentiometer's wiper wire too, with the power off. With the wiper still in place the gate isn't floating, and if the knob is at its GND end, the jumper shorts 5 V to ground through it.)
 
 ---
 
@@ -250,7 +252,7 @@ A reversed diode is a short circuit across the motor supply the moment the MOSFE
 See the spike, then catch it with a diode.
 
 :::sim[Simulate it]
-The simulator is the safe place to see the kick with no diode. With S2 open, open S1. The switch node leaps to about 1,200 V, as the coil's 120 mA is forced through the 10 kΩ leakage path.
+The simulator is the safe place to see the kick with no diode. With S2 open, open S1. The switch node leaps to 1.2 kV (watch the **Peak voltage** readout), as the coil's 120 mA is forced through the 10 kΩ leakage path across the open switch.
 
 Now do it with the diode. Close S1 again, close S2 to put D1 across the coil, and open S1. This time the node stops at 12.8 V, one diode drop above the supply, and the current dies away through the diode over a couple of milliseconds. The step is checked off when you switch off with the diode in place.
 
@@ -258,9 +260,9 @@ Now do it with the diode. Close S1 again, close S2 to put D1 across the coil, an
 :::
 
 :::bench[Build it]
-Power off, and put the gate back on the 5V jumper (remove the potentiometer's wiper wire). Replace the LED and its 220 Ω with the motor: **motor supply + (4 × AA or the power module) → one motor terminal**, and **other motor terminal → drain**. Join the motor supply's **−** to the breadboard GND. Its **+** goes only to the motor and the diode, never to the board's 5V. Then put the **1N4007 across the motor**, with its **stripe (cathode) to the motor terminal on the + supply** and its other end (anode) to the motor terminal on the drain. Leave the gate resistor and the pull-down where they were.
+Power off. Take out the potentiometer's wiper wire if it's still there, and put the jumper back in the gate resistor's row with its other end free for now. Replace the LED and its 220 Ω with the motor: **motor supply + (4 × AA or the power module) → one motor terminal**, and **other motor terminal → drain**. Join the motor supply's **−** to the breadboard GND. Its **+** goes only to the motor and the diode, never to the board's 5V. Then put the **1N4007 across the motor**, with its **stripe (cathode) to the motor terminal on the + supply** and its other end (anode) to the motor terminal on the drain. The gate resistor stays where it was, and so does the 100 kΩ pull-down (put it back if you took it out).
 
-Before you power up, measure the motor supply on its own, so you have something to compare with. Fresh alkaline AA cells give about 6 V, and a USB module gives 5 V. Then power on and connect the gate jumper to 5V, and the motor runs. While it's running, measure the voltage across the motor and across the MOSFET:
+Before you power up, measure the motor supply on its own, so you have something to compare with. Four fresh alkaline AA cells give a little over 6 V, and a USB module gives 5 V. Then power on and connect the gate jumper to 5V, and the motor runs. While it's running, measure the voltage across the motor and across the MOSFET:
 
 ::measure{id="vmotor-on" label="Voltage across the running motor" unit="V"}
 
@@ -268,7 +270,7 @@ Before you power up, measure the motor supply on its own, so you have something 
 
 The motor should be getting nearly all of the supply. Typically it's within a few tenths of a volt of the unloaded reading, the difference being mostly AA cells sagging under the motor's current. $V_{DS}$ should still be tens of millivolts at most, which is a few hundred milliamps through 25 mΩ.
 
-You won't see the kick itself. It lasts microseconds, far too short for a multimeter to register. An oscilloscope on the drain would show it when you pull the jumper, clamped at about 0.7 to 1 V above the motor supply.
+You won't see the kick itself. It's over in well under a millisecond, far too quick for a multimeter to register. An oscilloscope on the drain would show it when you pull the jumper, clamped at about 0.7 to 1 V above the motor supply.
 
 :::
 ::::
@@ -277,7 +279,7 @@ You won't see the kick itself. It lasts microseconds, far too short for a multim
 
 So far the motor has been either on or off. To run it at part speed we switch it on and off hundreds of times a second and let the motor do the averaging. Its inductance smooths the current and its inertia smooths the speed, so what it responds to is the fraction of each period the switch spends on. That fraction is the [[duty-cycle|duty cycle]] $D$, and the technique is [[pulse-width-modulation|PWM]].
 
-How much current does a given duty cycle give? Model the winding as a resistance $R$ in series with an inductance, which is what the simulator's motor is. The [MOSFET lesson](lesson:transistors-mosfet) worked this out, and the argument is short enough to go through again. The winding sees the full supply $V$ for a fraction $D$ of each period and nearly nothing for the rest, so its average voltage is $DV$. Once the current has settled, it ends each period where it began, and that means the inductance can't be holding any of that average voltage: a net voltage across an inductor would make its current climb from one period to the next. So the resistance takes all of it, and
+How much current does a given duty cycle give? Model the winding as a resistance $R$ in series with an inductance, which is what the simulator's motor is, and what a real motor is while it's held still. (One that's turning generates a voltage of its own and draws less.) The [MOSFET lesson](lesson:transistors-mosfet) worked this out, and the argument is short enough to go through again. The winding sees the full supply $V$ for a fraction $D$ of each period and nearly nothing for the rest, so its average voltage is $DV$. Once the current has settled, it ends each period where it began, and that means the inductance can't be holding any of that average voltage: a net voltage across an inductor would make its current climb from one period to the next. So the resistance takes all of it, and
 
 $$\bar I \approx \frac{DV}{R}$$
 
@@ -318,26 +320,26 @@ Look at the scope. The current ramps up while the gate is high and ramps down, t
 :::
 
 :::bench[Build it]
-Power off. Move the free end of the gate resistor from the jumper to **pin 9** of the Arduino (any PWM-capable pin will do, and on an Uno they're the ones marked with ~). The pin drives only the gate. The motor stays on its own supply, with the diode and the shared ground as before. Upload a sketch like this one, which I'm giving as an illustration and haven't tested on this exact setup:
+Power off. Take the end of the gate jumper that's in 5V and move it to **pin 9** of the Arduino (any PWM-capable pin will do, and on an Uno they're the ones marked with ~). The pin drives only the gate. The motor stays on its own supply, with the diode and the shared ground as before. Upload a sketch like this one, which I'm giving as an illustration and haven't tested on this exact setup:
 
 ```cpp
 void setup() { pinMode(9, OUTPUT); }
 void loop() {
-  analogWrite(9, 64);  delay(3000);   // duty 64/255 = 25 %
-  analogWrite(9, 128); delay(3000);   // 50 %
-  analogWrite(9, 192); delay(3000);   // 75 %
+  analogWrite(9, 64);  delay(3000);   // duty 64/255 = 25%
+  analogWrite(9, 128); delay(3000);   // 50%
+  analogWrite(9, 192); delay(3000);   // 75%
 }
 ```
 
 The motor should step through three speeds, although at 25% it may not start at all, because it has to make a certain minimum torque just to overcome its own friction. On an Uno, pin 9 switches at about 490 Hz, so you may hear the winding whine. Now change the code to hold `analogWrite(9, 128)` and measure the motor's voltage on the DC range:
 
-::measure{id="vmotor-pwm50" label="Average voltage across the motor at 50 % duty" unit="V"}
+::measure{id="vmotor-pwm50" label="Average voltage across the motor at 50% duty" unit="V"}
 
-Expect roughly half the supply, and often a little more, because a spinning motor's back-EMF holds the voltage up during the off-time. Some meters also don't read PWM waveforms well, so compare what you get with the full-on reading from the last step.
+Expect roughly half the supply, and often a little more, because the voltage a spinning motor generates holds the reading up during the off-time. Some meters also don't read PWM waveforms well, so compare what you get with the full-on reading from the last step.
 :::
 ::::
 
-One habit ties the whole lab together. In every step the test of the switch was the voltage across it, and a healthy switch showed almost none. The last problem in this lab's practice turns that around: here are two switches with far too much voltage across them, and it's your job to say what's wrong.
+One habit ties the whole lab together. In every step the test of the switch was the voltage across it, and a healthy switch showed almost none. The last problem in this lab's practice turns that around: it gives you a switch with far too much voltage across it, and it's your job to say what's wrong.
 
 ```problem
 id: lab-diagnose
@@ -349,7 +351,7 @@ prompts:
   - |
     A MOSFET switching a 2 A load reads $V_{DS} = 1.5\,\text{V}$ with its gate at 3.3 V, and it is getting hot. Diagnose the problem and give two possible fixes.
 rubric:
-  - The transistor is not fully on; the BJT is in its active region (not enough base current), or the MOSFET is only partly enhanced (gate voltage too low for its threshold and $R_{DS(on)}$ rating)
+  - The transistor is not fully on; the BJT is in its active region (not enough base current), or the MOSFET is only partly on (gate voltage too low for its threshold and $R_{DS(on)}$ rating)
   - It therefore dissipates $V I$, far more than a saturated or fully on switch
   - "Fixes: for the BJT, a smaller base resistor (forced β ≈ 10) or a check of the wiring and pinout; for the MOSFET, a logic-level part rated at the available gate voltage, or a gate driver giving a higher $V_{GS}$"
 solution: |
@@ -357,7 +359,7 @@ solution: |
 
   For the BJT, a saturated one should show 0.05 to 0.2 V, so at 0.9 V it's in its active region, with too little base current. Reduce $R_B$ until $I_B \approx I_C/10$. Check the pinout too, because a transistor with its emitter and collector swapped still works, but with a much lower β.
 
-  For the MOSFET, fully on, with tens of milliohms, it should drop tens of millivolts at 2 A. A reading of 1.5 V means the gate voltage is barely above threshold, and the part is dissipating about 3 W. Use a logic-level MOSFET with $R_{DS(on)}$ specified at 2.5 to 3.3 V, or drive the gate harder, with a gate driver or a level-shifted supply.
+  For the MOSFET, fully on, with tens of milliohms, it should drop tens of millivolts at 2 A. A reading of 1.5 V means the gate voltage is barely above threshold, and the part is dissipating about 3 W. Use a logic-level MOSFET with $R_{DS(on)}$ specified at 2.5 to 3.3 V, or drive the gate harder, with a gate driver or a level shifter.
 
   Either way, the voltage across the switch is the symptom, since a good switch has almost none.
 ```

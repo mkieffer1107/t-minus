@@ -12,31 +12,29 @@
   <text x="90" y="160" text-anchor="middle" class="num">36 rpm</text>
   <circle cx="260" cy="105" r="20" class="tone1 ink"/>
   <circle cx="260" cy="105" r="2" class="solid"/>
-  <line x1="260.0" y1="85.0" x2="228.0" y2="85.0" class="ink c1"/>
-  <circle cx="228.0" cy="85.0" r="4.5" class="f1"/>
-  <line x1="260.0" y1="125.0" x2="292.0" y2="125.0" class="ink c1"/>
-  <circle cx="292.0" cy="125.0" r="4.5" class="f1"/>
-  <path d="M282.5,105.0 A22.5,22.5 0 0 0 260.0,82.5" class="ink c1"/>
-  <path d="M237.5,105.0 A22.5,22.5 0 0 0 260.0,127.5" class="ink c1"/>
-  <path d="M235.4,122.2 A30,30 0 0 0 275.0,131.0" class="thin" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
+  <path d="M237.5,105.0 A22.5,22.5 0 0 1 260.0,82.5 H292.0" class="ink c1"/>
+  <circle cx="292.0" cy="82.5" r="4.5" class="f1"/>
+  <path d="M282.5,105.0 A22.5,22.5 0 0 1 260.0,127.5 H228.0" class="ink c1"/>
+  <circle cx="228.0" cy="127.5" r="4.5" class="f1"/>
+  <path d="M266.4,140.4 A36,36 0 0 0 294.6,114.9" class="thin" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
   <circle cx="430" cy="105" r="20" class="tone1 ink"/>
   <circle cx="430" cy="105" r="2" class="solid"/>
-  <line x1="430.0" y1="85.0" x2="368.0" y2="85.0" class="ink c1"/>
-  <circle cx="368.0" cy="85.0" r="4.5" class="f1"/>
-  <line x1="368.0" y1="85.0" x2="368.0" y2="111.0" class="ink" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
-  <line x1="430.0" y1="125.0" x2="492.0" y2="125.0" class="ink c1"/>
-  <circle cx="492.0" cy="125.0" r="4.5" class="f1"/>
-  <line x1="492.0" y1="125.0" x2="492.0" y2="99.0" class="ink" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
-  <text x="374" y="127" class="sym">v</text>
-  <text x="399" y="79" text-anchor="middle" class="sym">ℓ</text>
+  <line x1="430.0" y1="85.0" x2="492.0" y2="85.0" class="ink c1"/>
+  <circle cx="492.0" cy="85.0" r="4.5" class="f1"/>
+  <line x1="492.0" y1="85.0" x2="492.0" y2="59.0" class="ink" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
+  <line x1="430.0" y1="125.0" x2="368.0" y2="125.0" class="ink c1"/>
+  <circle cx="368.0" cy="125.0" r="4.5" class="f1"/>
+  <line x1="368.0" y1="125.0" x2="368.0" y2="151.0" class="ink" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
+  <text x="499" y="68" class="sym">v</text>
+  <text x="461" y="79" text-anchor="middle" class="sym">ℓ</text>
   <circle cx="600" cy="105" r="20" class="tone1 ink"/>
   <circle cx="600" cy="105" r="2" class="solid"/>
-  <line x1="564.0" y1="109.0" x2="542.0" y2="109.0" class="ink c1"/>
-  <circle cx="542.0" cy="109.0" r="4.5" class="f1"/>
-  <line x1="542.0" y1="109.0" x2="542.0" y2="133.0" class="ink" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
-  <line x1="636.0" y1="101.0" x2="658.0" y2="101.0" class="ink c1"/>
-  <circle cx="658.0" cy="101.0" r="4.5" class="f1"/>
-  <line x1="658.0" y1="101.0" x2="658.0" y2="77.0" class="ink" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
+  <line x1="636.0" y1="69.0" x2="658.0" y2="69.0" class="ink c1"/>
+  <circle cx="658.0" cy="69.0" r="4.5" class="f1"/>
+  <line x1="658.0" y1="69.0" x2="658.0" y2="45.0" class="ink" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
+  <line x1="564.0" y1="141.0" x2="542.0" y2="141.0" class="ink c1"/>
+  <circle cx="542.0" cy="141.0" r="4.5" class="f1"/>
+  <line x1="542.0" y1="141.0" x2="542.0" y2="165.0" class="ink" marker-end="url(#rotational-dynamics-yoyo-despin-ah)"/>
   <text x="90" y="180" text-anchor="middle" class="tag">1</text>
   <text x="90" y="198" text-anchor="middle">spinning, with the</text>
   <text x="90" y="213" text-anchor="middle">weights wrapped on</text>

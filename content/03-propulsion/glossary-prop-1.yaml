@@ -79,7 +79,7 @@
 
     It is quoted in seconds because that unit is the same in SI and in US customary units. Physically, it is the time for which one kilogram of propellant could produce a thrust equal to its own weight at the Earth's surface.
 
-    Typical vacuum values: solids 265–295 s, kerolox 310–350 s, methalox 350–380 s, hydrolox 420–465 s, ion engines 1,500–4,000 s. Every engine has a lower value at sea level; see [[vacuum-isp]].
+    Typical vacuum values: solids 265–295 s, kerolox 310–350 s, methalox 350–380 s, hydrolox 420–465 s, electric thrusters (Hall and ion) 1,500–4,000 s. Every engine has a lower value at sea level; see [[vacuum-isp]].
   see: [effective-exhaust-velocity, vacuum-isp, density-impulse, rocket-equation]
 
 - id: vacuum-isp
@@ -109,7 +109,7 @@
   long: |
     With an oxidizer-to-fuel mass ratio $r$,
 
-    $$\rho_\text{bulk} = \frac{1 + r}{r/\rho_\text{ox} + 1/\rho_\text{fuel}}$$
+    $$\rho_\text{bulk} = \frac{1 + r}{r/\rho_{ox} + 1/\rho_f}$$
 
     It sets the tank volume needed for a given mass of propellant, and the tank volume in turn drives the tank mass, the insulation and the size of the vehicle. Liquid hydrogen's density of about 71 kg/m³ is the reason hydrolox stages are so large.
   see: [density-impulse, propellant-combination]
@@ -197,7 +197,7 @@
   long: |
     $$t_b = \frac{m_p}{\dot m} = \frac{m_p\,v_e}{F} = \frac{v_e}{g_0}\cdot\frac{1 - m_f/m_0}{\psi}$$
 
-    with $\psi = F/(m_0 g_0)$ the initial thrust-to-weight ratio. A Falcon 9 first stage burns for about 160 s, and its second stage for about six minutes.
+    with $\psi = F/(m_0 g_0)$ the initial thrust-to-weight ratio. A Falcon 9 first stage burns for about two and a half minutes, and its second stage for about six minutes.
   see: [gravity-loss, thrust-to-weight-ratio]
 
 - id: delta-v-map
@@ -236,8 +236,8 @@
   long: |
     $$\varepsilon = \frac{m_s}{m_s + m_p}$$
 
-    It limits a stage's performance: even with no payload the mass ratio cannot exceed $1/\varepsilon$, so $\Delta v \le v_e\ln(1/\varepsilon)$. The Falcon 9's first stage has about 0.06 and its second about 0.04. Hydrogen stages tend to have higher values because of their large insulated tanks.
-  see: [payload-ratio, staging, propellant-mass-fraction]
+    It limits a stage's performance: even with no payload the mass ratio cannot exceed $1/\varepsilon$, so $\Delta v \le v_e\ln(1/\varepsilon)$. The Falcon 9's first stage has about 0.06 and its second about 0.036. Hydrogen stages tend to have higher values because of their large insulated tanks.
+  see: [payload-ratio, staging, propellant-mass-fraction, structural-mass-fraction]
 
 - id: payload-ratio
   term: payload ratio
@@ -292,7 +292,7 @@
   short: |
     A vehicle that reaches orbit without discarding any stages. With chemical propellants its structural coefficient must be so low that almost nothing is left for payload, and none has yet flown to orbit.
   long: |
-    A stage's maximum $\Delta v$, with no payload, is $v_e\ln(1/\varepsilon)$. For $\varepsilon = 0.08$ and $I_{sp} = 340\,\text{s}$ that is about 8.4 km/s, short of the 9.4 km/s needed. Even at $\varepsilon = 0.05$ and 350 s, the payload is only one or two percent of the liftoff mass, and any growth in structural mass during development removes it.
+    A stage's maximum $\Delta v$, with no payload, is $v_e\ln(1/\varepsilon)$. For $\varepsilon = 0.08$ and $I_{sp} = 340\,\text{s}$ that is about 8.4 km/s, short of the 9.4 km/s needed. Even at $\varepsilon = 0.05$ and 350 s, the payload is only one or two percent of the liftoff mass, and it is lost if the structure comes out about 30% heavier than planned, which is within the growth designers allow for in a new design.
   see: [staging, structural-coefficient]
 
 # ── compressible-flow ───────────────────────────────────────────────────────────────────

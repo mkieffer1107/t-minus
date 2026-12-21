@@ -44,7 +44,7 @@
 
 - id: setpoint
   term: setpoint
-  aka: [reference, reference input, command]
+  aka: [reference, reference input]
   kind: term
   short: |
     The value a controlled output is meant to have: a target speed, temperature or pitch angle. Written $r$ (for reference).
@@ -170,7 +170,7 @@
   short: |
     A test for whether every root of a polynomial lies in the left half-plane, using only its coefficients. For a quadratic: all coefficients the same sign. For a cubic $a_3s^3 + a_2s^2 + a_1s + a_0$ ($a_3 > 0$): all positive and $a_2a_1 > a_3a_0$.
   long: |
-    Positive coefficients are necessary at every order, because a polynomial whose roots all lie in the left half-plane is a product of factors $(s + a)$ and $(s^2 + bs + c)$ with positive coefficients. They are sufficient only up to second order. For a cubic, the extra condition $a_2a_1 > a_3a_0$ follows from asking when a root pair sits on the imaginary axis: putting $s = j\omega$ gives $\omega^2 = a_0/a_2 = a_1/a_3$, the frequency at which the loop oscillates on the boundary. Higher orders use the Routh array, a table built from the coefficients whose first column must not change sign. Applied to $1 + L(s) = 0$, the criterion gives the range of gains for which a loop is stable.
+    Positive coefficients are necessary at every order, because a polynomial whose roots all lie in the left half-plane is a product of factors $(s + a)$ and $(s^2 + bs + c)$ with positive coefficients. They are sufficient only up to second order. For a cubic, the extra condition $a_2a_1 > a_3a_0$ follows from asking when a root pair sits on the imaginary axis: putting $s = j\omega$ gives $\omega^2 = a_0/a_2 = a_1/a_3$, with $\omega$ the frequency at which the loop oscillates on the boundary. Higher orders use the Routh array, a table built from the coefficients whose first column must not change sign. Applied to $1 + L(s) = 0$, the criterion gives the range of gains for which a loop is stable.
   see: [bibo-stability, characteristic-equation]
 
 - id: dominant-poles
@@ -224,7 +224,7 @@
   aka: [windup, reset windup]
   kind: term
   short: |
-    The large overshoot that follows when a controller's integral keeps accumulating error while the actuator is saturated and cannot respond. The stored integral holds the actuator hard over long after the error has gone.
+    The buildup of a controller's integral while the actuator is saturated and cannot respond. The stored excess then holds the actuator hard over long after the error has gone, which makes the output overshoot.
   see: [anti-windup, actuator-saturation, integral-action]
 
 - id: anti-windup
@@ -377,7 +377,7 @@
   aka: [observable, observability matrix]
   kind: term
   short: |
-    A system is observable if its full state can be worked out from the history of its measured outputs (and known inputs). Test, with measurements $y = H\mathbf{x}$: the matrix stacking $H, HA, \ldots, HA^{n-1}$ has full rank.
+    A system is observable if its full state can be worked out from the history of its measured outputs (and known inputs). Test, with measurements $z = H\mathbf{x}$: the matrix stacking $H, HA, \ldots, HA^{n-1}$ has full rank.
   long: |
     $$\mathcal{O} = \begin{bmatrix} H \\ HA \\ \vdots \\ HA^{n-1} \end{bmatrix}, \qquad \operatorname{rank}\mathcal{O} = n$$
 
@@ -391,7 +391,7 @@
   short: |
     An algorithm that estimates unmeasured states by running a model of the system alongside it and correcting the model's state in proportion to the difference between actual and predicted measurements.
   long: |
-    $$\dot{\hat{\mathbf{x}}} = A\hat{\mathbf{x}} + Bu + \mathbf{l}\,(y - H\hat{\mathbf{x}})$$
+    $$\dot{\hat{\mathbf{x}}} = A\hat{\mathbf{x}} + Bu + \mathbf{l}\,(z - H\hat{\mathbf{x}})$$
 
     The estimation error obeys $\dot{\mathbf{e}} = (A - \mathbf{l}H)\mathbf{e}$, so the gain $\mathbf{l}$ sets how fast the estimate converges; observer poles are typically a few times faster than the controller's. For a linear model, feeding back $u = -K\hat{\mathbf{x}}$ gives closed-loop poles that are those of the controller and the observer together (the separation principle). With noisy sensors, the optimal observer is the [[kalman-filter]].
   see: [observability, kalman-filter, state-feedback]

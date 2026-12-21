@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
-  <title>Two force balances in the rotating frame. Left, at L1 between a large body M and a small body m: M pulls toward itself, m pulls the other way, and the difference between the two pulls is exactly the inward pull needed to go round with the bodies at their angular rate. Right, at L4, a point the same distance a from both bodies: the two pulls, in proportion to the two masses, add up to a single pull that points at the center of mass, the center of the circular motion, which is why L4 sits at the corner of an equilateral triangle.</title>
+  <title>Two force balances in the rotating frame. Left, at L1 between a large body M and a small body m: M pulls toward itself, m pulls the other way, and the difference between the two pulls is exactly the inward pull needed to go around with the bodies at their angular rate. Right, at L4, a point the same distance a from both bodies: the two pulls, in proportion to the two masses, add up to a single pull that points at the center of mass, the center of the circular motion, which is why L4 sits at the corner of an equilateral triangle.</title>
   <defs>
     <marker id="tbb-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
     <marker id="tbb-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
@@ -23,7 +23,7 @@
   <line x1="204" y1="130" x2="232" y2="130" class="ink" marker-end="url(#tbb-ah)"/>
   <text x="222" y="104" class="quiet">pull of m</text>
   <line x1="222" y1="108" x2="218" y2="125" class="thin"/>
-  <line x1="196" y1="88" x2="152" y2="88" class="ink c1" marker-end="url(#tbb-ah1)"/>
+  <line x1="196" y1="88" x2="154" y2="88" class="ink c1" marker-end="url(#tbb-ah1)"/>
   <text x="174" y="62" text-anchor="middle" class="t1">difference: just the pull</text>
   <text x="174" y="77" text-anchor="middle" class="t1">needed to circle at ω</text>
   <line x1="200" y1="84" x2="200" y2="166" class="faint"/>

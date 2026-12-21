@@ -38,6 +38,6 @@
   <text x="632" y="309" class="quiet">part</text>
   <text x="384" y="338" class="t1">windward side</text>
   <text x="626" y="338" class="t1" text-anchor="end">compressed side</text>
-  <text x="400" y="100"><tspan font-style="italic">N</tspan>ₓ = <tspan font-style="italic">P</tspan> / 2π<tspan font-style="italic">r</tspan>  ±  <tspan font-style="italic">M</tspan> / π<tspan font-style="italic">r</tspan>²</text>
+  <text x="400" y="100"><tspan font-style="italic">N</tspan><tspan dy="3" font-size="9" font-style="italic">x</tspan><tspan dy="-3"> = </tspan><tspan font-style="italic">P</tspan> / 2π<tspan font-style="italic">r</tspan>  ±  <tspan font-style="italic">M</tspan> / π<tspan font-style="italic">r</tspan>²</text>
   <text x="400" y="122" class="quiet">uniform part, plus or minus bending</text>
 </svg>

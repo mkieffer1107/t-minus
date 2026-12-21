@@ -28,7 +28,7 @@ notes: "Z_C = 1/(jωC), Z_L = jωL. −3 dB point, −20 dB/decade. Filters appe
   rc-highpass (batch e2)."
 ---
 
-Suppose a flight computer reads its accelerometer 1,000 times a second, and the engine is shaking the airframe at 2,050 Hz. You might hope that a vibration too fast for the computer to follow would go unseen. It doesn't. Between one sample and the next the vibration gets through 2.05 cycles, so each sample catches it a twentieth of a cycle further along than the last, and the samples trace out a slow wobble that takes 20 of them to come round. That's 50 Hz. In the data it looks exactly like real motion, and the control loop sets about correcting a wobble that isn't there.
+Suppose a flight computer reads its accelerometer 1,000 times a second, and the engine is shaking the airframe at 2,050 Hz. You might hope that a vibration too fast for the computer to follow would go unseen. It doesn't. Between one sample and the next the vibration gets through 2.05 cycles, so each sample catches it a twentieth of a cycle further along than the last, and the samples trace out a slow wobble that takes 20 of them to come around. That's 50 Hz. In the data it looks exactly like real motion, and the control loop sets about correcting a wobble that isn't there.
 
 The cure is to take the 2 kHz shaking out *before* the signal is sampled, with a filter, a circuit that lets slow signals through and blocks fast ones. The simplest filter is a resistor and a capacitor, and you know both parts by now. What we don't have yet is a way to work out what a circuit does to a sine wave without solving a [[differential-equation|differential equation]] every time.
 
@@ -40,7 +40,7 @@ Drive a linear circuit with a sinusoid at angular frequency $\omega$ and wait fo
 
 $$v(t) = V\cos(\omega t + \varphi) = \operatorname{Re}\!\left\{\tilde V e^{j\omega t}\right\}, \qquad \tilde V = V e^{j\varphi}$$
 
-Here $\tilde V$ is the phasor, an arrow in the complex plane of length $V$ at angle $\varphi$. (Electrical engineers write $j$ for $\sqrt{-1}$, because $i$ is already the current.) The factor $e^{j\omega t}$ swings the arrow round the origin at $\omega$ radians per second, and the real part of the result is the voltage you'd actually measure. Every phasor in the circuit turns with that same factor, so we leave it out and work with the arrows alone.
+Here $\tilde V$ is the phasor, an arrow in the complex plane of length $V$ at angle $\varphi$. (Electrical engineers write $j$ for $\sqrt{-1}$, because $i$ is already the current.) The factor $e^{j\omega t}$ swings the arrow around the origin at $\omega$ radians per second, and the real part of the result is the voltage you'd actually measure. Every phasor in the circuit turns with that same factor, so we leave it out and work with the arrows alone.
 
 What makes this worth the trouble is what it does to derivatives. Capacitors and inductors are both defined by a derivative, which is why their circuits have needed differential equations so far. The only thing in $\tilde V e^{j\omega t}$ that depends on time is the exponential, and the derivative of $e^{j\omega t}$ is $j\omega\,e^{j\omega t}$, so
 
@@ -80,7 +80,7 @@ $$Z_R = R, \qquad Z_C = \frac{1}{j\omega C}, \qquad Z_L = j\omega L$$
 [[impedance|Impedances]] combine exactly like resistances: in series they add, and in parallel their reciprocals add. Kirchhoff's laws, dividers and Thévenin's theorem all work unchanged with phasors.
 :::
 
-Now say the two new ones in words. The size of the capacitor's impedance, $1/(\omega C)$, is called its [[reactance]]. At low frequency it's very large, and at DC it's the open circuit that the [capacitor lesson](lesson:capacitors-rc) found. At high frequency it's very small, and the capacitor is nearly a piece of wire. The inductor is the other way round.
+Now say the two new ones in words. The size of the capacitor's impedance, $1/(\omega C)$, is called its [[reactance]]. At low frequency it's very large, and at DC it's the open circuit that the [capacitor lesson](lesson:capacitors-rc) found. At high frequency it's very small, and the capacitor is nearly a piece of wire. The inductor is the other way around.
 
 ```problem
 id: capacitor-reactance
@@ -163,7 +163,7 @@ This is a [[high-pass-filter]], with the same corner. At low frequency the capac
 
 ::widget{name="circuit-lab" circuit="rc-lowpass"}
 
-R1 = 1.6 kΩ and C1 = 100 nF put the corner at $f_c \approx 995\,\text{Hz}$. V1 starts at 300 Hz. Drag its frequency slider up and watch both the read-outs and the scope. You should find these:
+R1 = 1.6 kΩ and C1 = 100 nF put the corner at $f_c \approx 995\,\text{Hz}$. V1 starts at 300 Hz. Drag its frequency slider up and watch both the readouts and the scope. You should find these:
 
 | Frequency | Output ÷ input |
 |---|---|
@@ -188,7 +188,7 @@ prompts:
   - |
     An RC low-pass filter has $R = {{R}}\,\text{k}\Omega$ and $C = {{C}}\,\text{nF}$. What is its corner frequency, in Hz?
   - |
-    A filter is made from ${{R}}\,\text{k}\Omega$ and ${{C}}\,\text{nF}$. What is its −3 dB frequency, in Hz?
+    A filter is made from ${{R}}\,\text{k}\Omega$ and ${{C}}\,\text{nF}$. What is its corner frequency (also called its −3 dB frequency), in Hz?
 answer: fc
 unit: Hz
 hint: $f_c = 1/(2\pi RC)$. Put $R$ in ohms and $C$ in farads.
@@ -235,7 +235,7 @@ Well below the corner the capacitor has all the time it needs. It finishes charg
 
 At the corner it gets about three time constants, and it doesn't quite finish, so the output rounds visibly and turns back a little short of each level.
 
-Well above the corner the input turns round when the capacitor has barely started. It only ever gets the first, nearly straight piece of each exponential, up and then down, and what's left is a small triangle wave. Its amplitude falls in proportion to $f_c/f$, as the sine-wave result said it should.
+Well above the corner the input turns around when the capacitor has barely started. It only ever gets the first, nearly straight piece of each exponential, up and then down, and what's left is a small triangle wave. Its amplitude falls in proportion to $f_c/f$, as the sine-wave result said it should.
 
 ::figure[A square wave through an RC low-pass at a tenth of the corner frequency, at the corner and at ten times it. The input is gray and the output in color. Each edge starts an exponential with time constant RC, and the faster the square wave, the less of each exponential the output gets through.]{src="figures/ac-impedance-filters-square.svg" alt="A square wave and the low-pass output at three frequencies: nearly square with rounded corners well below the corner, exponential rises and falls at the corner, and a small triangle wave well above it."}
 
@@ -307,11 +307,11 @@ unit: dB
 hints:
   - Find $f_c$ first, then use $|H| = 1/\sqrt{1 + (f/f_c)^2}$.
 solution: |
-  What matters is where the frequency sits relative to the corner, so find the corner first. It's $f_c = 1/(2\pi RC) = {{fc:4}}\,\text{Hz}$, so $f/f_c = {{x:3}}$.
+  What matters is where the frequency sits relative to the corner, so find the corner first. It's $f_c = 1/(2\pi RC) = {{fc:5}}\,\text{Hz}$, so $f/f_c \approx {{x:4}}$.
 
   Put that into the magnitude, and convert the result to decibels:
 
-  $$|H| = \frac{1}{\sqrt{1 + {{x:3}}^2}} = {{mag:3}}, \qquad G = 20\log_{10}({{mag:3}}) = {{db:3}}\,\text{dB}$$
+  $$|H| = \frac{1}{\sqrt{1 + {{x:4}}^2}} \approx {{mag:3}}, \qquad G = 20\log_{10}({{mag:3}}) \approx {{db:.1f}}\,\text{dB}$$
 ```
 
 ```problem
@@ -335,6 +335,28 @@ solution: |
   $$\varphi = -\arctan\frac{f}{f_c} = -\arctan\frac{ {{f:3}} }{ {{fc}} } = -\arctan({{k}}) = -{{lag:3}}^\circ$$
 
   so the output lags by ${{lag:3}}^\circ$. Well below the corner the lag is roughly $57^\circ \times f/f_c$ (the small-angle approximation, with the 57° turning radians into degrees). At the corner it's exactly 45°.
+```
+
+```problem
+id: why-low-pass
+type: self
+level: 2
+prompts:
+  - |
+    Without equations, explain to a colleague why the output of an RC low-pass filter gets smaller *and* lags further behind as the input frequency rises, and how fast it shrinks well above the corner.
+  - |
+    Explain in words why an RC low-pass falls by 20 dB per decade above its corner, and why its output lags the input.
+rubric:
+  - The capacitor's voltage changes only as fast as the current through R can charge it ($dv/dt = i/C$)
+  - At high frequency the input reverses before the capacitor has charged much, so the output swing is small; its impedance $1/\omega C$ shrinks in proportion to frequency
+  - Above the corner the output amplitude is about $f_c/f$, a factor 10 per decade, which is 20 dB
+  - The capacitor is still charging after the input has peaked, so the output peaks later, a phase lag approaching 90°
+solution: |
+  The capacitor's voltage can only change as fast as the current through the resistor charges it. At low frequency there's plenty of time, and the output follows the input. At high frequency the input turns around before the capacitor has charged far, so the output swing is small.
+
+  To put a number on it, the capacitor's impedance $1/\omega C$ falls in proportion to frequency, so well above the corner the output amplitude is about $f_c/f$. That's ten times smaller for each decade, which is −20 dB.
+
+  The lag comes from the same slowness. The capacitor keeps charging for as long as the input is above it, and that's still true after the input has peaked. So the output peaks *after* the input, up to a quarter cycle (90°) late at high frequency.
 ```
 
 ## A filter for the accelerometer
@@ -395,28 +417,6 @@ solution: |
   $$\varphi = \arctan\frac{f_s}{f_c} = \arctan\frac{ {{fs}} }{ {{fcmax:4}} } = {{lag:3}}^\circ$$
 
   Every filter trades noise rejection against delay. If that's too much lag for the control loop, the way out is a steeper (higher-order) filter, or moving the noise further away in frequency.
-```
-
-```problem
-id: why-low-pass
-type: self
-level: 2
-prompts:
-  - |
-    Without equations, explain to a colleague why the output of an RC low-pass filter gets smaller *and* lags further behind as the input frequency rises, and how fast it shrinks well above the corner.
-  - |
-    Explain in words why an RC low-pass falls by 20 dB per decade above its corner, and why its output lags the input.
-rubric:
-  - The capacitor's voltage changes only as fast as the current through R can charge it ($dv/dt = i/C$)
-  - At high frequency the input reverses before the capacitor has charged much, so the output swing is small; its impedance $1/\omega C$ shrinks in proportion to frequency
-  - Above the corner the output amplitude is about $f_c/f$, a factor 10 per decade, which is 20 dB
-  - The capacitor is still charging after the input has peaked, so the output peaks later, a phase lag approaching 90°
-solution: |
-  The capacitor's voltage can only change as fast as the current through the resistor charges it. At low frequency there's plenty of time, and the output follows the input. At high frequency the input turns round before the capacitor has charged far, so the output swing is small.
-
-  To put a number on it, the capacitor's impedance $1/\omega C$ falls in proportion to frequency, so well above the corner the output amplitude is about $f_c/f$. That's ten times smaller for each decade, which is −20 dB.
-
-  The lag comes from the same slowness. The capacitor keeps charging for as long as the input is above it, and that's still true after the input has peaked. So the output peaks *after* the input, up to a quarter cycle (90°) late at high frequency.
 ```
 
 :::recap

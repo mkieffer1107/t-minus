@@ -37,7 +37,7 @@ The second law is the one that does the work, and the way to use it without fool
 
 For a rocket in flight the list of forces is short. **Thrust** $F$ acts along the axis of the body. **Weight**, $W = mg$, acts toward the center of the Earth. **Drag**, the aerodynamic force, opposes the motion through the air. On the pad there are two more: the [[normal-force]] of the ground pushing up and, if the vehicle is held by hold-down clamps, the force of the clamps.
 
-The figure goes through the routine for a vehicle held on the pad with its engines running. On the left is the scene, with everything that touches the vehicle: the clamps, which hold it to the pad, and the exhaust. On the right we've cut the vehicle free of all of them and put in, for each thing it touched, the force that thing exerts on it. The exhaust becomes the thrust. The clamps become a downward pull. And the Earth, which touches nothing but pulls on every part, becomes the weight. The vehicle pushes back on the gas and pulls on the clamps, of course, but those forces act on the gas and on the clamps, so they stay out of our drawing.
+The figure goes through the routine for a vehicle held on the pad with its engines running. On the left is the scene, with everything that touches the vehicle: the clamps, which hold it to the pad, and the exhaust. On the right we've cut the vehicle free of both and put in, for each thing it touched, the force that thing exerts on it. The exhaust becomes the thrust. The clamps become a downward pull. And the Earth, which touches nothing but pulls on every part, becomes the weight. The vehicle pushes back on the gas and pulls on the clamps, of course, but those forces act on the gas and on the clamps, so they stay out of our drawing.
 
 ::figure[To draw a free-body diagram, cut the chosen body free. Left, the vehicle on the pad; right, the same vehicle alone, with the thrust, the weight and the clamp force acting on it.]{src="figures/newtons-laws-cut-free.svg" alt="Left, a rocket standing on a launch pad, held by clamps at its base, with exhaust coming from the engine. Right, the same rocket drawn alone with three force arrows: thrust F up at the engine, weight W down from the center of mass, and the clamp force H down at the base."}
 
@@ -49,7 +49,7 @@ There's one more condition on all of this. Newton's laws hold in an [[inertial-f
 
 ## Thrust-to-weight: does it fly?
 
-Point the rocket straight up and only two forces act on it, the thrust up and the weight down. Take up as positive and the second law says $F - W = ma$. Divide through by $m$ to get the acceleration, and remember that $W = mg$, so $W/m$ is just $g$. That leaves $a = F/m - g$. Now write $F/m$ as $g$ times $F/(mg)$, which is $g$ times $F/W$, and pull out the $g$:
+Look at the rocket just off the pad, pointing straight up, before there's any drag to speak of. Only two forces act on it, the thrust up and the weight down. Take up as positive and the second law says $F - W = ma$. Divide through by $m$ to get the acceleration, and remember that $W = mg$, so $W/m$ is just $g$. That leaves $a = F/m - g$. Now write $F/m$ as $g$ times $F/(mg)$, which is $g$ times $F/W$, and pull out the $g$:
 
 $$F - W = m\,a \qquad\Longrightarrow\qquad a = \frac{F}{m} - g = g\left(\frac{F}{W} - 1\right)$$
 
@@ -60,7 +60,7 @@ The thrust is $7{,}607\,\text{kN}$ and the liftoff mass $549\,\text{t}$. Find $F
 
 ---
 
-The weight is $W = m g_0 = 549{,}000 \times 9.80665 \approx 5{,}384\,\text{kN}$, so
+The weight is $W = m g_0 = 549{,}000 \times 9.80665 \approx 5.384\times10^{6}\,\text{N}$, or $5{,}384\,\text{kN}$, so
 
 $$\frac{F}{W} = \frac{7{,}607}{5{,}384} \approx 1.41$$
 
@@ -68,7 +68,7 @@ and the acceleration is
 
 $$a = g_0\left(\frac{F}{W} - 1\right) = 9.80665 \times 0.413 \approx 4.05\,\text{m/s}^2$$
 
-We can check that the other way round: $a = F/m - g = 13.86 - 9.81 = 4.05$. Good.
+We can check that the other way around: $a = F/m - g = 13.86 - 9.81 = 4.05$. Good.
 
 Now the clamps. Before release the rocket isn't moving, so $a = 0$ and the forces on it have to balance. Call the clamp force $H$, pulling *down*:
 
@@ -101,7 +101,7 @@ hint: With the mass in metric tons and the force in kN, $F/m$ comes out directly
 solution: |
   Thrust per unit mass, minus the $g$ that the weight takes away:
 
-  $$a = \frac{F}{m} - g = \frac{ {{F}} }{ {{m}} } - 9.81 = {{a:3}}\,\text{m/s}^2$$
+  $$a = \frac{F}{m} - g = \frac{ {{F}} }{ {{m}} } - 9.807 \approx {{a:3}}\,\text{m/s}^2$$
 
   The thrust-to-weight ratio is $F/(mg) = {{tw:3}}$, so you'd get the same answer from $a = g(F/W - 1)$.
 ```
@@ -144,7 +144,7 @@ So far that's familiar. Now a question that sounds too simple: when you stand on
 
 $$n = \frac{\text{non-gravitational force on the body}}{m\,g_0}$$
 
-For a rocket flying straight up, the non-gravitational forces are the thrust and the drag, so $n = (F - D)/(mg_0)$, which is just the thrust-to-weight ratio when the drag is small. Let's try it on cases we know. Standing on the pad, $n = 1$. In free fall nothing pushes on you, so $n = 0$, and that's why astronauts in orbit float, even though gravity up there is still about 89% of its surface value. At the liftoff of a Falcon 9 the crew feel $n = 1.41$: the 1 g that the seat always supplies, plus the extra 0.41 g that it takes to accelerate them.
+For a rocket flying straight up, the non-gravitational forces are the thrust and the drag, so $n = (F - D)/(mg_0)$, which is just the thrust-to-weight ratio when the drag is small. Let's try it on cases we know. Standing on the pad, $n = 1$. In free fall nothing pushes on you, so $n = 0$, and that's why astronauts in orbit float, even though gravity up there is still about 89% of its surface value. At the liftoff of a Falcon 9 the crew feels $n = 1.41$: the 1 g that the seat always supplies, plus the extra 0.41 g that it takes to accelerate them.
 
 We can get the same thing by drawing a free-body diagram of the astronaut. Say she has mass $m$ and sits in a vehicle accelerating upward at $a$. Two forces act on her: gravity, $mg$ downward, and the push $N$ of the seat, upward. She moves with the vehicle, so her acceleration is $a$ too, and the second law reads $N - mg = ma$. So the seat has to push with
 
@@ -218,11 +218,11 @@ hints:
   - The g-load is $n = F/(m g_0)$. Find the thrust for which $n = 3$.
   - Express that thrust as a fraction of the full-throttle thrust.
 solution: |
-  At full thrust the load would be $n = {{F}}/({{m}} \times 9.81) = {{n0:3}}$, which is too much.
+  At full thrust the load would be $n = {{F}}/({{m}} \times 9.807) \approx {{n0:3}}$, which is too much.
 
-  The thrust that gives exactly $n = 3$ is $F' = 3\,m\,g_0 = 3 \times {{m}} \times 9.81\,\text{kN}$, which is ${{thr:3}}$ of the full ${{F}}\,\text{kN}$. So the throttle setting is
+  The thrust that gives exactly $n = 3$ is $F' = 3\,m\,g_0 = 3 \times {{m}} \times 9.807\,\text{kN}$, which is about ${{thr:3}}$ of the full ${{F}}\,\text{kN}$. So the throttle setting is
 
-  $$\frac{F'}{F} = {{thr:3}} \approx {{pct:3}}\,\%$$
+  $$\frac{F'}{F} \approx {{thr:3}} = {{pct:3}}\,\%$$
 
   Real engines can't throttle all the way down (the Merlin's floor is about 40%). If your answer is below the engine's minimum, throttling alone can't hold the limit, and engines have to be shut down instead.
 ```
@@ -292,16 +292,16 @@ derived:
   grav: g0 * sind(gam)
   aa: (F - D) / m - grav
 prompt: |
-  A first stage of mass ${{m}}\,\text{t}$ is climbing at ${{gam}}^\circ$ above the horizon. Its thrust of ${{F}}\,\text{kN}$ points along the flight path, and the drag is ${{D}}\,\text{kN}$. What is its acceleration along the flight path? Use $g = 9.81\,\text{m/s}^2$ and take the direction of the path as positive.
+  A first stage of mass ${{m}}\,\text{t}$ is climbing at ${{gam}}^\circ$ above the horizon. Its thrust of ${{F}}\,\text{kN}$ points along the flight path, and the drag is ${{D}}\,\text{kN}$. What is its acceleration along the flight path? Use $g = 9.807\,\text{m/s}^2$ and take the direction of the path as positive.
 answer: aa
 unit: m/s²
 hints:
   - The component of the weight along the path is $mg\sin\gamma$, acting backward.
   - Add up the thrust, the drag and the weight component along the path, then divide by the mass.
 solution: |
-  Along the path the net force is $F - D - W\sin\gamma$. Divide by the mass. The weight part becomes $g\sin\gamma = 9.81 \times \sin({{gam}}^\circ) = {{grav:3}}\,\text{m/s}^2$, and
+  Along the path the net force is $F - D - W\sin\gamma$. Divide by the mass. The weight part becomes $g\sin\gamma = 9.807 \times \sin({{gam}}^\circ) \approx {{grav:4}}\,\text{m/s}^2$, and
 
-  $$a_\parallel = \frac{ {{F}} - {{D}} }{ {{m}} } - {{grav:3}} = {{aa:3}}\,\text{m/s}^2$$
+  $$a_\parallel = \frac{ {{F}} - {{D}} }{ {{m}} } - {{grav:4}} \approx {{aa:3}}\,\text{m/s}^2$$
 
   With the mass in metric tons and the force in kN, the first term comes out in m/s² directly. Notice how much the tilt helps: at $90^\circ$ the same stage would lose the full 9.81 m/s² to gravity, instead of {{grav:3}} m/s².
 ```
@@ -310,6 +310,6 @@ solution: |
 - A free-body diagram shows only the forces acting on the chosen body. Write $\Sigma\mathbf{F} = m\mathbf{a}$ along each axis, using the rocket's current mass.
 - Straight up, $a = g(F/W - 1)$. Below $F/W = 1$ the vehicle stays on the pad. Launch vehicles leave at about 1.2–1.5, the Falcon 9 at 1.41.
 - Mass is the same everywhere; weight is $mg$. What we feel, the g-load $n = (F-D)/(mg_0)$, is the support force and not gravity, and it's 0 in free fall.
-- As propellant burns, $F/W$ and the g-load climb through the burn, and engines are throttled or shut down to limit them.
+- As propellant burns, $F/W$ and the g-load climb, and engines are throttled or shut down to limit them.
 - On a tilted path, $a_\parallel = (F - D)/m - g\sin\gamma$, and gravity turns the path with $g\cos\gamma$.
 :::

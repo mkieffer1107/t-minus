@@ -38,13 +38,13 @@ $$q = \tfrac12\rho v^2$$
 
 Two things in it change as the rocket climbs. The speed $v$ goes up, and it's squared. The air density $\rho$ goes down, and it goes down exponentially. Early in the flight the speed wins and $q$ rises. Later the thinning air wins and $q$ falls. The moment the one hands over to the other is called [[max-q]].
 
-Can we guess where it is before we calculate anything? The density halves every five kilometers or so. Near the ground, then, the air is nearly as thick as it ever was, while $v^2$ is growing from zero, so there's nothing to hold $q$ down. Several [[scale-height|scale heights]] up it's the other way round: the air has all but gone, and no reasonable speed can make up for that. So I'd expect the peak within a scale height or two of the ground, somewhere around 10 km.
+Can we guess where it is before we calculate anything? The density halves every five kilometers or so. Near the ground, then, the air is nearly as thick as it ever was, while $v^2$ is growing from zero, so there's nothing to hold $q$ down. Several [[scale-height|scale heights]] up it's the other way around: the air has all but gone, and no reasonable speed can make up for that. So I'd expect the peak within a scale height or two of the ground, somewhere around 10 km.
 
 To do better than a guess we need a model of the climb, and I'm going to take the simplest one that still has both effects in it. The rocket goes straight up, starting from rest, at a **constant acceleration** $a$. The air is the exponential atmosphere of [the atmosphere lesson](lesson:atmosphere),
 
 $$\rho = \rho_0\,e^{-h/H}$$
 
-with $\rho_0$ the density at sea level and $H$ the scale height, 6 to 8.5 km on Earth. Neither assumption is right for a real launcher, and we'll put that straight in the next section.
+with $\rho_0$ the density at sea level and $H$ the scale height, 6 to 8.5 km on Earth. Neither assumption is right for a real launcher, and in the next section we'll drop the first one.
 
 :::think
 At constant acceleration from rest, the speed is $v = at$ and the height is $h = \tfrac12 a t^2$. Get rid of the time between those two, so that you have $v^2$ in terms of $h$. Then write $q$ as a function of altitude alone, and find the altitude where it's largest. Does that altitude depend on $a$?
@@ -63,9 +63,9 @@ Look at the shape of this. It's $h$, a straight line going up, multiplied by $e^
 
 To find the peak we differentiate with respect to $h$ and set the slope to zero. It's a product, so we differentiate each factor in turn. The derivative of $h$ is 1, which leaves $e^{-h/H}$. The derivative of $e^{-h/H}$ is $-\tfrac1H e^{-h/H}$, which leaves $-\tfrac hH e^{-h/H}$. Add the two and take out the exponential:
 
-$$\frac{dq}{dh} = \rho_0 a\,e^{-h/H}\left(1 - \frac{h}{H}\right) = 0 \quad\Longrightarrow\quad h = H$$
+$$\frac{dq}{dh} = \rho_0 a\,e^{-h/H}\left(1 - \frac{h}{H}\right) = 0$$
 
-The exponential is never zero, so the slope can only vanish where the bracket does. The peak is at **one scale height**, and the acceleration isn't in the answer at all.
+The exponential is never zero, so the slope can only vanish where the bracket does, at $h = H$. The peak is at **one scale height**, and the acceleration isn't in the answer at all.
 :::
 
 That last part is odd enough to stop on. A rocket that leaps off the pad and one that crawls off it both meet their worst air at the same altitude. You can see why from $q(h) = \rho_0\,a\,h\,e^{-h/H}$. The acceleration sits out in front, multiplying the whole curve. Double $a$ and the curve is twice as tall at every height, but its top is still in the same place.
@@ -77,7 +77,12 @@ $$q_{max} = \rho_0\,a\,H\,e^{-1} = \frac{\rho_0\,a\,H}{e}$$
 The time and the speed come straight from the two relations we started with. The rocket has climbed a height $H$, so $H = \tfrac12at^2$, which gives $t = \sqrt{2H/a}$. And $v^2 = 2ah$ with $h = H$ gives $v = \sqrt{2aH}$.
 
 :::key[Max-Q in the constant-acceleration model]
-$$h_{maxq} = H, \qquad t_{maxq} = \sqrt{\frac{2H}{a}}, \qquad v_{maxq} = \sqrt{2aH}, \qquad q_{max} = \frac{\rho_0\,a\,H}{e}$$
+$$
+\begin{aligned}
+h_{maxq} &= H, & t_{maxq} &= \sqrt{\frac{2H}{a}}, \\[6pt]
+v_{maxq} &= \sqrt{2aH}, & q_{max} &= \frac{\rho_0\,a\,H}{e}
+\end{aligned}
+$$
 :::
 
 Say these back in words. Max-Q comes at the same height for a gentle rocket and for a fierce one. The fierce one gets there sooner, it's going faster when it arrives, and the load on it is bigger. And the peak load is simply proportional to the acceleration, so a designer who wants a smaller peak has an obvious thing to try. We'll come back to that.
@@ -94,6 +99,7 @@ params:
 derived:
   Hm: Hkm * 1000
   q: 1.225 * a * Hkm * 1000 / exp(1) / 1000
+  qPa: q * 1000
 prompts:
   - |
     A rocket climbs straight up at a constant acceleration of ${{a}}\,\text{m/s}^2$. The atmosphere has $\rho_0 = 1.225\,\text{kg/m}^3$ and a scale height $H = {{Hkm}}\,\text{km}$. What is the peak dynamic pressure?
@@ -105,7 +111,7 @@ hint: Use $q_{max} = \rho_0 a H / e$. Put $H$ in meters, and remember the answer
 solution: |
   The peak is one scale height up, and its size is $\rho_0 a H/e$. With $H$ in meters the result is in pascals, so we divide by 1,000 at the end to get kilopascals:
 
-  $$q_{max} = \frac{\rho_0\,a\,H}{e} = \frac{1.225 \times {{a}} \times {{Hm}}}{2.718} = {{q:3}}\,\text{kPa}$$
+  $$q_{max} = \frac{\rho_0\,a\,H}{e} = \frac{1.225 \times {{a}} \times {{Hm}}}{2.718} \approx {{qPa:3}}\,\text{Pa} = {{q:3}}\,\text{kPa}$$
 
   The rocket meets it at $h = H = {{Hkm}}\,\text{km}$.
 ```
@@ -155,7 +161,7 @@ solution: |
 
 What the model gets wrong is the acceleration. A real rocket doesn't hold it constant, and couldn't easily if it tried. The engines push about as hard all the way up, but the propellant is pouring out, so the same thrust is pushing less and less mass, and $a$ keeps growing right through the first-stage burn.
 
-So does our calculation survive? The trick we used, $v^2 = 2ah$, was true only for constant $a$, and we need another way in. Let's differentiate with respect to time this time, because time is what we know things about: for a vertical climb, the height changes at the rate $\dot h = v$ and the speed changes at the rate $\dot v = a$, whatever $a$ happens to be doing.
+So does our calculation survive? The trick we used, $v^2 = 2ah$, was true only for constant $a$, and we need another way in. This time let's differentiate with respect to $t$, because time is what we know things about: for a vertical climb, the height changes at the rate $\dot h = v$ and the speed changes at the rate $\dot v = a$, whatever $a$ happens to be doing.
 
 Here a logarithm saves some work. Since $\ln q$ goes up whenever $q$ goes up, the two peak at the same moment, and $\ln q$ is much easier to differentiate, because the logarithm turns the product $\tfrac12\rho_0\,e^{-h/H}\,v^2$ into a sum:
 
@@ -182,14 +188,14 @@ Telemetry from a flight shows Max-Q at 460 m/s. Take $H = 8.5\,\text{km}$. What 
 
 Solve $v^2 = 2aH$ for the acceleration:
 
-$$a = \frac{v^2}{2H} = \frac{460^2}{2 \times 8{,}500} = 12.4\,\text{m/s}^2 \approx 1.3\,g_0$$
+$$a = \frac{v^2}{2H} = \frac{460^2}{2 \times 8{,}500} = 12.4\,\text{m/s}^2$$
 
-Is that believable? This $a$ is the rate at which the speed is really growing, so it's what the thrust gives after drag and the pull of gravity along the flight path have been taken off. A first stage of this class lifts off with a [[thrust-to-weight-ratio|thrust-to-weight ratio]] near 1.4. That means the thrust is 1.4 times the weight, and after it has held the weight up, only $0.4\,g_0$ is left over to accelerate with. A minute later a good part of the propellant is gone, and at full throttle the stage would be accelerating at more than $1\,g_0$. So $1.3\,g_0$ is about what we should have expected.
+or about $1.3\,g_0$. Is that believable? This $a$ is the rate at which the speed is really growing, so it's what the thrust gives after drag and the pull of gravity along the flight path have been taken off. A first stage of this class lifts off with a [[thrust-to-weight-ratio|thrust-to-weight ratio]] near 1.4. That means the thrust is 1.4 times the weight, and after it has held the weight up, only $0.4\,g_0$ is left over to accelerate with. A minute later a good part of the propellant is gone, and at full throttle the stage would be accelerating at more than $1\,g_0$. So $1.3\,g_0$ is about what we should have expected.
 :::
 
 Published figures for the Falcon 9 put Max-Q near 12 km and at 30 to 35 kPa. We can check that against the speed. The standard-atmosphere density at 12 km is $0.31\,\text{kg/m}^3$, so
 
-$$q = \tfrac12 \times 0.31 \times 460^2 = 33\,\text{kPa}$$
+$$q = \tfrac12 \times 0.31 \times 460^2 \approx 33{,}000\,\text{Pa} = 33\,\text{kPa}$$
 
 which is inside the published range. The speed of sound at that altitude is about $295\,\text{m/s}$, so 460 m/s is Mach 1.56, and the vehicle is well past the speed of sound.
 
@@ -231,7 +237,7 @@ $$N = C_{N\alpha}\,\alpha\;q\,A$$
 
 $A$ is the reference area, and $C_{N\alpha}$ is called the *normal-force slope*: it's the rate at which the coefficient of the sideways force grows with angle, per radian. For a slender body it's of order 2 per radian when the reference area is the body's cross-section, and fins or flares make it larger. Take that as a rough figure. The real value comes out of wind-tunnel tests and computation.
 
-$C_{N\alpha}$ and $A$ belong to the shape, fixed when the vehicle was built. What changes during the flight is the product $q\,\alpha$, and the sideways force is proportional to it. So is the bending moment that the force puts on a tube 70 m long. Engineers give the product its own name, [[q-alpha]], and track it through the whole ascent. It can only be large where $q$ is large, which is why all of this belongs in a lesson about Max-Q.
+$C_{N\alpha}$ and $A$ belong to the shape, fixed when the vehicle was built (though $C_{N\alpha}$, like any coefficient, shifts somewhat with Mach number). What changes most during the flight is the product $q\,\alpha$, and the sideways force is proportional to it. So is the bending moment that the force puts on a tube 70 m long. Engineers give the product its own name, [[q-alpha]], and track it through the whole ascent. It can only be large where $q$ is large, which is why all of this belongs in a lesson about Max-Q.
 
 ## Where the angle comes from
 
@@ -248,9 +254,9 @@ At Max-Q a vehicle of diameter 3.66 m has $v = 460\,\text{m/s}$ and $q = 33\,\te
 
 We need three things for $N = C_{N\alpha}\,\alpha\,q\,A$, and we've been given $q$. The angle of attack comes from the wind triangle, $\alpha \approx w/v = 25/460 = 0.054\,\text{rad} = 3.1^\circ$. Three degrees, and you wouldn't see it. The reference area is the circle of the body's cross-section, $A = \pi \times 3.66^2/4 = 10.5\,\text{m}^2$. With $q$ in pascals, the force is
 
-$$N = 2 \times 0.054 \times 33{,}000 \times 10.5 \approx 37\,\text{kN}$$
+$$N = 2 \times 0.054 \times 33{,}000 \times 10.5 \approx 37{,}000\,\text{N} = 37\,\text{kN}$$
 
-Beside the thrust that's nothing, about half a percent. But it doesn't act along the rocket. It acts across it, near the nose of a long thin tube, and what the tube feels is the force times the lever arm. If the force acts 15 m from the section we're worried about, the bending moment there is $37\,\text{kN} \times 15\,\text{m}$, about $0.56\,\text{MN·m}$.
+Beside the thrust that's nothing, about half a percent. But it doesn't act along the rocket. It acts across it, near the nose of a long thin tube, and what the tube feels is the force times the lever arm. If the force acts 15 m from the section we're worried about, the bending moment there is $37\,\text{kN} \times 15\,\text{m} = 555\,\text{kN·m}$, about $0.56\,\text{MN·m}$.
 
 Now suppose the rocket met the same gust at half the speed, with a quarter of the $q$. Is the force a quarter as well? No, because $\alpha = w/v$ doubles when $v$ halves, and a quarter of the $q$ times twice the angle is half the force. The load needs both $q$ and $\alpha$, and the structure is sized for the worst combination of the two.
 :::
@@ -268,6 +274,7 @@ derived:
   alpha: w / v
   A: pi * d^2 / 4
   N: 2 * alpha * q * A / 1000
+  Nn: 2 * alpha * q * A
 prompt: |
   A launcher of diameter ${{d}}\,\text{m}$ is flying at ${{v}}\,\text{m/s}$ where the air density is ${{rho}}\,\text{kg/m}^3$, and it meets a ${{w}}\,\text{m/s}$ crosswind. Estimate the sideways aerodynamic force. Take $C_{N\alpha} = 2$ per radian on the body cross-section and $\alpha \approx w/v$.
 answer: N
@@ -276,16 +283,16 @@ hints:
   - Find $q = \tfrac12\rho v^2$ first, then the angle of attack $\alpha = w/v$, in radians.
   - The force is $N = C_{N\alpha}\,\alpha\,q\,A$, and $A$ is the circle $\pi d^2/4$.
 solution: |
-  The force is $N = C_{N\alpha}\,\alpha\,q\,A$, so we need the three pieces. The dynamic pressure is $q = \tfrac12 \times {{rho}} \times {{v}}^2 = {{q:4}}\,\text{Pa}$, the angle of attack is $\alpha = {{w}}/{{v}} = {{alpha:4}}\,\text{rad}$, and the reference area is $A = \pi \times {{d}}^2/4 = {{A:4}}\,\text{m}^2$. Multiply them together with the slope of 2, and divide by 1,000 to go from newtons to kilonewtons:
+  The force is $N = C_{N\alpha}\,\alpha\,q\,A$, so we need the three pieces. The dynamic pressure is $q = \tfrac12 \times {{rho}} \times {{v}}^2 = {{q:int}}\,\text{Pa}$, the angle of attack is $\alpha = {{w}}/{{v}} = {{alpha}}\,\text{rad}$, and the reference area is $A = \pi \times {{d}}^2/4 = {{A:5}}\,\text{m}^2$. Multiply them together with the slope of 2, and divide by 1,000 to go from newtons to kilonewtons:
 
-  $$N = 2 \times {{alpha:4}} \times {{q:4}} \times {{A:4}} = {{N:3}}\,\text{kN}$$
+  $$N = 2 \times {{alpha}} \times {{q:int}} \times {{A:5}} \approx {{Nn:3}}\,\text{N} = {{N:3}}\,\text{kN}$$
 ```
 
 ## Relieving the load
 
 Nobody can switch off the jet stream. But the load is $q\,\alpha$, and the vehicle has some say over both factors. There are three things it can do.
 
-The first is to pick a trajectory that keeps $\alpha$ small to begin with. In a [gravity turn](lesson:ascent-trajectories) the thrust is kept pointing along the velocity, so the rocket always flies nose-first into its own airstream, and in still air $\alpha$ is zero. Many launchers fly this way through the dense air and add a deliberate steering program above it. The ascent we build in [the next lessons](lesson:ascent-trajectories) is organized around that.
+The first is to pick a trajectory that keeps $\alpha$ small to begin with. In a [gravity turn](lesson:ascent-trajectories) the thrust is kept pointing along the velocity, so the rocket always flies nose-first into its own airstream, and in still air $\alpha$ is zero. Many launchers fly this way through the dense air and add a deliberate steering program above it. The ascent we build [later in this part](lesson:ascent-trajectories) is organized around that.
 
 The second is to give way to the wind. Before a launch, balloons are sent up to measure the winds aloft, and the steering program can be biased ahead of time so that the rocket meets those winds at a small angle. That deals with the winds you know about. For the ones you don't, the vehicle can look after itself in flight: accelerometers feel the sideways load, and the flight computer turns the nose partly into the relative wind to bring $q\alpha$ down. This is called [[load-relief]], and it isn't free. The more the vehicle is allowed to weathervane into the wind, the further it drifts off the path that was planned for it, and the guidance has to make up the difference later.
 
@@ -295,7 +302,7 @@ The third goes after $q$ itself, and it's the one we saw coming: $q_{max} = \rho
 Throttling isn't free either. The vehicle takes a little longer to reach orbit, and every extra second spent fighting gravity is extra gravity loss. But the throttled stretch is short, about half a minute, and the propellant that wasn't burned then isn't wasted. It's burned later, when the vehicle is lighter and the air is thin. The penalty is typically some tens of m/s, out of the roughly 9,400 it takes to reach orbit. Against that, a lower peak $q$ lets the structure be lighter, and that's worth far more. (This is an order-of-magnitude statement. The exact trade is a design choice, made differently for each vehicle.)
 :::
 
-Max-Q isn't the only hard moment in this part of the flight, and its neighbor comes very close to it. Around the speed of sound, from about Mach 0.8 to 1.2, the vehicle is in the [[transonic]] range, where shock waves form on the body and shift about. The drag coefficient climbs steeply, the flow is unsteady, and the airframe shakes. Why it does all that is the subject of [the next lesson](lesson:supersonic-shocks). The Falcon 9 goes through Mach 1 shortly before Max-Q, so the buffeting and the peak pressure arrive within seconds of each other.
+Max-Q isn't the only hard moment in this part of the flight, and its neighbor comes very close to it. Around the speed of sound, from about Mach 0.8 to 1.2, the vehicle is in the [[transonic|transonic]] range, where shock waves form on the body and shift about. The drag coefficient climbs steeply, the flow is unsteady, and the airframe shakes. Why it does all that is the subject of [the next lesson](lesson:supersonic-shocks). The Falcon 9 goes through Mach 1 shortly before Max-Q, so the buffeting and the peak pressure arrive within seconds of each other.
 
 ```problem
 id: design-limit
@@ -316,9 +323,9 @@ hints:
 solution: |
   Start from the peak, $q_{max} = \rho_0 a H/e$, and solve it for the acceleration. With the limit in pascals and $H$ in meters,
 
-  $$a = \frac{e\,q_{max}}{\rho_0 H} = \frac{2.718 \times {{qlim}}{,}000}{1.225 \times {{Hm}}} = {{a:3}}\,\text{m/s}^2$$
+  $$a = \frac{e\,q_{max}}{\rho_0 H} = \frac{2.718 \times {{qlim}}{,}000}{1.225 \times {{Hm}}} \approx {{a:3}}\,\text{m/s}^2$$
 
-  That's the net acceleration. The thrust has to hold the weight up as well, so $F/m = a + g_0$, and dividing by $g_0$ gives $F/(mg_0) = 1 + a/g_0 = {{tw:3}}$.
+  That's the net acceleration. The thrust has to hold the weight up as well, so $F/m = a + g_0$, and dividing by $g_0$ gives $F/(mg_0) = 1 + a/g_0 \approx {{tw:3}}$.
 
   Real launchers lift off at modest thrust-to-weight ratios, roughly 1.2 to 1.5, and throttle through Max-Q. The pressure the structure can take sets a cap on how hard they can accelerate while they're in the dense air.
 ```
@@ -339,13 +346,13 @@ rubric:
 solution: |
   The sideways load is proportional to $q\alpha$, so the aim is to bring down $q$ or $\alpha$ at the moment the other one is large. Throttling down near Max-Q goes after $q$. It lowers the acceleration, and in the simple model the peak $q$ is proportional to the acceleration, so the peak comes down with it. It costs some tens of m/s of extra gravity loss. That's small beside the mass saved by a structure that doesn't have to survive the higher load.
 
-  The other two measures go after $\alpha$. One is to bias the steering program using the balloon wind data. That keeps $\alpha$ small, though it may cost some trajectory accuracy. The other is load relief, where the vehicle steers partly into the relative wind. That cuts the bending moment, and the price is that the vehicle drifts off its planned path.
+  Two other measures go after $\alpha$. One is to bias the steering program using the balloon wind data. That keeps $\alpha$ small, though it may cost some trajectory accuracy. The other is load relief, where the vehicle steers partly into the relative wind. That cuts the bending moment, and the price is that the vehicle drifts off its planned path.
 ```
 
 :::recap
 - The dynamic pressure rises because $v^2$ grows, then falls because $\rho$ drops exponentially. The peak is Max-Q.
 - For constant acceleration the peak is at one scale height, with $q_{max} = \rho_0 a H/e$ at $t = \sqrt{2H/a}$.
 - For any history of acceleration, Max-Q occurs when $v^2 = 2aH$. A real rocket, which accelerates harder as it lightens, reaches its peak higher up, faster and under a bigger load.
-- For the Falcon 9 the peak is about 30 to 35 kPa near 12 km, just after Mach 1.
+- For the Falcon 9 the peak is about 30 to 35 kPa near 12 km, at about Mach 1.5, seconds after it passes Mach 1.
 - The sideways load on the airframe is $N = C_{N\alpha}\,\alpha\,q\,A$. Engineers manage $q\alpha$ with wind-biased steering, load relief and the throttle bucket.
 :::

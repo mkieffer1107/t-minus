@@ -29,7 +29,7 @@ notes: "Substitution u = 1/r turns it into the harmonic oscillator u'' + u = μ/
   ODEs, given room). Widget: conic-explorer (built for this lesson; reused with mode=speed in vis-viva)."
 ---
 
-A geostationary satellite goes round on a circle. A Molniya satellite swings out on a long ellipse, from about 500 km above the southern hemisphere to 40,000 km above Russia, and back. Comets fall in from the Oort cloud on paths so stretched out that they're nearly parabolas. And in 2017 a small body called ʻOumuamua came past the Sun on a hyperbola and left the solar system for good.
+A geostationary satellite goes around on a circle. A Molniya satellite swings out on a long ellipse, from about 500 km above the southern hemisphere to 40,000 km above Russia, and back. Comets fall in from the Oort cloud on paths so stretched out that they're nearly parabolas. And in 2017 a small body called ʻOumuamua came past the Sun on a hyperbola and left the solar system for good.
 
 Those are four different curves, and one formula, the [[orbit-equation|orbit equation]], covers every one of them. We'll get it by solving the two-body equation of motion. That equation is nonlinear and doesn't look promising at all, but there's a change of variable that turns it into a harmonic oscillator, which you've solved more times than you can count. The change of variable is the clever part, so I want to go through it slowly.
 
@@ -37,7 +37,7 @@ Those are four different curves, and one formula, the [[orbit-equation|orbit equ
 
 Here's what we have from [the two-body problem](lesson:two-body-problem). The equation of motion is $\ddot{\mathbf{r}} = -\mu\mathbf{r}/r^3$. The orbit stays in one fixed plane. And the specific angular momentum, $h = r^2\dot\theta$, doesn't change as the body moves. Since everything happens in a plane, let's use polar coordinates $(r, \theta)$ in it.
 
-Gravity pulls straight toward the planet, so all we need is the radial part of Newton's second law. In polar coordinates the radial acceleration isn't just $\ddot r$. It's $\ddot r - r\dot\theta^2$, and the second piece is the [[centripetal-acceleration|centripetal]] part, the acceleration you need just to keep going round at a fixed radius. Set that equal to gravity:
+Gravity pulls straight toward the planet, so all we need is the radial part of Newton's second law. In polar coordinates the radial acceleration isn't just $\ddot r$. It's $\ddot r - r\dot\theta^2$, and the second piece is the [[centripetal-acceleration|centripetal]] part, the acceleration you need just to keep going around at a fixed radius. Set that equal to gravity:
 
 $$\ddot r - r\dot\theta^2 = -\frac{\mu}{r^2}$$
 
@@ -79,7 +79,7 @@ We met this equation in [second-order ODEs](lesson:second-order-odes) and [force
 
 $$u(\theta) = \frac{\mu}{h^2} + C\cos(\theta - \theta_0)$$
 
-Two bits of housekeeping. First, the phase $\theta_0$ just says where we started measuring angles, so let's measure them from the point of closest approach and write $\nu = \theta - \theta_0$. Second, give the dimensionless ratio $C h^2/\mu$ a name, $e$. It compares how far $u$ swings with its average value $\mu/h^2$. We can take it to be positive, because a negative $C$ only moves the closest approach half a turn round. Then $u = (\mu/h^2)(1 + e\cos\nu)$, and turning it upside down to get back to $r = 1/u$ gives the result.
+Two bits of housekeeping. First, the phase $\theta_0$ just says where we started measuring angles, so let's measure them from the point of closest approach and write $\nu = \theta - \theta_0$. Second, give the dimensionless ratio $C h^2/\mu$ a name, $e$. It compares how far $u$ swings with its average value $\mu/h^2$. We can take it to be positive, because a negative $C$ only moves the closest approach half a turn around. Then $u = (\mu/h^2)(1 + e\cos\nu)$, and turning it upside down to get back to $r = 1/u$ gives the result.
 
 :::key[The orbit equation]
 $$r = \frac{p}{1 + e\cos\nu}, \qquad p = \frac{h^2}{\mu}$$
@@ -87,9 +87,9 @@ $$r = \frac{p}{1 + e\cos\nu}, \qquad p = \frac{h^2}{\mu}$$
 Here $p$ is the [[semi-latus-rectum]], $e$ the [[eccentricity]], and $\nu$ the [[true-anomaly]], which is the angle at the planet's center from periapsis to the spacecraft.
 :::
 
-Let's see what it says. The radius is smallest where the cosine is biggest, at $\nu = 0$, and that's periapsis, because we chose to measure from there. A quarter of the way round, at $\nu = 90°$, the cosine is zero and $r = p$, so $p$ is the half-width of the orbit measured straight across through the focus. If $e = 0$ the radius never changes and the orbit is a circle of radius $p$. And $p = h^2/\mu$ ought to be a length. Check it: $(\text{km}^2/\text{s})^2 / (\text{km}^3/\text{s}^2) = \text{km}$. Good.
+Let's see what it says. The radius is smallest where the cosine is biggest, at $\nu = 0$, and that's periapsis, because we chose to measure from there. A quarter of the way around, at $\nu = 90°$, the cosine is zero and $r = p$, so $p$ is the half-width of the orbit measured straight across through the focus. If $e = 0$ the radius never changes and the orbit is a circle of radius $p$. And $p = h^2/\mu$ ought to be a length. Check it: $(\text{km}^2/\text{s})^2 / (\text{km}^3/\text{s}^2) = \text{km}$. Good.
 
-Now I want to stop on that frequency of exactly 1, because it's doing something important. It means that $u$ comes back to the same value when $\nu$ goes up by exactly $2\pi$. One full turn of angle, one full cycle of the radius. So the orbit closes on itself and retraces the same path forever. We owe that to the inverse-square law. Its $\mu/r^2$ became $\mu u^2$, carrying the same $u^2$ as the other terms, so after the division it left nothing but a constant. Change the force law even slightly and some $u$ is left over on the right-hand side, which moves the frequency away from 1, and then the closest approach creeps round a little on each revolution and the path traces out a rosette.
+Now I want to stop on that frequency of exactly 1, because it's doing something important. It means that $u$ comes back to the same value when $\nu$ goes up by exactly $2\pi$. One full turn of angle, one full cycle of the radius. So the orbit closes on itself and retraces the same path forever. We owe that to the inverse-square law. Its $\mu/r^2$ became $\mu u^2$, carrying the same $u^2$ as the other terms, so after the division it left nothing but a constant. Change the force law even slightly and some $u$ is left over on the right-hand side, which moves the frequency away from 1, and then the closest approach creeps around a little on each revolution and the path traces out a rosette.
 
 And this really happens. Mercury's orbit precesses by 43 arcseconds per century more than the pull of the other planets can account for. The extra is the small correction that general relativity makes to the $1/r^2$ law, and explaining it was one of that theory's first successes.
 
@@ -108,7 +108,7 @@ solution: |
 
   $$u = \frac{\mu}{\omega^2h^2} + C\cos(\omega\theta - \phi)$$
 
-  The radius is smallest when $\cos(\omega\theta - \phi) = 1$, and that comes round every $2\pi/\omega$ radians of travel. With $\omega < 1$ that's a bit more than a full turn, so each periapsis lands slightly further round than the last one, by $2\pi(1/\omega - 1)$ per revolution. Any single revolution looks like an ellipse, but the long axis of the ellipse turns steadily in the direction of motion. The Earth's real oblateness does this to orbits inclined at less than 63.4° (and to retrograde ones beyond 116.6°), and between 63.4° and 116.6° it turns the axis the other way ([perturbations](lesson:perturbations)). Mission designers put that to use: the Molniya orbit is inclined at 63.4°, the inclination at which the rotation stops.
+  The radius is smallest when $\cos(\omega\theta - \phi) = 1$, and that comes around every $2\pi/\omega$ radians of travel. With $\omega < 1$ that's a bit more than a full turn, so each periapsis lands slightly further around than the last one, by $2\pi(1/\omega - 1)$ per revolution. Any single revolution looks like an ellipse, but the long axis of the ellipse turns steadily in the direction of motion. The Earth's real oblateness does this to orbits inclined at less than 63.4° (and to retrograde ones beyond 116.6°), and between 63.4° and 116.6° it turns the axis the other way ([perturbations](lesson:perturbations)). Mission designers put that to use: the Molniya orbit is inclined at 63.4°, the inclination at which the rotation stops.
 ```
 
 ## The eccentricity decides the shape
@@ -122,7 +122,7 @@ If you've met conic sections in polar form, you'll recognize the orbit equation.
 | $1$ | parabola | escapes with no speed to spare | long-period comets (nearly) |
 | $> 1$ | hyperbola | escapes, keeps some speed far away | ʻOumuamua ($e \approx 1.2$), planetary flybys |
 
-You can see why from the denominator, $1 + e\cos\nu$. It's smallest on the far side, at $\nu = 180°$, where it's $1 - e$. If $e < 1$ that's still positive, so $r$ stays finite all the way round and the orbit is closed. If $e \ge 1$ the denominator reaches zero, at the angles where $\cos\nu = -1/e$, and there $r$ runs off to infinity. Those are the directions of the escape path's asymptotes. The drawing puts four orbits with the same periapsis side by side. As $e$ grows the curve opens wider and wider behind the planet, until at $e = 1$ it no longer closes, and past that its arms straighten out toward the asymptotes.
+You can see why from the denominator, $1 + e\cos\nu$. It's smallest on the far side, at $\nu = 180°$, where it's $1 - e$. If $e < 1$ that's still positive, so $r$ stays finite all the way around and the orbit is closed. If $e \ge 1$ the denominator reaches zero, at the angles where $\cos\nu = -1/e$, and there $r$ runs off to infinity. On a hyperbola those are the directions of the asymptotes. The drawing shows four orbits that share a periapsis. As $e$ grows the curve opens wider and wider behind the planet, until at $e = 1$ it no longer closes, and past that its arms straighten out toward the asymptotes.
 
 ::figure[Four orbits with the same focus and the same periapsis. Only the eccentricity differs: the circle and the ellipse close, the parabola just fails to, and the hyperbola's arms approach straight asymptotes, parallel to the directions where $\cos\nu = -1/e$.]{src="figures/conic-orbits-family.svg" alt="Four orbits that share the same focus and the same periapsis, differing only in eccentricity: a circle for e equals 0, an ellipse for e equals 0.5, a parabola for e equals 1 and a hyperbola for e equals 1.6. The larger the eccentricity, the wider the curve opens behind the planet. The hyperbola's arms approach two straight asymptotes, which make the angle nu with the periapsis direction where cos nu equals minus 1 over e."}
 
@@ -160,7 +160,7 @@ The energy is negative exactly when $e < 1$, zero for the parabola and positive 
 
 So the shape and the energy tell the same story, which is what we were hoping for. The parabola sits exactly on the boundary, with $\varepsilon = 0$, which is why it escapes with no speed to spare. And the hyperbolas carry energy left over, so they're still moving when they get far away.
 
-We can turn this round, too. Replace $p$ by $h^2/\mu$, and the energy equation reads
+We can turn this around, too. Replace $p$ by $h^2/\mu$, and the energy equation reads
 
 $$\varepsilon = -\frac{\mu^2}{2h^2}(1 - e^2) \quad\Longrightarrow\quad 1 - e^2 = -\frac{2\varepsilon h^2}{\mu^2} \quad\Longrightarrow\quad e = \sqrt{1 + \frac{2\varepsilon h^2}{\mu^2}}$$
 
@@ -211,7 +211,7 @@ $$r_p = a(1-e), \quad r_a = a(1+e), \quad e = \frac{r_a - r_p}{r_a + r_p}, \quad
 The center of the ellipse lies a distance $ae$ from the focus. Any two of $r_p, r_a, a, e, p$ determine the other three.
 :::
 
-For a hyperbola the same formulas still work if you let $a$ be negative, so that $r_p = a(1-e)$ comes out positive (with $e > 1$, the $1 - e$ is negative too).
+For a hyperbola the formulas for $r_p$ and $p$ still work if you let $a$ be negative, so that $r_p = a(1-e)$ comes out positive (with $e > 1$, the $1 - e$ is negative too).
 
 ## Putting numbers on an orbit
 
@@ -222,7 +222,7 @@ An orbit described as "250 × 35,786 km" is quoted in altitudes $z$: its periaps
 :::
 
 :::example[A geostationary transfer orbit]
-A launch vehicle leaves its upper stage on a geostationary transfer orbit (GTO), with perigee at 250 km altitude and apogee at the geostationary radius, $42{,}164\,\text{km}$. Find $a$, $e$, $p$, and the radius when the satellite is $120°$ past perigee.
+A launch vehicle leaves a satellite on a geostationary transfer orbit (GTO), with perigee at 250 km altitude and apogee at the geostationary radius, $42{,}164\,\text{km}$. Find $a$, $e$, $p$, and the radius when the satellite is $120°$ past perigee.
 
 ---
 
@@ -234,13 +234,13 @@ $$a = \frac{6{,}621 + 42{,}164}{2} = 24{,}393\,\text{km}, \qquad e = \frac{42{,}
 
 That's a very stretched ellipse, as you'd expect from an orbit that goes from just above the atmosphere to more than six Earth radii out. The semi-latus rectum follows from $a$ and $e$:
 
-$$p = a(1-e^2) = 24{,}393 \times (1 - 0.5308) = 11{,}445\,\text{km}$$
+$$p = a(1-e^2) = 24{,}393 \times (1 - 0.72856^2) = 11{,}445\,\text{km}$$
 
 Finally the radius at $\nu = 120°$, straight from the orbit equation. The cosine of 120° is $-0.5$:
 
-$$r = \frac{11{,}445}{1 + 0.7286\cos 120°} = \frac{11{,}445}{1 - 0.3643} = 18{,}003\,\text{km}$$
+$$r = \frac{11{,}445}{1 + 0.7286\cos 120°} = \frac{11{,}445}{1 - 0.3643} \approx 18{,}003\,\text{km}$$
 
-Does that make sense? At $\nu = 90°$ the radius is exactly $p$. We're further round than that, so $r$ should be more than 11,445 km and still well short of apogee, and it is. Notice, though, that a third of the way round in angle the satellite is still less than a third of the way out in radius. And in [Kepler's equation](lesson:keplers-equation) we'll find that it's much less than a third of the way through the orbit in time, because it whips round the near end quickly.
+Does that make sense? At $\nu = 90°$ the radius is exactly $p$. We're further around than that, so $r$ should be more than 11,445 km and still well short of apogee, and it is. Notice, though, that a third of the way around in angle the satellite is still less than a third of the way out in radius. And in [Kepler's equation](lesson:keplers-equation) we'll find that it's much less than a third of the way through the orbit in time, because it whips around the near end quickly.
 :::
 
 ```problem
@@ -275,7 +275,7 @@ solution: |
 
   $$e = \frac{r_a - r_p}{r_a + r_p} = \frac{ {{ra}} - {{rp}} }{ {{ra}} + {{rp}} } = {{e:3}}$$
 
-  and the semi-major axis is $a = (r_p + r_a)/2 = {{a}}\,\text{km}$. If you'd used the altitudes instead of the radii you'd have got $({{za}} - {{zp}})/({{za}} + {{zp}})$, which is much bigger, and wrong.
+  and the semi-major axis is $a = (r_p + r_a)/2 = {{a}}\,\text{km}$. If you'd used the altitudes instead of the radii you'd have found $({{za}} - {{zp}})/({{za}} + {{zp}})$, which is much bigger, and wrong.
 ```
 
 ```problem
@@ -306,13 +306,13 @@ hints:
 solution: |
   Get the shape from the two radii first: the eccentricity is their difference over their sum, and $p$ follows from $r_p = p/(1+e)$:
 
-  $$e = \frac{ {{ra}} - {{rp}} }{ {{ra}} + {{rp}} } = {{e:4}}, \qquad p = r_p(1+e) = {{rp}} \times {{onepe:4}} = {{p}}\,\text{km}$$
+  $$e = \frac{ {{ra}} - {{rp}} }{ {{ra}} + {{rp}} } = {{e:5}}, \quad p = r_p(1+e) = {{rp}} \times (1 + {{e:5}}) \approx {{p:.1f}}\,\text{km}$$
 
   Then the orbit equation gives the radius at that angle:
 
-  $$r = \frac{p}{1 + e\cos\nu} = \frac{ {{p}} }{1 + {{e:4}}\cos {{nu}}°} = {{r}}\,\text{km}$$
+  $$r = \frac{p}{1 + e\cos\nu} = \frac{ {{p:.1f}} }{1 + {{e:5}}\cos {{nu}}°} \approx {{r:.0f}}\,\text{km}$$
 
-  That's measured from the center, and the question asked for altitude, so take off the planet's radius: $z = {{r}} - {{R}} = {{z}}\,\text{km}$.
+  That's measured from the center, and the question asked for altitude, so take off the planet's radius: $z = {{r:.0f}} - {{R}} = {{z:.0f}}\,\text{km}$.
 ```
 
 ```problem
@@ -340,11 +340,11 @@ abs: 0.5
 hints:
   - Solve the orbit equation for $\cos\nu$.
 solution: |
-  Adding the Earth's radius gives $r_p = {{rp}}\,\text{km}$ and $r_a = {{ra}}\,\text{km}$, so $e = {{e:4}}$ and $p = r_p(1+e) = {{p}}\,\text{km}$.
+  Adding the Earth's radius gives $r_p = {{rp}}\,\text{km}$ and $r_a = {{ra}}\,\text{km}$, so $e = {{e:5}}$ and $p = r_p(1+e) = {{p:.1f}}\,\text{km}$.
 
-  This time we know the radius and want the angle, so turn the orbit equation $r = p/(1 + e\cos\nu)$ round. Multiply both sides by the denominator and divide by $r$ to get $1 + e\cos\nu = p/r$, then solve for the cosine:
+  This time we know the radius and want the angle, so turn the orbit equation $r = p/(1 + e\cos\nu)$ around. Multiply both sides by the denominator and divide by $r$ to get $1 + e\cos\nu = p/r$, then solve for the cosine:
 
-  $$\cos\nu = \frac{1}{e}\left(\frac{p}{r} - 1\right) = \frac{1}{ {{e:4}} }\left(\frac{ {{p}} }{ {{r}} } - 1\right) = {{c:4}}$$
+  $$\cos\nu = \frac{1}{e}\left(\frac{p}{r} - 1\right) = \frac{1}{ {{e:5}} }\left(\frac{ {{p:.1f}} }{ {{r}} } - 1\right) \approx {{c:.4f}}$$
 
   $$\nu = {{nu:.1f}}°$$
 
@@ -376,23 +376,23 @@ unit: km
 abs: 15
 hints:
   - Find $h$ and $\varepsilon$ at burnout; they hold for the whole orbit.
-  - Then $e = \sqrt{1 + 2\varepsilon h^2/\mu^2}$, $p = h^2/\mu$ and $r_p = p/(1+e)$.
+  - Then $e = \sqrt{1 + 2\varepsilon h^2/\mu^2}$, $p = h^2/\mu$ and $r_p = p/(1+e)$. Don't round $h$ or $\varepsilon$ on the way, because the two terms under the root nearly cancel.
 solution: |
   This is the one-snapshot idea: work out $h$ and $\varepsilon$ at burnout, and they hold for the whole orbit. At burnout $r = {{r}}\,\text{km}$, and only the horizontal part of the velocity counts toward the angular momentum:
 
-  $$h = r v\cos\gamma = {{r}} \times {{vb}} \times \cos {{gb}}° = {{h}}\,\text{km}^2/\text{s}$$
+  $$h = r v\cos\gamma = {{r}} \times {{vb}} \times \cos {{gb}}° = {{h:5}}\,\text{km}^2/\text{s}$$
 
-  $$\varepsilon = \frac{ {{vb}}^2 }{2} - \frac{398{,}600}{ {{r}} } = {{eps}}\,\text{km}^2/\text{s}^2$$
+  $$\varepsilon = \frac{ {{vb}}^2 }{2} - \frac{398{,}600}{ {{r}} } = {{eps:5}}\,\text{km}^2/\text{s}^2$$
 
-  Those two fix the shape:
+  Those two fix the shape. The $2\varepsilon h^2/\mu^2$ under the root comes out close to $-1$ and nearly cancels the 1, so a rounding that did no harm in $h$ or $\varepsilon$ can do a lot in $e$. Put in the full values from your calculator, not the ones printed above:
 
-  $$e = \sqrt{1 + \frac{2\varepsilon h^2}{\mu^2}} = {{e:4}}, \qquad p = \frac{h^2}{\mu} = {{p}}\,\text{km}$$
+  $$e = \sqrt{1 + \frac{2\varepsilon h^2}{\mu^2}} = {{e:.4f}}, \qquad p = \frac{h^2}{\mu} = {{p:.0f}}\,\text{km}$$
 
   and the orbit equation at $\nu = 0$ gives the perigee radius, from which we take off the Earth's radius:
 
-  $$r_p = \frac{p}{1+e} = {{rp}}\,\text{km} \quad\Longrightarrow\quad z_p = {{zpp}}\,\text{km}$$
+  $$r_p = \frac{p}{1+e} = {{rp:.0f}}\,\text{km} \quad\Longrightarrow\quad z_p = {{zpp:.0f}}\,\text{km}$$
 
-  Why is the perigee lower than where the engine stopped? The velocity at burnout isn't quite horizontal. The stage is still climbing, and a spacecraft that's climbing is already past its perigee, so the perigee lies behind it and lower down. That's why guidance aims for $\gamma = 0$ at cutoff: then the burnout point is the perigee.
+  Why is the perigee lower than where the engine stopped? The velocity at burnout isn't quite horizontal. The stage is still climbing, and a spacecraft that's climbing is already past its perigee, so the perigee lies behind it and lower down. That's why guidance aims for $\gamma = 0$ at cutoff: with at least the circular speed, the burnout point is then the perigee.
 ```
 
 :::recap

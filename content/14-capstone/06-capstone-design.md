@@ -40,9 +40,9 @@ There's no single right answer. There are a great many wrong ones, and most of t
 
 ## The design chain
 
-Here's what makes rocket design awkward. To size a stage's propellant we need to know what the stage weighs empty, since the propellant has to push that too. But the empty stage is mostly tanks, and how big the tanks are depends on how much propellant they hold. So neither number can be worked out first.
+Here's what makes rocket design awkward. To size a stage's propellant we need to know what the stage weighs empty, since the propellant has to push that too. But what it weighs empty depends on its tanks, and how big the tanks are depends on how much propellant they hold. So neither number can be worked out first.
 
-When every number agrees with every other, so that the propellant fits the tanks, the tanks' mass was counted when the propellant was sized, and the engines can lift the lot, the design *closes*. That's [[design-closure]]. On a real program you get there by going round: guess the dry mass, size the propellant, work out the dry mass again with the tanks you now need, and repeat until the numbers stop changing. That loop is [[design-iteration]]. I'm going to use a model of the structure simple enough to solve in one step, so that you can see what the loop is doing instead of watching it turn.
+When every number agrees with every other, so that the propellant fits the tanks, the tanks' mass was counted when the propellant was sized, and the engines can lift the lot, the design *closes*. That's [[design-closure]]. On a real program you get there by going around in a loop: guess the dry mass, size the propellant, work out the dry mass again with the tanks you now need, and repeat until the numbers stop changing. That loop is [[design-iteration]]. I'm going to use a model of the structure simple enough to solve in one step, so that you can see what the loop is doing instead of watching it turn.
 
 The chain starts with the budget. Reaching low orbit takes about $9.4\,\text{km/s}$, counting the losses to gravity and drag ([Δv budgets](lesson:delta-v-budgets)). We size for more than that, because early estimates are optimistic. Dry masses grow as the drawings fill in, and engines come in a little short. So we add a [[design-margin]] ([systems engineering](lesson:systems-engineering)):
 
@@ -62,17 +62,17 @@ and $\pi r^2 L$ is the tank's volume $V$:
 
 $$m_\text{wall} = \frac{2\,pV\rho_w}{\sigma_\text{allow}}$$
 
-::figure[The mass of a tank wall sized for pressure. Cutting the tank in half shows that the wall's thickness must grow with pressure and radius; multiplying by the wall's area turns it into a mass proportional to the tank's volume.]{src="figures/capstone-design-tank-wall.svg" alt="Left: half of a cylindrical tank wall, hatched, cut along a diameter of length 2r. Pressure arrows p push outward on the inside. At each cut a force sigma t L pulls downward. The balance reads p times 2rL equals 2 sigma t L, so t equals p r over sigma. Right: the whole cylindrical tank, of length L and diameter 2r, with volume V equal to pi r squared L; its wall mass is 2 pi r L times t times rho_w, which equals 2 p V rho_w over sigma."}
+::figure[The mass of a tank wall sized for pressure. Cutting the tank in half shows that the wall's thickness must grow with pressure and radius; multiplying by the wall's area turns it into a mass proportional to the tank's volume.]{src="figures/capstone-design-tank-wall.svg" alt="Left: half of a cylindrical tank wall, hatched, cut along a diameter of length 2r. Pressure arrows p push outward on the inside. At each cut a force sigma t L pulls downward. The balance reads p times 2rL equals 2 sigma t L, so t equals p r over sigma. Right: the whole cylindrical tank, of length L and diameter 2r, with volume V equal to pi r squared L; its wall mass is 2 pi r L times t times the metal's density, which equals 2 p V times that density over sigma."}
 
-Look at what happened to the radius. It's gone. Keep the volume fixed and make the tank fatter. The wall has to be thicker, but the fatter tank is shorter and has less wall, and the two effects cancel exactly. So at a given pressure the wall's mass depends only on what the tank holds. Propellant of density $\rho_\text{prop}$ fills $V = m_p/\rho_\text{prop}$, which makes the wall a fixed fraction of the propellant mass, whatever size the stage turns out to be:
+Look at what happened to the radius. It's gone. Keep the volume fixed and make the tank fatter. The wall has to be thicker, but the fatter tank is shorter and has less wall, and the two effects cancel exactly. So at a given pressure the wall's mass depends only on what the tank holds. Propellant of [[bulk-density]] $\rho_\text{bulk}$ fills $V = m_p/\rho_\text{bulk}$, which makes the wall a fixed fraction of the propellant mass, whatever size the stage turns out to be:
 
-$$\frac{m_\text{wall}}{m_p} = \frac{2\,p\,\rho_w}{\sigma_\text{allow}\,\rho_\text{prop}}$$
+$$\frac{m_\text{wall}}{m_p} = \frac{2\,p\,\rho_w}{\sigma_\text{allow}\,\rho_\text{bulk}}$$
 
 Real walls come out about three times thicker than this, because they also carry the engines' thrust, take bending loads and have to resist buckling, so the model triples the wall. Everything else (the thrust structure, the interstage, the plumbing, the avionics) we'll take as 3% of the propellant, which is crude and a little generous.
 
 The engines are the odd ones out. Their mass follows the thrust, not the propellant, and if we take each engine's thrust as 120 times its own weight, $N$ engines of thrust $F$ weigh $NF/(120\,g_0)$. Put the two pieces that grow with the propellant into one slope $a$, and call the engines a fixed lump $b$:
 
-$$m_s = a\,m_p + b, \qquad a = 3\cdot\frac{2\,p\,\rho_w}{\sigma_\text{allow}\,\rho_\text{prop}} + 0.03, \qquad b = \frac{N F}{120\,g_0}$$
+$$m_s = a\,m_p + b, \qquad a = 3\cdot\frac{2\,p\,\rho_w}{\sigma_\text{allow}\,\rho_\text{bulk}} + 0.03, \qquad b = \frac{N F}{120\,g_0}$$
 
 So $a$ is the metric tons of structure that come with each metric ton of propellant, and $b$ is the engines. The dry mass is a straight line in the propellant, and a straight line we can put into the rocket equation and solve exactly. (One detail for when you check the workbook by hand: the thrust you enter for the first stage is its sea-level thrust, and the workbook weighs those engines by their vacuum thrust, about 1.1 times as much, so its first-stage $b$ is 10% larger than this formula gives.)
 
@@ -87,9 +87,9 @@ derived:
   dd: dv * (1 + m / 100)
 prompts:
   - |
-    A mission needs ${{dv}}\,\text{km/s}$ to reach orbit, losses included, and you're carrying a ${{m}}\%$ margin. What design $\Delta v$ should the vehicle be sized for, in km/s?
+    A mission needs ${{dv}}\,\text{km/s}$ to reach orbit, losses included, and you're carrying a margin of ${{m}}\%$. What design $\Delta v$ should the vehicle be sized for, in km/s?
   - |
-    Your $\Delta v$ budget to orbit is ${{dv}}\,\text{km/s}$, and the program requires a ${{m}}\%$ margin on top of it. What's the design $\Delta v$, in km/s?
+    Your $\Delta v$ budget to orbit is ${{dv}}\,\text{km/s}$, and the program requires a margin of ${{m}}\%$ on top of it. What's the design $\Delta v$, in km/s?
 answer: dd
 unit: km/s
 solution: |
@@ -117,8 +117,8 @@ prompt: |
 answer: a
 tolerance: 0.02
 hints:
-  - A cylindrical wall sized for pressure weighs $2\,pV\rho_w/\sigma$, and the tank holds $V = m_p/\rho_\text{prop}$.
-  - So for each unit of propellant mass the wall is $2p\rho_w/(\sigma\rho_\text{prop})$. Multiply that by 3 and add 0.03.
+  - A cylindrical wall sized for pressure weighs $2\,pV\rho_w/\sigma$, and the tank holds $V = m_p/\rho_\text{bulk}$.
+  - So for each unit of propellant mass the wall is $2p\rho_w/(\sigma\rho_\text{bulk})$. Multiply that by 3 and add 0.03.
 solution: |
   Divide the wall's mass by the propellant's and the volume cancels, which leaves the pressure-sized wall per unit of propellant mass. Triple it, with the pressure and the stress both in pascals:
 
@@ -161,24 +161,24 @@ $$m_p = \frac{(R-1)(m_L + b)}{1 - a(R-1)}$$
 And yes, there's a mass ratio where this breaks. If $a(R-1)$ reaches 1 the denominator is zero, and past that it's negative, which would mean negative propellant. So once $a(R - 1) \geq 1$ there's no stage, of any size, that delivers this $\Delta v$.
 :::
 
-There's a picture behind that denominator, drawn in the figure. The payload and engines alone would need $(R-1)(m_L + b)$ of propellant. That propellant needs tanks, $a$ times its own mass, and accelerating the tanks takes $(R-1)$ times their mass in more propellant, which needs tanks of its own, and so on round the loop. Each pass multiplies the extra by the same loop gain, $g = a(R-1)$, so the total is a geometric series:
+There's a picture behind that denominator, drawn in the figure. The payload and engines alone would need $(R-1)(m_L + b)$ of propellant. That propellant needs tanks, $a$ times its own mass, and accelerating the tanks takes $(R-1)$ times their mass in more propellant, which needs tanks of its own, and so on around the loop. Each pass multiplies the extra by the same loop gain, $g = a(R-1)$, so the total is a geometric series:
 
 $$m_p = (R-1)(m_L + b)\left(1 + g + g^2 + \dots\right) = \frac{(R-1)(m_L + b)}{1 - g}$$
 
-That's the closed form again, reached the other way, and now the breakdown has a physical meaning. A geometric series adds up to something finite only if $g < 1$. At $g = 1$ every pass round the loop adds as much propellant as the pass before, forever, and no finite stage closes.
+That's the closed form again, reached the other way, and now the breakdown has a physical meaning. A geometric series adds up to something finite only if $g < 1$. At $g = 1$ every pass around the loop adds as much propellant as the pass before, forever, and no finite stage closes.
 
-::figure[The sizing of one stage as a feedback loop. Propellant needs structure, which needs more propellant; each pass multiplies by the loop gain $a(R-1)$, so the stage closes only if the gain is below 1.]{src="figures/capstone-design-closure-loop.svg" alt="A block diagram. Payload plus engines, m_L plus b, enter a summing point, pass through a block multiplying by R minus 1, and come out as the propellant m_p. A branch of the propellant passes through a block multiplying by a, giving the structure a m_p, which is fed back into the summing point. A note says each pass around the loop multiplies by a times R minus 1; in the reference upper stage R minus 1 is 4.43, a is 0.041 and the loop gain is 0.18."}
+::figure[The sizing of one stage as a feedback loop. Propellant needs structure, which needs more propellant; each pass multiplies by the loop gain $a(R-1)$, so the stage closes only if the gain is below 1.]{src="figures/capstone-design-closure-loop.svg" alt="A block diagram. The payload plus the engines enter a summing point, pass through a block multiplying by R minus 1, and come out as the propellant. A branch of the propellant passes through a block multiplying by a, giving the structure, a times the propellant, which is fed back into the summing point. A note says each pass around the loop multiplies by a times R minus 1; in the reference upper stage R minus 1 is 4.43, a is 0.041 and the loop gain is 0.18."}
 
 So what's the most a stage built this way can give, however large we make it? Setting $a(R - 1) = 1$ gives $R = 1 + 1/a$, and the rocket equation turns that into
 
 $$\Delta v_\text{max} = v_e \ln\left(1 + \frac{1}{a}\right)$$
 
-We've met this ceiling before. [Staging](lesson:staging) showed that a stage with [[structural-coefficient]] $\varepsilon = m_s/(m_s + m_p)$ can't beat $v_e \ln(1/\varepsilon)$, and this is the same limit. In an enormous stage the engines weigh next to nothing, so $m_s = a\,m_p$ and $\varepsilon = a\,m_p/(a\,m_p + m_p) = a/(1 + a)$. Turned upside down, that's $1/\varepsilon = 1 + 1/a$.
+We've met this ceiling before. [Staging](lesson:staging) showed that a stage with [[structural-coefficient]] $\varepsilon = m_s/(m_s + m_p)$ (staging's $\varepsilon$, not the nozzle's) can't beat $v_e \ln(1/\varepsilon)$, and this is the same limit. In an enormous stage the engines weigh next to nothing, so $m_s = a\,m_p$ and $\varepsilon = a\,m_p/(a\,m_p + m_p) = a/(1 + a)$. Turned upside down, that's $1/\varepsilon = 1 + 1/a$.
 
 Here's the upper stage of the design the workbook starts from, sized by hand.
 
 :::example[Sizing the reference upper stage]
-The workbook's starting design carries $10\,\text{t}$, with $\Delta v_\text{req} = 9.4\,\text{km/s}$ and a 5% margin, and gives 58% of the design $\Delta v$ to stage 2. It burns kerosene and oxygen ($\rho_\text{prop} \approx 1{,}020\,\text{kg/m}^3$) from aluminum-lithium tanks ($\rho_w = 2{,}700\,\text{kg/m}^3$, $\sigma_\text{allow} = 421\,\text{MPa}$) at 3 bar. Stage 2 has one 950 kN engine with $I_{sp} = 345\,\text{s}$. How much propellant does stage 2 need, and what does it weigh empty?
+The workbook's starting design carries $10\,\text{t}$, with $\Delta v_\text{req} = 9.4\,\text{km/s}$ and a 5% margin, and gives 58% of the design $\Delta v$ to stage 2. It burns kerosene and oxygen ($\rho_\text{bulk} \approx 1{,}020\,\text{kg/m}^3$) from aluminum-lithium tanks ($\rho_w = 2{,}700\,\text{kg/m}^3$, $\sigma_\text{allow} = 421\,\text{MPa}$) at 3 bar. Stage 2 has one 950 kN engine with $I_{sp} = 345\,\text{s}$. How much propellant does stage 2 need, and what does it weigh empty?
 
 ---
 
@@ -215,16 +215,16 @@ derived:
   eps: ms / (ms + mp)
 require: den > 0.3
 prompt: |
-  An upper stage has to give $\Delta v = {{dv}}\,\text{m/s}$ to a ${{mL}}\,\text{t}$ payload, with $I_{sp} = {{isp}}\,\text{s}$. Its dry mass is $m_s = {{a}}\,m_p + {{b}}\,\text{t}$. How much propellant does it need?
+  An upper stage has to give $\Delta v = {{dv}}\,\text{m/s}$ to a payload of ${{mL}}\,\text{t}$, with $I_{sp} = {{isp}}\,\text{s}$. Its dry mass is $m_s = {{a}}\,m_p + {{b}}\,\text{t}$. How much propellant does it need?
 answer: mp
 unit: t
 hints:
   - $R = e^{\Delta v/v_e}$.
   - $m_p = (R-1)(m_L + b)/(1 - a(R-1))$.
 solution: |
-  Start with the mass ratio. The exhaust velocity is $v_e = {{isp}} \times 9.807 = {{ve:4}}\,\text{m/s}$, so $R = e^{ {{dv}}/{{ve:4}} } = {{R:4}}$. Then work out the denominator of the closed form, which also tells us whether the stage closes at all: $1 - a(R-1) = 1 - {{a}} \times ({{R:4}} - 1) = {{den:3}}$. It's positive, so
+  Start with the mass ratio. The exhaust velocity is $v_e = {{isp}} \times 9.807 \approx {{ve:4}}\,\text{m/s}$, so $R = e^{\Delta v/v_e} = e^{ {{dv}}/({{isp}} \times 9.807)} \approx {{R:4}}$. Then work out the denominator of the closed form, which also tells us whether the stage closes at all: $1 - a(R-1) = 1 - {{a}} \times ({{R:4}} - 1) \approx {{den:4}}$. It's positive, so
 
-  $$m_p = \frac{({{R:4}} - 1)({{mL}} + {{b}})}{ {{den:3}} } = {{mp:4}}\,\text{t}$$
+  $$m_p = \frac{({{R:4}} - 1)({{mL}} + {{b}})}{ {{den:4}} } \approx {{mp:3}}\,\text{t}$$
 
   Its dry mass comes to ${{ms:3}}\,\text{t}$, a structural coefficient of ${{eps:3}}$.
 ```
@@ -238,6 +238,7 @@ params:
 derived:
   ve: isp * g0
   dvmax: ve * ln(1 + 1 / a) / 1000
+  dvm: 1000 * dvmax
   epsl: a / (1 + a)
 prompt: |
   A stage's dry mass grows as $m_s = {{a}}\,m_p + b$. With $I_{sp} = {{isp}}\,\text{s}$, what's the largest $\Delta v$ it could ever give any payload, however big it's built, in km/s?
@@ -249,7 +250,7 @@ hints:
 solution: |
   The closed form $m_p = (R-1)(m_L+b)/(1 - a(R-1))$ grows without bound as $a(R-1)$ approaches 1, so the largest mass ratio a stage like this can reach is $R = 1 + 1/a = 1 + 1/{{a}}$. The rocket equation turns that into a $\Delta v$:
 
-  $$\Delta v_\text{max} = v_e \ln\!\left(1 + \frac{1}{a}\right) = {{ve:4}} \times \ln\!\left(1 + \frac{1}{ {{a}} }\right) = {{dvmax:3}}\,\text{km/s}$$
+  $$\Delta v_\text{max} = v_e \ln\!\left(1 + \frac{1}{a}\right) = {{isp}} \times 9.807 \times \ln\!\left(1 + \frac{1}{ {{a}} }\right) \approx {{dvm:3}}\,\text{m/s} = {{dvmax:3}}\,\text{km/s}$$
 
   This is the [staging](lesson:staging) lesson's ceiling, $v_e\ln(1/\varepsilon)$, for a stage built infinitely large. Its engines become negligible and its structural coefficient tends to $a/(1+a) = {{epsl:3}}$. Set the answer beside the 9.4 km/s it takes to reach orbit. Where the ceiling falls short of that, no single stage of this kind gets there at any size; and even where it doesn't, a stage working close to its ceiling has $1 - a(R-1)$ near zero and comes out enormous for what it carries.
 ```
@@ -290,7 +291,7 @@ hint: All the engines together have to give at least $(F/W)\,m_0 g_0$.
 solution: |
   Together the engines have to give $(F/W)\,m_0 g_0$, so divide that by what one engine gives, with the mass in kilograms and the thrust in newtons:
 
-  $$N = \frac{ {{tw}} \times {{m0}}\times10^3 \times 9.807}{ {{F}}\times10^3 } = {{nraw:4}}\ \text{engines}$$
+  $$N = \frac{ {{tw}} \times {{m0}}\times10^3 \times 9.807}{ {{F}}\times10^3 } \approx {{nraw:4}}\ \text{engines}$$
 
   There's no such thing as part of an engine, so round up: ${{n}}$ engines, which give $F/W = {{twa:3}}$.
 
@@ -328,14 +329,14 @@ derived:
   F: tw * m0 * 1000 * g0
   muc: 6 * F / (m0 * 1000 * L)
 prompt: |
-  A ${{m0}}\,\text{t}$ vehicle, ${{L}}\,\text{m}$ long, lifts off at a thrust-to-weight of ${{tw}}$. Treating it as a uniform rod gimbaled at its base, what's its control effectiveness $\mu_c$, in $\text{s}^{-2}$?
+  A vehicle of ${{m0}}\,\text{t}$, ${{L}}\,\text{m}$ long, lifts off at a thrust-to-weight of ${{tw}}$. Treating it as a uniform rod gimbaled at its base, what's its control effectiveness $\mu_c$, in $\text{s}^{-2}$?
 answer: muc
 unit: 1/s²
 hint: $\mu_c = 6F/(mL)$, and $F/m = (F/W)\,g_0$.
 solution: |
   Write the thrust per unit mass as $F/m = (F/W)\,g_0$, and the uniform-rod result needs only the thrust-to-weight and the length:
 
-  $$\mu_c = \frac{6\,(F/W)\,g_0}{L} = \frac{6 \times {{tw}} \times 9.807}{ {{L}} } = {{muc:3}}\,\text{s}^{-2}$$
+  $$\mu_c = \frac{6\,(F/W)\,g_0}{L} = \frac{6 \times {{tw}} \times 9.807}{ {{L}} } \approx {{muc:3}}\,\text{s}^{-2}$$
 
   The mass canceled, so the ${{m0}}\,\text{t}$ never came into it. Compare the answer with the workbook's threshold of 0.5 and with the figure of about 1.2 for a vehicle like Falcon 9.
 ```
@@ -347,7 +348,7 @@ The default mission is **10 t to a 400 km orbit**. You can change it (1 t for a 
 ::widget{name="vehicle-workbook"}
 
 ::::step[Write the requirement and the budget]
-On the **Mission** page, set your payload and the $\Delta v$ you need. The 9.4 km/s we've been using is for a launch from Florida into an orbit like the space station's, where the Earth's rotation gives a head start of about 0.3 km/s ([launch windows](lesson:launch-windows)). A polar orbit gives up all of that, and a sun-synchronous one a little more, so add it back. Then choose a margin. Early in a real program 5 to 10% on $\Delta v$ is common, because dry mass grows and engines fall short.
+On the **Mission** page, set your payload and the $\Delta v$ you need. The 9.4 km/s we've been using is for an orbit like the Space Station's, flown north-east from Florida, where the Earth's rotation gives a head start of about 0.3 km/s ([Δv budgets](lesson:delta-v-budgets)). A polar orbit gets none of it, and a sun-synchronous one even pays about 0.07 km/s to fly slightly against the rotation ([launch windows](lesson:launch-windows)), so add 0.3 to 0.4 km/s back. Then choose a margin. Early in a real program 5 to 10% on $\Delta v$ is common, because dry mass grows and engines fall short.
 
 ::measure{id="payload" label="Payload" unit="t"}
 ::measure{id="dv-design" label="Design Δv including margin" unit="km/s"}
@@ -403,7 +404,7 @@ Then set your [[payload-fraction|payload fraction]], the payload over the liftof
 
 | Vehicle | Payload to low orbit | Liftoff mass | Payload fraction |
 |---|---|---|---|
-| Falcon 9, expendable | 22.8 t | 549 t | about 4.2% |
+| Falcon 9, expendable | 22.8 t | about 571 t | about 4% |
 | Saturn V | about 118 t | about 2,970 t | about 4% |
 | the reference design | 10 t | 359 t | about 2.8% |
 
@@ -414,9 +415,9 @@ Yours should come out lower than the real vehicles, as the reference design does
 ::::
 
 ::::step[Check the control authority]{auto="tvc-authority-ok"}
-On the **Control** page, read $\mu_c = 6F/(mL)$ at liftoff and the pitch acceleration at full gimbal. The workbook flags $\mu_c < 0.5\,\text{s}^{-2}$ as low authority. For scale, [the TVC lesson](lesson:tvc-control) estimated about 1.2 for a vehicle like Falcon 9 at max-q, and 10 for the test rocket, the small single-engine example vehicle of the control lessons. A low $\mu_c$ means larger gimbal angles to hold attitude in a gust, and a slower control loop, pushed down toward the frequencies of propellant slosh and of the vehicle's bending, which have to be kept out of it.
+On the **Control** page, read $\mu_c = 6F/(mL)$ at liftoff and the pitch acceleration at full gimbal. The workbook flags $\mu_c < 0.5\,\text{s}^{-2}$ as low authority. For scale, [the TVC lesson](lesson:tvc-control) estimated about 1.2 for a vehicle like Falcon 9 at Max-Q, and 10 for the test rocket, the small single-engine example vehicle of the control lessons. A low $\mu_c$ means larger gimbal angles to hold attitude in a gust, and a slower control loop, pushed down toward the frequencies of propellant slosh and of the vehicle's bending, which have to be kept out of it.
 
-To see the flag, make the vehicle long and thin (hydrogen and oxygen at a 2 m diameter), then trim the stage-1 engines back to a liftoff $F/W$ of 1.3 or a little less. The cures are more thrust or a shorter vehicle (a larger diameter). A larger gimbal range won't clear the flag: it raises the pitch acceleration at full gimbal, but $\mu_c$ is the acceleration per radian of gimbal and doesn't change. I should say that this isn't the real check. That one, from the same lesson, is the largest angle of attack the vehicle can hold at max-q with the engine at its gimbal limit $\delta_\text{max}$,
+To see the flag, make the vehicle long and thin (hydrogen and oxygen at a 2 m diameter), then lower the stage-1 engine thrust until the liftoff $F/W$ is 1.3 or a little less. The cures are more thrust or a shorter vehicle (a larger diameter). A larger gimbal range won't clear the flag: it raises the pitch acceleration at full gimbal, but $\mu_c$ is the acceleration per radian of gimbal and doesn't change. I should say that this isn't the real check. That one, from the same lesson, is the largest angle of attack the vehicle can hold at Max-Q with the engine at its gimbal limit $\delta_\text{max}$,
 
 $$\alpha_\text{max} = \delta_\text{max}\,\frac{\mu_c}{\mu_\alpha}$$
 
@@ -440,9 +441,9 @@ rubric:
   - States a closed design with consistent numbers (Δv split, propellant, ε, liftoff mass, F/W ≥ 1.2, $\mu_c$)
   - Names a high-leverage assumption (upper-stage dry mass, Isp, the 9.4 km/s losses) and estimates its effect, e.g. by moving it in the workbook
   - Locates the margin (Δv margin, payload capacity versus requirement, F/W) and judges it against expected growth
-  - Proposes early tests that retire the biggest risks (engine firing for Isp and thrust, tank proof and buckling tests, structural mass audit)
+  - Proposes early tests aimed at the biggest risks (engine firing for Isp and thrust, tank proof and buckling tests, structural mass audit)
 solution: |
-  Here's a sound answer for the reference design. It carries 10 t to 400 km, sized for a design $\Delta v$ of 9.87 km/s (a 5% margin) and split 42/58 between the stages. It burns kerosene and oxygen, with 6 × 850 kN (sea level) averaging 300 s on stage 1 and 1 × 950 kN at 345 s on stage 2. Its liftoff mass is ≈ 359 t, with $\varepsilon_1 \approx 0.056$ and $\varepsilon_2 \approx 0.052$; $F/W = 1.45$; $\mu_c \approx 1.7\,\text{s}^{-2}$; and its payload capacity with no margin is ≈ 12.2 t.
+  Here's a sound answer for the reference design. It carries 10 t to 400 km, sized for a design $\Delta v$ of 9.87 km/s (a 5% margin) and split 42/58 between the stages. (That gives stage 1 more than the 34% that makes the liftoff mass smallest, and costs about 2% in liftoff mass.) It burns kerosene and oxygen, with 6 × 850 kN (sea level) averaging 300 s on stage 1 and 1 × 950 kN at 345 s on stage 2. Its liftoff mass is ≈ 359 t, with $\varepsilon_1 \approx 0.056$ and $\varepsilon_2 \approx 0.052$; $F/W = 1.45$; $\mu_c \approx 1.7\,\text{s}^{-2}$; and its payload capacity with no margin is ≈ 12.2 t.
 
   (1) The upper stage's dry mass hurts most. Every metric ton added there costs a metric ton of payload, one for one, because it rides all the way to orbit, whereas a metric ton added to the booster costs only about 0.1 t. A 30% growth in stage-2 structure (about 1 t) costs about a metric ton of payload. The upper stage's $I_{sp}$ comes next: 5 s less costs about 0.08 km/s, which is about 0.4 t of payload.
 
@@ -457,5 +458,5 @@ solution: |
 - Each stage then solves exactly: $m_p = (R-1)(m_L + b)/(1 - a(R-1))$, a geometric series in the loop gain $a(R-1)$, which fails to close once $a(R-1) \geq 1$.
 - Size from the top down, give more of the Δv to the stage with the higher $I_{sp}$, and remember that the curve is flat near the optimum.
 - Check liftoff $F/W \geq 1.2$ (gravity loss, engine failure) and the control effectiveness $\mu_c = 6F/(mL) = 6(F/W)g_0/L$.
-- Defend the design with numbers: assumptions, margins and the tests that would retire the biggest risks.
+- Defend the design with numbers: assumptions, margins and the tests that would settle the biggest risks.
 :::

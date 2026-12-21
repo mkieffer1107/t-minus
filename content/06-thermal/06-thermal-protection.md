@@ -22,7 +22,7 @@ terms:
   - hot-structure
   - transpiration-cooling
   - heat-soak
-notes: "q = ε σ T⁴ → T_wall for 100-1500 kW/m². PICA on Dragon; Shuttle tiles (90% air); Starship hex tiles on
+notes: "q = ε σ T⁴ → T_wall for 100-1500 kW/m². PICA on Dragon; Shuttle tiles (94% air); Starship hex tiles on
   steel with a higher allowable back-face temperature. Total heat load vs peak flux (insulator sizing).
   Widget: heat flux → equilibrium wall temperature with material limit bands."
 ---
@@ -33,7 +33,7 @@ Something has to stand between that flux and the aluminum, the steel or the crew
 
 ## How hot does a surface get?
 
-Take one square meter of surface with a heat flux $q$ arriving on it, in watts per square meter. Suppose for now that the surface is a good insulator, so almost none of that heat can get inward, and that nothing burns or melts off it. Where can the heat go?
+Take one square meter of surface with a heat flux $q$ arriving on it, in watts per square meter. (The reentry lesson wrote it $\dot q$, because there $q$ was the dynamic pressure; in this part $q$ is always a flux.) Suppose for now that the surface is a good insulator, so almost none of that heat can get inward, and that nothing burns or melts off it. Where can the heat go?
 
 There's only one way out, which is to radiate it. A cold surface radiates very little, so at first more heat arrives than leaves, and the surface warms up. But radiation climbs steeply with temperature. The [[stefan-boltzmann-law|Stefan–Boltzmann law]] that we used in [Radiative Balance in Space](lesson:radiation-space) says a surface at temperature $T_w$ with [[emissivity]] $\varepsilon$ sends out $\varepsilon\sigma T_w^4$ watts from each square meter, where $\sigma = 5.67\times10^{-8}\,\text{W/(m}^2\text{K}^4)$. So the surface goes on warming until it radiates exactly as much as it receives, and there it stays. This is called radiative equilibrium, and it's the balance that set a satellite's temperature in sunlight, with hot air doing the heating in place of the Sun:
 
@@ -86,7 +86,7 @@ hint: The wall warms until it radiates what it receives, so $T = (q/\varepsilon\
 solution: |
   The wall warms until it radiates as much as arrives, $q = \varepsilon\sigma T_w^4$. Turn the flux into watts per square meter, divide by $\varepsilon\sigma$ and take the fourth root:
 
-  $$T_w = \left(\frac{q}{\varepsilon\sigma}\right)^{1/4} = \left(\frac{ {{q}}\times10^3 }{ {{eps}} \times 5.67\times10^{-8} }\right)^{1/4} = {{T:4}}\,\text{K}$$
+  $$\begin{aligned} T_w &= \left(\frac{q}{\varepsilon\sigma}\right)^{1/4} \\ &= \left(\frac{ {{q}}\times10^3 }{ {{eps}} \times 5.67\times10^{-8} }\right)^{1/4} \\ &\approx {{T:4}}\,\text{K} \end{aligned}$$
 ```
 
 ```problem
@@ -113,6 +113,7 @@ params:
   eps: {range: [0.7, 0.95], step: 0.05}
 derived:
   q: eps * sigma_sb * T^4 / 1000
+  qW: q * 1000
 prompt: |
   {{mat}} ($\varepsilon = {{eps}}$) can tolerate a surface temperature of about ${{T}}\,\text{K}$ (a rounded, illustrative limit). What is the highest net heat flux it can re-radiate in equilibrium?
 answer: q
@@ -121,7 +122,7 @@ tolerance: 0.02
 solution: |
   This is the equilibrium balance read the other way. The most the surface can radiate at its limit is the most it can take:
 
-  $$q = \varepsilon\sigma T^4 = {{eps}} \times 5.67\times10^{-8} \times {{T}}^4 = {{q:4}}\,\text{kW/m}^2$$
+  $$q = \varepsilon\sigma T^4 = {{eps}} \times 5.67\times10^{-8} \times {{T}}^4 \approx {{qW:3}}\,\text{W/m}^2 = {{q:3}}\,\text{kW/m}^2$$
 
   A faster or steeper entry goes past a limit like this one. A surface that can't radiate the flux away then has to be cooled, consumed or replaced.
 ```
@@ -189,9 +190,9 @@ answer: th
 unit: mm
 tolerance: 0.03
 solution: |
-  First find how many kilograms each square meter has to give up. Each kilogram disposes of ${{H}}\,\text{MJ}$ and there are ${{Q}}\,\text{MJ}$ on each square meter, so the mass lost is ${{Q}}/{{H}} = {{ml:3}}\,\text{kg/m}^2$.
+  First find how many kilograms each square meter has to give up. Each kilogram disposes of ${{H}}\,\text{MJ}$ and there are ${{Q}}\,\text{MJ}$ on each square meter, so the mass lost is ${{Q}}/{{H}} = {{ml}}\,\text{kg/m}^2$.
 
-  Then divide by the density to turn that mass into a depth of material: ${{ml:3}}/{{rho}} = {{th:3}}\times10^{-3}\,\text{m}$, which is ${{th:3}}\,\text{mm}$.
+  Then divide by the density to turn that mass into a depth of material: ${{ml}}/{{rho}} = {{th:3}}\times10^{-3}\,\text{m}$, which is ${{th:3}}\,\text{mm}$.
 ```
 
 ```problem
@@ -215,9 +216,9 @@ hints:
   - The heat load is the area under the flux curve. A triangle's area is $\tfrac12 \times \text{base} \times \text{height}$, so $Q'' = \tfrac12 q_p t$.
   - Divide by $H_{\text{eff}}$ to get the mass consumed, then multiply by the margin.
 solution: |
-  The heat load is the area under the flux curve, here a triangle, so $Q'' = \tfrac12 q_p t = \tfrac12 \times {{qp}}\times10^3 \times {{t}} = {{Qpp:3}}\,\text{MJ/m}^2$.
+  The heat load is the area under the flux curve, here a triangle, so $Q'' = \tfrac12 q_p t = \tfrac12 \times {{qp}}\times10^3 \times {{t}} = {{Qpp}}\times10^6\,\text{J/m}^2$, which is ${{Qpp}}\,\text{MJ/m}^2$.
 
-  Each kilogram disposes of $H_{\text{eff}}$, so the mass consumed is $Q''/H_{\text{eff}} = {{Qpp:3}}/{{H}} = {{ml:3}}\,\text{kg/m}^2$, and with the margin applied it's ${{mass:3}}\,\text{kg/m}^2$.
+  Each kilogram disposes of $H_{\text{eff}}$, so the mass consumed is $Q''/H_{\text{eff}} = {{Qpp}}/{{H}} = {{ml}}\,\text{kg/m}^2$, and with the margin applied it's ${{m}} \times {{ml}} = {{mass:3}}\,\text{kg/m}^2$.
 
   The peak flux alone couldn't have given us this. A short intense pulse and a long gentle one with the same peak need very different amounts of material.
 ```
@@ -226,7 +227,7 @@ solution: |
 
 A capsule can afford to be consumed, because it's small and it flies once. A winged orbiter that's meant to fly again needs a surface that doesn't erode. The Space Shuttle's answer was the [[ceramic-tile]]. Some $24{,}000$ of them, made of silica fiber, were bonded to its aluminum airframe.
 
-You might expect the important property of a tile to be strength, and it isn't. What matters is a very low thermal conductivity. Shuttle tiles were about $90\%$ air by volume, a rigid foam of silica fibers with almost nothing in it for heat to travel along. So during entry the tile's surface did what the first section described. It couldn't pass the heat inward, it warmed until it glowed at roughly $1{,}500\,\text{K}$, and it radiated most of the heat straight back out, in radiative equilibrium, while the inside of the tile stayed cool enough to protect the aluminum behind it. Famously, a tile fresh from a furnace could be held by its edges.
+You might expect the important property of a tile to be strength, and it isn't. What matters is a very low thermal conductivity. Shuttle tiles were about $94\%$ air by volume, a rigid foam of silica fibers with almost nothing in it for heat to travel along. So during entry the tile's surface did what the first section described. It couldn't pass the heat inward, it warmed until it glowed at roughly $1{,}500\,\text{K}$, and it radiated most of the heat straight back out, in radiative equilibrium, while the inside of the tile stayed cool enough to protect the aluminum behind it. Famously, a tile fresh from a furnace could be held by its edges.
 
 The weakness of tiles is mechanical. The ceramic is brittle and can take very little strain, and the aluminum airframe under it flexes, so a tile glued straight to the skin would crack. Each tile was bonded through a felt strain-isolation pad instead, and separated from its neighbors by gaps, as the drawing shows.
 
@@ -254,9 +255,9 @@ Let's try it on a tile, with these values for illustration.
 |:--|:--:|
 | Conductivity $k$ | ≈ 0.07 W/(m·K) |
 | Density $\rho$ | ≈ 144 kg/m³ |
-| Specific heat $c$ | ≈ 1000 J/(kg·K) |
+| Specific heat $c$ | ≈ 1,000 J/(kg·K) |
 
-Then $\kappa = 0.07/(144 \times 1000) \approx 5\times10^{-7}\,\text{m}^2/\text{s}$, and in $1{,}000\,\text{s}$ of heating the depth is $\sqrt{5\times10^{-7} \times 1{,}000} = \sqrt{5\times10^{-4}}\,\text{m}$, about $2\,\text{cm}$. I wouldn't trust that beyond an order of magnitude, because the real conductivity of a tile changes a lot with temperature and pressure. But it does explain why tiles are a few centimeters thick.
+Then $\kappa = 0.07/(144 \times 1{,}000) \approx 5\times10^{-7}\,\text{m}^2/\text{s}$, and in $1{,}000\,\text{s}$ of heating the depth is $\sqrt{5\times10^{-7} \times 1{,}000} = \sqrt{5\times10^{-4}}\,\text{m}$, about $2\,\text{cm}$. I wouldn't trust that beyond an order of magnitude, because the real conductivity of a tile changes a lot with temperature and pressure. But it does explain why tiles are a few centimeters thick.
 
 It explains heat soak too. At the end of peak heating the outer layer of the tile is hot and the inner part isn't yet, and the energy stored in that outer layer doesn't stop moving because the flux has dropped. It keeps flowing inward. So the structure behind the tile can go on warming for some time after the glow has faded.
 
@@ -273,8 +274,9 @@ derived:
   c: 1000
   kappa: k / (rho * c)
   d: sqrt(kappa * t) * 1000
+  dm: d / 1000
 prompt: |
-  A silica tile has $k = {{k}}\,\text{W/(m·K)}$, $\rho = 144\,\text{kg/m}^3$ and $c = 1000\,\text{J/(kg·K)}$. Estimate the depth, in millimeters, to which heat penetrates in ${{t}}\,\text{s}$ of heating.
+  A silica tile has $k = {{k}}\,\text{W/(m·K)}$, $\rho = 144\,\text{kg/m}^3$ and $c = 1{,}000\,\text{J/(kg·K)}$. Estimate the depth, in millimeters, to which heat penetrates in ${{t}}\,\text{s}$ of heating.
 answer: d
 unit: mm
 tolerance: 0.03
@@ -282,11 +284,11 @@ hint: First find the diffusivity $\kappa = k/(\rho c)$, then use $\delta \approx
 solution: |
   Work out the diffusivity first:
 
-  $$\kappa = \frac{k}{\rho c} = \frac{ {{k}} }{144 \times 1000} = {{kappa:3}}\,\text{m}^2/\text{s}$$
+  $$\kappa = \frac{k}{\rho c} = \frac{ {{k}} }{144 \times 1{,}000} = {{kappa}}\,\text{m}^2/\text{s}$$
 
   The heat has reached the depth whose time constant equals the heating time:
 
-  $$\delta \approx \sqrt{\kappa t} = \sqrt{ {{kappa:3}} \times {{t}} } = {{d:3}}\,\text{mm}$$
+  $$\delta \approx \sqrt{\kappa t} = \sqrt{ {{kappa}} \times {{t}} } \approx {{dm:3}}\,\text{m} = {{d:3}}\,\text{mm}$$
 
   The depth grows only as $\sqrt{t}$, and that's why a few centimeters of insulation are enough to protect a structure through the many minutes of an entry.
 ```

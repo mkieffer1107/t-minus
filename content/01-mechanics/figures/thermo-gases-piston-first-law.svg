@@ -10,10 +10,10 @@
   <rect x="260" y="96" width="160" height="16" class="tone2 ink"/>
   <rect x="260" y="120" width="160" height="16" class="thin dash"/>
   <line x1="340" y1="96" x2="340" y2="40" class="ink"/>
-  <path d="M248,40 L248,272 L432,272 L432,40" class="ink"/>
-  <rect x="248" y="260" width="184" height="12" fill="url(#thermo-gases-piston-first-law-hatch)"/>
-  <rect x="236" y="40" width="12" height="232" fill="url(#thermo-gases-piston-first-law-hatch)"/>
-  <rect x="432" y="40" width="12" height="232" fill="url(#thermo-gases-piston-first-law-hatch)"/>
+  <path d="M260,40 L260,260 L420,260 L420,40" class="ink"/>
+  <rect x="260" y="260" width="160" height="12" fill="url(#thermo-gases-piston-first-law-hatch)"/>
+  <rect x="248" y="40" width="12" height="232" fill="url(#thermo-gases-piston-first-law-hatch)"/>
+  <rect x="420" y="40" width="12" height="232" fill="url(#thermo-gases-piston-first-law-hatch)"/>
   <text x="340" y="196" text-anchor="middle">gas: <tspan class="sym">p</tspan>, <tspan class="sym">V</tspan>, <tspan class="sym">T</tspan></text>
   <text x="340" y="214" text-anchor="middle" class="quiet">internal energy <tspan class="sym">U</tspan></text>
   <line x1="300" y1="306" x2="300" y2="278" class="ink c1" marker-end="url(#thermo-gases-piston-first-law-ah1)"/>
@@ -21,12 +21,12 @@
   <line x1="380" y1="306" x2="380" y2="278" class="ink c1" marker-end="url(#thermo-gases-piston-first-law-ah1)"/>
   <text x="396" y="304" class="t1">heat δ<tspan class="sym">Q</tspan> in</text>
   <text x="456" y="108">piston, area <tspan class="sym">A</tspan></text>
-  <line x1="454" y1="104" x2="424" y2="104" class="thin"/>
+  <line x1="454" y1="104" x2="414" y2="104" class="thin"/>
   <text x="456" y="130" class="t1">swept volume <tspan class="sym">dV</tspan> = <tspan class="sym">A dx</tspan></text>
-  <line x1="454" y1="126" x2="424" y2="126" class="thin"/>
+  <line x1="454" y1="126" x2="414" y2="126" class="thin"/>
   <line x1="214" y1="96" x2="214" y2="120" class="thin" marker-start="url(#thermo-gases-piston-first-law-ah)" marker-end="url(#thermo-gases-piston-first-law-ah)"/>
-  <line x1="208" y1="96" x2="232" y2="96" class="faint"/>
-  <line x1="208" y1="120" x2="232" y2="120" class="faint"/>
+  <line x1="208" y1="96" x2="244" y2="96" class="faint"/>
+  <line x1="208" y1="120" x2="244" y2="120" class="faint"/>
   <text x="204" y="113" text-anchor="end" class="sym">dx</text>
   <line x1="300" y1="160" x2="300" y2="140" class="ink" marker-end="url(#thermo-gases-piston-first-law-ah)"/>
   <line x1="380" y1="160" x2="380" y2="140" class="ink" marker-end="url(#thermo-gases-piston-first-law-ah)"/>

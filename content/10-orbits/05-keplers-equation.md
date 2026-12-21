@@ -40,9 +40,9 @@ $$\frac{dA}{dt} = \frac{h}{2}$$
 
 because the angular momentum $h$ never changes. So equal areas take equal times. If the spacecraft has swept out a tenth of the ellipse's area since periapsis, then a tenth of the period has gone by. So to know the time, all we need is the area of the slice between periapsis, the spacecraft and the planet at the focus.
 
-The trouble is that this slice is awkward. It's cut from the focus, off to one side of the center, and if you try to add it up in polar coordinates you're integrating $\tfrac12 r^2\,d\nu$ with $r = p/(1 + e\cos\nu)$, which is a mess. Kepler got round it with a drawing.
+The trouble is that this slice is awkward. It's cut from the focus, off to one side of the center, and if you try to add it up in polar coordinates you're integrating $\tfrac12 r^2\,d\nu$ with $r = p/(1 + e\cos\nu)$, which is a mess. Kepler got around it with a drawing.
 
-Draw the auxiliary circle: the circle of radius $a$ about the ellipse's center, which touches the ellipse at periapsis and at apoapsis. We saw in [vis-viva](lesson:vis-viva) that the ellipse is this circle squashed vertically by the factor $b/a$, so that every point of the circle slides straight toward the major axis until its height is $b/a$ of what it was. Now run that backward from the spacecraft. Draw a line from it perpendicular to the major axis, outward until it meets the circle, and call the point where it lands $Q$. The angle at the *center*, from periapsis round to $Q$, is the [[eccentric-anomaly]] $E$.
+Draw the auxiliary circle: the circle of radius $a$ about the ellipse's center, which touches the ellipse at periapsis and at apoapsis. We saw in [vis-viva](lesson:vis-viva) that the ellipse is this circle squashed vertically by the factor $b/a$, so that every point of the circle slides straight toward the major axis until its height is $b/a$ of what it was. Now run that backward from the spacecraft. Draw a line from it perpendicular to the major axis, outward until it meets the circle, and call the point where it lands $Q$. The angle at the *center*, from periapsis around to $Q$, is the [[eccentric-anomaly]] $E$.
 
 ::figure[Kepler's construction. The point $Q$ on the auxiliary circle lies straight above the spacecraft; $E$ is measured at the center, $\nu$ at the focus. The shaded area swept from periapsis is the matching region of the circle, squashed by $b/a$.]{src="figures/keplers-equation-construction.svg" alt="The eccentric-anomaly construction. An ellipse of eccentricity 0.6 sits inside its auxiliary circle of radius a, which shares its center. The planet is at the focus, a distance a e from the center. From the spacecraft a vertical line is drawn up to the circle, meeting it at the point Q. The eccentric anomaly E is the angle at the center from periapsis to Q; the true anomaly nu is the angle at the focus from periapsis to the spacecraft. The area swept from periapsis to the spacecraft is shaded. It is the corresponding region of the circle, a sector from the center minus the triangle formed by the center, the focus and Q, squashed vertically by b over a. The spacecraft's height above the axis is b sin E, and Q's is a sin E."}
 
@@ -70,7 +70,7 @@ We still need to get back to the angle we actually care about, the [[true-anomal
 
 $$\cos\nu = \frac{x}{r} = \frac{\cos E - e}{1 - e\cos E}$$
 
-The trouble with a cosine is that it can't tell the two halves of the orbit apart. $\cos\nu$ has the same value at $\nu$ and at $360° - \nu$, on the way out and on the way back, so the inverse cosine would leave you sorting out the quadrant by hand every time. The usual way round this is to go to half-angles, with the identity
+The trouble with a cosine is that it can't tell the two halves of the orbit apart. $\cos\nu$ has the same value at $\nu$ and at $360° - \nu$, on the way out and on the way back, so the inverse cosine would leave you sorting out the quadrant by hand every time. The usual way around this is to go to half-angles, with the identity
 
 $$\tan^2\frac{\theta}{2} = \frac{1 - \cos\theta}{1 + \cos\theta}$$
 
@@ -93,7 +93,7 @@ Find the area swept out from periapsis to the spacecraft. Don't attack the ellip
 
 ---
 
-Start in the circle. Seen from the center, the region from periapsis round to $Q$ is a sector of angle $E$, and a sector of a circle of radius $a$ has area $\tfrac12 a^2 E$, with $E$ in radians. But we want the region seen from the focus, not from the center, and that's smaller by a triangle, the one with corners at the center, the focus and $Q$. Its base runs along the axis from the center to the focus, a length $ae$, and its height is the height of $Q$, $a\sin E$. So
+Start in the circle. Seen from the center, the region from periapsis around to $Q$ is a sector of angle $E$, and a sector of a circle of radius $a$ has area $\tfrac12 a^2 E$, with $E$ in radians. But we want the region seen from the focus, not from the center, and that's smaller by a triangle, the one with corners at the center, the focus and $Q$. Its base runs along the axis from the center to the focus, a length $ae$, and its height is the height of $Q$, $a\sin E$. So
 
 $$A_\text{circle} = \tfrac12 a^2 E - \tfrac12\,ae\cdot a\sin E = \tfrac12 a^2 (E - e\sin E)$$
 
@@ -112,7 +112,7 @@ The clock deserves a name. Multiply both sides by $2\pi$ and we have $E - e\sin 
 
 $$n = \frac{2\pi}{T} = \sqrt{\frac{\mu}{a^3}}$$
 
-Multiply $n$ by the time since periapsis and you get the [[mean-anomaly]], $M = n(t - t_p)$, where $t_p$ is the moment the spacecraft passed periapsis (until now we've counted $t$ from there). $M$ is the angle a make-believe satellite would have covered by now if it went round a circular orbit with the same period. It grows steadily with time, and that's all it is: the time since periapsis, written as an angle. It doesn't point at anything on the real orbit.
+Multiply $n$ by the time since periapsis and you get the [[mean-anomaly]], $M = n(t - t_p)$, where $t_p$ is the moment the spacecraft passed periapsis (until now we've counted $t$ from there). $M$ is the angle a make-believe satellite would have covered by now if it went around a circular orbit with the same period. It grows steadily with time, and that's all it is: the time since periapsis, written as an angle. It doesn't point at anything on the real orbit.
 
 :::key[Kepler's equation]
 $$M = E - e\sin E, \qquad M = n(t - t_p), \quad n = \sqrt{\mu/a^3}$$
@@ -120,7 +120,7 @@ $$M = E - e\sin E, \qquad M = n(t - t_p), \quad n = \sqrt{\mu/a^3}$$
 The time gives $M$, [[keplers-equation|Kepler's equation]] connects $M$ to $E$, and $E$ gives $\nu$ and $r$. All the angles are in **radians**.
 :::
 
-The figure shows all three anomalies on one orbit. Press play: the shaded area grows steadily, and so does $M$, while $\nu$ races through periapsis and creeps round apoapsis. Raise $e$ and the difference gets much bigger.
+The figure shows all three anomalies on one orbit. Press play: the shaded area grows steadily, and so does $M$, while $\nu$ races through periapsis and creeps around apoapsis. Raise $e$ and the difference gets much bigger.
 
 ::widget{name="kepler-anomalies"}
 
@@ -131,7 +131,7 @@ quick: true
 cases:
   - {body: the Earth, mu: 398600, R: 6371}
   - {body: Mars, mu: 42830, R: 3390}
-  - {body: the Moon, mu: 4905, R: 1737}
+  - {body: the Moon, mu: 4903, R: 1737}
 params:
   ka: {range: [1.3, 4], step: 0.1}
   ft: {range: [0.05, 0.45], step: 0.05}
@@ -154,11 +154,11 @@ hints:
 solution: |
   The mean anomaly is the mean motion times the time since periapsis, so first the mean motion:
 
-  $$n = \sqrt{\frac{ {{mu}} }{ {{a}}^3 }} = {{n:e3}}\,\text{rad/s}$$
+  $$n = \sqrt{\frac{ {{mu}} }{ {{a}}^3 }} = {{n:e4}}\,\text{rad/s}$$
 
   It's in radians per second, so the time has to go in as seconds, which means multiplying the minutes by 60:
 
-  $$M = n\,t = {{n:e3}} \times {{tmin}} \times 60 = {{M:4}}\,\text{rad} = {{Mdeg:4}}°$$
+  $$M = n\,t = {{n:e4}} \times {{tmin}} \times 60 \approx {{M:4}}\,\text{rad} \approx {{Mdeg:3}}°$$
 
   That's the fraction of the period gone by, times 360°. It *isn't* where the spacecraft is. To find that we'd have to solve Kepler's equation.
 ```
@@ -183,14 +183,14 @@ For Kepler's equation, $f(E) = E - e\sin E - M$, which is zero exactly when $E$ 
 $$E_{k+1} = E_k - \frac{E_k - e\sin E_k - M}{1 - e\cos E_k}, \qquad E_0 = M + e\sin M$$
 :::
 
-It closes in very fast. Near the answer the tangent line misses the curve only by the second-order term of the Taylor series, the one that goes as the square of the step. So the error after each step is roughly proportional to the square of the error before it, and the number of correct digits roughly doubles every time. On any ordinary orbit, with $e$ up to about 0.75, no more than four steps from that start bring $E$ within $10^{-10}$ of the answer (the figure in the previous section counts them as it plays), and one more reaches the limit of the computer's arithmetic. For very eccentric orbits ($e \gtrsim 0.9$) it's safer to start from $E_0 = \pi$.
+It closes in very fast. Near the answer the tangent line misses the curve only by the second-order term of the Taylor series, the one that goes as the square of the step. So the error after each step is roughly proportional to the square of the error before it, and the number of correct digits roughly doubles every time. On any ordinary orbit, with $e$ up to about 0.75, no more than four steps from that start bring $E$ within $10^{-10}$ of the answer (the figure in the previous section counts them as it plays), and one more reaches the limit of the computer's arithmetic. Push that figure's $e$ up to 0.9 and in places it needs five or six. For very eccentric orbits ($e \gtrsim 0.9$) it's safer to start from $E_0 = \pi$.
 
 :::example[Where is the transfer satellite after two hours?]
 A satellite on the geostationary transfer orbit from [conic orbits](lesson:conic-orbits), with $a = 24{,}393\,\text{km}$ and $e = 0.7286$, passed perigee two hours ago. Where is it now?
 
 ---
 
-Before calculating anything, a guess. We worked out in [vis-viva](lesson:vis-viva) that this orbit's period is about ten and a half hours, so two hours is a little under a fifth of it. But the satellite moves fastest near perigee, so in angle it should be a good deal more than a fifth of the way round.
+Before calculating anything, a guess. We worked out in [vis-viva](lesson:vis-viva) that this orbit's period is about ten and a half hours, so two hours is a little under a fifth of it. But the satellite moves fastest near perigee, so in angle it should be a good deal more than a fifth of the way around.
 
 First the mean anomaly, which is just the clock. The mean motion is $n = \sqrt{398{,}600/24{,}393^3} = 1.6572\times10^{-4}\,\text{rad/s}$, and two hours is $t = 7{,}200\,\text{s}$, so $M = nt = 1.1932\,\text{rad}$ (68.4°).
 
@@ -198,23 +198,25 @@ Next the starting guess, $E_0 = M + e\sin M = 1.1932 + 0.7286 \times 0.9295 = 1.
 
 For the first Newton step we need the sine and cosine at $E_0$, which are $\sin E_0 = 0.9554$ and $\cos E_0 = -0.2952$. Then the residual, how far $E_0 - e\sin E_0$ misses $M$, and the slope are
 
-$$f = 1.8704 - 0.7286 \times 0.9554 - 1.1932 = -0.01887, \qquad f' = 1 + 0.7286 \times 0.2952 = 1.2151$$
+$$f = 1.8704 - 0.7286 \times 0.9554 - 1.1932 = -0.0189$$
+
+$$f' = 1 + 0.7286 \times 0.2952 = 1.2151$$
 
 The residual is negative, so $E_0$ is a little too small, and the step pushes it up:
 
-$$E_1 = 1.8704 + \frac{0.01887}{1.2151} = 1.8860$$
+$$E_1 = 1.8704 + \frac{0.0189}{1.2151} = 1.8860$$
 
-The second step goes the same way. Now $\sin E_1 = 0.9507$ and $\cos E_1 = -0.3100$, so $f = 8.4\times10^{-5}$ and $f' = 1.2259$, and
+The second step goes the same way, except that the residual is now so small that four decimals won't show it, and you need all the digits your calculator is holding. With those, $\sin E_1 = 0.9507$ and $\cos E_1 = -0.3100$ give $f = 8.4\times10^{-5}$ and $f' = 1.2259$, and
 
 $$E_2 = 1.8860 - 0.00007 = 1.8859\,\text{rad} = 108.05°$$
 
-The residual has gone from $10^{-2}$ to $10^{-4}$, and one more step would take it to about $10^{-9}$. Four decimal places are plenty here, so I'll stop.
+The residual was about $10^{-2}$ at $E_0$ and $10^{-4}$ at $E_1$, and at $E_2$, before rounding, it's down to about $10^{-9}$. Four decimal places are plenty here, so I'll stop.
 
-Now cash $E$ in for the position. The distance is $r = a(1 - e\cos E) = 24{,}393 \times (1 + 0.7286 \times 0.3099) = 29{,}900\,\text{km}$, an altitude of about 23,500 km. The true anomaly comes from the half-angle formula, with $E/2 = 54.03°$:
+Now cash $E$ in for the position. The distance is $r = a(1 - e\cos E) = 24{,}393 \times (1 + 0.7286 \times 0.3099) = 29{,}900\,\text{km}$, an altitude of about 23,500 km. The true anomaly comes from the half-angle formula, with $E/2 = 54.027°$:
 
-$$\tan\frac{\nu}{2} = \sqrt{\frac{1.7286}{0.2714}}\,\tan 54.03° = 2.524 \times 1.378 = 3.477 \quad\Longrightarrow\quad \nu = 147.9°$$
+$$\tan\frac{\nu}{2} = \sqrt{\frac{1.7286}{0.2714}}\,\tan 54.027° = 2.5237 \times 1.3777 = 3.477 \quad\Longrightarrow\quad \nu = 147.9°$$
 
-So after 19% of its period the satellite is 41% of the way round in angle, and about two-thirds of the way up to apogee, which is the lopsided result we expected.
+So after 19% of its period the satellite is 41% of the way around in angle, and about two-thirds of the way up to apogee, which is the lopsided result we expected.
 :::
 
 :::warning[Radians]
@@ -239,20 +241,20 @@ answer: E1
 unit: rad
 tolerance: 0.005
 hints:
-  - Work in radians, so $M = {{M:4}}\,\text{rad}$.
+  - Work in radians, so $M = {{M:5}}\,\text{rad}$.
   - With $E_0 = M$, the $E_0$ and the $M$ in the residual cancel, leaving $f(E_0) = -e\sin M$.
 solution: |
-  Everything goes in radians, so $M = {{Mdeg}}° = {{M:4}}\,\text{rad}$, and that's also our $E_0$. The residual is how far $E_0 - e\sin E_0$ misses $M$, and since $E_0 = M$ the first and last terms cancel:
+  Everything goes in radians, so $M = {{Mdeg}}° = {{M:5}}\,\text{rad}$, and that's also our $E_0$. The residual is how far $E_0 - e\sin E_0$ misses $M$, and since $E_0 = M$ the first and last terms cancel:
 
-  $$f(E_0) = E_0 - e\sin E_0 - M = -{{e}}\sin({{M:4}}) = {{f:4}}$$
+  $$f(E_0) = E_0 - e\sin E_0 - M = -{{e}}\sin({{M:5}}) \approx {{f:4}}$$
 
   The slope of $f$ at the same point is
 
-  $$f'(E_0) = 1 - e\cos E_0 = 1 - {{e}}\cos({{M:4}}) = {{fp:4}}$$
+  $$f'(E_0) = 1 - e\cos E_0 = 1 - {{e}}\cos({{M:5}}) \approx {{fp:4}}$$
 
   and the Newton step follows the tangent down to where it crosses zero:
 
-  $$E_1 = E_0 - \frac{f}{f'} = {{M:4}} - \frac{ {{f:4}} }{ {{fp:4}} } = {{E1:4}}\,\text{rad}$$
+  $$E_1 = E_0 - \frac{f}{f'} = {{M:5}} - \frac{ {{f:4}} }{ {{fp:4}} } \approx {{E1:4}}\,\text{rad}$$
 
   The better starting value, $E_0 = M + e\sin M$, would have been closer to begin with, and from there each Newton step roughly doubles the number of correct digits.
 ```
@@ -294,22 +296,22 @@ hints:
   - Solve $M = E - e\sin E$ by Newton's method from $E_0 = M + e\sin M$. Two or three steps are enough.
   - Then $\tan(\nu/2) = \sqrt{(1+e)/(1-e)}\,\tan(E/2)$.
 solution: |
-  First turn the time into an angle. The mean motion is $n = \sqrt{ {{mu}}/{{a}}^3 } = {{n:e3}}\,\text{rad/s}$, and multiplying it by the time in seconds gives $M = n t = {{M:4}}\,\text{rad}$.
+  First turn the time into an angle. The mean motion is $n = \sqrt{ {{mu}}/{{a}}^3 } = {{n:e4}}\,\text{rad/s}$, and multiplying it by the time in seconds gives $M = n t = {{M:5}}\,\text{rad}$.
 
   Next solve Kepler's equation for $E$. Starting from $E_0 = M + e\sin M = {{E0:5}}$, Newton's method gives
 
-  $$E_1 = {{E1:5}}, \quad E_2 = {{E2:5}}, \quad E_3 = {{E3:6}}\ \text{rad}$$
+  $$E_1 = {{E1:5}}, \quad E_2 = {{E2:5}}, \quad E_3 = {{E3:5}}\ \text{rad}$$
 
   Last, turn $E$ into the true anomaly with the half-angle formula:
 
-  $$\tan\frac{\nu}{2} = \sqrt{\frac{1+{{e}}}{1-{{e}}}}\,\tan\frac{ {{E:5}} }{2} \quad\Longrightarrow\quad \nu = {{nu:4}}°$$
+  $$\tan\frac{\nu}{2} = \sqrt{\frac{1+{{e}}}{1-{{e}}}}\,\tan\frac{ {{E:5}} }{2} \quad\Longrightarrow\quad \nu = {{nu:.1f}}°$$
 
-  Only a fraction ${{ft:2}}$ of the period has gone by, but the spacecraft is well over that fraction of the way round in angle, because it got the fast stretch near periapsis out of the way first.
+  Only a fraction ${{ft:2}}$ of the period has gone by, but the spacecraft is well over that fraction of the way around in angle, because it got the fast stretch near periapsis out of the way first.
 ```
 
 ## Time of flight, and the dwell near apoapsis
 
-Mission planners mostly go in the easy direction, because the question they ask most often is how long it takes to get from one point of an orbit to another. For the [[time-of-flight]] from $\nu_1$ to $\nu_2$, turn each true anomaly into $E$ with the half-angle formula turned round, $\tan(E/2) = \sqrt{(1-e)/(1+e)}\,\tan(\nu/2)$, and each $E$ into $M$ with Kepler's equation. $M$ grows at the steady rate $n$, so the time between the two points is just the difference divided by $n$:
+Mission planners mostly go in the easy direction, because the question they ask most often is how long it takes to get from one point of an orbit to another. For the [[time-of-flight]] from $\nu_1$ to $\nu_2$, turn each true anomaly into $E$ with the half-angle formula turned around, $\tan(E/2) = \sqrt{(1-e)/(1+e)}\,\tan(\nu/2)$, and each $E$ into $M$ with Kepler's equation. $M$ grows at the steady rate $n$, so the time between the two points is just the difference divided by $n$:
 
 $$t_{12} = \frac{M_2 - M_1}{n}$$
 
@@ -329,7 +331,7 @@ $$\frac{\dot\nu_p}{\dot\nu_a} = \frac{h/r_p^2}{h/r_a^2} = \left(\frac{r_a}{r_p}\
 The angle turns as the inverse *square* of the distance. On the transfer orbit $r_a/r_p = 6.4$, so the satellite turns 41 times faster at perigee than at apogee. For a Molniya orbit $r_a/r_p = 6.7$, and the ratio is 45.
 :::
 
-Why a square and not just $1/r$? One factor of $r$ is the speed: angular momentum fixes $r v_\perp$, so far out the sideways part of the velocity is smaller, $v_\perp = h/r$. The other is geometry. That smaller speed is carrying the spacecraft round a bigger circle, where one degree of angle is a longer stretch of path, so the angle turns more slowly again by a second factor of $r$. The drawing marks the transfer orbit at sixteen equal steps of time, and the dots are strung far apart past perigee and crowd together round apogee.
+Why a square and not just $1/r$? One factor of $r$ is the speed: angular momentum fixes $r v_\perp$, so far out the sideways part of the velocity is smaller, $v_\perp = h/r$. The other is geometry. That smaller speed is carrying the spacecraft around a bigger circle, where one degree of angle is a longer stretch of path, so the angle turns more slowly again by a second factor of $r$. The drawing marks the transfer orbit at sixteen equal steps of time, and the dots are strung far apart past perigee and crowd together around apogee.
 
 ::figure[A geostationary transfer orbit to scale, with the satellite's position marked every sixteenth of its 10.5-hour period. Eleven of the sixteen positions fall in the far half of the ellipse.]{src="figures/keplers-equation-equal-times.svg" alt="A geostationary transfer orbit drawn to scale around the Earth, with sixteen dots marking the satellite's position at equal intervals of time, about 39 minutes apart. Near perigee, close to the Earth, the dots are spread far apart; near apogee, on the far side, they crowd together. The minor axis divides the orbit into a near half and a far half, and eleven of the sixteen dots fall in the far half."}
 
@@ -351,7 +353,7 @@ level: 2
 cases:
   - {body: the Earth, mu: 398600, R: 6371}
   - {body: Mars, mu: 42830, R: 3390}
-  - {body: the Moon, mu: 4905, R: 1737}
+  - {body: the Moon, mu: 4903, R: 1737}
 params:
   ka: {range: [1.4, 4], step: 0.1}
   e: {range: [0.1, 0.7], step: 0.05}
@@ -380,15 +382,15 @@ hints:
   - Go $\nu \to E \to M \to t$. Each step is a formula, and nothing needs iterating.
   - $\tan(E/2) = \sqrt{(1-e)/(1+e)}\,\tan(\nu/2)$. Keep $E$ in radians.
 solution: |
-  This direction needs no iteration, just three formulas one after another. First the eccentric anomaly, from the half-angle formula turned round:
+  This direction needs no iteration, just three formulas one after another. First the eccentric anomaly, from the half-angle formula turned around:
 
-  $$\tan\frac{E}{2} = \sqrt{\frac{1-e}{1+e}}\,\tan\frac{\nu}{2} = {{k:4}} \times \tan {{half}}° \quad\Longrightarrow\quad E = {{E:4}}\,\text{rad}$$
+  $$\tan\frac{E}{2} = \sqrt{\frac{1-e}{1+e}}\,\tan\frac{\nu}{2} = {{k:5}} \times \tan {{half}}° \quad\Longrightarrow\quad E = {{E:5}}\,\text{rad}$$
 
-  Then Kepler's equation gives the mean anomaly directly: $M = E - e\sin E = {{E:4}} - {{e}}\sin({{E:4}}) = {{M:4}}\,\text{rad}$.
+  Then Kepler's equation gives the mean anomaly directly: $M = E - e\sin E = {{E:5}} - {{e}}\sin({{E:5}}) \approx {{M:.4f}}\,\text{rad}$.
 
-  The mean anomaly grows at the steady rate $n = \sqrt{ {{mu}}/{{a}}^3 } = {{n:e3}}\,\text{rad/s}$, so the time it took to get there is
+  The mean anomaly grows at the steady rate $n = \sqrt{ {{mu}}/{{a}}^3 } = {{n:e4}}\,\text{rad/s}$, so the time it took to get there is
 
-  $$t = \frac{M}{n} = {{t:4}}\,\text{s} = {{tmin:3}}\,\text{min}$$
+  $$t = \frac{M}{n} = {{t:.0f}}\,\text{s} = {{tmin:3}}\,\text{min}$$
 
   That's ${{pct:3}}\%$ of the period, spent covering ${{nu}}°$ of the 360°.
 ```
@@ -413,6 +415,7 @@ derived:
   M1: E1 - e * sin(E1)
   M2: E2 - e * sin(E2)
   tof: (M2 - M1) / n / 60
+  tofs: tof * 60
 require: nu2 < 178
 prompt: |
   A satellite's orbit has a perigee radius of ${{rp}}\,\text{km}$ and an eccentricity of ${{e}}$. How many minutes does it take to travel from true anomaly ${{nu1}}°$ to ${{nu2}}°$? ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$.)
@@ -422,18 +425,18 @@ hints:
   - Find $a = r_p/(1-e)$, and from it the mean motion.
   - Turn both true anomalies into mean anomalies. The time is their difference divided by $n$.
 solution: |
-  First the size of the orbit and how fast its clock runs: $a = r_p/(1-e) = {{a}}\,\text{km}$, so $n = \sqrt{\mu/a^3} = {{n:e3}}\,\text{rad/s}$.
+  First the size of the orbit and how fast its clock runs: $a = r_p/(1-e) = {{a:.0f}}\,\text{km}$, so $n = \sqrt{\mu/a^3} = {{n:e4}}\,\text{rad/s}$.
 
-  Now take each end of the trip through $\nu \to E \to M$, using $\tan(E/2) = {{k:4}}\tan(\nu/2)$:
+  Now take each end of the trip through $\nu \to E \to M$, using $\tan(E/2) = {{k:5}}\tan(\nu/2)$:
 
   | | $\nu$ | $E$ (rad) | $M = E - e\sin E$ (rad) |
   |:--:|:--:|:--:|:--:|
-  | start | ${{nu1}}°$ | ${{E1:4}}$ | ${{M1:4}}$ |
-  | end | ${{nu2}}°$ | ${{E2:4}}$ | ${{M2:4}}$ |
+  | start | ${{nu1}}°$ | ${{E1:5}}$ | ${{M1:.4f}}$ |
+  | end | ${{nu2}}°$ | ${{E2:5}}$ | ${{M2:.4f}}$ |
 
   $M$ grows steadily at the rate $n$, so the time between the two points is the difference in $M$ divided by $n$:
 
-  $$t = \frac{M_2 - M_1}{n} = \frac{ {{M2:4}} - {{M1:4}} }{ {{n:e3}} } = {{tof:3}}\,\text{min}$$
+  $$t = \frac{M_2 - M_1}{n} = \frac{ {{M2:.4f}} - {{M1:.4f}} }{ {{n:e4}} } \approx {{tofs:.0f}}\,\text{s} = {{tof:3}}\,\text{min}$$
 ```
 
 ```problem
@@ -471,7 +474,7 @@ rubric:
   - Near apoapsis $r$ is several times larger than near periapsis, so the angle advances many times more slowly ($(r_a/r_p)^2$ at the extremes)
   - Energy conservation gives the same conclusion for the speed, since far out the spacecraft has exchanged kinetic energy for potential energy, so it is slow as well as distant
 solution: |
-  Gravity pulls straight toward the planet, so it exerts no torque about it, and the angular momentum $h = r^2\dot\nu$ stays the same all the way round. That means the true anomaly advances at the rate $\dot\nu = h/r^2$, and far from the planet, where $r$ is large, the angle turns slowly. Between the two ends of the orbit the turning rates differ by $(r_a/r_p)^2$, which is 20 to 50 for typical orbits of high eccentricity.
+  Gravity pulls straight toward the planet, so it exerts no torque about it, and the angular momentum $h = r^2\dot\nu$ stays the same all the way around. That means the true anomaly advances at the rate $\dot\nu = h/r^2$, and far from the planet, where $r$ is large, the angle turns slowly. Between the two ends of the orbit the turning rates differ by $(r_a/r_p)^2$, which is 20 to 50 for typical orbits of high eccentricity.
 
   Energy tells the same story about the speed. Climbing out of the gravity well trades kinetic energy for potential energy, so near apoapsis the spacecraft is both far away and slow. Each degree of angle out there is a long arc covered at low speed, and that's the long dwell that Molniya and Tundra orbits use to cover high latitudes.
 ```

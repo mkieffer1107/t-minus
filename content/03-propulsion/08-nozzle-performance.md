@@ -91,7 +91,7 @@ id: ideal-exhaust-velocity
 level: 2
 cases:
   - {prop: kerolox, Tc: 3500, mm: 22}
-  - {prop: methalox, Tc: 3550, mm: 20}
+  - {prop: methalox, Tc: 3650, mm: 22}
   - {prop: hydrolox, Tc: 3300, mm: 13}
 params:
   pc: {range: [60, 300], step: 10}
@@ -109,13 +109,13 @@ hints:
   - With $\gamma = 1.2$, $2\gamma/(\gamma - 1) = 12$ and $(\gamma - 1)/\gamma = 1/6$.
   - The two pressures are in different units. Put them in the same one before you take the ratio ($1\,\text{bar} = 100\,\text{kPa}$).
 solution: |
-  Start with the pressure ratio, with both pressures in kilopascals: $p_e/p_c = {{pe}}/({{pc}} \times 100) = {{pr:3}}$. The exponent is $1/6$, so the bracket is $1 - {{pr:3}}^{1/6} = {{br:4}}$.
+  Start with the pressure ratio, with both pressures in kilopascals: $p_e/p_c = {{pe}}/({{pc}} \times 100) = {{pr}}$. The exponent is $1/6$, so the bracket is $1 - ({{pr}})^{1/6} \approx {{br:4}}$.
 
   Next we need the specific gas constant of this exhaust, $R = 8{,}314.5/{{mm}} = {{R:4}}\,\text{J/(kg·K)}$.
 
   With $2\gamma/(\gamma-1) = 12$, everything goes under the square root:
 
-  $$v_\text{exit} = \sqrt{12 \times {{R:4}} \times {{Tc}} \times {{br:4}}} = {{v:4}}\,\text{m/s}$$
+  $$v_\text{exit} = \sqrt{12 \times {{R:4}} \times {{Tc}} \times {{br:4}}} \approx {{v:4}}\,\text{m/s}$$
 ```
 
 ```problem
@@ -176,11 +176,11 @@ hint: $c^* = p_c A_t/\dot m$, with the pressure in pascals.
 solution: |
   We need the throat area first, from its diameter:
 
-  $$A_t = \frac{\pi \times {{Dt}}^2}{4} = {{At:4}}\,\text{m}^2$$
+  $$A_t = \frac{\pi \times {{Dt}}^2}{4} = {{At:5}}\,\text{m}^2$$
 
   Then $c^*$ is the chamber pressure times that area, divided by the flow. The pressure has to be in pascals, and $1\,\text{bar} = 10^5\,\text{Pa}$:
 
-  $$c^* = \frac{p_c A_t}{\dot m} = \frac{ {{pc}} \times 10^5 \times {{At:4}} }{ {{mdot}} } = {{csm:4}}\,\text{m/s}$$
+  $$c^* = \frac{p_c A_t}{\dot m} = \frac{ {{pc}} \times 10^5 \times {{At:5}} }{ {{mdot}} } \approx {{csm:4}}\,\text{m/s}$$
 
   Set this beside the theoretical $c^*$ for the propellants and you can see how complete the combustion is.
 ```
@@ -234,7 +234,7 @@ solution: |
 
   $$C_F = C_{F,\text{vac}} - \frac{p_a}{p_c}\,\varepsilon = {{cfv}} - \frac{ {{pa}} }{ {{pc}} \times 100} \times {{eps}} = {{cf:4}}$$
 
-  That's ${{loss:3}}\,\%$ below the vacuum value. It's the thrust lesson's $F = F_\text{vac} - p_a A_e$ again, written per unit of $p_c A_t$.
+  That's about ${{loss:.1f}}\,\%$ below the vacuum value. It's the thrust lesson's $F = F_\text{vac} - p_a A_e$ again, written per unit of $p_c A_t$.
 ```
 
 ## Putting the two together
@@ -252,13 +252,13 @@ Our ideal Merlin-like chamber has $c^* = \sqrt{378 \times 3{,}500}/0.649 \approx
 
 ---
 
-Before calculating, what should we expect? Our model has perfect combustion and a perfect nozzle, and a real engine has neither, so the ideal figures ought to come out a few percent above the published ones. Each one is $I_{sp} = c^*C_F/g_0$.
+Before calculating, what should we expect? Our model has perfect combustion and a perfect nozzle, and a real engine has neither, so the ideal figures ought to come out a few percent above the published ones. Each one is $I_{sp} = c^*C_F/g_0$. Rounding the numbers above to three figures moves the last digit of the answers, so I'll carry one more in each: $c^* = 1{,}773\,\text{m/s}$, and $C_F = 1.797$, $1.630$ and $1.983$.
 
-**Merlin 1D, vacuum.** $I_{sp} = 1{,}770 \times 1.80/9.807 \approx 325\,\text{s}$. The published figure, 311 s, is about 96% of that.
+**Merlin 1D, vacuum.** $I_{sp} = 1{,}773 \times 1.797/9.807 \approx 325\,\text{s}$. The published figure, $311\,\text{s}$, is about 96% of that.
 
-**Merlin 1D, sea level.** $1{,}770 \times 1.63/9.807 \approx 295\,\text{s}$ (these rounded figures give 294, and one more digit of each gives 295). The published 282 s is again about 96%.
+**Merlin 1D, sea level.** $1{,}773 \times 1.630/9.807 \approx 295\,\text{s}$. The published 282 s is again about 96%.
 
-**Merlin Vacuum.** $1{,}770 \times 1.98/9.807 \approx 359\,\text{s}$ (these rounded figures give 357, and one more digit of each gives 359). The published 348 s is about 97%.
+**Merlin Vacuum.** $1{,}773 \times 1.983/9.807 \approx 359\,\text{s}$. The published 348 s is about 97%.
 
 So the real engines fall 3 to 4% short of the ideal figures, about as we expected, and that gap is the loss of a real engine. Incomplete combustion lowers $c^*$. Friction, heat loss and the changing chemistry of the gas as it cools lower $C_F$.
 
@@ -294,14 +294,14 @@ hint: $v_e = c^* C_F$, and then you divide by $g_0$.
 solution: |
   The product $c^*C_F$ is the effective exhaust velocity, and dividing it by $g_0$ turns it into seconds:
 
-  $$I_{sp} = \frac{c^* C_F}{g_0} = \frac{ {{cs}} \times {{cf}} }{9.807} = {{isp:4}}\,\text{s}$$
+  $$I_{sp} = \frac{c^* C_F}{g_0} = \frac{ {{cs}} \times {{cf}} }{9.80665} = {{isp:4}}\,\text{s}$$
 ```
 
 ## Matching the nozzle to the air
 
 "Where the surrounding air permits it" needs explaining. How big should the exit be?
 
-Let's find out by making the bell slightly longer and seeing what happens to the thrust. The added length is a thin slice of nozzle that widens the exit by $dA_e$. The gas expands a little further in it, so $v_\text{exit}$ goes up by some $dv_\text{exit}$ and $p_e$ goes down by some $dp_e$. Those two changes aren't independent, and we know the connection from the compressible-flow lesson. It's Euler's equation along a streamline,
+Let's find out by making the bell slightly longer and seeing what happens to the thrust. The added length is a thin slice of nozzle that widens the exit by $dA_e$. The gas expands a little further in it, so $v_\text{exit}$ goes up by some $dv_\text{exit}$ and $p_e$ changes by some $dp_e$, which is negative. Those two changes aren't independent, and we know the connection from the compressible-flow lesson. It's Euler's equation along a streamline,
 
 $$\rho\,v\,dv = -dp$$
 
@@ -310,7 +310,7 @@ which says that a drop in pressure is what pushes the gas faster. Multiply both 
 $$\dot m\,dv_\text{exit} = -A_e\,dp_e$$
 
 :::think
-A momentum balance on the small additional slice of nozzle gives $\dot m\,dv_\text{exit} = -A_e\,dp_e$ (the drop in pressure pushes the gas faster). Use it to find $dF$ from $F = \dot m v_\text{exit} + (p_e - p_a)A_e$. When does extending the nozzle stop helping?
+Use this momentum balance on the slice, $\dot m\,dv_\text{exit} = -A_e\,dp_e$, to find $dF$ from $F = \dot m v_\text{exit} + (p_e - p_a)A_e$. When does extending the nozzle stop helping?
 
 ---
 
@@ -344,7 +344,7 @@ Because overexpansion has a limit, and beyond it the nozzle stops behaving like 
 There's no clean formula for when it happens. The empirical rule is that separation begins once $p_e$ falls below roughly 25 to 40% of $p_a$, depending on the shape of the nozzle. And it isn't a gentle failure. Separation is often asymmetric and unsteady, with the flow letting go on one side and then another, and the large sideways forces that produces can crack a nozzle or break its actuators.
 
 :::rule[Why engines have the nozzles they have]
-- **Sea-level engines** are limited by separation at liftoff. With a chamber near 100 bar this allows $\varepsilon$ up to roughly 25 to 35, and a higher chamber pressure allows more: the Space Shuttle's RS-25, at about 200 bar, used about 69. That's further than our rule of thumb allows, since its average exit pressure is well under 0.4 of an atmosphere. It got away with it because the bell was shaped to turn the flow in again near the exit, which raises the pressure at the wall there above the average. The rule of thumb is for the pressure at the wall.
+- **Sea-level engines** are limited by separation at liftoff. With a chamber near 100 bar this allows $\varepsilon$ up to roughly 25 to 35, and a higher chamber pressure allows more: the Space Shuttle's RS-25, at about 200 bar, used about 69. That's further than our rule of thumb allows, since its average exit pressure is less than a quarter of an atmosphere. It got away with it because the bell was shaped to turn the flow in again near the exit, which raises the pressure at the wall there above the average. The rule of thumb is for the pressure at the wall.
 - **Vacuum engines** operate at $p_a = 0$, so a larger bell always helps, though with diminishing returns. In the ideal model, going from $\varepsilon = 16$ to 165 raises the vacuum $C_F$ by 10%, and going on to 285 adds only another 1.5%. The limit is set by the mass and length of the bell and by the interstage structure that has to enclose it. The Merlin Vacuum uses about 165, and the RL10B-2 deploys a nozzle extension in flight to reach about 285.
 - **Altitude compensation**, by extendable nozzles or aerospikes, tries to get both. Most engines that have flown accept a compromise suited to the stage they serve.
 :::
@@ -370,7 +370,7 @@ solution: |
 
   A Merlin 1D's exit pressure is about 0.66 bar, so just after liftoff, in 1 bar of air, the engine is overexpanded. The surrounding air pushes the jet inward. The jet overshoots, re-expands and gets squeezed again, and the result is a train of shocks that heat the gas until it glows. Those are the shock diamonds. As the rocket climbs the air thins, and where the ambient pressure has fallen to 0.66 bar (roughly 3 to 4 km up) the nozzle is ideally expanded. Above that the exit pressure is higher than the ambient pressure, and two minutes into the flight it's far higher. The jet is underexpanded, and it goes on expanding outside the nozzle into a wide plume.
 
-  Overexpansion has a limit, though. Once $p_e$ falls below roughly 25 to 40% of $p_a$, the flow separates from the wall. The Merlin Vacuum's bell ($\varepsilon \approx 165$) takes the exit pressure down to a few kilopascals, a small fraction of sea-level pressure and far past that limit, so at liftoff its flow would separate. The separation would be unsteady and asymmetric, with side loads that could destroy the nozzle. On the second stage there's no ambient pressure at all, the nozzle is never overexpanded, and the larger expansion simply turns more of the gas's enthalpy into speed.
+  Overexpansion has a limit, though. Once $p_e$ falls below roughly 25 to 40% of $p_a$, the flow separates from the wall. The Merlin Vacuum's bell ($\varepsilon \approx 165$) takes the exit pressure down to a few kilopascals, a small fraction of sea-level pressure and far past that limit, so at liftoff its flow would separate. The separation would be unsteady and asymmetric, with side loads that could destroy the nozzle. On the second stage there's next to no ambient pressure, so the nozzle is never overexpanded, and the larger expansion simply turns more of the gas's enthalpy into speed.
 ```
 
 :::recap
@@ -403,13 +403,13 @@ hints:
   - From the pressure ratio, find the exit Mach number using $p_c/p_e = (1 + 0.1M^2)^6$.
   - Then use the area–Mach relation with $\gamma = 1.2$, for which the bracket is $\tfrac{2}{2.2}(1 + 0.1M^2)$ and the exponent is 5.5.
 solution: |
-  The biggest nozzle is the one that takes the exit pressure right down to the limit, so start there. The lowest exit pressure allowed is $p_e = {{k}} \times 101.3 = {{pe:4}}\,\text{kPa}$, and with the chamber pressure in the same unit, $p_c/p_e = {{pc}} \times 100/{{pe:4}} = {{ratio:4}}$.
+  The biggest nozzle is the one that takes the exit pressure right down to the limit, so start there. The lowest exit pressure allowed is $p_e = {{k}} \times 101.325 = {{pe:4}}\,\text{kPa}$, and with the chamber pressure in the same unit, $p_c/p_e = {{pc}} \times 100/({{k}} \times 101.325) = {{ratio:5}}$.
 
-  That pressure ratio fixes the exit Mach number, through the isentropic relation $p_c/p_e = (1 + 0.1M_e^2)^6$. Take the sixth root of both sides: $1 + 0.1M_e^2 = {{ratio:4}}^{1/6} = {{tr:4}}$, so $M_e = \sqrt{10 \times ({{tr:4}} - 1)} = {{Me:4}}$.
+  That pressure ratio fixes the exit Mach number, through the isentropic relation $p_c/p_e = (1 + 0.1M_e^2)^6$. Take the sixth root of both sides: $1 + 0.1M_e^2 = {{ratio:5}}^{1/6} = {{tr:5}}$, so $M_e = \sqrt{10 \times ({{tr:5}} - 1)} \approx {{Me:4}}$.
 
   And the Mach number fixes the area through the area–Mach relation, in which we already have the value of $1 + 0.1M_e^2$:
 
-  $$\varepsilon = \frac{1}{M_e}\left[\frac{2}{2.2} \times {{tr:4}}\right]^{5.5} = \frac{ {{base:4}}^{5.5} }{ {{Me:4}} } = {{eps:3}}$$
+  $$\varepsilon = \frac{1}{M_e}\left[\frac{2}{2.2} \times {{tr:5}}\right]^{5.5} \approx \frac{ {{base:5}}^{5.5} }{ {{Me:4}} } \approx {{eps:3}}$$
 
   A higher $p_c$ permits a larger nozzle at sea level, which is one reason engine designers go after high chamber pressure. Keep in mind that the separation criterion is only a rule of thumb, and real designs are checked by test.
 ```

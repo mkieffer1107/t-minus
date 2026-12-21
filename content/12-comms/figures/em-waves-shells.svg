@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310">
-  <title>A point source radiating power P. Its wave spreads as a series of spherical shells, drawn here in section. A narrow cone from the source cuts a patch of area A from the shell at distance r and a patch of area 4A from the shell at distance 2r. The same power passes through both patches, so the flux at 2r is a quarter of the flux at r.</title>
+  <title>A point source. Its wave spreads as a series of spherical shells, drawn here in section. A narrow cone from the source cuts a patch of area A from the shell at distance r and a patch of area 4A from the shell at distance 2r. The same power P passes through both patches, so the flux at 2r is a quarter of the flux at r.</title>
   <defs>
     <marker id="emsh-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
   </defs>
@@ -15,7 +15,6 @@
   <path d="M404.0,109.0 A336.5,336.5 0 0 1 404.0,191.0 L410.9,191.9 A343.5,343.5 0 0 0 410.9,108.1 Z" class="thin c1"/>
   <circle cx="70" cy="150" r="4" class="solid"/>
   <text x="70" y="134" text-anchor="middle">source</text>
-  <text x="70" y="176" text-anchor="middle" class="sym">P</text>
   <text x="248.7" y="117.3" class="t1">area A</text>
   <text x="417.5" y="96.6" class="t1">area 4A</text>
   <text x="230.7" y="84.7" text-anchor="middle" class="quiet">shell at r</text>
@@ -31,7 +30,7 @@
   <rect x="520" y="62" width="34" height="34" class="f1 wash"/>
   <rect x="520" y="62" width="34" height="34" class="thin c1"/>
   <text x="566" y="76">at r: flux S</text>
-  <text x="566" y="92" class="quiet">all of P</text>
+  <text x="566" y="92" class="quiet">power P</text>
   <rect x="520" y="128" width="68" height="68" class="f1 wash"/>
   <rect x="520" y="128" width="68" height="68" class="thin c1"/>
   <line x1="554" y1="128" x2="554" y2="196" class="thin c1"/>

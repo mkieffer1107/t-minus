@@ -39,7 +39,7 @@ $$q = h_g\,(T_{aw} - T_{wg})$$
 
 Here $T_{wg}$ is the temperature of the wall on its gas side, and $h_g$ is the heat-transfer coefficient on that side. The other temperature needs a word. You'd expect the gas temperature to go there, and it nearly does. $T_{aw}$ is the *adiabatic wall temperature*, the temperature the gas would bring the wall to if the wall were perfectly insulated and had nowhere to send the heat. It's a little below the chamber temperature, because a gas moving fast doesn't quite get back its full stagnation temperature when it's slowed down against the wall. For us it's 3,000 to 3,500 K, and that's all we'll need to know about it.
 
-So the flux is a temperature difference, which we can't do much about, times $h_g$, and most of the physics is in $h_g$. For turbulent flow in a passage shaped more or less like a pipe, measurement and theory agree on roughly this:
+So the flux is a temperature difference, which we can't do much about, times $h_g$, and most of the physics is in $h_g$. For turbulent flow in a passage shaped more or less like a pipe, it goes roughly like this:
 
 $$h_g \propto \frac{G^{0.8}}{D^{0.2}}, \qquad G = \rho v = \frac{\dot m}{A}$$
 
@@ -156,26 +156,26 @@ Start with the three resistances, in m²K/W:
 
 $$\frac{1}{h_g} = 6.67\times10^{-5}, \qquad \frac{t}{k} = \frac{0.0008}{320} = 0.25\times10^{-5}, \qquad \frac{1}{h_c} = 1.00\times10^{-5}$$
 
-They add up to $7.92\times10^{-5}$. The whole temperature difference is $3400 - 250 = 3150\,\text{K}$, so the flux is
+They add up to $7.92\times10^{-5}$. The whole temperature difference is $3{,}400 - 250 = 3{,}150\,\text{K}$, so the flux is
 
-$$q = \frac{3150}{7.92\times10^{-5}} = 3.98\times10^{7}\,\text{W/m}^2 = 39.8\,\text{MW/m}^2$$
+$$q = \frac{3{,}150}{7.92\times10^{-5}} = 3.98\times10^{7}\,\text{W/m}^2 = 39.8\,\text{MW/m}^2$$
 
 Now the wall temperatures, one from each end. Coming down from the gas, the wall's hot face is below $T_{aw}$ by $q/h_g$:
 
-$$T_{wg} = 3400 - \frac{3.98\times10^7}{15{,}000} = 3400 - 2650 = 750\,\text{K}$$
+$$T_{wg} = 3{,}400 - \frac{3.98\times10^7}{15{,}000} \approx 3{,}400 - 2{,}650 = 750\,\text{K}$$
 
 And coming up from the coolant, its cold face is above $T_{cool}$ by $q/h_c$:
 
-$$T_{wc} = 250 + \frac{3.98\times10^7}{100{,}000} = 650\,\text{K}$$
+$$T_{wc} = 250 + \frac{3.98\times10^7}{100{,}000} \approx 650\,\text{K}$$
 
 So the copper is at 750 K on one face and 650 K on the other, a comfortable 600 K below its melting point, with gas at 3,400 K flowing past it. Look at the shares. The gas boundary layer takes 2,650 K of the 3,150, which is 84% of the drop. The copper takes 100 K, about 3%. The gas layer is by far the biggest resistance, and that's what saves the wall: it sits much nearer the coolant's temperature than the flame's.
 
-Why copper, though? It's soft and it melts early. Try a nickel superalloy instead, which is far stronger when hot but conducts poorly, $k \approx 20$. The wall's resistance goes up sixteenfold, to $0.0008/20 = 4\times10^{-5}$, and the total to $11.67\times10^{-5}$. The flux falls to $3150/11.67\times10^{-5} = 27\,\text{MW/m}^2$, which sounds like an improvement. But the hot face is now at $3400 - 2.7\times10^7/15{,}000 = 1{,}600\,\text{K}$, and that's more than the alloy can take. With a wall this heavily loaded, conductivity matters more than strength, and combustion chambers are lined with copper.
+Why copper, though? It's soft and it melts early. Try a nickel superalloy instead, which is far stronger when hot but conducts poorly, $k \approx 20\,\text{W/(m·K)}$. The wall's resistance goes up sixteenfold, to $0.0008/20 = 4\times10^{-5}$, and the total to $11.67\times10^{-5}$. The flux falls to $3{,}150/(11.67\times10^{-5}) = 2.7\times10^7\,\text{W/m}^2$, or $27\,\text{MW/m}^2$, which sounds like an improvement. But the hot face is now at $3{,}400 - 2.7\times10^7/15{,}000 = 1{,}600\,\text{K}$, and that's more than the alloy can take. With a wall this heavily loaded, conductivity matters more than strength, and combustion chambers are lined with copper.
 :::
 
 The drawing shows the temperature through the wall for the numbers of this example.
 
-::figure[Temperature through a regeneratively cooled wall at the throat, for the example above. Nearly all of the fall from flame to coolant happens in the thin layer of gas against the wall, before the heat ever reaches the metal.]{src="figures/engine-cooling-wall-profile.svg" alt="A section through a regeneratively cooled wall, from the hot gas through a thin copper skin into a coolant channel and the closeout jacket, with the temperature plotted above it. The temperature falls from 3,400 K in the gas to 750 K at the wall across the gas boundary layer, which takes 84 percent of the drop; the copper takes about 100 K, 3 percent; the coolant boundary layer takes the rest, down to 250 K in the coolant."}
+::figure[Temperature through a regeneratively cooled wall at the throat, for the example above. Most of the fall from flame to coolant happens in the thin layer of gas against the wall, before the heat ever reaches the metal.]{src="figures/engine-cooling-wall-profile.svg" alt="A section through a regeneratively cooled wall, from the hot gas through a thin copper skin into a coolant channel and the outer wall beyond it, with the temperature plotted above it. The temperature falls from 3,400 K in the gas to 750 K at the wall across the gas boundary layer, which takes 84 percent of the drop; the copper takes about 100 K, 3 percent; the coolant boundary layer takes the rest, down to 250 K in the coolant."}
 
 ::widget{name="cooling-wall-temperature"}
 
@@ -209,15 +209,15 @@ hints:
 solution: |
   We need the flux first, and for that the three resistances in series. Remember to put the thickness in meters:
 
-  $$R'' = \frac{1}{ {{hg}} } + \frac{ {{tmm}}\times10^{-3} }{320} + \frac{1}{ {{hc}} } = {{R:3}}\,\text{m}^2\text{K/W}$$
+  $$\frac{1}{h_g} + \frac{t}{k} + \frac{1}{h_c} = \frac{1}{ {{hg}} } + \frac{ {{tmm}}\times10^{-3} }{320} + \frac{1}{ {{hc}} } = {{R:5}}\,\text{m}^2\text{K/W}$$
 
   The flux is the whole temperature difference, gas to coolant, divided by that total:
 
-  $$q = \frac{ {{Taw}} - {{Tc}} }{ {{R:3}} } = {{q:3}}\,\text{W/m}^2$$
+  $$q = \frac{ {{Taw}} - {{Tc}} }{ {{R:5}} } \approx {{q:4}}\,\text{W/m}^2$$
 
   The wall's hot face is below $T_{aw}$ by the drop across the gas boundary layer, $q/h_g$:
 
-  $$T_{wg} = {{Taw}} - \frac{ {{q:3}} }{ {{hg}} } = {{Twg:4}}\,\text{K}$$
+  $$T_{wg} = {{Taw}} - \frac{ {{q:4}} }{ {{hg}} } \approx {{Twg:.0f}}\,\text{K}$$
 ```
 
 ```problem
@@ -244,15 +244,15 @@ hints:
 solution: |
   This one runs the circuit the other way. We aren't given all three resistances, but we are told the temperature at both ends of the gas boundary layer, and that alone fixes the flux:
 
-  $$q = h_g\,(T_{aw} - T_{wg}) = {{hg}} \times (3400 - {{Tmax}}) = {{q:3}}\,\text{W/m}^2$$
+  $$q = h_g\,(T_{aw} - T_{wg}) = {{hg}} \times (3{,}400 - {{Tmax}}) = {{q}}\,\text{W/m}^2$$
 
   The same flux crosses the copper, so the wall's coolant side is cooler than its gas side by $q\,t/k$:
 
-  $$T_{wc} = {{Tmax}} - {{q:3}} \times \frac{ {{tmm}}\times10^{-3} }{320} = {{Twc:4}}\,\text{K}$$
+  $$T_{wc} = {{Tmax}} - {{q}} \times \frac{ {{tmm}}\times10^{-3} }{320} \approx {{Twc}}\,\text{K}$$
 
   What's left of the temperature difference, from there down to the coolant, has to carry that same $q$ through the coolant boundary layer. That tells us the $h_c$ we need:
 
-  $$h_c = \frac{q}{T_{wc} - T_{cool}} = \frac{ {{q:3}} }{ {{Twc:4}} - {{Tc}} } = {{hck:3}}\,\text{kW/(m}^2\text{K)}$$
+  $$h_c = \frac{q}{T_{wc} - T_{cool}} = \frac{ {{q}} }{ {{Twc}} - {{Tc}} } \approx {{hc:3}}\,\text{W/(m}^2\text{K)} = {{hck:3}}\,\text{kW/(m}^2\text{K)}$$
 
   Coolant-side coefficients of order $10^5\,\text{W/(m}^2\text{K)}$ take a fast, dense coolant, moving through the channels at tens of meters per second, and that costs pump pressure.
 ```
@@ -269,14 +269,14 @@ $$\Delta T_{cool} = \frac{\dot Q}{\dot m_c\,c_p}$$
 
 Let's try it on a methane/oxygen engine burning $300\,\text{kg/s}$ at O/F 3.6. For every 3.6 kg of oxygen there's 1 kg of methane, so the methane is $300/4.6 = 65\,\text{kg/s}$, and that's all the coolant we have. Say the total heat load is about $20\,\text{MW}$, a plausible figure for an engine of this size, and take $c_p \approx 3.5\,\text{kJ/(kg·K)}$ for the methane. Then
 
-$$\Delta T_{cool} = \frac{20\times10^6}{65 \times 3500} \approx 90\,\text{K}$$
+$$\Delta T_{cool} = \frac{20\times10^6}{65 \times 3{,}500} \approx 90\,\text{K}$$
 
 That's a modest rise, and the fuel can afford it.
 
 It's also worth seeing how small 20 MW is next to what the engine is doing. The kinetic power of the jet is $\tfrac12\dot m v_e^2$, and with $300\,\text{kg/s}$ leaving at about $3.3\,\text{km/s}$ that's roughly $1.6\,\text{GW}$. The heat going into the wall is about 1% of it. So even if that heat weren't returned to the chamber, the engine's performance would barely notice.
 
 :::rule[What makes a good coolant]
-- **A high $c_p$.** Hydrogen ($\approx 14\,\text{kJ/(kg·K)}$) is an excellent coolant, which is why hydrogen engines such as the RS-25 and RL10 are easy to cool and why the [expander cycle](lesson:engine-cycles) works.
+- **A high $c_p$.** Hydrogen, at about $14\,\text{kJ/(kg·K)}$, is an excellent coolant, which is why hydrogen engines such as the RS-25 and RL10 are easier to cool and why the [expander cycle](lesson:engine-cycles) works.
 - **A large flow.** The fuel flow is $\dot m/(1+r)$, where $r$ is the mixture ratio O/F, so a high mixture ratio leaves less coolant.
 - **Chemical stability when hot.** Kerosene [[coking|cokes]] in the channels, which limits the wall temperature on the coolant side to a few hundred °C. Methane behaves far better.
 - Oxygen is rarely used as a coolant, because a crack that lets it leak through the wall into the hot gas can set the wall burning.
@@ -317,7 +317,7 @@ derived:
   Q: Qf * mdot
   dT: Q * 1e6 / (mf * cp * 1000)
 prompt: |
-  A {{prop}} engine burns ${{mdot}}\,\text{kg/s}$ at O/F ${{r}}$ and cools its chamber with all of its {{fuel}} ($c_p \approx {{cp}}\,\text{kJ/(kg·K)}$). The heat load is ${{Q:3}}\,\text{MW}$. By how much does the {{fuel}} warm on its way through the cooling jacket?
+  A {{prop}} engine burns ${{mdot}}\,\text{kg/s}$ at O/F ${{r}}$ and cools its chamber with all of its {{fuel}} ($c_p \approx {{cp}}\,\text{kJ/(kg·K)}$). The heat load is ${{Q}}\,\text{MW}$. By how much does the {{fuel}} warm on its way through the cooling jacket?
 answer: dT
 unit: K
 hints:
@@ -325,11 +325,11 @@ hints:
 solution: |
   Only the fuel goes through the jacket, so first find how much of the ${{mdot}}\,\text{kg/s}$ is fuel. For each kilogram of fuel there are ${{r}}$ of oxygen, so the fuel is one part in $1 + {{r}}$:
 
-  $$\dot m_f = \frac{ {{mdot}} }{1 + {{r}} } = {{mf:3}}\,\text{kg/s}$$
+  $$\dot m_f = \frac{ {{mdot}} }{1 + {{r}} } = {{mf}}\,\text{kg/s}$$
 
   That flow has to soak up the whole heat load:
 
-  $$\Delta T = \frac{\dot Q}{\dot m_f c_p} = \frac{ {{Q:3}}\times10^6}{ {{mf:3}} \times {{cp}}\times10^3} = {{dT:3}}\,\text{K}$$
+  $$\Delta T = \frac{\dot Q}{\dot m_f c_p} = \frac{ {{Q}}\times10^6}{ {{mf}} \times {{cp}}\times10^3} \approx {{dT:3}}\,\text{K}$$
 
   It's worth running the three propellants against each other. Hydrogen's flow is small, but its very large heat capacity more than makes up for that. Kerosene has plenty of flow, and that's offset by its low $c_p$ and by the limit coking puts on how hot it may get.
 ```
@@ -353,14 +353,14 @@ Take $\varepsilon = 0.8$ and $\sigma = 5.67\times10^{-8}\,\text{W/(m}^2\text{K}^
 
 The wall settles where what it radiates equals what it receives. Set $\varepsilon\sigma T^4 = q$ and solve for the temperature, $T = (q/\varepsilon\sigma)^{1/4}$. The product $\varepsilon\sigma$ is $0.8 \times 5.67\times10^{-8} = 4.54\times10^{-8}$.
 
-(a) $(4\times10^7/4.54\times10^{-8})^{1/4} \approx 5{,}400\,\text{K}$. That's hotter than the flame, and it's roughly the temperature of the surface of the Sun, which is where we started. No wall can do it.
+(a) $\big(4\times10^7/(4.54\times10^{-8})\big)^{1/4} \approx 5{,}400\,\text{K}$. That's hotter than the flame, and it's roughly the temperature of the surface of the Sun, which is where we started. No wall can do it.
 
-(b) $(3\times10^5/4.54\times10^{-8})^{1/4} \approx 1{,}600\,\text{K}$. That's hot, but a niobium wall can survive it.
+(b) $\big(3\times10^5/(4.54\times10^{-8})\big)^{1/4} \approx 1{,}600\,\text{K}$. That's hot, but a niobium wall can survive it.
 
 So radiative cooling needs fluxes about two orders of magnitude below those at the throat.
 :::
 
-A refractory metal such as a niobium alloy can glow at around 1,500 to 1,600 K and keep its shape, and the think block says that's enough only for modest fluxes. So radiative cooling is used far down large nozzles, where the gas has expanded and the flux is small, and on small thrusters that run at low pressure. The big nozzle extension of the Merlin Vacuum engine is a radiatively cooled niobium alloy, and in flight you can watch it glow orange.
+A refractory metal such as a niobium alloy can glow at around 1,500 to 1,600 K and keep its shape, and we've just seen that's enough only for modest fluxes. So radiative cooling is used far down large nozzles, where the gas has expanded and the flux is small, and on small thrusters that run at low pressure. The big nozzle extension of the Merlin Vacuum engine is a radiatively cooled niobium alloy, and in flight you can watch it glow orange.
 
 ```problem
 id: radiative-wall
@@ -377,7 +377,7 @@ unit: K
 solution: |
   The wall heats up until it radiates as much as it takes in, so at equilibrium $\varepsilon\sigma T^4 = q$. Divide by $\varepsilon\sigma$ and take the fourth root, with the flux in W/m²:
 
-  $$T = \left(\frac{ {{q}}\times10^6}{ {{eps}} \times 5.67\times10^{-8} }\right)^{1/4} = {{T:4}}\,\text{K}$$
+  $$T = \left(\frac{ {{q}}\times10^6}{ {{eps}} \times 5.67\times10^{-8} }\right)^{1/4} \approx {{T:4}}\,\text{K}$$
 
   A niobium alloy can be used up to around 1,500 to 1,600 K (with a protective coating). Above that, it takes liquid cooling or a different material.
 ```

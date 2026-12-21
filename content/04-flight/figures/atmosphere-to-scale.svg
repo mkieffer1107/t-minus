@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250">
-  <title>A 2,000-kilometer stretch of the Earth's surface drawn to scale, with the layer that holds 99 percent of the air (below 31 km), the 100 km Karman line and the 400 km orbit of the Space Station at their true heights. The layer of air is a hairline, and the station orbits four times higher than the Karman line.</title>
+  <title>A 2,000-kilometer stretch of the Earth's surface drawn to scale, with the layer that holds 99 percent of the air (below 31 km), the 100 km Kármán line and the 400 km orbit of the Space Station at their true heights. The layer of air is a thin band, and the station orbits four times higher than the Kármán line.</title>
   <defs><marker id="atms-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker></defs>
   <path d="M20,199.0 A1911.3,1911.3 0 0 1 660,199.0 L660,250 L20,250 Z" class="tone1"/>
   <path d="M20,189.5 A1920.6,1920.6 0 0 1 660,189.5 L660,199.0 A1911.3,1911.3 0 0 0 20,199.0 Z" class="f2 wash"/>

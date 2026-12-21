@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290">
-  <title>The design chain as four boxes connected left to right. 1, the gas: you choose O/F, and it gives T_c, the molar mass, gamma and c-star. 2, the nozzle: you choose the expansion ratio, and with gamma it gives p_e over p_c, C_F in vacuum and C_F at the ambient pressure. 3, performance and size: you choose thrust and chamber pressure, and with c-star and C_F it gives I_sp, the throat area, the mass flow and the exit area. 4, the check: is p_e at least 0.4 p_a, and does the exit fit? If not, change the expansion ratio or the chamber pressure and go round again.</title>
+  <title>The design chain as four boxes connected left to right. 1, the gas: you choose the mixture ratio O/F, and it gives the chamber temperature, the molar mass, gamma and c-star. 2, the nozzle: you choose the expansion ratio, and with gamma it gives the ratio of exit pressure to chamber pressure and the thrust coefficient, in vacuum and at the ambient pressure. 3, performance and size: you choose the thrust and the chamber pressure, and with c-star and the thrust coefficient it gives the specific impulse, the throat area, the mass flow and the exit area. 4, the check: is the exit pressure at least 0.4 times the ambient pressure, and does the exit fit? If not, change the expansion ratio or the chamber pressure and go around again.</title>
   <defs>
     <marker id="ah-chain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
   </defs>
@@ -39,5 +39,5 @@
   <path d="M90.0,50 C90.0,14 424.0,14 424.0,48" class="ink" marker-end="url(#ah-chain)"/>
   <text x="257.0" y="20" text-anchor="middle" class="sym">c*</text>
   <path d="M591.0,230 L591.0,260 L257.0,260 L257.0,232" class="thin dash" marker-end="url(#ah-chain)"/>
-  <text x="424.0" y="280" text-anchor="middle" class="quiet">if not, change ε or the chamber pressure and go round again</text>
+  <text x="424.0" y="280" text-anchor="middle" class="quiet">if not, change ε or the chamber pressure and go around again</text>
 </svg>

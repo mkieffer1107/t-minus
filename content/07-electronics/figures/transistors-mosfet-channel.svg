@@ -25,8 +25,8 @@
   <line x1="179" y1="120" x2="179" y2="70" class="ink"/>
   <circle cx="179" cy="70" r="2.6" class="solid"/>
   <text x="179" y="62" text-anchor="middle">D</text>
-  <text x="114" y="234" text-anchor="middle">drain cut off by the</text>
-  <text x="114" y="250" text-anchor="middle">p body–n⁺ drain junction</text>
+  <text x="114" y="240" text-anchor="middle">drain cut off by the</text>
+  <text x="114" y="256" text-anchor="middle">p body–n⁺ drain junction</text>
   <text x="340" y="22" text-anchor="middle" class="strong">gate above threshold</text>
   <text x="340" y="38" text-anchor="middle" class="quiet">small drain voltage</text>
   <rect x="240" y="120" width="200" height="94" class="tone1 ink"/>

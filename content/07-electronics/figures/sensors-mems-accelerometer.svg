@@ -42,7 +42,7 @@
   <text x="466" y="76">fixed finger</text>
   <text x="340" y="322" text-anchor="middle" class="quiet">each pair of fingers is a capacitor; the gaps change as the mass moves</text>
   <text x="485" y="152" text-anchor="middle">stretch</text>
-  <text x="485" y="200" text-anchor="middle" class="t1">x = m f / k</text>
+  <text x="485" y="200" text-anchor="middle" class="t1"><tspan class="sym">x</tspan> = <tspan class="sym">m f</tspan> / <tspan class="sym">k</tspan></text>
   <line x1="40" y1="250" x2="110" y2="250" class="ink" marker-end="url(#sma-ah)"/>
   <text x="40" y="240" class="quiet">sensitive axis</text>
 </svg>

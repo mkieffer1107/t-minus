@@ -22,8 +22,8 @@
     <line x1="67" y1="192" x2="67" y2="236"/>
     <line x1="273" y1="192" x2="273" y2="236"/>
   </g>
-  <text x="58" y="222" class="t1" text-anchor="end">σₕ <tspan font-style="italic">t ℓ</tspan></text>
-  <text x="282" y="222" class="t1">σₕ <tspan font-style="italic">t ℓ</tspan></text>
+  <text x="58" y="222" class="t1" text-anchor="end">σ<tspan dy="3" font-size="9">h</tspan><tspan dy="-3" dx="3" font-style="italic">t ℓ</tspan></text>
+  <text x="282" y="222" class="t1">σ<tspan dy="3" font-size="9">h</tspan><tspan dy="-3" dx="3" font-style="italic">t ℓ</tspan></text>
   <line x1="67" y1="262" x2="273" y2="262" class="thin" marker-start="url(#ah-pv-cut)" marker-end="url(#ah-pv-cut)"/>
   <rect x="155" y="254" width="30" height="14" class="paper"/>
   <text x="170" y="266" class="sym" text-anchor="middle">2r</text>
@@ -49,8 +49,8 @@
     <line x1="438" y1="87" x2="400" y2="87"/>
     <line x1="438" y1="253" x2="400" y2="253"/>
   </g>
-  <text x="396" y="91" class="t1" text-anchor="end">σₐ</text>
-  <text x="396" y="257" class="t1" text-anchor="end">σₐ</text>
+  <text x="396" y="91" class="t1" text-anchor="end">σ<tspan dy="3" font-size="9">a</tspan></text>
+  <text x="396" y="257" class="t1" text-anchor="end">σ<tspan dy="3" font-size="9">a</tspan></text>
   <text x="456" y="166">push on the end:</text>
   <text x="456" y="182"><tspan font-style="italic">p</tspan> π<tspan font-style="italic">r</tspan>²</text>
   <text x="510" y="280" text-anchor="middle">wall ring, area 2π<tspan font-style="italic">r t</tspan></text>
