@@ -1,0 +1,9 @@
+percent-sensitivity: ok (20 combos)
+linearize-drag: ok (1 combos)
+taylor-small-burn: ok (1 combos)
+small-angle-limit: 2/5  [off] solution  e.g. 0.110 * 180 ° / \pi  =  6.28 °   [from shown: 6.3025357]
+gimbal-side-force: 53/135  [off] solution  e.g. 14 * 0.0175  =  0.244   [from shown: 0.245]
+period-change: 69/285  [off] solution  e.g. 0.00134 * 5458  =  7.33   [from shown: 7.31372]
+period-change: 8/285  [off] solution  e.g. 4.48 * 10 ^ { - 4 } * 5458  =  2.44   [from shown: 2.445184]
+steering-is-cheap: ok (1 combos)
+small-burn-error: 52/195  [off] solution  e.g. \frac { 0.0192 } { 2 }  =  0.00962   [from shown: 0.0096]

@@ -1,0 +1,27 @@
+euler-load: 285/440  [scaled(1e-3)] solution  e.g. \frac { \pi ^ 2 * 70000 * 49090 } { ( 1 * 1 * 1000 ) ^ 2 }  =  33.91   [from shown: 33914.922]
+        raw: P_{cr} = \frac{\pi^2 E I}{(KL)^2} = \frac{\pi^2 \times 70{,}000 \times 49{,}090}{(1 \times 1\times1000)^2}\,\text{N} = 33.91\,\text{kN}
+euler-load: 155/440  [scaled(1e-3)+off] solution  e.g. \frac { \pi ^ 2 * 70000 * 49090 } { ( 1 * 2 * 1000 ) ^ 2 }  =  8.478   [from shown: 8478.7304]
+        raw: P_{cr} = \frac{\pi^2 E I}{(KL)^2} = \frac{\pi^2 \times 70{,}000 \times 49{,}090}{(1 \times 2\times1000)^2}\,\text{N} = 8.478\,\text{kN}
+euler-symbolic: ok (1 combos)
+buckle-or-crush: 183/270  [scaled(1e-3)] solution  e.g. \frac { \pi ^ 2 * 69000 * 25130 } { ( 2.5 * 1000 ) ^ 2 }  =  2.738   [from shown: 2738.1757]
+        raw: P_{cr} = \dfrac{\pi^2 \times 69{,}000 \times 25{,}130}{(2.5\times1000)^2}\,\text{N} = 2.738\,\text{kN}
+buckle-or-crush: 180/270  [scaled(1e-3)] solution  e.g. 275 * 188.5  =  51.84   [from shown: 51837.5]
+        raw: P_y = 275 \times 188.5\,\text{N} = 51.84\,\text{kN}
+buckle-or-crush: 90/270  [scaled(1e-3)+off] solution  e.g. 275 * 125.7  =  34.56   [from shown: 34567.5]
+        raw: P_y = 275 \times 125.7\,\text{N} = 34.56\,\text{kN}
+buckle-or-crush: 87/270  [scaled(1e-3)+off] solution  e.g. \frac { \pi ^ 2 * 69000 * 25130 } { ( 0.5 * 1000 ) ^ 2 }  =  68.46   [from shown: 68454.392]
+        raw: P_{cr} = \dfrac{\pi^2 \times 69{,}000 \times 25{,}130}{(0.5\times1000)^2}\,\text{N} = 68.46\,\text{kN}
+shell-buckling-stress: ok (2340 combos)
+thickness-for-buckling: 273/273  [scaled(1e3)] solution  e.g. \frac { 1.25 * 200 * 10 ^ 3 } { 550 * 10 ^ 6 }  =  0.455   [from shown: 0.00045454545]
+        raw: t_y = \frac{1.25 \times 200\times10^3}{550\times10^6}\,\text{m} = 0.455\,\text{mm}
+thickness-for-buckling: 273/273  [scaled(1e3)] solution  e.g. \sqrt { \frac { 1.4 * 200 * 10 ^ 3 * 1.5 } { 0.6 * 0.25 * 76 * 10 ^ 9 } }  =  6.07   [from shown: 0.0060697698]
+        raw: t_b = \sqrt{\frac{1.4 \times 200\times10^3 \times 1.5}{0.6 \times 0.25 \times 76\times10^9}}\,\text{m} = 6.07\,\text{mm}
+pressure-net-stress: 1809/1809  [scaled(1e-5)] solution  e.g. 1  =  10 ^ 5   [from shown: 100000]
+        raw: 1\,\text{bar} = 10^5\,\text{Pa}
+pressure-net-stress: 1809/1809  [scaled(1e-6)] solution  e.g. 2 * 10 ^ 5 * \pi * 1.5 ^ 2  =  1.41   [from shown: 1413716.7]
+        raw: p\,\pi r^2 = 2\times10^5 \times \pi \times 1.5^2 = 1.41\,\text{MN}
+pressure-net-stress: 1726/1809  [scaled(1e-6)+off] solution  e.g. \frac { ( 3 - 1.41 ) * 10 ^ 6 } { 2 \pi * 1.5 * 4 * 10 ^ { - 3 } }  =  42.08   [from shown: 42176060]
+        raw: \sigma_{net} = \frac{P - p\pi r^2}{2\pi r t} = \frac{ (3 - 1.41)\times10^6 }{ 2\pi \times 1.5 \times 4\times10^{-3} } = 42.08\,\text{MPa}
+pressure-net-stress: 83/1809  [scaled(1e-6)] solution  e.g. \frac { ( 3 - 2.12 ) * 10 ^ 6 } { 2 \pi * 1.5 * 6.5 * 10 ^ { - 3 } }  =  14.36   [from shown: 14364754]
+        raw: \sigma_{net} = \frac{P - p\pi r^2}{2\pi r t} = \frac{ (3 - 2.12)\times10^6 }{ 2\pi \times 1.5 \times 6.5\times10^{-3} } = 14.36\,\text{MPa}
+why-strong-alloy-fails: ok (1 combos)

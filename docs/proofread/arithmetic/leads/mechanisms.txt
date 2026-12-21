@@ -1,0 +1,14 @@
+mech-self: ok (1 combos)
+sep-velocity: ok (1639 combos)
+pusher-force: 10715/15000 sampled  [scaled(1e-3)] solution  e.g. \frac 12 ( 38.6 * 10 ^ 3 ) ( 0.5 ) ^ 2  =  4.83   [from shown: 4825]
+        raw: \mu = \frac{ 55\times130 }{ 55 + 130 } = 38.6\ \text{t},\qquad E = \tfrac12(38.6\times10^3)(0.5)^2 = 4.83\ \text{kJ}
+pusher-force: 7089/15000 sampled  [off] solution  e.g. \frac { 12.1 } { 6 }  =  2.01   [from shown: 2.0166667]
+pusher-force: 4285/15000 sampled  [scaled(1e-3)+off] solution  e.g. \frac 12 ( 42.9 * 10 ^ 3 ) ( 2.25 ) ^ 2  =  108   [from shown: 108590.63]
+        raw: \mu = \frac{ 60\times150 }{ 60 + 150 } = 42.9\ \text{t},\qquad E = \tfrac12(42.9\times10^3)(2.25)^2 = 108\ \text{kJ}
+pusher-energy-expr: ok (1 combos)
+leg-force: 544/693  [scaled(1e-3)] solution  e.g. ( 20 * 10 ^ 3 ) ( 5.00 + 9.807 )  =  296   [from shown: 296140]
+        raw: F = m(a+g) = (20\times10^3)(5.00 + 9.807) = 296\ \text{kN}
+leg-force: 149/693  [scaled(1e-3)+off] solution  e.g. ( 20 * 10 ^ 3 ) ( 6.67 + 9.807 )  =  329   [from shown: 329540]
+        raw: F = m(a+g) = (20\times10^3)(6.67 + 9.807) = 329\ \text{kN}
+leg-stroke: ok (88 combos)
+grid-fin-moment: 2757/15000 sampled  [off] solution  e.g. ( 18 ) ( 2.2 ) ( 0.524 )  =  20.7   [from shown: 20.7504]

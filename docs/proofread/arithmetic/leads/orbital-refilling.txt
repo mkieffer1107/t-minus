@@ -1,0 +1,14 @@
+refilled-ship-dv: 5465/6160  [scaled(1e-3)] solution  e.g. 3579 \ln \frac { 1100 } { 100 }  =  8.58   [from shown: 8582.0672]
+        raw: \Delta v = 3579 \ln\frac{ 1100 }{ 100 } = 8.58\,\text{km/s}
+refilled-ship-dv: 3696/6160  [off] solution  e.g. 365 * 9.807  =  3579   [from shown: 3579.555]
+refilled-ship-dv: 695/6160  [scaled(1e-3)+off] solution  e.g. 3530 \ln \frac { 1100 } { 100 }  =  8.47   [from shown: 8464.5703]
+        raw: \Delta v = 3530 \ln\frac{ 1100 }{ 100 } = 8.47\,\text{km/s}
+tankers-no-losses: 675/675  [off] solution  e.g. 365 * 9.807  =  3579   [from shown: 3579.555]
+tankers-no-losses: 304/675  [off] solution  e.g. e ^ { 4000 / 3579 }  =  3.057   [from shown: 3.057601]
+tankers-no-losses: 285/675  [off] solution  e.g. 190 * ( 2.659 - 1 )  =  315.1   [from shown: 315.21]
+boiloff-ceiling: ok (1 combos)
+tankers-with-boiloff: 109/2016  [off] solution  e.g. \frac { \ln ( 1 - 800 ( 1 - 0.99401 ) / 98.00 ) } { \ln 0.99401 }  =  8.344   [from shown: 8.3445112]
+settling-thrust: 77/324  [off] solution  e.g. 1100 * 10 ^ 3 * 1.82 * 10 ^ { - 5 }  =  20.1   [from shown: 20.02]
+transfer-time: 1133/2288  [off] solution  e.g. 1141 * 0.00785 * 7.25  =  65.0   [from shown: 64.937162]
+campaign-reliability: ok (78 combos)
+depot-or-direct: ok (1 combos)

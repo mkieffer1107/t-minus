@@ -1,0 +1,9 @@
+noise-weather: ok (33 combos)
+array-gain-dsn: ok (4 combos)
+rate-scaling: ok (80 combos)
+doppler-v: 40/400  [off] solution  e.g. \frac { 2.998 * 10 ^ { 8 } * 250 } { 2 * 2.1 * 10 ^ { 9 } }  =  17.84   [from shown: 17.845238]
+delta-dor-error: 48/48  [scaled(1e9)] solution  e.g. \frac { 2.998 * 10 ^ { 8 } * 0.05 * 10 ^ { - 9 } } { 8000 * 10 ^ { 3 } }  =  1.87   [from shown: 1.87375e-9]
+        raw: \delta\theta = \dfrac{c\,\delta\tau}{B} = \dfrac{2.998\times10^{8}\times 0.05\times10^{-9}}{ 8000\times10^{3}} = 1.87\,\text{nrad}
+delta-dor-error: 13/48  [off] solution  e.g. 0.5 * 1.496 * 10 ^ { 11 } * 7.49 * 10 ^ { - 9 }  =  561   [from shown: 560.252]
+light-time: 8/8  [off] solution  e.g. 0.4 * 1.496 * 10 ^ { 11 } / 2.998 * 10 ^ { 8 }  =  199.6   [from shown: 1995997300000000000]
+lander-autonomy: ok (1 combos)

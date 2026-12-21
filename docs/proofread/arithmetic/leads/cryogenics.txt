@@ -1,0 +1,8 @@
+boiloff-rate: ok (60 combos)
+foam-ground-boiloff: ok (456 combos)
+mli-flux: 127/216  [off] solution  e.g. \frac { 0.0152 * 5.67 * 10 ^ { - 8 } * ( 300 ^ 4 - 90 ^ 4 ) } { 5 + 1 }  =  1.16   [from shown: 1.1540598]
+subcool-gain: ok (80 combos)
+chilldown-propellant: ok (20 combos)
+fraction-per-day: ok (189 combos)
+zbo-power: 77/120  [off] solution  e.g. \frac { 20 } { 0.0429 }  =  466.7   [from shown: 466.20047]
+cryo-self: ok (1 combos)

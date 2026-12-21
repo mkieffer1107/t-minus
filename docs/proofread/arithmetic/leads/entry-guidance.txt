@@ -1,0 +1,5 @@
+glide-bank: ok (640 combos)
+lateral-accel: ok (2112 combos)
+why-reverse: ok (1 combos)
+range-constant-drag: ok (1 combos)
+drag-for-range: ok (693 combos)

@@ -1,0 +1,16 @@
+injector-stiffness: ok (154 combos)
+hover-check: 21/21  [scaled(1e3)] solution  e.g. 40 % * 845  =  338000   [from shown: 338]
+        raw: F_{min} = 40\% \times 845\,\text{kN} = 338{,}000\,\text{N}
+hover-check: 8/21  [off] solution  e.g. \frac { 12000 - 12120 } { 1236 }  =  - 0.0979   [from shown: -0.097087379]
+hover-check: 2/21  [off] solution  e.g. \frac { 12000 - 11770 } { 1200 }  =  0.193   [from shown: 0.19166667]
+hover-check: 1/21  [off] solution  e.g. 1320 * 9.807  =  12940   [from shown: 12945.24]
+gimbal-torque: 105/105  [scaled(1e3)] solution  e.g. 40 % * 30  =  12000   [from shown: 12]
+        raw: F = 40\% \times 30\,\text{kN} = 12{,}000\,\text{N}
+gimbal-torque: 41/105  [off] solution  e.g. 209.4 * 3  =  628.3   [from shown: 628.2]
+gimbal-pitch-accel: 114/504  [conv] solution  e.g. 0.0331  =  1.89 °   [from shown: 0.0331]
+        raw: \ddot\theta = \frac{\tau}{I} = \frac{ 314.2 }{ 9500 } = 0.0331\,\text{rad/s}^2 = 1.89\,°/\text{s}^2
+gimbal-pitch-accel: 7/504  [off] solution  e.g. \frac { 942.4 } { 10500 }  =  0.0897   [from shown: 0.089752381]
+gimbal-axial-loss: ok (1 combos)
+differential-equivalent: 426/1330  [off] solution  e.g. \frac { 2 * 0.0175 * 8 } { 0.8 }  =  0.349   [from shown: 0.35]
+ullage-settling-time: 795/8073  [off] solution  e.g. \sqrt { \frac { 2 * 2 } { 0.113 } }  =  5.96   [from shown: 5.9496412]
+landing-engine-demands: ok (1 combos)

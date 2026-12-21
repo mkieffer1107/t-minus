@@ -1,0 +1,12 @@
+velocity-components: ok (645 combos)
+apogee-expression: ok (1 combos)
+coast-range: 82/144  [scaled(1e-3)] solution  e.g. 350.0 * 196.3  =  68.70   [from shown: 68705]
+        raw: x = v_x t = 350.0 \times 196.3 = 68.70\,\text{km}
+coast-range: 62/144  [scaled(1e-3)+off] solution  e.g. 657.8 * 146.3  =  96.26   [from shown: 96236.14]
+        raw: x = v_x t = 657.8 \times 146.3 = 96.26\,\text{km}
+coast-range: 44/144  [off] solution  e.g. \frac { 350.0 + 1223 } { 9.81 }  =  160.4   [from shown: 160.34659]
+falling-orbit: 3/3  [scaled(1e-3)] solution  e.g. \sqrt { 9.81 * 6371 * 10 ^ 3 }  =  7.91   [from shown: 7905.6632]
+        raw: v = \sqrt{gR} = \sqrt{ 9.81\,\text{m/s}^2 \times 6371\times10^3\,\text{m} } = 7.91\,\text{km/s}
+projectile-explain: ok (1 combos)
+earth-rotation: ok (5 combos)
+exhaust-ground-frame: ok (231 combos)

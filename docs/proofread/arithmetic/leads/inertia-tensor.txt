@@ -1,0 +1,8 @@
+l-off-axis: ok (2835 combos)
+cylinder-transverse: ok (10166 combos)
+slenderness-ratio: ok (1 combos)
+principal-moments: ok (1215 combos)
+hopper-wet-dry: 22/112  [conv] solution  e.g. 0.123  =  7.03 °   [from shown: 0.123]
+        raw: \ddot\theta = \frac{\tau}{I} = \frac{ 785.4 }{ 6400 } = 0.123\,\text{rad/s}^2 = 7.03\,°/\text{s}^2
+hopper-wet-dry: 2/112  [off] solution  e.g. \frac { 1885 } { 6400 }  =  0.294   [from shown: 0.29453125]
+mass-properties-budget: ok (1 combos)

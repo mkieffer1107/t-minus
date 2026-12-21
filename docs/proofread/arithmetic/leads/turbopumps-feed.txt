@@ -1,0 +1,11 @@
+pump-head: 60/60  [scaled(1e-5)] solution  e.g. 1  =  10 ^ 5   [from shown: 100000]
+        raw: 1\,\text{bar} = 10^5\,\text{Pa}
+pump-head: 1/60  [off] solution  e.g. \frac { 450 * 10 ^ 5 } { 810 * 9.807 }  =  5670   [from shown: 5664.8879]
+pump-stages: ok (73 combos)
+npsh-available: 3960/15000 sampled  [off] solution  e.g. \frac { 11.1 * 10 ^ 5 } { 1141 * 9.807 }  =  98.9   [from shown: 99.197599]
+min-ullage: 284/1680  [off] solution  e.g. 1.57 + 1.0 + 0.2 - 0.154  =  2.61   [from shown: 2.616]
+pressurant-mass: 32/2475  [off] solution  e.g. \frac { 2.5 * 10 ^ 5 * 150 * 4 * 10 ^ { - 3 } } { 8.314 * 425 }  =  42.4   [from shown: 42.451428]
+why-pressurize: ok (1 combos)
+injector-stiffness: ok (1 combos)
+tangential-mode: 309/4860  [off] solution  e.g. \frac { 1.841 * 1359 } { \pi * 0.3 }  =  2660   [from shown: 2654.6185]
+tangential-mode: 165/4860  [off] solution  e.g. \sqrt { \frac { 1.15 * 8.314 * 3250 } { 20 * 10 ^ { - 3 } } }  =  1247   [from shown: 1246.4665]

@@ -1,0 +1,7 @@
+overshoot-from-zeta: ok (15 combos)
+zeta-from-overshoot: ok (8 combos)
+spec-to-omega: 2/44  [off] solution  e.g. \frac { 4 } { 0.517 * 2.5 }  =  3.10   [from shown: 3.0947776]
+steady-amplitude: 6853/15000 sampled  [off] solution  e.g. 1.463 * 10.41  =  15.22   [from shown: 15.22983]
+gain-expression: ok (1 combos)
+peak-gain-to-zeta: ok (28 combos)
+pogo-detune: ok (1 combos)

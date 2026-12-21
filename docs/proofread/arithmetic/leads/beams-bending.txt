@@ -1,0 +1,16 @@
+cantilever-moment: ok (319 combos)
+ss-moment: ok (756 combos)
+rect-stress: 539/539  [scaled(1e-6)] hint1  e.g. 1  =  10 ^ 6   [from shown: 1000000]
+        raw: 1\,\text{kN·m} = 10^6\,\text{N·mm}
+rect-stress: 98/539  [off] solution  e.g. \frac { 2 * 10 ^ 6 * 90.0 / 2 } { 1823000 }  =  49.38   [from shown: 49.369172]
+rect-stress: 34/539  [off] solution  e.g. \frac { 2 * 10 ^ 6 * 140 / 2 } { 1.143 * 10 ^ { 7 } }  =  12.24   [from shown: 12.248469]
+tube-moment-of-area: ok (1 combos)
+tube-stress: ok (420 combos)
+tip-deflection: 1972/6126  [off] solution  e.g. \frac { 0.5 * 1000 * ( 1 * 1000 ) ^ 3 } { 3 * 3.519 * 10 ^ { 10 } }  =  4.737   [from shown: 4.736194]
+tip-deflection: 1265/6126  [off] solution  e.g. 70000 * 804200  =  5.630 * 10 ^ { 10 }   [from shown: 56294000000]
+tip-deflection: 500/6126  [off] solution  e.g. 70000 * 1.031 * 10 ^ { 7 }  =  7.214 * 10 ^ { 11 }   [from shown: 721700000000]
+wind-base-stress: 4911/6237  [scaled(1e-6)] solution  e.g. \frac { 225000 } { \pi * 1.5 ^ 2 * 4 * 10 ^ { - 3 } }  =  7.958   [from shown: 7957747.2]
+        raw: \sigma_{max} = \frac{M}{\pi r^2 t} = \frac{ 225{,}000 }{ \pi \times 1.5^2 \times 4\times10^{-3} } = 7.958\,\text{MPa}
+wind-base-stress: 1326/6237  [scaled(1e-6)+off] solution  e.g. \frac { 306300 } { \pi * 1.5 ^ 2 * 4.5 * 10 ^ { - 3 } }  =  9.628   [from shown: 9629463.5]
+        raw: \sigma_{max} = \frac{M}{\pi r^2 t} = \frac{ 306{,}300 }{ \pi \times 1.5^2 \times 4.5\times10^{-3} } = 9.628\,\text{MPa}
+fatter-or-thicker: ok (1 combos)

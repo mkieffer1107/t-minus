@@ -1,0 +1,8 @@
+hamming-distance-t: ok (5 combos)
+hamming-locate: ok (128 combos)
+hamming-encode: ok (16 combos)
+hamming-family-rate: ok (6 combos)
+coding-gain-power: ok (4 combos)
+coded-symbol-snr: ok (15 combos)
+arq-delay: 6/6  [off] solution  e.g. 0.5 * 1.496 * 10 ^ { 11 } / 2.998 * 10 ^ { 8 }  =  249.5   [from shown: 2494996700000000000]
+arq-or-fec: ok (1 combos)

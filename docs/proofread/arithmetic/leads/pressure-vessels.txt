@@ -1,0 +1,15 @@
+hoop-stress: 5001/5001  [scaled(1e-5)] hint1  e.g. 1  =  10 ^ 5   [from shown: 100000]
+        raw: 1\,\text{bar} = 10^5\,\text{Pa}
+hoop-stress: 5001/5001  [scaled(1e-6)] solution  e.g. \frac { 1 * 10 ^ 5 * 0.5 } { 2 * 10 ^ { - 3 } }  =  25.00   [from shown: 25000000]
+        raw: \sigma_{hoop} = \frac{p\,r}{t} = \frac{ 1\times10^5\,\text{Pa} \times 0.5\,\text{m} }{ 2\times10^{-3}\,\text{m} } = 25.00\,\text{MPa}
+wall-thickness: 2470/2496  [scaled(1e3)] solution  e.g. \frac { 2 * 10 ^ 5 * 0.5 } { 421.4 * 10 ^ 6 }  =  0.237   [from shown: 0.00023730422]
+        raw: t = \frac{p\,r}{\sigma_{allow}} = \frac{ 2\times10^5 \times 0.5 }{ 421.4\times10^6 }\,\text{m} = 0.237\,\text{mm}
+wall-thickness: 26/2496  [scaled(1e3)+off] solution  e.g. \frac { 2 * 10 ^ 5 * 1.2 } { 421.4 * 10 ^ 6 }  =  0.569   [from shown: 0.00056953014]
+        raw: t = \frac{p\,r}{\sigma_{allow}} = \frac{ 2\times10^5 \times 1.2 }{ 421.4\times10^6 }\,\text{m} = 0.569\,\text{mm}
+burst-pressure: 585/585  [scaled(1e-5)] solution  e.g. 11.80 * 10 ^ { 5 }  =  11.80   [from shown: 1180000]
+        raw: p_{burst} = \frac{\sigma_u\,t}{r} = \frac{ 590\times10^6 \times 2\times10^{-3} }{ 1 } = 11.80\times10^{5}\,\text{Pa} = 11.80\,\text{bar}
+tank-mass-expr: ok (1 combos)
+sphere-tank-mass: ok (1740 combos)
+pressure-fed-penalty: ok (1 combos)
+pressure-fed-dv-loss: 1470/1470  [scaled(1e-3)] solution  e.g. \frac { 2 * 3 * 10 ^ 5 * 10 * 2700 } { 421 * 10 ^ 6 }  =  0.0385   [from shown: 38.47981]
+        raw: m_{t,3} = \frac{2 \times 3\times10^5 \times 10 \times 2700}{421\times10^6}\,\text{kg} = 0.0385\,\text{t}\qquad m_{t,p} = 0.192\,\text{t}

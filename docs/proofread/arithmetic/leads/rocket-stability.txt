@@ -1,0 +1,15 @@
+static-margin: ok (2704 combos)
+restoring-moment: ok (1 combos)
+cp-weighted: ok (864 combos)
+ballast: ok (63 combos)
+gimbal-angle: 4577/14147 sampled  [conv] solution  e.g. 0.0114  =  0.655 °   [from shown: 0.0114]
+        raw: \delta = \frac{M_{aero}}{F\,\ell} = \frac{ 1.189\times10^6 }{ 4\times10^6 \times 26 } = 0.0114\,\text{rad} = 0.655^\circ
+gimbal-angle: 349/14147 sampled  [off] solution  e.g. \frac { 1.133 * 10 ^ 6 } { 7.5 * 10 ^ 6 * 28 }  =  0.00539   [from shown: 0.0053952381]
+gimbal-angle: 162/14147 sampled  [conv] solution  e.g. 7.39 * 10 ^ { - 4 }  =  0.0424 °   [from shown: 0.000739]
+        raw: \delta = \frac{M_{aero}}{F\,\ell} = \frac{ 0.1405\times10^6 }{ 5\times10^6 \times 38 } = 7.39 \times 10^{-4}\,\text{rad} = 0.0424^\circ
+gimbal-angle: 124/14147 sampled  [off] solution  e.g. \frac { 0.2060 * 10 ^ 6 } { 7 * 10 ^ 6 * 36 }  =  8.18 * 10 ^ { - 4 }   [from shown: 0.00081746032]
+divergence-time: 821/9639  [off] solution  e.g. \sqrt { \frac { 1.15 * 10 ^ { 7 } } { 0.8 * 10 ^ 8 } }  =  0.378   [from shown: 0.37914377]
+divergence-time: 612/9639  [off] solution  e.g. 2 * 15000 * 10.52 * 8  =  2530000   [from shown: 2524800]
+divergence-time: 502/9639  [off] solution  e.g. \sqrt { \frac { 1260000 } { 0.8 * 10 ^ 8 } }  =  0.126   [from shown: 0.125499]
+divergence-time: 17/9639  [off] solution  e.g. 2 * 29000 * 21.24 * 11  =  1.35 * 10 ^ { 7 }   [from shown: 13551120]
+fins-self: ok (1 combos)

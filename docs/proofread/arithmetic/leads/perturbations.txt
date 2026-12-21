@@ -1,0 +1,11 @@
+rank-perturbations: ok (1 combos)
+nodal-rate: ok (2318 combos)
+apsidal-molniya: 28/42  [conv] solution  e.g. 3.544 * 10 ^ { - 8 }  =  0.175 °   [from shown: 3.544e-8]
+        raw: \dot\omega = \tfrac34 J_2\left(\frac{R}{p}\right)^2 n\,(4 - 5\sin^2 i) = 3.544 \times 10^{-8}\,\text{rad/s} = 0.175°/\text{day}
+apsidal-molniya: 14/42  [conv] solution  e.g. - 9.809 * 10 ^ { - 9 }  =  - 0.0486 °   [from shown: -9.809e-9]
+        raw: \dot\omega = \tfrac34 J_2\left(\frac{R}{p}\right)^2 n\,(4 - 5\sin^2 i) = -9.809 \times 10^{-9}\,\text{rad/s} = -0.0486°/\text{day}
+sso-inclination: 16/32  [off] solution  e.g. 2 \pi / ( 365.2 * 86400 )  =  1.9911 * 10 ^ { - 7 }   [from shown: 1.9912939e-7]
+sso-inclination: 12/32  [off] solution  e.g. - \frac { 1.9911 * 10 ^ { - 7 } } { 1.5 * 0.001083 * 0.9260 * 1.1700 * 10 ^ { - 3 } }  =  - 0.1132   [from shown: -0.11312967]
+decay-formula: ok (1 combos)
+decay-per-day: ok (84 combos)
+reboost-budget: 160/630  [off] solution  e.g. \frac { 3.0 * 10 ^ { - 12 } * 7669 ^ 2 } { 2 * 90 }  =  9.801 * 10 ^ { - 7 }   [from shown: 9.8022602e-7]

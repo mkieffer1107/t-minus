@@ -1,0 +1,7 @@
+accel-drift: ok (240 combos)
+propagate-covariance: ok (7293 combos)
+velocity-correction: 2004/12774 sampled  [off] solution  e.g. 0.242 * ( 1.2 )  =  0.291   [from shown: 0.2904]
+velocity-correction: 1944/12774 sampled  [off] solution  e.g. 0.145 * ( - 2.8 )  =  - 0.407   [from shown: -0.406]
+gain-altitude: ok (1416 combos)
+baro-jacobian: ok (17 combos)
+overconfident-filter: ok (1 combos)

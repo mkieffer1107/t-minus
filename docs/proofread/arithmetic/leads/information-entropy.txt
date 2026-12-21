@@ -1,0 +1,8 @@
+self-information: ok (6 combos)
+bits-to-select: ok (1 combos)
+binary-entropy: ok (6 combos)
+entropy-four-symbols: 2/5  [off] solution  e.g. 0.442 + 0.464 + 0.332 + 0.332  =  1.571   [from shown: 1.57]
+code-average-length: ok (5 combos)
+entropy-explain: ok (1 combos)
+block-coding: ok (6 combos)
+telemetry-entropy: 36/190  [off] solution  e.g. 20 * 0.4474  =  8.949   [from shown: 8.948]

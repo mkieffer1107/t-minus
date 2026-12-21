@@ -1,0 +1,15 @@
+wall-temperature: 6/290  [off] solution  e.g. ( \frac { 100 * 10 ^ 3 } { 0.8 * 5.67 * 10 ^ { - 8 } } ) ^ { 1 / 4 }  =  1218   [from shown: 1218.5174]
+wall-temperature-expr: ok (1 combos)
+flux-for-limit: 9/18  [scaled(1e-3)] solution  e.g. 0.7 * 5.67 * 10 ^ { - 8 } * 1500 ^ 4  =  200.9   [from shown: 200930.63]
+        raw: q = \varepsilon\sigma T^4 = 0.7 \times 5.67\times10^{-8} \times 1500^4 = 200.9\,\text{kW/m}^2
+flux-for-limit: 9/18  [scaled(1e-3)+off] solution  e.g. 0.8 * 5.67 * 10 ^ { - 8 } * 1500 ^ 4  =  229.7   [from shown: 229635]
+        raw: q = \varepsilon\sigma T^4 = 0.8 \times 5.67\times10^{-8} \times 1500^4 = 229.7\,\text{kW/m}^2
+flux-scaling: ok (28 combos)
+ablator-thickness: 55/405  [off] solution  e.g. 3.33 / 500  =  6.67 * 10 ^ { - 3 }   [from shown: 0.00666]
+ablator-mass: 2106/2106  [scaled(1e-6)] solution  e.g. \frac 12 * 200 * 10 ^ 3 * 60  =  6.00   [from shown: 6000000]
+        raw: Q'' = \tfrac12 q_p t = \tfrac12 \times 200\times10^3 \times 60 = 6.00\,\text{MJ/m}^2
+heat-soak-depth: 182/198  [scaled(1e3)] solution  e.g. \sqrt { 3.47 * 10 ^ { - 7 } * 300 }  =  10.2   [from shown: 0.010202941]
+        raw: \delta \approx \sqrt{\kappa t} = \sqrt{ 3.47 \times 10^{-7} \times 300 } = 10.2\,\text{mm}
+heat-soak-depth: 16/198  [scaled(1e3)+off] solution  e.g. \sqrt { 3.47 * 10 ^ { - 7 } * 2000 }  =  26.4   [from shown: 0.02634388]
+        raw: \delta \approx \sqrt{\kappa t} = \sqrt{ 3.47 \times 10^{-7} \times 2000 } = 26.4\,\text{mm}
+tps-self: ok (1 combos)

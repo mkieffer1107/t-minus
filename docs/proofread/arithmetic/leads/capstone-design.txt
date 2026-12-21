@@ -1,0 +1,14 @@
+design-dv: ok (110 combos)
+structural-slope: ok (54 combos)
+stage-propellant: 10581/15000 sampled  [off] solution  e.g. \frac { ( 4.985 - 1 ) ( 30 + 2 ) } { 0.861 }  =  148.2   [from shown: 148.10685]
+stage-propellant: 10210/15000 sampled  [off] solution  e.g. e ^ { 5750 / 3579 }  =  4.985   [from shown: 4.9858007]
+stage-propellant: 4188/15000 sampled  [off] solution  e.g. 365 * 9.807  =  3579   [from shown: 3579.555]
+stage-propellant: 101/15000 sampled  [off] solution  e.g. 1 - 0.035 * ( 4.043 - 1 )  =  0.894   [from shown: 0.893495]
+closure-limit: 291/304  [scaled(1e-3)] solution  e.g. 2942 * \ln ( 1 + \frac { 1 } { 0.03 } )  =  10.4   [from shown: 10403.255]
+        raw: \Delta v_\text{max} = v_e \ln\!\left(1 + \frac{1}{a}\right) = 2942 \times \ln\!\left(1 + \frac{1}{ 0.03 }\right) = 10.4\,\text{km/s}
+closure-limit: 13/304  [scaled(1e-3)+off] solution  e.g. 3040 * \ln ( 1 + \frac { 1 } { 0.03 } )  =  10.8   [from shown: 10749.795]
+        raw: \Delta v_\text{max} = v_e \ln\!\left(1 + \frac{1}{a}\right) = 3040 \times \ln\!\left(1 + \frac{1}{ 0.03 }\right) = 10.8\,\text{km/s}
+liftoff-engines: 244/1549  [off] solution  e.g. \frac { 1.4 * 150 * 10 ^ 3 * 9.807 } { 400 * 10 ^ 3 }  =  5.148   [from shown: 5.148675]
+tvc-rod: ok (1 combos)
+tvc-authority-number: 108/4131  [off] solution  e.g. \frac { 6 * 1.25 * 9.807 } { 100 }  =  0.735   [from shown: 0.735525]
+design-review: ok (1 combos)

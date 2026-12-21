@@ -1,0 +1,21 @@
+mean-anomaly-after: 233/756  [conv] solution  e.g. 0.9518  =  54.54 °   [from shown: 0.9518]
+        raw: M = n\,t = 8.349 \times 10^{-4} \times 19 \times 60 = 0.9518\,\text{rad} = 54.54°
+mean-anomaly-after: 202/756  [off] solution  e.g. 7.519 * 10 ^ { - 4 } * 56 * 60  =  2.527   [from shown: 2.526384]
+newton-one-step: 133/377  [off] solution  e.g. - 0.1 \sin ( 0.3491 )  =  - 0.03420   [from shown: -0.034205223]
+newton-one-step: 91/377  [off] solution  e.g. 0.6109 - \frac { - 0.05736 } { 0.9181 }  =  0.6733   [from shown: 0.67337685]
+newton-one-step: 76/377  [off] solution  e.g. 1 - 0.15 \cos ( 1.134 )  =  0.9366   [from shown: 0.93654419]
+position-at-time: ok (7776 combos)
+time-to-anomaly: 11443/11498 sampled  [conv] solution  e.g. 1651  =  27.5   [from shown: 1651]
+        raw: t = \frac{M}{n} = 1651\,\text{s} = 27.5\,\text{min}
+time-to-anomaly: 3687/11498 sampled  [off] solution  e.g. 1.213 - 0.1 \sin ( 1.213 )  =  1.120   [from shown: 1.1193329]
+time-to-anomaly: 33/11498 sampled  [scaled(1e-2)+off] solution  e.g. 11990  =  200   [from shown: 11990]
+        raw: t = \frac{M}{n} = 11{,}990\,\text{s} = 200\,\text{min}
+time-to-anomaly: 22/11498 sampled  [scaled(1e-2)] solution  e.g. 6018  =  100   [from shown: 6018]
+        raw: t = \frac{M}{n} = 6018\,\text{s} = 100\,\text{min}
+transfer-time-between: 14892/14914 sampled  [off] solution  e.g. \frac { 1.122 - 0.5204 } { 5.624 * 10 ^ { - 4 } }  =  17.8   [from shown: 1069.7013]
+transfer-time-between: 20/14914 sampled  [scaled(1e-2)] solution  e.g. \frac { 1.523 - 0.1562 } { 2.270 * 10 ^ { - 4 } }  =  100   [from shown: 6021.1454]
+        raw: t = \frac{M_2 - M_1}{n} = \frac{ 1.523 - 0.1562 }{ 2.270 \times 10^{-4} } = 100\,\text{min}
+transfer-time-between: 2/14914 sampled  [scaled(1e-2)+off] solution  e.g. \frac { 2.741 - 0.1633 } { 1.432 * 10 ^ { - 4 } }  =  300   [from shown: 18000.698]
+        raw: t = \frac{M_2 - M_1}{n} = \frac{ 2.741 - 0.1633 }{ 1.432 \times 10^{-4} } = 300\,\text{min}
+dwell-fraction: ok (1 combos)
+why-linger: ok (1 combos)

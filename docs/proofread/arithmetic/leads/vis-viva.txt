@@ -1,0 +1,11 @@
+speed-at-radius: ok (972 combos)
+speed-up-or-slow-down: ok (1 combos)
+period-from-altitudes: 1091/1092  [conv] solution  e.g. 6362  =  1.77   [from shown: 6362]
+        raw: T = 2\pi\sqrt{\frac{a^3}{\mu}} = 2\pi\sqrt{\frac{ 7421^3}{ 398{,}600 }} = 6362\,\text{s} = 1.77\,\text{h}
+period-from-altitudes: 1/1092  [scaled(1e-3)+off] solution  e.g. 20000  =  5.56   [from shown: 20000]
+        raw: T = 2\pi\sqrt{\frac{a^3}{\mu}} = 2\pi\sqrt{\frac{ 3677^3}{ 4905 }} = 20{,}000\,\text{s} = 5.56\,\text{h}
+stationary-orbit: ok (2 combos)
+apogee-from-period: ok (299 combos)
+departure-burn: 94/363  [off] solution  e.g. \sqrt { 11.01 ^ 2 + 3.3 ^ 2 }  =  11.50   [from shown: 11.493916]
+departure-burn: 47/363  [off] solution  e.g. 11.29 - 7.788  =  3.51   [from shown: 3.502]
+flyby-eccentricity: ok (330 combos)

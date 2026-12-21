@@ -1,0 +1,22 @@
+charge-from-cv: ok (154 combos)
+current-from-ramp: 519/550  [scaled(1e3)] solution  e.g. 10 * 10 ^ { - 6 } * 0.400 * 10 ^ { 3 }  =  4.00   [from shown: 0.004]
+        raw: i = C\,\frac{dv}{dt} = 10\times10^{-6}\,\text{F} \times 0.400\times10^{3}\,\text{V/s} = 4.00\,\text{mA}
+current-from-ramp: 31/550  [scaled(1e3)+off] solution  e.g. 22 * 10 ^ { - 6 } * 0.0444 * 10 ^ { 3 }  =  0.978   [from shown: 0.0009768]
+        raw: i = C\,\frac{dv}{dt} = 22\times10^{-6}\,\text{F} \times 0.0444\times10^{3}\,\text{V/s} = 0.978\,\text{mA}
+vc-after-t: 1867/15000 sampled  [off] solution  e.g. 7.5 * 0.503  =  3.78   [from shown: 3.7725]
+time-to-threshold: 18/224  [off] solution  e.g. 10.3 * \ln \frac { 1 } { 1 - 0.5 }  =  7.17   [from shown: 7.139416]
+discharge-expression: ok (1 combos)
+stored-energy: 84/84  [scaled(1e3)] solution  e.g. \frac 12 * 470 * 10 ^ { - 6 } * ( 5 ) ^ 2  =  5.88   [from shown: 0.005875]
+        raw: E = \tfrac12 C V^2 = \tfrac12 \times 470\times10^{-6}\,\text{F} \times (5\,\text{V})^2 = 5.88\,\text{mJ}
+holdup-capacitance: 624/624  [scaled(1e3)] solution  e.g. 5.0 / 50  =  100.0   [from shown: 0.1]
+        raw: R_L = 5.0\,\text{V} / 50\,\text{mA} = 100.0\,\Omega
+holdup-capacitance: 606/624  [scaled(1e6)] solution  e.g. \frac { 5 * 10 ^ { - 3 } } { 100.0 * \ln ( 5 / 4.5 ) }  =  475   [from shown: 0.00047456108]
+        raw: C = \frac{t_h}{R_L \ln(V_0/V_{min})} = \frac{ 5\times10^{-3}\,\text{s} }{ 100.0\,\Omega \times \ln(5/4.5) } = \frac{ 5\times10^{-3}\,\text{s} }{ 100.0\,\Omega \times 0.105 } = 475\,\mu\text{F}
+holdup-capacitance: 416/624  [expr] solution  e.g. \frac { 5 * 10 ^ { - 3 } } { 100.0 * \ln ( 5 / 4.5 ) }  =  \frac { 5 * 10 ^ { - 3 } } { 100.0 * 0.105 }   [from shown: 0.00047456108]
+holdup-capacitance: 347/624  [scaled(1e6)+off] solution  e.g. \frac { 5 * 10 ^ { - 3 } } { 100.0 * 0.105 }  =  475   [from shown: 0.00047619048]
+        raw: C = \frac{t_h}{R_L \ln(V_0/V_{min})} = \frac{ 5\times10^{-3}\,\text{s} }{ 100.0\,\Omega \times \ln(5/4.5) } = \frac{ 5\times10^{-3}\,\text{s} }{ 100.0\,\Omega \times 0.105 } = 475\,\mu\text{F}
+holdup-capacitance: 277/624  [scaled(1e6)] solution  e.g. \frac { 20 * 10 ^ { - 3 } } { 100.0 * 0.105 }  =  1900   [from shown: 0.0019047619]
+        raw: C = \frac{t_h}{R_L \ln(V_0/V_{min})} = \frac{ 20\times10^{-3}\,\text{s} }{ 100.0\,\Omega \times \ln(5/4.5) } = \frac{ 20\times10^{-3}\,\text{s} }{ 100.0\,\Omega \times 0.105 } = 1900\,\mu\text{F}
+holdup-capacitance: 18/624  [scaled(1e6)+off] solution  e.g. \frac { 40 * 10 ^ { - 3 } } { 71.43 * \ln ( 5 / 4.5 ) }  =  5320   [from shown: 0.0053149778]
+        raw: C = \frac{t_h}{R_L \ln(V_0/V_{min})} = \frac{ 40\times10^{-3}\,\text{s} }{ 71.43\,\Omega \times \ln(5/4.5) } = \frac{ 40\times10^{-3}\,\text{s} }{ 71.43\,\Omega \times 0.105 } = 5320\,\mu\text{F}
+decoupling-why: ok (1 combos)

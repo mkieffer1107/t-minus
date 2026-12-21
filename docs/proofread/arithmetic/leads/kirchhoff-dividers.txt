@@ -1,0 +1,11 @@
+kvl-find: ok (196 combos)
+parallel-pair: ok (1 combos)
+network-req: 357/375  [scaled(1e3)] solution  e.g. \frac { 5 } { 600.0 }  =  8.33   [from shown: 0.0083333333]
+        raw: I = \frac{V}{R_{\text{eq}}} = \frac{ 5\,\text{V} }{ 600.0\,\Omega } = 8.33\,\text{mA}
+network-req: 18/375  [scaled(1e3)+off] solution  e.g. \frac { 5 } { 1009 }  =  4.95   [from shown: 0.0049554014]
+        raw: I = \frac{V}{R_{\text{eq}}} = \frac{ 5\,\text{V} }{ 1009\,\Omega } = 4.95\,\text{mA}
+thermistor-divider: ok (348 combos)
+monitor-design: ok (48 combos)
+loaded-output: 4/192  [off] solution  e.g. 9 * \frac { 1803 } { 10000 + 1803 }  =  1.38   [from shown: 1.37482]
+adc-loading-error: ok (40 combos)
+divider-not-supply: ok (1 combos)

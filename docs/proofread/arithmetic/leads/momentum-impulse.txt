@@ -1,0 +1,7 @@
+constant-impulse: ok (7524 combos)
+thrust-curve: ok (81 combos)
+separation-speed: ok (2288 combos)
+push-on-exhaust: ok (1 combos)
+three-throws: ok (312 combos)
+one-big-throw: ok (11 combos)
+tether-meeting: ok (2976 combos)

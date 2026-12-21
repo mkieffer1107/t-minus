@@ -1,0 +1,9 @@
+noise-power: ok (6 combos)
+shannon-capacity: 1/80  [off] solution  e.g. 36 * \log _ 2 ( 1.585 + 1 )  =  49.32   [from shown: 49.325914]
+required-snr: ok (16 combos)
+regime-fraction: ok (45 combos)
+capacity-meaning: ok (1 combos)
+ultimate-ceiling: 80/80  [off] solution  e.g. - 195 - ( - 216.8 )  =  21.84   [from shown: 21.8]
+ebn0-from-cn0: 1/6  [expr] solution  e.g. 55 - 10 \log _ { 10 } ( 250000 )  =  55 - 54.0   [from shown: 1.0205999]
+ebn0-from-cn0: 1/6  [off] solution  e.g. 55 - 54.0  =  1.02   [from shown: 1]
+shannon-min-ebn0: ok (7 combos)

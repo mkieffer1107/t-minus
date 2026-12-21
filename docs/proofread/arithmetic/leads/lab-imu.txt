@@ -1,0 +1,6 @@
+counts-to-units: ok (2404 combos)
+predict-counts-at-tilt: ok (15 combos)
+flip-calibration: ok (3721 combos)
+predict-accel-noise: 3/5  [off] solution  e.g. 5.43 * 10 ^ { - 3 } * 16384  =  88.9   [from shown: 88.96512]
+drift-time: 84/207  [off] solution  e.g. \frac { 20 ° } { 0.534 ° }  =  37.4   [from shown: 37.453184]
+two-estimates: ok (1 combos)

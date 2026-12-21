@@ -1,0 +1,8 @@
+mach-angle: ok (7 combos)
+shock-pressure: 27/1288  [off] solution  e.g. 2.458 * 6  =  14.8   [from shown: 14.748]
+shock-mach: ok (39 combos)
+shock-temperature: 9/99  [off] solution  e.g. 280 * \frac { 4.500 } { 2.667 }  =  473   [from shown: 472.44094]
+density-ratio-expression: ok (1 combos)
+oblique-pressure: ok (78 combos)
+newtonian-nose: 52/864  [off] solution  e.g. 0.06031 * 12 * 1.131  =  0.818   [from shown: 0.81852732]
+nose-self: ok (1 combos)

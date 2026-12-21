@@ -1,0 +1,9 @@
+on-resistance-square-law: 132/132  [scaled(1e3)] solution  e.g. \frac { 1 } { 2 * ( 3.3 - 1 ) }  =  217   [from shown: 0.2173913]
+        raw: R_{on} = \frac{1}{k(V_{GS} - V_{th})} = \frac{1}{ 2 \times (3.3 - 1) } = 217\,\text{m}\Omega
+pulldown-turnoff: ok (216 combos)
+gate-safety: ok (1 combos)
+conduction-loss: ok (80 combos)
+switching-loss: 162/162  [scaled(1e-3)] solution  e.g. \frac 12 * 12 * 1 * ( 2 * 50 ) * 1  =  0.600   [from shown: 600]
+        raw: P_\text{sw} \approx \tfrac12 \times 12 \times 1 \times (2 \times 50\,\text{ns}) \times 1\,\text{kHz} = 0.600\,\text{mW}
+pwm-average-current: ok (765 combos)
+pwm-ripple: ok (224 combos)

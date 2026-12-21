@@ -1,0 +1,10 @@
+eigen-trace-det: ok (4614 combos)
+eigenvector-slope: 236/1441  [off] solution  e.g. \frac { 1.414 - ( 0 ) } { 2 }  =  0.7071   [from shown: 0.707]
+eigenvector-slope: 13/1441  [off] solution  e.g. \frac { 1.414 - ( 2 ) } { 1 }  =  - 0.5858   [from shown: -0.586]
+eigenvector-slope: 8/1441  [off] solution  e.g. \frac { 1.372 - ( - 2 ) } { 4 }  =  0.8431   [from shown: 0.843]
+char-poly: ok (1 combos)
+matrix-power: ok (24 combos)
+slowest-mode: ok (18 combos)
+oscillation-frequency: ok (448 combos)
+complex-eigen-meaning: ok (1 combos)
+principal-moment: ok (572 combos)

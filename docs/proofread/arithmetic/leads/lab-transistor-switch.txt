@@ -1,0 +1,8 @@
+lab-led-current: 6/6  [scaled(1e3)] solution  e.g. \frac { 5 - 1.9 - 0.1 } { 220 }  =  13.6   [from shown: 0.013636364]
+        raw: I_C = \frac{5 - 1.9 - 0.1}{ 220 } = 13.6\,\text{mA}
+lab-beta-from-readings: 1638/1638  [scaled(1e3)] solution  e.g. 0.42 / 330  =  1.27   [from shown: 0.0012727273]
+        raw: I_C = 0.42\,\text{V} / 330\,\Omega = 1.27\,\text{mA}
+lab-vds-prediction: 64/64  [scaled(1e-3)] solution  e.g. 5 * 25  =  0.125   [from shown: 125]
+        raw: V_{DS} = I R_{DS(on)} = 5\,\text{mA} \times 25\,\text{m}\Omega = 0.125\,\text{mV}
+lab-duty-for-current: ok (303 combos)
+lab-diagnose: ok (1 combos)

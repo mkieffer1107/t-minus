@@ -1,0 +1,8 @@
+gyroscopic-acceleration: ok (15000 sampled of 2161971)
+intermediate-growth: 491/14641  [off] solution  e.g. 1.047 * \sqrt { \frac { ( 50 - 20 ) ( 92 - 50 ) } { 20 * 92 } }  =  0.867   [from shown: 0.86640918]
+major-axis-wobble: ok (14641 combos)
+flat-spin-energy: ok (272 combos)
+explorer-1: ok (1 combos)
+spin-drift-days: 1110/5610  [off] solution  e.g. 200 * 2.094  =  418.9   [from shown: 418.8]
+spin-drift-days: 75/5610  [off] solution  e.g. \frac { 10 * 10 ^ { - 6 } } { 209.4 }  =  4.77 * 10 ^ { - 8 }   [from shown: 4.7755492e-8]
+nutation-body-rate: ok (1 combos)

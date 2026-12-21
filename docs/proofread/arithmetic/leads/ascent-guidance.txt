@@ -1,0 +1,13 @@
+why-two-modes: ok (1 combos)
+pitch-midway: ok (3993 combos)
+time-to-go: 3941/15000 sampled  [off] solution  e.g. 105000 / 229.9  =  456.8   [from shown: 456.72031]
+time-to-go: 3419/15000 sampled  [off] solution  e.g. 267.9 * ( 1 - e ^ { - 4000 / 3500 } )  =  182.4   [from shown: 182.46493]
+insertion-burn-time: 9409/15000 sampled  [off] solution  e.g. \frac { 45000 } { 287.4 } ( 1 - e ^ { - 2027 / 3413 } )  =  70.11   [from shown: 70.120068]
+engine-out-tgo: ok (15000 sampled of 48510)
+speed-error-far-side: 220/220  [scaled(1e3)] solution  e.g. 6371 + 180  =  6551000   [from shown: 6551]
+        raw: r = 6{,}371\,\text{km} + 180\,\text{km} = 6{,}551{,}000\,\text{m}
+speed-error-far-side: 214/220  [scaled(1e-3)] solution  e.g. \frac { 4 * 6551000 * 0.5 } { 7800 }  =  1.68   [from shown: 1679.7436]
+        raw: \delta r_{\text{far}} \approx \frac{4\,r\,\delta v}{v} = \frac{4 \times 6{,}551{,}000\,\text{m} \times 0.5\,\text{m/s}}{ 7800\,\text{m/s} } = 1.68\,\text{km}
+speed-error-far-side: 6/220  [scaled(1e-3)+off] solution  e.g. \frac { 4 * 6591000 * 0.5 } { 7777 }  =  1.70   [from shown: 1694.9981]
+        raw: \delta r_{\text{far}} \approx \frac{4\,r\,\delta v}{v} = \frac{4 \times 6{,}591{,}000\,\text{m} \times 0.5\,\text{m/s}}{ 7777\,\text{m/s} } = 1.70\,\text{km}
+gamma-error: ok (255 combos)

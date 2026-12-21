@@ -1,0 +1,12 @@
+stage2-dv: 6/41  [off] solution  e.g. 3413 * \ln ( 11.24 )  =  8257   [from shown: 8257.6813]
+stage1-dv: 88/319  [off] solution  e.g. 2864 * \ln \frac { 558.1 } { 147.1 }  =  3818   [from shown: 3818.9307]
+stage1-dv: 37/319  [off] solution  e.g. 294 * 9.807 * \ln \frac { 558.1 } { 147.1 }  =  3844   [from shown: 3844.6098]
+payload-from-ratio: ok (1 combos)
+burn-time: ok (12947 sampled of 41040)
+meco-interstage-load: 31/39  [scaled(1e-3)] solution  e.g. 117 * 57.7  =  6.75   [from shown: 6750.9]
+        raw: N = 117\,\text{t} \times 57.7\,\text{m/s}^2 = 6.75\,\text{MN}
+meco-interstage-load: 8/39  [scaled(1e-3)+off] solution  e.g. 116.5 * 57.9  =  6.74   [from shown: 6745.35]
+        raw: N = 116.5\,\text{t} \times 57.9\,\text{m/s}^2 = 6.74\,\text{MN}
+forward-recovery-cost: 6/9  [off] solution  e.g. e ^ { ( 5501 + 179 ) / 3413 }  =  5.281   [from shown: 5.2815786]
+forward-recovery-cost: 4/9  [off] solution  e.g. 2942 \ln ( 1 + \frac { 10.0 } { 159.9 } )  =  179   [from shown: 178.46586]
+diagnose-the-gap: ok (1 combos)

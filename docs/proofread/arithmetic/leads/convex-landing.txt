@@ -1,0 +1,7 @@
+landing-dv-gravity: ok (1 combos)
+switch-time: 207/336  [off] solution  e.g. \frac { 31.0 - 15 } { 1.81 }  =  8.83   [from shown: 8.839779]
+optimal-vs-gentle: 88/336  [off] solution  e.g. \frac { 12000 * 12.4 + 30000 * 1.67 } { 2452 }  =  81.4   [from shown: 81.117455]
+optimal-vs-gentle: 30/336  [off] solution  e.g. \frac { 17420 * 16.7 } { 2452 }  =  118   [from shown: 118.64356]
+annulus-midpoint: ok (53 combos)
+why-lossless: ok (1 combos)
+convex-for-flight: ok (1 combos)

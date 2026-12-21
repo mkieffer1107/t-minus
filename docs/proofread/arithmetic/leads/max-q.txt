@@ -1,0 +1,13 @@
+toy-peak-q: 51/52  [scaled(1e-3)] solution  e.g. \frac { 1.225 * 2 * 7000 } { 2.718 }  =  6.31   [from shown: 6309.7866]
+        raw: q_{max} = \frac{\rho_0\,a\,H}{e} = \frac{1.225 \times 2 \times 7000}{2.718} = 6.31\,\text{kPa}
+toy-peak-q: 1/52  [scaled(1e-3)+off] solution  e.g. \frac { 1.225 * 7.5 * 7500 } { 2.718 }  =  25.3   [from shown: 25351.821]
+        raw: q_{max} = \frac{\rho_0\,a\,H}{e} = \frac{1.225 \times 7.5 \times 7500}{2.718} = 25.3\,\text{kPa}
+toy-time: ok (68 combos)
+maxq-expression: ok (1 combos)
+accel-at-maxq: ok (72 combos)
+gust-load: 2820/3003  [scaled(1e-3)] solution  e.g. 2 * 0.03333 * 9000 * 7.069  =  4.24   [from shown: 4240.9759]
+        raw: N = 2 \times 0.03333 \times 9000 \times 7.069 = 4.24\,\text{kN}
+gust-load: 183/3003  [scaled(1e-3)+off] solution  e.g. 2 * 0.1333 * 9000 * 10.52  =  25.3   [from shown: 25241.688]
+        raw: N = 2 \times 0.1333 \times 9000 \times 10.52 = 25.3\,\text{kN}
+design-limit: 3/48  [off] solution  e.g. \frac { 2.718 * 15000 } { 1.225 * 7000 }  =  4.76   [from shown: 4.754519]
+loadrelief-self: ok (1 combos)

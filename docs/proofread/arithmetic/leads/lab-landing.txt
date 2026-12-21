@@ -1,0 +1,12 @@
+ignition-altitude: 620/1872  [off] solution  e.g. \frac { 150 ^ 2 } { 2 * 6.034 }  =  1865   [from shown: 1864.4349]
+ignition-altitude: 112/1872  [off] solution  e.g. 549.3 / 32  =  17.16   [from shown: 17.165625]
+ignition-from-start: ok (1 combos)
+burn-time-propellant: 121/847  [off] solution  e.g. \frac { 845.0 * 10 ^ 3 } { 282 * 9.807 }  =  305.6   [from shown: 305.54236]
+burn-time-propellant: 55/847  [off] solution  e.g. 633.8 / 28 - 9.81  =  12.82   [from shown: 12.825714]
+burn-time-propellant: 36/847  [off] solution  e.g. 180 / 10.94  =  16.4   [from shown: 16.453382]
+depletion-propellant: 2970/2970  [off] solution  e.g. 282 * 9.807  =  2765   [from shown: 2765.574]
+depletion-propellant: 1617/2970  [off] solution  e.g. 253.1 * 11.21  =  2838   [from shown: 2837.251]
+depletion-propellant: 1584/2970  [off] solution  e.g. 700 * 10 ^ 3 / 2765  =  253.1   [from shown: 253.16456]
+guidance-command: ok (14783 sampled of 2018016)
+loss-terms: ok (1 combos)
+why-bang-bang: ok (1 combos)

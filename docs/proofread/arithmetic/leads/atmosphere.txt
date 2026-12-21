@@ -1,0 +1,10 @@
+pressure-at-altitude: ok (84 combos)
+isothermal-expression: ok (1 combos)
+ambient-pressure-time: 1/54  [off] solution  e.g. 13.636 * 2.9957  =  40.9   [from shown: 40.849365]
+scale-height-worlds: 25/25  [scaled(1e-3)] solution  e.g. 8045  =  8.05   [from shown: 8045]
+        raw: H = \frac{RT}{g} = \frac{ 287 \times 275 }{ 9.81 } = 8{,}045\,\text{m} = 8.05\,\text{km}
+fraction-below: ok (12 combos)
+density-two-step: 49/49  [scaled(1e3)] solution  e.g. 0.297  =  297   [from shown: 0.297]
+        raw: \rho = \frac{p}{RT} = \frac{ 18{,}243 }{287 \times 214 } = 0.297\,\text{kg/m}^3 = 297\,\text{g/m}^3
+coast-to-altitude: ok (4 combos)
+karman-meaning: ok (1 combos)

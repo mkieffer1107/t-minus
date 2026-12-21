@@ -1,0 +1,10 @@
+dynamic-pressure: 483/483  [scaled(1e-3)] solution  e.g. 500  =  0.500   [from shown: 500]
+        raw: q = \tfrac12 \rho v^2 = \tfrac12 \times 0.1 \times 100^2 = 500\,\text{Pa} = 0.500\,\text{kPa}
+drag-force: ok (1248 combos)
+reynolds-number: ok (1188 combos)
+coefficient-comparison: ok (1 combos)
+terminal-velocity: ok (20 combos)
+drag-deceleration: 26/9247  [off] solution  e.g. \frac { 5000 } { 0.9 * 10.5209 }  =  528.1   [from shown: 528.04946]
+drag-deceleration: 20/9247  [off] solution  e.g. \frac { 20000 } { 289.373 }  =  69.12   [from shown: 69.114949]
+terminal-velocity-expression: ok (1 combos)
+subsonic-altitude: 1/99  [off] solution  e.g. 7.5 * \ln \frac { 1.225 } { 0.57480 }  =  5.67   [from shown: 5.6750548]

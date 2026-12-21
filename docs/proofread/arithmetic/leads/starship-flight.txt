@@ -1,0 +1,8 @@
+coast-loss-payload: 1/54  [off] solution  e.g. 24.7 * 0.079  =  1.9   [from shown: 1.9513]
+hot-staging-tradeoff: ok (1 combos)
+catch-hover-tw: ok (28 combos)
+catch-divert: 13/63  [off] solution  e.g. \arctan \frac { 0.167 } { 9.81 }  =  0.973 °   [from shown: 0.017021801]
+bellyflop-terminal: 784/2268  [off] solution  e.g. \sqrt { \frac { 2 * 290 * 9.81 } { 1.225 } }  =  68.1   [from shown: 68.15229]
+flip-time: 728/3430  [off] solution  e.g. 2 \sqrt { \frac { \pi / 2 } { 0.124 } }  =  7.13   [from shown: 7.118346]
+ignition-altitude: 410/1800  [off] solution  e.g. 65 ^ 2 / ( 2 * 10.9 )  =  193   [from shown: 193.80734]
+ignition-altitude: 222/1800  [off] solution  e.g. 228 + 224  =  451   [from shown: 452]

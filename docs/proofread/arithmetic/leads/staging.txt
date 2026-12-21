@@ -1,0 +1,24 @@
+structural-coefficient: ok (1653 combos)
+ssto-limit: 513/527  [scaled(1e-3)] solution  e.g. 300 * 9.807 * \ln \frac { 1 } { 0.04 }  =  9.47   [from shown: 9470.2546]
+        raw: \Delta v_\text{max} = v_e \ln\frac{1}{\varepsilon} = 300 \times 9.807 \times \ln\frac{1}{ 0.04 } = 9.47\,\text{km/s}
+ssto-limit: 14/527  [scaled(1e-3)+off] solution  e.g. 330 * 9.807 * \ln \frac { 1 } { 0.05 }  =  9.69   [from shown: 9695.1183]
+        raw: \Delta v_\text{max} = v_e \ln\frac{1}{\varepsilon} = 330 \times 9.807 \times \ln\frac{1}{ 0.05 } = 9.69\,\text{km/s}
+two-stage-dv: 3014/15000 sampled  [off] solution  e.g. 330 * 9.807 * \ln \frac { 105 } { 15 }  =  6297   [from shown: 6297.5685]
+two-stage-dv: 1941/15000 sampled  [off] solution  e.g. 310 * 9.807 * \ln \frac { 235.9 } { 75.90 }  =  3447   [from shown: 3447.5263]
+payload-fraction-symbolic: ok (1 combos)
+equal-stages: 7722/7722  [expr] solution  e.g. \pi  =  0.2416 ^ { 2 }   [from shown: 3.1415927]
+equal-stages: 7667/7722  [off] solution  e.g. \pi  =  5.84 %   [from shown: 3.1415927]
+equal-stages: 2189/7722  [off] solution  e.g. e ^ { - 8000 / ( 2 * 3187 ) }  =  0.2851   [from shown: 0.28504767]
+equal-stages: 2162/7722  [off] solution  e.g. \frac { 0.2795 - 0.08 } { 1 - 0.08 }  =  0.2169   [from shown: 0.21684783]
+equal-stages: 858/7722  [off] solution  e.g. 365 * 9.807  =  3579   [from shown: 3579.555]
+equal-stages: 727/7722  [off] solution  e.g. 0.2144 ^ { 2 }  =  4.59 %   [from shown: 0.04596736]
+equal-stages: 49/7722  [scaled(1e-2)+off] solution  e.g. \pi  =  3.12 %   [from shown: 3.1415927]
+        raw: \pi = 0.1766^{ 2 } = 3.12\,\%
+equal-stages: 6/7722  [scaled(1e-2)] solution  e.g. \pi  =  3.14 %   [from shown: 3.1415927]
+        raw: \pi = 0.1773^{ 2 } = 3.14\,\%
+one-versus-two: 136/831  [off] solution  e.g. 0.0742 / 0.0398  =  1.87   [from shown: 1.8643216]
+one-versus-two: 108/831  [off] solution  e.g. \frac { e ^ { - 8500 / 3727 } - 0.05 } { 1 - 0.05 }  =  0.0549   [from shown: 0.054965542]
+one-versus-two: 96/831  [off] solution  e.g. ( \frac { e ^ { - 8500 / ( 2 * 3727 ) } - 0.055 } { 1 - 0.055 } ) ^ 2  =  0.0784   [from shown: 0.078467777]
+who-gets-more: ok (1 combos)
+parallel-ve: 3009/14390 sampled  [off] solution  e.g. \frac { ( 2200 + 4900 ) * 1000 } { 567.9 + 1886 }  =  2894   [from shown: 2893.3534]
+parallel-ve: 2484/14390 sampled  [off] solution  e.g. 1000 * 1000 / ( 360 * 9.807 )  =  283.3   [from shown: 283.24439]

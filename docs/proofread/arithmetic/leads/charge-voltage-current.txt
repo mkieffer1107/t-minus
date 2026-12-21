@@ -1,0 +1,12 @@
+ground-confusion: ok (1 combos)
+ohms-current: ok (40 combos)
+resistor-for-current: ok (24 combos)
+power-forms: ok (1 combos)
+resistor-rating: 31/31  [scaled(1e3)] solution  e.g. \frac { ( 3.3 ) ^ 2 } { 47 }  =  232   [from shown: 0.23170213]
+        raw: P = \frac{V^2}{R} = \frac{ (3.3\,\text{V})^2 }{ 47\,\Omega } = 232\,\text{mW}
+short-circuit-current: 936/936  [scaled(1e-3)] solution  e.g. 7  =  0.00700   [from shown: 7]
+        raw: 1 \times 5 + 2 = 7\,\text{m}\Omega = 0.00700\,\Omega
+battery-runtime: 40/40  [scaled(1e-3)] solution  e.g. 1000  =  1000 * 10 ^ { - 3 }   [from shown: 1000]
+        raw: 1000\,\text{mAh} = 1000 \times 10^{-3}\,\text{A} \times 3600\,\text{s} = 3600\,\text{C}
+pick-e12: 1906/1906  [scaled(1e3)] solution  e.g. 3.3 / 12000  =  0.275   [from shown: 0.000275]
+        raw: 3.3\,\text{V}/12{,}000\,\Omega = 0.275\,\text{mA}

@@ -1,0 +1,14 @@
+sound-speed: ok (6 combos)
+stagnation-temperature: ok (159 combos)
+speed-from-enthalpy: ok (1 combos)
+maximum-exhaust-speed: 3/4  [off] solution  e.g. \sqrt { 2 * 3837 * 3300 }  =  5033   [from shown: 5032.3156]
+maximum-exhaust-speed: 2/4  [off] solution  e.g. \frac { 1.2 * 377.9 } { 1.2 - 1 }  =  2268   [from shown: 2267.4]
+chamber-pressure-for-mach: 1033/1033  [scaled(1e2)] prompt  e.g. 1  =  100   [from shown: 1]
+        raw: 1\,\text{bar} = 100\,\text{kPa}
+chamber-pressure-for-mach: 765/1033  [scaled(1e-2)] solution  e.g. 25 * 18.41  =  4.603   [from shown: 460.25]
+        raw: p_c = 25\,\text{kPa} \times 18.41 = 4.603\,\text{bar}
+chamber-pressure-for-mach: 349/1033  [off] solution  e.g. 1.781 ^ { 1.25 / ( 1.25 - 1 ) }  =  17.93   [from shown: 17.91924]
+chamber-pressure-for-mach: 268/1033  [scaled(1e-2)+off] solution  e.g. 20 * 18.41  =  3.683   [from shown: 368.2]
+        raw: p_c = 20\,\text{kPa} \times 18.41 = 3.683\,\text{bar}
+why-bernoulli-fails: ok (1 combos)
+compressibility-error: ok (15 combos)

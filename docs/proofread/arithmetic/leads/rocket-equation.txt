@@ -1,0 +1,8 @@
+dv-from-masses: ok (4641 combos)
+mass-remaining: ok (1 combos)
+doubling-dv: ok (18 combos)
+thrust-does-not-matter: ok (1 combos)
+propellant-for-dv: 13/9367  [off] solution  e.g. 1.67315 * 27  =  45.17   [from shown: 45.17505]
+mass-ratio-symbolic: ok (1 combos)
+half-dv-propellant: ok (9 combos)
+stage-with-payload: ok (15000 sampled of 100464)

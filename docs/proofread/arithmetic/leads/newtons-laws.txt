@@ -1,0 +1,8 @@
+liftoff-acceleration: 369/1320  [off] solution  e.g. \frac { 1600 } { 120 } - 9.81  =  3.53   [from shown: 3.5233333]
+hold-down-force: ok (1048 combos)
+apparent-weight: ok (1 combos)
+g-load-limit: 58/282  [off] solution  e.g. 4000 / ( 65 * 9.81 )  =  6.28   [from shown: 6.2730338]
+hopper-hover: ok (15 combos)
+weightless-iss: ok (1 combos)
+tilted-path: 8242/15000 sampled  [off] solution  e.g. 9.81 * \sin ( 45 ° )  =  6.93   [from shown: 6.9367175]
+tilted-path: 1567/15000 sampled  [off] solution  e.g. \frac { 6250 - 120 } { 450 } - 9.22  =  4.41   [from shown: 4.4022222]

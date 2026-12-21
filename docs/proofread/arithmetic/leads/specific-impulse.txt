@@ -1,0 +1,21 @@
+isp-to-ve: ok (241 combos)
+isp-from-test-stand: ok (4518 sampled of 165627)
+isp-solid-motor: ok (12919 sampled of 1301776)
+isp-second-worth: 43/1111  [off] solution  e.g. 6 * 9.80665 * 1.065  =  62.6   [from shown: 62.664493]
+sea-level-isp: ok (14985 sampled of 42517)
+energy-ceiling: ok (131 combos)
+compare-engines: 6176/15000 sampled  [off] solution  e.g. e ^ { 6500 / 3187 }  =  7.686   [from shown: 7.6870386]
+compare-engines: 4142/15000 sampled  [off] solution  e.g. 5 * ( 2.913 - 1 )  =  9.563   [from shown: 9.565]
+compare-engines: 1191/15000 sampled  [off] solution  e.g. 108.3 - 61.87  =  46.5   [from shown: 46.43]
+tank-volume: 117/117  [scaled(1e3)] solution  e.g. 20 * \frac { 2.4 } { 1 + 2.4 }  =  14120   [from shown: 14.117647]
+        raw: 20\,\text{t} \times \tfrac{ 2.4 }{1 + 2.4 } = 14{,}120\,\text{kg}
+tank-volume: 71/117  [scaled(1e3)] solution  e.g. 30 / 29.45  =  1019   [from shown: 1.0186757]
+        raw: 30\,\text{t} / 29.45\,\text{m}^3 = 1019\,\text{kg/m}^3
+tank-volume: 46/117  [scaled(1e3)+off] solution  e.g. 20 / 19.64  =  1019   [from shown: 1.0183299]
+        raw: 20\,\text{t} / 19.64\,\text{m}^3 = 1019\,\text{kg/m}^3
+tank-volume: 28/117  [off] solution  e.g. 38240 / 810  =  47.20   [from shown: 47.209877]
+tank-volume: 26/117  [off] solution  e.g. 14120 / 1141  =  12.37   [from shown: 12.37511]
+fixed-volume: 957/3757  [off] solution  e.g. 450 * 9.807 * \ln \frac { 14.40 + 4 + 3 } { 4 + 3 }  =  4931   [from shown: 4931.6103]
+fixed-volume: 887/3757  [off] solution  e.g. 340 * 9.807 * \ln \frac { 40.80 + 4 + 4 } { 4 + 4 }  =  6029   [from shown: 6029.5219]
+jet-power: ok (1 combos)
+why-not-ion: ok (1 combos)

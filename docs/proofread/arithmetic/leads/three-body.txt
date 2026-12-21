@@ -1,0 +1,7 @@
+hill-radius: ok (4 combos)
+hill-expression: ok (1 combos)
+l4-stability: 1/4  [off] solution  e.g. 27 * 0.01214 * ( 1 - 0.01214 )  =  0.3239   [from shown: 0.32380075]
+efolding-drift: 6/1400  [off] solution  e.g. 20 * \ln ( 117.6 )  =  95.4   [from shown: 95.345781]
+l2-eclipse: 11/11  [scaled(1e8)] prompt  e.g. 1  =  1.496 * 10 ^ 8   [from shown: 1]
+        raw: 1\,\text{AU} = 1.496\times10^8\,\text{km}
+why-halo: ok (1 combos)

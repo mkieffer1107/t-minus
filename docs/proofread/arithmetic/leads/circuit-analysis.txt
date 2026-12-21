@@ -1,0 +1,9 @@
+node-one: 159/315  [off] solution  e.g. \frac { 0.006500 } { 0.001758 }  =  3.698   [from shown: 3.6973834]
+node-one: 22/315  [off] solution  e.g. \frac { 0.002564 } { 7.673 * 10 ^ { - 4 } }  =  3.341   [from shown: 3.3415874]
+node-two: 384/576  [off] solution  e.g. \frac { ( 5 / 1 ) * 1.455 } { 3.364 }  =  2.162   [from shown: 2.162604]
+node-two: 296/576  [off] solution  e.g. 3.000 * 1.455 - 1.000 ^ 2  =  3.364   [from shown: 3.365]
+superposition-node: ok (24 combos)
+thevenin-divider: 44/256  [off] solution  e.g. 3.438 * \frac { 10000 } { 10000 + 687.5 }  =  3.216   [from shown: 3.2168421]
+battery-rint: ok (276 combos)
+bridge-output: ok (240 combos)
+why-bridge: ok (1 combos)

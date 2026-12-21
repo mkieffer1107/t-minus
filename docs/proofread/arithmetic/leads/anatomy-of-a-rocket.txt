@@ -1,0 +1,6 @@
+narrate-flight: ok (1 combos)
+tw-liftoff: ok (483 combos)
+propellant-fraction: ok (972 combos)
+burn-time: ok (15000 sampled of 17056)
+stage2-tw: ok (21 combos)
+propellant-per-payload: ok (35 combos)

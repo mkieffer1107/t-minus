@@ -1,0 +1,10 @@
+decade-current: 24/140  [off] solution  e.g. 10.2 * 0.5  =  5.09   [from shown: 5.1]
+led-resistor: ok (192 combos)
+led-supply-sag: 198/198  [scaled(1e3)] solution  e.g. ( 4.5 - 3.0 ) / 100  =  15.0   [from shown: 0.015]
+        raw: I_1 = (4.5 - 3.0)/100 = 15.0\,\text{mA}
+led-supply-sag: 198/198  [scaled(1e3)] solution  e.g. ( 4.5 - 0.3 - 3.0 ) / 100  =  12.0   [from shown: 0.012]
+        raw: I_2 = (4.5 - 0.3 - 3.0)/100 = 12.0\,\text{mA}
+ripple-estimate: 37/198  [off] solution  e.g. \frac { 0.0155 } { 50 * 470 * 10 ^ { - 6 } }  =  0.661   [from shown: 0.65957447]
+zener-design: ok (4320 combos)
+reverse-diode-loss: ok (171 combos)
+why-flyback: ok (1 combos)

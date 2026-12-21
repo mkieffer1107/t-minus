@@ -1,0 +1,10 @@
+vertical-burn: 2656/10793 sampled  [off] solution  e.g. 3764 - 588.6  =  3176   [from shown: 3175.4]
+hover-time: 1/21  [off] solution  e.g. \frac { 250 * 9.807 } { 3.71 } \ln \frac { 2250 } { 1450 }  =  290.3   [from shown: 290.35504]
+gravity-loss-symbolic: ok (1 combos)
+why-not-high-twr: ok (1 combos)
+rotation-gain: ok (6 combos)
+leo-budget: 15000/15000 sampled  [scaled(1e-3)] solution  e.g. ( 7759 + 1500 + 120 + 75 - 463 )  =  8.99   [from shown: 8991]
+        raw: \Delta v = (7759 + 1500 + 120 + 75 - 463)\,\text{m/s} = 8.99\,\text{km/s}
+map-to-propellant: 24/124  [off] solution  e.g. e ^ { 4200 / 3236 }  =  3.661   [from shown: 3.6615943]
+map-to-propellant: 12/124  [off] solution  e.g. 365 * 9.807  =  3579   [from shown: 3579.555]
+map-to-propellant: 5/124  [off] solution  e.g. 1 - 1 / 2.436  =  59.0 %   [from shown: 0.58949097]

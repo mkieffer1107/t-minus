@@ -1,0 +1,9 @@
+stiffness-entry: ok (1000 combos)
+third-order-entry: ok (8160 combos)
+pitch-state-equation: ok (1 combos)
+slowest-mode: ok (24 combos)
+oscillation-period: 88/625  [off] solution  e.g. \frac { 2 \pi } { 2.449 }  =  2.565   [from shown: 2.5656126]
+critical-gain: ok (77 combos)
+read-the-portrait: ok (12 combos)
+mode-weights: 519/2160  [off] solution  e.g. ( 2 ) ( 0.6065 ) + ( - 1 ) ( 0.3679 )  =  0.8452   [from shown: 0.8451]
+mode-weights: 299/2160  [off] solution  e.g. ( 1.333 ) ( 0.1353 ) + ( - 0.3333 ) ( 3.355 * 10 ^ { - 4 } )  =  0.1803   [from shown: 0.18024308]

@@ -1,0 +1,5 @@
+explain-energy-drift: ok (1 combos)
+order-from-two-runs: 8/36  [off] solution  e.g. \log _ 2 \frac { 0.005 } { 0.00258 }  =  0.957   [from shown: 0.95455703]
+order-from-two-runs: 2/36  [off] solution  e.g. \log _ 2 \frac { 4 * 10 ^ { - 4 } } { 2.42 * 10 ^ { - 5 } }  =  4.04   [from shown: 4.046921]
+rk4-drift-smaller-step: 4/4  [scaled(1e3)] solution  e.g. 1.7 / 7776  =  0.219   [from shown: 0.0002186214]
+        raw: 1.7\,\text{m} / 7776 = 0.219\,\text{mm}

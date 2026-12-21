@@ -1,0 +1,8 @@
+conduction-wall: 15000/15000 sampled  [scaled(1e-3)] solution  e.g. 5  =  0.005   [from shown: 5]
+        raw: L = 5\,\text{mm} = 0.005\,\text{m}
+convection-surface-temp: ok (429 combos)
+radiated-power: ok (9500 combos)
+h-radiation: ok (1 combos)
+you-radiate: ok (180 combos)
+mode-comparison: ok (1 combos)
+radiation-vs-conduction: ok (90 combos)

@@ -1,0 +1,15 @@
+soi-radius: ok (4 combos)
+hohmann-vinf: 4/4  [scaled(1e8)] prompt1  e.g. 1  =  1.496 * 10 ^ 8   [from shown: 1]
+        raw: 1\,\text{AU} = 1.496\times10^8\,\text{km}
+hohmann-vinf: 4/4  [scaled(1e8)] prompt2  e.g. 1  =  1.496 * 10 ^ 8   [from shown: 1]
+        raw: 1\,\text{AU} = 1.496\times10^8\,\text{km}
+hohmann-vinf: 3/4  [off] solution  e.g. | 27.29 - 29.78 |  =  2.50   [from shown: 2.49]
+departure-burn: 46/225  [off] solution  e.g. 11.37 - 7.784  =  3.58   [from shown: 3.586]
+oberth-saving: 40/147  [off] solution  e.g. ( 11.009 - 7.7843 ) + 2  =  5.224   [from shown: 5.2247]
+oberth-saving: 22/147  [off] solution  e.g. \sqrt { 2 ^ 2 + 10.689 ^ 2 } - 7.5579  =  3.316   [from shown: 3.3165987]
+mars-capture: ok (189 combos)
+synodic-period: ok (4 combos)
+phase-angle: 1/3  [off] solution  e.g. 365.26 * 1.524 ^ { 3 / 2 }  =  687.0   [from shown: 687.19433]
+phase-angle: 1/3  [off] solution  e.g. \frac 12 * 365.26 * 3.101 ^ { 3 / 2 }  =  997.5   [from shown: 997.29759]
+phase-angle: 1/3  [off] solution  e.g. 360 ° * 146.1 / 224.7  =  234.0 °   [from shown: 234.0721]
+why-not-opposition: ok (1 combos)

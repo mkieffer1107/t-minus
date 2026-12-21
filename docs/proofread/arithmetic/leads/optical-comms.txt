@@ -1,0 +1,10 @@
+photons-per-bit: ok (1848 combos)
+deep-space-rate: ok (30 combos)
+pointing-loss: ok (253 combos)
+point-ahead: 414/414  [scaled(1e6)] solution  e.g. \frac { 2 * 1 * 10 ^ { 3 } } { 2.998 * 10 ^ { 8 } }  =  6.67   [from shown: 0.0000066711141]
+        raw: \theta_{pa} = \frac{2v_\perp}{c} = \frac{2 \times 1\times10^{3}}{2.998\times10^{8}} = 6.67\,\mu\text{rad}
+poisson-dropout: ok (11 combos)
+ppm-rate: 16/16  [scaled(1e-6)] solution  e.g. \frac { 2 } { 4 * 0.5 * 10 ^ { - 9 } }  =  1000   [from shown: 1000000000]
+        raw: R_b = \frac{ 2 }{ 4\times0.5\times10^{-9}\,\text{s}} = 1000\,\text{Mbit/s}
+site-diversity: ok (30 combos)
+optical-vs-radio-self: ok (1 combos)

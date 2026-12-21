@@ -1,0 +1,8 @@
+slew-time: 15/15  [scaled(1e3)] solution  e.g. \frac { 16 ° } { 750 ° }  =  21.3   [from shown: 0.021333333]
+        raw: t = \frac{ 16^\circ }{ 750^\circ/\text{s} } = 21.3\,\text{ms}
+pulse-calibration: 53/494  [off] solution  e.g. 1500 + 8 * 13.3  =  1607   [from shown: 1606.4]
+comp-filter-beta: ok (15 combos)
+design-kd: ok (12 combos)
+predict-overshoot: ok (4 combos)
+latency-phase: 48/48  [off] solution  e.g. 10 + \frac 12 * \frac { 1 } { 10 }  =  0.0600   [from shown: 10.05]
+desk-to-engine: ok (1 combos)

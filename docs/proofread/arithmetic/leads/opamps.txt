@@ -1,0 +1,13 @@
+closed-loop-exact: ok (1 combos)
+noninv-gain: 16/1119  [off] solution  e.g. 3.136 * 0.18  =  0.565   [from shown: 0.56448]
+inverting-clip: 140/1280  [off] solution  e.g. - 4.545 * 0.2  =  - 0.9091   [from shown: -0.909]
+buffer-vs-load: 6/48  [off] solution  e.g. 5 * \frac { 1.803 } { 10 + 1.803 }  =  0.7639   [from shown: 0.76378887]
+load-cell-chain: 2396/2584  [scaled(1e3)] solution  e.g. 0.03300 / 100  =  0.3300   [from shown: 0.00033]
+        raw: 0.03300\,\text{V} / 100 = 0.3300\,\text{mV}
+load-cell-chain: 456/2584  [off] solution  e.g. 0.2 * 490.3  =  98.07   [from shown: 98.06]
+load-cell-chain: 188/2584  [scaled(1e3)+off] solution  e.g. 0.1237 / 250  =  0.4950   [from shown: 0.0004948]
+        raw: 0.1237\,\text{V} / 250 = 0.4950\,\text{mV}
+brownout-divider: ok (45 combos)
+why-rules-fail: ok (1 combos)
+gbw-bandwidth: 20/20  [scaled(1e3)] solution  e.g. \frac { 0.7 } { 10 }  =  70.0   [from shown: 0.07]
+        raw: f_{-3\,\text{dB}} \approx \frac{\text{GBW}}{G} = \frac{ 0.7\,\text{MHz} }{ 10 } = 70.0\,\text{kHz}

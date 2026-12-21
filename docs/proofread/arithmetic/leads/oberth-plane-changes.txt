@@ -1,0 +1,7 @@
+oberth-vinf: 13/432  [off] solution  e.g. \sqrt { 11.77 ^ 2 - 10.97 ^ 2 }  =  4.26   [from shown: 4.2652081]
+oberth-energy: ok (1 combos)
+plane-change-dv: 83/1836  [off] solution  e.g. 2 * 7.669 * \sin 10.5 °  =  2.79   [from shown: 2.7951285]
+plane-change-angle: 2/165  [off] solution  e.g. 2 \arcsin \frac { 0.55 } { 2 * 7.697 }  =  4.09 °   [from shown: 0.071471623]
+three-burn-plane-change: 5/9  [off] solution  e.g. 2 ( 2.232 ) + 2 ( 1.980 ) \sin 30 °  =  6.443   [from shown: 6.444]
+combined-apogee: ok (27 combos)
+latitude-floor: ok (1 combos)

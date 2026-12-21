@@ -1,0 +1,15 @@
+stall-current: ok (180 combos)
+speed-torque-line: ok (1 combos)
+servo-pulse-angle: ok (63 combos)
+continuity-current: 144/144  [scaled(1e3)] solution  e.g. \frac { 3.3 } { 1000 + 0.8 }  =  3.30   [from shown: 0.0032973621]
+        raw: I = \frac{V_s}{R_s + R_{ig}} = \frac{ 3.3 }{ 1000 + 0.8 } = 3.30\,\text{mA}
+battery-sag: 502/502  [scaled(1e-3)] solution  e.g. 2 * 10  =  0.0200   [from shown: 20]
+        raw: R_{\text{int}} = 2 \times 10\,\text{m}\Omega = 0.0200\,\Omega
+brownout-diagnosis: ok (1 combos)
+linear-regulator-heat: ok (90 combos)
+power-budget-capacity: 3796/4851  [scaled(1e3)+off] solution  e.g. \frac { 2.21 } { 7.4 }  =  298.1   [from shown: 0.29864865]
+        raw: Q = \frac{ 2.21\,\text{Wh} }{7.4\,\text{V}} = 298.1\,\text{mAh}
+power-budget-capacity: 1055/4851  [scaled(1e3)] solution  e.g. \frac { 7.72 } { 7.4 }  =  1043   [from shown: 1.0432432]
+        raw: Q = \frac{ 7.72\,\text{Wh} }{7.4\,\text{V}} = 1043\,\text{mAh}
+power-budget-capacity: 1004/4851  [off] solution  e.g. \frac { 1.5 * 1.76 } { 0.8 }  =  3.31   [from shown: 3.3]
+power-budget-capacity: 598/4851  [off] solution  e.g. 2.35 * 1.75  =  4.12   [from shown: 4.1125]

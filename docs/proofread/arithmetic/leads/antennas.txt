@@ -1,0 +1,8 @@
+dish-gain: ok (144 combos)
+dish-size-for-gain: 11/256  [off] solution  e.g. \frac { 0.02498 } { \pi } \sqrt { \frac { 2512 } { 0.6 } }  =  0.515   [from shown: 0.51448978]
+dish-beamwidth: 1/24  [off] solution  e.g. 70 * \frac { 0.009369 } { 1.2 }  =  0.546 °   [from shown: 0.546525]
+gain-beam-trade: ok (1 combos)
+pointing-loss: 5/9  [off] solution  e.g. 12 * 0.148 ^ 2  =  0.264   [from shown: 0.262848]
+phase-step: ok (33 combos)
+grating-limit: ok (11 combos)
+array-gain: ok (60 combos)

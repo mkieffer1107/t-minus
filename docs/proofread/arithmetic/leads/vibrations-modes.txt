@@ -1,0 +1,8 @@
+mode-n-freq: 1/52  [off] solution  e.g. 1.2 * ( \frac { 10.996 } { 4.730 } ) ^ 2  =  6.48   [from shown: 6.4852755]
+stretch-scaling: ok (1 combos)
+f1-bending: 1010/11340  [off] solution  e.g. 3.56 \sqrt { \frac { 3 * 10 ^ 9 } { ( 80 * 10 ^ 3 ) ( 80 ) ^ 3 } }  =  0.964   [from shown: 0.96345326]
+f1-flight: 399/1584  [off] solution  e.g. 0.5 * 1.91  =  0.953   [from shown: 0.955]
+slosh-freq: 41/520  [off] solution  e.g. \frac { 1.841 ( 2.25 ) ( 9.807 ) } { 0.6 }  =  67.70   [from shown: 67.705076]
+pogo-self: ok (1 combos)
+accumulator-freq: 3555/13977 sampled  [off] solution  e.g. \frac { ( 1141 ) ( 14 ) } { 0.03142 }  =  508500   [from shown: 508402.29]
+grms-flat: ok (450 combos)

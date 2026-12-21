@@ -1,0 +1,32 @@
+stay-time: 43/45  [scaled(1e3)] solution  e.g. \frac { 0.6 } { 745.5 }  =  0.805   [from shown: 0.00080482897]
+        raw: t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ 0.6 }{ 0.4212 \times 1770 } = \frac{ 0.6 }{ 745.5 }\,\text{s} = 0.805\,\text{ms}
+stay-time: 43/45  [scaled(1e3)] solution  e.g. \frac { 0.6 } { 0.4212 * 1770 }  =  0.805   [from shown: 0.00080480306]
+        raw: t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ 0.6 }{ 0.4212 \times 1770 } = \frac{ 0.6 }{ 745.5 }\,\text{s} = 0.805\,\text{ms}
+stay-time: 2/45  [scaled(1e3)+off] solution  e.g. \frac { 0.75 } { 779.2 }  =  0.962   [from shown: 0.00096252567]
+        raw: t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ 0.75 }{ 0.4212 \times 1850 } = \frac{ 0.75 }{ 779.2 }\,\text{s} = 0.962\,\text{ms}
+stay-time: 2/45  [scaled(1e3)+off] solution  e.g. \frac { 0.75 } { 0.4212 * 1850 }  =  0.962   [from shown: 0.00096250096]
+        raw: t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ 0.75 }{ 0.4212 \times 1850 } = \frac{ 0.75 }{ 779.2 }\,\text{s} = 0.962\,\text{ms}
+chamber-length: 869/4533 sampled  [off] solution  e.g. 1.2 * 0.04894  =  0.05872   [from shown: 0.058728]
+chamber-length: 262/4533 sampled  [off] solution  e.g. \frac { 0.08496 } { 0.2827 }  =  0.300   [from shown: 0.3005306]
+doublet-angle: 3/10  [off] solution  e.g. \frac { 1.187 } { 2.36 } \sin 25 °  =  0.2125   [from shown: 0.21256266]
+doublet-angle: 1/10  [off] solution  e.g. 0.7753 * 0.6428  =  0.4983   [from shown: 0.49836284]
+breakup-size: 6563/12120 sampled  [scaled(1e6)] solution  e.g. \frac { 12 * 0.015 } { 5.73 * 60 ^ 2 }  =  8.73   [from shown: 0.0000087260035]
+        raw: d_{max} = \frac{12\,\sigma}{\rho_g u^2} = \frac{12 \times 0.015 }{ 5.73 \times 60^2 } = 8.73\,\mu\text{m}
+breakup-size: 5557/12120 sampled  [scaled(1e6)+off] solution  e.g. \frac { 12 * 0.02 } { 5.53 * 75 ^ 2 }  =  7.71   [from shown: 0.0000077154913]
+        raw: d_{max} = \frac{12\,\sigma}{\rho_g u^2} = \frac{12 \times 0.02 }{ 5.53 \times 75^2 } = 7.71\,\mu\text{m}
+breakup-size: 273/12120 sampled  [off] solution  e.g. \frac { 60 * 10 ^ 5 * 26 * 10 ^ { - 3 } } { 8.314 * 2100 }  =  8.93   [from shown: 8.9350149]
+droplet-lifetime: 92/92  [scaled(1e-3)] solution  e.g. 10  =  10 * 10 ^ { - 3 }   [from shown: 10]
+        raw: d_0 = 10\,\mu\text{m} = 10\times10^{-3}\,\text{mm}
+droplet-lifetime: 61/92  [scaled(1e3)] solution  e.g. \frac { 0.00123 } { 1 }  =  1.23   [from shown: 0.00123]
+        raw: t = \frac{d_0^2}{K} = \frac{ 0.00123 }{ 1 }\,\text{s} = 1.23\,\text{ms}
+droplet-lifetime: 20/92  [scaled(1e3)] solution  e.g. \frac { 1.00 * 10 ^ { - 4 } } { 1 }  =  0.100   [from shown: 0.0001]
+        raw: t = \frac{d_0^2}{K} = \frac{ 1.00 \times 10^{-4} }{ 1 }\,\text{s} = 0.100\,\text{ms}
+droplet-lifetime: 11/92  [scaled(1e3)+off] solution  e.g. \frac { 0.00123 } { 1.5 }  =  0.817   [from shown: 0.00082]
+        raw: t = \frac{d_0^2}{K} = \frac{ 0.00123 }{ 1.5 }\,\text{s} = 0.817\,\text{ms}
+film-core-ratio: ok (39 combos)
+hard-start-spike: 4501/4637  [scaled(1e3)] solution  e.g. \frac { 0.8 } { 0.4212 * 1770 }  =  1.07   [from shown: 0.0010730708]
+        raw: t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ 0.8 }{0.4212 \times 1770 }\,\text{s} = 1.07\,\text{ms}
+hard-start-spike: 2185/4637  [off] solution  e.g. \frac { 0.05 * 20 } { 1.07 }  =  0.932   [from shown: 0.93457944]
+hard-start-spike: 136/4637  [scaled(1e3)+off] solution  e.g. \frac { 0.9 } { 0.4212 * 1850 }  =  1.15   [from shown: 0.0011550012]
+        raw: t_s = \frac{L^*}{\Gamma^2 c^*} = \frac{ 0.9 }{0.4212 \times 1850 }\,\text{s} = 1.15\,\text{ms}
+green-flame: ok (1 combos)

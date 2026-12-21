@@ -1,0 +1,7 @@
+effective-gravity: 76/76  [scaled(1e3)] solution  e.g. 6371 + 100  =  6471000   [from shown: 6471]
+        raw: r = 6{,}371\,\text{km} + 100\,\text{km} = 6{,}471{,}000\,\text{m}
+gamma-dot-expression: ok (1 combos)
+turn-rate: ok (2990 combos)
+kick-growth: 291/484  [off] solution  e.g. 0.5 * 2.5 ^ { 1.96 }  =  3.02 °   [from shown: 3.0125372]
+loss-estimate: ok (72 combos)
+trajectory-self: ok (1 combos)

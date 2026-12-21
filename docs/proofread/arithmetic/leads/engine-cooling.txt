@@ -1,0 +1,13 @@
+flux-pressure-scaling: ok (1458 combos)
+flux-area-scaling: ok (1 combos)
+wall-temperature: 12913/13471 sampled  [off] solution  e.g. 3050 - \frac { 5.09 * 10 ^ { 7 } } { 25000 }  =  1015   [from shown: 1014]
+wall-temperature: 3486/13471 sampled  [off] solution  e.g. \frac { 3450 - 400 } { 5.50 * 10 ^ { - 5 } }  =  5.54 * 10 ^ { 7 }   [from shown: 55454545]
+hc-required: 4052/4801  [scaled(1e-3)] solution  e.g. \frac { 3.24 * 10 ^ { 7 } } { 639.3 - 150 }  =  66.2   [from shown: 66217.045]
+        raw: h_c = \frac{q}{T_{wc} - T_{cool}} = \frac{ 3.24 \times 10^{7} }{ 639.3 - 150 } = 66.2\,\text{kW/(m}^2\text{K)}
+hc-required: 1778/4801  [off] solution  e.g. 725 - 3.48 * 10 ^ { 7 } * \frac { 0.8 * 10 ^ { - 3 } } { 320 }  =  638.1   [from shown: 638]
+hc-required: 749/4801  [scaled(1e-3)+off] solution  e.g. \frac { 3.24 * 10 ^ { 7 } } { 629.1 - 300 }  =  98.4   [from shown: 98450.319]
+        raw: h_c = \frac{q}{T_{wc} - T_{cool}} = \frac{ 3.24 \times 10^{7} }{ 629.1 - 300 } = 98.4\,\text{kW/(m}^2\text{K)}
+coolant-rise: ok (852 combos)
+fuel-as-coolant: 133/441  [off] solution  e.g. \frac { 4.00 * 10 ^ 6 } { 29.8 * 2.1 * 10 ^ 3 }  =  64.0   [from shown: 63.918185]
+radiative-wall: 3/76  [off] solution  e.g. ( \frac { 0.1 * 10 ^ 6 } { 0.8 * 5.67 * 10 ^ { - 8 } } ) ^ { 1 / 4 }  =  1218   [from shown: 1218.5174]
+pick-cooling: ok (1 combos)

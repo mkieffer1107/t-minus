@@ -1,0 +1,14 @@
+specific-r: 1/5  [off] solution  e.g. \frac { 8.314 } { 16.04 * 10 ^ { - 3 } }  =  518.4   [from shown: 518.32918]
+tank-gas-mass: 389/14400  [off] solution  e.g. \frac { ( 20 * 10 ^ 5 ) ( 0.55 ) } { ( 2077 ) ( 320 ) }  =  1.65   [from shown: 1.6550313]
+heat-rigid-tank: 6232/7040  [scaled(1e-3)] solution  e.g. ( 1 ) ( 742.1 ) ( 50 )  =  37.10   [from shown: 37105]
+        raw: Q = m\,c_v\,\Delta T = (1)(742.1)(50) = 37.10\,\text{kJ}
+heat-rigid-tank: 808/7040  [scaled(1e-3)+off] solution  e.g. ( 18 ) ( 742.1 ) ( 225 )  =  3005   [from shown: 3005505]
+        raw: Q = m\,c_v\,\Delta T = (18)(742.1)(225) = 3005\,\text{kJ}
+cv-expression: ok (1 combos)
+enthalpy-of-exhaust: 175/189  [scaled(1e-6)] solution  e.g. ( 3541 ) ( 3000 )  =  10.6   [from shown: 10623000]
+        raw: h = c_p T = (3541)(3000) = 10.6\,\text{MJ/kg}
+enthalpy-of-exhaust: 14/189  [scaled(1e-6)+off] solution  e.g. ( 2771 ) ( 3300 )  =  9.15   [from shown: 9144300]
+        raw: h = c_p T = (2771)(3300) = 9.15\,\text{MJ/kg}
+find-molar-mass: 51/51  [scaled(1e3)] solution  e.g. 31.9 * 10 ^ { - 3 }  =  31.9   [from shown: 0.0319]
+        raw: M = \frac{R_u}{R} = \frac{8.314}{ 260.9 } = 31.9\times10^{-3}\,\text{kg/mol} = 31.9\,\text{g/mol}
+why-light-gas: ok (1 combos)

@@ -1,0 +1,12 @@
+radiator-for-compute: 249/800  [off] solution  e.g. \frac { 1 * 10 ^ 6 } { 1070 }  =  934.4   [from shown: 934.57944]
+radiator-for-compute: 100/800  [off] solution  e.g. 2 * 0.9 * 5.67 * 10 ^ { - 8 } * ( 310 ^ 4 - 3 ^ 4 )  =  942.6   [from shown: 942.54552]
+array-for-compute: ok (200 combos)
+area-ratio: ok (1 combos)
+eclipse-free-altitude: ok (4 combos)
+orbit-mass: 320/320  [scaled(1e-3)] solution  e.g. 5.500 * 10 ^ 6 / 60  =  91.67   [from shown: 91666.667]
+        raw: 5.500\times10^6 / 60 = 91.67\,\text{t}
+orbit-mass: 320/320  [scaled(1e-3)] solution  e.g. 5 * 10 ^ 6 / 100  =  50.00   [from shown: 50000]
+        raw: 5\times10^6 / 100 = 50.00\,\text{t}
+cost-per-kw-year: ok (780 combos)
+breakeven-launch-price: ok (12 combos)
+critique-the-pitch: ok (1 combos)

@@ -1,0 +1,11 @@
+radiator-area: 2680/8640  [off] solution  e.g. 1 * 0.75 * 5.67 * 10 ^ { - 8 } * ( 280 ^ 4 - 200 ^ 4 )  =  193.4   [from shown: 193.34246]
+radiator-area: 2355/8640  [off] solution  e.g. \frac { 5 * 10 ^ 3 } { 180.5 }  =  27.71   [from shown: 27.700831]
+temperature-leverage: ok (104 combos)
+radiator-temperature: ok (180 combos)
+warm-sink-penalty: ok (21 combos)
+loop-flow: ok (50 combos)
+datacentre-radiator: 232/560  [off] solution  e.g. 0.5 * 10 ^ 6 / 1070  =  467.2   [from shown: 467.28972]
+datacentre-radiator: 143/560  [off] solution  e.g. 604.8 * 7  =  4233   [from shown: 4233.6]
+datacentre-radiator: 80/560  [off] solution  e.g. 2 * 0.9 * 5.67 * 10 ^ { - 8 } * 310 ^ 4  =  942.6   [from shown: 942.54553]
+radiator-vs-array: ok (24 combos)
+orbit-cooling-self: ok (1 combos)

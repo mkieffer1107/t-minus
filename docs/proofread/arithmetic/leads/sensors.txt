@@ -1,0 +1,9 @@
+coast-accelerometer: ok (1044 combos)
+gyro-drift: ok (210 combos)
+baro-altitude: ok (61 combos)
+baro-resolution: 6/104  [off] solution  e.g. \frac { 0.5 * 8400 } { 62920 }  =  0.0667   [from shown: 0.06675143]
+bridge-output: 174/174  [scaled(1e3)] solution  e.g. \frac { 3.3 * 2 * 100 * 10 ^ { - 6 } } { 4 }  =  0.165   [from shown: 0.000165]
+        raw: V_{out} \approx \frac{V_{ex}\,GF\,\varepsilon}{4} = \frac{ 3.3 \times 2 \times 100\times10^{-6} }{4} = 0.165\,\text{mV}
+noise-rms: ok (25 combos)
+what-calibration-fixes: ok (1 combos)
+alias-frequency: ok (288 combos)

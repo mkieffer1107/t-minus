@@ -1,0 +1,9 @@
+transform-of-exponential: ok (1 combos)
+derivative-rule: ok (1 combos)
+cover-up-coefficient: ok (200 combos)
+sensor-step-value: 36/260  [off] solution  e.g. 200 + ( 20 - 200 ) * 0.6065  =  90.82   [from shown: 90.83]
+step-response-overdamped: 16/36  [off] solution  e.g. 1 + ( - 2 ) ( 0.6065 ) + ( 1 ) ( 0.3679 )  =  0.1548   [from shown: 0.1549]
+step-response-overdamped: 2/36  [off] solution  e.g. 1 + ( - 1.333 ) ( 0.1353 ) + ( 0.3333 ) ( 3.355 * 10 ^ { - 4 } )  =  0.8197   [from shown: 0.81975692]
+transfer-function-from-ode: ok (1 combos)
+pole-oscillation-frequency: 21/100  [off] solution  e.g. \frac { 5.997 } { 2 \pi }  =  0.9544   [from shown: 0.95445219]
+read-the-poles: ok (27 combos)

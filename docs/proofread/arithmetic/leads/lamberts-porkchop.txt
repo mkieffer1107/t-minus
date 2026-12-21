@@ -1,0 +1,8 @@
+minimum-energy-a: ok (105 combos)
+minimum-energy-expression: ok (1 combos)
+parabolic-limit: 63/63  [scaled(1e8)] prompt  e.g. 1  =  1.496 * 10 ^ 8   [from shown: 1]
+        raw: 1\,\text{AU} = 1.496\times10^8\,\text{km}
+transfer-angle: ok (546 combos)
+pick-a-launch-period: 1/1  [conv] solution  e.g. 3  =  11   [from shown: 3]
+        raw: I'd start by finding where C3 = 11 runs on the plot. The figure draws contours at 10 and 12, so it lies between those two, and clicking a cell there shows its C3. Everything inside that line is a cell the rocket can reach. Then, inside that…
+c3-to-burn: 3/17  [off] solution  e.g. 11.27 - 7.669  =  3.61   [from shown: 3.601]

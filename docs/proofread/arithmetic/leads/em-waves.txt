@@ -1,0 +1,9 @@
+wavelength-from-band: ok (5 combos)
+band-choice: ok (1 combos)
+flux-symbolic: ok (1 combos)
+watts-to-dbm: ok (471 combos)
+flux-density: ok (160 combos)
+spreading-loss-db: ok (85 combos)
+dish-received-power: 342/342  [scaled(1e11)] hint1  e.g. 1  =  1.496 * 10 ^ { 11 }   [from shown: 1]
+        raw: 1\,\text{AU} = 1.496\times10^{11}\,\text{m}
+dish-received-power: 122/342  [off] solution  e.g. - 254.0 + 27.4  =  - 226.7   [from shown: -226.6]

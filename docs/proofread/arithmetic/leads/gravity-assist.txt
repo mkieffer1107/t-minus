@@ -1,0 +1,11 @@
+truck-ball: ok (416 combos)
+turning-angle-calc: ok (95 combos)
+required-periapsis: 153/256  [off] solution  e.g. \frac { 5.759 - 1 } { 4 ^ 2 } * 324860  =  96621   [from shown: 96625.546]
+required-periapsis: 60/256  [off] solution  e.g. \frac { 2.166 - 1 } { 4 ^ 2 } * 1.267 * 10 ^ { 8 }  =  9230700   [from shown: 9233262.5]
+flyby-dv: 15/45  [off] solution  e.g. 1 + ( 71492 + 300000 ) * 3 ^ 2 / 1.267 * 10 ^ { 8 }  =  1.026   [from shown: 263885400000000]
+flyby-dv: 4/45  [off] solution  e.g. \frac { 2 * 7.5 } { 2.117 }  =  7.08   [from shown: 7.0854983]
+speed-after-flyby: 219/221  [off] solution  e.g. 1 + 285968 * 3 ^ 2 / 1.267 * 10 ^ 8  =  1.020   [from shown: 203134330000000]
+speed-after-flyby: 2/221  [scaled(1e-15)+off] solution  e.g. 1 + 1143872 * 3.5 ^ 2 / 1.267 * 10 ^ 8  =  1.111   [from shown: 1105953600000000]
+        raw: e = 1 + 1{,}143{,}872 \times 3.5^2/1.267\times10^8 = 1.111
+why-venus-to-the-sun: ok (1 combos)
+best-vinf-expression: ok (1 combos)

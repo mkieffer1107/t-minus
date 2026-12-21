@@ -1,0 +1,14 @@
+time-to-double: 21/60  [off] solution  e.g. \frac { \ln 2 } { 0.775 }  =  0.895   [from shown: 0.89438346]
+control-authority: 938/7722  [off] solution  e.g. 8 * \frac { 8.57 } { 7 }  =  9.80 °   [from shown: 9.7942857]
+pd-gains: ok (15000 sampled of 20475)
+window-ceiling: 372/1560  [off] solution  e.g. \frac { 0.5 } { 0.0631 }  =  7.93   [from shown: 7.9239303]
+why-a-window: ok (1 combos)
+notch-phase-cost: 165/325  [off] solution  e.g. \arctan ( 2 * 0.02 * 0.159 / ( 1 - 0.159 ^ 2 ) )  =  0.00653   [from shown: 0.0065248649]
+notch-phase-cost: 121/325  [conv] solution  e.g. 0.123  =  7.07 °   [from shown: 0.123]
+        raw: \text{lag} = 0.130 - 0.00653 = 0.123\,\text{rad} = 7.07^\circ
+notch-phase-cost: 110/325  [off] solution  e.g. 3.5 / 9.42  =  0.371   [from shown: 0.37154989]
+notch-phase-cost: 93/325  [off] solution  e.g. \arctan ( 2 * 0.3 * 0.159 / ( 1 - 0.159 ^ 2 ) )  =  0.0977   [from shown: 0.09756362]
+notch-phase-cost: 66/325  [off] solution  e.g. 0.0977 - 0.00653  =  0.0911   [from shown: 0.09117]
+schedule-tvc-gains: 1145/6237  [off] solution  e.g. \sqrt { 10 * 2.67 - 0 }  =  5.16   [from shown: 5.1672043]
+engine-out-trim: 181/567  [conv] solution  e.g. 0.0133  =  0.764 °   [from shown: 0.0133]
+        raw: \delta = \frac{ 0.8 }{ (5 - 1) \times 15 } = 0.0133\,\text{rad} = 0.764^\circ

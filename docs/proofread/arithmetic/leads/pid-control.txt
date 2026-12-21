@@ -1,0 +1,9 @@
+pd-kp-design: ok (40 combos)
+pd-kd-symbolic: ok (1 combos)
+throttle-detunes: ok (42 combos)
+largest-unsaturated-step: 14/56  [off] solution  e.g. \frac { 5 } { 1.13 }  =  4.44 °   [from shown: 4.4247788]
+pid-ki-limit: ok (832 combos)
+explain-windup: ok (1 combos)
+derivative-noise: 89/351  [off] solution  e.g. 0.2 * 1.26  =  0.251 °   [from shown: 0.252]
+derivative-noise: 39/351  [off] solution  e.g. 0.015 * 125.7  =  1.88 °   [from shown: 1.8855]
+ziegler-nichols-cubic: 2/7  [off] solution  e.g. 0.075 * 64 * 1.81  =  8.71   [from shown: 8.688]

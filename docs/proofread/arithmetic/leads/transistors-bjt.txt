@@ -1,0 +1,6 @@
+beta-from-currents: ok (1521 combos)
+active-operating-point: 432/432  [off] solution  e.g. 12 - 0.640 * 470  =  11.7   [from shown: -288.8]
+base-resistor: 10/30  [off] solution  e.g. \frac { 3.3 - 0.7 } { 0.0104 }  =  249   [from shown: 250]
+switch-dissipation: ok (18 combos)
+pin-or-transistor: ok (1 combos)
+follower-output: ok (1 combos)

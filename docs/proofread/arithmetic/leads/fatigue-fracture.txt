@@ -1,0 +1,12 @@
+basquin-life: ok (30 combos)
+kt-life: ok (8 combos)
+critical-crack: 33/33  [scaled(1e3)] solution  e.g. \frac { 1 } { \pi } ( \frac { 30 } { 1.12 * 100 } ) ^ 2  =  22.8   [from shown: 0.022837922]
+        raw: a_c = \frac{1}{\pi}\left(\frac{ 30 }{1.12\times100}\right)^2 = 22.8\ \text{mm}
+crack-expression: ok (1 combos)
+lbb-ratio: 151/245  [scaled(1e3)] solution  e.g. \frac { 1 } { \pi } ( \frac { 30 } { 50.0 } ) ^ 2  =  115   [from shown: 0.11459156]
+        raw: a_c = \frac{1}{\pi}\left(\frac{30}{ 50.0 }\right)^2 = 115\ \text{mm},\qquad \frac{2a_c}{t} = 57.3
+lbb-ratio: 93/245  [scaled(1e3)+off] solution  e.g. \frac { 1 } { \pi } ( \frac { 30 } { 66.7 } ) ^ 2  =  64.5   [from shown: 0.064393343]
+        raw: a_c = \frac{1}{\pi}\left(\frac{30}{ 66.7 }\right)^2 = 64.5\ \text{mm},\qquad \frac{2a_c}{t} = 43.0
+lbb-ratio: 1/245  [off] solution  e.g. \frac { 1 } { \pi } ( \frac { 30 } { 112 } ) ^ 2  =  22.6   [from shown: 0.022837922]
+flights-allowed: ok (540 combos)
+fatigue-self: ok (1 combos)

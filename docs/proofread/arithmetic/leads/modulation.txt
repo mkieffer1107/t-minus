@@ -1,0 +1,8 @@
+symbol-phase: ok (16 combos)
+bit-rate: ok (36 combos)
+bandwidth-for-rate: 4/60  [off] solution  e.g. 3.333 * 1.25  =  4.167   [from shown: 4.16625]
+transponder-rate: 7/108  [off] solution  e.g. 26.67 * 2 * 0.9  =  48.00   [from shown: 48.006]
+ber-to-ebn0: ok (5 combos)
+qam-loss: ok (3 combos)
+shannon-gap: ok (4 combos)
+acm-explain: ok (1 combos)

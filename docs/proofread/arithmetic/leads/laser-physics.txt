@@ -1,0 +1,10 @@
+photon-energy: ok (5 combos)
+thermal-stimulated-fraction: 4/63  [off] solution  e.g. \frac { 1 } { e ^ { 3.289 } - 1 }  =  3.88 %   [from shown: 0.038735616]
+two-level-self: ok (1 combos)
+threshold-gain: ok (100 combos)
+rayleigh-range: ok (1 combos)
+divergence: 57/57  [scaled(1e6)] solution  e.g. 27.1 * 10 ^ { - 6 }  =  27.1   [from shown: 0.0000271]
+        raw: \theta = \frac{\lambda}{\pi w_0} = \frac{ 850\times10^{-9} }{\pi \times 1\times10^{-2}} = 27.1\times10^{-6}\,\text{rad} = 27.1\,\mu\text{rad}
+spot-at-range: 15/15  [scaled(1e-2)] solution  e.g. 10 / 2  =  0.0500   [from shown: 5]
+        raw: w_0 = 10\,\text{cm}/2 = 0.0500\,\text{m}
+radio-vs-laser-gain: 1/3  [expr] solution  e.g. ( \frac { 0.136 } { 1.55 * 10 ^ { - 6 } } ) ^ 2  =  ( 87920 ) ^ 2   [from shown: 7698647200]

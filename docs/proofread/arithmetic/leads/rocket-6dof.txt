@@ -1,0 +1,7 @@
+control-moment: ok (304 combos)
+mu-alpha-hopper: 20/55  [off] solution  e.g. 1240 * 1.131 * 2  =  2806   [from shown: 2804.88]
+mu-alpha-hopper: 1/55  [off] solution  e.g. \frac { 2806 * 2 } { 9000 }  =  0.623   [from shown: 0.62355556]
+time-to-double-expression: ok (1 combos)
+stuck-gimbal: 450/450  [off] solution  e.g. \frac { ( 1 + 1.500 ) } { \sqrt { 0.3 } }  =  2.86   [from shown: 4.5643546]
+trim-gimbal: 172/360  [off] solution  e.g. - \frac { 0.346 } { 10 } * 7.64 °  =  - 0.265 °   [from shown: -0.264344]
+pendulum-fallacy: ok (1 combos)

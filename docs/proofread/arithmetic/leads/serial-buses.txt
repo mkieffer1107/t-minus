@@ -1,0 +1,16 @@
+uart-bytes-per-second: ok (7 combos)
+gps-uart-load: ok (180 combos)
+uart-clock-tolerance: ok (3 combos)
+i2c-imu-burst: 18/18  [scaled(1e3)] solution  e.g. 84 / 100  =  840   [from shown: 0.84]
+        raw: 84 / 100\,\text{kHz} = 840\,\mu\text{s}
+i2c-imu-burst: 18/18  [scaled(1e-6)] solution  e.g. 840 * 250  =  21.0 %   [from shown: 210000]
+        raw: 840\,\mu\text{s} \times 250\,\text{Hz} = 21.0\,\%
+i2c-pullup-min: ok (3 combos)
+i2c-pullup-max: 69/72  [scaled(1e-3)] solution  e.g. \frac { 1000 * 10 ^ { - 9 } } { 0.847 * 50 * 10 ^ { - 12 } }  =  23.6   [from shown: 23612.751]
+        raw: R_{max} = \frac{ 1000\times10^{-9} }{0.847 \times 50\times10^{-12} } = 23.6\,\text{k}\Omega
+i2c-pullup-max: 3/72  [scaled(1e-3)+off] solution  e.g. \frac { 1000 * 10 ^ { - 9 } } { 0.847 * 220 * 10 ^ { - 12 } }  =  5.36   [from shown: 5366.5343]
+        raw: R_{max} = \frac{ 1000\times10^{-9} }{0.847 \times 220\times10^{-12} } = 5.36\,\text{k}\Omega
+i2c-rise-formula: ok (1 combos)
+spi-burst-time: 20/20  [scaled(1e6)] solution  e.g. \frac { 8 * 7 } { 1 * 10 ^ 6 }  =  56.0   [from shown: 0.000056]
+        raw: t = \frac{8 \times 7}{ 1\times10^6\,\text{Hz} } = 56.0\,\mu\text{s}
+bus-choice: ok (1 combos)

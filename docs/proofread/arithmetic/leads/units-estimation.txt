@@ -1,0 +1,9 @@
+force-combination: ok (1 combos)
+lbf-to-newtons: 332/332  [scaled(1e-3)] solution  e.g. 2224  =  2.224   [from shown: 2224]
+        raw: 500\,\text{lbf} \times \frac{4.44822\,\text{N}}{1\,\text{lbf}} = 2224\,\text{N} = 2.224\,\text{kN}
+psi-to-mpa: 90/90  [scaled(1e-6)] solution  e.g. 50 * 6895  =  0.345   [from shown: 344750]
+        raw: 50 \times 6895\,\text{Pa} = 0.345\,\text{MPa}
+isp-from-lbf: ok (255 combos)
+orbiter-impulse: ok (39 combos)
+tank-length: 6/1040  [off] solution  e.g. \frac { 150 } { 15.205 }  =  9.86   [from shown: 9.8651759]
+sig-figs-burn: ok (1 combos)

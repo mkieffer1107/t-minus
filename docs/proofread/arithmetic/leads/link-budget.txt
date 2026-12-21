@@ -1,0 +1,12 @@
+fspl: 43/1305  [off] solution  e.g. 92.45 + 57.95 + 6.848  =  157.3   [from shown: 157.248]
+freq-choice: ok (9 combos)
+friis-expression: ok (1 combos)
+eirp-calc: ok (912 combos)
+cn0-calc: ok (15000 sampled of 634644)
+max-rate: ok (1320 combos)
+full-budget: 927/1920  [off] solution  e.g. 66.06 - 10 \log _ { 10 } ( 0.5 * 10 ^ 6 )  =  9.074   [from shown: 9.0703]
+full-budget: 360/1920  [off] solution  e.g. 15.44 + 40 - 3 - 273.9 + 68  =  - 153.4   [from shown: -153.46]
+full-budget: 295/1920  [off] solution  e.g. 62.54 - 10 \log _ { 10 } ( 2 * 10 ^ 6 )  =  - 0.4682   [from shown: -0.47029996]
+full-budget: 24/1920  [off] solution  e.g. 2.031 - 2  =  0.0305   [from shown: 0.031]
+full-budget: 1/1920  [off] solution  e.g. 60.00 - 10 \log _ { 10 } ( 1 * 10 ^ 6 )  =  - 3.554 * 10 ^ { - 4 }   [from shown: 7.1054274e-15]
+spend-the-db: ok (1 combos)

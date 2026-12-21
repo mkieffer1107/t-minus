@@ -1,0 +1,12 @@
+cstar-from-gas: 1/3  [off] solution  e.g. \sqrt { 1.128 } * ( \frac { 2 } { 1.128 + 1 } ) ^ { 8.313 }  =  0.6342   [from shown: 0.63414533]
+isp-from-cstar-cf: 70/506  [off] solution  e.g. \frac { 1780 * 1.63 } { 9.807 }  =  295.9   [from shown: 295.8499]
+exit-diameter: 899/899  [scaled(1e-2)] solution  e.g. 10 * \sqrt { 10 }  =  0.316   [from shown: 31.622777]
+        raw: D_e = D_t\sqrt{\varepsilon} = 10\,\text{cm} \times \sqrt{ 10 } = 0.316\,\text{m}
+throat-size: 15000/15000 sampled  [scaled(1e-5)] hint1  e.g. 1  =  10 ^ 5   [from shown: 100000]
+        raw: 1\,\text{bar} = 10^5\,\text{Pa}
+throat-size: 15000/15000 sampled  [scaled(1e2)] solution  e.g. 0.302  =  30.2   [from shown: 0.302]
+        raw: D_t = \sqrt{\frac{4 A_t}{\pi}} = 0.302\,\text{m} = 30.2\,\text{cm}
+sea-level-isp-calc: 42/92  [off] solution  e.g. \frac { 1842 * 1.721 } { 9.807 }  =  323.3   [from shown: 323.24686]
+sea-level-isp-calc: 5/92  [off] solution  e.g. 15 * 1.013 / 260  =  0.0585   [from shown: 0.058442308]
+min-pc-for-attached: ok (5 combos)
+design-review: ok (1 combos)

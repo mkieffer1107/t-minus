@@ -1,0 +1,8 @@
+ship-dv: 888/3920  [off] solution  e.g. 360 * 9.807 * \ln \frac { 1300 } { 100 }  =  9055   [from shown: 9055.605]
+ship-payload-for-dv: 117/117  [off] solution  e.g. 365 * 9.807  =  3579   [from shown: 3579.555]
+ship-payload-for-dv: 117/117  [off] solution  e.g. e ^ { 6000 / 3579 }  =  5.345   [from shown: 5.3465203]
+ship-payload-for-dv: 7/117  [off] solution  e.g. \frac { 1200 } { 5.895 - 1 } - ( 135 + 15 )  =  95.2   [from shown: 95.14811]
+reuse-scale: 1/4  [off] solution  e.g. 31.25 - 7.50 - 15.0  =  8.79   [from shown: 8.75]
+booster-return-reserve: 1/144  [off] solution  e.g. 245 ( e ^ { 1600 / 3207 } - 1 )  =  159   [from shown: 158.49611]
+why-this-package: ok (1 combos)
+liftoff-tw: 3/27  [off] solution  e.g. 5050 * 9.807  =  49520   [from shown: 49525.35]

@@ -1,0 +1,10 @@
+oscillator-not-quite-one: ok (1 combos)
+eccentricity-from-invariants: ok (1 combos)
+ellipse-from-altitudes: ok (1323 combos)
+radius-at-anomaly: 6993/13338  [off] solution  e.g. 6571 * 1.202  =  7899   [from shown: 7898.342]
+radius-at-anomaly: 4227/13338  [off] solution  e.g. \frac { 7899 } { 1 + 0.2021 \cos 130 ° }  =  9079   [from shown: 9078.3438]
+radius-at-anomaly: 3963/13338  [off] solution  e.g. 6722 - 6371  =  351.4   [from shown: 351]
+anomaly-at-radius: 2803/3744  [off] solution  e.g. \frac { 1 } { 0.2675 } ( \frac { 8329 } { 8500 } - 1 )  =  - 0.07523   [from shown: -0.075206157]
+anomaly-at-radius: 218/3744  [off] solution  e.g. \frac { 1 } { 0.2675 } ( \frac { 8329 } { 7500 } - 1 )  =  0.4131   [from shown: 0.41320872]
+anomaly-at-radius: 1/3744  [off] solution  e.g. \frac { 1 } { 0.3884 } ( \frac { 9401 } { 9400 } - 1 )  =  2.385 * 10 ^ { - 4 }   [from shown: 0.00027390056]
+burnout-perigee: ok (3744 combos)

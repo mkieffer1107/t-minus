@@ -1,0 +1,8 @@
+vertical-gravity-loss: 3395/15000 sampled  [off] solution  e.g. 9.807 * 148.4  =  1456   [from shown: 1455.3588]
+vertical-gravity-loss: 2021/15000 sampled  [off] solution  e.g. \frac { 370 * 10 ^ 3 } { 1950 }  =  189.8   [from shown: 189.74359]
+vertical-gravity-loss: 1214/15000 sampled  [off] solution  e.g. \frac { 6300 * 10 ^ 3 } { 299 * 9.807 }  =  2149   [from shown: 2148.4893]
+stage1-ideal-dv: 1/5  [off] solution  e.g. 3050 * \ln ( 3.535 )  =  3852   [from shown: 3851.2756]
+upper-stage-gravity-loss: 149/1584  [off] solution  e.g. 9.37 * 310 * \sin 5.5 °  =  279   [from shown: 278.40316]
+payload-trade: 9/9  [off] solution  e.g. 3050 \ln \frac { 553.1 } { 142.1 } + 3413 \ln \frac { 116.5 } { 9 }  =  12884   [from shown: 12884.529]
+payload-trade: 8/9  [off] solution  e.g. 3050 \ln \frac { 555.1 } { 144.1 } + 3413 \ln \frac { 118.5 } { 11 }  =  12225   [from shown: 12226.116]
+optimiser-orbit: ok (1 combos)

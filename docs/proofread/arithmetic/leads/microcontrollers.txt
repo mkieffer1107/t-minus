@@ -1,0 +1,9 @@
+adc-code-to-volts: 148/819  [off] solution  e.g. 81 * 0.003223  =  0.2610   [from shown: 0.261063]
+adc-code-to-volts: 70/819  [off] solution  e.g. 450 * 8.057 * 10 ^ { - 4 }  =  0.3625   [from shown: 0.362565]
+pressure-from-counts: 1/68  [off] solution  e.g. \frac { 1.099 - 0.5 } { 4 } * 50  =  7.48   [from shown: 7.4875]
+adc-bits-needed: ok (16 combos)
+alias-vibration: ok (180 combos)
+pwm-resolution: 25/25  [scaled(1e3)] solution  e.g. \frac { 16 } { 1 }  =  16000   [from shown: 16]
+        raw: \text{steps} = \frac{f_\text{clk}}{f_\text{PWM}} = \frac{ 16\,\text{MHz} }{ 1\,\text{kHz} } = 16{,}000
+poll-or-interrupt: ok (1 combos)
+wrong-dt-drift: 4/2880  [off] solution  e.g. 35 * 20 * ( 0.92593 - 1 )  =  - 51.9   [from shown: -51.849]

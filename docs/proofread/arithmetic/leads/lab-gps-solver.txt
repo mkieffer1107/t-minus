@@ -1,0 +1,7 @@
+clock-range-error: ok (251 combos)
+newton-step-1d: 55/450  [off] solution  e.g. 4000 + \frac { 832.0 } { 0.2060 }  =  8038   [from shown: 8038.835]
+newton-step-1d: 42/450  [off] solution  e.g. 8000 + \frac { - 1380 } { 0.3881 }  =  4443   [from shown: 4444.2154]
+pseudorange-partial: ok (1 combos)
+dop-position-error: 1115/5742  [off] solution  e.g. 1.5 * 2.44  =  3.65   [from shown: 3.66]
+error-budget-hdop: 4304/15000 sampled  [off] solution  e.g. 3.56 * 1.9  =  6.77   [from shown: 6.764]
+bunched-satellites: ok (1 combos)

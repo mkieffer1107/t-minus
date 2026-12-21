@@ -1,0 +1,11 @@
+entry-energy: 11/11  [scaled(1e-6)] solution  e.g. \frac 12 * 7000 ^ 2  =  24.5   [from shown: 24500000]
+        raw: e = \tfrac12 v^2 = \tfrac12 \times 7000^2 = 24.5\,\text{MJ/kg}
+allen-eggers-expression: ok (1 combos)
+peak-g: ok (270 combos)
+peak-altitude: 202/2896  [off] solution  e.g. 7 * \ln \frac { 1.225 } { 0.00103 }  =  49.5   [from shown: 49.567961]
+peak-altitude: 10/2896  [off] solution  e.g. 7.5 * \ln \frac { 1.225 } { 5.93 * 10 ^ { - 4 } }  =  57.3   [from shown: 57.249428]
+corridor-angle: ok (28 combos)
+heat-flux: ok (275 combos)
+wall-temp: 57/57  [scaled(1e4)] solution  e.g. 20  =  20 * 10 ^ 4   [from shown: 20]
+        raw: 20\,\text{W/cm}^2 = 20\times10^4\,\text{W/m}^2
+reentry-self: ok (1 combos)

@@ -1,0 +1,8 @@
+bryson-ratio: ok (132 combos)
+scalar-lqr-gain: 935/4560  [off] solution  e.g. \frac { 0.5 + 10.01 } { 2 }  =  5.256   [from shown: 5.255]
+scalar-pole-formula: ok (1 combos)
+riccati-scalar: 3157/15000 sampled  [off] solution  e.g. \frac { 10 } { 5 ^ 2 } * ( 3 + 17.58 )  =  8.231   [from shown: 8.232]
+place-pole-with-weights: ok (1365 combos)
+expensive-control: ok (1 combos)
+schedule-integrator: 275/1728  [off] solution  e.g. \frac { 2.25 } { 10.4 }  =  0.217   [from shown: 0.21634615]
+schedule-integrator: 188/1728  [off] solution  e.g. - 10.4 * 0.5  =  - 5.18   [from shown: -5.2]

@@ -1,0 +1,15 @@
+ignition-altitude: 30/63  [off] solution  e.g. \frac { 198 ^ 2 } { 2 * 20.37 }  =  962.4   [from shown: 962.2975]
+ignition-expression: ok (1 combos)
+tw-at-min-throttle: ok (33 combos)
+hopper-hover-mass: ok (4 combos)
+landing-propellant: 591/720  [off] solution  e.g. 150 + 9.81 * 15.5  =  301.9   [from shown: 302.055]
+landing-propellant: 194/720  [off] solution  e.g. 150 / 7.67  =  19.5   [from shown: 19.556714]
+landing-propellant: 112/720  [off] solution  e.g. 592 / 26 - 9.81  =  12.9   [from shown: 12.959231]
+landing-propellant: 20/720  [off] solution  e.g. 29 * ( e ^ { 410.1 / 2766 } - 1 )  =  4.64   [from shown: 4.634774]
+ignition-delay-margin: 241/315  [off] solution  e.g. 200 ^ 2 / ( 2 * 8.63 )  =  2318   [from shown: 2317.4971]
+ignition-delay-margin: 36/315  [off] solution  e.g. \frac { 2094 - 1026 } { 210 }  =  5.08   [from shown: 5.0857143]
+hoverslam-judgement: ok (1 combos)
+exact-ignition-altitude: 240/270  [off] solution  e.g. 151.8 * 11 + \frac 12 * 9.81 * 11 ^ 2 - 2766 [ 11 + \frac { 27312 } { 244.4 } \ln \frac { 27312 } { 30000 } ]  =  857.1   [from shown: 853.2634]
+exact-ignition-altitude: 143/270  [off] solution  e.g. 2766 \ln ( 30000 / 27312 ) - 9.81 * 11  =  151.8   [from shown: 151.73778]
+exact-ignition-altitude: 98/270  [off] solution  e.g. 845000 / 2766  =  305.4   [from shown: 305.4953]
+exact-ignition-altitude: 90/270  [off] solution  e.g. 30000 - 244.4 * 12  =  27068   [from shown: 27067.2]

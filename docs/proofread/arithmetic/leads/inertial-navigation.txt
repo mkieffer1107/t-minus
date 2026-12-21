@@ -1,0 +1,16 @@
+accelerometer-reading: ok (14 combos)
+gyro-drift-expression: ok (1 combos)
+accel-bias-drift: 205/700  [off] solution  e.g. 0.5 * 0.00196 * 240 ^ 2  =  56.5   [from shown: 56.448]
+gyro-bias-drift: 38/126  [off] solution  e.g. \frac 16 * 9.81 * 4.85 * 10 ^ { - 8 } * 960 ^ 3  =  70.1   [from shown: 70.157353]
+crossover-time: 16/16  [conv] solution  e.g. 3090  =  51.6   [from shown: 3090]
+        raw: t = \frac{3 \times 4.91 \times 10^{-4}}{9.81 \times 4.85 \times 10^{-8}} = 3090\,\text{s} = 51.6\,\text{min}
+crossover-time: 7/16  [off] solution  e.g. \frac { 3 * 0.00294 } { 9.81 * 1.45 * 10 ^ { - 7 } }  =  6190   [from shown: 6200.5694]
+crossover-time: 4/16  [off] solution  e.g. \frac { 3 * 4.91 * 10 ^ { - 4 } } { 9.81 * 4.85 * 10 ^ { - 8 } }  =  3090   [from shown: 3095.9362]
+grade-for-requirement: 15/55  [off] solution  e.g. 2.27 * 10 ^ { - 7 } * \frac { 180 } { \pi } * 3600  =  0.0467 °   [from shown: 0.046822111]
+why-fuse: ok (1 combos)
+gyrocompass-limit: 1/16  [off] solution  e.g. \frac { 0.01 } { 13.22 }  =  7.57 * 10 ^ { - 4 }   [from shown: 0.00075642965]
+gyrocompass-limit: 1/16  [conv] solution  e.g. 7.57 * 10 ^ { - 4 }  =  0.0433 °   [from shown: 0.000757]
+        raw: \psi \approx \frac{ 0.01 }{ 13.22 } = 7.57 \times 10^{-4}\,\text{rad} = 0.0433^\circ
+gyrocompass-limit: 1/16  [off] solution  e.g. \frac { 0.1 } { 13.22 }  =  0.00757   [from shown: 0.0075642965]
+gyrocompass-limit: 1/16  [conv] solution  e.g. 0.00757  =  0.433 °   [from shown: 0.00757]
+        raw: \psi \approx \frac{ 0.1 }{ 13.22 } = 0.00757\,\text{rad} = 0.433^\circ

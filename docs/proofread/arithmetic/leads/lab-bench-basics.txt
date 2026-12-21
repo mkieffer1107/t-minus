@@ -1,0 +1,10 @@
+tolerance-check: 2/168  [off] solution  e.g. \frac { 467.7 - 470 } { 470 }  =  - 0.50 %   [from shown: -0.004893617]
+tolerance-check: 2/168  [off] solution  e.g. \frac { 472.4 - 470 } { 470 }  =  0.50 %   [from shown: 0.005106383]
+ammeter-burden: 72/72  [scaled(1e3)] solution  e.g. 3.3 / 10  =  330.0   [from shown: 0.33]
+        raw: I_0 = 3.3\,\text{V}/10\,\Omega = 330.0\,\text{mA}
+ammeter-burden: 72/72  [scaled(1e3)] solution  e.g. 3.3 / ( 10 + 0.5 )  =  314.3   [from shown: 0.31428571]
+        raw: I_1 = 3.3\,\text{V}/(10 + 0.5)\,\Omega = 314.3\,\text{mA}
+led-resistor-size: ok (35 combos)
+led-current-predict: 252/252  [scaled(1e3)] solution  e.g. \frac { ( 4.7 - 1.8 ) } { 150 }  =  19.3   [from shown: 0.019333333]
+        raw: I = \frac{V_s - V_f}{R} = \frac{ (4.7 - 1.8)\,\text{V} }{ 150\,\Omega } = 19.3\,\text{mA}
+led-troubleshoot: ok (1 combos)

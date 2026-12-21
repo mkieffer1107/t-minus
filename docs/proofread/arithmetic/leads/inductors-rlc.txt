@@ -1,0 +1,13 @@
+inductor-voltage-ramp: 310/2800  [off] solution  e.g. 2.2 * 0.0143  =  0.0314   [from shown: 0.03146]
+rl-current-after-t: 1716/1716  [scaled(1e3)] solution  e.g. 12 / 20  =  600.0   [from shown: 0.6]
+        raw: V/R = 12\,\text{V}/20\,\Omega = 600.0\,\text{mA}
+rl-current-after-t: 220/1716  [off] solution  e.g. 342.9 * ( 1 - e ^ { - 1 } )  =  216.7   [from shown: 216.75414]
+kick-voltage: ok (765 combos)
+flyback-explain: ok (1 combos)
+resonant-frequency-lc: ok (42 combos)
+q-factor: 26/1601  [off] solution  e.g. \frac { 46.13 } { 51 }  =  0.904   [from shown: 0.9045098]
+critical-resistance: ok (1 combos)
+ring-cycles: 455/455  [scaled(1e3)] solution  e.g. \frac { 2 * 1 * 10 ^ { - 3 } } { 3 }  =  0.667   [from shown: 0.00066666667]
+        raw: t_e = \frac{2L}{R} = \frac{2 \times 1\times10^{-3}\,\text{H}}{ 3\,\Omega } = 0.667\,\text{ms}
+ring-cycles: 15/455  [off] solution  e.g. 7340 * 0.001044  =  7.67   [from shown: 7.66296]
+ring-cycles: 2/455  [off] solution  e.g. 15910 * 2.857 * 10 ^ { - 4 }  =  4.54   [from shown: 4.545487]

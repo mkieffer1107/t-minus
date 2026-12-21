@@ -1,0 +1,31 @@
+closed-loop-wn: ok (9841 combos)
+place-k-theta: ok (8415 combos)
+k-theta-symbolic: ok (1 combos)
+point-of-no-return: ok (273 combos)
+controllability-det: 298/540  [expr] solution  e.g. 1 - 3  =  0 * ( - 3 ) - 1 ^ 2   [from shown: -2]
+controllability-det: 268/540  [off] solution  e.g. 3 - 9  =  - 9   [from shown: -6]
+controllability-det: 105/540  [off] solution  e.g. 0 * 0 + ( - 3 ) * 2  =  2   [from shown: -6]
+controllability-det: 96/540  [off] solution  e.g. - 4 * 0 + ( - 3 ) * 2  =  2   [from shown: -6]
+controllability-det: 56/540  [off] solution  e.g. - 4 * 0 + ( 0 ) * 2  =  2   [from shown: 0]
+controllability-det: 48/540  [scaled(1e-15)+off] solution  e.g. - 4 * 0 + ( - 3 ) * 1  =  1   [from shown: -3]
+        raw: AB = \begin{bmatrix} 0 \cdot 0 + 1 \cdot 1 \\ -4 \cdot 0 + (-3) \cdot 1 \end{bmatrix} = \begin{bmatrix} 1 \\ -3 \end{bmatrix}
+controllability-det: 45/540  [off] solution  e.g. 0 * 0 + ( 0 ) * 2  =  2   [from shown: 0]
+controllability-det: 43/540  [scaled(1e-15)+off] solution  e.g. 0 * 0 + ( - 3 ) * 1  =  1   [from shown: -3]
+        raw: AB = \begin{bmatrix} 0 \cdot 0 + 1 \cdot 1 \\ 0 \cdot 0 + (-3) \cdot 1 \end{bmatrix} = \begin{bmatrix} 1 \\ -3 \end{bmatrix}
+controllability-det: 28/540  [scaled(1e-15)+off] solution  e.g. - 4 * 0 + ( 0 ) * 1  =  1   [from shown: 0]
+        raw: AB = \begin{bmatrix} 0 \cdot 0 + 1 \cdot 1 \\ -4 \cdot 0 + (0) \cdot 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}
+controllability-det: 27/540  [scaled(1e-15)+off] solution  e.g. 1 - 3  =  - 1   [from shown: -2]
+        raw: \det\begin{bmatrix} 0 & 1 \\ 1 & -3 \end{bmatrix} = 0 \times (-3) - 1^2 = -1
+controllability-det: 19/540  [scaled(1e-15)+off] solution  e.g. 0 * 0 + ( 0 ) * 1  =  1   [from shown: 0]
+        raw: AB = \begin{bmatrix} 0 \cdot 0 + 1 \cdot 1 \\ 0 \cdot 0 + (0) \cdot 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}
+controllability-det: 15/540  [scaled(1e-1)+off] solution  e.g. 1 * 3 + ( 1 ) * 2  =  2   [from shown: 5]
+        raw: AB = \begin{bmatrix} 0 \cdot 3 + 1 \cdot 2 \\ 1 \cdot 3 + (1) \cdot 2 \end{bmatrix} = \begin{bmatrix} 2 \\ 5 \end{bmatrix}
+controllability-det: 12/540  [scaled(1e-1)] solution  e.g. 2 * 3 + ( 0 ) * 1  =  1   [from shown: 6]
+        raw: AB = \begin{bmatrix} 0 \cdot 3 + 1 \cdot 1 \\ 2 \cdot 3 + (0) \cdot 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 6 \end{bmatrix}
+controllability-det: 11/540  [scaled(1e-1)] solution  e.g. 2 * 3 + ( - 1 ) * 1  =  1   [from shown: 5]
+        raw: AB = \begin{bmatrix} 0 \cdot 3 + 1 \cdot 1 \\ 2 \cdot 3 + (-1) \cdot 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 5 \end{bmatrix}
+controllability-det: 6/540  [scaled(1e-1)+off] solution  e.g. 3 * 3 + ( - 2 ) * 2  =  2   [from shown: 5]
+        raw: AB = \begin{bmatrix} 0 \cdot 3 + 1 \cdot 2 \\ 3 \cdot 3 + (-2) \cdot 2 \end{bmatrix} = \begin{bmatrix} 2 \\ 5 \end{bmatrix}
+controllability-det: 3/540  [scaled(1e1)+off] solution  e.g. 3 - 5  =  - 19   [from shown: -2]
+        raw: \det\begin{bmatrix} 2 & 3 \\ 3 & -5 \end{bmatrix} = 2 \times (-5) - 3^2 = -19
+rate-gyro-only: ok (1 combos)

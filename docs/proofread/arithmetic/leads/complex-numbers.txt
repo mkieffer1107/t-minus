@@ -1,0 +1,9 @@
+polar-magnitude: ok (121 combos)
+second-quadrant-angle: ok (81 combos)
+product-angle: ok (6561 combos)
+phasor-real-part: ok (1 combos)
+phasor-sum: 254/1815  [off] solution  e.g. \sqrt { ( 0.2340 ) ^ 2 + ( 0.6428 ) ^ 2 }  =  0.6840   [from shown: 0.68406713]
+phasor-sum: 40/1815  [off] solution  e.g. \sqrt { ( - 0.1491 ) ^ 2 + ( 0.9642 ) ^ 2 }  =  0.9756   [from shown: 0.97566001]
+lag-magnitude: ok (378 combos)
+vibration-acceleration: 93/190  [off] solution  e.g. 125.7 ^ 2 * 0.02 * 10 ^ { - 3 }  =  0.3158   [from shown: 0.3160098]
+why-complex: ok (1 combos)

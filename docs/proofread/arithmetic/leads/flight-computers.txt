@@ -1,0 +1,8 @@
+cpu-utilisation: 93/93  [scaled(1e3)] solution  e.g. 1 / 100  =  10.0   [from shown: 0.01]
+        raw: T = 1/100\,\text{Hz} = 10.0\,\text{ms}
+false-trigger: 8/108  [off] solution  e.g. 90000 * 3.13 * 10 ^ { - 7 }  =  0.0281   [from shown: 0.02817]
+coast-time: ok (25 combos)
+tmr-reliability: ok (1 combos)
+seu-count: ok (48 combos)
+telemetry-rate: ok (16 combos)
+fail-safe-igniter: ok (1 combos)

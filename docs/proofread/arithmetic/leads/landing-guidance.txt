@@ -1,0 +1,11 @@
+derive-a0: ok (1 combos)
+one-d-command: ok (1645 combos)
+frozen-gain-frequency: ok (23 combos)
+divert-thrust: 9569/11415 sampled  [scaled(1e-3)] solution  e.g. 1900 * 8.86  =  16.8   [from shown: 16834]
+        raw: F = m\sqrt{a_x^2 + a_z^2} = 1900\,\text{kg} \times 8.86\,\text{m/s}^2 = 16.8\,\text{kN}
+divert-thrust: 1846/11415 sampled  [scaled(1e-3)+off] solution  e.g. 1300 * 10.0  =  13.1   [from shown: 13000]
+        raw: F = m\sqrt{a_x^2 + a_z^2} = 1300\,\text{kg} \times 10.0\,\text{m/s}^2 = 13.1\,\text{kN}
+divert-tilt: 3245/9147 sampled  [off] solution  e.g. \arctan \frac { 2.34 } { 28.7 }  =  4.67 °   [from shown: 0.081353151]
+constant-decel-tgo: ok (1 combos)
+shortest-tgo: ok (175 combos)
+constraint-list: ok (1 combos)

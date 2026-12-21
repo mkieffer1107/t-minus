@@ -1,0 +1,16 @@
+spot-size: 17/42  [off] solution  e.g. 0.0610 * 340  =  20.8   [from shown: 20.74]
+pass-duration: 85/85  [off] solution  e.g. \arccos ( \frac { 6371 \cos 20 ° } { 6371 + 400 } ) - 20 °  =  0.137   [from shown: -19.513939]
+latency-leo-geo: 4/4  [scaled(1e3)] solution  e.g. \frac { 2 * 340 } { 299792 }  =  2.27   [from shown: 0.0022682393]
+        raw: t = \frac{2h}{c} = \frac{2\times340}{299{,}792\,\text{km/s}} = 2.27\,\text{ms}
+fibre-vs-leo: 64/133  [scaled(1e3)] solution  e.g. \frac { 1.2 * 6000 } { 0.67 * 299792 }  =  35.85   [from shown: 0.035845749]
+        raw: t_f = \dfrac{ 1.2\times6000 }{0.67\times299{,}792}\,\text{s} = 35.85\,\text{ms}
+fibre-vs-leo: 57/133  [off] solution  e.g. \frac { 1.3 * 6000 } { 0.67 * 299792 }  =  37.34   [from shown: 0.038832894]
+fibre-vs-leo: 12/133  [scaled(1e3)+off] solution  e.g. \frac { 1.4 * 6500 } { 0.67 * 299792 }  =  45.30   [from shown: 0.045305043]
+        raw: t_f = \dfrac{ 1.4\times6500 }{0.67\times299{,}792}\,\text{s} = 45.30\,\text{ms}
+fibre-vs-leo: 1/133  [off] solution  e.g. 104.5 - 54.40  =  50.2   [from shown: 50.1]
+capacity-density: 630/630  [scaled(1e-6)] solution  e.g. 2 * 0.5 * 10 ^ { 9 } / 3  =  333.3   [from shown: 333333330]
+        raw: 2\times0.5\times10^{9}/3 = 333.3\,\text{Mbit/s}
+capacity-density: 22/630  [off] solution  e.g. \frac { 333.3 } { 706.9 }  =  0.472   [from shown: 0.47149526]
+reuse-expression: ok (1 combos)
+sky-vs-fibre-self: ok (1 combos)
+deorbit-propellant: 223/352  [off] solution  e.g. 350 * ( 1 - e ^ { - 116 / 14710 } )  =  2.76   [from shown: 2.7491732]

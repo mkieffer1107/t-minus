@@ -1,0 +1,11 @@
+kinetic-per-kg: 15/15  [scaled(1e-6)] solution  e.g. 0.5 * 10 ^ { 6 }  =  0.5   [from shown: 500000]
+        raw: \frac{E_k}{m} = \tfrac12 v^2 = \tfrac12 (1\times10^3)^2 = 0.5\times10^{6}\,\text{J/kg} = 0.5\,\text{MJ/kg}
+reentry-energy: 208/208  [scaled(1e-9)] solution  e.g. \frac 12 ( 2000 ) ( ( 6.5 * 10 ^ 3 ) ^ 2 - 50 ^ 2 )  =  42.25   [from shown: 42247500000]
+        raw: E = \tfrac12 m (v_0^2 - v_1^2) = \tfrac12 (2000)\big((6.5\times10^3)^2 - 50^2\big) = 42.25\,\text{GJ}
+jet-power: 397/450  [scaled(1e-6)] solution  e.g. \frac 12 ( 100 * 10 ^ 3 ) ( 2746 )  =  137.3   [from shown: 137300000]
+        raw: P = \tfrac12 F v_e = \tfrac12\,(100\times10^3)(2746) = 137.3\,\text{MW}
+jet-power: 53/450  [scaled(1e-6)+off] solution  e.g. \frac 12 ( 300 * 10 ^ 3 ) ( 3530 )  =  529.6   [from shown: 529500000]
+        raw: P = \tfrac12 F v_e = \tfrac12\,(300\times10^3)(3530) = 529.6\,\text{MW}
+jet-power-symbolic: ok (1 combos)
+propulsive-efficiency: ok (7 combos)
+ledger-explain: ok (1 combos)

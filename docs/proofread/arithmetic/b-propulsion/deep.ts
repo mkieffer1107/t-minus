@@ -21,8 +21,8 @@ const COVER = flagOn("cover");
 const JSONOUT = opt("json");
 const [lessonId, ...only] = argv;
 
-const built = buildContent(root);
-const lesson: any = built.contents.get(lessonId);
+const built = buildContent(root, new Set([lessonId!]));
+const lesson: any = built.lessons.find((l) => l.id === lessonId);
 if (!lesson) { console.error(`no lesson ${lessonId}`); process.exit(2); }
 
 // ───────────── rendering with precision marks ─────────────

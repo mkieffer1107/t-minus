@@ -1,0 +1,7 @@
+square-amplitude: ok (95 combos)
+power-fraction: 3/4  [off] solution  e.g. \frac { 8 } { \pi ^ 2 } * 1.111  =  90.06 %   [from shown: 0.90054268]
+shaft-harmonic: ok (16 combos)
+alias: ok (5 combos)
+pulse-bandwidth: ok (40 combos)
+lowpass-harmonic: 36/729  [off] solution  e.g. 0.4244 * 0.9578  =  0.407   [from shown: 0.40649032]
+sharp-edges: ok (1 combos)

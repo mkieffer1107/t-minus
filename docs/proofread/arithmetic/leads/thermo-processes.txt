@@ -1,0 +1,6 @@
+isentropic-temperature: ok (378 combos)
+isentropic-symbolic: ok (1 combos)
+carnot: ok (186 combos)
+why-not-all: ok (1 combos)
+exit-velocity: ok (5670 combos)
+chamber-pressure-gain: ok (27 combos)

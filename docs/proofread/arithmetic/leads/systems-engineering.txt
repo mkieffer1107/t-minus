@@ -1,0 +1,8 @@
+mass-margin: 173/704  [off] solution  e.g. 1100 - 1018  =  82.50   [from shown: 82]
+rss-reserve: 5683/9826  [off] solution  e.g. 2 * 10.6  =  21.3   [from shown: 21.2]
+series-reliability: ok (144 combos)
+parallel-expression: ok (1 combos)
+units-needed: ok (12 combos)
+fault-tree: ok (27 combos)
+demonstration-flights: ok (12 combos)
+development-philosophy: ok (1 combos)

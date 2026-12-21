@@ -1,0 +1,6 @@
+boostback-propellant: 80/4224  [off] solution  e.g. e ^ { 1742 / 2950 }  =  1.81   [from shown: 1.8049059]
+heating-cut: ok (135 combos)
+body-lift-divert: 31/108  [off] solution  e.g. \frac 12 * 1.18 * 35 ^ 2  =  721   [from shown: 722.75]
+reserve-dv-loss: ok (1 combos)
+payload-for-reserve: 11/11  [off] solution  e.g. e ^ { ( 5500 + 178 ) / 3413 }  =  5.280   [from shown: 5.2784845]
+choose-recovery: ok (1 combos)

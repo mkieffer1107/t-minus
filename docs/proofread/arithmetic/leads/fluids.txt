@@ -1,0 +1,15 @@
+hydrostatic-head: 152/152  [scaled(1e-5)] solution  e.g. 0.336 * 10 ^ 5  =  0.336   [from shown: 33600]
+        raw: \Delta p = \rho g h = (1141)(9.80665)(3) = 0.336\times10^5\,\text{Pa} = 0.336\,\text{bar}
+psi-to-bar: 211/211  [scaled(1e4)] prompt  e.g. 1  =  6894.76   [from shown: 1]
+        raw: 1\,\text{psi} = 6{,}894.76\,\text{Pa}
+psi-to-bar: 211/211  [scaled(1e-5)] solution  e.g. 2.068 * 10 ^ 5  =  2.068   [from shown: 206800]
+        raw: 30\times6{,}894.76 = 2.068\times10^5\,\text{Pa} = 2.068\,\text{bar}
+tank-head-at-g: 1260/1260  [scaled(1e-5)] solution  e.g. 0.448 * 10 ^ 5  =  0.448   [from shown: 44800]
+        raw: \rho (n g_0) h = (1141)(1\times9.80665)(4) = 0.448\times10^5\,\text{Pa} = 0.448\,\text{bar}
+feedline-speed: 2/912  [off] solution  e.g. \frac { 170 } { ( 1141 ) ( 0.025447 ) }  =  5.86   [from shown: 5.8549971]
+injector-speed: ok (192 combos)
+drain-speed: ok (1 combos)
+injector-sizing: 1680/1680  [scaled(1e-5)] solution  e.g. 19.3 * 10 ^ 5  =  19.3   [from shown: 1930000]
+        raw: \Delta p = \frac{1}{2\rho}\left(\frac{\dot m_i}{C_d A}\right)^2 = \frac{1}{2(1141)}\left(\frac{ 0.50000 }{ (0.6)(1.25664 \times 10^{-5}) }\right)^2 = 19.3\times10^5\,\text{Pa} = 19.3\,\text{bar}
+injector-sizing: 15/1680  [off] solution  e.g. \frac { 1 } { 2 ( 1141 ) } ( \frac { 0.35556 } { ( 0.6 ) ( 1.25664 * 10 ^ { - 5 } ) } ) ^ 2  =  9.74 * 10 ^ 5   [from shown: 974509.09]
+bernoulli-limits: ok (1 combos)

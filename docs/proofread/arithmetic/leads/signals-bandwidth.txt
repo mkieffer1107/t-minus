@@ -1,0 +1,8 @@
+null-bandwidth: ok (50 combos)
+nyquist-rate: ok (500 combos)
+raised-cosine-bw: ok (15 combos)
+bandwidth-explain: ok (1 combos)
+alias-frequency: ok (816 combos)
+telemetry-bandwidth: ok (440 combos)
+fractional-bandwidth: 20/20  [scaled(1e-2)] solution  e.g. \frac { 4 * 10 ^ { 6 } } { 2.2 * 10 ^ { 9 } } * 100  =  0.182 %   [from shown: 0.18181818]
+        raw: \frac{ 4\times10^{6} }{ 2.2\times10^{9} }\times100 = 0.182\,\%

@@ -1,0 +1,7 @@
+ns-to-metres: ok (40 combos)
+need-four-satellites: ok (1 combos)
+processing-gain-expr: ok (1 combos)
+gps-ebn0: ok (234 combos)
+hdop-toy: 66/144  [off] solution  e.g. 5.46 * 4  =  21.9   [from shown: 21.84]
+uere-budget: 1526/15000 sampled  [off] solution  e.g. 1.5 * 5.80  =  8.71   [from shown: 8.7]
+relativity-drift: ok (176 combos)

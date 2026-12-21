@@ -1,0 +1,21 @@
+axial-stress: 99/264  [off] solution  e.g. \frac { 10 * 1000 } { 153.9 }  =  64.96   [from shown: 64.977258]
+stiffness-symbolic: ok (1 combos)
+rod-stretch: 1998/1998  [scaled(1e3)] hint2  e.g. 1  =  1000   [from shown: 1]
+        raw: 1\,\text{GPa} = 1000\,\text{MPa}
+rod-stretch: 1178/1998  [scaled(1e3)] solution  e.g. 9.09 * 10 ^ { - 4 } * 0.5  =  0.455   [from shown: 0.0004545]
+        raw: \Delta L = \varepsilon L = 9.09 \times 10^{-4} \times 0.5\,\text{m} = 0.455\,\text{mm}
+rod-stretch: 648/1998  [off] solution  e.g. \frac { 5 * 1000 } { 50.27 }  =  99.47   [from shown: 99.4629]
+rod-stretch: 350/1998  [scaled(1e3)] solution  e.g. 0.00142 * 1  =  1.42   [from shown: 0.00142]
+        raw: \Delta L = \varepsilon L = 0.00142 \times 1\,\text{m} = 1.42\,\text{mm}
+rod-stretch: 268/1998  [scaled(1e3)+off] solution  e.g. 0.00142 * 0.5  =  0.711   [from shown: 0.00071]
+        raw: \Delta L = \varepsilon L = 0.00142 \times 0.5\,\text{m} = 0.711\,\text{mm}
+rod-stretch: 202/1998  [scaled(1e3)+off] solution  e.g. 1.58 * 10 ^ { - 4 } * 0.5  =  0.0789   [from shown: 0.000079]
+        raw: \Delta L = \varepsilon L = 1.58 \times 10^{-4} \times 0.5\,\text{m} = 0.0789\,\text{mm}
+rod-stretch: 36/1998  [off] solution  e.g. 11.05 / 114000  =  9.70 * 10 ^ { - 5 }   [from shown: 0.000096929825]
+rod-stretch: 12/1998  [off] solution  e.g. 198.9 / 114000  =  0.00175   [from shown: 0.0017447368]
+governing-margin: ok (32 combos)
+design-factor-reasoning: ok (1 combos)
+parallel-load-share: 2014/2014  [scaled(1e2)] hint2  e.g. 1  =  100   [from shown: 1]
+        raw: 1\,\text{cm}^2 = 100\,\text{mm}^2
+parallel-load-share: 1206/2014  [off] solution  e.g. 70000 * 0.00133  =  93.33   [from shown: 93.1]
+parallel-load-share: 574/2014  [off] solution  e.g. 70000 * 9.71 * 10 ^ { - 4 }  =  67.96   [from shown: 67.97]

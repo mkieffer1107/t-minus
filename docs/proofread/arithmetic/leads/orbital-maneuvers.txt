@@ -1,0 +1,16 @@
+raise-apoapsis: ok (408 combos)
+burn-directions: ok (1 combos)
+dv1-formula: ok (1 combos)
+hohmann-total: 161/567  [off] solution  e.g. 6.898 - 6.469  =  0.428   [from shown: 0.429]
+hohmann-time: 935/936  [conv] solution  e.g. 4233  =  1.18   [from shown: 4233]
+        raw: t = \pi\sqrt{\frac{a_t^3}{\mu}} = \pi\sqrt{\frac{ 8978^3}{ 398{,}600 }} = 4233\,\text{s} = 1.18\,\text{h}
+hohmann-time: 1/936  [scaled(1e-3)+off] solution  e.g. 20000  =  5.56   [from shown: 20000]
+        raw: t = \pi\sqrt{\frac{a_t^3}{\mu}} = \pi\sqrt{\frac{ 25{,}278^3}{ 398{,}600 }} = 20{,}000\,\text{s} = 5.56\,\text{h}
+arrive-slower: ok (1 combos)
+transfer-propellant: 2040/2312  [scaled(1e-3)] solution  e.g. 300 * 9.807  =  2.942   [from shown: 2942.1]
+        raw: v_e = 300\,\text{s} \times 9.807\,\text{m/s}^2 = 2.942\,\text{km/s}
+transfer-propellant: 425/2312  [off] solution  e.g. e ^ { 3.912 / 3.628 }  =  2.939   [from shown: 2.9396192]
+transfer-propellant: 272/2312  [scaled(1e-3)+off] solution  e.g. 360 * 9.807  =  3.530   [from shown: 3530.52]
+        raw: v_e = 360\,\text{s} \times 9.807\,\text{m/s}^2 = 3.530\,\text{km/s}
+transfer-propellant: 248/2312  [off] solution  e.g. 2250 * ( 1 - \frac { 1 } { 2.939 } )  =  1485   [from shown: 1484.4335]
+bielliptic-saving: ok (12 combos)

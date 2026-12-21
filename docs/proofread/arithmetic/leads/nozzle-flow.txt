@@ -1,0 +1,12 @@
+area-velocity: ok (1 combos)
+critical-back-pressure: 153/1196  [off] solution  e.g. 12 * 0.5283  =  6.339   [from shown: 6.3396]
+choked-mass-flow: 15000/15000 sampled  [scaled(1e-5)] hint2  e.g. 1  =  10 ^ 5   [from shown: 100000]
+        raw: 1\,\text{bar} = 10^5\,\text{Pa}
+choked-mass-flow: 14368/15000 sampled  [off] solution  e.g. 0.649 * \frac { 265 * 10 ^ 5 * 0.1075 } { \sqrt { 692.9 * 3200 } }  =  1241   [from shown: 1241.6202]
+throat-size: 5090/15000 sampled  [off] solution  e.g. \frac { 479.9 * 1150 } { 0.649 * 240 * 10 ^ 5 }  =  0.0355   [from shown: 0.035431754]
+throat-size: 2776/15000 sampled  [off] solution  e.g. \frac { 1600 * 1000 } { 340 * 9.807 }  =  479.9   [from shown: 479.84933]
+throat-size: 25/15000 sampled  [off] solution  e.g. \frac { 14.78 * 1150 } { 0.649 * 300 * 10 ^ 5 }  =  8.74 * 10 ^ { - 4 }   [from shown: 0.00087298408]
+why-the-throat: ok (1 combos)
+area-ratio-for-mach: 63/108  [off] solution  e.g. \frac { 1.114 ^ { 5.500 } } { 1.5 }  =  1.205   [from shown: 1.2071946]
+chamber-pressure-and-exit: 897/3300  [off] solution  e.g. 40 % * 128  =  51.0   [from shown: 51.2]
+chamber-pressure-and-exit: 99/3300  [off] solution  e.g. 60 * 100 / 100.4  =  59.7   [from shown: 59.760956]

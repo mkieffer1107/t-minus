@@ -1,0 +1,12 @@
+centripetal-from-rpm: 59/80  [off] solution  e.g. ( 1.047 ) ^ 2 ( 3 )  =  3.290   [from shown: 3.288627]
+surface-orbit: 3/3  [scaled(1e-3)] solution  e.g. \sqrt { ( 9.81 ) ( 6371 * 10 ^ 3 ) }  =  7.91   [from shown: 7905.6632]
+        raw: v = \sqrt{gR} = \sqrt{(9.81)(6371\times10^3)} = 7.91\,\text{km/s}
+rotation-bonus: ok (5 combos)
+ground-speed-needed: ok (4 combos)
+centrifugal-at-pad: 11/13  [scaled(1e3)] solution  e.g. ( 7.292 * 10 ^ { - 5 } ) ^ 2 ( 6.378 * 10 ^ 6 ) \cos ^ 2 ( 5 ° )  =  33.66   [from shown: 0.033656294]
+        raw: \Omega^2 R\cos^2\varphi = (7.292 \times 10^{-5}\,\text{rad/s})^2 (6.378\times10^6\,\text{m})\cos^2(5^\circ) = 33.66\,\text{mm/s}^2
+centrifugal-at-pad: 2/13  [scaled(1e3)+off] solution  e.g. ( 7.292 * 10 ^ { - 5 } ) ^ 2 ( 6.378 * 10 ^ 6 ) \cos ^ 2 ( 0 ° )  =  33.92   [from shown: 0.033913908]
+        raw: \Omega^2 R\cos^2\varphi = (7.292 \times 10^{-5}\,\text{rad/s})^2 (6.378\times10^6\,\text{m})\cos^2(0^\circ) = 33.92\,\text{mm/s}^2
+launch-east-explain: ok (1 combos)
+artificial-g: ok (1 combos)
+station-feet-head: ok (51 combos)

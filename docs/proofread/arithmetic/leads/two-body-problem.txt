@@ -1,0 +1,9 @@
+barycentre-distance: ok (3 combos)
+h-from-state: ok (15000 sampled of 54432)
+plane-through-centre: ok (1 combos)
+speed-at-new-radius: 248/14957 sampled  [off] solution  e.g. \sqrt { 2 ( - 11.25 + \frac { 398600 } { 15610 } ) }  =  5.34   [from shown: 5.345075]
+flight-path-angle-later: ok (14229 sampled of 27885)
+apoapsis-speed-expression: ok (1 combos)
+areal-rate-sweep: 84/84  [conv] solution  e.g. 5289  =  88.1   [from shown: 5289]
+        raw: T = \frac{\pi r^2}{h/2} = \frac{\pi \times 6561^2}{ 25{,}570 } = 5289\,\text{s} = 88.1\,\text{min}
+areal-rate-sweep: 42/84  [off] solution  e.g. \frac { \pi * 6621 ^ 2 } { 25690 }  =  5362   [from shown: 5360.8412]

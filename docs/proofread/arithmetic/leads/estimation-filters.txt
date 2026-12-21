@@ -1,0 +1,20 @@
+lowpass-noise: ok (105 combos)
+comp-bias-error: 58/464  [expr] solution  e.g. \frac { 0.98 * 0.00250 } { 1 - 0.98 } * 0.2  =  0.122 * 0.2 °   [from shown: 0.0245]
+comp-bias-error: 52/464  [off] solution  e.g. 0.122 * 0.2 °  =  0.0245 °   [from shown: 0.0244]
+blend-variance: ok (1 combos)
+kalman-one-step: 2706/12433 sampled  [off] solution  e.g. ( 1 - 0.474 ) * 0.900  =  0.474   [from shown: 0.4734]
+kalman-one-step: 358/12433 sampled  [off] solution  e.g. 0.600 + 0.612 * ( - 1.10 - ( 0.600 ) )  =  - 0.441   [from shown: -0.4404]
+kalman-one-step: 330/12433 sampled  [off] solution  e.g. - 0.800 + 0.583 * ( 0.700 - ( - 0.800 ) )  =  0.0750   [from shown: 0.0745]
+kalman-one-step: 313/12433 sampled  [off] solution  e.g. - 0.400 + 0.344 * ( 0.700 - ( - 0.400 ) )  =  - 0.0213   [from shown: -0.0216]
+kalman-one-step: 302/12433 sampled  [off] solution  e.g. 0.700 + 0.247 * ( - 1.20 - ( 0.700 ) )  =  0.232   [from shown: 0.2307]
+kalman-one-step: 291/12433 sampled  [off] solution  e.g. 1.20 + 0.481 * ( 0.500 - ( 1.20 ) )  =  0.864   [from shown: 0.8633]
+kalman-one-step: 214/12433 sampled  [off] solution  e.g. - 1.40 + 0.524 * ( - 0.500 - ( - 1.40 ) )  =  - 0.929   [from shown: -0.9284]
+kalman-one-step: 5/12433 sampled  [off] solution  e.g. 1.20 + 0.460 * ( 2.22 * 10 ^ { - 16 } - ( 1.20 ) )  =  0.647   [from shown: 0.648]
+kalman-one-step: 4/12433 sampled  [off] solution  e.g. - 0.700 + 0.492 * ( - 1.11 * 10 ^ { - 16 } - ( - 0.700 ) )  =  - 0.355   [from shown: -0.3556]
+kalman-one-step: 3/12433 sampled  [off] solution  e.g. - 0.900 + 0.773 * ( 1.11 * 10 ^ { - 16 } - ( - 0.900 ) )  =  - 0.205   [from shown: -0.2043]
+kalman-one-step: 2/12433 sampled  [scaled(1e-15)] solution  e.g. 1.10 + 0.786 * ( - 0.300 - ( 1.10 ) )  =  2.22 * 10 ^ { - 16 }   [from shown: -0.0004]
+        raw: \hat x = 1.10 + 0.786 \times \big(-0.300 - (1.10)\big) = 2.22 \times 10^{-16}
+kalman-one-step: 1/12433 sampled  [off] solution  e.g. 1.60 + 0.529 * ( - 2.22 * 10 ^ { - 16 } - ( 1.60 ) )  =  0.753   [from shown: 0.7536]
+kalman-one-step: 1/12433 sampled  [off] solution  e.g. 0.400 + 0.363 * ( - 0.700 - ( 0.400 ) )  =  9.80 * 10 ^ { - 4 }   [from shown: 0.0007]
+steady-gain: 226/1000  [off] solution  e.g. \frac { 0.105 } { 0.105 + 1 }  =  0.0951   [from shown: 0.095022624]
+tuning-q-r: ok (1 combos)

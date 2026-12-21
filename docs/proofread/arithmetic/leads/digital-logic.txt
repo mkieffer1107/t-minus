@@ -1,0 +1,8 @@
+cmos-dynamic-power: 108/108  [scaled(1e3)] solution  e.g. 5 * 10 ^ { - 12 } * 1.8 ^ 2 * 1 * 10 ^ { 6 }  =  0.0162   [from shown: 0.0000162]
+        raw: P = C V^2 f = 5\times10^{-12} \times 1.8^2 \times 1\times10^{6} = 0.0162\,\text{mW}
+truth-table-count: ok (6 combos)
+binary-to-decimal: ok (238 combos)
+twos-complement-accel: ok (21 combos)
+noise-margin: ok (36 combos)
+pullup-max: ok (48 combos)
+why-cmos-cool: ok (1 combos)

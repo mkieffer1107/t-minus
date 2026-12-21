@@ -1,0 +1,32 @@
+axial-line-load: 2151/2448  [scaled(1e-3)] solution  e.g. ( 50 * 10 ^ 3 ) ( 1 ) ( 9.807 )  =  490.3   [from shown: 490350]
+        raw: P = m_{above}\,n\,g_0 = (50\times10^3)(1)(9.807) = 490.3\ \text{kN}
+axial-line-load: 630/2448  [off] solution  e.g. \frac { 490.3 } { 2 \pi ( 1 ) }  =  78.04   [from shown: 78.033669]
+axial-line-load: 297/2448  [scaled(1e-3)+off] solution  e.g. ( 50 * 10 ^ 3 ) ( 4.5 ) ( 9.807 )  =  2206   [from shown: 2206575]
+        raw: P = m_{above}\,n\,g_0 = (50\times10^3)(4.5)(9.807) = 2206\ \text{kN}
+equivalent-load: 616/616  [scaled(1e-3)] solution  e.g. \frac { 1 * 10 ^ 6 } { 2 \pi ( 1 ) }  =  159.2   [from shown: 159154.94]
+        raw: \dfrac{ 1\times10^6 }{2\pi(1)} = 159.2\ \text{kN/m}
+equivalent-load: 616/616  [scaled(1e-3)] solution  e.g. \frac { 0.5 * 10 ^ 6 } { \pi ( 1 ) ^ 2 }  =  159.2   [from shown: 159154.94]
+        raw: \dfrac{ 0.5\times10^6 }{\pi(1)^2} = 159.2\ \text{kN/m}
+equivalent-load: 137/616  [off] solution  e.g. 159.2 + 159.2  =  318.3   [from shown: 318.4]
+nx-expression: ok (1 combos)
+pressure-relief: 1350/1350  [scaled(1e-5)] hint1  e.g. 1  =  10 ^ 5   [from shown: 100000]
+        raw: 1\,\text{bar} = 10^5\,\text{Pa}
+pressure-relief: 1350/1350  [scaled(1e-3)] solution  e.g. \frac { 4 * 10 ^ 6 } { 2 \pi ( 1 ) } + \frac { 0.5 * 10 ^ 6 } { \pi ( 1 ) ^ 2 }  =  795.8   [from shown: 795774.72]
+        raw: N_x = \dfrac{ 4\times10^6 }{2\pi(1)} + \dfrac{ 0.5\times10^6 }{\pi(1)^2} = 795.8\ \text{kN/m}
+pressure-relief: 1350/1350  [scaled(1e-3)] solution  e.g. \frac { ( 1 * 10 ^ 5 ) ( 1 ) } { 2 }  =  50.00   [from shown: 50000]
+        raw: \dfrac{p\,r}{2} = \dfrac{ (1\times10^5)(1) }{2} = 50.00\ \text{kN/m}
+pressure-relief: 177/1350  [off] solution  e.g. 713.0 - 156.3  =  556.8   [from shown: 556.7]
+wind-alpha: 12393/15000 sampled  [scaled(1e-3)] solution  e.g. 255 * 25  =  6.37   [from shown: 6375]
+        raw: M \approx N_a\,\ell = 255\times25 = 6.37\ \text{MN\,m}\quad(\text{kN\,m} \div 1000)
+wind-alpha: 10166/15000 sampled  [scaled(1e-3)] solution  e.g. ( 38 * 10 ^ 3 ) ( \pi * 2.5 ^ 2 ) ( 3 ) ( 0.114 )  =  255   [from shown: 255175.86]
+        raw: N_a = (38\times10^3)(\pi\times2.5^2)(3)(0.114) = 255\ \text{kN}
+wind-alpha: 4834/15000 sampled  [scaled(1e-3)+off] solution  e.g. ( 24 * 10 ^ 3 ) ( \pi * 2.5 ^ 2 ) ( 3 ) ( 0.137 )  =  193   [from shown: 193679.19]
+        raw: N_a = (24\times10^3)(\pi\times2.5^2)(3)(0.137) = 193\ \text{kN}
+wind-alpha: 2607/15000 sampled  [scaled(1e-3)+off] solution  e.g. 37.6 * 25  =  0.939   [from shown: 940]
+        raw: M \approx N_a\,\ell = 37.6\times25 = 0.939\ \text{MN\,m}\quad(\text{kN\,m} \div 1000)
+governing-case: ok (15000 sampled of 317520)
+loads-margin: 285/285  [scaled(1e-3)] solution  e.g. \frac { 0.6 ( 0.25 ) ( 76 * 10 ^ 9 ) ( 7 * 10 ^ { - 3 } ) ^ 2 } { 1.83 }  =  305.2   [from shown: 305245.9]
+        raw: N_{cr} = \frac{0.6\,\gamma\,E\,t^2}{r} = \frac{0.6(0.25)(76\times10^9)(7\times10^{-3})^2}{1.83} = 305.2\ \text{kN/m}
+loads-margin: 16/285  [off] solution  e.g. \frac { 305.2 } { 1.4 * 150 } - 1  =  0.454   [from shown: 0.45333333]
+loads-margin: 1/285  [off] solution  e.g. \frac { 305.2 } { 1.4 * 450 } - 1  =  - 0.515   [from shown: -0.51555556]
+loads-design-self: ok (1 combos)

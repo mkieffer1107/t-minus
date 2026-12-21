@@ -1,0 +1,16 @@
+mars-entry-speed: ok (150 combos)
+return-propellant: 330/330  [off] solution  e.g. e ^ { 5.6 / 3.530 }  =  4.885   [from shown: 4.8861382]
+return-propellant: 98/330  [off] solution  e.g. 130 * ( 5.026 - 1 )  =  523.3   [from shown: 523.38]
+ballistic-surface-speed: 956/5120  [off] solution  e.g. 5.5 * e ^ { - 4.75 }  =  0.0475   [from shown: 0.047584324]
+mars-terminal-velocity: ok (261 combos)
+isru-power: 1100/1100  [scaled(1e3)] solution  e.g. 500 / 4.6  =  108700   [from shown: 108.69565]
+        raw: 500\,\text{t}/4.6 = 108{,}700\,\text{kg}
+isru-power: 669/1100  [scaled(1e-3)] solution  e.g. \frac { 1.11 * 10 ^ { 13 } } { 400 * 86400 }  =  320   [from shown: 321180.56]
+        raw: P = \frac{ 1.11 \times 10^{13} }{ 400 \times 86{,}400 } = 320\,\text{kW}
+isru-power: 431/1100  [scaled(1e-3)+off] solution  e.g. \frac { 1.29 * 10 ^ { 13 } } { 400 * 86400 }  =  374   [from shown: 373263.89]
+        raw: P = \frac{ 1.29 \times 10^{13} }{ 400 \times 86{,}400 } = 374\,\text{kW}
+isru-power: 400/1100  [off] solution  e.g. 1.08 * 10 ^ { 7 } * 1.143 * 10 ^ 6 / 0.6  =  2.07 * 10 ^ { 13 }   [from shown: 20574000000000]
+isru-power: 20/1100  [off] solution  e.g. 6780000 * 1.143 * 10 ^ 6 / 0.8  =  9.68 * 10 ^ { 12 }   [from shown: 9686925000000]
+isru-water: 26/55  [off] solution  e.g. 113.6 * \frac { 36.03 } { 16.04 }  =  255.3   [from shown: 255.17506]
+isru-array-area: 197/990  [off] solution  e.g. \frac { 300 * 10 ^ 3 } { 31.3 }  =  9570   [from shown: 9584.6645]
+long-poles: ok (1 combos)

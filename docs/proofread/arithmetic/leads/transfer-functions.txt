@@ -1,0 +1,6 @@
+tf-from-ode: ok (1 combos)
+closed-loop-symbolic: ok (1 combos)
+pd-pitch-poles: ok (140 combos)
+step-error-fvt: 2792/15000 sampled  [off] solution  e.g. \frac { 1 } { 1 + 1.38 }  =  0.421   [from shown: 0.42016807]
+misalignment-offset: ok (2457 combos)
+fvt-misuse: ok (1 combos)

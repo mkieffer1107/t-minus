@@ -1,0 +1,9 @@
+capacitor-reactance: ok (1355 combos)
+corner-frequency: ok (36 combos)
+highpass-magnitude: ok (1 combos)
+ratio-to-db: ok (207 combos)
+lowpass-gain-db: 835/2896  [off] solution  e.g. 20 \log _ { 10 } ( 0.959 )  =  - 0.363   [from shown: -0.36362786]
+lowpass-gain-db: 509/2896  [off] solution  e.g. \frac { 1 } { \sqrt { 1 + 0.650 ^ 2 } }  =  0.839   [from shown: 0.83844362]
+lowpass-phase: ok (250 combos)
+antialias-design: ok (72 combos)
+why-low-pass: ok (1 combos)

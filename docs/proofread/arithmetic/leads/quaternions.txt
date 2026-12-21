@@ -1,0 +1,8 @@
+quat-from-axis-angle: ok (132 combos)
+angle-from-scalar: ok (1 combos)
+nose-rise: ok (45 combos)
+composite-angle: ok (225 combos)
+double-cover-telemetry: ok (1 combos)
+angle-between-attitudes: 27/242  [off] solution  e.g. ( 0.9848 ) ( 0.9848 ) + ( 0.1736 ) ( 0.1389 )  =  0.9940   [from shown: 0.99394408]
+angle-between-attitudes: 27/242  [off] solution  e.g. ( 0.9848 ) ( - 0.9848 ) + ( 0.1736 ) ( - 0.1389 )  =  - 0.9940   [from shown: -0.99394408]
+angle-between-attitudes: 16/242  [off] solution  e.g. 2 \arccos ( 0.9872 )  =  18.3 °   [from shown: 0.32034232]

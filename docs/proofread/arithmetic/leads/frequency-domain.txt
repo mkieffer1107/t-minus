@@ -1,0 +1,12 @@
+pd-loop-phase-margin: 26/286  [off] solution  e.g. \arctan \frac { 3 * 3.24 } { 4 }  =  67.7 °   [from shown: 1.1803963]
+delay-phase-lag: 36/551  [conv] solution  e.g. 1.05  =  59.9 °   [from shown: 1.05]
+        raw: \omega T_d = 11 \times 95/1000 = 1.05\,\text{rad} = 59.9^\circ
+delay-for-45-margin: 126/196  [scaled(1e3)] solution  e.g. \frac { 0.395 } { 3.24 }  =  122   [from shown: 0.12191358]
+        raw: T_d = \frac{ 0.395 }{ 3.24 }\,\text{s} = 122\,\text{ms}
+delay-for-45-margin: 99/196  [off] solution  e.g. ( 67.7 - 45 ) * \pi / 180  =  0.395   [from shown: 0.39618974]
+delay-for-45-margin: 70/196  [scaled(1e3)+off] solution  e.g. \frac { 0.715 } { 7.52 }  =  95.0   [from shown: 0.095079787]
+        raw: T_d = \frac{ 0.715 }{ 7.52 }\,\text{s} = 95.0\,\text{ms}
+integrator-delay-gm: 19/162  [off] solution  e.g. 20 \log _ { 10 } 19.6  =  25.9   [from shown: 25.845121]
+integrator-delay-pm: ok (1 combos)
+lead-ratio: ok (9 combos)
+gain-both-ways: ok (1 combos)

@@ -1,0 +1,14 @@
+parallel-paths: 1/3087  [off] solution  e.g. 1.1813 / ( 62.5 + 1.1813 )  =  1.85 %   [from shown: 0.018550187]
+layered-wall-flux: ok (108 combos)
+outer-surface-temp: ok (24 combos)
+box-on-plate: ok (13746 combos)
+tau-expression: ok (1 combos)
+cooldown-time: 13220/13230  [conv] solution  e.g. 619.6  =  10.3   [from shown: 619.6]
+        raw: t = \tau \ln\frac{ 70 - 20 }{10} = \frac{ 2 \times 385 }{ 10 \times 0.2 }\,\ln\frac{ 70 - 20 }{10} = 619.6\,\text{s} = 10.3\,\text{min}
+cooldown-time: 6/13230  [scaled(1e-2)+off] solution  e.g. 11990  =  200   [from shown: 11990]
+        raw: t = \tau \ln\frac{ 130 - 20 }{10} = \frac{ 20 \times 500 }{ 10 \times 0.2 }\,\ln\frac{ 130 - 20 }{10} = 11{,}990\,\text{s} = 200\,\text{min}
+cooldown-time: 4/13230  [scaled(1e-2)] solution  e.g. 6005  =  100   [from shown: 6005]
+        raw: t = \tau \ln\frac{ 90 - 20 }{10} = \frac{ 24 \times 900 }{ 10 \times 0.7 }\,\ln\frac{ 90 - 20 }{10} = 6005\,\text{s} = 100\,\text{min}
+analogy-self: ok (1 combos)
+biot-check: 228/228  [scaled(1e-3)] solution  e.g. 2 / 2  =  0.001   [from shown: 1]
+        raw: L_c = 2/2\ \text{mm} = 0.001\,\text{m}

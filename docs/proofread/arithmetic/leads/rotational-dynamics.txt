@@ -1,0 +1,11 @@
+gimbal-torque: ok (15000 sampled of 19980)
+steering-with-thrust: ok (1 combos)
+hinge-inertia: ok (1089 combos)
+pitch-time: 6/990  [off] solution  e.g. \sqrt { \frac { 2 * 0.034907 } { 0.34862 } }  =  0.447   [from shown: 0.44750213]
+hinge-release: ok (1 combos)
+spin-after-deploy: ok (702 combos)
+apogee-speed: ok (45 combos)
+deployment-energy: 702/702  [scaled(1e1)] hint1  e.g. 1  =  2 \pi / 60   [from shown: 0.10471976]
+        raw: 1\,\text{rpm} = 2\pi/60\,\text{rad/s}
+deployment-energy: 8/702  [off] solution  e.g. \frac 12 * 800 * 1.04720 ^ 2  =  438.6   [from shown: 438.65114]
+deployment-energy: 6/702  [off] solution  e.g. \frac 12 * 200 * 2.09440 ^ 2  =  438.6   [from shown: 438.65114]

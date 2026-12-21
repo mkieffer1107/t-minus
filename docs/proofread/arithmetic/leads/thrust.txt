@@ -1,0 +1,11 @@
+momentum-thrust: 1425/1425  [scaled(1e-3)] solution  e.g. 88000  =  88   [from shown: 88000]
+        raw: F = \dot m\,v_\text{exit} = 40 \times 2200 = 88{,}000\,\text{N} = 88\,\text{kN}
+thrust-equation: ok (15000 sampled of 394485)
+pushes-against: ok (1 combos)
+exit-diameter-from-ratings: ok (643 combos)
+thrust-vs-ambient: ok (1 combos)
+throttled-at-sea-level: ok (15000 sampled of 33957)
+effective-exhaust-velocity: ok (4692 sampled of 18759)
+burn-duration: 11786/11786 sampled  [scaled(1e-3)] solution  e.g. 240  =  240 * 1000   [from shown: 240000]
+        raw: 240\,\text{t} = 240 \times 1000\,\text{kg}
+burn-duration: 161/11786 sampled  [off] solution  e.g. \frac { 350 * 1000 } { 2666.67 }  =  131.3   [from shown: 131.24984]

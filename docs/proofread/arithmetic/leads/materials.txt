@@ -1,0 +1,17 @@
+specific-strength: 4/4  [scaled(1e-6)] hint1  e.g. 1  =  10 ^ 6   [from shown: 1000000]
+        raw: 1\,\text{MPa} = 10^6\,\text{Pa}
+specific-strength: 4/4  [scaled(1e-3)] solution  e.g. 203700  =  203.7   [from shown: 203700]
+        raw: \frac{\sigma_y}{\rho} = \frac{ 550\times10^{6} }{ 2700 } = 203{,}700\ \text{J/kg} = 203.7\,\text{kN\,m/kg}
+specific-stiffness: 4/4  [scaled(1e-6)] solution  e.g. 28.15 * 10 ^ { 6 }  =  28.15   [from shown: 28150000]
+        raw: \frac{E}{\rho} = \frac{ 76\times10^{9} }{ 2700 } = 28.15\times10^{6}\ \text{J/kg} = 28.15\,\text{MN\,m/kg}
+buckling-skin-mass: ok (1 combos)
+cryo-thickness: 792/792  [scaled(1e-1)] hint2  e.g. 1  =  0.1   [from shown: 1]
+        raw: 1\,\text{bar} = 0.1\,\text{MPa}
+cryo-thickness: 792/792  [scaled(1e1)] solution  e.g. 2  =  2 / 10   [from shown: 0.2]
+        raw: p = 2\,\text{bar} = 2/10\,\text{MPa}
+cryo-thickness: 792/792  [scaled(1e-3)] solution  e.g. 1  =  1 * 1000   [from shown: 1000]
+        raw: r = 1\,\text{m} = 1\times 1000\,\text{mm}
+cryo-thickness: 332/792  [off] solution  e.g. 1.19 - 0.676  =  0.515   [from shown: 0.514]
+why-steel: ok (1 combos)
+skin-mass-area: 118/288  [off] solution  e.g. 2700 * 1.14 * 10 ^ { - 3 }  =  3.07   [from shown: 3.078]
+breakeven-steel: ok (15 combos)

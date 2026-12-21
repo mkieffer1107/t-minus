@@ -1,0 +1,6 @@
+p-only-sag: ok (66 combos)
+explain-windup: ok (1 combos)
+broom-time-to-double: 4/17  [off] solution  e.g. 0.693 / 4.43  =  0.157   [from shown: 0.15643341]
+broom-integral-limit: 33/3159  [off] solution  e.g. \frac { 6 * ( 14 - 9.807 ) } { 0.8 }  =  31.5   [from shown: 31.4475]
+pd-gains-for-spec: ok (225 combos)
+broom-pole-placement: ok (1 combos)

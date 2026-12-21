@@ -1,0 +1,7 @@
+launch-azimuth: ok (237 combos)
+ground-relative-speed: 98/336  [off] solution  e.g. 5.588 - 0.409  =  5.180   [from shown: 5.179]
+ground-relative-speed: 90/336  [off] solution  e.g. \sqrt { 5.285 ^ 2 + 5.308 ^ 2 }  =  7.491   [from shown: 7.4903998]
+surface-speed: ok (39 combos)
+late-launch-cost: ok (1550 combos)
+window-spacing: ok (78 combos)
+parking-orbit-choice: ok (1 combos)

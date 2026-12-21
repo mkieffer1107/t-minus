@@ -1,0 +1,12 @@
+catch-up-time: 2814/2816  [conv] solution  e.g. 34150  =  9.49   [from shown: 34150]
+        raw: t = \frac{\theta}{n_1 - n_2} = \frac{ 5° \times \pi/180}{ 2.555 \times 10^{-6} } = 34{,}150\,\text{s} = 9.49\,\text{h}
+catch-up-time: 959/2816  [off] solution  e.g. \frac { 5 ° * \pi / 180 } { 2.555 * 10 ^ { - 6 } }  =  34150   [from shown: 34155.171]
+catch-up-time: 2/2816  [scaled(1e-3)+off] solution  e.g. 10000  =  2.78   [from shown: 10000]
+        raw: t = \frac{\theta}{n_1 - n_2} = \frac{ 5° \times \pi/180}{ 8.723 \times 10^{-6} } = 10{,}000\,\text{s} = 2.78\,\text{h}
+phasing-dv: 32/80  [off] solution  e.g. 5553.5 ( 1 - \frac { 4 } { 360 * 4 } )  =  5538.0   [from shown: 5538.0736]
+lower-orbit-drift: 195/195  [scaled(1e-3)] solution  e.g. 3 \pi * 100 * 1  =  0.942   [from shown: 942.4778]
+        raw: \Delta y = 3\pi\,\Delta x \times \text{orbits} = 3\pi \times 100\,\text{m} \times 1 = 0.942\,\text{km}
+prograde-push: ok (480 combos)
+drift-per-orbit-formula: ok (1 combos)
+radial-loop: ok (290 combos)
+gemini-explained: ok (1 combos)

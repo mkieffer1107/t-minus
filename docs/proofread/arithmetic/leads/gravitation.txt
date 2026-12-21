@@ -1,0 +1,25 @@
+g-at-altitude: 117/117  [scaled(1e3)] solution  e.g. 6471  =  6.471 * 10 ^ { 6 }   [from shown: 6471]
+        raw: r = 6371 + 100 = 6471\,\text{km} = 6.471 \times 10^{6}\,\text{m}
+altitude-for-g-fraction: ok (15 combos)
+circular-speed: 84/84  [scaled(1e3)] solution  e.g. 6521  =  6.521 * 10 ^ { 6 }   [from shown: 6521]
+        raw: r = 6371 + 150 = 6521\,\text{km} = 6.521 \times 10^{6}\,\text{m}
+circular-speed: 84/84  [scaled(1e-3)] solution  e.g. 7818  =  7.82   [from shown: 7818]
+        raw: v_\text{circ} = \sqrt{\frac{\mu}{r}} = \sqrt{\frac{ 3.986 \times 10^{14} }{ 6.521 \times 10^{6} }} = 7818\,\text{m/s} = 7.82\,\text{km/s}
+orbit-period: 87/87  [scaled(1e3)] solution  e.g. 6571  =  6.571 * 10 ^ { 6 }   [from shown: 6571]
+        raw: r = 6371 + 200 = 6571\,\text{km} = 6.571 \times 10^{6}\,\text{m}
+orbit-period: 86/87  [conv] solution  e.g. 5301  =  88.4   [from shown: 5301]
+        raw: T = \frac{2\pi r}{v_\text{circ}} = \frac{2\pi \times 6.571 \times 10^{6}}{ 7788 } = 5301\,\text{s} = 88.4\,\text{min}
+orbit-period: 31/87  [off] solution  e.g. \frac { 2 \pi * 7.671 * 10 ^ { 6 } } { 7208 }  =  6686   [from shown: 6686.7806]
+orbit-period: 1/87  [scaled(1e-2)+off] solution  e.g. 12010  =  200   [from shown: 12010]
+        raw: T = \frac{2\pi r}{v_\text{circ}} = \frac{2\pi \times 5.390 \times 10^{6}}{ 2819 } = 12{,}010\,\text{s} = 200\,\text{min}
+coast-altitude: 130/130  [expr] solution  e.g. \frac { ( 2000 ) ^ 2 } { 2 } - \frac { 3.986 * 10 ^ { 14 } } { 6.431 * 10 ^ { 6 } }  =  2.000 - 61.98   [from shown: -59981029]
+coast-altitude: 130/130  [scaled(1e-6)] solution  e.g. \frac { ( 2000 ) ^ 2 } { 2 } - \frac { 3.986 * 10 ^ { 14 } } { 6.431 * 10 ^ { 6 } }  =  - 59.98   [from shown: -59981029]
+        raw: \varepsilon = \frac{v_0^2}{2} - \frac{\mu}{r_0} = \frac{(2000)^2}{2} - \frac{3.986\times10^{14}}{ 6.431 \times 10^{6} } = 2.000 - 61.98 = -59.98\,\text{MJ/kg}
+coast-altitude: 126/130  [scaled(1e-3)] solution  e.g. \frac { 3.986 * 10 ^ { 14 } } { 5.9981 * 10 ^ { 7 } }  =  6645   [from shown: 6645437.7]
+        raw: r_\text{max} = \frac{\mu}{-\varepsilon} = \frac{3.986\times10^{14}}{ 5.9981 \times 10^{7} } = 6645\,\text{km}
+coast-altitude: 11/130  [off] solution  e.g. 2.531 - 61.13  =  - 58.59   [from shown: -58.599]
+coast-altitude: 4/130  [scaled(1e-3)+off] solution  e.g. \frac { 3.986 * 10 ^ { 14 } } { 5.8008 * 10 ^ { 7 } }  =  6872   [from shown: 6871466]
+        raw: r_\text{max} = \frac{\mu}{-\varepsilon} = \frac{3.986\times10^{14}}{ 5.8008 \times 10^{7} } = 6872\,\text{km}
+speed-far-away: ok (1 combos)
+departure-burn: 63/289  [off] solution  e.g. \sqrt { 1.25 ^ 2 + 11.015 ^ 2 }  =  11.085   [from shown: 11.085699]
+escape-is-not-a-barrier: ok (1 combos)

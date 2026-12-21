@@ -1,0 +1,6 @@
+muc-for-h1: ok (135 combos)
+gimbal-for-tilt-command: 54/235  [off] solution  e.g. 0.571 * 4 °  =  2.29 °   [from shown: 2.284]
+explain-time-scale: ok (1 combos)
+wind-offset: 184/486  [off] solution  e.g. 0.0376 / 0.25  =  0.151   [from shown: 0.1504]
+time-to-double-aero: 6/12  [off] solution  e.g. \frac { 0.693 } { 1.22 }  =  0.566   [from shown: 0.56803279]
+cascade-as-k: ok (1 combos)

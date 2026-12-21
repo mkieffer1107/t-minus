@@ -1,0 +1,8 @@
+burn-rate: ok (990 combos)
+equilibrium-pressure: 68/1320  [off] solution  e.g. 1.838 ^ { 1 / ( 1 - 0.3 ) }  =  2.38   [from shown: 2.3858132]
+pressure-exponent-form: ok (1 combos)
+area-sensitivity: ok (54 combos)
+tube-progressivity: 205/455  [off] solution  e.g. 3.18 ^ { 1 / ( 1 - 0.3 ) }  =  5.23   [from shown: 5.220992]
+burn-time-from-code: 2/48  [off] solution  e.g. \frac { 1020 } { 350 }  =  2.93   [from shown: 2.9142857]
+propellant-for-class: ok (35 combos)
+choose-propulsion: ok (1 combos)
