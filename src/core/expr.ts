@@ -134,9 +134,9 @@ export const CONSTANTS: Record<string, number> = table<number>({
   mu_sun: 1.32712440018e20,
   M_sun: 1.98847e30,
   AU: 1.495978707e11,
-  mu_moon: 4.9048695e12,
+  mu_moon: 4.9028e12,
   R_moon: 1.7374e6,
-  M_moon: 7.342e22,
+  M_moon: 7.346e22,
   d_moon: 3.844e8,
   mu_mars: 4.282837e13,
   R_mars: 3.3895e6,
@@ -258,7 +258,7 @@ function tokenize(src: string): Tok[] {
       i++;
       continue;
     }
-    if (ch === "=") throw new ExprError(`Enter just the expression — no "=" sign.`, i);
+    if (ch === "=") throw new ExprError(`Enter just the expression, with no "=" sign.`, i);
     throw new ExprError(`Unexpected character "${ch}".`, i);
   }
   toks.push({ k: "end", pos: n });

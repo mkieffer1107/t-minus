@@ -18,6 +18,9 @@ import { Button, Empty, Spinner } from "../ui/primitives";
 
 const KIND_LABEL = { lesson: "Lesson", lab: "Lab", project: "Project" } as const;
 
+/** On a narrow screen a title may not break at the hyphen of a single letter: "How T-Minus Works", "Max-Q", "the s-Plane". */
+const keepTogether = (title: string) => title.replace(/\b(\w)-(?=\w)/g, "$1\u2011").replace(/-(?=\w\b)/g, "\u2011");
+
 function collectSteps(blocks: Block[], out: Extract<Block, { t: "step" }>[] = []) {
   for (const b of blocks) {
     if (b.t === "step") out.push(b);
@@ -230,7 +233,7 @@ function LessonView({ meta, content }: { meta: LessonMeta; content: LessonConten
             {meta.kind !== "lesson" && <span className="lesson-kind">{KIND_LABEL[meta.kind]}</span>}
           </div>
           <div className="lesson-titlerow">
-            <h1 className="lesson-title">{meta.title}</h1>
+            <h1 className="lesson-title">{keepTogether(meta.title)}</h1>
             <span className="lesson-number" aria-label={`Lesson ${num}`}>{num}</span>
           </div>
           <p className="lesson-summary">{meta.summary}</p>
@@ -424,7 +427,7 @@ function LessonEnd({
           {srs
             ? dueIn !== null && dueIn <= 0
               ? "A short review is due now."
-              : `The next short review comes round in about ${dueIn} day${dueIn === 1 ? "" : "s"}.`
+              : `The next short review comes around in about ${dueIn} day${dueIn === 1 ? "" : "s"}.`
             : "Nothing more to do here."}
         </p>
         <div className="lesson-end-actions">
@@ -454,7 +457,7 @@ function LessonEnd({
       )}
       {practice && status !== "cooldown" && missing.length === 0 && !practicePassed && (
         <p>
-          {n} problems, easiest first. Get 80% right on the first try to master the {kind}.
+          {n} problems, in the order of the sections. Score 80% to master the {kind}; a second try earns half.
           {ls?.practice.lastScore != null && ` Last attempt: ${Math.round(ls.practice.lastScore * 100)}%.`}
         </p>
       )}

@@ -57,11 +57,15 @@ export function buildScope(tpl: ProblemTemplate, lesson: string, seed: number): 
 }
 
 function fill(text: string, scope: Record<string, number | string>, math: boolean): string {
-  return text.replace(PLACEHOLDER, (whole, name: string, spec?: string) => {
+  return text.replace(PLACEHOLDER, (whole, name: string, spec: string | undefined, at: number) => {
     const v = scope[name];
     if (v === undefined) return whole;
     if (typeof v === "string") return math ? `\\text{${v}}` : v;
-    return formatNumber(v, spec, { math });
+    const s = formatNumber(v, spec, { math });
+    if (!math) return s;
+    // Raised to a power, 8.3×10⁻⁴ needs brackets (TeX refuses the double superscript), and so does −3 (−3² is −9).
+    const after = /^\s*\^\{?\s*(\\circ)?/.exec(text.slice(at + whole.length));
+    return after && (s.includes("^") || (s.startsWith("-") && !after[1])) ? `(${s})` : s;
   });
 }
 
@@ -146,7 +150,7 @@ export function evalLearnerNumber(input: string): number {
   for (const name of freeNames(ast)) {
     if (CONSTANTS[name] === undefined) {
       throw new ExprError(
-        `"${name}" isn't something I can evaluate. Enter a number or an expression such as 9.81*3.2^2, and leave the unit off — it's shown beside the box.`,
+        `"${name}" isn't something I can evaluate. Enter a number or an expression such as 9.81*3.2^2, and leave the unit off. It's shown beside the box.`,
       );
     }
   }
@@ -172,13 +176,13 @@ export function checkNumeric(input: string, inst: ProblemInstance): CheckResult 
     const ratio = got / expected;
     const k = Math.round(Math.log10(Math.abs(ratio)));
     if (isClose(-got, expected, tol, inst.abs)) {
-      feedback = "Right magnitude, wrong sign — check your sign convention.";
+      feedback = "Right magnitude, wrong sign. Check your sign convention.";
     } else if (k !== 0 && isClose(got / 10 ** k, expected, tol)) {
-      feedback = `You're off by a factor of 10${k === 1 ? "" : `^${k}`} — check unit prefixes and conversions${inst.unit ? ` (answer in ${inst.unit})` : ""}.`;
+      feedback = `You're off by a factor of 10${k === 1 ? "" : `^${k}`}. Check unit prefixes and conversions${inst.unit ? ` (answer in ${inst.unit})` : ""}.`;
     } else if (k !== 0 && isClose(-got / 10 ** k, expected, tol)) {
       feedback = "Check both the sign and the unit conversion.";
     } else if (Math.abs(ratio - 1) < 0.1) {
-      feedback = `Close — within ${Math.max(1, Math.round(Math.abs(ratio - 1) * 100))}%. Carry more digits through the intermediate steps, or look for a small slip.`;
+      feedback = `Close, within ${Math.max(1, Math.round(Math.abs(ratio - 1) * 100))}%. Carry more digits through the intermediate steps, or look for a small slip.`;
     }
   }
   return { ok: false, feedback, value: got };

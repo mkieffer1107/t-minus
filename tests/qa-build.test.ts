@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { americanize } from "../scripts/spelling";
 import { eventProblem } from "../server/events";
-import { sanitizeSvg, svgDangers } from "../src/build/markdown";
+import { sanitizeSvg, svgBadPaths, svgDangers } from "../src/build/markdown";
 import { buildContent, type BuildResult } from "../src/build/pipeline";
 
 const repo = resolve(import.meta.dirname, "..");
@@ -48,6 +48,33 @@ describe("content pipeline: frontmatter", () => {
   test("a lesson listing itself in `exercises` is an error", () => {
     const r = build({ "content/p/01-a.md": lesson("a", "exercises: [a]\n") });
     expect(errors(r).some((m) => m.includes("cannot list itself"))).toBe(true);
+  });
+});
+
+describe("content pipeline: a check of one lesson", () => {
+  test("reports what the whole check reports about it, without parsing the others", () => {
+    const root = join(scratch, "scoped");
+    const bad = "A [link](lesson:nowhere), a [[no-such-term]], a [[thrust]] and $\\frac{a$.";
+    const files: Record<string, string> = {
+      "content/course.yaml": "id: t\ntitle: T\nparts:\n  - {id: p, dir: p, title: P}\n  - {id: q, dir: q, title: Q}\n",
+      "content/p/01-a.md": lesson("a", "terms: [thrust]\n", bad),
+      "content/p/02-b.md": lesson("b", "prereqs: [a, missing]\nterms: [lost]\n", bad),
+      "content/p/glossary.yaml": "- id: thrust\n  term: thrust\n  short: A push, $\\frac{a$.\n",
+      "content/q/01-c.md": lesson("c", "prereqs: [b]\n", bad),
+    };
+    for (const [rel, text] of Object.entries(files)) {
+      mkdirSync(dirname(join(root, rel)), { recursive: true });
+      writeFileSync(join(root, rel), text);
+    }
+    const about = (r: BuildResult, name: string) => [...r.diag.errors, ...r.diag.warnings].filter((d) => d.file.includes(name)).map((d) => d.message).sort();
+    const whole = buildContent(root);
+    for (const id of ["a", "b", "c"]) {
+      const quick = buildContent(root, undefined, (_part, l) => l === id);
+      expect(about(quick, `-${id}.md`)).toEqual(about(whole, `-${id}.md`));
+      expect(about(quick, `-${id}.md`).length).toBeGreaterThan(2);
+      expect(quick.lessons.filter((l) => l.sections.length).map((l) => l.id)).toEqual([id]);
+    }
+    expect(about(buildContent(root, undefined, (part) => part === "p"), "/p/")).toEqual(about(whole, "/p/"));
   });
 });
 
@@ -151,6 +178,14 @@ describe("content pipeline: figures", () => {
     const plain = svg(`<path class="ink" d="M0 0L10 10" marker-end="url(#a-ah)"/><text class="sym">x &gt; y, one = 1</text><a href="#a">in page</a>`);
     expect(svgDangers(plain)).toEqual([]);
     expect(sanitizeSvg(plain)).toBe(plain);
+  });
+
+  test("path data a browser cannot read is an error that shows the text at fault", () => {
+    expect(svgBadPaths(svg(`<path d="M430,120 L429.9 118.7 1e-3,-.5h4V2z"/><path d='m0 0 10 10'/><path d=""/><text d="half">d</text>`))).toEqual([]);
+    expect(svgBadPaths(svg(`<path d="M0,0 L430.0,120.0\nhalf 358.0,120.0 rad top"/>`))[0]).toContain("half 358.0");
+    expect(svgBadPaths(svg(`<path d="L10 10"/>`))).toHaveLength(1);
+    const r = build({ "content/p/figures/x.svg": svg(`<path d="M0 0 LNaN 3"/>`), "content/p/01-a.md": lesson("a", "", "Intro.\n\n![alt](figures/x.svg)") });
+    expect(errors(r).some((m) => m.includes("cannot read the path data"))).toBe(true);
   });
 
   test("two drawings that share an id are an error; one drawing used twice is not", () => {

@@ -13,6 +13,7 @@ import { useSeen } from "../ui/primitives";
 import { CodeStep } from "./CodeStep";
 import { Term } from "./Term";
 import { Tex } from "./Tex";
+import { opening, typeset } from "./typeset";
 import { opensSentence, sentenceCase } from "./sentence";
 
 export interface ContentCtx {
@@ -43,8 +44,10 @@ export function Inlines({ nodes, lead = true }: { nodes: Inline[]; lead?: boolea
     <>
       {nodes.map((n, i) => {
         switch (n.t) {
-          case "text":
-            return n.v;
+          case "text": {
+            const held = nodes[i + 1]?.t === "math" ? opening(n.v) : "";
+            return typeset(held ? n.v.slice(0, -held.length) : n.v);
+          }
           case "em":
             return <em key={i}><Inlines nodes={n.c} lead={opens(i)} /></em>;
           case "strong":
@@ -53,8 +56,11 @@ export function Inlines({ nodes, lead = true }: { nodes: Inline[]; lead?: boolea
             return <del key={i}><Inlines nodes={n.c} lead={opens(i)} /></del>;
           case "code":
             return <code key={i}>{n.v}</code>;
-          case "math":
-            return <Tex key={i} v={n.v} />;
+          case "math": {
+            const before = nodes[i - 1];
+            const held = before?.t === "text" ? opening(before.v) : "";
+            return held ? <span key={i} className="held">{held}<Tex v={n.v} /></span> : <Tex key={i} v={n.v} />;
+          }
           case "br":
             return <br key={i} />;
           case "link":

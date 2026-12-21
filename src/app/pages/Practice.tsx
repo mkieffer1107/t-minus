@@ -309,12 +309,12 @@ function PracticeSummary({ lessonId, results, mode, wasMastered }: { lessonId: s
       >
         <p className="summary-score">{scoreLine(results)}</p>
         <p>
-          {ok && justMastered && <>{minutes} minutes of material done. A short review will come round in a day or two to make it stick.</>}
+          {ok && justMastered && <>{minutes} minutes of material done. A short review will come around in a day or two to make it stick.</>}
           {ok && labPending && <>Finish the remaining lab steps to complete this {kind}.</>}
           {ok && !justMastered && !labPending && <>Already mastered, so this counted as a review.</>}
           {!ok && (
             <>
-              Mastery needs 80% on first tries. This {kind} will rest for a little while and come back with fresh numbers once you have
+              Mastery needs a score of 80%. This {kind} will rest for a little while and come back with fresh numbers once you have
               done a couple of other things. Spacing the retry is what makes it stick.
             </>
           )}
@@ -560,7 +560,7 @@ function ReviewSummary({ results, onAgain }: { results: ItemResult[]; onAgain: (
       <SummaryHead kicker="Review" title={shaky === 0 ? "All solid" : "Review done"} tone="good">
         <p>
           {solid} of {first.length} solid{shaky > 0 ? `; ${shaky} shaky, and ${shaky === 1 ? "that one" : "those"} will come back sooner` : ""}.
-          Solid reviews now wait longer than last time before they come round again.
+          Solid reviews now wait longer than last time before they come around again.
         </p>
       </SummaryHead>
       <section className="summary-block">
@@ -719,7 +719,7 @@ export function MixPage() {
           <div className="summary">
             <SummaryHead kicker="Practice" title={`${results.length} question${results.length === 1 ? "" : "s"} done`}>
               <p className="summary-score">{scoreLine(results)}</p>
-              <p>What you got right will come round again after a longer gap; what you missed comes back in the next session.</p>
+              <p>What you got right will come around again after a longer gap; what you missed comes back in the next session.</p>
             </SummaryHead>
             <section className="summary-block">
               <span className="kicker">Question by question</span>
@@ -744,7 +744,7 @@ export function MixPage() {
         <h1>Practice</h1>
         <p>
           Questions from everything you have read so far, mastered or not: problems with fresh numbers, and some multiple choice on
-          the vocabulary. What you get right comes round again after a longer gap each time (a day, then 3, 7, 16, 35 and 75 days);
+          the vocabulary. What you get right comes around again after a longer gap each time (a day, then 3, 7, 16, 35 and 75 days);
           what you miss comes straight back.
         </p>
       </header>
@@ -764,7 +764,7 @@ export function MixPage() {
                 {waiting > 0 ? `${waiting} ${waiting === 1 ? "question is" : "questions are"} due.` : counts.new > 0 ? "Nothing is due." : "Nothing is due, and you have tried everything."}
               </strong>{" "}
               {waiting === 0 && counts.new > 0 && `${counts.new} you have not tried yet. `}
-              {waiting === 0 && counts.new === 0 && "A session now would repeat what comes round soonest. "}
+              {waiting === 0 && counts.new === 0 && "A session now would repeat what comes around soonest. "}
               The pool is {counts.problems} kind{counts.problems === 1 ? "" : "s"} of problem{counts.terms > 0 && ` and ${counts.terms} term${counts.terms === 1 ? "" : "s"}`} from{" "}
               {counts.lessons} lesson{counts.lessons === 1 ? "" : "s"}.
             </p>

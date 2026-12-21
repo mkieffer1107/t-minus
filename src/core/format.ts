@@ -50,6 +50,8 @@ export interface FormatOptions {
  *   - `.2f`   → fixed, 2 decimals
  *   - `e2`    → scientific, 2 decimals in the mantissa
  *   - `int`   → rounded to an integer
+ *
+ * Whatever the spec, a comma marks the thousands from 1,000 up, as in the prose of the lessons.
  */
 export function formatNumber(x: number, spec?: string, opts: FormatOptions = {}): string {
   const math = !!opts.math;
@@ -65,7 +67,7 @@ export function formatNumber(x: number, spec?: string, opts: FormatOptions = {})
   if (m) {
     const s = x.toFixed(Number(m[1]));
     const [i, f] = s.replace("-", "").split(".");
-    const body = Math.abs(x) >= 10000 ? group(i!, sep) : i!;
+    const body = group(i!, sep);
     return withSign(f ? `${body}.${f}` : body, s.startsWith("-") && Number(s) !== 0, math);
   }
   m = /^e(\d+)$/.exec(spec ?? "");
@@ -76,7 +78,7 @@ export function formatNumber(x: number, spec?: string, opts: FormatOptions = {})
   const ax = Math.abs(x);
   // Integers are shown exactly (up to a sensible size) unless a sig-fig spec was given.
   if (!spec && Number.isInteger(x) && ax < 1e7) {
-    return withSign(ax >= 10000 ? group(String(ax), sep) : String(ax), x < 0, math);
+    return withSign(group(String(ax), sep), x < 0, math);
   }
   if (ax >= 1e7 || ax < 1e-3) return fixMinus(sci(x, Math.max(0, sig - 1), math, !spec), math);
   const r = roundSig(x, sig);
@@ -85,7 +87,7 @@ export function formatNumber(x: number, spec?: string, opts: FormatOptions = {})
   let s = Math.abs(r).toFixed(decimals);
   if (!spec) s = trimZeros(s);
   const [i, f] = s.split(".");
-  const body = Math.abs(r) >= 10000 ? group(i!, sep) : i!;
+  const body = group(i!, sep);
   return withSign(f ? `${body}.${f}` : body, r < 0, math);
 }
 

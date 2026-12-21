@@ -221,7 +221,18 @@ function checkMath(node: unknown, file: string, where: string, diag: Diagnostics
   for (const k in o) if (k !== "svg") checkMath(o[k], file, where, diag);
 }
 
-export function buildContent(root: string): BuildResult {
+/**
+ * Build the whole course. With `only`, just the lessons with those ids are read, and whatever needs the rest of the
+ * course (links between lessons, the glossary, the graph, the lints) is left out: for tools that look at one lesson.
+ *
+ * With `inFull`, every link is still checked, but the text, problems and glossary entries it says no to are not parsed:
+ * others need only their ids, prerequisites and terms. For a check of one lesson or part, which reports on nothing else.
+ */
+export function buildContent(
+  root: string,
+  only?: ReadonlySet<string>,
+  inFull: (partId: string, lessonId?: string) => boolean = () => true,
+): BuildResult {
   const diag = new Diagnostics(root);
   const contentDir = join(root, "content");
   const courseFile = join(contentDir, "course.yaml");
@@ -294,6 +305,7 @@ export function buildContent(root: string): BuildResult {
         return;
       }
       const id: string = front.id;
+      if (only && !only.has(id)) return;
       if (typeof front.title !== "string" || !front.title.trim()) diag.error(file, "frontmatter needs a `title`.");
       if (typeof front.summary !== "string" || !front.summary.trim()) diag.error(file, "frontmatter needs a one-sentence `summary`.");
       const kind: LessonKind = front.kind ?? "lesson";
@@ -324,9 +336,10 @@ export function buildContent(root: string): BuildResult {
         file, diag, mode: "lesson", lessonId: id, lineOffset: fm.bodyLine, assets,
         assetPrefix: `content/assets/${part.id}/`, contentDir, figureIds,
       });
+      const full = inFull(part.id, id);
       const objectivesRaw = strList(front.objectives, "objectives");
-      const objectives = objectivesRaw.map((o) => fragmentInline(o, { ...ctx, lineOffset: 0 }));
-      const sections = fm.body.trim() ? lessonBody(fm.body, ctx, "The big picture") : [];
+      const objectives = full ? objectivesRaw.map((o) => fragmentInline(o, { ...ctx, lineOffset: 0 })) : [];
+      const sections = full && fm.body.trim() ? lessonBody(fm.body, ctx, "The big picture") : [];
 
       const ids = new Set<string>();
       for (const p of ctx.problems) {
@@ -347,7 +360,7 @@ export function buildContent(root: string): BuildResult {
 
       const hasSteps = hasBlock(sections, "step");
       const ready = sections.length > 0 && (ctx.problems.length > 0 || (kind !== "lesson" && hasSteps));
-      if (!ready && fm.body.trim().length > 600) {
+      if (full && !ready && fm.body.trim().length > 600) {
         diag.error(file, "the lesson has text but no problem templates were found — an unclosed block (for example a multi-line $$ … $$ whose $$ are not on lines of their own, or a ::: block without its closing :::) has probably swallowed the rest of the file.");
       }
       lessons.push({
@@ -359,6 +372,8 @@ export function buildContent(root: string): BuildResult {
       });
     });
   }
+
+  if (only) return { ...empty, lessons, partDirs };
 
   // ── ids, prerequisites ──
   const byId = new Map<string, LoadedLesson>();
@@ -419,6 +434,13 @@ export function buildContent(root: string): BuildResult {
         continue;
       }
       const kind: TermKind = e.kind ?? "term";
+      if (!inFull(part.id)) {
+        const entry: GlossaryEntry = { id: e.id, term: String(e.term ?? e.id), kind, short: [], part: part.id, usedIn: [] };
+        glossary.push(entry);
+        termById.set(e.id, entry);
+        termFile.set(e.id, file);
+        continue;
+      }
       if (!TERM_KINDS.includes(kind)) diag.error(file, `${where}: kind must be one of ${TERM_KINDS.join(", ")}.`);
       for (const [k, v] of [["short", e.short], ["long", e.long], ["formula", e.formula]] as const) {
         if (typeof v === "string" && /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(v)) {

@@ -101,7 +101,7 @@
 
 /* ───────── maths ───────── */
 .katex { font-size: 1.04em; }
-.math-inline { white-space: nowrap; }
+.math-inline, .held { white-space: nowrap; }
 /* Wider than its whole line (set in Tex.tsx): may break at its relations and operators. */
 .math-inline[data-wraps] { white-space: normal; }
 .math-block {
@@ -140,10 +140,16 @@
 .table-wrap td {
   padding: 0.45em 1em;
   border-bottom: 1px solid var(--border);
-  font-variant-numeric: tabular-nums;
   color: var(--text-2);
 }
+/* Figures of equal width where they stand under one another. Not in every cell: the setting widens the hyphen too ("off - the - shelf"). */
+.table-wrap td[style*="right"], .table-wrap td[style*="center"] { font-variant-numeric: tabular-nums; }
 .table-wrap tbody tr:last-child td { border-bottom: 0; }
+
+/* CO₂, 10⁻⁶ in running text (content/typeset.tsx). */
+sub.fig, sup.fig { position: relative; vertical-align: baseline; font-size: 0.7em; line-height: 0; font-variant-numeric: lining-nums; }
+sub.fig { top: 0.22em; }
+sup.fig { top: -0.42em; }
 
 /* ───────── glossary terms ───────── */
 .term {

@@ -419,8 +419,8 @@ export function SettingsPage() {
         <div className="setting-text">
           <h2>How the course works</h2>
           <p>
-            A lesson is mastered by scoring 80% on first tries in a short practice. Mastered lessons come back for spaced reviews, and practicing a later
-            lesson quietly refreshes the ones beneath it. The approach follows Math Academy's: a prerequisite graph, mastery learning, and spaced
+            A lesson is mastered by scoring 80% in a short practice, where a second try at a problem earns half. Mastered lessons come back for
+            spaced reviews, and practicing a later lesson quietly refreshes the ones beneath it. The approach follows Math Academy's: a prerequisite graph, mastery learning, and spaced
             repetition that respects prerequisites.
           </p>
           <p className="setting-meta">

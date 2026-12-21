@@ -9,7 +9,7 @@ import { DAY } from "../src/core/engine/srs";
 import { dayKey, liveStreak, reduce } from "../src/core/engine/state";
 import { CONSTANTS, evalExpr, evaluate, ExprError, FUNCTIONS, parse } from "../src/core/expr";
 import { formatNumber, roundSig } from "../src/core/format";
-import { badPlaceholders, checkNumeric, evalLearnerNumber } from "../src/core/problem";
+import { badPlaceholders, checkNumeric, evalLearnerNumber, interpolate } from "../src/core/problem";
 import { buildReport, renderReport } from "../src/core/report";
 import type { Course, LessonMeta, ProblemInstance, ProgressEvent } from "../src/core/types";
 
@@ -247,5 +247,22 @@ describe("report", () => {
     const r = buildReport(course, [read(T, "a"), ev(T + DAY, { type: "lab_done", lesson: "lab" })], T + DAY + 1000);
     expect(r.summary.streakDays).toBe(2);
     expect(r.summary.activeDays).toBe(2);
+  });
+});
+
+describe("numbers filled into a formula", () => {
+  const filled = (v: string, scope: Record<string, number>) => interpolate({ t: "math", v }, scope).v;
+
+  test("a number in scientific form gets brackets when it is raised to a power (TeX refuses a^b^c)", () => {
+    expect(filled("1 - {{r:3}}^{1/6}", { r: 8.33e-4 })).toBe("1 - (8.33 \\times 10^{-4})^{1/6}");
+    expect(filled("1 - {{r:3}}^{1/6}", { r: 0.0133 })).toBe("1 - 0.0133^{1/6}");
+    expect(filled("{{r:3}} \\times 2", { r: 8.33e-4 })).toBe("8.33 \\times 10^{-4} \\times 2");
+  });
+
+  test("a negative number gets brackets too, except before a degree sign", () => {
+    expect(filled("{{x}}^2 + {{y}}^2", { x: -3, y: 4 })).toBe("(-3)^2 + 4^2");
+    expect(filled("({{x}})^2", { x: -3 })).toBe("(-3)^2");
+    expect(filled("{{x}}^\\circ", { x: -30 })).toBe("-30^\\circ");
+    expect(filled("{{x}}^{\\circ}", { x: -30 })).toBe("-30^{\\circ}");
   });
 });

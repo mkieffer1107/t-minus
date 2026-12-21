@@ -50,7 +50,7 @@ export function formulaWraps(width: number, room: number): boolean {
 function oneLineWidth(el: HTMLElement): number {
   const html = el.querySelector(".katex-html");
   if (!html) return el.hasAttribute("data-wraps") ? Infinity : el.getBoundingClientRect().width;
-  let width = 0;
+  let width = el.parentElement?.className === "held" ? 8 : 0; // the bracket set with it (typeset.tsx)
   for (const part of html.children) if (part.classList.contains("katex-base")) width += part.getBoundingClientRect().width;
   return width;
 }

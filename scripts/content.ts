@@ -42,7 +42,9 @@ function summarize(r: BuildResult, scope?: (file: string) => boolean) {
   const errors = r.diag.errors.filter((d) => !filter || filter(d)).length;
   const warnings = r.diag.warnings.filter((d) => !filter || filter(d)).length;
   const s = r.stats;
-  if (!quiet) {
+  if (!quiet && scope) {
+    console.log(`\nchecked ${s.ready} lesson${s.ready === 1 ? "" : "s"} · ${s.problems} problem templates · ${Math.round(s.words / 1000)}k words`);
+  } else if (!quiet) {
     console.log(
       `\n${s.ready}/${s.lessons} lessons authored · ${s.problems} problem templates · ${s.terms} glossary terms · ` +
         `${s.widgets} widgets · ${Math.round(s.words / 1000)}k words · ${formatMinutes(s.minutes)} of study`,
@@ -95,19 +97,23 @@ if (cmd === "build") {
   // Still emit what we can, but fail CI.
   process.exit(errors && args.includes("--strict") ? 1 : 0);
 } else if (cmd === "check") {
-  const r = buildContent(root);
+  // A check of one lesson or part reads the rest of the course only for its ids, prerequisites and terms.
+  const partIds = flag("part");
+  const lessonIds = flag("lesson");
+  const all = !partIds.length && !lessonIds.length;
+  const r = buildContent(root, undefined, (part, lesson) => all || partIds.includes(part) || (!!lesson && lessonIds.includes(lesson)));
+  const scope = scopeFilter(r);
   // House style (AUTHORING.md §3, rule 13): American spelling in everything a reader sees.
   const contentDir = join(root, "content");
   const walkContent = (dir: string): string[] =>
     readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkContent(join(dir, e.name)) : [join(dir, e.name)]));
   for (const file of walkContent(contentDir)) {
-    if (!/\.md$/.test(file) && !/glossary[^/]*\.ya?ml$/.test(file)) continue;
+    if ((!/\.md$/.test(file) && !/glossary[^/]*\.ya?ml$/.test(file)) || (scope && !scope(file))) continue;
     for (const hit of britishIn(file, readFileSync(file, "utf8"))) {
       r.diag.warn(file, `British spelling: ${hit.words.join(", ")} (\`bun scripts/spelling.ts --write <file>\` fixes it)`, hit.line);
     }
   }
   // Coding labs: every reference solution must pass its own checks in the interpreter the site ships.
-  const scope = scopeFilter(r);
   const ran = await checkCodeSteps(r.lessons.filter((l) => !scope || scope(l.file)), r.diag);
   if (ran.steps && !quiet) console.log(`code steps: ${ran.steps} run against their checks in ${(ran.ms / 1000).toFixed(1)} s`);
   const errors = summarize(r, scope);
@@ -199,7 +205,7 @@ if (cmd === "build") {
   console.log();
 } else if (cmd === "sample") {
   const id = args[1];
-  const r = buildContent(root);
+  const r = buildContent(root, new Set([id ?? ""]));
   const lesson = r.lessons.find((l) => l.id === id);
   if (!lesson) {
     console.error(`Unknown lesson "${id}". Usage: bun scripts/content.ts sample <lesson-id> [--n 2] [--problem <id>]`);

@@ -304,6 +304,25 @@ export function svgDangers(svg: string): string[] {
   return [...found];
 }
 
+/**
+ * Path data in a drawing that a browser cannot read. It says nothing: it draws the path as far as the fault and drops
+ * the rest. Answers with the text at each fault.
+ */
+export function svgBadPaths(svg: string): string[] {
+  const bad: string[] = [];
+  for (const [tag] of svg.replace(/<!--[\s\S]*?-->/g, "").matchAll(TAG)) {
+    if (!/^<path\b/i.test(tag)) continue;
+    for (const [, name, dq, sq, bare] of tag.matchAll(ATTR)) {
+      if (name !== "d") continue;
+      const d = dq ?? sq ?? bare ?? "";
+      const at = d.search(/[^MLHVCSQTAZ\d.,eE\s+-]/i);
+      if (at >= 0) bad.push(d.slice(d.lastIndexOf(" ", at) + 1, at + 24).trim().split("\n").pop()!);
+      else if (d.trim() && !/^\s*m/i.test(d)) bad.push(`${d.trim().slice(0, 24)} (a path starts with M)`);
+    }
+  }
+  return bad;
+}
+
 /** The ids a drawing defines, in order. */
 function svgIds(svg: string): string[] {
   const ids: string[] = [];
@@ -356,6 +375,8 @@ function loadFigure(src: string, node: MdNode, ctx: MdContext): { svg?: string; 
     if (dangers.length) {
       err(ctx, node, `Figure ${src} holds ${dangers.join(", ")}. A drawing is put into the page as it is, so it must not run anything: take ${dangers.length > 1 ? "them" : "it"} out.`);
     }
+    const paths = svgBadPaths(raw);
+    if (paths.length) err(ctx, node, `Figure ${src}: a browser cannot read the path data at "${paths.join('", "')}", and drops the rest of that path.`);
     const seen = new Set<string>();
     for (const id of svgIds(raw)) {
       const other = ctx.figureIds.get(id);
