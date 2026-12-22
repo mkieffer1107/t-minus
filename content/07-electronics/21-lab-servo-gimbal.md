@@ -216,17 +216,19 @@ Here's the whole flight computer for the bench, in one sketch. Every pass senses
 #include <Servo.h>
 
 float KP = 0.9, KD = 0.0;          // PD gains (KD in seconds)
-const int CTRL_DIV = 1;            // control every CTRL_DIV ticks: 1 = 100 Hz, 2 = 50 Hz, 20 = 5 Hz
+const int CTRL_DIV = 1;            // ticks per control update: 1 = 100 Hz,
+                                   // 2 = 50 Hz, 20 = 5 Hz
 const int LAT_TICKS = 0;           // extra latency, in 10 ms ticks (0..31)
-const float US_PER_DEG = 8.9;      // YOUR signed calibration from step 2 (µs per servo degree)
-const float LINK = 3.0;            // servo degrees per gimbal degree, like a lever on a real actuator
+const float US_PER_DEG = 8.9;      // µs per servo degree: YOUR signed
+                                   // calibration from step 2
+const float LINK = 3.0;            // servo degrees per gimbal degree (a lever)
 const float LIMIT = 8.0;           // gimbal limit (degrees)
-const float MU_C = 10.0;           // the rocket's control effectiveness (1/s^2 per rad)
-const float BETA = 0.96;           // complementary filter at 100 Hz: tau = 0.25 s
+const float MU_C = 10.0;           // control effectiveness (1/s^2 per rad)
+const float BETA = 0.96;           // filter weight at 100 Hz: tau = 0.25 s
 const uint32_t TICK_US = 10000;    // 100 Hz
 
 Servo servo;
-float horn = 0, hornZero = 0;      // filtered horn angle and its level reading (degrees)
+float horn = 0, hornZero = 0;      // filtered horn angle, and when level (deg)
 float theta = 0, omega = 0;        // the simulated rocket (rad, rad/s)
 float cmd = 0, queue[32];
 int qi = 0, tick = 0;
@@ -237,16 +239,23 @@ void readImu(float &tiltAcc, float &rate) {
   Wire.beginTransmission(0x68); Wire.write(0x3B); Wire.endTransmission(false);
   Wire.requestFrom(0x68, 14);
   int16_t v[7];
-  for (int i = 0; i < 7; i++) { int16_t hi = Wire.read(); v[i] = (hi << 8) | Wire.read(); }
-  tiltAcc = atan2((float)v[1], (float)v[2]) * RAD_TO_DEG;   // tilt about x from gravity
-  rate = v[4] / 32.8;                                       // gyro x at ±1000 deg/s
+  for (int i = 0; i < 7; i++) {
+    int16_t hi = Wire.read();
+    v[i] = (hi << 8) | Wire.read();
+  }
+  // Tilt about x from gravity, and gyro x at ±1000 deg/s.
+  tiltAcc = atan2((float)v[1], (float)v[2]) * RAD_TO_DEG;
+  rate = v[4] / 32.8;
 }
 
 void setup() {
   Serial.begin(115200);
   Wire.begin(); Wire.setClock(400000);
-  Wire.beginTransmission(0x68); Wire.write(0x6B); Wire.write(0); Wire.endTransmission();     // wake
-  Wire.beginTransmission(0x68); Wire.write(0x1B); Wire.write(0x10); Wire.endTransmission();  // ±1000 deg/s
+  // Wake the chip, then set its gyro to ±1000 deg/s.
+  Wire.beginTransmission(0x68); Wire.write(0x6B); Wire.write(0);
+  Wire.endTransmission();
+  Wire.beginTransmission(0x68); Wire.write(0x1B); Wire.write(0x10);
+  Wire.endTransmission();
   pinMode(13, OUTPUT);
   servo.attach(9);
   servo.writeMicroseconds(1500);
@@ -269,7 +278,11 @@ void loop() {
   float delta = (horn - hornZero) / LINK;    // gimbal angle (degrees)
 
   // VEHICLE: the simulated rocket feels the real gimbal
-  if (Serial.available()) { char c = Serial.read(); if (c == 'b') omega += 20 * DEG_TO_RAD; if (c == 'r') { theta = omega = 0; fell = false; } }
+  if (Serial.available()) {
+    char c = Serial.read();
+    if (c == 'b') omega += 20 * DEG_TO_RAD;
+    if (c == 'r') { theta = omega = 0; fell = false; }
+  }
   omega += MU_C * delta * DEG_TO_RAD * T;
   theta += omega * T;
   if (fabs(theta) > 45 * DEG_TO_RAD) fell = true;
@@ -279,8 +292,9 @@ void loop() {
   float ref = (fmod(t, 8.0) >= 2.0 && fmod(t, 8.0) < 6.0) ? 5.0 : 0.0;
   if (++tick >= CTRL_DIV) {
     tick = 0;
-    cmd = fell ? 0 : constrain(-(KP * (theta * RAD_TO_DEG - ref) + KD * omega * RAD_TO_DEG), -LIMIT, LIMIT);
-    digitalWrite(13, !digitalRead(13));      // a square wave at half the control rate
+    float u = KP * (theta * RAD_TO_DEG - ref) + KD * omega * RAD_TO_DEG;
+    cmd = fell ? 0 : constrain(-u, -LIMIT, LIMIT);
+    digitalWrite(13, !digitalRead(13));  // square wave at half the control rate
   }
 
   // ACT: after LAT_TICKS ticks of added latency
@@ -291,7 +305,8 @@ void loop() {
 
   // LOG: time, command, tilt, gimbal command, measured gimbal, loop time (us)
   Serial.print(t, 2); Serial.print(','); Serial.print(ref, 1); Serial.print(',');
-  Serial.print(theta * RAD_TO_DEG, 2); Serial.print(','); Serial.print(out, 2); Serial.print(',');
+  Serial.print(theta * RAD_TO_DEG, 2); Serial.print(',');
+  Serial.print(out, 2); Serial.print(',');
   Serial.print(delta, 2); Serial.print(','); Serial.println(micros() - start);
 }
 ```
@@ -492,7 +507,7 @@ solution: |
 Now the third way to break it. A slower loop holds each command for longer, and by the rule above that's more delay. So slow the brisk design down until it misbehaves, then find gains that work at the slow rate.
 
 :::sim[Simulate it]
-Keep $K_p = 3.6$, $K_d = 0.84$ and lower the **loop rate**. At 10 Hz the hold alone acts like half of 100 ms, a 50 ms delay, and the overshoot is near 20%. At about 5 Hz it's 100 ms, more than the 80 ms that broke the loop in the last step, and the response never settles.
+Keep $K_p = 3.6$, $K_d = 0.84$ and lower the **loop rate**. At 10 Hz the hold alone acts like half of 100 ms, a 50 ms delay, and the overshoot is near 20%. At about 4 Hz it's 125 ms, more than the 80 ms that broke the loop in the last step, and the response never settles.
 
 Now, *at 6 Hz or below*, retune for a step that settles with at most 15% overshoot. The way to do it is to ask for less and go back to a lower bandwidth. The gentle $K_p = 0.9$, $K_d = 0.42$ crosses over at half the frequency of the brisk design, so the same delay costs it half the phase, and it gives about 10% at 5 Hz. The step ticks once the slow loop has been seen to misbehave and has then been fixed.
 :::

@@ -306,7 +306,7 @@ solution: |
 
   $$\tan\frac{\nu}{2} = \sqrt{\frac{1+{{e}}}{1-{{e}}}}\,\tan\frac{ {{E:5}} }{2} \quad\Longrightarrow\quad \nu = {{nu:.1f}}°$$
 
-  Only a fraction ${{ft:2}}$ of the period has gone by, but the spacecraft is well over that fraction of the way around in angle, because it got the fast stretch near periapsis out of the way first.
+  Only a fraction ${{ft:2}}$ of the period has gone by, but the spacecraft is more than that fraction of the way around in angle, because it got the fast stretch near periapsis out of the way first.
 ```
 
 ## Time of flight, and the dwell near apoapsis
@@ -345,7 +345,7 @@ On a circle, $e = 0$, that's exactly a half, as it has to be. Eccentricity adds 
 A spacecraft spends a fraction $\tfrac12 + e/\pi$ of every orbit in the half of the ellipse beyond the minor axis. For a Molniya orbit ($e = 0.74$) this is 74%, or 8.8 h of every 12. Highly elliptical orbits for coverage of high latitudes are designed around this. For the same reason a [rendezvous](lesson:rendezvous) or an [interplanetary transfer](lesson:interplanetary) is timed with Kepler's equation, not by angles.
 :::
 
-One loose end: everything here has been for ellipses. On a hyperbolic trajectory the same area argument goes through, with a hyperbola standing in for the circle and hyperbolic functions for the trigonometric ones. I won't derive it here. The result is $M_h = e\sinh F - F$, Kepler's equation in a mirror with the signs swapped, and Newton's method solves it in just the same way.
+One loose end: everything here has been for ellipses. On a hyperbolic trajectory the same area argument goes through, with a hyperbola standing in for the circle and hyperbolic functions for the trigonometric ones. I won't derive it here. The result is $M_h = e\sinh F - F$, where $F$ plays the part of $E$ and $M_h$ is the clock, now $\sqrt{\mu/|a|^3}\,(t - t_p)$. It's Kepler's equation in a mirror with the signs swapped, and Newton's method solves it in just the same way.
 
 ```problem
 id: time-to-anomaly

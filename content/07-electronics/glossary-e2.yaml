@@ -42,7 +42,7 @@
 
 - id: rc-time-constant
   term: RC time constant
-  aka: [tau = RC]
+  aka: ["τ = RC", tau]
   kind: equation
   short: |
     $\tau = RC$, the time an RC circuit takes to cover 63% of the way to its final voltage. After about $5\tau$ it has essentially arrived (99.3%).
@@ -115,7 +115,7 @@
   long: |
     For a series RLC circuit, with $q$ the charge on the capacitor:
 
-    $$L\ddot q + R\dot q + \frac{q}{C} = v_{in}(t)$$
+    $$L\ddot q + R\dot q + \frac{q}{C} = v_{\text{in}}(t)$$
 
     Its natural frequency is $\omega_n = 1/\sqrt{LC}$ and its [[damping-ratio]] is $\zeta = \frac{R}{2}\sqrt{C/L}$. Below critical damping ($R < 2\sqrt{L/C}$) it rings after every disturbance. The [[quality-factor]] $Q = \frac1R\sqrt{L/C} = 1/(2\zeta)$ measures how sharply it resonates.
   see: [resonant-frequency, quality-factor, damping-ratio]
@@ -248,7 +248,7 @@
   short: |
     A pair of graphs of a system's frequency response: gain in decibels and phase in degrees, both against frequency on a logarithmic axis. On it, simple factors become straight-line asymptotes.
   long: |
-    Plotting $20\log_{10}|H(j\omega)|$ against $\log\omega$ turns the products and powers in a transfer function into sums and slopes. A first-order low-pass is flat at 0 dB below its corner and falls at −20 dB/decade above it; its phase moves from 0° to −90°, passing −45° at the corner. Each additional pole adds another −20 dB/decade and −90°. Because the gains of cascaded blocks add in dB, the Bode plot of a chain is the sum of the plots of its parts. The Control part uses Bode plots to read stability margins of feedback loops.
+    Plotting $20\log_{10}|H(j\omega)|$ against $\log\omega$ turns the products and powers in a transfer function into sums and slopes. A first-order low-pass is flat at 0 dB below its corner and falls at 20 dB/decade above it; its phase moves from 0° to −90°, passing −45° at the corner. Each additional pole adds another −20 dB/decade and −90°. Because the gains of cascaded blocks add in dB, the Bode plot of a chain is the sum of the plots of its parts. The Control part uses Bode plots to read stability margins of feedback loops.
   see: [decibel, cutoff-frequency, frequency-response]
 
 - id: pwm-ripple

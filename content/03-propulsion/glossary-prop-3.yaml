@@ -9,8 +9,9 @@
     and storable, but once lit it cannot be throttled or shut down, and its thrust history is set by the shape of the grain.
   long: |
     The grain burns on its exposed surfaces, generating gas that leaves through a fixed nozzle. The chamber pressure
-    settles where the gas generation $\rho_p A_b r$ equals the nozzle outflow $p_c A_t / c^*$. Modern composite
-    propellants (ammonium perchlorate, aluminum and a rubber binder) give a vacuum $I_{sp}$ of roughly 265 to 295 s.
+    settles where the gas generation $\rho_p A_b r$ (propellant density times burning area times burn rate) equals the
+    nozzle outflow $p_c A_t / c^*$. Modern composite propellants (ammonium perchlorate, aluminum and a rubber binder)
+    give a vacuum $I_{sp}$ of roughly 265 to 295 s.
     Solid motors are used for strap-on boosters, missiles, kick stages and model rockets.
   see: [burn-rate-law, grain-geometry, thrust-curve, hybrid-rocket]
 
@@ -25,8 +26,9 @@
     $$r = a\,p_c^{\,n}$$
 
     Here $r$ is the burn rate (typically 5 to 15 mm/s), $p_c$ the chamber pressure, and $a$ and $n$ are measured for
-    each propellant ($n \approx 0.2$ to $0.5$ for common composites). Balancing the generation against the choked
-    nozzle flow gives the equilibrium pressure
+    each propellant ($n \approx 0.2$ to $0.5$ for common composites). Balancing the gas generated, $\rho_p A_b r$ (with
+    $\rho_p$ the propellant's density and $A_b$ its burning area), against the choked nozzle flow, $p_c A_t/c^*$, gives
+    the equilibrium pressure
 
     $$p_c = \left(\rho_p\,a\,c^*\,\frac{A_b}{A_t}\right)^{1/(1-n)}$$
 
@@ -43,10 +45,11 @@
     advances, and so it fixes the motor's history of pressure and thrust.
   long: |
     The flame front moves perpendicular to every burning surface, so the burning area $A_b$ is a function of the
-    distance burned (the *web burned*). An inhibited tube increases its area as it burns (progressive), and an end burner
-    keeps its area constant (neutral); a star port or a stack of BATES segments can be designed to keep the area
-    nearly constant as well. Large motors combine several shapes along their length to tailor the thrust, for example
-    to reduce it through the period of maximum dynamic pressure.
+    distance burned (the *web burned*). A tube whose ends are coated so that they don't burn increases its area as it
+    burns (progressive), and an end burner keeps its area constant (neutral); a star-shaped port, or a stack of short
+    tubes that also burn on their ends (a BATES grain), can be designed to keep the area nearly constant as well.
+    Large motors combine several shapes along their length to tailor the thrust, for example to reduce it through the
+    period of maximum dynamic pressure.
   see: [thrust-curve, burn-rate-law]
 
 - id: thrust-curve
@@ -70,8 +73,9 @@
     A rocket with a solid fuel grain and a separately stored liquid or gaseous oxidizer that flows through its port.
     Closing the oxidizer valve stops the burn.
   long: |
-    The regression rate $r$ of the fuel depends mainly on the oxidizer mass flux $G_{ox} = \dot m_{ox}/A_{port}$, roughly
-    as $r = a\,G_{ox}^{\,n}$, rather than on the chamber pressure. Hybrids can be throttled and shut down and are
+    The regression rate $r$ of the fuel, the speed at which its surface recedes, depends mainly on the oxidizer mass
+    flux $G_{ox} = \dot m_{ox}/A_{\text{port}}$, roughly as $r = a\,G_{ox}^{\,n}$, rather than on the chamber pressure.
+    Hybrids can be throttled and shut down and are
     safer to store than solids, but the regression is slow, so the grains are long or have several ports, and the
     mixture ratio shifts as the port widens. Typical pairs are nitrous oxide with rubber (HTPB) or paraffin wax.
     SpaceShipOne used a hybrid motor.
@@ -86,8 +90,8 @@
     (A ≤ 2.5 N·s, B ≤ 5 N·s, and so on up to O ≤ 40,960 N·s). The number after the letter is the average thrust in newtons.
   long: |
     A code such as C6-5 means class C (a total impulse of 5.01 to 10 N·s), an average thrust of about 6 N, and a delay
-    of 5 seconds before the ejection charge. The upper limit of the class is $2.5 \times 2^{k}$ N·s for the $k$-th
-    letter after A. Since $I_t = m_p I_{sp} g_0$, the letter is in effect a statement of the propellant mass.
+    of 5 seconds before the ejection charge fires and pushes out the parachute. The upper limit of the class is
+    $2.5 \times 2^{k}$ N·s for the $k$-th letter after A. Since $I_t = m_p I_{sp} g_0$, the letter is in effect a statement of the propellant mass.
   see: [thrust-curve, total-impulse]
 
 - id: ion-thruster
@@ -165,7 +169,8 @@
   kind: term
   short: |
     Propulsion whose exhaust energy comes from a separate power source, such as solar panels, rather than from the
-    chemistry of the propellant. The thrust is then limited by the power: $F = 2\eta P / v_e$.
+    chemistry of the propellant. The thrust is then limited by the power $P$: $F = 2\eta P / v_e$, with $\eta$ the
+    thruster's efficiency.
   long: |
     Chemical rockets are limited by energy: the propellant carries its own energy, and even the best (hydrogen
     with oxygen) reach a $v_e$ of only about 4.5 km/s. Electric thrusters can reach far higher values of $v_e$, but the jet power $\tfrac12 \dot m v_e^2 =
@@ -288,7 +293,7 @@
     An engine's specific impulse at sea-level ambient pressure. It is lower than the vacuum value because the
     atmosphere pushes back on the nozzle exit area: $I_{sp,SL} = I_{sp,vac} - p_a A_e/(\dot m g_0)$.
   long: |
-    In terms of the thrust coefficient, $C_{F,SL} = C_{F,vac} - \varepsilon\,p_a/p_c$, so the penalty grows with the
+    In terms of the thrust coefficient, $C_{F,SL} = C_{F,\text{vac}} - \varepsilon\,p_a/p_c$, so the penalty grows with the
     expansion ratio and shrinks with the chamber pressure. The Merlin 1D gives about 282 s at sea level against 311 s in
     vacuum, and the RS-25 about 366 s against 452 s.
   see: [specific-impulse, nozzle-exit-area, flow-separation]

@@ -30,7 +30,7 @@ notes: "r_Hill ≈ a (m/3M)^(1/3): Sun–Earth L1/L2 ≈ 1.5 million km. Widget:
 
 The James Webb Space Telescope goes around the Sun once a year, in step with the Earth, but it does it from 1.5 million km farther out. That shouldn't work. By [[keplers-third-law|Kepler's third law]] a year goes as $r^{3/2}$, so an orbit 1% bigger (1.5 million km is 1% of the Earth's 150 million) should take 1.5% longer, about five and a half days. Something is pulling the telescope around faster than the Sun alone would, and it's the Earth. The telescope is on the far side of us, so the Earth's pull adds to the Sun's, by exactly enough to keep it in step.
 
-For any two bodies going around each other there are five places like that, where a small third body can ride along with the pair. None of them lies on a conic orbit. They exist only because two bodies pull at once, so to find them we have to take on the three-body problem, the one Newton is reported to have said made his head ache.
+For any two bodies going around each other there are five places like that, where a small third body can ride along with the pair. The two-body problem knows nothing about them. They exist only because two bodies pull at once, so to find them we have to take on the three-body problem, the one Newton is reported to have said made his head ache.
 
 ## Adding one more body
 
@@ -85,7 +85,7 @@ The pull toward $M$ has size $GM/a^2$ and points along $\mathbf r_M - \mathbf r$
 
 $$\frac{G}{a^3}\left[M(\mathbf r_M - \mathbf r) + m(\mathbf r_m - \mathbf r)\right] = \frac{G(M+m)}{a^3}(\mathbf r_\text{cm} - \mathbf r)$$
 
-The middle step is just the definition of the center of mass, $M\mathbf r_M + m\mathbf r_m = (M+m)\,\mathbf r_\text{cm}$, and the factor in front is $\omega^2$. So the net pull points exactly at the center of mass, with magnitude $\omega^2 |\mathbf r - \mathbf r_\text{cm}|$, which is precisely the inward pull needed to go around the center of mass at rate $\omega$. A body there, moving with the frame, stays with the frame. Nothing in this used the ratio of the masses, so it holds for any pair.
+That step is just the definition of the center of mass, $M\mathbf r_M + m\mathbf r_m = (M+m)\,\mathbf r_\text{cm}$, and the factor in front is $\omega^2$. So the net pull points exactly at the center of mass, with magnitude $\omega^2 |\mathbf r - \mathbf r_\text{cm}|$, which is precisely the inward pull needed to go around the center of mass at rate $\omega$. A body there, moving with the frame, stays with the frame. Nothing in this used the ratio of the masses, so it holds for any pair.
 :::
 
 ## The distance to L1 and L2
@@ -123,21 +123,25 @@ Set up the same balance at L2, a distance $r$ beyond the small body, and expand 
 
 At L2 the spacecraft goes around on a circle of radius $a + r$, and both bodies pull it inward, so the pulls add:
 
-$$\frac{GM}{(a + r)^2} + \frac{Gm}{r^2} = \omega^2 (a + r) \qquad\Longrightarrow\qquad \frac{GM}{a^2}\left(1 - \frac{2r}{a}\right) + \frac{Gm}{r^2} \approx \frac{GM}{a^2}\left(1 + \frac{r}{a}\right)$$
+$$\frac{GM}{(a + r)^2} + \frac{Gm}{r^2} = \omega^2 (a + r)$$
 
-That's the L1 equation with every sign of $r$ reversed. The $GM/a^2$ terms cancel and leave $Gm/r^2 = 3GMr/a^3$ again, so to first order L2 is as far from the small body as L1 is, on the other side.
+Expand it as before:
+
+$$\frac{GM}{a^2}\left(1 - \frac{2r}{a}\right) + \frac{Gm}{r^2} \approx \frac{GM}{a^2}\left(1 + \frac{r}{a}\right)$$
+
+That's the L1 equation with the sign of every term in $r$ reversed. The $GM/a^2$ terms cancel and leave $Gm/r^2 = 3GMr/a^3$ again, so to first order L2 is as far from the small body as L1 is, on the other side.
 :::
 
-The cube root comes from the shape of the balance: the small body's pull falls as $1/r^2$ while the tide and the centrifugal term grow as $r$. That's why the Earth, with three millionths of the Sun's mass, still has its L1 and L2 a hundredth of the way to the Sun. Here's the estimate against the exact positions:
+The cube root comes from the shape of the balance: the small body's pull falls as $1/r^2$ while the tide and the centrifugal term grow as $r$. That's why the Earth, with three millionths of the Sun's mass, still has its L1 and L2 a hundredth of the Sun's distance away. Here's the estimate against the exact distances from the smaller body:
 
 | Pair | Hill estimate | L1, exact | L2, exact |
 |---|:--:|:--:|:--:|
-| Sun–Earth (from the Earth) | 1.50 million km | 1.49 million km | 1.50 million km |
-| Earth–Moon (from the Moon) | 61,500 km | 58,000 km | 64,500 km |
+| Sun–Earth | 1.50 million km | 1.49 million km | 1.50 million km |
+| Earth–Moon | 61,500 km | 58,000 km | 64,500 km |
 
 For the Sun and the Earth it's good to 0.3%. For the Earth and the Moon it's off by about 5%, L1 closer and L2 farther. The terms we dropped were smaller than the ones we kept by roughly $r/a$, which is a hundredth for the Earth but about a sixth for the Moon.
 
-In the figure below, a particle released at rest starts with $E$ equal to $U$ where it stands, so it can never climb above its starting level. Release one near L4 as well, and keep what it does in mind for the next section.
+In the figure below, a particle released at rest starts with $E$ equal to $U$ where it stands, so it can never climb above its starting level. Release one near L1 and one near L4, and keep the difference in mind for the next section.
 
 ::widget{name="lagrange-points"}
 
@@ -229,16 +233,16 @@ The larger body has to outweigh the smaller by about 25 to 1 (Routh, 1875).
 | Earth–Moon | 81 | stable |
 | Pluto–Charon | about 8 | unstable |
 
-That's the linear model's verdict, and the [linearization lesson](lesson:nonlinear-linearization) warned that when the eigenvalues are purely imaginary, the terms we threw away get the last word. Settling it properly takes far harder mathematics, but nature has run the experiment. More than ten thousand known Trojan asteroids cluster around Jupiter's L4 and L5 points, and NASA's Lucy spacecraft is on its way to some of them, with its first flyby due in August 2027. The Earth has at least two small Trojans of its own.
+That's the linear model's verdict, and the [linearization lesson](lesson:nonlinear-linearization) warned that when the eigenvalues are purely imaginary, the terms we threw away get the last word. Settling it properly takes far harder mathematics, but nature has run the experiment. More than ten thousand known Trojan asteroids cluster around Jupiter's L4 and L5 points, and NASA's Lucy spacecraft is on its way to some of them, due to pass the first in August 2027. The Earth has at least two small Trojans of its own.
 
 ```problem
 id: l4-stability
 level: 2
 cases:
-  - {pair: Pluto and Charon, M: 1.303e22, m: 1.586e21}
-  - {pair: Earth and the Moon, M: 5.972e24, m: 7.346e22}
-  - {pair: Saturn and Titan, M: 5.683e26, m: 1.345e23}
-  - {pair: a binary asteroid, M: 4.8e11, m: 3.2e10}
+  - {pair: Pluto and Charon, M: 1.303e22, m: 1.586e21, verdict: "above 1, so L4 is unstable"}
+  - {pair: Earth and the Moon, M: 5.972e24, m: 7.346e22, verdict: "below 1, so L4 is stable"}
+  - {pair: Saturn and Titan, M: 5.683e26, m: 1.345e23, verdict: "below 1, so L4 is stable"}
+  - {pair: a binary asteroid, M: 4.8e11, m: 3.2e10, verdict: "above 1, so L4 is unstable"}
 derived:
   mu: m / (M + m)
   routh: 27 * mu * (1 - mu)
@@ -256,7 +260,7 @@ solution: |
 
   $$27\mu(1-\mu) = 27 \times {{mu:4}} \times (1 - {{mu:4}}) = {{routh:4}}$$
 
-  L4 is stable if this comes out below 1 and unstable if it comes out above.
+  That's {{verdict}}.
 ```
 
 ```problem
@@ -285,9 +289,9 @@ solution: |
 
 ## Halo orbits and the missions that use them
 
-No spacecraft actually stays *at* L1 or L2, and that includes JWST, though I put it there at the start. Spacecraft fly [[halo-orbit|halo orbits]] instead: periodic loops around the point in the rotating frame, hundreds of thousands of kilometers across. They exist because the motion near L1 and L2 has oscillating modes besides its unstable one, and in those the Coriolis force turns a drift into a loop, as it did at L4. JWST takes about six months to go once around. SOHO has watched the Sun from a halo orbit around L1 since 1996, Gaia mapped the stars from around L2 until 2025, and Euclid observes from there now.
+No spacecraft actually stays *at* L1 or L2, and that includes JWST, though I put it there at the start. Spacecraft fly [[halo-orbit|halo orbits]] instead: periodic loops around the point in the rotating frame, which for the Sun and the Earth are more than a million kilometers across. They exist because the motion near L1 and L2 has oscillating modes besides its unstable one, and in those the Coriolis force turns a drift into a loop, as it did at L4. JWST takes about six months to go once around. SOHO has watched the Sun from a halo orbit around L1 since 1996, Gaia mapped the stars from around L2 until 2025, and Euclid observes from there now.
 
-Why fly a loop that size, rather than sit as close to the point as the thrusters allow? The first reason is sunlight. Seen from L2, the Earth sits in front of the Sun and hides most of its disc, so a spacecraft on the point would be in permanent partial eclipse. That would starve its solar panels and upset a thermal design built for steady sunlight. A halo orbit wide enough to keep the Earth off the Sun's face gives JWST the full sunlight its sunshield and power system need.
+Why fly a loop that size, rather than sit as close to the point as the thrusters allow? The first reason is sunlight. Seen from L2, the Earth sits in front of the Sun and hides most of its disk, so a spacecraft on the point would be in permanent partial eclipse. That would starve its solar panels and upset a thermal design built for steady sunlight. A halo orbit wide enough to keep the Earth off the Sun's face gives JWST the full sunlight its sunshield and power system need.
 
 The second is radio. From the Earth, L1 lies exactly in the direction of the Sun, so a ground antenna pointed at a spacecraft parked there would be staring into the Sun, a loud source of radio noise, and the faint signal would be drowned. On a halo orbit the spacecraft stays off to one side of the Sun.
 
@@ -310,18 +314,18 @@ derived:
   thS: 696000 / (1.496e8 + dkm)
   frac: 100 * min(1, (thE / thS)^2)
 prompt: |
-  A spacecraft sits on the Sun–Earth line, ${{d}}$ million km beyond the Earth. Seen from there, what percentage of the area of the Sun's disc does the Earth cover? Use $R_\oplus = 6{,}371\,\text{km}$, $R_\odot = 696{,}000\,\text{km}$ and $1\,\text{AU} = 1.496\times10^8\,\text{km}$, and treat the two discs as concentric.
+  A spacecraft sits on the Sun–Earth line, ${{d}}$ million km beyond the Earth. Seen from there, what percentage of the area of the Sun's disk does the Earth cover? Use $R_\oplus = 6{,}371\,\text{km}$, $R_\odot = 696{,}000\,\text{km}$ and $1\,\text{AU} = 1.496\times10^8\,\text{km}$, and treat the two disks as concentric.
 answer: frac
 unit: "%"
 hints:
   - For small angles, a sphere's angular radius is its radius divided by its distance.
-  - The spacecraft is $1\,\text{AU} + d$ from the Sun. The fraction of the Sun's disc that's covered is the ratio of the two discs' areas, which is the square of the ratio of their angular radii.
+  - The spacecraft is $1\,\text{AU} + d$ from the Sun. The fraction of the Sun's disk that's covered is the ratio of the two disks' areas, which is the square of the ratio of their angular radii.
 solution: |
   The Earth is ${{dkm}}\,\text{km}$ from the spacecraft, so its angular radius is its radius over that distance, $6{,}371 / {{dkm}} = {{thE:4}}\,\text{rad}$.
 
   The Sun is farther away, $1\,\text{AU}$ plus the same distance, so its angular radius is $696{,}000 / (1.496\times10^8 + {{dkm}}) = {{thS:4}}\,\text{rad}$.
 
-  The two discs are concentric, so the fraction of the Sun's disc that the Earth covers is the ratio of their areas, the square of the ratio of their angular radii:
+  The two disks are concentric, so the fraction of the Sun's disk that the Earth covers is the ratio of their areas, the square of the ratio of their angular radii:
 
   $$\text{fraction} = \left(\frac{ {{thE:4}} }{ {{thS:4}} }\right)^2 \times 100\,\% = {{frac:3}}\,\%$$
 
@@ -345,13 +349,13 @@ rubric:
 solution: |
   L2 is a saddle point of the effective potential, so nothing can stay there unattended. The spacecraft's position has to be controlled whatever it does, and a natural periodic orbit around the point needs only tiny corrections every few weeks.
 
-  A spacecraft right at L2 would also sit in the Earth's shadow, with the Earth covering most of the Sun's disc in a permanent partial eclipse. A telescope that runs on solar power and depends on a steady thermal environment can't live with that.
+  A spacecraft right at L2 would also sit in the Earth's shadow, with the Earth covering most of the Sun's disk in a permanent partial eclipse. A telescope that runs on solar power and depends on a steady thermal environment can't live with that.
 
   And halo orbits can be reached along their stable manifolds, so after launch the spacecraft can coast onto one without a large braking burn.
 ```
 
 :::recap
-- In the frame rotating with two primaries, a small body feels the effective potential $U = -GM/r_1 - Gm/r_2 - \tfrac12\omega^2 r^2$ and the Coriolis force. The Coriolis force does no work, so $\tfrac12 v^2 + U$ (the Jacobi constant) is conserved, and regions with $U > E$ are forbidden.
+- In the frame rotating with two primaries, a small body feels the effective potential $U = -GM/r_1 - Gm/r_2 - \tfrac12\omega^2 r^2$ and the Coriolis force. The Coriolis force does no work, so $E = \tfrac12 v^2 + U$ (the Jacobi constant) is conserved, and regions with $U > E$ are forbidden.
 - The five Lagrange points are where $\nabla U = 0$: L1, L2 and L3 on the line of the primaries, and L4 and L5 at the corners of the two equilateral triangles.
 - The Hill estimate $r_H \approx a(m/3M)^{1/3}$ puts Sun–Earth L1 and L2 about 1.5 million km from the Earth.
 - L1, L2 and L3 are always unstable (an e-folding time of about 23 days for Sun–Earth L1 and L2). L4 and L5 are stable only if $M/m > 24.96$.

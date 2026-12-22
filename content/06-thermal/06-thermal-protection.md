@@ -1,7 +1,7 @@
 ---
 id: thermal-protection
 title: Thermal Protection Systems
-summary: How hot a surface gets under reentry heating, the three ways of protecting a vehicle from it (ablators, ceramic tiles and hot structures), and how each is sized.
+summary: How hot a surface gets under reentry heating, the three ways of protecting a vehicle from it (ablators, ceramic tiles and hot structures), and how thick an ablator or a tile has to be.
 minutes: 32
 prereqs:
   - reentry
@@ -33,13 +33,13 @@ Something has to stand between that flux and the aluminum, the steel or the crew
 
 ## How hot does a surface get?
 
-Take one square meter of surface with a heat flux $q$ arriving on it, in watts per square meter. (The reentry lesson wrote it $\dot q$, because there $q$ was the dynamic pressure; in this part $q$ is always a flux.) Suppose for now that the surface is a good insulator, so almost none of that heat can get inward, and that nothing burns or melts off it. Where can the heat go?
+Take one square meter of surface with a heat flux $q$ arriving on it, in watts per square meter. (The reentry lesson wrote it $\dot q$, because in that part $q$ is the dynamic pressure; in this part $q$ is always a flux.) Suppose for now that the surface is a good insulator, so almost none of that heat can get inward, and that nothing burns or melts off it. Where can the heat go?
 
 There's only one way out, which is to radiate it. A cold surface radiates very little, so at first more heat arrives than leaves, and the surface warms up. But radiation climbs steeply with temperature. The [[stefan-boltzmann-law|Stefan–Boltzmann law]] that we used in [Radiative Balance in Space](lesson:radiation-space) says a surface at temperature $T_w$ with [[emissivity]] $\varepsilon$ sends out $\varepsilon\sigma T_w^4$ watts from each square meter, where $\sigma = 5.67\times10^{-8}\,\text{W/(m}^2\text{K}^4)$. So the surface goes on warming until it radiates exactly as much as it receives, and there it stays. This is called radiative equilibrium, and it's the balance that set a satellite's temperature in sunlight, with hot air doing the heating in place of the Sun:
 
 $$q = \varepsilon\,\sigma\,T_w^4 \qquad\Longrightarrow\qquad T_w = \left(\frac{q}{\varepsilon\,\sigma}\right)^{1/4}$$
 
-To get the second form, divide both sides by $\varepsilon\sigma$ and take the fourth root. I've made two quiet choices. The $q$ is the net flux into the wall, and I've dropped the radiation the wall gets back from its surroundings, the $T_{\text{sink}}^4$ term of the radiator lesson, because next to the fourth power of a wall at well over a thousand kelvin it's negligible.
+To get the second form, divide both sides by $\varepsilon\sigma$ and take the fourth root. I've made two quiet choices. The $q$ stands for everything the hot gas delivers to the wall, and I've dropped the radiation the wall gets back from its surroundings, the $T_{\text{sink}}^4$ term of the radiator lesson, because next to the fourth power of a wall at well over a thousand kelvin it's negligible.
 
 Now some numbers. Take $\varepsilon = 0.85$, which is typical of a high-emissivity ceramic or carbon surface, and a flux of $100\,\text{kW/m}^2$, which is $10^5\,\text{W/m}^2$. Then $q/\varepsilon\sigma = 10^5/(0.85 \times 5.67\times10^{-8}) = 2.1\times10^{12}\,\text{K}^4$, and the fourth root of that (take the square root twice) is about $1{,}200\,\text{K}$. Larger fluxes give the rest of the table.
 
@@ -52,7 +52,7 @@ Now some numbers. Take $\varepsilon = 0.85$, which is typical of a high-emissivi
 
 We've met one of these already. The capsule example in the reentry lesson took $310\,\text{kW/m}^2$ at this emissivity and settled at about $1{,}600\,\text{K}$, which sits between the first two rows.
 
-An engineer reads this table from left to right, as a demand. The flux is whatever the entry makes it, the flux sets the temperature, and the material has to survive that temperature. The fourth root helps us and hurts us. It helps because temperature moves so much less than flux. From the top row to the bottom the flux goes up by a factor of 15, and the temperature only by $15^{1/4} \approx 2$, so a modest overshoot in flux doesn't melt the surface. It hurts because the temperatures are high to begin with, and materials give out quickly up there. Silica tiles are good to roughly $1{,}500\,\text{K}$ at the surface (about $1{,}260\,^\circ\text{C}$ for the Shuttle's black tiles), and reinforced carbon-carbon to something like $1{,}900\,\text{K}$ in air. Look where those fall in the table. The tile limit comes somewhere between the first and second rows, and carbon-carbon gives out just past the second. Above those temperatures there's no material that can sit in equilibrium and just glow, and the surface has to do something else to survive.
+An engineer reads this table from left to right, as a demand. The flux is whatever the entry makes it, the flux sets the temperature, and the material has to survive that temperature. The fourth root helps us and hurts us. It helps because temperature moves so much less than flux. From the top row to the bottom the flux goes up by a factor of 15, and the temperature only by $15^{1/4} \approx 2$, so a modest overshoot in flux doesn't melt the surface. It hurts because even the smallest flux in the table already means $1{,}200\,\text{K}$, and materials give out quickly up there. Silica tiles are good to roughly $1{,}500\,\text{K}$ at the surface (about $1{,}260\,^\circ\text{C}$ for the Shuttle's black tiles), and reinforced carbon-carbon to something like $1{,}900\,\text{K}$ in air. Look where those fall in the table. The tile limit comes somewhere between the first and second rows, and carbon-carbon gives out just past the second. Above those temperatures no material in regular use can sit in equilibrium and just glow, and the surface has to do something else to survive.
 
 :::think
 Why would you want a reusable surface to have a high emissivity, close to $0.9$? Suppose a coating lowered $\varepsilon$ from $0.9$ to $0.45$ at the same flux. What happens to $T_w$?
@@ -76,7 +76,7 @@ derived:
   T: (q * 1000 / (eps * sigma_sb))^0.25
 prompts:
   - |
-    A surface that doesn't ablate has emissivity ${{eps}}$. It receives a net heat flux of ${{q}}\,\text{kW/m}^2$ and re-radiates all of it. What is its equilibrium temperature?
+    A surface that doesn't ablate has emissivity ${{eps}}$. It receives a heat flux of ${{q}}\,\text{kW/m}^2$ and re-radiates all of it. What is its equilibrium temperature?
   - |
     Find the radiative-equilibrium wall temperature for a heat flux of ${{q}}\,\text{kW/m}^2$ on a surface with $\varepsilon = {{eps}}$.
 answer: T
@@ -115,7 +115,7 @@ derived:
   q: eps * sigma_sb * T^4 / 1000
   qW: q * 1000
 prompt: |
-  {{mat}} ($\varepsilon = {{eps}}$) can tolerate a surface temperature of about ${{T}}\,\text{K}$ (a rounded, illustrative limit). What is the highest net heat flux it can re-radiate in equilibrium?
+  {{mat}} ($\varepsilon = {{eps}}$) can tolerate a surface temperature of about ${{T}}\,\text{K}$ (a rounded, illustrative limit). What is the highest heat flux it can re-radiate in equilibrium?
 answer: q
 unit: kW/m²
 tolerance: 0.02
@@ -136,7 +136,7 @@ params:
 derived:
   T2: T1 * f^0.25
 prompt: |
-  A tile surface is at ${{T1}}\,\text{K}$ in radiative equilibrium. A steeper entry raises the heat flux by a factor of ${{f}}$, with the emissivity unchanged. What is the new surface temperature?
+  The surface of a heat shield is at ${{T1}}\,\text{K}$ in radiative equilibrium. A steeper entry raises the heat flux by a factor of ${{f}}$, with the emissivity unchanged. What is the new surface temperature?
 answer: T2
 unit: K
 tolerance: 0.01
@@ -146,14 +146,14 @@ solution: |
 
   $$T_2 = T_1\,f^{1/4} = {{T1}} \times {{f}}^{1/4} = {{T2:4}}\,\text{K}$$
 
-  The fourth root squeezes the change down, but a rise of a couple of hundred kelvin can still take a tile past its limit.
+  The fourth root squeezes the change down, but a rise of a couple of hundred kelvin can still take a material past its limit.
 ```
 
 ## Ablators: protection by consumption
 
-A capsule coming back from the Moon takes a megawatt or more on each square meter. Look at the bottom rows of the table. The equilibrium temperature there is beyond what any material can stand without melting or burning, so there's no point asking the wall to reach equilibrium. We let it be consumed, and arrange for it to be consumed slowly.
+A capsule coming back from the Moon takes a megawatt or more on each square meter. Look at the bottom rows of the table. The equilibrium temperature there is beyond what even carbon-carbon can stand, so there's no point asking the wall to reach equilibrium. We let it be consumed, and arrange for it to be consumed slowly.
 
-An ablator is a material made to decompose and erode under the heat, and the process is called [[ablation]]. It protects the vehicle in several ways at once, and they happen in order as the heat works its way in. The material is a fiber or carbon skeleton filled with a resin. When the resin gets hot enough it pyrolyzes, which means it breaks down chemically into gas, and breaking it down soaks up a great deal of energy for every kilogram. The gas then has to get out, and the only way out is through the surface, into the boundary layer. There it thickens the layer of gas that the heat has to cross and pushes the hot flow a little away from the wall, so less heat arrives in the first place. This effect is called blowing. What the resin leaves behind is char, a porous crust of carbon, which is a good insulator and which glows and radiates heat away the way a tile does. And finally the char itself is slowly oxidized or shed, and whatever leaves takes its heat with it.
+An ablator is a material made to decompose and erode under the heat, and the process is called [[ablation]]. It protects the vehicle in several ways, one leading to the next. The material is a fiber or carbon skeleton filled with a resin. When the resin gets hot enough it pyrolyzes, which means it breaks down chemically into gas, and breaking it down soaks up a great deal of energy for every kilogram. The gas then has to get out, and the only way out is through the surface, into the boundary layer. There it thickens the layer of gas that the heat has to cross and pushes the hot flow a little away from the wall, so less heat arrives in the first place. This effect is called blowing. What the resin leaves behind is char, a porous crust of carbon, which is a good insulator and which glows and radiates heat away the way a tile does. And finally the char itself is slowly oxidized or shed, and whatever leaves takes its heat with it.
 
 ::figure[An ablating heat shield in section, partway through an entry. The resin decomposes in a thin pyrolysis zone. Its gases seep out through the porous char and thicken the boundary layer, while the char surface glows and slowly recedes.]{src="figures/thermal-protection-ablator.svg" alt="Cross-section of an ablative heat shield. From the hot gas downward: the boundary layer, into which pyrolysis gases are blown; the receding char surface, with the original surface shown dashed above it; a porous char layer that radiates from its surface; a thin pyrolysis zone where the resin decomposes; the untouched virgin material; and the bonded structure beneath."}
 
@@ -172,7 +172,7 @@ Each kilogram disposes of $25\,\text{MJ}$ and there are $200\,\text{MJ}$ to disp
 A real shield is thicker than this. Under the part that's consumed it needs an insulating layer to keep the structure within its limits, it carries a margin on the heat load, and some char is always left over at the end. Both of our figures are illustrative, since $H_{\text{eff}}$ varies widely with conditions, but this is how a first sizing goes.
 :::
 
-Ablators are the dependable standard for capsules. Apollo used a phenolic-epoxy ablator in a honeycomb matrix (Avcoat), and Orion went back to an Avcoat design. The Dragon capsule's heat shield uses a version of PICA (phenolic-impregnated carbon ablator, originally developed at NASA Ames), in a variant called PICA-X that SpaceX makes. An ablator has no moving parts, it tolerates a very high flux, and a small nick or gouge in it doesn't matter much. What you pay is that it gets used up, so the shield has to be replaced or rebuilt after a flight, and the surface recedes unevenly as it goes, which changes the shape the air sees and with it the aerodynamics.
+Ablators are the dependable standard for capsules. Apollo used a phenolic-epoxy ablator in a honeycomb matrix (Avcoat), and Orion went back to an Avcoat design. The Dragon capsule's heat shield is made of PICA-X, SpaceX's own version of PICA (phenolic-impregnated carbon ablator, originally developed at NASA Ames). An ablator has no moving parts, it tolerates a very high flux, and a small nick or gouge in it doesn't matter much. What you pay is that it gets used up, so the shield has to be replaced or rebuilt after a flight, and the surface recedes unevenly as it goes, which changes the shape the air sees and with it the aerodynamics.
 
 ```problem
 id: ablator-thickness
@@ -220,12 +220,12 @@ solution: |
 
   Each kilogram disposes of $H_{\text{eff}}$, so the mass consumed is $Q''/H_{\text{eff}} = {{Qpp}}/{{H}} = {{ml}}\,\text{kg/m}^2$, and with the margin applied it's ${{m}} \times {{ml}} = {{mass:3}}\,\text{kg/m}^2$.
 
-  The peak flux alone couldn't have given us this. A short intense pulse and a long gentle one with the same peak need very different amounts of material.
+  The peak flux alone couldn't have given us this. A short pulse and a long one with the same peak need very different amounts of material.
 ```
 
 ## Ceramic tiles: protection by radiation
 
-A capsule can afford to be consumed, because it's small and it flies once. A winged orbiter that's meant to fly again needs a surface that doesn't erode. The Space Shuttle's answer was the [[ceramic-tile]]. Some $24{,}000$ of them, made of silica fiber, were bonded to its aluminum airframe.
+A capsule can afford a shield that's consumed, because the shield is small and can be replaced after each flight. A winged orbiter has its whole airframe to cover and is meant to fly again and again, so it needs a surface that doesn't erode. The Space Shuttle's answer was the [[ceramic-tile]]. Some $24{,}000$ of them, made of silica fiber, were bonded to its aluminum airframe.
 
 You might expect the important property of a tile to be strength, and it isn't. What matters is a very low thermal conductivity. Shuttle tiles were about $94\%$ air by volume, a rigid foam of silica fibers with almost nothing in it for heat to travel along. So during entry the tile's surface did what the first section described. It couldn't pass the heat inward, it warmed until it glowed at roughly $1{,}500\,\text{K}$, and it radiated most of the heat straight back out, in radiative equilibrium, while the inside of the tile stayed cool enough to protect the aluminum behind it. Famously, a tile fresh from a furnace could be held by its edges.
 
@@ -259,9 +259,9 @@ Let's try it on a tile, with these values for illustration.
 
 Then $\kappa = 0.07/(144 \times 1{,}000) \approx 5\times10^{-7}\,\text{m}^2/\text{s}$, and in $1{,}000\,\text{s}$ of heating the depth is $\sqrt{5\times10^{-7} \times 1{,}000} = \sqrt{5\times10^{-4}}\,\text{m}$, about $2\,\text{cm}$. I wouldn't trust that beyond an order of magnitude, because the real conductivity of a tile changes a lot with temperature and pressure. But it does explain why tiles are a few centimeters thick.
 
-It explains heat soak too. At the end of peak heating the outer layer of the tile is hot and the inner part isn't yet, and the energy stored in that outer layer doesn't stop moving because the flux has dropped. It keeps flowing inward. So the structure behind the tile can go on warming for some time after the glow has faded.
+It explains heat soak too. At the end of peak heating the outer layer of the tile is hot and the inner part isn't yet, and the energy stored in that outer layer doesn't stop moving just because the flux has dropped. It keeps flowing inward. So the structure behind the tile can go on warming for some time after the glow has faded.
 
-There's one more thing in $\delta \approx \sqrt{\kappa t}$. The depth depends on how long the heating lasts. How fierce it was at its worst doesn't come into it. So the thickness of the insulation goes with how long the heating lasts, and a long, gentle entry, which has the large total heat load $\int q\,dt$, needs thicker insulation than a short, fierce one, while the peak flux sets the surface temperature, and with it which material you can use at all.
+There's one more thing in $\delta \approx \sqrt{\kappa t}$. The depth depends on how long the heating lasts. How fierce it was at its worst doesn't come into it. So a long, gentle entry, which has the large total heat load $\int q\,dt$, needs thicker insulation than a short, fierce one, while the peak flux sets the surface temperature, and with it which material you can use at all.
 
 ```problem
 id: heat-soak-depth
@@ -299,7 +299,7 @@ The third way does without a separate shield. A [[hot-structure|hot structure]] 
 
 Between these three there's a range of hybrids. In [[transpiration-cooling|transpiration cooling]] a coolant, water or a gas, is forced out through a porous wall so that it forms a protective film over the surface. It's a relative of the [[film-cooling|film cooling]] used in engines. Early concepts for the windward side of Starship proposed something like it, but the vehicle as flown has used ceramic tiles instead.
 
-The Starship shield, as far as public information goes (and it's still being revised), is made of hexagonal ceramic tiles, an approach inherited from the Shuttle, attached to a stainless-steel skin. Two choices are different from the Shuttle's. The first is the metal underneath. Steel tolerates a much higher back-face temperature than the Shuttle's aluminum, a few hundred degrees Celsius against roughly $175\,^\circ\text{C}$ (the figures vary with the design and the source). Think of what that does through $\delta \approx \sqrt{\kappa t}$: if the structure is allowed to get hotter, the heat is allowed to get further in, so thinner tiles will do. The second is the hexagonal shape, which is meant to ease the problems of thermal expansion and gaps. Starship also comes in belly first at a high angle of attack (see [Starship Flight Profile](lesson:starship-flight)), which spreads the heating over a large, high-drag area, and the aim of that is a lower peak flux than a capsule's.
+The Starship shield, as far as public information goes (and it's still being revised), is made of hexagonal ceramic tiles, an approach inherited from the Shuttle, attached to a stainless-steel skin. Two choices are different from the Shuttle's. The first is the metal underneath. Steel tolerates a much higher temperature behind the tiles than the Shuttle's aluminum did, a few hundred degrees Celsius against roughly $175\,^\circ\text{C}$ (the figures vary with the design and the source). Think of what that does through $\delta \approx \sqrt{\kappa t}$: if the structure is allowed to get hotter, the heat is allowed to get further in, so thinner tiles will do. The second is the hexagonal shape, which is meant to ease the problems of thermal expansion and gaps. Starship also comes in belly first at a high angle of attack (see [Starship Flight Profile](lesson:starship-flight)), which spreads the heating over a large, high-drag area, and the aim of that is a lower peak flux than a capsule's.
 
 Here are the three together.
 
@@ -314,7 +314,7 @@ Here are the three together.
 :::rule[Choosing a TPS]
 - High flux, short entry, single mission: an ablator.
 - Moderate flux, long entry, reuse required: tiles or a hot structure, accepting inspection and a lower allowable peak flux.
-- As a rule of thumb, the peak flux selects the material and the time-integrated heat load sets the thickness. A blunt entry shape with a large nose radius reduces both.
+- The peak flux selects the material and the time-integrated heat load sets the thickness. A blunt entry shape with a large nose radius reduces both.
 :::
 
 ```problem
@@ -327,18 +327,18 @@ prompts:
   - |
     Explain why the surface of a Shuttle-style tile can glow at around $1{,}500\,\text{K}$ while the aluminum behind it stays below about $175\,^\circ\text{C}$, and why a cracked or missing tile is still dangerous. Then say which approach (ablator, tile, hot structure) suits a capsule returning from the Moon and which suits a reusable winged vehicle returning from low orbit, and what flux, duration and reuse requirement drive each choice.
 rubric:
-  - A lunar-return capsule sees very high flux for a short time and flies once, so an ablator suits it
+  - A lunar-return capsule sees very high flux for a short time, and its shield has to work only once, so an ablator suits it
   - A winged or belly-first vehicle from LEO sees lower peak flux for longer and must be reused, so tiles or a hot structure suit it
   - Tiles are very low-conductivity and radiate the heat away, so little reaches the structure in the time available
   - A missing tile exposes the structure to the full flux, and a crack or gouge thins the insulation or lets hot gas in, so the structure can fail locally
 solution: |
-  A capsule coming back from the Moon meets a very high flux for a short time, and it flies once. An ablator survives by being consumed, so it's the natural choice. A winged or belly-first vehicle coming back from low orbit sees a lower peak flux over a longer entry and has to fly again, so tiles (or a hot structure) that radiate the heat away suit it better. In both cases the peak flux selects the material and the total heat load sets the thickness.
+  A capsule coming back from the Moon meets a very high flux for a short time, and its shield has to work only once. An ablator survives by being consumed, so it's the natural choice. A winged or belly-first vehicle coming back from low orbit sees a lower peak flux over a longer entry and has to fly again, so tiles (or a hot structure) that radiate the heat away suit it better. In both cases the peak flux selects the material and the total heat load sets the thickness.
 
   A tile glows because it's radiating at around $1{,}500\,\text{K}$, but its fibrous silica conducts so little heat that a few centimeters of it keep the structure cool through the whole entry. Where a tile is missing there's no insulation at all, so the airframe meets the full flux there and can fail locally. A crack or a gouge does the same on a smaller scale, by thinning the insulation or letting hot gas in toward the structure.
 ```
 
 :::recap
-- In radiative equilibrium $T_w = (q/\varepsilon\sigma)^{1/4}$. From $100$ to $1{,}500\,\text{kW/m}^2$ the wall temperature only doubles, but once the flux reaches the MW/m² class it's more than any non-ablating material tolerates.
+- In radiative equilibrium $T_w = (q/\varepsilon\sigma)^{1/4}$. From $100$ to $1{,}500\,\text{kW/m}^2$ the wall temperature only doubles, but once the flux reaches the MW/m² class it's more than any non-ablating material in regular use tolerates.
 - Ablators (Apollo, Orion, Dragon variants) carry heat away by pyrolysis, blowing and a radiating char, losing about $Q''/H_{\text{eff}}$ of mass per unit area. They're robust and tolerate high flux, but serve once.
 - Ceramic tiles (Shuttle, Starship) conduct little and radiate the heat. Heat reaches a depth $\delta \approx \sqrt{\kappa t}$, so heat soak and the total heat load set their thickness. They're reusable but brittle and labor-intensive.
 - Hot structures run hot with no separate shield. Hybrids such as transpiration cooling remain mostly concepts.

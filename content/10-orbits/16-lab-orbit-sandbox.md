@@ -167,7 +167,7 @@ solution: |
 
 ::::step[Fly the Hohmann]{auto="hohmann-done"}
 :::sim[Mission A]
-Pick a target altitude. Start with 1,000 km, then try GEO. Work out $\Delta v_1$ by hand, set it, and press **Burn now**. Then work out $\Delta v_2$, set it, and press **At apoapsis**: that schedules the burn for the exact moment and marks it with a diamond. Turn up the time warp and watch the burn happen. The step is done when both apsides are within 1% of the target radius. If you miss, a small correction burn at an apsis will tidy the orbit up.
+Pick a target altitude. Start with 1,000 km, then try GEO. Work out $\Delta v_1$ by hand, set it, and press **Burn now**. (The slider covers everything from 0.1 to 3,000 m/s, so a big burn is hard to set exactly. Drag it close, then hold **+** or **−** to walk to your number.) Then work out $\Delta v_2$, set it, and press **At apoapsis**: that schedules the burn for the exact moment and marks it with a diamond. Turn up the time warp and watch the burn happen. The step is done when both apsides are within 1% of the target radius. If you miss, a small correction burn at an apsis will tidy the orbit up.
 :::
 
 ::widget{name="orbit-sandbox" mission="hohmann"}
@@ -224,9 +224,9 @@ hints:
 solution: |
   First the period of the orbit you're in now: $T = 2\pi\sqrt{r^3/\mu} = {{T:5}}\,\text{s}$. The target is ${{theta}}°$ ahead of the meeting point, so while you fly one full lap it has to cover only $360° - {{theta}}°$. Your lap must therefore be that fraction of a full period. Kepler's third law, $T = 2\pi\sqrt{a^3/\mu}$, solved for $a$, then gives the size of the phasing orbit:
 
-  $$T_{ph} = T\left(1 - \frac{ {{theta}} }{360}\right) \approx {{Tph:5}}\,\text{s}, \qquad a_{ph} = \sqrt[3]{\mu\left(\frac{T_{ph}}{2\pi}\right)^2} \approx {{aph:5}}\,\text{km}$$
+  $$T_\text{ph} = T\left(1 - \frac{ {{theta}} }{360}\right) \approx {{Tph:5}}\,\text{s}, \qquad a_\text{ph} = \sqrt[3]{\mu\left(\frac{T_\text{ph}}{2\pi}\right)^2} \approx {{aph:5}}\,\text{km}$$
 
-  Your present position becomes the apoapsis of the phasing orbit, since you slow down there and drop below it everywhere else. Vis-viva at that point gives $v_a = \sqrt{\mu(2/r - 1/a_{ph})} = {{va:5}}\,\text{km/s}$, against the $v_1 = {{v1:5}}\,\text{km/s}$ you have now, so the burn is $\Delta v = {{dv:3}}\,\text{m/s}$ retrograde, and the same again, prograde, one lap later. It's worth checking the bottom of the phasing orbit: its periapsis is at ${{zp:3}}\,\text{km}$, safely above the dense atmosphere.
+  Your present position becomes the apoapsis of the phasing orbit, since you slow down there and drop below it everywhere else. Vis-viva at that point gives $v_a = \sqrt{\mu(2/r - 1/a_\text{ph})} = {{va:5}}\,\text{km/s}$, against the $v_1 = {{v1:5}}\,\text{km/s}$ you have now, so the burn is $\Delta v = {{dv:3}}\,\text{m/s}$ retrograde, and the same again, prograde, one lap later. It's worth checking the bottom of the phasing orbit: its periapsis is at ${{zp:3}}\,\text{km}$, safely above the dense atmosphere.
 ```
 
 ::::step[Catch the target]{auto="rendezvous-done"}
@@ -245,7 +245,7 @@ For the first few moments you're simply slower than the target, so the gap opens
 :::
 ::::
 
-Suppose the first pass leaves you a few kilometers behind. You could work out a fresh phasing orbit from scratch, but for a gap this small there's a shortcut. A retrograde burn of $\delta v = d/(3T)$, where $T$ is the period, undone by the same burn prograde one lap later, closes a gap $d$. At 400 km that's only 0.6 m/s for a 10 km gap, which is why rendezvous thrusters are so feeble.
+Suppose the first pass leaves you a few kilometers behind. You could work out a fresh phasing orbit from scratch, but for a gap this small there's a shortcut. In the rendezvous lesson, a small push $\delta v$ along the track shifted the chaser by $6\pi\,\delta v/n$ every lap, and since $n = 2\pi/T$, where $T$ is the period, that's $3T\,\delta v$. So a retrograde burn of $\delta v = d/(3T)$, undone by the same burn prograde one lap later, closes a gap $d$. At 400 km that's only 0.6 m/s for a 10 km gap, which is why rendezvous thrusters are so feeble.
 
 ```problem
 id: trim-drift
@@ -300,7 +300,7 @@ solution: |
 
 The second simulator zooms out until the Sun is in the middle. The Earth and Mars go around it on circular orbits in the same plane. That's a simplification: the real orbits are slightly eccentric (Mars's has $e = 0.093$) and tilted to each other by 1.85°, and that's why no two real windows are quite alike.
 
-You get two controls. One is the **departure day**, which sets how far Mars is ahead of the Earth when you leave (the phase angle $\varphi$). The other is the **departure** [[hyperbolic-excess-velocity|v∞]], the speed you have left over once you've climbed out of the Earth's gravity, which is added along the Earth's direction of motion. The planets' own gravity is left out entirely. Is that fair? In the reasoning of [[patched-conics]], the departure hyperbola at the Earth and the arrival hyperbola at Mars both lie inside the planets' [[sphere-of-influence|spheres of influence]], and at this scale those are dots. So from out here the trip is just an ellipse around the Sun.
+You get two controls. One is the **departure day**, which sets how far Mars is ahead of the Earth when you leave (the phase angle $\varphi$). The other is the **departure** [[hyperbolic-excess-velocity|$v_\infty$]], the speed you have left over once you've climbed out of the Earth's gravity, which is added along the Earth's direction of motion. The planets' own gravity is left out entirely. Is that fair? In the reasoning of [[patched-conics]], the departure hyperbola at the Earth and the arrival hyperbola at Mars both lie inside the planets' [[sphere-of-influence|spheres of influence]], and at this scale those are dots. So from out here the trip is just an ellipse around the Sun.
 
 The question to settle before launching is where Mars has to be when you leave. The transfer takes you halfway around the Sun, and Mars keeps moving the whole time, so it has to start ahead of you by just the right amount to be at the far end when you get there.
 
@@ -339,7 +339,7 @@ solution: |
 
 ::::step[Fly the Hohmann to Mars]{auto="mars-arrival"}
 :::sim[Plan, then launch]
-From [interplanetary transfers](lesson:interplanetary), the Hohmann figures are $v_\infty \approx 2.94\,\text{km/s}$, about 259 days in flight, and Mars about 44° ahead at departure. Set the v∞, then move the departure day until the phase angle matches, and press **Launch**. The dashed curve is the planned path and the dashed ring marks where Mars will be at closest approach, so line the two up. The step is done when the spacecraft passes within Mars's sphere of influence, about 577,000 km. The departure day moves in half-day steps and Mars covers about 2 million km a day, so expect to fiddle with both controls.
+From [interplanetary transfers](lesson:interplanetary), the Hohmann figures are $v_\infty \approx 2.94\,\text{km/s}$, about 259 days in flight, and Mars about 44° ahead at departure. Set the $v_\infty$, then move the departure day until the phase angle matches, and press **Launch**. The dashed curve is the planned path and the dashed ring marks where Mars will be at closest approach, so line the two up. The step is done when the spacecraft passes within Mars's sphere of influence, about 577,000 km. The departure day moves in half-day steps and Mars covers about 2 million km a day, so expect to fiddle with both controls.
 :::
 
 ::widget{name="orbit-mission-planner"}
@@ -348,24 +348,24 @@ From [interplanetary transfers](lesson:interplanetary), the Hohmann figures are 
 ::::
 
 ::::step[Find the window]
-Switch on **Show me the window**. The strip plots, for every departure day, how close the current v∞ brings the spacecraft to Mars, and the dips are the launch windows. The green bands mark departures that pass within 2 million km of Mars, which is close enough for a small mid-course correction to finish the job.
+Switch on **Show me the window**. The strip plots, for every departure day, how close the current $v_\infty$ brings the spacecraft to Mars, and the dips are the launch windows. The green bands mark departures that pass within 2 million km of Mars, which is close enough for a small mid-course correction to finish the job.
 
 :::sim[Explore]
-Raise v∞ to 4 km/s and then to 5 km/s. The window moves a little later and gets *narrower*, because the path now cuts across Mars's orbit instead of just grazing it, so the timing has to be more exact. Look also for a second, slower dip, where the spacecraft would meet Mars on its way back inward. Whenever you reach Mars, note the time of flight and the arrival v∞, and record the fastest transfer you can make reach it.
+Raise $v_\infty$ to 4 km/s and then to 5 km/s. The window moves a little later and gets *narrower*, because the path now cuts across Mars's orbit instead of just grazing it, so the timing has to be more exact. Look also for a second, slower dip, where the spacecraft would meet Mars on its way back inward. Whenever you reach Mars, note the time of flight and the arrival $v_\infty$, and record the fastest transfer you can make reach it.
 :::
 
 ::measure{id="fast-transfer" label="Fastest transfer that reached Mars, and its v∞" unit="days, km/s"}
 
 :::think
-The dips in the strip come back about every 780 days, whatever v∞ you pick. Where does that number come from, and why is it longer than either planet's year?
+The dips in the strip come back about every 780 days, whatever $v_\infty$ you pick. Where does that number come from, and why is it longer than either planet's year?
 
 ---
 
 A window needs a particular phase angle, so it comes back whenever the Earth has gained one full lap on Mars. The Earth goes around once in 365.26 days, which is $0.986°$ a day, and Mars once in 687.0 days, which is $0.524°$ a day. The two go around the same way at not very different rates, so the Earth gains on Mars by only about $0.462°$ a day, and a whole lap of 360° takes $360/0.462 \approx 780$ days to build up, or about 26 months. In letters, the Earth gains $360°/T_E - 360°/T_M$ a day, and dividing that into 360° gives the [[synodic-period]]:
 
-$$T_{syn} = \frac{1}{1/T_E - 1/T_M} = \frac{1}{1/365.26 - 1/687.0} \approx 780\ \text{days}$$
+$$T_\text{syn} = \frac{1}{1/T_E - 1/T_M} = \frac{1}{1/365.26 - 1/687.0} \approx 780\ \text{days}$$
 
-A faster transfer changes *where in the cycle* the window falls (and, in this model with a tangential burn, makes it narrower), but it can't shorten the cycle. And speed has a real price. A higher v∞ means a bigger [[trans-mars-injection]] burn at the Earth, and it means arriving faster at Mars, which a [[capture-burn]] or aerobraking then has to soak up.
+A faster transfer changes *where in the cycle* the window falls (and, in this model with a tangential burn, makes it narrower), but it can't shorten the cycle. And speed has a real price. A higher $v_\infty$ means a bigger [[trans-mars-injection]] burn at the Earth, and it means arriving faster at Mars, which a [[capture-burn]] or aerobraking then has to soak up.
 :::
 ::::
 
@@ -374,5 +374,5 @@ A faster transfer changes *where in the cycle* the window falls (and, in this mo
 - Between burns the two-body problem conserves $\varepsilon$ and $h$ exactly. An analytic Kepler step preserves them, forward Euler spirals outward, and RK4 with small steps is adequate for a while.
 - A Hohmann transfer to a higher orbit is two prograde burns, one at periapsis and one half an orbit later at apoapsis, and costs 3.86 km/s from 400 km to GEO.
 - To catch a target ahead, the chaser first slows down: a retrograde burn enters a phasing orbit with a shorter period, and $\delta v = d/(3T)$ closes a small gap $d$ in one lap.
-- The Earth–Mars Hohmann transfer needs $v_\infty \approx 2.94\,\text{km/s}$ and 259 days, with Mars 44° ahead at departure, and a window comes every ≈ 780 days.
+- The Earth–Mars Hohmann transfer needs $v_\infty \approx 2.94\,\text{km/s}$ and 259 days, with Mars 44° ahead at departure, and a window comes about every 780 days.
 :::

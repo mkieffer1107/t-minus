@@ -317,11 +317,11 @@ unit: Wh
 solution: |
   First the energy the load uses during the eclipse, with the minutes turned into hours so that it comes out in watt-hours:
 
-  $$E = {{P}}\,\text{W} \times \frac{ {{te}} }{60}\,\text{h} = {{E:5}}\,\text{Wh}$$
+  $$E = {{P}}\,\text{W} \times \frac{ {{te}} }{60}\,\text{h} = {{E:6}}\,\text{Wh}$$
 
   The battery has to give up a little more than that, because of the discharge efficiency, and what it gives up may only be ${{dod}}\%$ of its capacity. So divide by both:
 
-  $$C = \frac{E}{\eta_d \times \text{DoD}} = \frac{ {{E:5}} }{ {{eta}} \times {{dod}}/100 } = {{C:3}}\,\text{Wh}$$
+  $$C = \frac{E}{\eta_d \times \text{DoD}} = \frac{ {{E:6}} }{ {{eta}} \times {{dod}}/100 } = {{C:4}}\,\text{Wh}$$
 ```
 
 ```problem

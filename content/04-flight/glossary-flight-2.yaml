@@ -6,7 +6,7 @@
   short: |
     The moment in the ascent when the dynamic pressure q = ½ρv² is largest, after which the falling air density outweighs the rising speed. For a Falcon 9 it is about 30 to 35 kPa near 12 km, a little over a minute after liftoff.
   long: |
-    For a vertical climb at constant acceleration $a$ through $\rho = \rho_0 e^{-h/H}$, Max-Q occurs at $h = H$, with $q_{max} = \rho_0 a H/e$. For any history of acceleration it occurs when $v^2 = 2aH$.
+    For a vertical climb at constant acceleration $a$ through $\rho = \rho_0 e^{-h/H}$, Max-Q occurs at $h = H$, with $q_{\max} = \rho_0 a H/e$. For any history of acceleration it occurs when $v^2 = 2aH$.
 
     Vehicles reduce the load by throttling down ([[throttle-bucket]]) and by limiting $q\alpha$ with wind-biased steering and [[load-relief]].
   see: [dynamic-pressure, throttle-bucket, q-alpha]
@@ -253,11 +253,11 @@
 - id: peak-deceleration
   term: peak deceleration
   kind: law
-  formula: 'a_{max} = \frac{v_E^2\sin\gamma}{2eH}'
+  formula: 'a_{\max} = \frac{v_E^2\sin\gamma}{2eH}'
   short: |
     For a ballistic entry, the Allen–Eggers maximum drag deceleration $v_E^2\sin\gamma/(2eH)$. It depends on the entry speed and angle but not on the vehicle's ballistic coefficient.
   long: |
-    $$a_{max} = \frac{v_E^2\sin\gamma}{2eH}$$
+    $$a_{\max} = \frac{v_E^2\sin\gamma}{2eH}$$
 
     Here $v_E$ is the speed at entry, $\gamma$ the angle of the path below the horizontal, $H$ the [[scale-height]] and $\beta$ the [[ballistic-coefficient]]. The peak occurs at the density $\rho^* = \beta\sin\gamma/H$ and the speed $0.61\,v_E$. A heavier vehicle feels the same peak, but lower in the atmosphere. The result assumes a straight path, constant $\gamma$ and negligible gravity, and it is least accurate for shallow entries.
   see: [ballistic-coefficient, entry-corridor]

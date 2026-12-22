@@ -405,11 +405,11 @@ solution: |
 
 ::figure[A pointed nose and a blunt one in the same supersonic stream. The cone's shock is straight, weak and attached to its tip; the blunt face is too steep for any attached shock, so a curved bow shock stands off in front of it.]{src="figures/supersonic-shocks-two-noses.svg" alt="Two noses in the same supersonic stream. Top: a slender cone carries a straight oblique shock attached to its tip, and the flow turns and expands through a fan of waves at the shoulder. Bottom: a blunt heat shield cannot be reached by an attached shock; a curved bow shock stands off ahead of it, normal to the flow on the axis, with a layer of slowed, hot gas between the shock and the face."}
 
-We saw that as the shock angle $\beta$ goes from the Mach angle up to $90^\circ$, the turning angle $\theta$ rises from zero to a maximum and falls back to zero. That maximum is a real limit, and it decides what the two noses in the figure do. At each Mach number there's a largest angle $\theta_{max}$ that an attached shock can turn the flow through:
+We saw that as the shock angle $\beta$ goes from the Mach angle up to $90^\circ$, the turning angle $\theta$ rises from zero to a maximum and falls back to zero. That maximum is a real limit, and it decides what the two noses in the figure do. At each Mach number there's a largest angle $\theta_{\max}$ that an attached shock can turn the flow through:
 
 | Mach number | 2 | 3 | 5 |
 |:--:|:--:|:--:|:--:|
-| $\theta_{max}$ for air, about | 23° | 34° | 41° |
+| $\theta_{\max}$ for air, about | 23° | 34° | 41° |
 
 What if the wedge is steeper than that? Then no straight shock sitting on the tip can do the job, and the shock lets go of the nose. It detaches and stands a little way ahead of the body as a curved [[bow-shock]]. Right on the axis the bow shock is square to the flow, so there it's a normal shock and the gas just behind it is subsonic. Subsonic gas can feel the body and flow around it, which is how the air gets past a face too steep for an attached shock. Farther out from the axis the bow shock leans back and weakens into an oblique shock, and far enough out into a Mach wave. A blunt body, such as a capsule's heat shield, is past the limit at any Mach number, so it always has a bow shock.
 
@@ -488,7 +488,7 @@ type: self
 level: 2
 prompts:
   - |
-    A rocket's nose is a slender cone. A capsule's heat shield is a nearly flat disc with rounded edges. Using what you know about shocks, explain in four or five sentences why one is pointed and the other is blunt. Then explain in a few more why the rocket's drag coefficient peaks near Mach 1 and doesn't just keep increasing with speed.
+    A rocket's nose is a slender cone. A capsule's heat shield is a nearly flat disk with rounded edges. Using what you know about shocks, explain in four or five sentences why one is pointed and the other is blunt. Then explain in a few more why the rocket's drag coefficient peaks near Mach 1 and doesn't just keep increasing with speed.
   - |
     Explain in four or five sentences why the drag coefficient of a launcher peaks near Mach 1 and doesn't just keep increasing with speed. Then use what you know about shocks to say, in a few more, why the launcher's nose is a slender cone while a capsule's heat shield is blunt.
 rubric:

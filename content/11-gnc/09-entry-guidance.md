@@ -29,11 +29,11 @@ Every Mars lander before 2012 came in unguided. Once it reached the top of the a
 
 Curiosity, in August 2012, steered. Its capsule had its center of mass set off to one side, so it flew slightly cocked, at an angle, and that gave it a little lift. By rolling that lift from side to side on the way down, it shrank its landing ellipse to about 20 km by 7 km, small enough to fit inside Gale Crater, beside the mountain it had come to climb.
 
-Its algorithm descended from the one that brought the Apollo capsules home. The Space Shuttle used a more elaborate relative of it, and Starship does something different again. All of them rest on one idea: in [[atmospheric-entry]] a vehicle can't change how much lift it has, but it can choose which way the lift points. Making that choice, moment by moment, is [[entry-guidance]].
+Its algorithm descended from the one that brought the Apollo capsules home, and the Space Shuttle used a more elaborate relative of it. All three rest on one idea: in [[atmospheric-entry]] a vehicle can't change how much lift it has, but it can choose which way the lift points. Making that choice, moment by moment, is [[entry-guidance]]. Starship does something different again, and we'll come to it at the end.
 
 ## Rolling the lift vector
 
-A vehicle coming in at hypersonic speed flies at a fixed angle of attack, set by the offset of its center of mass if it's a capsule or by its control surfaces if it has wings. With the angle fixed, the vehicle has no say over how big its lift and drag are at any instant, and their ratio, the [[lift-to-drag-ratio]] $L/D$, stays put:
+A vehicle coming in at hypersonic speed flies at a fixed angle of attack, its trim angle, which is set by the offset of its center of mass if it's a capsule or by its control surfaces if it has wings. With the angle fixed, the vehicle has no say over how big its lift and drag are at any instant, and their ratio, the [[lift-to-drag-ratio]] $L/D$, stays put:
 
 | Vehicle | $L/D$ at hypersonic speed |
 |---|:--:|
@@ -136,21 +136,21 @@ hint: The lift per kilogram is $L/D$ times the drag deceleration, and the sidewa
 solution: |
   The lift per kilogram is $L/D$ times the drag deceleration, $(L/D)(D/m)$. At a bank of ${{phi}}°$ the sideways share of it is the sine:
 
-  $$a_{side} = \frac{L}{D}\cdot\frac{D}{m}\sin\varphi = {{ld}} \times {{D}} \times \sin {{phi}}° = {{lat:3}}\,\text{m/s}^2$$
+  $$a_{\text{side}} = \frac{L}{D}\cdot\frac{D}{m}\sin\varphi = {{ld}} \times {{D}} \times \sin {{phi}}° = {{lat:3}}\,\text{m/s}^2$$
 
   The vertical part is ${{vert:3}}\,\text{m/s}^2$. Rolling moves lift from one part to the other and never changes the total.
 ```
 
 ## Bank reversals and cross-range
 
-The sideways push in the example, $6.9\,\text{m/s}^2$, lasts as long as the bank does. In one minute it moves the vehicle $\tfrac12 \times 6.9 \times 60^2 \approx 12{,}400\,\text{m}$, about 12 km, off its ground track, and the drift grows as the square of the time. But guidance can put it to use, because the sign of the bank is free: since $\cos\varphi = \cos(-\varphi)$, banking left or right by the same angle gives the same vertical lift and opposite sideways pushes.
+The sideways push in the example, $6.9\,\text{m/s}^2$, lasts as long as the bank does. In one minute it moves the vehicle $\tfrac12 \times 6.9 \times 60^2 \approx 12{,}400\,\text{m}$, about 12 km, off its original ground track, and the drift grows as the square of the time. But guidance can put it to use, because the sign of the bank is free: since $\cos\varphi = \cos(-\varphi)$, banking left or right by the same angle gives the same vertical lift and opposite sideways pushes.
 
 :::think
 Say the guidance has picked $|\varphi|$ to get the range right. How should it pick the sign, so that it also ends up on target sideways?
 
 ---
 
-It banks toward the side the target is on and lets the drift build up. The drift carries the vehicle over the target's ground track and past it, and when the [[cross-range]] error on the far side passes a threshold, the vehicle rolls through wings-level to the same bank on the other side, a [[bank-reversal]], and drifts back. The threshold, called a deadband, is made narrower as the vehicle slows, so the zigzag closes in on the target's ground track as the energy runs out.
+It banks toward the side the target is on and lets the drift build up. The drift carries the vehicle across the line that leads to the target, and when the [[cross-range]] error on the far side passes a threshold, the vehicle rolls through wings-level to the same bank on the other side, a [[bank-reversal]], and drifts back. The threshold, called a deadband, is made narrower as the vehicle slows, so the zigzag closes in on that line as the energy runs out.
 
 Each reversal costs something. The roll passes through $\varphi \approx 0$ (or is flown the other way around, through $180°$), so for some seconds the vertical lift isn't what the range needs, and guidance keeps the number of reversals small.
 :::
@@ -167,7 +167,7 @@ prompts:
   - |
     A student proposes flying the entry at zero bank angle all the way down, "so all the lift is used to stay up". Explain what goes wrong with range control, and how real entry guidance uses the bank angle instead.
   - |
-    Explain why entry guidance flies bank *reversals* instead of holding a constant bank angle, and what decides when a reversal happens.
+    Explain why entry guidance banks the vehicle at all, why it flies bank *reversals* instead of holding one constant bank angle, and what decides when a reversal happens.
 rubric:
   - The lift magnitude is fixed by the trim angle of attack; the bank angle sets only its direction, with L cos φ vertical (range) and L sin φ lateral (cross-range)
   - Flying at φ = 0 gives maximum vertical lift and so a fixed (maximum) range, with no way to shorten it to reach the target
@@ -176,7 +176,7 @@ rubric:
 solution: |
   At a fixed trim angle of attack the vehicle can't change how much lift it has, only which way it points. Flying at $\varphi = 0$ puts all of it into the vertical, which gives the longest possible glide. But that pins the range at its maximum and leaves nothing to correct it with. Real guidance chooses $|\varphi|$ so that the *vertical* part, $L\cos\varphi$, gives the right range, for example by tracking a drag profile.
 
-  Any bank other than zero also pushes sideways with $L\sin\varphi$, so the vehicle drifts off its track. Since $\cos\varphi$ is the same for $+\varphi$ and $-\varphi$, guidance is free to flip the sign without touching the range. It does so whenever the cross-range error leaves a deadband that narrows as the vehicle slows, and that produces the Shuttle's S-turns and brings the vehicle onto the target's ground track.
+  Any bank other than zero also pushes sideways with $L\sin\varphi$, so the vehicle drifts off its track. Since $\cos\varphi$ is the same for $+\varphi$ and $-\varphi$, guidance is free to flip the sign without touching the range. It does so whenever the cross-range error leaves a deadband that narrows as the vehicle slows, and that produces the Shuttle's S-turns and brings the vehicle onto the line to the target.
 ```
 
 ## Choosing the drag chooses the range
@@ -201,7 +201,7 @@ $$s = \frac{1}{D}\left[\frac{v^2}{2}\right]_{v_f}^{v_0} = \frac{v_0^2 - v_f^2}{2
 
 which is the familiar $v^2 = v_0^2 - 2as$ of uniform deceleration, as it should be. For a feel of the size, slowing from 6,000 to 3,000 m/s at a steady $8\,\text{m/s}^2$ covers $(6{,}000^2 - 3{,}000^2)/(2 \times 8) = 1.69\times10^6\,\text{m}$, or 1,690 km. Double the drag and that's halved.
 
-So the Shuttle's guidance planned a [[drag-reference-profile]] $D_{ref}(v)$, a curve of drag against speed built from a few simple pieces, whose range integral matched the distance it still had to fly.
+So the Shuttle's guidance planned a [[drag-reference-profile]] $D_{\text{ref}}(v)$, a curve of drag against speed built from a few simple pieces, whose range integral matched the distance it still had to fly.
 
 ```problem
 id: range-constant-drag
@@ -240,7 +240,7 @@ solution: |
 
   $$D = \frac{v_0^2 - v_f^2}{2s} = \frac{ {{V0}}^2 - {{Vf}}^2 }{2 \times {{R}} \times 10^3} = {{D:3}}\,\text{m/s}^2 \approx {{Dg:2}}\,g$$
 
-  For comparison, Shuttle entries held drag decelerations from about a third of a $g$ to about one $g$ through much of the hypersonic phase, so an answer well above $1\,g$ is more drag than the Shuttle held. If the heating or $g$ limits forbid that much drag at these speeds, the range has to be flown at a different point in the profile.
+  For comparison, Shuttle entries held drag decelerations from about a third of a $g$ to about one $g$ through much of the hypersonic phase, so an answer well above $1\,g$ is more drag than the Shuttle held. If the heating or $g$ limits forbid that much drag at these speeds, this stretch has to run longer than planned, and another part of the profile has to take more drag to make up for it.
 ```
 
 ## Tracking a drag profile
@@ -253,7 +253,7 @@ $$\dot q = k\sqrt{\frac{\rho}{r_n}}\,v^3, \qquad D = \frac{\rho v^2}{2\beta}$$
 
 with $r_n$ the nose radius and $\beta$ the [[ballistic-coefficient]], both fixed for a given vehicle. So the heating goes as $\sqrt\rho\,v^3$ and the drag as $\rho v^2$. Hold the heating exactly at its limit. Then $\sqrt\rho\,v^3$ is constant, so $\sqrt\rho \propto v^{-3}$, and squaring, $\rho \propto v^{-6}$. The drag at that density is
 
-$$D_{max} \propto \rho v^2 \propto v^{-6}\,v^2 = v^{-4}$$
+$$D_{\max} \propto \rho v^2 \propto v^{-6}\,v^2 = v^{-4}$$
 
 At twice the speed, a sixteenth of the drag, so the heating ceiling is lowest when the vehicle is fastest and lifts steeply as it slows. The other two limits are simpler. A deceleration limit caps $D$ directly. And the dynamic pressure is $q = \tfrac12\rho v^2$, which makes $D = q/\beta$, so a limit on $q$ is a fixed cap on $D$ as well.
 
@@ -263,7 +263,7 @@ $$\frac{L}{m}\cos\varphi = g - \frac{v^2}{r}$$
 
 put in $\varphi = 0$, so all the lift is vertical, and write the lift per kilogram as $L/m = (L/D)\,D$. That gives the smallest drag at which the vehicle can still hold its height,
 
-$$D_{min} = \frac{g - v^2/r}{L/D}$$
+$$D_{\min} = \frac{g - v^2/r}{L/D}$$
 
 and as the vehicle slows, $v^2/r$ shrinks and the floor rises.
 
@@ -277,13 +277,13 @@ The bottom edge. More drag at a given speed means denser air, and denser air is 
 
 ::figure[The entry corridor, schematically. Above the upper edge even full upward lift cannot hold the vehicle up; below the lower edge heating, deceleration or dynamic pressure exceed their limits. Guidance keeps the path inside by banking less to climb and more to sink.]{src="figures/entry-guidance-corridor.svg" alt="A side view, not to scale, of a band of altitude descending from left to right above the curved ground, as the vehicle's speed falls. Above the band the vehicle is too high: even with all its lift pointing up it cannot hold its altitude. Below the band it is too low: heating, deceleration or dynamic pressure would exceed their limits. A dotted guided path enters from the left and stays inside the band, with gentle undulations; arrows show that less bank makes it climb toward less drag and more bank makes it sink toward more drag."}
 
-Now the tracking. The accelerometers measure the drag deceleration directly. If it's above $D_{ref}$, the vehicle is in air that's too dense, which means it's too low, so guidance takes off some bank to give it more vertical lift, and it climbs. If the drag is below $D_{ref}$, the vehicle is too high, and guidance banks more steeply to let it sink. The command adjusts $\cos\varphi$ with gains on the drag error and on its rate of change, a [state-feedback](lesson:state-feedback) loop on a quantity the instruments read off directly, and the rate term is what lets the vehicle settle onto the profile instead of swinging up and down across it.
+Now the tracking. The accelerometers measure the drag deceleration directly. If it's above $D_{\text{ref}}$, the vehicle is in air that's too dense, which means it's too low, so guidance takes off some bank to give it more vertical lift, and it climbs. If the drag is below $D_{\text{ref}}$, the vehicle is too high, and guidance banks more steeply to let it sink. The command adjusts $\cos\varphi$ with gains on the drag error and on its rate of change, which makes it a [state-feedback](lesson:state-feedback) loop, and the rate term is what lets the vehicle settle onto the profile instead of swinging up and down across it.
 
 And as the flight goes on, the guidance measures the range still to go and rescales the profile to match, so the loop is closed on range as well.
 
 :::rule[Why drag tracking works well]
 - The accelerometers measure the drag deceleration directly, so the loop needs no model of the air density to know where it stands.
-- The corridor limits (heating, $g$, $q$) all map onto drag, so tracking a profile that lies inside the corridor keeps the vehicle within them by construction.
+- The corridor limits (heating, deceleration, dynamic pressure) all map onto drag, so tracking a profile that lies inside the corridor keeps the vehicle within them by construction.
 - The range is an integral of $v/D$, so range errors are corrected by gentle, continuous changes of drag, without sudden maneuvers.
 :::
 
@@ -291,13 +291,13 @@ And as the flight goes on, the guidance measures the range still to go and resca
 
 Starship comes in belly-first, at a high angle of attack, with its broad side to the flow, which is the attitude with the most drag. In the terms of [reentry](lesson:reentry) that gives it a low ballistic coefficient, so it slows down high up, in thin air, and spreads the heating over the tiles of its windward side. It isn't a glider the way the Shuttle was: its $L/D$ is modest, though not zero.
 
-In place of wings and elevons it has **four flaps**, two near the nose and two near the tail, and each one changes how much drag acts at its own end of the body.
+In place of wings and their control surfaces it has **four flaps**, two near the nose and two near the tail, and each one changes how much drag acts at its own end of the body.
 
 Pitch comes from the balance between the ends, because whichever end has more drag gets pushed downstream harder. Putting the forward flaps further into the flow than the aft ones swings the nose back and raises the angle of attack, and the opposite swings the tail back and lowers it. Where the drag fore and aft balances about the center of mass is the angle the ship trims at.
 
 Roll and yaw come from left against right. Setting the left flaps differently from the right makes the drag lopsided, which rolls or yaws the vehicle, and that gives it the authority to bank its small lift vector and trim out disturbances.
 
-So Starship's entry is steered by changing its drag and its attitude, without a large lift vector to swing around. The bank-angle ideas still apply to the lift it has, and the same corridor of heating, load and range still applies. Its entry guidance hasn't been published, so how it trades these off on board isn't publicly known. What you can see, on the flights that have come all the way down, is the end of it: a subsonic fall, belly-first, to a precise point, then a flip and a [landing burn](lesson:booster-recovery), handing over to powered-landing guidance of the kind in the [convex landing](lesson:convex-landing) lesson.
+So Starship's entry is steered by changing its drag and its attitude, without a large lift vector to swing around. The bank-angle ideas still apply to whatever lift there is, and the ship still has to make its range inside a corridor set by heating and load. Its entry guidance hasn't been published, so how it trades these off on board isn't publicly known. What you can see, on the flights that have come all the way down, is the end of it: a subsonic fall, belly-first, to a precise point, then a flip and a [landing burn](lesson:booster-recovery), which is a job for powered-landing guidance of the kind in the [convex landing](lesson:convex-landing) lesson.
 
 :::recap
 - At a fixed trim angle, an entry vehicle steers by rolling its lift: the vertical part $L\cos\varphi$ sets the range and the sideways part $L\sin\varphi$ sets the cross-range.

@@ -181,7 +181,7 @@ solution: |
 
   $$t = 2t_a + \frac{\theta}{\omega} - t_a = \frac{\theta I}{h_{\max}} + \frac{h_{\max}}{\tau}$$
 
-  Check it on the worked example: $0.524\times40/0.5 + 0.5/0.02 = 41.9 + 25 = 67\,\text{s}$, the same answer we got there step by step.
+  Check it on the worked example: $0.524\times40/0.5 + 0.5/0.02 = 41.9 + 25 \approx 67\,\text{s}$, the same answer we got there step by step.
 ```
 
 ## Saturation
@@ -213,7 +213,7 @@ $$\mathbf a = \frac{\mu}{r^3}\,\big(3(\boldsymbol\rho\cdot\hat{\mathbf r})\,\hat
 
 That's a stretch of $2\mu/r^3$ per meter along the vertical (where the bracket is $3\boldsymbol\rho - \boldsymbol\rho$) and a squeeze of $\mu/r^3$ per meter across it.
 
-The torque about the center of mass is the sum of $m\,\boldsymbol\rho\times\mathbf a$ over the pieces. The $-\boldsymbol\rho$ term gives $\boldsymbol\rho\times\boldsymbol\rho = 0$, so the squeeze makes no torque, and only the $3$ survives:
+The torque about the center of mass is the sum of $m\,\boldsymbol\rho\times\mathbf a$ over the pieces. The $-\boldsymbol\rho$ term gives $\boldsymbol\rho\times\boldsymbol\rho = 0$, so it makes no torque, and only the $3$ survives:
 
 $$\boldsymbol\tau = \frac{3\mu}{r^3}\sum m\,(\boldsymbol\rho\cdot\hat{\mathbf r})\,(\boldsymbol\rho\times\hat{\mathbf r})$$
 
@@ -383,10 +383,10 @@ id: actuator-choice
 type: self
 level: 3
 prompt: |
-  Choose a set of attitude actuators for a 200 kg Earth-imaging satellite in a 550 km orbit. It has to slew quickly between targets and then hold steady for each image, on a five-year mission. Justify each choice in a sentence, and say what you would *not* use.
+  Choose a set of attitude actuators and sensors for a 200 kg Earth-imaging satellite in a 550 km orbit. It has to slew quickly between targets and then hold steady for each image, on a five-year mission. Justify each choice in a sentence, and say what you would *not* use.
 rubric:
   - Reaction wheels (four, skewed) for agile slews and for fine pointing with controlled vibration during imaging
-  - Magnetorquers for momentum desaturation, since the orbit is in LEO and they need no propellant over five years
+  - Magnetorquers for momentum desaturation, since the satellite is in LEO and they need no propellant over five years
   - A star tracker (plus gyros, a sun sensor and a magnetometer for coarse and safe modes) for attitude knowledge
   - Not CMGs (more than is needed, and complex, at this size) and not thrusters as the primary actuator (propellant, and pulses disturb imaging); thrusters only if needed for orbit keeping or as a backup
 solution: |

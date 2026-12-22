@@ -260,14 +260,14 @@ For force and pressure the trick is to measure how much a piece of metal stretch
 
 $$\frac{\Delta R}{R} = GF\,\varepsilon$$
 
-where the gauge factor $GF$ is about 2. That's a tiny change. A strain of $1{,}000\,\mu\varepsilon$ changes a $350\,\Omega$ gauge by $350 \times 2 \times 0.001 = 0.7\,\Omega$. We'd be trying to see $0.7\,\Omega$ sitting on top of 350. So the gauge goes into a [[wheatstone-bridge]], whose output is only the *change*. With one active gauge and an excitation voltage $V_{ex}$ across the bridge, the output is $V_{out} \approx V_{ex}\,GF\,\varepsilon/4$, and we can derive that with the tools of [circuit analysis](lesson:circuit-analysis).
+where the gauge factor $GF$ is about 2. That's a tiny change. A strain of $1{,}000\,\mu\varepsilon$ changes a $350\,\Omega$ gauge by $350 \times 2 \times 0.001 = 0.7\,\Omega$. We'd be trying to see $0.7\,\Omega$ sitting on top of 350. So the gauge goes into a [[wheatstone-bridge]], whose output is only the *change*. With one active gauge and an excitation voltage $V_{ex}$ across the bridge, the output is $V_{\text{out}} \approx V_{ex}\,GF\,\varepsilon/4$, and we can derive that with the tools of [circuit analysis](lesson:circuit-analysis).
 
 :::derivation[The quarter-bridge output]
 The bridge is two voltage dividers across the same excitation $V_{ex}$, and the output is the difference between their midpoints. Take them one at a time.
 
 One divider is two fixed resistors $R$, so its midpoint sits at $V_{ex}/2$. The other has the gauge as its lower arm, with resistance $R(1+\delta)$ where $\delta = GF\,\varepsilon$, and a fixed $R$ above it. A divider's midpoint is the lower resistance over the total, so this one sits at $V_{ex}(1+\delta)/(2+\delta)$. Subtract, and put the two fractions over the common denominator $2(2+\delta)$:
 
-$$V_{out} = V_{ex}\left(\frac{1+\delta}{2+\delta} - \frac{1}{2}\right) = V_{ex}\,\frac{\delta}{2(2+\delta)} \approx \frac{V_{ex}\,\delta}{4}$$
+$$V_{\text{out}} = V_{ex}\left(\frac{1+\delta}{2+\delta} - \frac{1}{2}\right) = V_{ex}\,\frac{\delta}{2(2+\delta)} \approx \frac{V_{ex}\,\delta}{4}$$
 
 The last step drops the $\delta$ in the denominator, which is fair since $\delta$ is of order $10^{-3}$. Where does the 4 come from? It's the slope of a divider made of two equal resistors: change one of them by a fraction $\delta$ and the midpoint moves by a quarter of $\delta$ times the excitation.
 
@@ -291,11 +291,11 @@ answer: vout
 unit: mV
 hints:
   - A microstrain is $10^{-6}$.
-  - For one active gauge, $V_{out} \approx V_{ex}\,GF\,\varepsilon/4$.
+  - For one active gauge, $V_{\text{out}} \approx V_{ex}\,GF\,\varepsilon/4$.
 solution: |
   One active gauge gives a quarter of the excitation times the fractional change in resistance, $GF\,\varepsilon$. Write the strain as ${{ue}}\times10^{-6}$:
 
-  $$V_{out} \approx \frac{V_{ex}\,GF\,\varepsilon}{4} = \frac{ {{vex}} \times {{gf}} \times {{ue}}\times10^{-6} }{4} = {{vout:3}}\times10^{-3}\,\text{V} = {{vout:3}}\,\text{mV}$$
+  $$V_{\text{out}} \approx \frac{V_{ex}\,GF\,\varepsilon}{4} = \frac{ {{vex}} \times {{gf}} \times {{ue}}\times10^{-6} }{4} = {{vout:3}}\times10^{-3}\,\text{V} = {{vout:3}}\,\text{mV}$$
 
   That's a few millivolts at most, riding on a few volts of excitation, so it needs an instrumentation amplifier with a gain of several hundred before an ADC can make good use of it.
 ```

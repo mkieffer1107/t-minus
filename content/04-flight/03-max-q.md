@@ -72,15 +72,15 @@ That last part is odd enough to stop on. A rocket that leaps off the pad and one
 
 How tall it is does depend on $a$. Put $h = H$ back into $q(h)$. The exponential becomes $e^{-1}$, and
 
-$$q_{max} = \rho_0\,a\,H\,e^{-1} = \frac{\rho_0\,a\,H}{e}$$
+$$q_{\max} = \rho_0\,a\,H\,e^{-1} = \frac{\rho_0\,a\,H}{e}$$
 
 The time and the speed come straight from the two relations we started with. The rocket has climbed a height $H$, so $H = \tfrac12at^2$, which gives $t = \sqrt{2H/a}$. And $v^2 = 2ah$ with $h = H$ gives $v = \sqrt{2aH}$.
 
 :::key[Max-Q in the constant-acceleration model]
 $$
 \begin{aligned}
-h_{maxq} &= H, & t_{maxq} &= \sqrt{\frac{2H}{a}}, \\[6pt]
-v_{maxq} &= \sqrt{2aH}, & q_{max} &= \frac{\rho_0\,a\,H}{e}
+h_{\text{Max-Q}} &= H, & t_{\text{Max-Q}} &= \sqrt{\frac{2H}{a}}, \\[6pt]
+v_{\text{Max-Q}} &= \sqrt{2aH}, & q_{\max} &= \frac{\rho_0\,a\,H}{e}
 \end{aligned}
 $$
 :::
@@ -104,14 +104,14 @@ prompts:
   - |
     A rocket climbs straight up at a constant acceleration of ${{a}}\,\text{m/s}^2$. The atmosphere has $\rho_0 = 1.225\,\text{kg/m}^3$ and a scale height $H = {{Hkm}}\,\text{km}$. What is the peak dynamic pressure?
   - |
-    In the constant-acceleration model, with $a = {{a}}\,\text{m/s}^2$, $H = {{Hkm}}\,\text{km}$ and $\rho_0 = 1.225\,\text{kg/m}^3$, find $q_{max}$.
+    In the constant-acceleration model, with $a = {{a}}\,\text{m/s}^2$, $H = {{Hkm}}\,\text{km}$ and $\rho_0 = 1.225\,\text{kg/m}^3$, find $q_{\max}$.
 answer: q
 unit: kPa
-hint: Use $q_{max} = \rho_0 a H / e$. Put $H$ in meters, and remember the answer comes out in pascals.
+hint: Use $q_{\max} = \rho_0 a H / e$. Put $H$ in meters, and remember the answer comes out in pascals.
 solution: |
   The peak is one scale height up, and its size is $\rho_0 a H/e$. With $H$ in meters the result is in pascals, so we divide by 1,000 at the end to get kilopascals:
 
-  $$q_{max} = \frac{\rho_0\,a\,H}{e} = \frac{1.225 \times {{a}} \times {{Hm}}}{2.718} \approx {{qPa:3}}\,\text{Pa} = {{q:3}}\,\text{kPa}$$
+  $$q_{\max} = \frac{\rho_0\,a\,H}{e} = \frac{1.225 \times {{a}} \times {{Hm}}}{2.718} \approx {{qPa:3}}\,\text{Pa} = {{q:3}}\,\text{kPa}$$
 
   The rocket meets it at $h = H = {{Hkm}}\,\text{km}$.
 ```
@@ -296,7 +296,7 @@ The first is to pick a trajectory that keeps $\alpha$ small to begin with. In a 
 
 The second is to give way to the wind. Before a launch, balloons are sent up to measure the winds aloft, and the steering program can be biased ahead of time so that the rocket meets those winds at a small angle. That deals with the winds you know about. For the ones you don't, the vehicle can look after itself in flight: accelerometers feel the sideways load, and the flight computer turns the nose partly into the relative wind to bring $q\alpha$ down. This is called [[load-relief]], and it isn't free. The more the vehicle is allowed to weathervane into the wind, the further it drifts off the path that was planned for it, and the guidance has to make up the difference later.
 
-The third goes after $q$ itself, and it's the one we saw coming: $q_{max} = \rho_0 aH/e$ is proportional to the acceleration, so if the engines are throttled down while the rocket is in the thick air, the peak is lower. Launchers do this on purpose, and the dip it leaves in the plot of thrust against time is called the [[throttle-bucket]]. The Space Shuttle's main engines came down to roughly two thirds of full thrust around this point, and the Falcon 9 throttles through this phase too. You can try it in the figure above: switch it to the real rocket and throttle down to 80% between 4 and 15 km, and that modest cut takes roughly a third off the peak.
+The third goes after $q$ itself, and it's the one we saw coming: $q_{\max} = \rho_0 aH/e$ is proportional to the acceleration, so if the engines are throttled down while the rocket is in the thick air, the peak is lower. Launchers do this on purpose, and the dip it leaves in the plot of thrust against time is called the [[throttle-bucket]]. The Space Shuttle's main engines came down to roughly two thirds of full thrust around this point, and the Falcon 9 throttles through this phase too. You can try it in the figure above: switch it to the real rocket and throttle down to 80% between 4 and 15 km, and that modest cut takes roughly a third off the peak.
 
 :::rule[Why the throttle bucket costs little]
 Throttling isn't free either. The vehicle takes a little longer to reach orbit, and every extra second spent fighting gravity is extra gravity loss. But the throttled stretch is short, about half a minute, and the propellant that wasn't burned then isn't wasted. It's burned later, when the vehicle is lighter and the air is thin. The penalty is typically some tens of m/s, out of the roughly 9,400 it takes to reach orbit. Against that, a lower peak $q$ lets the structure be lighter, and that's worth far more. (This is an order-of-magnitude statement. The exact trade is a design choice, made differently for each vehicle.)
@@ -318,12 +318,12 @@ prompt: |
   A structure can take a dynamic pressure of at most ${{qlim}}\,\text{kPa}$. In the constant-acceleration model, with $H = {{Hkm}}\,\text{km}$ and $\rho_0 = 1.225\,\text{kg/m}^3$, what is the largest constant acceleration the rocket can have through the climb? Give your answer as the thrust-to-weight ratio, $F/(mg_0)$, that a vehicle flying at that acceleration would need (take $g$ constant at $g_0$ and neglect drag).
 answer: tw
 hints:
-  - Turn $q_{max} = \rho_0 a H/e$ around to get $a$.
+  - Turn $q_{\max} = \rho_0 a H/e$ around to get $a$.
   - The thrust has to hold the weight up as well as accelerate the rocket, so $F/m = a + g_0$.
 solution: |
-  Start from the peak, $q_{max} = \rho_0 a H/e$, and solve it for the acceleration. With the limit in pascals and $H$ in meters,
+  Start from the peak, $q_{\max} = \rho_0 a H/e$, and solve it for the acceleration. With the limit in pascals and $H$ in meters,
 
-  $$a = \frac{e\,q_{max}}{\rho_0 H} = \frac{2.718 \times {{qlim}}{,}000}{1.225 \times {{Hm}}} \approx {{a:3}}\,\text{m/s}^2$$
+  $$a = \frac{e\,q_{\max}}{\rho_0 H} = \frac{2.718 \times {{qlim}}{,}000}{1.225 \times {{Hm}}} \approx {{a:3}}\,\text{m/s}^2$$
 
   That's the net acceleration. The thrust has to hold the weight up as well, so $F/m = a + g_0$, and dividing by $g_0$ gives $F/(mg_0) = 1 + a/g_0 \approx {{tw:3}}$.
 
@@ -351,7 +351,7 @@ solution: |
 
 :::recap
 - The dynamic pressure rises because $v^2$ grows, then falls because $\rho$ drops exponentially. The peak is Max-Q.
-- For constant acceleration the peak is at one scale height, with $q_{max} = \rho_0 a H/e$ at $t = \sqrt{2H/a}$.
+- For constant acceleration the peak is at one scale height, with $q_{\max} = \rho_0 a H/e$ at $t = \sqrt{2H/a}$.
 - For any history of acceleration, Max-Q occurs when $v^2 = 2aH$. A real rocket, which accelerates harder as it lightens, reaches its peak higher up, faster and under a bigger load.
 - For the Falcon 9 the peak is about 30 to 35 kPa near 12 km, at about Mach 1.5, seconds after it passes Mach 1.
 - The sideways load on the airframe is $N = C_{N\alpha}\,\alpha\,q\,A$. Engineers manage $q\alpha$ with wind-biased steering, load relief and the throttle bucket.

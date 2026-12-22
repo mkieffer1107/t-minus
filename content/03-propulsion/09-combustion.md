@@ -293,7 +293,7 @@ $$V_f + V_{ox} = \frac{m_p}{1+r}\left(\frac{1}{\rho_f} + \frac{r}{\rho_{ox}}\rig
 
 Now divide the mass $m_p$ by that volume. The $m_p$ cancels, the $1+r$ comes up to the top, and we have the *bulk density* of the propellant,
 
-$$\rho_{bulk} = \frac{m_p}{V_f + V_{ox}} = \frac{1 + r}{r/\rho_{ox} + 1/\rho_f}$$
+$$\rho_{\text{bulk}} = \frac{m_p}{V_f + V_{ox}} = \frac{1 + r}{r/\rho_{ox} + 1/\rho_f}$$
 
 It's an average of the two densities in which each liquid counts by its share of the volume. Put in the numbers and it gives $833\,\text{kg/m}^3$ for methane and oxygen at 3.6 and $362\,\text{kg/m}^3$ for hydrogen and oxygen at 6, which are the values in the table of the last section.
 
@@ -389,7 +389,7 @@ hints:
   - The bulk density is $(1+r)/(r/\rho_{ox} + 1/\rho_f)$. Find how many metric tons of propellant fit in the tanks at each O/F.
   - Then use the rocket equation, $\Delta v = I_{sp}\,g_0 \ln\big((m_f + m_p)/m_f\big)$, in each case and subtract.
 solution: |
-  The tanks are a fixed size, so the first question is how much propellant they hold at each mixture. That takes the bulk density, $\rho_{bulk} = (1+r)/(r/\rho_{ox} + 1/\rho_f)$:
+  The tanks are a fixed size, so the first question is how much propellant they hold at each mixture. That takes the bulk density, $\rho_{\text{bulk}} = (1+r)/(r/\rho_{ox} + 1/\rho_f)$:
 
   $$\rho_5 = \frac{6}{5/1{,}141 + 1/71} = {{rho5:5}}\,\text{kg/m}^3, \qquad \rho_6 = \frac{7}{6/1{,}141 + 1/71} = {{rho6:5}}\,\text{kg/m}^3$$
 

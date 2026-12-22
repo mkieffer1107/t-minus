@@ -35,12 +35,12 @@ Start with direction. The [[launch-azimuth]] $\beta$ is the compass heading of t
 
 We already know one case. In the [previous lesson](lesson:oberth-plane-changes) we saw that a launch due east from latitude $\phi$ gives an [[inclination]] $i = \phi$, and that's the lowest inclination you can get from that site without paying for a plane change. If you swing the heading away from east, toward north or toward south, the plane tilts further. By how much?
 
-We got the answer once before, out of ENU vectors, when we were choosing reference frames. Here's how I'd think about it before writing any vectors at all. The inclination is the tilt of the orbit's plane relative to the equator, which is the same as the tilt of the orbit's *normal*, the direction perpendicular to the plane, away from the Earth's axis. So $\cos i$ is just the component of the unit normal along the axis. Now break the direction of flight into an eastward part and a northward part, with sizes $\sin\beta$ and $\cos\beta$, and ask what each part does to the normal.
+We got the answer once before, out of ENU vectors, when we were choosing reference frames. Here's how I'd think about it before writing any vectors at all. The inclination is the tilt of the orbit's plane relative to the equator, which is the same as the tilt of the orbit's *normal* (the direction perpendicular to the plane) away from the Earth's axis. So $\cos i$ is just the component of the unit normal along the axis. Now break the direction of flight into an eastward part and a northward part, with sizes $\sin\beta$ and $\cos\beta$, and ask what each part does to the normal.
 
 The northward part does nothing to the axial component. The vehicle's position and the local north direction both lie in the plane of the site's meridian, the vertical slice through the poles and the site, so the normal you'd get from flying straight north is perpendicular to that slice. It points due west along the equator and has no component along the axis at all, which is why a launch due north gives a polar orbit. The eastward part is the due-east launch we already understand, whose normal is tipped away from the axis by exactly the latitude, so its axial component is $\cos\phi$. Weight that by how much of the flight is eastward and we should get $\cos i = \cos\phi\,\sin\beta$. Let's check that with the vectors.
 
 :::think
-Set up axes at the moment of injection, with the vehicle at latitude $\phi$: $\hat{\mathbf z}$ along the Earth's rotation axis, the vehicle at $\hat{\mathbf r} = (\cos\phi, 0, \sin\phi)$, local east $\hat{\mathbf e} = (0, 1, 0)$ and local north $\hat{\mathbf n} = (-\sin\phi, 0, \cos\phi)$. The direction of the velocity is $\hat{\mathbf v} = \sin\beta\,\hat{\mathbf e} + \cos\beta\,\hat{\mathbf n}$. The inclination is the angle between the orbit normal $\hat{\mathbf r}\times\hat{\mathbf v}$ and $\hat{\mathbf z}$. Find $\cos i$.
+Set up axes at the moment of insertion, with the vehicle at latitude $\phi$: $\hat{\mathbf z}$ along the Earth's rotation axis, the vehicle at $\hat{\mathbf r} = (\cos\phi, 0, \sin\phi)$, local east $\hat{\mathbf e} = (0, 1, 0)$ and local north $\hat{\mathbf n} = (-\sin\phi, 0, \cos\phi)$. The direction of the velocity is $\hat{\mathbf v} = \sin\beta\,\hat{\mathbf e} + \cos\beta\,\hat{\mathbf n}$. The inclination is the angle between the orbit normal $\hat{\mathbf r}\times\hat{\mathbf v}$ and $\hat{\mathbf z}$. Find $\cos i$.
 
 ---
 
@@ -237,7 +237,7 @@ The orbit's plane cuts the Earth's surface along a great circle that reaches up 
 - If $i = \phi$, the site just touches the plane once a day, at the orbit's northernmost point, and the launch is due east.
 - If $i < \phi$, the site never reaches the plane.
 
-The figure below makes this into an object you can turn: a desk globe that turns once a sidereal day inside a brass hoop holding the orbital plane fixed, with a pin at the launch site. Set the latitude and the inclination, and watch the pin pass through the hoop twice a day, once, or never.
+The figure below makes this into an object you can turn: a desk globe that turns once a sidereal day inside a brass hoop (the one hinged on two posts) holding the orbital plane fixed, with a pin at the launch site. Set the latitude and the inclination, and watch the pin pass under the hoop twice a day, once, or never.
 
 ::widget{name="launch-window-globe"}
 
@@ -251,9 +251,9 @@ So a rocket that leaves a minute late, flying the same azimuth, ends up in an or
 
 $$\Delta v = 2v\sin\frac{\theta}{2}$$
 
-for an angle $\theta$ between the planes at speed $v$. At 7.7 km/s that's the 130 m/s per degree we started with, so a few minutes' delay quickly adds up to more than a spacecraft carries. In practice the rocket can steer a little sideways during the ascent to soak up a few minutes of error (that's called yaw steering), but every second of it costs payload, and the margin is small.
+for an angle $\theta$ between the planes at speed $v$. At 7.7 km/s that's the 130 m/s per degree we started with, so a few minutes' delay quickly adds up to more than a spacecraft can spare. In practice the rocket can steer a little sideways during the ascent to soak up a few minutes of error (that's called yaw steering), but every second of it costs payload, and the margin is small.
 
-If only the inclination matters, as it does for a space telescope in low orbit, the window can be hours long. Launch later and the node simply ends up somewhere else, and nobody minds. The limits on timing then come from other places: the lighting at separation, the weather, and whether the range is free. Most Earth-observation satellites are in between. Their orbits are sun-synchronous and have to keep a particular local time of day, so the node matters to them too, and their windows are minutes long (Landsat 9 had thirty).
+If only the inclination matters, as it does for a space telescope in low orbit, the window can be hours long. Launch later and the node simply ends up somewhere else, and nobody minds. The limits on timing then come from other places: the lighting at separation, the weather, and whether the launch range is free. Most Earth-observation satellites are in between. Their orbits are sun-synchronous and have to keep a particular local time of day, so the node matters to them too, and their windows are minutes long (Landsat 9 had thirty).
 
 Going to another planet adds a condition of a different kind. Now the planets themselves have to be in the right places, and that only happens once per [[synodic-period]], which is 26 months for Mars. That's the subject of [interplanetary transfers](lesson:interplanetary).
 
@@ -316,7 +316,7 @@ solution: |
 
   $$t = \frac{180 - 2\Delta\lambda}{360} \times 23.934\,\text{h} = {{gap:3}}\,\text{h}$$
 
-  A launch at the first pass heads north-east, and at the second south-east. A real range often has only one of the two open to it: into orbits like these Baikonur launches north-east, and Tanegashima toward the south-east.
+  A launch at the first pass heads north-east, and at the second south-east. A real launch site often has only one of the two open to it: into orbits like these Baikonur launches north-east, and Tanegashima toward the south-east.
 
   The site is back at its first pass one sidereal day (23.934 h) later. In reality the target plane drifts westward, by about 5° a day for an orbit like the station's, so its windows come about 20 minutes sooner than a sidereal day would bring them, which is about 24 minutes earlier by the clock each day.
 ```
@@ -325,7 +325,7 @@ solution: |
 
 Getting into the right plane is half of it. The other half is what the rocket does once it's up there, and there are two ways to go about it. It can fly straight to its final orbit, which is called [[direct-ascent]], or it can stop in a low circular [[parking-orbit]] and coast for a while before its next burn.
 
-Direct ascent is the simpler of the two. The engine doesn't have to restart, the vehicle doesn't sit around coasting, and so less can go wrong and less of the cryogenic propellant boils off. The catch is where the last burn happens. With direct ascent it happens wherever the ascent ends, which is downrange of the launch site but, on the scale of an orbit, not far from it. That pins down the geometry: the perigee of a transfer orbit ends up near the site's latitude, and the whole window is set by the time of launch.
+Direct ascent is the simpler of the two. The engine doesn't have to restart, the vehicle doesn't sit around coasting, and so less can go wrong and less of the cryogenic propellant boils off. The catch is where the last burn happens. With direct ascent it happens wherever the ascent ends, which is downrange of the launch site but, on the scale of an orbit, not far from it. That pins down the geometry: the perigee of a transfer orbit ends up near the site's latitude, and the moment of launch alone decides which way it points in space.
 
 A parking orbit cuts that link. Once the vehicle is in orbit it can coast around as far as it likes and make the next burn wherever that burn ought to be. For a geostationary satellite that's over the equator, so that the apogee of the geostationary transfer orbit (GTO) also lands on the equator, where the [combined plane change and circularization burn](lesson:oberth-plane-changes) is cheapest. For a trip to the Moon or Mars it's whatever point the departure geometry demands. What you pay for this freedom is an upper stage that can restart, some propellant spent settling the tanks before the restart and some lost to heating, and an hour or so more of mission time.
 
@@ -349,7 +349,7 @@ prompts:
 rubric:
   - A parking orbit lets the transfer burn be made at a chosen point (for example over the equator, or at the right point for a lunar or planetary departure), independently of the launch time
   - So a parking orbit is the usual choice wherever the place of the burn matters, as it does for GTO (a burn over the equator puts the apogee on the equator, where the combined plane change and circularization is cheapest) and for a lunar mission (the trans-lunar burn goes where the Moon's position demands, and the window widens)
-  - "Costs: an upper-stage restart, propellant boil-off and settling losses, and more mission time; direct ascent avoids these but ties the burn location and the window to the launch time"
+  - "Costs: an upper-stage restart, propellant boil-off and settling losses, and more mission time; direct ascent avoids these but ties the place of the burn to the time of launch, which narrows the window"
 solution: |
   What a parking orbit buys is the freedom to make the next burn where it ought to be. For a geostationary satellite launched from the Cape, the ascent ends at about 28° N. If the vehicle burned straight into GTO there, the perigee of the transfer orbit would sit away from the equator, and so would the apogee on the opposite side. Then the satellite couldn't fold its plane change into the apogee burn at a node. If it coasts in a parking orbit to the equator crossing first, perigee and apogee both land on the line of nodes, and the apogee burn can take out the inclination at the cheapest point.
 

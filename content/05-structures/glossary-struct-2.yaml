@@ -181,16 +181,16 @@
   short: |
     The pressure loading on a vehicle from sound, chiefly the exhaust noise reflected off the pad at liftoff: 150 dB or more at the base of the vehicle, and roughly 130 to 140 dB inside the fairing. It shakes large thin panels, solar arrays and fairings.
   long: |
-    The sound pressure level is $L = 20\log_{10}(p_{rms}/20\,\mu\text{Pa})$, so 140 dB is 200 Pa rms. It excites light surfaces between about 20 Hz and 2 kHz. Pads use water deluge to reduce it, and components are tested in reverberant chambers.
+    The sound pressure level is $L = 20\log_{10}(p_{\text{rms}}/20\,\mu\text{Pa})$, so 140 dB is 200 Pa rms. It excites light surfaces between about 20 Hz and 2 kHz. Pads use water deluge to reduce it, and components are tested in reverberant chambers.
   see: [random-vibration]
 
 - id: random-vibration
   term: random vibration
   kind: term
   short: |
-    Broadband shaking with no single frequency, specified as a power spectral density in g²/Hz. The overall level is the root of its integral, $g_{rms}$.
+    Broadband shaking with no single frequency, specified as a power spectral density in g²/Hz. The overall level is the root of its integral, $g_{\text{rms}}$.
   long: |
-    $g_{rms} = \sqrt{\int \text{PSD}(f)\,df}$. A flat spectrum of 0.04 g²/Hz from 20 to 2,000 Hz gives about 8.9 g rms. Equipment is qualified on a shaker to the predicted environment plus margin.
+    $g_{\text{rms}} = \sqrt{\int \text{PSD}(f)\,df}$. A flat spectrum of 0.04 g²/Hz from 20 to 2,000 Hz gives about 8.9 g rms. Equipment is qualified on a shaker to the predicted environment plus margin.
   see: [acoustic-load]
 
 - id: slosh-baffle
@@ -228,7 +228,7 @@
   short: |
     The local rise in stress around a hole, notch or sharp corner, expressed as a factor $K_t$ on the nominal stress. A circular hole in a wide plate has $K_t = 3$.
   long: |
-    $\sigma_{max} = K_t\sigma_{nom}$. Because fatigue life goes as $\sigma^{-m}$, a concentration of 3 shortens life by a factor of $3^m$, about 59,000 at $m = 10$. Designers therefore round corners, thicken the sheet around cutouts and grind welds smooth.
+    $\sigma_{\max} = K_t\sigma_{\text{nom}}$. Because fatigue life goes as $\sigma^{-m}$, a concentration of 3 shortens life by a factor of $3^m$, about 59,000 at $m = 10$. Designers therefore round corners, thicken the sheet around cutouts and grind welds smooth.
   see: [fatigue, fracture-toughness]
 
 - id: fracture-toughness
@@ -265,7 +265,7 @@
   short: |
     The release and pushing apart of a spent stage from the stage above. Momentum is conserved, so the lighter stage gains most of the relative speed.
   long: |
-    The pusher supplies energy $\tfrac12\mu v_{sep}^2$ with reduced mass $\mu = m_1m_2/(m_1+m_2)$, and the force over a stroke $s$ is $F = E/s$. The release can be pyrotechnic or pneumatic; the Falcon 9 uses pneumatic pushers.
+    The pusher supplies energy $\tfrac12\mu v_{\text{sep}}^2$ with reduced mass $\mu = m_1m_2/(m_1+m_2)$, and the force over a stroke $s$ is $F = E/s$. The release can be pyrotechnic or pneumatic; the Falcon 9 uses pneumatic pushers.
   see: [pyrotechnic-device, hot-staging]
 
 - id: hot-staging

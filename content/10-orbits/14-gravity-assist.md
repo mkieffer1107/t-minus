@@ -10,7 +10,7 @@ exercises:
   - vectors-kinematics
 objectives:
   - Explain a gravity assist as an elastic collision in the planet's frame
-  - Compute the turning angle from v∞ and the periapsis radius
+  - Compute the turning angle from $v_\infty$ and the periapsis radius
   - Compute the heliocentric Δv and the speed after a flyby with the velocity triangle
   - Explain what limits the effect of a single flyby
 terms:
@@ -45,7 +45,7 @@ $$\mathbf v_\text{in} = \mathbf V_p + \mathbf v_{\infty,\text{in}}, \qquad \math
 
 Look at what that does. We take two $\mathbf v_\infty$ arrows of the same length, pointing different ways, and add each to the same $\mathbf V_p$, and the two sums can have very different lengths. Point $\mathbf v_\infty$ backward and it subtracts from the planet's speed; point it forward and it adds. The drawing of these sums is called the [[velocity-triangle]], and once you have it you have the whole analysis.
 
-::figure[The Jupiter flyby worked later in this lesson, seen two ways. In Jupiter's frame (left) the spacecraft leaves as fast as it came, turned through 115.9°. In the Sun's frame (right) the same two $\mathbf v_\infty$ vectors are added to Jupiter's velocity, and the speed rises from 7.4 to 16.3 km/s, a change of 9.6 km/s in velocity. The dotted circle holds every possible tip of the outgoing $\mathbf v_\infty$.]{src="figures/gravity-assist-two-frames.svg" alt="One flyby of Jupiter seen two ways. On the left, in Jupiter's frame, the spacecraft swings around behind the planet on a hyperbola, arriving and leaving at the same speed v-infinity, 5.64 kilometers per second; only its direction turns, by 115.9 degrees. On the right, in the Sun's frame, each velocity is Jupiter's orbital velocity, 13.06 kilometers per second, plus the v-infinity vector. Before the flyby v-infinity points backward and the spacecraft moves at 7.4 kilometers per second; after it, v-infinity points forward and up, and the spacecraft moves at 16.3. The change between the two v-infinity vectors closes the triangle. All the possible outgoing v-infinity vectors end on a circle around the tip of Jupiter's velocity."}
+::figure[The Jupiter flyby worked later in this lesson, seen two ways. In Jupiter's frame (left) the spacecraft leaves as fast as it came, turned through 115.9°. In the Sun's frame (right) the same two $\mathbf v_\infty$ vectors are added to Jupiter's velocity, and the speed rises from 7.4 to 16.3 km/s. The dashed side is the change in velocity, 9.6 km/s. The dotted circle holds every possible tip of the outgoing $\mathbf v_\infty$.]{src="figures/gravity-assist-two-frames.svg" alt="One flyby of Jupiter seen two ways. On the left, in Jupiter's frame, the spacecraft swings around behind the planet on a hyperbola, arriving and leaving at the same speed v-infinity, 5.64 kilometers per second; only its direction turns, by 115.9 degrees. On the right, in the Sun's frame, each velocity is Jupiter's orbital velocity, 13.06 kilometers per second, plus the v-infinity vector. Before the flyby v-infinity points backward and the spacecraft moves at 7.4 kilometers per second; after it, v-infinity points forward and up, and the spacecraft moves at 16.3. The change between the two v-infinity vectors closes the triangle. All the possible outgoing v-infinity vectors end on a circle around the tip of Jupiter's velocity."}
 
 Now subtract the two sums. $\mathbf V_p$ is in both, so it cancels, and the change in the spacecraft's heliocentric velocity is just the change in $\mathbf v_\infty$:
 
@@ -217,7 +217,7 @@ $$v_\text{out}^2 = V_J^2 + v_\infty^2 + 2V_J v_\infty\cos 64.1° = 170.5 + 31.8 
 
 So the probe's speed relative to the Sun went from 7.4 to 16.3 km/s, and it didn't burn a gram of propellant to do it. The vector change is the base of the isosceles triangle, $2 \times 5.64 \times \sin 57.95° = 9.6\,\text{km/s}$. That's a bit more than the 8.9 km/s by which the speed rose, as it should be, since part of the change went into turning the velocity rather than lengthening it.
 
-Where does 16.3 km/s take it? Work out the new orbit around the Sun from that speed and its direction, the size from [[vis-viva-equation|vis-viva]] and the shape from the angular momentum, and it reaches out to about 19 AU, the distance of Uranus. It isn't quite enough to leave the solar system. The [[escape-velocity|escape speed]] from the Sun at Jupiter's distance is $\sqrt2$ times Jupiter's circular speed, $\sqrt2 \times 13.06 = 18.5\,\text{km/s}$, and getting that would take a faster arrival as well as a closer pass.
+Where does 16.3 km/s take it? Work out the new orbit around the Sun from that speed and its direction, the size from [[vis-viva-equation|vis-viva]] and the shape from the angular momentum, and it reaches out to about 19 AU, the distance of Uranus. It isn't quite enough to leave the solar system. The [[escape-velocity|escape speed]] from the Sun at Jupiter's distance is $\sqrt2$ times Jupiter's circular speed, $\sqrt2 \times 13.06 = 18.5\,\text{km/s}$, and getting that takes a faster arrival, because even a pass that skimmed the cloud tops would send this probe off at only 18.4.
 :::
 
 Look at the dotted circle in the two-frames figure again. Every outgoing $\mathbf v_\infty$ the flyby could produce ends somewhere on that circle, of radius $v_\infty$ around the tip of $\mathbf V_p$. The longest possible sum points $\mathbf v_\infty$ straight along $\mathbf V_p$ and the shortest points it straight against, so after any flyby the heliocentric speed lies between $|V_p - v_\infty|$ and $V_p + v_\infty$.
@@ -367,5 +367,5 @@ solution: |
 - In the planet's frame a flyby is an elastic deflection: $v_\infty$ is the same in and out, rotated by $\delta$. In the Sun's frame $\mathbf v = \mathbf V_p + \mathbf v_\infty$, and the drawing of this sum is the velocity triangle.
 - The turning angle follows from $\sin(\delta/2) = 1/(1 + r_p v_\infty^2/\mu)$, and the velocity change is $2v_\infty\sin(\delta/2)$.
 - Passing behind the planet adds heliocentric energy; passing in front removes it.
-- A single flyby gives at most $\sqrt{\mu/r_p}$, the circular speed at periapsis: 42 km/s at Jupiter's cloud tops, a few km/s at Venus or the Earth. So missions chain several flybys.
+- A single flyby gives at most $\sqrt{\mu/r_p}$, the circular speed at periapsis: 42 km/s at Jupiter's cloud tops, 7 to 8 km/s at Venus or the Earth. So missions chain several flybys.
 :::

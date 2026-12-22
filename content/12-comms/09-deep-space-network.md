@@ -52,7 +52,7 @@ so at the same frequency and efficiency the gain goes as the square of the diame
 
 Here's the line of the ledger from [the link budget](lesson:link-budget) that compares the carrier with the noise, everything in decibels:
 
-$$\frac{C}{N_0} = \text{EIRP} - L_{fs} - L_{other} + \frac{G_r}{T_{\text{sys}}} + 228.6$$
+$$\frac{C}{N_0} = \text{EIRP} - L_{fs} - L_{\text{other}} + \frac{G_r}{T_{\text{sys}}} + 228.6$$
 
 The spacecraft supplies the EIRP, the distance sets the path loss $L_{fs}$, and the ground station shows up exactly once, in the ratio of its gain to its system noise temperature. That ratio is the station's figure of merit, [[g-over-t|G/T]], and it's how we'll measure sensitivity. In decibels it's a subtraction, the gain in dBi minus $10\log_{10}T_{\text{sys}}$.
 

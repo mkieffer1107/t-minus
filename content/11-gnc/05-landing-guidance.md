@@ -87,7 +87,7 @@ First, suppose the vehicle is already coasting along a line that will bring it t
 
 Second, a sideways hop: start at rest and finish at rest a distance $d$ away. Now $r_t - r = d$ and both velocities are zero, so $a_0 = 6d/T^2$ and $j = -12d/T^3$. By the end, the acceleration has fallen to $a_0 + jT = 6d/T^2 - 12d/T^2 = -6d/T^2$. So it runs in a straight line from $+6d/T^2$ down to $-6d/T^2$, passing through zero exactly halfway. The vehicle pushes toward the target for the first half of the trip and brakes for the second half, which is what you'd do yourself.
 
-::figure[A rest-to-rest sideways divert flown by the polynomial law, at five equally spaced moments. The commanded acceleration (vermilion) falls in a straight line through zero at the halfway point; the speed (blue) builds and then dies away.]{src="figures/landing-guidance-rest-to-rest.svg" alt="Five rows, a quarter of the time T apart, showing a vehicle moving sideways from a start line to a target line a distance d away, both at rest. Its acceleration arrow points toward the target at the start, shrinks to nothing halfway, and points back at the end; its velocity arrow grows from zero to a maximum of 1.5 d over T halfway and shrinks to zero at the target. The vehicle leans toward the target at first and away from it at the end."}
+::figure[A rest-to-rest sideways divert flown by the polynomial law, at five equally spaced moments. The commanded acceleration (orange) falls in a straight line through zero at the halfway point; the speed (blue) builds and then dies away.]{src="figures/landing-guidance-rest-to-rest.svg" alt="Five rows, a quarter of the time T apart, showing a vehicle moving sideways from a start line to a target line a distance d away, both at rest. Its acceleration arrow points toward the target at the start, shrinks to nothing halfway, and points back at the end; its velocity arrow grows from zero to a maximum of 1.5 d over T halfway and shrinks to zero at the target. The vehicle leans toward the target at first and away from it at the end."}
 
 Where does the 6 come from? You can see it without the algebra. The acceleration in the hop is a straight line through zero at the halfway point, the same size on either side, so whatever speed the vehicle gains in the first half it loses again in the second. It must be going fastest exactly halfway, with half the distance covered. In between, its speed is
 
@@ -125,9 +125,9 @@ So far $a_0$ is the total acceleration the vehicle needs, the result of everythi
 Going from one dimension to three costs nothing. Each component of the position depends only on the same component of the acceleration, so the three axes don't know about each other, and each one obeys the one-dimensional result on its own. The same formula steers sideways and brakes vertically. (One engine has to supply all three components, so its limits do tie the axes together. We'll come back to that.) Write the result as vectors, and rename $T$ as $t_{go}$, the [[time-to-go]], since that's what it is at every moment of the descent:
 
 :::key[Polynomial landing guidance]
-$$\mathbf{a}_{cmd} = \frac{6(\mathbf{r}_t - \mathbf{r})}{t_{go}^2} - \frac{4\mathbf{v} + 2\mathbf{v}_t}{t_{go}} - \mathbf{g}$$
+$$\mathbf{a}_{\text{cmd}} = \frac{6(\mathbf{r}_t - \mathbf{r})}{t_{go}^2} - \frac{4\mathbf{v} + 2\mathbf{v}_t}{t_{go}} - \mathbf{g}$$
 
-Here $\mathbf{a}_{cmd}$ is the [[acceleration-command]], the acceleration the engine has to produce, which is thrust divided by mass. It applies to each axis separately.
+Here $\mathbf{a}_{\text{cmd}}$ is the [[acceleration-command]], the acceleration the engine has to produce, which is thrust divided by mass. It applies to each axis separately.
 :::
 
 This is [[polynomial-guidance]], named for the path it plans: integrate a straight-line acceleration twice and the position is a cubic polynomial in time. The constant-jerk form we've derived is often called E-guidance, after work by George Cherry in the 1960s. Apollo's lunar descent guidance used the same idea with one more term. It also targeted the final acceleration, which takes a third free number, so its planned acceleration was quadratic in time instead of linear.
@@ -163,7 +163,7 @@ solution: |
 
   That's the total acceleration the vehicle needs. Gravity is pulling it down the whole time, so the engine has to supply $9.81$ on top of that, upward:
 
-  $$a_{cmd} = a_0 + g = {{akin:3}} + 9.81 = {{acmd:3}}\,\text{m/s}^2 \text{ upward.}$$
+  $$a_{\text{cmd}} = a_0 + g = {{akin:3}} + 9.81 = {{acmd:3}}\,\text{m/s}^2 \text{ upward.}$$
 ```
 
 ## Reading the law as feedback that tightens
@@ -226,13 +226,13 @@ solution: |
 
 ## From acceleration to thrust
 
-The law hands us a vector, $\mathbf{a}_{cmd}$. An engine doesn't take vectors. It takes two settings, how hard to push and which way to point, and both come out of Newton's second law, $\mathbf{F} = m\,\mathbf{a}_{cmd}$:
+The law hands us a vector, $\mathbf{a}_{\text{cmd}}$. An engine doesn't take vectors. It takes two settings, how hard to push and which way to point, and both come out of Newton's second law, $\mathbf{F} = m\,\mathbf{a}_{\text{cmd}}$:
 
-$$F = m\,\lVert\mathbf{a}_{cmd}\rVert, \qquad \text{throttle} = \frac{F}{F_{max}}, \qquad \theta_{tilt} = \arctan\frac{\lVert\mathbf{a}_{cmd,\,horiz}\rVert}{a_{cmd,\,up}}$$
+$$F = m\,\lVert\mathbf{a}_{\text{cmd}}\rVert, \qquad \text{throttle} = \frac{F}{F_{\max}}, \qquad \theta_{\text{tilt}} = \arctan\frac{\lVert\mathbf{a}_{\text{cmd},\,\text{horiz}}\rVert}{a_{\text{cmd},\,up}}$$
 
-The first is the second law applied to the thrust alone. That's all it has to be, because the guidance law has already taken gravity out of the command, so $\mathbf{a}_{cmd}$ is exactly the part of the acceleration that only the engine can supply. The throttle is that thrust as a fraction of the most the engine can give. And the tilt is the angle of a right triangle whose legs are the horizontal and upward parts of the command. We drew the same triangle in [the GNC overview](lesson:gnc-architecture), for a hovering vehicle asked to accelerate sideways at $a$. There the upward leg was just $g$, and the tilt came out as $\tan\theta = a/g$. Here the upward leg is $g$ plus whatever vertical acceleration the law wants, and that's the only change.
+The first is the second law applied to the thrust alone. That's all it has to be, because the guidance law has already taken gravity out of the command, so $\mathbf{a}_{\text{cmd}}$ is exactly the part of the acceleration that only the engine can supply. The throttle is that thrust as a fraction of the most the engine can give. And the tilt is the angle of a right triangle whose legs are the horizontal and upward parts of the command. We drew the same triangle in [the GNC overview](lesson:gnc-architecture), for a hovering vehicle asked to accelerate sideways at $a$. There the upward leg was just $g$, and the tilt came out as $\tan\theta = a/g$. Here the upward leg is $g$ plus whatever vertical acceleration the law wants, and that's the only change.
 
-The thrust direction then becomes the attitude command for the inner loop. The [thrust-vector controller](lesson:tvc-control) gimbals the engine to swing the whole vehicle around until its axis lies along $\mathbf{a}_{cmd}$. So the work is split in two: guidance decides where the thrust should point, and attitude control makes the vehicle point there, running many times faster than guidance updates. The mass $m$ comes from navigation, or from keeping count of the propellant burned by integrating the measured flow.
+The thrust direction then becomes the attitude command for the inner loop. The [thrust-vector controller](lesson:tvc-control) gimbals the engine to swing the whole vehicle around until its axis lies along $\mathbf{a}_{\text{cmd}}$. So the work is split in two: guidance decides where the thrust should point, and attitude control makes the vehicle point there, running many times faster than guidance updates. The mass $m$ comes from navigation, or from keeping count of the propellant burned by integrating the measured flow.
 
 :::example[A divert by the test rocket]
 The test rocket, the small single-engine vehicle that takes off and lands vertically and serves as the example vehicle of the control lessons (30 kN maximum thrust, 40–100% throttle), has a mass of $1{,}500\,\text{kg}$. It's $200\,\text{m}$ up and $60\,\text{m}$ short of its pad horizontally, with no horizontal velocity, and it's descending at $15\,\text{m/s}$. Guidance sets $t_{go} = 20\,\text{s}$ and targets the pad at rest. Find the thrust, the throttle and the tilt.
@@ -251,7 +251,7 @@ $$a_z = \frac{6 \times (-200)}{400} - \frac{4 \times (-15)}{20} = -3.0 + 3.0 = 0
 
 The two terms cancel exactly. The position term wants the vehicle to speed up toward the ground, the velocity term wants it to slow down, and at this moment they balance, so it needs no net vertical acceleration at all. The engine only has to cancel gravity, and the upward part of the command is $0 + 9.81 = 9.81\,\text{m/s}^2$.
 
-Now put the two parts together. The length of the command vector is $\lVert\mathbf{a}_{cmd}\rVert = \sqrt{0.90^2 + 9.81^2} = 9.85\,\text{m/s}^2$, and multiplying by the mass, then dividing by the engine's maximum,
+Now put the two parts together. The length of the command vector is $\lVert\mathbf{a}_{\text{cmd}}\rVert = \sqrt{0.90^2 + 9.81^2} = 9.85\,\text{m/s}^2$, and multiplying by the mass, then dividing by the engine's maximum,
 
 $$F = 1{,}500 \times 9.85 \approx 14{,}800\,\text{N} = 14.8\,\text{kN}, \qquad \text{throttle} = 14.8/30 = 49\%$$
 
@@ -291,7 +291,7 @@ require:
   - T <= 3 * h / vd
 prompts:
   - |
-    The test rocket ($m = {{m}}\,\text{kg}$, $F_{max} = 30\,\text{kN}$) is ${{h}}\,\text{m}$ up and ${{dx}}\,\text{m}$ short of its pad horizontally, with no horizontal velocity, and it's descending at ${{vd}}\,\text{m/s}$. Polynomial guidance targets the pad at rest with $t_{go} = {{T}}\,\text{s}$ ($g = 9.81\,\text{m/s}^2$). What thrust does it command, in kN?
+    The test rocket ($m = {{m}}\,\text{kg}$, $F_{\max} = 30\,\text{kN}$) is ${{h}}\,\text{m}$ up and ${{dx}}\,\text{m}$ short of its pad horizontally, with no horizontal velocity, and it's descending at ${{vd}}\,\text{m/s}$. Polynomial guidance targets the pad at rest with $t_{go} = {{T}}\,\text{s}$ ($g = 9.81\,\text{m/s}^2$). What thrust does it command, in kN?
   - |
     A ${{m}}\,\text{kg}$ test rocket is flying polynomial guidance. It's ${{dx}}\,\text{m}$ from the pad horizontally (with no horizontal velocity), ${{h}}\,\text{m}$ up, and descending at ${{vd}}\,\text{m/s}$; $t_{go} = {{T}}\,\text{s}$, the target is at rest, and $g = 9.81\,\text{m/s}^2$. Find the magnitude of the commanded thrust in kN.
 answer: F
@@ -333,7 +333,7 @@ prompt: |
 answer: tilt
 unit: °
 tolerance: 0.03
-hint: The tilt is $\arctan(a_{horiz}/a_{up})$, and $a_{up}$ includes the $+g$ that cancels gravity.
+hint: The tilt is $\arctan(a_{\text{horiz}}/a_{\text{up}})$, and $a_{\text{up}}$ includes the $+g$ that cancels gravity.
 solution: |
   Work out the two parts of the command. Sideways, only the position term counts; upward, add $g$ to what the law asks for:
 
@@ -359,7 +359,7 @@ The third is to search: try a few values of $t_{go}$ and keep the cheapest one t
 "Every limit" needs spelling out, because a real landing has four kinds.
 
 :::rule[The constraints a landing must respect]
-- Thrust bounds, $F_{min} \le \lVert\mathbf{F}\rVert \le F_{max}$ (the next lesson writes the thrust as $\mathbf{T}$ and these bounds as $\rho_1$ and $\rho_2$). For boosters it's the lower bound that makes trouble. The Falcon 9's single Merlin at about 40% throttle, roughly 338 kN, still pushes harder than the 275 kN the empty stage weighs (we worked these out in [powered descent](lesson:powered-descent)), so the stage can't hover.
+- Thrust bounds, $F_{\min} \le \lVert\mathbf{F}\rVert \le F_{\max}$ (the next lesson writes the thrust as $\mathbf{T}$ and these bounds as $\rho_1$ and $\rho_2$). For boosters it's the lower bound that makes trouble. The Falcon 9's single Merlin at about 40% throttle, roughly 338 kN, still pushes harder than the 275 kN the empty stage weighs (we worked these out in [powered descent](lesson:powered-descent)), so the stage can't hover.
 - Pointing: the thrust has to stay within some angle of vertical, typically a few tens of degrees. Tilt too far and there's too little vertical thrust left, the legs get loaded sideways, and the landing sensors can end up aimed the wrong way.
 - [[glideslope-constraint|Glideslope]]: the vehicle stays inside an upward-opening cone over the pad, $\text{altitude} \ge \tan\gamma_{gs} \times \text{horizontal distance}$, where $\gamma_{gs}$ is the smallest angle above the horizontal, seen from the pad, at which the vehicle is allowed to be. That keeps the vehicle clear of terrain and stops the trajectory from skimming in sideways or dipping below the pad.
 - Touchdown: a small vertical speed (a few m/s at most), nearly zero sideways speed, and the vehicle upright.
@@ -406,18 +406,18 @@ derived:
   thr0: 100 * m * a0 / 30000
 require: Tmin < Tcd
 prompt: |
-  The test rocket ($m = {{m}}\,\text{kg}$, which you may treat as constant; $F_{max} = 30\,\text{kN}$) is ${{h}}\,\text{m}$ above the pad, descending at ${{vd}}\,\text{m/s}$, and flies polynomial guidance to rest at the pad. A short $t_{go}$ saves the hardest braking for the very end. What is the shortest $t_{go}$ for which the thrust demanded at the end doesn't exceed $F_{max}$? ($g = 9.81\,\text{m/s}^2$)
+  The test rocket ($m = {{m}}\,\text{kg}$, which you may treat as constant; $F_{\max} = 30\,\text{kN}$) is ${{h}}\,\text{m}$ above the pad, descending at ${{vd}}\,\text{m/s}$, and flies polynomial guidance to rest at the pad. A short $t_{go}$ saves the hardest braking for the very end. What is the shortest $t_{go}$ for which the thrust demanded at the end doesn't exceed $F_{\max}$? ($g = 9.81\,\text{m/s}^2$)
 answer: Tmin
 unit: s
 hints:
   - The kinematic acceleration at the end is $a(T) = a_0 + jT$. With $r_t - r = -h$ and $v = -v_d$ it simplifies to $6h/T^2 - 2v_d/T$.
-  - Require $a(T) + g \le F_{max}/m$, multiply through by $T^2$, and solve the quadratic in $T$.
+  - Require $a(T) + g \le F_{\max}/m$, multiply through by $T^2$, and solve the quadratic in $T$.
 solution: |
   The hardest braking comes at the end of the burn, so that's where to check. With up positive, $r_t - r = -h$ and $v = -v_d$, the acceleration at the end is $a_0$ plus everything the jerk adds over the burn:
 
   $$a(T) = a_0 + jT = \left(-\frac{6h}{T^2} + \frac{4v_d}{T}\right) + \left(\frac{12h}{T^2} - \frac{6v_d}{T}\right) = \frac{6h}{T^2} - \frac{2v_d}{T}$$
 
-  The engine can supply at most $F_{max}/m = {{amax:.2f}}\,\text{m/s}^2$. Of that, $9.81$ goes to holding the vehicle up against gravity, which leaves ${{net:.2f}}\,\text{m/s}^2$ for braking. So we need $6h/T^2 - 2v_d/T \le {{net:.2f}}$. Multiply through by $T^2$, which is positive and so leaves the inequality pointing the same way, and gather everything on one side. That's a quadratic in $T$, and its positive root is the shortest $t_{go}$ allowed:
+  The engine can supply at most $F_{\max}/m = {{amax:.2f}}\,\text{m/s}^2$. Of that, $9.81$ goes to holding the vehicle up against gravity, which leaves ${{net:.2f}}\,\text{m/s}^2$ for braking. So we need $6h/T^2 - 2v_d/T \le {{net:.2f}}$. Multiply through by $T^2$, which is positive and so leaves the inequality pointing the same way, and gather everything on one side. That's a quadratic in $T$, and its positive root is the shortest $t_{go}$ allowed:
 
   $${{net:.2f}}\,T^2 + 2({{vd}})\,T - 6({{h}}) \ge 0 \quad\Longrightarrow\quad T \ge \frac{-2v_d + \sqrt{4v_d^2 + 24h \times {{net:.2f}} }}{2 \times {{net:.2f}} } \approx {{Tmin:4}}\,\text{s}$$
 
@@ -447,9 +447,9 @@ solution: |
 ```
 
 :::recap
-- Four boundary conditions (now and at $t_{go}$) fix a constant-jerk trajectory: $\mathbf{a}_{cmd} = 6(\mathbf{r}_t - \mathbf{r})/t_{go}^2 - (4\mathbf{v} + 2\mathbf{v}_t)/t_{go} - \mathbf{g}$.
+- Four boundary conditions (now and at $t_{go}$) fix a constant-jerk trajectory: $\mathbf{a}_{\text{cmd}} = 6(\mathbf{r}_t - \mathbf{r})/t_{go}^2 - (4\mathbf{v} + 2\mathbf{v}_t)/t_{go} - \mathbf{g}$.
 - The law is state feedback with gains $6/t_{go}^2$ and $4/t_{go}$: the damping ratio stays at about 0.82 and the speed of response grows as $1/t_{go}$. The command is frozen in the last second or two.
-- The thrust is $m\lVert\mathbf{a}_{cmd}\rVert$, the throttle is that divided by $F_{max}$, and the tilt is $\arctan(a_{horiz}/a_{up})$. Attitude control points the vehicle along $\mathbf{a}_{cmd}$.
+- The thrust is $m\lVert\mathbf{a}_{\text{cmd}}\rVert$, the throttle is that divided by $F_{\max}$, and the tilt is $\arctan(a_{\text{horiz}}/a_{\text{up}})$. Attitude control points the vehicle along $\mathbf{a}_{\text{cmd}}$.
 - $t_{go} = 2h/|v|$ gives zero jerk, the constant-deceleration landing burn. A shorter $t_{go}$ puts the braking late, a longer one puts it early.
 - Real landings must respect thrust bounds, tilt and glideslope. Polynomial guidance ignores them, which is why newer landing guidance is built on optimization.
 :::

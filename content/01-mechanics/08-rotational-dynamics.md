@@ -151,7 +151,7 @@ For the common shapes the integrals have been done once and for all:
 | Point mass at distance $r$ | $mr^2$ |
 | Thin rod, length $L$, about its center | $\tfrac{1}{12}mL^2$ |
 | Thin rod about one end | $\tfrac{1}{3}mL^2$ |
-| Solid cylinder or disc, radius $R$, about its own axis | $\tfrac{1}{2}mR^2$ |
+| Solid cylinder or disk, radius $R$, about its own axis | $\tfrac{1}{2}mR^2$ |
 | Thin-walled tube or hoop about its own axis | $mR^2$ |
 | Solid sphere about a diameter | $\tfrac{2}{5}mR^2$ |
 

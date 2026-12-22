@@ -397,21 +397,21 @@ Everything so far has been a slow, large motion at a frequency we could calculat
 
 At liftoff the exhaust plume radiates sound, the pad reflects it back up, and the base of the vehicle sits in a sound field of 150 dB or more. Inside the fairing, where the payload is, the user's guides quote roughly 130 to 140 dB, and the values depend a good deal on the vehicle and the pad. What is 140 dB as a pressure? The sound pressure level is defined as
 
-$$L = 20\log_{10}\frac{p_{rms}}{20\,\mu\text{Pa}}$$
+$$L = 20\log_{10}\frac{p_{\text{rms}}}{20\,\mu\text{Pa}}$$
 
 so to undo it, divide $L$ by 20 and raise ten to that power. For 140 dB that's $10^7$ times the reference pressure:
 
-$$p_{rms} = 20\times10^{-6}\times10^{7} = 200\,\text{Pa}$$
+$$p_{\text{rms}} = 20\times10^{-6}\times10^{7} = 200\,\text{Pa}$$
 
 That's about 0.2% of atmospheric pressure, which doesn't sound like much until you remember that it's pushing in and out, hundreds of times a second, on every light panel, solar array and fairing wall. This [[acoustic-load]] excites large thin surfaces between about 20 Hz and 2 kHz, and it's the reason launch pads spray water at liftoff, to damp the sound. Later in the flight, aerodynamic buffeting near Max-Q and the engines themselves add more shaking of the same kind.
 
 What a component bolted to the structure feels as a result is [[random-vibration]], a broadband motion with no single frequency in it. We can't write it down as a function of time, so how do you tell a supplier what their box has to survive? You say how much shaking there is at each frequency. That's a power spectral density (PSD), given in $\text{g}^2/\text{Hz}$: the mean-square acceleration per hertz of bandwidth. Add up the mean square over the whole band and take the square root, and you have the overall root-mean-square acceleration:
 
-$$g_{rms} = \sqrt{\int \text{PSD}(f)\,df}$$
+$$g_{\text{rms}} = \sqrt{\int \text{PSD}(f)\,df}$$
 
 For a flat spectrum the integral is just the level times the width of the band. A flat PSD of $0.04\,\text{g}^2/\text{Hz}$ from 20 to 2,000 Hz gives
 
-$$g_{rms} = \sqrt{0.04\times1{,}980} = 8.9\,\text{g}$$
+$$g_{\text{rms}} = \sqrt{0.04\times1{,}980} = 8.9\,\text{g}$$
 
 Components are qualified on a shaker table, at levels worked out from the predicted environment plus a margin. The margin is quoted in decibels, and since 3 dB is a factor of two in power, a margin of 3 dB means the PSD is doubled.
 
@@ -426,15 +426,15 @@ derived:
   df: f2 - f1
   grms: sqrt(psd * df)
 prompt: |
-  A component is qualified to a flat random-vibration spectrum of ${{psd}}\,\text{g}^2/\text{Hz}$, running from ${{f1}}\,\text{Hz}$ to ${{f2}}\,\text{Hz}$. What is the overall $g_{rms}$?
+  A component is qualified to a flat random-vibration spectrum of ${{psd}}\,\text{g}^2/\text{Hz}$, running from ${{f1}}\,\text{Hz}$ to ${{f2}}\,\text{Hz}$. What is the overall $g_{\text{rms}}$?
 answer: grms
 unit: g
 hints:
-  - For a flat PSD the integral is the level times the bandwidth, $g_{rms}^2 = \text{PSD}\times(f_2 - f_1)$.
+  - For a flat PSD the integral is the level times the bandwidth, $g_{\text{rms}}^2 = \text{PSD}\times(f_2 - f_1)$.
 solution: |
-  The spectrum is flat, so the integral of the PSD is its level times the width of the band. That's the mean-square acceleration, and its square root is $g_{rms}$:
+  The spectrum is flat, so the integral of the PSD is its level times the width of the band. That's the mean-square acceleration, and its square root is $g_{\text{rms}}$:
 
-  $$g_{rms} = \sqrt{ ({{psd}})({{f2}} - {{f1}}) } = \sqrt{ {{psd}}\times{{df}} } = {{grms:3}}\ \text{g}$$
+  $$g_{\text{rms}} = \sqrt{ ({{psd}})({{f2}} - {{f1}}) } = \sqrt{ {{psd}}\times{{df}} } = {{grms:3}}\ \text{g}$$
 ```
 
 :::recap
@@ -442,5 +442,5 @@ solution: |
 - Gyros read bending as attitude error, so bending modes have to be kept away from the control bandwidth or taken out with notch filters.
 - Slosh is a pendulum whose gravity is $n g_0$, with $\omega^2 = 1.841\,g_{ax}/R$ for a deep cylinder. Baffles damp it.
 - Pogo is a positive feedback loop through structure, feedline and thrust. Accumulators break it by moving the feedline frequency and adding damping.
-- The acoustic environment is given in decibels and the random-vibration environment as a PSD, with $g_{rms} = \sqrt{\int \text{PSD}\,df}$, and hardware is qualified to them with margin.
+- The acoustic environment is given in decibels and the random-vibration environment as a PSD, with $g_{\text{rms}} = \sqrt{\int \text{PSD}\,df}$, and hardware is qualified to them with margin.
 :::

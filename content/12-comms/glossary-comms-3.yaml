@@ -258,7 +258,7 @@
   aka: [handoff]
   kind: term
   short: |
-    The switch of a user's connection from one satellite (or beam) to the next as the first moves out of view. In LEO it happens every few minutes and can be planned because orbits are known.
+    The switch of a user's connection from one satellite (or beam) to the next as the first moves out of view. In LEO it happens at least every few minutes and can be planned because orbits are known.
   see: [spot-beam]
 
 - id: multiple-access

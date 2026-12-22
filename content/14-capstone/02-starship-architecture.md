@@ -213,11 +213,11 @@ $$m_0 = 1{,}200 + 120 + 15 + 115 = 1{,}450\,\text{t}, \qquad m_f = 120 + 15 + 11
 
 That's a mass ratio of 5.80, and
 
-$$\Delta v_{ship} = 365 \times 9.807 \times \ln 5.80 \approx 3{,}579 \times 1.758 = 6{,}292\,\text{m/s}$$
+$$\Delta v_{\text{ship}} = 365 \times 9.807 \times \ln 5.80 \approx 3{,}579 \times 1.758 = 6{,}292\,\text{m/s}$$
 
 Now the booster. Its payload is the whole loaded ship, 1,450 t, so it lifts off at $3{,}400 + 250 + 1{,}450 = 5{,}100\,\text{t}$. At staging it still has its dry mass and the 220 t it's keeping for the trip home, so it weighs $250 + 220 + 1{,}450 = 1{,}920\,\text{t}$, and its mass ratio is $5{,}100/1{,}920 = 2.66$:
 
-$$\Delta v_{booster} = 335 \times 9.807 \times \ln 2.656 = 3{,}285 \times 0.977 = 3{,}209\,\text{m/s}$$
+$$\Delta v_{\text{booster}} = 335 \times 9.807 \times \ln 2.656 = 3{,}285 \times 0.977 = 3{,}209\,\text{m/s}$$
 
 The two add up to $9{,}501\,\text{m/s}$, and the 9.5 km/s is used up.
 

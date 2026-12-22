@@ -241,7 +241,7 @@ A point above the target isn't one. A chaser let go at rest there is going aroun
 
 Between burns the chaser coasts, and with no thrust the in-plane equations can be solved exactly. From position $(x_0, y_0)$ and velocity $(\dot x_0, \dot y_0)$,
 
-$$\begin{aligned} x(t) &= (4 - 3\cos nt)\,x_0 + \frac{\sin nt}{n}\,\dot x_0 + \frac{2}{n}(1 - \cos nt)\,\dot y_0 \\ y(t) &= y_0 + 6(\sin nt - nt)\,x_0 - \frac{2}{n}(1 - \cos nt)\,\dot x_0 + \frac{4\sin nt - 3nt}{n}\,\dot y_0 \end{aligned}$$
+$$\begin{aligned} x(t) &= (4 - 3\cos nt)\,x_0 + \frac{\sin nt}{n}\,\dot x_0 \\ &\quad + \frac{2}{n}(1 - \cos nt)\,\dot y_0 \\[8pt] y(t) &= y_0 + 6(\sin nt - nt)\,x_0 \\ &\quad - \frac{2}{n}(1 - \cos nt)\,\dot x_0 + \frac{4\sin nt - 3nt}{n}\,\dot y_0 \end{aligned}$$
 
 At $t = 0$ the sines vanish and the cosines are one, which leaves $x_0$ and $y_0$, as it should. The terms with a bare $nt$ grow without limit, and they're the drift; everything else oscillates once per orbit. Whether the chaser drifts comes down to a single number, and we can find it from the equations without these formulas.
 

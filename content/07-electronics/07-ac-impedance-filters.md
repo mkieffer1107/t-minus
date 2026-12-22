@@ -30,9 +30,9 @@ notes: "Z_C = 1/(jωC), Z_L = jωL. −3 dB point, −20 dB/decade. Filters appe
 
 Suppose a flight computer reads its accelerometer 1,000 times a second, and the engine is shaking the airframe at 2,050 Hz. You might hope that a vibration too fast for the computer to follow would go unseen. It doesn't. Between one sample and the next the vibration gets through 2.05 cycles, so each sample catches it a twentieth of a cycle further along than the last, and the samples trace out a slow wobble that takes 20 of them to come around. That's 50 Hz. In the data it looks exactly like real motion, and the control loop sets about correcting a wobble that isn't there.
 
-The cure is to take the 2 kHz shaking out *before* the signal is sampled, with a filter, a circuit that lets slow signals through and blocks fast ones. The simplest filter is a resistor and a capacitor, and you know both parts by now. What we don't have yet is a way to work out what a circuit does to a sine wave without solving a [[differential-equation|differential equation]] every time.
+The cure is to take the 2 kHz shaking out *before* the signal is sampled, with a filter, in this case a circuit that lets slow signals through and blocks fast ones. The simplest filter is a resistor and a capacitor, and you know both parts by now. What we don't have yet is a way to work out what a circuit does to a sine wave without solving a [[differential-equation|differential equation]] every time.
 
-Complex numbers give us one. With them a capacitor turns into a resistor whose value depends on frequency, and every AC circuit is a [voltage divider](lesson:kirchhoff-dividers) again.
+Complex numbers give us one. With them a capacitor turns into a resistor whose value depends on frequency, and the filter is a [voltage divider](lesson:kirchhoff-dividers) again.
 
 ## Sinusoids as phasors
 
@@ -77,7 +77,7 @@ The units come out right too: $1/\omega C$ is seconds per farad, and since a far
 :::key[Impedance]
 $$Z_R = R, \qquad Z_C = \frac{1}{j\omega C}, \qquad Z_L = j\omega L$$
 
-[[impedance|Impedances]] combine exactly like resistances: in series they add, and in parallel their reciprocals add. Kirchhoff's laws, dividers and Thévenin's theorem all work unchanged with phasors.
+[[impedance|Impedances]], the ratios $\tilde V/\tilde I$, combine exactly like resistances: in series they add, and in parallel their reciprocals add. Kirchhoff's laws, dividers and Thévenin's theorem all work unchanged with phasors.
 :::
 
 Now say the two new ones in words. The size of the capacitor's impedance, $1/(\omega C)$, is called its [[reactance]]. At low frequency it's very large, and at DC it's the open circuit that the [capacitor lesson](lesson:capacitors-rc) found. At high frequency it's very small, and the capacitor is nearly a piece of wire. The inductor is the other way around.
@@ -109,9 +109,9 @@ solution: |
 
 ## The RC low-pass
 
-Here's the filter. Put a resistor in series with the signal and a capacitor from the far end of it to ground, and take the output across the capacitor. That's a voltage divider. With two resistors, $R_1$ on top and $R_2$ below, the [divider](lesson:kirchhoff-dividers) gives $V_{out} = V_{in}\,R_2/(R_1 + R_2)$, and since impedances combine like resistances we can use it as it stands, with $R$ on top and $Z_C$ in place of the lower resistor:
+Here's the filter. Put a resistor in series with the signal and a capacitor from the far end of it to ground, and take the output across the capacitor. That's a voltage divider. With two resistors, $R_1$ on top and $R_2$ below, the [divider](lesson:kirchhoff-dividers) gives $V_{\text{out}} = V_{\text{in}}\,R_2/(R_1 + R_2)$, and since impedances combine like resistances we can use it as it stands, with $R$ on top and $Z_C$ in place of the lower resistor:
 
-$$H(j\omega) = \frac{\tilde V_{out}}{\tilde V_{in}} = \frac{Z_C}{R + Z_C} = \frac{1/j\omega C}{R + 1/j\omega C} = \frac{1}{1 + j\omega RC}$$
+$$H(j\omega) = \frac{\tilde V_{\text{out}}}{\tilde V_{\text{in}}} = \frac{Z_C}{R + Z_C} = \frac{1/j\omega C}{R + 1/j\omega C} = \frac{1}{1 + j\omega RC}$$
 
 The last step multiplies top and bottom by $j\omega C$ to clear the small fractions.
 
@@ -122,20 +122,20 @@ To get them, look at the denominator, $1 + j\omega RC$. Its real part is 1 and i
 $$|H| = \frac{1}{\sqrt{1 + (\omega RC)^2}}, \qquad \angle H = -\arctan(\omega RC)$$
 
 :::think
-Before you put any numbers into that, look at the two ends. At very low frequency, what does the capacitor look like, and so what's $V_{out}$? What about very high frequency? And roughly where does the change-over between the two come?
+Before you put any numbers into that, look at the two ends. At very low frequency, what does the capacitor look like, and so what's $V_{\text{out}}$? What about very high frequency? And roughly where does the changeover between the two come?
 
 ---
 
-At low frequency $Z_C$ is enormous, nearly an open circuit. Almost no current flows, so almost nothing drops across $R$, and $V_{out} \approx V_{in}$. At high frequency $Z_C$ is nearly a short to ground, so $V_{out} \approx 0$. You can say the same thing in the time domain: the capacitor can't charge fast enough to keep up with a fast input.
+At low frequency $Z_C$ is enormous, nearly an open circuit. Almost no current flows, so almost nothing drops across $R$, and $V_{\text{out}} \approx V_{\text{in}}$. At high frequency $Z_C$ is nearly a short to ground, so $V_{\text{out}} \approx 0$. You can say the same thing in the time domain: the capacitor can't charge fast enough to keep up with a fast input.
 
-The change-over has to come where neither part of the divider wins, which is where $|Z_C|$ equals $R$. That's $1/\omega C = R$, or $\omega RC = 1$.
+The changeover has to come where neither part of the divider wins, which is where $|Z_C|$ equals $R$. That's $1/\omega C = R$, or $\omega RC = 1$.
 :::
 
 You can also read the two results off a drawing, which I find easier to remember than the formula. One current $\tilde I$ flows through both parts, since they're in series. The resistor's voltage is $\tilde I R$, in phase with the current. The capacitor's voltage is $\tilde I/j\omega C$, and dividing by $j$ turns an arrow back by 90°, so it lags the current by a quarter cycle. In the complex plane the two voltages are at right angles.
 
-By Kirchhoff's voltage law they add up to $\tilde V_{in}$, and adding two perpendicular arrows gives the hypotenuse of a right triangle. Its legs are $IR$ and $I/\omega C$, and the output is the capacitor's leg. So the fraction that gets through is that leg over the hypotenuse,
+By Kirchhoff's voltage law they add up to $\tilde V_{\text{in}}$, and adding two perpendicular arrows gives the hypotenuse of a right triangle. Its legs are $IR$ and $I/\omega C$, and the output is the capacitor's leg. So the fraction that gets through is that leg over the hypotenuse,
 
-$$\frac{V_{out}}{V_{in}} = \frac{I/\omega C}{\sqrt{(IR)^2 + (I/\omega C)^2}} = \frac{1}{\sqrt{1 + (\omega RC)^2}}$$
+$$\frac{V_{\text{out}}}{V_{\text{in}}} = \frac{I/\omega C}{\sqrt{(IR)^2 + (I/\omega C)^2}} = \frac{1}{\sqrt{1 + (\omega RC)^2}}$$
 
 where the second step cancels $I$ and multiplies top and bottom by $\omega C$. The angle between the output and the input is the one whose tangent is the opposite leg, $IR$, over the adjacent one, $I/\omega C$. That ratio is $\omega RC$, so the output lags by $\arctan(\omega RC)$. Both agree with what the algebra gave.
 
@@ -145,7 +145,7 @@ where the second step cancels $I$ and multiplies top and bottom by $\omega C$. T
 
 Watch the triangle as the frequency goes up. At low frequency the capacitor's leg, $I/\omega C$, is much the longer of the two, and the output is nearly the whole input. At high frequency the resistor's leg has taken over and the output has shrunk to a sliver.
 
-In between there's one frequency where the legs are equal. That's where $R = 1/\omega C$, which is $\omega RC = 1$, the change-over we guessed. There the triangle is isosceles, so the hypotenuse is $\sqrt2$ times a leg and the angle is 45°. The output is $1/\sqrt2$ of the input, and it lags by exactly 45°. This frequency is called the [[cutoff-frequency]], or the corner:
+In between there's one frequency where the legs are equal. That's where $R = 1/\omega C$, which is $\omega RC = 1$, the changeover we guessed. There the triangle is isosceles, so the hypotenuse is $\sqrt2$ times a leg and the angle is 45°. The output is $1/\sqrt2$ of the input, and it lags by exactly 45°. This frequency is called the [[cutoff-frequency]], or the corner:
 
 :::key[The RC corner]
 $$f_c = \frac{1}{2\pi RC}, \qquad \text{i.e.}\quad \omega_c = \frac{1}{RC} = \frac{1}{\tau}$$
@@ -160,6 +160,8 @@ A circuit that passes the low frequencies and cuts the high ones is a [[low-pass
 $$H = \frac{j\omega RC}{1 + j\omega RC}$$
 
 This is a [[high-pass-filter]], with the same corner. At low frequency the capacitor's large impedance takes nearly all the voltage and leaves almost none for the resistor, and DC it blocks completely. That's how a small AC signal riding on a large DC offset is "AC-coupled" into an amplifier: the capacitor passes the signal and the offset stays behind.
+
+Let's try both in the simulator, the low-pass first.
 
 ::widget{name="circuit-lab" circuit="rc-lowpass"}
 
@@ -204,7 +206,7 @@ type: expression
 level: 2
 vars: {f: [10, 10000], R: [100, 10000], C: [0.00000001, 0.000001]}
 prompt: |
-  For an RC high-pass filter (capacitor `C` in series, resistor `R` to ground, output across `R`), write the amplitude ratio $|V_{out}/V_{in}|$ at frequency `f` in hertz.
+  For an RC high-pass filter (capacitor `C` in series, resistor `R` to ground, output across `R`), write the amplitude ratio $|V_{\text{out}}/V_{\text{in}}|$ at frequency `f` in hertz.
 answer: 2*pi*f*R*C / sqrt(1 + (2*pi*f*R*C)^2)
 answerTex: \dfrac{2\pi f RC}{\sqrt{1 + (2\pi f RC)^2}}
 solution: |
@@ -244,22 +246,28 @@ Well above the corner the input turns around when the capacitor has barely start
 A filter's behavior runs over many decades, both of frequency and of how much it cuts, and on ordinary axes most of that is squashed out of sight. So engineers use logarithmic scales for both, and for the gain the logarithmic unit is the [[decibel|decibel]]:
 
 :::key[Decibels]
-$$G_\text{dB} = 20\log_{10}\frac{A_{out}}{A_{in}} \quad\text{(amplitudes: volts, amps)} \qquad\qquad G_\text{dB} = 10\log_{10}\frac{P_{out}}{P_{in}} \quad\text{(powers)}$$
+For amplitudes (volts, amps),
 
-The two agree because power goes as amplitude squared. Some landmarks: 0 dB is ×1, −3 dB is ×0.707 in amplitude (half the power), −20 dB is ×0.1, and +6 dB is ×2.
+$$G_\text{dB} = 20\log_{10}\frac{A_{\text{out}}}{A_{\text{in}}}$$
+
+and for powers,
+
+$$G_\text{dB} = 10\log_{10}\frac{P_{\text{out}}}{P_{\text{in}}}$$
+
+The two agree because power goes as amplitude squared. Some landmarks, in amplitude: 0 dB is ×1, −3 dB is ×0.707 (half the power), −20 dB is ×0.1, and +6 dB is ×2.
 :::
 
 The 20 is there because the logarithm of a square is twice the logarithm, $10\log_{10}(A^2) = 20\log_{10}A$, so you get the same number of decibels whichever of the two you measured.
 
 A decibel figure is always a *ratio*, never an amount of anything. And because logarithms turn multiplication into addition, gains in decibels add. Two filters in a row at −20 dB each give −40 dB, which is a tenth of a tenth. The Comms part does its link budgets in dB for the same reason.
 
-A [[bode-plot]] is the frequency response drawn this way: $20\log_{10}|H|$ on top and the phase below, both against frequency on a log scale. On those axes the low-pass turns into something very simple. Well below the corner $|H| \approx 1$, which is a flat line at 0 dB. Well above it, the 1 under the square root in $|H| = 1/\sqrt{1 + (f/f_c)^2}$ stops mattering and $|H| \approx f_c/f$. Every time the frequency goes up tenfold the gain drops tenfold, and a tenfold drop is 20 dB, so on log axes that's a straight line falling at **−20 dB per decade**.
+A [[bode-plot]] is the frequency response drawn this way: $20\log_{10}|H|$ on top and the phase below, both against frequency on a log scale. On those axes the low-pass turns into something very simple. Well below the corner $|H| \approx 1$, which is a flat line at 0 dB. Well above it, the 1 under the square root in $|H| = 1/\sqrt{1 + (f/f_c)^2}$ stops mattering and $|H| \approx f_c/f$. Every time the frequency goes up tenfold the gain drops tenfold, and a tenfold drop is 20 dB, so on log axes that's a straight line with a slope of **−20 dB per decade**.
 
 The two lines meet at $f_c$. The true curve rounds the corner off, and right at $f_c$ it sits 3 dB under the point where the lines meet, since $20\log_{10}(0.707) = -3.0$. The phase, meanwhile, slides from 0° down to −90°, passing through −45° at $f_c$.
 
 ::widget{name="filter-response"}
 
-Start with the default low-pass, which has the simulator's values, 1.6 kΩ and 100 nF. Drag the frequency marker to 995 Hz and you should read −3.0 dB and −45°. Drag it to about 10 kHz, a decade up, and you should read close to −20 dB. Now change R or C. The curve slides along the frequency axis and doesn't change shape, because the only thing R and C can do is move $f_c$. Then flip to high-pass.
+Start with the default low-pass, which has the simulator's values, 1.6 kΩ and 100 nF. Drag the frequency marker as near to 995 Hz as it will go and you should read about −3.0 dB and −45°. Drag it to about 10 kHz, a decade up, and you should read close to −20 dB. Now change R or C. The curve slides along the frequency axis and doesn't change shape, because the only thing R and C can do is move $f_c$. Then flip to high-pass.
 
 ```problem
 id: ratio-to-db
@@ -278,7 +286,7 @@ prompts:
 answer: db
 abs: 0.15
 unit: dB
-hint: For amplitudes, $G = 20\log_{10}(A_{out}/A_{in})$. A ratio below 1 gives a negative number.
+hint: For amplitudes, $G = 20\log_{10}(A_{\text{out}}/A_{\text{in}})$. A ratio below 1 gives a negative number.
 solution: |
   These are amplitudes, so it's the formula with the 20. Take the ratio of output to input first, then its logarithm:
 
@@ -332,7 +340,7 @@ hint: $\angle H = -\arctan(f/f_c)$.
 solution: |
   The phase of the low-pass is $-\arctan(\omega RC)$, and $\omega RC$ is the same thing as $f/f_c$:
 
-  $$\varphi = -\arctan\frac{f}{f_c} = -\arctan\frac{ {{f:3}} }{ {{fc}} } = -\arctan({{k}}) = -{{lag:3}}^\circ$$
+  $$\angle H = -\arctan\frac{f}{f_c} = -\arctan\frac{ {{f:3}} }{ {{fc}} } = -\arctan({{k}}) = -{{lag:3}}^\circ$$
 
   so the output lags by ${{lag:3}}^\circ$. Well below the corner the lag is roughly $57^\circ \times f/f_c$ (the small-angle approximation, with the 57° turning radians into degrees). At the corner it's exactly 45°.
 ```
@@ -362,7 +370,7 @@ solution: |
 ## A filter for the accelerometer
 
 :::example[An anti-alias filter for the accelerometer]
-The flight computer of the opening samples at 1 kHz. The motions of the vehicle that we care about are below 20 Hz, and the engine vibration is at 2 kHz. Design an RC low-pass with $R = 10\,\text{k}\Omega$ and a corner near 100 Hz. What does it do at 20 Hz and at 2 kHz?
+The flight computer of the opening samples at 1 kHz. The motions of the vehicle that we care about are below 20 Hz, and the engine vibration is near 2 kHz. Design an RC low-pass with $R = 10\,\text{k}\Omega$ and a corner near 100 Hz. What does it do at 20 Hz and at 2 kHz?
 
 ---
 
@@ -378,14 +386,14 @@ At 20 Hz, $f/f_c = 20/106 = 0.189$ and $|H| = 1/\sqrt{1 + 0.189^2} = 0.983$, whi
 
 At 2 kHz, $f/f_c = 18.9$ and $|H| = 1/\sqrt{1 + 18.9^2} = 0.053$, which is −25.5 dB, about a twentieth, as we guessed.
 
-Is that good enough? I wouldn't count on it. A twentieth of a violently vibrating engine may still be a lot next to the gentle motions we're trying to measure. And the 10.7° of lag at 20 Hz is a real delay, one the control loop has to put up with. To cut harder without moving the corner down you need a steeper filter, with more poles, and those are built with [op-amps](lesson:opamps). What they cost in phase is the subject of [frequency-domain design](lesson:frequency-domain).
+Is that good enough? I wouldn't count on it. A twentieth of a violently vibrating engine may still be a lot next to the gentle motions we're trying to measure. And the 10.7° of lag at 20 Hz is a real delay, one the control loop has to put up with. To cut harder without moving the corner down you need a steeper filter, with more [[pole|poles]], and those are built with [op-amps](lesson:opamps). What they cost in phase is the subject of [frequency-domain design](lesson:frequency-domain).
 :::
 
 :::rule[Filters in practice]
 - Put the corner well above the signal you want and well below the noise you don't. A first-order filter only gives you 20 dB for each decade of separation.
 - Every low-pass filter delays what it passes. At $f_c/10$ the lag is already about 6°.
 - Tolerances move the corner. A ±5% R and a ±10% C shift $f_c$ by up to about ±15%, so design with margin.
-- The source and the load matter. The formula $f_c = 1/(2\pi RC)$ assumes a source with low output impedance and a load with high input impedance. If they aren't, they become part of the divider.
+- The source and the load matter. The formula $f_c = 1/(2\pi RC)$ assumes a source with low output impedance and a load with high input impedance. If they aren't like that, they become part of the divider.
 :::
 
 ```problem
@@ -410,7 +418,7 @@ hints:
 solution: |
   The highest corner that still does the job is the one that gives exactly ${{A}}\,\text{dB}$ at $f_n$. That means $1/\sqrt{1 + (f_n/f_c)^2} = 10^{-A/20}$. Square both sides, turn them over, and solve for $f_c$:
 
-  $$1 + \left(\frac{f_n}{f_c}\right)^2 = 10^{A/10} \quad\Longrightarrow\quad f_c = \frac{f_n}{\sqrt{10^{A/10} - 1}} = \frac{ {{fn}} }{\sqrt{ {{ratio:4}} }} = {{fcmax:4}}\,\text{Hz}$$
+  $$1 + \left(\frac{f_n}{f_c}\right)^2 = 10^{A/10} \quad\Longrightarrow\quad f_c = \frac{f_n}{\sqrt{10^{A/10} - 1}} = \frac{ {{fn}} }{\sqrt{ {{ratio}} }} = {{fcmax:4}}\,\text{Hz}$$
 
   Any lower corner would attenuate the noise more, but it would also lag more. At the signal frequency this one lags by
 
@@ -420,7 +428,7 @@ solution: |
 ```
 
 :::recap
-- For sinusoids, $d/dt \to j\omega$. The impedances $R$, $1/(j\omega C)$ and $j\omega L$ make every AC circuit a complex divider.
+- For sinusoids, $d/dt \to j\omega$. The impedances $R$, $1/(j\omega C)$ and $j\omega L$ combine like resistances, so an RC filter is a complex voltage divider.
 - The RC low-pass has $H = 1/(1 + j\omega RC)$ and the high-pass $H = j\omega RC/(1 + j\omega RC)$. Both have their corner at $f_c = 1/(2\pi RC)$, where $|H| = 0.707$ and the phase is ±45°.
 - Gain in decibels is $20\log_{10}$ of an amplitude ratio or $10\log_{10}$ of a power ratio. −3 dB is half power; −20 dB is a tenth in amplitude.
 - On a Bode plot a first-order filter is two straight lines meeting at $f_c$, one flat and one sloping at 20 dB/decade, and every low-pass filter delays what it passes.

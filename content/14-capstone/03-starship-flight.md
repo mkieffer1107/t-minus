@@ -72,7 +72,7 @@ So what is a coast worth? Let's guess first. $g$ is about 10 m/s², the path is 
 
 Now take an 8 s gap at $\gamma = 30°$. Up at 70 km gravity has weakened a little, to $g \approx 9.6\,\text{m/s}^2$, and the loss is
 
-$$\Delta v_{coast} = g\sin\gamma\;t = 9.6 \times 0.5 \times 8 \approx 40\,\text{m/s}$$
+$$\Delta v_{\text{coast}} = g\sin\gamma\;t = 9.6 \times 0.5 \times 8 \approx 40\,\text{m/s}$$
 
 Forty meters per second sounds like nothing on a vehicle headed for orbit. To see what it's worth we need the exchange rate between Δv and payload, and the sensitivity table in the [architecture lesson](lesson:starship-architecture) gives it: 100 m/s of Δv is worth about 8 t of payload. So the coast alone costs about 3 t, which is roughly 3% of a payload of about 100 t. SpaceX reportedly expected a larger gain from hot staging, of order 10%, so the coast is only one part of it.
 
@@ -96,7 +96,7 @@ hint: While nothing is firing, gravity takes speed off along the path at $g\sin\
 solution: |
   During the coast, gravity's component along the path takes off $g\sin\gamma$ of speed every second, and nothing puts it back:
 
-  $$\Delta v_{coast} = g\sin\gamma\;t = 9.6 \times \sin {{gam}}° \times {{t}} = {{dv:3}}\,\text{m/s}$$
+  $$\Delta v_{\text{coast}} = g\sin\gamma\;t = 9.6 \times \sin {{gam}}° \times {{t}} = {{dv:3}}\,\text{m/s}$$
 
   Every one of those m/s is worth about 0.079 t of payload, so hot staging gains ${{dv:3}} \times 0.079 \approx {{P:2}}\,\text{t}$.
 
@@ -138,7 +138,7 @@ A [[tower-catch]] asks for much more than a landing does. The booster has to arr
 
 Arriving at a given point with a given velocity at a given time is exactly the problem that [landing guidance](lesson:landing-guidance) solved. The polynomial guidance law we got there was
 
-$$\mathbf{a}_{cmd} = \frac{6(\mathbf{r}_t - \mathbf{r})}{t_{go}^2} - \frac{4\mathbf{v} + 2\mathbf{v}_t}{t_{go}} - \mathbf{g}$$
+$$\mathbf{a}_{\text{cmd}} = \frac{6(\mathbf{r}_t - \mathbf{r})}{t_{go}^2} - \frac{4\mathbf{v} + 2\mathbf{v}_t}{t_{go}} - \mathbf{g}$$
 
 Here $\mathbf{r}$ and $\mathbf{v}$ are where the vehicle is now and how fast it's going, $\mathbf{r}_t$ and $\mathbf{v}_t$ are the position and velocity we want it to have at the end, and $t_{go}$ is the [[time-to-go]] until then. The law aims for a position *and* a velocity at once.
 
@@ -229,7 +229,7 @@ solution: |
 
 The ship comes back from nearly orbital speed, and before it's anything else that's a heating problem. Take the two results from [reentry](lesson:reentry) for a simple ballistic entry at speed $v_E$ and flight-path angle $\gamma$, in an atmosphere of scale height $H$, with $r_n$ the nose radius, $k$ a constant, and $e$ the base of natural logarithms:
 
-$$a_{max} = \frac{v_E^2\sin\gamma}{2\,e\,H}, \qquad \dot q_{max} = k\,v_E^3\sqrt{\frac{\beta\sin\gamma}{3\,e\,H\,r_n}}$$
+$$a_{\max} = \frac{v_E^2\sin\gamma}{2\,e\,H}, \qquad \dot q_{\max} = k\,v_E^3\sqrt{\frac{\beta\sin\gamma}{3\,e\,H\,r_n}}$$
 
 The peak deceleration has no $\beta$ in it at all: it depends on the speed and the angle, and not on the vehicle. The peak heating rate is different. It grows as the square root of the [[ballistic-coefficient]], $\beta = m/(C_D A)$, the mass behind each square meter of effective area facing the flow. So a vehicle that wants to go easy on its heat shield wants a small $\beta$.
 
@@ -417,7 +417,7 @@ prompt: |
 answer: h
 unit: m
 hints:
-  - The height lost during the flip is $v\,t_{flip}$.
+  - The height lost during the flip is $v\,t_{\text{flip}}$.
   - After the flip, the net deceleration is $F/m - g$, and the stopping distance is $v^2/(2a)$.
 solution: |
   The height splits into two pieces. During the flip the ship keeps falling at its steady speed, so it drops ${{v}} \times {{tf}} = {{hflip}}\,\text{m}$.

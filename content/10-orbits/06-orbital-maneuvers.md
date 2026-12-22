@@ -95,7 +95,7 @@ prompts:
   - |
     A spacecraft is on a circular orbit ${{z1}}\,\text{km}$ above {{body}} ($R = {{R}}\,\text{km}$, $\mu = {{mu}}\,\text{km}^3/\text{s}^2$). How big a prograde burn raises the far side of its orbit to ${{z2}}\,\text{km}$ altitude? Give the answer in m/s.
   - |
-    A spacecraft is on a circular orbit around {{body}} at ${{z1}}\,\text{km}$ ($R = {{R}}\,\text{km}$, $\mu = {{mu}}\,\text{km}^3/\text{s}^2$). How large a prograde burn, in m/s, puts the apoapsis at ${{z2}}\,\text{km}$?
+    A spacecraft is on a circular orbit around {{body}} at an altitude of ${{z1}}\,\text{km}$ ($R = {{R}}\,\text{km}$, $\mu = {{mu}}\,\text{km}^3/\text{s}^2$). How large a prograde burn, in m/s, puts the apoapsis at an altitude of ${{z2}}\,\text{km}$?
 answer: dv
 unit: m/s
 hints:
@@ -168,7 +168,7 @@ At apoapsis it's the same algebra with $r_1$ and $r_2$ trading places, and $v_a^
 Both have the same shape: the local circular speed squared, $\mu/r$, times a correction factor. At periapsis the factor $2r_2/(r_1 + r_2)$ is bigger than 1, because $r_2 > r_1$, and that's right, since the spacecraft has to be faster than circular to climb. At apoapsis the factor $2r_1/(r_1 + r_2)$ is less than 1, because the spacecraft gets there too slowly to stay.
 :::
 
-Each burn is the gap between the ellipse's speed and the circular speed at the same point. At the bottom the spacecraft has $\sqrt{\mu/r_1}$ and needs $v_p$, so $\Delta v_1 = v_p - \sqrt{\mu/r_1}$. At the top it arrives with $v_a$ and needs $\sqrt{\mu/r_2}$, so $\Delta v_2 = \sqrt{\mu/r_2} - v_a$. Take the square roots of the speeds we just found, pull the circular speed out in front, and you have the two burns in the box below.
+Each burn is the gap between the ellipse's speed and the circular speed at the same point. At the bottom the spacecraft has $\sqrt{\mu/r_1}$ and needs $v_p$, so $\Delta v_1 = v_p - \sqrt{\mu/r_1}$. At the top it arrives with $v_a$ and needs $\sqrt{\mu/r_2}$, so $\Delta v_2 = \sqrt{\mu/r_2} - v_a$. Take the square roots of $v_p^2$ and $v_a^2$, pull the circular speed out in front, and you have the two burns in the box below.
 
 Before trusting them, check one thing. Angular momentum per kilogram is conserved on the coast, and at both ends the velocity is at right angles to the radius, so $r_1 v_p$ has to equal $r_2 v_a$. Multiply each speed by its radius, taking the radius inside the square root, and both come out as $\sqrt{2\mu\,r_1 r_2/(r_1 + r_2)}$.
 
@@ -182,7 +182,7 @@ $$t_\text{transfer} = \pi\sqrt{\frac{a_t^3}{\mu}}, \qquad a_t = \frac{r_1 + r_2}
 A transfer downward is the mirror image, with the same two burns made retrograde.
 :::
 
-Going up, then, both burns are prograde: speed up at the bottom to climb, and speed up again at the top to stay there. The first burn always comes out the bigger of the two, though its bracket is actually the smaller fraction. What decides it is the circular speed in front, which is a lot bigger down low than up high, and that wins every time. And the time of flight depends on nothing but the size of the ellipse.
+Going up, then, both burns are prograde: speed up at the bottom to climb, and speed up again at the top to stay there. The first burn always comes out the bigger of the two, though its bracket is actually the smaller fraction. What decides it is the circular speed in front, which is bigger down low than up high, and that wins every time. And the time of flight depends on nothing but the size of the ellipse.
 
 ```problem
 id: dv1-formula
@@ -259,7 +259,7 @@ $$\varphi = 180° - n_2\,t_\text{transfer}$$
 That's the phase angle in the Hohmann drawing. For GEO the target turns once per sidereal day, 86,164 s, so in the 19,050 s coast it moves through $360° \times 19{,}050/86{,}164 = 79.6°$, and the spacecraft has to start with its target about $180° - 79.6° \approx 100°$ ahead. Needing to start at the right angle, and so at the right time, is where launch windows come from, and it comes back in [rendezvous](lesson:rendezvous) and in the timing of [interplanetary transfers](lesson:interplanetary).
 
 :::aside[A city engineer's orbits]
-Walter Hohmann was a civil engineer in Essen when he published this transfer, in 1925, in a book about how the other planets might be reached. That was decades before anything had been launched into space. He worked it out with pencil and paper and the [[vis-viva-equation|vis-viva equation]].
+Walter Hohmann was a civil engineer in Essen when he published this transfer, in 1925, in a book about how the other planets might be reached. That was three decades before anything had been put into orbit. He worked it out with pencil and paper and the [[vis-viva-equation|vis-viva equation]].
 :::
 
 ```problem
@@ -444,7 +444,7 @@ $$\Delta v_\text{bi-elliptic} \;\longrightarrow\; (\sqrt2 - 1)(v_1 + v_2)$$
 
 That's a little more than escaping, by $(\sqrt2 - 1)\,v_2$, which is small when the target is far out. Set it equal to the Hohmann total and solve numerically, and the two cross at $r_2/r_1 = 11.94$.
 
-So the exact results are these. The bi-elliptic transfer is cheaper for **any** intermediate radius once $r_2/r_1 > 15.58$, and for a large enough intermediate radius once $r_2/r_1 > 11.94$. The saving is a few percent, and it's paid for in time: the trip out to $r_b$ and back takes far longer, often many times the Hohmann time. For LEO to GEO, $r_2/r_1 \approx 6$, so there the Hohmann transfer is clearly the better one.
+So the exact results are these. The bi-elliptic transfer is cheaper for **any** $r_b$ beyond the target once $r_2/r_1 > 15.58$, and for a large enough $r_b$ once $r_2/r_1 > 11.94$. The saving is a few percent, and it's paid for in time: the trip out to $r_b$ and back takes far longer, often many times the Hohmann time. For LEO to GEO, $r_2/r_1 \approx 6$, so there the Hohmann transfer is clearly the better one.
 
 :::note
 Low-thrust engines can't make impulsive burns at all. An [ion engine](lesson:electric-propulsion) pushes so gently that the spacecraft spirals slowly outward, and the $\Delta v$ for a slow spiral between two circles is just the difference of their circular speeds: $7.67 - 3.07 = 4.6\,\text{km/s}$ from LEO to GEO, about 20% more than the Hohmann transfer. (That's the 4.6 km/s from the opening, turning up as the cost of the spiral.) But an electric engine's exhaust velocity is five to ten times higher, so it still uses far less propellant.
@@ -499,7 +499,7 @@ solution: |
 
 :::recap
 - A short burn is treated as an impulse: the velocity changes, the position doesn't, and the new conic follows from the [[vis-viva-equation|vis-viva equation]].
-- A prograde burn at one apsis raises the other, and a retrograde burn lowers it; the burn point stays on the orbit. Radial burns mainly turn the orbit and are inefficient.
+- A prograde burn at one apsis raises the other, and a retrograde burn lowers it; the burn point stays on the orbit. A radial burn raises one side, lowers the other and hardly changes the size; it's wasteful for nearly anything but small corrections.
 - The Hohmann transfer uses an ellipse with $a_t = (r_1 + r_2)/2$, two prograde burns found from the vis-viva equation, and a coast of half the ellipse. LEO (400 km) to GEO costs $2.40 + 1.46 \approx 3.85\,\text{km/s}$ and takes 5.3 hours.
 - Add up the $\Delta v$ of all the burns first, then pay for it once, with the rocket equation.
 - For $r_2/r_1 \gtrsim 12$–$16$ a three-burn bi-elliptic transfer is slightly cheaper but much slower.

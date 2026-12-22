@@ -192,7 +192,7 @@ answer: pct
 unit: "%"
 hints:
   - The bytes on the bus are the address twice, the register number and the data.
-  - The time on the bus is the number of clocks divided by the clock rate. Compare it with the loop period $1/f_{loop}$.
+  - The time on the bus is the number of clocks divided by the clock rate. Compare it with the loop period $1/f_{\text{loop}}$.
 solution: |
   Start by counting bytes. The address goes out twice, once to write the register number and once to read, and then there's the register number itself and the data: $2$ addresses $+ 1$ register $+ {{nb}}$ data $= 3 + {{nb}}$ bytes. Each costs 9 clocks, and START, repeated START and STOP add about 3 more:
 
@@ -207,7 +207,7 @@ solution: |
 
 ## What the pull-up costs
 
-The pull-up makes sharing safe, and we pay for it in speed. Pulling the line low is quick, because a transistor does it. But when a chip lets go, only the resistor $R$ is there to bring the line back up, and before the voltage can rise the resistor has to charge the capacitance of all the wires and pins hanging on the line, $C_{bus}$. That's the RC charge from [the lesson on capacitors and RC circuits](lesson:capacitors-rc), with [[rc-time-constant|time constant]] $RC$. Starting from 0 V, the line climbs toward the supply $V_{DD}$ as
+The pull-up makes sharing safe, and we pay for it in speed. Pulling the line low is quick, because a transistor does it. But when a chip lets go, only the resistor $R$ is there to bring the line back up, and before the voltage can rise the resistor has to charge the capacitance of all the wires and pins hanging on the line, $C_{\text{bus}}$. That's the RC charge from [the lesson on capacitors and RC circuits](lesson:capacitors-rc), with [[rc-time-constant|time constant]] $RC$. Starting from 0 V, the line climbs toward the supply $V_{DD}$ as
 
 $$V(t) = V_{DD}\left(1 - e^{-t/RC}\right)$$
 
@@ -238,12 +238,12 @@ The specification says how long the rise may take:
 | Standard | 100 kHz | $1{,}000\,\text{ns}$ |
 | Fast | 400 kHz | $300\,\text{ns}$ |
 
-We can't do much about $C_{bus}$ once the board is laid out, so the resistor is what we choose. Setting the rise time $0.85\,RC_{bus}$ equal to its limit gives the largest resistor that's fast enough, a ceiling on $R$.
+We can't do much about $C_{\text{bus}}$ once the board is laid out, so the resistor is what we choose. Setting the rise time $0.85\,RC_{\text{bus}}$ equal to its limit gives the largest resistor that's fast enough, a ceiling on $R$.
 
 Then why not make $R$ tiny and have a very fast bus? Because a pin that pulls the line low has to win against the pull-up. While the line is held low, current runs from the supply through the resistor and down through the pin's transistor to ground, and the smaller the resistor the more current that is. I²C pins are only specified to sink $3\,\text{mA}$ while keeping the line below $0.4\,\text{V}$. With the line held at $0.4\,\text{V}$, the pull-up has $V_{DD} - 0.4\,\text{V}$ across it, so by Ohm's law it carries $(V_{DD} - 0.4\,\text{V})/R$. Keeping that under $3\,\text{mA}$ puts a floor under $R$. The resistor has to sit between the floor and the ceiling:
 
 :::rule[Sizing an I²C pull-up]
-$$R_{min} = \frac{V_{DD} - 0.4\,\text{V}}{3\,\text{mA}}, \qquad R_{max} = \frac{t_{r,max}}{0.85\,C_{bus}}$$
+$$R_{\min} = \frac{V_{DD} - 0.4\,\text{V}}{3\,\text{mA}}, \qquad R_{\max} = \frac{t_{r,\max}}{0.85\,C_{\text{bus}}}$$
 
 A short bus on one board has perhaps 50–100 pF; every chip adds roughly 10 pF, and every 10 cm of wire adds more. The specification's limit is 400 pF. Many breakout boards already carry pull-ups (often 4.7 kΩ or 10 kΩ), and when several such boards share a bus their pull-ups are in parallel.
 :::
@@ -253,9 +253,9 @@ A 3.3 V bus with four sensors has about $150\,\text{pF}$ of capacitance. Which p
 
 ---
 
-Start with the ceiling, which comes from the rise time. At 400 kHz the line has $300\,\text{ns}$, so $R_{max} = 300\,\text{ns} / (0.847 \times 150\,\text{pF}) = 2.36\,\text{k}\Omega$.
+Start with the ceiling, which comes from the rise time. At 400 kHz the line has $300\,\text{ns}$, so $R_{\max} = 300\,\text{ns} / (0.847 \times 150\,\text{pF}) = 2.36\,\text{k}\Omega$.
 
-The floor comes from the sink current: $R_{min} = (3.3 - 0.4)\,\text{V} / 3\,\text{mA} = 967\,\Omega$.
+The floor comes from the sink current: $R_{\min} = (3.3 - 0.4)\,\text{V} / 3\,\text{mA} = 967\,\Omega$.
 
 So anything from about 1 kΩ to 2.2 kΩ works, and 4.7 kΩ is well above the ceiling. How bad is it? With 4.7 kΩ the rise time is $0.847 \times 4.7\,\text{k}\Omega \times 150\,\text{pF} = 597\,\text{ns}$, twice the limit. The bus may still work on the bench, since chips often do better than the specification promises. But it's out of specification, and it'll be the first thing to fail when the wires get longer or one more sensor joins the bus. At 100 kHz, where the line has $1{,}000\,\text{ns}$ to rise, 4.7 kΩ is comfortable.
 :::
@@ -275,7 +275,7 @@ hint: When a pin holds the line low, the whole supply minus 0.4 V sits across th
 solution: |
   With the line held at $0.4\,\text{V}$, the pull-up has $V_{DD} - 0.4\,\text{V}$ across it and carries $(V_{DD} - 0.4)/R$. The pin can't be asked to sink more than $3\,\text{mA}$, so the smallest resistor is the one that carries exactly that:
 
-  $$R_{min} = \frac{ {{vdd}} - 0.4}{0.003} = {{rmin:3}}\,\Omega$$
+  $$R_{\min} = \frac{ {{vdd}} - 0.4}{0.003} = {{rmin:3}}\,\Omega$$
 ```
 
 ```problem
@@ -298,7 +298,7 @@ hints:
 solution: |
   The line takes $t_r = RC\ln(7/3) = 0.8473\,RC$ to get from 30% to 70%. The largest resistor is the one that uses up the whole allowance, so set $t_r$ equal to the limit and solve for $R$:
 
-  $$R_{max} = \frac{ {{tr}}\,\text{ns} }{0.8473 \times {{cbus}}\,\text{pF} } = {{rmax:3}}\,\text{k}\Omega$$
+  $$R_{\max} = \frac{ {{tr}}\,\text{ns} }{0.8473 \times {{cbus}}\,\text{pF} } = {{rmax:3}}\,\text{k}\Omega$$
 
   Nanoseconds over picofarads come out in kilohms, since $10^{-9}/10^{-12} = 10^3$.
 ```
@@ -402,7 +402,7 @@ solution: |
 
 :::recap
 - A UART has no clock wire, so both ends must agree on the baud rate. 8N1 costs 10 bits per byte, so bytes/s = baud/10, and the two clocks must agree to within a few percent.
-- I²C uses two shared open-drain lines with pull-ups, 7-bit addresses, and an ACK after every byte. The rise time $\approx 0.85\,RC_{bus}$ limits the speed; the pull-up lies between $R_{min}$ (set by the sink current) and $R_{max}$ (set by the rise time).
+- I²C uses two shared open-drain lines with pull-ups, 7-bit addresses, and an ACK after every byte. The rise time $\approx 0.85\,RC_{\text{bus}}$ limits the speed; the pull-up lies between $R_{\min}$ (set by the sink current) and $R_{\max}$ (set by the rise time).
 - SPI uses a clock, MOSI, MISO and one chip select per device. Its actively driven lines and the absence of acknowledgments make it fast.
 - Differential pairs (RS-485, CAN) cancel noise and ground offsets that are common to both wires, and are used between boxes.
 :::

@@ -187,9 +187,9 @@ What does that waste cost? We can put a number on it with the definition of [[sp
 
 $$F = \dot m\,g_0\,I_{sp}$$
 
-The engine now has two streams. If a fraction $f$ of the total flow goes through the gas generator and leaves at $I_{gg}$, and the rest goes through the main chamber and leaves at $I_{main}$, the thrusts add up to $(1-f)\,\dot m\,g_0\,I_{main} + f\,\dot m\,g_0\,I_{gg}$. Divide by the total $\dot m\,g_0$ to get the $I_{sp}$ of the engine as a whole:
+The engine now has two streams. If a fraction $f$ of the total flow goes through the gas generator and leaves at $I_{gg}$, and the rest goes through the main chamber and leaves at $I_{\text{main}}$, the thrusts add up to $(1-f)\,\dot m\,g_0\,I_{\text{main}} + f\,\dot m\,g_0\,I_{gg}$. Divide by the total $\dot m\,g_0$ to get the $I_{sp}$ of the engine as a whole:
 
-$$I_{sp} = (1-f)\,I_{main} + f\,I_{gg}$$
+$$I_{sp} = (1-f)\,I_{\text{main}} + f\,I_{gg}$$
 
 It's an average of the two, weighted by flow. Try it with 4% of the flow dumped at 150 s and a main chamber that delivers 320 s. The engine gets $0.96 \times 320 + 0.04 \times 150 = 313\,\text{s}$, so the dumped gas has cost 7 s, about 2 percent. Those are only typical numbers. The real penalty is a few percent of $I_{sp}$.
 
@@ -215,7 +215,7 @@ hints:
 solution: |
   Each stream makes a thrust $\dot m\,I_{sp}\,g_0$ from its own share of the flow. Add the two thrusts and divide by the total weight flow, and the engine's $I_{sp}$ comes out as the average of the two, weighted by flow:
 
-  $$I_{sp} = (1-f)\,I_{main} + f\,I_{gg} = (1-{{f}})\times{{Imain}} + {{f}}\times{{Igg}} = {{Ieff:4}}\,\text{s}$$
+  $$I_{sp} = (1-f)\,I_{\text{main}} + f\,I_{gg} = (1-{{f}})\times{{Imain}} + {{f}}\times{{Igg}} = {{Ieff:4}}\,\text{s}$$
 
   The open cycle costs about ${{loss:2}}\,\text{s}$ compared with the main chamber alone, and that's roughly what the engine pays for being simple.
 ```
@@ -277,7 +277,7 @@ answer: mbat
 unit: kg
 hints:
   - Find the pump power first, from $P = \dot m\,\Delta p/(\rho\eta)$.
-  - The energy drawn from the battery is $P t/\eta_{motor}$. One kWh is $3.6\times10^6\,\text{J}$.
+  - The energy drawn from the battery is $P t/\eta_{\text{motor}}$. One kWh is $3.6\times10^6\,\text{J}$.
 solution: |
   We go from power to energy to mass. First the shaft power the pumps need, with $150\,\text{bar} = 1.5\times10^7\,\text{Pa}$:
 

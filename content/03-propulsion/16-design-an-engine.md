@@ -38,7 +38,7 @@ There's no single right answer here. Raptor, the BE-4 and every other methane en
 
 Nothing in this project is new physics. Every relation comes from [nozzle performance](lesson:nozzle-performance) or [combustion](lesson:combustion). What we haven't done yet is line them up so that each one feeds the next, and the drawing shows the order. I'll go through it box by box and say where each relation comes from, so you don't have to go back and look.
 
-::figure[The design chain. The first three boxes take your choices, and each passes its results to the next. The check at the end sends you around again if the nozzle would separate or wouldn't fit.]{src="figures/design-an-engine-chain.svg" alt="The design chain as four boxes connected left to right. 1, the gas: you choose the mixture ratio O/F, and it gives the chamber temperature, the molar mass, gamma and c-star. 2, the nozzle: you choose the expansion ratio, and with gamma it gives the ratio of exit pressure to chamber pressure and the thrust coefficient, in vacuum and at the ambient pressure. 3, performance and size: you choose the thrust and the chamber pressure, and with c-star and the thrust coefficient it gives the specific impulse, the throat area, the mass flow and the exit area. 4, the check: is the exit pressure at least 0.4 times the ambient pressure, and does the exit fit? If not, change the expansion ratio or the chamber pressure and go around again."}
+::figure[The design chain. You make your choices in the first two boxes, and the thrust you were asked for comes in at the third. The check at the end sends you around again if the nozzle would separate or wouldn't fit.]{src="figures/design-an-engine-chain.svg" alt="The design chain as four boxes connected left to right. 1, the gas: you choose the mixture ratio O/F, and it gives the chamber temperature, the molar mass, gamma and c-star. 2, the nozzle: you choose the expansion ratio and the chamber pressure, and with gamma they give the ratio of exit pressure to chamber pressure and the thrust coefficient, in vacuum and at the ambient pressure. 3, performance and size: the requirement comes in, which is the thrust, and with c-star, the thrust coefficient and the chamber pressure it gives the specific impulse, the throat area, the mass flow and the exit area. 4, the check: is the exit pressure at least 0.4 times the ambient pressure, and does the exit fit? If not, go back to the nozzle, change the expansion ratio or the chamber pressure, and go around again."}
 
 We start with the gas, in box 1. The propellants are settled, so the only thing left to choose about the combustion is the [[mixture-ratio]], the kilograms of oxygen that go in for each kilogram of methane. That one number fixes the chamber temperature $T_c$, the mean molar mass $\mathcal{M}$ of what comes out of the flame and, in our model, an effective $\gamma$. (It's a little below the gas's own $\gamma$, which is about 1.15 to 1.25 for hot exhaust, because it also counts the heat the products give back as they recombine in the nozzle.) Those three together set the [[characteristic-velocity]]:
 
@@ -46,15 +46,15 @@ $$c^* = \frac{\sqrt{R\,T_c}}{\Gamma}, \qquad R = \frac{8{,}314.5}{\mathcal{M}}\ 
 
 Remember what $c^*$ is for. It's defined by the flow a chamber pushes through its throat, $\dot m = p_c A_t/c^*$, so a chamber with a high $c^*$ holds its pressure on fewer kilograms a second. The gas comes into the formula in two places. One is $\sqrt{R\,T_c}$, which sets the speed of the molecules. The other is $\Gamma$, a function of $\gamma$ and nothing else, which comes from the choked flow at the throat. A hot gas of light molecules has a high $c^*$, and that's the whole argument of the combustion lesson packed into one symbol.
 
-Box 2 is the nozzle. Here the choice is the [[expansion-ratio]] $\varepsilon = A_e/A_t$, and with $\gamma$ it fixes two things: the exit pressure ratio $p_e/p_c$ and the vacuum [[thrust-coefficient]] $C_{F,vac}$. Both come out of the [area–Mach relation](lesson:nozzle-flow), which has to be solved numerically for the exit Mach number. The workbook below does that for you, and wherever a problem needs these two numbers I'll hand them to you.
+Box 2 is the nozzle. The first thing to choose here is the [[expansion-ratio]] $\varepsilon = A_e/A_t$, and with $\gamma$ it fixes two things: the exit pressure ratio $p_e/p_c$ and the vacuum [[thrust-coefficient]] $C_{F,\text{vac}}$. Both come out of the [area–Mach relation](lesson:nozzle-flow), which has to be solved numerically for the exit Mach number. The workbook below does that for you, and wherever a problem needs these two numbers I'll hand them to you.
 
 Those are figures for a nozzle firing into nothing. On the pad there's air, at a pressure $p_a$, and it pushes back on the exit with a force $p_a A_e$. How much does that take off the thrust coefficient? The coefficient is the thrust divided by $p_c A_t$, so we divide the lost force by the same thing, and get $p_a A_e/(p_c A_t) = \varepsilon\,p_a/p_c$. So
 
-$$C_F = C_{F,vac} - \varepsilon\,\frac{p_a}{p_c}$$
+$$C_F = C_{F,\text{vac}} - \varepsilon\,\frac{p_a}{p_c}$$
 
-Look at that penalty for a moment, because most of the project turns on it. It grows with the size of the bell and shrinks with the chamber pressure.
+That brings in the other choice you make in this box, the [[chamber-pressure]] $p_c$. Look at the penalty for a moment, because most of the project turns on it. It grows with the size of the bell and shrinks as the chamber pressure goes up.
 
-Box 3 turns all this into an engine. Now we bring in the thrust $F$ and the [[chamber-pressure]] $p_c$, and four things come out:
+Box 3 turns all this into an engine. The thrust $F$ that was asked for goes in, and four things come out:
 
 $$I_{sp} = \frac{c^*\,C_F}{g_0}, \qquad A_t = \frac{F}{C_F\,p_c}, \qquad \dot m = \frac{p_c A_t}{c^*}, \qquad A_e = \varepsilon A_t$$
 
@@ -63,13 +63,13 @@ There's less here than it looks. All four follow from the two definitions, $F = 
 Box 4 is the check, and it's what stops us from making the bell as big as we like. A nozzle that over-expands too far at sea level suffers [[flow-separation]]: the exhaust comes away from the wall inside the bell. A common rule of thumb, due to Summerfield, puts the onset at roughly $p_e \approx 0.25$ to $0.4\,p_a$. I'll take the cautious end and use $p_e \geq 0.4\,p_a$ as our design limit.
 
 :::think
-Look at box 3. Suppose we double $p_c$ but keep $F$, $\varepsilon$ and the propellants the same. What happens, roughly, to the throat area, the mass flow and the vacuum $I_{sp}$?
+Look at boxes 2 and 3. Suppose we double $p_c$ but keep $F$, $\varepsilon$ and the propellants the same. What happens, roughly, to the throat area, the mass flow and the vacuum $I_{sp}$?
 
 ---
 
 The throat is the easy one. $A_t = F/(C_F p_c)$, so doubling $p_c$ about halves the throat area, and the engine gets a good deal smaller for the same thrust.
 
-The vacuum $I_{sp}$ doesn't move. In our model $c^*$ hardly depends on pressure, and $C_{F,vac}$ depends only on $\varepsilon$ (and $\gamma$), so their product stays where it was. The mass flow is $\dot m = F/(I_{sp}\,g_0)$, so it doesn't move either if the thrust is quoted in vacuum, and it falls a little if the thrust is quoted at sea level.
+The vacuum $I_{sp}$ doesn't move. In our model $c^*$ hardly depends on pressure, and $C_{F,\text{vac}}$ depends only on $\varepsilon$ (and $\gamma$), so their product stays where it was. The mass flow is $\dot m = F/(I_{sp}\,g_0)$, so it doesn't move either if the thrust is quoted in vacuum, and it falls a little if the thrust is quoted at sea level.
 
 What does get better is the performance at sea level. The penalty $\varepsilon p_a/p_c$ halves. And $p_e$ doubles along with $p_c$, so the nozzle can carry a larger $\varepsilon$ before the flow separates. This is the main reason the designers of first-stage engines go after high chamber pressures.
 :::
@@ -79,7 +79,7 @@ What does get better is the performance at sea level. The penalty $\varepsilon p
 Before you touch the workbook I want to run the whole chain once on paper, so that you know what's behind every number it shows you.
 
 :::example[A 1 MN sea-level engine]
-Size a methane–oxygen engine for $1{,}000\,\text{kN}$ at sea level, with $p_c = 200\,\text{bar}$, O/F $= 3.6$ and $\varepsilon = 25$. At O/F 3.6 the model gives $T_c = 3{,}678\,\text{K}$, $\mathcal{M} = 22.4\,\text{g/mol}$ and $\gamma = 1.128$. For $\varepsilon = 25$ and this $\gamma$, the area–Mach relation gives $p_e/p_c = 4.91\times10^{-3}$ and $C_{F,vac} = 1.915$.
+Size a methane–oxygen engine for $1{,}000\,\text{kN}$ at sea level, with $p_c = 200\,\text{bar}$, O/F $= 3.6$ and $\varepsilon = 25$. At O/F 3.6 the model gives $T_c = 3{,}678\,\text{K}$, $\mathcal{M} = 22.4\,\text{g/mol}$ and $\gamma = 1.128$. For $\varepsilon = 25$ and this $\gamma$, the area–Mach relation gives $p_e/p_c = 4.91\times10^{-3}$ and $C_{F,\text{vac}} = 1.915$.
 
 ---
 
@@ -235,7 +235,7 @@ prompt: |
   A methane–oxygen engine with $c^* = {{cs}}\,\text{m/s}$ has a nozzle with $\varepsilon = {{eps}}$, whose vacuum thrust coefficient is ${{cfv}}$. It runs at $p_c = {{pc}}\,\text{bar}$. What is its sea-level [[sea-level-isp|specific impulse]]?
 answer: isps
 unit: s
-hint: $C_{F,SL} = C_{F,vac} - \varepsilon\,p_a/p_c$, with $p_a = 1.013\,\text{bar}$.
+hint: $C_{F,SL} = C_{F,\text{vac}} - \varepsilon\,p_a/p_c$, with $p_a = 1.013\,\text{bar}$.
 solution: |
   First find what the air takes off the thrust coefficient. The penalty is $\varepsilon\,p_a/p_c = {{eps}} \times 1.013/{{pc}} \approx {{pen:3}}$, so at sea level
 
@@ -358,7 +358,7 @@ Keep your chamber (the same $p_c$, O/F and throat) and raise $\varepsilon$ from 
 
 ---
 
-The vacuum $I_{sp}$ goes up by several percent. If your sea-level $\varepsilon$ was somewhere between 25 and 35, the gain is roughly 20 to 30 s. It comes from $C_{F,vac}$, which keeps growing with $\varepsilon$, though only slowly.
+The vacuum $I_{sp}$ goes up by several percent. If your sea-level $\varepsilon$ was somewhere between 25 and 35, the gain is roughly 20 to 30 s. It comes from $C_{F,\text{vac}}$, which keeps growing with $\varepsilon$, though only slowly.
 
 At sea level it's another story. $p_e$ is now a small fraction of an atmosphere, far below our $0.4\,p_a$, so the flow separates violently inside the bell, and the side loads that come with that can damage the nozzle. So vacuum engines are test-fired in vacuum chambers or with diffusers, or the nozzle extension is tested separately.
 :::
@@ -395,7 +395,7 @@ solution: |
 ```
 
 :::recap
-- The design chain: O/F → $T_c$, $\mathcal{M}$, $\gamma$ → $c^*$; $\varepsilon$ → $C_{F,vac}$, $p_e/p_c$; then $C_F = C_{F,vac} - \varepsilon p_a/p_c$ and $I_{sp} = c^* C_F/g_0$.
+- The design chain: O/F → $T_c$, $\mathcal{M}$, $\gamma$ → $c^*$; $\varepsilon$ → $C_{F,\text{vac}}$, $p_e/p_c$; then $C_F = C_{F,\text{vac}} - \varepsilon p_a/p_c$ and $I_{sp} = c^* C_F/g_0$.
 - Sizing from the thrust: $A_t = F/(C_F p_c)$, $\dot m = p_c A_t/c^*$, $A_e = \varepsilon A_t$, $D_e = D_t\sqrt{\varepsilon}$.
 - A high chamber pressure gives a smaller engine and better sea-level performance, and it's paid for in pump power and cooling.
 - The $\varepsilon$ of a sea-level nozzle is limited by separation ($p_e \gtrsim 0.4\,p_a$), and that of a vacuum nozzle by size and mass.

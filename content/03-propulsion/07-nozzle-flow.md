@@ -351,8 +351,8 @@ The [[area-ratio]] at the exit, $\varepsilon = A_e/A_t$, usually called the expa
 
 | $M$ | 1.5 | 2 | 2.5 | 3 | 3.5 | 4 | 4.5 | 5 |
 |---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| $A/A_t$, $\gamma$ = 1.4 | 1.18 | 1.69 | 2.64 | 4.23 | 6.79 | 10.7 | 16.6 | 25.0 |
-| $A/A_t$, $\gamma$ = 1.2 | 1.21 | 1.88 | 3.42 | 6.74 | 13.8 | 28.4 | 58.0 | 116 |
+| $A/A_t$, ${\gamma = 1.4}$ | 1.18 | 1.69 | 2.64 | 4.23 | 6.79 | 10.7 | 16.6 | 25.0 |
+| $A/A_t$, ${\gamma = 1.2}$ | 1.21 | 1.88 | 3.42 | 6.74 | 13.8 | 28.4 | 58.0 | 116 |
 
 You can check an entry by hand. For air at Mach 2 the bracket is $\tfrac{2}{2.4}(1 + 0.2 \times 4) = 1.5$ and the exponent is $2.4/0.8 = 3$, so $A/A_t = 1.5^3/2 = 1.69$.
 

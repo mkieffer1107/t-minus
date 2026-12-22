@@ -239,7 +239,7 @@ Two cases need a small change to the method.
 
 The first is complex roots. Take $1/(s^2 + 2s + 5)$, whose denominator has the roots $-1 \pm 2j$. You could split it into two complex fractions and put them back together at the end, but it's less work to leave the quadratic whole and make it look like the damped-sine row of the table, $\omega/\big((s+a)^2 + \omega^2\big)$. Complete the square, $s^2 + 2s + 5 = (s+1)^2 + 4$, so $a = 1$ and $\omega = 2$. The table wants an $\omega$ on top, so multiply and divide by 2:
 
-$$\begin{aligned} \frac{1}{s^2 + 2s + 5} &= \frac{1}{(s+1)^2 + 2^2} \\ &= \frac12\cdot\frac{2}{(s+1)^2 + 2^2} \\ &\Longrightarrow\quad \tfrac12\,e^{-t}\sin 2t \end{aligned}$$
+$$\begin{aligned} \frac{1}{s^2 + 2s + 5} &= \frac{1}{(s+1)^2 + 2^2} \\[10pt] &= \frac12\cdot\frac{2}{(s+1)^2 + 2^2} \\[10pt] &\Longrightarrow\quad \tfrac12\,e^{-t}\sin 2t \end{aligned}$$
 
 The second is repeated roots. A factor $(s+a)^2$ needs two terms in the split, $\dfrac{A}{s+a} + \dfrac{B}{(s+a)^2}$, and by the fourth row of the table the second one transforms back to $B\,t\,e^{-at}$. This is the critically damped case, and it's the same $t\,e^{-at}$ that had to be brought in by hand in [the second-order lesson](lesson:second-order-odes).
 
@@ -348,11 +348,11 @@ hints:
 solution: |
   Transform first. The servo starts at rest at zero, so both initial conditions are zero and each derivative is just a factor of $s$. The input is a unit step, $1/s$. Then divide by the quadratic, which factors as $(s + {{p1}})(s + {{p2}})$:
 
-  $$\begin{aligned} (s^2 + {{c}}s + {{k}})\,X &= \frac{ {{k}} }{s} \\ \Longrightarrow\quad X(s) &= \frac{ {{k}} }{s\,(s + {{p1}})(s + {{p2}})} \end{aligned}$$
+  $$\begin{aligned} (s^2 + {{c}}s + {{k}})\,X &= \frac{ {{k}} }{s} \\[8pt] \Longrightarrow\quad X(s) &= \frac{ {{k}} }{s\,(s + {{p1}})(s + {{p2}})} \end{aligned}$$
 
   Three factors underneath mean three partial fractions, $X = \dfrac{A}{s} + \dfrac{B}{s + {{p1}}} + \dfrac{C}{s + {{p2}}}$. Use the cover-up method on each, covering one factor and putting its root into the other two:
 
-  $$\begin{aligned} A &= \frac{ {{k}} }{({{p1}})({{p2}})} = 1 \\ B &= \frac{ {{k}} }{(-{{p1}})(-{{p1}} + {{p2}})} = {{B}} \\ C &= \frac{ {{k}} }{(-{{p2}})(-{{p2}} + {{p1}})} = {{C}} \end{aligned}$$
+  $$\begin{aligned} A &= \frac{ {{k}} }{({{p1}})({{p2}})} = 1 \\[10pt] B &= \frac{ {{k}} }{(-{{p1}})(-{{p1}} + {{p2}})} = {{B}} \\[10pt] C &= \frac{ {{k}} }{(-{{p2}})(-{{p2}} + {{p1}})} = {{C}} \end{aligned}$$
 
   Each piece is in the table, so back in time
 

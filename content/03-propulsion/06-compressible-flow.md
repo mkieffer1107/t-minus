@@ -131,7 +131,7 @@ The constant $h_0$ is the enthalpy the gas would have if you brought it to rest 
 
 Write $h = c_pT$ and $h_0 = c_pT_0$, and the energy equation becomes a statement about temperatures, $c_pT + v^2/2 = c_pT_0$. $T$ is what a thermometer riding along with the gas would read, the static temperature, and $T_0$ is what the gas would come to if you stopped it.
 
-Before doing any algebra, can we guess how the two are related? $T_0$ is bigger than $T$ by $v^2/2c_p$, which is the kinetic energy written as a temperature. And we just said that kinetic energy compared with thermal energy is, apart from constants, $M^2$. So I'd expect $T_0/T - 1$ to be some constant times $M^2$, and all the algebra has to do is find the constant.
+Before doing any algebra, can we guess how the two are related? $T_0$ is bigger than $T$ by $v^2/(2c_p)$, which is the kinetic energy written as a temperature. And we just said that kinetic energy compared with thermal energy is, apart from constants, $M^2$. So I'd expect $T_0/T - 1$ to be some constant times $M^2$, and all the algebra has to do is find the constant.
 
 :::think
 For an ideal gas with constant specific heat, $h = c_p T$ and $c_p = \gamma R/(\gamma - 1)$. Use these and the definition of the Mach number to write $T_0/T$ in terms of $M$ and $\gamma$ alone.
@@ -239,11 +239,11 @@ For an isentropic change we already know how pressure and density follow tempera
 $$\frac{T_0}{T} = 1 + \frac{\gamma-1}{2}M^2, \quad \frac{p_0}{p} = \left(1 + \frac{\gamma-1}{2}M^2\right)^{\frac{\gamma}{\gamma-1}}, \quad \frac{\rho_0}{\rho} = \left(1 + \frac{\gamma-1}{2}M^2\right)^{\frac{1}{\gamma-1}}$$
 :::
 
-$p_0$ is the [[stagnation-pressure]], the pressure the gas would reach if it were brought to rest isentropically. That last word is where it differs from $T_0$. Stop the gas roughly, with friction or through a shock, and you still get all of $T_0$ back, but less of the pressure. So $p_0$ falls wherever there's friction or a shock, and the drop in $p_0$ measures how much of the gas's energy has been wasted.
+$p_0$ is the [[stagnation-pressure]], the pressure the gas would reach if it were brought to rest isentropically. That last word is where it differs from $T_0$. Stop the gas roughly, with friction or through a shock, and you still get all of $T_0$ back, but less of the pressure. So $p_0$ falls wherever there's friction or a shock, and the drop in $p_0$ measures how much of the gas's ability to do work has been wasted.
 
 Here are the ratios at a few Mach numbers, for air and for a combustion gas with $\gamma = 1.2$:
 
-| $M$ | $T_0/T$ ($\gamma$ = 1.4) | $p_0/p$ (1.4) | $T_0/T$ ($\gamma$ = 1.2) | $p_0/p$ (1.2) |
+| $M$ | $T_0/T$ (${\gamma = 1.4}$) | $p_0/p$ (${\gamma = 1.4}$) | $T_0/T$ (${\gamma = 1.2}$) | $p_0/p$ (${\gamma = 1.2}$) |
 |:--:|:--:|:--:|:--:|:--:|
 | 0.3 | 1.018 | 1.064 | 1.009 | 1.055 |
 | 1 | 1.200 | 1.893 | 1.100 | 1.772 |
@@ -251,7 +251,7 @@ Here are the ratios at a few Mach numbers, for air and for a combustion gas with
 | 3 | 2.800 | 36.7 | 1.900 | 47.0 |
 | 4 | 4.200 | 152 | 2.600 | 309 |
 
-Two things stand out. Along any row the temperature changes least and the pressure most, because the pressure ratio is the temperature ratio raised to $\gamma/(\gamma-1)$, and that power is big: 3.5 for air and 6 for $\gamma = 1.2$. And at high Mach numbers, the lower $\gamma$ is, the further the pressure has to fall to reach a given Mach number: by Mach 4, twice as far for the combustion gas as for air.
+Two things stand out. Along any row the pressure changes much more than the temperature, because the pressure ratio is the temperature ratio raised to $\gamma/(\gamma-1)$, and that power is big: 3.5 for air and 6 for $\gamma = 1.2$. And at high Mach numbers, the lower $\gamma$ is, the further the pressure has to fall to reach a given Mach number: by Mach 4, twice as far for the combustion gas as for air.
 
 What does this have to do with a rocket? In the combustion chamber the gas drifts toward the nozzle slowly compared with its speed of sound, and at a small Mach number the static and stagnation values hardly differ. So, to a good approximation, the chamber pressure and temperature *are* the stagnation values, $p_0 \approx p_c$ and $T_0 \approx T_c$. Every nozzle calculation starts from those two numbers, and every state downstream follows from the Mach number there.
 

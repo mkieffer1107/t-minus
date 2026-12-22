@@ -117,7 +117,7 @@
   aka: [S]
   kind: term
   short: |
-    The second moment of area divided by the distance to the outermost fiber, $S = I/y_{max}$. The peak bending stress is the bending moment divided by it, $\sigma_{max} = M/S$.
+    The second moment of area divided by the distance to the outermost fiber, $S = I/y_{\max}$. The peak bending stress is the bending moment divided by it, $\sigma_{\max} = M/S$.
   see: [second-moment-of-area, bending-stress]
 - id: hoop-stress
   term: hoop stress
@@ -158,7 +158,7 @@
   term: burst pressure
   kind: term
   short: |
-    The internal pressure at which a vessel wall reaches its ultimate strength and fails. For a thin cylinder, $p_{burst} = \sigma_u t/r$.
+    The internal pressure at which a vessel wall reaches its ultimate strength and fails. For a thin cylinder, $p_{\text{burst}} = \sigma_u t/r$.
   see: [meop, proof-test, hoop-stress]
 - id: proof-test
   term: proof test

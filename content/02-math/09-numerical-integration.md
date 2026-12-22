@@ -493,7 +493,7 @@ solution: |
 
   Then take the one real step, along the weighted average:
 
-  $$\begin{aligned} x_1 &= {{x0}} + {{dt}} \times \frac{k_1 + 2k_2 + 2k_3 + k_4}{6} \\ &= {{x0}} + {{dt}} \times \frac{ {{sum}} }{6} = {{x1}} \end{aligned}$$
+  $$\begin{aligned} x_1 &= {{x0}} + {{dt}} \times \frac{k_1 + 2k_2 + 2k_3 + k_4}{6} \\[8pt] &= {{x0}} + {{dt}} \times \frac{ {{sum}} }{6} = {{x1}} \end{aligned}$$
 
   The exact value is ${{x0}}\,e^{-{{a}} \times {{dt}}} = {{exact:4}}$, and a single Euler step would have given ${{eul}}$. Even on a step this coarse, RK4 comes close.
 ```

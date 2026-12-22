@@ -28,7 +28,7 @@ The missing kilometers per second don't all go to one place. Gravity takes some 
 
 The rocket in the lab is a two-stage vehicle modeled on the Falcon 9, with the course's reference figures for its masses and engines. I've kept the physics as small as I could while still getting the losses right. The rocket is a point mass moving in a vertical plane, over a round Earth that doesn't rotate. The air is the standard atmosphere of [the atmosphere lesson](lesson:atmosphere), and the drag coefficient rises through Mach 1 and falls again, as a real one does.
 
-The engines feel the air too. The first stage's thrust is its vacuum thrust less the [[pressure-thrust]] deficit, $F = F_{vac} - p\,A_e$, where $p$ is the air pressure outside and $A_e$ is the nozzle's exit area. So the thrust grows as the rocket climbs out of the atmosphere, as we saw for a single Merlin (845 kN to 914 kN) in [the thrust lesson](lesson:thrust). For the nine engines together it goes from 7.6 MN on the pad to 8.2 MN in vacuum.
+The engines feel the air too. The first stage's thrust is its vacuum thrust less the [[pressure-thrust]] deficit, $F = F_{\text{vac}} - p\,A_e$, where $p$ is the air pressure outside and $A_e$ is the nozzle's exit area. So the thrust grows as the rocket climbs out of the atmosphere, as we saw for a single Merlin (845 kN to 914 kN) in [the thrust lesson](lesson:thrust). For the nine engines together it goes from 7.6 MN on the pad to 8.2 MN in vacuum.
 
 You don't fly the rocket by hand. What you do is design a steering program, a handful of numbers that say where the rocket points and when, and the whole flight is recomputed every time you change one of them. These are the controls:
 
@@ -49,15 +49,15 @@ The lab keeps a ledger of the $\Delta v$, and the ledger isn't an estimate. It's
 
 Start from how the speed changes along the flight path, which we worked out in [the ascent lesson](lesson:ascent-trajectories). There the thrust always pointed along the velocity. Here the second stage steers, so I've let the thrust point off the velocity by an angle $\alpha$:
 
-$$\dot v = \frac{F}{m}\cos\alpha - \frac{D}{m} - g\sin\gamma, \qquad F = F_{vac} - p\,A_e,$$
+$$\dot v = \frac{F}{m}\cos\alpha - \frac{D}{m} - g\sin\gamma, \qquad F = F_{\text{vac}} - p\,A_e,$$
 
 where $D$ is the drag and $\gamma$ is the [[flight-path-angle]]. Only the part of the thrust that lies along the velocity adds speed, and that part is $F\cos\alpha$.
 
-Now we'd like to compare what the engine actually gives with the best it could possibly give, which is its full vacuum thrust pointed straight ahead. So let's write the useful thrust as that ideal amount less whatever is lost. Pointing off the velocity loses a piece: $F\cos\alpha = F - F(1-\cos\alpha)$. And the air pressing on the nozzle has already lost a piece, because $F = F_{vac} - pA_e$. Replace the first $F$ on the right of $F - F(1-\cos\alpha)$ with $F_{vac} - pA_e$ and divide by the mass, and we get $\tfrac{F}{m}\cos\alpha = \tfrac{F_{vac}}{m} - \tfrac{pA_e}{m} - \tfrac{F}{m}(1-\cos\alpha)$. The equation for the speed is then one gain and four losses:
+Now we'd like to compare what the engine actually gives with the best it could possibly give, which is its full vacuum thrust pointed straight ahead. So let's write the useful thrust as that ideal amount less whatever is lost. Pointing off the velocity loses a piece: $F\cos\alpha = F - F(1-\cos\alpha)$. And the air pressing on the nozzle has already lost a piece, because $F = F_{\text{vac}} - pA_e$. Replace the first $F$ on the right of $F - F(1-\cos\alpha)$ with $F_{\text{vac}} - pA_e$ and divide by the mass, and we get $\tfrac{F}{m}\cos\alpha = \tfrac{F_{\text{vac}}}{m} - \tfrac{pA_e}{m} - \tfrac{F}{m}(1-\cos\alpha)$. The equation for the speed is then one gain and four losses:
 
-$$\dot v = \frac{F_{vac}}{m} - \frac{pA_e}{m} - \frac{F}{m}(1-\cos\alpha) - \frac{D}{m} - g\sin\gamma$$
+$$\dot v = \frac{F_{\text{vac}}}{m} - \frac{pA_e}{m} - \frac{F}{m}(1-\cos\alpha) - \frac{D}{m} - g\sin\gamma$$
 
-Integrate this over the flight, one term at a time. The first term is the interesting one. The vacuum thrust is the propellant flow times the vacuum exhaust velocity $v_e$, and the propellant flow is the rate at which the rocket's mass goes down, $-dm/dt$. So $\tfrac{F_{vac}}{m}\,dt = -v_e\,\tfrac{dm}{m}$, and integrating that from the starting mass $m_0$ to the final mass $m_f$ gives exactly the $v_e \ln(m_0/m_f)$ of [the rocket equation](lesson:rocket-equation). The steering never came into it. However you fly, the engines supply what the rocket equation says, stage by stage.
+Integrate this over the flight, one term at a time. The first term is the interesting one. The vacuum thrust is the propellant flow times the vacuum exhaust velocity $v_e$, and the propellant flow is the rate at which the rocket's mass goes down, $-dm/dt$. So $\tfrac{F_{\text{vac}}}{m}\,dt = -v_e\,\tfrac{dm}{m}$, and integrating that from the starting mass $m_0$ to the final mass $m_f$ gives exactly the $v_e \ln(m_0/m_f)$ of [the rocket equation](lesson:rocket-equation). The steering never came into it. However you fly, the engines supply what the rocket equation says, stage by stage.
 
 Each of the other four terms integrates to a speed that the rocket never receives. The lab's rocket starts from rest, so the left side integrates to the final speed $v_f$, and we have
 
@@ -213,7 +213,7 @@ hints:
 solution: |
   The gravity loss is $\int g\sin\gamma\,dt$, and with average values for $g$ and $\gamma$ that's just $g\,t\sin\bar\gamma$. Gravity at this altitude is a bit weaker than on the ground, so work it out first: $g = \dfrac{\mu}{(R+h)^2} = \dfrac{3.986\times10^{14}}{(6.371\times10^6 + {{h}}\times10^3)^2} = {{g:4}}\,\text{m/s}^2$. Then
 
-  $$\Delta v_{grav} \approx g\,t \sin\bar\gamma = {{g:4}} \times {{t}} \times \sin {{gam}}° = {{loss:3}}\,\text{m/s}$$
+  $$\Delta v_{\text{grav}} \approx g\,t \sin\bar\gamma = {{g:4}} \times {{t}} \times \sin {{gam}}° = {{loss:3}}\,\text{m/s}$$
 
   Compare that with the first stage's loss of roughly 1 km/s. The upper stage burns about twice as long or more, but it's flying nearly level, so it pays far less. This is why a good ascent does most of its climbing early, while the speed is still low.
 ```

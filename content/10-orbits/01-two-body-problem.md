@@ -422,11 +422,11 @@ answer: Tmin
 unit: min
 hints:
   - On a circle $v = \sqrt{\mu/r}$ and the velocity is entirely perpendicular to the radius, so $h = rv$.
-  - In one period the radius vector sweeps the whole disc, of area $\pi r^2$, at the rate $h/2$.
+  - In one period the radius vector sweeps the whole disk, of area $\pi r^2$, at the rate $h/2$.
 solution: |
   Start with the speed and the angular momentum. The radius is $r = {{R}} + {{z}} = {{r}}\,\text{km}$, the circular orbit speed from gravitation is $v = \sqrt{ {{mu}}/{{r}} } = {{v:5}}\,\text{km/s}$, and since the velocity on a circle is all horizontal, $h = rv = {{h:5}}\,\text{km}^2/\text{s}$.
 
-  The radius vector sweeps area at $h/2 = {{rate:5}}\,\text{km}^2/\text{s}$. In one revolution it sweeps the whole disc, so the period is the disc's area divided by that rate:
+  The radius vector sweeps area at $h/2 = {{rate:5}}\,\text{km}^2/\text{s}$. In one revolution it sweeps the whole disk, so the period is the disk's area divided by that rate:
 
   $$T = \frac{\pi r^2}{h/2} = \frac{\pi \times {{r}}^2}{ {{rate:5}} } \approx {{T:4}}\,\text{s} = {{Tmin:3}}\,\text{min}$$
 

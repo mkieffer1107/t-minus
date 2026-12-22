@@ -48,7 +48,7 @@ One circuit does for the whole lab, and it's short enough to say in a line: **D9
 3. Put the 10 kΩ resistor from **b10** to **b20**. It doesn't matter which way around it goes.
 4. Put the capacitor's **+** leg (the longer one) in **c20** and its **−** leg (the side with the stripe) in the top **−** rail. A ceramic capacitor has no polarity, so it can go in either way.
 5. Run a jumper from **d20** to pin **A0**.
-6. For step 2 only, run a jumper from **c10** to pin **A1**, so that A1 reads D9 itself.
+6. For step 2 of the lab only, run a jumper from **c10** to pin **A1**, so that A1 reads D9 itself.
 
 D9 swings between 0 V and the board's 5 V and there's no other source anywhere, so nothing in this circuit ever sees more than 5 V.
 
@@ -62,14 +62,14 @@ D9 swings between 0 V and the board's 5 V and there's no other source anywhere, 
 The sketch below drives D9 and samples A0 and A1. I should be straight about it: it's **illustrative Arduino C++** and it hasn't been run on hardware, so read it through before you upload it and check the pins against your board. On a 3.3 V board set `VREF` to 3.3. If your board's `analogRead` returns 12-bit numbers, change `1023.0` to `4095.0`. (Most boards return 10 bits unless you tell them otherwise, even the ones with a finer ADC.) To use it, set `MODE` at the top, upload, and open the Serial Monitor or the Serial Plotter at 115200 baud.
 
 ```cpp
-// RC transients & filters: illustrative Arduino C++ for an Uno/Nano-class 5 V board.
-const byte  DRIVE = 9;     // D9 drives the network through R (D9 can also do PWM)
+// RC transients & filters: illustrative Arduino C++ for a 5 V Uno or Nano.
+const byte  DRIVE = 9;     // D9 drives the network through R (D9 can do PWM)
 const byte  VOUT  = A0;    // A0 reads the capacitor: the filter output
 const byte  VIN   = A1;    // A1 reads D9 itself: the filter input (mode 2)
-const float VREF  = 5.0;   // measure your board's 5V pin with the meter and type it in
+const float VREF  = 5.0;   // your board's 5V pin: measure it and type it in
 
 const int   MODE = 1;      // 1 = step response, 2 = gain at FREQ, 3 = PWM ripple
-const float FREQ = 16.0;   // mode 2 drive frequency in Hz (keep it at or below 100)
+const float FREQ = 16.0;   // mode 2 drive frequency in Hz (at most 100)
 const int   DUTY = 128;    // mode 3 PWM setting, 0-255 (128 is about 50%)
 
 const int N = 20;          // mode 2: samples per period
@@ -80,11 +80,15 @@ float volts(byte pin) { return analogRead(pin) * VREF / 1023.0; }
 void setup() {
   pinMode(DRIVE, OUTPUT);
   Serial.begin(115200);
-  for (int p = 0; p < N; p++) { cs[p] = cos(2 * PI * p / N); sn[p] = sin(2 * PI * p / N); }
+  for (int p = 0; p < N; p++) {
+    cs[p] = cos(2 * PI * p / N);
+    sn[p] = sin(2 * PI * p / N);
+  }
   if (MODE == 3) analogWrite(DRIVE, DUTY);
 }
 
-void stepResponse() {        // 5 s high, 5 s low; print V_C, and the 63% time after each rise
+// 5 s high, 5 s low; prints V_C, and the 63% time after each rise.
+void stepResponse() {
   static unsigned long edge = 0;
   static bool high = false, found = true;
   static float vfinal = VREF;
@@ -96,14 +100,20 @@ void stepResponse() {        // 5 s high, 5 s low; print V_C, and the 63% time a
     digitalWrite(DRIVE, high ? HIGH : LOW);
   }
   float v = volts(VOUT);
-  // "tau_ms=" and not "tau_ms:", so that the Serial Plotter doesn't draw this number too
-  if (!found && v >= 0.632 * vfinal) { found = true; Serial.print("tau_ms="); Serial.println(now - edge); }
-  // Arduino IDE 2's plotter shows only the last 50 points. Printing every 20th reading makes that 10 s.
+  // "tau_ms=" and not "tau_ms:", so that the Serial Plotter
+  // doesn't draw this number too.
+  if (!found && v >= 0.632 * vfinal) {
+    found = true;
+    Serial.print("tau_ms="); Serial.println(now - edge);
+  }
+  // Arduino IDE 2's plotter shows only the last 50 points.
+  // Printing every 20th reading makes that 10 s.
   if (++count == 20) { count = 0; Serial.print("V_C:"); Serial.println(v, 3); }
   delay(10);
 }
 
-void gainAtFreq() {          // square wave at FREQ; one-bin Fourier transform of input and output
+// Square wave at FREQ; one-bin Fourier transform of input and output.
+void gainAtFreq() {
   const unsigned long dt = 1e6 / (FREQ * N);   // microseconds per sample
   float ic = 0, is = 0, oc = 0, os = 0;
   unsigned long next = micros();
@@ -113,18 +123,21 @@ void gainAtFreq() {          // square wave at FREQ; one-bin Fourier transform o
     int p = k % N;
     digitalWrite(DRIVE, p < N / 2 ? HIGH : LOW);
     float vi = volts(VIN), vo = volts(VOUT);
-    if (k >= 10 * N) {                         // skip the first 10 periods while it settles
+    if (k >= 10 * N) {                         // let it settle for 10 periods
       ic += vi * cs[p]; is += vi * sn[p];
       oc += vo * cs[p]; os += vo * sn[p];
     }
   }
   float h = sqrt(oc * oc + os * os) / sqrt(ic * ic + is * is);
-  Serial.print("f = "); Serial.print(FREQ); Serial.print(" Hz   |H| = "); Serial.print(h, 3);
-  Serial.print("   gain = "); Serial.print(20 * log10(h), 1); Serial.println(" dB");
+  Serial.print("f = "); Serial.print(FREQ);
+  Serial.print(" Hz   |H| = "); Serial.print(h, 3);
+  Serial.print("   gain = "); Serial.print(20 * log10(h), 1);
+  Serial.println(" dB");
   delay(500);
 }
 
-void pwmRipple() {           // 2000 samples (about 0.2 s): mean and peak-to-peak of the output
+// 2000 samples (about 0.2 s): mean and peak-to-peak of the output.
+void pwmRipple() {
   float lo = 99, hi = -99, sum = 0;
   for (int k = 0; k < 2000; k++) {
     float v = volts(VOUT);
@@ -201,9 +214,9 @@ The sketch times the climb to 63.2% of the final level it *measured*, not to 63.
 
 Because the "5 V" of a USB-powered board is often anywhere from 4.7 to 5.0 V, and the pins swing to whatever the supply really is. The 63.2% point is a fraction of the actual step. Time the climb to a nominal 3.16 V and you're timing it to the wrong voltage.
 
-How wrong? Say the supply is 4.8 V. Then 3.16 V is 65.8% of the way up, which leaves 34.2% of the gap still to close, and getting there takes $\tau\ln(1/0.342) = 1.07\,\tau$. That's a 7% error that comes from bookkeeping alone, before any part has been off by anything.
+How wrong? Say the supply is 4.8 V, and you've measured that and typed it in as `VREF`, so the sketch reads true volts. Then 3.16 V is 65.8% of the way up, which leaves 34.2% of the gap still to close, and getting there takes $\tau\ln(1/0.342) = 1.07\,\tau$. That's a 7% error that comes from bookkeeping alone, before any part has been off by anything.
 
-A ratio of two things you measured is more trustworthy than an absolute number, and here it's better still. The ADC uses the same supply as its reference, so if the supply is low, every reading is scaled the same way, and the ratio doesn't notice.
+A ratio of two things you measured is more trustworthy than an absolute number, and here it's better still. The ADC uses the same supply as its reference, so if `VREF` isn't what the supply really is, every reading is off by the same factor, and the ratio doesn't notice.
 :::
 
 ## The corner frequency
@@ -249,7 +262,7 @@ Wait for $V_C$ to fall to near zero, unplug the USB cable, replace the 100 µF c
 
 Upload with `MODE = 2` and `FREQ = 5`, and read $|H|$ from the Serial Monitor. Then do it again for 10, 16, 20, 50 and 100 Hz. Each one means editing `FREQ`, uploading and reading the monitor, which is slow, but you only need six points. Expect $|H| \approx 0.95$ at 5 Hz, about 0.70 at 16 Hz and about 0.16 at 100 Hz. Once you have those, narrow in on the frequency where $|H| = 0.707$ (−3.0 dB).
 
-If you have a function generator and a scope, you can skip the uploads. Take the **A1** jumper out if it's in, because with the board unplugged the generator would push its current straight into that pin. Then unplug the jumper from pin **D9** and drive its free end from the generator, with the generator's ground and both probes' ground clips on the − rail. Set the generator to a sine that swings from 0 to 2 V (a 1 V amplitude on a 1 V offset, so nothing goes below 0 V), and compare the amplitudes at the two ends of the resistor on the scope's two channels. Put the jumper back in D9 afterward.
+If you have a function generator and a scope, you can skip the uploads. Take the jumpers out of pins **A0** and **A1** first, because with the board unplugged its supply is 0 V, and a pin should never be driven above its supply. Then unplug the jumper from pin **D9** and drive its free end from the generator, with the generator's ground and both probes' ground clips on the − rail. Set the generator to a sine that swings from 0 to 2 V (a 1 V amplitude on a 1 V offset, so nothing goes below 0 V), and compare the amplitudes at the two ends of the resistor on the scope's two channels. Put the jumpers back in D9 and A0 afterward.
 
 ::measure{id="fc-measured" label="Measured corner frequency (10 kΩ, 1 µF)" unit="Hz"}
 
@@ -272,7 +285,7 @@ The sketch can't get there because it takes 20 samples per period. At 1 kHz that
 Now the thing we came for. A PWM pin is only ever at 0 V or at 5 V. If it spends a fraction $D$ of each cycle high (that's the duty cycle), its average is $D \times 5\,\text{V}$. A low-pass filter whose corner is far below the PWM frequency passes that average, which is as slow as a signal gets, and removes most of the switching. Most of it, not all. What's left over is the [[pwm-ripple]], and we can estimate how big it is before we build anything.
 
 :::think
-Assume $RC$ is much longer than the PWM period $T$, so the output sits near its average $\bar v = DV$ and only moves a little to either side. The pin is high for a time $DT$ in each cycle. During that time, what current flows into the capacitor, and how far does its voltage rise?
+Assume $RC$ is much longer than the PWM period $T$, so the output sits near its average $\bar v = DV$ (with $V$ the pin's 5 V) and only moves a little to either side. The pin is high for a time $DT$ in each cycle. During that time, what current flows into the capacitor, and how far does its voltage rise?
 
 ---
 
@@ -286,10 +299,10 @@ And a capacitor that gains a charge $\Delta Q$ rises by $\Delta Q/C$ volts, beca
 
 $$\Delta V_{pp} \approx \frac{V\,D(1-D)\,T}{RC}$$
 
-during each on-time. During the off-time it has to fall by the same amount, or it wouldn't be steady, and we can check that it does. With the pin at 0 V the resistor has $\bar v$ across it, so a current $\bar v/R = VD/R$ flows out for a time $(1-D)T$. Multiply those and you get the same product.
+during each on-time (pp is short for peak-to-peak). During the off-time it has to fall by the same amount, or it wouldn't be steady, and we can check that it does. With the pin at 0 V the resistor has $\bar v$ across it, so a current $\bar v/R = VD/R$ flows out for a time $(1-D)T$. Multiply those and you get the same product.
 :::
 
-Look at what the formula says. The ripple is inversely proportional to $RC$, and also to the PWM frequency $f_{PWM} = 1/T$, so a bigger capacitor or faster switching both help. The factor $D(1-D)$ is there because a longer on-time charges for longer but with a smaller current, since the output is then sitting closer to $V$. The two effects pull against each other, and the ripple is largest at $D = 0.5$, where $D(1-D) = 0.25$.
+Look at what the formula says. The ripple is inversely proportional to $RC$, and also to the PWM frequency $f_{\text{PWM}} = 1/T$, so a bigger capacitor and faster switching both help. The factor $D(1-D)$ is there because a longer on-time charges for longer but with a smaller current, since the output is then sitting closer to $V$. The two effects pull against each other, and the ripple is largest at $D = 0.5$, where $D(1-D) = 0.25$.
 
 Try it on the parts we have. An Uno's pin 9 switches at 490 Hz, so $T = 2.04\,\text{ms}$, and 10 kΩ with 1 µF gives $RC = 10\,\text{ms}$. At 50% duty,
 
@@ -311,7 +324,7 @@ V1 is a 0 to 5 V square wave at 490 Hz and 50% duty, which is what an Arduino Un
 | 4.7 kΩ | 10 µF | 54 mV, which is close |
 | 10 kΩ | 10 µF | about 25 mV |
 
-Give the ripple readout a moment to settle after each change (the scope window is 10 ms), and once it's under 50 mV the step checks itself off.
+Give the ripple readout a moment to settle after each change (about ten seconds with the values in the last row), and once it's under 50 mV the step checks itself off.
 
 Now for the cost. Drag the duty slider from 50% to 25% and watch the output follow. It doesn't jump. With $\tau = 0.1\,\text{s}$ it takes about 0.23 s of simulated time, which is $\tau\ln 10$, to cover 90% of the change. The big $RC$ that flattened the ripple is the same $RC$ that makes the output slow to respond to a new command.
 
@@ -348,7 +361,7 @@ derived:
   dv: 1000 * 5 * D * (1 - D) * T / tau
 require: tau > 4 * T
 prompt: |
-  A 0 to 5 V PWM signal at ${{f}}\,\text{Hz}$ and ${{Dp}}\,\%$ duty drives an RC low-pass filter with $R = {{R}}\,\text{k}\Omega$ and $C = {{C}}\,\mu\text{F}$. Estimate the peak-to-peak ripple at the output, in millivolts.
+  A 0 to 5 V PWM signal at ${{f}}\,\text{Hz}$ and ${{Dp}}\%$ duty drives an RC low-pass filter with $R = {{R}}\,\text{k}\Omega$ and $C = {{C}}\,\mu\text{F}$. Estimate the peak-to-peak ripple at the output, in millivolts.
 answer: dv
 unit: mV
 tolerance: 0.03
@@ -356,7 +369,7 @@ hints:
   - The period is $T = 1/f$, and $RC$ in kΩ·µF comes out in milliseconds.
   - The ripple is $\Delta V_{pp} \approx V D(1-D) T/RC$.
 solution: |
-  We need the period and the time constant, both in the same units. The period is $T = 1/{{f}}\,\text{Hz} = {{T:4}}\,\text{ms}$, and kilohms times microfarads gives $RC = {{tau}}\,\text{ms}$. That's several periods long, so the estimate applies. Put them into the ripple formula with $V = 5\,\text{V}$:
+  We need the period and the time constant, both in the same units. The period is $T = 1/({{f}}\,\text{Hz}) = {{T:4}}\,\text{ms}$, and kilohms times microfarads gives $RC = {{tau}}\,\text{ms}$. That's several periods long, so the estimate applies. Put them into the ripple formula with $V = 5\,\text{V}$:
 
   $$\Delta V_{pp} \approx \frac{V D(1-D) T}{RC} = \frac{5 \times {{D}} \times (1 - {{D}}) \times {{T:4}}}{ {{tau}} }\,\text{V} \approx {{dv:3}}\,\text{mV}$$
 ```
@@ -394,7 +407,7 @@ solution: |
 
 ## Why the numbers disagree
 
-Your measured τ and $f_c$ won't have matched the predictions exactly. It's tempting to blame the measurement, but there's something to ask first: how well did we know $R$ and $C$ to begin with? The value printed on a part is a promise with a margin on it, the part's [[component-tolerance]].
+Your measured $\tau$ and $f_c$ won't have matched the predictions exactly. It's tempting to blame the measurement, but there's something to ask first: how well did we know $R$ and $C$ to begin with? The value printed on a part is a promise with a margin on it, the part's [[component-tolerance]].
 
 | Part | Typical tolerance |
 |:--|:--:|
@@ -408,13 +421,13 @@ Those are typical figures, and the part's markings or its datasheet give the rea
 Compare each measurement with its prediction, and decide whether the tolerances explain the difference.
 
 :::sim[Simulate it]
-Go back to the RC-charge simulator above, click C1 and set it to 82 µF, and then to 120 µF. Those are the standard values nearest to 100 µF ± 20%. Re-run the charge each time (flip S1 to ground and back) and time the climb to 3.16 V. It takes 0.82 s and 1.20 s. A capacitor straight out of the bag can land anywhere in that range without anything being wrong with it.
+Go back to the RC-charge simulator above, click C1 and set it to 82 µF, and then to 120 µF. Those are the standard values nearest to 100 µF ±20%. Re-run the charge each time (flip S1 to ground, give C1 time to empty, and flip it back) and time the climb to 3.16 V. It takes 0.82 s and 1.20 s. A capacitor straight out of the bag can land anywhere in that range without anything being wrong with it.
 :::
 
 :::bench[Check it]
 Unplug the board. Take the 10 kΩ resistor out of the circuit and measure it with the meter. If your meter has a capacitance range, measure the 100 µF and 1 µF capacitors too, but discharge them first, by holding the 10 kΩ resistor across their legs for about five seconds (that's $5\tau$ for the 100 µF one).
 
-Now work out τ and $f_c$ again from the values you measured, and compare them with what you saw. The agreement should be a good deal better. What's left comes from smaller things: the ADC's timing and quantization, the pin's own output resistance (tens of ohms, which is small next to 10 kΩ), and leakage in the electrolytic.
+Now work out $\tau$ and $f_c$ again from the values you measured, and compare them with what you saw. The agreement should be a good deal better. What's left comes from smaller things: the ADC's timing and quantization, the pin's own output resistance (tens of ohms, which is small next to 10 kΩ), and leakage in the electrolytic.
 
 ::measure{id="r-measured" label="Measured resistor" unit="kΩ"}
 
@@ -435,7 +448,7 @@ derived:
   tmax: tnom * (1 + tr / 100) * (1 + tc / 100)
   tmin: tnom * (1 - tr / 100) * (1 - tc / 100)
 prompt: |
-  An RC circuit is built from a ${{R}}\,\text{k}\Omega$ resistor with ±${{tr}}\,\%$ tolerance and a ${{C}}\,\mu\text{F}$ capacitor with ±${{tc}}\,\%$ tolerance. What is the largest time constant, in milliseconds, that parts within tolerance could give?
+  An RC circuit is built from a ${{R}}\,\text{k}\Omega$ resistor with ±${{tr}}\%$ tolerance and a ${{C}}\,\mu\text{F}$ capacitor with ±${{tc}}\%$ tolerance. What is the largest time constant, in milliseconds, that parts within tolerance could give?
 answer: tmax
 unit: ms
 tolerance: 0.01
@@ -443,7 +456,7 @@ hint: You get the largest $\tau$ when both parts are at the top of their bands.
 solution: |
   Start from the nominal value, $\tau = {{R}} \times {{C}} = {{tnom}}\,\text{ms}$. Since $\tau$ is the product $RC$, it's largest when the resistor and the capacitor are both as large as their tolerances allow:
 
-  $$\tau_{max} = {{tnom}} \times (1 + {{tr}}\,\%) \times (1 + {{tc}}\,\%) = {{tmax:4}}\,\text{ms}$$
+  $$\tau_{\max} = {{tnom}} \times (1 + {{tr}}\%) \times (1 + {{tc}}\%) = {{tmax:4}}\,\text{ms}$$
 
   The same argument with both parts at the bottom of their bands gives the smallest, ${{tmin:4}}\,\text{ms}$. Notice that for a product the percentage tolerances roughly add, and that it's the capacitor's that dominates.
 ```
@@ -459,14 +472,14 @@ rubric:
   - The capacitance must be about 1.14 s / 9.93 kΩ ≈ 115 µF, which is inside an electrolytic's typical ±20% band
   - Nothing is wrong; confirm by measuring the capacitor directly (capacitance meter) or by swapping in another capacitor
 solution: |
-  Nothing is wrong. Take the resistor first: it's 0.7% low, and a low resistor makes τ shorter, so it can't be behind a 14% increase. That leaves the capacitor. Since $\tau = RC$, it must be about $1.14\,\text{s} / 9.93\,\text{k}\Omega \approx 115\,\mu\text{F}$, which is 15% high and well inside the ±20% that's typical of electrolytics.
+  Nothing is wrong. Take the resistor first: it's 0.7% low, and a low resistor makes $\tau$ shorter, so it can't be behind a 14% increase. That leaves the capacitor. Since $\tau = RC$, it must be about $1.14\,\text{s} / 9.93\,\text{k}\Omega \approx 115\,\mu\text{F}$, which is 15% high and well inside the ±20% that's typical of electrolytics.
 
-  To confirm it, measure the capacitor on a meter's capacitance range, or swap in another 100 µF part and see whether τ changes. And if a circuit's timing has to be right to better than 20%, don't trust an electrolytic with it: use a film or C0G ceramic capacitor, or calibrate.
+  To confirm it, measure the capacitor on a meter's capacitance range, or swap in another 100 µF part and see whether $\tau$ changes. And if a circuit's timing has to be right to better than 20%, don't trust an electrolytic with it: use a film or C0G ceramic capacitor, or calibrate.
 ```
 
 :::recap
 - The time constant is the time to reach 63.2% of the *actual* step, so measure it against the final level you measured.
-- The corner frequency is where the output amplitude is 0.707 of the input. A linear filter passes each harmonic of a square wave by $|H|$ at that harmonic's frequency, which is why a square wave can stand in for a sine.
+- The corner frequency is where the output amplitude is 0.707 of the input. A linear filter multiplies each harmonic of a square wave by $|H|$ at that harmonic's frequency, which is why a square wave can stand in for a sine.
 - PWM through an RC low-pass filter gives the average, $DV$, plus a ripple of about $V D(1-D)T/RC$. Lower ripple means a slower response, unless you raise the PWM frequency or add a second stage.
 - A measurement that differs from its prediction by less than the parts' tolerances agrees with it. The electrolytic capacitor (±20%) usually dominates.
 :::

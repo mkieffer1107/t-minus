@@ -26,7 +26,7 @@ notes: "Board-agnostic (Arduino/ESP32/STM32/Teensy mentioned). ADC: LSB = V_ref 
   counts ↔ volts ↔ physical units. Widget: adc-sampler (bit depth, sample rate, aliasing)."
 ---
 
-The flight computer of a model rocket is usually a board smaller than a stick of gum, and it costs a few dollars. A thousand times a second it reads a gyro, works out which way the vehicle is pointing, decides how far to move a servo and moves it. In the time left over it logs data, keeps an eye on the battery and waits for the moment to fire a parachute charge. And it can't be late, not even once in a while, because a cycle that arrives late hands the attitude loop a delay it wasn't designed for.
+The flight computer of a model rocket can be a board smaller than a stick of gum that costs a few dollars. Hundreds of times a second it reads a gyro, works out which way the vehicle is pointing, decides how far to move a servo and moves it. In the time left over it logs data, keeps an eye on the battery and waits for the moment to fire a parachute charge. And it can't be late, not even once in a while, because a cycle that arrives late hands the attitude loop a delay it wasn't designed for.
 
 The chip that does all this is a [[microcontroller]]. You might guess it needs a fast processor for that, but its processor is modest. What suits it to the job is the hardware packed around the processor, which can measure a voltage, keep time and switch a pin without the program having to attend to any of it.
 
@@ -36,7 +36,7 @@ A microcontroller is the gates of the [last lesson](lesson:digital-logic), a gre
 
 | Block | What it does | On a flight computer |
 |---|---|---|
-| CPU core | runs instructions, typically 16–600 MHz | estimation, control law, state machine |
+| CPU core | runs instructions, typically 16–600 MHz | estimation, control law, [state machine](term:state-machine) |
 | Flash | holds the program (the [[firmware]]); kept without power | the flight software, sometimes logs |
 | RAM | working memory, lost at power-off; kilobytes to a megabyte | sensor buffers, filter state |
 | [[gpio]] | pins read or driven as logic levels | arming switch, LEDs, pyro MOSFET gates |
@@ -57,19 +57,19 @@ One warning about the [[gpio]] pins before we go on. A pin can source or sink on
 
 ## Turning volts into numbers
 
-A pressure sensor or a battery hands the chip a voltage, and the program can only work with whole numbers. The block that gets from one to the other is the [[analog-to-digital-converter]], and the first thing to ask about one is how fine an answer it can give.
+A pressure sensor or a battery hands the chip a voltage, and the program can only work with numbers. The block that gets from one to the other is the [[analog-to-digital-converter]], and the first thing to ask about one is how fine an answer it can give.
 
 It measures against a reference voltage $V_\text{ref}$, which is the largest input it's built to read. Let's start with the crudest converter there could be, one with a single bit. All it can tell us is which half of the range the input is in, 0 to $V_\text{ref}/2$ or $V_\text{ref}/2$ to $V_\text{ref}$. Give it a second bit and it can split each of those halves again, so two bits name one of four bands, each $V_\text{ref}/4$ wide. And so it goes on: every bit we add doubles the number of bands and halves their width. An $N$-bit converter divides the range into $2^N$ equal steps and reports which step the input falls in.
 
-One of those steps is called one LSB, for least significant bit, because it's what a change of 1 in the lowest bit of the code is worth in volts.
+One of those steps is called one LSB, for least significant bit, because it's what a change of 1 in the lowest bit of the reported number is worth in volts.
 
-So what number comes out? The code is how many whole steps fit below the input, which is the input divided by the step and rounded down. To go back the other way, the firmware multiplies the code by the step and gets a voltage. It doesn't get the voltage that went in, though. It gets the bottom of the step that voltage fell in, and whatever the input was, the answer can only ever be a multiple of the step.
+So what number comes out? It's called the code, and it's how many whole steps fit below the input, which is the input divided by the step and rounded down. To go back the other way, the firmware multiplies the code by the step and gets a voltage. It doesn't get the voltage that went in, though. It gets the bottom of the step that voltage fell in, and whatever the input was, the answer can only ever be a multiple of the step.
 
 :::key[ADC resolution]
 $$\text{LSB} = \frac{V_\text{ref}}{2^N}, \qquad \text{code} = \left\lfloor \frac{V_\text{in}}{\text{LSB}} \right\rfloor, \qquad V \approx \text{code} \times \text{LSB}$$
 :::
 
-Put numbers in. A 12-bit ADC with $V_\text{ref} = 3.3\,\text{V}$ has $2^{12} = 4{,}096$ steps, so one LSB is $3.3/4{,}096 = 0.806\,\text{mV}$.
+Put numbers in. A 12-bit ADC with $V_\text{ref} = 3.3\,\text{V}$ has $2^{12} = 4{,}096$ steps, so one LSB is $3.3\,\text{V}/4{,}096 = 0.806\,\text{mV}$.
 
 Rounding to a step is called [[quantization]], and it throws something away. The true voltage is somewhere inside the step and we no longer know where, so if we report the bottom of the step we can be wrong by up to one LSB, and if we report the middle we're wrong by at most ±½ LSB. When the signal is busy, moving across many steps from one reading to the next, this error behaves like a little added noise with an RMS value of $\text{LSB}/\sqrt{12}$, a bit under a third of a step. For our converter that's $0.806/\sqrt{12} = 0.23\,\text{mV}$.
 
@@ -116,7 +116,7 @@ solution: |
 
 ## Resolution isn't accuracy
 
-The LSB tells you how finely the converter divides its range, which is its resolution, and it's tempting to read that as how close the number is to the truth. It isn't. A microcontroller's ADC typically has offset and gain errors of a few LSB. A noisy supply adds more. And $V_\text{ref}$ is often just the 3.3 V supply rail itself, which is only good to a percent or so, and a percent of 3.3 V is forty steps of our 12-bit converter. The two cures are different, too. Averaging several readings beats down the noise, but it does nothing for an offset. To improve the accuracy you have to calibrate against a voltage you know.
+The LSB tells you how finely the converter divides its range, which is its resolution, and it's tempting to read that as how close the number is to the truth. It isn't. A microcontroller's ADC typically has offset and gain errors of a few LSB. A noisy supply adds more. And $V_\text{ref}$ is often just the 3.3 V supply rail itself, which is only good to a percent or so, and a percent of 3.3 V is forty steps of our 12-bit converter. Noise and an offset have different cures, too. Averaging several readings beats down the noise, but it does nothing for an offset. To improve the accuracy you have to calibrate against a voltage you know.
 
 :::example[What one count is worth on the thrust stand]
 In the [op-amp lesson](lesson:opamps) we sized the load-cell amplifier so that 490 N gives 3.0 V. Let's read it with a 12-bit ADC, $V_\text{ref} = 3.3\,\text{V}$. What force does one count stand for, and what code does a thrust of 200 N produce?
@@ -191,7 +191,7 @@ Here's a case. An engine vibrates at 180 Hz and we sample at 100 Hz. The nearest
 
 ::widget{name="adc-sampler"}
 
-Set **Bits** to 3 and the held output can only sit on levels 0.41 V apart. At 12 bits the levels are too close together to see, and the stairs that are left come from chopping up time: each value is held until the next sample. Then, with the sample rate at 40 Hz, raise **Signal frequency** past 20 Hz and watch the apparent frequency come back down: at 38 Hz the samples trace out a 2 Hz sine.
+Set **Bits** to 3 and the held output can only sit on levels 0.41 V apart. The figure reports the middle of each step, not the bottom, so it's never off by more than half an LSB. At 12 bits the levels are too close together to see, and the stairs that are left come from chopping up time: each value is held until the next sample. Then, with the sample rate at 40 Hz, raise **Signal frequency** past 20 Hz and watch the apparent frequency come back down: at 38 Hz the samples trace out a 2 Hz sine.
 
 ```problem
 id: alias-vibration
@@ -258,7 +258,7 @@ derived:
   steps: fclk * 1000 / fpwm
   bits: log2(steps)
 prompt: |
-  A timer is clocked at ${{fclk}}\,\text{MHz}$ with no prescaler and set up for ${{fpwm}}\,\text{kHz}$ PWM. How many distinct duty-cycle steps are there per period?
+  A 32-bit timer is clocked at ${{fclk}}\,\text{MHz}$ with no prescaler and set up for ${{fpwm}}\,\text{kHz}$ PWM. How many distinct duty-cycle steps are there per period?
 answer: steps
 tolerance: 0.01
 hint: One PWM period lasts $f_\text{clk}/f_\text{PWM}$ timer ticks.
@@ -272,7 +272,7 @@ solution: |
 
 ## Interrupts against polling
 
-Suppose something happens outside the chip. The IMU has a new reading ready, say, or a breakwire snaps at liftoff. How does the program find out?
+Suppose something happens outside the chip. The IMU has a new reading ready, say, or a breakwire (a thin wire between the rocket and the pad) snaps at liftoff. How does the program find out?
 
 The obvious way is to look. Every time around the main loop, the program checks a pin or a flag to see whether anything has changed. That's called *polling*, and it's simple and predictable. Its trouble is that the program only looks once per loop. If the event comes just after a look, it waits a whole loop period to be noticed, and if it's a pulse shorter than the loop period it can come and go between two looks and never be seen at all.
 
@@ -282,9 +282,10 @@ You pay for that speed with concurrency. The ISR can run between any two instruc
 
 ```cpp
 // Illustrative Arduino-style C++: an IMU data-ready pin triggers an interrupt.
-volatile bool imuReady = false;           // volatile: changed outside normal program flow
+const int IMU_INT_PIN = 2;              // on the Uno it has to be pin 2 or 3
+volatile bool imuReady = false;         // volatile: the ISR can change it
 
-void onImuReady() { imuReady = true; }    // ISR: keep it tiny, no Serial, no delay()
+void onImuReady() { imuReady = true; }  // the ISR: tiny, no Serial, no delay()
 
 void setup() {
   pinMode(IMU_INT_PIN, INPUT);
@@ -293,7 +294,7 @@ void setup() {
 ```
 
 :::rule[Interrupt hygiene]
-Do as little as you can in an ISR: set a flag, copy a value, or timestamp an event, and let the main loop do the real work. Mark the variables the two share as `volatile`, so the compiler knows they can change behind its back. And watch out for a shared value that's wider than the CPU can read in one operation, like a 32-bit count on an 8-bit AVR. The main program has to read it a byte at a time, and if the ISR fires partway through, the copy ends up with half of the old value and half of the new. Disable interrupts briefly while you copy it.
+Do as little as you can in an ISR: set a flag, copy a value, or timestamp an event, and let the main loop do the real work. Mark the variables the two share as `volatile`, so the compiler knows they can change behind its back. And watch out for a shared value that's wider than the CPU can read in one operation, like a 32-bit count on the Uno's 8-bit processor. The main program has to read it a byte at a time, and if the ISR fires partway through, the copy ends up with half of the old value and half of the new. Disable interrupts briefly while you copy it.
 :::
 
 ```problem
@@ -307,12 +308,12 @@ prompts:
     A flight computer polls the IMU's data-ready pin once per 500 Hz loop, and the IMU produces data at 1 kHz. What goes wrong, and what would you change? Answer in two or three sentences.
 rubric:
   - Polling responds at best once per loop period, too slow or too infrequent for the event
-  - A fix that catches every event in time, such as an interrupt on the pin's edge (it responds within microseconds), the sensor's FIFO or DMA for a stream of samples, or running the sensor at the loop rate with its filter set to match
+  - A fix that catches every event in time, such as an interrupt on the pin's edge (it responds within microseconds), hardware that collects a stream of samples by itself (a FIFO in the sensor, or DMA), or running the sensor at the loop rate with its filter set to match
   - If there's an ISR, it only records the timestamp, sets a flag or copies data, and the main loop does the processing
 solution: |
   For a breakwire that has to be timestamped to within 0.1 ms, a 200 Hz loop looks at the wire once every 5 ms, so the recorded time could be up to 5 ms late. That's fifty times worse than the 0.1 ms we need. An interrupt on the wire's edge runs within microseconds. The ISR should do nothing but read the hardware timer into a `volatile` variable and set a flag, and the main loop handles the rest.
 
-  For an IMU that produces data at 1 kHz, polled once per 500 Hz loop, the loop looks once every 2 ms and a new sample arrives every 1 ms, so half the samples are overwritten before anyone reads them. Either let a data-ready interrupt (or the chip's FIFO, or DMA) collect every sample, or run the IMU at the loop rate with its internal low-pass filter set to match.
+  For an IMU that produces data at 1 kHz, polled once per 500 Hz loop, the loop looks once every 2 ms and a new sample arrives every 1 ms, so half the samples are overwritten before anyone reads them. Either collect every sample, with a data-ready interrupt or with hardware that does it alone (many IMUs queue their samples in a buffer called a FIFO, and many microcontrollers have DMA, which copies data into memory without the CPU), or run the IMU at the loop rate with its internal low-pass filter set to match.
 ```
 
 ## The fixed-rate loop
@@ -330,8 +331,8 @@ void setup() {
 }
 
 void loop() {
-  while ((int32_t)(micros() - next) < 0) { }   // wait for the tick (wrap-safe comparison)
-  next += PERIOD_US;                           // schedule from the ideal time, so errors do not accumulate
+  while ((int32_t)(micros() - next) < 0) { }   // wait for the tick (wrap-safe)
+  next += PERIOD_US;                           // from the ideal time: no drift
   readImu();                                   // sense
   updateEstimateAndControl(PERIOD_US * 1e-6f); // compute
   writeServos();                               // actuate
@@ -349,7 +350,7 @@ Think about when `micros()` actually gets read. It's a little *after* the tick, 
 If we add the period to the *ideal* time instead, a late tick is followed by a slightly shorter wait. The lateness doesn't carry forward, and the average rate stays exactly right.
 :::
 
-Why take so much care over a few microseconds? Because the control law was designed for one particular sample period $T$, and it's used in two places. The [digital control lesson](lesson:digital-control) shows that sampling adds a delay of roughly $T/2$, and that delay eats into the phase margin. If the period wanders, which is called *jitter*, the delay wanders with it. And every integral and derivative the controller computes has the assumed $T$ in it, so when the real period is off by some fraction, they're all wrong by that same fraction.
+Why take so much care over a few microseconds? Because the control law was designed for one particular sample period $T$, and $T$ comes into it in two places. The [digital control lesson](lesson:digital-control) shows that sampling adds a delay of roughly $T/2$, and that delay eats into the [[phase-margin|phase margin]]. If the period wanders, which is called *jitter*, the delay wanders with it. And every integral and derivative the controller computes has the assumed $T$ in it, so when the real period is off by some fraction, they're all wrong by that same fraction.
 
 The usual culprit is slow work done inside the loop. A log write that now and then takes 8 ms inside a 2 ms loop spoils the response, and it does so at exactly the moments the computer is busiest. Work like that belongs in a lower-priority task, or spread across many loops a little at a time.
 
@@ -398,7 +399,7 @@ The loop above has a strange-looking comparison in it, `(int32_t)(micros() - nex
 
 The first is integer overflow. An $N$-bit unsigned counter doesn't go on forever. It wraps from $2^N - 1$ to 0. Arduino's `micros()` is a 32-bit count of microseconds, so it wraps every $2^{32}\,\mu\text{s} \approx 71.6\,\text{min}$, and `millis()`, a 32-bit count of milliseconds, wraps every 49.7 days. Now think about a test written as `now > deadline`. Just before the wrap the deadline is a small number, because it's already past the wrap, and `now` is a huge one, so the test says the deadline has passed when it hasn't. Subtract first, as the loop does, and the wrap cancels out of the difference, so the comparison keeps working. The same trap is waiting in sums of sensor readings. A signed 16-bit sum overflows past 32,767, so we sum into a 32-bit variable.
 
-The second is the choice between fixed and floating point. Integers are exact and fast, but we have to keep track of the scale ourselves. We might store millivolts where we'd have said volts, or use *fixed point*, in which an integer is understood to mean its value × $2^{-15}$. A 32-bit `float` looks after the scale for us, and the price is that it carries only 24 bits of precision. Once a time variable in microseconds passes $2^{24}$, which is about 16.8 s, neighboring floats are 2 µs apart, so adding 1 µs to it either does nothing or adds 2, and the gaps go on doubling from there. So keep time as an integer count, and use floats for the physics over short intervals. And on a chip without a floating-point unit, floats are emulated in software, many times more slowly.
+The second comes with the choice between fixed and floating point. Integers are exact and fast, but we have to keep track of the scale ourselves. We might store millivolts where we'd have said volts, or use *fixed point*, in which an integer is understood to mean its value times a fixed power of two, often $2^{-15}$. A 32-bit `float` looks after the scale for us, and the price is that it carries only 24 bits of precision. Once a time variable in microseconds passes $2^{24}$, which is about 16.8 s, neighboring floats are 2 µs apart, so adding 1 µs to it either does nothing or adds 2, and the gaps go on doubling from there. So keep time as an integer count, and use floats for the physics over short intervals. And on a chip without a floating-point unit, floats are emulated in software, many times more slowly.
 
 :::recap
 - A microcontroller is a CPU together with the peripherals that make real-time control possible: GPIO, an ADC, timers and PWM, serial ports and interrupts.

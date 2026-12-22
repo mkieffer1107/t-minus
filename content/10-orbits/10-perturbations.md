@@ -343,7 +343,7 @@ The orbit shrinks, and since $v = \sqrt{\mu/a}$, the satellite **speeds up**. It
 
 In SI units $\dot a$ comes out in meters per second: $(\text{kg/m}^3)(\text{m}^2/\text{s})/(\text{kg/m}^2) = \text{m/s}$. Denser air, or a smaller $\beta$, means faster decay.
 
-This [[orbital-decay]] feeds on itself: a lower orbit meets denser air and sinks faster still, and the last hundred kilometers or so go in days. The hard part is $\rho$. Above 200 km the density depends on the Sun's ultraviolet output: that light heats the thin upper air, and a hotter upper atmosphere swells and puts more air at a given height. So the density there follows the Sun's 11-year cycle, changing about tenfold, and jumps during solar storms. Rough values for the middle of the cycle are:
+This [[orbital-decay]] feeds on itself: a lower orbit meets denser air and sinks faster still, and the last hundred kilometers or so go in days. The hard part is $\rho$. Above 200 km the density depends on the Sun's ultraviolet output: that light heats the thin upper air, and a hotter upper atmosphere swells and puts more air at a given height. So the density there follows the Sun's 11-year cycle, changing about tenfold at 400 km, and jumps during solar storms. Rough values for the middle of the cycle are:
 
 | Altitude (km) | Density (kg/m³) |
 |:--:|:--:|
@@ -454,7 +454,7 @@ solution: |
 :::recap
 - A perturbation is any force beyond point-mass gravity. In LEO the $J_2$ bulge is the largest; drag is far smaller but steadily removes energy. In GEO the Moon and Sun tilt orbits by about 0.8° a year.
 - Nodal regression is $\dot\Omega = -\tfrac32 J_2 (R/p)^2 n\cos i$: about $-5°$/day for the ISS, zero for polar orbits, and positive for retrograde ones.
-- A Sun-synchronous orbit has the inclination that makes $\dot\Omega = +0.9856°$/day, about 98° in LEO, and so passes each latitude at a fixed local solar time.
+- A Sun-synchronous orbit has the inclination that makes $\dot\Omega = +0.9856°$/day, about 98° in LEO, and so passes each latitude at fixed local solar times.
 - The line of apsides stops rotating at the critical inclination of 63.4°, the inclination of the Molniya orbits.
 - Drag decay follows $\dot a = -\rho\sqrt{\mu a}/\beta$, and the satellite speeds up as it sinks. Station-keeping cancels the decay with small regular burns, about 20 m/s a year for the ISS, depending strongly on solar activity.
 :::

@@ -73,7 +73,7 @@ solution: |
 
 So far I've talked as if a part had one stress in it. It doesn't. The stress piles up around holes, corners and any sudden change of shape. The number that says how much is the [[stress-concentration]] factor $K_t$, the peak local stress divided by the nominal stress you'd calculate if the feature weren't there:
 
-$$\sigma_{max} = K_t\,\sigma_{nom}$$
+$$\sigma_{\max} = K_t\,\sigma_{\text{nom}}$$
 
 The standard case is a round hole in a wide plate that's being pulled. There $K_t = 3$ (exactly 3, for an infinite plate), and the figure shows why there's any concentration at all.
 
@@ -81,7 +81,7 @@ The standard case is a round hole in a wide plate that's being pulled. There $K_
 
 Think of the load as flowing through the plate along lines. The lines that would have gone through the hole can't, so they swing around it and squeeze in next to the lines already passing on either side. More load through the same area of metal is more stress. I can't get the exact factor of 3 out of this picture. It comes from the theory of elasticity, which this course doesn't develop. But the picture does tell you where the peak is, at the two sides of the hole, across the direction of the pull. And it makes it plausible that a sharp corner is worse than a round hole, because the load has to turn more abruptly to get around it.
 
-Now put this together with the S–N curve. Fatigue starts at the most highly stressed spot, so the stress that sets the life is the local one, $K_t\,\sigma_{nom}$, and life goes as $\sigma^{-m}$. A round hole with $K_t = 3$ and $m = 10$ divides the life by $3^{10} \approx 59{,}000$. The Comet's windows were nearly square, with tightly rounded corners, and those corners raised the local stress to more than twice the nominal stress in the skin, so the cabin's fatigue life was used up in a few thousand flights. Airliner windows have had generous round corners ever since, welds are ground smooth, and the cutouts in a rocket's skin are rounded and its fillets smooth.
+Now put this together with the S–N curve. Fatigue starts at the most highly stressed spot, so the stress that sets the life is the local one, $K_t\,\sigma_{\text{nom}}$, and life goes as $\sigma^{-m}$. A round hole with $K_t = 3$ and $m = 10$ divides the life by $3^{10} \approx 59{,}000$. The Comet's windows were nearly square, with tightly rounded corners, and those corners raised the local stress to more than twice the nominal stress in the skin, so the cabin's fatigue life was used up in a few thousand flights. Airliner windows have had generous round corners ever since, welds are ground smooth, and the cutouts in a rocket's skin are rounded and its fillets smooth.
 
 ```problem
 id: kt-life
@@ -218,7 +218,7 @@ solution: |
 
 A pressure vessel with a crack in its wall can end in two ways. The crack is growing in two directions, along the wall and through it. Suppose it gets through the wall while it's still shorter than $a_c$. Then gas escapes through it, the pressure drops, the stress in the wall drops with it, and the crack stops. The vessel leaks. Now suppose the crack reaches the critical length first. Then the wall tears open along it, and the vessel bursts.
 
-Designers want the leak, and they can arrange to get it. The criterion is called [[leak-before-break]]: choose the material and the working stress so that the critical length of a crack that goes through the wall is several times the wall thickness $t$. A crack that has only just broken through is about twice as long as the wall is thick (a crack that starts at the surface tends to grow as a half-disc, twice as long as it is deep), so it's still well short of critical, and a leak detector finds it before anything dangerous has happened.
+Designers want the leak, and they can arrange to get it. The criterion is called [[leak-before-break]]: choose the material and the working stress so that the critical length of a crack that goes through the wall is several times the wall thickness $t$. A crack that has only just broken through is about twice as long as the wall is thick (a crack that starts at the surface tends to grow as a half-disk, twice as long as it is deep), so it's still well short of critical, and a leak detector finds it before anything dangerous has happened.
 
 :::example[Leak or burst?]
 An aluminum–lithium tank wall ($K_{Ic} = 30\,\text{MPa}\sqrt{\text{m}}$) of thickness $t = 4.7\,\text{mm}$ and radius $1.83\,\text{m}$ holds $3.5\,\text{bar}$. The [[hoop-stress|hoop stress]] in a thin-walled cylinder is $\sigma = pr/t$ ([derived here](lesson:pressure-vessels)), so with the pressure as $0.35\,\text{MPa}$ and the radius in millimeters to match the wall, it's $0.35\times1{,}830/4.7 = 136\,\text{MPa}$. What is the critical crack length (the full length $2a_c$)?

@@ -35,9 +35,9 @@ $$\frac{\sigma_y}{\rho} \qquad\text{in } \text{kN·m/kg}$$
 
 Here $\sigma_y$ is the yield strength, the stress at which the metal starts to deform for good. The units look odd, so let's see where they come from. A pascal is a newton per square meter, and dividing that by kg/m³ leaves N·m/kg, which is joules per kilogram. So $1\,\text{kN·m/kg} = 1\,\text{kJ/kg}$, and you can read the number either way.
 
-We've already seen why this is the right measure for a tank. In [the pressure-vessels lesson](lesson:pressure-vessels) the [[hoop-stress|hoop stress]] in a cylinder of radius $r$ and wall thickness $t$, holding a pressure $p$, came out as $\sigma_h = pr/t$. A wall that's allowed to carry a stress $\sigma_{allow}$ therefore needs a thickness $t = pr/\sigma_{allow}$, and multiplying by the density gives the mass of each square meter of skin:
+We've already seen why this is the right measure for a tank. In [the pressure-vessels lesson](lesson:pressure-vessels) the [[hoop-stress|hoop stress]] in a cylinder of radius $r$ and wall thickness $t$, holding a pressure $p$, came out as $\sigma_h = pr/t$. A wall that's allowed to carry a stress $\sigma_{\text{allow}}$ therefore needs a thickness $t = pr/\sigma_{\text{allow}}$, and multiplying by the density gives the mass of each square meter of skin:
 
-$$\rho\,t = \rho\,\frac{p\,r}{\sigma_{allow}} = \frac{p\,r}{\sigma_{allow}/\rho}$$
+$$\rho\,t = \rho\,\frac{p\,r}{\sigma_{\text{allow}}} = \frac{p\,r}{\sigma_{\text{allow}}/\rho}$$
 
 The pressure and the radius are fixed by the job. All the material contributes is $\sigma/\rho$, and the bigger that is, the lighter the skin.
 
@@ -204,11 +204,11 @@ hints:
 solution: |
   The wall has to keep the hoop stress $pr/t$ below $\sigma_y/FS$, so it needs $t = p r\,FS/\sigma_y$. Megapascals and millimeters go together, so take $p = {{p}}\,\text{bar} = {{p}}/10\,\text{MPa}$ and $r = {{r}}\,\text{m} = {{r}}\times 1{,}000\,\text{mm}$. Sized with the room-temperature strength, the wall is
 
-  $$t_{room} = \frac{p r\,FS}{\sigma_y} = \frac{ ({{p}}/10)({{r}}\times1{,}000)(1.25) }{210} = {{troom:.3f}}\,\text{mm}$$
+  $$t_{\text{room}} = \frac{p r\,FS}{\sigma_y} = \frac{ ({{p}}/10)({{r}}\times1{,}000)(1.25) }{210} = {{troom:.3f}}\,\text{mm}$$
 
   and with the cold strength, which is higher, it's thinner:
 
-  $$t_{cold} = \frac{ ({{p}}/10)({{r}}\times1{,}000)(1.25) }{ {{sycold}} } = {{tcold:.3f}}\,\text{mm}$$
+  $$t_{\text{cold}} = \frac{ ({{p}}/10)({{r}}\times1{,}000)(1.25) }{ {{sycold}} } = {{tcold:.3f}}\,\text{mm}$$
 
   So the saving is ${{troom:.3f}} - {{tcold:.3f}} = {{saved:.2f}}\,\text{mm}$. A real tank doesn't get all of it. It's also loaded while warm, during ground handling or in flight once it's empty, and there's a minimum gauge below which the sheet can't be welded, so only part of this saving can be used.
 ```

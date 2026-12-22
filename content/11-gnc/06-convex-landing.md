@@ -36,20 +36,20 @@ Lars Blackmore, a co-author in that line of work, went on to lead the Falcon 9 l
 
 ## Landing as an optimization problem
 
-[Polynomial guidance](lesson:landing-guidance) picked a time-to-go, worked out the acceleration that would bring the vehicle to the pad at rest in exactly that time, and only then checked whether the engine could produce it. Let's turn the question around and ask which of all the trajectories the vehicle can really fly uses the least propellant.
+[Polynomial guidance](lesson:landing-guidance) picked a time to go, worked out the acceleration that would bring the vehicle to the pad at rest in exactly that time, and only then checked whether the engine could produce it. Let's turn the question around and ask which of all the trajectories the vehicle can really fly uses the least propellant.
 
 The propellant is the cost, and an engine burns it at a rate set by its thrust. The [[effective-exhaust-velocity|exhaust velocity]] is defined so that thrust is mass flow times exhaust velocity, $F = \dot m\,v_e$. In this lesson I'll write the thrust vector as $\mathbf T$, the way the papers on this method do, so its size $\lVert\mathbf T\rVert$ is the $F$ of the other lessons. A thrust of $\lVert\mathbf T\rVert$ newtons uses up $\lVert\mathbf T\rVert/v_e$ kilograms a second, and the whole landing uses $\int\lVert\mathbf T\rVert/v_e\,dt$. Since $v_e$ is a constant of the engine, dividing by it can't change which trajectory is cheapest, so we drop it and minimize $\int\lVert\mathbf T\rVert\,dt$.
 
 The vehicle obeys Newton's second law with gravity, $\ddot{\mathbf r} = \mathbf T/m + \mathbf g$, and its mass goes down at the rate we just found, $\dot m = -\lVert\mathbf T\rVert/v_e$.
 
-The limits are the list from the end of [the last lesson](lesson:landing-guidance), written now as conditions on the thrust vector and on the path. The engine's [[throttle-range|throttle range]] keeps the size of the thrust between a minimum $\rho_1$ and a maximum $\rho_2$. The thrust mustn't tilt more than $\theta_{max}$ from vertical. Its upward component is $\hat{\mathbf z}\cdot\mathbf T = \lVert\mathbf T\rVert\cos\theta$, with $\hat{\mathbf z}$ the unit vector pointing up, so requiring that to be at least $\lVert\mathbf T\rVert\cos\theta_{max}$ is the same as requiring $\theta \le \theta_{max}$. The vehicle must stay inside the [[glideslope-constraint|glideslope]] cone, its altitude at least $\tan\gamma_{gs}$ times its horizontal distance from the pad. And at the final time $t_f$ it must be at the pad, which we put at the origin, with zero velocity. All together:
+The limits are the list from the end of [the last lesson](lesson:landing-guidance), written now as conditions on the thrust vector and on the path. The engine's [[throttle-range|throttle range]] keeps the size of the thrust between a minimum $\rho_1$ and a maximum $\rho_2$. The thrust mustn't tilt more than $\theta_{\max}$ from vertical. Its upward component is $\hat{\mathbf z}\cdot\mathbf T = \lVert\mathbf T\rVert\cos\theta$, with $\hat{\mathbf z}$ the unit vector pointing up, so requiring that to be at least $\lVert\mathbf T\rVert\cos\theta_{\max}$ is the same as requiring $\theta \le \theta_{\max}$. The vehicle must stay inside the [[glideslope-constraint|glideslope]] cone, its altitude at least $\tan\gamma_{gs}$ times its horizontal distance from the pad. And at the final time $t_f$ it must be at the pad, which we put at the origin, with zero velocity. All together:
 
 $$
 \begin{aligned}
 \text{minimize}\quad & \int_0^{t_f} \lVert\mathbf{T}\rVert\,dt \qquad \text{(propellant used is } \textstyle\int \lVert\mathbf{T}\rVert/v_e\,dt\text{)} \\
 \text{subject to}\quad & \ddot{\mathbf{r}} = \mathbf{T}/m + \mathbf{g}, \qquad \dot m = -\lVert\mathbf{T}\rVert/v_e \\
 & \rho_1 \le \lVert\mathbf{T}\rVert \le \rho_2 \qquad \text{(throttle range)} \\
-& \hat{\mathbf{z}}\cdot\mathbf{T} \ge \lVert\mathbf{T}\rVert\cos\theta_{max} \qquad \text{(tilt limit)} \\
+& \hat{\mathbf{z}}\cdot\mathbf{T} \ge \lVert\mathbf{T}\rVert\cos\theta_{\max} \qquad \text{(tilt limit)} \\
 & \text{glideslope cone}, \qquad \mathbf{r}(t_f) = \mathbf{0},\ \mathbf{v}(t_f) = \mathbf{0}
 \end{aligned}
 $$
@@ -226,7 +226,7 @@ hints:
 solution: |
   The optimum first. The accelerations are $a_1 = {{a1}}$ and $a_2 = {{a2}}\,\text{m/s}^2$, the speed at the switch is $v_1 = {{v1:4}}\,\text{m/s}$, and so the two arcs last $t_1 = {{t1:4}}\,\text{s}$ and $t_2 = {{t2:4}}\,\text{s}$. The impulse of each arc divided by $v_e = 250 \times 9.807 = {{ve:4}}\,\text{m/s}$ gives the propellant:
 
-  $$m_{p,opt} = \frac{12{,}000 \times {{t1:4}} + 30{,}000 \times {{t2:4}}}{ {{ve:4}} } \approx {{popt:3}}\,\text{kg}$$
+  $$m_{p,\text{opt}} = \frac{12{,}000 \times {{t1:4}} + 30{,}000 \times {{t2:4}}}{ {{ve:4}} } \approx {{popt:3}}\,\text{kg}$$
 
   Now the constant deceleration. The engine has to hold up the weight and supply the deceleration, a thrust of ${{m}}\,(9.81 + {{vd}}^2/(2 \times {{h}})) = {{Fcd:4}}\,\text{N}$, and it keeps that up for $2h/v_d = {{tcd}}\,\text{s}$:
 

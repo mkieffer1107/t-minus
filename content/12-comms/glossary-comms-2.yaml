@@ -26,7 +26,7 @@
   short: |
     The fraction $r = k/n$ of transmitted bits that carry the message, with $k$ message bits per $n$ code bits. A lower rate means more redundancy.
   long: |
-    A rate-$\tfrac12$ code sends two coded bits per message bit, doubling the bandwidth needed at a given message rate, or halving the message rate in a fixed bandwidth. Each coded bit carries only $r$ times the energy of a message bit, so $E_s/N_0 = r\,E_b/N_0$.
+    A rate-$\tfrac12$ code sends two coded bits per message bit, doubling the bandwidth needed at a given message rate, or halving the message rate in a fixed bandwidth. The energy $E_s$ of a coded bit is only $r$ times the energy $E_b$ of a message bit, so $E_s/N_0 = r\,E_b/N_0$.
   see: [coding-gain, error-correcting-code]
 
 - id: coding-gain
@@ -35,7 +35,7 @@
   short: |
     The reduction in required $E_b/N_0$, in dB, that a code allows at the same bit-error rate, compared with no code.
   long: |
-    $G_\text{coding} = (E_b/N_0)_\text{uncoded} - (E_b/N_0)_\text{coded}$ at a chosen error rate. It can be spent as lower transmit power, a smaller antenna or a higher data rate. Typical values at $10^{-5}$ error rate: about 5 dB for a constraint-length-7 convolutional code, about 7 dB with an outer Reed–Solomon code, 9 dB or more for turbo and LDPC codes.
+    $G_\text{coding} = (E_b/N_0)_\text{uncoded} - (E_b/N_0)_\text{coded}$ at a chosen error rate. It can be spent as lower transmit power, a smaller antenna or a higher data rate. Typical values at $10^{-5}$ error rate: about 5 dB for a constraint-length-7 [[convolutional-code|convolutional code]], about 7 dB with an outer Reed–Solomon code, 9 dB or more for turbo and LDPC codes.
   see: [code-rate, shannon-limit]
 
 - id: forward-error-correction
@@ -65,7 +65,7 @@
   short: |
     A block code that works on multi-bit symbols (typically bytes) and corrects whole wrong symbols, which makes it strong against burst errors.
   long: |
-    RS(255,223) adds 32 parity bytes to 223 data bytes and corrects up to 16 byte errors per block. It is widely used as an outer code behind a convolutional inner code, whose decoder tends to fail in bursts, and in CDs, QR codes and space-link standards.
+    RS(255,223) adds 32 parity bytes to 223 data bytes and corrects up to 16 byte errors per block. Reed–Solomon codes are widely used as outer codes behind a convolutional inner code, whose decoder tends to fail in bursts, and in CDs, QR codes and space-link standards.
   see: [convolutional-code, error-correcting-code]
 
 - id: parity-bit
@@ -101,7 +101,7 @@
   short: |
     A code that works on a bit stream: each input bit produces several output bits depending on the last few inputs held in a short shift register.
   long: |
-    Typically decoded with the Viterbi algorithm, which finds the most likely path through the register's states and uses soft decisions well. A rate-$\tfrac12$, constraint-length-7 code gives roughly 5 dB of coding gain and has flown on many deep-space missions, including Voyager.
+    Typically decoded with the Viterbi algorithm, which finds the most likely path through the register's states and uses soft decisions well. A rate-$\tfrac12$ code of constraint length 7 (each output bit depends on 7 input bits, the newest and the six before it) gives roughly 5 dB of coding gain and has flown on many deep-space missions, including Voyager.
   see: [reed-solomon-code, coding-gain]
 
 - id: turbo-code
@@ -120,7 +120,7 @@
   short: |
     The ratio of the power density an antenna delivers in its best direction to that of an isotropic radiator fed the same power, quoted in dBi.
   long: |
-    Gain redistributes power; it does not amplify. For an antenna with effective aperture $A_e$, $G = 4\pi A_e/\lambda^2$, and for a dish $G = \eta(\pi D/\lambda)^2$. The gain is the same for transmitting and receiving (reciprocity). A rule of thumb is $G \approx 30{,}000/(\theta_x\theta_y)$, with the beamwidths in degrees.
+    Gain redistributes power; it does not amplify. For an antenna with effective aperture $A_e$, $G = 4\pi A_e/\lambda^2$, and for a dish of diameter $D$ and efficiency $\eta$, $G = \eta(\pi D/\lambda)^2$. The gain is the same for transmitting and receiving (reciprocity). A rule of thumb is $G \approx 30{,}000/(\theta_x\theta_y)$, with the beamwidths in degrees.
   see: [effective-aperture, beamwidth, isotropic-radiator]
 
 - id: beamwidth
@@ -128,9 +128,9 @@
   aka: [half-power beamwidth]
   kind: term
   short: |
-    The angle between the two directions, on either side of the main beam, in which the gain has fallen by 3 dB. For a dish it is roughly $70^\circ\lambda/D$.
+    The angle between the two directions, on either side of the main beam, in which the gain has fallen by 3 dB. For a dish of diameter $D$ it is roughly $70^\circ\lambda/D$.
   long: |
-    A narrower beam means higher gain and stricter pointing. A pointing error $e$ costs about $12(e/\theta_{3\,\text{dB}})^2$ dB near the peak.
+    A narrower beam means higher gain and stricter pointing. A pointing error $e$ costs about $12(e/\theta_{3\,\text{dB}})^2$ dB near the peak, where $\theta_{3\,\text{dB}}$ is the beamwidth.
   see: [antenna-gain, pointing-loss]
 
 - id: effective-aperture
@@ -157,7 +157,7 @@
   short: |
     A reflector shaped as a paraboloid that focuses a plane wave to a feed at its focus, the standard high-gain antenna for space links.
   long: |
-    Gain is $\eta(\pi D/\lambda)^2$ with efficiency $\eta$ typically 0.5 to 0.75. The 70 m and 34 m antennas of the Deep Space Network and spacecraft high-gain antennas are dishes. Surface errors must be a small fraction of a wavelength.
+    For a diameter $D$ the gain is $\eta(\pi D/\lambda)^2$, with the efficiency $\eta$ typically 0.5 to 0.75. The 70 m and 34 m antennas of the Deep Space Network and spacecraft high-gain antennas are dishes. Surface errors must be a small fraction of a wavelength.
   see: [antenna-gain, effective-aperture]
 
 - id: isotropic-radiator
@@ -171,7 +171,7 @@
   term: pointing loss
   kind: term
   short: |
-    The drop in antenna gain when the beam is not aimed exactly at the other end of the link; about $12(e/\theta_{3\,\text{dB}})^2$ dB for pointing error $e$.
+    The drop in antenna gain when the beam is not aimed exactly at the other end of the link; about $12(e/\theta_{3\,\text{dB}})^2$ dB for a pointing error $e$ and a beamwidth $\theta_{3\,\text{dB}}$.
   see: [beamwidth, link-budget]
 
 - id: side-lobe
@@ -185,7 +185,7 @@
   term: grating lobe
   kind: term
   short: |
-    An unwanted full-strength copy of an array's main beam that appears when the element spacing is too large, at $\sin\theta = \sin\theta_0 + m\lambda/d$.
+    An unwanted full-strength copy of an array's main beam that appears when the element spacing $d$ is too large. A beam steered to $\theta_0$ has its copies at $\sin\theta = \sin\theta_0 + m\lambda/d$, for whole numbers $m$.
   long: |
     It is avoided by keeping $d < \lambda/(1 + |\sin\theta_0|)$, which is why arrays use spacings of about half a wavelength.
   see: [phased-array, side-lobe]
@@ -196,7 +196,7 @@
   short: |
     The decibel ledger of every gain and loss between transmitter and receiver, ending in the margin by which the link meets its required $E_b/N_0$.
   long: |
-    The chain: $\text{EIRP} - L_{fs} - L_\text{other} + G/T + 228.6 = C/N_0$ (dB-Hz); then $E_b/N_0 = C/N_0 - 10\log_{10}R_b$; then margin $= E_b/N_0 - (E_b/N_0)_\text{req}$. Run backward, it gives the maximum data rate.
+    The chain, with $L_{fs}$ the [[free-space-path-loss]], $L_{\text{other}}$ all the other losses and $R_b$ the data rate: $\text{EIRP} - L_{fs} - L_{\text{other}} + G/T + 228.6 = C/N_0$ (dB-Hz); then $E_b/N_0 = C/N_0 - 10\log_{10}R_b$; then margin $= E_b/N_0 - (E_b/N_0)_\text{req}$. Run backward, it gives the maximum data rate.
   see: [friis-equation, eirp, g-over-t, link-margin]
 
 - id: friis-equation
@@ -206,7 +206,7 @@
   short: |
     The received power of a free-space radio link: $P_r = P_t G_t G_r (\lambda/4\pi d)^2$.
   long: |
-    It combines spreading of the transmitted power over a sphere of radius $d$ with the effective aperture $G_r\lambda^2/4\pi$ of the receiving antenna. With $d$ in km and $f$ in GHz, the path loss is $92.45 + 20\log_{10}d + 20\log_{10}f$ dB.
+    Here $P_t$ is the transmitted power, $G_t$ and $G_r$ are the gains of the two antennas, $\lambda$ is the wavelength and $d$ the distance. The equation combines spreading of the transmitted power over a sphere of radius $d$ with the effective aperture $G_r\lambda^2/4\pi$ of the receiving antenna. With $d$ in km and $f$ in GHz, the path loss is $92.45 + 20\log_{10}d + 20\log_{10}f$ dB.
   see: [free-space-path-loss, antenna-gain]
 
 - id: eirp
@@ -222,7 +222,7 @@
   aka: [FSPL]
   kind: term
   short: |
-    The spreading loss $(4\pi d/\lambda)^2$ between two isotropic antennas; 6 dB more for every doubling of distance or of frequency.
+    The spreading loss $(4\pi d/\lambda)^2$ between two isotropic antennas a distance $d$ apart, at wavelength $\lambda$; 6 dB more for every doubling of distance or of frequency.
   long: |
     Nothing is absorbed. The apparent dependence on frequency comes from the receive aperture $\lambda^2/4\pi$, which shrinks as frequency rises if the gain is held fixed.
   see: [friis-equation, link-budget]
@@ -241,7 +241,7 @@
   term: link margin
   kind: term
   short: |
-    How many dB the received $E_b/N_0$ exceeds what the modem and code require; the safety allowance of a link budget.
+    By how many dB the received $E_b/N_0$ exceeds what the modulation and code require; the safety allowance of a link budget.
   long: |
     A margin of about 3 dB is a common minimum; links affected by rain at higher frequencies are designed with more.
   see: [link-budget]
@@ -251,7 +251,7 @@
   aka: [C/N0, C/N_0]
   kind: term
   short: |
-    Received carrier power divided by noise power per hertz, in dB-Hz. It is independent of bandwidth and rate; subtract $10\log_{10}R_b$ to get $E_b/N_0$.
+    Received carrier power divided by noise power per hertz, in dB-Hz. It is independent of bandwidth and rate; subtract $10\log_{10}R_b$, with $R_b$ the data rate, to get $E_b/N_0$.
   see: [link-budget, eb-n0]
 
 - id: deep-space-network
@@ -279,7 +279,7 @@
   aka: [two-way Doppler]
   kind: method
   short: |
-    Measuring a spacecraft's line-of-sight velocity from the frequency shift of a transponded carrier: $v = c\,\Delta f/(2f)$ for two-way tracking.
+    Measuring a spacecraft's line-of-sight velocity from the shift $\Delta f$ of a carrier sent up at frequency $f$ and returned by the spacecraft: $v = c\,\Delta f/(2f)$.
   long: |
     The factor 2 arises because the shift occurs on both the uplink and the downlink. At 7.2 GHz, 1 Hz is about 21 mm/s; velocity precision of order 0.1 mm/s or better is possible.
   see: [two-way-ranging, delta-dor]
@@ -288,7 +288,7 @@
   term: two-way ranging
   kind: method
   short: |
-    Measuring distance from the round-trip time of a coded signal sent up to a spacecraft and returned: $d = c\tau/2$.
+    Measuring distance from the round-trip time $\tau$ of a coded signal sent up to a spacecraft and returned: $d = c\tau/2$.
   long: |
     A round-trip time of 1 ns is 15 cm of range. Together with Doppler it gives distance and range rate along the line of sight.
   see: [doppler-tracking, delta-dor]

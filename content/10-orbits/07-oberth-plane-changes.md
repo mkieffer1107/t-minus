@@ -87,7 +87,7 @@ The same propellant gives nearly **five times** the departure speed. That's why 
 :::
 
 :::intuition[Where the extra energy comes from]
-Energy is conserved, so the spacecraft's extra energy has to come from somewhere, and it comes from the propellant. That propellant was carried down into the gravity well and was moving at 10.85 km/s along with the spacecraft. Burned there, with an exhaust velocity of about 3 km/s, it leaves the nozzle at about 10.85 − 3 km/s in the planet's frame, still going forward, instead of being flung out at high speed from a spacecraft at rest. So the exhaust ends up with less kinetic energy than it brought down with it, and the difference has gone into the spacecraft.
+Energy is conserved, so the spacecraft's extra energy has to come from somewhere, and it comes from the propellant. That propellant was carried down into the gravity well and was moving at 10.85 km/s along with the spacecraft. Burned there, with an exhaust velocity of about 3 km/s, it leaves the nozzle at about $10.85 - 3 \approx 8\,\text{km/s}$ in the planet's frame, still going forward, instead of being flung out at high speed from a spacecraft at rest. So the exhaust ends up with less kinetic energy than it brought down with it, and the difference has gone into the spacecraft.
 :::
 
 ```problem
@@ -169,13 +169,13 @@ $$\Delta v = 2 v \sin\frac{\Delta i}{2}$$
 The cost is proportional to the speed at the moment of the burn. In LEO, at $7.67\,\text{km/s}$, a 28.5° [[plane-change]] costs $2 \times 7.67 \times \sin 14.25° = 3.78\,\text{km/s}$.
 :::
 
-That's the 3.8 km/s from the start, and now you can see why it's so big: the whole orbital speed sits in front of the sine. Two practical things follow from that.
+That's the 3.8 km/s from the start, and now you can see why it's so big: the whole orbital speed sits in front of the sine. Two practical points go with it.
 
 The first is where you can burn at all. Both planes pass through the planet's center, so they meet along a line through it, and only where the orbit crosses that line is the spacecraft in both planes at once. Burn anywhere else and you've made some other orbit. If all you want to change is the inclination, with the node left where it is, the two planes meet along the line of nodes, so the burn goes at the [[ascending-node]] or at the descending node.
 
 The second is that you'd like $v$ to be as small as possible when you do it, since the cost is proportional to $v$. On a circle every point is the same, but on an ellipse the slowest point is apoapsis. And for a big enough rotation it can even pay to go out of your way: raise the apoapsis first, do the rotation out there where you're crawling, and then come back down. You'll put numbers on that in this lesson's practice.
 
-:::rule[Rule of thumb]
+:::rule[A degree in low orbit]
 In low orbit each degree of plane change costs about $v \times \pi/180 \approx 130\,\text{m/s}$. The Space Shuttle's orbital maneuvering engines carried a few hundred m/s in total, enough for a couple of degrees. So spacecraft are put into the right plane by the launch vehicle, not afterward.
 :::
 

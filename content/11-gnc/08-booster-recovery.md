@@ -75,7 +75,7 @@ Here's what the simulation gets for each burn. The boostback comes out where the
 
 The landing line is the burn of [powered descent](lesson:powered-descent), whose Δv was
 
-$$\Delta v_{burn} = v + g\,t_b$$
+$$\Delta v_{\text{burn}} = v + g\,t_b$$
 
 the descent speed $v$ it has to cancel, plus the gravity loss $g\,t_b$ it pays for holding the stage up through the $t_b$ seconds of the burn. Half a kilometer per second is small next to the boostback, which is what I meant at the start by the cheap part.
 
@@ -222,11 +222,11 @@ $$\Delta v = v_e \ln\frac{m_0}{m_f}$$
 
 Apply it to the first stage, with exhaust velocity $v_{e1}$, starting mass $m_0$ and burnout mass $m_f$. Here $m_f$ is everything still there when the first stage's engines cut off: the stage's own dry mass plus the whole loaded upper stage and its payload sitting on top. Now hold back a reserve $m_r$. The starting mass doesn't change, because the reserve was loaded on the pad like the rest of the propellant; it just doesn't get burned. So the burnout mass becomes $m_f + m_r$, and the Δv we lose is the difference between the two cases:
 
-$$\Delta v_{lost} = v_{e1}\ln\frac{m_0}{m_f} - v_{e1}\ln\frac{m_0}{m_f + m_r} = v_{e1}\ln\left(1 + \frac{m_r}{m_f}\right)$$
+$$\Delta v_{\text{lost}} = v_{e1}\ln\frac{m_0}{m_f} - v_{e1}\ln\frac{m_0}{m_f + m_r} = v_{e1}\ln\left(1 + \frac{m_r}{m_f}\right)$$
 
 The second step uses the rule that a difference of two logarithms is the logarithm of a ratio. Both fractions have $m_0$ on top, so in their ratio $m_0$ cancels, leaving $(m_f + m_r)/m_f$, which is $1 + m_r/m_f$. The starting mass has dropped out completely, and the loss depends only on the reserve as a fraction of the burnout mass.
 
-When the reserve is small next to $m_f$ there's a simpler form still. For small $x$, $\ln(1 + x) \approx x$, so $\Delta v_{lost} \approx v_{e1}\,m_r/m_f$, and the loss is just proportional to the reserve. Now look at what the reserve is being compared with. It's the burnout mass, which includes the entire loaded upper stage, well over a hundred metric tons on a Falcon 9, and that's why a reserve of tens of metric tons costs only a few metric tons of payload.
+When the reserve is small next to $m_f$ there's a simpler form still. For small $x$, $\ln(1 + x) \approx x$, so $\Delta v_{\text{lost}} \approx v_{e1}\,m_r/m_f$, and the loss is just proportional to the reserve. Now look at what the reserve is being compared with. It's the burnout mass, which includes the entire loaded upper stage, well over a hundred metric tons on a Falcon 9, and that's why a reserve of tens of metric tons costs only a few metric tons of payload.
 
 ```problem
 id: reserve-dv-loss
@@ -240,7 +240,7 @@ answerTex: v_e \ln\!\left(1 + \frac{m_r}{m_f}\right)
 solution: |
   The starting mass is the same in both cases, so take the difference of the two rocket equations and combine the logarithms into one:
 
-  $$\Delta v_{lost} = v_e\ln\frac{m_0}{m_f} - v_e\ln\frac{m_0}{m_f + m_r} = v_e \ln\frac{m_f + m_r}{m_f} = v_e\ln\!\left(1 + \frac{m_r}{m_f}\right)$$
+  $$\Delta v_{\text{lost}} = v_e\ln\frac{m_0}{m_f} - v_e\ln\frac{m_0}{m_f + m_r} = v_e \ln\frac{m_f + m_r}{m_f} = v_e\ln\!\left(1 + \frac{m_r}{m_f}\right)$$
 
   When $m_r \ll m_f$ this is about $v_e\,m_r/m_f$. It's proportional to the reserve, and small, because $m_f$ includes the loaded upper stage.
 ```
@@ -321,7 +321,7 @@ hints:
 solution: |
   First, what stage 1 loses. Its expendable burnout mass is 159.9 t, so
 
-  $$\Delta v_{lost} = 2{,}942\,\ln\!\left(1 + \frac{ {{mr}} }{159.9}\right) = {{dvl:4}}\,\text{m/s}$$
+  $$\Delta v_{\text{lost}} = 2{,}942\,\ln\!\left(1 + \frac{ {{mr}} }{159.9}\right) = {{dvl:4}}\,\text{m/s}$$
 
   Stage 2 has to make that up on top of its own expendable $3{,}413\ln(134.3/26.8) = {{dv2s:5}}\,\text{m/s}$, so its mass ratio has to rise to
 

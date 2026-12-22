@@ -141,7 +141,7 @@ With the CP ahead of the CG, the force is pushing on the nose end, toward the si
 If the CP is behind the CG we don't need a new formula. $l_{cp}$ is negative, and the same expression gives a moment against $\alpha$. The air is now pushing on the tail end, and the rocket [[weathercocking|weathercocks]] back into the wind, like an arrow with feathers.
 :::
 
-Let's see how big this is next to the gimbal. Take the test rocket at $50\,\text{m/s}$ in sea-level air, with the CP $2\,\text{m}$ ahead of the CG. (One of this lesson's practice problems works out $N_\alpha$ for this case, about $3{,}460\,\text{N/rad}$.) At the $4°$ lean of the opening, which is $0.070\,\text{rad}$, the normal force is about $240\,\text{N}$ and its moment is about $480\,\text{N·m}$. One degree of gimbal gives $1{,}570\,\text{N·m}$. So a third of a degree of gimbal would hold this tilt, which is not much to ask. The trouble is that the air's moment grows with the tilt all by itself, while the gimbal's only changes when somebody moves it.
+Let's see how big this is next to the gimbal. Take the test rocket at $50\,\text{m/s}$ in sea-level air, with the CP $2\,\text{m}$ ahead of the CG. (One of this lesson's practice problems works out $N_\alpha$ for the test rocket; here it's about $3{,}460\,\text{N/rad}$.) At the $4°$ lean of the opening, which is $0.070\,\text{rad}$, the normal force is about $240\,\text{N}$ and its moment is about $480\,\text{N·m}$. One degree of gimbal gives $1{,}570\,\text{N·m}$. So a third of a degree of gimbal would hold this tilt, which is not much to ask. The trouble is that the air's moment grows with the tilt all by itself, while the gimbal's only changes when somebody moves it.
 
 The figure collects the three forces and their arms.
 
@@ -187,7 +187,7 @@ The model still has two angles in it, $\theta$ and $\alpha$, and we need to tie 
 
 $$\alpha = \theta - \gamma + \alpha_w$$
 
-where $\gamma$ is the direction of the flight path and $\alpha_w \approx w/v$ is the extra angle a crosswind $w$ adds for a vehicle moving at speed $v$. Here's the simplification that makes the model usable. The flight path turns slowly compared with the attitude, because turning the path means pushing the whole mass sideways and turning the body doesn't. So over the few seconds that matter for control, the model takes $\alpha \approx \theta$ and treats the wind as a disturbance from outside.
+where $\gamma$ is the direction of the flight path, measured from the vertical like $\theta$, and $\alpha_w \approx w/v$ is the extra angle a crosswind $w$ adds for a vehicle moving at speed $v$. Here's the simplification that makes the model usable. The flight path turns slowly compared with the attitude, because turning the path means pushing the whole mass sideways and turning the body doesn't. So over the few seconds that matter for control, the model takes $\alpha \approx \theta$ and treats the wind as a disturbance from outside.
 
 The figure below is this model for the test rocket in a vertical climb, so its tilt slider sets $\theta$ and $\alpha$ together. Put it at $50\,\text{m/s}$ with the CP $2\,\text{m}$ ahead and a $4°$ tilt, and find the gimbal angle that makes the net moment zero. It's about a third of a degree, as we worked out above. Then nudge the tilt and watch the balance fail.
 
@@ -270,7 +270,7 @@ solution: |
 
   $$t_2 = \frac{\ln 2}{\sqrt{\mu_\alpha}}$$
 
-  (From rest the tilt follows a $\cosh$, which takes a little longer for the first doubling. After that, the exponential dominates.)
+  (From rest the tilt follows a $\cosh$, which takes nearly twice as long over the first doubling. After that, the exponential dominates.)
 ```
 
 ```problem

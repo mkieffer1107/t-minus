@@ -35,7 +35,7 @@ $$\Delta v = v_e \ln\frac{m_0}{m_f}$$
 
 Getting to orbit costs about $9.4\,\text{km/s}$, which we added up item by item in [the last lesson](lesson:delta-v-budgets). A kerosene engine's exhaust leaves at a little over 3 km/s, so the logarithm has to be about 3, and that makes $m_0/m_f$ about 20. The rocket on the pad has to be around 95% propellant. The 5% that's left has to hold the tanks, the engines, the structure *and* whatever we wanted to put in orbit in the first place.
 
-The way out is one of the oldest ideas in rocketry, and it's almost embarrassingly simple: when a tank is empty, stop carrying it. Nearly every launch vehicle that has ever reached orbit does this, from the three-stage Saturn V to the two-stage Atlas V and Falcon 9. What isn't obvious is how much it buys. If dropping one empty tank helps, why do nearly all rockets stop at two stages, when they could have five?
+The way out is one of the oldest ideas in rocketry, and it's almost embarrassingly simple: when a tank is empty, stop carrying it. Nearly every launch vehicle that has ever reached orbit does this, from the three-stage Saturn V to the two-stage Atlas V and Falcon 9. What isn't obvious is how much it buys. If dropping one empty tank helps, why do most rockets stop at two stages, when they could have five?
 
 ## The limit of a single stage
 
@@ -59,7 +59,7 @@ Real stages reach $\varepsilon \approx 0.04$ to $0.10$. Here are the two stages 
 Those are both light. Hydrogen stages, with their large insulated tanks, sit toward the heavy end of the range.
 
 :::think
-Take a stage with structural coefficient $\varepsilon$ and give it no payload at all. What's the largest $\Delta v$ it can deliver? Put numbers in for $\varepsilon = 0.08$ and $I_{sp} = 340\,\text{s}$ (a good kerosene engine, averaged over the climb).
+Take a stage with structural coefficient $\varepsilon$ and give it no payload at all. What's the largest $\Delta v$ it can deliver? Put numbers in for $\varepsilon = 0.08$ and $I_{sp} = 340\,\text{s}$ (a generous figure for a kerosene engine, averaged over the climb).
 
 ---
 
@@ -166,9 +166,9 @@ That surplus is real, and it gets used. Part of it pays for the propellant the f
 Look at how the work was shared, too. The second stage, with its better $I_{sp}$ and lighter structure, did nearly two-thirds of it.
 :::
 
-::figure[The Falcon 9 example drawn with heights in proportion to mass. Dropping 25.6 t of empty first stage lets the second stage start at 126.5 t and burn down to 19 t, a mass ratio no single stage carrying those tanks could reach.]{src="figures/staging-mass-stack.svg" alt="The masses of a two-stage rocket drawn to scale as columns, using the Falcon 9 figures of the example. At liftoff 563 metric tons: 411 tons of stage 1 propellant, 25.6 tons of stage 1 structure, 107.5 tons of stage 2 propellant, 4 tons of stage 2 structure and 15 tons of payload. When stage 1 is empty, 152 tons remain; after it is dropped, 126.5 tons; in orbit, 19 tons. Stage 1 burns through a mass ratio of 3.70 and stage 2 through 6.66."}
+::figure[The Falcon 9 example drawn with heights in proportion to mass. Dropping 25.6 t of empty first stage lets the second stage start at 126.5 t and burn down to 19 t, a mass ratio of 6.66. With those tanks still attached it would be 3.41.]{src="figures/staging-mass-stack.svg" alt="The masses of a two-stage rocket drawn to scale as columns, using the Falcon 9 figures of the example. At liftoff 563 metric tons: 411 tons of stage 1 propellant, 25.6 tons of stage 1 structure, 107.5 tons of stage 2 propellant, 4 tons of stage 2 structure and 15 tons of payload. When stage 1 is empty, 152 tons remain; after it is dropped, 126.5 tons; in orbit, 19 tons. Stage 1 burns through a mass ratio of 3.70 and stage 2 through 6.66."}
 
-The drawing shows where the gain comes from. Think of the whole thing as one vehicle for a moment. It goes from 563 t on the pad to 19 t in orbit, a mass ratio of nearly 30, and we've just seen that no single set of tanks and engines gets anywhere near that. Split in two, neither stage has to do anything out of the ordinary. The first manages a ratio of 3.70 and the second 6.66. The trick is in the step between the second column and the third, where 25.6 t of empty stage is thrown away with no propellant spent on it. Because of that step the two logarithms add, $\ln 3.70 + \ln 6.66$, and two modest mass ratios do the job of one impossible one.
+The drawing shows where the gain comes from. Think of the whole thing as one vehicle for a moment. It goes from 563 t on the pad to 19 t in orbit, a mass ratio of nearly 30, and we've just seen that no single stage carrying a payload gets anywhere near that. Split in two, neither stage has to do anything out of the ordinary. The first manages a ratio of 3.70 and the second 6.66. The trick is in the step between the second column and the third, where 25.6 t of empty stage is thrown away and no more propellant is spent on it. The second burn starts over with a lighter rocket, the two logarithms add, $\ln 3.70 + \ln 6.66$, and two modest mass ratios do the job of one impossible one.
 
 ```problem
 id: two-stage-dv
@@ -225,17 +225,17 @@ $$\frac{m_f}{m_0} - \varepsilon = \pi\,(1 - \varepsilon) \qquad\Longrightarrow\q
 
 Try it on the Falcon 9 second stage, where we can count the answer directly. Its mass ratio was 6.66, so $m_f/m_0 = 0.1502$, and its $\varepsilon$ is 0.0359. The formula gives $(0.1502 - 0.0359)/(1 - 0.0359) \approx 0.119$, and 15 t of payload on a 126.5 t stack is $15/126.5 \approx 0.119$. Good.
 
-What about a stack? Each stage is the payload of the one below it, so the fractions multiply, $\pi = \pi_1\,\pi_2 \cdots$. With two stages you can see it by writing the overall fraction and slipping $m_{02}$, the mass of the second stage and payload at separation, into the top and the bottom:
+What about a stack? Each stage, with everything on top of it, is the payload of the one below, so the fractions multiply, $\pi = \pi_1\,\pi_2 \cdots$. With two stages you can see it by writing the overall fraction and slipping $m_{02}$, the mass of the second stage and payload at separation, into the top and the bottom:
 
 $$\frac{m_L}{m_{01}} = \frac{m_L}{m_{02}} \times \frac{m_{02}}{m_{01}}$$
 
 The first factor is the second stage's payload fraction and the second is the first stage's, since $m_{02}$ is what the first stage carries.
 
-Now we can ask how the payload depends on the number of stages. In the figure below every stage has the same $\varepsilon$ and $I_{sp}$, and the stages share a $\Delta v$ of 9.4 km/s equally (we'll see in the next section why equally).
+Now we can ask how the payload depends on the number of stages. In the figure below every stage has the same $\varepsilon$ and $I_{sp}$, and the stages share the total $\Delta v$ equally (we'll see in the next section why equally).
 
 ::widget{name="staging-payload"}
 
-With $\varepsilon = 0.08$ and $I_{sp} = 340\,\text{s}$, the stage from our first calculation, the three cases come out like this:
+With $\varepsilon = 0.08$ and $I_{sp} = 340\,\text{s}$, the stage from our first calculation, the three cases come out like this at $9.4\,\text{km/s}$:
 
 | Stages | Payload, as a share of liftoff mass |
 |:--:|:--:|
@@ -338,7 +338,7 @@ solution: |
 
   $$\pi_i = \frac{ {{inv:5}} - {{eps}} }{1 - {{eps}} } \approx {{per}}$$
 
-  Each stage is the payload of the one below, so the fractions multiply, and overall $\pi_\text{total} = {{per}}^{ {{n}} } \approx {{pi:3}}\,\%$.
+  Each stage, with everything on top of it, is the payload of the one below, so the fractions multiply, and overall $\pi_\text{total} = {{per}}^{ {{n}} } \approx {{pi:3}}\,\%$.
 ```
 
 ```problem
@@ -378,7 +378,7 @@ solution: |
 Real stages aren't identical, though, and for them an equal split isn't the best one. The same Lagrange argument tells us what is, with a little more algebra.
 
 :::derivation[Unequal stages]
-Let stage $i$ have its own $\varepsilon_i$ and $v_{ei}$. The thing we're maximizing is still $\sum_i \ln\pi_i(x_i)$, and the derivative of its $i$-th term is what it was before, with $\varepsilon_i$ in place of $\varepsilon$ and $e^{x_i}$ written as the mass ratio $R_i$:
+Let stage $i$ have its own $\varepsilon_i$ and $v_{ei}$. The thing we're maximizing is still $\sum_i \ln\pi_i(x_i)$, and the derivative of term $i$ is what it was before, with $\varepsilon_i$ in place of $\varepsilon$ and $e^{x_i}$ written as the mass ratio $R_i$:
 
 $$f_i'(x_i) = -\frac{1}{1 - \varepsilon_i R_i}$$
 
@@ -401,7 +401,7 @@ $$R_i = \frac{k\,v_{ei} - 1}{k\,v_{ei}\,\varepsilon_i}$$
 
 where $k$ is one positive number shared by all the stages. A smaller $\varepsilon_i$ on the bottom makes $R_i$ bigger. So does a larger $v_{ei}$, which you can see by writing the same thing as $(1 - 1/(k\,v_{ei}))/\varepsilon_i$. So the stage with the lighter structure or the faster exhaust gets the *larger* mass ratio, and a larger share of the $\Delta v$ with it.
 
-Upper stages usually have both advantages. Their engines only ever run in vacuum, so they can have large nozzles and a higher exhaust velocity, and the stages themselves are smaller and more lightly built. That's why the Falcon 9's second stage provided about 6.5 of its 10 km/s. It also fits with where hydrogen is used. Its high $I_{sp}$ pays off most in the stage where the $\Delta v$ is concentrated, and it turns up on upper stages again and again: the J-2 on the Saturn V's second and third stages, the RL10 on Centaur.
+Upper stages have the faster exhaust, because their engines only ever run in vacuum and can have large nozzles. The Falcon 9's second stage has the lighter structure as well, and that's why it provided about 6.5 of the rocket's 10 km/s. The result also fits with where hydrogen is used. Its high $I_{sp}$ pays off most in the stage where the $\Delta v$ is concentrated, and it turns up on upper stages again and again: the J-2 on the Saturn V's second and third stages, the RL10 on Centaur.
 
 :::rule[Staging in practice]
 - Two stages is the usual choice for Earth orbit, and three for heavy or high-energy missions. The Saturn V, sending Apollo to the Moon, had three.
@@ -420,13 +420,13 @@ prompts:
     Explain, using the optimal-staging result, why upper stages usually deliver more than half of a launch vehicle's $\Delta v$.
 rubric:
   - The optimum gives a larger mass ratio (and share of the Δv) to the stage with the higher exhaust velocity and to the stage with the lower structural coefficient
-  - For the general question, upper stages usually have both advantages (engines designed for vacuum and a lighter structure), so they take the larger share
+  - For the general question, upper stages have engines designed for vacuum, with large nozzles and so a faster exhaust, and that earns them the larger share (a lighter structure, where they have one, adds to it)
   - For the kerosene-and-hydrogen question, the two effects conflict (better $I_{sp}$, heavier structure); the 50% advantage in $I_{sp}$ is large, so the upper stage still takes the larger share
   - (Bonus) The optimum is flat, so modest departures from it cost little
 solution: |
-  The optimal mass ratio is $R_i = (k v_{ei} - 1)/(k v_{ei}\varepsilon_i)$, with the same $k$ for every stage. So a stage gets a larger mass ratio if its exhaust velocity is higher or its structural coefficient is lower. Upper stages normally win on both counts, since they have a vacuum engine with a large nozzle on a small, light structure, and so they take more than half of the $\Delta v$.
+  The optimal mass ratio is $R_i = (k v_{ei} - 1)/(k v_{ei}\varepsilon_i)$, with the same $k$ for every stage. So a stage gets a larger mass ratio if its exhaust velocity is higher or its structural coefficient is lower. Upper stages win on the first count, since their engines run only in vacuum and can have large nozzles, and so they usually take more than half of the $\Delta v$. The Falcon 9's second stage wins on the second count too, with an $\varepsilon$ of 0.036 against the first stage's 0.059.
 
-  Put a hydrogen upper stage on a kerosene first stage and the two effects pull in opposite directions, which is why that case isn't obvious. The hydrogen stage has 50% more exhaust velocity (450 s against about 300 s) but a heavier structure ($\varepsilon$ of 0.10 against 0.07). The advantage in exhaust velocity is much the larger of the two, so the optimum still gives the upper stage the larger share. This is the classic design with a hydrogen upper stage, as on the Saturn V, Ariane and Centaur.
+  Put a hydrogen upper stage on a kerosene first stage and the two effects pull in opposite directions, which is why that case isn't obvious. The hydrogen stage has 50% more exhaust velocity (450 s against about 300 s) but a heavier structure ($\varepsilon$ of 0.10 against 0.07). The advantage in exhaust velocity is much the larger of the two, so the optimum still gives the upper stage the larger share. This is the classic design with a hydrogen upper stage, as on the Saturn V, the Ariane rockets and the Atlas V with its Centaur.
 ```
 
 ## Serial and parallel staging
@@ -435,7 +435,7 @@ So far the stages have been stacked one on another and fired in turn, which is s
 
 A lot of rockets work this way. The Soyuz lights its core and its four boosters together on the pad. The Space Shuttle did the same with its two solid boosters, which gave most of its liftoff thrust. The Atlas V and Ariane 6 have solid boosters too, and the Falcon Heavy is three Falcon 9 cores side by side. The figure shows the two arrangements in flight.
 
-::figure[The two ways of stacking stages. In serial staging each stage lights only when the one below has been dropped. In parallel staging every engine lights on the pad and the boosters fall away when they're empty.]{src="figures/staging-serial-parallel.svg" alt="Serial and parallel staging, each in two frames. Serial: the first stage burns at liftoff; then it drops away and the second stage lights in flight. Parallel: the core and two side boosters all burn from liftoff; then the empty boosters fall away and the core burns on."}
+::figure[The two ways of stacking stages. In serial staging each stage lights only when the one below has been dropped. In parallel staging the core and the boosters all light on the pad, and the boosters fall away when they're empty.]{src="figures/staging-serial-parallel.svg" alt="Serial and parallel staging, each in two frames. Serial: the first stage burns at liftoff; then it drops away and the second stage lights in flight. Parallel: the core and two side boosters all burn from liftoff; then the empty boosters fall away and the core burns on."}
 
 How do we put the rocket equation, $\Delta v = v_e \ln(m_0/m_f)$, to work on a vehicle with two different kinds of engine burning at once? It wants one exhaust velocity, and we have two. But while the boosters and the core burn together, the vehicle doesn't know which nozzle its thrust is coming from. It feels the total thrust and loses mass at the total rate. So the combination behaves like a single engine whose exhaust velocity is the total thrust divided by the total mass flow:
 
@@ -483,8 +483,8 @@ solution: |
 
 :::recap
 - The structural coefficient $\varepsilon = m_s/(m_s + m_p)$ limits a single stage to $\Delta v = v_e\ln(1/\varepsilon)$, about 8 to 10 km/s, which leaves too little margin for orbit.
-- A stage's mass ratio is $(1 + \lambda)/(\varepsilon + \lambda)$ and its payload fraction is $(1/R - \varepsilon)/(1 - \varepsilon)$. In a stack the fractions multiply.
+- A stage's mass ratio is $R = (1 + \lambda)/(\varepsilon + \lambda)$ and its payload fraction is $(1/R - \varepsilon)/(1 - \varepsilon)$. In a stack the fractions multiply.
 - Two stages make orbit routine instead of marginal, and a third adds little.
-- Identical stages should divide the $\Delta v$ equally. Otherwise the stage with the higher $v_e$ and lower $\varepsilon$, usually the upper one, takes more.
-- Parallel staging lights every engine on the ground and drops the boosters when they're empty. While core and boosters burn together, the mass-flow-weighted $v_e$ applies.
+- Identical stages should divide the $\Delta v$ equally. Otherwise a higher $v_e$ or a lower $\varepsilon$ earns a stage a larger share, and it's usually the upper stage that takes more.
+- Parallel staging lights the core and the boosters together on the ground and drops the boosters when they're empty. While core and boosters burn together, the mass-flow-weighted $v_e$ applies.
 :::

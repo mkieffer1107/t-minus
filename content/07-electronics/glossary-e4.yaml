@@ -96,7 +96,7 @@
 
     $$V_\text{out} \approx \frac{V_\text{ex}}{4}\,\frac{\Delta R}{R}$$
 
-    Load cells use four active gauges and are rated in millivolts of output per volt of excitation at full load (often 1 to 3 mV/V). The output is millivolts riding on a large common-mode voltage, so it is read with an [[instrumentation-amplifier]].
+    Load cells use four active gauges and are rated in millivolts of output per volt of excitation at full load (often 1 to 3 mV/V). The output is millivolts riding on the $V_\text{ex}/2$ that both mid-points share (the common-mode voltage), so it is read with an [[instrumentation-amplifier]].
   see: [instrumentation-amplifier, voltage-divider]
 
 - id: gain-bandwidth-product
@@ -106,7 +106,7 @@
   short: |
     For most op-amps, closed-loop gain times bandwidth is roughly constant. A 1 MHz GBW part gives about 100 kHz of bandwidth at gain 10, or 1 kHz at gain 1,000.
   long: |
-    The open-loop gain of an internally compensated op-amp falls as $1/f$ above a low corner frequency, reaching 1 at the GBW frequency. A closed-loop amplifier with noise gain $1/\beta$ therefore has a −3 dB bandwidth of about $\text{GBW}\cdot\beta$. A separate limit is the slew rate, the maximum rate of change of the output in V/µs, which restricts large, fast signals.
+    The open-loop gain of an internally compensated op-amp falls as $1/f$ above a low corner frequency, reaching 1 at the GBW frequency. An amplifier that feeds back a fraction $\beta$ of its output (a noise gain of $1/\beta$) therefore has a −3 dB bandwidth of about $\text{GBW}\cdot\beta$. A separate limit is the slew rate, the maximum rate of change of the output in V/µs, which restricts large, fast signals.
   see: [operational-amplifier, bandwidth]
 
 - id: logic-gate
@@ -123,7 +123,7 @@
     | OR / NOR | any input is 1 / no input is 1 |
     | XOR | an odd number of inputs are 1 |
 
-    NAND (and NOR) is *universal*: any logic function can be built from NAND gates alone. In [[cmos]] a NAND takes four transistors.
+    NAND (and NOR) is *universal*: any logic function can be built from NAND gates alone. In [[cmos]] a two-input NAND takes four transistors.
   see: [cmos, boolean-algebra]
 
 - id: cmos
@@ -133,7 +133,7 @@
   short: |
     The logic family used in almost every chip. Each gate pairs P-MOSFETs that pull the output up with N-MOSFETs that pull it down, so one network is always off and the gate draws almost no current except while switching.
   long: |
-    A CMOS inverter is one P-MOSFET from the supply to the output and one N-MOSFET from the output to ground, with their gates joined. With the input at either logic level one transistor is off, so the static current is only leakage. Power is spent in charging and discharging capacitance at each transition, $P \approx \alpha C V^2 f$ (with activity factor $\alpha$, switched capacitance $C$, supply $V$ and clock frequency $f$), plus a brief shoot-through current while both transistors are partly on.
+    A CMOS inverter is one P-MOSFET from the supply to the output and one N-MOSFET from the output to ground, with their gates joined. With the input at either logic level one transistor is off, so the static current is only leakage. Power is spent in charging and discharging capacitance at each transition, $P \approx \alpha C V^2 f$ (with capacitance $C$, supply $V$, clock frequency $f$, and activity factor $\alpha$, the fraction of $C$ that is charged and discharged in each clock cycle), plus a brief shoot-through current while both transistors are partly on.
   see: [mosfet, logic-gate]
 
 - id: boolean-algebra
@@ -230,7 +230,7 @@
   long: |
     $$\text{code} = \left\lfloor \frac{V_\text{in}}{V_\text{ref}}\,2^N \right\rfloor, \qquad \text{LSB} = \frac{V_\text{ref}}{2^N}$$
 
-    (Some datasheets divide by $2^N - 1$; the difference is one count.) Microcontroller ADCs usually have 10–12 bits, and dedicated sensor ADCs reach 16–24. The sample rate must be more than twice the highest frequency present, or the signal [[aliasing|aliases]]. Accuracy is worse than resolution, because offset, gain error, noise and the accuracy of the reference itself all contribute.
+    (Some datasheets divide by $2^N - 1$; the difference is at most one count.) Microcontroller ADCs usually have 10–12 bits, and dedicated sensor ADCs reach 16–24. The sample rate must be more than twice the highest frequency present, or the signal [[aliasing|aliases]]. Accuracy is worse than resolution, because offset, gain error, noise and the accuracy of the reference itself all contribute.
   see: [quantization, microcontroller, sampling-theorem]
 
 - id: quantization
@@ -238,7 +238,7 @@
   aka: [quantization error, LSB]
   kind: term
   short: |
-    Rounding a continuous value to one of a finite set of levels, as an ADC does. The step is one LSB; the error of a rounding converter is at most half a step and behaves like noise of RMS value LSB/√12.
+    Rounding a continuous value to one of a finite set of levels, as an ADC does. The step is one LSB (least significant bit); the error of a rounding converter is at most half a step and behaves like noise of RMS value LSB/√12.
   long: |
     For an $N$-bit converter over the range $V_\text{ref}$, the step is $\text{LSB} = V_\text{ref}/2^N$, and for a rounding converter the error lies within $\pm\tfrac12$ LSB. For a signal that moves a good deal, the error is roughly uniformly distributed, with RMS $\text{LSB}/\sqrt{12}$. This sets the ideal signal-to-noise ratio for a full-scale sine at $\approx 6.02N + 1.76$ dB.
   see: [analog-to-digital-converter]
@@ -260,7 +260,7 @@
   short: |
     A counter inside a microcontroller that counts clock ticks independently of the program. It measures time, triggers interrupts at a fixed rate and generates PWM outputs without work from the processor.
   long: |
-    A timer counts a (prescaled) clock up to a *top* value and then wraps. Comparing the count with a second register switches an output pin, which gives PWM with frequency $f_\text{clk}/(\text{prescaler}\cdot(\text{top}+1))$ and $\text{top}+1$ possible duty-cycle steps, so a higher frequency means fewer steps. Timers can also capture the time of an input edge, and their overflow interrupt is the usual way to run a fixed-rate control loop.
+    A timer counts a clock, divided down by a whole number called the *prescaler*, up to a *top* value and then wraps. Comparing the count with a second register switches an output pin, which gives PWM with frequency $f_\text{clk}/(\text{prescaler}\cdot(\text{top}+1))$ and $\text{top}+1$ possible duty-cycle steps, so a higher frequency means fewer steps. Timers can also capture the time of an input edge, and their overflow interrupt is the usual way to run a fixed-rate control loop.
   see: [pulse-width-modulation, interrupt, control-loop-rate]
 
 - id: control-loop-rate
@@ -268,7 +268,7 @@
   aka: [loop rate, update rate]
   kind: term
   short: |
-    The number of times per second a digital controller reads its sensors, computes, and updates its actuators. Flight computers typically run attitude loops at hundreds of hertz to a few kilohertz, at a fixed rate with little jitter.
+    The number of times per second a digital controller reads its sensors, computes, and updates its actuators. Attitude loops run at tens of hertz on large launch vehicles and at hundreds of hertz on small vehicles, always at a fixed rate with little jitter.
   long: |
     The loop rate sets the [[sample-period]] $T$. Sampling adds roughly $T/2$ of effective delay, plus the computation time, and delay erodes phase margin, so the rate must be well above the control bandwidth (often 10–20 times). Variation in the period, called jitter, acts as a randomly varying delay and puts an error into every integral and derivative the controller computes. See [the digital control lesson](lesson:digital-control).
   see: [hardware-timer, sample-period]

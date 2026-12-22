@@ -125,30 +125,30 @@ solution: |
 
 Follow the heat on its way from the flame to the fuel. It has three layers to get through, one after another: the boundary layer of hot gas against the wall, the metal of the wall itself, and a second boundary layer on the far side, in the coolant. Once the engine is running steadily, the same flux $q$ has to cross all three. If more heat went into the metal than came out of it, the metal would keep getting hotter, and that isn't a steady state.
 
-Each layer needs a temperature drop across it to push that flux through, and we have a law for each. The two boundary layers are convection, flux equals $h$ times the drop. The metal is conduction, which in [the heat transfer lesson](lesson:heat-transfer-modes) was $\dot Q = kA\,\Delta T/L$, so per square meter of a wall of thickness $t$ the flux is $(k/t)$ times the drop. Call the wall's temperature on its coolant side $T_{wc}$ and the coolant's own temperature $T_{cool}$, and write all three in a row:
+Each layer needs a temperature drop across it to push that flux through, and we have a law for each. The two boundary layers are convection, flux equals $h$ times the drop. The metal is conduction, which in [the heat transfer lesson](lesson:heat-transfer-modes) was $\dot Q = kA\,\Delta T/L$, so per square meter of a wall of thickness $t$ the flux is $(k/t)$ times the drop. Call the wall's temperature on its coolant side $T_{wc}$ and the coolant's own temperature $T_{\text{cool}}$, and write all three in a row:
 
-$$q = h_g\,(T_{aw} - T_{wg}) = \frac{k}{t}\,(T_{wg} - T_{wc}) = h_c\,(T_{wc} - T_{cool})$$
+$$q = h_g\,(T_{aw} - T_{wg}) = \frac{k}{t}\,(T_{wg} - T_{wc}) = h_c\,(T_{wc} - T_{\text{cool}})$$
 
 We don't know either wall temperature yet, and we'd like $q$ without them. So solve each piece for its own drop,
 
-$$T_{aw} - T_{wg} = \frac{q}{h_g}, \qquad T_{wg} - T_{wc} = \frac{q\,t}{k}, \qquad T_{wc} - T_{cool} = \frac{q}{h_c}$$
+$$T_{aw} - T_{wg} = \frac{q}{h_g}, \qquad T_{wg} - T_{wc} = \frac{q\,t}{k}, \qquad T_{wc} - T_{\text{cool}} = \frac{q}{h_c}$$
 
 and add the three. On the left the wall temperatures cancel in pairs, and what's left is the whole span from gas to coolant:
 
-$$T_{aw} - T_{cool} = q\left(\frac{1}{h_g} + \frac{t}{k} + \frac{1}{h_c}\right)$$
+$$T_{aw} - T_{\text{cool}} = q\left(\frac{1}{h_g} + \frac{t}{k} + \frac{1}{h_c}\right)$$
 
 Divide by the bracket and we have the flux.
 
 :::key[Wall heat flux]
-$$q = \frac{T_{aw} - T_{cool}}{\dfrac{1}{h_g} + \dfrac{t}{k} + \dfrac{1}{h_c}}$$
+$$q = \frac{T_{aw} - T_{\text{cool}}}{\dfrac{1}{h_g} + \dfrac{t}{k} + \dfrac{1}{h_c}}$$
 
-The temperature at each interface then follows from the drop across each layer: $T_{wg} = T_{aw} - q/h_g$ and $T_{wc} = T_{cool} + q/h_c$.
+The temperature at each interface then follows from the drop across each layer: $T_{wg} = T_{aw} - q/h_g$ and $T_{wc} = T_{\text{cool}} + q/h_c$.
 :::
 
 If this looks like Ohm's law, it is. The temperature difference plays the voltage, the flux plays the current, and $1/h_g$, $t/k$ and $1/h_c$ are three resistances per unit area that add the way [[thermal-resistance|resistors in series]] do. And as in a series circuit, each layer's drop is the flux times its own resistance, so the layer with the biggest resistance takes the biggest share of the temperature difference. Which layer do you think that is? Make a guess before we put the numbers in.
 
 :::example[A copper wall at the throat]
-Take $T_{aw} = 3{,}400\,\text{K}$, coolant at $T_{cool} = 250\,\text{K}$, $h_g = 15{,}000\,\text{W/(m}^2\text{K)}$, a copper-alloy wall of thickness $t = 0.8\,\text{mm}$ with $k = 320\,\text{W/(m·K)}$, and $h_c = 100{,}000\,\text{W/(m}^2\text{K)}$. Find $q$ and the temperature of the wall on the gas side.
+Take $T_{aw} = 3{,}400\,\text{K}$, coolant at $T_{\text{cool}} = 250\,\text{K}$, $h_g = 15{,}000\,\text{W/(m}^2\text{K)}$, a copper-alloy wall of thickness $t = 0.8\,\text{mm}$ with $k = 320\,\text{W/(m·K)}$, and $h_c = 100{,}000\,\text{W/(m}^2\text{K)}$. Find $q$ and the temperature of the wall on the gas side.
 
 ---
 
@@ -164,7 +164,7 @@ Now the wall temperatures, one from each end. Coming down from the gas, the wall
 
 $$T_{wg} = 3{,}400 - \frac{3.98\times10^7}{15{,}000} \approx 3{,}400 - 2{,}650 = 750\,\text{K}$$
 
-And coming up from the coolant, its cold face is above $T_{cool}$ by $q/h_c$:
+And coming up from the coolant, its cold face is above $T_{\text{cool}}$ by $q/h_c$:
 
 $$T_{wc} = 250 + \frac{3.98\times10^7}{100{,}000} \approx 650\,\text{K}$$
 
@@ -200,7 +200,7 @@ derived:
   Twg: Taw - q / hg
 require: Twg < 1100
 prompt: |
-  A copper-alloy chamber wall ($k = 320\,\text{W/(m·K)}$) is ${{tmm}}\,\text{mm}$ thick. On the gas side, $T_{aw} = {{Taw}}\,\text{K}$ and $h_g = {{hg}}\,\text{W/(m}^2\text{K)}$. On the coolant side, $T_{cool} = {{Tc}}\,\text{K}$ and $h_c = {{hc}}\,\text{W/(m}^2\text{K)}$. What is the temperature of the wall on the gas side, in kelvin?
+  A copper-alloy chamber wall ($k = 320\,\text{W/(m·K)}$) is ${{tmm}}\,\text{mm}$ thick. On the gas side, $T_{aw} = {{Taw}}\,\text{K}$ and $h_g = {{hg}}\,\text{W/(m}^2\text{K)}$. On the coolant side, $T_{\text{cool}} = {{Tc}}\,\text{K}$ and $h_c = {{hc}}\,\text{W/(m}^2\text{K)}$. What is the temperature of the wall on the gas side, in kelvin?
 answer: Twg
 unit: K
 hints:
@@ -252,7 +252,7 @@ solution: |
 
   What's left of the temperature difference, from there down to the coolant, has to carry that same $q$ through the coolant boundary layer. That tells us the $h_c$ we need:
 
-  $$h_c = \frac{q}{T_{wc} - T_{cool}} = \frac{ {{q}} }{ {{Twc}} - {{Tc}} } \approx {{hc:3}}\,\text{W/(m}^2\text{K)} = {{hck:3}}\,\text{kW/(m}^2\text{K)}$$
+  $$h_c = \frac{q}{T_{wc} - T_{\text{cool}}} = \frac{ {{q}} }{ {{Twc}} - {{Tc}} } \approx {{hc:3}}\,\text{W/(m}^2\text{K)} = {{hck:3}}\,\text{kW/(m}^2\text{K)}$$
 
   Coolant-side coefficients of order $10^5\,\text{W/(m}^2\text{K)}$ take a fast, dense coolant, moving through the channels at tens of meters per second, and that costs pump pressure.
 ```
@@ -265,11 +265,11 @@ First, what the coolant is. In [[regenerative-cooling]] it's one of the propella
 
 The energy balance is the one you'd write for a kettle. Add up the flux over all of the cooled wall and call the total heat load $\dot Q$, in watts. Each second, $\dot m_c$ kilograms of coolant pass through and share those joules among them, and it takes $c_p$ joules to warm one kilogram by one kelvin. So the coolant comes out warmer than it went in by
 
-$$\Delta T_{cool} = \frac{\dot Q}{\dot m_c\,c_p}$$
+$$\Delta T_{\text{cool}} = \frac{\dot Q}{\dot m_c\,c_p}$$
 
 Let's try it on a methane/oxygen engine burning $300\,\text{kg/s}$ at O/F 3.6. For every 3.6 kg of oxygen there's 1 kg of methane, so the methane is $300/4.6 = 65\,\text{kg/s}$, and that's all the coolant we have. Say the total heat load is about $20\,\text{MW}$, a plausible figure for an engine of this size, and take $c_p \approx 3.5\,\text{kJ/(kg·K)}$ for the methane. Then
 
-$$\Delta T_{cool} = \frac{20\times10^6}{65 \times 3{,}500} \approx 90\,\text{K}$$
+$$\Delta T_{\text{cool}} = \frac{20\times10^6}{65 \times 3{,}500} \approx 90\,\text{K}$$
 
 That's a modest rise, and the fuel can afford it.
 
@@ -402,7 +402,7 @@ solution: |
 
 :::recap
 - The heat flux is $q = h_g(T_{aw} - T_{wg})$, with $h_g \propto G^{0.8}$. The mass flux $G = \dot m/A$ peaks at the throat, where $G_t = p_c/c^*$, so the throat flux scales roughly as $p_c^{0.8}$ and reaches tens of MW/m².
-- The wall is three resistances in series: $q = (T_{aw} - T_{cool})/(1/h_g + t/k + 1/h_c)$. The gas boundary layer dominates, so a thin copper wall runs far closer to the temperature of the coolant than to that of the flame.
+- The wall is three resistances in series: $q = (T_{aw} - T_{\text{cool}})/(1/h_g + t/k + 1/h_c)$. The gas boundary layer dominates, so a thin copper wall runs far closer to the temperature of the coolant than to that of the flame.
 - A regenerative coolant warms by $\Delta T = \dot Q/(\dot m_c c_p)$. The heat returns to the chamber, so the cost is pump pressure rather than performance.
 - Film cooling costs a little $I_{sp}$; ablative liners suit hardware used once; radiative cooling ($q = \varepsilon\sigma T^4$) works only where the flux is a few hundred kW/m² or less.
 :::

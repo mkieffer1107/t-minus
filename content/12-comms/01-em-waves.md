@@ -23,7 +23,7 @@ notes: "Physics background: go quickly from Maxwell to waves and spend the time 
   with bands, typical uses and atmospheric attenuation."
 ---
 
-The radio transmitter on Voyager 1 puts out about 23 W, roughly what the light bulb in a refrigerator uses. The spacecraft is now more than 160 times farther from the Sun than the Earth is, and we still receive its signal. There's no single trick behind that. It's the product of a long list of small advantages, each worth a few decibels (a unit we'll get to at the end of this lesson), and the lessons that follow find them one at a time.
+The radio transmitter on Voyager 1 can put out about 23 W, roughly what the light bulb in a refrigerator uses. The spacecraft is now more than 160 times farther from the Sun than the Earth is, and we still receive its signal. There's no single trick behind that. It's the product of a long list of small advantages, each worth a few decibels (a unit we'll get to at the end of this lesson), and the lessons that follow find them one at a time.
 
 Before any of them we need the wave itself, which carries every link we'll study, and the logarithmic arithmetic engineers use to track how much of it survives the distance. You know the physics of waves, so I'll take it quickly and spend the time on the engineers' conventions, which are probably new.
 

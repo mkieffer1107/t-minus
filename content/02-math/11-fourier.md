@@ -49,7 +49,7 @@ $$\int_0^T x(t)\sin(2\pi k f_0 t)\,dt = b_k\,\frac{T}{2}$$
 
 Multiply both sides by $2/T$ and we have $b_k$. The cosines go the same way.
 
-$$\begin{aligned} b_k &= \frac{2}{T}\int_0^T x(t)\sin(2\pi k f_0 t)\,dt \\ a_k &= \frac{2}{T}\int_0^T x(t)\cos(2\pi k f_0 t)\,dt \end{aligned}$$
+$$\begin{aligned} b_k &= \frac{2}{T}\int_0^T x(t)\sin(2\pi k f_0 t)\,dt \\[10pt] a_k &= \frac{2}{T}\int_0^T x(t)\cos(2\pi k f_0 t)\,dt \end{aligned}$$
 
 The constant is easier still. Every sinusoid averages to zero over a period, so $a_0$ is just the average value of the signal.
 
@@ -232,7 +232,7 @@ When a pyrotechnic device fires to separate two stages, the structure nearby get
 
 The pulse is 1 between $-w/2$ and $w/2$ and zero everywhere else, so the integral only runs over that stretch, and all that's left inside it is the exponential:
 
-$$\begin{aligned} X(f) &= \int_{-w/2}^{w/2} e^{-j2\pi f t}\,dt = \frac{e^{j\pi f w} - e^{-j\pi f w}}{j2\pi f} \\ &= w\,\frac{\sin(\pi f w)}{\pi f w} \end{aligned}$$
+$$\begin{aligned} X(f) &= \int_{-w/2}^{w/2} e^{-j2\pi f t}\,dt = \frac{e^{j\pi f w} - e^{-j\pi f w}}{j2\pi f} \\[10pt] &= w\,\frac{\sin(\pi f w)}{\pi f w} \end{aligned}$$
 
 There are two steps in that. The integral of $e^{-j2\pi f t}$ is the same exponential divided by $-j2\pi f$, and putting in the two limits (with the minus sign used to swap their order) gives the middle expression. Then Euler's formula turns the difference of exponentials into a sine, $e^{j\theta} - e^{-j\theta} = 2j\sin\theta$ with $\theta = \pi f w$, which leaves $\sin(\pi f w)/(\pi f)$. Multiplying top and bottom by $w$ puts it in the last form, and $\sin(u)/u$ has a shape worth knowing: it's 1 at $u = 0$ and falls away in shrinking ripples on either side.
 
@@ -242,7 +242,7 @@ Now make the pulse narrower. A whole cycle only fits inside it at a higher frequ
 
 Is that special to rectangles? It isn't, and showing it takes one substitution. Take any signal $x(t)$ and squeeze it in time by a factor $a$, which means replacing it with $x(at)$: for $a = 2$, everything happens twice as fast. Its transform is $\int x(at)\,e^{-j2\pi f t}\,dt$. Put $u = at$, so $t = u/a$ and $dt = du/a$, and
 
-$$\begin{aligned} \int_{-\infty}^{\infty} x(at)\,e^{-j2\pi f t}\,dt &= \frac1a\int_{-\infty}^{\infty} x(u)\,e^{-j2\pi (f/a) u}\,du \\ &= \frac1a\,X\!\Big(\frac fa\Big) \end{aligned}$$
+$$\begin{aligned} \int_{-\infty}^{\infty} x(at)\,e^{-j2\pi f t}\,dt &= \frac1a\int_{-\infty}^{\infty} x(u)\,e^{-j2\pi (f/a) u}\,du \\[10pt] &= \frac1a\,X\!\Big(\frac fa\Big) \end{aligned}$$
 
 The squeezed signal's spectrum is the old one evaluated at $f/a$, so whatever used to be at 1 kHz is now at $a$ kHz. The spectrum has been stretched by the same factor the signal was squeezed by. That means a width in time multiplied by a width in frequency doesn't change when we squeeze. It's a pure number, set by the shape of the signal and by what exactly we choose to call "width".
 

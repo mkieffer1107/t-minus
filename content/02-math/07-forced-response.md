@@ -87,7 +87,7 @@ $$M_p = \exp\!\left(-\frac{\pi\zeta}{\sqrt{1 - \zeta^2}}\right)$$
 
 Look at what dropped out. The overshoot depends on $\zeta$ **alone**, and $\omega_n$ has nothing to do with it. A fast system and a slow one with the same $\zeta$ overshoot by the same fraction; the fast one just does it sooner. That's handy for a designer, because it means $\zeta$ can be chosen for the overshoot and then $\omega_n$ chosen, separately, for the speed.
 
-Next, how long the response takes to calm down, the [[settling-time]]. The oscillation lives inside the envelope $e^{-\zeta\omega_nt}$, and it's the envelope that tells us when the wiggles have got small. The usual tolerance is a band of $\pm2\%$ around the final value, so we want $e^{-\zeta\omega_nt} \approx 0.02$. Take logarithms: $\zeta\omega_nt \approx \ln 50 = 3.9$, so
+Next, how long the response takes to calm down, the [[settling-time]]. The oscillation lives inside the envelope $e^{-\zeta\omega_nt}$, and it's the envelope that tells us when the wiggles have gotten small. The usual tolerance is a band of $\pm2\%$ around the final value, so we want $e^{-\zeta\omega_nt} \approx 0.02$. Take logarithms: $\zeta\omega_nt \approx \ln 50 = 3.9$, so
 
 $$t_s \approx \frac{4}{\zeta\omega_n}$$
 

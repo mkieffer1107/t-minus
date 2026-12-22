@@ -58,7 +58,7 @@ The $r\,dr$ is asking for a substitution. Let $u = 2r^2/w^2$. Then $du = 4r\,dr/
 
 $$P = I_0\,\frac{\pi w^2}{2}\int_0^\infty e^{-u}\,du = I_0\,\frac{\pi w^2}{2}$$
 
-because the last integral is just 1. Turn that around and the intensity on the axis is $I_0 = 2P/(\pi w^2)$. It's as if the whole power were spread evenly over a disc of area $\pi w^2/2$.
+because the last integral is just 1. Turn that around and the intensity on the axis is $I_0 = 2P/(\pi w^2)$. It's as if the whole power were spread evenly over a disk of area $\pi w^2/2$.
 
 Now divide the beam's intensity by the isotropic one:
 

@@ -49,7 +49,7 @@ $$A_e = \frac{G_r\lambda^2}{4\pi}$$
 
 The figure shows both steps.
 
-::figure[Spreading, then catching. The beam's power is spread over a sphere of area $4\pi d^2$; the receiving dish intercepts only the patch of area $A_e$ that it holds across the flow.]{src="figures/link-budget-spread-catch.svg" alt="A transmitting antenna on the left sends its beam outward; at distance d the power is spread over part of a sphere of area 4 pi d squared, giving a flux density S equal to the transmitter's power times its antenna's gain, over 4 pi d squared. A receiving dish on the sphere at the right intercepts a small patch, its effective aperture, and collects S times that area."}
+::figure[Spreading, then catching. The beam's power is spread over part of a sphere of area $4\pi d^2$; the receiving dish intercepts only the patch of area $A_e$ that it holds across the flow.]{src="figures/link-budget-spread-catch.svg" alt="A transmitting antenna on the left sends its beam outward; at distance d the power is spread over part of a sphere of area 4 pi d squared, giving a flux density S equal to the transmitter's power times its antenna's gain, over 4 pi d squared. A receiving dish on the sphere at the right intercepts a small patch, its effective aperture, and collects S times that area."}
 
 :::think
 Put the two steps together: multiply the flux density by the aperture and tidy up. Apart from the power and the two gains, what's left over?
@@ -181,11 +181,11 @@ Next, the gap. Take ten times the logarithm of the Friis equation, $P_r = P_t G_
 
 $$P_r = P_t + G_t + G_r - L_{fs}\quad[\text{dBW}]$$
 
-The first two terms, less the line loss, are the EIRP. Friis knows only about spreading through empty space, so we add a term $L_{other}$ for everything else a real link loses: absorption in the atmosphere, rain, error in pointing the antennas, a mismatch between their polarizations, and the modulation. What arrives at the receiver is the carrier power,
+The first two terms, less the line loss, are the EIRP. Friis knows only about spreading through empty space, so we add a term $L_{\text{other}}$ for everything else a real link loses: absorption in the atmosphere, rain, error in pointing the antennas, a mismatch between their polarizations, and the modulation, since a real modulator and demodulator fall a decibel or two short of ideal ones (that's called implementation loss). What arrives at the receiver is the carrier power. It's the $P$ of [the capacity lesson](lesson:channel-capacity), but link engineers write it $C$, so from here on $C$ is a power and no longer a capacity:
 
-$$C = \text{EIRP} - L_{fs} - L_{other} + G_r\quad[\text{dBW}]$$
+$$C = \text{EIRP} - L_{fs} - L_{\text{other}} + G_r\quad[\text{dBW}]$$
 
-Now the noise, from [the capacity lesson](lesson:channel-capacity). Every warm thing the antenna looks at, and every warm conductor in the receiver, adds random noise, and the noise power in each hertz of bandwidth, the noise spectral density, is
+Now the noise, from the same lesson. Every warm thing the antenna looks at, and every warm conductor in the receiver, adds random noise, and the noise power in each hertz of bandwidth, the noise spectral density, is
 
 $$N_0 = k\,T_{\text{sys}}$$
 
@@ -195,11 +195,11 @@ $$N_0 = -228.6 + 10\log_{10}T_{\text{sys}}\quad[\text{dBW/Hz}]$$
 
 What decides whether the signal can be read is how strong it is compared with the noise, so we divide $C$ by $N_0$. In decibels, dividing is subtracting:
 
-$$\frac{C}{N_0} = \left(\text{EIRP} - L_{fs} - L_{other} + G_r\right) - \left(-228.6 + 10\log_{10}T_{\text{sys}}\right)$$
+$$\frac{C}{N_0} = \left(\text{EIRP} - L_{fs} - L_{\text{other}} + G_r\right) - \left(-228.6 + 10\log_{10}T_{\text{sys}}\right)$$
 
 Open the second bracket and two things happen. The $-228.6$ flips to $+228.6$. And the $-10\log_{10}T_{\text{sys}}$ lands right next to $G_r$, which is convenient, because both describe the receiving station and we can keep them together as one number, $G_r/T_{\text{sys}}$. That gives the [[carrier-to-noise-density]],
 
-$$\frac{C}{N_0} = \text{EIRP} - L_{fs} - L_{other} + \frac{G_r}{T_{\text{sys}}} + 228.6\quad[\text{dB-Hz}]$$
+$$\frac{C}{N_0} = \text{EIRP} - L_{fs} - L_{\text{other}} + \frac{G_r}{T_{\text{sys}}} + 228.6\quad[\text{dB-Hz}]$$
 
 measured in dB-Hz because watts divided by watts per hertz leaves hertz.
 
@@ -233,7 +233,7 @@ then undo the decibels by raising 10 to a tenth of each side:
 
 $$R_b = 10^{\left[C/N_0 - (E_b/N_0)_{\text{req}} - M\right]/10}\ \text{bit/s}$$
 
-Setting $M = 0$ gives the most the link can carry at all, $R_{max} = 10^{(C/N_0 - (E_b/N_0)_{req})/10}$ bit/s, and a real design keeps a few decibels of $M$ in the exponent.
+Setting $M = 0$ gives the most the link can carry at all, $R_{\max} = 10^{(C/N_0 - (E_b/N_0)_{\text{req}})/10}$ bit/s, and a real design keeps a few decibels of $M$ in the exponent.
 
 :::rule[Bookkeeping habits]
 Keep every line in decibels, so the budget stays a sum. Keep the units straight: dBW for power, dBi for gain, dBK for temperature, dB-Hz for $C/N_0$. Next to each number, write down where it came from and how uncertain it is. A link budget is only as good as its least certain line, and that's often the line nobody measured.
@@ -302,11 +302,11 @@ answer: r
 unit: bit/s
 tolerance: 0.03
 hints:
-  - The margin is $C/N_0 - 10\log_{10}R_b - (E_b/N_0)_{req}$. Solve it for $10\log_{10}R_b$, then convert out of decibels.
+  - The margin is $C/N_0 - 10\log_{10}R_b - (E_b/N_0)_{\text{req}}$. Solve it for $10\log_{10}R_b$, then convert out of decibels.
 solution: |
-  Write the margin out with the rate showing, $M = C/N_0 - 10\log_{10}R_b - (E_b/N_0)_{req}$, and solve it for the rate term:
+  Write the margin out with the rate showing, $M = C/N_0 - 10\log_{10}R_b - (E_b/N_0)_{\text{req}}$, and solve it for the rate term:
 
-  $$10\log_{10}R_b = \frac{C}{N_0} - \left(\frac{E_b}{N_0}\right)_{req} - M = {{cn0}} - {{req}} - {{m}} = {{db}}\,\text{dB}$$
+  $$10\log_{10}R_b = \frac{C}{N_0} - \left(\frac{E_b}{N_0}\right)_{\text{req}} - M = {{cn0}} - {{req}} - {{m}} = {{db}}\,\text{dB}$$
 
   That's the rate in decibels relative to one bit per second. Undo the decibels by raising 10 to a tenth of it:
 
@@ -315,7 +315,7 @@ solution: |
 
 ## Three budgets
 
-Let's run the ledger on three links, from the comfortable to the extreme. The first is a downlink from low Earth orbit. A small Earth-observation satellite at 500 km altitude is talking to a ground station that sees it $10^\circ$ above the horizon, at a slant range of about 1,700 km. It transmits in X-band at 8.2 GHz, sending 5 W into an 8 dBi antenna, and the ground station has a 3 m dish with $\eta = 0.6$ and $T_{\text{sys}} = 150\,\text{K}$.
+Let's run the ledger on three links, from the comfortable to the extreme. The first is a downlink from low Earth orbit. A small Earth-observation satellite at 500 km altitude is talking to a ground station that sees it $10^\circ$ above the horizon, at a slant range of 1,695 km. It transmits in X-band at 8.2 GHz, sending 5 W into an 8 dBi antenna, and the ground station has a 3 m dish with $\eta = 0.6$ and $T_{\text{sys}} = 150\,\text{K}$.
 
 :::example[LEO to ground, 100 Mbit/s]
 Complete the budget for 100 Mbit/s with a modulation and code that need $E_b/N_0 = 4\,\text{dB}$. Take 3 dB of losses besides the path loss (1 dB in the line, and 2 dB for the atmosphere, pointing and implementation).
@@ -354,7 +354,7 @@ The second link is a television broadcast from geostationary orbit, 35,786 km up
 |---|--:|
 | Transmit power, 100 W | +20.0 dBW |
 | Transmit gain | +31.0 dBi |
-| Losses (lines, rain, pointing, polarization) | −3.0 dB |
+| Losses (lines, atmosphere, pointing, polarization) | −3.0 dB |
 | Path loss, 38,000 km at 12 GHz | −205.6 dB |
 | Receive gain, 60 cm dish | +35.7 dBi |
 | $C$ | −121.9 dBW |
@@ -371,7 +371,7 @@ The margin here is big on purpose. A rain fade at Ku-band can cost several decib
 
 The third link is Voyager 1 at about 160 AU, the extreme case, and every number in it is approximate. I'll say which ones are soft as we go.
 
-The spacecraft transmits in X-band at 8.42 GHz, from a traveling-wave tube amplifier putting out about 23 W, or 13.6 dBW. That's only roughly right, because the spacecraft's power supply has been declining for decades. The amplifier feeds a 3.7 m dish with $\eta \approx 0.6$, about 48 dBi. For the distance I'll take a round 160 AU, which is $2.39\times10^{13}\,\text{m}$; Voyager 1 is already farther than that, and moving out at about 3.6 AU a year.
+The spacecraft transmits in X-band at 8.42 GHz, from a traveling-wave tube amplifier putting out about 23 W, or 13.6 dBW. That's the figure usually quoted, so I'll use it, but it's soft: it belongs to the higher of the amplifier's two settings, and for its everyday telemetry the spacecraft runs on the lower one, about 12 W. The amplifier feeds a 3.7 m dish with $\eta \approx 0.6$, about 48 dBi. For the distance I'll take a round 160 AU, which is $2.39\times10^{13}\,\text{m}$; Voyager 1 is already farther than that, and moving out at about 3.6 AU a year.
 
 On the Earth the signal is caught by a 70 m dish of the Deep Space Network, with $\eta \approx 0.7$ and a gain of 74.3 dBi, feeding a cooled receiver that gives $T_{\text{sys}} \approx 20\,\text{K}$ (these stations are the subject of [the next lesson](lesson:deep-space-network)). The other losses, from the modulation, the atmosphere, pointing and the lines, I'll lump together as 4 dB, and that figure is soft. The code is a convolutional one needing $E_b/N_0 \approx 4.5\,\text{dB}$, also approximate.
 
@@ -386,11 +386,11 @@ On the Earth the signal is caught by a 70 m dish of the Deep Space Network, with
 | Noise density, 20 K | −215.6 dBW/Hz |
 | **$C/N_0$** | **29.1 dB-Hz** |
 
-At zero margin the link allows $R_{max} = 10^{(29.1-4.5)/10} \approx 290\,\text{bit/s}$, and with a 3 dB margin about 144 bit/s. The spacecraft actually sends about 160 bit/s. I wouldn't make much of how close that is, because every input above is uncertain by a decibel or two, and one decibel is 26% in rate. What the budget does tell us is the *order of magnitude*, and why the rate is what it is. This link is also the opposite case from the low-orbit one: 29.1 dB-Hz is only about 800 Hz, so in any channel wider than that the signal is weaker than the noise. That's deep in the power-limited regime, where only more received power buys more rate.
+At zero margin the link allows $R_{\max} = 10^{(29.1-4.5)/10} \approx 290\,\text{bit/s}$, and with a 3 dB margin about 144 bit/s. The spacecraft actually sends about 160 bit/s. I wouldn't make much of how close that is, because several of the inputs above are uncertain by a decibel or two, the transmitter's power by nearly three, and one decibel is 26% in rate. What the budget does tell us is the *order of magnitude*, and why the rate is what it is. This link is also the opposite case from the low-orbit one: 29.1 dB-Hz is only about 800 Hz, so in any channel wider than that the signal is weaker than the noise. That's deep in the power-limited regime, where received power is the scarce thing.
 
 Now we can settle the puzzle from the start. Put the two budgets side by side:
 
-| Line | Low orbit (dB) | Voyager 1 (dB) | Difference (dB) |
+| In dB | Low orbit | Voyager 1 | Difference |
 |---|:--:|:--:|:--:|
 | Transmit power | +7.0 | +13.6 | +6.6 |
 | Transmit gain | +8.0 | +48.1 | +40.1 |
@@ -398,7 +398,7 @@ Now we can settle the puzzle from the start. Put the two budgets side by side:
 | Path loss | −175.3 | −318.5 | −143.2 |
 | Receive gain | +46.0 | +74.3 | +28.3 |
 | Noise density, sign reversed | +206.8 | +215.6 | +8.8 |
-| **$C/N_0$** (dB-Hz) | **89.5** | **29.1** | **−60.4** |
+| **$C/N_0$**, in dB-Hz | **89.5** | **29.1** | **−60.4** |
 
 Voyager's path loss is 143 dB worse, the factor of $2\times10^{14}$ we started with. About 83 dB of it is won back, mostly by the two antennas (40 dB from the spacecraft's dish, 28 from the ground's) and the rest by the colder receiver and the stronger transmitter, less a decibel of extra loss. The remaining 60 dB, a factor of a million, is paid for in rate, and that's why one link carries 100 million bits per second and the other 160.
 
@@ -483,7 +483,7 @@ type: self
 level: 3
 prompts:
   - |
-    A relay spacecraft's link to a ground station has a margin of $-3\,\text{dB}$ at the planned data rate. You can (a) double the transmitter power, (b) buy a ground antenna with 1.5 times the diameter, (c) halve the data rate, or (d) cool the ground receiver from 50 K to 25 K. Work out how many dB each option buys, say which combination you'd choose, and say what you'd want to know before deciding.
+    A relay spacecraft's link to a ground station has a margin of $-3\,\text{dB}$ at the planned data rate. You can (a) double the transmitter power, (b) buy a ground antenna with 1.5 times the diameter, (c) halve the data rate, or (d) cool the ground receiver, which brings $T_{\text{sys}}$ down from 50 K to 25 K. Work out how many dB each option buys, say which combination you'd choose, and say what you'd want to know before deciding.
   - |
     Explain, with numbers, why a bigger dish on the ground is a cheaper source of the dB you need than the same relative increase on the spacecraft, even though both dish gains enter the same equation.
 rubric:
@@ -492,15 +492,15 @@ rubric:
   - Weighs cost and risk, not dB alone, noting that ground-segment changes are far cheaper than flight hardware, where a bigger dish costs mass, stowage and pointing
   - (For the relay link) Mentions what is unknown, such as uncertainty in the other terms or whether the lower data rate is acceptable
 solution: |
-  Take a relay link that's 3 dB short and four ways to close it. (a) Doubling the transmitter power gives $10\log_{10}2 = +3.0\,\text{dB}$. (b) A dish's gain goes as $D^2$, so a ground antenna with 1.5 times the diameter gives $20\log_{10}1.5 = +3.5\,\text{dB}$. (c) Halving the data rate lowers the $10\log_{10}R_b$ term by $3.0\,\text{dB}$, which raises $E_b/N_0$ by the same amount. (d) Cooling the ground receiver from 50 K to 25 K halves $T_{\text{sys}}$, which gives $+3.0\,\text{dB}$.
+  Take a relay link that's 3 dB short and four ways to make that up. (a) Doubling the transmitter power gives $10\log_{10}2 = +3.0\,\text{dB}$. (b) A dish's gain goes as $D^2$, so a ground antenna with 1.5 times the diameter gives $20\log_{10}1.5 = +3.5\,\text{dB}$. (c) Halving the data rate lowers the $10\log_{10}R_b$ term by $3.0\,\text{dB}$, which raises $E_b/N_0$ by the same amount. (d) Cooling the ground receiver takes $T_{\text{sys}}$ from 50 K to 25 K, which halves it and gives $+3.0\,\text{dB}$.
 
   So any one of them brings the link up to at least zero margin on its own, and (b) leaves half a decibel to spare. But they don't cost the same. Both dish gains enter the ledger in the same way, so 1.5 times the diameter buys 3.5 dB at either end, but on the ground it's a bigger structure on a concrete pad, while on the spacecraft it's mass, stowage and pointing on flight hardware. Options (b) and (d) are changes on the ground, which cost far less than a bigger transmitter on the spacecraft, and (c) costs science return. A cautious choice is (b) and (d) together, for $+6.5\,\text{dB}$, which leaves a healthy 3.5 dB of margin. Before deciding I'd want to know how confident each line of the budget is, and how much margin the project requires.
 ```
 
 :::recap
-- The Friis equation is $P_r = P_t G_t G_r(\lambda/4\pi d)^2$. The path loss $L_{fs} = 92.45 + 20\log d_{\text{km}} + 20\log f_{\text{GHz}}$ dB describes spreading; nothing is absorbed.
+- The Friis equation is $P_r = P_t G_t G_r(\lambda/4\pi d)^2$. The path loss $L_{fs} = 92.45 + 20\log_{10}d_{\text{km}} + 20\log_{10}f_{\text{GHz}}$ dB describes spreading; nothing is absorbed.
 - The ledger: EIRP $-$ path loss $-$ other losses $+$ $G/T$ $+$ 228.6 gives $C/N_0$ in dB-Hz. Subtracting $10\log_{10}R_b$ gives $E_b/N_0$, and subtracting the requirement gives the margin.
-- The maximum rate at a given margin is $R = 10^{(C/N_0 - (E_b/N_0)_{req} - M)/10}$. For Voyager 1 this gives about 140 to 290 bit/s, close to its actual 160, from inputs that are known only approximately.
-- Links from LEO and GEO close with margin to spare; deep-space links live at the edge, in the power-limited regime.
+- The maximum rate at a given margin is $R_b = 10^{(C/N_0 - (E_b/N_0)_{\text{req}} - M)/10}$. For Voyager 1 this gives about 140 to 290 bit/s, close to its actual 160, from inputs that are known only approximately.
+- Links from LEO and GEO work with margin to spare; deep-space links live at the edge, in the power-limited regime.
 - Halving the rate, doubling the power and halving $T_{\text{sys}}$ each give 3 dB, and the ground end is usually the cheapest place to find them.
 :::

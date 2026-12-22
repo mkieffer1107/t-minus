@@ -53,7 +53,7 @@ First attempts usually end in one of three ways. You light the engine late, and 
 
 A flight computer doesn't feel its way down like that. It works out in advance where to light the engine. We found that point for the simplest case in [powered descent](lesson:powered-descent). If the thrust is constant and the mass doesn't change, the net deceleration $F/m - g$ is constant too, and a booster falling at speed $v$ needs a distance
 
-$$h_{ign} = \frac{v^2}{2\,(F/m - g)}$$
+$$h_{\text{ign}} = \frac{v^2}{2\,(F/m - g)}$$
 
 to stop. That's the [[ignition-altitude]]: light the engine that high and the speed reaches zero just as the height does.
 
@@ -64,22 +64,22 @@ The booster starts at $z_0 = 2{,}500\,\text{m}$, falling at $v_0 = 200\,\text{m/
 
 ---
 
-Follow the energy over the whole fall, from $z_0$ to the ground. The booster starts with kinetic energy $\tfrac12 m v_0^2$, and on the way down gravity does work $m g z_0$ on it. At touchdown it has to have no kinetic energy left, so the engine has to take all of that away. The engine pushes only over the last $h_{ign}$ meters, and at constant thrust the work it does there is $F h_{ign}$. Set the two equal and divide by $m$:
+Follow the energy over the whole fall, from $z_0$ to the ground. The booster starts with kinetic energy $\tfrac12 m v_0^2$, and on the way down gravity does work $m g z_0$ on it. At touchdown it has to have no kinetic energy left, so the engine has to take all of that away. The engine pushes only over the last $h_{\text{ign}}$ meters, and at constant thrust the work it does there is $F h_{\text{ign}}$. Set the two equal and divide by $m$:
 
-$$F h_{ign} = \tfrac12 m v_0^2 + m g z_0 \quad\Rightarrow\quad h_{ign} = \frac{v_0^2 + 2 g z_0}{2F/m}.$$
+$$F h_{\text{ign}} = \tfrac12 m v_0^2 + m g z_0 \quad\Rightarrow\quad h_{\text{ign}} = \frac{v_0^2 + 2 g z_0}{2F/m}.$$
 
-Now the numbers. Kilonewtons over metric tons come out in meters per second squared, so $F/m = 845/30 = 28.17\,\text{m/s}^2$, and $h_{ign} = (40{,}000 + 49{,}050)/56.33 = 1{,}581\,\text{m}$.
+Now the numbers. Kilonewtons over metric tons come out in meters per second squared, so $F/m = 845/30 = 28.17\,\text{m/s}^2$, and $h_{\text{ign}} = (40{,}000 + 49{,}050)/56.33 = 1{,}581\,\text{m}$.
 
-Check it the long way. Coasting down to 1,581 m, the booster falls 919 m, so it's moving at $\sqrt{v_0^2 + 2g(z_0 - h_{ign})} = 241\,\text{m/s}$. The net deceleration is $28.17 - 9.81 = 18.36\,\text{m/s}^2$, and the first formula gives $241^2/(2 \times 18.36) = 1{,}582\,\text{m}$, the same height but for the rounding.
+Check it the long way. Coasting down to 1,581 m, the booster falls 919 m, so it's moving at $\sqrt{v_0^2 + 2g(z_0 - h_{\text{ign}})} = 241\,\text{m/s}$. The net deceleration is $28.17 - 9.81 = 18.36\,\text{m/s}^2$, and the first formula gives $241^2/(2 \times 18.36) = 1{,}582\,\text{m}$, the same height but for the rounding.
 :::
 
 Look at what happened to gravity in that answer. In the first formula it's subtracted from the engine's deceleration, $F/m - g$, and in the energy form the bottom of the fraction has only $F/m$. It hasn't gone anywhere: its work over the whole fall, burn included, is in the $2gz_0$ on top. That's what makes the energy route handy. We never had to work out the coast, and from any starting height and speed the ignition altitude is
 
-$$h_{ign} = \frac{v_0^2 + 2gz_0}{2F/m}.$$
+$$h_{\text{ign}} = \frac{v_0^2 + 2gz_0}{2F/m}.$$
 
-And the two formulas are really one. Start the booster at the ignition point itself, so that $z_0 = h_{ign}$ and $v_0$ is the speed $v$ it has there. Take the $mgh_{ign}$ over to the left, divide by $m$ and then by $F/m - g$, and out comes the first formula:
+And the two formulas are really one. Start the booster at the ignition point itself, so that $z_0 = h_{\text{ign}}$ and $v_0$ is the speed $v$ it has there. Take the $mgh_{\text{ign}}$ over to the left, divide by $m$ and then by $F/m - g$, and out comes the first formula:
 
-$$F h_{ign} = \tfrac12 m v^2 + m g h_{ign} \quad\Rightarrow\quad h_{ign}\left(\frac{F}{m} - g\right) = \tfrac12 v^2 \quad\Rightarrow\quad h_{ign} = \frac{v^2}{2\,(F/m - g)}$$
+$$F h_{\text{ign}} = \tfrac12 m v^2 + m g h_{\text{ign}} \quad\Rightarrow\quad h_{\text{ign}}\left(\frac{F}{m} - g\right) = \tfrac12 v^2 \quad\Rightarrow\quad h_{\text{ign}} = \frac{v^2}{2\,(F/m - g)}$$
 
 ::::step[Check the formula]
 Now let the computer do it. In the stage 2 simulator, leave **Mass depletion** off and press **Use formula**, which lights the engine at the height we just worked out, $(v_0^2 + 2gz_0)/(2F/m)$. The burn should follow the dashed constant-deceleration parabola in the phase plot exactly into the origin and touch down at 0 m/s.
@@ -116,7 +116,7 @@ hints:
 solution: |
   First the deceleration. The engine gives ${{F}}\,\text{kN}$, which is ${{thr}}\%$ of a Merlin's $845\,\text{kN}$. On ${{m}}\,\text{t}$ that's $F/m = {{thr}}\% \times 845/{{m}} = {{fm:.3f}}\,\text{m/s}^2$, and gravity takes $9.81$ of it back, so the net deceleration is $F/m - g = {{a:.3f}}\,\text{m/s}^2$. The ignition altitude is the distance it takes to stop at that rate:
 
-  $$h_{ign} = \frac{v^2}{2(F/m - g)} = \frac{ {{v}}^2 }{2 \times {{a:.3f}} } \approx {{h}}\,\text{m}$$
+  $$h_{\text{ign}} = \frac{v^2}{2(F/m - g)} = \frac{ {{v}}^2 }{2 \times {{a:.3f}} } \approx {{h}}\,\text{m}$$
 ```
 
 ```problem
@@ -131,15 +131,15 @@ answerTex: \frac{v_0^2 + 2 g z_0}{2F/m}
 hints:
   - The engine has to take away all the kinetic energy the booster starts with, plus all the energy gravity gives it on the way down.
 solution: |
-  Use energy over the whole fall. The engine pushes only over the last $h_{ign}$ meters, so it does work $F h_{ign}$, and that has to cancel both the kinetic energy the booster starts with and the work gravity does on it all the way down from $z_0$:
+  Use energy over the whole fall. The engine pushes only over the last $h_{\text{ign}}$ meters, so it does work $F h_{\text{ign}}$, and that has to cancel both the kinetic energy the booster starts with and the work gravity does on it all the way down from $z_0$:
 
-  $$F h_{ign} = \tfrac12 m v_0^2 + m g z_0 \quad\Rightarrow\quad h_{ign} = \frac{v_0^2 + 2 g z_0}{2F/m}.$$
+  $$F h_{\text{ign}} = \tfrac12 m v_0^2 + m g z_0 \quad\Rightarrow\quad h_{\text{ign}} = \frac{v_0^2 + 2 g z_0}{2F/m}.$$
 
-  You can get the same thing the long way. The free-fall speed at the height $h_{ign}$ is given by $v^2 = v_0^2 + 2g(z_0 - h_{ign})$. Put that into $h_{ign} = v^2/\big(2(F/m - g)\big)$ and multiply out:
+  You can get the same thing the long way. The free-fall speed at the height $h_{\text{ign}}$ is given by $v^2 = v_0^2 + 2g(z_0 - h_{\text{ign}})$. Put that into $h_{\text{ign}} = v^2/\big(2(F/m - g)\big)$ and multiply out:
 
-  $$2h_{ign}\,(F/m - g) = v_0^2 + 2g z_0 - 2g h_{ign}$$
+  $$2h_{\text{ign}}\,(F/m - g) = v_0^2 + 2g z_0 - 2g h_{\text{ign}}$$
 
-  The $-2gh_{ign}$ appears on both sides and cancels, leaving $2h_{ign}\,F/m = v_0^2 + 2gz_0$, which is the same result.
+  The $-2gh_{\text{ign}}$ appears on both sides and cancels, leaving $2h_{\text{ign}}\,F/m = v_0^2 + 2gz_0$, which is the same result.
 ```
 
 ```problem
@@ -176,7 +176,7 @@ solution: |
 
 ## A booster that gets lighter
 
-The ignition altitude $h_{ign} = (v_0^2 + 2gz_0)/(2F/m)$ quietly assumes that the booster weighs the same at the end of the burn as at the start. It doesn't. The Merlin burns about 300 kg of propellant a second, and over a burn of a dozen seconds or so that adds up to several metric tons out of thirty.
+The ignition altitude $h_{\text{ign}} = (v_0^2 + 2gz_0)/(2F/m)$ quietly assumes that the booster weighs the same at the end of the burn as at the start. It doesn't. The Merlin burns about 300 kg of propellant a second, and over a burn of a dozen seconds or so that adds up to several metric tons out of thirty.
 
 :::think
 Say we go back to 100% throttle in the stage 2 simulator, press **Use formula**, and then switch **Mass depletion** on. Will the booster stop above the ground or hit it, and roughly how high or how hard?
@@ -187,7 +187,7 @@ It stops high. As the engine burns, $m$ falls from 30 t toward 26 t. The thrust 
 :::
 
 ::::step[Correct the rule]{auto="landed-by-rule"}
-Put the throttle back at 100% and switch mass depletion on. Then find the ignition altitude that lands the booster at under 4 m/s. Get close with the slider, then use the ±1 m buttons. You should end up about 67 m below the formula's answer, near 1,514 m at full throttle. Then compare the propellant with the constant-mass burn's: about 3.7 t instead of 4.0 t, because the lighter booster finishes the job sooner.
+Put the throttle back at 100% and switch mass depletion on. Then find the ignition altitude that lands the booster at under 4 m/s. Get close with the slider, then use the ±1 m buttons. You should end up about 67 m below the formula's answer, near 1,514 m. Then compare the propellant with the constant-mass burn's: about 3.7 t instead of 4.0 t, because the lighter booster finishes the job sooner.
 
 Real vehicles don't try to hit the altitude to the meter. They light with some throttle in reserve and trim on the way down, closing the loop on the state they measure.
 ::::
@@ -241,11 +241,11 @@ solution: |
 
 The trouble with a rule is that it acts once. It picks the moment to light the engine, and after that it has no way to notice that the booster is lighter than it assumed, or off to one side, or falling faster than planned. What we'd like is something that keeps looking. That's what the [[polynomial-guidance]] law from [landing guidance](lesson:landing-guidance) does. At every step it takes where the vehicle is now and how fast it's moving, and works out the acceleration that would bring it to the target position and velocity in the remaining [[time-to-go]]:
 
-$$\mathbf a_{cmd} = \frac{6(\mathbf r_t - \mathbf r)}{t_{go}^2} - \frac{4\mathbf v + 2\mathbf v_t}{t_{go}} - \mathbf g.$$
+$$\mathbf a_{\text{cmd}} = \frac{6(\mathbf r_t - \mathbf r)}{t_{go}^2} - \frac{4\mathbf v + 2\mathbf v_t}{t_{go}} - \mathbf g.$$
 
-A moment later it does the same again, from wherever the vehicle has got to.
+A moment later it does the same again, from wherever the vehicle has gotten to.
 
-Here the target is the pad, at rest, so $\mathbf r_t = 0$ and $\mathbf v_t = 0$, and the law comes down to $\mathbf a_{cmd} = -6\mathbf r/t_{go}^2 - 4\mathbf v/t_{go} - \mathbf g$. Gravity $\mathbf g$ points down, so $-\mathbf g$ is an upward $9.81\,\text{m/s}^2$: before the engine does anything else, it has to hold the vehicle up.
+Here the target is the pad, at rest, so $\mathbf r_t = 0$ and $\mathbf v_t = 0$, and the law comes down to $\mathbf a_{\text{cmd}} = -6\mathbf r/t_{go}^2 - 4\mathbf v/t_{go} - \mathbf g$. Gravity $\mathbf g$ points down, so $-\mathbf g$ is an upward $9.81\,\text{m/s}^2$: before the engine does anything else, it has to hold the vehicle up.
 
 The law knows nothing about the engine. It asks for an acceleration and leaves the engine to deliver it, and the test rocket, which we'll fly from here on, can give only 40 to 100% of $30\,\text{kN}$, within $30°$ of vertical. Anything outside those limits is clipped, and the next step's command starts from whatever actually happened. One more detail shows up in the plots. The gains $6/t_{go}^2$ and $4/t_{go}$ grow without limit as $t_{go}$ runs out, so in the final 0.3 s they stop growing, and at $t_{go} = 0$ the engine shuts down wherever the vehicle happens to be.
 
@@ -306,9 +306,9 @@ First we decide what the computer may choose. We'll describe the thrust by a thr
 
 Then we need to say how good the flight was, as a single number the computer can try to make smaller. That number is a [[cost-function]] (here we'll call it the loss), and this is the one the lab uses:
 
-$$\begin{aligned} L ={}& \underbrace{\frac{|\mathbf r_N|^2}{(1\,\text{m})^2} + \frac{|\mathbf v_N|^2}{(0.5\,\text{m/s})^2}}_{\text{land on the pad, at rest}} + \underbrace{w_{fuel}\,\frac{m_p}{100\,\text{kg}}}_{\text{use little propellant}} \\[1ex] &+ \underbrace{\sum_k \Big[\tfrac{\text{relu}(u_k - 1)^2 + \text{relu}(0.4 - u_k)^2}{(0.01)^2} + \tfrac{\text{relu}(|\theta_k| - 30°)^2}{(1°)^2} + \tfrac{\text{relu}(-z_k)^2}{(1\,\text{m})^2}\Big]}_{\text{stay inside the throttle range and tilt cone, above the ground}} \end{aligned}$$
+$$\begin{aligned} L ={}& \underbrace{\frac{|\mathbf r_N|^2}{(1\,\text{m})^2} + \frac{|\mathbf v_N|^2}{(0.5\,\text{m/s})^2}}_{\text{land on the pad, at rest}} + \underbrace{w_{\text{fuel}}\,\frac{m_p}{100\,\text{kg}}}_{\text{use little propellant}} \\[1ex] &+ \underbrace{\sum_k \Big[\tfrac{\text{relu}(u_k - 1)^2 + \text{relu}(0.4 - u_k)^2}{(0.01)^2} + \tfrac{\text{relu}(|\theta_k| - 30°)^2}{(1°)^2} + \tfrac{\text{relu}(-z_k)^2}{(1\,\text{m})^2}\Big]}_{\text{stay inside the throttle range and tilt cone, above the ground}} \end{aligned}$$
 
-with $\text{relu}(s) = \max(s, 0)$. Read it from the left. $\mathbf r_N$ and $\mathbf v_N$ are the position and velocity at the end of the flight, measured from the pad, so the first two terms are zero only for a landing on the pad at rest, and the 1 m and 0.5 m/s set the scale: a meter off the pad costs as much as half a meter per second of leftover speed. The next term charges for the propellant $m_p$, counted in hundreds of kilograms, with a weight $w_{fuel}$ that says how much we care about propellant compared with accuracy.
+with $\text{relu}(s) = \max(s, 0)$. Read it from the left. $\mathbf r_N$ and $\mathbf v_N$ are the position and velocity at the end of the flight, measured from the pad, so the first two terms are zero only for a landing on the pad at rest, and the 1 m and 0.5 m/s set the scale: a meter off the pad costs as much as half a meter per second of leftover speed. The next term charges for the propellant $m_p$, counted in hundreds of kilograms, with a weight $w_{\text{fuel}}$ that says how much we care about propellant compared with accuracy.
 
 The last group, under the sum, is the interesting one. Take $\text{relu}(u_k - 1)^2$. While the throttle is at or below 100%, $u_k - 1$ is zero or negative, the relu turns it into zero, and the term costs nothing. Push the throttle past 100% and the term wakes up, growing as the square of how far over it is. The minimum-throttle, tilt and ground terms work the same way. That's a [[penalty-method]]: instead of forbidding the optimizer to break a limit, we charge it for breaking one. The charge is zero inside the limits and grows quadratically outside them, which keeps it smooth enough to differentiate, and dividing by small scales (1% of throttle, $1°$ of tilt, 1 m of height) makes even small violations expensive.
 
@@ -371,7 +371,7 @@ Press **Run**. The first guess holds the starting weight with the engine upright
 ::widget{name="landing-optimiser"}
 :::
 
-Look closely at the throttle, because it isn't quite the textbook answer. The low phase sits near 60%, not at the 40% minimum, and it rises smoothly into full thrust instead of jumping. The textbook is still right, though. Worked out with an exact solver, the best profile for this start is max–min–max: 100% for two seconds, 40% for six, and then 100% to the ground. It uses only about 0.6 kg less than the one on the screen, and that's why the optimizer never gets there. While the tilt is pinned at its $30°$ limit, all that counts is how much thrust the low phase delivers in total and roughly when, so a steady 60% does almost as well as a burst at 100% followed by 40%. The bottom of the valley is nearly flat, and gradient descent stops making progress before it reaches the lowest point. Now switch the start to **Gentle**, which needs little sideways work. There the throttle is very nearly the textbook switch: it sits at 40%, climbs to 100% in about three seconds, and stays there.
+Look closely at the throttle, because it isn't quite the textbook answer. The low phase sits near 60%, not at the 40% minimum, and it rises smoothly into full thrust instead of jumping. The textbook is still right, though. Worked out with an exact solver, the best profile for this start is max–min–max: 100% for two seconds, 40% for six, and then 100% to the ground. It uses only about 0.6 kg less than the one on the screen, and that's why the optimizer never finds it. Through the low phase the tilt is pinned at its $30°$ limit, and with the direction fixed, all that counts is how much thrust the phase delivers in total and roughly when, so a steady 60% does almost as well as a burst at 100% followed by 40%. Near its lowest point the loss is almost flat, and gradient descent stops making progress before it gets there. Now switch the start to **Gentle**, which needs little sideways work. There the throttle is very nearly the textbook switch: it sits at 40%, climbs to 100% in about three seconds, and stays there.
 ::::
 
 ::::step[Beat the guidance law]{auto="optimiser-beats-guidance"}
@@ -379,7 +379,7 @@ With the default start (**Divert**), compare the optimizer's propellant with the
 
 At a fixed time of flight, holding the vehicle up costs about $g\,t_f$ of $\Delta v$ however the thrust is shaped. The optimizer gains by flying faster, about 15.5 s here, with a throttle profile that a smooth polynomial can't follow.
 
-Then try **Late divert**. The optimizer's throttle goes high, low, high this time (about 92%, 61%, then 100%), the max–min–max shape with its corners rounded off, but its margin almost vanishes, 142.6 kg against 143.0, because guidance at its best $t_{go}$ is already clipped into something close to it. (The exact answer is 140.9 kg.)
+Then try **Late divert**. The optimizer's throttle goes high, low, high this time (about 92%, 61%, then 100%), the max–min–max shape with its corners rounded off, but its margin over guidance almost vanishes, about 142.6 kg against 143.0, because guidance at its best $t_{go}$ already flies something close to that shape. (The exact answer is 140.9 kg.)
 
 Finally, set the fuel weight to 0, and then to 1,000. At 0 the answer hardly changes: the landing terms and the limits bring the optimizer to much the same place by themselves, and a weight of 10 only moves it a few hundred grams further. At 1,000 it saves about 3 kg more by touching down nearly a meter off and at close to 2 m/s, too fast to count as converged. That's what the weights are for: they say how many meters of miss we'll accept to save a kilogram.
 ::::
@@ -430,7 +430,7 @@ At 15 m/s of wind only about six landings in ten succeed. Most of the failures r
 ::::
 
 :::recap
-- With constant thrust and constant mass the ignition altitude is $h_{ign} = v^2/\big(2(F/m - g)\big)$, or $(v_0^2 + 2gz_0)/(2F/m)$ from any earlier point. Burning propellant raises $F/m$, so the uncorrected rule stops the booster high; a vehicle that can't hover needs the corrected altitude or, better, closed-loop throttle control.
+- With constant thrust and constant mass the ignition altitude is $h_{\text{ign}} = v^2/\big(2(F/m - g)\big)$, or $(v_0^2 + 2gz_0)/(2F/m)$ from any earlier point. Burning propellant raises $F/m$, so the uncorrected rule stops the booster high; a vehicle that can't hover needs the corrected altitude or, better, closed-loop throttle control.
 - Polynomial guidance recomputes a smooth acceleration plan at every step. When the plan needs more thrust or tilt than the engine has, it's clipped. Too short a $t_{go}$ misses, and too long a $t_{go}$ can dive below the ground and costs gravity loss.
 - An optimizer needs only a loss: terminal error, fuel, and smooth penalties for the limits. Automatic differentiation gives the exact gradient through the whole simulation for the price of a few simulations.
 - The fuel-optimal throttle is bang-bang (min→max, or max–min–max with a divert). Most of the saving comes from a shorter time of flight, because gravity loss is paid every second.

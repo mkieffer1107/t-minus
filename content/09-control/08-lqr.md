@@ -394,7 +394,7 @@ In the figure, make $\theta_{\max}$ large and $\delta_{\max}$ small, so that con
 
 ---
 
-They gather near $-2$, the mirror image of the unstable open-loop pole at $+2$, and that's about as gentle as stabilization can be. It's the scalar result again: on an unstable plant, expensive control doesn't mean no control, it means the cheapest push that still stabilizes. The rocket leans much further in the gust, because the controller is reluctant to gimbal.
+They gather near $-2$, the mirror image of the unstable open-loop pole at $+2$, and that's about as gentle as stabilization can be. It's the scalar result again: on an unstable plant, expensive control doesn't mean no control, it means the cheapest push that still stabilizes. The rocket leans much further in the gust, because the controller is reluctant to gimbal. And in the end that costs it more gimbal, about 4° instead of 2.6°, because the air pushes harder on a rocket that leans further.
 :::
 
 :::note

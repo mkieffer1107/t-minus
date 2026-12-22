@@ -123,7 +123,7 @@ solution: |
 
 ## Cutoff, active, saturation
 
-Now let's put the transistor in a circuit. The input $V_{in}$ drives the base through a resistor $R_B$, a load resistor $R_C$ runs from a supply $V_{CC}$ down to the collector, and the emitter is grounded. The voltage we'll watch is $V_{CE}$, from collector to emitter.
+Now let's put the transistor in a circuit. The input $V_{\text{in}}$ drives the base through a resistor $R_B$, a load resistor $R_C$ runs from a supply $V_{CC}$ down to the collector, and the emitter is grounded. The voltage we'll watch is $V_{CE}$, from collector to emitter.
 
 The load resistor has a say in what happens that has nothing to do with the transistor. Whatever $V_{CE}$ is, the rest of the supply voltage, $V_{CC} - V_{CE}$, sits across $R_C$, and Ohm's law then fixes the current through it. That current is the collector current, so
 
@@ -133,17 +133,17 @@ Plotted as $I_C$ against $V_{CE}$ this is a straight line called the **load line
 
 ::widget{name="bjt-load-line"}
 
-Begin at the default, $V_{in} = 1.5\,\text{V}$ and $R_B = 47\,\text{k}\Omega$, with a 5 V supply and $R_C = 470\,\Omega$. The base sits one junction drop above ground, about 0.67 V here, so the rest of $V_{in}$ is across $R_B$ and the base current is
+Begin at the default, $V_{\text{in}} = 1.5\,\text{V}$ and $R_B = 47\,\text{k}\Omega$, with a 5 V supply and $R_C = 470\,\Omega$. The base sits one junction drop above ground, about 0.67 V here, so the rest of $V_{\text{in}}$ is across $R_B$ and the base current is
 
-$$I_B = \frac{V_{in} - V_{BE}}{R_B} \approx \frac{(1.5 - 0.67)\,\text{V}}{47\,\text{k}\Omega} = 17.7\,\mu\text{A}$$
+$$I_B = \frac{V_{\text{in}} - V_{BE}}{R_B} \approx \frac{(1.5 - 0.67)\,\text{V}}{47\,\text{k}\Omega} = 17.7\,\mu\text{A}$$
 
-The figure shows $I_C = 1.77\,\text{mA}$, exactly $100\,I_B$. Now move $V_{in}$ and watch the operating point slide along the line, through three regions.
+The figure shows $I_C = 1.77\,\text{mA}$, exactly $100\,I_B$. Now move $V_{\text{in}}$ and watch the operating point slide along the line, through three regions.
 
-With $V_{in}$ below about 0.5 V the base–emitter junction isn't conducting, so there's no base current and no collector current. No current in $R_C$ means no voltage across it, and $V_{CE} = V_{CC}$. This is [[cutoff-region|cutoff]], and the switch is off.
+With $V_{\text{in}}$ below about 0.5 V the base–emitter junction isn't conducting, so there's no base current and no collector current. No current in $R_C$ means no voltage across it, and $V_{CE} = V_{CC}$. This is [[cutoff-region|cutoff]], and the switch is off.
 
 In the middle is the [[active-region|active region]]. Here $I_C = \beta I_B$, and the curves are flat, which is the fact from the energy picture: $I_C$ hardly depends on $V_{CE}$. The transistor acts as a current source controlled by $I_B$, and this is the region amplifiers use.
 
-To find the third region, raise $V_{in}$ to 5 V and then lower $R_B$ to 4.7 kΩ. The base current is now $(5 - 0.7)\,\text{V}/4.7\,\text{k}\Omega \approx 0.91\,\text{mA}$, and $\beta I_B$ would be 91 mA. But the load line doesn't go that high. Even with the whole supply across the load, it passes at most $5\,\text{V}/470\,\Omega = 10.6\,\text{mA}$. The transistor can't pass more current than the load allows, so $V_{CE}$ collapses to 0.07 V and both junctions end up forward biased. This is [[saturation-region|saturation]], and the switch is fully on. Notice that $I_C = \beta I_B$ has stopped being true. In saturation the load sets the collector current, and the base is supplying more than the transistor can use.
+To find the third region, raise $V_{\text{in}}$ to 5 V and then lower $R_B$ to 4.7 kΩ. The base current is now $(5 - 0.7)\,\text{V}/4.7\,\text{k}\Omega \approx 0.91\,\text{mA}$, and $\beta I_B$ would be 91 mA. But the load line doesn't go that high. Even with the whole supply across the load, it passes at most $5\,\text{V}/470\,\Omega = 10.6\,\text{mA}$. The transistor can't pass more current than the load allows, so $V_{CE}$ collapses to 0.07 V and both junctions end up forward biased. This is [[saturation-region|saturation]], and the switch is fully on. Notice that $I_C = \beta I_B$ has stopped being true. In saturation the load sets the collector current, and the base is supplying more than the transistor can use.
 
 Now watch the power readout, $P = V_{CE} I_C$, which is the heat the collector current leaves in the transistor. (The base current leaves some too, $V_{BE} I_B$, but in the active region $I_B$ is a hundredth of $I_C$ and that adds a few percent at most. In saturation it's another matter, and we'll come back to it.) The readout is near zero at both ends of the load line, since in cutoff there's no current and in saturation almost no voltage. In between it rises to a peak, and we can say exactly where. Along the load line $I_C = (V_{CC} - V_{CE})/R_C$, so the power is
 
@@ -321,11 +321,11 @@ solution: |
 
 Now move the load from the collector to the emitter, and tie the collector straight to the supply. The base–emitter junction is still a forward-biased diode with about 0.65 V across it, so the emitter sits one $V_{BE}$ below the base, wherever the base is. If the base goes up a volt, the emitter goes up a volt:
 
-$$V_{out} = V_{in} - V_{BE} \approx V_{in} - 0.65\,\text{V}$$
+$$V_{\text{out}} = V_{\text{in}} - V_{BE} \approx V_{\text{in}} - 0.65\,\text{V}$$
 
 A voltage gain just under one looks useless. What we've gained is in the currents. The load current is the emitter current, $I_E = (\beta + 1) I_B$, and the input supplies only the $I_B$ part of it, about a hundredth. The rest comes down through the collector from the supply.
 
-Look at it from the source's side. To put a voltage $V_{out} = (\beta+1) I_B R_L$ on the load, the source has to push only $I_B$. The ratio of voltage to current is what a source feels as its load, and here that ratio is $V_{out}/I_B = (\beta + 1) R_L$. That makes this circuit, the [[emitter-follower]], a **buffer**: it lets a weak signal that comes from a high resistance, such as a divider or a sensor, drive a heavy load with current drawn from a separate supply.
+Look at it from the source's side. To put a voltage $V_{\text{out}} = (\beta+1) I_B R_L$ on the load, the source has to push only $I_B$. The ratio of voltage to current is what a source feels as its load, and here that ratio is $V_{\text{out}}/I_B = (\beta + 1) R_L$. That makes this circuit, the [[emitter-follower]], a **buffer**: it lets a weak signal that comes from a high resistance, such as a divider or a sensor, drive a heavy load with current drawn from a separate supply.
 
 ::widget{name="circuit-lab" circuit="emitter-follower"}
 
@@ -334,7 +334,7 @@ At the defaults (5 V through RS = 10 kΩ, and a 1 kΩ load) Vout is 3.92 V with 
 The buffer has a limit, though. Lower the load to 100 Ω and Vout falls to 2.1 V, because $(\beta+1) \times 100\,\Omega \approx 10\,\text{k}\Omega$ is no longer large compared with RS.
 
 :::think
-Treat the transistor as a 0.7 V drop together with the rule $I_E = (\beta+1) I_B$. Find $V_{out}$ when a source $V_{in}$ with resistance $R_S$ drives the base and the load is $R_L$.
+Treat the transistor as a 0.7 V drop together with the rule $I_E = (\beta+1) I_B$. Find $V_{\text{out}}$ when a source $V_{\text{in}}$ with resistance $R_S$ drives the base and the load is $R_L$.
 
 ---
 
@@ -342,28 +342,28 @@ Go around the base loop, from the source through $R_S$, across the junction and 
 
 $$
 \begin{gathered}
-V_{in} - I_B R_S - 0.7 - V_{out} = 0 \\
-\text{with}\quad V_{out} = (\beta+1)\, I_B R_L
+V_{\text{in}} - I_B R_S - 0.7 - V_{\text{out}} = 0 \\
+\text{with}\quad V_{\text{out}} = (\beta+1)\, I_B R_L
 \end{gathered}
 $$
 
-We want $V_{out}$, so get rid of $I_B$. From the second equation $I_B = V_{out}/((\beta+1)R_L)$, and putting that into the first and collecting the two terms in $V_{out}$ gives
+We want $V_{\text{out}}$, so get rid of $I_B$. From the second equation $I_B = V_{\text{out}}/((\beta+1)R_L)$, and putting that into the first and collecting the two terms in $V_{\text{out}}$ gives
 
 $$
 \begin{aligned}
-V_{in} - 0.7 &= V_{out}\left(\frac{R_S}{(\beta+1)R_L} + 1\right) \\
-&= V_{out}\,\frac{R_S + (\beta+1)R_L}{(\beta+1)R_L}
+V_{\text{in}} - 0.7 &= V_{\text{out}}\left(\frac{R_S}{(\beta+1)R_L} + 1\right) \\
+&= V_{\text{out}}\,\frac{R_S + (\beta+1)R_L}{(\beta+1)R_L}
 \end{aligned}
 $$
 
 Turn the fraction over to solve:
 
-$$V_{out} = (V_{in} - 0.7)\,\frac{(\beta+1) R_L}{R_S + (\beta+1) R_L}$$
+$$V_{\text{out}} = (V_{\text{in}} - 0.7)\,\frac{(\beta+1) R_L}{R_S + (\beta+1) R_L}$$
 
 For 5 V, 10 kΩ and 1 kΩ it gives $4.3 \times 101/111 = 3.91\,\text{V}$, and the simulator shows 3.92 V.
 :::
 
-We could have guessed that formula. A divider of $R_1$ over $R_2$ gives $V_{out} = V_{in}\,R_2/(R_1 + R_2)$, and this is the same thing with $R_S$ on top and a load *multiplied by* $\beta + 1$ underneath, after the 0.7 V of the base–emitter junction has come off the input. While $(\beta+1)R_L$ is large compared with $R_S$, the fraction is close to one and the output follows the input. With the 100 Ω load, $(\beta+1)R_L \approx 10\,\text{k}\Omega$ equals $R_S$, the divider roughly halves, and the formula gives $4.3 \times 10.1/20.1 = 2.16\,\text{V}$, close to the 2.1 V the simulator showed.
+We could have guessed that formula. A divider of $R_1$ over $R_2$ gives $V_{\text{out}} = V_{\text{in}}\,R_2/(R_1 + R_2)$, and this is the same thing with $R_S$ on top and a load *multiplied by* $\beta + 1$ underneath, after the 0.7 V of the base–emitter junction has come off the input. While $(\beta+1)R_L$ is large compared with $R_S$, the fraction is close to one and the output follows the input. With the 100 Ω load, $(\beta+1)R_L \approx 10\,\text{k}\Omega$ equals $R_S$, the divider roughly halves, and the formula gives $4.3 \times 10.1/20.1 = 2.16\,\text{V}$, close to the 2.1 V the simulator showed.
 
 ```problem
 id: follower-output
@@ -373,11 +373,11 @@ vars: {vin: [2, 10], rs: [1000, 50000], rl: [50, 5000], b: [50, 300]}
 prompt: |
   An emitter follower is driven from a source `vin` with resistance `rs`. Its load is `rl` and its current gain is `b`. Taking $V_{BE} = 0.7\,\text{V}$, write the output voltage.
 answer: (vin - 0.7) * (b + 1) * rl / (rs + (b + 1) * rl)
-answerTex: (V_{in} - 0.7)\,\dfrac{(\beta+1)R_L}{R_S + (\beta+1)R_L}
+answerTex: (V_{\text{in}} - 0.7)\,\dfrac{(\beta+1)R_L}{R_S + (\beta+1)R_L}
 solution: |
-  Go around the base loop with Kirchhoff's voltage law. The source voltage is used up in the source resistance, the junction and the load, so $V_{in} = I_B R_S + 0.7 + V_{out}$, and the load carries the emitter current, so $V_{out} = (\beta + 1) I_B R_L$. Substitute $I_B = V_{out}/((\beta+1)R_L)$ into the first and solve for $V_{out}$:
+  Go around the base loop with Kirchhoff's voltage law. The source voltage is used up in the source resistance, the junction and the load, so $V_{\text{in}} = I_B R_S + 0.7 + V_{\text{out}}$, and the load carries the emitter current, so $V_{\text{out}} = (\beta + 1) I_B R_L$. Substitute $I_B = V_{\text{out}}/((\beta+1)R_L)$ into the first and solve for $V_{\text{out}}$:
 
-  $$V_{out} = (V_{in} - 0.7)\,\frac{(\beta+1)R_L}{R_S + (\beta+1)R_L}$$
+  $$V_{\text{out}} = (V_{\text{in}} - 0.7)\,\frac{(\beta+1)R_L}{R_S + (\beta+1)R_L}$$
 
   The load looks $(\beta + 1)$ times larger to the source. You can say the same thing from the other side: the source resistance looks $(\beta+1)$ times smaller to the load.
 ```
@@ -387,5 +387,5 @@ solution: |
 - The load line shows the three regions: cutoff (off), active ($I_C = \beta I_B$, used by amplifiers) and saturation ($V_{CE} \approx 0.1\,\text{V}$, with $I_C$ set by the load).
 - A switch must sit at an end of the load line. In between, it dissipates up to $V_{CC}^2/4R_C$.
 - A switch is sized for a forced β of about 10: $I_B = I_C/10$ and $R_B = (V_\text{drive} - 0.7)/I_B$.
-- An emitter follower gives $V_{out} \approx V_{in} - 0.65\,\text{V}$ while the source supplies only $1/(\beta+1)$ of the load current, which makes it a buffer.
+- An emitter follower gives $V_{\text{out}} \approx V_{\text{in}} - 0.65\,\text{V}$ while the source supplies only $1/(\beta+1)$ of the load current, which makes it a buffer.
 :::

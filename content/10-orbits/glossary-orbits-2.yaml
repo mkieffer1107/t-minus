@@ -42,7 +42,7 @@
   short: |
     The two-burn transfer between coplanar circular orbits along half of an ellipse that is tangent to both. It is the cheapest two-impulse transfer, and the reference against which other transfers are costed.
   long: |
-    With $a_t = (r_1 + r_2)/2$:
+    Between circles of radius $r_1$ and $r_2$, with $a_t = (r_1 + r_2)/2$:
 
     $$\Delta v_1 = \sqrt{\frac{\mu}{r_1}}\left(\sqrt{\frac{2 r_2}{r_1 + r_2}} - 1\right), \qquad \Delta v_2 = \sqrt{\frac{\mu}{r_2}}\left(1 - \sqrt{\frac{2 r_1}{r_1 + r_2}}\right), \qquad t = \pi\sqrt{\frac{a_t^3}{\mu}}$$
 
@@ -138,7 +138,7 @@
   short: |
     The span of time in which a launch can reach its target orbit or trajectory within the vehicle's performance. It may be an instant (rendezvous), several hours (many Earth orbits) or some weeks every couple of years (planetary missions).
   long: |
-    For a target orbital plane, the window opens when the Earth's rotation carries the launch site through the plane, which happens twice a day if the inclination exceeds the latitude of the site. Rendezvous missions need the plane exactly and have an [[instantaneous-window]]; missions that need only the inclination have long windows, limited by lighting, weather and the availability of the range. Interplanetary windows recur every synodic period of the two planets. A launch "period" is the set of days on which a window exists.
+    For a target orbital plane, the window opens when the Earth's rotation carries the launch site through the plane, which happens twice a day if the inclination exceeds the latitude of the site. Rendezvous missions need the plane exactly and have an [[instantaneous-window]]; missions that need only the inclination have long windows, limited by lighting, the weather and whether the launch range is free. Interplanetary windows recur every synodic period of the two planets. A launch "period" is the set of days on which a window exists.
   see: [instantaneous-window, launch-azimuth]
 
 - id: launch-azimuth
@@ -203,7 +203,7 @@
   term: synodic period
   kind: equation
   short: |
-    The time one orbiting body takes to lap another, after which the same relative geometry recurs. For circular orbits it is $2\pi/|n_1 - n_2|$.
+    The time one orbiting body takes to lap another, after which the same relative geometry recurs. For circular orbits with mean motions $n_1$ and $n_2$ it is $2\pi/|n_1 - n_2|$.
   long: |
     $$T_\text{syn} = \frac{2\pi}{|n_1 - n_2|} = \frac{1}{|1/T_1 - 1/T_2|}$$
 
@@ -275,7 +275,7 @@
 
     $$\dot\Omega = -\tfrac32 J_2\left(\tfrac{R}{p}\right)^2 n\cos i, \qquad \dot\omega = \tfrac34 J_2\left(\tfrac{R}{p}\right)^2 n\,(4 - 5\sin^2 i)$$
 
-    where $R$ is the equatorial radius. Mars has $J_2 \approx 1.96\times10^{-3}$.
+    where $R$ is the equatorial radius, $p$ the orbit's semi-latus rectum and $n$ its mean motion. Mars has $J_2 \approx 1.96\times10^{-3}$.
   see: [nodal-regression, apsidal-rotation, sun-synchronous-orbit]
 
 - id: nodal-regression
@@ -295,7 +295,7 @@
   aka: [SSO, heliosynchronous orbit]
   kind: term
   short: |
-    An orbit whose plane turns eastward by 0.9856° a day, once a year, so that it keeps a fixed angle to the Sun and passes over each latitude at the same local solar time. In low Earth orbit it needs an inclination of about 97° to 99°.
+    An orbit whose plane turns eastward by 0.9856° a day, once a year, so that it keeps a fixed angle to the Sun and passes over each latitude at the same local solar times all year. In low Earth orbit it needs an inclination of about 97° to 99°.
   long: |
     The inclination follows from setting the nodal regression equal to the Sun's apparent motion:
 
@@ -313,7 +313,7 @@
   long: |
     $$\frac{d\omega}{dt} = \frac34 J_2\left(\frac{R}{p}\right)^2 n\,(4 - 5\sin^2 i)$$
 
-    The rotation is forward below the [[critical-inclination]] of 63.4° and backward above it. High eccentricity strengthens it, through the small semi-latus rectum $p$.
+    The rotation is forward below the [[critical-inclination]] of 63.4° and backward from there to 116.6°. High eccentricity strengthens it, through the small semi-latus rectum $p$.
   see: [critical-inclination, argument-of-periapsis, j2-perturbation]
 
 - id: critical-inclination
@@ -333,7 +333,7 @@
 
     $$\frac{da}{dt} = -\frac{\rho\sqrt{\mu a}}{\beta}$$
 
-    where $\beta = m/(C_D A)$ is the [[ballistic-coefficient]]. The density above 200 km varies about tenfold with solar activity, so predicted lifetimes are uncertain by factors of a few. The ISS, at about 400 km, loses of order 50 to 150 m a day.
+    where $\rho$ is the density of the air and $\beta = m/(C_D A)$ the [[ballistic-coefficient]]. At 400 km the density varies about tenfold with solar activity, so predicted lifetimes are uncertain by factors of a few. The ISS, at about 400 km, loses of order 50 to 150 m a day.
   see: [ballistic-coefficient, station-keeping, orbital-perturbation]
 
 - id: station-keeping

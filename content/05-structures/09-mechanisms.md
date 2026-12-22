@@ -40,36 +40,36 @@ The other way is pneumatic. A latch is released and stored gas does the pushing,
 
 How hard do the pushers have to push? I'd treat the separation as an explosion in slow motion. While the pushers act, nothing outside the two stages pushes on them (I'm ignoring drag and whatever thrust is left in the engines, and I'll come back to those). Gravity does pull on them, but it accelerates both alike, so it drops out if we watch from a frame that falls along with the stack. In that frame the total momentum is zero just before release, and it has to stay zero.
 
-Call the masses $m_1$ and $m_2$. Afterward they move in opposite directions at speeds $v_1$ and $v_2$, and what the designer specifies is how fast the gap opens, the separation speed $v_{sep}$. That gives us two statements. The momenta have to cancel, and the two speeds add up to the rate the gap opens:
+Call the masses $m_1$ and $m_2$. Afterward they move in opposite directions at speeds $v_1$ and $v_2$, and what the designer specifies is how fast the gap opens, the separation speed $v_{\text{sep}}$. That gives us two statements. The momenta have to cancel, and the two speeds add up to the rate the gap opens:
 
-$$m_1 v_1 = m_2 v_2,\qquad v_1 + v_2 = v_{sep}$$
+$$m_1 v_1 = m_2 v_2,\qquad v_1 + v_2 = v_{\text{sep}}$$
 
-To find $v_2$, put $v_1 = v_{sep} - v_2$ from the second into the first. That's $m_1(v_{sep} - v_2) = m_2 v_2$, so $m_1 v_{sep} = (m_1 + m_2)\,v_2$, and
+To find $v_2$, put $v_1 = v_{\text{sep}} - v_2$ from the second into the first. That's $m_1(v_{\text{sep}} - v_2) = m_2 v_2$, so $m_1 v_{\text{sep}} = (m_1 + m_2)\,v_2$, and
 
-$$v_2 = \frac{m_1}{m_1+m_2}\,v_{sep}$$
+$$v_2 = \frac{m_1}{m_1+m_2}\,v_{\text{sep}}$$
 
-The same steps with the labels swapped give $v_1 = m_2 v_{sep}/(m_1+m_2)$. Look at which mass sits on top of each fraction. Each body's speed carries the *other* body's mass, so the speeds are in the inverse ratio of the masses and the lighter body does most of the moving. That's the third frame of the figure.
+The same steps with the labels swapped give $v_1 = m_2 v_{\text{sep}}/(m_1+m_2)$. Look at which mass sits on top of each fraction. Each body's speed carries the *other* body's mass, so the speeds are in the inverse ratio of the masses and the lighter body does most of the moving. That's the third frame of the figure.
 
 ::figure[Stage separation in three frames: latched at the interstage, then released and pushed apart over the short stroke of the pushers, then coasting apart with speeds in inverse proportion to the masses.]{src="figures/mechanisms-separation.svg" alt="Stage separation in three frames. First, the upper stage sits latched on the interstage at the top of the spent first stage, with its engine nozzle inside the interstage. Second, the latches release and pneumatic pushers extend over a short stroke, pushing the stages apart. Third, the two coast apart, the light spent stage moving away faster than the heavy upper stage, in the ratio of their masses."}
 
 Now the energy. In our frame both bodies start at rest, so whatever kinetic energy they have afterward the pushers must have supplied. Add the two up with the speeds we just found:
 
-$$E = \tfrac12 m_1 v_1^2 + \tfrac12 m_2 v_2^2 = \tfrac12 m_1\frac{m_2^2\,v_{sep}^2}{(m_1+m_2)^2} + \tfrac12 m_2\frac{m_1^2\,v_{sep}^2}{(m_1+m_2)^2}$$
+$$E = \tfrac12 m_1 v_1^2 + \tfrac12 m_2 v_2^2 = \tfrac12 m_1\frac{m_2^2\,v_{\text{sep}}^2}{(m_1+m_2)^2} + \tfrac12 m_2\frac{m_1^2\,v_{\text{sep}}^2}{(m_1+m_2)^2}$$
 
 Both terms contain $m_1 m_2/(m_1+m_2)^2$. Take that out and what's left in the bracket is $m_2 + m_1$, which cancels one of the two factors underneath:
 
-$$E = \tfrac12\,\frac{m_1 m_2\,(m_2 + m_1)}{(m_1+m_2)^2}\,v_{sep}^2 = \tfrac12\,\frac{m_1 m_2}{m_1+m_2}\,v_{sep}^2$$
+$$E = \tfrac12\,\frac{m_1 m_2\,(m_2 + m_1)}{(m_1+m_2)^2}\,v_{\text{sep}}^2 = \tfrac12\,\frac{m_1 m_2}{m_1+m_2}\,v_{\text{sep}}^2$$
 
 That combination of masses has a name, the reduced mass, and it's written $\mu$. (It isn't the gravitational parameter $\mu = GM$. The two only share a letter.) With it the result is short:
 
-$$E = \tfrac12\,\mu\,v_{sep}^2,\qquad \mu = \frac{m_1 m_2}{m_1 + m_2}$$
+$$E = \tfrac12\,\mu\,v_{\text{sep}}^2,\qquad \mu = \frac{m_1 m_2}{m_1 + m_2}$$
 
-It says that pushing two masses apart to a relative speed $v_{sep}$ costs exactly what it would cost to push a single mass $\mu$ away from a wall to that speed. You can check it on a case where the answer is obvious. Make $m_2$ enormous, so that it is the wall, and $\mu$ becomes $m_1$, as it should.
+It says that pushing two masses apart to a relative speed $v_{\text{sep}}$ costs exactly what it would cost to push a single mass $\mu$ away from a wall to that speed. You can check it on a case where the answer is obvious. Make $m_2$ enormous, so that it is the wall, and $\mu$ becomes $m_1$, as it should.
 
 The last step is from energy to force. A pusher that presses with a constant force $F$ while it extends through a stroke $s$ does work $F s$, and that work is the energy it supplies. So $E = F s$, and $F = E/s$.
 
 :::example[Separating a stack the size of a Falcon 9]
-Take a flight on which the first stage is thrown away, so it burns nearly all its propellant. At cutoff it's down to $28\,\text{t}$, and it separates from a $130\,\text{t}$ upper stage with $v_{sep} = 1.5\,\text{m/s}$ (an illustrative value; real ones are of the order of a meter per second). Four pushers each act over a $0.15\,\text{m}$ stroke. What force does each deliver?
+Take a flight on which the first stage is thrown away, so it burns nearly all its propellant. At cutoff it's down to $28\,\text{t}$, and it separates from a $130\,\text{t}$ upper stage with $v_{\text{sep}} = 1.5\,\text{m/s}$ (an illustrative value; real ones are of the order of a meter per second). Four pushers each act over a $0.15\,\text{m}$ stroke. What force does each deliver?
 
 ---
 
@@ -99,11 +99,11 @@ answer: v2
 unit: m/s
 tolerance: 0.03
 hints:
-  - Momentum is conserved, so $m_1v_1 = m_2v_2$, and the two speeds add up to the separation speed, $v_1+v_2 = v_{sep}$.
+  - Momentum is conserved, so $m_1v_1 = m_2v_2$, and the two speeds add up to the separation speed, $v_1+v_2 = v_{\text{sep}}$.
 solution: |
   The upper stage is body 2, and its share of the separation speed is the other body's share of the total mass:
 
-  $$v_2 = \frac{m_1}{m_1+m_2}\,v_{sep} = \frac{ {{m1}} }{ {{m1}} + {{m2}} }\times{{v}} = {{v2:3}}\ \text{m/s}$$
+  $$v_2 = \frac{m_1}{m_1+m_2}\,v_{\text{sep}} = \frac{ {{m1}} }{ {{m1}} + {{m2}} }\times{{v}} = {{v2:3}}\ \text{m/s}$$
 
   It's the heavier of the two, so it gets the smaller share of the speed.
 ```
@@ -140,9 +140,9 @@ solution: |
 
   That energy is delivered as a force acting over the stroke, so dividing by the stroke gives the total force, and dividing that by ${{n}}$ gives each pusher's part:
 
-  $$F_{total} = \frac{E}{s} = \frac{ {{E:4}} }{ {{s}} } \approx {{Ft:3}}\ \text{kN}$$
+  $$F_{\text{total}} = \frac{E}{s} = \frac{ {{E:4}} }{ {{s}} } \approx {{Ft:3}}\ \text{kN}$$
 
-  $$F_{each} = \frac{E}{s\,n} = \frac{ {{E:4}} }{ {{s}}\times{{n}} } \approx {{F:3}}\ \text{kN}$$
+  $$F_{\text{each}} = \frac{E}{s\,n} = \frac{ {{E:4}} }{ {{s}}\times{{n}} } \approx {{F:3}}\ \text{kN}$$
 ```
 
 ```problem
@@ -329,7 +329,7 @@ solution: |
 ```
 
 :::recap
-- Separation is an internal impulse. Momentum is conserved, so the lighter stage takes more of the speed, and the energy supplied is $\tfrac12\mu v_{sep}^2$ with $\mu = m_1m_2/(m_1+m_2)$. A pusher supplies $E = Fs$.
+- Separation is an internal impulse. Momentum is conserved, so the lighter stage takes more of the speed, and the energy supplied is $\tfrac12\mu v_{\text{sep}}^2$ with $\mu = m_1m_2/(m_1+m_2)$. A pusher supplies $E = Fs$.
 - Pyrotechnic release is light and compact, but it works only once, sends shock through the structure, and can't be tested on the flight article. Pneumatic release can be tested and reused. Hot staging lights the upper stage before separation, which settles the propellant without a coast.
 - A crush core absorbs landing energy at a constant force, $F = m(v^2/2s + g)$, and the stroke for a given deceleration is $s = v^2/2a$, whatever the mass.
 - Grid fins produce a force $F = qAC_N$ with small hinge moments and good behavior at high angles, and they pay for it in transonic drag. They're most useful when the air is thick and the engines are off.

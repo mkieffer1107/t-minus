@@ -314,11 +314,11 @@ hints:
 solution: |
   First the aerodynamic moment. The angle has to go in as radians, $\alpha = {{alpha}}^\circ = {{arad:5}}\,\text{rad}$, and the reference area is the body's cross-section, $A = \pi \times {{d}}^2/4 = {{A:5}}\,\text{m}^2$. The sideways force $N = 2\,\alpha\,q\,A$ pushes $\Delta x = {{dx}}\,\text{m}$ from the CG, so with $q$ in pascals the moment is
 
-  $$\begin{aligned} M_{aero} &= N\,\Delta x = 2\,\alpha\,q\,A\,\Delta x \\ &= 2 \times {{arad:5}} \times {{q}}{,}000 \\ &\quad \times {{A:5}} \times {{dx}} \\ &\approx {{Mnm:4}}\,\text{N·m} \end{aligned}$$
+  $$\begin{aligned} M_{\text{aero}} &= N\,\Delta x = 2\,\alpha\,q\,A\,\Delta x \\ &= 2 \times {{arad:5}} \times {{q}}{,}000 \\ &\quad \times {{A:5}} \times {{dx}} \\ &\approx {{Mnm:4}}\,\text{N·m} \end{aligned}$$
 
-  The gimbaled thrust has to supply an equal moment the other way, $F\,\ell\,\delta = M_{aero}$. Solve for $\delta$, which comes out in radians, and multiply by $180^\circ/\pi$ to turn it into degrees:
+  The gimbaled thrust has to supply an equal moment the other way, $F\,\ell\,\delta = M_{\text{aero}}$. Solve for $\delta$, which comes out in radians, and multiply by $180^\circ/\pi$ to turn it into degrees:
 
-  $$\begin{aligned} \delta &= \frac{M_{aero}}{F\,\ell} = \frac{ {{Mnm:4}} }{ {{F}}\times10^6 \times {{l}} } \times \frac{180^\circ}{\pi} \\[4pt] &\approx {{delta:3}}^\circ \end{aligned}$$
+  $$\begin{aligned} \delta &= \frac{M_{\text{aero}}}{F\,\ell} = \frac{ {{Mnm:4}} }{ {{F}}\times10^6 \times {{l}} } \times \frac{180^\circ}{\pi} \\[4pt] &\approx {{delta:3}}^\circ \end{aligned}$$
 
   It's a fraction of a degree, because the thrust is so much bigger than the aerodynamic force, which is about ${{NkN:2}}\,\text{kN}$ here.
 ```
@@ -350,7 +350,7 @@ solution: |
 
   Putting $e^{\lambda t}$ into $I\ddot\alpha = k\,\alpha$ gives $\lambda^2 = k/I$. The angle then doubles when $e^{\lambda t} = 2$, that is after $\ln 2/\lambda$:
 
-  $$\lambda = \sqrt{\frac{k}{I}} = \sqrt{\frac{ {{k:e4}} }{ {{I8}}\times10^8 }} \approx {{lam:4}}\,\text{s}^{-1}, \qquad t_{double} = \frac{\ln 2}{\lambda} \approx {{t2:3}}\,\text{s}$$
+  $$\lambda = \sqrt{\frac{k}{I}} = \sqrt{\frac{ {{k:e4}} }{ {{I8}}\times10^8 }} \approx {{lam:4}}\,\text{s}^{-1}, \qquad t_{\text{double}} = \frac{\ln 2}{\lambda} \approx {{t2:3}}\,\text{s}$$
 
   That's slow for a flight computer, which goes around its control loop dozens of times a second.
 ```

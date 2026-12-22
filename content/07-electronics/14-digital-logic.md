@@ -51,13 +51,13 @@ So a gate that's sitting still, with its input at a proper 0 or 1, costs almost 
 
 Drag **Input voltage Vin** slowly from 0 to 5 V and keep an eye on the supply current. In the simulation it's zero all the way up to 1.5 V, which is the N-MOSFET's threshold. Then it rises to a peak of 1.0 mA at 2.5 V, where both transistors are partly on, and it's zero again above 3.5 V, where the P-MOSFET has shut off.
 
-Near 2.5 V you may see something odd, and I should say that it's partly the model: the Vout readout can settle almost anywhere between about 1 and 4 V. With the input in the middle, both transistors are in their current-limited region, where each carries the same current whatever the output voltage happens to be. So the idealized model has nothing that pins the output down, and the capacitor C1 holds it wherever it was. In a real gate this is the steep middle of the transfer curve, where a few millivolts at the input swing the output across most of the supply.
+Near 2.5 V you may see something odd, and I should say that it's partly the model: the Vout readout stops near 4 V if you came up to 2.5 V from below, and near 1 V if you came down to it from above. With the input in the middle, both transistors are in saturation, the region where a MOSFET's current has leveled off, and each carries the same current whatever the output voltage happens to be. So the idealized model has nothing that pins the output down, and the capacitor C1 holds it wherever it was. In a real inverter this is the steep middle of the curve of output against input, where one or two tenths of a volt at the input swing the output across most of the supply.
 
 A real gate doesn't linger there. It passes through that region in a nanosecond or so each time it switches, so whatever energy it uses, it uses in those brief moments and in charging the input capacitance of the next gate, which is what C1 stands for here.
 
 ## What a transition costs
 
-How much does one switch of the output cost? The two-switch picture is enough to work it out. Start with the output low and let it rise. The P-MOSFET closes and connects the capacitance $C$ on the output node (C1 in the simulation) to the supply. The node charges up to the supply voltage $V$, which takes a charge $Q = CV$ ([the capacitor lesson](lesson:capacitors-rc) has this). Every bit of that charge left the supply at the full voltage $V$, so the supply gave up an energy
+How much does it cost to switch the output once? The two-switch picture is enough to work it out. Start with the output low and let it rise. The P-MOSFET closes and connects the capacitance $C$ on the output node (C1 in the simulation) to the supply. The node charges up to the supply voltage $V$, which takes a charge $Q = CV$ ([the capacitor lesson](lesson:capacitors-rc) has this). Every bit of that charge left the supply at the full voltage $V$, so the supply gave up an energy
 
 $$E_\text{supply} = QV = CV^2$$
 
@@ -88,7 +88,7 @@ prompts:
   - |
     A microcontroller pin drives a square-wave clock at ${{f}}\,\text{MHz}$ into a trace and an input whose capacitance adds up to ${{cp}}\,\text{pF}$. The logic supply is ${{v}}\,\text{V}$. How much power (mW) does charging and discharging that capacitance draw from the supply?
   - |
-    A ${{cp}}\,\text{pF}$ node is toggled between 0 and ${{v}}\,\text{V}$ once per cycle at ${{f}}\,\text{MHz}$. How many milliwatts does that cost?
+    A ${{cp}}\,\text{pF}$ node is driven up to ${{v}}\,\text{V}$ and back down to 0 once per cycle, at ${{f}}\,\text{MHz}$. How many milliwatts does that cost?
 answer: p
 unit: mW
 hint: Each full cycle, up and back down, draws $CV^2$ from the supply.
@@ -147,11 +147,11 @@ OR is the one that needs De Morgan. Invert each input first, then NAND the resul
 
 Gates can do arithmetic too. Add two one-bit numbers, and since $1 + 1 = 10_2$, two in binary, the result needs two bits. Look at each as a logic function of the inputs. The low bit, the sum, is 1 when exactly one input is 1, and that's the XOR column of the table. The high bit, the carry, is 1 only when both inputs are 1, and that's AND. So an XOR gate and an AND gate sharing the same two inputs add two bits, and the pair is called a **half adder**.
 
-It's a "half" because it can't take a carry coming in from the column to its right. A slightly larger circuit, the full adder, accepts one, and 32 of them chained together form the adder at the center of a processor.
+It's a "half" because it can't take a carry coming in from the column to its right. A slightly larger circuit, the full adder, accepts one, and 32 of them chained together form the adder at the center of a 32-bit processor.
 
 ::widget{name="logic-playground"}
 
-Click **A** and **B** through all four combinations and check the sum and carry against $A + B$ in binary.
+Click **A** and **B** through all four combinations and check the sum and carry against $A + B$ in binary (the plus is ordinary addition here, not OR).
 
 ```problem
 id: truth-table-count
@@ -184,7 +184,7 @@ $$1011\,0110_2 = 128 + 32 + 16 + 4 + 2 = 182$$
 
 An unsigned $N$-bit number runs from 0, all zeros, to $2^N - 1$, all ones. That's 255 for a byte of 8 bits and 65,535 for 16 bits.
 
-Long strings of ones and zeros are hard to read, so engineers group them four bits at a time. Four bits have 16 values, and each gets one **hexadecimal** digit: 0 to 9, then A to F for ten to fifteen. In our number, 1011 is eleven, which is B, and 0110 is 6. So $1011\,0110_2 = \text{B6}_{16}$, and in code you'd write it `0xB6`. Datasheets give register contents and addresses this way, so you'll be reading a lot of it.
+Long strings of ones and zeros are hard to read, so engineers group them four bits at a time. Four bits have 16 values, and each gets one **hexadecimal** digit: 0 to 9, then A to F for ten to fifteen. In our number, 1011 is eleven, which is B, and 0110 is 6. So $1011\,0110_2 = \text{B6}_{16}$, and in code you'd write it `0xB6`. Datasheets give register contents and addresses this way (a register is a small store inside a chip that holds one number), so you'll be reading a lot of it.
 
 What about negative numbers? There's no wire for a minus sign. They're stored in **two's complement**, which looks strange at first: in $N$ bits, $-x$ is stored as the pattern for $2^N - x$. In 8 bits, where $2^N$ is 256, that makes $-1$ the pattern for $255$, which is $\text{0xFF}$, and $-128$ the pattern for $128$, which is $\text{0x80}$. The patterns with the top bit set are the negative ones, so the top bit acts as a sign bit, and the range is $-2^{N-1}$ to $2^{N-1} - 1$.
 
@@ -193,7 +193,7 @@ Why store them that way? Because of something the adder already does. An $N$-bit
 So the adder doesn't need to know whether its numbers are signed, and that's why the scheme is used everywhere.
 
 :::example[Reading an accelerometer register]
-An IMU's accelerometer is set to a range of ±16 g and returns a 16-bit two's-complement value. Its datasheet sensitivity at this range is 2,048 counts per g (other parts differ). The two bytes you read are `0xFC` and `0x18`. What acceleration is that axis reporting?
+An [[inertial-measurement-unit|IMU]]'s accelerometer is set to a range of ±16 g and returns a 16-bit two's-complement value. Its datasheet sensitivity at this range is 2,048 counts per g (other parts differ). The two bytes you read are `0xFC` and `0x18`. What acceleration is that axis reporting?
 
 ---
 
@@ -203,7 +203,7 @@ Now the sign. The top bit is set, as it is for anything from 0x8000 up, so the v
 
 Last, scale it. At 2,048 counts per g, that's $-1{,}000 / 2{,}048 = -0.488\,\text{g}$.
 
-If we'd forgotten the sign step we'd have got $64{,}536/2{,}048$, which is +31.5 g, and that can't be right on a ±16 g range. It's a handy check to have in mind when you write the driver in the [IMU lab](lesson:lab-imu).
+If we'd forgotten the sign step we'd have gotten $64{,}536/2{,}048$, which is +31.5 g, and that can't be right on a ±16 g range. It's a handy check to have in mind when you write the driver in the [IMU lab](lesson:lab-imu).
 :::
 
 ```problem
@@ -314,7 +314,7 @@ They say how much noise the wire can pick up before a 1 gets read as a 0, or a 0
 
 Now connect a 3.3 V chip's output to a 5 V CMOS input whose $V_{IH}$ is $0.7 \times 5 = 3.5\,\text{V}$. The output can't get above 3.3 V, so the high margin is *negative*. The trouble is that a link like this may well work on the bench and then fail when it's warm.
 
-The other direction is worse. Drive 5 V into a 3.3 V pin that isn't marked "5 V tolerant" and you force current through the pin's protection diodes, which can destroy it. So between the two families you put a level shifter. For a slow signal going one way, a resistor divider will do. For fast signals or ones that go both ways, use a dedicated chip or a MOSFET circuit.
+The other direction is worse. Drive 5 V into a 3.3 V pin that isn't marked "5 V tolerant" and you force current through the diode inside the chip that joins the pin to its 3.3 V supply, which can destroy it. So between the two families you put a level shifter. For a slow signal going from 5 V down to 3.3 V, a resistor divider will do. For fast signals, or ones that go up or both ways, use a dedicated chip or a MOSFET circuit.
 
 :::rule[Check before you connect two boards]
 Look up $V_{OH}$ of the driver and $V_{IH}$ of the receiver, and whether the receiver tolerates the driver's supply voltage. Many 5 V microcontroller inputs do accept 3.3 V signals (some specify $V_{IH} = 0.6\,V_{CC} = 3.0\,\text{V}$), and many 3.3 V parts don't accept 5 V. The datasheet of the actual part decides, so don't assume.
@@ -338,7 +338,7 @@ solution: |
 
   $$NM_H = V_{OH} - V_{IH} = {{voh}} - {{vih}} = {{nm:2}}\,\text{V}$$
 
-  If it's positive, that's how much noise the line can pick up before a 1 might be misread. If it's zero, there's no room for noise at all. If it's negative, the receiver isn't guaranteed to see a 1 at all, and you need a level shifter.
+  If it's positive, that's how much noise the line can pick up before a 1 might be misread. If it's zero, there's no room for noise at all. If it's negative, the receiver isn't guaranteed to see a 1, and you need a level shifter.
 ```
 
 ## Floating inputs and pull-ups
@@ -353,7 +353,7 @@ The cure is a resistor. A [[pull-up-resistor]] from the input to the supply, or 
 
 Click **Press the button**. The pin drops from 3.27 V to practically 0 V, and R1 carries 0.33 mA, which is what a 10 kΩ pull-up costs for as long as the button is held down.
 
-So why not use a much larger resistor and save the current? Raise **Pull-up R1** and see. RLEAK is a 1 MΩ resistor that stands in for the pin's leakage and noise, and as R1 grows it starts to compete.
+So why not use a much larger resistor and save the current? Let go of the button, raise **Pull-up R1** and see. RLEAK is a 1 MΩ resistor that stands in for the pin's leakage and noise, and as R1 grows it starts to compete.
 
 | Pull-up R1 | Pin voltage, button open |
 |---|---|
@@ -381,7 +381,7 @@ derived:
   rmax: drop / ileak * 1000
 require: drop > 0.2
 prompt: |
-  A button pulls a ${{vdd}}\,\text{V}$ microcontroller's input to ground when pressed, and a pull-up resistor holds it high the rest of the time. The input's $V_{IH}$ is ${{frac}}\,V_{DD}$, and its leakage current can be as much as ${{ileak}}\,\mu\text{A}$ (flowing out of the pin to ground). The idle level must stay at least ${{margin}}\,\text{V}$ above $V_{IH}$. What is the largest pull-up you can use, in kΩ?
+  A button pulls a ${{vdd}}\,\text{V}$ microcontroller's input to ground when pressed, and a pull-up resistor holds it high the rest of the time. The input's $V_{IH}$ is ${{frac}}\,V_{DD}$, where $V_{DD}$ is the supply voltage, and its leakage current can be as much as ${{ileak}}\,\mu\text{A}$ (into the pin, and through the chip to ground). The idle level must stay at least ${{margin}}\,\text{V}$ above $V_{IH}$. What is the largest pull-up you can use, in kΩ?
 answer: rmax
 unit: kΩ
 hints:

@@ -50,10 +50,10 @@ $$r = \frac{k}{n}$$
 
 where $k$ message bits go in and $n$ code bits come out. Repetition has $r = 1/3$. We'd like a better rate that still corrects errors, and for that we need to see what it is about $000$ and $111$ that makes the vote work.
 
-It's how far apart they are. The [[hamming-distance]] between two strings of bits of the same length is the number of places where they differ, so $000$ and $111$ are a distance 3 apart, and $000$ and $010$ a distance 1. A code is a list of *allowed* words, the codewords, and its minimum distance $d_{min}$ is the smallest distance between any two of them. For repetition, $d_{min} = 3$.
+It's how far apart they are. The [[hamming-distance]] between two strings of bits of the same length is the number of places where they differ, so $000$ and $111$ are a distance 3 apart, and $000$ and $010$ a distance 1. A code is a list of *allowed* words, the codewords, and its minimum distance $d_{\min}$ is the smallest distance between any two of them. For repetition, $d_{\min} = 3$.
 
 :::think
-Two codewords are $d_{min} = 3$ apart, and one bit flips on the way. How can the receiver tell which codeword was sent? And what goes wrong if two bits flip?
+Two codewords are $d_{\min} = 3$ apart, and one bit flips on the way. How can the receiver tell which codeword was sent? And what goes wrong if two bits flip?
 
 ---
 
@@ -68,13 +68,13 @@ In the smallest case we can see it all at once. Put the eight 3-bit words at the
 
 ## How many errors a code can fix
 
-The cube works for any code, though we can't draw it past three bits. Around each codeword, imagine a ball holding every word within $t$ flips of it. If no two balls overlap, a word with $t$ or fewer errors is still inside the ball of the codeword that was sent, and a decoder that picks the nearest codeword can't go wrong. So how big can $t$ be? A word inside two balls at once would be within $t$ of two codewords, and those two would then be no more than $2t$ apart. They're at least $d_{min}$ apart, so the balls stay separate as long as $2t < d_{min}$, and the largest whole number that satisfies that is
+The cube works for any code, though we can't draw it past three bits. Around each codeword, imagine a ball holding every word within $t$ flips of it. If no two balls overlap, a word with $t$ or fewer errors is still inside the ball of the codeword that was sent, and a decoder that picks the nearest codeword can't go wrong. So how big can $t$ be? A word inside two balls at once would be within $t$ of two codewords, and those two would then be no more than $2t$ apart. They're at least $d_{\min}$ apart, so the balls stay separate as long as $2t < d_{\min}$, and the largest whole number that satisfies that is
 
-$$t = \left\lfloor \frac{d_{min}-1}{2} \right\rfloor$$
+$$t = \left\lfloor \frac{d_{\min}-1}{2} \right\rfloor$$
 
-For the repetition code, $d_{min} = 3$ gives $t = 1$, the single flip we watched it fix.
+For the repetition code, $d_{\min} = 3$ gives $t = 1$, the single flip we watched it fix.
 
-Detecting an error asks for less. The receiver only has to notice that what arrived isn't a codeword, and it takes at least $d_{min}$ flips to turn one codeword into another, so any $d_{min}-1$ or fewer flips get noticed. A code with minimum distance $d_{min}$ therefore **detects** up to $d_{min}-1$ errors but **corrects** only $\lfloor (d_{min}-1)/2 \rfloor$. Run as a detector, the repetition code notices one or two flips; run as a corrector, it fixes one.
+Detecting an error asks for less. The receiver only has to notice that what arrived isn't a codeword, and it takes at least $d_{\min}$ flips to turn one codeword into another, so any $d_{\min}-1$ or fewer flips get noticed. A code with minimum distance $d_{\min}$ therefore **detects** up to $d_{\min}-1$ errors but **corrects** only $\lfloor (d_{\min}-1)/2 \rfloor$. Run as a detector, the repetition code notices one or two flips; run as a corrector, it fixes one.
 
 ```problem
 id: hamming-distance-t
@@ -86,18 +86,18 @@ derived:
   t: floor((dmin - 1) / 2)
   det: dmin - 1
 prompt: |
-  A block code has minimum Hamming distance $d_{min} = {{dmin}}$. What is the largest number of bit errors per codeword that it is *guaranteed* to correct?
+  A block code has minimum Hamming distance $d_{\min} = {{dmin}}$. What is the largest number of bit errors per codeword that it is *guaranteed* to correct?
 answer: t
 abs: 0.5
 solution: |
-  The balls of radius $t$ around the codewords mustn't overlap, which needs $2t < d_{min}$, so
+  The balls of radius $t$ around the codewords mustn't overlap, which needs $2t < d_{\min}$, so
 
-  $$t = \left\lfloor \frac{d_{min}-1}{2} \right\rfloor = \left\lfloor \frac{ {{det}} }{2} \right\rfloor = {{t}}$$
+  $$t = \left\lfloor \frac{d_{\min}-1}{2} \right\rfloor = \left\lfloor \frac{ {{det}} }{2} \right\rfloor = {{t}}$$
 
-  As a detector, the same code would notice up to $d_{min}-1 = {{det}}$ errors.
+  As a detector, the same code would notice up to $d_{\min}-1 = {{det}}$ errors.
 ```
 
-The cheapest code of all adds a single [[parity-bit]], one extra bit chosen so that the number of 1s in the word is even. Change any one bit and the count goes odd, so two codewords must differ in at least two places, and $d_{min} = 2$. By our rule it detects one error and corrects none, and that's just how it behaves: it tells you something is wrong but not *where*.
+The cheapest code of all adds a single [[parity-bit]], one extra bit chosen so that the number of 1s in the word is even. Change any one bit and the count goes odd, so two codewords must differ in at least two places, and $d_{\min} = 2$. By our rule it detects one error and corrects none, and that's just how it behaves: it tells you something is wrong but not *where*.
 
 Finding where takes more checks, arranged with some care. Richard Hamming, at Bell Labs, came to the problem out of frustration. He'd leave long jobs running on the computers over the weekend, and a single bad bit would make one fail. If a machine could notice a bad bit, he reasoned, it ought to be able to work out which one, and in 1950 he published the neatest arrangement of checks for doing it.
 
@@ -228,7 +228,7 @@ Two flips are another matter. A check fails when exactly one of the two flipped 
 
 ::widget{name="hamming-syndrome"}
 
-How far apart are the codewords? Hamming(7,4) corrects every single flip, so $t = \lfloor (d_{min}-1)/2 \rfloor$ is at least 1, and its $d_{min}$ must be at least 3. It's no more than 3, either: the data $1000$ encode to $1110000$ ($p_1 = p_2 = 1$, $p_4 = 0$), which is three bits from the $0000000$ that $0000$ encodes to. So $d_{min} = 3$, and the code corrects one error and no more. Its rate is $4/7 \approx 0.57$, much better than the $1/3$ of repetition.
+How far apart are the codewords? Hamming(7,4) corrects every single flip, so $t = \lfloor (d_{\min}-1)/2 \rfloor$ is at least 1, and its $d_{\min}$ must be at least 3. It's no more than 3, either: the data $1000$ encode to $1110000$ ($p_1 = p_2 = 1$, $p_4 = 0$), which is three bits from the $0000000$ that $0000$ encodes to. So $d_{\min} = 3$, and the code corrects one error and no more. Its rate is $4/7 \approx 0.57$, much better than the $1/3$ of repetition.
 
 It also wastes nothing. There are $2^4 = 16$ codewords, each with 7 neighbors one flip away, so each codeword's ball of radius 1 holds $1 + 7 = 8$ words. And $16 \times 8 = 128 = 2^7$, which is every 7-bit word there is. Whatever arrives is either a codeword or one flip from exactly one codeword. A code whose balls fill the space like this, with no gaps and no overlaps, is called *perfect*, and very few codes manage it.
 
@@ -330,7 +330,7 @@ solution: |
 
 I won't take any of these codes apart. What matters for us is what each is good at, and why two of them ended up working together.
 
-[[convolutional-code|Convolutional codes]] don't cut the data into blocks; they work on a continuous stream. A short shift register holds the last few input bits, a few XOR gates combine them, and each input bit comes out as two or more output bits that depend on the last few inputs as well. So every message bit is smeared across several output bits, and the receiver can use the neighbors to work out what it must have been. The standard decoder, due to Viterbi, finds the most likely path through the states of the register, and it handles soft decisions well, using the demodulator's confidence in each bit and not just a bare 0 or 1. Voyager's telemetry used a convolutional code.
+[[convolutional-code|Convolutional codes]] don't cut the data into blocks; they work on a continuous stream. A short shift register holds the last few input bits, a few XOR gates combine them, and each input bit comes out as two or more output bits that depend on the last few inputs as well (seven in all for the code in the table: that number is its *constraint length*). So every message bit is smeared across several output bits, and the receiver can use the neighbors to work out what it must have been. The standard decoder, due to Viterbi, finds the most likely path through the states of the register, and it handles soft decisions well, using the demodulator's confidence in each bit and not just a bare 0 or 1. Voyager's telemetry used a convolutional code.
 
 The trouble with a Viterbi decoder is the way it fails. When it goes wrong, it follows a wrong path for a while before it finds the right one again, so its errors come in bursts. [[reed-solomon-code|Reed–Solomon codes]] handle bursts well, because they work on *symbols* (bytes) instead of bits. RS(255,223) adds 32 parity bytes to 223 data bytes and corrects up to 16 wrong bytes anywhere in the block, and a byte with eight bad bits counts as one wrong byte, the same as a byte with one. That makes Reed–Solomon the natural **outer** code wrapped around a convolutional **inner** code, cleaning up the bursts the inner decoder leaves. It was reportedly first used in this role at the Voyager 2 encounter with Uranus in 1986.
 
@@ -394,7 +394,7 @@ solution: |
 ```
 
 :::recap
-- A code adds redundancy so that the allowed words lie far apart. With minimum Hamming distance $d_{min}$ it detects $d_{min}-1$ errors and corrects $\lfloor (d_{min}-1)/2 \rfloor$.
+- A code adds redundancy so that the allowed words lie far apart. With minimum Hamming distance $d_{\min}$ it detects $d_{\min}-1$ errors and corrects $\lfloor (d_{\min}-1)/2 \rfloor$.
 - In Hamming(7,4) the parity bits sit at positions 1, 2 and 4, and each checks the positions whose binary address contains that bit. The syndrome formed by the failed checks *is* the position of a single error.
 - The code rate $r = k/n$ is the cost. The coding gain, the reduction in required $E_b/N_0$ at the same error rate, is the return: about 5 dB for a convolutional code, 7 dB with Reed–Solomon added, and 9 dB or more for turbo and LDPC codes, which come within about a decibel of the Shannon limit for their rate.
 - Convolutional codes suit streams, Reed–Solomon codes suit bursts of errors, and turbo and LDPC codes approach capacity.

@@ -45,11 +45,11 @@ Slice the cylinder lengthwise, right through its axis, and keep the upper half o
 
 I'll take the pressure force on trust for a moment and say it's the pressure times the flat rectangle you'd see looking straight down at the cut, which is $2r$ wide and $\ell$ long:
 
-$$F_{pressure} = p \cdot 2r\ell$$
+$$F_{\text{pressure}} = p \cdot 2r\ell$$
 
 What holds the half down is the metal we cut through. There are two cut edges, one on each side, each a strip $t$ thick and $\ell$ long, and each carries the stress $\sigma_h$ over its area $t\ell$:
 
-$$F_{wall} = 2\,\sigma_h\, t\ell$$
+$$F_{\text{wall}} = 2\,\sigma_h\, t\ell$$
 
 The half isn't going anywhere, so these are equal, $2\sigma_h t\ell = 2pr\ell$. Divide both sides by $2t\ell$. The length cancels, as we said it would, and
 
@@ -86,7 +86,7 @@ That's exactly half the hoop stress, and it's worth seeing where the half comes 
 A sphere costs us no new work. Cut it through its center in any direction you like and you see the second picture: a disk of area $\pi r^2$ for the pressure, held by a ring of area $2\pi r t$. So the stress in the wall of a sphere is $pr/2t$, and it's the same in every direction.
 
 :::key[Thin-wall stresses]
-$$\begin{aligned} \text{Cylinder: } & \sigma_{hoop} = \frac{p\,r}{t}, \quad \sigma_{axial} = \frac{p\,r}{2t} \\ \text{Sphere: } & \sigma = \frac{p\,r}{2t} \end{aligned}$$
+$$\begin{aligned} \text{Cylinder: } & \sigma_{\text{hoop}} = \frac{p\,r}{t}, \quad \sigma_{\text{axial}} = \frac{p\,r}{2t} \\ \text{Sphere: } & \sigma = \frac{p\,r}{2t} \end{aligned}$$
 
 The hoop stress in a cylinder is twice the axial stress, which is why a hot dog splits along its length and not around it. A sphere needs half the wall thickness of a cylinder of the same radius.
 :::
@@ -96,7 +96,7 @@ So the stress did what we guessed it would. It goes up with the pressure, and up
 I've been assuming all along that the wall is thin, $t \ll r$. When I wrote the force in the cut edge as $\sigma_h$ times its area, I took the stress to be the same all the way through the thickness, and that's only true of a thin wall. I also left out the pressure pressing directly on the wall's inner face. That squeeze is at most $p$, which is tiny next to $pr/t$ when $r/t$ is large. This is the [[thin-wall-approximation]], and it's good for $r/t$ above about 10. For the Falcon 9, $r/t = 1{,}830/4.7 \approx 390$, so we have nothing to worry about.
 
 :::note
-The wall of a closed cylinder is pulled in two directions at once, around and along, and a proper check against yielding has to combine them. The usual way is the von Mises criterion, which for a closed cylinder gives an equivalent stress of about $0.87\,\sigma_{hoop}$. Using $\sigma_{hoop}$ on its own is the conventional first estimate, it errs slightly on the safe side, and it's what we'll do here.
+The wall of a closed cylinder is pulled in two directions at once, around and along, and a proper check against yielding has to combine them. The usual way is the von Mises criterion, which for a closed cylinder gives an equivalent stress of about $0.87\,\sigma_{\text{hoop}}$. Using $\sigma_{\text{hoop}}$ on its own is the conventional first estimate, it errs slightly on the safe side, and it's what we'll do here.
 :::
 
 ```problem
@@ -122,29 +122,29 @@ hint: $1\,\text{bar} = 10^5\,\text{Pa}$. Put everything in pascals and meters fi
 solution: |
   The hoop stress is $pr/t$. Put the pressure in pascals and both lengths in meters, so the answer comes out in pascals:
 
-  $$\sigma_{hoop} = \frac{p\,r}{t} = \frac{ {{p}}\times10^5\,\text{Pa} \times {{r}}\,\text{m} }{ {{t}}\times10^{-3}\,\text{m} } = {{sigma:4}}\times10^6\,\text{Pa} = {{sigma:4}}\,\text{MPa}$$
+  $$\sigma_{\text{hoop}} = \frac{p\,r}{t} = \frac{ {{p}}\times10^5\,\text{Pa} \times {{r}}\,\text{m} }{ {{t}}\times10^{-3}\,\text{m} } = {{sigma:4}}\times10^6\,\text{Pa} = {{sigma:4}}\,\text{MPa}$$
 
   The axial stress in the same wall is half of that, ${{axial:3}}\,\text{MPa}$.
 ```
 
 ## Sizing a wall
 
-A designer usually has the question the other way around. The pressure and the radius are given, and what's wanted is the wall. So turn $\sigma = pr/t$ around: pick the stress we're willing to let the metal carry, call it $\sigma_{allow}$, and the thickness is
+A designer usually has the question the other way around. The pressure and the radius are given, and what's wanted is the wall. So turn $\sigma = pr/t$ around: pick the stress we're willing to let the metal carry, call it $\sigma_{\text{allow}}$, and the thickness is
 
-$$t = \frac{p\,r}{\sigma_{allow}}$$
+$$t = \frac{p\,r}{\sigma_{\text{allow}}}$$
 
-The pressure is the [[meop|MEOP]], the maximum expected operating pressure. It plays the part that limit load played in the [lesson on stress and strain](lesson:stress-strain), and the stress comes from the same two factors of safety we met there: the wall mustn't yield at $1.25\,p_{MEOP}$, and it mustn't burst at $1.4\,p_{MEOP}$. Since the stress is proportional to the pressure, we can say the same thing about the stress at MEOP itself. It can't be more than $\sigma_y/1.25$, and it can't be more than $\sigma_u/1.4$, so $\sigma_{allow}$ is whichever of those two is lower. (Pressure-vessel standards often ask for somewhat more than this, so take the factors as representative.)
+The pressure is the [[meop|MEOP]], the maximum expected operating pressure. It plays the part that limit load played in the [lesson on stress and strain](lesson:stress-strain), and the stress comes from the same two factors of safety we met there: the wall mustn't yield at $1.25\,p_{\text{MEOP}}$, and it mustn't burst at $1.4\,p_{\text{MEOP}}$. Since the stress is proportional to the pressure, we can say the same thing about the stress at MEOP itself. It can't be more than $\sigma_y/1.25$, and it can't be more than $\sigma_u/1.4$, so $\sigma_{\text{allow}}$ is whichever of those two is lower. (Pressure-vessel standards often ask for somewhat more than this, so take the factors as representative.)
 
-The pressure at which the hoop stress reaches the ultimate strength is the [[burst-pressure]], and we get it by solving $\sigma_u = pr/t$ for $p$, so $p_{burst} = \sigma_u\,t/r$. And nobody flies a tank on the strength of a calculation alone. Each flight tank gets a [[proof-test]]: it's pumped up once to a pressure above MEOP, which a sound tank survives and a tank with a bad weld or a crack in it may not. How far above depends on the tank: by a factor of about 1.05 to 1.1 for a propellant tank, and about 1.25 for a high-pressure gas bottle.
+The pressure at which the hoop stress reaches the ultimate strength is the [[burst-pressure]], and we get it by solving $\sigma_u = pr/t$ for $p$, so $p_{\text{burst}} = \sigma_u\,t/r$. And nobody flies a tank on the strength of a calculation alone. Each flight tank gets a [[proof-test]]: it's pumped up once to a pressure above MEOP, which a sound tank survives and a tank with a bad weld or a crack in it may not. How far above depends on the tank: by a factor of about 1.05 to 1.1 for a propellant tank, and about 1.25 for a high-pressure gas bottle.
 
 :::example[What pressure alone asks of a Falcon 9 tank]
 Suppose the first-stage tank runs at $3.5\,\text{bar}$ gauge. That figure is mine, for illustration. It's plausible, but it isn't a published one. The radius is $r = 1.83\,\text{m}$ and the metal is Al–Li 2195, with $\sigma_y = 550\,\text{MPa}$ and $\sigma_u = 590\,\text{MPa}$. How thick does the wall have to be to hold the pressure?
 
 ---
 
-First the working stress. The yield limit is $550/1.25 = 440\,\text{MPa}$ and the ultimate limit is $590/1.4 = 421\,\text{MPa}$. The lower one governs, so $\sigma_{allow} = 421\,\text{MPa}$. Then, with the pressure in pascals,
+First the working stress. The yield limit is $550/1.25 = 440\,\text{MPa}$ and the ultimate limit is $590/1.4 = 421\,\text{MPa}$. The lower one governs, so $\sigma_{\text{allow}} = 421\,\text{MPa}$. Then, with the pressure in pascals,
 
-$$t = \frac{p\,r}{\sigma_{allow}} = \frac{3.5\times10^5 \times 1.83}{421\times10^6} \approx 1.5\times10^{-3}\,\text{m} = 1.5\,\text{mm}$$
+$$t = \frac{p\,r}{\sigma_{\text{allow}}} = \frac{3.5\times10^5 \times 1.83}{421\times10^6} \approx 1.5\times10^{-3}\,\text{m} = 1.5\,\text{mm}$$
 
 But the real wall is about 4.7 mm, three times that. Holding the pressure accounts for only about a third of the metal.
 :::
@@ -180,13 +180,13 @@ answer: t
 unit: mm
 hints:
   - The stress at MEOP can't be more than the lower of $\sigma_y/1.25$ and $\sigma_u/1.4$.
-  - Then $t = p\,r/\sigma_{allow}$.
+  - Then $t = p\,r/\sigma_{\text{allow}}$.
 solution: |
   First the working stress, which is the lower of the two limits: $\min({{sy}}/1.25,\ {{su}}/1.4) = {{sw:4}}\,\text{MPa}$.
 
   Then the thickness, with the pressure in pascals and the stress in pascals:
 
-  $$t = \frac{p\,r}{\sigma_{allow}} = \frac{ {{p}}\times10^5 \times {{r}} }{ {{sw:4}}\times10^6 }\,\text{m} \approx {{t:3}}\times10^{-3}\,\text{m} = {{t:3}}\,\text{mm}$$
+  $$t = \frac{p\,r}{\sigma_{\text{allow}}} = \frac{ {{p}}\times10^5 \times {{r}} }{ {{sw:4}}\times10^6 }\,\text{m} \approx {{t:3}}\times10^{-3}\,\text{m} = {{t:3}}\,\text{mm}$$
 
   Here $r/t \approx {{rt:2}}$. The thin-wall approximation is fine as long as that's well above 10.
 ```
@@ -213,14 +213,14 @@ hints:
 solution: |
   The wall bursts when the hoop stress $pr/t$ reaches $\sigma_u$. Solve for $p$, with the stress in pascals and the thickness in meters:
 
-  $$p_{burst} = \frac{\sigma_u\,t}{r} = \frac{ {{su}}\times10^6 \times {{t}}\times10^{-3} }{ {{r}} } = {{pb:4}}\times10^{5}\,\text{Pa} = {{pb:4}}\,\text{bar}$$
+  $$p_{\text{burst}} = \frac{\sigma_u\,t}{r} = \frac{ {{su}}\times10^6 \times {{t}}\times10^{-3} }{ {{r}} } = {{pb:4}}\times10^{5}\,\text{Pa} = {{pb:4}}\,\text{bar}$$
 
   With a burst factor of 1.4, the operating pressure (MEOP) that goes with it is about ${{pmeop:3}}\,\text{bar}$.
 ```
 
 ## Tank mass depends on pressure times volume
 
-Now for what a tank weighs. Take the cylindrical wall of a tank of length $L$, and leave the ends off for the moment. Unrolled, the wall is a sheet $2\pi r$ wide and $L$ long, so its area is $2\pi r L$. Its thickness is whatever the pressure demands, $t = pr/\sigma$, where from here on I'll write $\sigma$ for the working stress $\sigma_{allow}$. The mass is the density $\rho$ of the metal times the area times the thickness:
+Now for what a tank weighs. Take the cylindrical wall of a tank of length $L$, and leave the ends off for the moment. Unrolled, the wall is a sheet $2\pi r$ wide and $L$ long, so its area is $2\pi r L$. Its thickness is whatever the pressure demands, $t = pr/\sigma$, where from here on I'll write $\sigma$ for the working stress $\sigma_{\text{allow}}$. The mass is the density $\rho$ of the metal times the area times the thickness:
 
 $$m = \rho\,(2\pi r L)\,\frac{p\,r}{\sigma} = 2\,\frac{\rho}{\sigma}\,p\,(\pi r^2 L) = 2\,\frac{\rho}{\sigma}\,pV$$
 
@@ -232,18 +232,18 @@ Look at what happened to the radius. It dropped out. All that's left of the tank
 
 Does a sphere do any better? Its wall is half as thick, $t = pr/2\sigma$, and its area is $4\pi r^2$, so
 
-$$m_{sphere} = \rho \cdot 4\pi r^2 \cdot \frac{p\,r}{2\sigma} = 2\pi r^3\,\frac{\rho}{\sigma}\,p$$
+$$m_{\text{sphere}} = \rho \cdot 4\pi r^2 \cdot \frac{p\,r}{2\sigma} = 2\pi r^3\,\frac{\rho}{\sigma}\,p$$
 
 To get the volume in, remember that a sphere's volume is $V = \tfrac43\pi r^3$. Then $2\pi r^3$ is $\tfrac32 \times \tfrac43\pi r^3 = \tfrac32 V$, and
 
-$$m_{sphere} = \frac{3}{2}\,\frac{\rho}{\sigma}\,pV$$
+$$m_{\text{sphere}} = \frac{3}{2}\,\frac{\rho}{\sigma}\,pV$$
 
 So it's the same law with $\tfrac32$ in place of 2. A sphere saves a quarter of the metal, which is less than you might have hoped from a wall half as thick. That's because, at the same radius, a sphere has more wall for the volume it holds: its area $4\pi r^2$ is $3V/r$, where a cylinder's is $2\pi r L = 2V/r$.
 
 :::key[Tank mass]
-$$m_{tank} \approx k\,\frac{\rho}{\sigma_{allow}}\;pV$$
+$$m_{\text{tank}} \approx k\,\frac{\rho}{\sigma_{\text{allow}}}\;pV$$
 
-Here $k$ is 2 for a cylinder and $\tfrac32$ for a sphere. Tank mass is proportional to the product of pressure and volume, and inversely proportional to the material's specific strength $\sigma_{allow}/\rho$, the working stress it can take per unit of density.
+Here $k$ is 2 for a cylinder and $\tfrac32$ for a sphere. Tank mass is proportional to the product of pressure and volume, and inversely proportional to the material's specific strength $\sigma_{\text{allow}}/\rho$, the working stress it can take per unit of density.
 :::
 
 ```problem
@@ -283,29 +283,29 @@ prompt: |
 answer: m
 unit: kg
 hints:
-  - Get the radius from $V = \tfrac43\pi r^3$, then the thickness from $t = pr/(2\sigma_{allow})$, then the mass as area × thickness × density.
-  - Check it with the shortcut $m = \tfrac32\,pV\rho/\sigma_{allow}$.
+  - Get the radius from $V = \tfrac43\pi r^3$, then the thickness from $t = pr/(2\sigma_{\text{allow}})$, then the mass as area × thickness × density.
+  - Check it with the shortcut $m = \tfrac32\,pV\rho/\sigma_{\text{allow}}$.
 solution: |
-  Start with the working stress, the lower of the two limits: $\sigma_{allow} = \min({{sy}}/1.25,\ {{su}}/1.4) = {{sw:4}}\,\text{MPa}$.
+  Start with the working stress, the lower of the two limits: $\sigma_{\text{allow}} = \min({{sy}}/1.25,\ {{su}}/1.4) = {{sw:4}}\,\text{MPa}$.
 
   The radius comes from the volume, $V = \tfrac43\pi r^3$, so $r = (3V/4\pi)^{1/3} = {{r:5}}\,\text{m}$.
 
-  A sphere's wall carries $pr/2t$, so the thickness is $t = \dfrac{p\,r}{2\sigma_{allow}} \approx {{t:4}}\,\text{m}$.
+  A sphere's wall carries $pr/2t$, so the thickness is $t = \dfrac{p\,r}{2\sigma_{\text{allow}}} \approx {{t:4}}\,\text{m}$.
 
   The mass is the sphere's area times the thickness times the density:
 
   $$m = 4\pi r^2\,t\,\rho \approx {{m:3}}\,\text{kg}$$
 
-  The shortcut gives the same thing: $\tfrac32\,pV\rho/\sigma_{allow} \approx {{m:3}}\,\text{kg}$.
+  The shortcut gives the same thing: $\tfrac32\,pV\rho/\sigma_{\text{allow}} \approx {{m:3}}\,\text{kg}$.
 ```
 
 ## What the metal is worth
 
 Look first at the $pV$ in that formula. A pressure times a volume has the dimensions of an energy (pascals times cubic meters are joules), and if the tank holds a gas, it sets the scale of the energy stored there. So you can read the formula as a price: so many kilograms of tank for every joule of $pV$ contained.
 
-The property of the material that sets the price is $\sigma_{allow}/\rho$. It's called the [[specific-strength|specific strength]], and its units are joules per kilogram, as they'd have to be. Strong isn't enough for a tank wall, and light isn't enough either. What counts is how much stress the material carries for each unit of its density. Here are the materials this course uses, with the working stress worked out as above, the lower of $\sigma_y/1.25$ and $\sigma_u/1.4$ (these are typical values only):
+The property of the material that sets the price is $\sigma_{\text{allow}}/\rho$. It's called the [[specific-strength|specific strength]], and its units are joules per kilogram, as they'd have to be. Strong isn't enough for a tank wall, and light isn't enough either. What counts is how much stress the material carries for each unit of its density. Here are the materials this course uses, with the working stress worked out as above, the lower of $\sigma_y/1.25$ and $\sigma_u/1.4$ (these are typical values only):
 
-| Material | Working stress (MPa) | $\sigma_{allow}/\rho$ (kJ/kg) |
+| Material | Working stress (MPa) | $\sigma_{\text{allow}}/\rho$ (kJ/kg) |
 |---|:--:|:--:|
 | Al–Li 2195 | 421 | 156 |
 | Ti-6Al-4V | 679 | 153 |
@@ -329,7 +329,7 @@ Now let's put propellant in the tank, and ask the question that matters to a roc
 
 A typical pair of liquid propellants has an average density (its [[bulk-density|bulk density]], $\rho_\text{bulk}$) of about $1{,}000\,\text{kg/m}^3$, so a tank of volume $V$ holds a mass $m_p = \rho_\text{bulk}V$ of propellant. Divide the tank mass $k\,pV\rho/\sigma$ by that, and the volume cancels:
 
-$$\frac{m_{tank}}{m_p} = \frac{k\,pV\rho/\sigma}{\rho_\text{bulk}V} = \frac{k\,p\,\rho}{\sigma\,\rho_\text{bulk}}$$
+$$\frac{m_{\text{tank}}}{m_p} = \frac{k\,pV\rho/\sigma}{\rho_\text{bulk}V} = \frac{k\,p\,\rho}{\sigma\,\rho_\text{bulk}}$$
 
 So the tank is a fixed fraction of its propellant, whatever its size, and the only thing in that fraction a designer is free to choose, once the metal is picked, is the pressure. Put in a cylinder of Al–Li ($k = 2$, $\rho = 2{,}700\,\text{kg/m}^3$, $\sigma = 421\,\text{MPa}$) at $3.5\,\text{bar}$: that's $2 \times 3.5\times10^5 \times 2{,}700/(421\times10^6 \times 1{,}000) = 0.0045$. And since the fraction is proportional to the pressure, the others follow from it:
 
@@ -399,7 +399,7 @@ answer: loss
 unit: m/s
 hints:
   - The propellant volume is $V = m_p/\rho_\text{bulk}$, which is ${{mp}}\,\text{m}^3$ here. The tank wall mass is $2\,pV\rho/\sigma$ in each case.
-  - Use the [[rocket-equation|rocket equation]], $\Delta v = v_e\ln(m_0/m_f)$, on each version, with $m_0 = m_p + m_{tank} + m_o$ and $m_f = m_{tank} + m_o$.
+  - Use the [[rocket-equation|rocket equation]], $\Delta v = v_e\ln(m_0/m_f)$, on each version, with $m_0 = m_p + m_{\text{tank}} + m_o$ and $m_f = m_{\text{tank}} + m_o$.
 solution: |
   At $1{,}000\,\text{kg/m}^3$ the propellant fills $V = {{mp}}\,\text{m}^3$. The wall mass is $2\,pV\rho/\sigma$, so for the two pressures
 
@@ -407,14 +407,14 @@ solution: |
 
   Now the [[rocket-equation|rocket equation]], $\Delta v = v_e\ln(m_0/m_f)$. Each version starts at $m_0 = m_p + m_t + m_o$ and burns down to $m_f = m_t + m_o$, so $\Delta v = v_e\ln\dfrac{m_p + m_t + m_o}{m_t + m_o}$. That gives ${{dv1:int}}\,\text{m/s}$ for the pump-fed version and ${{dv2:int}}\,\text{m/s}$ for the pressure-fed one, and the difference is
 
-  $$\Delta v_{lost} \approx {{loss:int}}\,\text{m/s}$$
+  $$\Delta v_{\text{lost}} \approx {{loss:int}}\,\text{m/s}$$
 
   The walls alone already cost a noticeable share of the stage's performance. The pressurant gas, its bottles and the thicker walls that the real loads call for make the penalty bigger.
 ```
 
 :::recap
 - Cutting a cylinder gives a hoop stress $\sigma = pr/t$ and an axial stress $pr/2t$, half as large. A sphere has $pr/2t$ in every direction. All of it assumes a thin wall ($r/t$ above about 10).
-- The wall thickness is $t = pr/\sigma_{allow}$, with $\sigma_{allow}$ the lower of yield/1.25 and ultimate/1.4 at the maximum expected operating pressure. The burst pressure is $\sigma_u t/r$.
+- The wall thickness is $t = pr/\sigma_{\text{allow}}$, with $\sigma_{\text{allow}}$ the lower of yield/1.25 and ultimate/1.4 at the maximum expected operating pressure. The burst pressure is $\sigma_u t/r$.
 - Tank mass is $\approx 2\,pV\rho/\sigma$ for a cylinder and $1.5\,pV\rho/\sigma$ for a sphere. It depends on pressure × volume and on specific strength, not on the radius or proportions of the tank.
 - A pump-fed vehicle runs its tanks at a few bar and a pressure-fed one at tens of bar, so the pressure-fed tanks are several times heavier.
 - Pressure alone accounts for about a third of the wall of a Falcon 9 tank. Compression and buckling decide the rest.

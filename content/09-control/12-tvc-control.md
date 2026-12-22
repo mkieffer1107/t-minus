@@ -245,7 +245,7 @@ $$2\sqrt{\mu_\alpha} \;\lesssim\; \omega_c \;\lesssim\; \frac{0.5}{\tau_a + \tau
 The instability sets the minimum. The actuator, the delay and the structure set the maximum.
 :::
 
-For the test rocket the window runs from $2\sqrt{4} = 4$ to $0.5/(0.016 + 0.015) \approx 16$ rad/s (its bending mode is far above that), and our design crosses over at 9. In the figure, slide $\mu_\alpha$ up or the actuator bandwidth down, and the two red zones close in on each other until no gains fit between them.
+For the test rocket the window runs from $2\sqrt{4} = 4$ to $0.5/(0.016 + 0.015) \approx 16$ rad/s (its bending mode is far above that), and our design crosses over at 9. In the figure, slide $\mu_\alpha$ up and the actuator bandwidth down, and the two red zones close in on each other until no gains fit between them.
 
 ```problem
 id: window-ceiling

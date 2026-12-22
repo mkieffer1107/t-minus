@@ -56,7 +56,7 @@ Three of the six we already have from [conic orbits](lesson:conic-orbits): the s
 
 Here are the three new angles, and the node they're measured from, all drawn on one orbit.
 
-::figure[The three angles that place an orbit in space. $\Omega$ lies in the equator, from the vernal equinox to the ascending node; $i$ is the tilt between the two planes at the node; $\omega$ and $\nu$ lie in the orbital plane, from the node to periapsis and from periapsis to the spacecraft.]{src="figures/orbital-elements-angles.svg" alt="The orbital elements drawn in three dimensions. The equatorial plane is a pale disc around the Earth, with the x axis pointing to the vernal equinox and the z axis to the north. The orbit, an ellipse, lies in a plane tilted to the equator; the part below the equator is dashed. The two planes meet along the line of nodes, and the ascending node is where the orbit rises through the equator. The angle Omega is measured in the equatorial plane from the vernal equinox to the ascending node; the inclination i is the angle between the two planes at the node; the argument of periapsis omega is measured in the orbital plane from the node to periapsis; and the true anomaly nu from periapsis to the spacecraft. The angular momentum vector h stands perpendicular to the orbital plane."}
+::figure[The three angles that place an orbit in space. $\Omega$ lies in the equator, from the vernal equinox to the ascending node; $i$ is the tilt between the two planes at the node; $\omega$ and $\nu$ lie in the orbital plane, from the node to periapsis and from periapsis to the spacecraft.]{src="figures/orbital-elements-angles.svg" alt="The orbital elements drawn in three dimensions. The equatorial plane is a pale disk around the Earth, with the x axis pointing to the vernal equinox and the z axis to the north. The orbit, an ellipse, lies in a plane tilted to the equator; the part below the equator is dashed. The two planes meet along the line of nodes, and the ascending node is where the orbit rises through the equator. The angle Omega is measured in the equatorial plane from the vernal equinox to the ascending node; the inclination i is the angle between the two planes at the node; the argument of periapsis omega is measured in the orbital plane from the node to periapsis; and the true anomaly nu from periapsis to the spacecraft. The angular momentum vector h stands perpendicular to the orbital plane."}
 
 Start where the two planes meet. Unless the orbital plane and the equatorial plane are the same plane, they cut each other along a line through the Earth's center, called the *line of nodes*. The spacecraft crosses the equator at the two ends of that line, once going north and once going south. The northbound crossing is the [[ascending-node]], and the angles are measured to it or from it.
 
@@ -130,8 +130,10 @@ Now point the two parts along the perifocal axes. The radial direction is $(\cos
 
 $$
 \begin{aligned}
-v_x &= \dot r\cos\nu - v_\perp\sin\nu = \sqrt{\tfrac{\mu}{p}}\,\big[\,e\sin\nu\cos\nu - (1 + e\cos\nu)\sin\nu\,\big] \\
-v_y &= \dot r\sin\nu + v_\perp\cos\nu = \sqrt{\tfrac{\mu}{p}}\,\big[\,e\sin^2\nu + (1 + e\cos\nu)\cos\nu\,\big]
+v_x &= \dot r\cos\nu - v_\perp\sin\nu \\
+&= \sqrt{\tfrac{\mu}{p}}\,\big[\,e\sin\nu\cos\nu - (1 + e\cos\nu)\sin\nu\,\big] \\[6pt]
+v_y &= \dot r\sin\nu + v_\perp\cos\nu \\
+&= \sqrt{\tfrac{\mu}{p}}\,\big[\,e\sin^2\nu + (1 + e\cos\nu)\cos\nu\,\big]
 \end{aligned}
 $$
 

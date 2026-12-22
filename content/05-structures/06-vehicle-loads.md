@@ -37,22 +37,22 @@ We already have the tools to look at this: stress, bending, hoop stress and buck
 Cut the vehicle with an imaginary plane at some station, which is just the engineer's word for a position along its length, and look only at the piece above the cut. That piece is being held up against gravity and it's being accelerated, and the only thing touching it from below is the structure at the cut. So whatever force it takes to do both jobs has to come up through the wall at that station. The route the force takes through the structure, from the engines to each piece of mass that needs pushing, is called the [[load-path]], and in the shell it shows up as compression.
 
 :::think
-A mass $m_{above}$ sits above the cut. The vehicle has thrust $F$ and total mass $m$, and it's climbing straight up with negligible drag. What compressive force $P$ does the cut have to carry? Try to write it in terms of the vehicle's thrust-to-weight ratio.
+A mass $m_{\text{above}}$ sits above the cut. The vehicle has thrust $F$ and total mass $m$, and it's climbing straight up with negligible drag. What compressive force $P$ does the cut have to carry? Try to write it in terms of the vehicle's thrust-to-weight ratio.
 
 ---
 
-Use Newton's second law on the piece above the cut, which is the picture on the left of the figure below. Two forces act on it along the axis: its weight $m_{above}\,g$ pulling down, and the push $P$ of the structure below. The piece accelerates at $a$ along with the rest of the vehicle, so $P - m_{above}\,g = m_{above}\,a$, and that gives $P = m_{above}(g + a)$.
+Use Newton's second law on the piece above the cut, which is the picture on the left of the figure below. Two forces act on it along the axis: its weight $m_{\text{above}}\,g$ pulling down, and the push $P$ of the structure below. The piece accelerates at $a$ along with the rest of the vehicle, so $P - m_{\text{above}}\,g = m_{\text{above}}\,a$, and that gives $P = m_{\text{above}}(g + a)$.
 
 Now, what is $g + a$? Apply the same law to the whole vehicle: thrust up, weight down, so $ma = F - mg$ and $a = F/m - g$. Add $g$ to both sides and it's gone: $g + a = F/m$, the thrust per unit mass. So
 
-$$\begin{aligned} P &= m_{above}\,\frac{F}{m} = m_{above}\,n\,g_0, \\ n &= \frac{F - D}{m\,g_0} \end{aligned}$$
+$$\begin{aligned} P &= m_{\text{above}}\,\frac{F}{m} = m_{\text{above}}\,n\,g_0, \\ n &= \frac{F - D}{m\,g_0} \end{aligned}$$
 
 Here $n$ is the axial load factor, measured in units of $g_0$. It's thrust minus drag, per unit weight (I've written the drag $D$ in, and we'll see in a moment that the same argument goes through with it). It's also what an accelerometer lined up with the axis would read. Sitting on the pad, held down, $n = 1$. At the moment of liftoff it equals the thrust-to-weight ratio.
 :::
 
 So the push at any station is
 
-$$P = m_{above}\,n\,g_0$$
+$$P = m_{\text{above}}\,n\,g_0$$
 
 and it's worth saying back in words: the load at a station is the mass above it, weighed in a gravity $n$ times stronger than Earth's. Gravity and acceleration came into the argument added together, as $g + a$, and that's why the load climbs as the vehicle picks up acceleration, even though nothing above the cut has gotten any heavier.
 
@@ -86,11 +86,11 @@ prompt: |
 answer: N
 unit: kN/m
 hints:
-  - Find the force first, $P = m_{above}\,n\,g_0$, in newtons. Then spread it around the circumference by dividing by $2\pi r$.
+  - Find the force first, $P = m_{\text{above}}\,n\,g_0$, in newtons. Then spread it around the circumference by dividing by $2\pi r$.
 solution: |
   The force is the mass above the station, weighed at $n$ times $g_0$. Put the mass in kilograms:
 
-  $$P = m_{above}\,n\,g_0 = ({{m}}\times10^3)({{n}})(9.807) \approx {{P:4}}\times10^3\ \text{N} = {{P:4}}\ \text{kN}$$
+  $$P = m_{\text{above}}\,n\,g_0 = ({{m}}\times10^3)({{n}})(9.807) \approx {{P:4}}\times10^3\ \text{N} = {{P:4}}\ \text{kN}$$
 
   That force is shared around the circumference, so divide by $2\pi r$ to get the line load:
 
@@ -365,7 +365,7 @@ rubric:
   - At the base the thrust structure carries the whole thrust, and liftoff adds the ignition transient, the release from the hold-downs and the ground winds, so liftoff (or a later full-thrust case) governs there
   - Bending moment peaks at max-$q\alpha$ and pressure relief ($pr/2$) differs by station, so the combination that governs changes along the length
 solution: |
-  At each station the axial force is $m_{above}\,n\,g_0$. For a stage that sits above a given cut, $m_{above}$ stays the same all through the burn while $n$ rises from about 1.4 to 4 as the propellant below is used up, so the late-burn case governs at stations like the interstage. At the base of the vehicle the thrust structure carries the full thrust whatever the vehicle weighs. What makes liftoff the case to design for there is what comes with it: the jolt of ignition, the release from the hold-downs and the ground winds on a full stack.
+  At each station the axial force is $m_{\text{above}}\,n\,g_0$. For a stage that sits above a given cut, $m_{\text{above}}$ stays the same all through the burn while $n$ rises from about 1.4 to 4 as the propellant below is used up, so the late-burn case governs at stations like the interstage. At the base of the vehicle the thrust structure carries the full thrust whatever the vehicle weighs. What makes liftoff the case to design for there is what comes with it: the jolt of ignition, the release from the hold-downs and the ground winds on a full stack.
 
   Pressure relief exists only in pressurized tanks, and bending peaks at max-$q\alpha$. So each station has its own mixture of axial load, bending and pressure, the worst case is a different one at different places along the length, and the design load is the envelope over all the cases.
 ```
@@ -390,7 +390,7 @@ You might guess, after a lesson spent on thrust loads, that most of a structure'
 Where a kilogram is saved matters as well. Take one off the last stage and it's a kilogram you can add to the satellite, so mass saved on an upper stage counts almost one for one in payload. A kilogram off the first stage is worth only a fraction of that, and how big a fraction depends on the design. That's why upper stages are lightened more aggressively than first stages.
 
 :::recap
-- The axial force at a station is $P = m_{above}\,n\,g_0$, where $n = (F-D)/(m g_0)$ is the load factor. Per unit circumference it's the line load $N = P/(2\pi r)$.
+- The axial force at a station is $P = m_{\text{above}}\,n\,g_0$, where $n = (F-D)/(m g_0)$ is the load factor. Per unit circumference it's the line load $N = P/(2\pi r)$.
 - Bending adds $M/(\pi r^2)$ on the compressed side, so $N_x = P/(2\pi r) + M/(\pi r^2) = (P + 2M/r)/(2\pi r)$.
 - Internal pressure relieves the compression by $pr/2$, evaluated at the minimum guaranteed pressure.
 - Lateral load comes from $q\alpha$, driven by wind and wind shear, and the guidance can steer to relieve it.

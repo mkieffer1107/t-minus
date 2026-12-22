@@ -286,7 +286,7 @@ So far the tensor has been a fixed property of the body. For a rocket it isn't. 
 - Liquids don't spin with the tank. When a smooth tank rolls, the propellant barely turns, so the effective roll inertia is close to that of the dry structure. In pitch the tank's walls have to shove the liquid sideways, so it moves with the tank, apart from [slosh](lesson:tvc-control).
 :::
 
-A controller's gains are worked out with $I$ in them, and the same gimbal torque turns a nearly empty rocket faster than a full one (one of this lesson's practice problems says by how much). So flight software carries tables of mass properties against propellant remaining, and engineers keep a mass-properties budget all through the design. Real hardware is measured on spin and swing tables before flight as well, because the predicted tensor is never quite right.
+A controller's gains are worked out with $I$ in them, and the same gimbal torque turns a nearly empty rocket faster than a full one (one of this lesson's practice problems says by how much). So flight software carries tables of mass properties against propellant remaining, and engineers keep a mass-properties budget all through the design. Real hardware is measured before flight as well, on a spin table and by timing how it swings, because the predicted tensor is never quite right.
 
 ```problem
 id: hopper-wet-dry

@@ -49,7 +49,7 @@
 
     A 400 km circular Earth orbit has $h \approx 51{,}950\,\text{km}^2/\text{s}$. At periapsis and apoapsis the velocity is horizontal, so $h = r_p v_p = r_a v_a$.
 
-    In this part $h$ is reserved for angular momentum; altitude is written $z$.
+    In the lessons on orbits $h$ is reserved for angular momentum; altitude is written $z$.
   see: [specific-orbital-energy, keplers-second-law, angular-momentum]
 
 - id: specific-orbital-energy
@@ -297,7 +297,7 @@
     | $\omega$ | angle from the ascending node to periapsis, in the orbit plane |
     | $\nu$ | angle from periapsis to the spacecraft |
 
-    They carry the same information as the [[orbital-state-vector]], but five of them are constant on an unperturbed orbit. The orientation angles are a 3-1-3 Euler sequence: $\mathbf{r} = R_z(\Omega)R_x(i)R_z(\omega)\,\mathbf{r}_{pf}$. They become singular for circular ($\omega$ undefined) and equatorial ($\Omega$ undefined) orbits, where non-singular sets are used instead.
+    They carry the same information as the [[orbital-state-vector]], but five of them are constant on an unperturbed orbit. The orientation angles are a 3-1-3 Euler sequence: $\mathbf{r} = R_z(\Omega)R_x(i)R_z(\omega)\,\mathbf{r}_{pf}$, where $\mathbf{r}_{pf}$ is the position in the orbit's own axes ($x$ toward periapsis). They become singular for circular ($\omega$ undefined) and equatorial ($\Omega$ undefined) orbits, where non-singular sets are used instead.
   see: [orbital-state-vector, inclination, right-ascension-of-ascending-node, argument-of-periapsis, true-anomaly]
 
 - id: orbital-state-vector
@@ -373,7 +373,7 @@
   aka: [sub-satellite track]
   kind: term
   short: |
-    The path traced on the planet's surface by the point directly beneath a spacecraft. It stays between latitudes $\pm i$ (or $\pm(180° - i)$ for a retrograde orbit) and shifts west by $360° \times T/T_\text{sid}$ each orbit as the planet turns underneath.
+    The path traced on the planet's surface by the point directly beneath a spacecraft. It stays between latitudes $\pm i$ (or $\pm(180° - i)$ for a retrograde orbit) and shifts west by $360° \times T/T_\text{sid}$ each orbit ($T_\text{sid}$ is the sidereal day) as the planet turns underneath.
   long: |
     Latitude: $\sin\phi = \sin i\sin u$, with $u$ the [[argument-of-latitude]]. Longitude: the orbit's own eastward progress minus the planet's rotation. A 400 km orbit shifts about 23° per revolution, and makes roughly 15½ revolutions a day. If the period divides a whole number of sidereal days, the track repeats. Geostationary satellites have a track that is a single point; inclined geosynchronous ones trace a figure of eight.
   see: [inclination, argument-of-latitude, orbital-period]
@@ -393,7 +393,7 @@
     - Position → time: $\nu \to E \to M \to t$, all closed-form.
     - Time → position: solve for $E$ by [[newtons-method]], $E_{k+1} = E_k - (E_k - e\sin E_k - M)/(1 - e\cos E_k)$, starting from $E_0 = M + e\sin M$ (or $\pi$ for $e \gtrsim 0.9$).
 
-    Angles must be in radians. Hyperbolic orbits use $M_h = e\sinh F - F$.
+    Angles must be in radians. Hyperbolic orbits use $M_h = e\sinh F - F$, where $F$ plays the part of $E$ and $M_h = \sqrt{\mu/|a|^3}\,(t - t_p)$.
   see: [mean-anomaly, eccentric-anomaly, true-anomaly, time-of-flight]
 
 - id: mean-anomaly

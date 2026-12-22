@@ -76,7 +76,7 @@ First cut the Earth along the point's meridian, as in the figure. The point is a
 
 Now look straight down on the equatorial plane from above the north pole. The distance from the axis, $(R + h)\cos\phi$, lies in this plane along a direction at angle $\lambda$ from the ECEF $x$-axis. So it splits again, into $(R+h)\cos\phi\cos\lambda$ along $x$ and $(R+h)\cos\phi\sin\lambda$ along $y$. Put the three components together:
 
-$$\mathbf r_{ECEF} = (R + h)\begin{pmatrix}\cos\phi\cos\lambda\\ \cos\phi\sin\lambda\\ \sin\phi\end{pmatrix}$$
+$$\mathbf r_{\text{ECEF}} = (R + h)\begin{pmatrix}\cos\phi\cos\lambda\\ \cos\phi\sin\lambda\\ \sin\phi\end{pmatrix}$$
 
 Let's try it on two places where we know the answer. On the equator at the Greenwich meridian, $\phi = \lambda = 0$, and it gives $(R, 0, 0)$, a point on the ECEF $x$-axis, which is how we defined that axis. At the north pole, $\phi = 90^\circ$, it gives $(0, 0, R)$, on the $z$-axis. Good. And the part lying in the equatorial plane always has length $(R+h)\cos\phi$, the distance from the rotation axis, whatever the longitude is.
 
@@ -249,29 +249,29 @@ Here $\theta_0$ is the angle from the ECI $x$-axis to the Greenwich meridian at 
 
 This is exactly the situation the columns rule was made for. The ECEF axes are the ECI axes turned about $z$ by $\theta_E$, so written in ECI they're the columns of $R_z(\theta_E)$, and that matrix converts ECEF components into ECI components:
 
-$$\mathbf r_{ECI} = R_z(\theta_E)\,\mathbf r_{ECEF}$$
+$$\mathbf r_{\text{ECI}} = R_z(\theta_E)\,\mathbf r_{\text{ECEF}}$$
 
 A site on the ground has ECEF coordinates that never change, and an ECI position that swings around once every sidereal day. Its angle from the ECI $x$-axis, which astronomers call its right ascension, is $\lambda + \theta_E$.
 
 ::figure[The Earth seen from above the north pole. The inertial x-axis stays fixed among the stars while the Earth-fixed one turns with the Greenwich meridian. A launch site is carried around the circle of its latitude at speed $\omega_E R\cos\phi$.]{src="figures/reference-frames-eci-ecef.svg" alt="The Earth seen from above the north pole. The ECI x-axis points to a fixed direction among the stars. The ECEF x-axis, through the Greenwich meridian, has turned from it by the angle theta E, which grows at the Earth's rotation rate. A launch site at longitude lambda sits at angle lambda + theta E from the ECI x-axis, on a circle of radius R cos phi, and is carried eastward along that circle at speed omega E R cos phi."}
 
-Positions were easy. Velocities take more care, and this is where people go wrong: you can't just rotate the ground-relative velocity into ECI, because the matrix doing the rotating is itself changing with time. To see what that does, differentiate $\mathbf r_{ECI} = R_z(\theta_E)\,\mathbf r_{ECEF}$ with the product rule. There are two terms,
+Positions were easy. Velocities take more care, and this is where people go wrong: you can't just rotate the ground-relative velocity into ECI, because the matrix doing the rotating is itself changing with time. To see what that does, differentiate $\mathbf r_{\text{ECI}} = R_z(\theta_E)\,\mathbf r_{\text{ECEF}}$ with the product rule. There are two terms,
 
-$$\mathbf v_{ECI} = R_z\,\dot{\mathbf r}_{ECEF} + \dot R_z\,\mathbf r_{ECEF}$$
+$$\mathbf v_{\text{ECI}} = R_z\,\dot{\mathbf r}_{\text{ECEF}} + \dot R_z\,\mathbf r_{\text{ECEF}}$$
 
-The first is what we'd have guessed: the velocity relative to the ground, $\dot{\mathbf r}_{ECEF} = \mathbf v_{ECEF}$, carried over into ECI. The second is there even for something bolted to the ground, so it must be the motion the ground itself gives the point. Let's work it out. By the chain rule $\dot R_z$ is the derivative of $R_z$ with respect to its angle, times $\dot\theta_E = \omega_E$. Differentiate each entry of $R_z$ (the 1 in the corner is a constant and goes to zero):
+The first is what we'd have guessed: the velocity relative to the ground, $\dot{\mathbf r}_{\text{ECEF}} = \mathbf v_{\text{ECEF}}$, carried over into ECI. The second is there even for something bolted to the ground, so it must be the motion the ground itself gives the point. Let's work it out. By the chain rule $\dot R_z$ is the derivative of $R_z$ with respect to its angle, times $\dot\theta_E = \omega_E$. Differentiate each entry of $R_z$ (the 1 in the corner is a constant and goes to zero):
 
 $$\dot R_z = \omega_E\begin{pmatrix}-\sin\theta_E & -\cos\theta_E & 0\\ \cos\theta_E & -\sin\theta_E & 0\\ 0 & 0 & 0\end{pmatrix}$$
 
-Multiply that into a position $\mathbf r_{ECEF} = (x, y, z)$:
+Multiply that into a position $\mathbf r_{\text{ECEF}} = (x, y, z)$:
 
-$$\dot R_z\,\mathbf r_{ECEF} = \omega_E\begin{pmatrix}-x\sin\theta_E - y\cos\theta_E\\ x\cos\theta_E - y\sin\theta_E\\ 0\end{pmatrix}$$
+$$\dot R_z\,\mathbf r_{\text{ECEF}} = \omega_E\begin{pmatrix}-x\sin\theta_E - y\cos\theta_E\\ x\cos\theta_E - y\sin\theta_E\\ 0\end{pmatrix}$$
 
-I claim this is a familiar thing in disguise. Write the Earth's rotation as a vector along the polar axis, $\boldsymbol\omega_E = \omega_E\,\hat{\mathbf z}$, and take its cross product with the position: $\boldsymbol\omega_E\times\mathbf r_{ECEF} = \omega_E\,(-y, x, 0)$. Now rotate that into ECI with $R_z(\theta_E)$. The first row gives $\omega_E(-y\cos\theta_E - x\sin\theta_E)$ and the second gives $\omega_E(-y\sin\theta_E + x\cos\theta_E)$, which are the two entries we just found. So $\dot R_z\,\mathbf r = R_z(\boldsymbol\omega_E\times\mathbf r)$, and the velocity is
+I claim this is a familiar thing in disguise. Write the Earth's rotation as a vector along the polar axis, $\boldsymbol\omega_E = \omega_E\,\hat{\mathbf z}$, and take its cross product with the position: $\boldsymbol\omega_E\times\mathbf r_{\text{ECEF}} = \omega_E\,(-y, x, 0)$. Now rotate that into ECI with $R_z(\theta_E)$. The first row gives $\omega_E(-y\cos\theta_E - x\sin\theta_E)$ and the second gives $\omega_E(-y\sin\theta_E + x\cos\theta_E)$, which are the two entries we just found. So $\dot R_z\,\mathbf r = R_z(\boldsymbol\omega_E\times\mathbf r)$, and the velocity is
 
-$$\mathbf v_{ECI} = R_z(\theta_E)\left[\mathbf v_{ECEF} + \boldsymbol\omega_E\times\mathbf r_{ECEF}\right], \qquad \boldsymbol\omega_E = \omega_E\,\hat{\mathbf z}$$
+$$\mathbf v_{\text{ECI}} = R_z(\theta_E)\left[\mathbf v_{\text{ECEF}} + \boldsymbol\omega_E\times\mathbf r_{\text{ECEF}}\right], \qquad \boldsymbol\omega_E = \omega_E\,\hat{\mathbf z}$$
 
-In words: take the velocity relative to the ground, add the velocity of the ground underneath, and then rotate the sum into ECI. The extra term $\omega_E(-y, x, 0)$ has size $\omega_E\sqrt{x^2 + y^2}$, which is $\omega_E$ times the distance from the axis, $\omega_E R\cos\phi$ for a point on the surface, and it points east. For a rocket sitting on the pad $\mathbf v_{ECEF} = 0$, and what's left is the $409\,\text{m/s}$ eastward that we found for the Cape.
+In words: take the velocity relative to the ground, add the velocity of the ground underneath, and then rotate the sum into ECI. The extra term $\omega_E(-y, x, 0)$ has size $\omega_E\sqrt{x^2 + y^2}$, which is $\omega_E$ times the distance from the axis, $\omega_E R\cos\phi$ for a point on the surface, and it points east. For a rocket sitting on the pad $\mathbf v_{\text{ECEF}} = 0$, and what's left is the $409\,\text{m/s}$ eastward that we found for the Cape.
 
 ```problem
 id: spin-angle
@@ -306,9 +306,9 @@ hints:
   - The ECEF position is $R(\cos\phi\cos\lambda,\ \cos\phi\sin\lambda,\ \sin\phi)$.
   - To get from ECEF to ECI, multiply by $R_z(\omega t)$. Only its first row is needed for $x$, and that row is $(\cos\omega t, -\sin\omega t, 0)$.
 solution: |
-  The axes were lined up at $t = 0$, so the Earth has turned through $\omega t$ and $\mathbf r_{ECI} = R_z(\omega t)\,\mathbf r_{ECEF}$. The ECEF position is $R(\cos\phi\cos\lambda,\ \cos\phi\sin\lambda,\ \sin\phi)$. Multiply the first row of $R_z(\omega t)$, which is $(\cos\omega t, -\sin\omega t, 0)$, into it, and the bracket that comes out is the angle-addition formula for a cosine:
+  The axes were lined up at $t = 0$, so the Earth has turned through $\omega t$ and $\mathbf r_{\text{ECI}} = R_z(\omega t)\,\mathbf r_{\text{ECEF}}$. The ECEF position is $R(\cos\phi\cos\lambda,\ \cos\phi\sin\lambda,\ \sin\phi)$. Multiply the first row of $R_z(\omega t)$, which is $(\cos\omega t, -\sin\omega t, 0)$, into it, and the bracket that comes out is the angle-addition formula for a cosine:
 
-  $$x_{ECI} = R\cos\phi\,(\cos\omega t\cos\lambda - \sin\omega t\sin\lambda) = R\cos\phi\cos(\lambda + \omega t)$$
+  $$x_{\text{ECI}} = R\cos\phi\,(\cos\omega t\cos\lambda - \sin\omega t\sin\lambda) = R\cos\phi\cos(\lambda + \omega t)$$
 
   So all the rotation has done is move the site's angle in space on from $\lambda$ to $\lambda + \omega t$, which is what you'd have guessed.
 ```
@@ -319,7 +319,7 @@ One pair of frames is still unconnected: the local-level frame at a site, and EC
 
 Up is the easy one. It's the direction straight away from the center of the Earth, which is the ECEF position divided by its length. We have the position from earlier,
 
-$$\mathbf r_{ECEF} = (R + h)\begin{pmatrix}\cos\phi\cos\lambda\\ \cos\phi\sin\lambda\\ \sin\phi\end{pmatrix}$$
+$$\mathbf r_{\text{ECEF}} = (R + h)\begin{pmatrix}\cos\phi\cos\lambda\\ \cos\phi\sin\lambda\\ \sin\phi\end{pmatrix}$$
 
 so dropping the factor $R + h$ leaves $\hat{\mathbf u} = (\cos\phi\cos\lambda,\ \cos\phi\sin\lambda,\ \sin\phi)$.
 
@@ -335,7 +335,7 @@ $$\frac{\partial\mathbf r}{\partial\phi} = (R + h)\begin{pmatrix}-\sin\phi\cos\l
 
 The length of the column is 1 already ($\sin^2\phi$ times one, plus $\cos^2\phi$), so $\hat{\mathbf n} = (-\sin\phi\cos\lambda,\ -\sin\phi\sin\lambda,\ \cos\phi)$. Stand east, north and up side by side and we have the matrix:
 
-$$R_{ECEF\leftarrow ENU} = \begin{pmatrix}-\sin\lambda & -\sin\phi\cos\lambda & \cos\phi\cos\lambda\\ \cos\lambda & -\sin\phi\sin\lambda & \cos\phi\sin\lambda\\ 0 & \cos\phi & \sin\phi\end{pmatrix}$$
+$$R_{\text{ECEF}\leftarrow \text{ENU}} = \begin{pmatrix}-\sin\lambda & -\sin\phi\cos\lambda & \cos\phi\cos\lambda\\ \cos\lambda & -\sin\phi\sin\lambda & \cos\phi\sin\lambda\\ 0 & \cos\phi & \sin\phi\end{pmatrix}$$
 
 Look along the bottom row, because we're about to need it. It holds the $z$-components of the three local axes, which is how much of each points along the Earth's polar axis: none of east, $\cos\phi$ of north, $\sin\phi$ of up. At the equator north is parallel to the polar axis and up is perpendicular to it. At the pole it's the other way around.
 
@@ -449,8 +449,8 @@ solution: |
 :::recap
 - Every vector needs a frame. The four standard frames are ECI (inertial, for dynamics), ECEF (rotating with the Earth, for maps and GPS), local-level ENU/NED (for the horizon) and body (for thrust and sensors).
 - The Earth turns at $\omega_E = 7.292\times10^{-5}\,\text{rad/s}$ (one sidereal day, 86,164 s). The ground at latitude $\phi$ moves east at $\omega_E R\cos\phi$, which is about 409 m/s at the Cape.
-- On a spherical Earth $\mathbf r_{ECEF} = (R+h)(\cos\phi\cos\lambda,\ \cos\phi\sin\lambda,\ \sin\phi)$. WGS-84 describes the real ellipsoid.
+- On a spherical Earth $\mathbf r_{\text{ECEF}} = (R+h)(\cos\phi\cos\lambda,\ \cos\phi\sin\lambda,\ \sin\phi)$. WGS-84 describes the real ellipsoid.
 - The columns of the rotation matrix from $B$ to $A$ are the axes of $B$ written in $A$, and the inverse is the transpose. ECI and ECEF differ by $R_z(\omega_E t + \theta_0)$.
-- Velocities pick up the motion of the ground: $\mathbf v_{ECI} = R_z(\theta_E)\,[\mathbf v_{ECEF} + \boldsymbol\omega_E\times\mathbf r_{ECEF}]$.
+- Velocities pick up the motion of the ground: $\mathbf v_{\text{ECI}} = R_z(\theta_E)\,[\mathbf v_{\text{ECEF}} + \boldsymbol\omega_E\times\mathbf r_{\text{ECEF}}]$.
 - With the ENU axes, $\cos i = \cos\phi\sin A_z$, so the inclination can't be less than the latitude of the launch site.
 :::

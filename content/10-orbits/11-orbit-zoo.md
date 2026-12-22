@@ -217,7 +217,7 @@ Now try a stricter mask, 35° instead of 25°. Since $\varepsilon$ comes straigh
 
 $$\lambda = 90° - 35° - 48.95° = 6.05°$$
 
-which is down only 2.4°. That still hurts, because $\lambda$ was small to begin with. The footprint is close to a flat disc of radius $R\lambda$, so its area goes as $\lambda^2$, and $(6.05/8.45)^2 = 0.51$. The stricter mask roughly halves the ground each satellite covers, and, as we'll see next, roughly doubles the number of satellites needed.
+which is down only 2.4°. That still hurts, because $\lambda$ was small to begin with. The footprint is close to a flat disk of radius $R\lambda$, so its area goes as $\lambda^2$, and $(6.05/8.45)^2 = 0.51$. The stricter mask roughly halves the ground each satellite covers, and, as we'll see next, roughly doubles the number of satellites needed.
 
 ```problem
 id: pass-duration

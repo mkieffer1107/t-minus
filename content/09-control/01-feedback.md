@@ -160,7 +160,7 @@ There's a third benefit hiding in the steady state,
 
 $$y_\infty = \frac{L_0}{1 + L_0}\,r + \frac{1}{1 + L_0}\,d$$
 
-and for a rocket it may be the most important. Suppose we've got the plant gain $K$ wrong by some small fraction $\delta K/K$. Open loop, the output is $K$ times the command, so it's wrong by the same fraction. Closed loop, with no disturbance, the output is $r$ times
+and for a rocket it may be the most important. Suppose we have the plant gain $K$ wrong by some small fraction $\delta K/K$. Open loop, the output is $K$ times the command, so it's wrong by the same fraction. Closed loop, with no disturbance, the output is $r$ times
 
 $$f = \frac{L_0}{1 + L_0}$$
 

@@ -14,7 +14,7 @@ exercises:
 objectives:
   - Explain why guidance is open-loop in the atmosphere and closed-loop above it
   - Derive the linear-tangent steering law from the flat-Earth optimal-control problem
-  - Describe what powered explicit guidance computes each cycle, including time-to-go from the rocket equation
+  - Describe what powered explicit guidance computes each cycle, including the time to go from the rocket equation
   - State the orbit-insertion conditions guidance must hit at cutoff and estimate the cost of missing them
 terms:
   - linear-tangent-steering

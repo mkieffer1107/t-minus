@@ -34,7 +34,7 @@ A lot of people picture a rocket shoving its exhaust against the air, or against
 
 Its own exhaust. The engine throws mass out the back, and by Newton's third law the exhaust pushes the engine forward. The air takes no part in this. If anything it gets in the way, because it adds drag.
 
-People have got this wrong in print. In 1920 a *New York Times* editorial mocked Robert Goddard for thinking a rocket could work in space, where it would have nothing to push against. The paper printed a correction in July 1969, a few days before Apollo 11 reached the Moon.
+People have gotten this wrong in print. In 1920 a *New York Times* editorial mocked Robert Goddard for thinking a rocket could work in space, where it would have nothing to push against. The paper printed a correction in July 1969, a few days before Apollo 11 reached the Moon.
 :::
 
 ## Momentum and impulse
@@ -366,7 +366,7 @@ $$M\,\mathbf{a}_{cm} = \frac{d\mathbf{P}}{dt} = \sum_i \mathbf{F}_i$$
 
 where $\mathbf{F}_i$ is the total force on piece $i$, since each piece obeys $\mathbf{F} = d\mathbf{p}/dt$ on its own. Some of those forces come from outside and some from the other pieces, and the ones from the other pieces come in third-law pairs that cancel in the sum. Only the external forces survive:
 
-$$\Sigma\mathbf{F}_{ext} = M\mathbf{a}_{cm}$$
+$$\Sigma\mathbf{F}_{\text{ext}} = M\mathbf{a}_{cm}$$
 
 That's the second law for the whole system, as if it were one body sitting at its center of mass. The pieces can push and pull on each other as hard as they like, and the center of mass doesn't notice.
 
@@ -375,7 +375,7 @@ A firework shell is flying along a parabola. At the top of its arc it bursts int
 
 ---
 
-Still on the original parabola, moving exactly as the shell would have moved if it hadn't burst. The explosion is internal: the pieces push on each other, and those pushes cancel in pairs. The only external force is gravity, and it pulls on the fragments with the same total $Mg$ it pulled on the shell with. So $\Sigma\mathbf{F}_{ext} = M\mathbf{a}_{cm}$ is the same equation before and after the burst, with the same solution. The fragments go every which way, and their average position carries on as though nothing had happened.
+Still on the original parabola, moving exactly as the shell would have moved if it hadn't burst. The explosion is internal: the pieces push on each other, and those pushes cancel in pairs. The only external force is gravity, and it pulls on the fragments with the same total $Mg$ it pulled on the shell with. So $\Sigma\mathbf{F}_{\text{ext}} = M\mathbf{a}_{cm}$ is the same equation before and after the burst, with the same solution. The fragments go every which way, and their average position carries on as though nothing had happened.
 
 The same goes for a rocket and its exhaust. Taken together, in free space, their center of mass doesn't accelerate at all. The rocket goes one way and the exhaust the other, and the thrust is an *internal* force between the two of them.
 :::

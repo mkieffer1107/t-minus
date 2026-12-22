@@ -183,7 +183,7 @@
     Informal name for a landing burn lit at the last possible moment and timed so that the vehicle reaches zero speed exactly at zero altitude. Such a burn is required when the engine cannot throttle low enough to hover, and it is also the least wasteful way to land.
   long: |
     At constant thrust $F$ and mass $m$, a vehicle falling at speed $v$ must ignite at
-    $$h_{ign} = \frac{v^2}{2\,(F/m - g)}.$$
+    $$h_{\text{ign}} = \frac{v^2}{2\,(F/m - g)}.$$
     Higher thrust gives a later ignition, a shorter burn and less [[gravity-loss]].
   see: [hoverslam, ignition-altitude, powered-descent]
 
@@ -198,7 +198,7 @@
   term: ignition altitude
   kind: term
   short: |
-    The altitude at which a landing burn must start so that the vehicle stops exactly at the ground. At constant thrust and mass, $h_{ign} = v^2/\big(2(F/m - g)\big)$.
+    The altitude at which a landing burn must start so that the vehicle stops exactly at the ground. At constant thrust and mass, $h_{\text{ign}} = v^2/\big(2(F/m - g)\big)$.
   long: |
     Mass loss during the burn increases the deceleration, so the true value lies between the constant-mass formula evaluated with the ignition mass (too high) and with the landing mass (too low). Drag before and during the burn lowers it further, by an amount that is hard to predict; guidance closes the gap in flight with the throttle.
   see: [suicide-burn, hoverslam]
@@ -206,11 +206,11 @@
 - id: hoverslam
   term: hoverslam
   kind: term
-  formula: '\frac{F_{min}}{m g} > 1'
+  formula: '\frac{F_{\min}}{m g} > 1'
   short: |
     Informal name for a landing by a vehicle that cannot hover, because its minimum thrust exceeds its weight, so that it must decelerate continuously and reach zero velocity exactly at touchdown. Falcon 9 first stages land this way.
   long: |
-    The condition is $F_{min}/(mg) > 1$. A nearly empty Falcon 9 first stage (about 28 t) on one Merlin at its minimum throttle of about 40% has $F/W \approx 338/275 \approx 1.2$. If such a vehicle stops above the ground it starts to climb, and the only option is to shut down and fall.
+    The condition is $F_{\min}/(mg) > 1$. A nearly empty Falcon 9 first stage (about 28 t) on one Merlin at its minimum throttle of about 40% has $F/W \approx 338/275 \approx 1.2$. If such a vehicle stops above the ground it starts to climb, and the only option is to shut down and fall.
   see: [suicide-burn, minimum-throttle]
 
 - id: landing-burn-propellant

@@ -10,7 +10,7 @@
   term: conduction
   kind: term
   short: |
-    Heat transfer through a solid or a still fluid by molecular collisions (and, in a metal, by its free electrons), with no bulk motion of the material. It is driven by a temperature gradient and described by Fourier's law.
+    Heat transfer through a solid or a still fluid as atoms and molecules jostle their neighbors (and, in a metal, mostly by its free electrons), with no bulk motion of the material. It is driven by a temperature gradient and described by Fourier's law.
   long: |
     For steady flow through a flat wall, $\dot Q = kA\,\Delta T/L$, and the conduction resistance is $R = L/(kA)$. In a vacuum, conduction is the only mode that moves heat through structure.
   see: [thermal-conductivity, thermal-resistance]
@@ -37,7 +37,7 @@
   aka: [h, convection coefficient]
   kind: term
   short: |
-    The constant $h$ in Newton's law of cooling, in W/(m²·K): the heat flux per kelvin of temperature difference between a surface and the fluid. It is about 5–25 for still air and 500–10,000 for pumped water.
+    The coefficient $h$ in Newton's law of cooling, in W/(m²·K): the heat flux per kelvin of temperature difference between a surface and the fluid. It is about 5–25 for still air and 500–10,000 for pumped water.
   see: [convection]
 
 - id: thermal-radiation
@@ -80,7 +80,7 @@
   term: lumped-capacitance model
   kind: method
   short: |
-    Treating a body as a single uniform temperature $T(t)$ that exchanges heat through a resistance, giving an exponential approach with time constant $R_{th}C_{th}$. The model is valid when the Biot number is below about 0.1.
+    Treating a body as being at a single uniform temperature $T(t)$ while it exchanges heat through a resistance, which gives an exponential approach with time constant $R_{th}C_{th}$. The model is valid when the Biot number is below about 0.1.
   see: [biot-number, thermal-time-constant]
 
 - id: biot-number
@@ -104,7 +104,7 @@
   term: contact resistance
   kind: term
   short: |
-    Extra thermal resistance at the junction of two solids, caused by microscopic gaps between touching surfaces. It is typically $10^{-4}$–$10^{-3}\,\text{m}^2\text{K/W}$ for a bare metal joint, and gaskets or grease reduce it.
+    Extra thermal resistance at the junction of two solids, caused by microscopic gaps between touching surfaces. Quoted per unit area, it is typically $10^{-4}$–$10^{-3}\,\text{m}^2\text{K/W}$ for a bare metal joint, and gaskets or grease reduce it.
   see: [thermal-resistance]
 
 - id: emissivity
@@ -150,7 +150,7 @@
   short: |
     The steady temperature at which a body's absorbed power equals its emitted power. For a sphere in sunlight, $T = (\alpha S/4\varepsilon\sigma)^{1/4}$, about 278 K at 1 AU when $\alpha=\varepsilon$.
   long: |
-    In general $T = \left(\dfrac{\alpha}{\varepsilon}\dfrac{S\,A_{\text{sun}}}{\sigma A_{\text{rad}}}\right)^{1/4}$, where $A_{\text{sun}}/A_{\text{rad}}$ is $\tfrac14$ for a sphere and $1$ for a plate facing the Sun with an insulated back. It does not depend on size and scales as $d^{-1/2}$ with distance from the Sun.
+    In general $T = \left(\dfrac{\alpha}{\varepsilon}\dfrac{S\,A_{\text{sun}}}{\sigma A_{\text{rad}}}\right)^{1/4}$, where $S$ is the flux of sunlight, $\alpha$ the solar absorptivity, $\varepsilon$ the infrared emissivity, and $A_{\text{sun}}/A_{\text{rad}}$, the sunlit area over the radiating area, is $\tfrac14$ for a sphere and $1$ for a plate facing the Sun with an insulated back. It does not depend on size and scales as $d^{-1/2}$ with distance from the Sun.
   see: [absorptivity, emissivity, solar-constant]
 
 - id: optical-solar-reflector
@@ -158,7 +158,7 @@
   aka: [OSR]
   kind: device
   short: |
-    A thin glass mirror over a reflective metal layer that reflects sunlight (low $\alpha$) but radiates infrared strongly (high $\varepsilon$), keeping a surface cold in full sunlight.
+    A thin sheet of glass with a metal film on its back. It reflects sunlight (low $\alpha$) but radiates infrared strongly (high $\varepsilon$), keeping a surface cold in full sunlight.
   see: [absorptivity, emissivity]
 
 - id: heat-rejection
@@ -217,7 +217,7 @@
   term: boil-off
   kind: term
   short: |
-    Propellant lost as vapor because heat leaking into a cryogenic tank evaporates it. In steady state $\dot m = \dot Q_{\text{leak}}/h_{fg}$.
+    Propellant lost as vapor because heat leaking into a cryogenic tank evaporates it. In steady state the loss is the heat leak divided by the latent heat, $\dot m = \dot Q_{\text{leak}}/h_{fg}$.
   see: [latent-heat, zero-boil-off]
 
 - id: multilayer-insulation
@@ -232,7 +232,7 @@
   term: subcooled propellant
   kind: term
   short: |
-    Propellant chilled below its normal boiling point. It is denser, so more fits in a tank, and it must warm up before it can boil. The Falcon 9's liquid oxygen is held near 66 K.
+    Propellant chilled below its normal boiling point. It is denser, so more fits in a tank, and it must warm up before it can boil. The Falcon 9's liquid oxygen is chilled to about 66 K.
   see: [boil-off]
 
 - id: chilldown
@@ -254,7 +254,7 @@
   term: propellant settling
   kind: method
   short: |
-    Using a small acceleration, such as a short thruster firing, to push liquid propellant to the tank outlet in weightlessness so that the pump draws liquid rather than vapor.
+    Using a small acceleration, such as that of a short thruster firing, to push liquid propellant to the tank outlet in weightlessness so that the pump draws liquid rather than vapor.
   see: [boil-off]
 
 - id: thermal-protection-system
@@ -276,7 +276,7 @@
   term: ablation
   kind: term
   short: |
-    Protecting a surface by letting a material decompose and erode, so that the mass lost carries heat away with it. The loss is roughly $Q''/H_{\text{eff}}$ per unit area.
+    Protecting a surface by letting a material decompose and erode, so that the mass lost carries heat away with it. The mass lost per unit area is roughly $Q''/H_{\text{eff}}$, the total heat load over the material's effective heat of ablation.
   see: [heat-shield]
 
 - id: ceramic-tile

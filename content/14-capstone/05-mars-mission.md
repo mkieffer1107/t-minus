@@ -162,9 +162,9 @@ The bill comes due at Mars. A faster ellipse doesn't arrive tangent to Mars's or
 
 [[entry-descent-and-landing|Entry, descent and landing]] (EDL) at Mars is the hardest part of the trip for a heavy vehicle, and what makes it hard is simply how little air Mars has.
 
-What slows an entering body down is the air it has to shove out of the way, so the number we want is the mass of air above the ground. The surface pressure hands it to us. The pressure at the bottom of a column of air is the weight of all the air resting on each square meter, $p = m_{col}\,g$, where $m_{col}$ is the mass of air over each square meter, and so $m_{col} = p/g$. For the Earth that's $101{,}325/9.81 \approx 10{,}300\,\text{kg}$ over every square meter. Mars has a surface pressure of about 610 Pa and $g = 3.71\,\text{m/s}^2$, which gives
+What slows an entering body down is the air it has to shove out of the way, so the number we want is the mass of air above the ground. The surface pressure hands it to us. The pressure at the bottom of a column of air is the weight of all the air resting on each square meter, $p = m_{\text{col}}\,g$, where $m_{\text{col}}$ is the mass of air over each square meter, and so $m_{\text{col}} = p/g$. For the Earth that's $101{,}325/9.81 \approx 10{,}300\,\text{kg}$ over every square meter. Mars has a surface pressure of about 610 Pa and $g = 3.71\,\text{m/s}^2$, which gives
 
-$$m_{col} = \frac{610\,\text{Pa}}{3.71\,\text{m/s}^2} \approx 165\,\text{kg/m}^2$$
+$$m_{\text{col}} = \frac{610\,\text{Pa}}{3.71\,\text{m/s}^2} \approx 165\,\text{kg/m}^2$$
 
 That's less than 2% of the Earth's column. The surface pressure itself is under 1% of the Earth's; the column comes out a little better than that because Mars's weaker gravity lets the same pressure hold up more air.
 

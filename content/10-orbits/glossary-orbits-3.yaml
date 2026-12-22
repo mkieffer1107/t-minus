@@ -59,7 +59,7 @@
   aka: [footprint]
   kind: term
   short: |
-    The area of ground from which a satellite is seen above a minimum elevation angle. Its half-angle at the Earth's center is $\lambda = \arccos\!\big(R\cos\varepsilon/(R+z)\big) - \varepsilon$.
+    The area of ground from which a satellite at altitude $z$ is seen above a minimum elevation angle $\varepsilon$. Its half-angle at the Earth's center is $\lambda = \arccos\!\big(R\cos\varepsilon/(R+z)\big) - \varepsilon$, with $R$ the Earth's radius.
   long: |
     In the triangle formed by the Earth's center, the user and the satellite, the law of sines gives the angle at the satellite, $\sin\eta = R\cos\varepsilon/(R+z)$, and the sum of the angles gives
 
@@ -105,7 +105,7 @@
   long: |
     $$r_\text{SOI} \approx a\left(\frac{m}{M}\right)^{2/5}$$
 
-    Here $a$ is the planet's distance from the Sun, $m$ its mass and $M$ the Sun's. Laplace's criterion places the boundary where the ratio of perturbing to central acceleration is the same in either description. Typical values are ≈ 0.925 million km for the Earth, ≈ 0.58 million km for Mars and ≈ 48 million km for Jupiter; the Moon's, relative to the Earth, is ≈ 66,000 km. The sphere is a bookkeeping boundary for [[patched-conics]] rather than a physical edge; compare the larger [[hill-sphere]].
+    Here $a$ is the planet's distance from the Sun, $m$ its mass and $M$ the Sun's. Laplace's criterion places the boundary where the ratio of perturbing to central acceleration is the same in either description. Typical values are ≈ 0.925 million km for the Earth, ≈ 0.58 million km for Mars and ≈ 48 million km for Jupiter; the Moon's, relative to the Earth, is ≈ 66,000 km. The sphere is a bookkeeping boundary for [[patched-conics]] rather than a physical edge; compare the [[hill-sphere]], which for the planets is larger.
   see: [patched-conics, hill-sphere]
 
 - id: characteristic-energy
@@ -209,7 +209,7 @@
   short: |
     The use of a planet's gravity during a flyby to change a spacecraft's heliocentric velocity without propellant. The speed relative to the planet is unchanged and only its direction turns; the planet's own motion converts that turn into a change of speed relative to the Sun.
   long: |
-    In the planet's frame the flyby is an elastic deflection: $v_\infty$ is the same in and out, rotated by the [[turning-angle]] $\delta$. In the Sun's frame,
+    In the planet's frame the flyby is an elastic deflection: $v_\infty$ is the same in and out, rotated by the [[turning-angle]] $\delta$. In the Sun's frame, where the planet moves at $\mathbf V_p$,
 
     $$\mathbf v_\text{out} = \mathbf V_p + \mathbf v_{\infty,\text{out}}, \qquad |\Delta\mathbf v| = 2 v_\infty \sin\frac{\delta}{2}$$
 
@@ -275,7 +275,7 @@
   short: |
     A periodic three-dimensional orbit around an L1, L2 or L3 point in the rotating frame. JWST, Gaia and SOHO have flown halo or Lissajous orbits around Sun–Earth L1 or L2.
   long: |
-    Seen from the smaller body, a halo orbit traces a loop around the Lagrange point, hundreds of thousands of kilometers across in the case of Sun–Earth L2. Because the point is unstable the orbit is unstable too, and small station-keeping burns every few weeks, totaling a few m/s per year, maintain it. Lissajous orbits are the quasi-periodic relatives that do not close. The near-rectilinear halo orbit (NRHO) chosen for the lunar Gateway station, on hold since March 2026, is a very elongated member of the Earth–Moon L2 family.
+    Seen from the smaller body, a halo orbit traces a loop around the Lagrange point, more than a million kilometers across in the case of Sun–Earth L2. Because the point is unstable the orbit is unstable too, and small station-keeping burns every few weeks, totaling a few m/s per year, maintain it. Lissajous orbits are the quasi-periodic relatives that do not close. The near-rectilinear halo orbit (NRHO) chosen for the lunar Gateway station, on hold since March 2026, is a very elongated member of the Earth–Moon L2 family.
   see: [lagrange-point, station-keeping]
 
 - id: effective-potential
@@ -284,11 +284,11 @@
   short: |
     A potential that includes a fictitious-force term as well as gravity, such as the centrifugal term in a rotating frame. Its hills and valleys show where a body can remain at rest and where it cannot go.
   long: |
-    In the frame rotating at $\omega$ with two primaries, the effective potential per unit mass is
+    In the frame rotating at $\omega$ with two primaries of masses $M$ and $m$, the effective potential per unit mass is
 
-    $$U_\text{eff} = -\frac{GM}{r_1} - \frac{Gm}{r_2} - \tfrac12\omega^2 (x^2 + y^2)$$
+    $$U = -\frac{GM}{r_1} - \frac{Gm}{r_2} - \tfrac12\omega^2 (x^2 + y^2)$$
 
-    The Coriolis force does no work, so it does not appear in the potential, although it does affect stability. The same idea in the two-body problem adds $h^2/2r^2$ to $-\mu/r$ and produces the radial "centrifugal barrier".
+    where $r_1$ and $r_2$ are the distances from the primaries, and $x$ and $y$ are measured from their center of mass. The Coriolis force does no work, so it does not appear in the potential, although it does affect stability. The same idea in the two-body problem adds $h^2/2r^2$ to $-\mu/r$ and produces the radial "centrifugal barrier".
   see: [rotating-frame-potential, lagrange-point]
 
 - id: rotating-frame-potential
@@ -296,9 +296,9 @@
   aka: [rotating-frame potential, Jacobi integral, zero-velocity curve]
   kind: equation
   short: |
-    The one conserved quantity of the restricted three-body problem: in the rotating frame, the kinetic energy plus the effective potential, $\tfrac12 v^2 + U_\text{eff}$, stays constant. Regions where $U_\text{eff}$ exceeds it are forbidden.
+    The one conserved quantity of the restricted three-body problem: in the rotating frame, the kinetic energy plus the effective potential, $\tfrac12 v^2 + U$, stays constant. Regions where $U$ exceeds it are forbidden.
   long: |
-    It is conventionally written $C_J = -2(\tfrac12 v^2 + U_\text{eff})$ in normalized units. Because $v^2 \ge 0$, a body can only be where $U_\text{eff}$ does not exceed its energy, and the boundary of that region is the zero-velocity curve. The contours of $U_\text{eff}$ through L1 and L2 enclose the narrow passages through which a body can move from the neighborhood of one primary to that of the other, or escape, and low-energy trajectory design makes use of these passages.
+    It is conventionally written $C_J = -2(\tfrac12 v^2 + U)$ in normalized units. Because $v^2 \ge 0$, a body can only be where $U$ does not exceed its energy, and the boundary of that region is the zero-velocity curve. At an energy just above the value of $U$ at L1 or L2, the curve leaves a narrow passage open there, through which a body can move from the neighborhood of one primary to that of the other, or escape, and low-energy trajectory design makes use of these passages.
   see: [effective-potential, three-body-problem]
 
 - id: hill-sphere

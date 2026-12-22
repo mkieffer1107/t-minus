@@ -12,7 +12,7 @@ exercises:
   - vis-viva
 objectives:
   - Find a planet's sphere of influence and split a trip into the three pieces of a patched conic
-  - Compute a heliocentric Hohmann transfer and its v∞ at each end
+  - Compute a heliocentric Hohmann transfer and its $v_\infty$ at each end
   - Compute the departure burn from a parking orbit and explain the saving from the Oberth effect
   - Explain the phase angle and the synodic period, and why Mars launch windows come every 26 months
 terms:

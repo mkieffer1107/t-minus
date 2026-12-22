@@ -167,11 +167,11 @@ Where can it sit still? The first equation needs $x_2 = 0$ and the second needs 
 
 Now the Jacobian, one entry at a time. The first rate is $f_1 = x_2$. It doesn't depend on $x_1$, so the top-left entry is 0, and its slope with respect to $x_2$ is 1. The second rate is $f_2 = -(g/L)\sin x_1$. Its slope with respect to $x_1$ is $-(g/L)\cos x_1$, and it doesn't contain $x_2$ at all. So
 
-$$\begin{gathered} J = \begin{bmatrix} 0 & 1 \\ -\frac{g}{L}\cos x_1 & 0 \end{bmatrix} \\[4pt] J_{\text{hang}} = \begin{bmatrix} 0 & 1 \\ -g/L & 0\end{bmatrix},\quad J_{\text{inv}} = \begin{bmatrix} 0 & 1 \\ +g/L & 0\end{bmatrix} \end{gathered}$$
+$$\begin{gathered} J = \begin{bmatrix} 0 & 1 \\ -\frac{g}{L}\cos x_1 & 0 \end{bmatrix} \\[12pt] J_{\text{hang}} = \begin{bmatrix} 0 & 1 \\ -g/L & 0\end{bmatrix},\quad J_{\text{inv}} = \begin{bmatrix} 0 & 1 \\ +g/L & 0\end{bmatrix} \end{gathered}$$
 
 The two matrices differ by one sign, and it comes from $\cos 0 = 1$ against $\cos\pi = -1$. That sign is the whole difference between the nail and the palm. To see what it does, find the [[eigenvalue|eigenvalues]] from $\det(J - \lambda I) = 0$. Subtracting $\lambda$ from the diagonal and taking (top-left)(bottom-right) minus (top-right)(bottom-left),
 
-$$\begin{aligned} (-\lambda)(-\lambda) - (1)\left(-\frac{g}{L}\cos x_1\right) &= 0 \\ \lambda^2 + \frac{g}{L}\cos x_1 &= 0 \end{aligned}$$
+$$\begin{aligned} (-\lambda)(-\lambda) - (1)\left(-\frac{g}{L}\cos x_1\right) &= 0 \\[10pt] \lambda^2 + \frac{g}{L}\cos x_1 &= 0 \end{aligned}$$
 
 For the hanging pendulum this says $\lambda^2 = -g/L$, so $\lambda = \pm j\sqrt{g/L}$. A purely imaginary pair means an oscillation that neither grows nor dies, at $\omega = \sqrt{g/L}$ radians per second, and that's the small-swing pendulum you already know. For the inverted pendulum $\lambda^2 = +g/L$, so $\lambda = \pm\sqrt{g/L}$, both real, one positive and one negative. One exponential grows and one decays, which is the saddle from the state-space lesson's phase portraits. Nearly every starting state has some of the growing one in it, so nearly every starting state falls away.
 

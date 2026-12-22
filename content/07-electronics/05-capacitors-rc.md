@@ -370,13 +370,13 @@ answer: Cuf
 unit: µF
 hints:
   - As a resistor the load is $R_L = 5.0\,\text{V} / I$. During the dropout the capacitor discharges through it.
-  - Solve $V_{min} = V_0\,e^{-t/R_LC}$ for $C$.
+  - Solve $V_{\min} = V_0\,e^{-t/R_LC}$ for $C$.
 solution: |
   First turn the load into a resistor. It draws ${{I0}}\,\text{mA}$ at 5.0 V, so $R_L = 5.0\,\text{V} / {{I0}}\,\text{mA} = {{RL:4}}\,\Omega$.
 
-  During the dropout the capacitor is on its own, discharging through that resistor from $V_0 = 5.0\,\text{V}$, so $v = V_0\,e^{-t/R_LC}$. The smallest capacitor that works is the one that has just reached $V_{min}$ when the dropout ends at $t = t_h$. Set $V_{min} = V_0\,e^{-t_h/R_LC}$, take the logarithm of both sides to get $t_h/(R_LC) = \ln(V_0/V_{min})$, and solve for $C$. The logarithm is $\ln(5/{{Vmin}}) = {{lr:4}}$, so
+  During the dropout the capacitor is on its own, discharging through that resistor from $V_0 = 5.0\,\text{V}$, so $v = V_0\,e^{-t/R_LC}$. The smallest capacitor that works is the one that has just reached $V_{\min}$ when the dropout ends at $t = t_h$. Set $V_{\min} = V_0\,e^{-t_h/R_LC}$, take the logarithm of both sides to get $t_h/(R_LC) = \ln(V_0/V_{\min})$, and solve for $C$. The logarithm is $\ln(5/{{Vmin}}) = {{lr:4}}$, so
 
-  $$C = \frac{t_h}{R_L \ln(V_0/V_{min})} = \frac{ {{th}}\times10^{-3}\,\text{s} }{ {{RL:4}}\,\Omega \times {{lr:4}} } \approx {{Cuf:3}}\,\mu\text{F}$$
+  $$C = \frac{t_h}{R_L \ln(V_0/V_{\min})} = \frac{ {{th}}\times10^{-3}\,\text{s} }{ {{RL:4}}\,\Omega \times {{lr:4}} } \approx {{Cuf:3}}\,\mu\text{F}$$
 
   Compare the constant-current rule, $C \approx I\,\Delta t/\Delta V = {{I0}}\,\text{mA} \times {{th}}\,\text{ms} / {{dV:2}}\,\text{V}$, which gives ${{Capprox:3}}\,\mu\text{F}$. It's close, and it errs slightly on the safe side, because a resistor draws a little less current as the voltage falls. In practice we'd pick the next standard value up and add margin for the capacitor's −20% tolerance.
 ```

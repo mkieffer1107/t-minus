@@ -258,9 +258,9 @@ solution: |
 
 ## The RLC circuit as a mass on a spring
 
-Let's put all three components in one loop, a resistor, an inductor and a capacitor in series, driven by a source $v_{in}(t)$. This is the series [[rlc-circuit]]. Kirchhoff's voltage law says the three voltages add up to the source, and we have a law for each of them: $L\,di/dt$ across the inductor, $Ri$ across the resistor, and $q/C$ across the capacitor, where $q$ is the charge on it. The same current flows through all three, and it's the rate at which charge arrives on the capacitor, $i = \dot q$. So we can write everything in terms of $q$, with $di/dt = \ddot q$:
+Let's put all three components in one loop, a resistor, an inductor and a capacitor in series, driven by a source $v_{\text{in}}(t)$. This is the series [[rlc-circuit]]. Kirchhoff's voltage law says the three voltages add up to the source, and we have a law for each of them: $L\,di/dt$ across the inductor, $Ri$ across the resistor, and $q/C$ across the capacitor, where $q$ is the charge on it. The same current flows through all three, and it's the rate at which charge arrives on the capacitor, $i = \dot q$. So we can write everything in terms of $q$, with $di/dt = \ddot q$:
 
-$$L\ddot q + R\dot q + \frac{q}{C} = v_{in}(t)$$
+$$L\ddot q + R\dot q + \frac{q}{C} = v_{\text{in}}(t)$$
 
 :::think
 Compare this with the forced mass–spring–damper of [oscillations](lesson:oscillations), $m\ddot x + c\dot x + kx = F(t)$. What plays the role of the mass, the damper, the spring and the displacement? Which energy is "kinetic" and which is "potential"?
@@ -276,7 +276,7 @@ Match the two equations term by term. The inductance multiplies the second deriv
 | mass $m$ | inductance $L$ |
 | damping $c$ | resistance $R$ |
 | stiffness $k$ | $1/C$ |
-| force $F$ | voltage $v_{in}$ |
+| force $F$ | voltage $v_{\text{in}}$ |
 | kinetic energy $\tfrac12 m\dot x^2$ | $\tfrac12 Li^2$ in the inductor |
 | spring energy $\tfrac12 kx^2$ | $q^2/2C$ in the capacitor |
 
@@ -334,7 +334,7 @@ $$\ddot x + 2\zeta\omega_n\dot x + \omega_n^2 x = 0$$
 
 where $\omega_n$ is the [[undamped-natural-frequency|natural frequency]] and $\zeta$ the [[damping-ratio|damping ratio]]. All we need is to get our equation into that shape and read off the two numbers. Divide the circuit equation by $L$, so that $\ddot q$ stands alone:
 
-$$\ddot q + \frac{R}{L}\,\dot q + \frac{1}{LC}\,q = \frac{v_{in}}{L}$$
+$$\ddot q + \frac{R}{L}\,\dot q + \frac{1}{LC}\,q = \frac{v_{\text{in}}}{L}$$
 
 Match the last terms on the left and $\omega_n^2 = 1/LC$, which we knew. Match the middle ones and $2\zeta\omega_n = R/L$, so
 

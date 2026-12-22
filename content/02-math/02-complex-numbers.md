@@ -199,7 +199,8 @@ That hands you the trigonometric identities without memorizing any. Write both s
 $$
 \begin{aligned}
 &(\cos\alpha + j\sin\alpha)(\cos\beta + j\sin\beta) \\
-&\qquad = (\cos\alpha\cos\beta - \sin\alpha\sin\beta) + j\,(\sin\alpha\cos\beta + \cos\alpha\sin\beta)
+&\qquad = (\cos\alpha\cos\beta - \sin\alpha\sin\beta) \\
+&\qquad\quad + j\,(\sin\alpha\cos\beta + \cos\alpha\sin\beta)
 \end{aligned}
 $$
 

@@ -9,7 +9,7 @@
 
     $$H^\mathsf{T} H\,\Delta\mathbf{p} = H^\mathsf{T}\mathbf{r}.$$
 
-    It is [[newtons-method]] with the second-derivative terms of the cost dropped, which is a good approximation when the residuals at the solution are small. A GPS receiver uses it to turn pseudoranges into a position and clock bias, usually in a handful of iterations.
+    It is [[newtons-method]] used to find where the gradient of the cost is zero, with the terms that contain second derivatives of the model dropped, which is a good approximation when the residuals at the solution are small. A GPS receiver uses it to turn pseudoranges into a position and clock bias, usually in a handful of iterations.
   see: [least-squares, jacobian, newtons-method, geometry-matrix]
 
 - id: geometry-matrix

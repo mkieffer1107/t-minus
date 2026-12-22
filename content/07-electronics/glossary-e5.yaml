@@ -31,7 +31,7 @@
   long: |
     A transaction begins with START (SDA falls while SCL is high), sends the 7-bit address and a read/write bit, and continues with data bytes, most significant bit first. After every byte the receiver pulls SDA low for a ninth clock, the acknowledge (ACK). STOP (SDA rises while SCL is high) ends the transaction.
 
-    Standard mode runs at 100 kHz and fast mode at 400 kHz, and faster modes exist. A released line is pulled up only by a resistor charging the bus capacitance, so the rise time $t_r \approx 0.85\,RC_{bus}$ (from 30% to 70%) limits the speed. It may be at most 1,000 ns in standard mode and 300 ns in fast mode, with at most 400 pF on the bus.
+    Standard mode runs at 100 kHz and fast mode at 400 kHz, and faster modes exist. A released line is pulled up only by a resistor charging the bus capacitance, so the rise time $t_r \approx 0.85\,RC_{\text{bus}}$ (from 30% to 70%) limits the speed. It may be at most 1,000 ns in standard mode and 300 ns in fast mode, with at most 400 pF on the bus.
   see: [open-drain, spi-bus, uart]
 
 - id: spi-bus
@@ -200,7 +200,7 @@
   short: |
     A thin metal-foil resistor glued to a part. Stretching the part by a strain $\varepsilon$ changes the resistance by $\Delta R/R = GF\,\varepsilon$, with gauge factor $GF \approx 2$. Strain gauges are the basis of load cells and pressure transducers.
   long: |
-    The change is tiny ($1{,}000\,\mu\varepsilon$ is $0.2\%$), so gauges (commonly 120 Ω or 350 Ω) are wired into a Wheatstone bridge, whose output is only the imbalance. With one active gauge and excitation $V_{ex}$, $V_{out} \approx V_{ex}\,GF\,\varepsilon/4$; with four active gauges arranged so that their changes add, $V_{out} \approx V_{ex}\,GF\,\varepsilon$. The millivolt output needs an instrumentation amplifier. Temperature changes the resistance as well, which is one reason for using bridges with gauges in several arms.
+    The change is tiny ($1{,}000\,\mu\varepsilon$ is $0.2\%$), so gauges (commonly 120 Ω or 350 Ω) are wired into a Wheatstone bridge, whose output is only the imbalance. With one active gauge and excitation $V_{ex}$, $V_{\text{out}} \approx V_{ex}\,GF\,\varepsilon/4$; with four active gauges arranged so that their changes add, $V_{\text{out}} \approx V_{ex}\,GF\,\varepsilon$. The millivolt output needs an instrumentation amplifier. Temperature changes the resistance as well, which is one reason for using bridges with gauges in several arms.
   see: [wheatstone-bridge]
 
 - id: thermocouple

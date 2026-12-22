@@ -46,26 +46,26 @@ The throat area $A_t$ is a hole in a piece of metal and doesn't change, and $c^*
 
 That sounds harmless enough. What makes trouble is that other things in the engine depend on the flow too, and they don't all fall in the same proportion.
 
-Start with the injector. The propellant gets into the chamber through small orifices, and the flow through an orifice of area $A$, with a pressure drop $\Delta p_{inj}$ across it, is
+Start with the injector. The propellant gets into the chamber through small orifices, and the flow through an orifice of area $A$, with a pressure drop $\Delta p_{\text{inj}}$ across it, is
 
-$$\dot m = C_d A\sqrt{2\rho\,\Delta p_{inj}}$$
+$$\dot m = C_d A\sqrt{2\rho\,\Delta p_{\text{inj}}}$$
 
 where $\rho$ is the liquid's density and $C_d$ is the orifice's discharge coefficient. We want this the other way around, the drop that goes with a given flow. Square both sides to get rid of the root, then divide by $2\rho\,C_d^2A^2$:
 
-$$\Delta p_{inj} = \frac{\dot m^2}{2\rho\,C_d^2A^2}$$
+$$\Delta p_{\text{inj}} = \frac{\dot m^2}{2\rho\,C_d^2A^2}$$
 
-If the holes are a fixed size, everything underneath is a constant, and the drop goes as the square of the flow, $\Delta p_{inj} \propto \dot m^2$.
+If the holes are a fixed size, everything underneath is a constant, and the drop goes as the square of the flow, $\Delta p_{\text{inj}} \propto \dot m^2$.
 
 Why should we care about this pressure drop? As we saw in [turbopumps and feed systems](lesson:turbopumps-feed), it's what isolates the feed system from pressure oscillations in the chamber. When the drop is large, a small wobble in $p_c$ hardly changes the flow coming in through the orifices. Designers like it to be 15 to 20% of $p_c$, and an injector with that much drop is said to be stiff.
 
 :::think
-An injector is designed with $\Delta p_{inj} = 20\%$ of $p_c$ at full thrust. What is $\Delta p_{inj}/p_c$ at 40% throttle? Guess first whether it goes up, stays at 20%, or goes down.
+An injector is designed with $\Delta p_{\text{inj}} = 20\%$ of $p_c$ at full thrust. What is $\Delta p_{\text{inj}}/p_c$ at 40% throttle? Guess first whether it goes up, stays at 20%, or goes down.
 
 ---
 
 The flow falls to 0.4 of its full value. The injector drop goes as the flow squared, so it's multiplied by $0.4^2 = 0.16$. The chamber pressure goes as the flow, so it's multiplied by only $0.4$. The ratio of the two is then
 
-$$\frac{\Delta p_{inj}}{p_c} = 0.20 \times \frac{0.16}{0.4} = 0.20 \times 0.4 = 8\%$$
+$$\frac{\Delta p_{\text{inj}}}{p_c} = 0.20 \times \frac{0.16}{0.4} = 0.20 \times 0.4 = 8\%$$
 
 It goes down: it's multiplied by exactly the throttle setting. That's general: the drop falls as $\dot m^2$ and the chamber pressure as $\dot m$, so their ratio falls as $\dot m$.
 
@@ -90,14 +90,14 @@ prompts:
   - |
     An injector is designed with a pressure drop of ${{dp0}}\%$ of the chamber pressure at full thrust. The engine is throttled to ${{thr}}\%$ of full flow. What is the injector pressure drop now, as a percentage of the new chamber pressure?
   - |
-    At 100% thrust an engine's injector drop is ${{dp0}}\%$ of $p_c$. Find $\Delta p_{inj}/p_c$, in percent, at ${{thr}}\%$ flow.
+    At 100% thrust an engine's injector drop is ${{dp0}}\%$ of $p_c$. Find $\Delta p_{\text{inj}}/p_c$, in percent, at ${{thr}}\%$ flow.
 answer: ratio
 unit: "%"
-hint: $\Delta p_{inj} \propto \dot m^2$, while $p_c \propto \dot m$.
+hint: $\Delta p_{\text{inj}} \propto \dot m^2$, while $p_c \propto \dot m$.
 solution: |
   Call the flow fraction $x = {{thr}}/100$. The injector drop goes as $x^2$ and the chamber pressure as $x$, so their ratio goes as $x$, and all we have to do is multiply the full-thrust figure by it:
 
-  $$\frac{\Delta p_{inj}}{p_c} = {{dp0}}\% \times \frac{ {{thr}} }{100} = {{ratio:3}}\%$$
+  $$\frac{\Delta p_{\text{inj}}}{p_c} = {{dp0}}\% \times \frac{ {{thr}} }{100} = {{ratio:3}}\%$$
 ```
 
 ## How far down an engine goes
@@ -117,7 +117,7 @@ So an engine's [[throttle-range]] isn't something you find out after it's built.
 (The RS-25's range ran from about 67% up to 109% of its rated thrust.) That lowest setting is the engine's [[minimum-throttle|minimum throttle]], and for the Merlin that 40% is the number the landing has to live with.
 
 :::note
-I cheated a little in the opening when I took 40% of the sea-level thrust. At sea level the throttled thrust is a bit lower than the simple percentage suggests, because the ambient-pressure penalty $p_a A_e$ doesn't shrink with the throttle setting. It's the vacuum thrust that scales. For Merlin, $F_{SL} \approx 0.4 F_{vac} - p_a A_e \approx 0.4 \times 914 - 69 \approx 300\,\text{kN}$, somewhat less than 338. Either is more than the 275 kN the landing stage weighs, so the conclusion stands, and later lessons keep the round 338 kN.
+I cheated a little in the opening when I took 40% of the sea-level thrust. At sea level the throttled thrust is a bit lower than the simple percentage suggests, because the ambient-pressure penalty $p_a A_e$ doesn't shrink with the throttle setting. It's the vacuum thrust that scales. For Merlin, $F_{SL} \approx 0.4 F_{\text{vac}} - p_a A_e \approx 0.4 \times 914 - 69 \approx 300\,\text{kN}$, somewhat less than 338. Either is more than the 275 kN the landing stage weighs, so the conclusion stands, and later lessons keep the round 338 kN.
 :::
 
 ```problem
@@ -147,13 +147,13 @@ hints:
   - The minimum thrust is the throttle fraction times the full thrust.
   - The net force is the thrust minus the weight $m g_0$.
 solution: |
-  First find the least thrust the engine can give, $F_{min} = {{thr}}\% \times {{Fmax}}\,\text{kN} = {{FkN}}\,\text{kN} = {{Fmin}}\,\text{N}$.
+  First find the least thrust the engine can give, $F_{\min} = {{thr}}\% \times {{Fmax}}\,\text{kN} = {{FkN}}\,\text{kN} = {{Fmin}}\,\text{N}$.
 
   Against that we have the weight, $W = {{mkg}} \times 9.807 \approx {{W:4}}\,\text{N}$.
 
   The net upward force is the difference, and dividing it by the mass gives the acceleration:
 
-  $$a = \frac{F_{min} - W}{m} = \frac{ {{Fmin}} - {{W:4}} }{ {{mkg}} } \approx {{acc:.2f}}\,\text{m/s}^2$$
+  $$a = \frac{F_{\min} - W}{m} = \frac{ {{Fmin}} - {{W:4}} }{ {{mkg}} } \approx {{acc:.2f}}\,\text{m/s}^2$$
 
   If the answer is positive, even the lowest thrust *accelerates the vehicle upward*. It can't hover, and it has to time its burn so that it reaches zero speed exactly at the ground. If the answer is negative, the vehicle can throttle down to a hover.
 ```
@@ -162,7 +162,7 @@ solution: |
 
 Most rockets steer by tilting the engine itself, on a mount called an [[engine-gimbal]]. Picture the thrust $F$ as an arrow along the vehicle's axis, and now tilt it by an angle $\delta$. It splits into two parts: one still along the axis, $F\cos\delta$, and one sideways,
 
-$$F_{side} = F\sin\delta \approx F\delta \quad(\delta \text{ in radians})$$
+$$F_{\text{side}} = F\sin\delta \approx F\delta \quad(\delta \text{ in radians})$$
 
 The axial part acts along the vehicle's centerline, which passes through the center of mass, so it pushes the vehicle forward and turns nothing. The side part is the one that steers. The gimbal sits at the back of the vehicle, a distance $l$ behind the center of mass, so the side force has a lever arm $l$ and produces a [[torque]] about the center of mass,
 
@@ -181,9 +181,9 @@ The test rocket is a small single-engine rocket that takes off and lands vertica
 
 ---
 
-We start with the side force. The angle is $\delta = 8° = 0.1396\,\text{rad}$, and $F_{side} = 30{,}000 \times \sin 8° = 4{,}175\,\text{N}$. That's about a seventh of the thrust, pushing sideways on the tail.
+We start with the side force. The angle is $\delta = 8° = 0.1396\,\text{rad}$, and $F_{\text{side}} = 30{,}000 \times \sin 8° = 4{,}175\,\text{N}$. That's about a seventh of the thrust, pushing sideways on the tail.
 
-It acts 3.0 m from the center of mass, so the torque is $\tau = F_{side}\,l = 4{,}175 \times 3.0 \approx 12{,}500\,\text{N·m}$.
+It acts 3.0 m from the center of mass, so the torque is $\tau = F_{\text{side}}\,l = 4{,}175 \times 3.0 \approx 12{,}500\,\text{N·m}$.
 
 Divide by the moment of inertia for the pitch acceleration, $\ddot\theta = 12{,}500 / 9{,}000 = 1.39\,\text{rad/s}^2$, or about $80°/\text{s}^2$. That's a lot. Held for one second it would have the rocket turning at 80° per second.
 

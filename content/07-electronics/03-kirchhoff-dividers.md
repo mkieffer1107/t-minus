@@ -380,11 +380,11 @@ answer: err
 unit: "%"
 hints:
   - To the ADC, the divider looks like its unloaded voltage behind a resistance $R_1 \parallel R_2$.
-  - The reading is the unloaded value times $R_{in}/(R_{in} + R_1\parallel R_2)$. The error is how far that factor falls short of 1.
+  - The reading is the unloaded value times $R_{\text{in}}/(R_{\text{in}} + R_1\parallel R_2)$. The error is how far that factor falls short of 1.
 solution: |
-  The ADC is the load here. The divider's output resistance is $R_{\text{out}} = R_1 \parallel R_2 = {{Rout:4}}\,\Omega$, and with $R_{in}$ connected the output is the unloaded value times $R_{in}/(R_{in} + R_{\text{out}})$. The fraction it falls short by is 1 minus that factor, which is $R_{\text{out}}/(R_{in} + R_{\text{out}})$:
+  The ADC is the load here. The divider's output resistance is $R_{\text{out}} = R_1 \parallel R_2 = {{Rout:4}}\,\Omega$, and with $R_{\text{in}}$ connected the output is the unloaded value times $R_{\text{in}}/(R_{\text{in}} + R_{\text{out}})$. The fraction it falls short by is 1 minus that factor, which is $R_{\text{out}}/(R_{\text{in}} + R_{\text{out}})$:
 
-  $$\frac{R_{\text{out}}}{R_{in} + R_{\text{out}}} = \frac{ {{Rout:4}} }{ {{Rin}} + {{Rout:4}} } = {{err:3}}\,\%$$
+  $$\frac{R_{\text{out}}}{R_{\text{in}} + R_{\text{out}}} = \frac{ {{Rout:4}} }{ {{Rin}} + {{Rout:4}} } = {{err:3}}\,\%$$
 
   So the two things we want pull against each other. Large divider resistors save battery, but they raise $R_{\text{out}}$, and the error goes up with it. A common way out is a capacitor across $R_2$ that supplies the ADC's brief sampling current, or a buffer [op-amp](lesson:opamps) between the divider and the ADC.
 ```

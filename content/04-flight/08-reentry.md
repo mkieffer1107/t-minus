@@ -124,7 +124,7 @@ $$\frac{d}{d\rho}\left(\rho\,e^{-\rho/\rho_c}\right) = e^{-\rho/\rho_c}\left(1 -
 
 The exponential is never zero, so the derivative vanishes where the bracket does, at $\rho = \rho_c$. The peak is at the density $\rho^* = \beta\sin\gamma/H$, and the product there is $\rho_c\,e^{-1}$. Put that back into $a$:
 
-$$a_{max} = \frac{v_E^2}{2\beta}\cdot\frac{\beta\sin\gamma}{H}\cdot e^{-1} = \frac{v_E^2\sin\gamma}{2\,e\,H}$$
+$$a_{\max} = \frac{v_E^2}{2\beta}\cdot\frac{\beta\sin\gamma}{H}\cdot e^{-1} = \frac{v_E^2\sin\gamma}{2\,e\,H}$$
 
 Look at what happened to $\beta$. It canceled. The peak deceleration doesn't depend on the vehicle at all, so neither of them gets the rougher ride. What $\beta$ does decide is where the peak comes: a heavier body (larger $\beta$) reaches it at a higher density, which means lower in the atmosphere.
 :::
@@ -138,8 +138,8 @@ Two more things come out of the same formula. At the peak, the exponent in $v = 
 :::key[Allen–Eggers ballistic entry]
 $$
 \begin{aligned}
-a_{max} &= \frac{v_E^2\sin\gamma}{2eH} \\[8pt]
-v_{at\ peak} &= \frac{v_E}{\sqrt e} = 0.61\,v_E \\[8pt]
+a_{\max} &= \frac{v_E^2\sin\gamma}{2eH} \\[8pt]
+v_{\text{at peak}} &= \frac{v_E}{\sqrt e} = 0.61\,v_E \\[8pt]
 \rho^* &= \frac{\beta\sin\gamma}{H}
 \end{aligned}
 $$
@@ -166,7 +166,7 @@ hint: It's the largest value that $a(\rho) = \dfrac{\rho v^2}{2\beta}$ takes ove
 solution: |
   The deceleration $a(\rho) = \rho v^2/(2\beta)$ is largest at the density $\rho^* = \beta\sin\gamma/H$, where $v^2 = v_E^2/e$. Put those in and $\beta$ cancels:
 
-  $$a_{max} = \frac{v_E^2\sin\gamma}{2eH}$$
+  $$a_{\max} = \frac{v_E^2\sin\gamma}{2eH}$$
 
   The units are $\text{m}^2\text{s}^{-2}/\text{m} = \text{m/s}^2$.
 ```
@@ -182,7 +182,7 @@ The peak deceleration needs only the speed, the angle and the scale height, with
 
 $$
 \begin{aligned}
-a_{max} &= \frac{7{,}800^2 \times \sin 6^\circ}{2e \times 7{,}000} = \frac{6.08\times10^7 \times 0.1045}{3.81\times10^4} \\[8pt]
+a_{\max} &= \frac{7{,}800^2 \times \sin 6^\circ}{2e \times 7{,}000} = \frac{6.08\times10^7 \times 0.1045}{3.81\times10^4} \\[8pt]
 &= 167\,\text{m/s}^2 = 17\,g_0
 \end{aligned}
 $$
@@ -217,11 +217,11 @@ prompt: |
 answer: ag
 unit: g
 hints:
-  - The peak is $a_{max} = v_E^2\sin\gamma/(2eH)$. Notice that you weren't told the body's mass or shape, and you don't need them.
+  - The peak is $a_{\max} = v_E^2\sin\gamma/(2eH)$. Notice that you weren't told the body's mass or shape, and you don't need them.
 solution: |
   The peak deceleration depends only on the entry speed, the angle and the scale height. Put $H$ in meters, ${{Hm}}\,\text{m}$, and then divide the result by $g_0 = 9.80665\,\text{m/s}^2$ to get it in $g$:
 
-  $$a_{max} = \frac{ {{vE}}^2\,\sin {{gam}}^\circ }{2e \times {{Hm}}} = {{a:4}}\,\text{m/s}^2 = {{ag:3}}\,g_0$$
+  $$a_{\max} = \frac{ {{vE}}^2\,\sin {{gam}}^\circ }{2e \times {{Hm}}} = {{a:4}}\,\text{m/s}^2 = {{ag:3}}\,g_0$$
 ```
 
 ```problem
@@ -270,11 +270,11 @@ prompt: |
 answer: gam
 unit: degrees
 hints:
-  - Set $a_{max} = v_E^2\sin\gamma/(2eH)$ equal to the limit and solve for $\sin\gamma$.
+  - Set $a_{\max} = v_E^2\sin\gamma/(2eH)$ equal to the limit and solve for $\sin\gamma$.
 solution: |
-  The peak deceleration is $a_{max} = v_E^2\sin\gamma/(2eH)$, and the steepest angle allowed is the one that puts it exactly at the limit, $a_{lim} = {{glim}} \times 9.80665\,\text{m/s}^2$. Solve for $\sin\gamma$, with $H$ in meters:
+  The peak deceleration is $a_{\max} = v_E^2\sin\gamma/(2eH)$, and the steepest angle allowed is the one that puts it exactly at the limit, $a_{\text{lim}} = {{glim}} \times 9.80665\,\text{m/s}^2$. Solve for $\sin\gamma$, with $H$ in meters:
 
-  $$\sin\gamma = \frac{2eH\,a_{lim}}{v_E^2} = \frac{2e \times {{Hm}} \times {{glim}} \times 9.80665}{ {{vE}}^2 } = {{s:4}}$$
+  $$\sin\gamma = \frac{2eH\,a_{\text{lim}}}{v_E^2} = \frac{2e \times {{Hm}} \times {{glim}} \times 9.80665}{ {{vE}}^2 } = {{s:4}}$$
 
   so $\gamma = {{gam:3}}^\circ$. The angles that are allowed are small, a degree or a few degrees, which is why entry guidance has to be precise. (Don't lean on the number, though. The formula leaves out gravity and the curve of the Earth, and at angles this shallow both matter. From low orbit the full equations give a peak well above the formula's, as we saw. At lunar-return speed a ballistic path this shallow isn't captured at all, and it skips back out.)
 ```
@@ -423,7 +423,7 @@ A density three times lower is found $H\ln 3 \approx 8\,\text{km}$ higher. So th
 
 For the peak value, put $\rho = \rho_c/3$ back in. The square root becomes $\sqrt{\rho_c/3}$ and the exponential becomes $e^{-1/2} = 1/\sqrt e$, so
 
-$$\dot q_{max} = k\,v_E^3\sqrt{\frac{\beta\sin\gamma}{3\,e\,H\,r_n}}$$
+$$\dot q_{\max} = k\,v_E^3\sqrt{\frac{\beta\sin\gamma}{3\,e\,H\,r_n}}$$
 
 This time $\beta$ doesn't cancel. The peak heating grows as the square root of the ballistic coefficient. So a heavier body gains nothing in peak deceleration, and it pays for its weight in heating. The figure puts the two peaks on one straight entry path.
 
@@ -476,7 +476,7 @@ A lifting body isn't committed. It can point its lift up or down to correct its 
 
 The second way is to make the area very large. The ballistic coefficient is $\beta = m/(C_D A)$, so spreading the same mass over a larger area lowers $\beta$. The vehicle then slows higher up, in thinner air, where the heating rate is lower. In the Allen–Eggers results, which were
 
-$$\dot q_{max} = k\,v_E^3\sqrt{\frac{\beta\sin\gamma}{3\,e\,H\,r_n}}, \qquad a_{max} = \frac{v_E^2\sin\gamma}{2eH}$$
+$$\dot q_{\max} = k\,v_E^3\sqrt{\frac{\beta\sin\gamma}{3\,e\,H\,r_n}}, \qquad a_{\max} = \frac{v_E^2\sin\gamma}{2eH}$$
 
 lowering $\beta$ brings the peak heat flux down as $\sqrt\beta$ and leaves the peak deceleration where it was, only at a greater altitude.
 
@@ -495,8 +495,8 @@ Flown belly-first, the vehicle has a ballistic coefficient some 20 times lower. 
 Why does a large vehicle need this at all? Because of the square-cube law. Make a vehicle twice as large in every dimension and its mass goes up 8 times while its area goes up only 4 times, so $\beta = m/(C_D A)$ doubles. A big vehicle is hard to slow down high in the atmosphere just because it's big, and turning it broadside to the flow gets back the factor that its size lost.
 
 :::rule[Entry design in three lines]
-- **The peak deceleration is set by the entry angle and speed**, not by the vehicle: $a_{max}\propto v_E^2\sin\gamma$. The angle is chosen within the corridor.
-- **The peak heating is set by $\beta$ and the nose radius**: $\dot q_{max}\propto\sqrt{\beta\sin\gamma/r_n}\;v_E^3$. A lower $\beta$ and a blunter nose both reduce it.
+- **The peak deceleration is set by the entry angle and speed**, not by the vehicle: $a_{\max}\propto v_E^2\sin\gamma$. The angle is chosen within the corridor.
+- **The peak heating is set by $\beta$ and the nose radius**: $\dot q_{\max}\propto\sqrt{\beta\sin\gamma/r_n}\;v_E^3$. A lower $\beta$ and a blunter nose both reduce it.
 - **The total heat is set by the time spent in the hot gas**: $Q\propto\sqrt{\beta/(r_n\sin\gamma)}$. Lift lengthens the path and raises the total.
 :::
 
@@ -521,7 +521,7 @@ solution: |
 
 :::recap
 - A vehicle returning from low orbit has about 29 MJ/kg of kinetic energy (33 MJ/kg with the potential energy of its height) to get rid of, about twice the energy needed to vaporize aluminum. The air must take nearly all of it.
-- In the Allen–Eggers model of ballistic entry, $v = v_E\exp(-\rho H/(2\beta\sin\gamma))$, and the peak deceleration $a_{max} = v_E^2\sin\gamma/(2eH)$ doesn't depend on $\beta$. Heavier vehicles reach it lower down.
+- In the Allen–Eggers model of ballistic entry, $v = v_E\exp(-\rho H/(2\beta\sin\gamma))$, and the peak deceleration $a_{\max} = v_E^2\sin\gamma/(2eH)$ doesn't depend on $\beta$. Heavier vehicles reach it lower down.
 - Stagnation-point heating goes as $\sqrt{\rho/r_n}\,v^3$, peaks about 8 km above the peak deceleration, and scales as $\sqrt{\beta/r_n}$. A blunt nose reduces it.
 - The heat load scales as $\sqrt{\beta/(r_n\sin\gamma)}$. Lift reduces the deceleration and widens the corridor, but lengthens the heating.
 - Large vehicles have a high ballistic coefficient, and a belly-first attitude is how Starship brings it down.

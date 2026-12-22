@@ -90,7 +90,7 @@ Written in an inertial frame, those three steps are the strapdown navigation equ
 $$
 \begin{aligned}
 \dot q &= \tfrac12\,q\otimes[\,0,\ \boldsymbol\omega_b\,] && \text{attitude, from the gyros} \\
-\dot{\mathbf{v}} &= \mathbf{C}(q)\,\mathbf{f}_b + \mathbf{g}(\mathbf{r}) && \text{velocity: rotate specific force, add gravity} \\
+\dot{\mathbf{v}} &= \mathbf{C}(q)\,\mathbf{f}_b + \mathbf{g}(\mathbf{r}) && \text{velocity, from the accelerometers} \\
 \dot{\mathbf{r}} &= \mathbf{v} && \text{position}
 \end{aligned}
 $$

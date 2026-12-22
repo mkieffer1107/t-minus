@@ -25,13 +25,13 @@ notes: "Rocket hooks: optimal split of Δv between stages (done fully in Staging
 
 Each kilogram of tank wall on a rocket's upper stage is a kilogram that could have been payload. Suppose a tank has to hold a fixed volume of propellant. You could make it a long thin tube or a short, wide drum, and either would hold the volume. Which shape uses the least metal? Have a guess before we work it out.
 
-A lot of engineering questions are built like this one. How should a total $\Delta v$ be divided between two stages? What thrust profile lands a vehicle on the least propellant? Which line fits a set of data best? In each there's a quantity we want to make small, some design variables we're free to choose, and some conditions the design has to meet. The tank only needs a derivative set to zero. Stage splits and landings need one more tool, a multiplier that puts a price on each condition, and [staging](lesson:staging) and landing guidance are both built on it.
+A lot of engineering questions are built like this one. How should a total $\Delta v$ be divided between two stages? What thrust profile lands a vehicle on the least propellant? Which line fits a set of data best? In each there's a quantity we want to make small, some design variables we're free to choose, and usually some conditions the design has to meet. The tank only needs a derivative set to zero. Stage splits and landings need one more tool, a multiplier that puts a price on each condition, and [staging](lesson:staging) and landing guidance are both built on it.
 
 ## Cost, gradient and the bottom of the bowl
 
 The quantity we want to make small is called the [[cost-function|cost function]], $f$. It might be a mass, a propellant load, an error or a risk. It depends on the design variables, which I'll collect into a vector $\mathbf{x}$, and optimizing means finding the $\mathbf{x}$ that makes $f$ as small as it can be.
 
-For the tank, take a closed cylinder of radius $r$ and height $h$: two flat ends and a side wall. I'm cheating a little, because real tanks have domed ends and walls whose thickness depends on the pressure, but the method is the same and only the numbers change. If the wall has the same thickness everywhere, its mass is proportional to its surface area, so the area is our cost. The two ends are discs of area $\pi r^2$ each, and the side wall, unrolled, is a rectangle $2\pi r$ long and $h$ high:
+For the tank, take a closed cylinder of radius $r$ and height $h$: two flat ends and a side wall. I'm cheating a little, because real tanks have domed ends and walls whose thickness depends on the pressure, but the method is the same and only the numbers change. If the wall has the same thickness everywhere, its mass is proportional to its surface area, so the area is our cost. The two ends are disks of area $\pi r^2$ each, and the side wall, unrolled, is a rectangle $2\pi r$ long and $h$ high:
 
 $$A = 2\pi r^2 + 2\pi r h$$
 
@@ -111,7 +111,7 @@ solution: |
 
 ## Minimum, maximum or saddle
 
-A zero gradient only says the ground is level. It's level at the bottom of a bowl, and it's also level on top of a hill and in the middle of a mountain pass, where the ground rises ahead of you and behind you and falls away to either side. That last kind is a saddle.
+A zero gradient only says the ground is level. It's level at the bottom of a bowl, and it's also level on top of a hill and in the middle of a mountain pass, where the ground rises on either side of you and falls away ahead and behind. That last kind is a saddle.
 
 For the tank we settled the matter with the second derivative, so let's do the same here and go to second order. At a stationary point the first-order term has vanished, and what's left of the change in $f$ is $\tfrac12\,\mathbf{d}^T H\,\mathbf{d}$, where $H$ is the matrix of second derivatives, $H_{ij} = \partial^2 f/\partial x_i\,\partial x_j$, called the Hessian.
 
@@ -272,7 +272,7 @@ Each step multiplies $x$ by the same factor, $(1 - \alpha\lambda)$. Follow that 
 
 A real bowl has different curvatures in different directions, say $\lambda_{\max}$ along the steepest and $\lambda_{\min}$ along the shallowest, and one $\alpha$ has to serve them all. The steepest direction imposes $\alpha < 2/\lambda_{\max}$, and with a step that small, progress along the shallowest direction is slow.
 
-How slow depends on the ratio $\kappa = \lambda_{\max}/\lambda_{\min}$, which is called the condition number, and we can work out the best that a fixed step can do. Along the two principal directions each step multiplies the error by $1 - \alpha\lambda_{\min}$ and by $1 - \alpha\lambda_{\max}$. A small $\alpha$ makes the first factor close to 1, so the shallow direction crawls. A large $\alpha$ makes the second factor large and negative, so the steep direction overshoots. We're stuck with whichever of the two is worse, and the worse one is as small as it can be when they're equal and opposite, $1 - \alpha\lambda_{\min} = -(1 - \alpha\lambda_{\max})$. Collect the $\alpha$ terms on one side, $\alpha(\lambda_{\min} + \lambda_{\max}) = 2$, and that gives $\alpha = 2/(\lambda_{\min} + \lambda_{\max})$. Each iteration then reduces the error by the factor
+How slow depends on the ratio $\kappa = \lambda_{\max}/\lambda_{\min}$, which is called the condition number, and we can work out the best that a fixed step can do. Along the two principal directions each step multiplies the error by $1 - \alpha\lambda_{\min}$ and by $1 - \alpha\lambda_{\max}$. A small $\alpha$ makes the first factor close to 1, so the shallow direction crawls. A large $\alpha$ makes the second factor large and negative, so the steep direction overshoots. We're stuck with whichever of the two is worse, and the worse one is as small as it can be when they're equal and opposite, $1 - \alpha\lambda_{\min} = -(1 - \alpha\lambda_{\max})$. Collect the $\alpha$ terms on one side, $\alpha(\lambda_{\min} + \lambda_{\max}) = 2$, and that gives $\alpha = 2/(\lambda_{\min} + \lambda_{\max})$. Each iteration then multiplies the error by
 
 $$\rho = 1 - \frac{2\lambda_{\min}}{\lambda_{\min} + \lambda_{\max}} = \frac{\lambda_{\max} - \lambda_{\min}}{\lambda_{\max} + \lambda_{\min}} = \frac{\kappa - 1}{\kappa + 1}$$
 
@@ -289,7 +289,7 @@ So gradient descent can fail in several ways.
 - **Non-convexity.** Descent finds the bottom of *a* valley, which isn't necessarily the lowest one, and it can stall near saddles. This is the practical reason for caring about convexity.
 
 :::note[Why the landing problem needs care]
-Minimizing the propellant used in a powered landing is, in its natural form, convex in every respect except one. An engine that can't throttle below, say, 40% has a thrust magnitude restricted to a *non-convex* set: either off, or between 40% and 100%. A technique known as lossless convexification recovers a convex problem in this case, and that's what makes onboard solutions reliable. The [convex-landing](lesson:convex-landing) lesson develops it.
+Minimizing the propellant used in a powered landing is, in its natural form, almost a convex problem. The main thing that spoils it is the engine. One that can't throttle below, say, 40% has a thrust magnitude restricted to a *non-convex* set: either off, or between 40% and 100%. A technique known as lossless convexification recovers a convex problem in this case, and that's what makes onboard solutions reliable. The [convex-landing](lesson:convex-landing) lesson develops it.
 :::
 
 ```problem
@@ -326,7 +326,7 @@ derived:
   nl: -ln(rho)
   n: ceil(ln(1000) / nl)
 prompt: |
-  A quadratic cost has curvatures in the ratio $\lambda_{\max}/\lambda_{\min} = \kappa = {{kappa}}$. Gradient descent with the best fixed step reduces the error by $\rho = (\kappa-1)/(\kappa+1)$ per iteration. How many iterations does it take to reduce the error by a factor of $1{,}000$?
+  A quadratic cost has curvatures in the ratio $\lambda_{\max}/\lambda_{\min} = \kappa = {{kappa}}$. With the best fixed step, each iteration of gradient descent multiplies the error by $\rho = (\kappa-1)/(\kappa+1)$. How many iterations does it take to reduce the error by a factor of $1{,}000$?
 answer: n
 abs: 1
 hint: Solve $\rho^n = 10^{-3}$ for $n$.

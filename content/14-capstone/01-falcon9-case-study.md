@@ -322,23 +322,23 @@ The drawing shows the two ways a first stage can come home. A stage that returns
 
 For a landing at sea, then, the stage needs an entry burn, which is a few hundred m/s and can be up to about 1 km/s, and a landing burn of about 0.5 km/s, including gravity loss. We'll call the total 1.0 to 1.5 km/s. How much propellant is that?
 
-The easy way to see it is to run the rocket equation backward from the end. We know where the stage finishes: it touches down at its landing mass, $m_{land} \approx 28\,\text{t}$, nearly empty. Take $\Delta v = v_e \ln(m_0/m_f)$, divide both sides by $v_e$ and exponentiate, and the two burns together need a mass ratio
+The easy way to see it is to run the rocket equation backward from the end. We know where the stage finishes: it touches down at its landing mass, $m_{\text{land}} \approx 28\,\text{t}$, nearly empty. Take $\Delta v = v_e \ln(m_0/m_f)$, divide both sides by $v_e$ and exponentiate, and the two burns together need a mass ratio
 
-$$\frac{m_0}{m_f} = e^{\Delta v_{rec}/v_e}$$
+$$\frac{m_0}{m_f} = e^{\Delta v_{\text{rec}}/v_e}$$
 
-So the stage has to begin them with a mass of $m_{land}\,e^{\Delta v_{rec}/v_e}$, and everything above the 28 t is propellant it must save for them, the reserve:
+So the stage has to begin them with a mass of $m_{\text{land}}\,e^{\Delta v_{\text{rec}}/v_e}$, and everything above the 28 t is propellant it must save for them, the reserve:
 
-$$m_r = m_{land}\left(e^{\Delta v_{rec}/v_e} - 1\right) = 28 \left(e^{1{,}300/2{,}942} - 1\right) \approx 15.6\,\text{t}$$
+$$m_r = m_{\text{land}}\left(e^{\Delta v_{\text{rec}}/v_e} - 1\right) = 28 \left(e^{1{,}300/2{,}942} - 1\right) \approx 15.6\,\text{t}$$
 
 for a middle value of 1.3 km/s. (The exponent is 0.442, and $e^{0.442} = 1.556$.)
 
-Is that the right shape? Try it on a small Δv. For small $x$, $e^x - 1 \approx x$, and the reserve becomes $m_{land}\,\Delta v_{rec}/v_e$: the mass to be slowed, times the fraction of an exhaust velocity it has to lose. That's just momentum. To take $\Delta v$ off a 28 t stage by throwing propellant out at $v_e$, you have to throw $28\,\Delta v/v_e$ metric tons of it, and here that's $28 \times 0.442 = 12.4\,\text{t}$. The exponential adds the other 3 t or so, and that's the cost of carrying the propellant for the later part of the braking through the earlier part, where it has to be slowed down too.
+Is that the right shape? Try it on a small Δv. For small $x$, $e^x - 1 \approx x$, and the reserve becomes $m_{\text{land}}\,\Delta v_{\text{rec}}/v_e$: the mass to be slowed, times the fraction of an exhaust velocity it has to lose. That's just momentum. To take $\Delta v$ off a 28 t stage by throwing propellant out at $v_e$, you have to throw $28\,\Delta v/v_e$ metric tons of it, and here that's $28 \times 0.442 = 12.4\,\text{t}$. The exponential adds the other 3 t or so, and that's the cost of carrying the propellant for the later part of the braking through the earlier part, where it has to be slowed down too.
 
 Now put 15.6 t into the workbook's reserve slider, with the stage-1 $I_{sp}$ at 300 s, and set the payload so that the stack just reaches the line. It's about 20.5 t, so by this reckoning recovery costs about **2.3 t** of payload.
 
 You can check that by hand with the result from [booster recovery](lesson:booster-recovery). A reserve $m_r$ still aboard at separation raises the first stage's burnout mass from $m_f$ to $m_f + m_r$, and costs it
 
-$$\Delta v_{lost} = v_{e1}\ln\left(1 + \frac{m_r}{m_f}\right) = 2{,}942\,\ln\left(1 + \frac{15.6}{159.9}\right) = 274\,\text{m/s}$$
+$$\Delta v_{\text{lost}} = v_{e1}\ln\left(1 + \frac{m_r}{m_f}\right) = 2{,}942\,\ln\left(1 + \frac{15.6}{159.9}\right) = 274\,\text{m/s}$$
 
 At about 0.85 t of payload per 100 m/s, that's 2.3 t again. But the published figures differ by 5.3 t, and our forward estimate accounts for less than half of it.
 
@@ -362,7 +362,7 @@ answer: loss
 unit: t
 tolerance: 0.04
 hints:
-  - The reserve comes from the rocket equation run backward from the landing mass, $m_r = m_{land}(e^{\Delta v/v_e} - 1)$.
+  - The reserve comes from the rocket equation run backward from the landing mass, $m_r = m_{\text{land}}(e^{\Delta v/v_e} - 1)$.
   - Stage 1 then loses $v_e \ln(1 + m_r/159.9)$. Stage 2 has to supply that too, which fixes its mass ratio $R$.
   - With $R = (111.5 + P)/(4 + P)$, solve for $P$.
 solution: |
@@ -370,7 +370,7 @@ solution: |
 
   That propellant is still aboard at separation, so it raises the stage-1 burnout mass from 159.9 t to $159.9 + {{mr}}$ t, and stage 1 loses
 
-  $$\Delta v_{lost} = 2{,}942 \ln\!\left(1 + \frac{ {{mr}} }{159.9}\right) \approx {{dvl:3}}\,\text{m/s}$$
+  $$\Delta v_{\text{lost}} = 2{,}942 \ln\!\left(1 + \frac{ {{mr}} }{159.9}\right) \approx {{dvl:3}}\,\text{m/s}$$
 
   The total is fixed, so stage 2 has to make this up. It now has to deliver ${{dv2e:4}} + {{dvl:3}}$ m/s, which sets its mass ratio, and the mass ratio sets the payload:
 

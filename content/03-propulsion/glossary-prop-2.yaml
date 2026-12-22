@@ -7,7 +7,7 @@
   long: |
     $$r = \frac{\dot m_{ox}}{\dot m_f}, \qquad \dot m_f = \frac{\dot m}{1+r}, \qquad \dot m_{ox} = \frac{r\,\dot m}{1+r}$$
 
-    It is always defined by mass. The best $I_{sp}$ occurs [[fuel-rich]] of the [[stoichiometric-ratio]], and real engines move further from it for the sake of tank size, wall life and turbine temperature. The mixture ratio also fixes how a stage's volume is divided between its tanks: $V_f/V_{ox} = \rho_{ox}/(r\,\rho_f)$.
+    It is always defined by mass. The best $I_{sp}$ occurs [[fuel-rich]] of the [[stoichiometric-ratio]], and real engines are set a little to one side of that best value or the other, for the sake of tank size, wall life and turbine temperature. The mixture ratio also fixes how a stage's volume is divided between its tanks: $V_f/V_{ox} = \rho_{ox}/(r\,\rho_f)$.
   see: [stoichiometric-ratio, fuel-rich, bulk-density]
 
 - id: stoichiometric-ratio
@@ -30,7 +30,7 @@
   short: |
     The temperature the combustion products reach if all the chemical energy released goes into heating them and none is lost to the surroundings. For rocket propellants it is about 3,000 to 3,800 K, and it sets the chamber temperature $T_c$.
   long: |
-    It is calculated by chemical-equilibrium programs that balance the energy and allow the products to dissociate. Dissociation (H₂O and CO₂ partly splitting into OH, H, O and CO) absorbs energy and limits the flame temperature of every chemical propellant to roughly 3,800 K at most, with a flat peak near the [[stoichiometric-ratio]].
+    It is calculated by chemical-equilibrium programs that balance the energy and allow the products to dissociate. Dissociation (H₂O and CO₂ partly splitting into OH, H, O and CO) absorbs energy and limits the flame temperature of every chemical rocket to roughly 3,800 K at most, with a flat peak near the [[stoichiometric-ratio]].
   see: [mixture-ratio, characteristic-velocity]
 
 - id: hypergolic-propellant
@@ -58,9 +58,9 @@
   aka: [running rich]
   kind: term
   short: |
-    A mixture with more fuel than the stoichiometric ratio, that is, an O/F below the stoichiometric value. All liquid engines run fuel-rich, because the lighter products raise the exhaust velocity and the cooler gas is easier on the metal.
+    A mixture with more fuel than the stoichiometric ratio, that is, an O/F below the stoichiometric value. Nearly all liquid engines run fuel-rich, because the lighter products raise the exhaust velocity and the cooler gas is easier on the metal.
   long: |
-    Making the mixture fuel-rich lowers the mean molar mass of the exhaust (leftover H₂ and CO in place of H₂O and CO₂) faster than it lowers the flame temperature, so $\sqrt{T_c/\mathcal{M}}$ and $I_{sp}$ rise until the mixture becomes very rich. Fuel-rich gas is also chemically reducing, which protects copper chamber walls and turbine blades. Very fuel-rich gas (O/F well below 1) drives the turbines of gas-generator and fuel-rich staged-combustion engines.
+    Making the mixture fuel-rich lowers the mean molar mass of the exhaust (leftover H₂ and CO in place of H₂O and CO₂) faster than it lowers the flame temperature, so $\sqrt{T_c/\mathcal{M}}$ and $I_{sp}$ rise until the mixture becomes very rich. Fuel-rich gas is also chemically reducing, which protects copper chamber walls and turbine blades. Very fuel-rich gas (O/F below about 1) drives the turbines of gas-generator and fuel-rich staged-combustion engines.
   see: [mixture-ratio, stoichiometric-ratio, preburner]
 
 - id: coking
@@ -98,7 +98,7 @@
   short: |
     An open engine cycle in which a few percent of the propellant is burned very fuel-rich in a small gas generator to drive the turbopump, and the turbine exhaust is dumped overboard. It is simple and costs a few percent of $I_{sp}$. The F-1, J-2, Vulcain 2 and Merlin use it.
   long: |
-    The dumped gas leaves at low pressure and temperature and contributes little thrust, so the engine's $I_{sp}$ is the flow-weighted mean $(1-f)I_{main} + f I_{gg}$. The turbine loop is largely independent of the main chamber, which simplifies development and starting.
+    The dumped gas leaves at low pressure and temperature and contributes little thrust, so the engine's $I_{sp}$ is the flow-weighted mean $(1-f)I_{\text{main}} + f I_{gg}$. The turbine loop is largely independent of the main chamber, which simplifies development and starting.
   see: [engine-cycle, staged-combustion-cycle]
 
 - id: staged-combustion-cycle
@@ -134,7 +134,7 @@
   term: turbopump
   kind: device
   short: |
-    A pump driven by a turbine on the same shaft, which raises the propellant from tank pressure (a few bar) to hundreds of bar before it enters the engine. Large ones absorb tens of megawatts.
+    A pump driven by a turbine on the same shaft, which raises the propellant from tank pressure (a few bar) to hundreds of bar on its way to the combustion chamber. Large ones absorb tens of megawatts.
   long: |
     The shaft power of the pump is $P = \dot m\,\Delta p/(\rho\eta)$. A hydrogen pump needs far more power than an oxygen pump for the same mass flow, because hydrogen is 16 times less dense. Typical pump efficiencies are 0.6 to 0.8. The turbine is driven by a gas generator, a preburner or heated fuel (in an expander), or in small engines is replaced by an electric motor.
   see: [engine-cycle, pump-head, cavitation]
@@ -164,9 +164,9 @@
   short: |
     The margin by which the total pressure of the liquid at a pump inlet exceeds its vapor pressure, expressed as a height of liquid. A pump cavitates if the available NPSH falls below what its design requires.
   long: |
-    $$\text{NPSH}_a = \frac{p_{ull} + \rho\,a\,h - \Delta p_{loss} - p_v}{\rho\,g_0}$$
+    $$\text{NPSH}_a = \frac{p_{\text{ull}} + \rho\,a\,h - \Delta p_{\text{loss}} - p_v}{\rho\,g_0}$$
 
-    Here $p_{ull}$ is the ullage pressure, $\rho a h$ the acceleration head of a liquid column of height $h$ under the vehicle's thrust acceleration $a$, $\Delta p_{loss}$ the loss in the feed line and $p_v$ the vapor pressure. The same margin expressed as a pressure is the net positive suction pressure (NPSP).
+    Here $p_{\text{ull}}$ is the ullage pressure, $\rho a h$ the acceleration head of a liquid column of height $h$ under the vehicle's thrust acceleration $a$, $\Delta p_{\text{loss}}$ the loss in the feed line and $p_v$ the vapor pressure. The same margin expressed as a pressure is the net positive suction pressure (NPSP).
   see: [cavitation, ullage, pump-head]
 
 - id: injector
@@ -175,7 +175,7 @@
   short: |
     The plate at the head of a combustion chamber that meters the propellants through many small orifices, atomizes them and mixes the fuel with the oxidizer in the right ratio.
   long: |
-    The flow through each orifice follows $\dot m = C_d A\sqrt{2\rho\,\Delta p_{inj}}$. The injector pressure drop is typically chosen at 15 to 20% of the chamber pressure, so that fluctuations in chamber pressure change the flow only weakly ($\delta\dot m/\dot m = -\delta p_c/2\Delta p_{inj}$). Types of element include impinging jets, coaxial elements (shear or swirl) and the [[pintle-injector]].
+    The flow through each orifice follows $\dot m = C_d A\sqrt{2\rho\,\Delta p_{\text{inj}}}$. The injector pressure drop is typically chosen at 15 to 20% of the chamber pressure, so that fluctuations in chamber pressure change the flow only weakly ($\delta\dot m/\dot m = -\delta p_c/(2\,\Delta p_{\text{inj}})$). Types of element include impinging jets, coaxial elements (shear or swirl) and the [[pintle-injector]].
   see: [combustion-instability, pintle-injector]
 
 - id: autogenous-pressurization
@@ -184,7 +184,7 @@
   short: |
     Pressurizing a propellant tank with its own propellant: a little is tapped after the pump, vaporized and warmed on the engine, and fed back to the tank as gas. The Space Shuttle's external tank and Starship use it.
   long: |
-    It avoids a separate supply of helium and the high-pressure bottles that hold it. The gas is heavier per unit volume than helium ($m = pV\mathcal{M}/(R_u T)$), but warming it reduces the penalty, and for a vehicle returning from Mars it removes the need for helium altogether.
+    It avoids a separate supply of helium and the high-pressure bottles that hold it. Oxygen and methane are heavier gases than helium ($m = pV\mathcal{M}/(R_u T)$), but warming them reduces the penalty, and a vehicle returning from Mars needs no helium at all.
   see: [ullage, net-positive-suction-head]
 
 - id: combustion-instability
@@ -229,7 +229,7 @@
   short: |
     Cooling a rocket chamber and nozzle by passing a propellant (usually the fuel) through channels in the wall before injecting it. The heat absorbed returns to the chamber with the propellant, so almost none is wasted.
   long: |
-    The coolant's temperature rise is $\Delta T = \dot Q/(\dot m_c c_p)$. The wall is a thin liner of high conductivity (usually a copper alloy) whose temperature follows from a thermal circuit in series: $q = (T_{aw} - T_{cool})/(1/h_g + t/k + 1/h_c)$. The cost is the pump pressure needed to drive the coolant through the channels. Hydrogen is an excellent coolant; kerosene is limited by [[coking]].
+    The coolant's temperature rise is $\Delta T = \dot Q/(\dot m_c c_p)$. The wall is a thin liner of high conductivity (usually a copper alloy) whose temperature follows from a thermal circuit in series: $q = (T_{aw} - T_{\text{cool}})/(1/h_g + t/k + 1/h_c)$. The cost is the pump pressure needed to drive the coolant through the channels. Hydrogen is an excellent coolant; kerosene is limited by [[coking]].
   see: [throat-heat-flux, film-cooling, expander-cycle]
 
 - id: film-cooling
@@ -254,7 +254,7 @@
   short: |
     Cooling a nozzle wall by letting it run hot enough to radiate away all the heat it receives, $q = \varepsilon\sigma T^4$. It is practical only where the heat flux is low, far down large nozzles or on small thrusters, and uses refractory metals such as niobium alloys.
   long: |
-    The equilibrium wall temperature is $T = (q/\varepsilon\sigma)^{1/4}$: about 1,600 K for $0.3\,\text{MW/m}^2$, but over 5,000 K for a throat flux of $40\,\text{MW/m}^2$. The nozzle extension of the Merlin Vacuum engine is a radiatively cooled niobium alloy.
+    The equilibrium wall temperature is $T = (q/(\varepsilon\sigma))^{1/4}$, with $\varepsilon$ the emissivity of the surface. At $\varepsilon = 0.8$ that is about 1,600 K for $0.3\,\text{MW/m}^2$, but over 5,000 K for a throat flux of $40\,\text{MW/m}^2$. The nozzle extension of the Merlin Vacuum engine is a radiatively cooled niobium alloy.
   see: [stefan-boltzmann-law, regenerative-cooling]
 
 - id: heat-flux

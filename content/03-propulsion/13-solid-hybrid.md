@@ -76,13 +76,13 @@ The burn rate depends on the chamber pressure. But what sets the chamber pressur
 
 Start with what goes in. Say the burning surface has an area $A_b$. Every second the flame eats a layer $r$ deep off that whole surface, so a volume $A_b\,r$ of solid propellant turns into gas, and its mass is that volume times the propellant's density $\rho_p$. Gas is *generated* at the rate
 
-$$\dot m_{gen} = \rho_p A_b\,r = \rho_p A_b\,a\,p_c^{\,n}$$
+$$\dot m_{\text{gen}} = \rho_p A_b\,r = \rho_p A_b\,a\,p_c^{\,n}$$
 
 where the second form just puts the burn-rate law in for $r$.
 
 The gas *leaves* through the throat, and we already know how fast, because the throat is [[choked-flow|choked]]. In [nozzle performance](lesson:nozzle-performance) we found that a choked throat of area $A_t$ passes
 
-$$\dot m_{noz} = \frac{p_c A_t}{c^*}$$
+$$\dot m_{\text{noz}} = \frac{p_c A_t}{c^*}$$
 
 where $c^*$ is the [[characteristic-velocity]] of the hot gas, around 1,500 m/s for these propellants. Notice that the outflow is proportional to $p_c$. A throat with twice the pressure behind it passes twice the mass.
 
@@ -91,7 +91,7 @@ Now suppose the grain is making more gas than the throat is passing. The extra g
 ::figure[The mass balance of a solid motor. Gas is made over the whole burning surface and can leave only through the throat, so the chamber pressure rises or falls until the two rates match.]{src="figures/solid-hybrid-mass-balance.svg" alt="A solid motor cut along its length: a case filled with a propellant grain that has a cylindrical port down its center, and a nozzle at the aft end. Gas is generated all along the burning surface of the port, at a rate equal to the propellant's density times the burning area times the burn rate, while the surface recedes into the propellant at the burn rate r. The gas leaves through the throat, at a rate equal to the chamber pressure times the throat area, divided by the characteristic velocity c-star. The chamber pressure settles where the two rates are equal."}
 
 :::think
-Set $\dot m_{gen} = \dot m_{noz}$ and solve for $p_c$. Write $K = A_b/A_t$ for the ratio of burning area to throat area.
+Set $\dot m_{\text{gen}} = \dot m_{\text{noz}}$ and solve for $p_c$. Write $K = A_b/A_t$ for the ratio of burning area to throat area.
 
 ---
 
@@ -230,7 +230,7 @@ hint: At a fixed throat area, $p_c \propto A_b^{1/(1-n)}$.
 solution: |
   The throat hasn't changed, so $K$ rises by the same factor as the burning area, and the pressure goes as that factor to the power $1/(1-n)$:
 
-  $$\frac{p_{new}}{p_{old}} = \left(1 + \frac{ {{x}} }{100}\right)^{1/(1-{{n}})} = {{ratio:4}}$$
+  $$\frac{p_{\text{new}}}{p_{\text{old}}} = \left(1 + \frac{ {{x}} }{100}\right)^{1/(1-{{n}})} = {{ratio:4}}$$
 
   So the pressure rises by about ${{rise:.1f}}\%$, more than the area did. That's why cracks and debonds (places where the propellant has come away from the case) are a serious failure mode in solid motors, and why large grains are X-rayed before flight.
 ```
@@ -291,11 +291,11 @@ hints:
   - The burning area of an inhibited tube is $2\pi(r_0 + w)L$, proportional to the current radius of the core, $r_0 + w$.
   - The thrust is $C_F p_c A_t$ with $A_t$ fixed, and $p_c \propto A_b^{1/(1-n)}$.
 solution: |
-  The tube burns only on the wall of its core, whose area is $2\pi(r_0 + w)L$ for a grain of length $L$ that has burned a web $w$. So the area grows in proportion to the radius of the core, and $A_{b,end}/A_{b,start} = {{R}}/{{r0}} = {{ar:3}}$.
+  The tube burns only on the wall of its core, whose area is $2\pi(r_0 + w)L$ for a grain of length $L$ that has burned a web $w$. So the area grows in proportion to the radius of the core, and $A_{b,\text{end}}/A_{b,\text{start}} = {{R}}/{{r0}} = {{ar:3}}$.
 
   The pressure goes as $A_b^{1/(1-n)}$, and with $C_F$ and $A_t$ constant the thrust $C_F\,p_c\,A_t$ goes the same way:
 
-  $$\frac{F_{end}}{F_{start}} = \left(\frac{ {{R}} }{ {{r0}} }\right)^{1/(1-{{n}})} = {{fr:3}}$$
+  $$\frac{F_{\text{end}}}{F_{\text{start}}} = \left(\frac{ {{R}} }{ {{r0}} }\right)^{1/(1-{{n}})} = {{fr:3}}$$
 
   That's a strongly progressive curve. The case has to hold the pressure at the end of the burn, which is a lot more than the motor needs for most of it, and that's why a plain tube is rarely used on its own.
 ```

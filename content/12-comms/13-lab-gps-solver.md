@@ -362,7 +362,7 @@ About $3 \times 1.5 = 4.5\,\text{m}$ RMS. But 300 fixes won't give exactly that,
 
 ::::step[Check the prediction by Monte-Carlo]
 :::sim[In the simulator]
-Compare the measured horizontal RMS with $\sigma \cdot \text{HDOP}$, and the solid ellipse (measured from the dots) with the dashed one (predicted). Rerun a few times to see how much the measured figure wanders by chance. Then drag one satellite toward another and watch the cloud of fixes stretch in the direction the geometry can't see.
+Compare the measured horizontal RMS with $\sigma \cdot \text{HDOP}$, and the solid ellipse (measured from the dots) with the dashed one (predicted). Rerun a few times to see how much the measured figure wanders by chance. Then drag G3 across the sky until it sits beside G1, and watch the cloud of fixes stretch to about twice its length, in the direction the geometry can't see. (The scale in the corner of the plot grows to keep the cloud in view.)
 
 ::widget{name="gps-solver" view="montecarlo"}
 :::
@@ -398,6 +398,6 @@ The procedure you just ran (linearize, form $H$, solve, update) also runs inside
 - A pseudorange is a range plus $c\,b$, the same for every satellite. The clock error is a fourth unknown, so a fix needs four satellites, and more give least-squares redundancy.
 - Gauss–Newton linearizes with the Jacobian $H$, solves $H^\mathsf{T}H\,\Delta\mathbf{p} = H^\mathsf{T}\mathbf{r}$, and repeats. From the center of the Earth it converges in about five steps, the last few roughly squaring the error.
 - Each row of the geometry matrix is minus the unit vector to a satellite, followed by a 1 for the clock.
-- The covariance of the fix is $\sigma^2(H^\mathsf{T}H)^{-1}$, so the position error is ≈ σ × DOP. Satellites spread across the sky give a small DOP; bunched ones make $H^\mathsf{T}H$ nearly singular.
+- The covariance of the fix is $\sigma^2(H^\mathsf{T}H)^{-1}$, so the position error is $\approx \sigma \cdot \text{DOP}$. Satellites spread across the sky give a small DOP; bunched ones make $H^\mathsf{T}H$ nearly singular.
 - Leaving the clock out puts the fix about 90 km away, mostly downward, and leaves residuals that no position can explain.
 :::

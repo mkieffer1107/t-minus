@@ -38,7 +38,7 @@ That's one reason to build a network of thousands of low satellites, and buildin
 
 Follow one packet from a house to the internet. It starts at a small terminal on the roof, which these days is usually a flat [[phased-array|phased array]]: a panel of many small antennas whose signals are shifted in phase so that together they form one beam, and the beam can be swung across the sky electronically, with nothing moving, as in [the antennas lesson](lesson:antennas). It has to swing, because the satellite it's talking to is crossing the sky at 7.6 km/s. This first hop, between the terminal and the satellite, is the user link, and publicly filed designs put it in Ku-band, roughly 11 to 14 GHz.
 
-Now the packet is at the satellite, and it still has to reach the internet, which lives in fiber on the ground. The simplest thing the satellite can do is behave like a mirror in the sky. Whatever the user sends up, it amplifies, shifts to another frequency, and sends straight back down to a large ground station that's wired into the fiber backbone. That station is a [[gateway-station]], and the hop down to it is the gateway link. A gateway carries the traffic of a great many users, so it has bigger antennas than any user, and its links use higher bands with more bandwidth (publicly, Ka-band).
+Now the packet is at the satellite, and it still has to reach the internet, which lives in fiber on the ground. The simplest thing the satellite can do is behave like a mirror in the sky. Whatever the user sends up, it amplifies, shifts to another frequency, and sends straight back down to a large ground station that's wired into the fiber backbone. That station is a [[gateway-station|gateway]], and the hop down to it is the gateway link. A gateway carries the traffic of a great many users, so it has bigger antennas than any user, and its links use higher bands with more bandwidth (publicly, Ka-band, to which Starlink's newer satellites add E-band, above 70 GHz).
 
 A satellite that only repeats what it hears is called a [[bent-pipe]], and a GEO broadcast satellite works this way. For a low satellite it has a cost. The gateway has to be *in view of the same satellite* as the user, and a satellite at 550 km serves a footprint less than 2,000 km across (we'll work it out properly in a later section). So no user can be farther from a gateway than about one footprint diameter, some 2,000 km at the very most and less in practice, and serving users everywhere means gateways scattered across every region served, each close enough to its users that one satellite can see both.
 
@@ -64,7 +64,7 @@ How narrow can a beam be? Think first about what it ought to depend on. A bigger
 
 $$\theta \approx 70°\,\frac{\lambda}{D}$$
 
-Let's try it at 12 GHz, in the user band. The wavelength is $\lambda = c/f = (3\times10^8\,\text{m/s})/(12\times10^9\,\text{Hz}) = 2.5\,\text{cm}$, and an array about 1 m across gives $70° \times 0.025 = 1.75°$, which is $0.0305\,\text{rad}$. Straight down, at nadir, the ground is 550 km away, and the spot is the angle in radians times that distance, $0.0305\times550 = 17\,\text{km}$ across. Public descriptions put the cells at a few tens of kilometers, so we're at the same scale.
+Let's try it at 12 GHz, in the user band. The wavelength is $\lambda = c/f = (3\times10^8\,\text{m/s})/(12\times10^9\,\text{Hz}) = 2.5\,\text{cm}$, and an array about 1 m across gives $70° \times 0.025 = 1.75°$, which is $0.0305\,\text{rad}$. Straight down, at nadir, the ground is 550 km away, and the spot is the angle in radians times that distance, $0.0305\times550 = 17\,\text{km}$ across. Starlink's cells, as publicly described, are about 20 km across, so we're at the same scale.
 
 Narrow beams make [[frequency-reuse]] possible, and that's where the capacity comes from. Two beams far enough apart can transmit on the same frequency without bothering each other, because by the time one beam's energy reaches the other's cell it has fallen away to almost nothing. Neighbors can't share a frequency, but cells a little farther apart can. So we cut the band into $K$ pieces and give each cell one of them, arranged so that no two neighbors match. $K$ is the reuse factor, the number of distinct channels in a cluster of cells. If $B$ is the whole band, each cell gets $B/K$ hertz of it, and yet the whole band is used again and again across the map.
 
@@ -148,12 +148,14 @@ so the pass lasts $16.9/360$ of that:
 
 $$t = \frac{16.9°}{360°}\times5{,}730\,\text{s} \approx 270\,\text{s} \approx 4.5\,\text{minutes}.$$
 
-Four and a half minutes is the best case. A pass off to one side crosses a shorter chord of the footprint and is over sooner. So a terminal has to change satellites every few minutes at most, and more often when the pass is off-center. The switch from one satellite to the next is a [[handover]]. What saves the situation is that none of this is a surprise. The network knows every orbit, so it can plan each handover in advance and make the new link before it breaks the old one.
+Four and a half minutes is the best case. A pass off to one side crosses a shorter chord of the footprint and is over sooner. So a terminal has to change satellites at least every few minutes, and more often when the pass is off-center. The switch from one satellite to the next is a [[handover]]. What saves the situation is that none of this is a surprise. The network knows every orbit, so it can plan each handover in advance and make the new link before it breaks the old one.
 :::
 
 Here's a handover from the terminal's point of view. The mask lines at $25°$ bound the cone of sky the terminal can use. The satellite it's been talking to is about to sink below the mask on one side, and the next one has just risen above it on the other. The terminal's phased array forms a beam toward the newcomer before it lets go of the old one, so for a moment both links are up, and no packet is lost in the switch.
 
 ::figure[A handover. The terminal links to the rising satellite before the setting one drops below the 25° mask, so the two links overlap briefly: make before break.]{src="figures/satellite-networks-handover.svg" alt="A handover. A user terminal can use a satellite only while it is more than 25 degrees above the horizon, inside the cone between two mask lines. Satellite A, moving along its track, is about to drop below the mask on one side while satellite B has just risen above it on the other. The terminal links to B before it drops A. A timeline below shows the two links overlapping for a short time: make before break."}
+
+That's the ideal, and it takes a terminal that can hold two beams at once. Starlink's standard terminal, as far as outsiders have measured, holds only one. Every 15 seconds the network decides afresh which satellite the terminal gets, usually one high in the sky, so the changes come well before the mask forces them, and a few packets can be lost in each.
 
 ```problem
 id: pass-duration
@@ -198,7 +200,7 @@ Start with the shortest trip there is. A user sends a packet up to a satellite d
 
 $$\frac{2h}{c} = \frac{2\times550\,\text{km}}{299{,}792\,\text{km/s}} = 3.7\,\text{ms}$$
 
-and for GEO, at 35,786 km, the same sum gives 239 ms. These are one-way delays, from the user through the satellite to the gateway, and they're minimums, since a satellite off to one side is farther away. A request and its response make the trip twice, so a LEO network adds about 7 ms of [[propagation-latency]] to a round trip and a GEO network about half a second (the orbit-zoo lesson got 0.48 s). Half a second is enough to spoil a conversation. It's just as bad for any protocol that waits to hear that one piece of data arrived before it sends the next, because every exchange then costs half a second of waiting.
+and for GEO, at 35,786 km, the same sum gives 239 ms. These are one-way delays, from the user through the satellite to the gateway, and they're minimums, since a satellite off to one side is farther away. A request and its response make the trip twice, so a LEO network adds about 7 ms of [[propagation-latency]] to a round trip and a GEO network about half a second (the orbit-zoo lesson got 0.48 s). Half a second is enough to spoil a conversation. It's just as bad for any protocol that waits to hear that one piece of data arrived before it sends the next, because every exchange then costs half a second of waiting. The 7 ms, for its part, is only the light's share of what a LEO user waits. The packets also queue for their turn on the radio link and cross the network on the ground, and SpaceX gave 26 ms as the median for Starlink's customers in the United States in June 2025.
 
 Now fiber. Glass has a refractive index of about 1.5, so light in it goes at about $c/1.5 = 0.67c$, and every kilometer takes 50% longer than it would in vacuum. On top of that, real cables follow coasts and sea floors rather than great circles, so a cable is longer than the great-circle distance $d$ by a route factor $\beta$, commonly 1.1 to 1.5.
 
@@ -270,13 +272,13 @@ solution: |
   Difference: ${{tf:4}} - {{tl:4}} \approx {{diff:3}}\,\text{ms}$, and that's before any switching delays, which take some of it back.
 ```
 
-All of this assumes delays of milliseconds. Go much farther and the assumption breaks. Mars is 3 to 22 light-minutes away, one way, depending on where the two planets are, and the ordinary internet protocols are built around prompt acknowledgments: send something, hear back that it arrived, send more. Waiting twenty minutes or more for every acknowledgment doesn't work. [[delay-tolerant-networking|Delay-tolerant networking]] gives up on the idea of a connection altogether. Data travels as *store-and-forward bundles*: each node holds what it has until the next link is available and then passes it on, and there's no end-to-end session at all. NASA's bundle protocol has been tested on the International Space Station and in deep space, and it's the natural interplanetary counterpart of the mesh of routers we've been building in orbit.
+All of this assumes delays of milliseconds. Go much farther and the assumption breaks. Mars is 3 to 22 light-minutes away, one way, depending on where the two planets are, and the ordinary internet protocols are built around prompt acknowledgments: send something, hear back that it arrived, send more. Waiting 6 to 44 minutes for every acknowledgment doesn't work. [[delay-tolerant-networking|Delay-tolerant networking]] gives up on the idea of a connection altogether. Data travels as *store-and-forward bundles*: each node holds what it has until the next link is available and then passes it on, and there's no end-to-end session at all. NASA uses this bundle protocol on the International Space Station, and since January 2026 it's a regular service of the agency's near-Earth and deep-space networks. It's the natural interplanetary counterpart of the mesh of routers we've been building in orbit.
 
 ## Capacity per square kilometer
 
 How many bits per second can the sky deliver to a square kilometer of ground? We have all the pieces now, so let's put them together, starting from one cell. With a reuse factor $K$, each cell has $B/K$ hertz of spectrum. Each hertz carries some number of bits per second, the [[spectral-efficiency|spectral efficiency]] $\eta$. (It's no relation to the nadir angle $\eta$ of the footprint triangle. Both subjects use the letter, and I've kept the usual one in each.) How big $\eta$ can be is set by the signal-to-noise ratio, through Shannon's formula from [the capacity lesson](lesson:channel-capacity), the [[shannon-hartley-theorem|Shannon–Hartley theorem]]. Divide its capacity by the bandwidth and you get the most bits per second that one hertz can carry:
 
-$$C = B\log_2\!\left(1 + \frac{S}{N}\right) \qquad\Longrightarrow\qquad \eta = \frac{C}{B} \le \log_2\!\left(1 + \frac{S}{N}\right)$$
+$$C = B\log_2\!\left(1 + \frac{S}{N}\right) \qquad\Longrightarrow\qquad \eta \le \frac{C}{B} = \log_2\!\left(1 + \frac{S}{N}\right)$$
 
 So one cell carries $\eta B/K$ bits per second, and dividing by the cell's area gives the capacity per unit area:
 
@@ -293,7 +295,7 @@ $$\frac{C}{\text{area}} = \frac{3\times2\times10^{9}\,\text{bit/s}}{4\times227\,
 
 Per cell it's the same thing without dividing by the area, $3\times2\times10^{9}/4\,\text{bit/s} = 1.5\,\text{Gbit/s}$. That sounds like a lot until you count who's sharing it. In the busy evening hours a cell can have a few hundred subscribers online, and 300 active users splitting 1.5 Gbit/s get 5 Mbit/s each.
 
-Notice what isn't in $\eta B/(K A_\text{cell})$: the number of satellites overhead. The capacity per area is set by the spectrum and the cell size, however many satellites there are. Adding satellites helps in only two ways: (a) by putting more satellites in view of a cell, so that different ones can serve it on different channels or beams, and (b) by allowing smaller cells.
+Notice what isn't in $\eta B/(K A_\text{cell})$: the number of satellites overhead. That's because the formula takes for granted that the cell has a beam on it all the time, and beams are what the satellites supply. One satellite's footprint holds about 12,000 cells of this size, and to light them all, at 1.5 Gbit/s apiece, it would have to send 18,000 Gbit/s. The V2 Mini, the satellite that makes up most of Starlink at the end of 2026, is quoted at about 96 Gbit/s, enough for 64 of them. So as long as cells are waiting for a beam, twice the satellites carry about twice the traffic. A busy cell that already has its beam is another matter. There the formula is the ceiling, and more satellites raise it in only two ways: (a) by putting more satellites in view of the cell, so that different ones can serve it on different channels or beams, and (b) by allowing smaller cells.
 :::
 
 ```problem
@@ -352,17 +354,17 @@ The spectral efficiency $\eta$ is capped by the signal-to-noise ratio and the in
 
 The cell size $A$ is set by the antenna aperture on the satellite, since the spot is the beamwidth times the altitude and the beamwidth goes as $\lambda/D$. Smaller cells need bigger arrays or lower orbits, and more beams cost power and mass.
 
-Then come two limits that don't appear in the fraction at all. Demand is uneven: a cell over a city is overloaded while a cell over the ocean sits empty, and the network is limited by its busiest cells, not by its average. And every beam takes transmit power from the solar array and adds heat to the thermal budget, as in [the satellite power lesson](lesson:space-power).
+Then come two limits that don't appear in the fraction at all. Demand is uneven: a cell over a city is overloaded while a cell over the ocean sits empty, and the network is limited by its busiest cells, not by its average. And every beam takes transmit power from the solar array and adds heat to the thermal budget, as in [the satellite power lesson](lesson:space-power), so a satellite can light only so many cells at once.
 
 The drawing puts the four factors of $\eta B/(KA)$ next to their limits. The two on top of the fraction are capped by regulation and by physics, and the two underneath are traded off against interference and against the size of the satellite's antenna.
 
 ::figure[What sets the capacity per square kilometer. Each factor of $\eta B/(KA)$ has a limit of its own, and the number of satellites appears directly in none of them.]{src="figures/satellite-networks-capacity.svg" alt="What sets the capacity per square kilometer. The capacity per unit area equals eta times B divided by K times A. Each factor has its own limit: the spectrum B is regulated and shared; the spectral efficiency eta is set by the signal-to-noise and interference ratio through Shannon's formula; the reuse factor K is set by how much neighboring beams leak into each other; and the cell area A is set by the satellite's aperture, through the beamwidth times the altitude."}
 
-A newer variant is *direct-to-cell* service, in which satellites with very large arrays talk straight to ordinary mobile phones, in spectrum licensed to mobile operators. The phone is the hard end of that link. Look at the [[friis-equation|Friis equation]] from the [link budget lesson](lesson:link-budget), which gives the power received across a distance $d$:
+A newer variant is *direct-to-cell* service, in which satellites with very large arrays talk straight to ordinary mobile phones, so far in spectrum licensed to mobile operators. The phone is the hard end of that link. Look at the [[friis-equation|Friis equation]] from the [link budget lesson](lesson:link-budget), which gives the power received across a distance $d$:
 
 $$P_r = P_t\,G_t\,G_r\left(\frac{\lambda}{4\pi d}\right)^2$$
 
-When the phone transmits, $P_t$ is a fraction of a watt, $G_t$ is the gain of a small antenna that has to work whichever way the phone is held, about one, and the distance is fixed by the orbit. The only factor left to work with is $G_r$, the satellite's own antenna. On the way down the roles swap, but the phone's antenna is still the weak factor, so either way the satellite has to make up the difference with a very large aperture. As publicly described, the rates are modest, of the order of a few megabits per second per beam, shared by everyone in the beam.
+When the phone transmits, $P_t$ is a fraction of a watt, $G_t$ is the gain of a small antenna that has to work whichever way the phone is held, about one, the distance is fixed by the orbit, and the wavelength by the phone. The only factor left to work with is $G_r$, the satellite's own antenna. On the way down the roles swap, but the phone's antenna is still the weak factor, so either way the satellite has to make up the difference with a very large aperture. As publicly described, the rates in 2026 are modest, of the order of a few megabits per second per beam, shared by everyone in the beam.
 
 ```problem
 id: sky-vs-fibre-self
@@ -371,11 +373,14 @@ level: 2
 prompt: |
   A friend says: "Putting twice as many satellites in orbit will double the internet speed in a city." Using the capacity-per-area formula, say when this is roughly true and when it isn't.
 rubric:
-  - Capacity per area is set by bandwidth, spectral efficiency, reuse and cell size, not directly by the number of satellites
-  - More satellites help only if they add reuse or smaller cells, or put more satellites in view that can use different channels
+  - Roughly true while cells are waiting for a beam. One satellite lights only a few of the cells it can see, so twice the satellites light about twice as many
+  - Once a cell has its beam all the time, its capacity per area is set by bandwidth, spectral efficiency, reuse and cell size, not directly by the number of satellites
+  - From then on more satellites help only if they add reuse or smaller cells, or put more satellites in view that can use different channels
   - In a busy cell the limit is spectrum and interference, so extra satellites add little unless the cells shrink or spectrum is added
 solution: |
-  Look at the formula, $C/\text{area} = \eta B/(K A_\text{cell})$. There's no term in it for the number of satellites. Extra satellites help only if they change one of its factors: smaller cells, a lower reuse factor, or more of the spectrum reused in space. If several satellites are in view of one cell, they can serve it on different channels or beams, which in effect multiplies the bandwidth available to that cell, but interference and the satellites' own power limit how far that goes. In a busy city cell, then, the limit is the spectrum and the interference, and doubling the satellites buys little unless the cells shrink or more spectrum is added.
+  It's roughly true as long as beams are what's short. A satellite can light only a small part of the cells it sees at any one moment, so if the city's cells are waiting their turn for a beam, twice the satellites give them about twice the beam time.
+
+  Once every cell of the city has a beam on it all the time, look at the formula, $C/\text{area} = \eta B/(K A_\text{cell})$. There's no term in it for the number of satellites. Extra satellites help only if they change one of its factors: smaller cells, a lower reuse factor, or more of the spectrum reused in space. If several satellites are in view of one cell, they can serve it on different channels or beams, which in effect multiplies the bandwidth available to that cell, but interference and the satellites' own power limit how far that goes. In a busy city cell, then, the limit is the spectrum and the interference, and doubling the satellites buys little unless the cells shrink or more spectrum is added.
 
   Where demand is thin, the network is limited by coverage rather than capacity, and more satellites change the speed very little. As a rule of thumb, capacity comes from spectrum and spatial reuse, and the satellites are the means of reusing it.
 ```
@@ -441,8 +446,8 @@ solution: |
 
 :::recap
 - A LEO network has user links, gateway links and laser inter-satellite links. A bent pipe needs a gateway in view of the same satellite; inter-satellite links let traffic cross oceans.
-- Phased arrays form spot beams that make small cells, and frequency reuse repeats the spectrum across them. A satellite at 550 km is usable for about 4.5 minutes, so handovers are frequent and planned in advance.
+- Phased arrays form spot beams that make small cells, and frequency reuse repeats the spectrum across them. A satellite at 550 km is usable for at most about 4.5 minutes, so handovers are frequent and planned in advance.
 - The propagation latency through LEO is a few milliseconds up and down, against about 240 ms for GEO (one way across the system). Light in vacuum beats fiber ($0.67c$ on a winding route) beyond about 1,300 km in the simplest geometry, and farther in practice.
-- Capacity per area is $\eta B/(K A_\text{cell})$. It depends on spectrum, spectral efficiency, reuse and cell size, and not on the number of satellites by itself.
+- A cell that has a beam all the time gets a capacity per area of $\eta B/(K A_\text{cell})$, set by spectrum, spectral efficiency, reuse and cell size. The number of satellites sets how many cells can have a beam at once.
 - A deorbit from 550 km costs only 144 m/s or so, about 1% of the satellite's mass in propellant, so disposal at the end of life is cheap compared with the debris it prevents.
 :::

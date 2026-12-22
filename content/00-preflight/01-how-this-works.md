@@ -180,7 +180,7 @@ solution: |
 
 That's how the course teaches. The rest is where things are in the app.
 
-**Home** is a picture: the Earth filling the window, a spacecraft drawn in ink in front of it, the name, and two buttons. One of the buttons takes you to the next thing to do, which is the reviews if any are due and otherwise the next lesson. The other opens **Contents**, which lists every part and every lesson, each marked with how far you've got, and tells you how you stand against your target date.
+**Home** is a picture: the Earth filling the window, a spacecraft drawn in ink in front of it, the name, and two buttons. One of the buttons takes you to the next thing to do, which is the reviews if any are due and otherwise the next lesson. The other opens **Contents**, which lists every part and every lesson, each marked with how far you've gotten, and tells you how you stand against your target date.
 
 **Map** shows the same lessons as a graph: every lesson is a mark, and lines run up from it to the lessons that build on it. You don't have to go in order. Any lesson that's unlocked is yours to take, and I'd encourage you to move between parts now and then, because it keeps the material fresh.
 

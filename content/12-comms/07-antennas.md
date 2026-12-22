@@ -29,7 +29,7 @@ notes: "G = η (π D / λ)²; θ ≈ 70° λ/D. Phased array: sum of phasors (ca
   sliders (shows grating lobes). Widget array-factor (comms)."
 ---
 
-The transmitter on Voyager 1 puts out about 23 watts, a bright light bulb's worth of radio, and it can still be heard from across the solar system. Nothing on the way made the signal any stronger. What the spacecraft did was refuse to waste it. Instead of letting those 23 W spread out in every direction, it gathered them with a dish 3.7 m across into a beam less than a degree wide, and pointed that beam at the Earth.
+The transmitter on Voyager 1 can put out about 23 watts, no more than the bulb in a refrigerator takes, and it can still be heard from across the solar system. Nothing on the way made the signal any stronger. What the spacecraft did was refuse to waste it. Instead of letting those 23 W spread out in every direction, it gathered them with a dish 3.7 m across into a beam less than a degree wide, and pointed that beam at the Earth.
 
 That's what an antenna is for. It doesn't make power; it decides where the power goes.
 

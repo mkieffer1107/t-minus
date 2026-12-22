@@ -87,6 +87,7 @@ params:
   i3: {range: [800, 1200], step: 10}
   w1: {range: [0.1, 0.5], step: 0.05}
   w2: {range: [0.1, 0.5], step: 0.05}
+require: i1 + i2 > i3   # true of every real body: the difference is twice the sum of m z²
 derived:
   wd3: (i1 - i2) * w1 * w2 / i3
 prompts:
@@ -115,7 +116,7 @@ So take the spin about axis 1 and nudge it,
 
 $$\boldsymbol\omega = (\Omega + \epsilon_1,\ \epsilon_2,\ \epsilon_3)$$
 
-with all three $\epsilon$'s small, and go through the torque-free equations one line at a time. The first has $\omega_2\omega_3 = \epsilon_2\epsilon_3$ on the right, a small number times a small number, which is second order, so we drop it. That leaves $\dot\epsilon_1 = 0$: to first order the spin rate doesn't change. The second has $\omega_3\omega_1 = \epsilon_3(\Omega + \epsilon_1) = \Omega\epsilon_3 + \epsilon_3\epsilon_1$, and dropping the second-order piece leaves $\Omega\epsilon_3$. In the third, the same way, $\omega_1\omega_2 \approx \Omega\epsilon_2$. On the left, $\Omega$ is constant, so $\dot\omega_2 = \dot\epsilon_2$ and $\dot\omega_3 = \dot\epsilon_3$. To first order, then,
+with all three $\epsilon$'s small, and go through the torque-free equations one line at a time. The first has $\omega_2\omega_3 = \epsilon_2\epsilon_3$ on the right, a small number times a small number, which is second order, so we drop it. With $\Omega$ constant, that leaves $\dot\epsilon_1 = 0$: to first order the spin rate doesn't change. The second has $\omega_3\omega_1 = \epsilon_3(\Omega + \epsilon_1) = \Omega\epsilon_3 + \epsilon_3\epsilon_1$, and dropping the second-order piece leaves $\Omega\epsilon_3$. In the third, the same way, $\omega_1\omega_2 \approx \Omega\epsilon_2$. On the left, $\omega_2$ and $\omega_3$ are just $\epsilon_2$ and $\epsilon_3$. To first order, then,
 
 $$I_2\dot\epsilon_2 = (I_3 - I_1)\,\Omega\,\epsilon_3, \qquad I_3\dot\epsilon_3 = (I_1 - I_2)\,\Omega\,\epsilon_2$$
 
@@ -145,13 +146,13 @@ $$\ddot\epsilon = \lambda^2\epsilon, \qquad \lambda = \Omega\sqrt{\frac{(I_2 - I
 
 The solutions are $e^{\lambda t}$ and $e^{-\lambda t}$, and whatever the nudge, the growing one soon takes over.
 
-The square root is a ratio of moments of inertia, of order one unless two of them are nearly equal, so the growth rate is comparable to the spin rate itself. Try a box with moments of 30, 60 and 90 kg·m², spun about the middle axis at 30 rpm, which is $\Omega = \pi\,\text{rad/s}$, a turn every two seconds:
+The square root is a ratio of moments of inertia, of order one unless two of them are nearly equal, so the growth rate is comparable to the spin rate itself. Try a thin flat plate with moments of 30, 60 and 90 kg·m², spun about the middle axis at 30 rpm, which is $\Omega = \pi\,\text{rad/s}$, a turn every two seconds:
 
 $$\lambda = \pi\sqrt{\frac{(60 - 30)(90 - 60)}{30\times90}} = \pi\sqrt{\tfrac13} \approx 1.8\,\text{s}^{-1}$$
 
 The wobble grows by a factor of $e$ every $0.55\,\text{s}$. A nudge of a tenth of a degree has to grow three-hundredfold to reach 30 degrees, which takes $\ln 300 \approx 5.7$ of those factors, about three seconds, or a turn and a half. By then the linear picture has stopped being accurate, and the nonlinear terms we dropped carry the body through a half-turn and back. The flip then repeats periodically, indefinitely, as Dzhanibekov saw.
 
-The drawing puts the three spins side by side, and below it you can throw the box yourself.
+The drawing puts the three spins side by side, and below it you can throw a box yourself.
 
 ::figure[The same body spun about each principal axis. Spin about the axis of least or of greatest inertia is steady; spin about the intermediate axis grows any small wobble until the body turns over.]{src="figures/eulers-equations-three-spins.svg" alt="Three drawings of the same book-shaped body, spun about each of its three principal axes in turn. About the long axis (least inertia) and about the axis through the cover (greatest inertia) the spin stays steady. About the middle axis, across the width of the cover, the spin is unstable and the body repeatedly turns over."}
 
@@ -167,6 +168,7 @@ params:
   i2: {range: [50, 70], step: 2}
   i3: {range: [80, 100], step: 2}
   rpm: {range: [10, 60], step: 5}
+require: i1 + i2 > i3   # true of every real body: the difference is twice the sum of m z²
 derived:
   W: rpm * 2 * pi / 60
   lam: W * sqrt((i2 - i1) * (i3 - i2) / (i1 * i3))
@@ -196,12 +198,13 @@ params:
   i2: {range: [50, 70], step: 2}
   i3: {range: [80, 100], step: 2}
   rpm: {range: [10, 60], step: 5}
+require: i1 + i2 > i3   # true of every real body: the difference is twice the sum of m z²
 derived:
   W: rpm * 2 * pi / 60
   wn: W * sqrt((i3 - i1) * (i3 - i2) / (i1 * i2))
   T: 2 * pi / wn
 prompt: |
-  The same kind of satellite ($I_1 = {{i1}}$, $I_2 = {{i2}}$, $I_3 = {{i3}}\,\text{kg·m}^2$) is spun instead at ${{rpm}}\,\text{rpm}$ about axis 3. A small disturbance makes the body rates wobble. What is the period of that wobble, as seen in the body rates?
+  A box-shaped satellite with principal moments $I_1 = {{i1}}$, $I_2 = {{i2}}$ and $I_3 = {{i3}}\,\text{kg·m}^2$ is spun at ${{rpm}}\,\text{rpm}$ about axis 3. A small disturbance makes the body rates wobble. What is the period of that wobble, as seen in the body rates?
 answer: T
 unit: s
 hint: For spin about axis 3, the linearized wobble frequency is $\Omega\sqrt{(I_3 - I_1)(I_3 - I_2)/(I_1 I_2)}$.
@@ -295,7 +298,7 @@ That slowness is the basis of [[spin-stabilization]]. Spin a spacecraft up so th
 
 :::rule[Spin stabilization in practice]
 - Typical spin rates run from a few to about $100\,\text{rpm}$. Spinning upper stages are spun up before a solid-motor burn so that the thrust misalignment averages out.
-- Environmental torques in orbit (solar pressure, gravity gradient, magnetic) are mostly a few to a few tens of micronewton-meters; with $L$ in the hundreds of $\text{N·m·s}$, the axis drifts by degrees over weeks.
+- In a high orbit the environmental torques, mostly from the pressure of sunlight, are a few to a few tens of micronewton-meters; with $L$ in the hundreds of $\text{N·m·s}$, the axis drifts by degrees over weeks.
 - The cost is that the whole body spins, so instruments sweep the sky instead of staring at one point. That led to dual-spin designs with a despun platform, and to three-axis control with [reaction wheels](lesson:attitude-actuators).
 :::
 

@@ -128,12 +128,12 @@
 
 - id: test-stand
   term: test stand
-  aka: [static firing, static fire, thrust stand]
+  aka: [thrust stand]
   kind: device
   short: |
     A fixed structure that holds a rocket engine or motor while it fires and measures its thrust with load cells and, for a liquid engine, its propellant flow with flow meters. Specific impulse is found from the two.
   long: |
-    The engine is bolted to a thrust frame that can move slightly along its axis and pushes on load cells mounted against a fixed structure; the stand is calibrated in place with known forces. Each feed line has a flow meter, usually a turbine meter that gives a volume flow, converted to a mass flow with a density worked out from the measured temperature and pressure. Then $I_{sp} = F/(\dot m\,g_0)$.
+    Firing an engine that is held in place like this is called a static firing, or static fire. The engine is bolted to a thrust frame that can move slightly along its axis and pushes on load cells mounted against a fixed structure; the stand is calibrated in place with known forces. Each feed line has a flow meter, usually a turbine meter that gives a volume flow, converted to a mass flow with a density worked out from the measured temperature and pressure. Then $I_{sp} = F/(\dot m\,g_0)$.
 
     A solid motor has no flow to meter, so it is weighed before and after the firing and its thrust is integrated over the burn: $I_{sp} = \int F\,dt\,/\,(m_p\,g_0)$. A stand at sea level measures the sea-level figure; altitude test facilities pump the exhaust away to hold a near-vacuum around the nozzle and measure the vacuum figure directly.
   see: [specific-impulse, vacuum-isp, total-impulse]
@@ -258,7 +258,7 @@
 
     $$\pi = \frac{1/R - \varepsilon}{1 - \varepsilon}$$
 
-    In a stack each stage is the payload of the one below, so the overall payload fraction is the product of the stages' fractions. For $N$ identical stages sharing the $\Delta v$ equally (the optimum),
+    In a stack each stage, with everything on top of it, is the payload of the one below, so the overall payload fraction is the product of the stages' fractions. For $N$ identical stages sharing the $\Delta v$ equally (the optimum),
 
     $$\pi = \left(\frac{e^{-\Delta v/(N v_e)} - \varepsilon}{1 - \varepsilon}\right)^N$$
   see: [staging, structural-coefficient, payload-ratio]
@@ -282,7 +282,7 @@
 
     $$v_{e,\text{eff}} = \frac{\sum F}{\sum \dot m}$$
 
-    Its advantages are that all the engines are started and checked on the ground, the vehicle is shorter, and one core can fly with different numbers of boosters. Its disadvantage is that the core's engines spend the booster phase at low altitude, partly lifting the boosters.
+    Its advantages are that both sets of engines are started and checked on the ground, the vehicle is shorter, and one core can fly with different numbers of boosters. Its disadvantage is that the core's engines spend the booster phase at low altitude, partly lifting the boosters.
   see: [staging, serial-staging]
 
 - id: single-stage-to-orbit
@@ -290,7 +290,7 @@
   aka: [SSTO]
   kind: term
   short: |
-    A vehicle that reaches orbit without discarding any stages. With chemical propellants its structural coefficient must be so low that almost nothing is left for payload, and none has yet flown to orbit.
+    A vehicle that reaches orbit without discarding any stages. With chemical engines it has to be some 90 to 95% propellant, and the tanks and engines take nearly all the rest, so almost nothing is left for payload. None has yet flown to orbit.
   long: |
     A stage's maximum $\Delta v$, with no payload, is $v_e\ln(1/\varepsilon)$. For $\varepsilon = 0.08$ and $I_{sp} = 340\,\text{s}$ that is about 8.4 km/s, short of the 9.4 km/s needed. Even at $\varepsilon = 0.05$ and 350 s, the payload is only one or two percent of the liftoff mass, and it is lost if the structure comes out about 30% heavier than planned, which is within the growth designers allow for in a new design.
   see: [staging, structural-coefficient]
@@ -338,7 +338,7 @@
   aka: [total pressure, "p_0"]
   kind: term
   short: |
-    The pressure a moving gas would reach if brought to rest isentropically, $p_0/p = (1 + \tfrac{\gamma-1}{2}M^2)^{\gamma/(\gamma-1)}$. Friction and shocks lower it, so its loss measures the energy wasted.
+    The pressure a moving gas would reach if brought to rest isentropically, $p_0/p = (1 + \tfrac{\gamma-1}{2}M^2)^{\gamma/(\gamma-1)}$. Friction and shocks lower it, and the drop measures how much of the gas's ability to do work is wasted.
   long: |
     $$\frac{p_0}{p} = \left(1 + \frac{\gamma-1}{2}M^2\right)^{\frac{\gamma}{\gamma-1}}$$
 
@@ -364,7 +364,7 @@
   short: |
     The change of a fluid's density with pressure. In gas flows it matters once the Mach number exceeds about 0.3, where the density changes by more than about 5%; below that, incompressible results such as Bernoulli's equation are accurate.
   long: |
-    For isentropic flow, $d\rho/\rho = -M^2\,dv/v$. At low Mach numbers changes of speed barely affect the density; at $M = 1$ the density falls exactly as fast as the speed rises; above Mach 1 it falls faster, so the mass flux per unit area decreases as the gas accelerates. This is why supersonic nozzles must diverge.
+    For isentropic flow, $d\rho/\rho = -M^2\,dv/v$. At low Mach numbers changes of speed barely affect the density; at $M = 1$ the density falls exactly as fast as the speed rises; above Mach 1 it falls faster, so the mass flow per unit area decreases as the gas accelerates. This is why supersonic nozzles must diverge.
   see: [mach-number, incompressible-flow, bernoulli-equation]
 
 # ── nozzle-flow ─────────────────────────────────────────────────────────────────────────
@@ -374,7 +374,7 @@
   aka: [converging–diverging nozzle, CD nozzle, Laval nozzle]
   kind: device
   short: |
-    A nozzle that narrows to a throat and then widens. Subsonic gas accelerates to Mach 1 in the converging part and continues to accelerate supersonically in the diverging part. Every rocket engine uses one.
+    A nozzle that narrows to a throat and then widens. Subsonic gas accelerates to Mach 1 in the converging part and continues to accelerate supersonically in the diverging part. Every chemical rocket engine uses one.
   long: |
     The shape follows from the area–velocity relation, $dA/A = (M^2 - 1)\,dv/v$: below Mach 1 a gas speeds up when the area shrinks, above Mach 1 when it grows, and it can pass through Mach 1 only at the minimum area. It is named after Gustaf de Laval, who developed it for steam turbines in the 1880s.
   see: [nozzle-throat, area-mach-relation, choked-flow]

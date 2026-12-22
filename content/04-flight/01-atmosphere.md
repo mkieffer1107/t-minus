@@ -262,7 +262,7 @@ prompt: |
   Estimate the scale height of the atmosphere for: **{{body}}**. Take the specific gas constant as ${{R}}\,\text{J/(kg·K)}$, the temperature as ${{T}}\,\text{K}$ and gravity as ${{g}}\,\text{m/s}^2$.
 answer: H
 unit: km
-hint: $H = RT/g$ comes out in meters when everything goes in in SI units.
+hint: $H = RT/g$ comes out in meters when everything is in SI units.
 solution: |
   Put the three numbers into $H = RT/g$. With everything in SI units the quotient is in meters, and dividing by 1,000 gives kilometers:
 
@@ -324,7 +324,7 @@ The better way takes two steps. First we use the exponential for the pressure, w
 
 $$p \approx 101.3 \times 0.180 = 18.2\,\text{kPa}$$
 
-Then we turn that pressure into a density with the gas law, using the temperature the air really has at 12 km. The pressure has to go in in pascals:
+Then we turn that pressure into a density with the gas law, using the temperature the air really has at 12 km. The pressure has to be in pascals:
 
 $$\rho = \frac{p}{RT} = \frac{18{,}200}{287 \times 217} = 0.29\,\text{kg/m}^3$$
 

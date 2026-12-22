@@ -78,7 +78,7 @@ With the board level, find $a_z$ in the serial monitor. We just worked out that 
 Upload the sketch below. It's illustrative Arduino C++ for an MPU-6050, and its register numbers come from that chip's register map, so if your part is a different one, check its numbers. Then open the Serial Monitor or the Serial Plotter at 115,200 baud and leave the board flat with the chip facing up.
 
 ```cpp
-// Illustrative: read an MPU-6050 at I2C address 0x68 and print raw counts.
+// Illustrative: read an MPU-6050 at I2C address 0x68, print raw counts.
 #include <Wire.h>
 const int MPU = 0x68;
 int16_t ax, ay, az, gx, gy, gz;
@@ -90,7 +90,8 @@ int16_t read16() {                       // registers are high byte first
 
 void readAll() {
   Wire.beginTransmission(MPU);
-  Wire.write(0x3B);                      // ACCEL_XOUT_H: first of 14 data registers
+  Wire.write(0x3B);                      // ACCEL_XOUT_H: the first of
+                                         // 14 data registers
   Wire.endTransmission(false);           // repeated START, keep the bus
   Wire.requestFrom(MPU, 14);
   ax = read16(); ay = read16(); az = read16();
@@ -103,20 +104,24 @@ void setup() {
   Wire.begin();
   Wire.beginTransmission(MPU);
   Wire.write(0x6B);                      // PWR_MGMT_1
-  Wire.write(0x00);                      // clear SLEEP: the chip powers up asleep
+  Wire.write(0x00);                      // clear SLEEP (set at power-up)
   Wire.endTransmission();
   Wire.beginTransmission(MPU);
   Wire.write(0x75);                      // WHO_AM_I
   Wire.endTransmission(false);
   Wire.requestFrom(MPU, 1);
-  Serial.print("WHO_AM_I = 0x"); Serial.println(Wire.read(), HEX);   // expect 68
+  Serial.print("WHO_AM_I = 0x");
+  Serial.println(Wire.read(), HEX);      // expect 68
 }
 
 void loop() {
   readAll();
-  Serial.print(ax); Serial.print(','); Serial.print(ay); Serial.print(',');
-  Serial.print(az); Serial.print(','); Serial.print(gx); Serial.print(',');
-  Serial.print(gy); Serial.print(','); Serial.println(gz);
+  Serial.print(ax); Serial.print(',');
+  Serial.print(ay); Serial.print(',');
+  Serial.print(az); Serial.print(',');
+  Serial.print(gx); Serial.print(',');
+  Serial.print(gy); Serial.print(',');
+  Serial.println(gz);
   delay(10);
 }
 ```
@@ -179,7 +184,7 @@ $$\frac{a_x}{a_z} = \frac{g\sin\theta}{g\cos\theta} = \tan\theta$$
 
 So the [[tilt-angle]] is the angle whose tangent is $a_x/a_z$. In code we don't write $\arctan(a_x/a_z)$, though. We write
 
-$$\theta_{acc} = \operatorname{atan2}(a_x, a_z)$$
+$$\theta_{\text{acc}} = \operatorname{atan2}(a_x, a_z)$$
 
 because `atan2` takes the two numbers separately, and that lets it get the quadrant right from their signs and saves it from dividing by zero at $90^\circ$, where $a_z = 0$.
 
@@ -219,7 +224,7 @@ Then compare the accelerometer's tilt with the true tilt, which is printed under
 We need the breakout propped at $30^\circ$, and the easy way is to tape it to a book, lean the book, and set the angle with a protractor or with a phone's level app laid on the book. Then change the sketch so it prints the tilt. In `loop()`, take out the `Serial.print` statements after `readAll()` and put these two lines in their place, so that the angle isn't buried among the raw counts:
 
 ```cpp
-float thetaA = atan2((float)ax, (float)az) * 180.0 / PI;   // tilt from gravity, degrees
+float thetaA = atan2((float)ax, (float)az) * 180.0 / PI;  // degrees
 Serial.println(thetaA);
 ```
 
@@ -238,7 +243,7 @@ It's measuring what it always measures, the specific force. But the push that ho
 
 Turning does the same thing more quietly. The chip isn't sitting on the pivot. It's some distance $r$ out from it, so when the board turns the chip is carried around an arc, and it feels a tangential acceleration $r\ddot\theta$ whenever the turn speeds up or slows down and a centripetal acceleration $r\dot\theta^2$ for as long as it's turning.
 
-The tilt formula, $\theta_{acc} = \operatorname{atan2}(a_x, a_z)$, has an assumption built into it, which is that the only specific force on the board is the one holding it up against gravity. That's true while the board isn't accelerating, and only then.
+The tilt formula, $\theta_{\text{acc}} = \operatorname{atan2}(a_x, a_z)$, has an assumption built into it, which is that the only specific force on the board is the one holding it up against gravity. That's true while the board isn't accelerating, and only then.
 :::
 
 ```problem
@@ -277,7 +282,7 @@ The gyro can't tell us the angle. All it knows is how fast the angle is changing
 
 Here's how. The sketch takes a reading every hundredth of a second or so, and over a time that short the rate hardly changes, so we pretend it doesn't change at all. Then during that interval the angle moves by the rate times the interval: at $20\,^\circ/\text{s}$ for $0.01\,\text{s}$, that's $0.2^\circ$. We add that small step to the angle we had, take the next reading, and do it again:
 
-$$\theta_{gyro} \leftarrow \theta_{gyro} - g_y\,\Delta t$$
+$$\theta_{\text{gyro}} \leftarrow \theta_{\text{gyro}} - g_y\,\Delta t$$
 
 Here $g_y$ is the $y$ gyro's reading in $^\circ/\text{s}$ and $\Delta t$ is the time since the last sample, in seconds. Adding up a lot of small rate-times-time steps is an integral, the integral of the rate, done by the rectangle rule. Notice that it needs something the accelerometer's formula didn't, an angle to start from, because the gyro only ever tells us about changes.
 
@@ -369,13 +374,13 @@ void loop() {
   last = now;
   float thetaA = atan2((float)ax, (float)az) * 180.0 / PI;
   float rate = gy / 131.0 - biasGy;      // °/s
-  thetaG -= rate * dt;                   // minus: +x up is a rotation about -y
+  thetaG -= rate * dt;                   // minus: +x up turns about -y
   Serial.print(thetaA); Serial.print(','); Serial.println(thetaG);
   delay(10);
 }
 ```
 
-The sketch starts the gyro angle at zero, so start with the board flat and still and the two angles will begin together. Plot both in the Serial Plotter and time how long $\theta_{gyro}$ takes to drift $10^\circ$. You can predict the answer from the last step. A constant bias $b$ integrates to an angle error $\delta\theta = b\,t$, as we found in [Flight Sensors](lesson:sensors), so the time should be roughly $10^\circ$ divided by the bias you measured.
+The sketch starts the gyro angle at zero, so start with the board flat and still and the two angles will begin together. Plot both in the Serial Plotter and time how long $\theta_{\text{gyro}}$ takes to drift $10^\circ$. You can predict the answer from the last step. A constant bias $b$ integrates to an angle error $\delta\theta = b\,t$, as we found in [Flight Sensors](lesson:sensors), so the time should be roughly $10^\circ$ divided by the bias you measured.
 
 ::measure{id="drift-time-bench" label="Bench: time to drift 10°" unit="s"}
 :::

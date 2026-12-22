@@ -57,7 +57,7 @@ $$t_s = \frac{p_c V_c/(R T_c)}{p_c A_t/c^*} = \frac{V_c}{A_t}\,\frac{c^*}{R T_c}
 
 The chamber pressure has canceled, which I wouldn't have guessed. Double the pressure and the chamber holds twice as much gas, but it also pushes twice as much out through the same throat, so each kilogram stays just as long.
 
-The size of the chamber comes in only through $V_c/A_t$, its volume divided by the area of the throat. That ratio is a length, and it's called the [[characteristic-length|characteristic length]], $L^*$ ("L-star"). If you squeezed all of the chamber's volume into a straight pipe as narrow as the throat, $L^*$ is how long the pipe would be. The gas comes in through $c^*/(RT_c)$, and we can tidy that. The nozzle lesson also gave the ideal value, $c^* = \sqrt{RT_c}/\Gamma$, with $\Gamma = 0.649$ for $\gamma = 1.2$. Square it and turn it around, $RT_c = \Gamma^2 c^{*2}$, and put that in the denominator. One $c^*$ cancels:
+The size of the chamber comes in only through $V_c/A_t$, its volume divided by the area of the throat. That ratio is a length, and it's called the [[characteristic-length|characteristic length]], $L^*$ ("L-star"). If you squeezed all of the chamber's volume into a straight pipe as narrow as the throat, $L^*$ is how long the pipe would be. The kind of gas comes in through $c^*/(RT_c)$, and we can tidy that. The nozzle lesson also gave the ideal value, $c^* = \sqrt{RT_c}/\Gamma$, with $\Gamma = 0.649$ for $\gamma = 1.2$. Square it and turn it around, $RT_c = \Gamma^2 c^{*2}$, and put that in the denominator. One $c^*$ cancels:
 
 :::key[Stay time]
 $$t_s = \frac{L^*}{\Gamma^2\,c^*}, \qquad L^* = \frac{V_c}{A_t}$$
@@ -172,22 +172,22 @@ solution: |
 
   $$\ell = \frac{V_c}{A_c} = \frac{ {{V:4}} }{ {{Ac:4}} } \approx {{len:3}}\,\text{m}$$
 
-  The chamber is about ${{cr:3}}$ times the area of the throat. A real chamber would be a little shorter, because the converging section holds some of the volume.
+  The chamber's cross-section is about ${{cr:3}}$ times the area of the throat. A real chamber would be a little shorter, because the converging section holds some of the volume.
 ```
 
 ## Injector elements
 
-What the chamber can do in that time depends on the state the propellants arrive in, and that's set by the [[injector]], the plate at the head of the chamber with hundreds or thousands of small holes in it. We met it in [turbopumps and feed systems](lesson:turbopumps-feed), and worked out there how fast liquid leaves a hole. The pressure falls by $\Delta p_{inj}$ from the manifold behind the face to the chamber, and Bernoulli's equation turns that drop into speed:
+What the chamber can do in that time depends on the state the propellants arrive in, and that's set by the [[injector]], the plate at the head of the chamber with hundreds or thousands of small holes in it. We met it in [turbopumps and feed systems](lesson:turbopumps-feed), and worked out there how fast liquid leaves a hole. The pressure falls by $\Delta p_{\text{inj}}$ from the manifold behind the face to the chamber, and Bernoulli's equation turns that drop into speed:
 
-$$v = \sqrt{\frac{2\,\Delta p_{inj}}{\rho}}, \qquad \dot m = C_d A\sqrt{2\rho\,\Delta p_{inj}}$$
+$$v = \sqrt{\frac{2\,\Delta p_{\text{inj}}}{\rho}}, \qquad \dot m = C_d A\sqrt{2\rho\,\Delta p_{\text{inj}}}$$
 
-where $A$ is the area of the hole and $C_d$, between about 0.6 and 0.9, accounts for the jet not quite filling it. With $\Delta p_{inj} = 15\,\text{bar}$, kerosene (810 kg/m³) leaves at $\sqrt{2 \times 1.5\times10^6/810} = 61\,\text{m/s}$ and liquid oxygen (1,141 kg/m³) at 51 m/s. So the propellants come in as jets moving at a few tens of meters a second, and the question is how to arrange the holes so that the jets break up and mix. A small group of holes that works together is called an element, and the drawing shows the main kinds.
+where $A$ is the area of the hole and $C_d$, between about 0.6 and 0.9, accounts for the jet not quite filling it. With $\Delta p_{\text{inj}} = 15\,\text{bar}$, kerosene (810 kg/m³) leaves at $\sqrt{2 \times 1.5\times10^6/810} = 61\,\text{m/s}$ and liquid oxygen (1,141 kg/m³) at 51 m/s. So the propellants come in as jets moving at a few tens of meters a second, and the question is how to arrange the holes so that the jets break up and mix. A small group of holes that works together is called an element, and the drawing shows the main kinds.
 
 The simplest arrangement is holes drilled straight through, so that fuel and oxidizer come in as parallel jets side by side. That's a showerhead, and its trouble is that two parallel jets hardly touch each other. They break up slowly and mix only as the turbulence downstream stirs them together. Early engines used it.
 
 The cure is to aim the jets at each other. Two jets that meet at an angle flatten each other into a thin fan, and the fan tears into drops within a short distance. If both jets of the pair carry the same propellant, it's a like doublet, fuel on fuel and oxidizer on oxidizer, and each pair makes its own fan of one propellant. The mixing then happens where the neighboring fans overlap. The F-1 of the Saturn V was built this way: its flat injector face was drilled in rings, each ring carrying one propellant. If the pair is one fuel jet and one oxidizer jet, it's an unlike doublet, and mixing starts right at the point of impact, though the two jets have to be aimed with some care, as we'll see. Either way, an injector that works by crashing jets together is an [[impinging-injector]].
 
-Impinging jets are for two liquids. When one of the propellants reaches the injector as a gas, there's a better trick, which is to use the gas's speed. In a shear coaxial element the liquid oxygen comes slowly down a hollow post in the middle, and the fuel gas rushes through the ring around it, many times faster, and strips the liquid away into drops. The J-2 of the Saturn V's upper stages burned hydrogen that had warmed to a gas in its cooling jacket, and the RS-25 of the Space Shuttle burned hydrogen-rich gas from its preburners, and both used shear coaxial elements, about 600 of them in each injector. In a swirl coaxial element a liquid is fed into its passage off-center so that it spins, and it leaves as a thin cone-shaped sheet, which breaks up far more easily than a solid jet. The RD-170 and RD-180 use swirl elements with hot oxygen-rich gas from the turbine coming down the center and kerosene swirling in the ring around it. Both are kinds of [[coaxial-injector]].
+Impinging jets are for two liquids. When one of the propellants reaches the injector as a gas, there's a better trick, which is to use the gas's speed. In a shear coaxial element the liquid oxygen comes slowly down a hollow post in the middle, and the fuel gas rushes through the ring around it, many times faster, and strips the liquid away into drops. The J-2 of the Saturn V's upper stages burned hydrogen that had warmed to a gas in its cooling jacket, and the RS-25 of the Space Shuttle burned hydrogen-rich gas from its preburners, and both used shear coaxial elements, about 600 of them in each injector. In a swirl coaxial element a liquid is fed into its passage off-center so that it spins, and it leaves as a thin cone-shaped sheet, which breaks up far more easily than a solid jet. The RD-170 and RD-180 use swirl elements with hot oxygen-rich gas from the turbine coming down the center and kerosene swirling in the ring around it. Shear and swirl elements are both kinds of [[coaxial-injector]].
 
 The [[pintle-injector]] has just one element, a post in the middle of the face. One propellant comes down the post and leaves it sideways, through slots near its tip, and the other flows down the outside of the post as a sheet, so the sideways spray cuts through the sheet. It flew on the Apollo lunar module's descent engine, which throttled by moving a sleeve that changed the openings for both propellants together, and it's used on Merlin. Which propellant goes down the post differs from engine to engine. And Raptor, a full-flow staged-combustion engine, sends every kilogram of both propellants through a preburner first, so both arrive at its injector as gas and there's no liquid left to break up at all. SpaceX hasn't published how its elements are built.
 
@@ -199,11 +199,11 @@ An unlike doublet has a catch. Its fuel jet and its oxidizer jet don't carry the
 
 $$\dot m_f\,v_f \sin\alpha_f = \dot m_o\,v_o \sin\alpha_o$$
 
-The element has to deliver the engine's mixture ratio, so $\dot m_o = r\,\dot m_f$ (the [[mixture-ratio]], oxidizer over fuel). If both jets get the same pressure drop, the speeds are $v = \sqrt{2\Delta p_{inj}/\rho}$ each, and their ratio is $v_f/v_o = \sqrt{\rho_o/\rho_f}$, with the $\Delta p_{inj}$ canceling. Divide the balance by $\dot m_o v_o$ and put these in:
+The element has to deliver the engine's mixture ratio, so $\dot m_o = r\,\dot m_f$ (the [[mixture-ratio]], oxidizer over fuel). If both jets get the same pressure drop, the speeds are $v = \sqrt{2\Delta p_{\text{inj}}/\rho}$ each, and their ratio is $v_f/v_o = \sqrt{\rho_o/\rho_f}$, with the $\Delta p_{\text{inj}}$ canceling. Divide the balance by $\dot m_o v_o$ and put these in:
 
 $$\sin\alpha_o = \frac{\dot m_f}{\dot m_o}\,\frac{v_f}{v_o}\,\sin\alpha_f = \frac{1}{r}\sqrt{\frac{\rho_o}{\rho_f}}\;\sin\alpha_f$$
 
-For kerosene and oxygen at $r = 2.36$, $\sqrt{1{,}141/810} = 1.187$, so the factor is $1.187/2.36 = 0.503$. Aim the fuel jet at $30^\circ$ and the oxidizer jet must come in at $\sin^{-1}(0.503 \times 0.5) = 14.6^\circ$, much closer to the axis, because it carries about twice the momentum. The same equation for the flow, $\dot m = C_d A\sqrt{2\rho\,\Delta p_{inj}}$, sizes the holes: at equal $C_d$ and $\Delta p_{inj}$ the areas are in the ratio $A_o/A_f = r\sqrt{\rho_f/\rho_o} = 2.36 \times 0.84 = 2.0$, so the oxidizer hole has twice the area of the fuel hole.
+For kerosene and oxygen at $r = 2.36$, $\sqrt{1{,}141/810} = 1.187$, so the factor is $1.187/2.36 = 0.503$. Aim the fuel jet at $30^\circ$ and the oxidizer jet must come in at $\sin^{-1}(0.503 \times 0.5) = 14.6^\circ$, much closer to the axis, because it carries about twice the momentum. The same equation for the flow, $\dot m = C_d A\sqrt{2\rho\,\Delta p_{\text{inj}}}$, sizes the holes: at equal $C_d$ and $\Delta p_{\text{inj}}$ the areas are in the ratio $A_o/A_f = r\sqrt{\rho_f/\rho_o} = 2.36 \times 0.84 = 2.0$, so the oxidizer hole has twice the area of the fuel hole.
 
 ```problem
 id: doublet-angle
@@ -250,7 +250,7 @@ Experiments with single drops blown on by a sudden stream of gas find that they 
 
 Turn it around and we have the largest drop the stream will leave whole:
 
-$$d_{max} = \frac{\text{We}_c\,\sigma}{\rho_g u^2}, \qquad \text{We}_c \approx 12$$
+$$d_{\max} = \frac{\text{We}_c\,\sigma}{\rho_g u^2}, \qquad \text{We}_c \approx 12$$
 
 The $u^2$ underneath is why the shear coaxial element drives fast gas past slow liquid: double the relative speed and the surviving drops are a quarter the size. The $\rho_g$ is the reason a chamber at high pressure is a good place to break up drops. Put numbers in. Gas at 100 bar and 2,500 K, with a molar mass of 22 g/mol, has a density
 
@@ -258,11 +258,11 @@ $$\rho_g = \frac{p\,\mathcal{M}}{R_u T} = \frac{10^7 \times 0.022}{8.314 \times 
 
 about nine times that of air at sea level, hot as it is. Take $\sigma = 0.02\,\text{N/m}$ for hot kerosene (at room temperature it's about 0.026) and a relative speed of 40 m/s:
 
-$$d_{max} = \frac{12 \times 0.02}{10.6 \times 40^2} = 1.4\times10^{-5}\,\text{m} = 14\,\mu\text{m}$$
+$$d_{\max} = \frac{12 \times 0.02}{10.6 \times 40^2} = 1.4\times10^{-5}\,\text{m} = 14\,\mu\text{m}$$
 
 In sea-level air at the same speed, $\rho_g = 1.2\,\text{kg/m}^3$, the same sum gives 125 µm.
 
-I should say what this number is and isn't. It's the size above which the stream will keep tearing a drop apart. It isn't the size of the drops in a real spray, which come in a wide spread of sizes, partly because a drop that has just been made speeds up toward the speed of the gas around it, so its $u$ falls and the tearing stops. What the Weber number gives us is the scale, from a few micrometers to a few tens, and the way it moves with speed, density and surface tension. Breaking a liquid into drops this way is called [[atomization]], and it's the injector's first job.
+I should say what this number is and isn't. It's the size above which the stream will keep tearing a drop apart. It isn't the size of the drops in a real spray, which come in a wide spread of sizes, partly because a drop that has just been made speeds up toward the speed of the gas around it, so its $u$ falls and the tearing stops. What the Weber number gives us is the scale, from a few micrometers to a few tens, and the way it moves with speed, density and surface tension. Breaking a liquid into drops this way is called [[atomization]], and it's the first of the four things that have to happen in the chamber.
 
 ```problem
 id: breakup-size
@@ -285,7 +285,7 @@ answer: dmax
 unit: µm
 hints:
   - The gas density is $\rho_g = p\mathcal{M}/(R_u T)$, with $p$ in pascals and $\mathcal{M}$ in kg/mol.
-  - Then $d_{max} = 12\,\sigma/(\rho_g u^2)$.
+  - Then $d_{\max} = 12\,\sigma/(\rho_g u^2)$.
 solution: |
   First the density of the gas, with the pressure in pascals and the molar mass in kg/mol:
 
@@ -293,7 +293,7 @@ solution: |
 
   Then set the Weber number to its critical value and solve for $d$:
 
-  $$d_{max} = \frac{12\,\sigma}{\rho_g u^2} = \frac{12 \times {{sg}} }{ {{rho:4}} \times {{u}}^2 } \approx {{dm:e2}}\,\text{m} = {{dmax:3}}\,\mu\text{m}$$
+  $$d_{\max} = \frac{12\,\sigma}{\rho_g u^2} = \frac{12 \times {{sg}} }{ {{rho:4}} \times {{u}}^2 } \approx {{dm:e2}}\,\text{m} = {{dmax:3}}\,\mu\text{m}$$
 
   Faster gas or denser gas makes this smaller; a liquid with a higher surface tension holds together in bigger drops.
 ```
@@ -306,13 +306,13 @@ Start with how fast heat gets in. Say the gas far from the drop is hotter than t
 
 $$\Delta T = \frac{Q}{4\pi k}\int_{r_s}^{\infty}\frac{dr}{r^2} = \frac{Q}{4\pi k\,r_s} \qquad\Longrightarrow\qquad Q = 4\pi k\,r_s\,\Delta T = 2\pi k\,d\,\Delta T$$
 
-Look at that: the heat flow goes as the drop's diameter, not its surface area. A small drop has less surface, but the temperature falls from $T_\infty$ to $T_s$ over a distance of about its own radius, so the gradient at its surface is steeper, and the two effects leave $Q \propto d$.
+Look at that: the heat flow goes as the drop's diameter, not its surface area. A small drop has less surface, but the temperature changes by $\Delta T$ within a distance of about its own radius, so the gradient at its surface is steeper, and the two effects leave $Q \propto d$.
 
 Each kilogram that evaporates takes the [[latent-heat|latent heat]] $h_{fg}$ with it, so the drop loses mass at $Q/h_{fg}$. Its mass is $\rho_l\,\pi d^3/6$, with $\rho_l$ the density of the liquid, and the rate of change of that is $\rho_l\,(\pi/2)\,d^2\,\dot d$. Set the loss equal to $Q/h_{fg}$:
 
 $$\rho_l\,\frac{\pi}{2}\,d^2\,\frac{dd}{dt} = -\frac{2\pi k\,d\,\Delta T}{h_{fg}}$$
 
-Divide both sides by $\rho_l\,\pi d/2$ and one power of $d$ is left on the left, $d\,\dot d = -4k\Delta T/(\rho_l h_{fg})$. That left side is half the derivative of $d^2$, so
+Divide both sides by $\rho_l\,\pi d/2$ and one power of $d$ stays on the left, $d\,\dot d = -4k\Delta T/(\rho_l h_{fg})$. That left side is half the derivative of $d^2$, so
 
 $$\frac{d(d^2)}{dt} = -\frac{8k\,\Delta T}{\rho_l h_{fg}} \equiv -K$$
 
@@ -331,7 +331,7 @@ $$K = \frac{8 \times 0.15 \times 3{,}000}{800 \times 3\times10^5} = 1.5\times10^
 That's too big, and I can say why. The vapor leaving the drop flows outward, and it carries heat back out with it, against the conduction coming in, so only part of the heat that sets off toward the drop arrives. Doing the conduction with that outward flow included (the derivation is below) multiplies $K$ by $\ln(1 + B)/B$, where $B = c_p\Delta T/h_{fg}$ compares the heat needed to warm the vapor with the heat needed to make it. With $c_p \approx 2{,}000\,\text{J/(kg·K)}$, $B = 2{,}000 \times 3{,}000/(3\times10^5) = 20$, and $\ln(1 + B)/B = 3.04/20 = 0.15$, which brings $K$ down to about $2\,\text{mm}^2/\text{s}$. I've also left out the time it takes to warm a cold drop up to its boiling point before any of this starts. For comparison, burning drops of kerosene-like fuels in air at atmospheric pressure measure about $1\,\text{mm}^2/\text{s}$. I'll use $K \approx 2\,\text{mm}^2/\text{s}$ as a working figure for a chamber, and I wouldn't trust it to better than a factor of two either way.
 
 :::derivation[Where the factor ln(1 + B)/B comes from]
-Let the vapor leave the drop at a mass flow $\dot m_v$, the same through every shell. Across a shell the conducted heat now has two jobs: it warms the outflowing vapor, and what reaches the surface evaporates more liquid. Measuring the vapor's heat from the surface temperature, the heat conducted inward through radius $r$ must equal what the vapor carries out plus what the surface uses:
+Let the vapor leave the drop at a mass flow $\dot m_v$, the same through every shell. Across a shell the conducted heat now has two jobs: it warms the outflowing vapor, and what reaches the surface evaporates more liquid. Measuring the vapor's heat from the surface temperature $T_s$, the heat conducted inward through radius $r$ must equal what the vapor carries out plus what the surface uses:
 
 $$4\pi r^2 k\,\frac{dT}{dr} = \dot m_v\left[c_p(T - T_s) + h_{fg}\right]$$
 
@@ -438,7 +438,7 @@ solution: |
 
   $$r_\text{core} = \frac{r}{1 - f} = \frac{ {{r}} }{ 1 - {{f}} } = {{rc:3}}$$
 
-  Set that against the stoichiometric ${{st}}$: the core always runs leaner than the engine's overall figure, and a generous film pushes it toward the point where no fuel is left over.
+  Set that against the stoichiometric ${{st}}$: the core always runs leaner than the engine's overall figure, and a generous film pushes it toward the point where no fuel is left over, or past it.
 ```
 
 ## When the burning feeds a wave
@@ -473,9 +473,9 @@ High-frequency instability does its damage at the wall. In [engine cooling](less
 
 So what can be done? For chugging, the answer from the turbopump lesson is a stiff injector. The manifold pressure is held by the pumps, so a rise $\delta p_c$ in the chamber changes the flow by
 
-$$\frac{\delta\dot m}{\dot m} = -\frac{\delta p_c}{2\,\Delta p_{inj}}$$
+$$\frac{\delta\dot m}{\dot m} = -\frac{\delta p_c}{2\,\Delta p_{\text{inj}}}$$
 
-and a large injector drop makes the flow deaf to the chamber. For the acoustic modes there are three other tools. One is the [[injector-baffle|baffle]]: walls standing out from the injector face that divide it into compartments, so that a wave can't swing around the chamber in the region near the face where most of the heat is released. Another is the acoustic cavity, a small volume of gas behind a narrow neck in the chamber wall, tuned like a bottle that hums when you blow across it to the frequency of the troublesome mode, so that it soaks up energy at that frequency. The third is to change the injector itself, moving where and when the heat comes out. And since nobody trusts a prediction, an engine is proven by kicking it: a small explosive charge is set off inside the chamber during a firing. A stable engine shakes the disturbance off. An unstable one locks onto it.
+and a large injector drop makes the flow deaf to the chamber. For the acoustic modes there are three other tools. One is the [[injector-baffle|baffle]]: walls standing out from the injector face that divide it into compartments, so that a wave can't swing around the chamber in the region near the face where most of the heat is released. Another is the acoustic cavity, a small volume of gas behind a narrow neck in the chamber wall, like the bottle that hums when you blow across it. It's tuned to the frequency of the troublesome mode, so that it soaks up energy at that frequency. The third is to change the injector itself, moving where and when the heat comes out. And since nobody trusts a prediction, an engine is proven by kicking it: a small explosive charge is set off inside the chamber during a firing. A stable engine shakes the disturbance off. An unstable one locks onto it.
 
 The F-1 is the case everyone tells. Five of them lifted the Saturn V, and the instability problem took a team of combustion experts more than three years to solve, in a test program whose number of full-scale firings is usually quoted at about two thousand. The injector plate was flat, and by the time the problem was understood it was too late to reshape it. So copper baffles were added between the injector holes, dividing the face into compartments, and small bombs were set off in the chamber as the engine lit, to show that the baffles would bring it back. They did. From 1967 to 1973, 65 F-1 engines flew on 13 Saturn Vs, and none had a combustion instability problem.
 
@@ -483,7 +483,7 @@ The F-1 is the case everyone tells. Five of them lifted the Saturn V, and the in
 
 Now go back to the beginning, to before there's any flame at all. The chamber is cold, and propellant is about to pour into it at full rate within a fraction of a second. Something has to be burning when it arrives.
 
-The easiest case is propellants that light themselves. A [[hypergolic-propellant|hypergolic]] pair, such as nitrogen tetroxide with a hydrazine fuel, ignites the instant the two liquids touch, so the engine needs no igniter and has nothing to fail. Spacecraft that must fire reliably after years in space use such pairs, which also stay liquid at room temperature.
+The easiest case is propellants that light themselves. A [[hypergolic-propellant|hypergolic]] pair, such as nitrogen tetroxide with a hydrazine fuel, ignites the instant the two liquids touch, so there's no igniter to fail. Spacecraft that must fire reliably after years in space use such pairs, which also stay liquid at room temperature.
 
 Kerosene and oxygen don't light themselves, and one answer is to give them something that does. [[tea-teb|TEA-TEB]] is a mixture of triethylaluminum and triethylborane, and it bursts into flame on contact with oxygen. A small slug of it is pushed into the chamber ahead of the fuel, it burns with the oxygen, and the kerosene arriving behind it catches from that flame. The boron in it burns green, which is the green flash you can see in the first instant of a Merlin's start. The F-1 was lit the same way, from a cartridge of the fluid in its fuel line. The limit is that each start uses up a charge, so the number of starts an engine can make is set by how many it carries ([throttling and gimbaling](lesson:throttling-gimbaling)).
 
@@ -493,11 +493,11 @@ Whichever way the flame is made, the timing is what matters. The flame has to be
 
 What happens if the flame is late? Suppose the main valves open and propellant starts to come in at a fraction $x$ of its full flow $\dot m$, but the flame doesn't take hold until a time $\tau$ later. In that time a mass $x\dot m\,\tau$ collects in the chamber unburned, as liquid and mist. Then it lights.
 
-Compare that mass with what the chamber normally holds. At full flow it holds $\dot m\,t_s$ of hot gas, which was the definition of the stay time, and that gas makes the design pressure $p_c$. At a given temperature and volume the pressure of a gas is in proportion to its mass, $p = mRT/V$. So if the collected propellant burns to the same hot gas, and burns so quickly that little of it gets out through the throat first, it makes a pressure
+Compare that mass with what the chamber normally holds. At full flow it holds $\dot m\,t_s$ of hot gas, which was the definition of the stay time, and that gas makes the design pressure $p_c$. At a given temperature and volume the pressure of a gas is in proportion to its mass, $p = mRT/V$. So if the collected propellant burns to the same hot gas, and burns so quickly that little of it gets out through the throat first, it makes a pressure $\Delta p$ whose ratio to the design pressure is
 
 $$\frac{\Delta p}{p_c} \approx \frac{x\dot m\,\tau}{\dot m\,t_s} = \frac{x\,\tau}{t_s}$$
 
-The flow has canceled, and what's left compares two times: how late the flame was, and how long gas stays in the chamber. The stay time is a millisecond and a half, so a delay of a few hundredths of a second is twenty or thirty stay times, and only a trickle of propellant has to come in during it to make a large number. That's a [[hard-start|hard start]].
+The flow has canceled, and what's left compares two times: how late the flame was, and how long gas stays in the chamber. The stay time is a millisecond and a half, so a delay of a few hundredths of a second is twenty or thirty stay times, and only a trickle of propellant has to come in during it to make a large number. That's a [[hard-start|hard start]]. The drawing after the example sets one beside a clean start.
 
 :::example[A late flame]
 Our kerosene chamber has $L^* = 1.1\,\text{m}$ and $c^* = 1{,}770\,\text{m/s}$. During a start, propellant comes in at 10% of its full flow for 30 ms before the flame takes hold. Roughly what pressure does the collected propellant make when it lights?
@@ -583,15 +583,15 @@ solution: |
 
 Starship's development has given two public examples. On 9 December 2020 the prototype SN8 flew to about 12.5 km and came back down for a landing. Elon Musk said afterward that the pressure in the fuel header tank, a small tank that feeds the engines for landing, had been too low during the landing burn, so the vehicle touched down too fast and was destroyed. Video of the landing burn showed green in the exhaust. Commentators put that down to the engines running oxygen-rich and eating their own hardware; I haven't found SpaceX saying so about SN8.
 
-The second is the case from the start of the lesson. On 13 November 2026, on Starship's fifteenth flight, the Super Heavy booster's engines had slightly underperformed, and it was left with too little propellant to be caught by the launch tower. Its onboard checks called off the catch and sent it to splash down in the Gulf of Mexico instead. It lit its engines for the landing burn, hovered over the water and shut down, its plume briefly green, and its flight termination system destroyed it just above the surface. The next day Musk explained the color on X: burning copper, from fuel running low in the regenerative cooling circuit and the engines going oxygen-rich in the main chamber, "closer to stoichiometric temperature". The fix he gave was better and more consistent engine performance, which he said was under way with Raptor V3.2, and ending the booster's main burn about a second earlier, to leave enough propellant for the boostback and landing.
+The second is the case from the start of the lesson. On 13 November 2026, on Starship's fifteenth flight, the Super Heavy booster's engines had slightly underperformed, and it was left with too little propellant to be caught by the launch tower. Its onboard checks called off the catch and sent it to splash down in the Gulf of Mexico instead. It lit its engines for the landing burn, hovered over the water and shut down, its plume briefly green, and its flight termination system destroyed it just above the surface. The next day Musk explained the color on X: burning copper, from fuel running low in the regenerative cooling circuit and the engines going oxygen-rich in the main chamber, "closer to stoichiometric temperature". The fix he gave was better and more consistent engine performance, which he said was under way with Raptor V3.2, and ending the booster's main burn about a second earlier, to leave enough propellant for the [[boostback-burn|boostback]] and landing.
 
 That's one person's account, in a post written the day after, not a published investigation, so I'd hold it loosely. But it's the account of the head of the company that builds the engine, and each piece of it is something we've worked out: the fuel running short in the cooling channels, the mixture going oxygen-rich, and copper that burns when hot oxygen reaches it. Reading "closer to stoichiometric temperature" as the gas at the wall heating up, when the core hardly changes, is my interpretation and not something the post says.
 
 :::recap
 - The gas stays in the chamber for $t_s = L^*/(\Gamma^2 c^*)$, with $L^* = V_c/A_t$: about 1.5 ms for kerosene ($L^* \approx 1.0$ to 1.3 m) and under a millisecond for hydrogen. Breakup, evaporation, mixing and burning all have to fit in that time.
 - Injector elements: like and unlike doublets crash liquid jets together, shear coaxial elements strip slow liquid with fast gas, swirl coaxial elements make thin sheets, and a pintle sprays one propellant through a sheet of the other. An unlike doublet's spray goes down the axis when $\sin\alpha_o = \sin\alpha_f\sqrt{\rho_o/\rho_f}/r$ (equal pressure drops).
-- A drop breaks up above $\text{We} = \rho_g u^2 d/\sigma \approx 12$, so $d_{max} \approx 12\sigma/(\rho_g u^2)$. It evaporates by the d² law, $d^2 = d_0^2 - Kt$ with $K$ of 1 to a few mm²/s, so the drops must be a few tens of micrometers.
+- A drop breaks up above $\text{We} = \rho_g u^2 d/\sigma \approx 12$, so $d_{\max} \approx 12\sigma/(\rho_g u^2)$. It evaporates by the d² law, $d^2 = d_0^2 - Kt$ with $K$ of 1 to a few mm²/s, so the drops must be a few tens of micrometers.
 - The c* efficiency, $c^*_\text{meas}/c^*_\text{ideal}$, grades the injector: 95 to 99% in good engines. Fuel spent on the wall leaves the core at $r/(1 - f)$.
-- Heat released in step with the pressure feeds a chamber's acoustic modes (the Rayleigh criterion), at around a kilohertz. Baffles, acoustic cavities, a stiff injector and bomb tests deal with it.
+- Heat released in step with the pressure feeds a chamber's acoustic modes (the Rayleigh criterion), at around a kilohertz. Baffles, acoustic cavities and changes to the injector cure it, and bomb tests prove the cure.
 - Engines are lit by hypergolic contact, TEA-TEB, spark-lit torches or pyrotechnics. A late flame, with a fraction $x$ of the flow arriving for a delay $\tau$, gives $\Delta p/p_c \approx x\tau/t_s$. Green at ignition is boron; green late in a burn is copper burning.
 :::

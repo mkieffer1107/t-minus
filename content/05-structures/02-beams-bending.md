@@ -42,7 +42,7 @@ But we aren't done, because $P$ and $V$ aren't in line with each other. One acts
 
 $$M(x) = P\,(L - x)$$
 
-Let's see what it does along the beam. At the tip, $x = L$, it's zero, which makes sense, since there's no beam left beyond the cut for the load to lever on. As the cut moves toward the wall the lever arm grows, and at the wall itself the moment is as big as it gets, $M_{max} = PL$. So the root of a cantilever is where it works hardest. The figure shows the cut and the two things the face has to supply.
+Let's see what it does along the beam. At the tip, $x = L$, it's zero, which makes sense, since there's no beam left beyond the cut for the load to lever on. As the cut moves toward the wall the lever arm grows, and at the wall itself the moment is as big as it gets, $M_{\max} = PL$. So the root of a cantilever is where it works hardest. The figure shows the cut and the two things the face has to supply.
 
 ::figure[A cantilever with a load on its tip, and its outer piece cut free. The cut face has to push up with the shear force V and twist back with the bending moment M. Both are internal, and cutting the beam is what lets us draw them.]{src="figures/beams-bending-cut-cantilever.svg" alt="A cantilever built into a wall carries a load P at its tip. Cut at a distance x from the wall, the outer piece is held in balance by an upward shear force V equal to P and a counterclockwise bending moment M equal to P times (L minus x), both supplied by the cut face."}
 
@@ -110,7 +110,7 @@ The last column of the table, the deflection, I can't justify yet. It comes from
 
 One more case is worth having, because the load isn't always in the middle. Say a simply supported beam has a point load a distance $a$ from the left support and $b = L - a$ from the right. The left support now pushes up with $Pb/L$ (take moments about the right support and you'll get it), and the moment is largest under the load, where it's that reaction times its lever arm $a$:
 
-$$M_{max} = \frac{P\,a\,b}{L}$$
+$$M_{\max} = \frac{P\,a\,b}{L}$$
 
 Try $a = b = L/2$ and it gives $PL/4$, the third row of the table.
 
@@ -192,7 +192,7 @@ $$I \equiv \int y^2\,dA$$
 Everything about the shape of the cross-section has collected into one number, $I$, which is called the [[second-moment-of-area]]. It's an area weighted by the square of its distance from the neutral axis, so it comes in $\text{m}^4$. Solve for the curvature and we have $\kappa = M/EI$. Then put that back into $\sigma = E\kappa y$. The $E$ cancels, and what's left is the result.
 
 :::key[Bending stress]
-$$\sigma = \frac{M\,y}{I} \qquad \sigma_{max} = \frac{M}{S},\quad S = \frac{I}{y_{max}}$$
+$$\sigma = \frac{M\,y}{I} \qquad \sigma_{\max} = \frac{M}{S},\quad S = \frac{I}{y_{\max}}$$
 
 The [[bending-stress]] is zero on the neutral axis and grows linearly to the outer surface, with tension on one side and compression on the other. $S$ is the [[section-modulus]]. The relation $\kappa = M/(EI)$ says that the curvature is the moment divided by the flexural rigidity $EI$.
 :::
@@ -209,29 +209,29 @@ $$I = \int_{-h/2}^{h/2} y^2\,b\,dy = b\left[\frac{y^3}{3}\right]_{-h/2}^{h/2} = 
 
 and $(h/2)^3 = h^3/8$, so
 
-$$I_{rect} = \frac{b\,h^3}{12}$$
+$$I_{\text{rect}} = \frac{b\,h^3}{12}$$
 
 The width comes in once and the depth comes in cubed. Why cubed? One power is there because a deeper section simply has more area. The other two are there because that area sits farther out, and distance from the axis counts twice. It counts once in the strain, which grows with $y$, and once more in the moment that the stress produces, which is the stress times $y$.
 
 Now the ruler. Say it's 25 mm wide and 1.5 mm thick. Lying flat, $b = 25$ and $h = 1.5$. On edge they swap, with $b = 1.5$ and $h = 25$. The 12 cancels in the ratio:
 
-$$\frac{I_{edge}}{I_{flat}} = \frac{1.5 \times 25^3}{25 \times 1.5^3} = \left(\frac{25}{1.5}\right)^2 \approx 280$$
+$$\frac{I_{\text{edge}}}{I_{\text{flat}}} = \frac{1.5 \times 25^3}{25 \times 1.5^3} = \left(\frac{25}{1.5}\right)^2 \approx 280$$
 
-A ratio of about 280 means the ruler is nearly three hundred times stiffer on its edge, with not a gram of plastic added. It's less stressed that way around as well. The peak stress is at $y = h/2$, so $\sigma_{max} = M(h/2)/(bh^3/12) = 6M/(bh^2)$, and under the same moment that comes out about 17 times lower on edge than flat.
+A ratio of about 280 means the ruler is nearly three hundred times stiffer on its edge, with not a gram of plastic added. It's less stressed that way around as well. The peak stress is at $y = h/2$, so $\sigma_{\max} = M(h/2)/(bh^3/12) = 6M/(bh^2)$, and under the same moment that comes out about 17 times lower on edge than flat.
 
 If putting the material far from the axis is what counts, the natural thing is to take it all out of the middle and move it to the outside, and what you get is a tube. Take a thin-walled one, of radius $r$ and wall thickness $t$ much smaller than $r$, so that all of the material is at distance $r$ from the center. We want $\int y^2\,dA$ again, where $y$ is still the height above the neutral axis, which runs through the center. Go around the ring by an angle $\theta$. The point at angle $\theta$ is at height $y = r\sin\theta$, and a little piece of wall spanning $d\theta$ has length $r\,d\theta$ and thickness $t$, so its area is $dA = t\,r\,d\theta$. Adding up,
 
-$$I_{tube} = \int_0^{2\pi} (r\sin\theta)^2\,t\,r\,d\theta = \pi\,r^3\,t$$
+$$I_{\text{tube}} = \int_0^{2\pi} (r\sin\theta)^2\,t\,r\,d\theta = \pi\,r^3\,t$$
 
 The $r^3 t$ comes straight out of the integral, and what's left is $\int_0^{2\pi}\sin^2\theta\,d\theta$, which is $\pi$, because $\sin^2$ averages to a half over a full turn.
 
-How much have we gained? Compare the tube with a solid rod made from the same amount of metal. Same mass means the same cross-sectional area. The tube's area is its circumference times its wall, $2\pi r t$, so the rod's radius $R_{rod}$ has to satisfy $\pi R_{rod}^2 = 2\pi r t$, which gives $R_{rod} = \sqrt{2rt}$. The same integral taken over a solid disk gives $\pi R_{rod}^4/4$ (I'll ask you to take that one on trust). Put the radius in, and $R_{rod}^4 = (2rt)^2$, so
+How much have we gained? Compare the tube with a solid rod made from the same amount of metal. Same mass means the same cross-sectional area. The tube's area is its circumference times its wall, $2\pi r t$, so the rod's radius $R_{\text{rod}}$ has to satisfy $\pi R_{\text{rod}}^2 = 2\pi r t$, which gives $R_{\text{rod}} = \sqrt{2rt}$. The same integral taken over a solid disk gives $\pi R_{\text{rod}}^4/4$ (I'll ask you to take that one on trust). Put the radius in, and $R_{\text{rod}}^4 = (2rt)^2$, so
 
-$$I_{rod} = \frac{\pi\,(2rt)^2}{4} = \pi\,r^2 t^2$$
+$$I_{\text{rod}} = \frac{\pi\,(2rt)^2}{4} = \pi\,r^2 t^2$$
 
 Now divide one by the other:
 
-$$\frac{I_{tube}}{I_{rod}} = \frac{\pi r^3 t}{\pi r^2 t^2} = \frac{r}{t}$$
+$$\frac{I_{\text{tube}}}{I_{\text{rod}}} = \frac{\pi r^3 t}{\pi r^2 t^2} = \frac{r}{t}$$
 
 The tube beats the rod by the ratio of its radius to its wall thickness, so the thinner and wider you dare to make it, the better it does. For a Falcon 9 tank, $r/t \approx 1{,}830/4.7 \approx 390$, both in millimeters. The tank is nearly four hundred times stiffer in bending than the same metal would be as a solid rod, and that's one reason a liquid-propellant vehicle is almost entirely thin tube.
 
@@ -263,7 +263,7 @@ solution: |
 
   The stress is largest at the surface, half the depth from the center line. With the moment in N·mm, which is ${{M}}\times10^6$, the answer comes out in N/mm², and that's the same thing as MPa:
 
-  $$\sigma_{max} = \frac{M\,(h/2)}{I} = \frac{ {{M}}\times10^6 \times {{h}}/2 }{ {{I:5}} } \approx {{sigma:4}}\,\text{MPa}$$
+  $$\sigma_{\max} = \frac{M\,(h/2)}{I} = \frac{ {{M}}\times10^6 \times {{h}}/2 }{ {{I:5}} } \approx {{sigma:4}}\,\text{MPa}$$
 ```
 
 ```problem
@@ -301,7 +301,7 @@ hints:
 solution: |
   The peak stress is $My/I$ at the outermost fiber, $y = r$. Put in $I = \pi r^3 t$ and one power of $r$ cancels. With the moment in N·mm and the lengths in mm, the result is in MPa:
 
-  $$\sigma_{max} = \frac{M\,r}{I} = \frac{M\,r}{\pi r^3 t} = \frac{M}{\pi r^2 t} = \frac{ {{M}}\times 10^6 }{ \pi \times {{r}}^2 \times {{t}} } = {{sigma:4}}\,\text{MPa}$$
+  $$\sigma_{\max} = \frac{M\,r}{I} = \frac{M\,r}{\pi r^3 t} = \frac{M}{\pi r^2 t} = \frac{ {{M}}\times 10^6 }{ \pi \times {{r}}^2 \times {{t}} } = {{sigma:4}}\,\text{MPa}$$
 
   For comparison, a typical aluminum alloy yields at a few hundred MPa.
 ```
@@ -322,7 +322,7 @@ $$EI\,y' = P\left(Lx - \frac{x^2}{2}\right)$$
 
 There should be a constant of integration, but the beam is gripped in the wall and leaves it flat, so $y' = 0$ at $x = 0$ and the constant is zero. Integrate again. This time the constant is zero because the beam hasn't moved at the wall, $y(0) = 0$:
 
-$$EI\,y = P\left(\frac{L x^2}{2} - \frac{x^3}{6}\right) \;\Longrightarrow\; \delta_{tip} = \frac{P L^3}{3EI}$$
+$$EI\,y = P\left(\frac{L x^2}{2} - \frac{x^3}{6}\right) \;\Longrightarrow\; \delta_{\text{tip}} = \frac{P L^3}{3EI}$$
 
 The left-hand equation is the shape of the whole beam. For the tip, put $x = L$. The bracket becomes $L^3/2 - L^3/6 = L^3/3$, which gives the result on the right, and that's where the first row of the table, with its 3, came from.
 
@@ -413,7 +413,7 @@ answer: sigma
 unit: MPa
 hints:
   - A uniform load $w$ on a cantilever gives $M = wL^2/2$ at the root.
-  - For a thin tube, $\sigma_{max} = M/(\pi r^2 t)$. Work in newtons and meters, and remember to put $t$ in meters too.
+  - For a thin tube, $\sigma_{\max} = M/(\pi r^2 t)$. Work in newtons and meters, and remember to put $t$ in meters too.
 solution: |
   The vehicle is a cantilever with a uniform load, so the moment at the base is $wL^2/2$. In newtons and meters,
 
@@ -421,7 +421,7 @@ solution: |
 
   For a thin tube the peak stress is $M/(\pi r^2 t)$. The wall goes in as ${{t}}\times10^{-3}\,\text{m}$, which gives pascals, and dividing by $10^6$ turns them into MPa:
 
-  $$\sigma_{max} = \frac{M}{\pi r^2 t} = \frac{ {{M}} }{ \pi \times {{r}}^2 \times {{t}}\times10^{-3} } \approx {{sigma:4}}\times10^6\,\text{Pa} = {{sigma:4}}\,\text{MPa}$$
+  $$\sigma_{\max} = \frac{M}{\pi r^2 t} = \frac{ {{M}} }{ \pi \times {{r}}^2 \times {{t}}\times10^{-3} } \approx {{sigma:4}}\times10^6\,\text{Pa} = {{sigma:4}}\,\text{MPa}$$
 
   Notice the $r^2$ underneath. Under the same load, doubling the radius would divide this stress by four, for twice the mass.
 ```

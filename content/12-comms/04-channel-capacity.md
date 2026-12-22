@@ -28,7 +28,7 @@ notes: "N = k T B (−228.6 dBW/K/Hz). C = B log2(1 + S/N). In the power-limited
   SNR with the two regimes shaded."
 ---
 
-Voyager 1 is more than 160 times as far from us as the Sun is, and it's still sending data home. Its transmitter puts out roughly 23 W, and what reaches a dish on the Earth is extraordinarily faint. The ground decodes it anyway, at a hundred or two bits per second.
+Voyager 1 is more than 160 times as far from us as the Sun is, and it's still sending data home. Its transmitter puts out 23 W at most, and what reaches a dish on the Earth is extraordinarily faint. The ground decodes it anyway, at a hundred or two bits per second.
 
 Whether a link like that can work at all comes down to two things. One is how much noise the receiver has to dig the signal out of, and thermodynamics gives a simple answer to that. The other is the best rate anyone could get with that much noise and that much signal, and Shannon's best-known result answers it. His answer has a feature I wouldn't have guessed: beyond a certain point, giving a link more bandwidth hardly helps it at all.
 

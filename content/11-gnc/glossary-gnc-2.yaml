@@ -11,14 +11,14 @@
   long: |
     With constant jerk (acceleration linear in time), the four boundary conditions (current position and velocity, target position and velocity) give
 
-    $$\mathbf{a}_{cmd} = \frac{6(\mathbf{r}_t - \mathbf{r})}{t_{go}^2} - \frac{4\mathbf{v} + 2\mathbf{v}_t}{t_{go}} - \mathbf{g}$$
+    $$\mathbf{a}_{\text{cmd}} = \frac{6(\mathbf{r}_t - \mathbf{r})}{t_{go}^2} - \frac{4\mathbf{v} + 2\mathbf{v}_t}{t_{go}} - \mathbf{g}$$
 
-    where $\mathbf{g}$ is the gravity vector and $\mathbf{a}_{cmd}$ the thrust acceleration. It is state feedback with gains $6/t_{go}^2$ and $4/t_{go}$ that grow as the landing approaches (frozen-gain damping ratio $2/\sqrt6 \approx 0.82$). Apollo's lunar descent guidance used a higher-order version that also targeted acceleration. The law ignores thrust, tilt and glideslope limits; those are handled by clipping or by guidance based on optimization.
+    where $\mathbf{g}$ is the gravity vector and $\mathbf{a}_{\text{cmd}}$ the thrust acceleration. It is state feedback with gains $6/t_{go}^2$ and $4/t_{go}$ that grow as the landing approaches (frozen-gain damping ratio $2/\sqrt6 \approx 0.82$). Apollo's lunar descent guidance used a higher-order version that also targeted acceleration. The law ignores thrust, tilt and glideslope limits; those are handled by clipping or by guidance based on optimization.
   see: [time-to-go, acceleration-command, terminal-constraints, lossless-convexification]
 
 - id: time-to-go
-  term: time-to-go
-  aka: [t_go, TTG]
+  term: time to go
+  aka: [t_go, time-to-go, TTG]
   kind: term
   short: |
     The time remaining until a guidance target should be reached. In landing guidance it is the one free parameter that sets how aggressively the vehicle brakes and diverts.
@@ -49,7 +49,7 @@
   short: |
     The output of a guidance law: the acceleration vector the engine should produce. The thrust magnitude is the mass times its length, and the thrust direction is its direction, which becomes the target of the attitude controller.
   long: |
-    $F = m\lVert\mathbf{a}_{cmd}\rVert$, throttle $= F/F_{max}$, tilt from vertical $= \arctan(a_{horiz}/a_{up})$. If the command lies outside what the engine can do, it must be clipped (usually giving up the horizontal part before the vertical), and at that point simple guidance laws lose their guarantees.
+    $F = m\lVert\mathbf{a}_{\text{cmd}}\rVert$, throttle $= F/F_{\max}$, tilt from vertical $= \arctan(a_{\text{horiz}}/a_{\text{up}})$. If the command lies outside what the engine can do, it must be clipped (usually giving up the horizontal part before the vertical), and at that point simple guidance laws lose their guarantees.
   see: [polynomial-guidance, engine-gimbal]
 
 - id: terminal-constraints

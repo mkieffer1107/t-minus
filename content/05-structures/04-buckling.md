@@ -206,7 +206,7 @@ The full theory of shells is heavy, but we can see where the answer comes from w
 
 ::figure[Why the wall of a cylinder is stiffer than a loose strip. Where a strip of the wall bulges outward, the ring of wall at that height has to stretch, and it pulls the strip back in.]{src="figures/buckling-shell-strip.svg" alt="A cylinder seen from the side, with a narrow strip of its wall shaded and bulging outward by w under the axial load, and the same cylinder seen from above, where the ring at the bulge has grown from radius r to r plus w and pulls back inward."}
 
-How hard? The strain $w/r$ makes a hoop stress $E\,w/r$ in the ring. And we know from [the last lesson](lesson:pressure-vessels) what pressure goes with a hoop stress, because $\sigma_{hoop} = p\,r/t$ works in both directions: a hoop stress $\sigma$ in a wall presses inward like a pressure $\sigma\,t/r$. So the bulge is pushed back with a pressure
+How hard? The strain $w/r$ makes a hoop stress $E\,w/r$ in the ring. And we know from [the last lesson](lesson:pressure-vessels) what pressure goes with a hoop stress, because $\sigma_{\text{hoop}} = p\,r/t$ works in both directions: a hoop stress $\sigma$ in a wall presses inward like a pressure $\sigma\,t/r$. So the bulge is pushed back with a pressure
 
 $$p = \frac{E\,w}{r}\cdot\frac{t}{r} = \frac{Et}{r^2}\,w$$
 
@@ -368,7 +368,7 @@ The exact one first. In [the last lesson](lesson:pressure-vessels) we found that
 
 It's clearest in terms of forces. The pressure pushes up on the top dome with a force $p\,\pi r^2$, the pressure times the area of the circle. If the stack presses down with a total force $P$, the wall only has to carry the difference, spread over its cross-section $2\pi r t$:
 
-$$\sigma_{net} = \frac{P - p\,\pi r^2}{2\pi r t}$$
+$$\sigma_{\text{net}} = \frac{P - p\,\pi r^2}{2\pi r t}$$
 
 Put in our Falcon 9 figures. At an illustrative $3.5\,\text{bar}$ the pressure force is $3.5\times10^5 \times \pi \times 1.83^2 \approx 3.7\times10^6\,\text{N} = 3.7\,\text{MN}$, which is the weight of about 380 metric tons, held up by gas.
 
@@ -403,7 +403,7 @@ solution: |
 
   The wall carries only the rest, spread over its cross-section $2\pi r t$, with the wall thickness in meters:
 
-  $$\sigma_{net} = \frac{P - p\pi r^2}{2\pi r t} = \frac{ ({{P}} - {{rel:5}})\times10^6 }{ 2\pi \times {{r}} \times {{t}}\times10^{-3} } \approx {{sn:4}}\times10^6\,\text{Pa} = {{sn:4}}\,\text{MPa}$$
+  $$\sigma_{\text{net}} = \frac{P - p\pi r^2}{2\pi r t} = \frac{ ({{P}} - {{rel:5}})\times10^6 }{ 2\pi \times {{r}} \times {{t}}\times10^{-3} } \approx {{sn:4}}\times10^6\,\text{Pa} = {{sn:4}}\,\text{MPa}$$
 
   Without the pressure the wall would have to carry the whole load, ${{s0:4}}\,\text{MPa}$.
 ```

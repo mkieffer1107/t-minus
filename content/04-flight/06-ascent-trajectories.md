@@ -285,7 +285,7 @@ hint: Treat $g\sin\gamma$ as constant at its average value and multiply by the b
 solution: |
   With $g\sin\gamma$ held at its average value, the integral is just that value times the burn time:
 
-  $$\Delta v_{grav} \approx g\,\sin\gamma\;t_b = 9.81 \times \sin {{gam}}^\circ \times {{tb}} = {{loss:3}}\,\text{m/s}$$
+  $$\Delta v_{\text{grav}} \approx g\,\sin\gamma\;t_b = 9.81 \times \sin {{gam}}^\circ \times {{tb}} = {{loss:3}}\,\text{m/s}$$
 
   A purely vertical burn would lose $g\,t_b = {{vert:4}}\,\text{m/s}$, so leaning over saves the difference.
 ```
