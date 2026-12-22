@@ -1,31 +1,9 @@
 # electronics-2: the last look (21 December 2026)
 
-Lessons 8.9 to 8.13 (8.14 and 8.15 are not read, see below), read as finished pages (desktop and phone), the quoted circuit
+Lessons 8.9 to 8.15, read as finished pages (desktop and phone), the quoted circuit
 numbers run again in the simulator's own solver, one variant of every problem worked. "Page" is the built page; line numbers are not given because they move.
 
-## Where I stopped
-Paused on request at 18:10 on 21 December. Nothing is half made: `bun run check` gives 0 errors and 0 warnings for each of
-the five lessons I changed and for `--part electronics`.
-
-Read to the end, corrected and checked:
-- `09-diodes.md`, `10-transistors-bjt.md`, `11-transistors-mosfet.md`, `12-lab-transistor-switch.md`, `13-opamps.md`, with their drawings
-- `glossary-e3.yaml`
-
-Not read, each from its first section on:
-- `14-digital-logic.md`: no page, no line of the Markdown, no problem, neither drawing
-- `15-microcontrollers.md`: the same
-- `glossary-e4.yaml`: none of its 25 entries
-
-These three files carry no edit of mine. (The thousands commas put into the two lessons this evening are another agent's.)
-
-What comes next, in this order:
-1. digital-logic: the 15 pages in `<pages>/digital-logic/`, starting with `page-01.png`, then the Markdown, the problems and the phone pages. One edit is already known: `content/07-electronics/14-digital-logic.md` line 54, "the Vout read-out can settle" → "the Vout readout can settle", the spelling the rest of the course uses.
-2. microcontrollers: the 12 pages in `<pages>/microcontrollers/`, the same way. The opamps lesson promises that this one works out "what one ADC step is worth in newtons" for the thrust stand (gain 300, 6.1 mV/N); see that it does, with those numbers.
-3. `glossary-e4.yaml` against opamps, digital-logic and microcontrollers, then `bun run check --part electronics`. The entries for the instrumentation amplifier and the Wheatstone bridge use "common-mode voltage", which opamps now introduces under "Bridges and difference amplifiers".
-
-If the pictures are gone (they were in a temporary folder), `docs/proofread/tools/shots.ts --slices` makes them again from a served build; with `--width 390` it makes the phone pages. The existing pictures of the five finished lessons are older than my edits.
-
-To run a circuit's numbers without the page: import the default export of `src/widgets/electronics/circuits/<preset>.ts` and `Simulation` from `src/widgets/electronics/sim/circuit.ts`; `const s = new Simulation({ ...spec, startDC: true }); s.solveDC()`, then `s.probe(p)` for each `p` of `spec.probes`. For a waveform, `new Simulation(spec).run(steps, dt, (q) => …)`.
+This batch is finished: all seven lessons, their drawings and problems, and both glossaries.
 
 ## diodes
 Read: all (16 pages, 23 phone pages, 8 figures, 7 problems).
@@ -108,18 +86,82 @@ Left:
 - "gain–bandwidth product" is printed in bold and again as a glossary link three sentences later. A small repetition, not a fault.
 - Two formulas in the solutions of `brownout-divider` and `gbw-bandwidth` are wider than a phone; they scroll.
 
+## digital-logic
+Read: all (15 pages, 22 phone pages, 7 figures, 7 problems).
+
+Changed:
+- **"In a real gate … a few millivolts at the input swing the output across most of the supply" → "In a real inverter … one or two tenths of a volt".** The passage is about the two-transistor inverter drawn above it. The data sheet of a real one, the 74HCU04, gives an open-loop gain of 20 (typical), so 4 V at the output takes 0.2 V at the input. (I read that figure in a search result's extract of the data sheet; the maker's own PDF refused to open.) Millivolts would need three inverters in a row.
+- **`pullup-max`, prompt: the leakage flows "out of the pin to ground" → "into the pin, and through the chip to ground".** Current out of a pin would lift the line; the solution (rightly) lets it pull the line down. V_DD is now said to be the supply voltage; the letter had not been used before.
+- **"For a slow signal going one way, a resistor divider will do" → "going from 5 V down to 3.3 V".** The paragraph covers both directions, and a divider can't raise 3.3 V to 5 V. The last sentence now sends signals that go up to a chip or a MOSFET circuit.
+- `cmos-dynamic-power`, second prompt: "toggled between 0 and V once per cycle" → "driven up to V and back down to 0 once per cycle". One toggle is often counted as one edge, which gives half the answer.
+- "in their current-limited region" → "in saturation, the region where a MOSFET's current has leveled off". That is what the MOSFET lesson calls it; "current-limited" was used nowhere else. "Transfer curve" → "curve of output against input".
+- "force current through the pin's protection diodes" → "through the diode inside the chip that joins the pin to its 3.3 V supply". The diodes had not been mentioned, and now it's clear why 5 V makes one conduct.
+- Half adder: "check … against A + B in binary" now adds "(the plus is ordinary addition here, not OR)". Three paragraphs earlier A + B was defined as OR.
+- "Datasheets give register contents and addresses this way" now says in a clause what a register is; the word is used three times before the next section builds one.
+- "How much does one switch of the output cost?" → "How much does it cost to switch the output once?" ("switch" is the transistor in this lesson).
+- "the adder at the center of a processor" → "of a 32-bit processor" (32 full adders; the Uno's processor has 8 bits).
+- "An IMU's accelerometer": first use of IMU in the course, now with its glossary link. "we'd have got" → "we'd have gotten". "at all … at all" in the solution of `noise-margin` → once.
+- `figures/digital-logic-nand.svg`: the wire from the right-hand P switch met the output line without a junction dot, in both panels, while the corner above it had one. The dot is now on the junction. The labels P and B of that switch moved 6 px away from its open blade.
+
+Checked by running the presets: supply current zero up to 1.5 V, 1.00 mA at 2.5 V, zero from 3.5 V; the output stays wherever it was between 1.0 and 4.0 V; all four NAND rows; 3.27, 3.0 and 1.65 V and 0.33 mA for the pull-up. The latch settles after two gate delays, after one from S = R = 1, and never when both are released together. All six truth-table counts and all seven hexadecimal values.
+
+Left:
+- `truth-table-count`: the solution gives the count but not the rows, so somebody who got a different count can't see where they went wrong. Listing the rows of each case would help; it's an addition, so I didn't make it.
+- On a phone the last heading but one breaks as "Logic levels: 3.3 / V against 5 V", and one line as "An N / -bit adder". Both come from the site's code (see "Files that are not mine").
+
+## microcontrollers
+Read: all (12 pages, 19 phone pages, 3 figures, 7 problems, both listings). The phone pictures were made before my edits, so I used them for the layout only.
+
+Changed:
+- **`pwm-resolution`, both numbers and answer kept: "A timer" → "A 32-bit timer".** Three of the 25 variants need 72,000 to 240,000 steps. A 16-bit timer, the kind the lesson before this one builds, stops at 65,536 and can't be set up that way.
+- **After the sampler figure: "The figure reports the middle of each step, not the bottom, so it's never off by more than half an LSB."** The text above says the firmware gets the bottom of the step, but the figure draws the middle, so its first sample shows 1.75 V for an input of 1.65 V.
+- **First listing: `IMU_INT_PIN` was never defined, so the sketch would not compile.** Added `const int IMU_INT_PIN = 2;` with the comment "on the Uno it has to be pin 2 or 3".
+- Both listings: four comments ran off the right edge of the code box, even on a wide page. Shortened; no line is now longer than 80 characters, which fits.
+- Opening: "is usually a board smaller than a stick of gum, and it costs a few dollars" → "can be a board … that costs a few dollars". The ready-made ones I looked up cost about $300 to $400. "A thousand times a second" → "Hundreds of times a second", the rate this lesson, flight-computers and digital-control give for the whole loop.
+- "the program can only work with whole numbers" → "with numbers". The last section is about floating point.
+- "Code" was used for the ADC's number before it was introduced, and can be taken for the program. It's now introduced where the number first comes out.
+- "3.3/4,096 = 0.806 mV" → "3.3 V/4,096 = 0.806 mV".
+- "The two cures are different, too": no two things had been named. → "Noise and an offset have different cures, too."
+- "it's used in two places": "it" was the control law. → "T comes into it in two places". "Phase margin" now has its glossary link; it belongs to the Control part.
+- "The second is the choice between fixed and floating point" → "The second comes with the choice": the trap is the rounding, not the choice. "its value × 2⁻¹⁵" → "its value times a fixed power of two, often 2⁻¹⁵", since the scale is the programmer's to pick.
+- Words explained where they first stand: breakwire, FIFO and DMA (solution and rubric of `poll-or-interrupt`). "State machine" has its glossary link. "an 8-bit AVR" → "the Uno's 8-bit processor".
+
+Checked by hand: every number in the text (0.806 and 0.23 mV; 6.12 mV/N, 0.132 N, code 1,519, or 1,518 with rounded values; 0.53 N at 10 bits; forty steps in a percent; 800 and 16,000 steps; top 39,999 and 2,000 servo positions; 71.6 minutes, 49.7 days, 16.8 s). The figure's readouts for the settings the text names, recomputed from its code. The wait in the loop is safe across the wrap, and the late-tick argument is right. The thrust-stand example keeps the op-amp lesson's promise with the same numbers. One variant of each problem worked before reading its solution: all agree. `arith.ts` on the six numeric ones: nothing wrong.
+
+Left:
+- The first listing has no `loop()`, so it still isn't a whole sketch; it says "illustrative", and so does the second, whose three functions are placeholders.
+- On a phone the comments of both listings are off the right edge of the code box (it scrolls).
+
 ## glossary-e3.yaml
 Read: all, against the diodes, BJT and MOSFET lessons.
 
 Changed: the short definition of the BJT, "about β times larger" → "typically 50 to 300 times larger". β isn't known to someone who opens the entry from another lesson.
 
 ## glossary-e4.yaml
-Not read.
+Read: all 25 entries, against opamps, digital-logic and microcontrollers.
+
+Changed:
+- **Control loop rate: "Flight computers typically run attitude loops at hundreds of hertz to a few kilohertz" → "at tens of hertz on large launch vehicles and at hundreds of hertz on small vehicles".** gnc-architecture gives 50 to 100 Hz and more, and 25 a second for the Saturn V; digital-control gives 100 to 1,000 Hz on small vehicles.
+- Logic gate: "a NAND takes four transistors" → "a two-input NAND".
+- Analog-to-digital converter: dividing by 2^N − 1 instead of 2^N makes a difference of "one count" → "at most one count" (it's one only at the top of the range).
+- CMOS: the activity factor α was named but not explained, and the lesson's formula has no α. Now "the fraction of C that is charged and discharged in each clock cycle".
+- Gain–bandwidth product: β was not defined in the entry. Now "an amplifier that feeds back a fraction β of its output".
+- Hardware timer: the formula uses a prescaler that was not explained. Now "a clock, divided down by a whole number called the *prescaler*".
+- Wheatstone bridge: "a large common-mode voltage" → "the V_ex/2 that both mid-points share (the common-mode voltage)".
+- Quantization: LSB is one of the entry's other names and was never spelled out. Now "(least significant bit)".
+
+Left: nothing. `bun run check --part electronics`: 0 errors, 0 warnings.
 
 ## Files that are not mine
+Still open:
+- `src/app/content/Tex.tsx`, `SectionTitle`: a heading is printed without the rule that keeps a number with its unit, so a phone shows "Logic levels: 3.3 / V against 5 V". `return <>{s.title}</>;` → `return <>{typeset(s.title)}</>;`, in the line after it `: part` → `: typeset(part)`, and `import { typeset } from "./typeset";`. Two more headings have a number with a unit: "Trying it at 3.3 V" (transistors-mosfet) and "One satellite at 550 km" (orbit-zoo). Not tried, since I run no server.
+- `src/app/content/Blocks.tsx`, `case "text"`: a formula can be parted from a hyphen after it ("An N / -bit adder"). There are 86 such places in the course (x-axis, N-bit, n-th). Setting the "-word" together with the formula, as `opening` does with a bracket before one, would cure them all. Not tried.
+- `src/widgets/electronics/filter-response.tsx` line 104: "watch the read-outs" → "watch the readouts".
 - `src/widgets/electronics/bjt-load-line.tsx`: at the default settings the label "active" sits on the dashed load line.
-- "read-out" → "readout", the spelling most of the course uses: `content/07-electronics/07-ac-impedance-filters.md` line 166, `content/07-electronics/08-lab-rc-filters.md` lines 240 and 314, `content/12-comms/09-deep-space-network.md` line 201, and the texts a reader sees in `src/widgets/electronics/`: `filter-response.tsx` line 104, and line 7 (the description) of `circuits/pmos-high-side.ts`, `circuits/voltage-divider.ts`, `circuits/pwm-rc-filter.ts` and `circuits/ohmmeter.ts`.
-- `src/build/markdown.ts`, small and site-wide: in plain text a number and its unit part at the end of a line on a phone ("220 / Ω", "0 / V"). A non-breaking space between them would cure it.
+- `content/01-mechanics/04-momentum-impulse.md` line 37: "People have got this wrong in print." → "People have gotten this wrong in print."
+- `content/11-gnc/07-lab-landing.md` line 246: "from wherever the vehicle has got to" → "from wherever the vehicle has gotten to"
+
+Done by others since I first listed them: "read-out" → "readout" in the lessons and the circuit descriptions, and a number and its unit staying on one line in running text.
 
 ## Decisions
 None needed.

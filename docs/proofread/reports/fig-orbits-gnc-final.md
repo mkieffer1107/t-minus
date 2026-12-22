@@ -1,16 +1,8 @@
 # fig-orbits-gnc: looking at the figures
 
-## Where I stopped (21 December 2026, paused at the coordinator's request)
+## Finished (21 December 2026, 23:15)
 
-**All 17 figures of the group have been looked at in full, and the faults found then are fixed**: conic-explorer, equal-areas, orbit-3d, kepler-anomalies, hohmann-transfer, launch-window-globe, cw-relative-motion, sun-sync-designer, constellation-viewer, porkchop-plot, lagrange-points, ins-drift-growth, upper-stage-guidance, suicide-burn-lander, polynomial-divert, bang-bang-landing, recovery-timeline. No edit is half made. At 18:07 `bun run typecheck` was clean, and `bun test tests/widgets.test.tsx tests/qa-fig-orbits-gnc.test.tsx tests/qa-widgets-a.test.tsx tests/qa-widgets-b.test.tsx tests/launch-window.test.ts` gave 142 pass, 0 fail.
-
-**Not done:**
-1. **Three label overlaps in orbit-3d, wide**, found by the last sweep at 18:10 and not looked at yet: "ω" and "i" with e at its maximum and after Play, "Ω" and "ω" with i at its maximum. The Greek letters of the angle arcs are placed in `src/widgets/orbits/orbit-3d.tsx`. None on a phone.
-2. **The last sweep with the finished `shots.ts`** is missing for kepler-anomalies (keplers-equation), constellation-viewer (orbit-zoo), sun-sync-designer (perturbations), conic-explorer (conic-orbits) and launch-window-globe (launch-windows), wide and phone, and for equal-areas (two-body-problem) on a phone:
-   `bun docs/proofread/tools/shots.ts --base http://localhost:5190/ --out <folder> --width 1280 --only <figure> --sweep <lesson>` (and `--width 390`)
-3. conic-explorer in speed mode on a phone at `--set "Eccentricity=0.8; True anomaly=180"` was not photographed again after its last edit (the velocity arrow's number beside the word "apoapsis").
-
-**Next step for whoever picks this up:** item 1 (photograph the three states with `--set "Eccentricity e=max"` and so on, and move the letters if they really touch), then item 2.
+**All 17 figures of the group are done, in the light theme, wide and on a phone**: conic-explorer, equal-areas, orbit-3d, kepler-anomalies, hohmann-transfer, launch-window-globe, cw-relative-motion, sun-sync-designer, constellation-viewer, porkchop-plot, lagrange-points, ins-drift-growth, upper-stage-guidance, suicide-burn-lander, polynomial-divert, bang-bang-landing, recovery-timeline. Nothing is left open. What the first pause left was finished by a second reader; it is described in "What was left at the pause". Three more faults turned up while the dark theme was looked at; they are in the last section, "Found later". The dark theme has its own report, `dark-orbits.md`.
 
 ## conic-explorer (conic-orbits; vis-viva with `mode="speed"`)
 
@@ -138,7 +130,7 @@
 **Wrong, and fixed** (`porkchop-plot.tsx`):
 - **A click or an arrow key in the blank corners chose dates with no transfer, down to a flight of −80 days.** Only cells that hold a solution can be chosen now, and the caption says why the corners are blank ("Flights under 60 or over 520 days are left blank.").
 - The "dashed blue line" between Type I and II was solid and jagged with real orbits. It's now one smooth dashed line, where r₁ × r₂ changes sign.
-- The colored cells ran out over the frame and overlapped into a mesh. Now clipped, on whole pixels.
+- The colored cells ran out over the frame and overlapped into a mesh. Now clipped, on whole pixels. (On many screens the mesh was still there: see "Found later".)
 - The names of the flight times were struck through by their own lines, and the names of the planets lay on the orbits. Both now stand clear, on a rim of paper.
 
 **Recomputed.** Every best cell, flown with an independent integrator, arrives at Mars. Circular orbits: C3 8.68, v∞ 2.65. Real: 2026 9.15 / 2.71, 2028–29 8.93 / 3.30, 2031 8.24 / 5.53, 2033 7.81 / 4.38. The lesson's cell: C3 10.20, v∞ 3.93 (the lesson has 3.94, with 1.524 AU). The problem `pick-a-launch-period` is true.
@@ -148,7 +140,7 @@
 **Looked at.** First state, sweep, 7 further states wide while playing, 4 on a phone.
 
 **Wrong, and fixed** (`lagrange-points.tsx`):
-- The green contour through L3 broke into dashes at small μ, while the caption keeps "dashed" for the particle's level. It's now followed along rays.
+- The green contour through L3 broke into dashes at small μ, while the caption keeps "dashed" for the particle's level. It's now followed along rays. (That level was itself drawn solid: see "Found later".)
 - The slider and the readout showed different values of μ (0.0121 and 0.0122 for 0.01215). Both now show four figures.
 - "L1" and "L2" ran into each other at small μ, and all names lay on contours. L1 and L3 are now named on the left, L2 on the right, on a rim of paper.
 
@@ -216,8 +208,41 @@
 - **Commas from 1,000 up**: three places needed them (sun-sync-designer, constellation-viewer, cw-relative-motion). Everything else already goes through `formatNumber` or can't pass 1,000.
 - **One test changed**: `tests/qa-fig-orbits-gnc.test.tsx` pinned the caption's "near empty"; it now pins "at its 25.6 t dry mass".
 - **Molniya**: no interactive figure shows it. **The Moon's μ**: no figure of this group carries its own value; lagrange-points uses the mass ratio 0.01215, which is right.
-- **Files that are not mine**: no change needed.
+- **Files that are not mine**: no change needed for the light theme. Two for the dark one are in `dark-orbits.md`; one in the picture tool is under "What was left at the pause".
 
 ## The last sweep (18:08 to 18:10, finished `shots.ts`, all edits in)
 
 No faults, wide and phone: suicide-burn-lander, polynomial-divert, bang-bang-landing, recovery-timeline, upper-stage-guidance, ins-drift-growth, conic-explorer (vis-viva), hohmann-transfer, porkchop-plot, lagrange-points, cw-relative-motion. No faults wide, phone not run: equal-areas. orbit-3d: three overlaps wide, none on a phone (see the top). The rest were not swept again. I read the tool's fault lists of these runs, not their pictures.
+
+## What was left at the pause (finished 21 December, 22:05 to 22:45)
+
+**orbit-3d: labels on each other, and on the spacecraft.** The three overlaps were real: at the highest eccentricity ω was printed on i, and at i = 180° Ω on ω. They were not the only ones. Drawn at 12,150 settings of the five sliders, the figure had two labels on each other at 2,303 of them (19%), most often "ascending node" on "♈ x" whenever Ω is 0 or 360°, and a label on one of the dots (the node, periapsis, the spacecraft at its start) at 777. Labels are now placed one after another, and one that would land on an earlier label, on the node, on periapsis or on the arc of another angle takes its next choice: elsewhere along its arc, on the inner side, or a line lower or higher. Each letter stands square to its own arc. At the same settings 11 and 13 are left (24 in all; on a phone 16 and 13, from 2,733 and 874), 17 of the 24 with the plane of the orbit seen nearly edge-on (i = 90 or 98°, Ω = 160°). Turning the picture by 10° to one side clears all 24, to the other side 14. A spacecraft that is moving can still pass behind a letter. Nothing else in the figure changed.
+
+**cw-relative-motion.** The dashed R-bar ran through the word "equilibrium" of the note at the lower right (`orbits-2-last-look.md`). The note now stands on a rim of paper, like the lettering of the other figures.
+
+**sun-sync-designer.** Both labels named in `orbits-2-last-look.md` were already settled by the first reader's edit: the marker's label is gone, and "Sun-synchronous" is clear of the curve at both ends of the altitude slider, wide and on a phone.
+
+**The last sweep** (every slider at both ends, every option, every button; I looked at the pictures as well as the list of faults): kepler-anomalies, constellation-viewer, sun-sync-designer, conic-explorer, launch-window-globe and orbit-3d, wide and on a phone, and equal-areas on a phone. Nothing is left on the tool's list. orbit-3d was swept twice: my first placement put ω on the spacecraft at Ω = 0 and 360°, which only the pictures showed; after the correction both widths were swept and looked at again.
+
+**conic-explorer in speed mode on a phone.** At e = 0.7, 180° the number "1.62 km/s" stands below the word "apoapsis", clear of it. At e = 0.8 the apoapsis is off the drawing, the figure says so ("← apoapsis off-screen, 72,000 km"), and there is no arrow to run into.
+
+**The tool, not a figure:** on a phone, `shots.ts` shows a playing figure at rest, after `--set "Play; wait 1500"` and under "pressed Play" in a sweep. Each picture leaves the page scrolled about 1,900 px away, and a figure's clock stops while it is off the screen. Tried in a copy of the tool, and the figures play: ``await run(`${el}.scrollIntoView({ block: "center" })`)`` before `ctl.byText`, and in the sweep before every `ctl.apply`. The bar at the top of a phone's screen then has to be made static first, as the `--slices` part already does, or it lies across the picture.
+
+## Found later, while the dark theme was looked at (22:50 to 23:15)
+
+Three faults, the same in both themes. Neither reader had seen them.
+
+**constellation-viewer and porkchop-plot: a mesh over the maps.** The colored cells met on whole CSS pixels. That leaves no seams only where the canvas has a whole number of its own pixels to each of those, and `useCanvas` stops at 2.5. So a phone with a pixel ratio of 3, and a desktop at 125 or 150%, still showed fine lines between the cells: a ribbed cloth over the GPS state, false grid lines beside the real ones at the highest altitude, a mesh over the best cells of the porkchop plot. The cells now meet on the canvas's own pixels.
+
+- Old: `Math.round(…)` for the edges of a cell
+- New: `snap(…)`, with `const scale = ctx.getTransform().a; const snap = (v: number) => Math.round(v * scale) / scale;`
+
+Old and new compared at ratios 1, 1.25, 1.5, 2 and 3: identical at 1; no seams before or after at 2, where a few cell edges move by one canvas pixel; the seams are gone at 1.25, 1.5 and 3.
+
+**lagrange-points: the "dashed" level was solid.** The contour is made of hundreds of separate pieces, about as long as one dash (3.5 to 5 px), and each started the pattern anew, so no gap could be seen. Released near L1, as the lesson asks, the particle's level all but coincides with the orange contour through L1, and as a solid line it hid it. The pieces are now joined end to end (`joined`): the line is dashed, as the caption says, and the orange one shows in its gaps. On 1,512 levels, over nine values of μ, the joined lines hold exactly the pieces of the contour.
+
+**porkchop-plot, caption:** "Planets are circular and coplanar unless you switch on real orbits" → "The planets' orbits are circular and coplanar unless you switch on the real ones".
+
+The three figures were swept again after this, wide in both themes and on a phone: nothing on the tool's list, and the pictures I opened are right. The readouts have not changed.
+
+**Checks** (23:11, after the last edit to a figure): typecheck clean; `bun test tests/widgets.test.tsx tests/qa-fig-orbits-gnc.test.tsx tests/qa-widgets-a.test.tsx tests/qa-widgets-b.test.tsx tests/launch-window.test.ts`: 142 pass, 0 fail.

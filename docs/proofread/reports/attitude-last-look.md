@@ -1,16 +1,6 @@
 # attitude: the last look (21 December 2026)
 
-## Where I stopped (18:10, on request)
-**Read to the end and finished:** `rotations-3d`, `quaternions`, `angular-velocity-kinematics`, `inertia-tensor`. Each passes `bun run check --lesson <id>` with 0 errors and 0 warnings, and none of their displayed formulas is wider than the column.
-**Not read at all:** `eulers-equations`, `rocket-6dof`, `attitude-actuators`, each from its first section on, with their drawings (`eulers-equations-three-spins`, `-precession`, `rocket-6dof-pendulum-fallacy`, `-pitch-plane`, `attitude-actuators-gravity-gradient`, `-cmg`) and their problems. I changed nothing in them; what `git status` shows there is older work.
-**Glossary** (`glossary-attitude.yaml`): read once, the physics checked, nothing found wrong, nothing changed. Still to do: compare its symbols with the last three lessons, then `bun run check --part attitude`.
-
-**Next step:** `content/08-attitude/05-eulers-equations.md`, from line 1, beside its pages. Then, already known:
-1. `content/08-attitude/07-attitude-actuators.md`, line 99 (worked example, `$$t = 2\sqrt… \qquad h_peak = …$$`): 708 px wide in a 704 px column, so its end is cut off. `\quad` for `\qquad` should do it.
-2. `content/08-attitude/06-rocket-6dof.md`, line 348: the bandwidth sentence already says "at least about twice √μ_α", as STATE.md wanted. Check only that it fits what stands around it.
-3. `content/08-attitude/07-attitude-actuators.md`, lines 105, 110 and 184 all say 67 s and agree with each other. Still to compare with what the momentum-exchange figure shows.
-
-**Tools** (all under `<scratch>/last-look/attitude/`, which a reboot can clear): `wide.ts <lesson-id>…` lists displayed formulas wider than their column, `formula-shot.ts <file.md> <out.png> <line>…` pictures them, `sheets/<lesson-id>-<n>.png` are the phone pages, four to a sheet, for all seven lessons. Run them with `bun` from the repository root.
+The batch is finished: all seven lessons with their drawings and problems, the glossary and the phone pages.
 
 Read as finished pages, first line to last, then one variant of every problem worked before its solution, then the glossary. Every drawing's arrows were checked against the text by recomputing the projection from the SVG's own coordinates.
 
@@ -51,3 +41,51 @@ Changed:
 - Problem `hopper-wet-dry`, solution: the quotient printed one unit off in its last figure in 5 of 112 variants (2,669.1/6,400 = 0.4171; it is 0.4170). Now three figures. Answer unchanged.
 Left: "measured on spin and swing tables" (moments of inertia are usually measured on a torsion pendulum; I had no time to look up whether anyone says "swing table"). The identity prints as a plain 1, because the font has no double-struck 1; the text says "With 1 for the identity", so it can be followed.
 Checked and right: the sideways angular momentum m ω d_x d_y, the tensor, the kinetic energy, the table, both rocket inertias, the parallel-axis derivation, the eigenvalues, tan 2φ and the 0.51° toward the box, the 1.4°, both drawings (scale 72 px/m; L square to the ellipse at the tip of ω).
+
+## eulers-equations
+Read (second session, 22:05 on): all pages, all 7 problems, 2 drawings, 1 figure. Phone pages: see the end of this report.
+Changed:
+- **Three problems gave a satellite that can't exist.** For any body I₁ + I₂ − I₃ = 2Σm z², which can't be negative, so no moment is larger than the other two together. `gyroscopic-acceleration` broke that in 93% of its variants (the page showed 150, 540 and 1,140 kg·m²), `intermediate-growth` and `major-axis-wobble` in 47% (20, 50, 100). Each has a new line `require: i1 + i2 > i3`. Ranges, answers, units and tolerances are as they were; 1,540 and 620 sets of moments are left.
+- "Which spins are stable", the worked number: "Try a box with moments of 30, 60 and 90 kg·m²" → "Try a thin flat plate with…". 30 + 60 = 90 exactly, so its thickness is zero; the numbers are right for a plate. Below it, "you can throw the box yourself" → "a box", since the figure's box is another body.
+- Same section, the linearization: "On the left, Ω is constant, so ω̇₂ = ε̇₂ and ω̇₃ = ε̇₃" doesn't follow, because Ω is in neither. The constancy matters in the first line, and stands there now ("With Ω constant, that leaves ε̇₁ = 0"); the other is "On the left, ω₂ and ω₃ are just ε₂ and ε₃."
+- Problem `major-axis-wobble`: "The same kind of satellite (…) is spun instead at…" pointed at another problem, which isn't there when this one comes up alone in a review or in mixed practice. Now "A box-shaped satellite with principal moments … is spun at … about axis 3."
+- Rule box "Spin stabilization in practice": "Environmental torques in orbit (solar pressure, gravity gradient, magnetic) are mostly a few to a few tens of micronewton-meters" disagreed with attitude-actuators, where the gravity gradient alone gives 10 to 1,000 µN·m in low orbit. Now "In a high orbit the environmental torques, mostly from the pressure of sunlight, are a few to a few tens of micronewton-meters". Computed for geostationary orbit: sunlight 4 to 44 µN·m (5 to 20 m², arm 0.1 to 0.3 m), gravity gradient under 1. The problem after the box has sunlight and 5 to 50 µN·m.
+- Drawing `-precession`: θ_n was printed on top of one of the thin lines of the cone, on the far side of **L** from its angle. The arc is larger and the letter stands inside the angle.
+- Drawing `-three-spins`, middle panel: axis 2 seemed to come out of the cover. It leaves through the far side, which can't be seen, so it now starts at the edge.
+Checked and right: the turning-frame rule, all three equations, both linearizations and the signs, λ and the 0.55 s, 5.7 and three seconds, L²/2I, the nutation angle, Ω_p = τ/L, the drift of degrees in weeks (10 µN·m on 300 N·m·s is 1.2° a week), Explorer 1; the sense of all three curved arrows (right-handed about their axes); dL square to L in the drawing; the figure's 0.63 Ω for its box of 1 : 0.6 : 0.18.
+
+## rocket-6dof
+Read: all pages, all 6 problems, 2 drawings, 1 figure. Phone pages: see the end of this report.
+Changed:
+- **"The pitch-plane model", below α = θ − γ + α_w:** γ was "the direction of the flight path". In ascent-trajectories γ is the angle above the *horizontal*, 90° in a vertical climb, and with that the formula gives nonsense. Here it has to be counted from the vertical. Now "the direction of the flight path, measured from the vertical like θ".
+- **Problem `time-to-double-expression`, solution:** from rest the first doubling "takes a little longer" → "takes nearly twice as long". arcosh 2/ln 2 = 1.90, and the lesson itself makes a point of it (1.5 s against 0.8 s). Answer unchanged.
+- "The moment from the air": a practice problem "works out N_α for this case, about 3,460 N/rad". The problem draws its own speed and arm, so it's rarely this case. Now "works out N_α for the test rocket; here it's about 3,460 N/rad".
+- Drawing `-pendulum-fallacy`: the dashed thrust line ran down onto the words "both lines pass…"; it now stops short of them.
+Not changed: drawing `-pitch-plane`. The request at the end of `fig-attitude-control-final.md` (the "l" of "l_cg sin δ" touches a dimension line) was about the drawing as it stood before the finishing pass moved that label. In today's drawing the two are 37 units apart and nothing else touches.
+The bandwidth sentence ("at least about twice √μ_α") fits what stands around it: at 2√μ_α the loop answers in 1/(2√μ_α) = 0.72 t₂.
+Left: "μ_c = 10 s⁻² per radian" says "per radian" twice over, since the sentence before it has just explained that s⁻² is rad/s² per radian. Three lessons of the Control part write it the same way, as a reminder, so I left it.
+Checked and right: the four equations and which axes each lives in, the pendulum answer, 1,570 N·m a degree, 240 N and 480 N·m, a third of a degree, jet damping (177 N·m·s/rad, 0.02 rad/s²), the pitch line of Euler's equations, μ_c, μ_α, the two roots, cosh = 2 and 4 (1.5 and 2.35 s), the transfer function, every number of the big rocket, both problems' signs; in the drawing, the sense of δ, N, θ and the lever arm, and in the figure 484 N·m, 0.770 s⁻², 3.1°/s² and 0.79 s.
+
+## attitude-actuators
+Read: all pages, all 7 problems, 2 drawings, 1 figure.
+Changed:
+- **Drawing `-cmg`: the wheel showed its far side.** Rebuilt from the drawing's own points, **h** is turned 35° toward the viewer and the scene is seen from 22° above. So the face we see is the one **h** comes out of, with the rim behind it on the left. The drawing had the other face in front and the rim on the right, as if **h** pointed away from us, and then the right hand doesn't give the drawn Ω_g × **h**. The two faces are swapped, and the axle is hidden where it runs behind the wheel. The arrows were right and haven't moved.
+- **Derivation of the gravity-gradient torque:** "The −**ρ** term gives **ρ** × **ρ** = 0, so the squeeze makes no torque" → "so it makes no torque". Just above, the squeeze is "μ/r³ per meter across" the vertical, and that gives exactly a third of the torque (computed for a tilted dumbbell: 5.70 of 17.10 × 10⁻⁵ N·m). Only the −**ρ** term as a whole, which points at the center, gives none.
+- Problem `actuator-choice`: the prompt asked for "a set of attitude actuators", and the rubric has a line for the star tracker, gyros and other sensors. Now "actuators and sensors". In the rubric, "since the orbit is in LEO" → "since the satellite is in LEO".
+- Drawing `-gravity-gradient`: the turning arrow cut through the "pulled up" arrow just under its head. The same arc, 16 units further out.
+- Problem `slew-time-expression`, solution: "41.9 + 25 = 67 s" → "≈ 67 s", as in the worked example.
+**67 s against the figure:** the figure's own clock gives 67.3 s for a 30° command, the formula 66.9 s, the torque alone 64.7 s. So "67 s" is right in the example, below it, in the solution and in the figure's caption ("67 s instead of 65").
+Checked and right: the rest of the figure (wheel full from 25.3 to 41.4 s, saturated by the fourth push, 1.46 g for a full wheel); 1.8 × 10⁻⁶ s⁻², 2 × 10⁻⁴ N·m, 5,000 s, 5 × 10⁻⁴ N·m, 100 N·m; every other line of the derivation; all seven problems. The formula that was 4 px too wide (line 99) already has `\quad` and fits.
+Left: in the table "0.1–100 N·m" breaks after its dash, and in `-gravity-gradient` the "pulled down" arrow ends on the Earth's curve. Neither misleads.
+
+## Glossary
+Its 21 entries for the last three lessons use the lessons' symbols, signs and numbers. Nothing changed. `bun run check --part attitude`: 7 lessons, 46 problem templates, 0 errors, 0 warnings.
+
+## Phone pages
+Every page of the last three lessons. Nothing is cut off: wide formulas break at their equals signs by themselves, wide drawings scroll and say so, and the wide table in `attitude-actuators` scrolls and fades at its edge.
+Left: the four equations of motion in `rocket-6dof` (line 45) come out small, between 0.7 and 0.8 of full size. They stand in two columns, so there is no equals sign to break at. Legible. If the site is to do better, it would have to stack the columns.
+
+## Open, for the coordinator
+- `content/08-attitude/04-inertia-tensor.md`, line 289, the doubt left above. Searching finds moments of inertia measured with a torsion pendulum or in a "swing test", as a pendulum; it finds no "swing table". Proposed, not made, because that lesson was closed: "Real hardware is measured on spin and swing tables before flight as well, because" → "Real hardware is measured before flight as well, on a spin table and by timing how it swings, because".
+
+Looked up: how moments of inertia are measured ([NASA 19710013516](https://ntrs.nasa.gov/api/citations/19710013516/downloads/19710013516.pdf), [NASA 19650000174](https://ntrs.nasa.gov/api/citations/19650000174/downloads/19650000174.pdf)); that sunlight is the largest disturbance in geostationary orbit (one of the patents [7051981](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7051981), [5850992](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5850992), [5626315](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5626315)). I read the search summaries, not the documents.

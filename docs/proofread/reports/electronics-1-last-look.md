@@ -2,29 +2,7 @@
 
 The lessons read as finished pages, then every problem worked before its solution was opened. Line numbers are those of the file after the edits.
 
-## Where I stopped
-
-Paused on 21 December 2026 at 18:10, because work was to stop for the day. Every file I touched is whole: `bun run check --lesson <id>` gives 0 errors and 0 warnings for the six lessons, and so does `bun run check --part electronics`.
-
-**Read to the end, corrected and checked** (pages, phone pages, drawings, one variant of every problem, simulator numbers): charge-voltage-current, lab-bench-basics, kirchhoff-dividers, circuit-analysis, capacitors-rc, inductors-rlc.
-
-**Not read at all, start from the first line:**
-
-- `content/07-electronics/07-ac-impedance-filters.md` (14 pages; drawings `ac-impedance-filters-phasors.svg` and `ac-impedance-filters-square.svg`)
-- `content/07-electronics/08-lab-rc-filters.md` (16 pages; read each step as someone with the parts on the table: pins D9, A0, A1, polarity, values, and the Arduino sketch)
-- `glossary-e2.yaml` (I only changed one sentence in it). `glossary-e1.yaml` is read.
-
-**Next, in this order:**
-
-1. `07-ac-impedance-filters.md`, page 1. Known before reading, nothing changed yet:
-   - line 166: "read-out" → "readout"
-   - formulas wider than a phone, measured (358 px fit in the text, 318 px in a box): line 41 (426 px), 69 (393), 78 (335, in a box), 114 (450), 122 (411), 138 (375), 224 (429), 247 (726, in a box), 371 (377). Look at each on its phone page. I split or tightened a formula only where the cut hid the result or left something that reads as a finished, false equation; `\qquad` → `\quad` is often enough, otherwise `\begin{aligned}` with one step per row (example: `06-inductors-rlc.md` line 346).
-   - to do as well: run the presets rc-lowpass and rc-highpass against the numbers in the text; both were changed on 21 December.
-2. `08-lab-rc-filters.md`, page 1. Known: "read-out" → "readout" at lines 240 and 314. No formula is too wide.
-3. `glossary-e2.yaml`, every entry against the lesson that uses it, then `bun run check --part electronics`.
-4. "For the app" at the end of this file: none of it is done.
-
-Helpers, in a temporary folder that a restart may empty (`<scratch>/last-look/electronics-1/`): `fits.ts <lesson.md>` measures every display formula at phone width; `sim.ts <preset> [R1.value=… S1.closed=true] [--t s]` runs a simulator preset without a browser and prints every probe and part; `sheets.sh <lesson-id>` puts the phone pages on contact sheets; `start/` holds every file of the batch as it was before my first edit, for a diff.
+Finished on 21 December 2026: the eight lessons and both glossaries of this batch are read, corrected and checked, and `bun run check --part electronics` gives 0 errors and 0 warnings.
 
 ## charge-voltage-current
 
@@ -112,6 +90,44 @@ After the edits all 17 display formulas fit a phone (measured).
 
 Left, and reported below: the figure "Inductive kick" starts with the coil at 120 **nA**.
 
+## ac-impedance-filters
+
+Read: all (pages, phone pages, both drawings); every derivation done again, all 8 problems worked before their solutions were opened, and both simulators run for every number in the text and the table (low-pass 0.96, 0.71, 0.31 and 0.10; high-pass 0.29 at 300 Hz): all agree. The drawings are right: the triangle's legs are 4 to 3, as its label says, and the square-wave curves turn back at 92% and 15% of the swing.
+
+Changed:
+
+- Lines 249–257, the key idea "Decibels". Its one formula held both cases and was wider than the box *on a desktop* (726 px in 664): it was cut off at "(p", so nothing said that the second half is the rule for powers. Now two formulas in one sentence: "For amplitudes (volts, amps), …, and for powers, …". (Since then the site shrinks such a formula by itself; I kept the two, because each case is now named before its formula.) The landmarks said "in amplitude" only at −3 dB, which left ×0.1 and ×2 open. Now "Some landmarks, in amplitude: …".
+- Line 80, the key idea "Impedance". The word was never said to be the ratio the lesson had just worked out. Now "Impedances, the ratios $\tilde V/\tilde I$, combine exactly like resistances".
+- Line 164. The low-pass simulator came straight after the paragraph on the high-pass. Added "Let's try both in the simulator, the low-pass first."
+- Line 270. "Drag the frequency marker to 995 Hz and you should read −3.0 dB and −45°" cannot be done: the slider's nearest stops are 993 Hz and 1.01 kHz. Now "as near to 995 Hz as it will go and you should read about …".
+- Line 33. "a filter, a circuit that lets slow signals through and blocks fast ones" defined every filter as a low-pass. Now "with a filter, in this case a circuit that …".
+- Line 35 and line 431 (recap). "every AC circuit is a voltage divider again" is not true. Now "the filter is a voltage divider again", and in the recap "combine like resistances, so an RC filter is a complex voltage divider".
+- Line 264. "falling at −20 dB per decade" says it falls by a negative amount. Now "with a slope of −20 dB per decade".
+- Line 343, `lowpass-phase`, solution only: $\varphi = -\arctan\ldots$ → $\angle H = -\arctan\ldots$. In the drawing φ is the lag, a positive angle, and the hint says ∠H.
+- Line 421, `antialias-design`, solution only: $\sqrt{999.0}$ → $\sqrt{999}$ (`{{ratio:4}}` → `{{ratio}}`).
+- Small: line 373 "at 2 kHz" → "near 2 kHz" (the opening says 2,050 Hz); line 389 "poles" is now a glossary link; line 396 "If they aren't" → "If they aren't like that"; lines 125, 131, 148 "change-over" → "changeover", as in the other lessons.
+
+Left: nothing.
+
+## lab-rc-filters
+
+Read: all (pages, phone pages; the lab has no drawings of its own), each step as someone with the parts on the table: rails, D9, A0, A1, polarity and values are right. Every simulator number was run again (3.16 V after 0.82, 1.00 and 1.20 s with 82, 100 and 120 µF; ripple 2.35 V, 255, 54 and 25.5 mV): all agree. All 6 problems were worked before their solutions were opened. The sketch compiles without a warning, and run against a small model of an Uno and these parts it prints what the text promises: `tau_ms=992`; |H| = 0.96, 0.71 and 0.16 at 5, 16 and 100 Hz; a mean of 2.51 V with 259 and 34 mV of ripple. It has still not been run on hardware, as the lesson says.
+
+Changed:
+
+- Lines 204 and 206, the answer to "Stop and think" after step 1. It said that on a 4.8 V supply, timing the climb to 3.16 V gives a 7% error. With the sketch as printed it doesn't: the ADC measures against that same supply, so a board with `VREF` left at 5.0 reads its own 4.8 V as 5.0 V, and what it calls 3.16 V is still 63.2% of the way (run: 1,002 ms, no error). The error is there once `VREF` is set to the true 4.8 (run: 1,072 ms, 7%). Now "Say the supply is 4.8 V, and you've measured that and typed it in as `VREF`, so the sketch reads true volts." The next paragraph had the same slip, "if the supply is low, every reading is scaled the same way". Now "if `VREF` isn't what the supply really is, every reading is off by the same factor".
+- Line 252, the function generator. Only the A1 jumper was to come out. A0 stayed on the node, and the protection diode of an unpowered pin would hold the node near 0.6 V, so the output would read far too small and the corner would come out wrong. Both jumpers come out now ("because with the board unplugged its supply is 0 V, and a pin should never be driven above its supply"), and D9 and A0 go back afterward.
+- Line 411. "flip S1 to ground and back" → "flip S1 to ground, give C1 time to empty, and flip it back". After only a second at ground the 82 µF climb takes 0.53 s, not the 0.82 s the text promises. Also "100 µF ± 20%" → "100 µF ±20%", which had come apart after the ± at the end of a line.
+- Line 314. "Give the ripple readout a moment to settle after each change (the scope window is 10 ms)". It needs about ten seconds with the values in the last row (run), and the window isn't why. Now "(about ten seconds with the values in the last row)".
+- Line 51. "For step 2 only" stood in a numbered list that has a step 2 of its own. Now "For step 2 of the lab only".
+- Lines 275 and 289. $V$ and the $pp$ of $\Delta V_{pp}$ were not explained. Added "(with $V$ the pin's 5 V)" and "(pp is short for peak-to-peak)".
+- Line 292. "a bigger capacitor or faster switching both help" → "and".
+- Line 359, `predict-ripple`, solution only: $T = 1/490\,\text{Hz}$ → $T = 1/(490\,\text{Hz})$.
+- Line 469, recap. "A linear filter passes each harmonic of a square wave by |H|" → "multiplies".
+- Small: lines 351, 438, 446 "50 %" → "50%" inside formulas; lines 397, 417, 462, 464 a plain "τ" is now typeset like the others.
+
+Left: "about 25 mV" for 10 kΩ and 10 µF, where the simulator settles at 25.5 mV; it is said to be approximate. No answer, unit, level or tolerance was changed in either lesson.
+
 ## Glossaries
 
 `glossary-e1.yaml`, read, two entries changed:
@@ -119,16 +135,26 @@ Left, and reported below: the figure "Inductive kick" starts with the coil at 12
 - `resistance`: length $L$ → $\ell$, as in the lesson ($L$ is the inductance from 8.6 on).
 - `current-limiting-resistor`: the short text gave $R = (V_s - V_f)/I$ without saying what $V_s$ and $V_f$ are. Added "where $V_s$ is the supply voltage and $V_f$ the LED's forward voltage".
 
-`glossary-e2.yaml`, not read, one sentence changed:
+`glossary-e2.yaml`, read, every entry against the lessons that use it, three entries changed:
 
 - `electrolytic-capacitor`: the stripe rule had no exception for tantalum. Now "on a tantalum chip the bar marks the *positive* end", as in capacitors-rc.
+- `bode-plot`: "falls at −20 dB/decade" → "falls at 20 dB/decade", as `low-pass-filter` has it.
+- `rc-time-constant`: its other name was printed as "tau = RC". Now "τ = RC", with the word "tau" kept as a second name so that the search box still finds it.
 
-## For the app (files that are not mine; none of this is done)
+Left: `resonant-frequency` writes $\omega_0$ where the text of inductors-rlc writes $\omega_n$ (the solution of `resonant-frequency-lc` has $\omega_0$ too). Each says what it means where it stands. The name "-3 dB frequency" has a hyphen for its minus sign; I left it, because that is what a learner types into the search box.
 
-1. `src/widgets/electronics/circuits/rl-kick.ts`: at t = 0 the coil has only just been switched on, so the figure opens with "Coil current 120 nA" under a caption that says it "carries 120 mA". It takes about a second of watching to get there, and until then opening S1 gives a smaller kick. Start the preset with the coil at its steady 0.12 A, or show currents below a microampere as 0.
-2. `src/app/content/Tex.tsx`: a lesson's display formula that is wider than a phone scrolls sideways with nothing to show it, and one cut between two symbols reads as finished ("= V_in", "= E²"). The glossary formulas already fade the edge that has more to show (`data-more`, line 186); give `.math-block` in lessons the same.
-3. `src/widgets/electronics/circuits/loaded-divider.ts`: the label "R2 10 kΩ" runs into RL's zigzag, and "S1" sits right under "R1 10 kΩ". Moving RL one square to the right should do it (not tested). In the description "∥" and "≫" come out tiny: "with R1 ∥ R2 = 5 kΩ in series" → "with R1 and R2 in parallel, 5 kΩ, in series", and "(≫ 5 kΩ)" → "(much more than 5 kΩ)".
-4. `src/widgets/electronics/circuits/wheatstone-bridge.ts`, line 7: "1000 Ω at 0 °C, here 1100 Ω" → "1,000 Ω at 0 °C, here 1,100 Ω".
-5. `src/widgets/electronics/circuits/battery-resistor.ts`, line 7: "Hover over a part to read" → "Hover over a part, or tap it, to read". The same in `src/widgets/electronics/circuit-lab.tsx`, lines 40 and 1199.
-6. "read-out" → "readout" in text the learner sees: `content/07-electronics/14-digital-logic.md` line 54, `content/12-comms/09-deep-space-network.md` line 201 ("read-outs"), and the descriptions (line 7) of `voltage-divider.ts`, `ohmmeter.ts`, `pwm-rc-filter.ts` and `pmos-high-side.ts` in `src/widgets/electronics/circuits/`. `grep -rn "read-out" src/widgets` lists some more, part of them comments.
-7. Pages: a number and its unit in plain text are split at the end of a line, on phone and desktop ("20 / kΩ", "12 / V", "0.63 / ms", "1.59 / kHz"). A no-break space between a number and a unit, put in when the page is built, would end it everywhere.
+## For the app (files that are not mine)
+
+**Still open:**
+
+1. `src/app/content/typeset.tsx`, `NUMBER_UNIT`: a number keeps its unit now, but the list has no farads and no henries, and this part is full of them ("C1 = 1 / µF" and "100 / nF" still come apart at the end of a line; about 75 places in the course). Change `[kM]?Ω|` to `[mkM]?Ω|[pnµm]?F|[nµm]?H|`. While there: mW, mN, mJ, mAh, rad/s, rpm and °/s are missing too. Tried on 17 samples ("2 H₂O", "3 Falcon" and "step 2 pins" stay as they are), not against the tests:
+
+   ```
+   /(\d) (?=(?:[kcmµn]?m|[kmµ]?g|t|[mkM]?N|[kMGh]?Pa|bar|psi|[mkMG]?W|[kmµ]?V|[mµ]?A|m?Ah|[mkM]?Ω|[pnµm]?F|[nµm]?H|[kMGT]?Hz|[mµn]?s|h|min|[mkM]?J|K|AU|dB|dBW|dBm|dBi|[kMGT]?bit|rad|rpm|°C?)(?:\/|[²³])?(?![\p{L}\p{N}]))/gu
+   ```
+
+2. `src/app/styles/prose.css`, line 67: the code font joins pairs of signs, so in a sketch the learner has to read and type, `>=` is drawn as ⩾, `==` as one long sign, and `++` and `//` run together. In `.code-block code { all: unset; font-family: var(--font-mono); white-space: pre; }` add `font-variant-ligatures: none;` (tried on a picture of the same font: all four come out right). The same line belongs in `.prose code` just above it.
+3. Code boxes (`<pre className="code-block">`, `src/app/content/Blocks.tsx`): lines longer than the box scroll sideways and nothing shows it; on a phone that is most of the sketch's comments. Tables and formulas now fade at the edge that has more (`watchBox` and `markMore` in `Tex.tsx`, `[data-more]` in `prose.css`); give code boxes the same.
+4. `src/widgets/electronics/filter-response.tsx`, line 104, caption: "watch the read-outs" → "watch the readouts". It is the last one a learner can see; the others in `src/` are in comments.
+
+**Done by others since I first wrote this list** (looked up in the files as they stand on 21 December, 22:20): the coil of `rl-kick.ts` starts at its steady 120 mA; wide formulas break at their equals signs and fade at the edge; the labels and wording of `loaded-divider.ts`; the commas in `wheatstone-bridge.ts`; "or tap it" in `battery-resistor.ts` and `circuit-lab.tsx`; "readout" in the lessons and circuit descriptions.

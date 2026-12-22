@@ -2,14 +2,7 @@
 
 Batch: heat-transfer-modes, thermal-circuits, radiation-space, radiators-heat-rejection, cryogenics, thermal-protection; `content/06-thermal/glossary-thermal.yaml`; the drawings these lessons show. Read as finished pages (desktop, then phone), then the Markdown, then one variant of every problem worked out before its solution. Written as I go; a lesson with no section here was not finished.
 
-## Where I stopped
-
-Paused on 21 December 2026 at 18:09, on request.
-
-- **Read to the end** (pages, phone pages, figures, all problems worked): heat-transfer-modes, thermal-circuits, radiation-space, radiators-heat-rejection, cryogenics.
-- **Not read:** thermal-protection, from its first line on. The one edit in it is the layout of a formula in the solution of `wall-temperature` (see under radiators-heat-rejection). `content/06-thermal/glossary-thermal.yaml`: no entry read.
-- **Next:** `content/06-thermal/06-thermal-protection.md`, line 1, with the ten pages in `<scratch>/pages/thermal-protection/`, then the seventeen phone pages in `<scratch>/pages-phone/thermal-protection/`, then its problems. (Those folders are temporary; if they're gone, the pictures have to be taken again.) Two things to look at there: the sentence that ties this part's $q$ to Flight's $\dot q$, and the solutions of `flux-for-limit` and `heat-soak-depth`, whose results run off a phone. Then the glossary from line 1, and `bun run check --part thermal`.
-- Nothing is half made: all six lessons pass `bun run check --lesson <id>` with 0 errors and 0 warnings.
+The batch is finished (21 December 2026, evening), except for the phone pages of thermal-protection, whose pictures didn't exist yet.
 
 ## heat-transfer-modes
 
@@ -71,3 +64,41 @@ Read to the end: 10 pages, 15 phone pages, both drawings, all eight problems. Th
 - Chill-down: "… ≈ 2.7 kg of LOX per meter" ran off a phone → "so the oxygen boiled by each meter of line is … ≈ 2.7 kg".
 
 Left: "which is what Radiative Balance in Space taught us to assume" (one number for emitting and absorbing) holds in the infrared only, which is all this section uses. The solutions of `mli-flux`, `subcool-gain`, `fraction-per-day` and `zbo-power` are wider than a phone and scroll; the answer is printed above them.
+
+## thermal-protection
+
+Read to the end: 10 pages, both drawings, all eight problems worked out. The table of wall temperatures, the 310 kW/m² of the reentry lesson, the ablator example (8 kg/m², 30 mm) and the tile's 2 cm in 1,000 s recomputed; all hold.
+
+- "Above those temperatures there's no material that can sit in equilibrium and just glow" → "no material in regular use can …". "beyond what any material can stand without melting or burning" → "beyond what even carbon-carbon can stand". Recap: "more than any non-ablating material tolerates" → "… in regular use tolerates". A zirconium diboride wedge has reached 2,450 °C in a supersonic arc jet (iris.cnr.it/handle/20.500.14243/17751), and zirconia, an oxide already, melts only near 3,000 K, so "no material" and "any material" weren't true.
+- "A capsule can afford to be consumed, because it's small and it flies once. A winged orbiter that's meant to fly again needs a surface that doesn't erode." → "A capsule can afford a shield that's consumed, because the shield is small and can be replaced after each flight. A winged orbiter has its whole airframe to cover and is meant to fly again and again, so it needs a surface that doesn't erode." Dragon, named a paragraph earlier, flies again and again (one capsule has made six trips), and on the crew flights NASA has reported on, the shield's ablator was new each time.
+- `tps-self`, solution and first rubric line: "and it flies once" → "and its shield has to work only once". Same reason.
+- "The $q$ is the net flux into the wall" → "The $q$ stands for everything the hot gas delivers to the wall". In equilibrium the net flux into the wall is zero, and the first lesson of the part uses "net" for in minus out. "Net" is gone from the prompts of `wall-temperature` and `flux-for-limit` too; no number changes.
+- The fourth root "hurts because the temperatures are high to begin with" → "hurts because even the smallest flux in the table already means 1,200 K". The old wording didn't say what that had to do with the root.
+- Ablators protect "in several ways at once, and they happen in order as the heat works its way in" → "in several ways, one leading to the next". At once and in order can't both be right.
+- `ablator-mass`, solution: "A short intense pulse and a long gentle one with the same peak" → "A short pulse and a long one with the same peak". With the same peak neither is the gentler.
+- `flux-scaling`: "A tile surface is at" → "The surface of a heat shield is at", and "take a tile past its limit" → "take a material past its limit". The numbers go up to 1,600 K, and the lesson gives tiles 1,500 K.
+- Dragon's shield "uses a version of PICA (…), in a variant called PICA-X that SpaceX makes" → "is made of PICA-X, SpaceX's own version of PICA (…)". Said twice.
+- Insulation: "So the thickness of the insulation goes with how long the heating lasts, and a long, gentle entry" → "So a long, gentle entry". The two sentences before had said it.
+- Heat soak: "doesn't stop moving because the flux has dropped" → "doesn't stop moving just because the flux has dropped". It could be read the other way.
+- Starship: "a much higher back-face temperature than the Shuttle's aluminum" → "a much higher temperature behind the tiles than the Shuttle's aluminum did". The term wasn't explained.
+- The sentence on $\dot q$ and $q$: "because there $q$ was the dynamic pressure" → "because in that part $q$ is the dynamic pressure". The reentry lesson itself never writes $q$; the lessons before it do.
+- Rule box: "As a rule of thumb, the peak flux selects …" → "The peak flux selects …". The box is already labeled "Rule of thumb".
+
+Left: the summary promises "how each is sized", and the lesson sizes ablators and tiles but not hot structures (frontmatter isn't mine to change). "Heat soak" is used once for any heat conducted inward and later for what flows in after the peak; the second is the glossary's. The ablator drawing names the boundary layer without drawing its edge.
+
+Phone: the phone pictures of this lesson didn't exist yet when I finished, so its phone pages are **not read**. I took the two drawings at phone width myself: they scroll sideways and their labels are readable. When the pictures are there, look at the comparison table near the end (four columns of words).
+
+## glossary-thermal
+
+All 40 entries read against the six lessons. Every number and symbol agrees with them, and the part passes `bun run check --part thermal` with 0 errors and 0 warnings.
+
+- `ablation`: "The loss is roughly $Q''/H_{\text{eff}}$ per unit area." → "The mass lost per unit area is roughly $Q''/H_{\text{eff}}$, the total heat load over the material's effective heat of ablation." Neither symbol is explained in any other entry.
+- `optical-solar-reflector`: "A thin glass mirror over a reflective metal layer" → "A thin sheet of glass with a metal film on its back". The metal is the mirror.
+- `subcooled-propellant`: Falcon 9's oxygen "is held near 66 K" → "is chilled to about 66 K". The lesson says it warms all through the countdown.
+- `conduction`: "by molecular collisions (and, in a metal, by its free electrons)" → "as atoms and molecules jostle their neighbors (and, in a metal, mostly by its free electrons)". The atoms of a solid vibrate in place, and the lesson says "jostle" too.
+- `heat-transfer-coefficient`: "The constant $h$" → "The coefficient $h$". The lesson takes care to say that it isn't a constant of anything.
+- `lumped-capacitance-model`: "Treating a body as a single uniform temperature $T(t)$ that exchanges heat" → "Treating a body as being at a single uniform temperature $T(t)$ while it exchanges heat". It's the body that exchanges heat.
+- `contact-resistance`: "It is typically" → "Quoted per unit area, it is typically". The unit is m²K/W, while thermal resistance is in K/W.
+- `boil-off`: the formula now has its words, "the heat leak divided by the latent heat". $h_{fg}$ is an engineer's symbol, and Orbital Refilling sends readers here.
+- `equilibrium-temperature`, long entry: says what $S$, $\alpha$, $\varepsilon$ and the two areas are.
+- `propellant-settling`: "a small acceleration, such as a short thruster firing" → "such as that of a short thruster firing".

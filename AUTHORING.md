@@ -273,9 +273,16 @@ $$\Delta v = v_e \ln\frac{m_0}{m_f}$$
 ```
 
 - Units in math: `$3{,}413\,\text{m/s}$`. A literal dollar sign is `\$`.
+- A subscript that is a word, or short for one, is upright: `T_{\min}`, `q_{\max}`, `V_{\text{in}}`, `p_{\text{inj}}`. The two-letter labels of the trade stay italic: `I_{sp}`, `t_{go}`, `x_{cg}`.
 - Multi-line: `\begin{aligned} a &= b \\ &= c \end{aligned}`.
 - **A formula that spans several lines must have `$$` on lines of their own** (`$$`, the formula, `$$`). If text follows the opening `$$` on the same line and the formula continues below, the parser treats the rest of the lesson as math. The check reports this.
+- **Don't split a formula for a phone.** Write it as you would on paper. Where it's too wide for the screen, the page sets it on several lines by itself, one for each statement or each `=`, and shrinks it a little if it has to (`src/app/content/formula.ts`). It knows where a statement ends by `\quad`, `\Rightarrow` or `\Longrightarrow`, so put one of those between two equations on a line.
+- **Don't add no-break spaces either.** The page keeps a number with its unit, `≈` with the number after it, a bracket with its formula, and names such as X-band and RS-25 in one piece (`src/app/content/typeset.tsx`). It does the same in the caption of an interactive figure.
 - Every formula is compiled during the check; a LaTeX error fails the build with the offending source.
+
+### Code
+
+A fence with `cpp` holds an Arduino sketch, one with `text` pseudocode. Keep every line to 80 characters (72 inside a box such as `:::bench`), or it's cut off even on a desktop. On a phone the box scrolls sideways and says so.
 
 ### Glossary terms
 
@@ -352,7 +359,7 @@ Static: put an SVG in the part's `figures/` folder and write `::figure[Caption, 
 
 ### Tables
 
-GitHub-style pipe tables. Keep them small (≤ 6 columns). Put units in the header.
+GitHub-style pipe tables. Keep them small (≤ 6 columns). Put units in the header, and keep the header short: on a phone it wraps. Braces hold a short equation in a header together: `$T_0/T$ (${\gamma = 1.4}$)`.
 
 ## 5. Problems
 
@@ -507,7 +514,7 @@ export default function RocketEquation({ isp: isp0 = 350 }: { isp?: number }) {
 |---|---|
 | `Figure` | the frame: `title`, `caption`, `controls`, `readouts`, children = the drawing. Always the root element. |
 | `Slider` | `label value onChange min max step unit log format` |
-| `Toggle`, `Segmented`, `Select`, `Button`, `ControlRow` | other controls. Prefer `Segmented` to `Select` for ≤ 5 options. |
+| `Toggle`, `Segmented`, `Select`, `Button`, `StepButton`, `ControlRow` | other controls. Prefer `Segmented` to `Select` for ≤ 5 options. A `StepButton` ("+" or "−" beside a slider) repeats while it is held. |
 | `Readout` | a labelled number: `label value unit sig tone` (`tone`: default · accent · good · warn · bad). Labels are shown as written (use `M` for symbols). Give `sig` to keep trailing zeros ("2.40") so the value does not change width as it moves. |
 | `M` | inline KaTeX for labels: `<M>{"v_e"}</M>` |
 | `Plot` | line/scatter plot. `series: [{points: [x, y][], label, color, dashed, fill, scatter}]`, `x`/`y`: `{label, domain, log, format}`, `markers`, `lines` (`{x}` or `{y}` reference lines with `label` and `labelAt: "start" | "end"`), `bands` (shaded `{x0,x1,y0,y1,label,labelAt}`; choose `labelAt` so the label is clear of the curves), `height`, `overlay` |
@@ -543,7 +550,7 @@ Read [src/widgets/lib/index.ts](src/widgets/lib/index.ts) and the files it re-ex
 Most of the book's pictures are plain inked drawings: the geometry a derivation rests on, a labeled cross-section, a strip of frames showing a process, a schematic. Use one wherever a picture carries the idea better than a paragraph (about two per lesson), have the text refer to it, and say in the caption what to see. They are not charts.
 
 - **File.** `content/<part>/figures/<lesson-id>-<name>.svg`, with `viewBox="0 0 680 H"` (H between 160 and 440), a `<title>`, and no `width`/`height`, inline `style`, `<style>`, script, external reference, raster image or `font-family`. Write the file before you add the `::figure` line: a lesson that points at a missing file breaks the build.
-- **Classes** (defined in `src/app/styles/prose.css`, under `.figure-svg`): lines `ink` (main outlines), `thin` (secondary, dimension and leader lines), `faint` (construction lines), with `dash` or `dot` added; fills `paper`, `tone1`, `tone2`, `solid`; series colors `c1`…`c6` for strokes and `f1`…`f6` for fills (add `wash` for a pale tint); text is 11.5 px sans by default, with `strong`, `quiet`, `t1`…`t3`, `num` (mono), `sym` (italic serif, for symbols) and `tag` (small uppercase), all of which also work on a `<tspan>`. A line class leaves a shape unfilled unless it also has a fill class or its own `fill="url(#…)"`.
+- **Classes** (defined in `src/app/styles/prose.css`, under `.figure-svg`): lines `ink` (main outlines), `thin` (secondary, dimension and leader lines), `faint` (construction lines), with `dash` or `dot` added; fills `paper`, `tone1`, `tone2`, `solid` (ink, so white in the dark theme), and `black` and `shade` for what must stay dark in both themes (soot, black paint, the inside of a crack; shadow); series colors `c1`…`c6` for strokes and `f1`…`f6` for fills (add `wash` for a pale tint); text is 11.5 px sans by default, with `strong`, `quiet`, `t1`…`t3`, `num` (mono), `sym` (italic serif, for symbols) and `tag` (small uppercase), all of which also work on a `<tspan>`. A line class leaves a shape unfilled unless it also has a fill class or its own `fill="url(#…)"`.
 - **Ids.** The files are inlined into one page, so every `id` (markers, patterns, clip paths) must be unique across the whole book: prefix each with a tag of its own drawing (`fbd-ah`, not `ah`). `grep -oh 'id="[^"]*"' content/*/figures/*.svg | sort | uniq -d` must print nothing.
 - **Style.** Clean line drawings with true proportions where the lesson gives dimensions (otherwise a `quiet` "not to scale"), at most two series colors and each with a meaning, labels on the drawing and no legend, leader lines short and uncrossed, labels at least 10.5 px. No gradients, shadows or decoration.
 - **Look at it.** `node <anatomy skill>/scripts/capture.mjs "http://localhost:5173/?scratch#/lesson/<id>?all=1" --select 'figure[data-figure="<file-name-without-.svg>"]' --width 1100 --theme light --out shot.png`, and again with `--theme dark`. (`?all=1` shows every section of a lesson.) On a phone a drawing keeps a readable size and scrolls sideways inside its frame.

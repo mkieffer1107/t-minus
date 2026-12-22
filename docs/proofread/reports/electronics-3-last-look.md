@@ -2,20 +2,13 @@
 
 Read as finished pages (`scratchpad/pages/<lesson>/page-*.png`, then the phone pictures), then one variant of every problem worked by hand. Quotes give the old and the new words. Files: `content/07-electronics/16-serial-buses.md` to `21-lab-servo-gimbal.md`, `glossary-e5.yaml`, `glossary-e6.yaml` and the drawings those lessons show.
 
-## Where I stopped
+## Where this batch stands
 
-Paused on 21 December 2026 at about 18:10, on request. Every file is whole and nothing is half edited.
+**Finished, except for six of the eight phone sheets of `lab-servo-gimbal`** (only the ones with steps 1 and 3 have been looked at).
 
 - **Read to the end, corrected and checked:** `serial-buses`, `sensors`, `lab-imu`, `actuators-power`, `flight-computers`, `lab-servo-gimbal` (all desktop pages, the Markdown, one variant of every problem).
-- **Left over in `lab-servo-gimbal`:** six of its eight phone sheets (only the ones with steps 1 and 3 were looked at), and the numbers quoted from the simulator in steps 4 to 7 (overshoots, settling times, the 80 ms, the bump peaks), which I did not recompute. The model is in `src/widgets/electronics/_e6-gimbal-sim.ts`.
-- **Not started:** corrections to the two glossaries. Both were read in full; the entries are true apart from the small things below.
-
-**Next, in this order**
-1. `content/07-electronics/glossary-e6.yaml`, line 55 (`solenoid-valve`): "a Zener or TVS diode in series with it" → "a Zener diode in series with it" (TVS is explained nowhere).
-2. `content/07-electronics/glossary-e6.yaml`, line 119 (`buck-converter`): η is not defined in the entry, and the relation is exact. "Power is nearly conserved, $V_{\text{in}}I_{\text{in}} \approx V_{\text{out}}I_{\text{out}}/\eta$." → "… $V_{\text{in}}I_{\text{in}} = V_{\text{out}}I_{\text{out}}/\eta$, with the efficiency $\eta$ close to 1."
-3. `content/07-electronics/glossary-e5.yaml`, line 12 (`uart`): "RS-232 uses about ±12 V" → "about ±5 to ±12 V", as the lesson says.
-4. `content/07-electronics/glossary-e5.yaml`, line 62 (`open-drain`): after "clock stretching" add "(a slow chip holding the clock line low until it's ready)".
-5. `bun run check --part electronics`, then the phone sheets and the simulator's numbers.
+- **The two glossaries:** read in full; the four small corrections listed here earlier (`solenoid-valve`, `buck-converter`, `uart`, `open-drain`) are in.
+- **The simulator's numbers in `lab-servo-gimbal`:** compared by a second reader, step by step (section "The lab against its simulator" at the end). Two faults in the figure and one sentence in the lesson corrected.
 
 ## serial-buses
 
@@ -93,4 +86,28 @@ Paused on 21 December 2026 at about 18:10, on request. Every file is whole and n
 
 **Left, not verified:** that recent Arduino software has a button that copies the Serial Monitor's output.
 
-**Not mine:** `src/widgets/electronics/servo-gimbal-rig.tsx`: in the opening state the word "limit" in the gimbal plot touches the trace at its right-hand end.
+## The lab against its simulator
+
+Every setting that steps 1 to 7 name was computed from the model (`_e6-gimbal-sim.ts`) and then played in the figure on the page. All four automatic steps tick when the lesson says they do.
+
+| Step | Setting | The lesson | The figure |
+|---|---|---|---|
+| 3 | K_p 0.5, 0.9, 2 with K_d 0 | grows in every case, margin negative | margin −6°, −9°, −13°; swings grow |
+| 4 | 0.9 / 0.42 | about 5%, 0.9 s | 4.8%, 0.90 s |
+| 4 | 3.6 / 0.84 | about 6%, 0.7 s, gimbal at its limit first | 5.7%, 0.72 s, ticks |
+| 5 | with 50 ms; with 80 ms | near 30%; no longer settles | 29.0%; unstable, ticks |
+| 5 | K_d 1, K_p toward 20 | breaks | unstable from K_p 18.4, ticks |
+| 6 | 3.6 / 0.84 at 10 Hz | near 20% | 18.6% |
+| 6 | 0.9 / 0.42 at 5 Hz | about 10% | 10.4%, ticks |
+| 7 | the bump, brisk gains | 3.2°, 0.7 s | 3.23°, 0.66 s, ticks |
+| 7 | the bump, gentle gains | 3.4°, 1.1 s | 3.41°, 1.15 s |
+
+Also right: the 41° for 80 ms at 9 rad/s, "roughly 40°" of margin (39.5°), half the crossover for the gentle gains (4.6 against 9.3 rad/s), the overshoots quoted in `design-kd` and `predict-overshoot`, the 300°/s slew limit staying out of sight until step 6 (first reached at about 7.6 Hz), and the quarter of a second and 2.5° in step 7.
+
+**Changed**
+
+- **The bump's peak depended on where exactly the slider stood** (`_e6-gimbal-sim.ts`). The tap comes at 0.2 s, but the samples were counted from 0, so the wait for the first sample after the tap was anything from nothing to a whole period. The slider can't be put back on exactly 50 Hz after step 6, and of the five notches that read "50 Hz" two gave 3.6° (3.7° with the gentle gains) where the lesson says 3.2° (3.4°). A sample now falls at the moment of the step or tap at every rate, as in the lesson's own bench sketch. Every rate from 50 Hz up gives 3.2° and 3.4°. New test.
+- **"Never dies out" over a swing that was dying out** (`_e6-gimbal-sim.ts`). At 5 Hz with the brisk gains the curve shrinks from 3.6° to under 1° while the figure said "unstable". The verdict leaned on the phase margin, which is only an estimate: it counts the hold as half a sample of delay, and with four or five samples to a swing that is too much. Worked out exactly, the loop holds down to 4.56 Hz. The verdict now uses the exact growth of a small swing (`swingGrowth`), and 5 Hz reads "ringing". Of 11,760 settings, the estimate alone had decided 153, and about half of those wrongly. The lab's ways to break the loop are judged as before. New test.
+- **Step 6, the sentence that sends the reader there:** "At about 5 Hz it's 100 ms, more than the 80 ms that broke the loop in the last step, and the response never settles" → "At about 4 Hz it's 125 ms, …". At 4 Hz the swings really never die out.
+
+**Settled:** the word "limit" in the gimbal plot is clear of the trace, wide and on a phone; the earlier figure pass had made room for it.

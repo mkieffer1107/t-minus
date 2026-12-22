@@ -1,20 +1,8 @@
 # comms-1: the last look (21 December 2026)
 
-## Where I stopped
+The batch is finished: all eight lessons and both glossary files are read to the end.
 
-Paused at 18:08 on 21 December 2026, on request, with one lesson and one glossary file of the batch unread. Nothing is half made: every file I changed is whole and passes its check.
-
-- **Read to the end** (desktop pages, larger pictures, phone pages, one variant of every problem): em-waves, signals-bandwidth, information-entropy, channel-capacity, modulation, error-correction, antennas. `glossary-comms-1.yaml` is read to the end too.
-- **Not read:** `content/12-comms/08-link-budget.md`, from its first line (no section read, nothing changed, its two drawings and its calculator not looked at), and `content/12-comms/glossary-comms-2.yaml` (not opened, nothing changed).
-- **Next step:** link-budget, page 1: `<scratch>/pages/link-budget/page-01.png` (14 pages and 3 larger pictures there; phone pages under `pages-phone/link-budget/`), beside `content/12-comms/08-link-budget.md` from line 1. Then `bun scripts/content.ts sample link-budget --n 1`, and `bun run check --lesson link-budget` after any change.
-- **To verify in link-budget**, noticed from the other lessons, none of it checked yet:
-  - line 403: Voyager's path loss "143 dB worse", "about 83 dB of it is won back" (40 and 28 dB from the antennas), "the remaining 60 dB, a factor of a million";
-  - line 503 (recap): "about 140 to 290 bit/s, close to its actual 160" must agree with `09-deep-space-network.md`, which quotes this lesson as "about 144 bit/s at 160 AU with a 3 dB margin, from a 23 W transmitter and a 3.7 m dish into a 70 m dish";
-  - the received power of Voyager must agree with "a few times $10^{-19}$ W" in error-correction (my estimate is 5 × 10⁻¹⁹ W);
-  - $C/N_0$ should be introduced as the $P/N_0$ of channel-capacity.
-- **After that:** read `glossary-comms-2.yaml` against modulation, error-correction, antennas and link-budget, and run `bun run check --part comms`.
-
-In the seven lessons below: every page read in order as a picture (desktop, then phone), every drawing and figure looked at in its larger version, one variant of every problem worked before its solution was read. Numbers recomputed where a number is stated.
+In every lesson below: every page read in order as a picture (desktop, then phone), every drawing and figure looked at in its larger version, one variant of every problem worked before its solution was read. Numbers recomputed where a number is stated. The first seven lessons and `glossary-comms-1.yaml` were read by one reader up to 18:08; `link-budget`, `glossary-comms-2.yaml` and the last section are by a second one, later the same evening.
 
 ## em-waves
 
@@ -114,6 +102,42 @@ Checked and left: the first null comes out at λ/D in the text's pairing argumen
 
 `bun run check --lesson antennas`: 0 errors, 0 warnings. The changed drawing was rendered and looked at.
 
+## link-budget
+
+Read: all, with its two drawings and the calculator (its picture, and the numbers of its three presets in the source). All eight problems worked and right.
+
+Changed, in the text:
+- Voyager's transmitter, 23 W: "That's only roughly right, **because the spacecraft's power supply has been declining for decades**" → "That's the figure usually quoted, so I'll use it, but it's soft: it belongs to the higher of the amplifier's two settings, and for its everyday telemetry the spacecraft runs on the lower one, about 12 W." The reason given was wrong: the fading supply does not dim the amplifier little by little, the low setting is chosen. Sources below.
+- Same budget: "because **every input** above **is** uncertain by a decibel or two" → "because **several of the inputs** above **are** uncertain by a decibel or two, **the transmitter's power by nearly three**". The path loss is not uncertain, and 23 W against 12 W is 2.8 dB.
+- "What arrives at the receiver is the carrier power," → "… is the carrier power. It's the $P$ of [the capacity lesson], but link engineers write it $C$, so from here on $C$ is a power and no longer a capacity:". Four lessons earlier $C$ was the capacity, and nothing said that it had changed. "Now the noise, from [the capacity lesson]" → "from the same lesson".
+- $L_{other}$, "and the modulation" → "and the modulation, since a real modulator and demodulator fall a decibel or two short of ideal ones (that's called implementation loss)". The first example and the television table use "implementation" without explaining it.
+- "deep in the power-limited regime, where **only more received power buys more rate**" → "where **received power is the scarce thing**". A colder receiver and a better code buy rate too, as the next section says.
+- Television table: "Losses (lines, **rain**, pointing, polarization)" → "(lines, **atmosphere**, …)". The paragraph under it says that the margin is there for the rain, so rain was counted twice.
+- "at a slant range of **about 1,700 km**" → "**1,695 km**", the number that the example, the table and the drawing use (500 km up, 10° above the horizon, gives 1,694.6 km).
+- The two budgets side by side: headings "Line | Low orbit (dB) | Voyager 1 (dB) | Difference (dB)" → "In dB | Low orbit | Voyager 1 | Difference", last row "$C/N_0$ (dB-Hz)" → "$C/N_0$, in dB-Hz". On a phone the "Difference" column, the point of the table, was off the screen (433 px in a column of 358). Drawn at phone width: 358 px, fits.
+- Recap: $20\log$ → $20\log_{10}$ (twice) and $R$ → $R_b$, as in the lesson; "Links from LEO and GEO **close** with margin" → "**work** with margin" (closing a link is never explained).
+
+Changed, in the drawing `link-budget-spread-catch.svg` and its caption:
+- Label "dish of area A_e" → "**patch** of area A_e", and "catches P_r = S A_e" → "**dish** catches P_r = S A_e". The orange patch on the sphere is what has the area $A_e$. A dish is larger than its effective aperture, which is what the efficiency $\eta$ is about. Rendered and looked at.
+- Caption: "spread over a sphere" → "spread over **part of** a sphere", as the drawing and the alt text have it.
+
+Changed, in a problem:
+- `spend-the-db` (d): "cool the ground receiver from 50 K to 25 K" → "cool the ground receiver, which brings $T_{\text{sys}}$ down from 50 K to 25 K", and the same in its solution. $T_{\text{sys}}$ includes the sky and the antenna, so halving the receiver's own temperature would give less than the 3 dB of the answer. Solution, first sentence: "four ways to close it" → "four ways to make that up". Answer, level and rubric unchanged.
+
+The four claims that were still to be verified:
+1. "143 dB worse", "about 83 dB of it is won back", "the remaining 60 dB, a factor of a million": right. 318.5 − 175.3 = 143.2 dB; 40.1 + 28.3 + 8.8 + 6.6 − 1.0 = 82.8 dB; 60.4 dB is a factor of 1.1 million.
+2. "about 140 to 290 bit/s": right. 144 bit/s with a margin of 3 dB, 288 with none; `09-deep-space-network.md` quotes the first of these correctly.
+3. Voyager's received power: −186.5 dBW is $2.2\times10^{-19}$ W, which agrees with "a few times $10^{-19}$ W" in error-correction and "about $2\times10^{-19}$ watts" in deep-space-network.
+4. $C/N_0$ was not tied to the capacity lesson's $P/N_0$. It is now (above).
+
+Sources for Voyager's transmitter: JPL's *Deep Space Communications*, chapter 3 (https://voyager.gsfc.nasa.gov/Library/DeepCommo_Chapter3--141029.pdf), gives 12 W and 18 W at the antenna for the two settings and says that both spacecraft normally run on the low one; the flight schedule for 16 October to 3 November 2025 (https://spdf.gsfc.nasa.gov/pub/data/voyager/documents/jpl_docs/pdf/sfos2025pdf/25_10_16-25_11_03.sfos.pdf) lists the X-band amplifier as low in all 38 entries; https://comsoc.org/publications/ctn/voyager-space-exploration-mission-no-other gives 12 W and 21.3 W. The devices swapped in September 2026 to save power are ones that keep the spacecraft warm (https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/); that article names neither the devices nor the transmitter now in use, and I found nothing that says the transmitter's setting has changed since. The brief says no downloads: the fetch tool saved the two PDFs by itself in its own results folder, outside the repository.
+
+Checked and left: both budgets and the television one line by line (175.3, 205.6 and 318.5 dB; 46.0, 35.7, 48.1 and 74.3 dBi; $C/N_0$ of 89.5, 85.5 and 29.1 dB-Hz; margins of 5.5 and 6.5 dB), the constant 92.45, the staircase drawing against the table, the calculator against all three. "+2 to +3 dB" for an array agrees with deep-space-network (2.3 dB for a 70 m and three 34 m dishes). The other comms lessons go on saying 23 W; see the last section.
+
+Phone: the pictures were taken at 22:17 from a build older than these changes, so the new sentences have not been seen on a phone, apart from the table above. The site breaks the wide $C/N_0$ formula at its equals sign and it fits; both drawings say that they can be swiped sideways. One number is parted from its unit, see `typeset.tsx` below.
+
+`bun run check --lesson link-budget`: 0 errors, 0 warnings. `arith.ts link-budget`: all eight problems right.
+
 ## glossary-comms-1.yaml
 
 Read: all.
@@ -121,6 +145,29 @@ Read: all.
 Changed:
 - `noise-temperature`: "$T = 290(F-1)$ for noise figure $F$" → "for a noise figure $F$ written as a plain ratio, not in decibels". Noise figures are nearly always quoted in decibels, and with the number in decibels the formula gives the wrong temperature.
 
+## glossary-comms-2.yaml
+
+Read: all 35 entries. 17 small changes in 16 of them, no number changed.
+
+- `reed-solomon-code`: "RS(255,223) … **It is** widely used as an outer code …, and in CDs, QR codes" → "**Reed–Solomon codes are** widely used as outer codes …". CDs and QR codes use other codes of the family, not RS(255,223).
+- `code-rate`: "Each coded bit carries only $r$ times the energy of a message bit" → "The energy $E_s$ of a coded bit is only $r$ times the energy $E_b$ of a message bit"; the formula after it uses both symbols.
+- `convolutional-code`: constraint length 7 is explained (each output bit depends on 7 input bits, the newest and the six before it); `coding-gain` links to it.
+- `link-margin`: "How many dB the received $E_b/N_0$ exceeds what the modem and code require" → "By how many dB … the modulation and code require".
+- `link-budget`: $L_{other}$ set as in the lesson; $L_{fs}$, $L_{other}$ and $R_b$ defined.
+- `doppler-tracking`: "the frequency shift of a transponded carrier: … for two-way tracking" → "the shift $\Delta f$ of a carrier sent up at frequency $f$ and returned by the spacecraft: $v = c\,\Delta f/(2f)$".
+- Symbols used in a formula and not explained, now explained in a few words: `antenna-gain`, `beamwidth` (short and long), `parabolic-dish`, `pointing-loss`, `grating-lobe`, `friis-equation`, `free-space-path-loss`, `carrier-to-noise-density`, `two-way-ranging`.
+
+`bun run check --part comms`: 0 errors, 0 warnings.
+
 ## Changes needed in files that are not mine
 
-- `content/09-control/08-lqr.md`, line 156: "as **the think block** about doubling $Q$ and $R$ led us to expect" → "as **the question** about doubling $Q$ and $R$ led us to expect". "Think block" is the authors' word; the page calls it "Stop and think".
+- `content/09-control/08-lqr.md`, line 156 ("the think block" → "the question"): done in the meantime by its own reader.
+- `src/app/content/typeset.tsx`, `NUMBER_UNIT`: `dB|dBW|dBm|dBi` → `dB|dBW|dBm|dBi|dBK`. On a phone "21.1 dBK" in link-budget is split between the number and the unit.
+
+For a decision:
+- "X-band", "Ku-band" and "dB-Hz" break at their hyphen at the end of a line (in link-budget, on a computer, "X-/band" twice and "dB-/Hz" once). 43 lines of the lessons have a band's name and 29 have dB-Hz. Page titles already use a hyphen that does not break (`keepTogether` in `src/app/pages/Lesson.tsx`); running text could have the same in `typeset.tsx`.
+
+In this batch, but in lessons that were already finished and so not on my list:
+- Voyager's 23 W, for a decision. Three lessons state it as what the transmitter puts out now, and link-budget says since today that its everyday telemetry goes out at about 12 W. The smallest change that makes all four agree: `content/12-comms/01-em-waves.md`, line 26, "The radio transmitter on Voyager 1 **puts out** about 23 W" → "**can put out** about 23 W"; `content/12-comms/04-channel-capacity.md`, line 31, "Its transmitter **puts out roughly 23 W**" → "**puts out 23 W at most**"; `content/12-comms/07-antennas.md`, line 32, "The transmitter on Voyager 1 **puts out** about 23 watts" → "**can put out** about 23 watts". No number changes. `09-deep-space-network.md`, line 187, needs nothing: it quotes link-budget's calculation.
+- `content/12-comms/figures/antennas-beam-pattern.svg`, lines 8 to 11, 16, 18 and 20: the seven negative numbers on the axes are typed with a hyphen (`>-10<`), the only such drawing in the course; the others have a true minus (`>−10<`). Hardly visible.
+- `content/12-comms/06-error-correction.md`, line 280: the table says "constraint length 7", which the lesson never explains. The glossary entry now does. If wanted, in line 333, "that depend on the last few inputs as well" → "that depend on the last few inputs as well (seven in all for the code in the table: that's its constraint length)".

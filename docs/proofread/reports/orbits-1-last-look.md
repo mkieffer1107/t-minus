@@ -1,35 +1,6 @@
 # orbits-1: the last look (21 December 2026)
 
-## Where I stopped
-
-Paused on 21 December 2026 at 18:10, with four of the eight lessons done. Every file I touched is whole: `bun run check --part orbits` gave 0 errors and 0 warnings at 18:07, after the last edit.
-
-| Lesson or file | State |
-|---|---|
-| two-body-problem, conic-orbits, vis-viva, orbital-elements | read to the end: desktop pages, figures, phone pages, every problem |
-| keplers-equation, orbital-maneuvers, oberth-plane-changes, launch-windows | not read, from their first line on; their seven drawings not looked at |
-| `glossary-orbits-1.yaml` | not read; only the two ♈︎ signs in `vernal-equinox` changed |
-| `glossary-lab-orbits.yaml` | not read, not touched |
-
-**Next step:** `content/10-orbits/05-keplers-equation.md`, line 201, in the worked example of "Solving the equation with Newton's method". The display is 749 px wide in a 704 px column, so its end is cut off on a desktop page. Not changed yet. I was going to split it in two:
-
-```
-$$f = 1.8704 - 0.7286 \times 0.9554 - 1.1932 = -0.0189$$
-
-$$f' = 1 + 0.7286 \times 0.2952 = 1.2151$$
-```
-
-It is the only display still too wide in the eight lessons. Then read that lesson from its first line, and go on in order. The task is `docs/proofread/briefs/9-last-look.md`, batch `orbits-1`.
-
-**What the first four lessons promise of the next four**, to be checked there:
-
-- keplers-equation: how long a Molniya satellite spends near apogee (promised in two-body-problem); and that the transfer-orbit satellite 120° past perigee is far less than a third of the way through its period (conic-orbits). I get E = 1.203 rad and M = 0.523 rad, one twelfth of the period.
-- orbital-maneuvers: has to say that the Earth's radius changes from 6,371 to 6,378 km from here on.
-- oberth-plane-changes: the combined apogee burn from 28.5°, given as about 1.8 km/s in vis-viva. I get 1.834 km/s.
-- launch-windows: when a launch site passes through an orbital plane, up to twice a day (two-body-problem); and the sentence that connects the azimuth β with the A_z of the Flight part.
-- glossary: see whether `orbital-plane` says that the site is in the plane only at launch, which I corrected in two-body-problem.
-
-**Tools that may be gone:** the page pictures and my script that measures the formulas (`last-look/orbits-1/widths.ts`, run from the repository root with lesson ids) are in the session's scratch folder, <scratch>/.
+Finished on 21 December 2026: all eight lessons, their drawings, every practice problem and both glossaries are read, on desktop and phone pages.
 
 ## How I read
 
@@ -91,3 +62,96 @@ Left:
 
 - "north-east" here, "northeast" elsewhere: the course has about thirty of the first kind and five of the second.
 - In tables a plain hyphen is drawn too wide ("Semi - major axis" here, "long - period comets" in conic-orbits). That is the app's table type, not the lesson; I did not look for the cause.
+
+## keplers-equation
+
+Read: all, with the seven problems and the three figures. Every number in the text worked again with a script; the count of Newton steps in the text and in the figure holds.
+
+Changed:
+
+- The paragraph on hyperbolas: "The result is $M_h = e\sinh F - F$, Kepler's equation in a mirror …" → "… where $F$ plays the part of $E$ and $M_h$ is the clock, now $\sqrt{\mu/|a|^3}\,(t - t_p)$. It's Kepler's equation in a mirror …". Neither letter was explained.
+- `position-at-time`, end of the solution: "is well over that fraction of the way around" → "is more than that fraction of the way around". In one variant in seven the two fractions are within 15% of each other (0.447 against 0.423, for example).
+
+The display that was too wide for a desktop page (line 201) was already split when I came to it.
+
+Left: in the drawing of Kepler's construction, the $a$ in "auxiliary circle, radius a" is upright; the other symbols are italic.
+
+## orbital-maneuvers
+
+Read: all, with the eight problems and the three figures.
+
+Changed:
+
+- `raise-apoapsis`, second wording: "at 200 km … puts the apoapsis at 4,000 km" → "at an altitude of 200 km … at an altitude of 4,000 km". Around the Moon or Mars such a number could be taken for a radius.
+- "Take the square roots of the speeds we just found" → "of $v_p^2$ and $v_a^2$". What had been found were squares.
+- "the circular speed in front, which is a lot bigger down low than up high" → "which is bigger down low than up high". Between 400 and 500 km it differs by 0.7%, and the sentence says "always".
+- Aside on Hohmann: "decades before anything had been launched into space" → "three decades before anything had been put into orbit". The first rocket reached space in the 1940s, less than twenty years after 1925.
+- Bi-elliptic transfer: "cheaper for **any** intermediate radius once …, and for a large enough intermediate radius once …" → "for **any** $r_b$ beyond the target once …, and for a large enough $r_b$ once …". The words "intermediate radius" had not been used before, and $r_b$ lies outside both circles.
+- Recap: "Radial burns mainly turn the orbit and are inefficient" → "A radial burn raises one side, lowers the other and hardly changes the size; it's wasteful for nearly anything but small corrections". The lesson never says that the orbit turns.
+
+Left: the hints of `raise-apoapsis` call the two altitudes $z_1$ and $z_2$, which the question does not; it is clear which is which.
+
+## oberth-plane-changes
+
+Read: all, with the seven problems and the two drawings.
+
+Changed:
+
+- "it leaves the nozzle at about 10.85 − 3 km/s" → "at about $10.85 - 3 \approx 8\,\text{km/s}$". It read like a range, and broke at the minus sign on a phone.
+- "Two practical things follow from that" → "Two practical points go with it". The first of them (where you can burn at all) follows from the geometry of the two planes, not from the speed in front of the sine.
+- The rule of thumb was titled "Rule of thumb", so the page said it twice. Now "A degree in low orbit".
+- Drawing `oberth-plane-changes-squares.svg`: the small capitals turned "v = 10.85 km/s" into "V = 10.85 KM/S". The heading now says only "at periapsis" ($v = 10.85$ stands inside the square, the unit in the note below), and $v \approx 0$ is set as a symbol beside "far away".
+- Drawing `oberth-plane-changes-triangles.svg`: the dashed line touched the label $\Delta i$. The label is 5 units lower.
+
+Left: nothing.
+
+## launch-windows
+
+Read: all, with the six problems, the drawing and the globe.
+
+Changed:
+
+- "the tilt of the orbit's *normal*, the direction perpendicular to the plane, away from the Earth's axis" → "of the orbit's *normal* (the direction perpendicular to the plane) away from the Earth's axis". With commas, "away from the Earth's axis" seemed to belong to the plane.
+- Stop and think: "at the moment of injection" → "of insertion", the word the rest of the lesson uses.
+- Before the globe: "inside a brass hoop holding …" → "inside a brass hoop (the one hinged on two posts) holding …". The drawing has two rings, and I took the wrong one first. Also "pass through the hoop" → "pass under the hoop", as the figure's own caption says.
+- "a few minutes' delay quickly adds up to more than a spacecraft carries" → "can spare". Five minutes cost 131 m/s on the way to the ISS, and a crew or cargo spacecraft carries more than that.
+- "whether the range is free" → "whether the launch range is free". "Range" in this sense is first met further down.
+- Direct ascent: "and the whole window is set by the time of launch" → "and the moment of launch alone decides which way it points in space". A launch window is a time of launch, so the sentence said nothing. The same in the points to look for in `parking-orbit-choice`: "ties the burn location and the window to the launch time" → "ties the place of the burn to the time of launch, which narrows the window".
+- `window-spacing`, solution: "A real range often has only one of the two" → "A real launch site".
+- Drawing `launch-windows-azimuth-triangle.svg`: the letter $\beta$ stood on its arc. It is now clear of it.
+
+Left: in the drawing (as in all the course's drawings) the latitude is the looped φ, and in the text the straight ϕ.
+
+## The two glossaries
+
+Read: all 38 entries of `glossary-orbits-1.yaml` and the one of `glossary-lab-orbits.yaml`; every number worked again.
+
+Changed, all for symbols that someone who comes from another lesson cannot know:
+
+- `specific-angular-momentum`: "In this part $h$ is reserved for angular momentum" → "In the lessons on orbits". A glossary entry is not in a part.
+- `orbital-elements`: $\mathbf r_{pf}$ is now explained ("the position in the orbit's own axes, $x$ toward periapsis").
+- `ground-track`: $T_\text{sid}$ is now explained ("the sidereal day").
+- `keplers-equation`: $F$ and $M_h$ are now explained, as in the lesson.
+
+Left: nothing.
+
+## What the first four lessons promise of these four
+
+All kept.
+
+- Molniya's hours near apogee: 8.8 h of every 12, in the opening and in the rule "Dwell near apoapsis" of keplers-equation. That 120° past perigee is far less than a third of the period (52.6 min of 10.5 h) is not said in those words, but shown: 19% of the period takes the satellite 41% of the way around.
+- The Earth's radius changes from 6,371 to 6,378 km: said, with the reason, in the worked example "Low Earth orbit to geostationary orbit" of orbital-maneuvers.
+- The combined apogee burn from 28.5°: 1.82 km/s in oberth-plane-changes for a perigee at 400 km, and 1.83 km/s for the 250 km of vis-viva; both are "about 1.8".
+- When the site passes through the plane: "The time of launch" in launch-windows (twice a day, once or never). The azimuth $\beta$ is connected with $A_z$ in its first section.
+- `orbital-plane` in the glossary has the site in the plane at launch, out of it straight afterward, and brought back by the rotation.
+
+## The phone pages
+
+Looked at all 71 pages of the four lessons, taken at 22:17, before the last edits to oberth-plane-changes and launch-windows (none of which adds a formula on a line of its own). Nothing is cut off or too small; the formulas that break at their equals signs read well. The seven drawings scroll sideways and say so.
+
+## For other files
+
+- `src/widgets/orbits/hohmann-transfer.tsx`, line 95, caption: "(the climb pays for it)" → "(the climb costs speed)". It is the speed that pays for the climb.
+- `src/widgets/orbits/launch-window-globe.tsx`, caption: "inside the hoop, which holds" → "inside the hoop on two posts, which holds" (there are two rings); "Press play, drag the globe" → "Let it turn, drag the globe" (it is already playing, and its button says "Pause").
+- `src/app/content/typeset.tsx`: "(34.7° N)" breaks between ° and N (launch-windows, desktop page 6). To keep a latitude together: `.replace(/° (?=[NSEW](?![\p{L}\p{N}]))/gu, "°\u00A0")`. On desktop page 1 of the same lesson "T-minus" breaks at its hyphen, which the titles already prevent.
+- `content/10-orbits/glossary-orbits-2.yaml`, `launch-window`: "limited by lighting, weather and the availability of the range" → "limited by lighting, the weather and whether the launch range is free".

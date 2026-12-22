@@ -71,6 +71,8 @@ Changed:
 
 Left, for a decision: the chain gives $C_F = C_{F,vac} - \varepsilon p_a/p_c$ in box 2, but $p_c$ is chosen in box 3 (in the drawing, and in the text, "Now we bring in the thrust $F$ and the chamber pressure $p_c$"). Nothing is wrong in the numbers. Moving the choice of $p_c$ to box 2 would put it right, but it also touches the drawing, its alt text, the "Box 3" paragraph and the think block that says "Look at box 3", so I didn't start it.
 
+**Settled later the same day.** $p_c$ is now chosen in box 2, beside $\varepsilon$, and box 3 takes only the thrust, which is the requirement. The drawing, its caption and alt text, the paragraphs on boxes 2 and 3 and the first line of the question were changed to match. The worked example and the steps of the project already went in this order, and the arrow back from the check already pointed to box 2.
+
 ## glossary.yaml: read, nothing changed
 
 The five entries are true, read on their own, and use the lessons' symbols. One figure is on the narrow side: propellant-mass-fraction says stages "typically" run from 0.88 to 0.95, and the course's own Falcon 9 second stage comes to 107.5/111.5 = 0.96. "Typically" covers it, so I left it.

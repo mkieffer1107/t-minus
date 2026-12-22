@@ -1,4 +1,5 @@
-// Renders every figure as the lessons set it up, and prints bare four- and five-digit numbers (1610 for 1,610) in its text.
+// Renders every figure as the lessons set it up, and prints what is wrong with the numbers in its text:
+// bare four- and five-digit numbers (1610 for 1,610), and a hyphen where a minus sign belongs (-4 for −4).
 const root = process.cwd();
 const { buildContent } = await import(`${root}/src/build/pipeline.ts`);
 const { createElement } = await import(`${root}/node_modules/react/index.js`);
@@ -19,8 +20,8 @@ for (const u of uses.values()) {
     const mod = await import(path);
     const html: string = renderToString(createElement(mod.default, u.props));
     const texts = html.replace(/<(style|script)[\s\S]*?<\/\1>/g, "").replace(/<!-- -->/g, "").split(/<[^>]*>/).map((t) => t.trim()).filter(Boolean);
-    const hits = [...new Set(texts.filter((t) => /(?<![\d.,\w#/-])\d{4,6}(?![\d\w-]|,\d)/.test(t)))];
+    const hits = [...new Set(texts.filter((t) => /(?<![\d.,\w#/-])\d{4,6}(?![\d\w-]|,\d)|(?<![\w\d.)\]–-])-\.?\d/.test(t)))];
     if (hits.length) { n++; console.log(`${u.where} · ${u.name}: ${hits.slice(0, 8).map((h) => h.slice(0, 60)).join(" | ")}`); }
   } catch (e: any) { console.log("ERR", u.name, String(e.message).slice(0, 80)); }
 }
-console.log(`${uses.size} figures as used, ${n} with bare numbers`);
+console.log(`${uses.size} figures as used, ${n} with something to look at`);

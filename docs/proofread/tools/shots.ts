@@ -395,6 +395,8 @@ async function visit(chrome: Chrome, id: string, isLesson: boolean): Promise<Fau
     let up = false;
     for (let i = 0; i < 300 && !(up = await run(ready).catch(() => false)); i++) await Bun.sleep(100);
     if (!up) { add("broken", "page", "did not open"); return faults; }
+    // The app keeps to the light theme until the reader chooses the dark one, whatever the system says.
+    if (dark) await run(`document.documentElement.dataset.theme = "night"`);
     await run(WALK, 120_000);
     if (!only) for (const f of (await run(`${PROBE}()`)) as { kind: string; where: string; what: string }[]) add(f.kind, f.where, f.what);
     if (evaluate) console.log(`${id}: ${JSON.stringify(await run(evaluate), null, 1)}`);
@@ -415,10 +417,15 @@ async function visit(chrome: Chrome, id: string, isLesson: boolean): Promise<Fau
           const r = await run(`(() => { const r = ${el}.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; })()`);
           await shoot(file, { x: Math.max(0, r.x - 8), y: Math.max(0, r.y - 8), width: r.w + 16, height: r.h + 16 });
         };
-        // Figures only run while they are on screen.
-        await run(`${el}.scrollIntoView({ block: "center" })`);
+        // Figures only run while they are on screen, and the page's own bar must not lie over them.
+        await run(`document.querySelector(".topbar")?.style.setProperty("position", "static")`);
+        const show = () => run(`${el}.scrollIntoView({ block: "center" })`);
+        await show();
         if (!noShots) await picture(`${stem}.png`);
+        // Without --only the whole page has been checked already.
+        if (only) for (const f of (await run(`${PROBE}(${el})`)) as { kind: string; what: string }[]) add(f.kind, b.name, f.what);
         if (setup) {
+          await show(); // the picture before this one leaves the page scrolled away
           const problem = await run(`ctl.byText(${el}, ${JSON.stringify(setup)})`);
           if (problem) console.log(`${id}/${b.name}: ${problem}`);
           await Bun.sleep(150);
@@ -439,7 +446,10 @@ async function visit(chrome: Chrome, id: string, isLesson: boolean): Promise<Fau
         };
         type Control = { key: string; nth: number; type: string; name: string; on: boolean; options?: string[] };
         const list = async () => ((await run(`ctl.list(${el})`)) as Control[]).filter((c) => !/reset|erase|clear|restart|download|copy/i.test(c.name));
-        const move = (c: Control, to: string, ms = 160) => run(`ctl.apply(${el}, ${JSON.stringify(c)}, ${JSON.stringify(to)}, ${ms})`) as Promise<string | null>;
+        const move = async (c: Control, to: string, ms = 160) => {
+          await show();
+          return (await run(`ctl.apply(${el}, ${JSON.stringify(c)}, ${JSON.stringify(to)}, ${ms})`)) as string | null;
+        };
         const sliders = async (under: string) => {
           for (const c of (await list()).filter((c) => c.type === "slider")) {
             const was = await move(c, "min");
@@ -469,6 +479,8 @@ async function visit(chrome: Chrome, id: string, isLesson: boolean): Promise<Fau
         for (const c of first.filter((c) => c.type === "button")) { if ((await move(c, "", 700)) !== null) await check(`pressed ${c.name}`, true); }
       }
       if (slices) {
+        // The bar that stays at the top of a phone's screen would lie across the picture.
+        await run(`document.querySelector(".topbar")?.style.setProperty("position", "static")`);
         const cuts = (await run(OPEN)) as { x: number; y: number; width: number; height: number }[];
         await page.call("Emulation.setDeviceMetricsOverride", { width, height: width < 768 ? 844 : 900, deviceScaleFactor: 1, mobile: width < 768 });
         for (const [i, c] of cuts.entries()) await shoot(`page-${String(i + 1).padStart(2, "0")}.png`, c);

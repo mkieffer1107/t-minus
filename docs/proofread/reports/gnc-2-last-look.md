@@ -1,16 +1,8 @@
 # gnc-2, the last look
 
-## Where I stopped
+This batch is finished (21 December 2026): all four lessons, the glossary, the drawings and the phone pages.
 
-Paused on 21 December 2026 at 18:10, because the owner asked for a pause at 18:20. Every file I touched is whole and passes its check.
-
-- **Read to the end and finished:** `convex-landing`, `lab-landing`, `booster-recovery` (sections below).
-- **Not read:** `entry-guidance` (`content/11-gnc/09-entry-guidance.md`), from its first line on: pages, phone pages, its two drawings (`entry-guidance-bank.svg`, `entry-guidance-corridor.svg`) and its problems.
-- **Read once, not yet held against the lesson:** `content/11-gnc/glossary-lab-landing.yaml` (penalty-method, dispersion-ellipse). Its two percentages, 39% inside 1-sigma and 98.9% inside 3-sigma, are right, and nothing in it looked wrong.
-
-Next step: `entry-guidance`, page 1. Three formulas in it are wider than a phone (measured, not yet looked at): line 46 (407 px in 358, and the second of its two equations, the sideways lift, is the part that's hidden), line 52 (416 px) and line 192 (5 px over). Other last-look readers put a line on two rows only when a whole equation was hidden with nothing to show it. Line 46 may be that case. After that, the two glossary entries against `07-lab-landing.md`, then `bun run check --part gnc`.
-
-Batch: convex-landing, lab-landing, booster-recovery, entry-guidance; glossary-lab-landing.yaml; the drawings these lessons show. Read as finished pages, then the phone pages, then one variant of every problem worked out before its solution. Written as I go; a lesson with no section here was not finished.
+Batch: convex-landing, lab-landing, booster-recovery, entry-guidance; glossary-lab-landing.yaml; the drawings these lessons show. Read as finished pages, then the phone pages, then one variant of every problem worked out before its solution.
 
 ## convex-landing
 
@@ -48,6 +40,26 @@ Changed:
 
 Left: the two energy formulas scroll sideways on a phone; the cut shows, and the result stands again on its own line right after. The rest of the numbers in stages 2 to 5 came out as printed (99.6 m and 44 m/s, 1,514 m, 3.68 t; 17 s and 151.7 kg; 146.4 kg at 15.47 s; 92, 61 and 100%; 143.0 kg at weight 1,000; ellipses 0.6 × 0.5 and 70 × 53 m; 60% at 15 m/s of wind).
 
+### The six passages rewritten after this lab was read
+
+They come from `fig-labs-a-final.md` (section landing-optimiser, and its list for this lab). I read each again in its place and solved the landing myself, in two ways: with a second solver on the lab's own 50 knots, limits and mass, and in continuous time with free switching times.
+
+| Start | The lab's optimizer stops at | The best there is, 50 knots | In continuous time |
+|---|---|---|---|
+| Divert | 146.36 kg, 15.47 s | 145.77 kg, 15.75 s | 145.59 kg: 100% for 1.9 s, 40% for 6.4 s, then 100% |
+| Gentle | 107.20 kg, 12.78 s | 105.72 kg, 12.46 s: 40% for 6.4 s, then 100% | not run |
+| Late divert | 142.54 to 142.58 kg, 14.1 s | 140.89 kg, 14.21 s | 140.73 kg: 100% for 4.8 s, 40% for 4.5 s, then 100% |
+
+All six are true, and they agree with the think before them, with `why-bang-bang` and with the recap. Three needed a small edit:
+
+10. "that's why the optimizer never gets there. While the tilt is pinned at its 30° limit, all that counts is how much thrust the low phase delivers…" → "that's why the optimizer never finds it. Through the low phase the tilt is pinned at its 30° limit, and with the direction fixed, all that counts is how much thrust the phase delivers…". The reason why only the total counts was missing. In the same paragraph "The bottom of the valley is nearly flat, and gradient descent stops making progress before it reaches the lowest point" → "Near its lowest point the loss is almost flat, and gradient descent stops making progress before it gets there". The lab speaks of no valley anywhere else.
+11. Late divert: "its margin almost vanishes, 142.6 kg against 143.0, because guidance at its best $t_{go}$ is already clipped into something close to it" → "its margin over guidance almost vanishes, about 142.6 kg against 143.0, because guidance at its best $t_{go}$ already flies something close to that shape". The law asks for that throttle by itself (99%, down to 65%, up to 100%); what is clipped there is the tilt. "About", because the last digit on the screen depends on how fast the computer is.
+12. "Correct the rule": "near 1,514 m at full throttle" → "near 1,514 m". The step now begins with "Put the throttle back at 100%". 1,514 is the only whole meter that lands under 4 m/s there (2.9).
+
+Nothing to change in the other three: the think's shorter answer, the fuel weights of 0 and 1,000, the bonus line of `why-bang-bang`.
+
+Also run again, written out in plain arithmetic: stage 5, thirteen batches of 300. The new paragraph about 15 m/s of wind is right (56 to 61% good; most failures on the pad but too fast; the farthest 257 to 467 m off; ellipses from 25 × 13 to 45 × 30 m).
+
 ## booster-recovery
 
 Read to the end: pages, both drawings, the figure (its model run), all six problems.
@@ -63,7 +75,47 @@ Checked and right: the simulated numbers (boostback 29.2 t and 1.66 km/s; entry 
 Left: the lost Δv formula (463 px) and the mass ratio in the worked example (466 px) scroll sideways on a phone; both are visibly cut.
 The table of burns and "Three ways home" scroll sideways on a phone too. Phone pages 1, 2 and 18 (the opening, plain text and the footer) not looked at.
 
+## entry-guidance
+
+Read to the end: pages, both drawings, all five problems worked out before their solutions. (Phone pages at the end of this section.)
+
+Changed in the text:
+
+1. Opening: "The Space Shuttle used a more elaborate relative of it, and Starship does something different again. All of them rest on one idea: … a vehicle can't change how much lift it has" → "…, and the Space Shuttle used a more elaborate relative of it. All three rest on one idea: …", with "Starship does something different again, and we'll come to it at the end" after the definition of entry guidance. The last section says the opposite of "all of them" about Starship: it steers by changing its drag and its attitude.
+2. "flies at a fixed angle of attack, set by…" → "flies at a fixed angle of attack, its trim angle, which is set by…". The recap, a rubric and a solution speak of "the trim angle", and nothing had said what it is.
+3. "over the target's ground track and past it" → "across the line that leads to the target" (and "closes in on that line"; in the solution of `why-reverse`, "onto the line to the target"). A target doesn't move and has no ground track; the glossary keeps that word for the path under a spacecraft. "off its ground track" → "off its original ground track", as the glossary's cross-range says it.
+4. `why-reverse`, second prompt: "Explain why entry guidance flies bank reversals instead of holding a constant bank angle…" → "Explain why entry guidance banks the vehicle at all, why it flies bank reversals instead of holding one constant bank angle…". One of its three rubric points, and the first half of its solution, are about flying with no bank, which this prompt didn't ask.
+5. `drag-for-range`, last line: "the range has to be flown at a different point in the profile" → "this stretch has to run longer than planned, and another part of the profile has to take more drag to make up for it". I couldn't tell what the old line meant.
+6. Tracking: "a state-feedback loop on a quantity the instruments read off directly" → "which makes it a state-feedback loop". That the accelerometers measure the drag directly was said three times in a dozen lines.
+7. Rule: "(heating, $g$, $q$)" → "(heating, deceleration, dynamic pressure)", the section's words. $g$ is gravity everywhere else in the lesson.
+8. "In place of wings and elevons" → "In place of wings and their control surfaces". "Elevon" stands nowhere else in the course.
+9. Starship: "the same corridor of heating, load and range still applies" → "the ship still has to make its range inside a corridor set by heating and load". Range isn't an edge of the corridor.
+10. Starship: what "you can see" on its flights ended "…a landing burn, handing over to powered-landing guidance of the kind in the convex landing lesson" → "…a landing burn, which is a job for powered-landing guidance of the kind in…". Nobody can see which guidance it uses, and the sentence before says it isn't published.
+
+Changed in the drawings (pictured again after the edit, in both themes):
+
+- `entry-guidance-bank.svg`: "lift: 4.0" → "vertical lift: 4.0" (the lift in that example is 8, and 4.0 is its vertical part); the vertical side of the lift's triangle, $L\cos\varphi$, is a solid line like the horizontal one, where a hairline of dots left its label looking like a second label of the horizontal side; the flight path runs through the vehicle, not under it.
+- `entry-guidance-corridor.svg`: the label "guided path" lay on the path's dots; it is 38 units to the left now, clear of the path and of the edge.
+
+Checked and right: the worked example (5.59, 4.0, 60°, 6.9 m/s²), 12,400 m in a minute, 1,690 km, the $v^{-4}$ ceiling, $D_{min}$, Vandenberg's 22.5° (2,030 to 2,060 km), the arrows of the right-hand drawing (5.6, 4.0 and 9.6 to scale), the direction in which the flaps turn the ship.
+
+Phone pages (taken after these edits), all fifteen: nothing is lost. The three formulas that were wider than the screen (lines 46, 52 and 192) fit now, set a little smaller by the site; I split none by hand. Both drawings are wider than the phone, are visibly cut and say "swipe sideways". The site's bar across the summary on the first picture comes from how the picture was taken.
+
+Left: "S-" / "turns" is split at a line end, in the recap on the desktop page and twice on the phone, and "Answer: 42.02 °" has a gap before the degree sign. Both are the site's, not this lesson's: see the list below. In the bank drawing the $g$ of "g 9.6" is upright while other letters are slanted.
+
+## glossary-lab-landing.yaml
+
+Both entries held against the lab: the penalty formula, its scales and its words agree with "By optimization", the ellipse with "Three hundred landings". 39% and 98.9% recomputed ($1 - e^{-1/2}$ and $1 - e^{-9/2}$).
+
+- `penalty-method`: "The squared ReLU is zero inside the feasible region" → "The added term is zero inside the allowed region". The entry had not said what a ReLU is; its own formula has a max.
+- `dispersion-ellipse`: "For touchdown points with covariance matrix $\Sigma$" → "For touchdown points $\mathbf r$ with mean $\bar{\mathbf r}$ and covariance matrix $\Sigma$". The formula uses both without naming them.
+
 ## For files that aren't mine
 
-- `src/widgets/labs/landing-dispersion.tsx`, line 162: "has its own wind (σ set below)" → "has its own wind (σ set above)". The Wind σ slider stands above the caption, on the computer and on the phone.
-- `content/14-capstone/03-starship-flight.md`, line 163, to agree with booster-recovery: "it first aims at a point safely offshore, and only diverts toward the tower after a decision to go ahead." → "it comes down offshore unless the flight director gives a go before the boostback burn ends, and if an automatic check fails after that, it diverts back out to sea."
+Open:
+
+1. `src/app/content/typeset.tsx`. A word like "S-turns" is split after its single letter at the end of a line. The course has about 170 of them in 46 lessons (X-band, g-load, n-type, V-bar, s-plane, x-axis). Titles are already protected (`keepTogether` in `Lesson.tsx`); running text isn't. Line 28, old: `const s = text.replace(NUMBER_UNIT, "$1\u00A0");` new: `const s = text.replace(NUMBER_UNIT, "$1\u00A0").replace(LETTER, "$1\u2011");` and above `MISSING`: `/** "S-turns", "x-axis": no line ends after the single letter. */ const LETTER = /(?<![\p{L}\p{N}\-\u2011])(\p{L})-(?=\p{L})/gu;`. The pattern was tried on sixteen words of the course (it leaves "cross-range", "Ka-band", "Max-Q" and "J-2" alone), the page was not.
+2. `src/app/content/ProblemCard.tsx`, line 267, optional. In 67 problems the answer is in °, °/s, °/day and the like, and it prints as "42.02 °" with a wide gap, where the text has "42.0°". Old: `<span className="verdict-unit"> {ans.unit}</span>` new: `<span className="verdict-unit">{/^°(?!C)/.test(ans.unit) ? "" : " "}{ans.unit}</span>`.
+3. `src/widgets/labs/landing-by-rule.tsx`, lines 58–64, optional, asked before in `fig-labs-a-final.md`. "Hit at 4 m/s" in red, for 4.3 m/s (70%, 2,151 m), when the goal is under 4. In the last three texts `formatNumber(run.vTouch, "int")` → `formatNumber(run.vTouch, run.vTouch < 10 ? ".1f" : "int")`.
+
+Done since I asked: the wind's "(σ set above)" in `landing-dispersion.tsx`; the go for the catch in `14-capstone/03-starship-flight.md`, line 163. The caption of `landing-optimiser.tsx` ("Try **Gentle**, where the throttle goes from 40% to 100%") agrees with the lab now too.

@@ -1,21 +1,10 @@
 # Last look: batch propulsion-1
 
-## Where I stopped
-
-Paused on 21 December 2026, 18:10, on request. No file is half made: the four lessons below pass `bun run check --lesson <id>` with 0 errors and 0 warnings, and nothing else was touched.
-
-**Read to the end** (pages, Markdown, drawings, one variant of every problem, phone pages): `thrust`, `rocket-equation`, `specific-impulse`, `delta-v-budgets`.
-
-**Not read at all**, so start each from its first line: `staging`, `compressible-flow`, `glossary-prop-1.yaml`, `glossary-prop-2.yaml`.
-
-**Next, in this order:**
-1. `content/03-propulsion/05-staging.md` from line 1, with the pictures in `<pages>/staging/` (13 pages, 20 on the phone; if the scratchpad is gone, make them again with `docs/proofread/tools/shots.ts`). Look at `staging-mass-stack.svg` (changed on 21 December), `staging-serial-parallel.svg` and the interactive figure `staging-payload`. Compare the speed at which the first stage hands over with "roughly 2.3 km/s" in `rocket-equation`.
-2. `content/03-propulsion/06-compressible-flow.md` from line 1. One fault there is already known and **not yet fixed**: line 239, the callout with the three isentropic relations, is 14 px wider than its box on the desktop page, so the end of the last formula is cut off. Change both `\qquad` on that line to `\quad` (saves about 47 px).
-3. The two glossaries, every entry, then `bun run check --part propulsion`. The entry `drag-loss` in `glossary-prop-1.yaml` agrees with the lesson as it now stands.
+The batch is finished (21 December 2026): all six lessons and both glossaries. The phone pages of the first four lessons were read before the site began to break wide formulas by itself, and there are no newer pictures of them.
 
 Files: `content/03-propulsion/01-thrust.md` … `06-compressible-flow.md`, `glossary-prop-1.yaml`, `glossary-prop-2.yaml`, and the drawings of those six lessons. Written as I go, one section per lesson; a lesson with no section here has not been read. Every page was read as a picture, then the Markdown, then one variant of every problem, worked before looking at its solution, then the phone pages.
 
-Beside `check` I ran a small script of my own that measures every display formula (text and problems) at the width of the desktop column. It found two in this batch that are cut off at the right edge: one in `thrust` (fixed) and one in `compressible-flow` (not yet, see above).
+Beside `check` I ran a small script of my own that measures every display formula (text and problems) at the width of the desktop column. It found two in this batch that are cut off at the right edge: one in `thrust` and one in `compressible-flow`, both fixed.
 
 ## thrust
 
@@ -65,11 +54,78 @@ Looked at, nothing to change: `delta-v-budgets-map.svg` (changed today; also enl
 
 Left: in the map, the small arrow that marks the rotation's −0.28 stands level with the label "drag and steering 0.4" and not with "Earth's rotation −0.28" under it. It can be read, so I left it.
 
+## staging
+
+Changed:
+- **"Upper stages usually have both advantages … the stages themselves are smaller and more lightly built."** The second half is false for the two upper stages named three sentences later. By the published masses, structure over structure plus propellant is 0.06, 0.08 and 0.11 for the first, second and third stages of the Saturn V, and 0.07 for the Atlas V's first stage against 0.08 to 0.10 for its Centaur. The lesson itself puts hydrogen stages "toward the heavy end of the range", and its problem `who-gets-more` gives the upper stage the heavier structure. What upper stages have is the faster exhaust; the Falcon 9's second stage has the lighter structure as well (0.036 against 0.059). Now it says that, in four places: the paragraph after the unequal-stage result, the second rubric line and the solution of `who-gets-more`, and the recap ("Otherwise a higher $v_e$ or a lower $\varepsilon$ earns a stage a larger share, and it's usually the upper stage that takes more"). The conclusion stands: I solved the optimum for several pairs of stages, and with 300 s under 345 s the upper stage still takes 54% even when its $\varepsilon$ is 0.09 against 0.07.
+- Caption of the mass columns: "a mass ratio no single stage carrying those tanks could reach" → "a mass ratio of 6.66. With those tanks still attached it would be 3.41." A single stage reaches 6.66 easily (the lesson's own ceiling is 12.5); (126.5 + 25.6)/(19 + 25.6) = 3.41.
+- Under it, "no single set of tanks and engines gets anywhere near [30]" → "no single stage carrying a payload gets anywhere near that". Empty, the Falcon 9's second stage gets to 1/0.036 = 28.
+- "25.6 t of empty stage is thrown away with no propellant spent on it. Because of that step the two logarithms add" → "… is thrown away and no more propellant is spent on it. The second burn starts over with a lighter rocket, the two logarithms add". Two logarithms add with or without the drop; what the drop changes is the second ratio.
+- $I_{sp}$ = 340 s: "a good kerosene engine, averaged over the climb" → "a generous figure for a kerosene engine, averaged over the climb". The RD-180, the best one in the table of the specific-impulse lesson, gives 338 s in vacuum and 311 at sea level.
+- "why do nearly all rockets stop at two stages" → "why do most rockets …". The lesson's answer is about most of them, and the sentence before names one with three.
+- "In the figure below … the stages share a $\Delta v$ of 9.4 km/s equally" → "… share the total $\Delta v$ equally". The figure's horizontal axis is the total $\Delta v$, from 1 to 16 km/s; the 9.4 is now with the table that needs it.
+- "Each stage is the payload of the one below it" → "Each stage, with everything on top of it, is the payload of the one below" (text, and the solution of `equal-stages`). Without what is on top, the fractions don't multiply.
+- Caption and recap on parallel staging: "every engine lights on the pad" → "the core and the boosters all light on the pad". The drawing has an upper stage on the core, and it doesn't.
+- Recap: the payload fraction $(1/R - \varepsilon)/(1 - \varepsilon)$ used an $R$ that nothing in the recap explained; the mass ratio before it now reads $R = …$.
+- `who-gets-more`: "as on the Saturn V, Ariane and Centaur" → "… the Ariane rockets and the Atlas V with its Centaur" (Centaur is the upper stage, not the rocket).
+- In the derivation, "the derivative of its $i$-th term" → "the derivative of term $i$". On the phone the line ended in "its i-" and the next began with "th term".
+- Drawing `staging-serial-parallel.svg`: the two boosters had nozzles while burning and none after they dropped; the serial half of the drawing shows them. Two small paths added. Looked at after the change.
+
+Looked at, nothing to change: `staging-mass-stack.svg` (all heights recomputed at 0.533 units per ton), the interactive figure (3.2%, 3.9%, 8.42 km/s recomputed; lowering $\varepsilon$ to 0.055 does just bring the single stage across, as its note says). The speed at hand-over agrees with rocket-equation: 3.8 km/s from the first stage less about 1.5 of losses is the "roughly 2.3 km/s" there. All 8 problems worked out: same answers. Phone pages of 22:16 (all 20): nothing is cut off, and the wide formulas are set smaller and can be read.
+
+Sources for the stage masses: Wikipedia on the Saturn V, the S-IVB, the Common Core Booster and Centaur, and the AIAA vehicle guide for the Atlas V.
+
+## compressible-flow
+
+Changed:
+- On stagnation pressure: "the drop in $p_0$ measures how much of the gas's energy has been wasted" → "… of the gas's ability to do work has been wasted". Two sentences earlier all of $T_0$ comes back, and the lesson has just called $T_0$ "the total energy of the gas written as a temperature", so no energy is lost. (The solution of `why-bernoulli-fails` already says "the energy made unavailable".)
+- Under the table of ratios: "Along any row the temperature changes least and the pressure most" → "Along any row the pressure changes much more than the temperature". The table has two quantities, not three.
+- "$v^2/2c_p$" → "$v^2/(2c_p)$", as in the formula that follows and like "$v^2/(\gamma RT)$" before it.
+
+Already done when I came: the callout with the three isentropic relations has `\quad` between its formulas and ends inside its box on the desktop page.
+
+Looked at, nothing to change: `compressible-flow-wavefronts.svg` (the circles step 0.5 and 2 radii per interval, the cone's half-angle is 30°), `compressible-flow-energy.svg` (kinetic share 9% at the throat and 56% at the exit, temperatures, speeds and 7.9 MJ recomputed). Every number in the text, the two tables and the worked example recomputed: right, and in agreement with the thrust lesson (0.66 bar and 2,990 m/s, "near 0.7 bar", 2,890 m/s from the measured thrust). All 7 problems worked out: same answers.
+
+Phone pages of 22:16 (all 16): the formulas come out well, and the three isentropic relations stand one under the other. Two things in the tables, both for the first list under "Files that are not mine": "≈" alone on a line above its number ("≈ / 3,500", "≈ / 1.2"), and the last column of the table of ratios out of sight with almost nothing to show for it.
+
+## glossary-prop-1
+
+Every entry read; every number that can be worked out recomputed. Changed:
+- `single-stage-to-orbit`: "its structural coefficient must be so low that almost nothing is left for payload". A low structural coefficient leaves more for payload, not less. Now: "it has to be some 90 to 95% propellant, and the tanks and engines take nearly all the rest, so almost nothing is left for payload". (89% for hydrogen, 94% for kerosene at 9.4 km/s.)
+- `stagnation-pressure`: "its loss measures the energy wasted" → "the drop measures how much of the gas's ability to do work is wasted", as now in the lesson.
+- `test-stand`: hovering it said "also: static firing, static fire". Those are the test, not the stand. They are now in the first sentence of the long entry. (Searching the glossary for "static fire" no longer finds the entry, because the search looks only at names; nothing in the lessons links to it under that name.)
+- `compressibility`: "mass flux per unit area" → "mass flow per unit area". A flux is already per unit area, and the lesson defines it so.
+- `payload-fraction`: "each stage is the payload of the one below" → "each stage, with everything on top of it, …".
+- `parallel-staging`: "all the engines are started and checked on the ground" → "both sets of engines …" (the core's and the boosters'; an upper stage still starts in flight).
+- `de-laval-nozzle`: "Every rocket engine uses one" → "Every chemical rocket engine uses one". An ion thruster has none.
+
+## glossary-prop-2
+
+Every entry read; every number that can be worked out recomputed. Changed:
+- `mixture-ratio`: "The best $I_{sp}$ occurs fuel-rich of the stoichiometric ratio, and real engines move further from it" → "… and real engines are set a little to one side of that best value or the other". The combustion lesson's own table has hydrogen engines moving toward the stoichiometric ratio (best 4.8, RS-25 at 6.0) and kerosene engines away from it (best 2.8, Merlin at 2.36).
+- `autogenous-pressurization`: "The gas is heavier per unit volume than helium" → "Oxygen and methane are heavier gases than helium". Hydrogen, which pressurized one of the two tanks of the Shuttle named in the same entry, is lighter.
+- `fuel-rich`: "All liquid engines run fuel-rich" → "Nearly all …"; and turbine gas at "O/F well below 1" → "below about 1" (a heat balance for liquid hydrogen and oxygen gives 0.9 to 1.1 for gas at the 900 to 1,100 K of the engine-cycles lesson, so "well below 1" is wrong for hydrogen).
+- `radiative-cooling`: "about 1,600 K for 0.3 MW/m²" used an emissivity of 0.8 without saying so, and never said what $\varepsilon$ was. Both are now in the entry.
+- `turbopump`: raises the pressure "before it enters the engine" → "on its way to the combustion chamber". The pump is part of the engine.
+- `adiabatic-flame-temperature`: "every chemical propellant" → "every chemical rocket", as in the lesson.
+- `injector`, `radiative-cooling`: parentheses in $\delta p_c/(2\,\Delta p_{inj})$ and $q/(\varepsilon\sigma)$.
+
+Left in `glossary-prop-1`: "about 285" for the nozzle of the RL10B-2. Wikipedia has 280, but the lesson on nozzle performance computes with 285, and "about" covers both.
+
 ## Files that are not mine
 
-- `src/app/styles/prose.css` (about line 419): a drawing that is wider than a phone says "Swipe sideways to see the whole drawing", and a table that is wider says nothing. In `specific-impulse` the phone cuts the table of propellant families exactly at the edge of a column, so nothing shows that there is more, and the next sentence is "The column to watch is the density", which is one of the hidden columns. The same hint for `.table-wrap` when it overflows would settle it, here and in every other lesson. This needs a decision, not a proofreader.
-- A number and its unit in plain text can part at the end of a line ("at 20 / K", "1.4 / GW", "310 to 330 / s"). A no-break space put in by the build between a number and a unit would fix it everywhere. Small.
+1. `src/app/content/typeset.tsx`, in `typeset()`. A number keeps its unit, but "≈" does not keep its number. In narrow table columns the sign stands alone on a line above it. 74 table rows in the course have such a cell.
+   - Old: `const s = text.replace(NUMBER_UNIT, "$1\u00A0");`
+   - New: `const s = text.replace(NUMBER_UNIT, "$1\u00A0").replace(/≈ (?=[\d−-])/g, "≈\u00A0");`
+   - For `tests/qa-text.test.tsx`, in "a number keeps its unit on the same line, and only its unit": `expect(glued("≈ 3,500 K, or ≈ 22")).toBe("≈_3,500_K, or ≈_22");` I tried the expression by itself (it gives that result); neither file has been changed or tested.
+2. `src/app/styles/prose.css`. **Needs a decision.** A table that is wider than the phone now fades at its right edge, which is enough when the edge cuts through a column. When a column ends just at the edge, only the ends of the rules fade. That happens in `compressible-flow`, in the table of ratios: the hidden column is $p_0/p$ for $\gamma = 1.2$, and the paragraph under the table is about that column. In `specific-impulse` the earlier phone page cut the table of propellant families the same way, and the density column, which the next sentence is about, was among the hidden ones (there is no new picture of it). The words that stand over a wide drawing would settle it, for instance after the rule `.table-wrap { … }`:
 
-## For whoever continues
+   ```css
+   @media (max-width: 640px) {
+     .table-wrap[data-more]::before { content: "Swipe sideways to see the whole table"; position: sticky; left: 0; display: block; width: max-content; margin-bottom: 0.4rem; font: 400 0.68rem/1.2 var(--font-pixel); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+   }
+   ```
+3. Four formulas with "-th" after them can break at the hyphen on a phone, as "$i$-th" did in `staging`: `content/02-math/08-state-space.md` lines 13, 101 and 469, and `content/02-math/09-numerical-integration.md` line 205. Small.
+4. In two of the phone pictures (`staging/page-06.png`, `compressible-flow/page-01.png`) the bar at the top of the app lies across the middle and covers a line or two. Only the pictures are at fault, not the pages. In `docs/proofread/tools/shots.ts`, setting `.topbar` to `position: static` before the pictures are taken would do it.
 
-The three scripts I used are in `<scratch>/last-look/propulsion-1/` and may be cleaned away: `widths.ts` (display formulas wider than the desktop column: `bun widths.ts --n 25 <lesson-id>…`, from the repository root), `sheet.ts` (phone pages side by side), `sub.py` (replaces a text only if it occurs exactly once).
+Already settled since the first half of this batch: a number and its unit no longer part at the end of a line.

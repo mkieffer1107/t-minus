@@ -26,6 +26,9 @@ bun docs/proofread/tools/shots.ts --base http://localhost:5190/ --out <dir> --on
 
 # every slider at both ends, every option, every button: a picture of each, and a list of suspected faults
 bun docs/proofread/tools/shots.ts --base http://localhost:5190/ --out <dir> --only thrust-terms --sweep thrust
+
+# any of these in the dark theme
+bun docs/proofread/tools/shots.ts --base http://localhost:5190/ --out <dir>/dark --dark --only thrust-terms thrust
 ```
 
 The last word is the lesson the figure is in (`grep -rl 'thrust-terms' content --include='*.md'`). Use `<scratch>/<your batch>` for `<dir>`. A run takes about five seconds, a sweep up to a minute. Run at most two at a time.

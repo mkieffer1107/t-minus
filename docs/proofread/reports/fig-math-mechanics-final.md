@@ -1,32 +1,10 @@
 # fig-math-mechanics: looked at in every state
 
-## Where I stopped
-
-Paused on 21 December 2026 at 18:10. Twelve of the nineteen figures are finished; each has its section below. Nothing is half made: `bun run typecheck` is clean, and `tests/widgets.test.tsx` with `tests/qa-fig-math-mechanics.test.tsx` pass.
-
-**Looked at in full (12):** rocket-anatomy, projectile-coast, free-body-rocket, discrete-rocket, gravity-well-energy, oscillator-resonance, isothermal-adiabatic, taylor-approximation, euler-phasor, matrix-transform-grid, eigenvector-finder, ode-first-order-response.
-
-**Not looked at (7):** all seven went through `shots.ts --sweep` at 1280 and 390 px with the version that reports labels outside the frame, but nobody has opened those pictures, and no number in them has been recomputed. In `src/widgets/math/`, in this order:
-
-1. `ode-root-locations.tsx`: the next one. I had read its code and the lesson (06, lines 150 to 236) and taken no picture. Start with ζ at −0.2, 0, 0.25, 0.99, 1 and 1.5 and ωₙ at 0.5 and 3. Its envelope (line 43) already has the factor the oscillator lacked. Only one word is changed so far (line 77, "around").
-2. `frequency-and-step-response.tsx`: code and lesson (07, lines 262 to 346) read. Look at the label "peak 1.00" at line 96 when the overshoot is tiny (ζ = 0.9 peaks at 1.0015); at the green ±2% band, which has no name; and at ζ = 1.5 with Ω/ωₙ = 10, where the gain, 0.0097, is just under the end of the axis (0.01).
-3. `state-phase-portrait.tsx`: code read. Look at the names of the eigenvector lines against "x(0) = …" in the top left corner, and at what lesson 08 says at lines 386, 426 and 459.
-4. `integrator-orbit-drift.tsx`: **the error at three settings, which the task asks for, is still to be recomputed.** An earlier reader got 71%, 1.8 × 10⁻⁵ and 3.0 × 10⁻⁵ at 60 steps and 8 orbits.
-5. `fourier-harmonics.tsx`: the only fault the sweep found in these seven: under "Pulse width vs spectrum" the axis name "|spectrum| ÷ its value at 0 Hz" leaves the frame by 2 px, at both widths.
-6. `pendulum-linearization.tsx`: the error of the linear model at three settings is still to be recomputed.
-7. `noise-averaging.tsx`: nothing yet beyond the sweep.
-
-**Asked for on the way, and done for all 25 files:** commas from 1,000 up (the speed in projectile-coast, the altitude in gravity-well-energy, the error in taylor-approximation; nothing else can pass 1,000), and "around a circle" in ode-root-locations. In the finished figures the readouts fit at 390 px.
-
-**No test yet** for the oscillator's envelope, whose formula was wrong; the eigenvector figure's false results have one.
-
-**Change wanted in a file that is not mine:** `content/02-math/06-second-order-odes.md`, line 228: "The left panel of the figure above plots the roots" → "The first panel of the figure above plots the roots". On a phone the two panels stand one above the other. (From the code; to be confirmed with a picture.)
-
-**Tool:** my scratch copy, `<scratch>/fig-math-mechanics/run.sh <lesson> <figure> <outdir> <width> < states.txt`, takes one state per line, such as `name :: ζ=0.5; Button text; key 0 ArrowRight*5`. If it has been cleared away, `docs/proofread/tools/shots.ts --only … --set …` does the same one state at a time.
+This group is finished: all nineteen figures are done, in both themes.
 
 Nineteen figures (25 files). Each was photographed in its first state on a desktop (1280 px) and a phone (390 px), put through a sweep of every control, and then set to the states a curious reader would try. Pictures are in the scratch directory, not kept. I drove the figures with a scratch copy of `tools/shots.ts` that steps one figure through a list of states in one run and prints its readouts.
 
-One fault in the shared tool: `shots.ts --dark` photographs the light theme. The app follows the system setting only when the reader has chosen "system", so emulating `prefers-color-scheme` changes nothing; the page needs `document.documentElement.dataset.theme = "night"` (or `localStorage["tminus.theme"] = "night"`). My copy does that.
+When the first twelve were read, `shots.ts --dark` still photographed the light theme. It has been repaired since, and the section "Dark theme" at the end was made with pictures that are really dark.
 
 ## rocket-anatomy (preflight, anatomy-of-a-rocket)
 
@@ -98,7 +76,7 @@ The consistency report's one item for this figure (the size of the landing deck)
 | On a phone "you + sled" was printed over the person; on a wide screen it touched them. | The two lines start to the right of the person. |
 | 50 kg cut in four read "4 × 13 kg" (52 kg). | Three figures: "4 × 12.5 kg", "64 × 4.69 kg". |
 
-**Recomputed** (sum of 10μ/M against 10 ln m₀/m_f): 4 pieces of 75 kg 11.468 against 13.863, short by 17.3%; 64 pieces 13.689, 1.3%; 20 pieces of 45 kg 21.165 against 23.026, 8.1%; one piece of 50 kg 3.333 against 4.055, 17.8%; 4 × 12.5 kg 3.854, 5.0%. The figure prints all of these. The yellow pieces are the ones thrown when the sled is faster than 10 m/s, as the caption says.
+**Recomputed** (sum of 10μ/M against 10 ln m₀/m_f): 4 pieces of 75 kg 11.468 against 13.863, short by 17.3%; 64 pieces 13.689, 1.3%; 20 pieces of 45 kg 21.165 against 23.026, 8.1%; one piece of 50 kg 3.333 against 4.055, 17.8%; 4 × 12.5 kg 3.854, 5.0%. The figure prints all of these. The amber pieces (the caption said "yellow"; see "Dark theme") are the ones thrown when the sled is faster than 10 m/s, as it says.
 
 **Lesson**: the example (1.88, 2.31, 3.00, 4.29; 11.5; 7.5 for a single throw; the dashed line at 13.9) agrees with the figure. Left: in the first state "all thrown: 11.5 m/s" crosses the dashed curve; the toolkit clears the line behind the letters, so it reads well.
 
@@ -115,6 +93,7 @@ The consistency report's one item for this figure (the size of the landing deck)
 | On a phone the blue well ran through the word "kinetic", and the GEO line through "ε = 0: free of the Earth", in every state. | Both labels clear the lines behind their letters, as the plot's other labels do. |
 | Just below escape speed (10.82 to 10.85 km/s at 400 km) the verdict was a height like "5.3 × 10⁷ km", a third of the way to the Sun, worked out as if the Earth were alone. | Above a million km: "peaks over a million km up". |
 | Caption: "at √2 times that it reaches zero and never comes back down": a level does not come down. | "it reaches zero, and the craft never comes back down". |
+| At 12 km/s from 2,000 km the orange energy line ran through the letters "GEO" at the top of the plot. | The energy axis goes up to 36 (it was 30), so the name stands above the highest energy the sliders can reach, +24.4. |
 
 **Recomputed** (μ = 3.986 × 10¹⁴, R = 6,371 km): 400 km: 7.673 and 10.851 km/s, ε −29.43, peak 7,171 km; 100 km at 3 km/s: ε −57.10, 610 km (the lesson's 610); 9 km/s: −18.37, 15,330 km; 10 km/s: −8.87, 38,570 km; 2,000 km at 12 km/s: +24.38, keeps 6.98 km/s. All as printed.
 
@@ -215,6 +194,7 @@ The consistency report's one item for this figure (the size of the landing deck)
 | The arrow keys stuck on every eigen-direction (45°, 45°, 45° …) because the slider snapped back from 2° away, and the End key threw it to 0°. | It snaps on the way in only. Keys now go 45, 46, 47 …, and End gives 360°. |
 | For λ = −1 the angle read "−180.0°". | "180.0°". |
 | "unit circle" was printed over "v" at 0° for every matrix, and "λ = 3.00" stood on its own dashed line. | The circle is named in the corner; a climbing line has its name underneath. |
+| At the opening angle the ellipse ran through the letters "Av", and with the lines shown so did the dashed one (item 4 of `math-1-last-look.md`). | The names "Av" and "v" stand where they stood and break the lines behind them, as the plots' labels do. |
 
 **Recomputed**: symmetric, v = (0.94, 0.34): Av = (2.22, 1.62), 16.2°; eigenvalues 3 and 1, 2 and −1, 1, and none for the rotation. As printed. **Lesson**: two directions for the symmetric matrix and none for the rotation, as it says.
 
@@ -233,3 +213,148 @@ The consistency report's one item for this figure (the size of the landing deck)
 **Recomputed**: 80 − 60/e = 57.9; τ ln 20 = 4.49 s and τ ln 100 = 6.91 s at 1.5 s; 60/0.3 = 200 per s; from 60 to 20: 20 + 40/e = 34.7. As printed.
 
 **Left**: on a phone at τ = 0.3 s the marks τ, 3τ and 5τ stand so close that the 5τ line touches the "3τ".
+
+## ode-root-locations (math, `second-order-odes`)
+
+**States looked at**: 16 at 1280 px, 8 of them again after the edits, 4 at 390 px; then a probe over 198 settings (ζ from −0.2 to 1.5, ωₙ from 0.5 to 3) that reports a line through a label or two labels on each other.
+
+**Wrong, and changed** (`src/widgets/math/ode-root-locations.tsx`; places of labels, one word):
+
+| What the reader saw | Change |
+|---|---|
+| In the first state and most others the names (ωₙ, ω_d, −ζωₙ, θ) lay on a line of the triangle, on the dashed circle or under a cross. | Each name stands beside its own line, at every size of the triangle, with a rim of the ground's color where it must cross one. |
+| The dashed circle and the crosses struck out the numbers of the axes ("2j", "−2"). | The numbers are drawn over the circle, and one that a cross or a name would cover is left out. |
+| At a small ωₙ the arc of θ was larger than the triangle it belongs to. | θ is drawn only where it fits. |
+| At ζ = 1 the readout named an "Envelope time constant", though nothing oscillates. | "Time constant". |
+
+**Recomputed**: ζ = −0.2, ωₙ = 2: 0.40 ± 1.96j, doubles in 1.73 s; ζ = 0.7: −1.40 ± 1.43j, 0.71 s; ζ = 1.05: −1.46 and −2.74, 0.69 s; ζ = 1.5: −0.76 and −5.24, 1.31 s; ωₙ = 3, ζ = 1.5: −1.15 and −7.85, 0.87 s; the first minimum of the opening response, −0.44 at 1.62 s. As printed.
+
+**Lesson**: line 228 now says "The first panel", as asked, and on a phone the panels do stand one above the other. Every sentence about the figure is true. **Left**: near ζ = 1 the dashed envelope starts far above the plot (a factor 7 at 0.99). That is right.
+
+## frequency-and-step-response (math, `forced-response`)
+
+**States looked at**: 10 at 1280 px, 12 at 390 px, then 4 wide after the edits: ζ from 0.05 to 1.5, the drive from 0.5 to 10 times ωₙ.
+
+**Wrong, and changed** (`src/widgets/math/frequency-and-step-response.tsx`):
+
+| What the reader saw | Change |
+|---|---|
+| The green band had no name. The settling time is measured by it. | "±2%", under its right-hand end. |
+| At ζ = 0.9 the figure read "Overshoot 0.0%" and "peak 1.00", while the lesson says a little overshoot hangs on until ζ = 1. | 0.15%, 0.01%, "under 0.01%", and "none" from ζ = 1 up; the peak is labeled 1.002, and not at all when it is under 0.1%. |
+
+**Recomputed** with my own integration: settling at ζ = 0.05, 0.2, 0.3, 0.5, 0.7, 0.85, 0.9, 0.95, 1, 1.2, 1.5: 76.0, 19.6, 11.2, 8.08, 5.98, 4.19, 4.70, 5.26, 5.83, 7.92, 10.65; peaks 1.854, 1.527, 1.372, 1.163, 1.046, 1.0063, 1.0015, 1.0001; gain and lag at (ζ 0.2, 0.8) 2.076 and 41.6°, (0.7, 1.41) 0.453 and 116.6°, (1.2, 0.5) 0.707 and 58.0°, (0.9, 3.01) 0.103 and 146.1°. As printed.
+
+**Left**: at ζ = 1.5 and Ω = 10 ωₙ the gain, 0.0097, is half a pixel under the lowest number of its axis; the dot is still drawn.
+
+## state-phase-portrait (math, `state-space`)
+
+**States looked at**: 14 at 1280 px (the five presets, the corners of both sliders, equal and nearly equal eigenvalues, the door closer of the lesson), 5 with the dot dragged (on the saddle's stable line and just off it, both top corners), 6 at 390 px.
+
+**Wrong, and changed** (`src/widgets/math/state-phase-portrait.tsx`; places of labels):
+
+| What the reader saw | Change |
+|---|---|
+| In every state the top row of arrows ran through "x(0) = (1.50, 0.00)" like a line through a word. | The arrows leave room for it, and an eigenvector line that passes is broken behind it. |
+| Steep eigenvector lines and the arrows ran through their own names ("λ = −2.62", "λ = −2.00"). | The name stands clear of its line at any slope, and the arrows leave room. |
+| With two nearly equal eigenvalues (k/m = 0.9, c/m = 1.9) both names went to the same side, one on the other line. | The second stands on the other side of the pair. |
+| Dragged to the top left corner, the dot covered its own coordinates. | They move to the other corner while it is there. |
+
+**Recomputed**: −0.30 ± 1.38j; −0.38 and −2.62; 0.78 and −1.28; 0.20 ± 1.40j; 0.45 and −4.45. As printed. **Lesson**: the trajectories run clockwise and cross the axis vertically, the saddle's stable line leads to the origin, and a start beside it is carried off: all as written.
+
+## integrator-orbit-drift (math, `numerical-integration`)
+
+**States looked at**: 13 at 1280 px, 3 at 390 px: 8 to 500 steps, 1 to 30 orbits, e from 0 to 0.7, the 12 steps the caption and the lesson ask for, the hover box.
+
+**Wrong, and changed** (`src/widgets/math/integrator-orbit-drift.tsx`):
+
+| What the reader saw | Change |
+|---|---|
+| Euler's spiral ran through both gray notes, at 200 steps and 30 orbits several times. | The notes stand under the picture. |
+| "Dashed: true orbit": no dashed orbit was to be seen, since RK4's blue circle covered it. | It is drawn on top. |
+| The central body was a dot in RK4's blue. When RK4's own dot had left the picture (12 steps, e = 0.3), RK4 seemed to have ended in the middle. | The body is gray. |
+| At 12 steps and e = 0.7, where the caption sends the reader, only RK4's error was in the plot: Euler's (3,900%) and leapfrog's (1,300%) were above its top. | The axis goes to 10² instead of 10. |
+| In the first state Euler's end point was cut by the frame. | The view is 2.4 wide instead of 2.3. |
+
+**Error recomputed** (the task asks for three settings; I did twelve, with my own program): 60 steps, 8 orbits: 0.7109, 1.762 × 10⁻⁵, 2.958 × 10⁻⁵ (printed 71%, 1.8 × 10⁻⁵, 3.0 × 10⁻⁵); 12 steps: Euler gone after 2.8 orbits, 8.67%, 1.34%; 200 steps, 30 orbits: 0.703, 1.60 × 10⁻⁷, 2.43 × 10⁻⁷; 100 steps, e = 0.5, 30 orbits: 8.96 × 10⁻⁴, 1.08%. The others agree too. RK4's energy falls on every single step of a circular orbit, as the caption says.
+
+**Lesson**: "RK4 visibly spirals inward while leapfrog stays on a closed ring" at 12 steps, "clearly better at 200 steps", "raise the eccentricity and all three suffer": all happen.
+
+## fourier-harmonics (math, `fourier`)
+
+**States looked at**: 9 at 1280 px, 5 at 390 px: 1, 2, 3, 7 and 15 harmonics; pulses of 0.05, 0.25, 0.5 and 1 s.
+
+**Wrong, and changed** (`src/widgets/math/fourier-harmonics.tsx`): the axis name "|spectrum| ÷ its value at 0 Hz" left the frame by 2 px at both widths. That plot is 206 px high instead of 190, and the name fits.
+
+**Recomputed**: the peaks 1.273, 1.200, 1.188, 1.181 and 1.179 for 1, 2, 3, 7 and 15 terms, so the overshoot settles at 9% of the jump, as the lesson says; stems 1.273, 0.424, 0.255; nulls at 20, 4, 2 and 1 Hz. As printed.
+
+## pendulum-linearization (math, `nonlinear-linearization`)
+
+**States looked at**: 11 at 1280 px, 5 at 390 px, dragged with a finger there: starts at 0.2, 0.7, 2.5, 3.0, −3.2 and 4.4 rad, one over the top, damping 0, 0.15 and 1, both equilibria.
+
+**Wrong, and changed** (`src/widgets/math/pendulum-linearization.tsx`):
+
+| What the reader saw | Change |
+|---|---|
+| Without damping, half of the linear model's dashed curve was solid, like the real pendulum's: its second lap filled the gaps of the first. | The closed loop is drawn once. |
+| The label "start (…)" lay over the dot in the top left corner, and the dot could not be picked up through it. | The label is under the dot's layer and moves to the other corner while the dot is there. The dotted line at −π no longer runs through it. |
+
+−c/2 = −0.075 was already printed with three decimals when I came to it.
+
+**Error of the linear model recomputed** (the task asks for three settings): start 0.7, c = 0.15: 0.057 rad (printed 0.06); 2.5, 0.15: 2.257 (2.26); 2.5, 0: 4.800 (4.80); 2.5, 1: 1.354 (1.35); 0.2, 0.15: 0.0013 (0.00). Eigenvalues −0.075 ± 0.997j, and 0.928 and −1.078 upright. As printed.
+
+**Lesson**: the four things it asks the reader to do happen as written. **Left**: from a start beyond ±π the pendulum falls over the other side and settles at ±2π, outside the picture; only the plot against time shows it.
+
+## noise-averaging (math, `probability-noise`)
+
+**States looked at**: 14 at 1280 px, 3 at 390 px: N = 1, 4, 10, 25, 100, 159, 160 and 200; σ = 0.3, 1.5 and 3; new noise three times; the hover box.
+
+**Wrong, and changed** (`src/widgets/math/noise-averaging.tsx`):
+
+| What the reader saw | Change |
+|---|---|
+| "true value" was printed among the dots and could not be read; "average" lay among them too, and vanished from N = 160 up. | Both are in a legend over the plot, with the two kinds of dots, which had no names ("in the average", "not used"). |
+| The band ±σ/√N, which the caption and the lesson tell the reader to watch, could hardly be seen under the dots. | It is drawn over them, with an edge. |
+| Inside the window the hover box listed the same reading twice. | Once. |
+| The average is a blue line, and its number was orange like the dots. | The number is black. |
+
+**Recomputed**: σ/√N = 0.300, 0.150, 0.119, 0.106 and 0.600. As printed. The simulated scatter lies within its own chance error of 1/√N. **Lesson**: the average settles, the band closes in, and "New noise" sends the average elsewhere, as it says.
+
+## Two items from the last-look reports, and the missing test
+
+- `taylor-approximation.tsx`: the exact value is now read out in the orange of its curve, and the approximation in black (it was the other way round, with the approximation in the exact curve's color).
+- `oscillator-resonance`: the envelope has its test. The two formulas are now a small exported function, `freeDecay`, which the figure calls; nothing it draws has changed. The test checks at five dampings that the motion never leaves the envelope and that it touches it. The old formula fails it.
+
+## Dark theme
+
+All nineteen figures, each in its first state and in the states where it draws something different: about ninety states, wide, always beside the light picture of the same state. The rocket, the eigenvector figure and noise-averaging were seen on a phone in the dark as well. One fault, in the rocket, and one word.
+
+**rocket-anatomy: black parts turned light.** The interstage, the legs, the skirt around the engines and the other carbon parts are drawn a step darker than the painted tanks. The step was made by mixing in 20% of the ink, and at night the ink is off-white: the black interstage became the lightest thing on the rocket (54, 55, 53 between tanks of 22, 23, 23). In `src/widgets/preflight/rocket-anatomy.tsx`:
+
+- Old, for each of the five face tones: `color-mix(in srgb, var(--anatomy-top) 80%, var(--anatomy-hi))`
+- New: `light-dark(color-mix(in srgb, var(--anatomy-top) 80%, var(--anatomy-hi)), color-mix(in srgb, var(--anatomy-top) 40%, black))`, written once as `carbon(tone)`
+
+The interstage is now 6, 6, 6 at night, black between two dark gray tanks, with its bright outline. The light picture has not changed by a single pixel (two states compared). Like the other figures that use `light-dark()`, it needs a browser from the middle of 2024 or later.
+
+**discrete-rocket: "yellow" was true in the dark only.** The caption says "Pieces drawn in yellow are moving forward". At night they are yellow; on paper the same series color is a brownish ochre. "Pieces drawn in amber" fits both; lagrange-points and link-budget-calculator already call a color of nearly the same shade amber. One lesson speaks of these pieces too, in a file that is not mine: `content/01-mechanics/02-vectors-kinematics.md`, line 279, "this is why some of the pieces turn yellow late in the burn" → "this is why some of the pieces turn amber late in the burn".
+
+**Right as they are (17):**
+
+- projectile-coast: velocity orange, v_x blue and v_y green, as the caption says; the path, the ground and the dashed real sea level can all be read
+- free-body-rocket: thrust, weight and drag keep three colors, in the arrows and in the bars below
+- gravity-well-energy: orange level and blue well, as the caption says; the Earth's band is faint and has its name
+- oscillator-resonance: the motion and its envelope, the resonance curve and the dashed one it is compared with
+- isothermal-adiabatic: the two curves and the two shaded areas under them
+- taylor-approximation: red gap and green band, as the caption says
+- euler-phasor: orange arrow, blue and green shadows; the two curves are pale and can be seen
+- matrix-transform-grid: orange and blue arrows, as the caption says; the turned-over square still changes color
+- eigenvector-finder: both arrows turn green on an eigenvector, as the caption says
+- ode-first-order-response: the curve, the dashed line of its first slope and the steady state
+- ode-root-locations: the "grows" half is a dark red, and the labels clear the lines on both halves
+- frequency-and-step-response: the ±2% band is faint and has its name
+- state-phase-portrait: the field of arrows, the path and the names of the eigenvector lines
+- integrator-orbit-drift: three methods in three colors, the central body gray, the dashed true orbit on top of RK4's
+- fourier-harmonics: the dashed target and the sum
+- pendulum-linearization: filled and open equilibrium points, and the dashed linear model
+- noise-averaging: the four kinds of mark in the legend, and the band around the true value
+
+Not reached: nothing.

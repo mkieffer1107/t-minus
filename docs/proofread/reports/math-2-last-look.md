@@ -1,13 +1,6 @@
 # math-2: the last look
 
-## Where I stopped
-
-Paused on 21 December 2026 at 18:10, as asked.
-
-- **Read to the end, fixed and checked:** numerical-integration, lab-code-integrators, laplace-transform, fourier, nonlinear-linearization, probability-noise, and both glossaries.
-- **Not read:** optimization (`content/02-math/14-optimization.md`), from its first section on: no page, no drawing, no problem, no phone page. I haven't edited it or its drawings.
-- **Next:** read `<pages>/optimization/page-01.png` to `page-10.png` with its two larger pictures (`01-optimization-lagrange-tangent.png`, `02-optimization-zigzag.png`), then the phone pages, then `bun scripts/content.ts sample optimization --n 1`. Two formulas there are already known to run off the phone and want `\begin{aligned}` with one statement per line: `14-optimization.md` line 186 (λ, then u₁ and u₂) and, in the solution of `thruster-split`, line 211.
-- **Not yet seen as a page:** the formulas I put on two or three lines (listed under "Formulas that ran off the page"). They were measured and pass the check, but the page pictures are older than the edits. Photograph the six lessons again and glance at them.
+Finished on 21 December 2026: all seven lessons and both glossaries are read, fixed and checked.
 
 Read as finished pages (desktop, then phone), every step and number worked again, then one variant of every problem. Batch: numerical-integration, lab-code-integrators, laplace-transform, fourier, nonlinear-linearization, probability-noise, optimization; glossary-math-a.yaml, glossary-math-b.yaml.
 
@@ -73,6 +66,23 @@ Changed:
 
 Left: on the phone a few plain-text numbers part from their units at a line end (50 m, 106 kPa, 100 kg). That depends on the width of the screen.
 
+## optimization
+
+Read: all ten pages, both drawings, one variant of every problem worked out first. Recomputed: the best tank (h = 2r, its second derivative, 2/r from both components and again from A = 6πr²), the example (2, −1, −3; eigenvalues 3 and 1), the thrusters (λ = 2, cost 5 and 5.202), the sign of λ for an active inequality, the limits 1/λ and 2/λ, the best fixed step and ρ, 99/101, the step counts 14, 31, 87 and 346; every plotted point of both drawings (tangent at (1, 2), ∇f twice ∇g as λ = 2 says, ellipses 1 : √10, each step 9/11 of the last).
+
+Changed:
+
+- Opening. "In each there's a quantity we want to make small, some design variables we're free to choose, and some conditions the design has to meet" → "and usually some conditions". One of the three examples, the line fit, has none, and the recap says "usually" too.
+- "Minimum, maximum or saddle". In the mountain pass "the ground rises ahead of you and behind you and falls away to either side" → "rises on either side of you and falls away ahead and behind". It was the wrong way around for anyone who goes through the pass.
+- Gradient descent. "Each iteration then reduces the error by the factor ρ" → "multiplies the error by ρ", the verb used for the same thing a few lines above. With ρ = 0.98 and "each step removes only 2% of the error" right after it, "reduces by" had to be read twice.
+- `condition-steps`, prompt. "Gradient descent with the best fixed step reduces the error by ρ per iteration. How many iterations does it take to reduce the error by a factor of 1,000?" used "reduce by" in two opposite senses in two sentences. Now "With the best fixed step, each iteration of gradient descent multiplies the error by ρ. How many …", as its solution says. Answer unchanged.
+- Note on the landing problem. The propellant problem "is, in its natural form, convex in every respect except one" → "is, in its natural form, almost a convex problem. The main thing that spoils it is the engine." The convex-landing lesson has a second trouble, the changing mass in T/m, which it cures with z = ln m, so "every respect except one" was not true.
+- Drawing `optimization-lagrange-tangent.svg`. In the labels ∇f and ∇g the letter was printed on top of the ∇. Now a small gap inside each; looked at with `svg-shot.ts`.
+
+Phone: all sixteen pages and both drawings looked at in the new pictures. Nothing is cut off or too small. The site sets the thrusters' formula (λ, then u₁ and u₂) on two lines by itself and shrinks the chain for ρ a little; I split nothing by hand.
+
+Its six glossary entries (cost-function, constraint, gradient, lagrange-multiplier, gradient-descent, convex-function) are in `glossary-math-2.yaml`, which belongs to math-1. Read: they are right and agree with the lesson. Nothing to change.
+
 ## glossaries
 
 Read: both, every entry.
@@ -96,14 +106,44 @@ Displayed formulas wider than their column on the phone, where the hidden part w
 - nonlinear-linearization: the linearized skydiver, the Jacobians, the characteristic equation, the solution of `bistable`.
 - probability-noise: the root-sum-square, the variances of a sum and a difference, the two least-squares conditions.
 
-Left, because each is a single formula and scrolls sideways: numerical-integration 393, 404, 446; fourier 36, 42, 89 and the problems `power-fraction` and `alias`; laplace-transform `pole-oscillation-frequency`.
-
 The problems named here were sampled three times each and passed `arith.ts`.
 
+**Seen since, as they come out on the page.** I set the split formulas of the six lessons with KaTeX and the site's own styles, at desktop width, and looked at them. All the numbers and signs are right and the sentences around them still fit. One fault: where two rows both hold tall fractions, the denominator of one stood on the numerator of the next (in `rk4-one-step`, "6" directly on "−37.75"). A gap of 8 to 12 points now parts those rows, nothing else changed:
+
+- numerical-integration: the solution of `rk4-one-step`.
+- laplace-transform: the three rows of 1/(s² + 2s + 5), and two formulas in the solution of `step-response-overdamped`.
+- fourier: the two coefficient integrals, the transform of the pulse, the scaling rule.
+- nonlinear-linearization: the Jacobians, the characteristic equation.
+
+After it `bun run check --lesson` gives 0 errors and 0 warnings for all four, and the two problems pass `arith.ts` again.
+
+**On a phone.** There are phone pictures of optimization only. For the other six lessons I repeated in a page of my own what `Tex.tsx` does, at the phone's column width (358 px), with one variant of every problem. No displayed formula scrolls sideways anymore: the widest are set at 0.8 of full size. That includes the ones I had left on one line in numerical-integration, fourier and laplace-transform.
+
 ## Not mine
+
+**`src/app/content/formula.ts`**: an arrow with only a thin space around it (`\;\Rightarrow\;`) doesn't start a new line, so on a phone four formulas break in the wrong place. In modulation the reader gets "= 6.915 ⇒ 10 log₁₀(6.915)" and under it "= 8.40 dB", which reads as if E_b/N₀ were 8.40 dB. The others are in feedback (τẏ + y = …), frequency-domain (ω⁴ − 17.64ω² − 81 = 0) and falcon9-case-study (R = …). In `cut`, old text:
+
+```ts
+    if (GAPS.has(t)) {
+      statements.push(now);
+      now = [{ rel: "", tex: "" }];
+```
+
+new text:
+
+```ts
+    if (GAPS.has(t) || ARROWS.has(t)) {
+      statements.push(now);
+      if (ARROWS.has(t)) statements.push([{ rel: "", tex: t }]); // opens the line of the next statement: see join
+      now = [{ rel: "", tex: "" }];
+```
+
+Tried on a copy: every way of setting every displayed formula in the lessons still typesets without an error, and these four come out as one statement to a line, the arrow in front.
 
 The doubled words I had noted in electric-propulsion, angular-velocity-kinematics, link-budget and lab-gps-solver ("ratio ratio", "equation equation", "method method") have been fixed by their own readers in the meantime. Still open:
 
 - `src/widgets/math/integrator-orbit-drift.tsx`: at the default settings Euler's spiral runs through both grey notes in the corners of the orbit view ("dashed: true orbit · ring: true final position" and "dots: where each method ends up"). Move them out of the drawing or give them a halo.
 - `src/widgets/math/noise-averaging.tsx`: the label "true value" lies among the dots at the right-hand end and can hardly be read. Same cure.
-- `src/widgets/math/pendulum-linearization.tsx` (small): −c/2 = −0.075 is shown as −0.07.
+- `src/widgets/math/pendulum-linearization.tsx` (small): −c/2 = −0.075 is shown as −0.07. Line 49: `${fx(-c / 2)} ±` → `${fx(-c / 2, 3)} ±`.
+
+To decide: the course spells a flat round thing "disc" in thirteen lesson and glossary files (among them `14-optimization.md` line 34) and "disk" in six (turbopumps-feed, beams-bending, pressure-vessels, radiation-space, digital-control, convex-landing). American spelling usually has "disk". I left mine as it is, since one lesson alone doesn't settle it.

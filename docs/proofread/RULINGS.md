@@ -74,3 +74,13 @@ A comma marks the thousands from 1,000 up, in prose, in formulas (`6{,}371`) and
 - "figure", never "widget"; "setpoint"; "codeword"; "the test rocket".
 - "around", not British "round", for motion or position about something ("the other way around", "goes around the Earth"). "All year round", "a round number", "round to three figures" and "round off" are fine.
 - "anymore" where it means "any longer" ("isn't constant anymore"); "any more" for a quantity ("can't take on any more momentum").
+- "disk", never "disc". "gotten" for the participle ("had gotten slower"); "got" for the past ("we got 45 m").
+- "readout" is one word. "Read out" as a verb is two.
+
+## On the page
+
+- Formulas are written on one line, as on paper, and the page breaks a wide one for a narrow screen. Don't split one by hand; put `\quad` or `\Rightarrow` between two statements on a line, so that it knows where to break.
+- No no-break spaces in the text: the page adds them where they're needed (a number and its unit, `≈ 5`, `(` and a formula, X-band, RS-25).
+- In a drawing, `solid` is ink and turns white in the dark theme. Use `black` for what is black in both (soot, black paint, the inside of a crack) and `shade` for shadow. No `light-dark()` in a drawing: older phones paint it black.
+- A subscript that is a word, or short for one, is upright: `T_{\min}`, `V_{\text{in}}`, `p_{\text{inj}}`. Two-letter labels of the trade stay italic: `I_{sp}`, `t_{go}`, `x_{cg}`.
+- A line of code has at most 80 characters, 72 inside a box. A long comment goes on a line of its own, above.
