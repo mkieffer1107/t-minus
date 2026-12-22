@@ -3,7 +3,7 @@
   <defs>
     <marker id="ah-sp-ecl-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
   </defs>
-  <rect x="260" y="120" width="380" height="140" class="tone2"/>
+  <rect x="260" y="120" width="380" height="140" class="shade"/>
   <line x1="260" y1="120" x2="640" y2="120" class="thin dash"/>
   <line x1="260" y1="260" x2="640" y2="260" class="thin dash"/>
   <circle cx="260" cy="190" r="112" class="ink dash"/>

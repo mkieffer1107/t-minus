@@ -15,10 +15,12 @@ export const G = 40;
 export const LED_FILL: Record<LedColor, string> = {
   red: C.bad,
   orange: C.accent,
-  yellow: C.warn,
+  // the theme's own yellow is a brown on paper
+  yellow: `color-mix(in oklab, ${C.warn} 35%, gold)`,
   green: C.good,
   blue: C.accent2,
-  white: C.fg,
+  // a cool white, the same on both pages: plain white cannot be seen on paper, and the color of the text is black there
+  white: `color-mix(in oklab, ${C.accent2} 25%, white)`,
 };
 
 export function partTransform(p: PartSpec): string {

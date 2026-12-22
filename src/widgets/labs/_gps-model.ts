@@ -155,11 +155,20 @@ export interface Engine {
   jacobian(sats: readonly Vec3[], p: readonly number[]): number[][];
   /** Residuals, Jacobian and Gauss–Newton update at p. */
   step(sats: readonly Vec3[], rho: readonly number[], p: readonly number[]): StepResult;
-  /** (HᵀH)⁻¹ — the cofactor matrix behind the DOPs. */
+  /** (HᵀH + RIDGE·I)⁻¹ — the cofactor matrix behind the DOPs. */
   cofactor(H: readonly (readonly number[])[]): number[][];
   /** `n` fixes, each from `iters` Gauss–Newton steps starting at `start`, with fresh N(0, σ²) noise (σ in km) on `rhoClean`. */
   monteCarlo(sats: readonly Vec3[], rhoClean: readonly number[], start: readonly number[], sigmaKm: number, n: number, seed: number, iters?: number): number[][];
 }
+
+/**
+ * Added to the diagonal of HᵀH before it is inverted for the DOPs. It changes a DOP that means something by less than
+ * one part in 10,000. With satellites all at one elevation HᵀH has no inverse, and what comes out is down to rounding;
+ * with this the DOPs that are lost (height, clock) come out enormous and the ones that are not (horizontal) come out right.
+ */
+export const RIDGE = 1e-10;
+/** A GDOP this large means the sky cannot give a fix. */
+export const NO_FIX_DOP = 1000;
 
 export function gnStep(sats: readonly Vec3[], rho: readonly number[], p: readonly number[], jac = analyticJacobian): StepResult {
   const H = jac(sats, p);
@@ -173,7 +182,7 @@ export const analyticEngine: Engine = {
   kind: "analytic",
   jacobian: analyticJacobian,
   step: (sats, rho, p) => gnStep(sats, rho, p),
-  cofactor: (H) => invert(normalMatrix(H)),
+  cofactor: (H) => invert(normalMatrix(H).map((r, i) => r.map((v, j) => (i === j ? v + RIDGE : v)))),
   monteCarlo(sats, rhoClean, start, sigmaKm, n, seed, iters = 2) {
     const z = gaussians(seed, n * sats.length);
     const out: number[][] = [];
@@ -303,32 +312,60 @@ export function makeProblem(sky: readonly SkySat[], sigmaKm: number, seed: numbe
 
 /**
  * Best point for circles of radius rᵢ about centres tᵢ in the plane: minimise
- * Σ(‖tᵢ − x‖ − rᵢ)² by Gauss–Newton from the centroid. Returns the point and
- * the RMS radial miss (how far the circles are from meeting there).
+ * Σ(‖tᵢ − x‖ − rᵢ)² by damped Gauss–Newton (Levenberg–Marquardt). The sum can have
+ * more than one dip, so the search starts from the centroid and from every dip met on a
+ * walk around the smallest circle, and keeps the lowest. Transmitters on one line fit two
+ * mirror-image points equally well; then the one nearer the origin is kept. Returns the
+ * point and the RMS radial miss (how far the circles are from meeting there).
  */
 export function flatFit(tx: readonly (readonly [number, number])[], r: readonly number[]): { x: number; y: number; rms: number } {
-  let x = tx.reduce((s, t) => s + t[0], 0) / tx.length;
-  let y = tx.reduce((s, t) => s + t[1], 0) / tx.length;
-  // Start a little off the centroid: at the exact centroid of a symmetric layout the Jacobian is degenerate.
-  x += 1.3;
-  y += 0.7;
-  for (let it = 0; it < 30; it++) {
-    const H: number[][] = [];
-    const res: number[] = [];
-    tx.forEach((t, i) => {
-      const d = Math.hypot(x - t[0], y - t[1]) || 1e-9;
-      H.push([(x - t[0]) / d, (y - t[1]) / d]);
-      res.push(r[i]! - d);
-    });
-    const dp = solve(normalMatrix(H), atv(H, res));
-    if (!dp.every(Number.isFinite)) break;
-    // Damp huge steps so a wild bias cannot throw the point to infinity.
-    const len = Math.hypot(dp[0]!, dp[1]!);
-    const k = len > 50 ? 50 / len : 1;
-    x += k * dp[0]!;
-    y += k * dp[1]!;
-    if (len < 1e-9) break;
-  }
-  const rms = Math.sqrt(tx.reduce((s, t, i) => s + (Math.hypot(x - t[0], y - t[1]) - r[i]!) ** 2, 0) / tx.length);
-  return { x, y, rms };
+  const sum = (x: number, y: number) => tx.reduce((s, t, i) => s + (Math.hypot(x - t[0], y - t[1]) - r[i]!) ** 2, 0);
+  const descend = (x0: number, y0: number) => {
+    let x = x0;
+    let y = y0;
+    let s = sum(x, y);
+    let damp = 1e-3;
+    for (let it = 0; it < 80 && damp < 1e6; it++) {
+      const H: number[][] = [];
+      const res: number[] = [];
+      tx.forEach((t, i) => {
+        const d = Math.hypot(x - t[0], y - t[1]) || 1e-9;
+        H.push([(x - t[0]) / d, (y - t[1]) / d]);
+        res.push(r[i]! - d);
+      });
+      const N = normalMatrix(H);
+      N[0]![0]! += damp;
+      N[1]![1]! += damp;
+      const dp = solve(N, atv(H, res));
+      if (!dp.every(Number.isFinite)) break;
+      const next = sum(x + dp[0]!, y + dp[1]!);
+      // Take the step only if the circles meet better there; otherwise try a shorter one.
+      if (next <= s) {
+        x += dp[0]!;
+        y += dp[1]!;
+        s = next;
+        damp = Math.max(1e-12, damp / 10);
+      } else damp *= 10;
+      if (Math.hypot(dp[0]!, dp[1]!) < 1e-9) break;
+    }
+    return { x, y, s };
+  };
+
+  // A little off the centroid: at the exact centroid of a symmetric layout the Jacobian is degenerate.
+  let best = descend(tx.reduce((s, t) => s + t[0], 0) / tx.length + 1.3, tx.reduce((s, t) => s + t[1], 0) / tx.length + 0.7);
+  const small = r.indexOf(Math.min(...r));
+  const STEPS = 96;
+  const ring = Array.from({ length: STEPS }, (_, k) => {
+    const a = (k / STEPS) * 2 * Math.PI;
+    const x = tx[small]![0] + Math.max(10, r[small]!) * Math.cos(a);
+    const y = tx[small]![1] + Math.max(10, r[small]!) * Math.sin(a);
+    return { x, y, s: sum(x, y) };
+  });
+  ring.forEach((q, k) => {
+    if (q.s > ring[(k + 1) % STEPS]!.s || q.s > ring[(k + STEPS - 1) % STEPS]!.s) return;
+    const c = descend(q.x, q.y);
+    const tie = Math.abs(c.s - best.s) < 1e-6;
+    if (tie ? Math.hypot(c.x, c.y) < Math.hypot(best.x, best.y) - 1e-3 : c.s < best.s) best = c;
+  });
+  return { x: best.x, y: best.y, rms: Math.sqrt(best.s / tx.length) };
 }

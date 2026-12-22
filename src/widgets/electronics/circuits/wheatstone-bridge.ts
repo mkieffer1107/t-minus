@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "A Wheatstone bridge",
   description:
-    "Two dividers from the same 5 V. RT is a Pt1000 temperature sensor: 1000 Ω at 0 °C, here 1100 Ω (about 26 °C). Vab = Va − Vb is the difference between the two midpoints. Adjust R3 until the bridge balances (Vab ≈ 0). Then click RT and type a value one ohm higher (1.101k, about a quarter of a degree) and watch Vab move off zero by about a millivolt.",
+    "Two dividers from the same 5 V. RT is a Pt1000 temperature sensor: 1,000 Ω at 0 °C, here 1,100 Ω (about 26 °C). Vab = Va − Vb is the difference between the two midpoints. Adjust R3 until the bridge balances (Vab ≈ 0). Then click RT and type a value one ohm higher (1.101k, about a quarter of a degree) and watch Vab move off zero by about a millivolt.",
   width: 12,
   height: 7,
   components: [

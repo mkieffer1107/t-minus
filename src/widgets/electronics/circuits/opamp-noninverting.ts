@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "Non-inverting amplifier",
   description:
-    "The op-amp adjusts its output until its two inputs are equal, so Vout = Vin · (1 + Rf/Rg), a gain of 11 here. Change Rf and Rg and compare the amplitudes. Push the gain or the input up and the output clips flat at the ±12 V rails.",
+    "The op-amp adjusts its output until its two inputs are equal, so Vout = Vin · (1 + Rf/Rg), a gain of 11 at first. Change Rf and Rg and compare the amplitudes. Push the gain or the input up and the output clips flat at the ±12 V rails.",
   width: 12,
   height: 10,
   timeScale: 0.004,

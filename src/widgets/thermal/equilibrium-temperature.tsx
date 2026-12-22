@@ -72,7 +72,7 @@ export default function EquilibriumTemperature({
     >
       <Plot
         height={280}
-        x={{ label: "Distance from the Sun (AU)", log: true, domain: [0.3, 10], format: (v) => String(+v.toPrecision(2)) }}
+        x={{ label: "Distance from the Sun (AU)", log: true, domain: [0.3, 10], format: (v) => String(+v.toPrecision(3)) }}
         y={{ label: "Equilibrium temperature (K)", domain: [0, Math.max(1000, Math.ceil(curve[0]![1] / 200) * 200)] }}
         series={[{ points: curve, color: 1 }]}
         bands={[{ y0: 273, y1: 323, color: 3, label: "electronics-friendly", labelAt: bandLabelAt }]}

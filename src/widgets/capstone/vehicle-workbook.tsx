@@ -123,7 +123,7 @@ export default function VehicleWorkbook({ payload: payload0 = DEFAULT_DESIGN.pay
     ),
     control: (
       <>
-        <Slider label={<>Gimbal limit <M>{"\\delta_{max}"}</M></>} value={d.gimbal} onChange={set("gimbal")} min={2} max={10} step={0.5} unit="°" format={(v) => v.toFixed(1)} />
+        <Slider label={<>Gimbal limit <M>{"\\delta_{\\max}"}</M></>} value={d.gimbal} onChange={set("gimbal")} min={2} max={10} step={0.5} unit="°" format={(v) => v.toFixed(1)} />
         <Slider label="Diameter" value={d.diam} onChange={set("diam")} min={1.5} max={12} step={0.05} unit="m" format={(v) => v.toFixed(2)} />
       </>
     ),

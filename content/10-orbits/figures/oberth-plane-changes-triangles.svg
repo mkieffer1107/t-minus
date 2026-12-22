@@ -10,7 +10,7 @@
   <line x1="60" y1="200" x2="227.8" y2="138.9" class="faint dash"/>
   <line x1="250" y1="200" x2="205.5" y2="77.9" class="ink c1" marker-end="url(#pc-ah1)"/>
   <path d="M106.0,200.0 L106.0,198.4 L105.9,196.8 L105.7,195.2 L105.6,193.6 L105.3,192.0 L105.0,190.4 L104.6,188.9 L104.2,187.3 L103.7,185.8 L103.2,184.3 L102.7,182.8 L102.0,181.3 L101.3,179.8 L100.6,178.4 L99.8,177.0 L99.0,175.6 L98.1,174.3 L97.2,173.0 L96.2,171.7 L95.2,170.4" class="thin"/>
-  <text x="114" y="188" class="sym">Δi</text>
+  <text x="114" y="193" class="sym">Δi</text>
   <text x="155.0" y="220" text-anchor="middle" class="sym">v, before</text>
   <text x="123" y="133" text-anchor="end" class="sym">v, after</text>
   <text x="240" y="143" class="sym t1">Δv = 2v sin(Δi/2)</text>

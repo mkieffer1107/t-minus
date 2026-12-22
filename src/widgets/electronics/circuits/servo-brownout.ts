@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "A servo browns out the supply",
   description:
-    "B1 and RINT are a 6 V pack with its internal and wiring resistance. RB stands for the electronics (about 60 mA); RS is a servo's motor, switched on by Q1 in 2 ms bursts, 50 times a second. Watch the supply dip on every burst. Suppose the electronics reset below 4.5 V: connect the bulk capacitor C1 with S1 and see the dips shrink, then try a smaller C1, or a larger RINT (an old pack, thin wires).",
+    "B1 and RINT are a 6 V pack with its internal and wiring resistance. RB stands for the electronics (about 60 mA); RS is a servo's motor, switched on by Q1 in 2 ms bursts, 50 times a second. Watch the supply dip on every burst. Suppose the electronics reset below 4.5 V: connect the bulk capacitor C1 with S1. It is empty, so for a moment it pulls the supply down to zero; once it has charged, the dips shrink. Then try a smaller C1, or a larger RINT (an old pack, thin wires).",
   width: 19,
   height: 12,
   timeScale: 0.04,
@@ -47,7 +47,7 @@ const circuit: CircuitSpec = {
   goals: [
     {
       key: "brownout-avoided",
-      label: "Keep the lowest supply voltage above 4.5 V",
+      label: "With the capacitor connected, keep the lowest supply voltage above 4.5 V",
       test: (s) => s.closed("S1") && s.probe("vmin") >= 4.5,
       hold: 1,
     },

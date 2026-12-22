@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Button, C, ControlRow, Figure, Label, M, MU_SUN, Plot, Readout, Segmented, Slider, Svg, Toggle, arcPath, formatNumber, pathFrom, useLab, usePlayback } from "../lib";
 import {
   A_E, A_M, DAY, MARS_SOI, N_E, N_M, closestApproach, departureState, marsHohmann, phaseOnDay, windowScan,
@@ -38,6 +38,10 @@ const rot = (p: readonly [number, number], a: number): [number, number] => [
   p[0] * Math.sin(a) + p[1] * Math.cos(a),
 ];
 const deg360 = (rad: number) => ((((rad * DEG) % 360) + 360) % 360);
+/** Lettering that a line may run through: its outline in the page's color cuts the line first. */
+const OVER_LINES: CSSProperties = { paintOrder: "stroke", stroke: C.surface, strokeWidth: 4, strokeLinejoin: "round" };
+/** Height of a planet's name: outside its orbit, and clear of the lines of text at the top and bottom. */
+const nameY = (y: number) => Math.min(H - 46, Math.max(34, y <= CY ? y - 10 : y + 13));
 
 export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, arrive = 577000 }: {
   /** Initial departure day (0–1200). */
@@ -60,9 +64,12 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
   const phi = phaseOnDay(PHI0, day);
   const ca = useMemo(() => closestApproach(vinf * 1000, phi, TAU_MAX_DAYS * DAY), [vinf, phi]);
   const hit = ca.dist <= arriveM;
-  /** Still closing in when the search horizon ends: there is no real "closest approach" to report. */
-  const atEdge = !hit && ca.tau >= (TAU_MAX_DAYS - 1) * DAY;
-  const flightDays = Math.min(TAU_MAX_DAYS, ca.tau / DAY + 90);
+  /**
+   * The nearest point is an end of the search: the launch itself (Mars only falls behind from there) or the last
+   * day (still closing in). Either way there is no real "closest approach" to report.
+   */
+  const atEdge = !hit && (ca.tau < DAY || ca.tau >= (TAU_MAX_DAYS - 1) * DAY);
+  const flightDays = atEdge ? TAU_MAX_DAYS : Math.min(TAU_MAX_DAYS, ca.tau / DAY + 90);
   const pb = usePlayback({ duration: flightDays, speed: warp });
   const tau = pb.t; // days flown
   const launched = pb.t > 0 || pb.playing;
@@ -129,16 +136,19 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
   const caMars = [A_M * Math.cos(caMarsAng), A_M * Math.sin(caMarsAng)] as const;
   const caShip = rot(propagate(MU_SUN, departureState(vinf * 1000), ca.tau).r, lamE0);
   const marsLeadDeg = deg360(phi);
+  const lead = marsLeadDeg / DEG;
+  const midLead = lamE0 + lead / 2; // where φ is written: beyond the middle of its arc, farther out when it stands beside it
+  const phiR = 62 + 14 * Math.abs(Math.cos(midLead));
   const caKm = ca.dist / 1000;
 
   const fmtMkm = (km: number) => (km >= 1e6 ? `${formatNumber(km / 1e6, ".2f")} million km` : `${formatNumber(km, "int")} km`);
   const status = arrived
     ? { text: `✓ Arrived: passed ${fmtMkm(caKm)} from Mars after ${Math.round(ca.tau / DAY)} days`, color: C.good }
-    : launched && !hit && tau * DAY >= ca.tau
+    : launched && !hit && tau * DAY >= (atEdge ? (TAU_MAX_DAYS - 1) * DAY : ca.tau)
       ? {
           text: atEdge
-            ? `Missed: no pass near Mars within ${TAU_MAX_DAYS} days. Adjust the day or v∞ and try again.`
-            : `Missed: closest pass ${fmtMkm(caKm)} from Mars on day ${Math.round(ca.tau / DAY)} of the transfer. Adjust the day or v∞ and try again.`,
+            ? `Missed: no pass near Mars within ${TAU_MAX_DAYS} days. Adjust the day or v∞.`
+            : `Missed by ${fmtMkm(caKm)} on day ${Math.round(ca.tau / DAY)} of the transfer. Adjust the day or v∞.`,
           color: C.warn,
         }
       : launched
@@ -154,7 +164,7 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
           only matters inside each planet's sphere of influence). You leave Earth along its direction of motion with the{" "}
           <M>{"v_\\infty"}</M> you choose. Slide the departure day to change how far Mars leads Earth, then launch. Reaching Mars means
           passing within {fmtMkm(arriveM / 1000)} of it{Math.abs(arriveM - MARS_SOI) < 2e6 ? " (its sphere of influence)" : ""}.
-          {scan && " The strip below shows, for every departure day, how close this v∞ gets you to Mars; green bands are within 2 million km, and the line marked “you” is your chosen day."}
+          {scan && " The strip under the orbits shows, for every departure day, how close this v∞ gets you to Mars; green bands are within 2 million km, and the line marked “you” is your chosen day."}
         </>
       }
       readouts={
@@ -222,7 +232,6 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
           <circle key={i} cx={x} cy={y} r={r} fill={C.faint} opacity={o} />
         ))}
         {/* the Sun: a flat disc, as everything in the figures is */}
-        <circle cx={CX} cy={CY} r={6} fill="var(--warn)" />
         <circle cx={CX} cy={CY} r={6} fill={C.warn} />
         <circle cx={CX} cy={CY} r={A_E * K} fill="none" stroke={C.s2} strokeWidth={1.2} opacity={0.6} />
         <circle cx={CX} cy={CY} r={A_M * K} fill="none" stroke={C.s6} strokeWidth={1.2} opacity={0.6} />
@@ -236,10 +245,12 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
           <g>
             <line x1={CX} y1={CY} x2={X(earth[0])} y2={Y(earth[1])} stroke={C.grid} />
             <line x1={CX} y1={CY} x2={X(mars[0])} y2={Y(mars[1])} stroke={C.grid} />
-            <path d={arcPath(CX, CY, 46, lamE0, lamE0 + ((phi % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI))} fill="none" stroke={C.muted} strokeWidth={1.2} />
-            <Label x={CX + 62 * Math.cos(lamE0 + (((phi % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / 2)} y={CY - 62 * Math.sin(lamE0 + (((phi % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / 2)} size={11} color={C.muted} mono>
-              {`φ ${formatNumber(marsLeadDeg, ".0f")}°`}
-            </Label>
+            <path d={arcPath(CX, CY, 46, lamE0, lamE0 + lead)} fill="none" stroke={C.muted} strokeWidth={1.2} />
+            <g style={OVER_LINES}>
+              <Label x={CX + phiR * Math.cos(midLead)} y={CY - phiR * Math.sin(midLead)} size={11} color={C.muted} mono>
+                {`φ ${formatNumber(marsLeadDeg, ".0f")}°`}
+              </Label>
+            </g>
           </g>
         )}
         {/* where Mars will be at closest approach */}
@@ -247,25 +258,34 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
           <g opacity={0.8}>
             <circle cx={X(caMars[0])} cy={Y(caMars[1])} r={5} fill="none" stroke={C.s6} strokeWidth={1.2} strokeDasharray="2 2" />
             <circle cx={X(caShip[0])} cy={Y(caShip[1])} r={2.5} fill={C.accent} opacity={0.7} />
-            <Label x={X(caMars[0]) + (caMars[0] >= 0 ? 12 : -12)} y={Y(caMars[1]) + 14} anchor={caMars[0] >= 0 ? "start" : "end"} size={10} color={C.faint}>
-              Mars at closest approach
-            </Label>
+            {/* While Mars itself goes by, its own name stands here. */}
+            {Math.hypot(mars[0] - caMars[0], mars[1] - caMars[1]) * K > 32 && (
+              <g style={OVER_LINES}>
+                <Label x={X(caMars[0]) + (caMars[0] >= 0 ? 12 : -12)} y={nameY(Y(caMars[1]))} anchor={caMars[0] >= 0 ? "start" : "end"} size={10} color={C.faint}>
+                  closest approach
+                </Label>
+              </g>
+            )}
           </g>
         )}
         {/* planets and spacecraft */}
+        <g style={OVER_LINES}>
+          <Label x={X(earth[0]) + (earth[0] >= 0 ? 10 : -10)} y={nameY(Y(earth[1]))} anchor={earth[0] >= 0 ? "start" : "end"} size={11} color={C.s2}>Earth</Label>
+          <Label x={X(mars[0]) + (mars[0] >= 0 ? 10 : -10)} y={nameY(Y(mars[1]))} anchor={mars[0] >= 0 ? "start" : "end"} size={11} color={C.s6}>Mars</Label>
+        </g>
         <circle cx={X(earth[0])} cy={Y(earth[1])} r={5.5} fill={C.s2} />
-        <Label x={X(earth[0]) + (earth[0] >= 0 ? 10 : -10)} y={Y(earth[1]) - 10} anchor={earth[0] >= 0 ? "start" : "end"} size={11} color={C.s2}>Earth</Label>
         <circle cx={X(mars[0])} cy={Y(mars[1])} r={4.5} fill={C.s6} />
         {arrived && <circle cx={X(mars[0])} cy={Y(mars[1])} r={10} fill="none" stroke={C.good} strokeWidth={1.5} />}
-        <Label x={X(mars[0]) + (mars[0] >= 0 ? 10 : -10)} y={Y(mars[1]) - 10} anchor={mars[0] >= 0 ? "start" : "end"} size={11} color={C.s6}>Mars</Label>
         {launched && <circle cx={X(ship[0])} cy={Y(ship[1])} r={4} fill={C.accent} />}
         {/* HUD */}
-        <Label x={12} y={16} anchor="start" size={12} color={status.color}>{status.text}</Label>
-        <Label x={12} y={H - 30} anchor="start" size={11} color={C.faint}>Ideal Hohmann, for comparison:</Label>
-        <Label x={12} y={H - 14} anchor="start" size={11} mono color={C.faint}>
-          {`v∞ ${formatNumber(HOH.vinfDep / 1000, ".2f")} km/s · ${Math.round(HOH.tof / DAY)} days · φ ${formatNumber(HOH.phase * DEG, ".1f")}° · arrival v∞ ${formatNumber(HOH.vinfArr / 1000, ".2f")} km/s`}
-        </Label>
-        <Label x={W - 12} y={16} anchor="end" size={11} mono color={C.faint}>{`day ${formatNumber(Math.round(day + (launched ? tau : 0)), "int")}`}</Label>
+        <g style={OVER_LINES}>
+          <Label x={12} y={16} anchor="start" size={12} color={status.color}>{status.text}</Label>
+          <Label x={12} y={H - 30} anchor="start" size={11} color={C.faint}>Ideal Hohmann, for comparison:</Label>
+          <Label x={12} y={H - 14} anchor="start" size={11} mono color={C.faint}>
+            {`v∞ ${formatNumber(HOH.vinfDep / 1000, ".2f")} km/s · ${Math.round(HOH.tof / DAY)} days · φ ${formatNumber(HOH.phase * DEG, ".1f")}° · arrival v∞ ${formatNumber(HOH.vinfArr / 1000, ".2f")} km/s`}
+          </Label>
+          <Label x={W - 12} y={16} anchor="end" size={11} mono color={C.faint}>{`day ${formatNumber(Math.round(day + (launched ? tau : 0)), "int")}`}</Label>
+        </g>
       </Svg>
       {scan && (
         <Plot
@@ -274,7 +294,7 @@ export default function OrbitMissionPlanner({ day: day0 = 0, vinf: vinf0 = 2, ar
           y={{ label: "Miss (million km)", log: true, domain: [0.05, 400] }}
           series={[{ points: days.map((d, i) => [d, Math.max(0.05, scan[i]! / 1e9)] as [number, number]), color: C.accent }]}
           lines={[
-            { y: arriveM / 1e9, label: "arrival", color: C.good, dashed: true },
+            { y: arriveM / 1e9, label: "arrival", labelAt: "start", color: C.good, dashed: true },
             { x: day, label: "you", color: C.muted },
           ]}
           bands={bands}

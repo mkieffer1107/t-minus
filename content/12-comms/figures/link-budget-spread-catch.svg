@@ -26,7 +26,7 @@
 
   <text x="514" y="30">sphere of area 4πd²</text>
   <text x="514" y="212">flux density S = P<tspan dy="3" font-size="9">t</tspan><tspan dy="-3">G</tspan><tspan dy="3" font-size="9">t</tspan><tspan dy="-3"> / 4πd²</tspan></text>
-  <text x="550" y="112" class="t1">dish of area A<tspan dy="3" font-size="9">e</tspan></text>
-  <text x="550" y="130">catches P<tspan dy="3" font-size="9">r</tspan><tspan dy="-3"> = S A</tspan><tspan dy="3" font-size="9">e</tspan></text>
+  <text x="550" y="112" class="t1">patch of area A<tspan dy="3" font-size="9">e</tspan></text>
+  <text x="550" y="130">dish catches P<tspan dy="3" font-size="9">r</tspan><tspan dy="-3"> = S A</tspan><tspan dy="3" font-size="9">e</tspan></text>
   <text x="290" y="232" text-anchor="middle" class="quiet">not to scale</text>
 </svg>

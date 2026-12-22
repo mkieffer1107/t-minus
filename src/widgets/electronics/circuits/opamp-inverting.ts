@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "Inverting amplifier",
   description:
-    "The + input is grounded, so feedback holds the − input at 0 V too: a virtual ground. All of Rin's current must then flow on through Rf, which gives Vout = −(Rf/Rin)·Vin: the output is upside down. Change Rf and Rin and watch the gain and the inverted phase on the scope.",
+    "The + input is grounded, so feedback holds the −\u00a0input at 0 V too: a virtual ground. All of Rin's current must then flow on through Rf, which gives Vout = −Vin · Rf/Rin: the output is upside down. Change Rf and Rin and watch the gain and the inverted phase on the scope. All this holds as long as the output stays within its ±12 V rails.",
   width: 12,
   height: 9,
   timeScale: 0.004,

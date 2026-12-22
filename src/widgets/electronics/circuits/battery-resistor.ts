@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "A battery and a resistor",
   description:
-    "Change the battery voltage and the resistance and watch the dots: their speed shows the current. Hover over a part to read its voltage, current and power. Ohm's law: I = V / R.",
+    "Change the battery voltage and the resistance and watch the dots: their speed shows the current. Hover over a part, or tap it, to read its voltage, current and power. Ohm's law: I = V / R.",
   width: 8,
   height: 6,
   components: [

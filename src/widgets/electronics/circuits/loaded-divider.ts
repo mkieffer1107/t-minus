@@ -4,22 +4,23 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "A loaded divider",
   description:
-    "Close the switch to connect the load RL. Vout drops, because the divider behaves like a 4.5 V source with R1 ∥ R2 = 5 kΩ in series. Make RL large (≫ 5 kΩ) and the sag disappears; make it small and Vout collapses.",
-  width: 9,
+    "Close the switch to connect the load RL. Vout drops, because the divider behaves like a 4.5 V source with R1 and R2 in parallel, 5 kΩ, in series. Make RL large (much more than 5 kΩ) and the sag disappears; make it small and Vout collapses.",
+  width: 10,
   height: 7,
   components: [
     { id: "B1", type: "battery", x: 1, y: 5, rot: 270, value: 9 },
     { id: "R1", type: "resistor", x: 4, y: 1, rot: 90, value: 10e3 },
     { id: "R2", type: "resistor", x: 4, y: 3, rot: 90, value: 10e3 },
-    { id: "S1", type: "switch", x: 4, y: 3, closed: false },
-    { id: "RL", type: "resistor", x: 6, y: 3, rot: 90, value: 10e3 },
+    { id: "S1", type: "switch", x: 5, y: 3, closed: false },
+    { id: "RL", type: "resistor", x: 7, y: 3, rot: 90, value: 10e3 },
     { id: "GND", type: "ground", x: 1, y: 5 },
   ],
   wires: [
     [1, 3, 1, 1],
     [1, 1, 4, 1],
     [4, 5, 1, 5],
-    [6, 5, 4, 5],
+    [4, 3, 5, 3],
+    [7, 5, 4, 5],
   ],
   probes: [
     { id: "vout", label: "Vout", at: [4, 3], tag: "nw" },

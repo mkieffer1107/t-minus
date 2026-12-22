@@ -4,6 +4,25 @@ import { Figure, M, Plot, Readout, Segmented, Slider, clamp, sample } from "../l
 type Mode = "free" | "driven";
 
 /**
+ * Free decay from rest at a displacement of 1 (t in undamped periods), and the envelope e^(−ζωt)/√(1 − ζ²) it rings
+ * inside while ζ < 1. Exported for its test.
+ */
+export function freeDecay(zeta: number): { x: (t: number) => number; env: (t: number) => number } {
+  const wd = zeta < 1 ? Math.sqrt(1 - zeta * zeta) : 0;
+  const w = 2 * Math.PI; // ωn = 2π per period
+  const x = (t: number) => {
+    if (zeta < 1) return Math.exp(-zeta * w * t) * (Math.cos(wd * w * t) + ((zeta / wd) * Math.sin(wd * w * t)));
+    const s = Math.sqrt(zeta * zeta - 1);
+    const s1 = w * (-zeta + s);
+    const s2 = w * (-zeta - s);
+    if (s < 1e-6) return (1 + w * t) * Math.exp(-w * t);
+    return (s1 * Math.exp(s2 * t) - s2 * Math.exp(s1 * t)) / (s1 - s2);
+  };
+  // Released from rest, the motion is e^(−ζωt)·cos(ω_d t − φ)/√(1 − ζ²): that factor is what makes the envelope touch it.
+  return { x, env: (t) => Math.exp(-zeta * w * t) / wd };
+}
+
+/**
  * A damped spring-mass system, two ways. Free: release it and watch the decay
  * (envelope e^{-ζωt}). Driven: sweep the forcing frequency and read off the
  * steady-state amplitude, in units of the static deflection F₀/k.
@@ -25,19 +44,9 @@ export default function OscillatorResonance({ zeta: zeta0 = 0.1 }: { zeta?: numb
   // Free decay in units of the undamped period (t in periods, x in units of x0).
   const wd = zeta < 1 ? Math.sqrt(1 - zeta * zeta) : 0;
   const free = useMemo(() => {
-    const w = 2 * Math.PI; // ωn = 2π per period
-    const f = (t: number) => {
-      if (zeta < 1) return Math.exp(-zeta * w * t) * (Math.cos(wd * w * t) + ((zeta / wd) * Math.sin(wd * w * t)));
-      const s = Math.sqrt(zeta * zeta - 1);
-      const s1 = w * (-zeta + s);
-      const s2 = w * (-zeta - s);
-      if (s < 1e-6) return (1 + w * t) * Math.exp(-w * t);
-      return (s1 * Math.exp(s2 * t) - s2 * Math.exp(s1 * t)) / (s1 - s2);
-    };
-    // Released from rest, the motion is e^(−ζωt)·cos(ω_d t − φ)/√(1 − ζ²): that factor is what makes the envelope touch it.
-    const env = (t: number) => Math.exp(-zeta * w * t) / wd;
-    return { x: sample(f, 0, 8, 600), env: zeta < 1 ? sample(env, 0, 8, 200) : [], envN: zeta < 1 ? sample((t) => -env(t), 0, 8, 200) : [] };
-  }, [zeta, wd]);
+    const { x, env } = freeDecay(zeta);
+    return { x: sample(x, 0, 8, 600), env: zeta < 1 ? sample(env, 0, 8, 200) : [], envN: zeta < 1 ? sample((t) => -env(t), 0, 8, 200) : [] };
+  }, [zeta]);
   // Cycles of the ringing (each 2π/ωd long) for the envelope to drop to 10%: each one keeps e^(−2πζ/√(1−ζ²)) of the amplitude.
   const cycles10 = zeta < 1 ? (Math.log(10) * wd) / (2 * Math.PI * zeta) : Infinity;
 

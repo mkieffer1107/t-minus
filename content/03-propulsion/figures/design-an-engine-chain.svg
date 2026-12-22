@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290">
-  <title>The design chain as four boxes connected left to right. 1, the gas: you choose the mixture ratio O/F, and it gives the chamber temperature, the molar mass, gamma and c-star. 2, the nozzle: you choose the expansion ratio, and with gamma it gives the ratio of exit pressure to chamber pressure and the thrust coefficient, in vacuum and at the ambient pressure. 3, performance and size: you choose the thrust and the chamber pressure, and with c-star and the thrust coefficient it gives the specific impulse, the throat area, the mass flow and the exit area. 4, the check: is the exit pressure at least 0.4 times the ambient pressure, and does the exit fit? If not, change the expansion ratio or the chamber pressure and go around again.</title>
+  <title>The design chain as four boxes connected left to right. 1, the gas: you choose the mixture ratio O/F, and it gives the chamber temperature, the molar mass, gamma and c-star. 2, the nozzle: you choose the expansion ratio and the chamber pressure, and with gamma they give the ratio of exit pressure to chamber pressure and the thrust coefficient, in vacuum and at the ambient pressure. 3, performance and size: the requirement comes in, which is the thrust, and with c-star, the thrust coefficient and the chamber pressure it gives the specific impulse, the throat area, the mass flow and the exit area. 4, the check: is the exit pressure at least 0.4 times the ambient pressure, and does the exit fit? If not, go back to the nozzle, change the expansion ratio or the chamber pressure, and go around again.</title>
   <defs>
     <marker id="ah-chain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
   </defs>
@@ -13,15 +13,15 @@
   <rect x="182" y="50" width="150" height="180" rx="8" class="tone1 ink"/>
   <text x="192" y="72" class="strong">2 · the nozzle</text>
   <text x="192" y="98" class="quiet">you choose</text>
-  <text x="192" y="116" class="t1">ε</text>
+  <text x="192" y="116" class="t1">ε, p<tspan dy="3" font-size="9">c</tspan></text>
   <text x="192" y="144" class="quiet">it gives</text>
   <text x="192" y="162">p<tspan dy="3" font-size="9">e</tspan><tspan dy="-3"> </tspan> / p<tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> </tspan>,  C<tspan dy="3" font-size="9">F,vac</tspan><tspan dy="-3"> </tspan></text>
   <text x="192" y="180">C<tspan dy="3" font-size="9">F</tspan><tspan dy="-3"> </tspan> = C<tspan dy="3" font-size="9">F,vac</tspan><tspan dy="-3"> </tspan></text>
-  <text x="192" y="198">      − ε p<tspan dy="3" font-size="9">a</tspan><tspan dy="-3"> </tspan> / p<tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> </tspan></text>
+  <text x="207" y="198">− ε p<tspan dy="3" font-size="9">a</tspan><tspan dy="-3"> </tspan> / p<tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> </tspan></text>
   <rect x="349" y="50" width="150" height="180" rx="8" class="tone1 ink"/>
   <text x="359" y="72" class="strong">3 · performance, size</text>
-  <text x="359" y="98" class="quiet">you choose</text>
-  <text x="359" y="116" class="t1">F, p<tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> </tspan></text>
+  <text x="359" y="98" class="quiet">the requirement</text>
+  <text x="359" y="116" class="t1">F</text>
   <text x="359" y="144" class="quiet">it gives</text>
   <text x="359" y="162">I<tspan dy="3" font-size="9">sp</tspan><tspan dy="-3"> </tspan> = c* C<tspan dy="3" font-size="9">F</tspan><tspan dy="-3"> </tspan> / g₀</text>
   <text x="359" y="180">A<tspan dy="3" font-size="9">t</tspan><tspan dy="-3"> </tspan> = F / (C<tspan dy="3" font-size="9">F</tspan><tspan dy="-3"> </tspan> p<tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> </tspan>)</text>

@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, clamp, integrate, pathFrom, useSvgDrag, labelSize } from "../lib";
+import { overLines } from "./_matha-shared";
 import { arrowheadsAlong, classify2, eig2, eigText, fx } from "./_mathb-util";
 
 /**
@@ -90,6 +91,33 @@ export default function StatePhasePortrait({ k: k0 = 2, c: c0 = 0.6, x0 = 1.5, v
   // Real eigenvectors of this A are [1, λ]: straight-line trajectories through the origin.
   const eigLines = eig.complex ? [] : eig.re1 === eig.re2 ? [eig.re1] : [eig.re1, eig.re2];
   const lamColor = (lam: number) => (lam < -1e-9 ? C.good : lam > 1e-9 ? C.bad : C.warn);
+  // Name each one near where it leaves the box on the right, on the upper side of its line; the second of two that
+  // slope the same way goes below, since they can lie close together.
+  const eigNames = eigLines.map((lam, i) => {
+    const xe = (Math.abs(lam) * XR <= VR ? XR : VR / Math.abs(lam)) * 0.78;
+    const dx = BOX.w / (2 * XR);
+    const dy = (-lam * BOX.h) / (2 * VR);
+    const len = Math.hypot(dx, dy);
+    // Unit normal of the line in pixel space, pointing up the screen (or down it), and far enough along it to clear the letters.
+    const side = i === 1 && eig.det > 1e-9 ? -1 : 1;
+    const nx = (side * dy) / len;
+    const ny = (-side * dx) / len;
+    const off = Math.max(15, 30 * Math.abs(nx) + 6 * Math.abs(ny) + 4);
+    return {
+      lam,
+      x: clamp(sx(xe) + nx * off, BOX.x + 40, BOX.x + BOX.w - 40),
+      y: clamp(sy(xe * lam) + ny * off, BOX.y + 10, BOX.y + BOX.h - 10),
+    };
+  });
+  // x(0) is written in the top left corner, or in the other one while the dot itself is there.
+  const icAtRight = ic[0] < -0.9 && ic[1] > 2.9;
+  // The arrows of the field leave room for the names written on it (half-widths as on a phone, where letters are larger).
+  const names = [
+    { x: icAtRight ? BOX.x + BOX.w - 92 : BOX.x + 92, y: BOX.y + 14, half: 82 },
+    ...eigNames.map((n) => ({ x: n.x, y: n.y, half: 33 })),
+  ];
+  const covered = (a: { x: number; y: number; ux: number; uy: number }) =>
+    names.some((n) => Math.abs(a.x - n.x) < n.half + 8 * Math.abs(a.ux) && Math.abs(a.y - n.y) < 8 + 8 * Math.abs(a.uy));
 
   const active = (Object.keys(PRESETS) as Preset[]).find((p) => Math.abs(PRESETS[p].k - k) < 1e-9 && Math.abs(PRESETS[p].c - c) < 1e-9) ?? "custom";
 
@@ -157,7 +185,7 @@ export default function StatePhasePortrait({ k: k0 = 2, c: c0 = 0.6, x0 = 1.5, v
 
         <g clipPath={`url(#${clipId})`}>
           {/* direction field */}
-          {field.map((a, i) => {
+          {field.filter((a) => !covered(a)).map((a, i) => {
             const L = 8;
             const x1 = a.x - a.ux * L;
             const y1 = a.y - a.uy * L;
@@ -195,29 +223,19 @@ export default function StatePhasePortrait({ k: k0 = 2, c: c0 = 0.6, x0 = 1.5, v
           ))}
         </g>
 
-        {eigLines.map((lam, i) => {
-          // Label each eigenvector near where it leaves the box on the right, offset to the upper side of the line.
-          const xe = (Math.abs(lam) * XR <= VR ? XR : VR / Math.abs(lam)) * 0.78;
-          const dx = BOX.w / (2 * XR);
-          const dy = (-lam * BOX.h) / (2 * VR);
-          const len = Math.hypot(dx, dy);
-          // unit normal of the line in pixel space, chosen to point up the screen
-          const nx = dy / len;
-          const ny = -dx / len;
-          const lx = clamp(sx(xe) + nx * 15, BOX.x + 40, BOX.x + BOX.w - 40);
-          const ly = clamp(sy(xe * lam) + ny * 15, BOX.y + 10, BOX.y + BOX.h - 10);
-          return (
-            <Label key={`el${i}`} x={lx} y={ly} size={11} color={lamColor(lam)} bold>
-              {`λ = ${fx(lam)}`}
+        <g style={overLines()}>
+          {eigNames.map((n, i) => (
+            <Label key={`el${i}`} x={n.x} y={n.y} size={11} color={lamColor(n.lam)} bold>
+              {`λ = ${fx(n.lam)}`}
             </Label>
-          );
-        })}
+          ))}
+          <Label x={icAtRight ? BOX.x + BOX.w - 10 : BOX.x + 10} y={BOX.y + 14} size={11} anchor={icAtRight ? "end" : "start"} color={C.fg} mono>
+            {`x(0) = (${fx(ic[0])}, ${fx(ic[1])})`}
+          </Label>
+        </g>
 
         {/* equilibrium and the draggable initial state */}
         <circle cx={sx(0)} cy={sy(0)} r={3.5} fill={C.fg} />
-        <Label x={BOX.x + 10} y={BOX.y + 14} size={11} anchor="start" color={C.fg} mono>
-          {`x(0) = (${fx(ic[0])}, ${fx(ic[1])})`}
-        </Label>
         <rect x={BOX.x} y={BOX.y} width={BOX.w} height={BOX.h} fill="transparent" style={{ cursor: "crosshair" }} onPointerDown={drag} />
         <circle cx={sx(ic[0])} cy={sy(ic[1])} r={8} fill={C.accent} stroke={C.surface} strokeWidth={2.5} style={{ cursor: "grab" }} onPointerDown={drag} />
       </Svg>

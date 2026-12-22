@@ -70,7 +70,7 @@ export default function SuicideBurnLander({ vehicle = "falcon" }: { vehicle?: Wh
           The stage falls at {L.v0} m/s until ignition, then burns at a constant throttle (drag after ignition is ignored; mass
           loss is not). Slide the ignition altitude until it stops exactly at the ground; the dashed curve is that ideal burn.
           Then lower the throttle: the ideal altitude rises and the burn costs more propellant. The Falcon 9 stage
-          (here {FALCON.mIgn / 1000} t at ignition) cannot hover even at minimum throttle (<M>{`F_{min}/W = ${twMinLand.toFixed(2)}`}</M> at its {(FALCON.mDry / 1000).toFixed(1)} t dry mass),
+          (here {FALCON.mIgn / 1000} t at ignition) cannot hover even at minimum throttle (<M>{`F_{\\min}/W = ${twMinLand.toFixed(2)}`}</M> at its {(FALCON.mDry / 1000).toFixed(1)} t dry mass),
           so stopping high is fatal; the test rocket (here {HOPPER.mIgn.toLocaleString("en-US")} kg at ignition, {HOPPER.mIgn - HOPPER.mDry} kg of propellant left)
           can hover, so stopping high wastes propellant, and stopping too high runs its tanks dry before it gets down.
         </>

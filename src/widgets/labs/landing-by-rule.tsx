@@ -56,12 +56,12 @@ export default function LandingByRule({ deplete: deplete0 = false }: { deplete?:
 
   const outcome =
     run.outcome === "soft"
-      ? { text: `Landed, ${formatNumber(run.vTouch, ".1f")} m/s`, tone: "good" as const }
+      ? { text: `Landed, ${formatNumber(run.vTouch, ".1f")}\u00a0m/s`, tone: "good" as const }
       : run.outcome === "stopped-high"
-        ? { text: `Stopped ${formatNumber(run.zStop, "int")} m up, fell: ${formatNumber(run.vTouch, "int")} m/s`, tone: "bad" as const }
+        ? { text: `Stopped ${formatNumber(run.zStop, "int")}\u00a0m up, fell: ${formatNumber(run.vTouch, run.vTouch < 10 ? ".1f" : "int")}\u00a0m/s`, tone: "bad" as const }
         : run.outcome === "dry"
-          ? { text: `Ran dry, hit at ${formatNumber(run.vTouch, "int")} m/s`, tone: "bad" as const }
-          : { text: `Hit at ${formatNumber(run.vTouch, "int")} m/s`, tone: "bad" as const };
+          ? { text: `Ran dry, hit at ${formatNumber(run.vTouch, run.vTouch < 10 ? ".1f" : "int")}\u00a0m/s`, tone: "bad" as const }
+          : { text: `Hit at ${formatNumber(run.vTouch, run.vTouch < 10 ? ".1f" : "int")}\u00a0m/s`, tone: "bad" as const };
 
   // the altitude curve starts in the top left corner: a line that early carries its label at the bottom
   const early = Number.isFinite(run.tIgn) && hIgn > 2000;
@@ -80,7 +80,7 @@ export default function LandingByRule({ deplete: deplete0 = false }: { deplete?:
       }
       readouts={
         <>
-          <Readout label={<>Formula <M>{"h_{ign}"}</M></>} value={formula ?? "cannot stop"} unit={formula ? "m" : undefined} sig={4} tone="accent" />
+          <Readout label={<>Formula <M>{"h_{\\text{ign}}"}</M></>} value={formula ?? "cannot stop"} unit={formula ? "m" : undefined} sig={4} tone="accent" />
           <Readout
             label="Corrected (with depletion)"
             value={!deplete ? "switch depletion on" : !corrected ? "cannot stop" : soft || solved ? corrected : "land it to see"}
@@ -94,7 +94,7 @@ export default function LandingByRule({ deplete: deplete0 = false }: { deplete?:
       }
       controls={
         <>
-          <Slider label={<>Ignition altitude <M>{"h_{ign}"}</M></>} value={hIgn} onChange={(v) => setHIgn(Math.round(v))} min={300} max={START_1D.z} step={1} unit="m" format={(v) => formatNumber(v, "int")} />
+          <Slider label={<>Ignition altitude <M>{"h_{\\text{ign}}"}</M></>} value={hIgn} onChange={(v) => setHIgn(Math.round(v))} min={300} max={START_1D.z} step={1} unit="m" format={(v) => formatNumber(v, "int")} />
           <div className="w-play" style={{ flexWrap: "wrap" }}>
             {[-10, -1, 1, 10].map((d) => (
               <Button key={d} variant="ghost" onClick={() => nudge(d)}>

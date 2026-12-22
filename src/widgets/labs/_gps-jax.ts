@@ -19,7 +19,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { loadJax, useJax, type Jax } from "../lib/jax";
-import { analyticEngine, type Engine, type StepResult, type Vec3 } from "./_gps-model";
+import { analyticEngine, RIDGE, type Engine, type StepResult, type Vec3 } from "./_gps-model";
 
 type Arr = InstanceType<Jax["numpy"]["Array"]>;
 
@@ -102,7 +102,8 @@ export function makeJaxEngine(jax: Jax): JaxEngine {
     cofactor(H) {
       try {
         const A = np.array(H as number[][], F64);
-        return np.linalg.inv(np.matmul(A.ref.transpose(), A)).js() as number[][];
+        const N = np.matmul(A.ref.transpose(), A).add(np.eye(H[0]!.length, undefined, F64).mul(RIDGE));
+        return np.linalg.inv(N).js() as number[][];
       } catch (e) {
         return fail(e, () => analyticEngine.cofactor(H));
       }

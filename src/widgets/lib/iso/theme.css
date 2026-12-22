@@ -44,6 +44,7 @@
 :root[data-theme="night"] .iso {
   --anatomy-face: #1b1c1c;
   --anatomy-top: #1e1f1f;
+  --anatomy-paper: #1b1c1c; /* a face without shading: between the shades and the lit top, as on paper */
   --anatomy-shade-0: #0e0f0f;
   --anatomy-shade-1: #121313;
   --anatomy-shade-2: #161717;

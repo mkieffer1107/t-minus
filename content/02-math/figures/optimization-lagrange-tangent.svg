@@ -16,8 +16,8 @@
   <text x="374.2" y="243" class="sym t2">u<tspan dy="3" font-size="10">1</tspan><tspan dy="-3"> + 2u</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3"> = 5</tspan></text>
   <line x1="182" y1="176" x2="219.2" y2="101.6" class="ink c1" marker-end="url(#optimization-lagrange-tangent-ah1)"/>
   <line x1="189" y1="179.5" x2="207.6" y2="142.3" class="ink c2" marker-end="url(#optimization-lagrange-tangent-ah2)"/>
-  <text x="203" y="106" text-anchor="end" class="sym t1">∇f</text>
-  <text x="206" y="170" class="sym t2">∇g</text>
+  <text x="203" y="106" text-anchor="end" class="sym t1">∇<tspan dx="3">f</tspan></text>
+  <text x="206" y="170" class="sym t2">∇<tspan dx="2">g</tspan></text>
   <circle cx="182" cy="176" r="4" class="solid"/>
   <text x="176" y="196" text-anchor="end">(1, 2)</text>
   <text x="245.8" y="341.5" class="quiet">cost contours</text>

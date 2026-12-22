@@ -36,6 +36,9 @@ export default function FrequencyAndStepResponse({ zeta: zeta0 = 0.2, ratio: rat
   }, [zeta]);
 
   const wd = dampedFrequency(zeta, 1);
+  // The overshoot shrinks to nothing smoothly as ζ nears 1: more figures for a small one, and no name for a peak too low to see.
+  const overshootText = mp === 0 ? "none" : mp >= 1 ? mp.toFixed(1) : mp >= 0.01 ? mp.toFixed(2) : "under 0.01";
+  const stepPeak = specs.peak && wd > 0 && mp > 0.1 ? specs.peak : null;
 
   return (
     <Figure
@@ -53,7 +56,7 @@ export default function FrequencyAndStepResponse({ zeta: zeta0 = 0.2, ratio: rat
           <Readout label={<>Gain at this <M>{"\\Omega"}</M></>} value={g} sig={3} tone="accent" />
           <Readout label="Phase lag" value={phase} unit="°" sig={3} />
           <Readout label="Resonant peak" value={peak ? peak.gain.toFixed(2) : "none"} tone={peak ? "warn" : "good"} />
-          <Readout label="Step overshoot" value={mp.toFixed(1)} unit="%" tone={mp > 20 ? "warn" : "default"} />
+          <Readout label="Step overshoot" value={overshootText} unit={mp > 0 ? "%" : undefined} tone={mp > 20 ? "warn" : "default"} />
           <Readout label={<>Settling time (2%), in <M>{"1/\\omega_n"}</M></>} value={specs.settle.toFixed(1)} />
         </>
       }
@@ -93,7 +96,10 @@ export default function FrequencyAndStepResponse({ zeta: zeta0 = 0.2, ratio: rat
             series={[{ points: step, color: 1, width: 2.5 }]}
             bands={[{ y0: 0.98, y1: 1.02, color: C.good }]}
             lines={[{ y: 1, color: C.faint, dashed: true }]}
-            markers={specs.peak && wd > 0 ? [{ x: specs.peak.t, y: specs.peak.x, label: `peak ${(specs.peak.x).toFixed(2)}`, color: C.warn }] : []}
+            markers={stepPeak ? [{ x: stepPeak.t, y: stepPeak.x, label: `peak ${stepPeak.x.toFixed(mp < 1 ? 3 : 2)}`, color: C.warn }] : []}
+            overlay={({ sy, plot }) => (
+              <text x={plot.x + plot.w - 6} y={sy(0.98) + 13} textAnchor="end" className="w-plot-note" fill={C.good}>±2%</text>
+            )}
             hover={false}
           />
         </div>

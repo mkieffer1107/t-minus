@@ -1,6 +1,6 @@
 import { useMemo, useState, type PointerEvent } from "react";
 import { Button, ControlRow, Figure, M, PlayControls, Readout, Segmented, Slider, useCanvas, usePlayback } from "../lib";
-import { contour } from "./_orbits3-shared";
+import { contour, type Seg } from "./_orbits3-shared";
 
 /**
  * Circular restricted three-body problem in the frame rotating with the primaries.
@@ -11,7 +11,7 @@ import { contour } from "./_orbits3-shared";
  *   ẍ =  2ẏ − ∂U/∂x,   ÿ = −2ẋ − ∂U/∂y              (Coriolis + effective-potential force)
  *
  * The background shades U; contours mark the levels of L1, L2 and L3. A test particle released
- * at rest can never enter the region where U is higher than its own starting value (darkened).
+ * at rest can never enter the region where U is higher than its own starting value (faded).
  */
 
 const SPAN = 1.6; // plot from −SPAN to +SPAN in x and y
@@ -43,6 +43,36 @@ function bisect(f: (x: number) => number, lo: number, hi: number): number {
     }
   }
   return 0.5 * (lo + hi);
+}
+
+/** A contour's segments joined end to end: a dash must run along the line, not start anew in every cell of the grid. */
+function joined(segs: Seg[]): [number, number][][] {
+  const id = (x: number, y: number) => `${x.toFixed(6)} ${y.toFixed(6)}`;
+  const meet = new Map<string, number[]>(); // the segments that end at a point, two at most
+  segs.forEach(([x1, y1, x2, y2], k) => {
+    for (const p of [id(x1, y1), id(x2, y2)]) meet.set(p, [...(meet.get(p) ?? []), k]);
+  });
+  const used = new Set<number>();
+  const lines: [number, number][][] = [];
+  segs.forEach(([x1, y1, x2, y2], first) => {
+    if (used.has(first)) return;
+    used.add(first);
+    const line: [number, number][] = [[x1, y1], [x2, y2]];
+    // to one end of the line, then to the other
+    for (let way = 0; way < 2; way++) {
+      for (;;) {
+        const [x, y] = line[line.length - 1]!;
+        const k = meet.get(id(x, y))!.find((m) => !used.has(m));
+        if (k === undefined) break;
+        used.add(k);
+        const [a, b, c, d] = segs[k]!;
+        line.push(id(a, b) === id(x, y) ? [c, d] : [a, b]);
+      }
+      line.reverse();
+    }
+    lines.push(line);
+  });
+  return lines;
 }
 
 /**
@@ -195,7 +225,7 @@ export default function LagrangePoints({ system: sys0 = "em" }: { system?: strin
 
   const segs = useMemo(() => {
     const f = (i: number, j: number) => grid[j * NG + i]!;
-    return [levels[0]!, levels[1]!, E].map((lv) => contour(f, NG, NG, lv));
+    return [levels[0]!, levels[1]!, E].map((lv) => joined(contour(f, NG, NG, lv)));
   }, [grid, levels, E]);
   const throughL3 = useMemo(() => crescent(lp.L[2]![0], levels[2]!, mu), [lp, levels, mu]);
 
@@ -221,7 +251,7 @@ export default function LagrangePoints({ system: sys0 = "em" }: { system?: strin
       const Y = (y: number) => ((SPAN - y) / (2 * SPAN)) * H;
       ctx.fillStyle = colors.surface;
       ctx.fillRect(0, 0, W, H);
-      // potential shading (lighter = higher U) and the particle's forbidden region, one pixel per
+      // potential shading (stronger blue = higher U) and the particle's forbidden region, one pixel per
       // grid cell on an offscreen canvas, cached until μ, the release point or the theme changes
       const key = `${mu}|${E}|${colors.accent2}|${colors.bg}`;
       if (bg.key !== key || !bg.canvas) {
@@ -260,9 +290,8 @@ export default function LagrangePoints({ system: sys0 = "em" }: { system?: strin
         ctx.lineWidth = w;
         ctx.setLineDash(dash);
         ctx.beginPath();
-        for (const [x1, y1, x2, y2] of segs[k]!) {
-          ctx.moveTo(gx(x1), gy(y1));
-          ctx.lineTo(gx(x2), gy(y2));
+        for (const line of segs[k]!) {
+          line.forEach(([i, j], q) => (q ? ctx.lineTo(gx(i), gy(j)) : ctx.moveTo(gx(i), gy(j))));
         }
         ctx.stroke();
         ctx.setLineDash([]);
@@ -347,9 +376,10 @@ export default function LagrangePoints({ system: sys0 = "em" }: { system?: strin
       title="The effective potential in the rotating frame"
       caption={
         <>
-          Deeper shading is higher effective potential: hills at L4 and L5, wells at the two bodies. Colored contours pass through L1
-          (orange), L2 (amber) and L3 (green). Click anywhere to release a particle at rest; it can never enter the faded region
-          above its own starting level (dashed). Release one near L4 for Earth–Moon, then for Pluto–Charon, or raise μ past 0.0385.
+          The stronger the blue, the higher the effective potential: hills at L4 and L5, wells at the two bodies. Colored contours
+          pass through L1 (orange), L2 (amber) and L3 (green). Click anywhere to release a particle at rest; it can never enter the
+          faded region above its own starting level (dashed). Release one near L4 for Earth–Moon, then for Pluto–Charon, or raise μ
+          past 0.0385.
         </>
       }
       readouts={

@@ -16,15 +16,16 @@
   <circle cx="322.8" cy="218.0" r="12" class="tone2 ink"/>
   <circle cx="494.8" cy="218.0" r="6" class="tone1 ink"/>
   <text x="322.8" y="248.0" text-anchor="middle" class="sym">M</text>
+  <rect x="488.4" y="234.6" width="12.8" height="9" class="paper"/>
   <text x="494.8" y="242.0" text-anchor="middle" class="sym">m</text>
   <circle cx="444.8" cy="218.0" r="4" class="f1"/>
-  <text x="444.8" y="208.0" text-anchor="middle" class="strong t1">L1</text>
+  <text x="444.8" y="204" text-anchor="middle" class="strong t1">L1</text>
   <circle cx="556.7" cy="218.0" r="4" class="f1"/>
-  <text x="556.7" y="208.0" text-anchor="middle" class="strong t1">L2</text>
+  <text x="565" y="222" class="strong t1">L2</text>
   <circle cx="160.8" cy="218.0" r="4" class="f1"/>
   <text x="153" y="222" text-anchor="end" class="strong t1">L3</text>
   <circle cx="408.8" cy="69.0" r="4" class="f1"/>
-  <text x="408.8" y="59.0" text-anchor="middle" class="strong t1">L4</text>
+  <text x="401.5" y="66" text-anchor="end" class="strong t1">L4</text>
   <circle cx="408.8" cy="367.0" r="4" class="f1"/>
-  <text x="408.8" y="389.0" text-anchor="middle" class="strong t1">L5</text>
+  <text x="401.5" y="378.4" text-anchor="end" class="strong t1">L5</text>
 </svg>

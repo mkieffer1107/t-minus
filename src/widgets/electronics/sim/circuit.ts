@@ -318,6 +318,8 @@ export class Simulation {
       const seen = new Array<boolean>(this.nodeCount).fill(false);
       const stack = [0];
       seen[0] = true;
+      // A supply rail stands at its voltage above ground, wired to it or not.
+      for (const p of this.parts) if (p.spec.type === "rail") for (const n of p.nodes) if (!seen[n]) (seen[n] = true), stack.push(n);
       while (stack.length) {
         const u = stack.pop()!;
         for (const v of adj[u]!) if (!seen[v]) (seen[v] = true), stack.push(v);
@@ -339,6 +341,16 @@ export class Simulation {
 
   get time(): number {
     return this.engine.time;
+  }
+
+  /** The longest period among the periodic sources (s), or 0 when there is none. */
+  get period(): number {
+    let longest = 0;
+    for (const { spec: p } of this.parts) {
+      const f = p.type === "sine" || p.type === "square" ? paramOf(p, "frequency") : 0;
+      if (f > 0) longest = Math.max(longest, 1 / f);
+    }
+    return longest;
   }
 
   /** Make the solution consistent with the present state without advancing time. */

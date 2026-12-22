@@ -12,6 +12,9 @@ import { formatValue, parseEng } from "../src/widgets/electronics/sim/units";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import CircuitLab from "../src/widgets/electronics/circuit-lab";
+import { ScopeBuffer, statSpan } from "../src/widgets/electronics/_scope";
+import mosfetPwm from "../src/widgets/electronics/circuits/mosfet-pwm";
+import rlKick from "../src/widgets/electronics/circuits/rl-kick";
 
 const spec = (components: PartSpec[], wires: WireSpec[] = [], extra: Partial<CircuitSpec> = {}): CircuitSpec => ({
   title: "test",
@@ -216,6 +219,35 @@ describe("transients", () => {
     sim.run(100000, 7e-6); // 0.7 s = 7 τ; dt does not divide the period
     expect(sim.part("C1").v).toBeGreaterThan(1.45);
     expect(sim.part("C1").v).toBeLessThan(1.55);
+  });
+
+  test("a transistor driven by PWM is on for exactly its share of the time, however few steps a cycle has", () => {
+    const average = (frequency: number) => {
+      const c = { ...mosfetPwm, components: mosfetPwm.components.map((p) => (p.id === "V1" ? { ...p, frequency, duty: 0.25 } : p)) };
+      const sim = new Simulation(c);
+      sim.run(7500, 2e-6); // 15 time constants of the motor
+      let sum = 0;
+      sim.run(5000, 2e-6, (s) => (sum += s.part("L1").i)); // whole cycles, 10 ms of them
+      return sum / 5000;
+    };
+    expect(rel(average(20e3), average(1e3))).toBeLessThan(2e-3); // 25 steps a cycle against 500
+  });
+
+  test("a coil: no voltage while its current is steady, and the whole kick in the first instant after it is cut off", () => {
+    const on = new Simulation(rlKick);
+    expect(rel(on.part("L1").i, 0.12)).toBeLessThan(1e-4); // the preset opens with the current its caption gives
+    expect(Math.abs(on.part("L1").v)).toBeLessThan(1e-9);
+    expect(Math.abs(on.part("L1").p)).toBeLessThan(1e-9);
+    const cut = { ...rlKick, components: rlKick.components.map((p) => (p.id === "S1" ? { ...p, closed: false } : p)) };
+    const off = new Simulation(cut, on.memory());
+    expect(rel(off.pointV(5, 5), 0.12 * 10e3)).toBeLessThan(1e-3);
+    // As the lab does it: the first instant goes to the buffer too, so the peak holds what is gone a time step later.
+    const b = new ScopeBuffer();
+    b.push(on.time, { v: on.pointV(5, 5) }, 0);
+    b.push(off.time, { v: off.pointV(5, 5) }, Number.POSITIVE_INFINITY);
+    off.run(100, 2e-6, (s) => b.push(s.time, { v: s.pointV(5, 5) }, 25e-6));
+    expect(rel(b.stat("v", 0, "peak"), 0.12 * 10e3)).toBeLessThan(1e-3);
+    expect(off.pointV(5, 5)).toBeLessThan(12);
   });
 });
 
@@ -589,6 +621,37 @@ describe("malformed circuits never throw or go non-finite", () => {
     expect(has(cases.empty!, /empty/)).toBe(true);
   });
 
+  test("a supply rail is not called floating: it stands at its voltage above ground, joined to it by a part or not", () => {
+    // +5 V, a resistor and an LED whose other end hangs in the air; the ground is elsewhere
+    const open = new Simulation(
+      spec([
+        { id: "VCC", type: "rail", x: 1, y: 1, value: 5 },
+        { id: "R1", type: "resistor", x: 1, y: 1, value: 1000 },
+        { id: "D1", type: "led", x: 3, y: 1 },
+        { id: "G", type: "ground", x: 9, y: 9 },
+      ]),
+    );
+    expect(open.pointV(1, 1)).toBeCloseTo(5, 6);
+    const text = open.messages().map((m) => m.text).join(" ");
+    expect(text).toContain("Not connected at one or more terminals: D1");
+    expect(text).not.toContain("not connected to ground through any part");
+    // a battery's loop with no wire to the ground does float
+    const loop = new Simulation(
+      spec(
+        [
+          { id: "B1", type: "battery", x: 1, y: 4, rot: 270, value: 5 },
+          { id: "R1", type: "resistor", x: 3, y: 2, rot: 90, value: 1000 },
+          { id: "G", type: "ground", x: 9, y: 9 },
+        ],
+        [
+          [1, 2, 3, 2],
+          [1, 4, 3, 4],
+        ],
+      ),
+    );
+    expect(loop.messages().some((m) => m.text.startsWith("B1, R1 are not connected to ground through any part"))).toBe(true);
+  });
+
   test("state survives a rebuild", () => {
     const c = spec(
       [
@@ -676,8 +739,7 @@ describe("probes and scope", () => {
     expect(sim.probe({ id: "p", at: [9, 9] })).toBe(0);
   });
 
-  test("scope buffer statistics", async () => {
-    const { ScopeBuffer } = await import("../src/widgets/electronics/_scope");
+  test("scope buffer statistics", () => {
     const b = new ScopeBuffer(1000);
     for (let k = 0; k <= 1000; k++) b.push(k * 1e-3, { s: 2 + 3 * Math.sin(2 * Math.PI * 5 * k * 1e-3) }, 0);
     expect(b.stat("s", 0.2, "amplitude")).toBeCloseTo(3, 2);
@@ -686,5 +748,35 @@ describe("probes and scope", () => {
     expect(Number.isNaN(b.stat("nope", 0, "mean"))).toBe(true);
     b.push(0, { s: 1 }, 0); // time going backwards clears
     expect(b.count).toBe(1);
+  });
+
+  test("an average weighs by time, not by sample", () => {
+    // a ramp from 0 to 1 in one second, sampled ten times as densely in its first half
+    const b = new ScopeBuffer(1000);
+    for (let k = 0; k <= 1000; k++) b.push(k * 1e-3, { s: k * 1e-3 }, k <= 500 ? 0 : 9.5e-3);
+    expect(b.stat("s", 0, "mean")).toBeCloseTo(0.5, 6);
+    expect(b.stat("s", 0.25, "mean")).toBeCloseTo(0.625, 5);
+    expect(b.stat("s", 0.777, "mean")).toBeCloseTo(0.8885, 4); // from between two samples
+    expect(b.stat("s", 0, "rms")).toBeCloseTo(Math.sqrt(1 / 3), 5);
+  });
+
+  test("statistics run over whole periods of the source", () => {
+    expect(new Simulation(mosfetPwm).period).toBeCloseTo(1e-3, 12);
+    expect(new Simulation(rlKick).period).toBe(0);
+    expect(statSpan(4e-3, 1e-3)).toBeCloseTo(8e-3, 12); // two screens hold eight
+    expect(statSpan(4e-3, 3e-3)).toBeCloseTo(6e-3, 12); // two
+    expect(statSpan(4e-3, 10e-3)).toBeCloseTo(10e-3, 12); // not one, so wait for it
+    expect(statSpan(4e-3, 1e-3, 3.4e-3)).toBeCloseTo(3e-3, 12); // three so far
+    expect(statSpan(4e-3, 0)).toBe(8e-3); // nothing repeats
+  });
+
+  test("the scope draws a slope as a plain line and still visits a spike between two samples", () => {
+    const b = new ScopeBuffer();
+    for (let k = 0; k <= 100; k++) b.push(k, { ramp: k, spike: k === 55 ? 900 : 0 }, 10);
+    const ramp = b.series("ramp", 0);
+    expect(ramp).toEqual(Array.from({ length: 11 }, (_, k) => [10 * k, 10 * k]));
+    const spike = b.series("spike", 0);
+    expect(spike.length).toBe(12);
+    expect(spike.filter(([, v]) => v === 900)).toEqual([[55, 900]]);
   });
 });

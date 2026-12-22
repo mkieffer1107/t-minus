@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "Zener regulator",
   description:
-    "R1 drops whatever the input has to spare; the Zener DZ takes whatever current the load does not want, and holds Vout near 5.1 V. Drag the input from 7 V to 15 V and watch Vout barely move. Then lower the load resistance: below a few hundred ohms R1 can no longer supply the load, the Zener drops out and Vout sags.",
+    "R1 drops whatever the input has to spare; the Zener DZ takes whatever current the load does not want, and holds Vout near 5.1 V. Drag the input from 7 V to 15 V and watch Vout barely move. Then set it back to 9 V and lower the load resistance: below about 290 Ω R1 can no longer supply the load, the Zener drops out and Vout sags.",
   width: 10,
   height: 7,
   components: [

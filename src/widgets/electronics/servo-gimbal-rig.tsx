@@ -58,7 +58,13 @@ function Rig({ thetaDeg, deltaDeg, refDeg, flame }: { thetaDeg: number; deltaDeg
         <rect x={px - 6} y={py - 30} width={12} height={9} fill={C.s2} />
         {/* engine on its gimbal: positive δ swings the bell to the right, so the thrust pushes the tail left and the nose right (+θ) */}
         <g transform={`rotate(${-de} ${px} ${py + 60})`}>
-          <path d={`M ${px - 5} ${py + 60} L ${px - 10} ${py + 82} L ${px + 10} ${py + 82} L ${px + 5} ${py + 60} Z`} fill={C.fg} />
+          {/* solid ink on the light page; on the dark one, where ink is off-white and would outshine the flame, filled and outlined like the body */}
+          <path
+            d={`M ${px - 5} ${py + 60} L ${px - 10} ${py + 82} L ${px + 10} ${py + 82} L ${px + 5} ${py + 60} Z`}
+            fill={`light-dark(${C.fg}, ${C.surface2})`}
+            stroke={`light-dark(transparent, ${C.fg})`}
+            strokeWidth={1.5}
+          />
           {flame > 0 && (
             <path
               d={`M ${px - 8} ${py + 83} Q ${px} ${py + 83 + 34 * flame} ${px + 8} ${py + 83} Z`}
@@ -145,7 +151,9 @@ export default function ServoGimbalRig({
   for (let i = 0; i < res.cmd.length; i++) {
     const [t, v] = res.cmd[i]!;
     const tNext = i + 1 < res.cmd.length ? res.cmd[i + 1]![0] : Math.min(tEnd, t + 1 / fs);
-    stairs.push([t, v], [tNext, v]);
+    // Points all along each step, the last a hair before the next step begins: the box under the pointer reads the nearest one.
+    for (let s = t; s < tNext - 5e-3; s += 0.01) stairs.push([s, v]);
+    stairs.push([tNext - 1e-9, v]);
   }
 
   const yHi = Math.min(40, Math.max(8, ...res.theta.map((p) => p[1] + 1)));

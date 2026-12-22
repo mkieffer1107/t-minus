@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { C, Figure, Label, M, Plot, Readout, Slider, Svg, clamp, useElementSize } from "../lib";
+import { Hold } from "./_ctrla-splane";
 import { simulateTvc, tvcMargins, type TvcLoop } from "./_ctrlb-tvc";
 import { dbText, fx } from "./_ctrlb-util";
 
@@ -19,12 +20,23 @@ const LIMIT = 8;
 // text stays readable on a phone instead of being scaled down with a fixed viewBox).
 const RW_MAX = 640;
 const RW_MIN = 300;
-const RH = 104;
+const RH = 106;
 const RX0 = 16;
 const W_MIN = 0.3;
 const W_MAX = 300;
-const BAR_Y = 34;
+const BAR_Y = 36;
 const BAR_H = 22;
+
+/** A symbol with a subscript, inside a label. */
+const sub = (base: string, index: string): ReactNode => (
+  <>
+    {base}
+    <tspan dy="0.27em" style={{ fontSize: "0.75em" }}>
+      {index}
+    </tspan>
+    <tspan dy="-0.2em">{"\u200b"}</tspan>
+  </>
+);
 
 /** Measures its own width and hands it to the drawing, so the ruler is drawn 1:1 at any width. */
 function Sized({ children }: { children: (width: number) => ReactNode }) {
@@ -68,8 +80,13 @@ export default function TvcLoopDesigner({
   const wHigh = 0.5 / tau; // fastest sensible crossover
   const windowOpen = wHigh > wLow;
 
+  // The gimbal itself, not its command: a slow actuator may never get as far as a command that was cut off at the stop.
+  const atStop = run.peakDelta > LIMIT - 0.05;
+
   const pmTone = !m.stable ? "bad" : m.pm >= 45 ? "good" : m.pm >= 30 ? "warn" : "bad";
-  const crossColor = pmTone === "good" ? C.good : pmTone === "warn" ? C.warn : C.bad;
+  // The marker is green only inside the window: a good phase margin does not make a crossover in a red zone right.
+  const inWindow = m.wc > wLow && m.wc < wHigh;
+  const crossColor = pmTone === "bad" ? C.bad : pmTone === "good" && inWindow ? C.good : C.warn;
 
   // Keep the pitch axis steady for well-tuned loops and let it grow only for poor ones.
   let thMin = 0;
@@ -91,27 +108,27 @@ export default function TvcLoopDesigner({
           <M>{"\\mu_\\alpha/\\mu_c"}</M> and the rocket leans further and further, then falls: too little gain is fatal here.{" "}
           <strong>Add delay</strong> or slow the actuator and watch the phase margin drain away. Then, with a long delay, raise{" "}
           <M>{"\\mu_\\alpha"}</M>: the two red zones on the frequency ruler close in on the crossover until no choice of gains
-          fits between them.
+          fits between them. The traces stop where the lean passes 40°.
         </>
       }
       readouts={
         <>
-          <Readout label="Phase margin" value={m.stable ? `${fx(m.pm, 0)}°` : "unstable"} tone={pmTone} />
+          <Readout label={<Hold width="4.95rem">Phase margin</Hold>} value={m.stable ? `${fx(m.pm, 0)}°` : "unstable"} tone={pmTone} />
           <Readout
-            label="Gain may fall by"
+            label={<Hold width="6.15rem">Gain may fall by</Hold>}
             value={m.stable ? (Number.isFinite(m.gainDown) ? dbText(m.gainDown).replace("+", "") : "any amount") : "—"}
             tone={m.stable && m.gainDown < 2 ? "warn" : "default"}
           />
           <Readout
-            label="Gain may rise by"
+            label={<Hold width="6.15rem">Gain may rise by</Hold>}
             value={m.stable ? (Number.isFinite(m.gainUp) ? dbText(m.gainUp).replace("+", "") : "any amount") : "—"}
             tone={m.stable && m.gainUp < 2 ? "warn" : "default"}
           />
-          <Readout label={<>Crossover <M>{"\\omega_c"}</M></>} value={Number.isFinite(m.wc) ? fx(m.wc, 1) : "—"} unit="rad/s" />
+          <Readout label={<Hold width="5.35rem">Crossover <M>{"\\omega_c"}</M></Hold>} value={fx(m.wc, 1)} unit={Number.isFinite(m.wc) ? "rad/s" : undefined} />
           <Readout
             label="Peak gimbal"
-            value={run.saturated ? `${fx(LIMIT, 0)}° (at the stop)` : `${fx(run.peakDelta, 1)}°`}
-            tone={run.saturated ? "bad" : "default"}
+            value={atStop ? `${fx(LIMIT, 0)}° stop` : `${fx(run.peakDelta, 1)}°`}
+            tone={atStop ? "bad" : "default"}
           />
         </>
       }
@@ -138,13 +155,19 @@ export default function TvcLoopDesigner({
       <Plot
         height={170}
         x={{ label: "time (s)", domain: [0, T_END] }}
-        y={{ label: "gimbal δ (°)", domain: [-LIMIT - 1.5, LIMIT + 3] }}
+        y={{ label: "gimbal δ (°)", domain: [-LIMIT - 3, LIMIT + 3], ticks: 5 }}
         series={[{ points: run.delta, color: 2 }]}
         lines={[
           { y: LIMIT, label: "gimbal limit +8°", color: C.bad },
-          { y: -LIMIT, label: "gimbal limit −8°", color: C.bad },
+          { y: -LIMIT, color: C.bad },
           { y: 0, color: C.faint, dashed: false },
         ]}
+        // Under its line: a gust can hold the gimbal just above the stop, right through a name put there.
+        overlay={({ sy, plot }) => (
+          <text x={plot.x + plot.w - 6} y={sy(-LIMIT) + 13} textAnchor="end" className="w-plot-note" fill={C.bad}>
+            gimbal limit −8°
+          </text>
+        )}
       />
       <Sized>
         {(boxWidth) => {
@@ -154,6 +177,11 @@ export default function TvcLoopDesigner({
           const rx = (w: number) => RX0 + (Math.log(clamp(w, W_MIN, W_MAX) / W_MIN) / Math.log(W_MAX / W_MIN)) * (RX1 - RX0);
           // The two limit labels sit above the bar; when the limits are close, push them apart.
           const limitsClose = p > 0 && Math.abs(rx(wHigh) - rx(wLow)) < 90;
+          // A red zone's name goes in the part that neither the other zone nor the crossover marker covers.
+          const xc = rx(m.wc);
+          const clear = (a: number, b: number): [number, number] => (xc > a && xc < b ? (xc - a > b - xc ? [a, xc] : [xc, b]) : [a, b]);
+          const slow = clear(RX0, Math.min(rx(wLow), rx(wHigh)));
+          const fast = clear(Math.max(rx(wLow), rx(wHigh)), RX1);
           return (
       <Svg width={RW} height={RH} label="Frequency ruler showing where the loop crossover sits between the instability limit and the lag limit">
         <Label x={RX0} y={12} anchor="start" size={11.5} color={C.muted} bold>
@@ -170,14 +198,14 @@ export default function TvcLoopDesigner({
         {wLow > W_MIN && <rect x={RX0} y={BAR_Y} width={rx(wLow) - RX0} height={BAR_H} rx={4} fill={C.bad} opacity={0.3} />}
         {/* too fast */}
         {wHigh < W_MAX && <rect x={rx(wHigh)} y={BAR_Y} width={RX1 - rx(wHigh)} height={BAR_H} rx={4} fill={C.bad} opacity={0.3} />}
-        {wLow > W_MIN * 2.2 && (
-          <Label x={(RX0 + rx(wLow)) / 2} y={BAR_Y + BAR_H / 2} size={10.5} color={C.fg}>
-            {rx(wLow) - RX0 > 150 ? "falls faster than the loop reacts" : "too slow"}
+        {slow[1] - slow[0] > 50 && (
+          <Label x={(slow[0] + slow[1]) / 2} y={BAR_Y + BAR_H / 2} size={10.5} color={C.fg}>
+            {slow[1] - slow[0] > 165 ? "falls faster than the loop reacts" : "too slow"}
           </Label>
         )}
-        {wHigh < W_MAX / 2.2 && (
-          <Label x={(rx(wHigh) + RX1) / 2} y={BAR_Y + BAR_H / 2} size={10.5} color={C.fg}>
-            {RX1 - rx(wHigh) > 150 ? "lag eats the phase margin" : "too fast"}
+        {fast[1] - fast[0] > 50 && (
+          <Label x={(fast[0] + fast[1]) / 2} y={BAR_Y + BAR_H / 2} size={10.5} color={C.fg}>
+            {fast[1] - fast[0] > 140 ? "lag eats the phase margin" : "too fast"}
           </Label>
         )}
         {/* ticks */}
@@ -193,39 +221,40 @@ export default function TvcLoopDesigner({
         {p > 0 && (
           <Label
             x={rx(wLow) + (limitsClose ? (wLow <= wHigh ? -4 : 4) : 0)}
-            y={BAR_Y - 8}
+            y={BAR_Y - 10}
             size={10}
             color={C.bad}
             anchor={limitsClose ? (wLow <= wHigh ? "end" : "start") : rx(wLow) < RX0 + 40 ? "start" : "middle"}
           >
-            {`2√μα = ${fx(wLow, 1)}`}
+            2√{sub("μ", "α")} = {fx(wLow, 1)}
           </Label>
         )}
         <Label
-          x={rx(wHigh) + (limitsClose ? (wLow <= wHigh ? 4 : -4) : 0)}
-          y={BAR_Y - 8}
+          x={limitsClose ? (wLow <= wHigh ? Math.min(rx(wHigh) + 4, RW - 80) : rx(wHigh) - 4) : rx(wHigh)}
+          y={BAR_Y - 10}
           size={10}
           color={C.bad}
           anchor={limitsClose ? (wLow <= wHigh ? "start" : "end") : rx(wHigh) > RX1 - 40 ? "end" : "middle"}
         >
-          {`0.5/(τa+τ) = ${fx(wHigh, 1)}`}
+          0.5/({sub("τ", "a")}+τ) = {fx(wHigh, 1)}
         </Label>
         {/* crossover marker */}
         {Number.isFinite(m.wc) && (
           <g>
-            <line x1={rx(m.wc)} x2={rx(m.wc)} y1={BAR_Y - 3} y2={BAR_Y + BAR_H + 3} stroke={crossColor} strokeWidth={3} strokeLinecap="round" />
+            <line x1={rx(m.wc)} x2={rx(m.wc)} y1={BAR_Y - 1} y2={BAR_Y + BAR_H + 3} stroke={crossColor} strokeWidth={3} strokeLinecap="round" />
             <polygon
               points={`${rx(m.wc)},${BAR_Y + BAR_H + 18} ${rx(m.wc) - 6},${BAR_Y + BAR_H + 28} ${rx(m.wc) + 6},${BAR_Y + BAR_H + 28}`}
               fill={crossColor}
             />
             <Label x={clamp(rx(m.wc), RX0 + (windowOpen ? 70 : 125), RX1 - (windowOpen ? 70 : 125))} y={BAR_Y + BAR_H + 39} size={11} color={crossColor} bold>
-              {`${narrow ? "ωc" : "crossover ωc"} = ${fx(m.wc, 1)} rad/s${windowOpen ? "" : narrow ? " · no window" : " · no usable window"}`}
+              {narrow ? "" : "crossover "}
+              {sub("ω", "c")} = {fx(m.wc, 1)} rad/s{windowOpen ? "" : narrow ? " · no window" : " · no usable window"}
             </Label>
           </g>
         )}
-        {!windowOpen && !Number.isFinite(m.wc) && (
+        {!Number.isFinite(m.wc) && (
           <Label x={(RX0 + RX1) / 2} y={BAR_Y + BAR_H + 39} size={11} color={C.bad} bold>
-            no usable window
+            {windowOpen ? "no crossover: too little gain" : "no crossover · no usable window"}
           </Label>
         )}
       </Svg>

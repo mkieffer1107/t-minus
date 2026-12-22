@@ -56,6 +56,10 @@ const LIT: Array<[string, string]> = [
   ["--rk-cut", "color-mix(in srgb, var(--anatomy-lit) 70%, var(--anatomy-paper))"],
 ];
 
+/** Carbon composite and thermal protection: one of the kit's face tones, made darker. The ink does it on paper; at night the ink is light, so black does. */
+const carbon = (tone: string) =>
+  `light-dark(color-mix(in srgb, var(--anatomy-${tone}) 80%, var(--anatomy-hi)), color-mix(in srgb, var(--anatomy-${tone}) 40%, black))`;
+
 const STAGE_STYLE = {
   position: "relative",
   touchAction: "pan-y pinch-zoom",
@@ -65,12 +69,11 @@ const STAGE_STYLE = {
   borderRadius: "var(--radius-s)",
   // the tone a cut face is filled with; the selected part overrides it
   "--rk-cut": "var(--anatomy-lo)",
-  // carbon composite and thermal protection: the kit's five face tones with a little ink mixed in
-  "--rk-carbon-4": "color-mix(in srgb, var(--anatomy-top) 80%, var(--anatomy-hi))",
-  "--rk-carbon-3": "color-mix(in srgb, var(--anatomy-shade-3) 80%, var(--anatomy-hi))",
-  "--rk-carbon-2": "color-mix(in srgb, var(--anatomy-shade-2) 80%, var(--anatomy-hi))",
-  "--rk-carbon-1": "color-mix(in srgb, var(--anatomy-shade-1) 80%, var(--anatomy-hi))",
-  "--rk-carbon-0": "color-mix(in srgb, var(--anatomy-shade-0) 80%, var(--anatomy-hi))",
+  "--rk-carbon-4": carbon("top"),
+  "--rk-carbon-3": carbon("shade-3"),
+  "--rk-carbon-2": carbon("shade-2"),
+  "--rk-carbon-1": carbon("shade-1"),
+  "--rk-carbon-0": carbon("shade-0"),
 } as CSSProperties;
 
 const HIDDEN: CSSProperties = { position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" };

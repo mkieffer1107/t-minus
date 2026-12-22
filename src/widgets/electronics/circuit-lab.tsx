@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Button, C, ControlRow, Figure, Readout, Segmented, Select, Slider, Toggle, seriesColor, useLab } from "../lib";
 import { G, PartSymbol, distToSeg, dotsAlong, hitSegments, labelAnchor, leadsOf, partTransform, toGlobal } from "./_schematic";
-import { Scope, ScopeBuffer, type Trace } from "./_scope";
+import { Scope, ScopeBuffer, sampleGap, statSpan, type Trace } from "./_scope";
 import defaultCircuit from "./circuits/led-resistor";
 import { Simulation, type SimMemory, type SimMessage } from "./sim/circuit";
 import { LED_COLORS, LED_IMAX, PARTS, PART_TYPES, paramOf, valueText, type ParamDef } from "./sim/parts";
@@ -37,7 +37,7 @@ const PRESETS = loadPresets();
 const SANDBOX: CircuitSpec = {
   title: "Circuit sandbox",
   description:
-    "Build anything: pick a part, click to place it, then draw wires between the terminals. Every circuit needs a ground (⏚). Switch to Run to click switches; hover over anything to read it.",
+    "Build anything: pick a part, click to place it, then draw wires between the terminals. Every circuit needs a ground (⏚). Switch to Run to click switches; hover over anything, or tap a part, to read it.",
   width: 18,
   height: 11,
   components: [],
@@ -70,6 +70,13 @@ function roundStep(range: number): number {
   const n = raw / mag;
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * mag;
 }
+
+/** A number keeps its unit: "290 Ω" is not split at the end of a line. */
+const keepUnits = (text: string) => text.replace(/(\d) (?=(?:[pnµmkMG]?(?:V|A|W|Ω|F|H|Hz|s)|°C)(?![\p{L}\p{N}]))/gu, "$1\u00a0");
+
+const SOURCES: readonly PartType[] = ["battery", "sine", "square", "step", "isource", "rail", "opamp"];
+/** A part's power as the reader sees it: what a source gives away, it "delivers"; the rest is P, the power taken in. */
+const powerText = (type: PartType, p: number) => (p < 0 && SOURCES.includes(type) ? `delivers\u00a0${formatLive(-p, "W")}` : `P\u00a0${formatLive(p, "W")}`);
 
 const posNum = (v: unknown, d: number) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : d);
 const sameSel = (a: Sel, b: Sel) =>
@@ -166,6 +173,8 @@ export default function CircuitLab({
   bufferRef.current ??= new ScopeBuffer();
   const buffer = bufferRef.current;
   const ranges = useRef(new Map<string, [number, number]>()).current;
+  /** Where each slider's thumb was put, before its value was rounded to one of the standard series. */
+  const thumbs = useRef(new Map<string, number>()).current;
   const phases = useRef(new Map<string, number>()).current;
   const irefRef = useRef(1e-6);
   /** The largest current the circuit carried before the reader changed anything: what the pace of the dots is measured against. */
@@ -209,7 +218,8 @@ export default function CircuitLab({
   const dt = spec.dt && spec.dt > 0 ? Math.max(spec.dt, timeScale / 3600) : timeScale / 600;
   const window = posNum(spec.scope?.window, 2 * baseScale) * speed;
   const probes = spec.probes ?? [];
-  const statFrom = (t: number) => t - 2 * window;
+  const span = statSpan(window, sim.period);
+  const statFrom = (t: number) => t - statSpan(window, sim.period, t);
 
   const probeValue = (p: ProbeSpec): number => {
     if (p.stat) return buffer.stat(p.id, statFrom(sim.time), p.stat);
@@ -578,7 +588,7 @@ export default function CircuitLab({
     for (let k = 0; k < n; k++) {
       s.step(dt);
       for (const p of probes) sample[p.id] = s.probe(p);
-      buffer.push(s.time, sample, window / 400);
+      buffer.push(s.time, sample, sampleGap(window, span));
       if (goals.length) {
         const st = s.state((id) => {
           const p = probes.find((q) => q.id === id);
@@ -890,10 +900,7 @@ export default function CircuitLab({
         } else {
           lines.push(`V ${formatLive(m.v, "V")}`, `I ${formatLive(m.i, "A")}`);
         }
-        if (ty !== "ground") {
-          const src = ["battery", "sine", "square", "step", "isource", "rail"].includes(ty);
-          lines.push(src && m.p < 0 ? `delivers ${formatLive(-m.p, "W")}` : `P ${formatLive(m.p, "W")}`);
-        }
+        if (ty !== "ground") lines.push(powerText(ty, m.p));
         if (PARTS[ty].toggle) lines.push(mode !== "run" ? "switch to Run to click it" : ty === "spdt" ? "click to flip" : `${p.spec.closed ? "closed" : "open"} · click to flip`);
       }
     } else if (t.kind === "wire") {
@@ -921,7 +928,7 @@ export default function CircuitLab({
     if (title) {
       const all = [title, ...lines];
       const lh = 15 * ts;
-      const tw = Math.max(...all.map((s) => s.length)) * 6.6 * ts + 18;
+      const tw = Math.max(...all.map((s) => s.length)) * 6.9 * ts + 18;
       const th = all.length * lh + 10;
       let x = hover.x * G + 14;
       let y = hover.y * G + 14;
@@ -955,6 +962,10 @@ export default function CircuitLab({
           </pattern>
         </defs>
         <rect x={VX} y={0} width={VW} height={H} fill={`url(#grid-${uid})`} />
+        {/* No grid points inside the lettering, where one would read as a minus sign ("RL·1 kΩ"): the labels, thick and in the page's color. */}
+        <g aria-hidden stroke={C.bg} strokeWidth={8} strokeLinejoin="round">
+          {labels}
+        </g>
       </g>
     ) : (
       <rect x={VX} y={0} width={VW} height={H} fill="transparent" />
@@ -1009,17 +1020,24 @@ export default function CircuitLab({
     if (log && !(min > 0)) min = def.min > 0 ? def.min : 1e-3;
     if (!(max > min)) max = min * 10 + 1;
     const value = paramOf(p, def.key);
+    // The thumb stays where it was put. Moved back to the rounded value, it could not be moved at all with the arrow
+    // keys on a narrow range, where one press is less than a step of the series.
+    const put = thumbs.get(k);
+    const at = def.e24 && put !== undefined && snapE24(put) === value ? put : value;
     return (
       <Slider
         key={k}
         label={c?.label ?? def.label}
-        value={Math.min(max, Math.max(min, value))}
+        value={Math.min(max, Math.max(min, at))}
         min={min}
         max={max}
         log={log}
         step={log ? undefined : def.key === "duty" ? 0.01 : roundStep(max - min)}
         format={() => fmtParam(def, value)}
-        onChange={(v) => setParam(p, def.key, def.e24 ? snapE24(v) : Number(v.toPrecision(4)))}
+        onChange={(v) => {
+          thumbs.set(k, v);
+          setParam(p, def.key, def.e24 ? snapE24(v) : Number(v.toPrecision(4)));
+        }}
       />
     );
   };
@@ -1035,16 +1053,17 @@ export default function CircuitLab({
   const selLive = selPart ? sim.part(selPart.id) : null;
   const inspector = selPart ? (
     <div style={{ gridColumn: "1 / -1", display: "grid", gap: "0.45rem", padding: "0.6rem 0.75rem", borderRadius: 10, border: "1px solid var(--border-2)", background: "var(--surface-2)" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "0.4rem 1rem" }}>
-        <strong style={{ font: "600 0.85rem var(--font-ui)", color: "var(--text)" }}>
-          {selPart.id} · {PARTS[selPart.type].name}
-        </strong>
-        {selLive && selPart.type !== "ground" && (
-          <span style={{ font: "500 0.78rem var(--font-mono)", color: "var(--text-2)" }}>
-            {`V ${formatLive(selLive.v, "V")} · I ${formatLive(selLive.i, "A")} · P ${formatLive(selLive.p, "W")}`}
-          </span>
-        )}
-        <span style={{ flex: 1 }} />
+      <div style={{ display: "flex", alignItems: "baseline", gap: "0.4rem 1rem" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "0.4rem 1rem", flex: 1, minWidth: 0 }}>
+          <strong style={{ font: "600 0.85rem var(--font-ui)", color: "var(--text)" }}>
+            {selPart.id} · {PARTS[selPart.type].name}
+          </strong>
+          {selLive && selPart.type !== "ground" && (
+            <span style={{ font: "500 0.78rem var(--font-mono)", color: "var(--text-2)" }}>
+              {keepUnits(`V\u00a0${formatLive(selLive.v, "V")} · I\u00a0${formatLive(selLive.i, "A")} · ${powerText(selPart.type, selLive.p)}`)}
+            </span>
+          )}
+        </div>
         <Button variant="ghost" onClick={() => setSel(null)} title="Close the inspector">
           ✕
         </Button>
@@ -1181,7 +1200,7 @@ export default function CircuitLab({
         return (
           <span key={g.key} style={{ display: "block", color: done ? "var(--good)" : "var(--text-2)" }}>
             {done ? "✓ " : "○ "}
-            {g.label}
+            {keepUnits(g.label)}
           </span>
         );
       })}
@@ -1196,7 +1215,7 @@ export default function CircuitLab({
       kicker="Circuit lab"
       caption={
         <>
-          {spec.description ?? "Hover over parts to read voltages and currents; click a switch to flip it."}
+          {keepUnits(spec.description ?? "Hover over parts, or tap them, to read voltages and currents; click a switch to flip it.")}
           {goalsList}
         </>
       }
@@ -1248,7 +1267,7 @@ export default function CircuitLab({
         <div style={{ display: "grid", gap: "0.25rem", margin: "0.35rem 0 0.2rem" }} role="status">
           {messages.slice(0, 4).map((m, i) => (
             <div key={i} style={{ font: "400 0.8rem/1.4 var(--font-ui)", color: "var(--text-2)", borderLeft: `3px solid ${MSG_COLOR[m.level]}`, paddingLeft: "0.55rem" }}>
-              {m.text}
+              {keepUnits(m.text)}
             </div>
           ))}
         </div>

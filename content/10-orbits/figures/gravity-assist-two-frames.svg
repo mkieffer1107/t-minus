@@ -32,7 +32,7 @@
   <text x="568.4" y="232" text-anchor="middle" class="sym">δ</text>
   <text x="429.5" y="279" text-anchor="middle" class="t1">before: 7.4</text>
   <text x="470" y="214.7" text-anchor="middle" class="t1">after: 16.3</text>
-  <text x="512" y="236" class="sym">Δv</text>
+  <text x="508" y="232" class="sym">Δv</text>
   <circle cx="372" cy="262" r="2.5" class="solid"/>
   <text x="372" y="306" class="quiet">speeds in km/s</text>
 </svg>

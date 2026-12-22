@@ -143,7 +143,7 @@ Two-terminal parts are 2 cells long: terminals **a** at offset (0, 0) and
 | `rail` | a (0,0) | V (5) | — | Single-terminal supply "+5 V" to ground. Bar points up at `rot: 0`. |
 | `battery` | a = **−** (0,0), b = **+** (2,0) | V (5) | — | Ideal DC source. Long plate = +. |
 | `sine` | a = −, b = + | amplitude V (1) | `frequency` Hz (1000), `offset` V (0), `phase` ° (0) | v = offset + A sin(2πft + phase). |
-| `square` | a = −, b = + | high level V (5) | `low` V (0), `frequency` Hz (1000), `duty` 0–1 (0.5) | PWM / clock. Edges are exact on average (duty is exact at any `dt`). Starts high at t = 0. |
+| `square` | a = −, b = + | high level V (5) | `low` V (0), `frequency` Hz (1000), `duty` 0–1 (0.5) | PWM / clock. The duty is exact at any `dt` (an edge cuts the time step). Starts high at t = 0. |
 | `step` | a = −, b = + | high level V (5) | `low` V (0), `delay` s (0) | Jumps from low to high at t = `delay`. |
 | `isource` | a, b | A (1 mA) | — | Pushes current out of **b** (arrow a→b). |
 | `resistor` | a, b | Ω (1 kΩ) | — | Minimum 1 mΩ. |
@@ -196,8 +196,9 @@ of the body, op-amp labels below. Plan the layout so these spots are free.
 
 - `kind` (part probes): `"voltage"` (default), `"current"` or `"power"`.
 - `stat`: `"peak"`, `"min"`, `"pp"` (peak-to-peak), `"amplitude"` (pp/2), `"mean"`, `"rms"`,
-  over the last two scope windows of samples. The window must contain at least
-  one period for amplitude/mean/rms to mean anything.
+  over the last two scope windows, cut to whole periods of the slowest `sine` or
+  `square` source so that an average holds still, or over one period if that is
+  longer. Up to eleven windows are held.
 - Point probes (without `stat`) get a coloured tag on the schematic; `tag: "ne" | "nw" | "se" | "sw"`
   chooses its corner (default `"ne"`, up-right). Keep the tag clear of symbols and labels.
 - `hidden: true` keeps a probe out of the read-out row (still usable by scope and goals).
@@ -332,9 +333,11 @@ click or drag, and what to watch (the dots, a read-out, the scope).
   else is connected (in `rl-kick`, the 10 kΩ resistor). With nothing at all the
   spike is limited only by the 1 pS leak and the time step — unphysical, so
   always give the current a path.
-- **Fixed time step** per circuit (`dt`). Events between steps are averaged
-  (square-wave duty is exact on average). Very stiff circuits (µs time constants
-  with a `timeScale` of seconds) are stable but the fast part is not resolved.
+- **Fixed time step** per circuit (`dt`). Where a `square` or `step` source jumps
+  inside a step, the step is cut in two at that instant (up to four cuts a step;
+  beyond that the rest of the wave is averaged). Very stiff circuits (µs time
+  constants with a `timeScale` of seconds) are stable but the fast part is not
+  resolved.
 - **Wire currents** for the dots are reconstructed from the part currents; wires
   in a closed loop (two wires in parallel) show no dots. The largest current
   sets the pace and the other dots move in proportion to it. The pace is
@@ -344,5 +347,6 @@ click or drag, and what to watch (the dots, a read-out, the scope).
 - **Scope and statistics** record a sample every 1/400 of the screen, but keep
   the highest and lowest value in between, so a spike shorter than a sample
   (an inductive kick) still shows on the trace and in `peak`/`min`/`pp`/`amplitude`.
+  `mean` and `rms` are integrals over every time step, not averages of the samples.
 - **Editing**: only wire *ends* sitting on a terminal follow a dragged part; a
   terminal touching the middle of a wire is left behind. Edits are not saved.

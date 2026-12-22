@@ -100,11 +100,13 @@ export default function TumblingBox({ axis: axis0 = 1, nudge: nudge0 = 1 }: { ax
     const d = col(R, k);
     items.push(...arrow3(scale(d, HALF[k]), scale(d, HALF[k] + 0.55), AXIS_COLOR[k], { width: 2.4, n: 4, bias: 0.1 }));
     // The number goes behind the box with its arrow (on a face it would seem to name that face). The spin axis starts
-    // out along L and ω, so its number sits beside the arrow, on the side away from L.
+    // out along L and ω, so its number sits beside the arrow, on the side away from L. Axis 1 reaches as high as ω, so
+    // its number sits lower, or the name ω would cover it.
     const spin = k === axis;
+    const reach = !spin ? 0.71 : k === 0 ? 0.25 : 0.45;
     const [o, a, l] = [view.project([0, 0, 0]), view.project(d), view.project(Ltip)];
     const side = (a.x - o.x) * (l.y - o.y) > (a.y - o.y) * (l.x - o.x) ? -13 : 13;
-    items.push({ t: "text", at: scale(d, HALF[k] + (spin ? 0.45 : 0.71)), text: `${k + 1}`, color: AXIS_COLOR[k], size: 13, bold: true, side: spin ? side : 0, bias: -50 });
+    items.push({ t: "text", at: scale(d, HALF[k] + reach), text: `${k + 1}`, color: AXIS_COLOR[k], size: 13, bold: true, side: spin ? side : 0, bias: -50 });
   }
 
   const lineUp = playback.t > 0 ? [{ x: playback.t, color: C.faint }] : [];

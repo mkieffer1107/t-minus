@@ -22,6 +22,8 @@ const STAGES: { value: Stage; label: string }[] = [
 const PAD_X = 20;
 const HOP_Z = 10;
 const KICK = 0.4; // rad/s
+/** The mass whose LQR gains the whole Monte-Carlo batch flies: the middle of its spread, kg. */
+const MC_MASS = (MC_SPREAD.mass[0] + MC_SPREAD.mass[1]) / 2;
 /** Fixed decimals with a real minus sign and no "−0.0". */
 const fmt = (v: number, d = 1) => (Number.isFinite(v) ? formatNumber(v, `.${d}f`) : "—");
 /** A whole number with thousands separators ("2,000"), as the lessons write it. */
@@ -214,7 +216,7 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
   // ── Monte-Carlo ──
   const [jax, setJax] = useState<Jax | null>(null);
   const [jaxState, setJaxState] = useState<"idle" | "loading" | "ready" | "failed">("idle");
-  const [mc, setMc] = useState<{ running: boolean; progress: number; result: McResult | null; gains: string }>({ running: false, progress: 0, result: null, gains: "" });
+  const [mc, setMc] = useState<{ running: boolean; progress: number; result: McResult | null; flown: string }>({ running: false, progress: 0, result: null, flown: "" });
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;
@@ -240,22 +242,24 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
       },
     );
   }, [stage, jaxState]);
-  const lqrMc = useMemo(() => lqrLateral(1800, weights), [wx, wth, wd]); // eslint-disable-line react-hooks/exhaustive-deps
+  const lqrMc = useMemo(() => lqrLateral(MC_MASS, weights), [wx, wth, wd]); // eslint-disable-line react-hooks/exhaustive-deps
   const mcGains: HopperGains = useLqr ? kAsCascade(lqrMc.K, gains) : gains;
   const mcCfg: HopperConfig = { ...cfg, gains: mcGains };
+  /** Everything of the reader's that the batch depends on: gains, delay, actuator, mass model. */
+  const mcKey = JSON.stringify(mcCfg);
   const runMc = async () => {
     if (!jax || mc.running) return;
-    setMc({ running: true, progress: 0, result: null, gains: "" });
+    setMc({ running: true, progress: 0, result: null, flown: "" });
     try {
       const res = await runMonteCarlo(jax, mcCfg, 256, 7, (f) => alive.current && setMc((m) => ({ ...m, progress: f })), () => !alive.current);
       if (!alive.current) return;
-      setMc({ running: false, progress: 1, result: res, gains: JSON.stringify(mcGains) });
+      setMc({ running: false, progress: 1, result: res, flown: mcKey });
       if (res && res.success >= 0.9) pending.current.push("robust");
       setTick((k) => (k + 1) % 1e6);
     } catch (e) {
       console.error("Monte-Carlo failed", e);
       if (alive.current) {
-        setMc({ running: false, progress: 0, result: null, gains: "" });
+        setMc({ running: false, progress: 0, result: null, flown: "" });
         setJaxState("failed");
       }
     }
@@ -320,11 +324,15 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
 
   const mcPoints = mc.result?.touchdowns.filter((d) => d.landed) ?? [];
   // Every descent is at about 1 m/s, so the informative plane is miss distance against sideways speed.
-  const mcPt = (d: Touchdown) => [Math.max(-5, Math.min(5, d.dx)), Math.max(-2, Math.min(2, d.vx))] as [number, number];
+  // One that came down beyond the scale is drawn at the edge, just inside so that its dot is whole, and counted in the text.
+  const mcPt = (d: Touchdown) => [Math.max(-4.85, Math.min(4.85, d.dx)), Math.max(-1.91, Math.min(1.91, d.vx))] as [number, number];
+  const mcBeyond = mcPoints.filter((d) => Math.abs(d.dx) > 5 || Math.abs(d.vx) > 2).length;
+  // A red dot inside the box met both plotted limits and broke one of the others.
+  const mcInside = mcPoints.filter((d) => !d.ok && Math.abs(d.dx) < LANDING_SPEC.dx && Math.abs(d.vx) < LANDING_SPEC.vx).length;
   const mcOk = mcPoints.filter((d) => d.ok).map(mcPt);
   const mcBad = mcPoints.filter((d) => !d.ok).map(mcPt);
   const mcMissing = (mc.result?.flights ?? 0) - mcPoints.length;
-  const mcStale = mc.result !== null && mc.gains !== JSON.stringify(mcGains);
+  const mcStale = mc.result !== null && mc.flown !== mcKey;
 
   const gainTable: ReactNode = (
     <div style={{ overflowX: "auto", margin: "10px 0 4px" }}>
@@ -592,12 +600,14 @@ export default function HopperLab({ stage: stageProp = 1 }: { stage?: number | s
                 <Button variant="primary" onClick={runMc} disabled={mc.running}>{mc.running ? `Running… ${Math.round(mc.progress * 100)}%` : "Run 256 flights"}</Button>
                 <span>
                   Each flight starts hovering 10 m over the start point with its own tilt (σ {MC_SPREAD.tiltSigma}°) and tilt rate (σ {MC_SPREAD.rateSigma}°/s), mass ({int(MC_SPREAD.mass[0])}–{int(MC_SPREAD.mass[1])} kg), steady wind (±{MC_SPREAD.wind} m/s),
-                  one gust (±{MC_SPREAD.gust} m/s), actuator bandwidth ({MC_SPREAD.bw[0]}–{MC_SPREAD.bw[1]} × yours) and IMU noise seed, then flies to the pad with your current gains and delay.
+                  one gust (±{MC_SPREAD.gust} m/s), actuator bandwidth ({MC_SPREAD.bw[0]}–{MC_SPREAD.bw[1]} × yours) and IMU noise seed, then flies to the pad with your delay and {useLqr ? `the LQR gains for ${int(MC_MASS)} kg` : "your current gains"}.
                 </span>
                 {mc.result && (
-                  <Readout label={mcStale ? "Success (older gains)" : "Success"} value={fmt(mc.result.success * 100, 1)} unit="%" tone={mc.result.success >= 0.9 ? "good" : "bad"} />
+                  <Readout label={mcStale ? "Success (older settings)" : "Success"} value={fmt(mc.result.success * 100, 1)} unit="%" tone={mc.result.success >= 0.9 ? "good" : "bad"} />
                 )}
                 {mc.result && mcMissing > 0 && <span>{mcMissing} flight(s) never landed in {MC_SPREAD.tEnd} s.</span>}
+                {mc.result && mcBeyond > 0 && <span>{mcBeyond} flight(s) landed beyond the plot's scale and are drawn at its edge.</span>}
+                {mc.result && mcInside > 0 && <span>{mcInside} flight(s) failed inside the box, on tilt or sink rate, which the plot doesn't show.</span>}
               </div>
               <div style={{ flex: "1 1 300px", minWidth: 0 }}>
                 <Plot

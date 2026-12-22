@@ -115,8 +115,9 @@ export default function CoolingWallTemperature({ material: mat0 = "copper" }: { 
         <Label x={(x4 + 620) / 2} y={y(T_COOL) - 10} size={11} color={C.s2}>
           coolant ≈ 250 K
         </Label>
-        {/* On the side of the dot away from the dashed limit line, which would otherwise strike the number through. */}
-        <Label x={over ? x2 + 7 : x2 - 7} y={y(s.Twg) + (over ? -9 : 11)} anchor={over ? "start" : "end"} size={11} bold>
+        {/* On the side of the dot away from the dashed limit line, which would otherwise strike the number through.
+            Above the limit it stands on the wall, where the dark theme's gray lettering sinks in: there it takes the full ink. */}
+        <Label x={over ? x2 + 7 : x2 - 7} y={y(s.Twg) + (over ? -9 : 11)} anchor={over ? "start" : "end"} size={11} bold color="light-dark(var(--text-2), var(--text))">
           {`${formatNumber(Math.round(s.Twg))} K`}
         </Label>
       </Svg>

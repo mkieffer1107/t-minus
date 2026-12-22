@@ -5,7 +5,7 @@
  *
  * See AUTHORING.md → "Interactive figures" for the conventions.
  */
-export { Button, ControlRow, Figure, M, PlayControls, Readout, Segmented, Select, Slider, Toggle } from "./controls";
+export { Button, ControlRow, Figure, M, PlayControls, Readout, Segmented, Select, Slider, StepButton, Toggle } from "./controls";
 export type { FigureProps, ReadoutProps, SliderProps } from "./controls";
 export { Plot, seriesColor, tickLabel } from "./Plot";
 export type { Axis, Band, ColorRef, Marker, PlotProps, RefLine, Series } from "./Plot";

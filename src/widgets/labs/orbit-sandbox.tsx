@@ -1,6 +1,6 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
-  Arrow, Button, C, ControlRow, DEG, Figure, Label, M, Readout, Segmented, Slider, Svg, Toggle,
+  Arrow, Button, C, ControlRow, DEG, Figure, Label, M, Readout, Segmented, Slider, StepButton, Svg, Toggle,
   formatNumber, hohmann, pathFrom, useAnimationFrame, useLab,
 } from "../lib";
 import { applyBurn, burnVector, conicPath, elements, fmtDuration, fmtInt, lvlh, radius, speed, type BurnDir } from "./_orbit-core";
@@ -52,6 +52,9 @@ const nudgeDv = (dv: number, up: boolean) =>
   Math.min(DV_MAX, Math.max(DV_MIN, roundDv(dv + (up ? 1 : -1) * dvUnit(dv, up))));
 
 const STARS = starField(70, W, H, 11);
+
+/** Lettering that a line may run through: its outline in the page's color cuts the line first. */
+const OVER_LINES: CSSProperties = { paintOrder: "stroke", stroke: C.surface, strokeWidth: 4, strokeLinejoin: "round" };
 
 function makeSim(mission: Mission, leadDeg: number, integ: Integrator): Sim {
   if (mission === "rendezvous") return newSim(Z_LEO, leadDeg * DEG);
@@ -212,15 +215,20 @@ export default function OrbitSandbox({
     const tw = text.length * 6.8;
     let lx = p.x + ux0 * 12;
     let ly = p.y + uy0 * (side ? 12 : 16);
+    // At the top and bottom there is no room between the orbit and the lines of text: write it inside the orbit.
+    if (!side && (ly < 48 || ly > H - 44)) ly = p.y - uy0 * 26;
     // keep it on the canvas and clear of the HUD lines (top 44 px, bottom 40 px)
     if (anchor === "start") lx = Math.min(lx, W - 8 - tw);
     else if (anchor === "end") lx = Math.max(lx, 8 + tw);
     else lx = Math.min(W - 8 - tw / 2, Math.max(8 + tw / 2, lx));
     ly = Math.min(H - 44, Math.max(48, ly));
+    const onEarth = Math.hypot(lx - CX, ly - CY) < RE * k - 8; // no lines there, and an outline in the page's color would show
     return (
       <g key={key}>
         <circle cx={p.x} cy={p.y} r={3.5} fill={C.bg} stroke={color} strokeWidth={1.6} />
-        <Label x={lx} y={ly} anchor={anchor} size={11} color={color} mono>{text}</Label>
+        <g style={onEarth ? undefined : OVER_LINES}>
+          <Label x={lx} y={ly} anchor={anchor} size={11} color={color} mono>{text}</Label>
+        </g>
       </g>
     );
   };
@@ -258,14 +266,14 @@ export default function OrbitSandbox({
       </>
     ) : mission === "rendezvous" ? (
       <>
-        The hollow marker is the target, in your own orbit. The strip below shows you as seen from the target: along-track
-        horizontally, up vertically. To catch up with something ahead of you, slow down, then watch the loops.
+        The hollow marker is the target, in your own orbit. The strip under the main view shows you as seen from the target:
+        along-track horizontally, up vertically. To catch up with something ahead of you, slow down, then watch the loops.
       </>
     ) : (
       <>
         Choose a direction and a <M>{"\\Delta v"}</M>, then burn now or at the next periapsis or apoapsis. The solid curve is
-        the orbit you are on (it changes only when you burn); the faint trail is where you have been. Earth and orbit are to scale.
-        Try the Euler propagator and watch the energy.
+        the orbit you are on (with the exact Kepler propagator it changes only when you burn); the faint trail is where you have
+        been. Earth and orbit are to scale. Try the Euler propagator and watch the energy.
       </>
     );
 
@@ -297,14 +305,16 @@ export default function OrbitSandbox({
           <circle cx={IX(rel.y)} cy={IY(rel.x)} r={4.5} fill={C.accent} />
         </g>
         <rect x={IW / 2 - 5} y={IH / 2 - 5} width={10} height={10} fill={C.bg} stroke={C.s3} strokeWidth={1.8} transform={`rotate(45 ${IW / 2} ${IH / 2})`} />
-        <Label x={IW - 10} y={IH / 2 - 10} anchor="end" size={11} color={C.faint}>V-bar · direction of flight →</Label>
-        <Label x={IW / 2 + 8} y={12} anchor="start" size={11} color={C.faint}>R-bar · up (away from Earth)</Label>
-        <Label x={10} y={14} anchor="start" size={11} color={C.muted}>Seen from the target</Label>
-        <Label x={10} y={IH - 14} anchor="start" size={11} color={C.muted} mono>
-          {`range ${fmtKm(rel.range)} · relative speed ${rel.speed < 100 ? formatNumber(rel.speed, ".2f") : fmtInt(rel.speed)} m/s`}
-        </Label>
+        <g style={OVER_LINES}>
+          <Label x={IW - 10} y={IH / 2 - 10} anchor="end" size={11} color={C.faint}>V-bar · direction of flight →</Label>
+          <Label x={IW / 2 + 8} y={12} anchor="start" size={11} color={C.faint}>R-bar · up (away from Earth)</Label>
+          <Label x={10} y={14} anchor="start" size={11} color={C.muted}>Seen from the target</Label>
+          <Label x={10} y={IH - 14} anchor="start" size={11} color={C.muted} mono>
+            {`range ${fmtKm(rel.range)} · relative speed ${rel.speed < 100 ? formatNumber(rel.speed, ".2f") : fmtInt(rel.speed)} m/s`}
+          </Label>
+        </g>
         <line x1={IW - 14 - bar * kk} y1={IH - 14} x2={IW - 14} y2={IH - 14} stroke={C.muted} strokeWidth={1.5} />
-        <Label x={IW - 14 - (bar * kk) / 2} y={IH - 26} size={10} color={C.muted} mono>{fmtKm(bar)}</Label>
+        <Label x={IW - 14 - (bar * kk) / 2} y={IH - 26} size={10} color={C.muted} mono>{bar >= 1000 ? `${formatNumber(bar / 1000)} km` : `${formatNumber(bar)} m`}</Label>
       </Svg>
     );
   }
@@ -389,8 +399,8 @@ export default function OrbitSandbox({
           </ControlRow>
           <ControlRow>
             <Slider label="Δv" value={tickFromDv(dv)} onChange={(u) => setDv(dvFromTick(Math.round(u)))} min={0} max={TICKS} step={1} format={() => fmtDv(dv)} unit="m/s" />
-            <Button title="Fine-tune: one step smaller" onClick={() => setDv((d) => nudgeDv(d, false))}>−</Button>
-            <Button title="Fine-tune: one step larger" onClick={() => setDv((d) => nudgeDv(d, true))}>+</Button>
+            <StepButton title="Fine-tune: one step smaller. Hold to keep going." onStep={() => setDv((d) => nudgeDv(d, false))}>−</StepButton>
+            <StepButton title="Fine-tune: one step larger. Hold to keep going." onStep={() => setDv((d) => nudgeDv(d, true))}>+</StepButton>
           </ControlRow>
           <ControlRow>
             <Button variant="primary" disabled={!flying} onClick={() => setSim((s0) => burnNow(s0, dir, dv))}>Burn now</Button>
@@ -448,13 +458,13 @@ export default function OrbitSandbox({
             <g>
               <circle cx={X(tgt.r[0])} cy={Y(tgt.r[1])} r={6} fill={C.bg} stroke={C.s3} strokeWidth={2} />
               {(() => {
-                // "target" tag, outside the orbit, on the far side from the ship
+                // "target" tag, inside the orbit: outside it stand the names of the apsides and the lines of text
                 const tr = Math.hypot(tgt.r[0], tgt.r[1]) || 1;
                 const ox = tgt.r[0] / tr;
                 const oy = tgt.r[1] / tr;
-                const tx = X(tgt.r[0]) + ox * 18;
-                const ty = Y(tgt.r[1]) - oy * 16;
-                return <Label x={tx} y={ty} anchor={ox > 0.35 ? "start" : ox < -0.35 ? "end" : "middle"} size={11} color={C.s3}>target</Label>;
+                const tx = X(tgt.r[0]) - ox * 18;
+                const ty = Y(tgt.r[1]) + oy * 18;
+                return <Label x={tx} y={ty} anchor={ox > 0.35 ? "end" : ox < -0.35 ? "start" : "middle"} size={11} color={C.s3}>target</Label>;
               })()}
             </g>
           )}
@@ -468,17 +478,19 @@ export default function OrbitSandbox({
           <circle cx={ship.x} cy={ship.y} r={5} fill={flying ? C.accent : C.bad} />
           </g>
           {/* HUD */}
-          <Label x={12} y={16} anchor="start" size={12} color={status.color}>{status.text}</Label>
-          {pendText && <Label x={12} y={34} anchor="start" size={11} color={C.warn}>{pendText}</Label>}
-          <Label x={W - 12} y={H - 30} anchor="end" size={11} mono color={C.faint}>
-            {`h = ${fmtInt(el.h / 1e6)} km²/s`}
-          </Label>
-          <Label x={W - 12} y={H - 14} anchor="end" size={11} mono color={drift > 1e-6 ? C.warn : C.faint}>
-            {`energy drift since last burn: ${drift < 1e-12 ? "< 10⁻¹²" : formatNumber(drift, "e1")}`}
-          </Label>
-          <Label x={12} y={H - 14} anchor="start" size={11} mono color={C.faint}>
-            {`t = ${fmtDuration(sim.t)} · ${warp === 0 ? "paused" : `${fmtInt(warp)}×`}`}
-          </Label>
+          <g style={OVER_LINES}>
+            <Label x={12} y={16} anchor="start" size={12} color={status.color}>{status.text}</Label>
+            {pendText && <Label x={12} y={34} anchor="start" size={11} color={C.warn}>{pendText}</Label>}
+            <Label x={W - 12} y={H - 30} anchor="end" size={11} mono color={C.faint}>
+              {`h = ${fmtInt(el.h / 1e6)} km²/s`}
+            </Label>
+            <Label x={W - 12} y={H - 14} anchor="end" size={11} mono color={drift > 1e-6 ? C.warn : C.faint}>
+              {`energy drift since last burn: ${drift < 1e-12 ? "< 10⁻¹²" : formatNumber(drift, "e1")}`}
+            </Label>
+            <Label x={12} y={H - 14} anchor="start" size={11} mono color={C.faint}>
+              {`t = ${fmtDuration(sim.t)} · ${warp === 0 ? "paused" : `${fmtInt(warp)}×`}`}
+            </Label>
+          </g>
         </Svg>
         {inset}
       </div>

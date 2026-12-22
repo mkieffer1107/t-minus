@@ -7,7 +7,7 @@ import * as jaxModule from "@jax-js/jax";
 import { makeJaxEngine, type JaxEngine } from "../src/widgets/labs/_gps-jax";
 import {
   analyticEngine, analyticJacobian, cov2, DEFAULT_SKY, dopFromQ, flatFit, losFromAzEl, makeProblem, modelRanges,
-  normalMatrix, invert, satFromSky, solveFix, TRUTH, type Vec3,
+  NO_FIX_DOP, normalMatrix, invert, satFromSky, solveFix, TRUTH, type Vec3,
 } from "../src/widgets/labs/_gps-model";
 
 let jaxEng: JaxEngine;
@@ -116,6 +116,27 @@ describe("dilution of precision", () => {
     const bunched = makeProblem([{ az: 10, el: 60 }, { az: 30, el: 65 }, { az: 20, el: 50 }, { az: 50, el: 58 }, { az: 0, el: 70 }], 0, 1).sats;
     expect(dopFromQ(invert(normalMatrix(analyticJacobian(bunched, TRUTH)))).gdop).toBeGreaterThan(10);
   });
+
+  test("satellites all at one elevation: height and clock are lost, the horizontal position is not", () => {
+    // Rows (−c sin a, −c cos a, −s, 1) for four azimuths 90° apart: Σ sin² = Σ cos² = 2, so HDOP² = 2/(2c²).
+    for (const first of [45, 40, 13]) {
+      const { sats } = makeProblem([0, 90, 180, 270].map((a) => ({ az: a + first, el: 30 })), 0, 1);
+      for (const eng of [analyticEngine, jaxEng]) {
+        const d = dopFromQ(eng.cofactor(eng.jacobian(sats, TRUTH)));
+        expect(d.hdop).toBeCloseTo(1 / Math.cos(Math.PI / 6), 6);
+        expect(d.vdop).toBeGreaterThan(NO_FIX_DOP);
+        expect(d.gdop).toBeGreaterThan(NO_FIX_DOP);
+      }
+    }
+  });
+
+  test("two of four satellites in one direction: every DOP is lost", () => {
+    const { sats } = makeProblem([{ az: 40, el: 62 }, { az: 40, el: 62 }, { az: 200, el: 55 }, { az: 290, el: 30 }], 0, 1);
+    for (const eng of [analyticEngine, jaxEng]) {
+      const d = dopFromQ(eng.cofactor(eng.jacobian(sats, TRUTH)));
+      for (const v of [d.gdop, d.pdop, d.hdop, d.vdop]) expect(v).toBeGreaterThan(NO_FIX_DOP);
+    }
+  });
 });
 
 describe("Monte-Carlo", () => {
@@ -166,5 +187,19 @@ describe("flatland", () => {
     expect(right.rms).toBeLessThan(1e-6);
     expect(Math.hypot(right.x - rx[0], right.y - rx[1])).toBeLessThan(1e-4);
     expect(flatFit(tx, meas.map((m) => m - cb + 8)).rms).toBeGreaterThan(1);
+  });
+
+  test("at the right bias the best point is the receiver, wherever the transmitters are dragged", () => {
+    const rx: [number, number] = [18, -12];
+    const layouts: [number, number][][] = [
+      [[-140, 80], [-120, 0], [-140, -80]], // all on one side: from the centroid alone the search ran off to 282 km
+      [[-110, 88], [0, 88], [125, 88]], // on one line: a mirror-image point fits as well
+      [[-115.3, -9.9], [-80.7, -9.3], [144, 3.8]], // nearly on one line: it fits almost as well
+    ];
+    for (const tx of layouts) {
+      const fit = flatFit(tx, tx.map((t) => Math.hypot(t[0] - rx[0], t[1] - rx[1])));
+      expect(fit.rms).toBeLessThan(1e-3);
+      expect(Math.hypot(fit.x - rx[0], fit.y - rx[1])).toBeLessThan(0.1);
+    }
   });
 });

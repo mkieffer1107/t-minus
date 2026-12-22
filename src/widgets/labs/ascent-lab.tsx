@@ -363,6 +363,8 @@ function TrajectoryView({ flight, now, t }: { flight: Flight; now: Sample; t: nu
     const raw = orbitPoints(o.a, o.e, 360, o.argp);
     return pathFrom(raw.map(([x, y]) => (Math.hypot(x, y) < R_EARTH ? ([NaN, NaN] as [number, number]) : map(x, y))));
   }, [flight, map]);
+  // An orbit that never clears the atmosphere is all but hidden by the ground: nothing to name.
+  const showsOrbit = flight.end !== "crash" && flight.apogee >= SPACE_APOGEE;
   const [vx, vy] = map(now.x, now.y);
   const clipId = `ascent-clip-${useId().replace(/:/g, "")}`;
 
@@ -403,14 +405,12 @@ function TrajectoryView({ flight, now, t }: { flight: Flight; now: Sample; t: nu
             })}
           <circle cx={vx} cy={vy} r={5} fill={C.accent} />
         </g>
-        {view === "ascent" && (
-          <Label x={10} y={14} anchor="start" size={11} color={C.faint}>
-            true scale · dotted line: 100 km
-          </Label>
-        )}
+        <Label x={10} y={14} anchor="start" size={11} color={C.faint}>
+          {`true scale${view === "ascent" ? " · dotted: 100 km" : ""}${showsOrbit ? " · dashed: final orbit" : ""}`}
+        </Label>
         <g>
-          <line x1={W - 170} y1={14} x2={W - 152} y2={14} stroke={C.s1} strokeWidth={2.2} />
-          <Label x={W - 148} y={14} anchor="start" size={11}>
+          <line x1={W - 186} y1={14} x2={W - 168} y2={14} stroke={C.s1} strokeWidth={2.2} />
+          <Label x={W - 164} y={14} anchor="start" size={11}>
             stage 1
           </Label>
           <line x1={W - 104} y1={14} x2={W - 86} y2={14} stroke={C.s2} strokeWidth={2.2} />
@@ -447,6 +447,13 @@ function Histories({ flight, t }: { flight: Flight; t: number }) {
     out.push([last.t, H.f(last)]);
     return out;
   }, [flight, H]);
+  // Headroom for the names of the events, which stand in one or two rows along the top of the plot.
+  const domain = useMemo((): [number, number] => {
+    const ys = pts.map((p) => p[1]);
+    const lo = Math.min(...ys);
+    const hi = Math.max(...ys);
+    return [lo < 0 ? lo - 0.07 * (hi - lo) : 0, hi + 0.22 * (hi - lo)];
+  }, [pts]);
   // Stage-2 ignition is 3 s after MECO: draw its line but let MECO carry the label.
   const lines: RefLine[] = flight.events.map((e) => ({ x: e.t, label: e.key === "ignition" ? undefined : e.label, color: e.key === "maxq" ? C.warn : C.faint, dashed: true }));
   const now = sampleAt(flight.samples, t);
@@ -460,7 +467,7 @@ function Histories({ flight, t }: { flight: Flight; t: number }) {
       <Plot
         height={250}
         x={{ label: "Time since liftoff (s)", domain: [0, Math.max(10, flight.tEnd)] }}
-        y={{ label: H.axis }}
+        y={{ label: H.axis, domain }}
         series={[{ points: pts, color: 1 }]}
         lines={lines}
         markers={[{ x: now.t, y: H.f(now), color: C.accent }]}
@@ -474,7 +481,7 @@ function Histories({ flight, t }: { flight: Flight; t: number }) {
 function LedgerView({ flight }: { flight: Flight }) {
   const L = flight.ledger;
   const W = 640;
-  const H = 128;
+  const H = 136;
   const x0 = 92;
   const scaleMax = Math.max(11_000, L.total.ideal + flight.marginDv + 200);
   const sx = (v: number) => ((W - x0 - 16) * v) / scaleMax;
@@ -487,7 +494,7 @@ function LedgerView({ flight }: { flight: Flight }) {
     { v: L.total.grav, label: "gravity", color: C.s4 },
     { v: L.total.drag, label: "drag", color: C.s5 },
     { v: L.total.steer, label: "steering", color: C.s6 },
-    { v: L.total.press, label: "back-pressure", color: C.s3 },
+    { v: L.total.press, label: "back-pressure", color: C.muted }, // not a green: the final speed beside it is one
     { v: flight.finalSpeed, label: "final speed", color: C.good },
   ];
   const ref = 9400;
@@ -506,8 +513,8 @@ function LedgerView({ flight }: { flight: Flight }) {
         <Label x={x0 + sx(ref)} y={110} size={11} color={C.accent2}>
           course figure ≈ 9.4 km/s
         </Label>
-        {[0, 2000, 4000, 6000, 8000, 10000].map((v) => (
-          <Label key={v} x={x0 + sx(v)} y={124} size={10} color={C.faint} mono>
+        {[0, 2000, 4000, 6000, 8000, 10000, 12000, 14000].filter((v) => v <= scaleMax - 700).map((v) => (
+          <Label key={v} x={x0 + sx(v)} y={132} size={10} color={C.faint} mono>
             {v === 0 ? "0" : `${v / 1000} km/s`}
           </Label>
         ))}
@@ -533,7 +540,8 @@ function Bar({ x, y, h, segs, sx }: { x: number; y: number; h: number; segs: Seg
         const el = (
           <g key={s.label}>
             <rect x={at} y={y} width={w} height={h} fill={s.color} opacity={s.faint ? 0.25 : 0.85} stroke={C.bg} strokeWidth={1} />
-            {w > 52 && (
+            {/* 7.6 units a letter: the width of the lettering on a phone */}
+            {w > s.label.length * 7.6 + 4 && (
               <Label x={at + w / 2} y={y + h / 2} size={10.5} color={s.faint ? C.muted : "var(--accent-ink)"} bold={!s.faint}>
                 {s.label}
               </Label>
@@ -558,7 +566,7 @@ function LedgerTable({ flight }: { flight: Flight }) {
     { label: "= speed gained", get: (l) => l.gain, strong: true },
   ];
   const cell: CSSProperties = { padding: "3px 10px", textAlign: "right", fontVariantNumeric: "tabular-nums", borderBottom: `1px solid ${C.grid}` };
-  const head: CSSProperties = { ...cell, color: C.muted, fontWeight: 600 };
+  const head: CSSProperties = { ...cell, color: C.muted, fontWeight: 600, whiteSpace: "nowrap" };
   const fmt = commas;
   const mecoT = flight.events.find((e) => e.key === "meco")?.t;
   const meco = mecoT === undefined ? null : sampleAt(flight.samples, mecoT);
@@ -586,8 +594,8 @@ function LedgerTable({ flight }: { flight: Flight }) {
       </table>
       <div style={{ fontSize: 12, color: C.faint, textAlign: "center", marginTop: 4 }}>
         {meco &&
-          `MECO at ${commas(meco.t)} s: ${commas(meco.h / 1000)} km, ${formatNumber(meco.v / 1000, ".2f")} km/s, γ ${fix1((meco.gamma * 180) / Math.PI)}°. `}
-        {`Stage 2 column includes the ${VEHICLE.coast} s coast after MECO. Unused upper-stage propellant: ${formatNumber(flight.propLeft / 1000, ".1f")} t (≈ ${fmt(flight.marginDv)} m/s more).`}
+          `MECO at ${commas(meco.t)}\u00a0s: ${commas(meco.h / 1000)}\u00a0km, ${formatNumber(meco.v / 1000, ".2f")}\u00a0km/s, γ\u00a0${fix1((meco.gamma * 180) / Math.PI)}°. `}
+        {`Stage 2 column includes the ${VEHICLE.coast}\u00a0s coast after MECO. Unused upper-stage propellant: ${formatNumber(flight.propLeft / 1000, ".1f")}\u00a0t (≈\u00a0${fmt(flight.marginDv)}\u00a0m/s more).`}
       </div>
     </div>
   );
@@ -752,8 +760,10 @@ function SweepView({ params, onPick }: { params: AscentParams; onPick: (kick: nu
       <div style={{ fontSize: 12, color: C.faint, textAlign: "center" }}>
         {mode === "perigee"
           ? "green: orbit (perigee ≥ 150 km, stronger = higher) · amber: perigee above ground but too low · red: falls back · gray: hits the ground"
-          : `orbits only, stronger color = fewer losses (${commas(lossLo)}–${commas(lossHi)} m/s) · ring: your design`}
-        {` · other controls held at your values (payload ${formatNumber(params.payload / 1000, ".1f")} t)`}
+          : cells && nOrbit === 0
+            ? "orbits only: none of these designs reaches orbit"
+            : `orbits only, stronger color = smaller losses${nOrbit ? ` (${commas(lossLo)}–${commas(lossHi)}\u00a0m/s)` : ""}`}
+        {`${inside ? " · ring: your design" : ""} · other controls held at your values (payload ${formatNumber(params.payload / 1000, ".1f")}\u00a0t)`}
       </div>
     </div>
   );

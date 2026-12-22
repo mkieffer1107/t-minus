@@ -167,10 +167,12 @@ export default function ConstellationViewer({ preset: preset0 = "starlink" }: { 
       // coverage cells
       const cw = W / cov.nLon;
       const ch = H / cov.nLat;
-      // Cells meet on whole pixels (no overlap), so translucent fills leave no seams.
+      // Cells meet on whole pixels of the canvas, whose scale need not be a whole number, so translucent fills leave no seams.
+      const scale = ctx.getTransform().a;
+      const snap = (v: number) => Math.round(v * scale) / scale;
       for (let j = 0; j < cov.nLat; j++) {
-        const y0 = Math.round(j * ch);
-        const y1 = Math.round((j + 1) * ch);
+        const y0 = snap(j * ch);
+        const y1 = snap((j + 1) * ch);
         for (let i = 0; i < cov.nLon; i++) {
           const c = cov.count[j * cov.nLon + i]!;
           if (c === 0) {
@@ -181,8 +183,8 @@ export default function ConstellationViewer({ preset: preset0 = "starlink" }: { 
             ctx.globalAlpha = 0.12 + 0.58 * (1 - Math.exp(-c / 6));
             ctx.fillStyle = colors.accent2;
           }
-          const x0 = Math.round(i * cw);
-          ctx.fillRect(x0, y0, Math.round((i + 1) * cw) - x0, y1 - y0);
+          const x0 = snap(i * cw);
+          ctx.fillRect(x0, y0, snap((i + 1) * cw) - x0, y1 - y0);
         }
       }
       ctx.globalAlpha = 1;

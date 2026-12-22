@@ -48,6 +48,6 @@
   <line x1="340" y1="20" x2="340" y2="280" class="faint"/>
   <text x="20" y="26" class="tag">reference axes</text>
   <text x="360" y="26" class="tag">body axes</text>
-  <text x="170" y="270" text-anchor="middle" class="sym">v<tspan dy="3" font-size="9">ref</tspan><tspan dy="-3"> = (0.58, −0.58, −0.91)</tspan></text>
+  <text x="170" y="270" text-anchor="middle" class="sym">v<tspan dy="3" font-size="9" font-style="normal">ref</tspan><tspan dy="-3"> = (0.58, −0.58, −0.91)</tspan></text>
   <text x="510" y="270" text-anchor="middle" class="sym t1">v<tspan dy="3" font-size="9">b</tspan><tspan dy="-3"> = (0.85, −0.65, −0.60)</tspan></text>
 </svg>

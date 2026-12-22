@@ -77,13 +77,16 @@ export default function LandingByGuidance({ tgo: tgo0 = 15 }: { tgo?: number }) 
   const tilC = run.t.flatMap((t, i) => (on[i] ? [[t, Math.max(-90, Math.min(90, run.tiltCmd[i]!))] as [number, number]] : []));
   const tilTop = Math.max(...tilC.map((p) => Math.abs(p[1])));
   const tilMax = tilTop > 60 ? 95 : 65;
-  const planUnder = Math.min(...plan.z) < -0.5;
+  // a few millimeters are enough: a path that only grazes the ground still lands the vehicle short of the pad
+  const planUnder = Math.min(...plan.z) < -0.002;
   const miss = Math.abs(run.xEnd);
   const spd = Math.hypot(run.vxEnd, run.vzEnd);
+  // one decimal, but two right at the limit: a landing at 1.96 m/s must not read 2.0
+  const at = `${formatNumber(spd, Math.abs(spd - LAND_2D.speed) < 0.05 ? ".2f" : ".1f")}\u00a0m/s`;
   const verdict = ok
-    ? { text: `Landed ${formatNumber(miss, ".1f")} m off at ${formatNumber(spd, ".1f")} m/s`, tone: "good" as const }
+    ? { text: `Landed ${formatNumber(miss, ".1f")}\u00a0m off at ${at}`, tone: "good" as const }
     : run.touched
-      ? { text: `Hit ${formatNumber(miss, miss < 10 ? ".1f" : "int")} m off at ${formatNumber(spd, ".1f")} m/s`, tone: "bad" as const }
+      ? { text: `Hit ${formatNumber(miss, miss < 10 ? ".1f" : "int")}\u00a0m off at ${at}`, tone: "bad" as const }
       : { text: "Never reached the ground", tone: "bad" as const };
   const tiltNow = (run.tilt[iNow]! * Math.PI) / 180;
 
@@ -96,7 +99,7 @@ export default function LandingByGuidance({ tgo: tgo0 = 15 }: { tgo?: number }) 
           step from the real state. The dashed path is what it would fly with no engine limits; in the plots the dashed line is what it asks for
           along the real flight. Red segments and arrows mark where the test rocket's 40–100% throttle or 30° tilt limit clips the command;
           gray is free fall, once <M>{"t_{go}"}</M> has run out and the engine is off. Shorten <M>{"t_{go}"}</M> until it fails; from the
-          Late divert start, lengthen it until the plan dives below the ground, and find the window in between. Landing: within {LAND_2D.miss} m at under {LAND_2D.speed} m/s.
+          Late divert start, lengthen it until the plan dives below the ground, and find the window in between. Landing: within {LAND_2D.miss}&nbsp;m at under {LAND_2D.speed}&nbsp;m/s.
         </>
       }
       readouts={

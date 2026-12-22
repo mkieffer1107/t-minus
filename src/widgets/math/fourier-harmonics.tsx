@@ -130,7 +130,7 @@ export default function FourierHarmonics({ terms: terms0 = 3 }: { terms?: number
         <>
           <Plot height={170} x={{ label: "time (s)", domain: [-1.5, 1.5] }} y={{ domain: [-0.2, 1.3], ticks: 4 }} series={[{ points: pulse.x, color: 1, fill: true }]} />
           <Plot
-            height={190}
+            height={206}
             x={{ label: "frequency (Hz)", domain: [0, F_MAX] }}
             y={{ label: "|spectrum| ÷ its value at 0 Hz", domain: [0, 1.05], ticks: 4 }}
             series={[{ points: pulse.spec, color: 2, fill: true }]}

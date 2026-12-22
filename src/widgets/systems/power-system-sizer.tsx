@@ -21,6 +21,9 @@ const CX = 230;
 const CY = 150;
 const RPX = 100; // Earth radius in drawing pixels (orbit drawn to true scale)
 
+/** Shade, darker than what it covers in both themes: gray (in percent) on the light page, black on the dark one, where gray would shine. */
+const shade = (gray: number) => `light-dark(color-mix(in srgb, ${C.faint} ${gray}%, transparent), color-mix(in srgb, black 80%, transparent))`;
+
 export default function PowerSystemSizer({ load = 1000, altitude = 550 }: { load?: number; altitude?: number }) {
   const [P, setP] = useState(clamp(load, 100, 20000));
   const [z, setZ] = useState(clamp(altitude, 300, 2000));
@@ -43,9 +46,9 @@ export default function PowerSystemSizer({ load = 1000, altitude = 550 }: { load
   const rpx = (RPX * r) / R_EARTH_KM;
   const sb = Math.sin((Math.abs(beta) * Math.PI) / 180);
   const XMAX = W - CX - 190; // shadow drawn out to just short of the inset
-  // Shadow cylinder ∩ orbit plane: x² sin²β + y² < R², x > 0 (x measured anti-sunward).
+  // Shadow cylinder ∩ orbit plane: x² sin²β + y² < R², x > 0 (x measured anti-sunward), in even steps of angle: at β = 0 its edges are parallel.
   const shadow = [
-    ...linspace(-RPX, RPX, 61).map((y) => [CX + Math.min(XMAX, Math.sqrt(Math.max(0, RPX * RPX - y * y)) / Math.max(sb, 1e-6)), CY + y] as [number, number]),
+    ...linspace(-Math.PI / 2, Math.PI / 2, 61).map((a) => [CX + Math.min(XMAX, (RPX * Math.cos(a)) / Math.max(sb, 1e-6)), CY + RPX * Math.sin(a)] as [number, number]),
     [CX, CY + RPX] as [number, number],
     [CX, CY - RPX] as [number, number],
   ];
@@ -117,7 +120,7 @@ export default function PowerSystemSizer({ load = 1000, altitude = 550 }: { load
             {Math.round(beta)}° above the page
           </Label>
         )}
-        <path d={pathFrom(shadow, true)} fill={C.faint} opacity={0.22} />
+        <path d={pathFrom(shadow, true)} fill={shade(22)} />
         {/* Near β = 90° the cut is hidden under the Earth, and there is nothing to name. */}
         {sb < 0.98 && (
           <Label x={CX + Math.min(XMAX, RPX / Math.max(sb, 1e-6)) - 8} y={CY - Math.max(RPX, rpx) - 8} anchor="end" color={C.faint} size={11}>
@@ -125,7 +128,7 @@ export default function PowerSystemSizer({ load = 1000, altitude = 550 }: { load
           </Label>
         )}
         <circle cx={CX} cy={CY} r={RPX} fill={C.surface2} stroke={C.s1} strokeWidth={1.5} />
-        <path d={`M${CX},${CY - RPX} A${RPX},${RPX} 0 0 1 ${CX},${CY + RPX} A${RPX * sb},${RPX} 0 0 0 ${CX},${CY - RPX} Z`} fill={C.faint} opacity={0.35} />
+        <path d={`M${CX},${CY - RPX} A${RPX},${RPX} 0 0 1 ${CX},${CY + RPX} A${RPX * sb},${RPX} 0 0 0 ${CX},${CY - RPX} Z`} fill={shade(35)} />
         <Label x={CX - 30} y={CY + 4} color={C.muted} size={12}>
           Earth
         </Label>

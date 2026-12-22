@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Arrow, Button, C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, Toggle, formatNumber, useAnimationFrame, useLab } from "../lib";
 import { bestGuidance, flyGuidance, H1, preset, rolloutTS, START_PRESETS, type PresetId, type Start2D } from "./_landing-model";
 import { createOptimiser, initialGuess, isConverged, type Optimiser, type OptSettings } from "./_landing-opt";
@@ -84,6 +84,7 @@ export default function LandingOptimiser() {
   const optRef = useRef<Optimiser | null>(null);
   const convergedAt = useRef<number | null>(null);
   const autoStart = useRef(false);
+  const clipId = useId();
 
   const best = useMemo(() => bestGuidance(H1, start), [start]);
   const guidance = useMemo(() => (best ? flyGuidance(H1, start, best.T, true) : null), [best, start]);
@@ -156,13 +157,14 @@ export default function LandingOptimiser() {
   };
 
   // ── drawing
-  const all = [...view.x, ...(guidance?.x ?? []), start.x, 0];
+  // a guess that flies on under the ground leaves the picture through the ground band, 20 m down
+  const all = [...view.x.filter((_, i) => view.z[i]! > -20), ...(guidance?.x ?? []), start.x, 0];
   const xmin = Math.min(...all) - 40;
   const xmax = Math.max(...all) + 40;
   const zmax = Math.max(start.z, ...view.z) * 1.08 + 10;
   const sc = Math.min((W - 30) / (xmax - xmin), (H - 40) / (zmax + 20));
   const X = (x: number) => 15 + (x - xmin) * sc + ((W - 30) - (xmax - xmin) * sc) / 2;
-  const Z = (z: number) => H - 24 - Math.max(-20, z) * sc;
+  const Z = (z: number) => H - 24 - z * sc;
   const path = view.x.map((x, i) => `${i ? "L" : "M"}${X(x).toFixed(1)},${Z(view.z[i]!).toFixed(1)}`).join("");
   const gPath = guidance ? guidance.x.map((x, i) => `${i ? "L" : "M"}${X(x).toFixed(1)},${Z(guidance.z[i]!).toFixed(1)}`).join("") : "";
   const fs = 30 / H1.fMax;
@@ -190,17 +192,17 @@ export default function LandingOptimiser() {
       caption={
         <>
           Press <b>Run</b>. The orange track is the current guess at the thrust profile, rolled forward through the dynamics; jax-js
-          differentiates the whole rollout and Adam nudges all {2 * N + 1} numbers downhill about a thousand times a second. Watch the
+          differentiates the whole rollout and Adam nudges all {2 * N + 1} numbers downhill hundreds of times a second. Watch the
           trajectory bend onto the pad (it turns green once it lands), the loss fall, and the throttle settle into a low phase, then full
-          thrust. The dashed track is the cheapest stage-3 landing from the same start. Try <b>Gentle</b> for a clean 40% → 100% switch;
-          fix <M>{"t_f"}</M> to see what the free time of flight was worth; set the fuel weight to 1,000 to watch it trade accuracy for
+          thrust. The dashed track is the cheapest stage-3 landing from the same start. Try <b>Gentle</b>, where the throttle
+          goes from 40% to 100%; fix <M>{"t_f"}</M> to see what the free time of flight was worth; set the fuel weight to 1,000 to watch it trade accuracy for
           propellant.
         </>
       }
       readouts={
         <>
           <Readout label="Iteration" value={view.iter} sig={5} />
-          <Readout label="Touchdown miss / speed" value={`${formatNumber(miss, ".2f")} m · ${formatNumber(view.vEnd, ".2f")} m/s`} tone={view.converged ? "good" : "default"} />
+          <Readout label="Touchdown miss / speed" value={`${formatNumber(miss, miss < 10 ? ".2f" : "int")} m · ${formatNumber(view.vEnd, view.vEnd < 10 ? ".2f" : "int")} m/s`} tone={view.converged ? "good" : "default"} />
           <Readout label="Propellant" value={view.prop} unit="kg" sig={4} tone="accent" />
           <Readout label={<>Best stage-3 guidance (<M>{"t_{go}"}</M>)</>} value={best ? `${formatNumber(best.prop, ".1f")} kg (${formatNumber(best.T)} s)` : "no landing"} />
           <Readout label={<M>{"t_f"}</M>} value={view.tf} unit="s" sig={3} />
@@ -223,7 +225,7 @@ export default function LandingOptimiser() {
       }
       controls={
         <>
-          <div className="w-play">
+          <div className="w-play" style={{ alignItems: "center" }}>
             <Button variant="primary" onClick={done ? runAgain : () => setRunning((r) => !r)} disabled={!jax || !!error}>
               {running ? "❚❚ Pause" : done ? "↻ Run again" : view.iter > 0 ? "▶ Resume" : "▶ Run"}
             </Button>
@@ -232,7 +234,7 @@ export default function LandingOptimiser() {
             </Button>
           </div>
           <Segmented label="Start" value={pid} onChange={(v) => setPid(v)} options={START_PRESETS.map((p) => ({ value: p.id, label: p.label }))} />
-          <Segmented label={<>Fuel weight <M>{"w_{fuel}"}</M></>} value={wFuel} onChange={setWFuel} options={FUEL_WEIGHTS.map((w) => ({ value: w, label: formatNumber(w, "int") }))} />
+          <Segmented label={<>Fuel weight <M>{"w_{\\text{fuel}}"}</M></>} value={wFuel} onChange={setWFuel} options={FUEL_WEIGHTS.map((w) => ({ value: w, label: formatNumber(w, "int") }))} />
           <Slider label={free ? <>First guess for <M>{"t_f"}</M></> : <M>{"t_f"}</M>} value={tf} onChange={setTf} min={10} max={30} step={0.5} unit="s" />
           <Toggle label={<>Let the optimizer choose <M>{"t_f"}</M></>} checked={free} onChange={setFree} />
         </>
@@ -244,8 +246,13 @@ export default function LandingOptimiser() {
           <line x1={0} y1={Z(0)} x2={W} y2={Z(0)} stroke={C.muted} />
           <rect x={X(0) - 10} y={Z(0) - 2} width={20} height={4} fill={C.accent2} />
           {gPath && <path d={gPath} fill="none" stroke={C.faint} strokeDasharray="5 4" strokeWidth={1.4} />}
-          <path d={path} fill="none" stroke={view.converged ? C.good : C.accent} strokeWidth={2.2} />
-          {arrows}
+          <clipPath id={clipId}>
+            <rect x={0} y={0} width={W} height={H} />
+          </clipPath>
+          <g clipPath={`url(#${clipId})`}>
+            <path d={path} fill="none" stroke={view.converged ? C.good : C.accent} strokeWidth={2.2} />
+            {arrows}
+          </g>
           <Booster x={X(view.x[0]!)} y={Z(view.z[0]!)} h={20} tilt={view.th[0]!} flame={view.u[0]! * 0.8} />
           <Label x={12} y={16} anchor="start" size={11}>
             {`Test rocket · ${N} knots · loss ${Number.isFinite(view.loss) ? formatNumber(view.loss, "3") : "—"}`}
@@ -256,7 +263,7 @@ export default function LandingOptimiser() {
       <PlotGrid min={200}>
         <div>
           <PlotTitle>Loss vs iteration</PlotTitle>
-          <Plot height={170} series={[{ points: view.losses, color: 1 }]} x={{ label: "iteration", domain: view.losses.length ? undefined : [0, 1000] }} y={{ log: true, domain: view.losses.length ? undefined : [1, 1e6] }} hover={false} />
+          <Plot height={170} series={[{ points: view.losses, color: 1 }]} x={{ label: "iteration", domain: view.losses.length ? undefined : [0, 1100] }} y={{ log: true, domain: view.losses.length ? undefined : [1, 1e6] }} hover={false} />
         </div>
         <div>
           <PlotTitle>Throttle (%) vs time (s)</PlotTitle>

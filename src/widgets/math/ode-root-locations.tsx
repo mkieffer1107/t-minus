@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { C, Figure, Label, M, Plot, Readout, Slider, Svg, arcPath, clamp, sample } from "../lib";
-import { complexText, signed } from "./_matha-shared";
+import { GROUND, overLines, signed } from "./_matha-shared";
 import { FLAVOUR_NAME, characteristicRoots, flavour, freeResponse } from "./_matha-second-order";
 
 const W = 320;
@@ -13,6 +13,9 @@ const T_MAX = 12;
 
 const X = (re: number) => OX + S * re;
 const Y = (im: number) => OY - S * im;
+
+/** The rim behind a label at x: the right half of the plane is tinted. */
+const rimAt = (x: number) => overLines(x < OX ? GROUND : `color-mix(in srgb, ${C.bad} 10%, ${GROUND})`);
 
 function Cross({ x, y }: { x: number; y: number }) {
   const k = 6;
@@ -48,11 +51,30 @@ export default function OdeRootLocations({ zeta: zeta0 = 0.25, wn: wn0 = 2 }: { 
     };
   }, [zeta, wn]);
 
-  // Positions of the ωₙ and ω_d labels, so an imaginary-axis tick label underneath them can be dropped.
-  const wnLabel = { x: (OX + X(roots.re[0])) / 2 - 4, y: (OY + Y(roots.im)) / 2 - 11 };
-  const wdLabel = { x: OX + 14, y: Y(roots.im) - 9 };
-  const tickHidden = (v: number) =>
-    complex && [wnLabel, wdLabel].some((l) => Math.abs(l.y - Y(v)) < 15 && l.x > OX - 8 && l.x < OX + 32);
+  // The upper root stands `left` pixels to the left of the imaginary axis and `up` pixels above the real one.
+  const left = OX - X(roots.re[0]);
+  const up = OY - Y(roots.im);
+  const radius = S * wn;
+  /** The side of the imaginary axis that faces away from the roots: its numbers and ω_d stand there. */
+  const free = left < 0 ? -1 : 1;
+  // ω_d is named across the imaginary axis from the root, −ζωₙ at the foot of the dashed line (under the lower root when that is in the way).
+  const wdLabel = { x: OX + 15 * free, y: OY - up - 9 };
+  const reLabel = { x: left < 0 ? Math.max(OX - left, OX + 18) : Math.min(OX - left, OX - 18), y: OY + (up < 28 ? up + 14 : 13) };
+  // ωₙ stands between the radius and the dashed lines if there is room, else across the axis from the radius or above a flat one; a small circle is named beside it.
+  const inside = Math.max(up / 2, (22 * up) / left + 6);
+  const wnLabel =
+    radius < 36
+      ? { x: OX + Math.max(radius + 12, 33), y: OY - 10 }
+      : left > 0 && inside <= up - 10
+        ? { x: OX - 11, y: OY - inside }
+        : zeta < 0.75
+          ? { x: OX + 12 + Math.max(0, -left), y: OY - up / 2 }
+          : { x: OX - left / 2, y: OY - up - 10 };
+  // A tick label under one of those names, or under a root, is left out.
+  const names = complex ? [wdLabel, reLabel, wnLabel] : [];
+  const crosses = [{ x: X(roots.re[0]), y: Y(roots.im) }, { x: X(roots.re[1]), y: Y(-roots.im) }];
+  const tickHidden = (x: number, y: number) =>
+    names.some((l) => Math.abs(l.x - x) < 24 && Math.abs(l.y - y) < 12) || crosses.some((c) => Math.abs(c.x - x) < 13 && Math.abs(c.y - y) < 11);
 
   const rootsText = complex
     ? `${signed(roots.re[0])} ± ${roots.im.toFixed(2)}j`
@@ -67,7 +89,9 @@ export default function OdeRootLocations({ zeta: zeta0 = 0.25, wn: wn0 = 2 }: { 
         ? { label: "Amplitude doubles every", value: (Math.log(2) / -sigma).toFixed(2), unit: "s" }
         : kind === "overdamped"
           ? { label: "Slow time constant", value: (-1 / roots.re[0]).toFixed(2), unit: "s" }
-          : { label: "Envelope time constant", value: (1 / (kind === "critical" ? wn : sigma)).toFixed(2), unit: "s" };
+          : kind === "critical"
+            ? { label: "Time constant", value: (1 / wn).toFixed(2), unit: "s" }
+            : { label: "Envelope time constant", value: (1 / sigma).toFixed(2), unit: "s" };
 
   return (
     <Figure
@@ -106,44 +130,51 @@ export default function OdeRootLocations({ zeta: zeta0 = 0.25, wn: wn0 = 2 }: { 
             <g clipPath={`url(#${clipId})`}>
               <rect x={4} y={4} width={W - 8} height={H - 8} fill={C.surface2} opacity={0.35} />
               <rect x={OX} y={4} width={W - OX} height={H - 8} fill={C.bad} opacity={0.1} />
-              {[-8, -6, -4, -2, 2].map((v) => (
-                <g key={`r${v}`}>
-                  <line x1={X(v)} y1={4} x2={X(v)} y2={H - 4} stroke={C.grid} strokeWidth={1} />
+              {[-8, -6, -4, -2, 2].map((v) => <line key={v} x1={X(v)} y1={4} x2={X(v)} y2={H - 4} stroke={C.grid} strokeWidth={1} />)}
+              {[-4, -2, 2, 4].map((v) => <line key={v} x1={4} y1={Y(v)} x2={W - 4} y2={Y(v)} stroke={C.grid} strokeWidth={1} />)}
+              <line x1={4} y1={OY} x2={W - 4} y2={OY} stroke={C.faint} strokeWidth={1.2} />
+              <line x1={OX} y1={4} x2={OX} y2={H - 4} stroke={C.faint} strokeWidth={1.2} />
+              <circle cx={OX} cy={OY} r={radius} fill="none" stroke={C.accent2} strokeWidth={1.2} strokeDasharray="4 4" opacity={0.8} />
+              {[-8, -6, -4, -2, 2].map((v) => !tickHidden(X(v), OY + 12) && (
+                <g key={v} style={rimAt(X(v))}>
                   <Label x={X(v)} y={OY + 12} size={10} color={C.faint} mono>{signed(v, 0)}</Label>
                 </g>
               ))}
-              {[-4, -2, 2, 4].map((v) => (
-                <g key={`i${v}`}>
-                  <line x1={4} y1={Y(v)} x2={W - 4} y2={Y(v)} stroke={C.grid} strokeWidth={1} />
-                  {!tickHidden(v) && (
-                    <Label x={OX + 6} y={Y(v)} anchor="start" size={10} color={C.faint} mono>{`${signed(v, 0)}j`}</Label>
-                  )}
+              {/* On the left the axis's own name stands where −4j would go. */}
+              {(free > 0 ? [-4, -2, 2, 4] : [-2, 2, 4]).map((v) => !tickHidden(OX + 13 * free, Y(v)) && (
+                <g key={v} style={rimAt(OX + 13 * free)}>
+                  <Label x={OX + 6 * free} y={Y(v)} anchor={free > 0 ? "start" : "end"} size={10} color={C.faint} mono>{`${signed(v, 0)}j`}</Label>
                 </g>
               ))}
-              <line x1={4} y1={OY} x2={W - 4} y2={OY} stroke={C.faint} strokeWidth={1.2} />
-              <line x1={OX} y1={4} x2={OX} y2={H - 4} stroke={C.faint} strokeWidth={1.2} />
-              <circle cx={OX} cy={OY} r={S * wn} fill="none" stroke={C.accent2} strokeWidth={1.2} strokeDasharray="4 4" opacity={0.8} />
 
               {complex && (
                 <>
                   <line x1={OX} y1={OY} x2={X(roots.re[0])} y2={Y(roots.im)} stroke={C.accent2} strokeWidth={1.4} />
                   <line x1={X(roots.re[0])} y1={Y(roots.im)} x2={X(roots.re[0])} y2={OY} stroke={C.s1} strokeWidth={1} strokeDasharray="3 3" />
                   <line x1={X(roots.re[0])} y1={Y(roots.im)} x2={OX} y2={Y(roots.im)} stroke={C.s1} strokeWidth={1} strokeDasharray="3 3" />
-                  {theta > 0.12 && theta < Math.PI / 2 + 0.3 && (
+                  {/* The angle is drawn when the radius reaches past its arc and the gap is wide enough for the letter. */}
+                  {radius > 34 && theta > Math.max(0.45, 20 / radius) && (
                     <>
                       <path d={arcPath(OX, OY, 20, Math.PI - theta, Math.PI)} fill="none" stroke={C.muted} strokeWidth={1.2} />
-                      <Label x={OX - 31 * Math.cos(theta / 2)} y={OY - 31 * Math.sin(theta / 2)} size={11} color={C.muted}>θ</Label>
+                      <g style={rimAt(0)}>
+                        <Label x={OX - 31 * Math.cos(theta / 2)} y={OY - 31 * Math.sin(theta / 2)} size={11} color={C.muted}>θ</Label>
+                      </g>
                     </>
                   )}
-                  <Label x={wnLabel.x} y={wnLabel.y} size={11} color={C.accent2}>ωₙ</Label>
-                  <Label x={wdLabel.x - 6} y={wdLabel.y} anchor="start" size={11} color={1}>
-                    ω<tspan dy={3} fontSize={8.5}>d</tspan>
-                  </Label>
-                  <Label x={X(roots.re[0])} y={OY + 25} size={11} color={1}>−ζωₙ</Label>
+                  <g style={rimAt(wnLabel.x)}>
+                    <Label x={wnLabel.x} y={wnLabel.y} size={11} color={C.accent2}>ωₙ</Label>
+                  </g>
+                  <g style={rimAt(wdLabel.x)}>
+                    <Label x={wdLabel.x} y={wdLabel.y} size={11} color={1}>
+                      ω<tspan dy={3} fontSize={8.5}>d</tspan>
+                    </Label>
+                  </g>
+                  <g style={rimAt(reLabel.x)}>
+                    <Label x={reLabel.x} y={reLabel.y} size={11} color={1}>−ζωₙ</Label>
+                  </g>
                 </>
               )}
-              <Cross x={X(roots.re[0])} y={Y(roots.im)} />
-              <Cross x={X(roots.re[1])} y={Y(-roots.im)} />
+              {crosses.map((c, i) => <Cross key={i} x={c.x} y={c.y} />)}
             </g>
             <Label x={12} y={16} anchor="start" size={10.5} color={C.good}>decays</Label>
             <Label x={W - 10} y={16} anchor="end" size={10.5} color={C.bad}>grows</Label>

@@ -51,7 +51,7 @@
   <text x="468" y="112" class="sym t1">p<tspan dy="3" font-size="9">e</tspan></text>
   <text x="468" y="196" class="sym t1">p<tspan dy="3" font-size="9">e</tspan></text>
   <line x1="436" y1="150" x2="600" y2="150" class="ink c1" marker-end="url(#ah-tcv-1)"/>
-  <text x="490" y="140" class="sym t1">ṁ v<tspan dy="3" font-size="9">exit</tspan></text>
+  <text x="490" y="140" class="sym t1">ṁ v<tspan dy="3" font-size="9" font-style="normal">exit</tspan></text>
   <text x="490" y="170" class="t1">momentum out per second</text>
 
   <!-- sign convention -->

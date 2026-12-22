@@ -101,6 +101,21 @@ describe("pendulum-linearization", () => {
   });
 });
 
+describe("oscillator-resonance", () => {
+  test("the free decay stays inside its envelope and touches it", async () => {
+    const { freeDecay } = await import("../src/widgets/mechanics/oscillator-resonance");
+    // The envelope used to be e^(−ζωt), without the 1/√(1 − ζ²): the curve crossed it, by 5% at ζ = 0.3 and 40% at ζ = 0.7.
+    for (const zeta of [0.02, 0.1, 0.3, 0.7, 0.95]) {
+      const { x, env } = freeDecay(zeta);
+      expect(x(0)).toBeCloseTo(1, 12);
+      let closest = 0;
+      for (let i = 0; i <= 8000; i++) closest = Math.max(closest, Math.abs(x(i / 4000)) / env(i / 4000));
+      expect(closest).toBeLessThan(1 + 1e-9);
+      expect(closest).toBeGreaterThan(0.9999);
+    }
+  });
+});
+
 describe("rocket-anatomy data", () => {
   test("the engines' propellant flow agrees with 7,607 kN at 282 s and with the lessons' 2.8 t/s", async () => {
     const { PARTS, VEHICLE } = await import("../src/widgets/preflight/_anatomy-data");

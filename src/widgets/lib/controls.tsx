@@ -225,6 +225,43 @@ export function Button({
   );
 }
 
+const HOLD_DELAY_MS = 400;
+const HOLD_EVERY_MS = 40;
+
+/** A "+" or "−" beside a slider: one step for a click, and about 25 a second while it is held down. */
+export function StepButton({ children, onStep, title }: { children: ReactNode; onStep: () => void; title?: string }) {
+  const step = useRef(onStep);
+  step.current = onStep;
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const repeated = useRef(false);
+  const stop = () => { clearTimeout(timer.current); timer.current = undefined; };
+  useEffect(() => stop, []);
+  const again = () => {
+    repeated.current = true;
+    step.current();
+    timer.current = setTimeout(again, HOLD_EVERY_MS);
+  };
+  return (
+    <button
+      type="button" className="w-button w-step" data-variant="default" title={title}
+      onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        stop();
+        repeated.current = false;
+        timer.current = setTimeout(again, HOLD_DELAY_MS);
+      }}
+      onPointerUp={stop} onPointerCancel={stop} onPointerLeave={stop} onContextMenu={stop}
+      onClick={(e) => {
+        // The click that ends a hold has had its steps; a click from the keyboard (detail 0) is always one more.
+        if (repeated.current && e.detail !== 0) { repeated.current = false; return; }
+        step.current();
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
 /** Play / pause / reset buttons wired to `usePlayback()`. */
 export function PlayControls({ playback, label }: { playback: Playback; label?: string }) {
   // Tell the clock whether its figure (the whole frame, not just these buttons) is on screen.

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import { Button, C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, Toggle, formatNumber, useLab, useSvgDrag } from "../lib";
 import { useGpsEngine, type JaxEngine } from "./_gps-jax";
 import {
-  addVec, cov2, DEFAULT_SKY, dopFromQ, EL_MASK, ellipse, makeProblem, TRUTH, type SkySat,
+  addVec, cov2, DEFAULT_SKY, dopFromQ, EL_MASK, ellipse, makeProblem, NO_FIX_DOP, TRUTH, type SkySat,
 } from "./_gps-model";
 
 /**
@@ -31,20 +31,24 @@ const HIGH_DOP = 10;
 const satColor = (i: number) => `var(--w-${(i % 6) + 1})`;
 const fmt = (v: number, sig = 3) => formatNumber(v, undefined, { sig });
 /** A DOP for display: a (near-)singular geometry shows as ∞ rather than a meaningless huge number. */
-const fmtDop = (v: number) => (Number.isFinite(v) && v < 1000 ? fmt(v) : "∞");
+const fmtDop = (v: number) => (v < NO_FIX_DOP ? fmt(v) : "∞");
 
-/** A length in km, shown in km, m or mm as appropriate. */
+/** A length in km, shown in km, m or mm as appropriate. Under a micrometer it is the arithmetic's rounding error, not a length. */
 function fmtLen(km: number, sig = 3): string {
   const a = Math.abs(km);
   if (!Number.isFinite(km)) return "∞";
-  if (km === 0) return "0 km";
-  if (a >= 1) return `${fmt(km, sig)} km`;
-  if (a >= 1e-3) return `${fmt(km * 1e3, sig)} m`;
-  return `${fmt(km * 1e6, sig)} mm`;
+  if (a < 1e-9) return "0\u00A0km";
+  if (a >= 1) return `${fmt(km, sig)}\u00A0km`;
+  if (a >= 1e-3) return `${fmt(km * 1e3, sig)}\u00A0m`;
+  return `${fmt(km * 1e6, sig)}\u00A0mm`;
 }
 
-/** Log-axis labels for the error plot (metres): one per factor of 1000, in readable units. */
-const errTick = (m: number) => ({ "-3": "1 mm", "0": "1 m", "3": "1 km", "6": "1,000 km" })[String(Math.round(Math.log10(m)))] ?? "";
+/** Log-axis labels for the error plot (metres), in readable units: 0.1 → "10 cm", 1e5 → "100 km". */
+const errTick = (m: number) => {
+  const e = Math.round(Math.log10(m));
+  const [unit, e0] = e < -2 ? ["mm", -3] : e < 0 ? ["cm", -2] : e < 3 ? ["m", 0] : ["km", 3];
+  return `${formatNumber(10 ** (e - e0))}\u00A0${unit}`;
+};
 
 /** 1-2-5 rounding upwards. */
 function niceUp(v: number): number {
@@ -59,6 +63,8 @@ const row: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 16, alignIt
 const cell: CSSProperties = { flex: "1 1 280px", minWidth: 0 };
 const small: CSSProperties = { font: "500 0.8rem/1.4 var(--font-ui)", color: "var(--text-2)", margin: "4px 0" };
 const mono: CSSProperties = { fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" };
+/** Lettering over lines: an outline in the color of the drawings' tinted ground keeps the lines out of it. */
+const OVER_LINES: CSSProperties = { paintOrder: "stroke", stroke: `color-mix(in srgb, ${C.surface2} 35%, ${C.surface})`, strokeWidth: 4, strokeLinejoin: "round" };
 
 // ───────────────────────────── sky plot ─────────────────────────────
 
@@ -94,10 +100,12 @@ function SkyPlot({ sky, onDrag }: { sky: readonly SkySat[]; onDrag: (i: number, 
       <Label x={SC + SR + 10} y={SC} size={11} bold>E</Label>
       <Label x={SC} y={SC + SR + 10} size={11} bold>S</Label>
       <Label x={SC - SR - 10} y={SC} size={11} bold>W</Label>
-      <Label x={SC + 4} y={SC - (SR * 60) / 90 + 8} size={9} anchor="start" color={C.faint}>30°</Label>
-      <Label x={SC + 4} y={SC - (SR * 30) / 90 + 8} size={9} anchor="start" color={C.faint}>60°</Label>
+      {/* on the east axis, which no satellite of the default sky covers */}
+      <Label x={SC + (SR * 60) / 90 - 3} y={SC - 8} size={9} anchor="end" color={C.faint}>30°</Label>
+      <Label x={SC + (SR * 30) / 90 - 3} y={SC - 8} size={9} anchor="end" color={C.faint}>60°</Label>
       {sky.map((s, i) => {
         const [x, y] = skyXY(s);
+        const under = y < 40 && Math.abs(x - SC) < 20; // clear of the N
         return (
           <g key={i} style={{ cursor: "grab", touchAction: "none" }}
             onPointerDown={(e) => {
@@ -106,7 +114,9 @@ function SkyPlot({ sky, onDrag }: { sky: readonly SkySat[]; onDrag: (i: number, 
             }}>
             <circle cx={x} cy={y} r={15} fill="transparent" />
             <circle cx={x} cy={y} r={8} fill={satColor(i)} stroke={C.fg} strokeWidth={1} />
-            <Label x={x} y={y - 15} size={11} bold color={satColor(i)}>{`G${i + 1}`}</Label>
+            <g style={OVER_LINES}>
+              <Label x={x} y={under ? y + 16 : y - 15} size={11} bold color={satColor(i)}>{`G${i + 1}`}</Label>
+            </g>
           </g>
         );
       })}
@@ -160,7 +170,7 @@ function ResidualBars({ resid }: { resid: readonly number[] }) {
   const w = 300;
   const rowH = 22;
   const h = resid.length * rowH + 8;
-  const max = Math.max(1e-12, ...resid.map(Math.abs));
+  const max = Math.max(1e-9, ...resid.map(Math.abs));
   const mid = 150;
   return (
     <Svg interactive width={w} height={h} maxWidth={420} label="Residual of each pseudorange at the current estimate">
@@ -213,7 +223,11 @@ function EstimateMap({ list }: { list: readonly (readonly number[])[] }) {
         const r = S / 2 - 8;
         return <circle key={i} cx={c + r * Math.cos(ang)} cy={c + r * Math.sin(ang)} r={2.5} fill={C.faint} />;
       })}
-      <Label x={10} y={S - 12} anchor="start" size={10} mono color={C.muted}>{`up error ${fmtLen(p[2]! - TRUTH[2]!, 2)}`}</Label>
+      {/* two short lines, to stay in the corner that the ring of ticks leaves free */}
+      <g style={OVER_LINES}>
+        <Label x={10} y={S - 25} anchor="start" size={10} mono color={C.muted}>up error</Label>
+        <Label x={10} y={S - 12} anchor="start" size={10} mono color={C.muted}>{fmtLen(p[2]! - TRUTH[2]!)}</Label>
+      </g>
     </Svg>
   );
 }
@@ -315,6 +329,7 @@ export default function GpsSolver({ view = "all", sats: n0 = 6, noise: noise0 = 
   const Htrue = useMemo(() => engine.jacobian(sats, TRUTH), [engine, sats]);
   const Q = useMemo(() => engine.cofactor(Htrue), [engine, Htrue]);
   const dop = dopFromQ(Q);
+  const noFix = !(dop.gdop < NO_FIX_DOP);
 
   // ── Monte-Carlo on the settled sky (not recomputed while dragging) ──
   const settledKey = JSON.stringify(settledSky.slice(0, count));
@@ -322,18 +337,20 @@ export default function GpsSolver({ view = "all", sats: n0 = 6, noise: noise0 = 
     if (!showMC) return null;
     const pr = makeProblem(settledSky.slice(0, count), 0, 1);
     const sig = sigmaM / 1000;
-    const fixes = engine.monteCarlo(pr.sats, pr.rhoClean, TRUTH, sig, MC_N, mcSeed);
+    const Qs = engine.cofactor(engine.jacobian(pr.sats, TRUTH));
+    const d = dopFromQ(Qs);
+    // Without a fix there is nothing to scatter: what the solver returns then is rounding error.
+    const fixes = d.gdop < NO_FIX_DOP ? engine.monteCarlo(pr.sats, pr.rhoClean, TRUTH, sig, MC_N, mcSeed) : [];
     const pts = fixes.map((f) => [(f[0]! - TRUTH[0]!) * 1e3, (f[1]! - TRUTH[1]!) * 1e3] as [number, number]).filter((q) => q.every(Number.isFinite));
     const { cov } = cov2(pts);
-    const Qs = engine.cofactor(engine.jacobian(pr.sats, TRUTH));
     const s2 = sigmaM * sigmaM;
     const pred = [[s2 * Qs[0]![0]!, s2 * Qs[0]![1]!], [s2 * Qs[1]![0]!, s2 * Qs[1]![1]!]];
     return {
       pts,
       sample: ellipse(cov),
-      predicted: ellipse(pred),
-      hrms: Math.sqrt(cov[0][0] + cov[1][1]),
-      hpred: sigmaM * dopFromQ(Qs).hdop,
+      predicted: ellipse(d.hdop < NO_FIX_DOP ? pred : [[0, 0], [0, 0]]),
+      hrms: fixes.length ? Math.sqrt(cov[0][0] + cov[1][1]) : "—",
+      hpred: d.hdop < NO_FIX_DOP ? sigmaM * d.hdop : "∞",
     };
   }, [engine, settledKey, sigmaM, mcSeed, showMC]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -354,7 +371,9 @@ export default function GpsSolver({ view = "all", sats: n0 = 6, noise: noise0 = 
 
   const onDrag = (i: number, s: SkySat | null) => {
     if (s === null) return setSettledSky(skyRef.current);
-    setSky((prev) => prev.map((q, k) => (k === i ? s : q)));
+    // The ref at once, not at the next render: a release can follow the last move before React has drawn it.
+    skyRef.current = skyRef.current.map((q, k) => (k === i ? s : q));
+    setSky(skyRef.current);
   };
   const onCount = (n: number) => {
     setCount(n);
@@ -398,7 +417,7 @@ export default function GpsSolver({ view = "all", sats: n0 = 6, noise: noise0 = 
           {showIter && (
             <>
               <Readout label="Iteration" value={String(list.length - 1)} />
-              <Readout label="Position error" value={fmtLen(posErr)} tone={converged ? (withClock ? "good" : "bad") : "accent"} />
+              <Readout label="Position error" value={fmtLen(posErr)} tone={converged ? (withClock && !noFix ? "good" : "bad") : "accent"} />
               <Readout label={<>Clock <M>{"c\\hat b"}</M></>} value={withClock ? fmtLen(p[3]!) : "not solved"} />
               <Readout label="Next |Δx|" value={converged ? "converged" : cur ? fmtLen(Math.hypot(cur.dp[0]!, cur.dp[1]!, cur.dp[2]!)) : "—"} />
             </>
@@ -413,8 +432,8 @@ export default function GpsSolver({ view = "all", sats: n0 = 6, noise: noise0 = 
           )}
           {showMC && mc && (
             <>
-              <Readout label="Measured horizontal RMS" value={mc.hrms} unit="m" sig={3} tone="accent" />
-              <Readout label="Predicted σ·HDOP" value={mc.hpred} unit="m" sig={3} />
+              <Readout label="Measured horizontal RMS" value={mc.hrms} unit={typeof mc.hrms === "number" ? "m" : undefined} sig={3} tone="accent" />
+              <Readout label="Predicted σ·HDOP" value={mc.hpred} unit={typeof mc.hpred === "number" ? "m" : undefined} sig={3} />
             </>
           )}
         </>
@@ -423,7 +442,7 @@ export default function GpsSolver({ view = "all", sats: n0 = 6, noise: noise0 = 
         <>
           <Segmented label="Satellites" value={count} onChange={onCount} options={[4, 5, 6, 7, 8]} />
           {(showIter || showMC) && (
-            <Slider label="Pseudorange noise σ" value={sigmaM} onChange={setSigmaM} min={0} max={10} step={0.5} unit="m" />
+            <Slider label={"Pseudorange noise\u00A0σ"} value={sigmaM} onChange={setSigmaM} min={0} max={10} step={0.5} unit="m" />
           )}
           {showIter && (
             <>
@@ -469,16 +488,16 @@ export default function GpsSolver({ view = "all", sats: n0 = 6, noise: noise0 = 
         <>
           <div style={row}>
             <div style={cell}>
-              <p style={small}>Residuals ρᵢ − ρ̂ᵢ at iteration {list.length - 1}</p>
+              <p style={small}>Residuals <M>{"\\rho_i - \\hat\\rho_i"}</M> at iteration {list.length - 1}</p>
               <ResidualBars resid={cur.resid} />
             </div>
             <div style={cell}>
               <Plot
                 height={190}
-                x={{ label: "Iteration", domain: [0, Math.max(6, list.length - 1)] }}
+                x={{ label: "Iteration", domain: [-0.2, Math.max(6, list.length - 1)] }}
                 y={{ label: "Position error", log: true, domain: [1e-3, 1e7], format: errTick }}
                 series={[{ points: errHistory, color: 1 }, { points: errHistory, color: 1, scatter: true }]}
-                lines={sigmaM > 0 ? [{ y: sigmaM * dop.pdop, label: "σ·PDOP", dashed: true, color: C.faint }] : []}
+                lines={sigmaM > 0 && dop.pdop < NO_FIX_DOP ? [{ y: sigmaM * dop.pdop, label: "σ·PDOP", dashed: true, color: C.faint }] : []}
                 hover={false}
               />
             </div>
@@ -491,7 +510,7 @@ export default function GpsSolver({ view = "all", sats: n0 = 6, noise: noise0 = 
         </>
       )}
 
-      {showGeom && !(dop.gdop < 1000) && (
+      {noFix && (withClock || showGeom || showMC) && (
         <p style={{ ...small, color: "var(--warn)" }}>
           HᵀH is (almost) singular: this sky cannot separate all four unknowns. Satellites all at one elevation, for
           example, change every range alike when you move down or advance the clock, so height and clock become one.

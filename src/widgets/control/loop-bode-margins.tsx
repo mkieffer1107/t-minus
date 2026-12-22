@@ -106,21 +106,26 @@ export default function LoopBodeMargins({ gain: gain0 = 1, delay: delay0 = 60 }:
               { x: mar.wc, y: 0, color: pmColor },
               ...(w180 ? [{ x: w180, y: dB(pdMag(loop, w180)), color: C.accent2 }] : []),
             ]}
-            overlay={({ sx, sy, plot }) => (
-              <g>
-                {w180 && <line x1={sx(w180)} x2={sx(w180)} y1={sy(0)} y2={sy(dB(pdMag(loop, w180)))} stroke={C.accent2} strokeWidth={4} opacity={0.75} />}
-                {w180 && <LineName at={sx(w180)} plot={plot} color={C.accent2} text={`gain margin ${gmText}`} />}
-                {/* below the 0 dB line and left of the crossover: the curve is above both there */}
-                <g style={OVER_LINES}>
-                  <Label x={sx(mar.wc) - 9} y={sy(0) + 13} anchor="end" size={13} color={C.fg}>
-                    ω
-                    <tspan dy="0.28em" fontSize="0.75em">
-                      c
-                    </tspan>
-                  </Label>
+            overlay={({ sx, sy, plot }) => {
+              // "ω_c" stands left of the crossover, below the 0 dB line: the curve is above both there. If the blue
+              // line runs just there, the name goes right of the crossover, lower down, where the curve is above it too.
+              const blueLeft = w180 ? sx(mar.wc) - sx(w180) : 0;
+              const right = blueLeft > 6 && blueLeft < 38;
+              return (
+                <g>
+                  {w180 && <line x1={sx(w180)} x2={sx(w180)} y1={sy(0)} y2={sy(dB(pdMag(loop, w180)))} stroke={C.accent2} strokeWidth={4} opacity={0.75} />}
+                  {w180 && <LineName at={sx(w180)} plot={plot} color={C.accent2} text={`gain margin ${gmText}`} />}
+                  <g style={OVER_LINES}>
+                    <Label x={sx(mar.wc) + (right ? 7 : -9)} y={sy(0) + (right ? 32 : 13)} anchor={right ? "start" : "end"} size={13} color={C.fg}>
+                      ω
+                      <tspan dy="0.28em" fontSize="0.75em">
+                        c
+                      </tspan>
+                    </Label>
+                  </g>
                 </g>
-              </g>
-            )}
+              );
+            }}
             legend={false}
           />
           <Plot

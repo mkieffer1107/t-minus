@@ -81,7 +81,7 @@ export default function StagingPayload({ eps: eps0 = 0.08, isp: isp0 = 340 }: { 
         height={300}
         legend
         x={{ label: "Total Δv (km/s)", domain: [1, 16] }}
-        y={{ label: "Payload fraction of liftoff mass", domain: [0.001, 1], log: true, format: (v) => `${+(100 * v).toPrecision(2)}%` }}
+        y={{ label: "Payload fraction of liftoff mass", domain: [0.001, 1], log: true, format: (v) => `${+(100 * v).toPrecision(2)}%`, read: (v) => `${+(100 * v).toPrecision(3)}%` }}
         series={series}
         lines={[{ x: DV_LEO / 1000, label: "LEO ≈ 9.4 km/s", dashed: true, color: "var(--text-3)" }]}
         markers={p

@@ -135,35 +135,64 @@ export default function Orbit3D({
     return [(q.x - from.x) / l, (q.y - from.y) / l] as const;
   };
   const centre = { x: cam.cx, y: cam.cy };
-  // An arc's letter: beside its middle, or, if the globe covers that, beside the part that stands farthest out.
-  const letterAt = (pts: Vec3[], from = centre, clear = RE * cam.scale + 6, gap = 12) => {
-    const on = pts.map(P);
-    const far = (q: { x: number; y: number }) => Math.hypot(q.x - from.x, q.y - from.y);
-    let q = on[Math.floor(on.length / 2)]!;
-    if (far(q) < clear) q = on.slice(Math.floor(on.length / 4), Math.ceil((3 * on.length) / 4)).reduce((best, c) => (far(c) > far(best) ? c : best), q);
-    const [ux, uy] = away(from, q);
-    return { x: q.x + gap * ux, y: q.y + gap * uy };
+  // Labels are placed one after another; one that would land on an earlier one, on a dot (the node, or periapsis, where the
+  // spacecraft starts) or on one of the `lines` takes its next choice.
+  type Spot = { x: number; y: number; anchor?: "start" | "end" };
+  const taken: (readonly [left: number, right: number, y: number])[] = [];
+  const dots = [P(peri), ...(noNode ? [] : [P(AN)])];
+  const place = (w: number, spots: Spot[], lines: { x: number; y: number }[] = []) => {
+    const box = (s: Spot) => {
+      const left = s.x - (s.anchor === "start" ? 0 : s.anchor === "end" ? w : w / 2);
+      return [left, left + w, s.y] as const;
+    };
+    const free = (s: Spot) => {
+      const [l, r, y] = box(s);
+      return taken.every(([a, b, c]) => r < a || l > b || Math.abs(y - c) > 14);
+    };
+    const offDots = (s: Spot) => {
+      const [l, r, y] = box(s);
+      return free(s) && dots.every((q) => q.x < l - 6 || q.x > r + 6 || Math.abs(y - q.y) > 10);
+    };
+    const s =
+      spots.find((s) => offDots(s) && lines.every((q) => Math.hypot(q.x - s.x, q.y - s.y) > 9)) ?? spots.find(offDots) ?? spots.find(free) ?? spots[0]!;
+    taken.push(box(s));
+    return s;
   };
-  // A point's name: beyond the point and beyond the end of the arc that leads to it.
-  const nameAt = (dir: Vec3, r: number) => {
+  // An arc's letter: beside its middle, or, if the globe covers that, beside the part that stands farthest out.
+  // Its other choices are elsewhere along the arc, then on the inner side, then farther from the line.
+  const arcs = [raanArc, argpArc, ...(noNode ? [] : [incArc])].flat().map(P);
+  const letterAt = (pts: Vec3[], from = centre, clear = RE * cam.scale + 6) => {
+    const on = pts.map(P);
+    const last = on.length - 1;
+    const far = on.map((q) => Math.hypot(q.x - from.x, q.y - from.y));
+    let k = Math.floor(on.length / 2);
+    if (far[k]! < clear) for (let j = Math.floor(on.length / 4); j < (3 * on.length) / 4; j++) if (far[j]! > far[k]!) k = j;
+    const beside = (j: number, gap: number) => {
+      const q = on[j]!;
+      const [tx, ty] = away(on[Math.max(0, j - 1)]!, on[Math.min(last, j + 1)]!);
+      const out = (q.x - from.x) * ty - (q.y - from.y) * tx < 0 ? -gap : gap;
+      return { x: q.x + out * ty, y: q.y - out * tx };
+    };
+    const along = [k, ...[0.7, 0.3, 0.85, 0.15].map((f) => Math.round(f * last)).filter((j) => far[j]! >= clear)];
+    return place(14, [12, -12, 20, -20, 28, -28, 36, -36].flatMap((gap) => along.map((j) => beside(j, gap))), arcs);
+  };
+  // A point's name: beyond the point and beyond the end of the arc that leads to it, else a line lower or higher.
+  const nameAt = (dir: Vec3, r: number, w: number) => {
     const q = P(scale3(dir, r));
     const [ux, uy] = away(centre, q);
-    return { x: q.x + 12 * ux, y: q.y + 14 * uy, anchor: (ux > 0.35 ? "start" : ux < -0.35 ? "end" : "middle") as "start" | "end" | "middle" };
+    const s: Spot = { x: q.x + 12 * ux, y: q.y + 14 * uy, anchor: ux > 0.35 ? "start" : ux < -0.35 ? "end" : undefined };
+    return place(w, [0, 16, -16, 32, -32, 48, -48].map((dy) => ({ ...s, y: s.y + dy })));
   };
   const nodeEnd = Math.max(rAN, arcR * 1.08);
-  const nodeName = nameAt(nHat, nodeEnd);
-  const periName = nameAt(scale3(peri, 1 / rp), Math.max(rp, arcR * 0.86));
-  // With ω near 0 or 360° the two points fall together: one name then goes under (or over) the other.
-  if (!noNode && Math.abs(periName.y - nodeName.y) < 16 && Math.abs(periName.x - nodeName.x) < 90) {
-    periName.y = nodeName.y + (periName.y < nodeName.y ? -16 : 16);
-  }
-  // A short ω arc ends among the names: then its letter goes on the inner side.
-  const under = (q: { x: number; y: number }, name: typeof nodeName, w: number) => {
-    const left = name.x - (name.anchor === "start" ? 0 : name.anchor === "end" ? w : w / 2);
-    return q.x > left - 8 && q.x < left + w + 8 && Math.abs(q.y - name.y) < 14;
-  };
-  let argpLetter = letterAt(argpArc);
-  if ((!circle && under(argpLetter, periName, 62)) || (!noNode && under(argpLetter, nodeName, 104))) argpLetter = letterAt(argpArc, centre, undefined, -12);
+  const xTip = P(scale3(X_HAT, axisLen));
+  const zTip = P(scale3(Z_HAT, axisLen * 0.8));
+  const xName = place(30, [{ x: xTip.x + 4, y: xTip.y, anchor: "start" }, { x: xTip.x - 4, y: xTip.y, anchor: "end" }]);
+  const zName = place(62, [{ x: zTip.x, y: zTip.y - 8 }, { x: zTip.x + 10, y: zTip.y, anchor: "start" }, { x: zTip.x - 10, y: zTip.y, anchor: "end" }]);
+  const incLetter = !noNode && inc > 0.08 && letterAt(incArc, P(AN), 0);
+  const nodeName = !noNode && nameAt(nHat, nodeEnd, 104);
+  const periName = !circle && nameAt(scale3(peri, 1 / rp), Math.max(rp, arcR * 0.86), 62);
+  const argpLetter = argp > 0.15 && letterAt(argpArc);
+  const raanLetter = raan > 0.15 && letterAt(raanArc);
   const paler = (p: Vec3) => (P(p).d < 0 ? 0.55 : 1); // like the far half of the orbit
 
   // The spacecraft now.
@@ -222,8 +251,6 @@ export default function Orbit3D({
     const to = P(scale3(dir, len));
     return from.d >= 0 === near && <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} stroke={C.muted} strokeWidth={1.2} />;
   };
-  const xTip = P(scale3(X_HAT, axisLen));
-  const zTip = P(scale3(Z_HAT, axisLen * 0.8));
 
   return (
     <Figure
@@ -304,13 +331,13 @@ export default function Orbit3D({
             </>
           )}
           <g style={OVER_LINES}>
-            {raan > 0.15 && <Label {...letterAt(raanArc)} color={C.s3} size={13} bold>Ω</Label>}
-            {argp > 0.15 && <Label {...argpLetter} color={C.s4} size={13} bold>ω</Label>}
-            {!noNode && inc > 0.08 && <Label {...letterAt(incArc, P(AN), 0)} color={C.s5} size={13} bold>i</Label>}
-            {!noNode && <Label {...nodeName} color={C.s3} size={12}>ascending node</Label>}
-            {!circle && <Label {...periName} color={C.s4} size={12}>periapsis</Label>}
-            <Label x={xTip.x + 4} y={xTip.y} color={C.muted} size={12} anchor="start">{"♈\uFE0E x"}</Label>
-            <Label x={zTip.x} y={zTip.y - 8} color={C.muted} size={12}>z (north)</Label>
+            {raanLetter && <Label {...raanLetter} color={C.s3} size={13} bold>Ω</Label>}
+            {argpLetter && <Label {...argpLetter} color={C.s4} size={13} bold>ω</Label>}
+            {incLetter && <Label {...incLetter} color={C.s5} size={13} bold>i</Label>}
+            {nodeName && <Label {...nodeName} color={C.s3} size={12}>ascending node</Label>}
+            {periName && <Label {...periName} color={C.s4} size={12}>periapsis</Label>}
+            <Label {...xName} color={C.muted} size={12}>{"♈\uFE0E x"}</Label>
+            <Label {...zName} color={C.muted} size={12}>z (north)</Label>
             {note && <Label x={12} y={SCENE_H - 9} anchor="start" size={11} color={noNode ? C.s3 : C.s4}>{note}</Label>}
           </g>
           <Label x={12} y={18} anchor="start" size={11} color={C.faint}>drag to rotate the view</Label>

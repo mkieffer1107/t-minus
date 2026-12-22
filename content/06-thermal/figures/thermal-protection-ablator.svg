@@ -10,7 +10,7 @@
   <text x="60" y="30" class="quiet">hot gas behind the shock</text>
 
   <!-- layers -->
-  <rect x="60" y="140" width="440" height="60" class="tone2"/>
+  <rect x="60" y="140" width="440" height="60" class="shade"/>
   <circle cx="169" cy="173" r="2" class="thin"/>
   <circle cx="456" cy="170" r="2.5" class="thin"/>
   <circle cx="96" cy="149" r="2" class="thin"/>

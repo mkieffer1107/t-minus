@@ -3,7 +3,7 @@
  * stable with sensible gains, unstable with too much gain, latency or too slow a loop.
  */
 import { describe, expect, test } from "bun:test";
-import { crossover, pdGains, phaseMargin, simulateRig } from "../src/widgets/electronics/_e6-gimbal-sim";
+import { crossover, pdGains, phaseMargin, simulateRig, swingGrowth } from "../src/widgets/electronics/_e6-gimbal-sim";
 
 describe("servo gimbal rig", () => {
   test("PD gains from ωn and ζ match the PID lesson (ωn = 3, ζ = 0.7 → Kp = 0.9, Kd = 0.42 s)", () => {
@@ -62,6 +62,38 @@ describe("servo gimbal rig", () => {
     expect(r.status).toBe("settled");
     expect(r.peakErrorDeg).toBeGreaterThan(1);
     expect(r.peakErrorDeg).toBeLessThan(6);
+  });
+
+  test("the bump gives the same answer at every notch of the rate slider that reads 50 Hz", () => {
+    // The slider's notches there are 49.55, 49.78, 50.01, 50.24 and 50.47 Hz; the lab quotes 3.2° and 3.4°.
+    for (const rateHz of [49.548, 49.777, 50, 50.007, 50.238, 50.47, 100, 200]) {
+      expect(simulateRig({ kp: 3.6, kd: 0.84, rateHz, latency: 0, test: "bump" }).peakErrorDeg).toBeCloseTo(3.23, 1);
+      expect(simulateRig({ kp: 0.9, kd: 0.42, rateHz, latency: 0, test: "bump" }).peakErrorDeg).toBeCloseTo(3.42, 1);
+    }
+  });
+
+  test("the slowed-down loop is called unstable only where its swings really never die out", () => {
+    // Lab step 6: the tuned gains let go below 4.56 Hz. The phase-margin estimate is already negative at 6 Hz.
+    const loop = (rateHz: number) => ({ kp: 3.6, kd: 0.84, rateHz, latency: 0 });
+    for (const rateHz of [4.955, 4.978, 5, 5.001, 5.024, 5.047]) {
+      expect(phaseMargin(loop(rateHz))).toBeLessThan(-3);
+      expect(swingGrowth(loop(rateHz))).toBeLessThan(1);
+      expect(simulateRig(loop(rateHz)).status).toBe("ringing");
+    }
+    for (const rateHz of [3.96, 3.98, 4, 4.02, 4.04]) {
+      expect(swingGrowth(loop(rateHz))).toBeGreaterThan(1);
+      expect(simulateRig(loop(rateHz)).status).toBe("unstable");
+    }
+    // The growth factor against the simulation: a step of a hundredth of a degree, far from the gimbal's limits.
+    for (const p of [loop(5), { ...loop(50), latency: 0.07 }]) {
+      const { theta } = simulateRig({ ...p, stepDeg: 0.01, tEnd: 15 });
+      const swing = (from: number) => {
+        const seen = theta.filter(([t]) => t >= from && t < from + 5).map(([, y]) => y);
+        return Math.max(...seen) - Math.min(...seen);
+      };
+      const predicted = swingGrowth(p) ** (5 * p.rateHz);
+      expect(Math.abs(swing(10) / swing(5) / predicted - 1)).toBeLessThan(0.1);
+    }
   });
 
   test("a slow approach, a slow swing and a growing swing each get their own verdict", () => {

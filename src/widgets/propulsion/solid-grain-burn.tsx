@@ -150,6 +150,8 @@ function GrainDrawing({ kind, w }: { kind: GrainKind; w: number }) {
   const prop = C.s3;
   const burnt = C.surface2;
   const front = C.accent;
+  // Lettering on the green: dark in both themes, because the pale ink of the dark one sinks into it.
+  const onProp = "light-dark(var(--text), var(--bg))";
 
   // Cross-section: the burnt region is the port offset by w.
   let cross: ReactNode;
@@ -159,10 +161,10 @@ function GrainDrawing({ kind, w }: { kind: GrainKind; w: number }) {
         <circle cx={cx} cy={cy} r={R} fill={w < GRAINS.end.length ? prop : burnt} opacity={0.75} />
         {w < GRAINS.end.length && (
           <>
-            <Label x={cx} y={cy - 8} size={11} color={C.fg}>
+            <Label x={cx} y={cy - 8} size={11} color={onProp}>
               solid: burns only
             </Label>
-            <Label x={cx} y={cy + 10} size={11} color={C.fg}>
+            <Label x={cx} y={cy + 10} size={11} color={onProp}>
               from the aft face
             </Label>
           </>

@@ -9,6 +9,7 @@ const circuit: CircuitSpec = {
   height: 9,
   timeScale: 0.005,
   dt: 2e-6,
+  startDC: true, // the coil has been on for a while: it opens at its 120 mA
   components: [
     { id: "B1", type: "battery", x: 1, y: 7, rot: 270, value: 12 },
     { id: "L1", type: "inductor", x: 5, y: 1, rot: 90, value: 0.1 },

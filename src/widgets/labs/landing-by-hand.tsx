@@ -230,14 +230,14 @@ export default function LandingByHand() {
       caption={
         <>
           Press <b>Drop</b>, then hold <b>Fire</b>, the space bar or the drawing itself to light the engine; ↑ and ↓ change the throttle in flight. You start{" "}
-          {int(START_1D.z)} m up, falling at {int(-START_1D.v)} m/s, with 4.4 t of propellant. Under {SOFT_1D} m/s at
+          {int(START_1D.z)}&nbsp;m up, falling at {int(-START_1D.v)}&nbsp;m/s, with 4.4&nbsp;t of propellant. Under {SOFT_1D}&nbsp;m/s at
           touchdown counts as a landing. Thrust-to-weight never drops below 1, so the booster cannot hover: brake hard, then feather the last
           few meters with short bursts. The altitude scale is stretched near the ground so you can see them.
         </>
       }
       readouts={
         <>
-          <Readout label="Altitude" value={Math.max(0, snap.z)} unit="m" sig={4} />
+          <Readout label="Altitude" value={formatNumber(Math.max(0, snap.z), snap.z > 0 && snap.z < 100 ? ".1f" : "int")} unit="m" />
           <Readout label="Vertical speed" value={snap.v} unit="m/s" sig={3} tone={snap.v < -SOFT_1D && snap.z < 300 ? "warn" : "default"} />
           <Readout label="Propellant" value={prop / 1000} unit="t" sig={3} tone={prop < 500 ? "warn" : "default"} />
           <Readout label="Thrust / weight" value={prop > 0 ? fOverW : "tanks dry"} sig={3} tone={prop > 0 ? "default" : "bad"} />

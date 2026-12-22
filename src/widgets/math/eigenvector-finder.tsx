@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Arrow, C, ControlRow, DEG, Figure, Label, M, Readout, Segmented, Slider, Svg, Toggle, pathFrom, useSvgDrag } from "../lib";
-import { MatrixLabel, pair, signed } from "./_matha-shared";
+import { MatrixLabel, overLines, pair, signed } from "./_matha-shared";
 
 const W = 640;
 const H = 400;
@@ -46,6 +46,12 @@ function realEigen(m: Mat): EigenDir[] {
 
 const px = (x: number) => OX + S * x;
 const py = (y: number) => OY - S * y;
+
+/** The name of the arrow to (x, y): just past its tip and `side` px off its line. */
+function nameAt(text: string, x: number, y: number, side: number, color: string | number) {
+  const len = Math.hypot(x, y);
+  return <Label x={px(x) + (6 * x + side * y) / len} y={py(y) + (side * x - 6 * y) / len} color={color}>{text}</Label>;
+}
 
 /**
  * Turn a unit vector v around the circle and watch Av. For almost every
@@ -167,9 +173,14 @@ export default function EigenvectorFinder({ matrix = "sym", angle = 20 }: { matr
         {/* the line through v, to judge alignment by eye */}
         <line x1={px(-3.6 * vx)} y1={py(-3.6 * vy)} x2={px(3.6 * vx)} y2={py(3.6 * vy)} stroke={tone ?? C.faint} strokeWidth={1} strokeDasharray="2 5" opacity={0.8} />
 
-        {/* Each label goes on the side of its arrow away from the other arrow, so neither sits on the other's shaft. */}
-        <Arrow x1={OX} y1={OY} x2={px(ax)} y2={py(ay)} color={tone ?? 2} width={3} head={11} label="Av" labelOffset={between >= 0 ? -18 : 18} />
-        <Arrow x1={OX} y1={OY} x2={px(vx)} y2={py(vy)} color={tone ?? 1} width={3} head={11} label="v" labelOffset={between >= 0 ? 18 : -18} />
+        <Arrow x1={OX} y1={OY} x2={px(ax)} y2={py(ay)} color={tone ?? 2} width={3} head={11} />
+        <Arrow x1={OX} y1={OY} x2={px(vx)} y2={py(vy)} color={tone ?? 1} width={3} head={11} />
+        {/* Each name goes on the side of its arrow away from the other arrow, so neither sits on the other's shaft; the
+            ellipse runs through the tip of Av and the circle through the tip of v, so the names break those lines. */}
+        <g style={overLines(C.bg)}>
+          {nameAt("Av", ax, ay, between >= 0 ? -18 : 18, tone ?? 2)}
+          {nameAt("v", vx, vy, between >= 0 ? 18 : -18, tone ?? 1)}
+        </g>
         <circle cx={px(vx)} cy={py(vy)} r={10} fill={tone ?? C.s1} fillOpacity={0.22} stroke={tone ?? C.s1} strokeWidth={2} style={{ cursor: "grab" }} onPointerDown={drag} />
         <circle cx={OX} cy={OY} r={3} fill={C.fg} />
 

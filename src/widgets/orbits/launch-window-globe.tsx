@@ -333,8 +333,8 @@ export default function LaunchWindowGlobe({ latitude = 28.5, inclination = 51.64
       }
       caption={
         <>
-          The globe turns once a sidereal day inside the hoop, which holds the plane of the orbit fixed among the stars. The pin marks the launch site and
-          the dotted line is its daily path. Press play, drag the globe or use the arrow keys, and watch the pin pass under the hoop: twice a day, once
+          The globe turns once a sidereal day inside the hoop on two posts, which holds the plane of the orbit fixed among the stars. The pin marks the launch site and
+          the dotted line is its daily path. Let it turn, drag the globe or use the arrow keys, and watch the pin pass under the hoop: twice a day, once
           northbound and once southbound, as long as the inclination is above the latitude. Then set it below, and the pin&apos;s path no longer meets the hoop.
         </>
       }

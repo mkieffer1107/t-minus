@@ -9,7 +9,7 @@
   <line x1="494" y1="150" x2="494" y2="32.4" class="ink"/>
   <line x1="60" y1="150" x2="494" y2="32.4" class="ink c1"/>
   <path d="M484,150 L484,140 L494,140" class="thin"/>
-  <text x="270" y="142" text-anchor="middle" class="sym">v<tspan dy="3" font-size="9">esc</tspan><tspan dy="-3"> = 10.85</tspan></text>
+  <text x="270" y="142" text-anchor="middle" class="sym">v<tspan dy="3" font-size="9" font-style="normal">esc</tspan><tspan dy="-3"> = 10.85</tspan></text>
   <text x="486" y="100" text-anchor="end" class="sym">v<tspan dy="3" font-size="9">∞</tspan><tspan dy="-3"> = 2.94</tspan></text>
   <text x="250" y="80" text-anchor="middle" class="sym t1">v = 11.24</text>
 
@@ -19,7 +19,7 @@
 
   <!-- circular speed and the burn -->
   <line x1="366.8" y1="144" x2="366.8" y2="156" class="ink"/>
-  <text x="366.8" y="172" text-anchor="middle" class="sym">v<tspan dy="3" font-size="9">circ</tspan><tspan dy="-3"> = 7.67</tspan></text>
+  <text x="366.8" y="172" text-anchor="middle" class="sym">v<tspan dy="3" font-size="9" font-style="normal">circ</tspan><tspan dy="-3"> = 7.67</tspan></text>
   <line x1="366.8" y1="180" x2="366.8" y2="214" class="faint dash"/>
   <line x1="509.6" y1="156" x2="509.6" y2="214" class="faint dash"/>
   <line x1="494" y1="156" x2="494" y2="186" class="faint dash"/>

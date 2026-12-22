@@ -133,10 +133,8 @@ export default function BjtLoadLine({ vcc = 5 }: { vcc?: number }) {
         series={[
           ...curves.fam.map((c) => ({ points: c.pts, color: C.faint, width: 1 })),
           {
-            points: [
-              [0, imax * 1e3],
-              [vcc, 0],
-            ] as [number, number][],
+            // At the curves' own voltages, though two points would draw it: the box under the pointer reads the nearest point.
+            points: [...curves.fam[0]!.pts.filter(([v]) => v < vcc).map(([v]) => [v, (1e3 * (vcc - v)) / rc]), [vcc, 0]] as [number, number][],
             color: C.accent2,
             dashed: true,
             label: "load line",
@@ -144,7 +142,19 @@ export default function BjtLoadLine({ vcc = 5 }: { vcc?: number }) {
           { points: curves.live, color: C.accent, width: 2, label: "at your base current" },
         ]}
         lines={[{ x: vcc / 2, label: "most heat", dashed: true, color: C.warn }]}
-        markers={[{ x: op.vce, y: op.ic * 1e3, label: region, color: saturated ? C.good : cutoff ? C.muted : C.warn }]}
+        markers={[{ x: op.vce, y: op.ic * 1e3, color: saturated ? C.good : cutoff ? C.muted : C.warn }]}
+        overlay={({ sx, sy, plot }) => {
+          // The region's name goes up and to the right of the dot, the one side with neither the load line nor the dot's own curve.
+          // Near the right-hand edge it is pushed back inside, and up by as much as the load line climbs over that distance.
+          const X = sx(op.vce);
+          const x = Math.min(X + 10, plot.x + plot.w - 6.2 * region.length);
+          const slope = (sy(0) - sy(imax * 1e3)) / (sx(vcc) - sx(0));
+          return (
+            <text x={x} y={sy(op.ic * 1e3) - 9 - slope * Math.max(0, X - x)} className="w-marker-label">
+              {region}
+            </text>
+          );
+        }}
       />
     </Figure>
   );

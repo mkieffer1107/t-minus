@@ -107,7 +107,7 @@ export default function SplanePoleExplorer({ sigma: sigma0 = -1, omega: omega0 =
       }
       readouts={
         <>
-          <Readout label="Poles" value={wd === 0 ? `${fx(sigma)} (double)` : `${fx(sigma)} ± ${fx(wd)}j`} tone="accent" />
+          <Readout label="Poles" value={wd === 0 ? `${fx(sigma)} (double)` : `${fx(sigma)} ± ${fx(wd)}j`} tone={stable ? "accent" : marginal ? "warn" : "bad"} />
           <Readout label={<M>{"\\omega_n = |s|"}</M>} value={fx(wn)} unit="rad/s" />
           <Readout label={<M>{"\\zeta = -\\sigma/\\omega_n"}</M>} value={fx(zeta)} tone={stable ? "default" : marginal ? "warn" : "bad"} />
           <Readout

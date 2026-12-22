@@ -49,12 +49,12 @@
   <text x="200" y="81" text-anchor="middle" class="sym t1">ṁ<tspan dy="3" font-size="9">ox</tspan></text>
   <circle cx="300" cy="115" r="9" class="paper ink c1"/>
   <path d="M294,109 L306,121 M294,121 L306,109" class="thin c1"/>
-  <text x="300" y="101" text-anchor="middle" class="sym t1">ṁ<tspan dy="3" font-size="9">fuel</tspan></text>
+  <text x="300" y="101" text-anchor="middle" class="sym t1">ṁ<tspan dy="3" font-size="9" font-style="normal">fuel</tspan></text>
   <text x="300" y="138" text-anchor="middle" class="quiet">flow meter in each line</text>
 
   <!-- what is computed -->
   <text x="480" y="190" class="sym">I<tspan dy="3" font-size="9">sp</tspan><tspan dy="-3"> = F / (ṁ g</tspan><tspan dy="3" font-size="9">0</tspan><tspan dy="-3">)</tspan></text>
-  <text x="480" y="212" class="sym">ṁ = ṁ<tspan dy="3" font-size="9">ox</tspan><tspan dy="-3"> + ṁ</tspan><tspan dy="3" font-size="9">fuel</tspan></text>
+  <text x="480" y="212" class="sym">ṁ = ṁ<tspan dy="3" font-size="9">ox</tspan><tspan dy="-3"> + ṁ</tspan><tspan dy="3" font-size="9" font-style="normal">fuel</tspan></text>
   <text x="480" y="234" class="quiet">both read with the engine</text>
   <text x="480" y="250" class="quiet">held at a steady setting</text>
 

@@ -5,19 +5,19 @@
   <line x1="70" y1="210.0" x2="640" y2="210.0" class="faint"/>
   <line x1="70" y1="270.0" x2="640" y2="270.0" class="faint"/>
   <text x="62" y="34.0" text-anchor="end" class="num">0</text>
-  <text x="62" y="94.0" text-anchor="end" class="num">-10</text>
-  <text x="62" y="154.0" text-anchor="end" class="num">-20</text>
-  <text x="62" y="214.0" text-anchor="end" class="num">-30</text>
-  <text x="62" y="274.0" text-anchor="end" class="num">-40</text>
+  <text x="62" y="94.0" text-anchor="end" class="num">−10</text>
+  <text x="62" y="154.0" text-anchor="end" class="num">−20</text>
+  <text x="62" y="214.0" text-anchor="end" class="num">−30</text>
+  <text x="62" y="274.0" text-anchor="end" class="num">−40</text>
   <text x="62" y="18" text-anchor="end" class="quiet">dB</text>
   <line x1="70" y1="30" x2="70" y2="270" class="thin"/>
   <line x1="70" y1="270" x2="640" y2="270" class="thin"/>
   <line x1="117.5" y1="270" x2="117.5" y2="275" class="thin"/>
-  <text x="117.5" y="289" text-anchor="middle" class="num">-3</text>
+  <text x="117.5" y="289" text-anchor="middle" class="num">−3</text>
   <line x1="196.7" y1="270" x2="196.7" y2="275" class="thin"/>
-  <text x="196.7" y="289" text-anchor="middle" class="num">-2</text>
+  <text x="196.7" y="289" text-anchor="middle" class="num">−2</text>
   <line x1="275.8" y1="270" x2="275.8" y2="275" class="thin"/>
-  <text x="275.8" y="289" text-anchor="middle" class="num">-1</text>
+  <text x="275.8" y="289" text-anchor="middle" class="num">−1</text>
   <line x1="355.0" y1="270" x2="355.0" y2="275" class="thin"/>
   <text x="355.0" y="289" text-anchor="middle" class="num">0</text>
   <line x1="434.2" y1="270" x2="434.2" y2="275" class="thin"/>

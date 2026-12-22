@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "Bridge sensor and difference amplifier",
   description:
-    "Four 1 kΩ arms make a balanced bridge; the gauge arm RG grows by ΔR when it is stretched. The difference amplifier multiplies the few-millivolt bridge output by about 100 and adds it to the 2.5 V reference, so the output suits a 0–5 V ADC. Drag ΔR and watch the bridge output (mV) and Vout.",
+    "Four 1 kΩ arms make a balanced bridge; the gauge arm RG grows by ΔR when it is stretched. The difference amplifier multiplies the few-millivolt bridge output by about 100 and adds it to the reference (2.5 V at first), so the output suits a 0–5 V ADC. Drag ΔR and watch the bridge output and Vout.",
   width: 21,
   height: 13,
   components: [

@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
-import { Arrow, C, DEG, Figure, Label, M, Plot, Readout, Slider, Svg, clamp, labelSize, pathFrom } from "../lib";
+import { Arrow, C, DEG, Figure, Label, M, Plot, Readout, Slider, Svg, clamp, formatNumber, labelSize, pathFrom } from "../lib";
 import { fx } from "./_rot3d";
 
 /**
@@ -200,7 +200,7 @@ export default function PitchPlane({
         <>
           <Readout label={<M>{"\\mu_c = F l_{cg}/I"}</M>} value={MU_C.toFixed(1)} unit="s⁻²" />
           <Readout label={<M>{"\\mu_\\alpha = N_\\alpha l_{cp}/I"}</M>} value={fx(muA, 3)} unit="s⁻²" tone={muA > 1e-6 ? "warn" : stable ? "good" : "default"} />
-          <Readout label={<M>{"\\ddot\\theta"}</M>} value={fx(thetaDD / DEG, 1)} unit="°/s²" tone="accent" />
+          <Readout label={<M>{"\\ddot\\theta"}</M>} value={fx(thetaDD / DEG, 1)} unit="°/s²" />
           <Readout
             label={stable ? "Stable: oscillation period" : neutral ? "Aerodynamic moment" : "Time to double"}
             value={neutral ? "none (neutral)" : stable ? `${period.toFixed(1)} s` : `${tDouble.toFixed(2)} s`}
@@ -280,7 +280,7 @@ export default function PitchPlane({
               </Label>
               <line x1={bx} x2={bx + len} y1={y + 6} y2={y + 6} stroke={color} strokeWidth={8} strokeLinecap="butt" />
               <Label x={len >= 0 ? bx - 6 : bx + 6} y={y + 7} size={11} color={color} anchor={len >= 0 ? "end" : "start"} mono>
-                {fx(m, 0)}
+                {formatNumber(m, "int")}
               </Label>
             </g>
           );

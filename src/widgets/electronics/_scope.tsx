@@ -16,6 +16,11 @@ export class ScopeBuffer {
   readonly mins = new Map<string, Float64Array>();
   readonly maxs = new Map<string, Float64Array>();
   private readonly pending = new Map<string, [number, number]>();
+  /** ∫v dt and ∫v² dt up to each recorded sample. An average taken from these does not depend on how the samples are spaced. */
+  readonly areas = new Map<string, Float64Array>();
+  readonly squares = new Map<string, Float64Array>();
+  /** The same up to the last value given, recorded or not, with its time and the value itself. */
+  private readonly last = new Map<string, { t: number; v: number; area: number; square: number }>();
   head = 0;
   count = 0;
   lastT = Number.NEGATIVE_INFINITY;
@@ -33,6 +38,9 @@ export class ScopeBuffer {
     this.mins.clear();
     this.maxs.clear();
     this.pending.clear();
+    this.areas.clear();
+    this.squares.clear();
+    this.last.clear();
   }
 
   private arr(m: Map<string, Float64Array>, id: string): Float64Array {
@@ -56,6 +64,14 @@ export class ScopeBuffer {
         if (v < pe[0]) pe[0] = v;
         if (v > pe[1]) pe[1] = v;
       } else this.pending.set(id, [v, v]);
+      const l = this.last.get(id);
+      if (l) {
+        const dt = t - l.t;
+        l.area += (dt * (l.v + v)) / 2;
+        l.square += (dt * (l.v * l.v + l.v * v + v * v)) / 3;
+        l.t = t;
+        l.v = v;
+      } else this.last.set(id, { t, v, area: 0, square: 0 });
     }
     if (!record) return;
     this.lastT = t;
@@ -66,6 +82,8 @@ export class ScopeBuffer {
       this.arr(this.vals, id)[i] = Number.isFinite(v) ? v : Number.NaN;
       this.arr(this.mins, id)[i] = pe ? pe[0] : Number.NaN;
       this.arr(this.maxs, id)[i] = pe ? pe[1] : Number.NaN;
+      this.arr(this.areas, id)[i] = this.last.get(id)?.area ?? Number.NaN;
+      this.arr(this.squares, id)[i] = this.last.get(id)?.square ?? Number.NaN;
     }
     this.pending.clear();
     this.head = (i + 1) % this.cap;
@@ -107,8 +125,36 @@ export class ScopeBuffer {
     return out;
   }
 
-  /** A statistic of one probe over samples with t ≥ tFrom; NaN when there is no data. Peak, min and p-p include spikes between samples. */
+  /** The average since `tFrom` of v, or of v², from the integrals kept with the samples. */
+  private average(id: string, tFrom: number, squared: boolean): number {
+    const l = this.last.get(id);
+    const sums = (squared ? this.squares : this.areas).get(id);
+    if (!l || !sums) return Number.NaN;
+    const total = squared ? l.square : l.area;
+    let t = l.t;
+    let sum = total;
+    for (let k = 1; k <= this.count; k++) {
+      const i = (this.head - k + this.cap) % this.cap;
+      const ti = this.t[i]!;
+      const si = sums[i]!;
+      if (!Number.isFinite(si)) break;
+      if (ti < tFrom) {
+        // tFrom lies between this sample and the next: take the part after it
+        sum -= ((sum - si) * (t - tFrom)) / (t - ti);
+        t = tFrom;
+        break;
+      }
+      t = ti;
+      sum = si;
+    }
+    if (!(l.t > t)) return squared ? l.v * l.v : l.v;
+    return (total - sum) / (l.t - t);
+  }
+
+  /** A statistic of one probe since `tFrom`; NaN when there is no data. Peak, min and p-p include spikes between samples. */
   stat(id: string, tFrom: number, stat: ProbeStat): number {
+    if (stat === "mean") return this.average(id, tFrom, false);
+    if (stat === "rms") return Math.sqrt(Math.max(0, this.average(id, tFrom, true)));
     const a = this.vals.get(id);
     if (!a || this.count === 0) return Number.NaN;
     const lo = this.mins.get(id);
@@ -116,8 +162,6 @@ export class ScopeBuffer {
     let n = 0;
     let max = Number.NEGATIVE_INFINITY;
     let min = Number.POSITIVE_INFINITY;
-    let sum = 0;
-    let sq = 0;
     for (let k = 1; k <= this.count; k++) {
       const i = (this.head - k + this.cap) % this.cap;
       if (this.t[i]! < tFrom) break;
@@ -128,8 +172,6 @@ export class ScopeBuffer {
       const mn = Number.isFinite(lo?.[i] ?? Number.NaN) ? Math.min(v, lo![i]!) : v;
       if (mx > max) max = mx;
       if (mn < min) min = mn;
-      sum += v;
-      sq += v * v;
     }
     if (n === 0) return Number.NaN;
     switch (stat) {
@@ -141,12 +183,22 @@ export class ScopeBuffer {
         return max - min;
       case "amplitude":
         return (max - min) / 2;
-      case "mean":
-        return sum / n;
-      case "rms":
-        return Math.sqrt(sq / n);
     }
   }
+}
+
+/**
+ * How much of the recent past a statistic is taken over: the last two screens, cut to whole periods of the source so
+ * that an average holds still, and one whole period if that is longer. `period` is 0 when nothing in the circuit repeats;
+ * `time` is how long the circuit has run, so that the average is right from the first whole period on.
+ */
+export function statSpan(window: number, period: number, time = Number.POSITIVE_INFINITY): number {
+  return period > 0 ? period * Math.max(1, Math.floor(Math.min(2 * window, time) / period + 1e-6)) : 2 * window;
+}
+
+/** Time between recorded samples: 400 to a screen, or fewer (80 at least) when the statistics need more than two screens. */
+export function sampleGap(window: number, span: number): number {
+  return Math.min(window / 80, Math.max(window / 400, span / 800));
 }
 
 export interface Trace {
@@ -217,7 +269,8 @@ export function Scope({
   const t1 = Math.max(tNow, window);
   const t0 = t1 - window;
   const units = [...new Set(traces.map((t) => t.unit))].slice(0, 2);
-  const data = traces.map((t) => ({ t, pts: buffer.series(t.id, t0) }));
+  // from a sample before the left edge, so that the trace starts at the edge (the clip cuts the rest)
+  const data = traces.map((t) => ({ t, pts: buffer.series(t.id, t0 - window / 80) }));
   for (const u of units) {
     let lo = Number.POSITIVE_INFINITY;
     let hi = Number.NEGATIVE_INFINITY;

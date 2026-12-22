@@ -57,10 +57,12 @@
   <g transform="translate(522 236) rotate(-20)">
     <path d="M-10,-50 Q-8,-70 0,-78 Q8,-70 10,-50 Z" class="tone2 ink"/>
     <rect x="-10" y="-50" width="20" height="100" class="tone2 ink"/>
+    <path d="M-6,50 L6,50 L8,56 L-8,56 Z" class="tone2 ink"/>
   </g>
   <g transform="translate(618 236) rotate(20)">
     <path d="M-10,-50 Q-8,-70 0,-78 Q8,-70 10,-50 Z" class="tone2 ink"/>
     <rect x="-10" y="-50" width="20" height="100" class="tone2 ink"/>
+    <path d="M-6,50 L6,50 L8,56 L-8,56 Z" class="tone2 ink"/>
   </g>
   <text x="570" y="314" text-anchor="middle">boosters drop,</text>
   <text x="570" y="329" text-anchor="middle">core burns on</text>

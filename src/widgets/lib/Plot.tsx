@@ -32,6 +32,8 @@ export interface Axis {
   /** Approximate number of ticks (default 6). */
   ticks?: number;
   format?: (v: number) => string;
+  /** How the box under the pointer writes a value of y (default: four figures), when the axis is in another unit. */
+  read?: (v: number) => string;
 }
 
 export interface Marker {
@@ -111,17 +113,74 @@ function logTicks(lo: number, hi: number): number[] {
   return out;
 }
 
-export function tickLabel(v: number): string {
+/** `top`: the largest number on the same axis, so that one axis reads "5k, 10k, 15k" and not "5,000, 10k, 15k". */
+export function tickLabel(v: number, top = 0): string {
   const a = Math.abs(v);
   if (a === 0) return "0";
   if (a < 1e-3) return formatNumber(v, "2");
   const s =
     a >= 1e9 ? `${Number((v / 1e9).toPrecision(3))}G`
     : a >= 1e6 ? `${Number((v / 1e6).toPrecision(3))}M`
-    : a >= 1e4 ? `${Number((v / 1e3).toPrecision(3))}k`
+    : a >= 1e4 || (a >= 1e3 && top >= 1e4) ? `${Number((v / 1e3).toPrecision(3))}k`
     : String(Number(v.toPrecision(4))).replace(/^(-?\d)(\d{3})$/, "$1,$2");
   // A real minus sign, as in the text and the readouts: "−40", not "-40".
   return s.replace("-", "\u2212");
+}
+
+/**
+ * What the box under the pointer reads off each series at `x`, or null for a curve that does not reach that far.
+ *
+ * A line is read where it is drawn, between its points too: a straight one may be given by its two ends, and a staircase
+ * by its corners. Dots are read at the nearest one. So is a line that only joins dots (it has the very same `points`),
+ * and the pair is then read once.
+ */
+export function readAt(
+  series: readonly Series[], x: number, domain: readonly [number, number], logX = false, logY = false,
+): ({ p: readonly [number, number]; dots: boolean } | null)[] {
+  const along = (v: number) => (logX ? Math.log(v) : v);
+  const at = along(x);
+  const slack = 0.01 * Math.abs(along(domain[1]) - along(domain[0]));
+  return series.map((s) => {
+    if (s.scatter && series.some((q) => !q.scatter && q.points === s.points)) return null;
+    const dots = series.some((q) => q.scatter && q.points === s.points);
+    let nearest: readonly [number, number] | null = null;
+    let nearestD = Infinity;
+    let from = Infinity;
+    let to = -Infinity;
+    // The straight piece of the line that passes the pointer; where a curve turns back, the one with the nearest end.
+    let prev: readonly [number, number] | null = null;
+    let piece: readonly [readonly [number, number], readonly [number, number]] | null = null;
+    let pieceD = Infinity;
+    for (const p of s.points) {
+      // Skip what the curve skips: a point a log axis cannot show would put the dot at NaN.
+      if (!Number.isFinite(p[0]) || !Number.isFinite(p[1]) || (logX && p[0] <= 0) || (logY && p[1] <= 0)) {
+        prev = null;
+        continue;
+      }
+      const u = along(p[0]);
+      const d = Math.abs(u - at);
+      from = Math.min(from, u);
+      to = Math.max(to, u);
+      if (d < nearestD) {
+        nearestD = d;
+        nearest = p;
+      }
+      if (prev && !dots) {
+        const w = along(prev[0]);
+        const near = Math.min(d, Math.abs(w - at));
+        if (w !== u && (w - at) * (u - at) <= 0 && near < pieceD) {
+          pieceD = near;
+          piece = [prev, p];
+        }
+      }
+      prev = p;
+    }
+    if (!nearest || at < from - slack || at > to + slack) return null;
+    if (!piece) return { p: nearest, dots };
+    const [a, b] = piece;
+    const w = (at - along(a[0])) / (along(b[0]) - along(a[0]));
+    return { p: [x, logY ? a[1] * (b[1] / a[1]) ** w : a[1] + w * (b[1] - a[1])] as const, dots };
+  });
 }
 
 function extent(series: readonly Series[], idx: 0 | 1, log: boolean): [number, number] {
@@ -211,7 +270,7 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
   const clipId = useId();
   const [hoverX, setHoverX] = useState<number | null>(null);
   const width = Math.max(220, size.width);
-  const m = { l: y.label ? 62 : 48, r: 14, t: 10, b: x.label ? 44 : 28 };
+  const m = { l: y.label ? 62 : 48, r: 18, t: 10, b: x.label ? 44 : 28 };
   const pw = Math.max(10, width - m.l - m.r);
   const ph = Math.max(10, height - m.t - m.b);
   // No dependency list: the labels move whenever the curves, the markers or the width do. Measuring them forces a
@@ -271,7 +330,12 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
   const xt = x.log ? logTicks(xd[0], xd[1]) : linearTicks(xd[0], xd[1], x.ticks ?? Math.max(3, Math.round(pw / 90)));
   const yt = y.log ? logTicks(yd[0], yd[1]) : linearTicks(yd[0], yd[1], y.ticks ?? Math.max(3, Math.round(ph / 48)));
   const xf = x.format ?? tickLabel;
-  const yf = y.format ?? tickLabel;
+  const along = (ticks: number[], format?: (v: number) => string) => {
+    const top = Math.max(0, ...ticks.map(Math.abs));
+    return format ?? ((v: number) => tickLabel(v, top));
+  };
+  const xTick = along(xt, x.format);
+  const yTick = along(yt, y.format);
 
   const paths = useMemo(
     () =>
@@ -303,27 +367,14 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
   const showLegend = legend ?? series.some((s) => s.label);
   const baseY = y.log ? m.t + ph : Math.min(m.t + ph, Math.max(m.t, sy(0)));
 
-  // Hover: nearest sample of each series to the pointer's x.
+  // The box under the pointer: where each curve stands at the pointer's x, for the curves that reach that far.
   const hoverRows = useMemo(() => {
     if (hoverX === null) return [];
-    return series
-      .map((s, i) => {
-        let best: readonly [number, number] | null = null;
-        let bestD = Infinity;
-        for (const p of s.points) {
-          // Skip what the curve skips: a point a log axis cannot show would put the dot at NaN.
-          if (!Number.isFinite(p[1]) || (y.log && p[1] <= 0)) continue;
-          const d = Math.abs((x.log ? Math.log(p[0]) : p[0]) - (x.log ? Math.log(hoverX) : hoverX));
-          if (d < bestD) {
-            bestD = d;
-            best = p;
-          }
-        }
-        return best ? { p: best, color: seriesColor(s.color, i), label: s.label } : null;
-      })
-      .filter((r): r is NonNullable<typeof r> => r !== null);
+    return readAt(series, hoverX, xd, x.log, y.log).flatMap((r, i) => (r ? [{ ...r, color: seriesColor(series[i]!.color, i) }] : []));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hoverX, series, x.log, y.log]);
+  }, [hoverX, series, xd[0], xd[1], x.log, y.log]);
+  // The crosshair and the heading go with a line, which is read at the pointer itself, before dots, read at the nearest one.
+  const lead = hoverRows.find((r) => !r.dots) ?? hoverRows[0];
 
   return (
     <div className="w-plot" ref={ref}>
@@ -410,7 +461,7 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
             <line x1={m.l} x2={m.l + pw} y1={sy(v)} y2={sy(v)} className="w-grid-line" />
             <line x1={m.l - 4} x2={m.l} y1={sy(v)} y2={sy(v)} className="w-plot-tick" />
             <text x={m.l - 8} y={sy(v)} dy="0.32em" textAnchor="end" className="w-tick">
-              {yf(v)}
+              {yTick(v)}
             </text>
           </g>
         ))}
@@ -419,7 +470,7 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
             <line x1={sx(v)} x2={sx(v)} y1={m.t} y2={m.t + ph} className="w-grid-line" />
             <line x1={sx(v)} x2={sx(v)} y1={m.t + ph} y2={m.t + ph + 4} className="w-plot-tick" />
             <text x={sx(v)} y={m.t + ph + 16} textAnchor="middle" className="w-tick">
-              {xf(v)}
+              {xTick(v)}
             </text>
           </g>
         ))}
@@ -472,7 +523,7 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
             const c = seriesColor(l.color ?? "var(--text-3)");
             if (l.x !== undefined) {
               const X = sx(l.x);
-              if (!Number.isFinite(X)) return null;
+              if (!Number.isFinite(X) || X < m.l - 1 || X > m.l + pw + 1) return null;
               return (
                 <g key={`l${i}`}>
                   <line x1={X} x2={X} y1={m.t} y2={m.t + ph} stroke={c} strokeWidth={1.2} strokeDasharray={l.dashed === false ? undefined : "4 4"} />
@@ -491,7 +542,7 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
             }
             if (l.y !== undefined) {
               const Y = sy(l.y);
-              if (!Number.isFinite(Y)) return null;
+              if (!Number.isFinite(Y) || Y < m.t - 1 || Y > m.t + ph + 1) return null;
               return (
                 <g key={`l${i}`}>
                   <line x1={m.l} x2={m.l + pw} y1={Y} y2={Y} stroke={c} strokeWidth={1.2} strokeDasharray={l.dashed === false ? undefined : "4 4"} />
@@ -526,30 +577,31 @@ export function Plot({ series, x = {}, y = {}, height = 280, markers, lines, ban
           );
         })}
 
-        {hover && hoverX !== null && hoverRows.length > 0 && (
+        {hover && hoverX !== null && lead && (
           <g pointerEvents="none">
-            <line x1={sx(hoverRows[0]!.p[0])} x2={sx(hoverRows[0]!.p[0])} y1={m.t} y2={m.t + ph} className="w-crosshair" />
+            <line x1={sx(lead.p[0])} x2={sx(lead.p[0])} y1={m.t} y2={m.t + ph} className="w-crosshair" />
             {hoverRows.map((r, i) => (
               <circle key={i} cx={sx(r.p[0])} cy={Math.max(m.t, Math.min(m.t + ph, sy(r.p[1])))} r={3.5} fill={r.color} stroke="var(--bg)" strokeWidth={1.5} />
             ))}
             {(() => {
-              const X = sx(hoverRows[0]!.p[0]);
-              const boxW = 150;
+              const X = sx(lead.p[0]);
+              const head = `${x.label ? `${x.label.split(" (")[0]} ` : ""}${xf(Number(lead.p[0].toPrecision(4)))}`;
+              // As wide as its heading (10 px mono, 6 px a character), and never outside the drawing.
+              const boxW = Math.min(width - 2, Math.max(150, head.length * 6 + 18));
               const boxH = 22 + hoverRows.length * 16;
-              const bx = X + 12 + boxW > m.l + pw ? X - 12 - boxW : X + 12;
+              const bx = Math.max(1, X + 12 + boxW > m.l + pw ? X - 12 - boxW : X + 12);
               const by = m.t + 8;
               return (
                 <g transform={`translate(${bx} ${by})`}>
                   <rect x={0.5} y={0.5} width={boxW} height={boxH} rx={2} className="w-tip" />
                   <text x={9} y={15} className="w-tip-head">
-                    {x.label ? `${x.label.split(" (")[0]} ` : "x "}
-                    {xf(Number(hoverRows[0]!.p[0].toPrecision(4)))}
+                    {head}
                   </text>
                   {hoverRows.map((r, i) => (
                     <g key={i} transform={`translate(9 ${30 + i * 16})`}>
                       <circle cx={3} cy={-4} r={3} fill={r.color} />
                       <text x={12} className="w-tip-row">
-                        {formatNumber(r.p[1], "4")}
+                        {(y.read ?? ((v: number) => formatNumber(v, "4")))(r.p[1])}
                       </text>
                     </g>
                   ))}

@@ -90,7 +90,7 @@ export default function FilterResponse({
 
   const here = response(kind, f, fc);
   const fcOnAxis = fc > F_LO && fc < F_HI;
-  // Within ~0.7 decade of the corner the two marker labels would collide; the read-outs carry the numbers.
+  // Within ~0.7 decade of the corner the two marker labels would collide; the readouts carry the numbers.
   const nearCorner = fcOnAxis && Math.abs(Math.log10(f / fc)) < 0.7;
   // Room above the flat parts of the curves for a marker's label.
   const phaseDomain: [number, number] = kind === "low" ? [-95, 24] : [-5, 114];
@@ -101,7 +101,7 @@ export default function FilterResponse({
       title="Frequency response of an RC filter"
       caption={
         <>
-          Move the <strong>frequency marker</strong> across the corner and watch the read-outs: at <M>{"f_c"}</M> the gain
+          Move the <strong>frequency marker</strong> across the corner and watch the readouts: at <M>{"f_c"}</M> the gain
           is −3 dB (×0.707) and the phase is exactly halfway. A decade past the corner the gain has fallen by 20 dB (×0.1)
           and keeps falling at that rate. Change <strong>R</strong> or <strong>C</strong>: the whole curve slides sideways
           without changing shape, because only the product <M>{"RC"}</M> matters. Then flip to high-pass.

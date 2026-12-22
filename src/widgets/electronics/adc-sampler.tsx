@@ -44,7 +44,8 @@ export default function AdcSampler({ freq: f0 = 3, rate: fs0 = 40, bits: n0 = 4 
       maxErr = Math.max(maxErr, Math.abs(q.v - v));
       samples.push([t, q.v]);
       const t1 = Math.min(T_WINDOW, (k + 1) / fs);
-      held.push([t, q.v], [t1, q.v]);
+      // Each step ends a hair before the next begins, so that the box under the pointer, which reads the nearest point, never gives the step before.
+      held.push([t, q.v], [t1 - 1e-9, q.v]);
     }
     return { truth, samples, held, maxErr };
     // eslint-disable-next-line react-hooks/exhaustive-deps

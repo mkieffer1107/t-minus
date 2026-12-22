@@ -20,8 +20,8 @@
   <circle cx="220" cy="200" r="3.5" class="paper ink"/>
   <text x="92" y="84" text-anchor="middle" class="sym">R</text>
   <text x="188" y="156" class="sym">C</text>
-  <text x="40" y="156" text-anchor="middle" class="sym">Ṽ<tspan dy="3" font-size="9">in</tspan></text>
-  <text x="220" y="156" text-anchor="middle" class="sym t1">Ṽ<tspan dy="3" font-size="9">out</tspan></text>
+  <text x="40" y="156" text-anchor="middle" class="sym">Ṽ<tspan dy="3" font-size="9" font-style="normal">in</tspan></text>
+  <text x="220" y="156" text-anchor="middle" class="sym t1">Ṽ<tspan dy="3" font-size="9" font-style="normal">out</tspan></text>
   <line x1="40" y1="110" x2="40" y2="140" class="faint"/>
   <line x1="40" y1="164" x2="40" y2="190" class="faint"/>
   <line x1="220" y1="110" x2="220" y2="140" class="faint"/>
@@ -39,8 +39,8 @@
   <path d="M510,70 V82 H522" class="thin"/>
 
   <text x="426" y="58" text-anchor="middle" class="sym">Ĩ R</text>
-  <text x="534" y="146" class="sym t1">Ĩ / jωC = Ṽ<tspan dy="3" font-size="9">out</tspan></text>
-  <text x="414" y="160" text-anchor="end" class="sym">Ṽ<tspan dy="3" font-size="9">in</tspan></text>
+  <text x="534" y="146" class="sym t1">Ĩ / jωC = Ṽ<tspan dy="3" font-size="9" font-style="normal">out</tspan></text>
+  <text x="414" y="160" text-anchor="end" class="sym">Ṽ<tspan dy="3" font-size="9" font-style="normal">in</tspan></text>
 
   <path d="M522,180 A34,34 0 0 0 494.8,193.6" class="thin"/>
   <text x="506" y="176" text-anchor="middle" class="sym">φ</text>

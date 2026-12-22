@@ -6,7 +6,7 @@ import * as jaxModule from "@jax-js/jax";
 import type { Jax } from "../src/widgets/lib/jax";
 import {
   bestGuidance, correctedIgnition, F9, flyGuidance, flyRule, formulaIgnition, freeFallSpeed, G, H1, ignitionFromSpeed,
-  landed2D, rolloutRK4, rolloutTS, START_1D, START_2D,
+  landed2D, rolloutRK4, rolloutTS, SOFT_1D, START_1D, START_2D,
 } from "../src/widgets/labs/_landing-model";
 import { createOptimiser, DEFAULT_OPT, initialGuess, isConverged, lossTS, makeLoss, makeRollout } from "../src/widgets/labs/_landing-opt";
 import { DEFAULT_DISP, ellipse, runBatch } from "../src/widgets/labs/_landing-disp";
@@ -48,6 +48,17 @@ describe("stage 2: ignition rule", () => {
     expect(c.outcome).toBe("soft");
     expect(c.vTouch).toBeLessThan(1);
     expect(c.prop).toBeLessThan(F9.m0 - F9.dry);
+  });
+
+  test("tanks that empty just above the ground still make a landing, if the touchdown is slow enough", () => {
+    // "Use formula" at 75%: dry 6 cm up, down at 1.6 m/s, under the 4 m/s that counts as a landing
+    const slow = flyRule(F9, formulaIgnition(F9, 0.75)!, 0.75, false);
+    expect(slow.prop).toBeCloseTo(F9.m0 - F9.dry, 6);
+    expect(slow.vTouch).toBeLessThan(SOFT_1D);
+    expect(slow.outcome).toBe("soft");
+    const fast = flyRule(F9, formulaIgnition(F9, 0.7)!, 0.7, false);
+    expect(fast.vTouch).toBeGreaterThan(SOFT_1D);
+    expect(fast.outcome).toBe("dry");
   });
 });
 

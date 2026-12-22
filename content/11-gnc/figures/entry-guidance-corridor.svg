@@ -15,7 +15,7 @@
   <text x="250" y="68">the vehicle cannot hold its altitude (glide limit)</text>
   <text x="40" y="196">too low: the air is dense enough that heating, deceleration</text>
   <text x="40" y="210">or dynamic pressure would exceed its limit</text>
-  <text x="300" y="146" class="t1">guided path</text>
+  <text x="262" y="141" class="t1">guided path</text>
 
   <line x1="96" y1="93.16684799999999" x2="96" y2="69" class="thin" marker-end="url(#egcr-ah)"/>
   <line x1="96" y1="105.16684799999999" x2="96" y2="129" class="thin" marker-end="url(#egcr-ah)"/>

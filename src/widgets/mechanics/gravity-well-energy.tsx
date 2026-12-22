@@ -80,7 +80,7 @@ export default function GravityWellEnergy({ altitude: alt0 = 400, speed: speed0 
       <Plot
         height={300}
         x={{ label: "Distance from Earth's center (thousand km)", domain: [0, X_MAX] }}
-        y={{ label: "Energy per kilogram (MJ/kg)", domain: [-70, 30] }}
+        y={{ label: "Energy per kilogram (MJ/kg)", domain: [-70, 36] }}
         series={[
           { points: well, color: 2, fill: true, label: "potential energy −μ/r" },
           { points: [[x0, eps], [xEnd, eps]], color: 1, width: 2.8, label: "total energy ε" },

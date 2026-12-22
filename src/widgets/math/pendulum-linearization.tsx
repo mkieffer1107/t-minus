@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, clamp, integrate, pathFrom, useSvgDrag, labelSize } from "../lib";
+import { overLines } from "./_matha-shared";
 import { fx } from "./_mathb-util";
 
 /**
@@ -46,11 +47,17 @@ export default function PendulumLinearization({ c: c0 = 0.15 }: { c?: number }) 
 
   // Eigenvalues of the Jacobian [[0,1],[−sgn,−c]]: λ² + cλ + sgn = 0
   const disc = c * c - 4 * sgn;
-  const eigText = disc < 0 ? `${fx(-c / 2)} ± ${fx(Math.sqrt(-disc) / 2)}j` : `${fx((-c + Math.sqrt(disc)) / 2)}, ${fx((-c - Math.sqrt(disc)) / 2)}`;
+  const eigText = disc < 0 ? `${fx(-c / 2, 3)} ± ${fx(Math.sqrt(-disc) / 2)}j` : `${fx((-c + Math.sqrt(disc)) / 2)}, ${fx((-c - Math.sqrt(disc)) / 2)}`;
+
+  // Undamped, the hanging linear model goes round one closed loop: draw it once, or the second lap fills the gaps between the dashes.
+  const linLoop = c === 0 && about === "hang" ? run.lin.slice(0, Math.ceil((2 * Math.PI) / 0.02) + 1) : run.lin;
 
   const dev = Math.max(...run.nl.map((p, i) => Math.abs(p[0] - (run.lin[i]?.[0] ?? p[0]))));
   // Equilibria inside the plotted range (±2π lie outside θ = ±TR).
   const eqs = [-Math.PI, 0, Math.PI];
+
+  // The start is written in the top left corner, or in the other one while the dot itself is there.
+  const startAtRight = ic[0] < -1.7 && ic[1] > 2.1;
 
   const drag = useSvgDrag((p) => {
     const th = ((p.x - BOX.x) / BOX.w) * 2 * TR - TR;
@@ -119,14 +126,16 @@ export default function PendulumLinearization({ c: c0 = 0.15 }: { c?: number }) 
           angle θ (rad). Filled: hanging, stable; open: inverted, unstable
         </Label>
         <g clipPath={`url(#${clipId})`}>
-          <path d={pathFrom(px(run.lin))} fill="none" stroke={C.s3} strokeWidth={2.2} strokeDasharray="7 5" strokeLinecap="round" />
+          <path d={pathFrom(px(linLoop))} fill="none" stroke={C.s3} strokeWidth={2.2} strokeDasharray="7 5" strokeLinecap="round" />
           <path d={pathFrom(px(run.nl))} fill="none" stroke={C.s1} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+        <g style={overLines()}>
+          <Label x={startAtRight ? BOX.x + BOX.w - 8 : BOX.x + 8} y={BOX.y + 13} size={11} anchor={startAtRight ? "end" : "start"} color={C.fg} mono>
+            {`start (${fx(ic[0])}, ${fx(ic[1])})`}
+          </Label>
         </g>
         <rect x={BOX.x} y={BOX.y} width={BOX.w} height={BOX.h} fill="transparent" style={{ cursor: "crosshair" }} onPointerDown={drag} />
         <circle cx={sx(ic[0])} cy={sy(ic[1])} r={8} fill={C.accent} stroke={C.surface} strokeWidth={2.5} style={{ cursor: "grab" }} onPointerDown={drag} />
-        <Label x={BOX.x + 8} y={BOX.y + 13} size={11} anchor="start" color={C.fg} mono>
-          {`start (${fx(ic[0])}, ${fx(ic[1])})`}
-        </Label>
       </Svg>
       <Plot
         height={140}

@@ -117,7 +117,10 @@ export function simulateRig(p: RigParams): RigResult {
   let om = 0;
   let de = 0; // actual gimbal angle
   let applied = 0; // command the servo is currently following
-  let nextSample = 0;
+  // A sample falls at the moment of the step or the bump at every rate, as in the lab's bench sketch, which adds a bump at the
+  // start of a tick. (Counted from t = 0, the wait for the first sample after a bump, and with it the peak, would jump by up to
+  // a whole period from one notch of the loop-rate slider to the next: 3.2° or 3.6° at what the slider calls 50 Hz.)
+  let nextSample = (tEv % T) - T;
   let kicked = false;
   // Commands in flight: [time they reach the servo, value]
   const queue: [number, number][] = [];
@@ -205,8 +208,8 @@ export function simulateRig(p: RigParams): RigResult {
 
   const steps = Math.max(1, theta.length * every);
   const settled = !fell && lastOutside < tEnd - 0.5;
-  // A swing that stopped growing at the gimbal's limits can be uneven, so a clearly negative phase margin counts too.
-  const unstable = fell || (late > 0.5 * DEG && (late > 0.9 * early || phaseMargin(p) < -3));
+  // A swing that stopped growing at the gimbal's limits can be uneven, so a loop whose small swings grow counts too.
+  const unstable = fell || (late > 0.5 * DEG && (late > 0.9 * early || swingGrowth(p) > 1));
   const status: RigStatus = settled ? "settled" : unstable ? "unstable" : turns === 0 ? "creeping" : "ringing";
   const overshootPct =
     test === "step" && Number.isFinite(maxTheta) ? Math.max(0, ((maxTheta - stepDeg) / Math.abs(stepDeg)) * 100) : 0;
@@ -253,4 +256,43 @@ export function phaseMargin(p: RigParams): number {
   const lead = Math.atan2(wc * p.kd, p.kp);
   const lag = Math.atan(wc * tau) + wc * (0.5 / p.rateHz + p.latency);
   return (lead - lag) / DEG;
+}
+
+/**
+ * The factor by which a swing too small to reach the gimbal's limits grows in one loop period; below 1 it dies out.
+ * Exact, where `phaseMargin` estimates: with only a few samples to a swing, the hold costs less than half a sample of delay
+ * would, and the lab's tuned gains still hold at 5 Hz (they let go below 4.6 Hz) with a phase margin "of −8°".
+ * One period takes the state (θ, θ̇, δ and the commands on their way) to the next by a fixed matrix, and the factor is
+ * that matrix's largest eigenvalue, which comes out as the matrix is squared over and over.
+ */
+export function swingGrowth(p: RigParams): number {
+  const muC = p.muC ?? RIG_DEFAULTS.muC;
+  const tau = p.tauServo ?? RIG_DEFAULTS.tauServo;
+  const T = 1 / p.rateHz;
+  // How long a command takes to arrive: so many whole periods, and the rest.
+  const whole = Math.floor(p.latency / T + 1e-9);
+  const rest = Math.max(0, p.latency - whole * T);
+  /** θ, θ̇ and δ a time t later, with the servo told u all the while. */
+  const coast = (x: number[], u: number, t: number) => {
+    const [th, om, off] = [x[0]!, x[1]!, x[2]! - u];
+    const e = Math.exp(-t / tau);
+    const lag = tau * (1 - e);
+    return [th + om * t + muC * ((u * t * t) / 2 + off * tau * (t - lag)), om + muC * (u * t + off * lag), u + off * e];
+  };
+  const period = (x: number[]) => {
+    const u = [-(p.kp * x[0]! + p.kd * x[1]!), ...x.slice(3)]; // this sample's command, the last one, the one before that …
+    return [...coast(coast(x, u[whole + 1]!, rest), u[whole]!, T - rest), ...u.slice(0, whole + 1)];
+  };
+  const unit = (j: number) => Array.from({ length: 4 + whole }, (_, i) => (i === j ? 1 : 0));
+  let m = unit(0).map((_, j) => period(unit(j))); // by columns
+  let log = 0;
+  const squarings = 16;
+  for (let k = 0; k < squarings; k++) {
+    const by = m;
+    m = by.map((col) => col.map((_, i) => col.reduce((sum, v, j) => sum + v * by[j]![i]!, 0)));
+    const size = Math.max(...m.map((col) => Math.max(...col.map(Math.abs))));
+    m = m.map((col) => col.map((v) => v / size));
+    log = 2 * log + Math.log(size);
+  }
+  return Math.exp(log / 2 ** squarings);
 }

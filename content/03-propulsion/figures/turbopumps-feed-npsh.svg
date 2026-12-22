@@ -9,7 +9,7 @@
   <path d="M110.5,100 L249.5,100 L249.5,236 Q249.5,249.5 236,249.5 L124,249.5 Q110.5,249.5 110.5,236 Z" class="f2 wash"/>
   <line x1="110" y1="100" x2="250" y2="100" class="ink c2"/>
   <text x="180" y="66" text-anchor="middle">ullage gas</text>
-  <text x="180" y="84" text-anchor="middle" class="sym">p<tspan dy="3" font-size="9">ull</tspan></text>
+  <text x="180" y="84" text-anchor="middle" class="sym">p<tspan dy="3" font-size="9" font-style="normal">ull</tspan></text>
   <text x="180" y="180" text-anchor="middle" class="t2">liquid</text>
 
   <!-- feed line and pump -->
@@ -18,7 +18,7 @@
   <line x1="198" y1="340" x2="236" y2="340" class="ink"/>
   <text x="180" y="378" text-anchor="middle">pump inlet</text>
   <text x="172" y="290" text-anchor="end" class="quiet">line loss</text>
-  <text x="172" y="304" text-anchor="end" class="sym">Δp<tspan dy="3" font-size="9">loss</tspan></text>
+  <text x="172" y="304" text-anchor="end" class="sym">Δp<tspan dy="3" font-size="9" font-style="normal">loss</tspan></text>
 
   <!-- height of the column -->
   <line x1="272" y1="100" x2="272" y2="322" class="thin"/>
@@ -33,26 +33,26 @@
   <text x="40" y="290" class="quiet">accelerates</text>
 
   <!-- pressure budget at the pump inlet -->
-  <text x="420" y="34" class="tag">pressure at the pump inlet</text>
+  <text x="420" y="150" class="tag">pressure at the pump inlet</text>
   <line x1="420" y1="360" x2="620" y2="360" class="faint"/>
   <text x="414" y="364" text-anchor="end" class="num">0</text>
-  <rect x="470" y="290" width="60" height="70" class="tone1 ink"/>
-  <rect x="470" y="170" width="60" height="120" class="f2 wash"/>
-  <rect x="470" y="200" width="60" height="90" class="ink"/>
-  <rect x="470" y="170" width="60" height="30" class="thin dash"/>
-  <text x="500" y="330" text-anchor="middle" class="sym">p<tspan dy="3" font-size="9">ull</tspan></text>
-  <text x="500" y="250" text-anchor="middle" class="sym t2">ρ a h</text>
-  <text x="500" y="190" text-anchor="middle" class="sym">− Δp<tspan dy="3" font-size="9">loss</tspan></text>
+  <rect x="470" y="246" width="60" height="114" class="tone1 ink"/>
+  <rect x="470" y="190.5" width="60" height="55.5" class="f2 wash"/>
+  <rect x="470" y="202" width="60" height="44" class="ink"/>
+  <rect x="470" y="190.5" width="60" height="11.5" class="thin dash"/>
+  <text x="500" y="288" text-anchor="middle" class="sym">p<tspan dy="3" font-size="9" font-style="normal">ull</tspan></text>
+  <text x="500" y="228" text-anchor="middle" class="sym t2">ρ a h</text>
+  <text x="500" y="182" text-anchor="middle" class="sym">− Δp<tspan dy="3" font-size="9" font-style="normal">loss</tspan></text>
 
-  <line x1="440" y1="200" x2="560" y2="200" class="ink"/>
-  <text x="566" y="204">inlet pressure</text>
-  <line x1="440" y1="320" x2="560" y2="320" class="ink c1 dash"/>
-  <text x="566" y="324" class="t1">vapor pressure p<tspan dy="3" font-size="9">v</tspan></text>
+  <line x1="440" y1="202" x2="560" y2="202" class="ink"/>
+  <text x="566" y="206">inlet pressure</text>
+  <line x1="440" y1="322" x2="560" y2="322" class="ink c1 dash"/>
+  <text x="566" y="326" class="t1">vapor pressure p<tspan dy="3" font-size="9">v</tspan></text>
 
-  <line x1="456" y1="202" x2="456" y2="318" class="ink c1"/>
-  <line x1="450" y1="202" x2="462" y2="202" class="ink c1"/>
-  <line x1="450" y1="318" x2="462" y2="318" class="ink c1"/>
-  <text x="446" y="254" text-anchor="end" class="t1">margin</text>
-  <text x="446" y="270" text-anchor="end" class="t1">= ρg₀ · NPSHₐ</text>
+  <line x1="456" y1="204" x2="456" y2="320" class="ink c1"/>
+  <line x1="450" y1="204" x2="462" y2="204" class="ink c1"/>
+  <line x1="450" y1="320" x2="462" y2="320" class="ink c1"/>
+  <text x="446" y="258" text-anchor="end" class="t1">margin</text>
+  <text x="446" y="274" text-anchor="end" class="t1">= ρg₀ · NPSHₐ</text>
   <text x="620" y="384" text-anchor="end" class="quiet">not to scale</text>
 </svg>

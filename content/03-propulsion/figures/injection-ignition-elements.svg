@@ -237,10 +237,8 @@
   <line x1="570" y1="244" x2="570" y2="304" class="ink c2" marker-end="url(#iie-a2)"/>
   <polygon points="562,310 518,310.4 518,313.6 562,314" class="f2"/>
   <polygon points="578,314 622,313.6 622,310.4 578,310" class="f2"/>
-  <rect x="557" y="261" width="4" height="47" class="f1"/>
-  <rect x="579" y="261" width="4" height="47" class="f1"/>
-  <line x1="553" y1="246" x2="553" y2="260" class="ink c1"/>
-  <line x1="587" y1="246" x2="587" y2="260" class="ink c1"/>
+  <rect x="557" y="246" width="4" height="62" class="f1"/>
+  <rect x="579" y="246" width="4" height="62" class="f1"/>
   <circle cx="513.9" cy="354.6" r="1.2" class="f1"/>
   <circle cx="508.4" cy="371.5" r="1" class="f2"/>
   <circle cx="515.8" cy="350.8" r="1.3" class="f1"/>
@@ -278,7 +276,7 @@
   <circle cx="612.7" cy="329.3" r="1.6" class="f1"/>
   <circle cx="610.5" cy="330.5" r="1.6" class="f2"/>
   <text x="548" y="253" text-anchor="end" class="t1">fuel sheet</text>
-  <text x="584" y="244" class="t2">oxidizer</text>
+  <text x="570" y="236" text-anchor="middle" class="t2">oxidizer</text>
   <text x="570" y="410" text-anchor="middle">a radial spray cuts a falling sheet</text>
   <text x="570" y="426" text-anchor="middle" class="quiet">LM descent engine, Merlin</text>
   <text x="670" y="16" text-anchor="end" class="quiet">not to scale</text>

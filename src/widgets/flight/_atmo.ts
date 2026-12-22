@@ -49,14 +49,18 @@ export const expDensity = (h: number, H: number) => RHO0 * Math.exp(-Math.max(0,
 
 /** 10⁻³ style tick labels for log axes. */
 export function powerOfTen(v: number): string {
-  const e = Math.round(Math.log10(v));
-  if (e === 0) return "1";
-  if (e === 1) return "10";
+  const near = Math.round(Math.log10(v));
+  // Between two ticks, where the box under the pointer needs a label, it is "3.2 × 10⁻⁵".
+  const onTick = Math.abs(v / 10 ** near - 1) < 1e-6;
+  const [factor, power] = v.toExponential(1).split("e");
+  const e = onTick ? near : Number(power);
+  if (e === 0) return onTick ? "1" : factor!;
+  if (onTick && e === 1) return "10";
   const sup = String(Math.abs(e))
     .split("")
     .map((ch) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(ch)]!)
     .join("");
-  return `10${e < 0 ? "⁻" : ""}${sup}`;
+  return `${onTick ? "" : `${factor} × `}10${e < 0 ? "⁻" : ""}${sup}`;
 }
 
 /** Pressure with a sensible unit: 101 kPa, 5.53 kPa, 79.8 Pa, 0.032 Pa. */

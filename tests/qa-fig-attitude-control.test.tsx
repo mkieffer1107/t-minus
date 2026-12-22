@@ -88,3 +88,27 @@ describe("sampled-pitch-loop", () => {
     expect(render(SampledPitchLoop)).toContain("updates the gimbal 20 times a second");
   });
 });
+
+describe("kalman-1d-tracker", () => {
+  test("a filter told its sensor is ten times worse than it is reads underconfident, not consistent", async () => {
+    const { default: Kalman1dTracker } = await import("../src/widgets/control/kalman-1d-tracker");
+    // It started 20 m off with σ = 10 m. At R = 400 m² the estimate spent the run climbing up to the truth, and that error made
+    // the verdict "consistent". It now starts knowing nothing, as the caption says, so the first reading puts it right.
+    const poor = render(Kalman1dTracker, { r: 400 });
+    expect(poor).toContain("underconfident");
+    expect(render(Kalman1dTracker)).toContain("consistent");
+    expect(render(Kalman1dTracker, { q: 0.001 })).toContain("overconfident");
+  });
+});
+
+describe("tvc-loop-designer", () => {
+  test("the peak gimbal is the gimbal's own, and at the stop only when the gimbal gets there", async () => {
+    const { default: TvcLoopDesigner } = await import("../src/widgets/control/tvc-loop-designer");
+    // With a 2 Hz actuator the command is cut off at 8° but the gimbal peaks at 6.8°: the readout said "8° (at the stop)".
+    const slow = render(TvcLoopDesigner, { actuatorHz: 2, kd: 2, muA: 8 });
+    expect(slow).toContain("6.8°");
+    expect(slow).not.toContain("8° stop");
+    // The lesson's think block: with μ_α = 12 the gimbal does run into its stop.
+    expect(render(TvcLoopDesigner, { muA: 12 })).toContain("8° stop");
+  });
+});

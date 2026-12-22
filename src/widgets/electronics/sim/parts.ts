@@ -109,7 +109,7 @@ export const PARTS: Record<PartType, PartDef> = {
   diode: { type: "diode", name: "Diode", prefix: "D", terminals: two, params: [], palette: true },
   led: {
     type: "led", name: "LED", prefix: "D", terminals: two, palette: true,
-    params: [{ key: "vf", label: "Forward voltage at 10 mA", unit: "V", def: 1.9, min: 1.5, max: 3.6 }],
+    params: [{ key: "vf", label: "Forward voltage at 10\u00a0mA", unit: "V", def: 1.9, min: 1.5, max: 3.6 }],
   },
   zener: {
     type: "zener", name: "Zener diode", prefix: "D", terminals: two, palette: false,

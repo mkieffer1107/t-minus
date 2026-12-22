@@ -12,8 +12,8 @@
   <line x1="170" y1="250" x2="170" y2="48.1" class="ink c1" marker-end="url(#eup-ah1)"/>
   <text x="164" y="57" text-anchor="end" class="t1">L (fixed)</text>
   <text x="215" y="118">symmetry axis</text>
-  <path d="M170,180.8 L170.5,181.2 L171,181.6 L171.5,182.1 L172,182.6 L172.5,183.1 L173,183.7 L173.5,184.3 L174,184.9 L174.5,185.5 L175,186.2 L175.5,186.9 L175.9,187.6 L176.4,188.4 L176.9,189.2 L177.4,190 L177.9,190.8 L178.3,191.7 L178.8,192.5 L179.3,193.5 L179.7,194.4" class="thin"/>
-  <text x="154.2" y="192.2" class="sym">θ<tspan dy="3" font-size="9">n</tspan><tspan dy="-3"> </tspan></text>
+  <path d="M170,155 L170.7,155.5 L171.4,156.1 L172.1,156.8 L172.7,157.5 L173.4,158.2 L174.1,159 L174.8,159.8 L175.5,160.6 L176.2,161.5 L176.9,162.4 L177.6,163.4 L178.1,164.3 L178.8,165.4 L179.5,166.5 L180.2,167.6 L180.8,168.7 L181.4,170 L182.1,171.1 L182.8,172.4 L183.3,173.7" class="thin"/>
+  <text x="173.2" y="148" class="sym">θ<tspan dy="3" font-size="9">n</tspan><tspan dy="-3"> </tspan></text>
   <circle cx="170" cy="250" r="2.4" class="solid"/>
   <text x="170" y="26" text-anchor="middle" class="tag">no torque: nutation</text>
   <line x1="340" y1="20" x2="340" y2="270" class="faint"/>

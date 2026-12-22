@@ -139,8 +139,8 @@ export default function TaylorApproximation({ fn: fn0 = "sin", order: order0 = 1
       }
       readouts={
         <>
-          <Readout label={<>Exact <M>{fn.tex}</M></>} value={signed(exact, 4)} />
-          <Readout label="Approximation" value={signed(approx, 4)} tone="accent" />
+          <Readout label={<>Exact <M>{fn.tex}</M></>} value={signed(exact, 4)} tone="accent" />
+          <Readout label="Approximation" value={signed(approx, 4)} />
           <Readout label="Error" value={pct === null ? signed(err, 4) : `${pct < 0.01 ? "< 0.01" : formatNumber(pct, pct < 10 ? ".2f" : "int")}%`} tone={tone} />
           <Readout label="Within 1% for x from" value={`${signed(band[0])} to ${signed(band[1])}`} tone="good" />
         </>

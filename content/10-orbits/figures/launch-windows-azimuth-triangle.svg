@@ -23,7 +23,7 @@
   <circle cx="247.3" cy="178.0" r="4.5" class="paper ink"/>
   <text x="308" y="22">rotation axis</text>
   <text x="252" y="100" text-anchor="end">north</text>
-  <text x="272" y="150" class="sym">β</text>
+  <text x="270" y="142" class="sym">β</text>
   <text x="230" y="230" text-anchor="end" class="sym">φ</text>
   <text x="204" y="244" class="sym">i</text>
   <text x="170" y="282">node</text>

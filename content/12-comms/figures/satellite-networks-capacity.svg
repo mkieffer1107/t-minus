@@ -33,6 +33,6 @@
   <text x="585" y="140" text-anchor="middle" class="sym t1">A</text>
   <text x="585" y="166" text-anchor="middle" class="quiet">smaller is better</text>
   <text x="585" y="200" text-anchor="middle">set by aperture:</text>
-  <text x="585" y="217" text-anchor="middle">spot ≈ (70λ/D) h,</text>
+  <text x="585" y="217" text-anchor="middle">spot ≈ (70° λ/D) h,</text>
   <text x="585" y="234" text-anchor="middle">bigger arrays</text>
 </svg>

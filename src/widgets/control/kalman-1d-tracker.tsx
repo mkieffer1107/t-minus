@@ -16,7 +16,7 @@ const DT = 0.1;
 const Q_TRUE = 0.09; // m² per step (σ = 0.3 m)
 const R_TRUE = 4; // m² (σ = 2 m)
 const H0 = 20;
-const P0 = 100;
+const P0 = 1e4; // m² (σ = 100 m): the first reading decides the first estimate, whatever R the learner assumes
 const SETTLE = 30; // ignore the first 3 s when scoring
 
 export default function Kalman1dTracker({ q: q0 = Q_TRUE, r: r0 = R_TRUE }: { q?: number; r?: number }) {
@@ -90,13 +90,13 @@ export default function Kalman1dTracker({ q: q0 = Q_TRUE, r: r0 = R_TRUE }: { q?
         <>
           A hovering vehicle drifts up and down (gray line); its barometer reads it with 2 m of noise (dots). The filter starts
           knowing nothing and its band is wide; watch the gain <M>{"K"}</M> fall as it learns. The true noise is{" "}
-          <M>{"Q = 0.09\\,\\text{m}^2"}</M> per step and <M>{"R = 4\\,\\text{m}^2"}</M>. Tell the filter a much smaller{" "}
+          <M>{"{Q = 0.09\\,\\text{m}^2}"}</M> per step and <M>{"{R = 4\\,\\text{m}^2}"}</M>. Tell the filter a much smaller{" "}
           <M>{"Q"}</M> and it becomes smooth, sluggish and overconfident; a much smaller <M>{"R"}</M> and it chases every dot.
         </>
       }
       readouts={
         <>
-          <Readout label={<>Final gain <M>{"K"}</M></>} value={fx(f.gain[N - 1]!, 3)} tone="accent" />
+          <Readout label={<>Final gain <M>{"K"}</M></>} value={fx(f.gain[N - 1]!, 3)} />
           <Readout label="Filter's own σ" value={fx(claimed, 2)} unit="m" />
           <Readout label="Actual RMS error" value={fx(f.rmsEst, 2)} unit="m" tone={confTone} />
           <Readout label="Raw sensor RMS error" value={fx(f.rmsMeas, 2)} unit="m" />
@@ -105,8 +105,8 @@ export default function Kalman1dTracker({ q: q0 = Q_TRUE, r: r0 = R_TRUE }: { q?
       }
       controls={
         <>
-          <Slider label={<>Assumed process noise <M>{"Q"}</M></>} value={q} onChange={setQ} min={0.001} max={10} log unit="m²" format={(v) => (v < 0.1 ? v.toFixed(3) : fx(v, 2))} />
-          <Slider label={<>Assumed sensor noise <M>{"R"}</M></>} value={r} onChange={setR} min={0.04} max={400} log unit="m²" format={(v) => (v < 1 ? fx(v, 2) : fx(v, 1))} />
+          <Slider label={<>Assumed process <span style={{ whiteSpace: "nowrap" }}>noise <M>{"Q"}</M></span></>} value={q} onChange={setQ} min={0.001} max={10} log unit="m²" format={(v) => (v < 0.1 ? v.toFixed(3) : fx(v, 2))} />
+          <Slider label={<>Assumed sensor <span style={{ whiteSpace: "nowrap" }}>noise <M>{"R"}</M></span></>} value={r} onChange={setR} min={0.04} max={400} log unit="m²" format={(v) => (v < 1 ? fx(v, 2) : fx(v, 1))} />
           <Button onClick={() => setSeed((s) => (s * 1103515245 + 12345) % 2147483647)}>New noise</Button>
         </>
       }

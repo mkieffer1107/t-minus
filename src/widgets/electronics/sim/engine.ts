@@ -38,6 +38,8 @@ const TINY = 1e-20;
 const MAX_ITER_TRAN = 60;
 const MAX_ITER_DC = 200;
 const MAX_SUBSTEP_DEPTH = 3;
+/** At most this many jumps of a source cut one time step into parts; past that the rest of the wave is averaged over the step. */
+const MAX_CUTS = 4;
 
 // ───────────────────────────── waveforms ─────────────────────────────
 
@@ -97,16 +99,15 @@ export function waveStep(w: Wave, t0: number, t1: number): number {
   return waveValue(w, t1);
 }
 
-/** Does the waveform jump somewhere in (t0, t1]? */
-export function waveHasEdge(w: Wave, t0: number, t1: number): boolean {
-  if (w.kind === "square") {
-    const u0 = w.frequency * t0 + w.phase;
-    const u1 = w.frequency * t1 + w.phase;
-    if (Math.floor(u0) !== Math.floor(u1)) return true;
-    return frac(u0) < w.duty !== frac(u1) < w.duty;
-  }
-  if (w.kind === "pulse") return waveValue(w, t0) !== waveValue(w, t1);
-  return false;
+/** The first instant in (t0, t1] at which the waveform jumps, or Infinity if there is none. */
+export function waveJump(w: Wave, t0: number, t1: number): number {
+  let jumps: number[] = [];
+  if (w.kind === "square" && w.duty > 0 && w.duty < 1) {
+    const cycle = Math.floor(w.frequency * t0 + w.phase);
+    jumps = [cycle + w.duty, cycle + 1, cycle + 1 + w.duty].map((u) => (u - w.phase) / w.frequency);
+  } else if (w.kind === "pulse") jumps = w.width > 0 ? [w.delay, w.delay + w.width] : [w.delay];
+  for (const t of jumps) if (t > t0) return t <= t1 ? t : Number.POSITIVE_INFINITY;
+  return Number.POSITIVE_INFINITY;
 }
 
 // ───────────────────────────── linear algebra ─────────────────────────────
@@ -304,9 +305,9 @@ export abstract class Device {
     return [];
   }
   setState(_s: readonly number[]): void {}
-  /** Does a source jump in (t0, t1]? */
-  edge(_t0: number, _t1: number): boolean {
-    return false;
+  /** The first instant in (t0, t1] at which this source jumps, or Infinity. */
+  jump(_t0: number, _t1: number): number {
+    return Number.POSITIVE_INFINITY;
   }
 }
 
@@ -440,8 +441,8 @@ export class VSource extends Device {
   stampRhs(e: Engine, z: Float64Array): void {
     z[this.k] += e.srcScale * (e.dcMode ? waveValue(this.wave, e.tNew) : waveStep(this.wave, e.tPrev, e.tNew));
   }
-  edge(t0: number, t1: number): boolean {
-    return waveHasEdge(this.wave, t0, t1);
+  jump(t0: number, t1: number): number {
+    return waveJump(this.wave, t0, t1);
   }
 }
 
@@ -1250,9 +1251,28 @@ export class Engine {
     return ok;
   }
 
+  /** One step of size h, halved (and halved again) if Newton does not converge. */
+  private advance(h: number, euler: boolean): boolean {
+    const t1 = this.time + h;
+    if (this.attempt(h, euler)) {
+      this.since += 1;
+      return true;
+    }
+    const ok = this.substep(h, 1);
+    this.time = t1; // avoid drift from the halved steps
+    this.since = 0;
+    this.lastDt = Number.NaN;
+    return ok;
+  }
+
   /**
    * Advance by dt. Returns false if Newton could not converge even after
    * cutting the step; the state is still finite and the simulation continues.
+   *
+   * A source that jumps inside the step cuts it in two at that instant, so a
+   * transistor driven by PWM is on for exactly its share of the time. (With the
+   * jump averaged over the step instead, the gate would sit at some voltage
+   * between low and high, and count as wholly on or wholly off.)
    */
   step(dt: number): boolean {
     if (!(dt > 0) || !Number.isFinite(dt)) return true;
@@ -1262,22 +1282,23 @@ export class Engine {
       this.since = 0;
       this.lastDt = dt;
     }
-    const t0 = this.time;
-    const t1 = t0 + dt;
-    for (const d of this.devices) {
-      if (d.edge(t0, t1)) {
-        this.since = 0;
-        break;
+    const t1 = this.time + dt;
+    const near = 0.01 * dt; // a jump this close to either end of the step needs no cut
+    let ok = true;
+    let whole = true;
+    for (let from = this.time, cuts = 0; cuts < MAX_CUTS; cuts++) {
+      let t = Number.POSITIVE_INFINITY;
+      for (const d of this.devices) t = Math.min(t, d.jump(from, t1));
+      if (t > t1) break;
+      if (t > this.time + near && t < t1 - near) {
+        ok = this.advance(t - this.time, true) && ok;
+        whole = false;
       }
+      this.since = 0;
+      from = t;
     }
-    if (this.attempt(dt, this.since < 2)) {
-      this.since += 1;
-      return true;
-    }
-    const ok = this.substep(dt, 1);
-    this.time = t1; // avoid drift from the halved steps
-    this.since = 0;
-    this.lastDt = Number.NaN;
+    ok = this.advance(whole ? dt : t1 - this.time, this.since < 2) && ok;
+    this.time = t1;
     if (!ok) this.converged = false;
     return ok;
   }

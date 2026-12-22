@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { C, Figure, Label, M, Plot, Readout, Segmented, Slider, Svg, Toggle, useLab, useSvgDrag } from "../lib";
 import { C_KM_S, flatFit, gaussians } from "./_gps-model";
 
@@ -25,6 +25,11 @@ const FIX_TOL = 1;
 /** Range of the clock-bias guess, km. */
 const CB_MIN = 0;
 const CB_MAX = 50;
+
+/** Lettering over the circles: an outline in the color of the ground (the tinted rectangle below) keeps the lines out of it. */
+const OVER_LINES: CSSProperties = { paintOrder: "stroke", stroke: `color-mix(in srgb, ${C.surface2} 35%, ${C.surface})`, strokeWidth: 4, strokeLinejoin: "round" };
+/** To the nearest 10 m, a fraction of a line's width on the map: the solver's rounding error is not a distance. */
+const to10m = (km: number) => Math.round(km * 100) / 100;
 
 const toPx = (p: readonly [number, number]) => [X0 + p[0] * PX, Y0 - p[1] * PX] as const;
 const clampKm = (v: number, lim: number) => Math.max(-lim, Math.min(lim, v));
@@ -68,6 +73,8 @@ export default function GpsFlatland({ transmitters: n0 = 3 }: { transmitters?: n
 
   const [fx, fy] = toPx([fit.x, fit.y]);
   const [rx, ry] = toPx(RX);
+  /** The cross's name goes on its left when the revealed receiver, or the frame's edge, is on its right; the receiver's name then goes right. */
+  const fitLeft = fx > W - 70 || (reveal && fx < rx - 6);
   const missTone = found ? "good" : fit.rms < 3 ? "warn" : "default";
 
   return (
@@ -78,15 +85,15 @@ export default function GpsFlatland({ transmitters: n0 = 3 }: { transmitters?: n
         <>
           Each circle is a measured range minus your guess of the clock error <M>{"c\\,b"}</M>. Slide the guess until the
           circles pass through one point: that point is the receiver and that guess is its clock error. Then switch on range
-          noise, or use four transmitters, and watch the meeting point smear. Drag the transmitters to change the geometry.
+          noise with four transmitters, and watch the meeting point smear. Drag the transmitters to change the geometry.
         </>
       }
       readouts={
         <>
           <Readout label="Guessed c·b" value={cb} unit="km" sig={3} />
           <Readout label="…as a clock error" value={(cb / C_KM_S) * 1e6} unit="µs" sig={3} />
-          <Readout label="RMS miss of the circles" value={fit.rms} unit="km" sig={2} tone={missTone} />
-          {reveal && <Readout label="Fix error" value={Math.hypot(fit.x - RX[0], fit.y - RX[1])} unit="km" sig={2} tone="accent" />}
+          <Readout label="RMS miss of the circles" value={to10m(fit.rms)} unit="km" sig={2} tone={missTone} />
+          {reveal && <Readout label="Fix error" value={to10m(Math.hypot(fit.x - RX[0], fit.y - RX[1]))} unit="km" sig={2} tone="accent" />}
         </>
       }
       controls={
@@ -102,7 +109,6 @@ export default function GpsFlatland({ transmitters: n0 = 3 }: { transmitters?: n
         <rect x={0} y={0} width={W} height={H} fill={C.surface2} opacity={0.35} />
         {/* 50 km scale bar */}
         <line x1={20} y1={H - 18} x2={20 + 50 * PX} y2={H - 18} stroke={C.muted} strokeWidth={2} />
-        <Label x={20 + 25 * PX} y={H - 30} size={11}>50 km</Label>
         {used.map((t, i) => {
           const [cx, cy] = toPx(t);
           const r = radii[i]!;
@@ -111,18 +117,17 @@ export default function GpsFlatland({ transmitters: n0 = 3 }: { transmitters?: n
               strokeWidth={1.8} strokeDasharray={r < 0 ? "4 4" : undefined} opacity={0.85} />
           );
         })}
-        {/* best meeting point */}
+        <g style={OVER_LINES}>
+          <Label x={20 + 25 * PX} y={H - 30} size={11}>50 km</Label>
+          <Label x={fitLeft ? fx - 10 : fx + 10} y={fy - 12} anchor={fitLeft ? "end" : "start"} size={11} color={found ? C.good : C.fg}>best fit</Label>
+          {reveal && <Label x={fitLeft ? rx + 8 : rx - 8} y={ry + 14} anchor={fitLeft ? "start" : "end"} size={11} color={C.accent}>receiver</Label>}
+        </g>
+        {reveal && <circle cx={rx} cy={ry} r={5} fill={C.accent} />}
+        {/* best meeting point, over the revealed receiver so that the two can be compared */}
         <g stroke={found ? C.good : C.fg} strokeWidth={2}>
           <line x1={fx - 7} y1={fy - 7} x2={fx + 7} y2={fy + 7} />
           <line x1={fx - 7} y1={fy + 7} x2={fx + 7} y2={fy - 7} />
         </g>
-        <Label x={fx + 10} y={fy - 12} anchor="start" size={11} color={found ? C.good : C.fg}>best fit</Label>
-        {reveal && (
-          <g>
-            <circle cx={rx} cy={ry} r={5} fill={C.accent} />
-            <Label x={rx} y={ry + 15} size={11} color={C.accent}>receiver</Label>
-          </g>
-        )}
         {used.map((t, i) => {
           const [cx, cy] = toPx(t);
           return (
@@ -133,7 +138,10 @@ export default function GpsFlatland({ transmitters: n0 = 3 }: { transmitters?: n
               }}>
               <circle cx={cx} cy={cy} r={14} fill="transparent" />
               <rect x={cx - 6} y={cy - 6} width={12} height={12} fill={`var(--w-${i + 1})`} stroke={C.fg} strokeWidth={1} />
-              <Label x={cx} y={cy - 16} size={12} color={`var(--w-${i + 1})`} bold>{`T${i + 1}`}</Label>
+              {/* above the transmitter, or below it at the top edge */}
+              <g style={OVER_LINES}>
+                <Label x={cx} y={cy < 28 ? cy + 17 : cy - 16} size={12} color={`var(--w-${i + 1})`} bold>{`T${i + 1}`}</Label>
+              </g>
             </g>
           );
         })}

@@ -198,7 +198,9 @@ export function flyRule(veh: Vehicle1D, hIgn: number, throttle: number, deplete:
         run.prop = veh.m0 - (s.m + f * (n.m - s.m));
       }
       rec({ t: s.t + f * dt, z: 0, v: vt, m: 0 });
-      if (run.outcome !== "dry") run.outcome = run.vTouch <= SOFT_1D ? "soft" : "crash";
+      // tanks that empty in the last meter still make a landing, if the touchdown is slow enough (as in stage 1)
+      if (run.vTouch <= SOFT_1D) run.outcome = "soft";
+      else if (run.outcome !== "dry") run.outcome = "crash";
       return run;
     }
     if (!lit && run.tBurn === 0) {

@@ -93,7 +93,7 @@ function simulate(step: (s: S4, h: number) => S4, s0: S4, n: number, h: number):
 }
 
 const SIZE = 300;
-const VIEW = 2.3; // half-width of the orbit view, in units of a
+const VIEW = 2.4; // half-width of the orbit view, in units of a
 const px = (x: number) => SIZE / 2 + (x / VIEW) * (SIZE / 2);
 const py = (y: number) => SIZE / 2 - (y / VIEW) * (SIZE / 2);
 
@@ -106,7 +106,7 @@ const sci = (v: number) => {
   return `${m.toFixed(1)} × 10${sup}`;
 };
 
-/** Label every second decade of the log axis: 10⁻¹², 10⁻¹⁰, … 1. */
+/** Label every second decade of the log axis: 10⁻¹², 10⁻¹⁰, … 1, 10². */
 const logTick = (v: number) => {
   const e = Math.round(Math.log10(v));
   if (e % 2 !== 0) return "";
@@ -175,24 +175,25 @@ export default function IntegratorOrbitDrift({ steps: steps0 = 60, orbits: orbit
     >
       <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem 1rem", alignItems: "center" }}>
         <div style={{ flex: "1 1 240px", maxWidth: 330, minWidth: 220 }}>
-          <Svg width={SIZE} height={SIZE} label="The true orbit and the three numerical orbits">
+          <Svg width={SIZE} height={SIZE + 38} label="The true orbit and the three numerical orbits">
             <rect x={0} y={0} width={SIZE} height={SIZE} rx={8} fill={C.surface2} opacity={0.35} />
             <svg x={0} y={0} width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} overflow="hidden">
-              <path d={pathFrom(sim.exact, true)} fill="none" stroke={C.fg} strokeWidth={1.2} strokeDasharray="4 4" opacity={0.75} />
               <path d={sim.paths.eu} fill="none" stroke={C.s6} strokeWidth={1.4} opacity={0.9} strokeLinejoin="round" />
               <path d={sim.paths.lf} fill="none" stroke={C.s3} strokeWidth={1.4} opacity={0.9} strokeLinejoin="round" />
               <path d={sim.paths.rk} fill="none" stroke={C.s2} strokeWidth={1.4} opacity={0.9} strokeLinejoin="round" />
-              <circle cx={px(0)} cy={py(0)} r={9} fill={C.accent2} opacity={0.35} />
-              <circle cx={px(0)} cy={py(0)} r={4} fill={C.accent2} />
+              {/* On top, since a good method covers it; and the central body is gray, so that it is nobody's end point. */}
+              <path d={pathFrom(sim.exact, true)} fill="none" stroke={C.fg} strokeWidth={1.2} strokeDasharray="4 4" opacity={0.75} />
+              <circle cx={px(0)} cy={py(0)} r={9} fill={C.muted} opacity={0.35} />
+              <circle cx={px(0)} cy={py(0)} r={4} fill={C.muted} />
               <circle cx={sim.truth[0]} cy={sim.truth[1]} r={6.5} fill="none" stroke={C.fg} strokeWidth={1.6} />
               {dot(sim.eu, C.s6)}
               {dot(sim.lf, C.s3)}
               {dot(sim.rk, C.s2)}
             </svg>
-            <Label x={10} y={14} anchor="start" size={10.5} color={C.faint}>
+            <Label x={4} y={SIZE + 14} anchor="start" size={10.5} color={C.faint}>
               dashed: true orbit · ring: true final position
             </Label>
-            <Label x={10} y={SIZE - 12} anchor="start" size={10.5} color={C.faint}>
+            <Label x={4} y={SIZE + 30} anchor="start" size={10.5} color={C.faint}>
               dots: where each method ends up
             </Label>
           </Svg>
@@ -201,7 +202,7 @@ export default function IntegratorOrbitDrift({ steps: steps0 = 60, orbits: orbit
           <Plot
             height={290}
             x={{ label: "time (orbits)", domain: [0, orbits] }}
-            y={{ label: "energy error |ΔE / E₀|", log: true, domain: [1e-12, 10], format: logTick }}
+            y={{ label: "energy error |ΔE / E₀|", log: true, domain: [1e-12, 100], format: logTick }}
             series={[
               { points: sim.eu.err, color: 6, label: "Euler" },
               { points: sim.rk.err, color: 2, label: "RK4" },

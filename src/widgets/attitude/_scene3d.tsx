@@ -182,8 +182,12 @@ export function sweep(p0: V3, axis: V3, angle: number, color: string, o: { width
   return polyline(pts, color, o);
 }
 
-/** Mix a colour towards the figure background: k = 1 keeps it, k = 0 is the background. */
-export const shade = (color: string, k: number): string => `color-mix(in oklab, ${color} ${Math.round(clamp(k, 0, 1) * 100)}%, var(--surface))`;
+/** The color of a face, mixed toward the page: `lit` is 1 on a face turned to the light, the palest on paper and the strongest at night. */
+export const shade = (color: string, lit: number): string => {
+  const mix = (share: number) => `color-mix(in oklab, ${color} ${Math.round(share * 100)}%, var(--surface))`;
+  const k = clamp(lit, 0, 1);
+  return `light-dark(${mix(0.84 - 0.46 * k)}, ${mix(0.42 + 0.58 * k)})`;
+};
 
 const LIGHT = unit([-0.45, 0.75, 0.6]);
 
@@ -208,7 +212,7 @@ export function renderScene(view: View, items: readonly Item[]): ReactNode[] {
       const facing = dot(n, sub(view.eye, centre));
       if (!it.twoSided && facing <= 0) return;
       const lit = it.twoSided ? Math.abs(dot(n, LIGHT)) : Math.max(0, dot(n, LIGHT));
-      const fill = it.flat ? it.fill : shade(it.fill, 0.42 + 0.58 * lit);
+      const fill = it.flat ? it.fill : shade(it.fill, lit);
       const pts = it.pts.map((p) => view.project(p));
       out.push({
         z: centre[2] + bias,
@@ -441,7 +445,7 @@ export const ROCKET_COLORS: Record<string, string> = {
   nose: C.muted,
   bell: C.faint,
   base: C.faint,
-  exit: C.fg,
+  exit: `light-dark(${C.fg}, black)`, // the mouth of the nozzle: dark in both themes
   fin: C.muted,
   "fin-belly": C.accent,
 };

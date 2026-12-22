@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
   <title>Two side views of a dawn-dusk orbit at 600 km, to scale, with sunlight from the left and the Earth's shadow extending to the right. The orbit is seen edge-on as a line. With the Sun at 90 degrees to the orbit plane the line stands on the day-night boundary and never enters the shadow. With the Sun at 60 degrees the line is tilted, and its far end dips into the shadow band, so the satellite is eclipsed for part of each orbit.</title>
-  <rect x="110" y="82" width="215" height="176" class="tone2"/>
+  <rect x="110" y="82" width="215" height="176" class="shade"/>
   <line x1="110" y1="82" x2="325" y2="82" class="thin dash"/>
   <line x1="110" y1="258" x2="325" y2="258" class="thin dash"/>
   <circle cx="110" cy="170" r="88" class="tone1 ink"/>
@@ -14,7 +14,7 @@
     <line x1="110" y1="170" x2="325" y2="170" class="faint dash"/>
   <text x="22" y="34" class="strong">β = 90°</text>
   <text x="22" y="50" class="quiet">near the equinoxes</text>
-  <rect x="450" y="82" width="215" height="176" class="tone2"/>
+  <rect x="450" y="82" width="215" height="176" class="shade"/>
   <line x1="450" y1="82" x2="665" y2="82" class="thin dash"/>
   <line x1="450" y1="258" x2="665" y2="258" class="thin dash"/>
   <circle cx="450" cy="170" r="88" class="tone1 ink"/>

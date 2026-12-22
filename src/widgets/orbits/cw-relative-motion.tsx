@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { Button, C, ControlRow, Figure, Label, M, PlayControls, Readout, Segmented, Slider, Svg, formatNumber, pathFrom, usePlayback } from "../lib";
 import { MU2, RE2 } from "./_orbits2-util";
 
@@ -60,6 +60,8 @@ function simulate(init: State, burns: Burn[], tEnd: number, steps: number) {
 const W = 640;
 const H = 380;
 const PAD = 34;
+/** Lettering over a thin line: a rim of the paper's color round the letters interrupts the line. */
+const OVER_LINES: CSSProperties = { paintOrder: "stroke", stroke: C.surface, strokeWidth: 4, strokeLinejoin: "round" };
 
 export default function CwRelativeMotion({ preset: preset0 = "behind" }: { preset?: string }) {
   const [preset, setPreset] = useState(PRESETS[preset0] ? preset0 : "behind");
@@ -188,7 +190,7 @@ export default function CwRelativeMotion({ preset: preset0 = "behind" }: { prese
       <Svg width={W} height={H} label="Chaser path relative to the target in the local vertical, local horizontal frame">
         {/* axes through the target */}
         <line x1={0} y1={SY(0)} x2={W} y2={SY(0)} stroke={C.grid} strokeWidth={1.2} strokeDasharray="6 5" />
-        <line x1={SX(0)} y1={0} x2={SX(0)} y2={H} stroke={C.grid} strokeWidth={1.2} strokeDasharray="6 5" />
+        <line x1={SX(0)} y1={0} x2={SX(0)} y2={H - 18} stroke={C.grid} strokeWidth={1.2} strokeDasharray="6 5" />
         <Label x={vbar.x} y={vbar.y} size={11} color={C.faint}>V-bar · direction of flight →</Label>
         <Label x={SX(0) > W - 190 ? SX(0) - 6 : SX(0) + 6} y={12} anchor={SX(0) > W - 190 ? "end" : "start"} size={11} color={C.faint}>R-bar · up (away from Earth)</Label>
         {/* paths */}
@@ -207,7 +209,9 @@ export default function CwRelativeMotion({ preset: preset0 = "behind" }: { prese
         <Label x={PAD + nice * view.k + 6} y={H - 25} anchor="start" size={11} color={C.muted} mono>
           {`${nice >= 1 ? formatNumber(nice, "int") : nice.toPrecision(1)} km`}
         </Label>
-        <Label x={W - 8} y={H - 9} anchor="end" size={11} color={C.faint}>{`Start: ${PRESETS[preset]!.note}`}</Label>
+        <g style={OVER_LINES}>
+          <Label x={W - 8} y={H - 9} anchor="end" size={11} color={C.faint}>{`Start: ${PRESETS[preset]!.note}`}</Label>
+        </g>
       </Svg>
     </Figure>
   );

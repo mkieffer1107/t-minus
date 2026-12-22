@@ -1,4 +1,11 @@
+import type { CSSProperties } from "react";
 import { C, Label, seriesColor, type ColorRef } from "../lib";
+
+/** The color of a drawing's ground: `C.surface2` at 35% on the page. */
+export const GROUND = `color-mix(in srgb, ${C.surface2} 35%, ${C.bg})`;
+
+/** For a group around a label that stands on a line: a rim in the color of the ground breaks the line behind the letters. */
+export const overLines = (ground: string = GROUND): CSSProperties => ({ paintOrder: "stroke", stroke: ground, strokeWidth: 3.5, strokeLinejoin: "round" });
 
 /** Fixed decimals with a typographic minus sign: −0.50 */
 export const signed = (v: number, digits = 2) => {

@@ -92,7 +92,7 @@ export default function HohmannTransfer({ z1: z10 = 400, z2: z20 = 35786 }: { z1
       caption={
         <>
           Pick two circular orbits and press play. Both burns point <em>along</em> the motion when you go up, even though you
-          arrive moving slower (the climb pays for it). Watch the hollow target: it must start ahead of you by the phase angle
+          arrive moving slower (the climb costs speed). Watch the hollow target: it must start ahead of you by the phase angle
           (behind you, when that's negative) so that you meet at the far side. Then push the outer orbit past about 15.6 times the inner radius and see the total{" "}
           <M>{"\\Delta v"}</M> start to <em>fall</em>.
         </>

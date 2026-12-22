@@ -116,16 +116,18 @@ export default function PorkchopPlot({ window: w0 = 0 }: { window?: number }) {
       ctx.rect(PAD.l, PAD.t, pw, ph);
       ctx.clip();
       ctx.fillStyle = colors.accent;
-      // Cells meet on whole pixels (no overlap), so translucent fills leave no seams.
+      // Cells meet on whole pixels of the canvas, whose scale need not be a whole number, so translucent fills leave no seams.
+      const scale = ctx.getTransform().a;
+      const snap = (v: number) => Math.round(v * scale) / scale;
       for (let j = 0; j < N; j++) {
-        const y0 = Math.round(Y(g.arr[j]!) - ch / 2);
-        const y1 = Math.round(Y(g.arr[j]!) + ch / 2);
+        const y0 = snap(Y(g.arr[j]!) - ch / 2);
+        const y1 = snap(Y(g.arr[j]!) + ch / 2);
         for (let i = 0; i < N; i++) {
           const c = g.cells[j]![i];
           if (!c) continue;
           ctx.globalAlpha = alphaFor(c.c3);
-          const x0 = Math.round(X(g.dep[i]!) - cw / 2);
-          ctx.fillRect(x0, y0, Math.round(X(g.dep[i]!) + cw / 2) - x0, y1 - y0);
+          const x0 = snap(X(g.dep[i]!) - cw / 2);
+          ctx.fillRect(x0, y0, snap(X(g.dep[i]!) + cw / 2) - x0, y1 - y0);
         }
       }
       ctx.globalAlpha = 1;
@@ -269,10 +271,11 @@ export default function PorkchopPlot({ window: w0 = 0 }: { window?: number }) {
       title="Earth → Mars porkchop plot"
       caption={
         <>
-          Every cell is one Lambert solution: leave Earth on the date across the bottom, reach Mars on the date up the side. Deeper
+          Every cell is one Lambert solution: leave Earth on the date across the bottom, reach Mars on the date up the side. Stronger
           color means less launch energy C3; contours at 9, 10, 12, 15, 20 and 30 km²/s². Flights under 60 or over 520 days are left
           blank. Click or use the arrow keys to fly a transfer. The dashed blue line is a 180° transfer: Type I below it, Type II
-          above. Planets are circular and coplanar unless you switch on real orbits; do that and watch a ridge rise along that line.
+          above. The planets’ orbits are circular and coplanar unless you switch on the real ones; do that and watch a ridge rise
+          along that line.
         </>
       }
       readouts={

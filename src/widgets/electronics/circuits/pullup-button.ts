@@ -4,7 +4,7 @@ import type { CircuitSpec } from "../sim/types";
 const circuit: CircuitSpec = {
   title: "A button with a pull-up",
   description:
-    "R1 pulls the pin up to 3.3 V; pressing S1 shorts it to ground. Click S1 and watch the pin voltage and the current through R1. Then make R1 huge: RLEAK (a 1 MΩ stand-in for the pin's leakage and noise pickup) starts to win, and the “high” level sags out of the valid range.",
+    "R1 pulls the pin up to 3.3 V; pressing S1 shorts it to ground. Click S1 and watch the pin voltage and the current through R1. Then let go of it and make R1 huge: RLEAK (a 1 MΩ stand-in for the pin's leakage and noise pickup) starts to win, and the “high” level sags out of the valid range.",
   width: 11,
   height: 8,
   startDC: true,
