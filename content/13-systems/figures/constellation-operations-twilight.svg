@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 324">
+  <title>The Earth, radius R E, with sunlight from the left. An observer stands an angle alpha past the sunset line, and the Sun is the same angle alpha below the horizon there. The satellite overhead is R E plus h from the center, and R E plus h times the cosine of alpha from the middle line of the shadow, which is more than R E, so it is lit.</title>
+  <defs>
+    <marker id="ah-cop-tw-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+    <marker id="ah-cop-tw-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="solid"/></marker>
+  </defs>
+  <rect x="170" y="84" width="504" height="212" class="shade"/>
+  <line x1="170" y1="84" x2="674" y2="84" class="thin dash"/>
+  <path d="M6,296 L6,161.7 A212,212 0 0 1 382,296 z" class="tone1"/>
+  <path d="M6,161.7 A212,212 0 0 1 382,296" class="ink"/>
+  <line x1="6" y1="296" x2="674" y2="296" class="thin dash"/>
+  <line x1="152.7" y1="54" x2="377.4" y2="158.8" class="thin"/>
+  <line x1="259.6" y1="103.9" x2="147.6" y2="103.9" class="faint dash"/>
+  <path d="M189.6,103.9 A70,70 0 0 1 196.2,74.3" class="thin"/>
+  <text x="205.6" y="98.9" class="sym" text-anchor="middle">α</text>
+  <text x="383.4" y="163.8">your horizon</text>
+  <line x1="170" y1="296" x2="282.4" y2="54.9" class="ink"/>
+  <line x1="170" y1="296" x2="170" y2="84" class="thin"/>
+  <path d="M170,236 A60,60 0 0 1 195.4,241.6" class="thin"/>
+  <text x="185.5" y="227" class="sym" text-anchor="middle">α</text>
+  <text x="162" y="194" text-anchor="end"><tspan class="sym">R</tspan><tspan dy="3" font-size="9">E</tspan></text>
+  <text x="235.2" y="184.5"><tspan class="sym">R</tspan><tspan dy="3" font-size="9">E</tspan><tspan dy="-3" class="sym"> + h</tspan></text>
+  <circle cx="170" cy="84" r="2.4" class="solid"/>
+  <text x="163" y="76" text-anchor="end">sunset line</text>
+  <line x1="268.8" y1="48.6" x2="296" y2="61.3" class="ink"/>
+  <circle cx="282.4" cy="54.9" r="3.8" class="solid"/>
+  <circle cx="259.6" cy="103.9" r="3" class="solid"/>
+  <circle cx="170" cy="296" r="2.4" class="solid"/>
+  <line x1="304.4" y1="54.9" x2="492" y2="54.9" class="faint dash"/>
+  <line x1="486" y1="296" x2="486" y2="54.9" class="thin" marker-start="url(#ah-cop-tw-d)" marker-end="url(#ah-cop-tw-d)"/>
+  <text x="495" y="212"><tspan class="sym">(R</tspan><tspan dy="3" font-size="9">E</tspan><tspan dy="-3" class="sym"> + h)</tspan> cos <tspan class="sym">α</tspan></text>
+  <text x="304.4" y="42.9">satellite, still lit</text>
+  <text x="238.6" y="123.9" text-anchor="end">you</text>
+  <text x="667" y="103" class="quiet" text-anchor="end">shadow</text>
+  <line x1="6" y1="24" x2="68" y2="24" class="thin c1" marker-end="url(#ah-cop-tw-s)"/>
+  <line x1="6" y1="54" x2="68" y2="54" class="thin c1" marker-end="url(#ah-cop-tw-s)"/>
+  <line x1="6" y1="84" x2="68" y2="84" class="thin c1" marker-end="url(#ah-cop-tw-s)"/>
+  <text x="6" y="16" class="t1">sunlight</text>
+  <text x="674" y="314" class="quiet" text-anchor="end">middle line of the shadow</text>
+  <text x="6" y="314" class="quiet">height exaggerated</text>
+</svg>

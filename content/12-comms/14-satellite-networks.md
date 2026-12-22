@@ -32,7 +32,7 @@ Two people at opposite ends of a long ocean cable are talking on a video call. T
 
 Now send the same call another way. Beam it up to a satellite 550 km overhead, pass it from satellite to satellite on lasers, and bring it back down near the other person. That path is longer than the straight line too, since it has to climb and then come down again, but every kilometer of it is vacuum, and the light goes at full speed. Over a long enough route the path through the sky beats the path under the sea, and we'll work out how long is long enough.
 
-That's one reason to build a network of thousands of low satellites, and building one is hard. Each satellite moves at 7.6 km/s and is over any one user for only a few minutes, and every user needs a beam pointed at them. The orbits these constellations fly are the ones from [the orbit zoo](lesson:orbit-zoo), and their radio links have to close the same [[link-budget|link budget]] as any other, worked out in [its own lesson](lesson:link-budget). A word of caution about the numbers. These systems keep changing, and their operators publish only part of what they do, so the figures here are approximate and as publicly described. Starlink, the largest of them, supplies several, among them the 550 km altitude of its first shell. (During 2026 SpaceX has been lowering those satellites to about 480 km. I'll keep to 550.)
+That's one reason to build a network of thousands of low satellites, and building one is hard. Each satellite moves at 7.6 km/s and is over any one user for only a few minutes, and every user needs a beam pointed at them. The orbits these constellations fly are the ones from [the orbit zoo](lesson:orbit-zoo), and their radio links have to close the same [[link-budget|link budget]] as any other, worked out in [its own lesson](lesson:link-budget). A word of caution about the numbers. These systems keep changing, and their operators publish only part of what they do, so the figures here are approximate and as publicly described. Starlink, the largest of them, supplies several, among them the 550 km altitude of its first shell. (During 2026 SpaceX has been moving its satellites down to below 500 km. I'll keep to 550.)
 
 ## Three segments
 
@@ -406,6 +406,8 @@ Now the propellant. [The rocket equation](lesson:rocket-equation), $\Delta v = v
 :::
 
 In practice an electric thruster can't deliver 144 m/s in one short burn. Its thrust is tiny, so the job takes weeks, and the orbit comes down as a slow spiral rather than with a single impulsive kick, which needs somewhat more $\Delta v$. So treat the impulsive figure as a lower bound. And all of it assumes the satellite still works at the end. One that dies first can't steer itself down at all, and is left to the slow drag we started with, which is why designing for reliability is part of operating responsibly.
+
+Two later lessons go on from here. [One](lesson:starlink-satellites) follows a single satellite from the factory to its burn-up, and [the other](lesson:constellation-operations) works out how thousands of them find routes through the laser mesh, keep out of collisions and look from the ground.
 
 ```problem
 id: deorbit-propellant

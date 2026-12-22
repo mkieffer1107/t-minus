@@ -1,0 +1,81 @@
+# Glossary entries for the two Starlink lessons, starlink-satellites and constellation-operations. See AUTHORING.md → Glossary.
+
+- id: free-molecular-flow
+  term: free-molecular flow
+  aka: [free molecular flow, rarefied flow]
+  kind: term
+  short: |
+    The flow of a gas so thin that its molecules reach a surface one at a time, without meeting one another on the way. It's how the air acts on satellites.
+  long: |
+    The test is to compare how far a molecule travels between collisions with the size of the body. At 100 km above the ground that distance is about 15 cm, and at 200 km it's a couple of hundred meters, so a satellite a few meters across meets single molecules. Each one that strikes gives up most of the momentum it had relative to the surface, which is why the drag coefficient of a compact satellite in orbit is about 2.2, nearly whatever its shape. For the same reason a flat side drags even when it lies along the flow, because molecules with a sideways motion of their own wander into it.
+  see: [drag-coefficient, dynamic-pressure, ballistic-coefficient]
+
+- id: dijkstras-algorithm
+  term: Dijkstra's algorithm
+  aka: [shortest-path algorithm]
+  kind: method
+  short: |
+    A way to find the quickest route through a network. It spreads out from the start, always settling the point that can be reached soonest, until it settles the destination.
+  long: |
+    Give the start a time of zero. Then repeat: of all the points not yet settled, take the one with the smallest known time and settle it, and for each of its neighbors see whether going through it is quicker than the best way known so far. Once a point is settled its time is final, because any other way to it would have to go through a point that isn't settled yet, and every one of those takes at least as long to reach.
+
+    It needs every link to take a time that isn't negative. Edsger Dijkstra devised it in 1956 and published it in 1959. For a shell of a couple of thousand satellites with a few links each, an ordinary processor is done in less than a millisecond, so routes can be worked out ahead of time as the satellites move.
+  see: [inter-satellite-link, propagation-latency]
+
+- id: satellite-conjunction
+  term: conjunction
+  aka: [close approach, close pass]
+  kind: term
+  short: |
+    A predicted close pass between two objects in orbit. Operators look for them days ahead, and when the chance of a hit is too high, one of the two moves out of the way.
+  long: |
+    Most conjunctions are found by comparing the predicted paths of everything that's tracked and listing the pairs that come within a few kilometers. Each one is then described by the time of closest approach, the miss distance, the relative velocity and the uncertainty of both positions, which together give the [[probability-of-collision]].
+
+    Astronomers use the same word for something else, the lining up of two planets or of a planet and the Sun.
+  see: [probability-of-collision, encounter-plane, space-debris]
+
+- id: encounter-plane
+  term: encounter plane
+  aka: [conjunction plane]
+  kind: term
+  short: |
+    The plane at right angles to the relative velocity of two objects at their closest approach. In a fast pass, whether they hit depends only on where one goes through this plane as seen from the other.
+  long: |
+    Two satellites pass each other so quickly, often at about 10 km/s, that both move in straight lines while they're near each other. The motion along the relative velocity then only decides when they meet. What's left is two-dimensional: a point where the other object goes through the plane, a cloud of uncertainty around it, and a disk around our own satellite whose radius is the two radii added together.
+  see: [satellite-conjunction, probability-of-collision]
+
+- id: probability-of-collision
+  term: probability of collision
+  aka: [collision probability, Pc]
+  kind: term
+  formula: 'P \approx \frac{R^2}{2\sigma^2}\,e^{-d^2/2\sigma^2}'
+  short: |
+    The chance that two objects in orbit hit each other in a predicted close pass, worked out from how far they should miss, how uncertain that prediction is, and how big they are.
+  long: |
+    In the formula $R$ is the two radii added together, $d$ the predicted miss distance in the [[encounter-plane]], and $\sigma$ the uncertainty of the prediction, taken to be the same in both directions and much larger than $R$. The formula is good to about 15% as long as $Rd$ is also less than $\sigma^2$. With different uncertainties in the two directions, $\sigma^2$ in front becomes their product.
+
+    Many operators maneuver above 1 in 10,000. The Starlink satellites do so above 3 in 10 million once they're on station, because with thousands of satellites the small risks add up. A low value isn't always good news: for a fixed $d$, $P$ is largest at $\sigma = d/\sqrt2$, and tracking worse than that makes it smaller again.
+  see: [satellite-conjunction, encounter-plane, gaussian-distribution]
+
+- id: apparent-magnitude
+  term: apparent magnitude
+  aka: [magnitude, visual magnitude]
+  kind: term
+  formula: 'm = -2.5\,\log_{10}\frac{F}{F_0}'
+  short: |
+    The astronomers' scale for how bright something looks. It runs backward: 5 magnitudes more means 100 times less light. The Sun is at −26.7, and the faintest stars the eye can see are about 6.
+  long: |
+    $F$ is the light that arrives from the object on each square meter, and $F_0$ a fixed reference close to the light of the star Vega. One magnitude is a factor of $100^{1/5} = 2.512$. Because light thins out as the square of the distance, the same object twice as far away is $5\log_{10}2 = 1.5$ magnitudes fainter.
+
+    The International Astronomical Union asks that satellites at 550 km or lower be no brighter than magnitude 7, so that they can't be seen with the naked eye and don't overload the detectors of large survey telescopes.
+  see: [albedo]
+
+- id: demisability
+  term: demisability
+  aka: [design for demise]
+  kind: term
+  short: |
+    How completely a spacecraft burns up when it reenters. A fully demisable one leaves no piece that reaches the ground with enough energy to hurt anybody.
+  long: |
+    What survives reentry is either hard to melt (titanium, steel, ceramics, glass) or so light for its size that it slows down high up, before it gets hot. Designers therefore choose aluminum where they can, avoid large solid blocks, and make parts break up small. United States practice counts a fragment as dangerous if it lands with more than 15 J, and asks that the chance of hurting anyone in one uncontrolled reentry stay below 1 in 10,000.
+  see: [terminal-velocity, ballistic-coefficient]

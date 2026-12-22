@@ -85,7 +85,7 @@ parts:
     title: Spacecraft Systems
     short: Systems
     hue: 62
-    blurb: "What it takes for a machine to work for years where nobody can reach it: the space environment, power, margins, and a critical look at data centers in orbit."
+    blurb: "What it takes for a machine to work for years where nobody can reach it: the space environment, power, margins, a critical look at data centers in orbit, and Starlink's satellites from launch to burn-up."
   - id: capstone
     dir: 14-capstone
     title: "Capstone: Reusable Launch Vehicles"

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 372">
+  <title>Two graphs against time in days, 0 to 75. Above, three groups of satellites start at 350 kilometers and climb to 550 kilometers, beginning on day 0, day 10 and day 20. Below, the angle by which the orbital planes of groups 2 and 3 lie west of the plane of group 1: it levels off at 4.8 degrees and at 9.7 degrees.</title>
+  <line x1="78" y1="164" x2="560" y2="164" class="thin"/>
+  <line x1="78" y1="164" x2="78" y2="44" class="thin"/>
+  <line x1="78" y1="326" x2="560" y2="326" class="thin"/>
+  <line x1="78" y1="326" x2="78" y2="216" class="thin"/>
+  <line x1="78" y1="326" x2="78" y2="330" class="thin"/>
+  <text x="78" y="343" class="num" text-anchor="middle">0</text>
+  <line x1="78" y1="164" x2="78" y2="168" class="thin"/>
+  <line x1="142.3" y1="326" x2="142.3" y2="330" class="thin"/>
+  <text x="142.3" y="343" class="num" text-anchor="middle">10</text>
+  <line x1="142.3" y1="164" x2="142.3" y2="168" class="thin"/>
+  <line x1="206.5" y1="326" x2="206.5" y2="330" class="thin"/>
+  <text x="206.5" y="343" class="num" text-anchor="middle">20</text>
+  <line x1="206.5" y1="164" x2="206.5" y2="168" class="thin"/>
+  <line x1="270.8" y1="326" x2="270.8" y2="330" class="thin"/>
+  <text x="270.8" y="343" class="num" text-anchor="middle">30</text>
+  <line x1="270.8" y1="164" x2="270.8" y2="168" class="thin"/>
+  <line x1="335.1" y1="326" x2="335.1" y2="330" class="thin"/>
+  <text x="335.1" y="343" class="num" text-anchor="middle">40</text>
+  <line x1="335.1" y1="164" x2="335.1" y2="168" class="thin"/>
+  <line x1="399.3" y1="326" x2="399.3" y2="330" class="thin"/>
+  <text x="399.3" y="343" class="num" text-anchor="middle">50</text>
+  <line x1="399.3" y1="164" x2="399.3" y2="168" class="thin"/>
+  <line x1="463.6" y1="326" x2="463.6" y2="330" class="thin"/>
+  <text x="463.6" y="343" class="num" text-anchor="middle">60</text>
+  <line x1="463.6" y1="164" x2="463.6" y2="168" class="thin"/>
+  <line x1="527.9" y1="326" x2="527.9" y2="330" class="thin"/>
+  <text x="527.9" y="343" class="num" text-anchor="middle">70</text>
+  <line x1="527.9" y1="164" x2="527.9" y2="168" class="thin"/>
+  <text x="319" y="362" text-anchor="middle">days since group 1 set off</text>
+  <line x1="78" y1="144" x2="560" y2="144" class="faint dash"/>
+  <text x="71" y="148" class="num" text-anchor="end">350</text>
+  <line x1="78" y1="64" x2="560" y2="64" class="faint dash"/>
+  <text x="71" y="68" class="num" text-anchor="end">550</text>
+  <text x="71" y="44" text-anchor="end">km</text>
+  <line x1="78" y1="280.2" x2="560" y2="280.2" class="faint dash"/>
+  <text x="71" y="284.2" class="num" text-anchor="end">5°</text>
+  <line x1="78" y1="234.3" x2="560" y2="234.3" class="faint dash"/>
+  <text x="71" y="238.3" class="num" text-anchor="end">10°</text>
+  <text x="71" y="330" class="num" text-anchor="end">0°</text>
+  <text x="78" y="22" class="strong">Height</text>
+  <text x="78" y="198" class="strong">How far west of group 1’s plane</text>
+  <path d="M78,144 L351.5,64 L560,64" class="ink"/>
+  <path d="M78,146.2 L142.3,146.2 L415.7,64 L560,64" class="ink c1"/>
+  <path d="M78,148.4 L206.5,148.4 L480,64 L560,64" class="ink c2"/>
+  <line x1="351.5" y1="60" x2="351.5" y2="68" class="ink"/>
+  <text x="351.5" y="53" class="strong" text-anchor="middle">group 1</text>
+  <line x1="415.7" y1="60" x2="415.7" y2="68" class="ink c1"/>
+  <text x="415.7" y="53" class="t1" text-anchor="middle">group 2</text>
+  <line x1="480" y1="60" x2="480" y2="68" class="ink c2"/>
+  <text x="480" y="53" class="t2" text-anchor="middle">group 3</text>
+  <text x="568" y="68">on station</text>
+  <text x="568" y="148">waiting</text>
+  <path d="M78,326 L84.4,325.9 L90.9,325.8 L97.3,325.5 L103.7,325.1 L110.1,324.6 L116.6,324 L123,323.3 L129.4,322.5 L135.8,321.5 L142.3,320.5 L148.7,319.4 L155.1,318.3 L161.5,317.2 L168,316.1 L174.4,315 L180.8,314 L187.3,312.9 L193.7,311.8 L200.1,310.7 L206.5,309.7 L213,308.6 L219.4,307.6 L225.8,306.5 L232.2,305.5 L238.7,304.4 L245.1,303.4 L251.5,302.3 L257.9,301.3 L264.4,300.2 L270.8,299.2 L277.2,298.2 L283.7,297.1 L290.1,296.1 L296.5,295.1 L302.9,294.1 L309.4,293.1 L315.8,292.1 L322.2,291.1 L328.6,290.1 L335.1,289 L341.5,288.1 L347.9,287.1 L354.3,286.1 L360.8,285.2 L367.2,284.4 L373.6,283.7 L380.1,283.1 L386.5,282.6 L392.9,282.2 L399.3,281.9 L405.8,281.7 L412.2,281.6 L418.6,281.6 L425,281.6 L431.5,281.6 L437.9,281.6 L444.3,281.6 L450.7,281.6 L457.2,281.6 L463.6,281.6 L470,281.6 L476.5,281.6 L482.9,281.6 L489.3,281.6 L495.7,281.6 L502.2,281.6 L508.6,281.6 L515,281.6 L521.4,281.6 L527.9,281.6 L534.3,281.6 L540.7,281.6 L547.1,281.6 L553.6,281.6 L560,281.6" class="ink c1"/>
+  <text x="568" y="292.6" class="t1">group 2, 4.8°</text>
+  <path d="M78,326 L84.4,325.9 L90.9,325.8 L97.3,325.5 L103.7,325.1 L110.1,324.6 L116.6,324 L123,323.3 L129.4,322.5 L135.8,321.5 L142.3,320.5 L148.7,319.3 L155.1,318.1 L161.5,316.7 L168,315.2 L174.4,313.7 L180.8,312 L187.3,310.2 L193.7,308.3 L200.1,306.3 L206.5,304.2 L213,302 L219.4,299.9 L225.8,297.7 L232.2,295.6 L238.7,293.4 L245.1,291.3 L251.5,289.2 L257.9,287.1 L264.4,285 L270.8,282.9 L277.2,280.8 L283.7,278.7 L290.1,276.6 L296.5,274.6 L302.9,272.5 L309.4,270.4 L315.8,268.4 L322.2,266.3 L328.6,264.3 L335.1,262.3 L341.5,260.2 L347.9,258.2 L354.3,256.2 L360.8,254.3 L367.2,252.5 L373.6,250.8 L380.1,249.1 L386.5,247.6 L392.9,246.2 L399.3,244.9 L405.8,243.7 L412.2,242.6 L418.6,241.6 L425,240.7 L431.5,240 L437.9,239.3 L444.3,238.7 L450.7,238.2 L457.2,237.8 L463.6,237.5 L470,237.3 L476.5,237.2 L482.9,237.1 L489.3,237.1 L495.7,237.1 L502.2,237.1 L508.6,237.1 L515,237.1 L521.4,237.1 L527.9,237.1 L534.3,237.1 L540.7,237.1 L547.1,237.1 L553.6,237.1 L560,237.1" class="ink c2"/>
+  <text x="568" y="248.1" class="t2">group 3, 9.7°</text>
+  <text x="568" y="330" class="strong">group 1</text>
+  <text x="568" y="276.2" class="quiet">next plane</text>
+  <text x="568" y="230.3" class="quiet">the one after</text>
+</svg>

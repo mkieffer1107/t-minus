@@ -1,0 +1,495 @@
+---
+id: starlink-satellites
+title: The Life of a Starlink Satellite
+summary: One satellite followed from the factory to its burn-up, to see why it's flat, how a stack of them is let go, how it climbs into the right plane, and how it comes down.
+minutes: 40
+prereqs:
+  - satellite-networks
+  - rendezvous
+  - oberth-plane-changes
+  - electric-propulsion
+exercises:
+  - rendezvous
+  - perturbations
+  - aero-forces
+objectives:
+  - Say whether a launch is limited by lift or by room, and what that does to a satellite's shape
+  - Predict how a stack of satellites comes apart after it's let go from a turning stage
+  - Find the largest area a thruster can hold up against the drag at a given height
+  - Use the Earth's bulge to spread one launch over several orbital planes
+  - Estimate how hard a surviving fragment lands
+terms:
+  - free-molecular-flow
+  - demisability
+notes: "Case study that follows one satellite: flat stack, spin release, thruster against drag, plane spreading by
+  J2, reentry. The companion lesson constellation-operations has routing, collision avoidance and brightness.
+  Facts are dated in the text; sources are in docs/proofread/STATUS.md under Since then. My own
+  assumptions, all flagged in the text: 25 cm layer, 30 cm lid. The turn rate (3 deg/s), the flat spin and the release
+  across the track are from SpaceX's patent US 11,878,820. Edge-on drag area 8 m2 = 1 m2 body + about 1 m2 wing
+  edges + 6 m2 of free-molecular rubbing. Nodal rates use 6,378 km.
+  Widgets: stack-release, climb-or-fall."
+---
+
+At the end of November 2026 there were 11,171 working Starlink satellites in orbit, and SpaceX designs each of them to serve for five years or a little more. Divide the first number by the second. Just to keep the constellation the size it is, somebody has to build about 2,200 satellites a year. That's six a day, with no days off, and early in 2026 the factory was in fact turning out about ten.
+
+Television satellites, the kind that hang over the equator, are built one at a time, and each takes two or three years. They weigh several tons and are meant to last for fifteen years. Nobody could build six of those a day. So a satellite that comes off a line like a car has to be a different thing all the way through, and you can see it in its shape, in how it leaves the rocket and in how it finds its place.
+
+Let's take one of today's and follow it, from the factory to the day it burns up. Nearly all the physics is physics we've already done, which is why this lesson comes so late in the book. The numbers are approximate and as publicly described. SpaceX has published a good deal about some of this and very little about the rest, and where I've had to pick a number myself I'll say so.
+
+## Flat, so that they stack
+
+Folded up for launch, the satellite is a slab: about 4 m wide and something like 25 cm thick, more tabletop than spacecraft. Why would anyone build a satellite that shape?
+
+The reason is the rocket. A rocket sells two things, lift and room, and you can run out of either. In December 2022 a Falcon 9 took up forty satellites for OneWeb, a rival network. They're boxes of about 148 kg each, so all forty came to 6 t, and lift was no problem at all. The booster even had enough propellant left over to fly the whole way back to its launch site, which costs a good part of what a Falcon 9 could otherwise carry. What ran out was places. The tower that the satellites were bolted to had forty of them.
+
+Let's put that into symbols. Say the rocket can lift a payload of mass $M$, and its [[payload-fairing|fairing]] leaves us a column of height $H$ to fill. Our satellites have mass $m$ and, lying flat, thickness $t$. By mass we can carry $M/m$ of them, and by room $H/t$, and what we really carry is whichever is smaller:
+
+$$N = \min\!\left(\frac{M}{m},\ \frac{H}{t}\right)$$
+
+If $M/m$ is the smaller, there's empty space left in the nose, and if $H/t$ is, we've paid for a bigger rocket than we're using. The best satellite runs out of both at the same moment. So set the two equal and solve for the thickness:
+
+$$\frac{M}{m} = \frac{H}{t} \quad\Longrightarrow\quad t = \frac{H}{M}\,m$$
+
+On a Falcon 9 the fairing is straight-sided for about 6.7 m, and above that it narrows so gently at first that the slabs can go on for another half meter or so, to about 7.3 m. One of these satellites, the lighter version of the model called V2 Mini, has a mass of 575 kg. With $M = 17\,\text{t}$ that makes
+
+$$t = \frac{7.3\,\text{m}}{17{,}000\,\text{kg}}\times575\,\text{kg} = 0.25\,\text{m}$$
+
+That's where my 25 cm comes from, since SpaceX hasn't given a figure. Make the satellite much thicker, and the nose fills up while the rocket still has lift to spare.
+
+Here's what one Falcon 9 has carried, for three versions of the satellite:
+
+| Satellite | Mass (kg) | On one Falcon 9 | All together (t) |
+|:--|:--:|:--:|:--:|
+| First version, 2019 | 227 | 60 | 13.6 |
+| V2 Mini, first flight, 2023 | 800 | 21 | 16.8 |
+| V2 Mini, lighter, 2025 | 575 | 29 | 16.7 |
+
+(The first ones were small enough to go up in two piles, side by side, which is how sixty of them fit.) In the last two rows the total hardly changes, so those stacks are limited by lift, and then every kilogram the engineers take out of the satellite comes back as more satellites. Take 225 kg out of each of the 21, and you've freed 4.7 t, which is the mass of eight more of the lighter ones. That's how 21 became 29.
+
+The formula says how much of the nose each satellite may fill, and it doesn't say in what shape. Four boxes to a layer, each four times as thick, would use up the lift and the room just as well. What the slab has over them is its big face. A satellite that's there to send beams down needs all the face it can get.
+
+What you won't find in that stack is a frame. OneWeb's tower was a dispenser, with a release mechanism for every passenger, and it rode all the way to orbit as dead weight. These satellites just lie on top of one another, with four long rods clamping the stack down. But a frame carries loads, and without one the loads have to go somewhere else.
+
+:::think
+Suppose the rocket pulls 4 $g$ near the end of a burn, with 29 satellites of 575 kg in the stack. How much does the one at the bottom have to hold up? And how strong should the one at the top be?
+
+---
+
+The bottom one carries the other 28, and at 4 $g$ each of those presses down with four times its weight. That's $28\times575\,\text{kg}\times4\times9.81\,\text{m/s}^2 = 632\,\text{kN}$, as if 64 t were standing on a satellite that itself has a mass of little more than half a ton.
+
+The one at the top holds up nothing. You could make it lighter, and the next one down a little stronger, and so on to the bottom. You'd save some mass, and you'd need 29 different satellites. Nobody who has to build six a day would do that. When they all come off one line, they're all built to be the bottom one, and the extra metal is what you pay for having only one thing to build. (That's my reasoning. I haven't seen SpaceX spell it out.)
+:::
+
+```problem
+id: stack-count
+level: 1
+quick: true
+params:
+  M: {range: [12, 20], step: 0.5}
+  m: {range: [300, 900], step: 25}
+  H: {range: [5, 8], step: 0.5}
+  t: {range: [15, 40], step: 1}
+derived:
+  Mkg: M * 1000
+  Hcm: H * 100
+  nm: Mkg / m
+  nh: Hcm / t
+  lo: min(nm, nh)
+  N: floor(lo)
+require:
+  - lo - floor(lo) > 0.05
+  - lo - floor(lo) < 0.95
+  - abs(nm - nh) > 2
+prompts:
+  - |
+    A rocket can lift ${{M}}\,\text{t}$ to the release orbit, and its fairing leaves a column ${{H}}\,\text{m}$ tall for the payload. The satellites have a mass of ${{m}}\,\text{kg}$ each and lie flat on one another, ${{t}}\,\text{cm}$ thick. How many can go up in one launch?
+  - |
+    You're stacking flat satellites, ${{m}}\,\text{kg}$ and ${{t}}\,\text{cm}$ thick, on a rocket that can lift ${{M}}\,\text{t}$. The stack can be ${{H}}\,\text{m}$ tall at most. How many satellites is that?
+answer: N
+abs: 0.5
+hints:
+  - Work out how many the lift allows and how many the room allows. The smaller number wins.
+solution: |
+  By lift, the rocket can carry
+
+  $$\frac{M}{m} = \frac{ {{Mkg}}\,\text{kg} }{ {{m}}\,\text{kg} } = {{nm:3}}$$
+
+  and by room
+
+  $$\frac{H}{t} = \frac{ {{Hcm}}\,\text{cm} }{ {{t}}\,\text{cm} } = {{nh:3}}$$
+
+  Whichever runs out first decides, and nobody flies part of a satellite, so it's ${{N}}$. To carry more, you'd have to work on that one and not the other: make the satellite lighter if the lift ran out, or thinner if the room did.
+```
+
+## What unfolds
+
+In orbit the slab opens, and most of what comes out is solar array. The drawing shows a V2 Mini to scale, first lying in the stack and then spread out. Each of its two wings is about 52 m², the whole thing measures some 30 m from tip to tip, and in the middle sits the body, a plate of about 4.1 m by 2.7 m.
+
+::figure[A V2 Mini in the stack and spread out, to one scale. Folded, it's a slab nearly as wide as the fairing. Unfolded, nine tenths of it is solar array. The thickness of a layer is my estimate.]{src="figures/starlink-satellites-flat.svg" alt="Left, a Falcon 9 fairing in outline, 5.2 meters wide and 13 meters tall, with 29 flat satellites lying on top of one another in a stack 4.1 meters wide and about 7 meters tall, clamped by long rods, with no frame between them. Right, one satellite unfolded and seen from below, at the same scale: a body of 4.1 by 2.7 meters with a solar wing on each side, about 30 meters from tip to tip. A person 1.8 meters tall stands beside the fairing."}
+
+What does it need all that power for? For its antennas, above all. The side that faces the ground is nearly all antenna, five [[phased-array|phased arrays]] for the users and three more antennas for the gateways, because sending beams down is what the satellite is for. The rest has to fit in around them: three [laser terminals](lesson:optical-comms), a [[hall-thruster]] that runs on argon, and the [batteries](lesson:space-power) that see it through the dark part of every orbit. It keeps itself pointed with a [[star-tracker]] and four [[reaction-wheel|reaction wheels]], where three would do.
+
+The fourth wheel is a spare. A big satellite over the equator carries a spare of nearly everything, because if it dies a few hundred million dollars die with it, and nothing is there to take over. Ours doesn't have to, because it's allowed to fail. If two in a hundred die young, the network is 2% thinner until the next launch, and hardly anybody on the ground notices, because other satellites are in view. That's the redundancy of [the systems lesson](lesson:systems-engineering), moved from inside the satellite to outside it. I think it's also what lets the satellite be built largely from ordinary parts, changed from one batch to the next, and replaced after five years. (It had better not die up there, though, where a dead satellite is debris. When SpaceX sees trouble coming, it brings the satellite down while it can still be steered.)
+
+## Letting go of the stack
+
+The rocket's second stage has reached orbit with 29 slabs lying on its front end, and now they have to come apart. The ordinary way is a spring under each satellite, and we've just left those at home. What happens instead sounds careless. The stage fires its small thrusters until it's turning slowly, lets go of the rods, and that's all. Before the first launch, in 2019, Elon Musk said it would look "like spreading a deck of cards on a table".
+
+What does the turning do? First we'd better settle which way it has to turn.
+
+:::think
+The stack lies along the stage's long axis. The stage could roll about that axis, like a rifle bullet, or it could turn end over end. One of these takes the stack apart and the other doesn't. Which is which?
+
+---
+
+It has to be end over end. Look at where the centers of the satellites are. If the stage rolls, the axis runs right through the stack, all 29 centers sit on it, and none of them is going anywhere. Let go, and you have 29 slabs spinning in place, still touching.
+
+If the stage turns end over end at a rate $\omega$, a satellite whose center is a distance $r$ from the center of the turning moves sideways at $v = \omega r$, and the ones on the other side of that center go the other way. No two have the same velocity, and once nothing holds them, those differences take the stack apart.
+:::
+
+Now let's work out what the stack does. The stage and the stack turn about the center of mass of the two together, so put the origin there and float along with it. We're all in free fall, and for the next few minutes nothing worth mentioning pulls on anything. For as long as the rods hold, a satellite whose center is a distance $r$ out along the stack goes around in a circle at speed $\omega r$. When they let go there's no force on it anymore, so it goes straight on at that speed, at right angles to the stack. A time $\tau$ later it's still $r$ out along the direction the stack had at the release, and it has gone $\omega r\tau$ sideways. Pythagoras gives its distance from the center,
+
+$$r' = \sqrt{r^2 + (\omega r\tau)^2} = r\,\sqrt{1 + (\omega\tau)^2}$$
+
+and the line from the center to it has turned away from the stack's old direction by an angle whose tangent is $\omega r\tau/r = \omega\tau$.
+
+Look at what's become of $r$. In the angle it has dropped out, so at any moment all the satellites are on one straight line through the center. And in the distance it's only a factor in front, so every distance along that line has grown in the same proportion, and nobody has changed places.
+
+## The slabs keep turning
+
+How fast does the stage turn? SpaceX has a patent on this way of letting go, and one of its drawings is marked 3° per second. That's a full turn in two minutes, and $\omega = 0.0524\,\text{rad/s}$. The centers of two neighbors are 25 cm apart, so their speeds differ by $0.0524\times0.25 = 0.013\,\text{m/s}$, 13 mm/s. That's all the push there is. After 20 seconds $\omega\tau = 1.05$, the stretch is $\sqrt{1 + 1.05^2} = 1.45$, and the 25 cm have become 36.
+
+:::think
+Each slab was turning with the stage when it was let go, and nothing stops that either, so it goes on turning at 3° per second. The line the slabs sit on turns more slowly: its angle is $\arctan(\omega\tau)$, which never gets to 90°. So the slabs tilt more and more in their line. Do neighbors ever touch again? (They touch when the distance from one to the next, measured at right angles to the slabs, is down to one thickness.)
+
+---
+
+They have to. The slabs keep turning, and the line they sit on falls behind and never gets past 90°. So sooner or later they'd lie along it, end to end. By then their centers would only be about 75 cm apart, and each slab is 4 m wide, so they must have run into each other before that.
+
+When? Take two whose centers were $t$ apart at the release, and write $x = \omega\tau$ for the angle the slabs have turned. The step from one center to the next is now $t$ along the stack's old direction and $tx$ across it. The direction at right angles to the slabs has turned through $x$, so its components are $\cos x$ along and $\sin x$ across. The distance we want is the dot product of the two,
+
+$$t\cos x + t\,x\sin x = t\,(\cos x + x\sin x)$$
+
+At the release $x = 0$ and this is $t$, exactly one thickness, so they're touching. Its derivative is $t\,x\cos x$, which is positive for the first quarter of a turn, so a gap opens. At $x = \pi/2$, after 30 seconds, the distance is $1.57t$, and with $t = 25\,\text{cm}$ that leaves 14 cm of clear space. From there on it shrinks, and it's back to $t$ when $\cos x + x\sin x = 1$. I solved that by trial, and it gives $x = 2.33$, or 134°, 45 seconds after the release. One slab has then slid only about 60 cm along the other, out of 4 m, so they do meet. The gap closes at $\omega$ times that derivative, about 2 cm/s.
+
+Musk also said that the satellites might bump into each other, very slowly, and that they were built to take it.
+:::
+
+The figure plays those 45 seconds, to scale. Watch the line of satellites and one pair of neighbors at the same time.
+
+::widget{name="stack-release"}
+
+The next model, V3, is let go in another way. It's too big for a Falcon 9. Since September 2026 it has been going up on Starship, about two dozen at a time, and Starship does bring a dispenser along: the satellites leave one after another through a door in its side.
+
+```problem
+id: gaps-doubled
+type: expression
+level: 2
+vars: {w: [0.005, 0.1]}
+prompt: |
+  A stack of flat satellites is let go from a stage that's turning end over end at a rate `w` (in rad/s). How long after the release has the distance between the centers of every two neighbors doubled? Write the time in terms of `w`.
+answer: sqrt(3) / w
+answerTex: \frac{\sqrt3}{\omega}
+hints:
+  - Every distance along the stack has grown by the factor $\sqrt{1 + (\omega\tau)^2}$ a time $\tau$ after the release.
+solution: |
+  All the distances along the stack grow by the same factor, so ask when that factor is 2:
+
+  $$\sqrt{1 + (\omega\tau)^2} = 2$$
+
+  Square both sides to get $1 + (\omega\tau)^2 = 4$, so $\omega\tau = \sqrt3$, and
+
+  $$\tau = \frac{\sqrt3}{\omega}$$
+
+  The thickness of a satellite doesn't come into it, and neither does the number of them. At 3° per second, $0.0524\,\text{rad/s}$, it takes $1.732/0.0524 = 33\,\text{s}$.
+```
+
+## From a stack to a train
+
+That picture is good for a few minutes. Within an hour the orbit takes over, and then it matters which way the satellites were sent off. In the patent the stage turns flat, like a compass needle, and it lets go just as the stack points straight across the track. The satellites leave at right angles to the stack, so all those small speeds point along the orbit. The two ends were about 7 m apart, which means that they left with velocities that differ by $0.0524\times7 = 0.37\,\text{m/s}$.
+
+In [the rendezvous lesson](lesson:rendezvous) we found what a small forward push $\Delta v$ does to a satellite. It raises the orbit and lengthens the period, and the satellite falls *behind*, by $6\pi\,\Delta v/n$ in every orbit. The orbit's angular speed is $n = 2\pi/T$, with $T$ the period, so that's the same as $3T\,\Delta v$. At 300 km $T = 5{,}420\,\text{s}$, so
+
+$$3T\,\Delta v = 3\times5{,}420\,\text{s}\times0.37\,\text{m/s} \approx 6{,}000\,\text{m}$$
+
+A stack 7 m tall is 6 km long one orbit after the release, and after a day, which is 16 orbits, it's nearly 100 km long. (The satellite that was sent ahead the fastest is the last one in the line by then.) That's the train of lights people see crossing the sky in the first days after a launch.
+
+```problem
+id: train-length
+level: 2
+params:
+  n: {range: [20, 41], step: 1}
+  t: {range: [20, 35], step: 1}
+  w: {choice: [1, 2, 3, 4]}
+  days: {choice: [2, 3, 5]}
+derived:
+  Hs: (n - 1) * t / 100
+  wr: rad(w)
+  dv: wr * Hs
+  secs: days * 86400
+  L: 3 * dv * secs / 1000
+require:
+  - Hs <= 8
+prompt: |
+  A stack of ${{n}}$ satellites, with their centers ${{t}}\,\text{cm}$ apart, is let go from a stage that's turning flat at ${{w}}°$ per second, just as the stack points straight across the track. Nobody fires a thruster. How far is the first satellite from the last after ${{days}}$ days, in km?
+answer: L
+unit: km
+tolerance: 0.03
+hints:
+  - The centers of the two end satellites are ${{Hs:4}}\,\text{m}$ apart in the stack. How much do their speeds differ?
+  - A push $\Delta v$ along the track makes a satellite drift by $3T\,\Delta v$ in every orbit. How many orbits are there in the time you're given?
+solution: |
+  There are ${{n}} - 1$ steps of ${{t}}\,\text{cm}$ between the first center and the last, which makes ${{Hs:4}}\,\text{m}$. The stage turns at ${{w}}° = {{wr:5}}\,\text{rad}$ per second, so the two ends leave with speeds that differ by
+
+  $$\Delta v = \omega H = {{wr:5}}\times{{Hs:4}} \approx {{dv:4}}\,\text{m/s}$$
+
+  In one orbit that separates them by $3T\,\Delta v$, and in ${{secs:int}}\,\text{s}$ there are ${{secs:int}}\,\text{s}/T$ orbits. Multiply the two and the period cancels:
+
+  $$3T\,\Delta v\times\frac{ {{secs:int}}\,\text{s} }{T} = 3\times{{dv:4}}\times10^{-3}\,\text{km/s}\times{{secs:int}}\,\text{s} \approx {{L:3}}\,\text{km}$$
+
+  If the two had simply coasted apart in empty space, they'd be a third as far from each other.
+```
+
+```problem
+id: when-to-let-go
+type: self
+level: 2
+prompt: |
+  The rods should let go as the stack points straight across the track. Suppose they stick for 30 seconds, while the stage goes on turning flat at 3° per second, and only then let go. Which way do the satellites leave now? And what becomes of them over the next orbit?
+rubric:
+  - 30 seconds at 3° per second is a quarter of a turn, so the stack now lies along the track, and the satellites leave straight to the side
+  - A push to the side tilts an orbit by a tiny angle. It doesn't change the size or the period, so nobody drifts ahead or falls behind
+  - All the tilted orbits cross again half a lap later, so the satellites come back together there, 25 cm apart as they were in the stack, and may well hit each other
+solution: |
+  Thirty seconds at 3° per second is 90°, so the stack that should have pointed across the track lies along it. The satellites leave at right angles to the stack, and that's now straight to the side, to the left at one end and to the right at the other.
+
+  A push to the side doesn't make an orbit any bigger. It turns the direction of flight by a tiny angle, $\Delta v/v$, and tilts the plane of the orbit by the same angle. Each satellite gets a different tilt, so they spread out sideways. A quarter of a lap later the two ends of the line are $\Delta v/n$ apart, and with $\Delta v = 0.37\,\text{m/s}$ and $n = 2\pi/(5{,}420\,\text{s}) = 1.16\times10^{-3}\,\text{rad/s}$ that's about 320 m.
+
+  It looks like a success. But all these orbits have the same size and the same period, and they all cross at the place where the rods let go and again on the opposite side of the Earth. So after half a lap, 45 minutes, everybody comes back at the same time. There they are again, one behind the other and 25 cm apart, just as they were in the stack, except that now every slab is turning, and each is 4 m wide.
+
+  If the rods let go on time, the same small speeds go into the periods, and the satellites drift apart for good.
+```
+
+## A race with the drag
+
+On 3 February 2022 a Falcon 9 let go of 49 satellites in an orbit that dipped to about 210 km. The next day a magnetic storm, and not a big one, warmed the top of the atmosphere and made it swell, and the drag on the satellites went up by as much as half. SpaceX turned them edge-on to the wind. It wasn't enough, and 38 of the 49 fell out of orbit within days.
+
+There was nothing wrong with those satellites. They'd been let go too low for that day's weather. So why start so low at all? SpaceX gives three reasons. One is the rocket, which can carry more the lower it's allowed to let go. The second is a test. Low down, where the air pushes hardest, you find out whether a satellite can keep itself pointed, and it'll need that again on the day it comes back. And the third is that once in a while one never wakes up. Dead at 550 km, a satellite is debris for years. Dead at 300 km, it's gone in days or weeks, because the air takes it down. So they're let go low, checked, and only then sent up, and for a while each of them is in a race between its thruster and the drag.
+
+## How much the thruster can hold up
+
+Who wins? The drag is $\tfrac12\rho v^2 C_D A$, as in [the drag lesson](lesson:aero-forces). Set it equal to the thrust $F$ and solve for the area:
+
+$$\tfrac12\rho v^2 C_D A = F \quad\Longrightarrow\quad A_{\max} = \frac{F}{\tfrac12\rho v^2 C_D}$$
+
+That's the largest area the satellite can show to the wind and still hold its height.
+
+:::example[How low is too low?]
+A V2 Mini's thruster gives 170 mN, and the whole satellite, wings and all, has an area of 116 m². On an ordinary day the density of the air is about $2\times10^{-11}\,\text{kg/m}^3$ at 300 km, ten times that at 210 km, and $6\times10^{-9}\,\text{kg/m}^3$ at 135 km. Take circular orbits and $C_D = 2.2$, the usual figure where the air is so thin that its molecules arrive one at a time. How much area can the thruster hold up at each height?
+
+---
+
+At 300 km a satellite moves at 7,730 m/s, so the [[dynamic-pressure]] is $\tfrac12\times2\times10^{-11}\times7{,}730^2 = 6.0\times10^{-4}\,\text{Pa}$, and
+
+$$A_{\max} = \frac{0.17\,\text{N}}{6.0\times10^{-4}\,\text{Pa}\times2.2} \approx 130\,\text{m}^2$$
+
+That's more than the whole satellite. At 300 km it can hold its height even with its full width to the wind, though only just.
+
+At 210 km the air is ten times denser and the speed is nearly the same, so the area is about ten times smaller, 13 m². Broadside, our satellite would sink. Edge-on it's another matter. The body then shows only $4.1\,\text{m}\times0.25\,\text{m} \approx 1\,\text{m}^2$ to the wind, and the edges of the wings perhaps as much again. The air also rubs along the flat sides, and that turns out to count for another 6 m² (the calculation is just below). Still, that's about 8 m² altogether and we're allowed 13, so the satellite can climb, as long as its thruster keeps running.
+
+At 135 km the same sum gives 0.4 m², less than the front of the body alone, and nothing helps. That has happened, too. On 11 July 2024 the second stage of a Falcon 9 failed on its second burn and left 20 satellites in an orbit that dipped to 135 km. An orbit like that meets the thick air for only part of each lap, which makes it a little less hopeless than our circle. The ones that answered pushed as hard as they could, and all 20 were lost.
+:::
+
+:::derivation[How hard the air rubs along the sides]
+At 210 km the molecules of the air hardly ever meet one another, so they reach the satellite one at a time. That's called [[free-molecular-flow]]. Fly edge-on and they don't run into the flat sides, but they do wander into them, because each has a random motion of its own on top of the wind.
+
+How many? Kinetic theory says that in a gas with $n$ molecules per cubic meter and a mean speed $\bar c$, each square meter is struck $\tfrac14 n\bar c$ times a second. A molecule that strikes the side usually sticks there for a moment and then leaves in any direction at all, so the momentum it had along the wind, as seen from the satellite, $m_1 v$ for a molecule of mass $m_1$, stays behind and pushes us backward. With an area $S$ on each of the two sides, that adds up to a force
+
+$$D = 2S\times\tfrac14 n\bar c\times m_1 v = \tfrac12\rho\,\bar c\,v\,S$$
+
+because $n m_1$ is the density $\rho$. To compare it with the ordinary kind of drag, ask what area $A$ held broadside would feel the same force:
+
+$$\tfrac12\rho v^2 C_D A = \tfrac12\rho\,\bar c\,v\,S \quad\Longrightarrow\quad A = \frac{\bar c}{v}\,\frac{S}{C_D}$$
+
+The density has dropped out, and what's left is how fast the molecules mill about compared with how fast we fly through them. At 210 km the air is at about 880 K and its average molecule has a mass of 21 u, so $\bar c = \sqrt{8kT/(\pi m_1)}$ is about 940 m/s, and we fly at 7,780 m/s. With $S = 116\,\text{m}^2$ that gives $A = (940/7{,}780)\times116/2.2 = 6.4\,\text{m}^2$.
+:::
+
+The figure sets the two forces against each other and lets the satellite go. Start edge-on at 210 km and then switch on the storm.
+
+::widget{name="climb-or-fall"}
+
+By these numbers a V2 Mini would still climb through that storm, but only just. The drag takes 149 of its 170 mN, and what's left lifts it by some 5 km a day. The satellites of 2022 were an earlier, smaller model, and the ones that were lost never got as far as trying. Once they'd been told to hide edge-on, SpaceX said, the thick air kept them from leaving that attitude again to begin raising their orbits.
+
+```problem
+id: hold-up-area
+level: 1
+cases:
+  - {h: 200, rho: 2.5e-10, v: 7790}
+  - {h: 250, rho: 6.1e-11, v: 7760}
+  - {h: 300, rho: 1.9e-11, v: 7730}
+  - {h: 350, rho: 7.0e-12, v: 7700}
+params:
+  F: {choice: [70, 100, 170, 240]}
+derived:
+  Fn: F / 1000
+  q: 0.5 * rho * v ^ 2
+  A: Fn / (q * 2.2)
+prompts:
+  - |
+    A satellite's electric thruster gives ${{F}}\,\text{mN}$. At ${{h}}\,\text{km}$ it moves at ${{v}}\,\text{m/s}$ through air of density ${{rho}}\,\text{kg/m}^3$. How much area, in m², can it show to the wind without losing height? Take $C_D = 2.2$.
+  - |
+    At ${{h}}\,\text{km}$ the air has a density of ${{rho}}\,\text{kg/m}^3$ and a satellite moves at ${{v}}\,\text{m/s}$. With a thruster of ${{F}}\,\text{mN}$ and $C_D = 2.2$, what's the largest area, in m², whose drag the thruster can balance?
+answer: A
+unit: m^2
+hints:
+  - Set the drag, $\tfrac12\rho v^2 C_D A$, equal to the thrust, and mind the millinewtons.
+solution: |
+  The dynamic pressure at this height is
+
+  $$\tfrac12\rho v^2 = \tfrac12\times{{rho}}\times{{v}}^2 = {{q:4}}\,\text{Pa}$$
+
+  The satellite holds its height as long as the drag on it is no more than the thrust, so
+
+  $$A = \frac{F}{\tfrac12\rho v^2 C_D} = \frac{ {{Fn}}\,\text{N} }{ {{q:4}}\,\text{Pa}\times2.2 } \approx {{A:3}}\,\text{m}^2$$
+
+  A V2 Mini has 116 m² broadside and shows something like 8 m² edge-on, so you can tell from this whether it could stay up at all with such a thruster, and which way it would have to face.
+```
+
+## Into the right plane
+
+Say ours passes its checks and has climbed to 350 km or so, where SpaceX parks its satellites until it's their turn. From there it has to go up to its shell, which I'll take to be Starlink's first one, at 550 km. (Today's shells are lower. We'll come to that.) One difficulty is left. The satellite is probably in the wrong plane.
+
+The first shell was laid out with 72 planes and room for 22 satellites in each. A rocket puts everything it carries into one plane, the one it flew in, and when this shell was being filled it carried sixty, enough for nearly three planes. So two thirds of them had to get over into other planes. Let's send them to the next two, whose nodes lie 5° and 10° further around the equator.
+
+Turning an orbit is about the most expensive thing you can ask for in space. [The plane-change lesson](lesson:oberth-plane-changes) gave the price, $\Delta v = 2v\sin(\theta/2)$, with $\theta$ the angle between the old plane and the new. Here $\theta$ isn't quite the 5° between the nodes. The perpendicular to each orbit leans away from the Earth's axis by the inclination $i$. Let the $z$ axis be the Earth's, and call the angle between the two nodes $\Delta\Omega$. Then the two perpendiculars are
+
+$$(\sin i,\ 0,\ \cos i) \quad\text{and}\quad (\sin i\cos\Delta\Omega,\ \sin i\sin\Delta\Omega,\ \cos i)$$
+
+Both have length one, so their dot product is the cosine of the angle between them:
+
+$$\cos\theta = \sin^2 i\,\cos\Delta\Omega + \cos^2 i$$
+
+With $i = 53°$ and $\Delta\Omega = 5°$ that makes $\theta = 3.99°$. At 7.59 km/s the turn costs $2\times7{,}590\times\sin2.0° = 530\,\text{m/s}$. The climb from 350 km to 550 km is a slow spiral, and a spiral costs [the difference between the two circular speeds](lesson:electric-propulsion), $7{,}701 - 7{,}589 = 112\,\text{m/s}$. One step sideways would cost nearly five times as much as the whole climb.
+
+Nobody pays that, because the Earth does the job for nothing. Its bulge makes the plane of every orbit swing slowly around the axis. That's the [[nodal-regression]], and in [the perturbations lesson](lesson:perturbations) we worked out how fast it goes:
+
+$$\frac{d\Omega}{dt} = -\frac32\,J_2\left(\frac{R}{a}\right)^2 n\cos i$$
+
+Here $a$ is the radius of the orbit and $n = \sqrt{\mu/a^3}$ its angular speed, $J_2 = 1.0826\times10^{-3}$ measures the bulge, and the minus sign means westward. With $R = 6{,}378\,\text{km}$, as in that lesson, a satellite at 53° swings by 4.49° a day at 550 km and by 4.97° a day at 350 km. The lower orbit is a little quicker, by 0.48° a day, and that little is all we need. Send a third of the batch up at once, and leave the rest circling at 350 km for ten days before the second third follows. Those are ten days of swinging at the quicker rate, and they carry the second group's plane $10\times0.48° = 4.8°$ further west than the first group's. That's very nearly one plane over. The last third waits another ten days and gets the plane after that. One launch has filled three planes, and nobody has spent a gram on turning. (The early launches in fact went for planes 20° apart and left the gaps for later ones to fill, so they waited four times as long.)
+
+:::think
+I've skipped over the climb. In 2022 SpaceX gave 4.7 km a day as a representative rate, set by the electric power the thruster can count on when the Sun stands at its worst. At that rate the 200 km take 43 days, and all that time the plane is swinging, faster at first and then more slowly. Why could I leave that out?
+
+---
+
+Because both groups make the same climb. The second does exactly what the first did, only ten days later, so whatever angle the plane swings through on the way up is the same for both and drops out of the difference. What's left is ten days, which the second group spent at 350 km before its climb and the first group spent at 550 km after its own. That's $10\times(4.97 - 4.49) = 4.8°$, however the climb was flown.
+
+You do have to wait for it, though. The two planes are 4.8° apart only once both groups are up.
+:::
+
+::figure[One launch, three planes. The groups fly the same climb, ten days apart. The angle between their planes grows while one group is lower than the other, and it stays when both are up.]{src="figures/starlink-satellites-planes.svg" alt="Two graphs over the same 75 days. Above, height against time for three groups of satellites from one launch: all start at 350 kilometers; group 1 climbs to 550 kilometers from day 0 to day 43, group 2 from day 10 to day 53 and group 3 from day 20 to day 63. Below, how far west of group 1's orbital plane the planes of groups 2 and 3 lie: both angles grow while the groups are lower than group 1 and then level off, group 2 at 4.8 degrees and group 3 at 9.7 degrees, close to the 5 and 10 degrees between neighboring planes of the shell."}
+
+That first shell is nearly history. During 2026 SpaceX has been retiring the satellites that filled it, and it has moved the ones that came after them down to between 460 and 485 km. From down there to the parking orbit the difference between the two rates is smaller, so a satellite has to wait longer to get one plane over. (One of this lesson's practice problems works out such a wait.)
+
+```problem
+id: next-plane
+level: 2
+params:
+  lo: {choice: [300, 320, 350]}
+  hi: {choice: [480, 550]}
+  inc: {choice: [43, 53]}
+  P: {choice: [36, 60, 72]}
+derived:
+  a1: 6378 + lo
+  a2: 6378 + hi
+  n1: sqrt(398600 / a1 ^ 3)
+  n2: sqrt(398600 / a2 ^ 3)
+  r1: deg(1.5 * 0.0010826 * (6378 / a1) ^ 2 * n1 * cosd(inc)) * 86400
+  r2: deg(1.5 * 0.0010826 * (6378 / a2) ^ 2 * n2 * cosd(inc)) * 86400
+  diff: r1 - r2
+  dO: 360 / P
+  wait: dO / diff
+prompt: |
+  A batch of satellites is let go at ${{lo}}\,\text{km}$ in an orbit inclined at ${{inc}}°$. Their shell is at ${{hi}}\,\text{km}$ and has ${{P}}$ planes, evenly spaced around the equator. Half of them climb at once. How many days should the other half wait at ${{lo}}\,\text{km}$ before making the same climb, so as to end up in the next plane over? Use $R = 6{,}378\,\text{km}$, $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and $J_2 = 1.0826\times10^{-3}$.
+answer: wait
+unit: days
+tolerance: 0.04
+hints:
+  - The climb is the same for both halves, so only the difference between the two nodal rates matters, at ${{lo}}\,\text{km}$ and at ${{hi}}\,\text{km}$.
+  - $|d\Omega/dt| = \tfrac32 J_2 (R/a)^2 n\cos i$ comes out in radians per second. Multiply by 86,400 and turn it into degrees.
+solution: |
+  Neighboring planes are $360°/{{P}} = {{dO:3}}°$ apart. How fast does each orbit's plane swing? At ${{lo}}\,\text{km}$, $a = {{a1}}\,\text{km}$ and $n = \sqrt{\mu/a^3} = {{n1:e4}}\,\text{rad/s}$, and
+
+  $$\tfrac32 J_2\left(\frac{R}{a}\right)^2 n\cos i = {{r1:4}}°\ \text{per day}$$
+
+  and at ${{hi}}\,\text{km}$, with $a = {{a2}}\,\text{km}$ and $n = {{n2:e4}}\,\text{rad/s}$, it's ${{r2:4}}°$ per day. Both planes swing west, and the lower one gains about ${{diff:3}}°$ a day on the upper. So the wait is
+
+  $$\frac{ {{dO:3}}° }{ {{diff:4}}°\text{ per day} } \approx {{wait:3}}\,\text{days}$$
+
+  The closer the two heights are, the smaller the difference in their rates, and the longer you wait.
+```
+
+## Coming down
+
+What our satellite does with its years at its post, passing on packets and dodging whatever comes its way, is [the next lesson](lesson:constellation-operations). Here we'll skip to the end. After five years or so it's told to leave. Its thruster brings it down the way it took it up, slowly, on about 1% of its mass in argon, as we worked out in [the satellite networks lesson](lesson:satellite-networks). What I skipped there is the very last part. Once the constellation has stopped growing, as many will come down as go up, six a day by our sum at the beginning, and everybody would like to be sure that none of them lands on anyone.
+
+Nearly all of a satellite burns up. What can survive is anything that melts only at a very high temperature, and anything so light for its size that the air slows it down gently, high up, before it gets hot enough. How completely a design burns is called its [[demisability]]. SpaceX reckons that about 5% of a V2 Mini's mass could survive, nine tenths of it slivers of silicon from the solar cells.
+
+Is a sliver dangerous? By the time it reaches us it has long stopped flying and is just falling, at its [[terminal-velocity]], where the drag equals the weight:
+
+$$\tfrac12\rho v^2 C_D A = mg$$
+
+We don't even need $v$ itself. What we're after is the kinetic energy, which has $v^2$ in it, and the equation hands us $v^2 = 2mg/(\rho C_D A)$. So
+
+$$E = \tfrac12 mv^2 = \frac{m^2 g}{\rho\,C_D A}$$
+
+For a given area it goes as the square of the mass. The United States counts a fragment as dangerous above 15 J, which is roughly what a hailstone a little over 4 cm across brings with it, and SpaceX designs for less than 3. A piece of bare solar cell 5 cm square is about 0.17 mm thick and has a mass of 1 g. Down here the air flows around things again, so $C_D$ is back to the 1.2 of a flat plate, and in the air at sea level, $\rho = 1.225\,\text{kg/m}^3$, the piece comes down with
+
+$$E = \frac{(0.001\,\text{kg})^2\times9.81\,\text{m/s}^2}{1.225\,\text{kg/m}^3\times1.2\times0.0025\,\text{m}^2} = 0.0027\,\text{J}$$
+
+which means that it drifts down at 2.3 m/s, about as fast as a person jogs. You'd hardly feel it.
+
+It hasn't always gone as planned. In August 2024 an aluminum lid of 2.5 kg was found on a farm in Saskatchewan. It had come from one of the 20 satellites lost that July, and the standard programs had said that it would burn up. The newspapers compared it to a laptop. Take it as 30 cm square, and the formula says that it landed with 460 J, thirty times the limit. A few months later SpaceX called it the only piece it knew of that had come through against the prediction.
+
+So the last safeguard is to choose the place. Down to about 125 km, a satellite that's brought down on purpose still controls which way it faces, and by turning its array flat to the wind or edge-on it can come down a little faster or a little slower. That's enough to place the end of its last orbit to within about a tenth of a lap, some 4,000 km. It sounds like a poor aim, but it's good enough to hit an ocean.
+
+```problem
+id: fragment-energy
+level: 2
+params:
+  m: {range: [50, 600], step: 50}
+  w: {range: [8, 30], step: 2}
+derived:
+  mk: m / 1000
+  A: (w / 100) ^ 2
+  den: 1.225 * 1.2 * A
+  E: mk ^ 2 * 9.81 / den
+  ok: E / 15
+require:
+  - E > 0.5
+  - E < 400
+prompt: |
+  A flat piece of a satellite, ${{m}}\,\text{g}$ and ${{w}}\,\text{cm}$ square, survives reentry and falls face down at its terminal velocity. Take $C_D = 1.2$, $\rho = 1.225\,\text{kg/m}^3$ and $g = 9.81\,\text{m/s}^2$. With how much kinetic energy does it reach the ground?
+answer: E
+unit: J
+hints:
+  - At terminal velocity, $\tfrac12\rho v^2 C_D A = mg$. Solve for $v^2$ and put it into $\tfrac12 mv^2$.
+solution: |
+  Drag balances weight, $\tfrac12\rho v^2 C_D A = mg$, so $v^2 = 2mg/(\rho C_D A)$, and the kinetic energy is
+
+  $$E = \tfrac12 mv^2 = \frac{m^2 g}{\rho\,C_D A}$$
+
+  The area is $A = {{A:3}}\,\text{m}^2$, and with $m = {{mk}}\,\text{kg}$
+
+  $$E = \frac{ {{mk}}^2\times9.81 }{1.225\times1.2\times{{A:3}}} = {{E:3}}\,\text{J}$$
+
+  That's ${{ok:2}}$ times the 15 J that count as the limit. Cut the same piece into two equal halves, and each has half the mass and half the area, so each lands with half the energy. That's why designers like parts that break up small.
+```
+
+:::recap
+- A launch runs out of lift, $M/m$, or of room, $H/t$. A satellite that has a whole layer of the nose to itself uses up both when it's $t = (H/M)\,m$ thick.
+- Satellites let go from a stage turning end over end at $\omega$ stay on a straight line that stretches by $\sqrt{1 + (\omega\tau)^2}$. After that the orbit spreads them, by $3T\,\Delta v$ in every lap.
+- A thruster of force $F$ can hold up an area $F/(\tfrac12\rho v^2 C_D)$. At 300 km that's the whole satellite, at 210 km only one flown edge-on, and at 135 km nothing.
+- The plane of a low orbit swings around the Earth's axis faster. Ten days of waiting at 350 km puts a group 4.8° over, very nearly the next plane, without propellant.
+- A fragment lands with $m^2 g/(\rho C_D A)$, so what counts is how heavy each single piece is.
+:::

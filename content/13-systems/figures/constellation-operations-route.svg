@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 268">
+  <title>Six satellites. A, B and C along an upper line, D, E and F along a lower one, the two lines drawing together to the right. Links: A to B 7, B to C 7, D to E 7, E to F 7, A to D 5, B to E 3, C to F 1 milliseconds.</title>
+  <line x1="44" y1="55.4" x2="110" y2="62" class="faint dash"/>
+  <line x1="550" y1="106" x2="616" y2="112.6" class="faint dash"/>
+  <line x1="44" y1="222.4" x2="110" y2="214" class="faint dash"/>
+  <line x1="550" y1="158" x2="616" y2="149.6" class="faint dash"/>
+  <line x1="110" y1="62" x2="330" y2="84" class="ink"/>
+  <text x="220" y="64" class="num" text-anchor="middle">7 ms</text>
+  <line x1="330" y1="84" x2="550" y2="106" class="ink"/>
+  <text x="440" y="86" class="num" text-anchor="middle">7 ms</text>
+  <line x1="110" y1="214" x2="330" y2="186" class="ink"/>
+  <text x="220" y="219" class="num" text-anchor="middle">7 ms</text>
+  <line x1="330" y1="186" x2="550" y2="158" class="ink"/>
+  <text x="440" y="191" class="num" text-anchor="middle">7 ms</text>
+  <line x1="110" y1="62" x2="110" y2="214" class="ink"/>
+  <text x="119" y="142" class="num">5 ms</text>
+  <line x1="330" y1="84" x2="330" y2="186" class="ink"/>
+  <text x="339" y="139" class="num">3 ms</text>
+  <line x1="550" y1="106" x2="550" y2="158" class="ink"/>
+  <text x="559" y="136" class="num">1 ms</text>
+  <circle cx="110" cy="62" r="13" class="paper ink"/>
+  <text x="110" y="66" class="strong" text-anchor="middle">A</text>
+  <circle cx="330" cy="84" r="13" class="paper ink"/>
+  <text x="330" y="88" class="strong" text-anchor="middle">B</text>
+  <circle cx="550" cy="106" r="13" class="paper ink"/>
+  <text x="550" y="110" class="strong" text-anchor="middle">C</text>
+  <circle cx="110" cy="214" r="13" class="paper ink"/>
+  <text x="110" y="218" class="strong" text-anchor="middle">D</text>
+  <circle cx="330" cy="186" r="13" class="paper ink"/>
+  <text x="330" y="190" class="strong" text-anchor="middle">E</text>
+  <circle cx="550" cy="158" r="13" class="paper ink"/>
+  <text x="550" y="162" class="strong" text-anchor="middle">F</text>
+  <text x="44" y="34" class="quiet">one plane</text>
+  <text x="44" y="250" class="quiet">the next plane</text>
+  <text x="640" y="252" class="quiet" text-anchor="end">times made up, lengths not to scale</text>
+</svg>

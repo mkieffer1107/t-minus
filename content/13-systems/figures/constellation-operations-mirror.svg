@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 246">
+  <title>A level mirror 550 km above the curved Earth, to scale. A ray of sunlight comes from the left, 10 degrees below the level, and meets the mirror from below. It leaves to the right at the same angle and passes high above the ground on that side. The ground on the far left is still in daylight, and the ground under the mirror is dark.</title>
+  <defs>
+    <marker id="ah-cop-mi-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="f1"/></marker>
+  </defs>
+  <path d="M6,200.3 L10.3,198.7 L14.6,197.1 L18.9,195.5 L23.3,193.9 L27.6,192.3 L31.9,190.8 L36.2,189.3 L40.5,187.8 L44.8,186.4 L49.1,184.9 L53.4,183.5 L57.8,182.2 L62.1,180.8 L66.4,179.4 L70.7,178.1 L75,176.8 L79.3,175.6 L83.6,174.3 L87.9,173.1 L92.3,171.9 L96.6,170.7 L100.9,169.6 L105.2,168.4 L109.5,167.3 L113.8,166.2 L118.1,165.1 L122.4,164.1 L126.8,163.1 L131.1,162.1 L135.4,161.1 L139.7,160.1 L144,159.2 L148.3,158.3 L152.6,157.4 L156.9,156.5 L161.3,155.6 L165.6,154.8 L169.9,154 L174.2,153.2 L178.5,152.4 L178.5,222.3 L6,222.3 z" class="tone1"/>
+  <path d="M178.5,152.4 L190.9,150.3 L203.3,148.4 L215.7,146.6 L228.1,145 L240.4,143.6 L252.8,142.4 L265.2,141.3 L277.6,140.4 L290,139.6 L302.4,139 L314.8,138.6 L327.2,138.4 L339.5,138.3 L351.9,138.4 L364.3,138.6 L376.7,139 L389.1,139.6 L401.5,140.3 L413.9,141.2 L426.3,142.3 L438.6,143.5 L451,144.9 L463.4,146.5 L475.8,148.3 L488.2,150.2 L500.6,152.3 L513,154.5 L525.4,156.9 L537.7,159.6 L550.1,162.3 L562.5,165.3 L574.9,168.4 L587.3,171.8 L599.7,175.3 L612.1,179 L624.5,182.9 L636.8,186.9 L649.2,191.2 L661.6,195.7 L674,200.3 L674,222.3 L178.5,222.3 z" class="shade"/>
+  <path d="M6,200.3 L22.7,194.1 L39.4,188.2 L56.1,182.7 L72.8,177.5 L89.5,172.7 L106.2,168.2 L122.9,164 L139.6,160.1 L156.3,156.6 L173,153.4 L189.7,150.5 L206.4,147.9 L223.1,145.7 L239.8,143.7 L256.5,142 L273.2,140.7 L289.9,139.6 L306.6,138.9 L323.3,138.4 L340,138.3 L356.7,138.4 L373.4,138.9 L390.1,139.6 L406.8,140.7 L423.5,142 L440.2,143.7 L456.9,145.7 L473.6,147.9 L490.3,150.5 L507,153.4 L523.7,156.6 L540.4,160.1 L557.1,164 L573.8,168.2 L590.5,172.7 L607.2,177.5 L623.9,182.7 L640.6,188.2 L657.3,194.1 L674,200.3" class="ink"/>
+  <line x1="22" y1="114.1" x2="339" y2="59.5" class="ink c1" marker-end="url(#ah-cop-mi-s)"/>
+  <line x1="341" y1="59.5" x2="658" y2="114.1" class="ink c1" marker-end="url(#ah-cop-mi-s)"/>
+  <line x1="62" y1="58" x2="318" y2="58" class="faint dash"/>
+  <line x1="362" y1="58" x2="618" y2="58" class="faint dash"/>
+  <rect x="320" y="53" width="40" height="5" class="tone2 ink"/>
+  <path d="M170,58 A170,170 0 0 0 172.6,87.5" class="thin"/>
+  <text x="159" y="78" class="sym" text-anchor="middle">α</text>
+  <path d="M510,58 A170,170 0 0 1 507.4,87.5" class="thin"/>
+  <text x="521" y="78" class="sym" text-anchor="middle">α</text>
+  <text x="340" y="41" text-anchor="middle">level mirror, facing down</text>
+  <text x="22" y="134.1" class="t1">sunlight</text>
+  <text x="658" y="134.1" class="t1" text-anchor="end">out into space</text>
+  <line x1="178.5" y1="145.4" x2="178.5" y2="159.4" class="thin"/>
+  <text x="164.5" y="182.4" text-anchor="end">still day</text>
+  <text x="192.5" y="182.4">night</text>
+  <circle cx="340" cy="138.3" r="3" class="solid"/>
+  <text x="340" y="129.3" text-anchor="middle">you</text>
+  <text x="674" y="239.3" class="quiet" text-anchor="end">to scale for 550 km, with the Sun 10° below your horizon</text>
+</svg>
