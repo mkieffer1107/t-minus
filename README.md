@@ -8,25 +8,25 @@ It is a book to work through, not only to read. Lessons are short, ask before th
 
 ## What is in it
 
-159 lessons in 15 parts, about 87 hours of study, with 1,100 problem templates (every attempt gets new numbers), a glossary of 1,000 terms, about 300 inked drawings, 116 interactive figures (eight of them isometric models you can open, turn or pull apart), 11 labs and 2 design projects. ⌘K (Ctrl+K) searches lesson and glossary names and, below those, the full text of the book, with typo tolerance.
+163 lessons in 15 parts, about 109 hours of study, with 1,170 problem templates (every attempt gets new numbers), a glossary of 1,030 terms, about 310 inked drawings, 121 interactive figures (eight of them isometric models you can open, turn or pull apart), 11 labs and 2 design projects. ⌘K (Ctrl+K) searches lesson and glossary names and, below those, the full text of the book, with typo tolerance.
 
 | | Part | Lessons | Time |
 |---|---|---|---|
 | 1 | Introduction: how the book works; the anatomy of a rocket | 2 | 0.7 h |
-| 2 | Mechanics & Thermodynamics, as working tools for rocket problems | 12 | 5.4 h |
-| 3 | Mathematics for Engineers: ODEs, linear algebra, transforms, probability, optimization | 14 | 7.4 h |
-| 4 | Propulsion: the rocket equation, nozzles, combustion, engine cycles | 16 | 8.6 h |
-| 5 | Atmospheric Flight: drag, maximum dynamic pressure, shocks, stability, the gravity turn, reentry | 9 | 4.9 h |
-| 6 | Structures & Materials: stress, bending, buckling, pressure vessels, vibration | 9 | 4.3 h |
-| 7 | Thermal Engineering: conduction, radiation, cryogenics, heat shields | 6 | 2.8 h |
-| 8 | Electronics & Avionics: Ohm's law to a flight computer, with a circuit simulator and bench labs | 21 | 13.1 h |
-| 9 | Rigid Bodies & Attitude: rotations, quaternions, Euler's equations | 7 | 3.6 h |
-| 10 | Control: feedback, PID, state space, LQR, Kalman filters, thrust vector control | 13 | 7.8 h |
-| 11 | Orbital Mechanics: Kepler to Hohmann, rendezvous, interplanetary transfers, Lagrange points | 16 | 8.7 h |
-| 12 | Guidance, Navigation & Landing: inertial navigation, ascent guidance, propulsive landing | 9 | 5.4 h |
-| 13 | Communications & Navigation Signals: bandwidth, information theory, link budgets, lasers, satellite navigation and networks | 14 | 7.6 h |
-| 14 | Spacecraft Systems: the space environment, power, data centers in orbit, systems engineering | 4 | 2.0 h |
-| 15 | Capstone: Reusable Launch Vehicles, with a launch vehicle of your own design | 7 | 4.9 h |
+| 2 | Mechanics & Thermodynamics, as working tools for rocket problems | 12 | 6.4 h |
+| 3 | Mathematics for Engineers: ODEs, linear algebra, transforms, probability, optimization | 15 | 10.8 h |
+| 4 | Propulsion: the rocket equation, nozzles, combustion, engine cycles | 17 | 11.4 h |
+| 5 | Atmospheric Flight: drag, maximum dynamic pressure, shocks, stability, the gravity turn, reentry | 9 | 6.0 h |
+| 6 | Structures & Materials: stress, bending, buckling, pressure vessels, vibration | 9 | 5.6 h |
+| 7 | Thermal Engineering: conduction, radiation, cryogenics, heat shields | 6 | 3.4 h |
+| 8 | Electronics & Avionics: Ohm's law to a flight computer, with a circuit simulator and bench labs | 21 | 15.8 h |
+| 9 | Rigid Bodies & Attitude: rotations, quaternions, Euler's equations | 7 | 4.4 h |
+| 10 | Control: feedback, PID, state space, LQR, Kalman filters, thrust vector control | 13 | 9.2 h |
+| 11 | Orbital Mechanics: Kepler to Hohmann, rendezvous, interplanetary transfers, Lagrange points | 16 | 10.3 h |
+| 12 | Guidance, Navigation & Landing: inertial navigation, ascent guidance, propulsive landing | 9 | 6.4 h |
+| 13 | Communications & Navigation Signals: bandwidth, information theory, link budgets, lasers, satellite navigation and networks | 14 | 9.2 h |
+| 14 | Spacecraft Systems: the space environment, power, data centers in orbit, systems engineering, Starlink's satellites and how they're run | 6 | 3.8 h |
+| 15 | Capstone: Reusable Launch Vehicles, with a launch vehicle of your own design | 7 | 5.6 h |
 
 The labs: a circuit simulator you can wire up freely (and five electronics labs that are done twice, in the simulator and on a breadboard), a two-stage ascent to orbit with a Δv ledger, PID tuning, a thrust-vectored hopper, an orbit sandbox and Mars transfer planner, propulsive landing by hand, by rule, by guidance law and by gradient descent, and a GPS position solver.
 

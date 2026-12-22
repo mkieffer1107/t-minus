@@ -11,9 +11,9 @@ The owner asked for every article to be reviewed so that it reads correctly and 
 
 Every reader's report, with each change and the reason for it, is in `reports/`. What a reader could not confirm from a source is listed there too.
 
-## One question for the owner
+## One question for the owner (answered)
 
-**A new lesson on the Starlink satellites themselves?** The course explains the constellation, the coverage, the phased arrays, the laser links and the network's delay. It says little about routing over the moving laser mesh and about avoiding collisions, and nothing about how the satellite is built, how a stack is released, or how bright it is to astronomers.
+**A new lesson on the Starlink satellites themselves?** The owner said yes on 22 December 2026, and it became two lessons; see "Since then" below. The question was this. The course explains the constellation, the coverage, the phased arrays, the laser links and the network's delay. It says little about routing over the moving laser mesh and about avoiding collisions, and nothing about how the satellite is built, how a stack is released, or how bright it is to astronomers.
 
 (The other question of the earlier version of this note, the order of the design chain in design-an-engine, is settled: the chamber pressure is now chosen in box 2, with the nozzle.)
 
@@ -21,11 +21,12 @@ Every reader's report, with each change and the reason for it, is in `reports/`.
 
 They are true at the end of 2026. Look at them again in 2027.
 
-- **Starlink's first shell** "has been lowered during 2026 to about 480 km" (`12-comms/14-satellite-networks.md`, `10-orbits/11-orbit-zoo.md`). It needs the past tense once SpaceX has finished.
+- **The heights of Starlink's shells.** SpaceX "has been moving its satellites down to below 500 km" during 2026 (`12-comms/14-satellite-networks.md`), and "the satellites that filled [the first shell] were being retired" (`10-orbits/11-orbit-zoo.md`, `13-systems/05-starlink-satellites.md`). Both need the past tense once it has finished.
 - **Starlink's satellites** (V2 Mini, about 96 Gbit/s) and the rates of direct-to-phone service (`14-satellite-networks.md`).
 - **Starship** (the third version since May 2026, the first flight to orbit in September 2026, the booster lost on 13 November 2026): `14-capstone/02` to `04`, `glossary-capstone-1.yaml`, `03-propulsion/11b-injection-ignition.md`.
 - **Voyager 1's distance**, about 173 AU in the table of `12-comms/09-deep-space-network.md`. The worked budgets use a round 160 AU and stay right.
 - **The 2026 window to Mars**, on which the figure in `10-orbits/13-lamberts-porkchop.md` opens.
+- **The two Starlink lessons** (`13-systems/05-starlink-satellites.md`, `06-constellation-operations.md`) are full of dated facts. They're listed with their sources under "Since then".
 
 ## Known and left as it is
 
@@ -87,3 +88,39 @@ On the finished tree, on the night of 21 December 2026:
 - **Every lesson's page at 360 px wide, with every control of every figure moved** (2,866 states): no label is cut off or lies on another, and nothing runs off the page without the page saying so.
 - **Every lesson's page at 1,280 px**, the same way: nothing. (The controls were moved on the tree of an hour earlier, and again afterward in the figures whose drawing had changed.)
 - **Every lesson's page in the dark theme**: no text has a contrast under 3 to 1, except the label of a control that is switched off and the empty circles beside the goals of lab-tvc-hopper.
+
+## Since then: two lessons on Starlink (22 December 2026)
+
+The course now has 163 lessons, 1,174 problem templates, 1,031 glossary terms, 311 drawings and 121 interactive figures. The counts above are those of the proofread and are left as they were.
+
+- **`starlink-satellites`, The Life of a Starlink Satellite** (14.5): the flat shape, the release of the stack from a turning stage, the drift into a train, thruster against drag, one launch spread over three planes by the Earth's bulge, and what reaches the ground. Seven problems, two drawings, the figures `stack-release` and `climb-or-fall`.
+- **`constellation-operations`, Running a Constellation** (14.6): routes through the laser mesh, the probability of a collision, dodging, and how bright the satellites are. Eight problems, three drawings, the figures `mesh-routing` and `close-approach`.
+
+It was going to be one lesson. That came to 11,000 words, a third longer than any other in the book, and a practice of six problems would have skipped half of it.
+
+**How they were checked.** Eight readers went over the first version, two each for the facts (against the sources below), the physics (every number worked out again), the reading, and the figures and drawings. Their findings were judged one by one. What they changed most: the release now turns at 3° per second, flat, and lets go across the track, as in SpaceX's patent, where the first version had assumed 1° and an upright turn; the falls in `climb-or-fall` follow the real path, since averaging over the laps made each about 20 minutes too short; the dodge is 2.7 km, the distance that gets a satellite out of Starlink's box, where the first version had 1.3; the example of routing no longer shows its answer in the drawing; and the passage on solar arrays was put right (on station they're turned edge-on, so they aren't the main thing one sees). The four models are tested in `tests/starlink-lessons.test.ts`, each against a slower second method.
+
+**The author's own numbers**, for want of public ones, and marked as such where the reader meets them:
+
+- a layer 25 cm thick in the stack, 4.5 t left in the stage (in the figure only), a lid 30 cm square;
+- 8 m² of drag area edge-on, of which 6 m² is worked out in the lesson;
+- an error of 100 m in each direction and a target of radius 15 m;
+- four laser links per satellite, the two sideways ones to the satellites level with it (phasing F = 1). V2 Minis carry three terminals and V3 six, and how SpaceX links them isn't public. The choice matters: with the next plane 7° farther back, London to Johannesburg takes 36 ms and not 56, and the lesson says so. The real first shell flew with a phasing of 45 and, in the end, 18 satellites to a plane (arXiv 2603.25835);
+- the reason why Starlink's box is flat. SpaceX gives none.
+
+**Facts that will go out of date**, all true at the end of 2026:
+
+- 11,171 working satellites (29 November 2026); about ten built a day; the V2 Mini at 575 kg and 29 to a Falcon 9; V3 on Starship "since September 2026, about two dozen at a time", with six laser terminals of 400 Gbit/s.
+- The first shell retired, the ones after it moved down to between 460 and 485 km.
+- 207,152 avoidance maneuvers from December 2025 to May 2026; the limit of 3 in 10 million on station (1 in a million while climbing or coming down), and the 1 in 10 million that a dodge is planned to leave. SpaceX reports to the FCC every half-year.
+- The measured brightness: V2 Mini about magnitude 6.4 at 550 km and 6.1 at 475 km, the direct-to-phone satellites and V3 about 5, a quarter of all possible passes above the limit in the Ontario survey (fall of 2024).
+
+**Sources**
+
+- SpaceX: [starlink.com/technology](https://starlink.com/technology); [the patent on releasing a stack](https://patents.google.com/patent/US11878820B1/en) (US 11,878,820, for the flat turn, the 3° per second and the release across the track); [conjunction avoidance](https://starlink.com/public-files/space_station_conjunction_avoidance.pdf); [demisability](https://starlink.com/public-files/Starlink_Approach_to_Satellite_Demisability.pdf); [second-generation satellites](https://starlink.com/public-files/Gen2StarlinkSatellites.pdf); [brightness](https://api.starlink.com/public-files/BrightnessMitigationBestPracticesSatelliteOperators.pdf); [latency](https://www.starlink.com/public-files/StarlinkLatency.pdf) (lasers only where no gateway is in view, or a busy one); its articles on [launch collision avoidance](https://space-safety.starlink.com/docs/space-safety-articles/launch_cola/), [the heights of its shells](https://space-safety.starlink.com/docs/space-safety-articles/constellation_altitudes/) and [how a Starlink decides to move](https://space-safety.starlink.com/docs/space-safety-articles/starlink_cola_conops/); the [Falcon user's guide](https://www.spacex.com/media/falcon-users-guide-2025-05-09.pdf); the [semiannual report to the FCC of 1 July 2026](https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/bff0244acfb947505791bf252f851ce6).
+- Spaceflight Now on [the first sixty](https://spaceflightnow.com/2019/05/24/spacexs-first-60-starlink-broadband-satellites-deployed/), the launches of [February 2020](https://spaceflightnow.com/2020/02/17/spacex-delivers-more-starlink-satellites-to-orbit-booster-misses-drone-ship-landing/), [September 2021](https://spaceflightnow.com/2021/09/14/spacex-launches-first-full-batch-of-laser-equipped-starlink-satellites/) (the first with lasers) and [OneWeb 15](https://spaceflightnow.com/2022/12/08/falcon-9-oneweb-15-coverage/), the first V2 Minis (26 and 27 February 2023) and [the first 29 to a rocket](https://spaceflightnow.com/2025/05/03/live-coverage-spacex-to-launch-29-starlink-satellites-on-falcon-9-rocket-from-nasas-kennedy-space-cente/). NASASpaceflight on [how the first shell was filled](https://www.nasaspaceflight.com/2020/06/evaluating-spacexs-starlink-push/), Hackaday on [what Musk said of the release](https://hackaday.com/2019/05/20/everything-we-know-about-spacexs-starlink-network).
+- The piece that came down in Saskatchewan: [CBC](https://amp.cbc.ca/news/canada/saskatchewan/2nd-piece-of-space-junk-landed-on-saskatchewan-farmland-in-2024-1.7502192).
+- Starship: [SpacePolicyOnline on the first flight to orbit](https://spacepolicyonline.com/news/starship-achieves-orbit-for-the-first-time/), Tesla North on [flight 15](https://teslanorth.com/2026/11/13/spacex-starship-flight-15-starlink-deployment/) and on [V3](https://teslanorth.com/2026/11/14/starlink-v3-satellites-healthy-orbit-capacity-starship/).
+- Routing: M. Handley, "Delay is Not an Option: Low Latency Routing in Space", HotNets 2018. The real phasing of the first shell: arXiv 2603.25835.
+- Brightness: [measured magnitudes, kept up to date](https://satmags.netlify.app); arXiv 2610.10834, 2612.15623 (V3), 2407.03092, 2502.03651, 2401.01546, 2506.19092. The flares that pilots reported: arXiv 2405.13091 and 2403.08155.
+- Counts of satellites: [Jonathan McDowell's statistics](https://planet4589.org/space/con/star/stats.html), 29 November 2026.
