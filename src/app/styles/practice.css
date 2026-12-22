@@ -2,7 +2,7 @@
 .session { min-height: 100vh; display: flex; flex-direction: column; }
 .session-bar {
   position: sticky;
-  top: 0;
+  top: var(--topbar-h, 0px);
   z-index: 30;
   background: var(--bg);
   font-family: var(--font-ui);

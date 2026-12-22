@@ -87,7 +87,7 @@ export function GlossaryPage({ id }: { id?: string }) {
           <div className="glossary-kinds" role="tablist" aria-label="Kind">
             {KINDS.filter((k) => k.id === "all" || counts[k.id]).map((k) => (
               <button key={k.id} role="tab" aria-selected={kind === k.id} data-active={kind === k.id || undefined} onClick={() => setKind(k.id)}>
-                {k.label} <span className="num">{counts[k.id] ?? 0}</span>
+                {k.label} <span className="num">{(counts[k.id] ?? 0).toLocaleString()}</span>
               </button>
             ))}
           </div>

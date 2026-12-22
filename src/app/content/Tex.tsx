@@ -1,5 +1,7 @@
 import katex from "katex";
-import { Fragment, memo, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, memo, useLayoutEffect, useRef, type ReactNode } from "react";
+import { settings } from "./formula";
+import { typeset } from "./typeset";
 
 const cache = new Map<string, string>();
 
@@ -8,7 +10,9 @@ export function renderTex(tex: string, display: boolean): string {
   let html = cache.get(key);
   if (html === undefined) {
     try {
-      html = katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: false, output: "htmlAndMathml" });
+      // In a sentence a long formula may break after an operator, but never inside a number: "6.26 × 10⁷" stays whole.
+      const whole = display ? tex : tex.replace(/\\times\s*(?=10\s*\^)/g, "\\times\\nobreak ");
+      html = katex.renderToString(whole, { displayMode: display, throwOnError: false, strict: false, output: "htmlAndMathml" });
     } catch {
       html = `<code>${tex.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!)}</code>`;
     }
@@ -55,9 +59,23 @@ function oneLineWidth(el: HTMLElement): number {
   return width;
 }
 
+const piecesOf = (el: HTMLElement) => el.querySelectorAll<HTMLElement>(".katex-html > .katex-base");
+
+/** Has the comma or full stop after a formula that wraps gone to the next line by itself? */
+function markAlone(el: HTMLElement): boolean {
+  const next = el.nextSibling;
+  const pieces = piecesOf(el);
+  if (pieces.length < 2 || !(next instanceof Text) || !/^[,.;:!?)\]”’%°]/.test(next.data)) return false;
+  const mark = document.createRange();
+  mark.setStart(next, 0);
+  mark.setEnd(next, 1);
+  return mark.getBoundingClientRect().top > pieces[pieces.length - 1]!.getBoundingClientRect().bottom - 4;
+}
+
 function checkLines(entries: ResizeObserverEntry[]) {
   // Read everything first, then write, so that the reads never wait on a layout.
   const changes: [HTMLElement, boolean][] = [];
+  const wrapped: HTMLElement[] = [];
   for (const entry of entries) {
     // The width inside the line's borders: a table cell's padding counts as room, so a formula that sets
     // the width of its cell never wraps (which would narrow the cell, and so on).
@@ -66,10 +84,15 @@ function checkLines(entries: ResizeObserverEntry[]) {
     observer?.unobserve(entry.target);
     for (const el of lines.get(entry.target) ?? []) {
       const wraps = formulaWraps(oneLineWidth(el), room);
+      if (wraps) wrapped.push(el);
       if (wraps !== el.hasAttribute("data-wraps")) changes.push([el, wraps]);
     }
   }
   for (const [el, wraps] of changes) el.toggleAttribute("data-wraps", wraps);
+  // The browser holds a comma to a formula in one piece, but not to one that wraps. Where the comma would begin a line,
+  // the formula's last piece goes down with it.
+  for (const el of wrapped) el.querySelector(".katex-html > br")?.remove();
+  for (const el of wrapped.filter(markAlone)) [...piecesOf(el)].at(-1)!.before(document.createElement("br"));
 }
 
 /** Check every line again after the next layout. */
@@ -119,9 +142,141 @@ function InlineTex({ html }: { html: string }) {
   return <span ref={ref} className="math-inline" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
+// ───────────────────────────── formulas on a line of their own, and tables, wider than the page ─────────────────────────────
+//
+// A displayed formula that is too wide for its column (a long one, on a phone) is set a little smaller. If that
+// is not enough it goes on several lines, broken at its relations (formula.ts), and only when nothing makes it fit
+// does it scroll sideways. A wide table scrolls. What scrolls fades out at the edge that has more to show.
+//
+// The check is shared and runs in a ResizeObserver callback, for the reasons given above.
+
+/** The smallest a formula is set before it goes on more lines, and the smallest at all. */
+const COMFORTABLE = 0.8;
+const SMALLEST = 0.7;
+
+/** What is watched: a formula's box with its TeX, or a table's with null. */
+const boxes = new Map<HTMLElement, string | null>();
+let boxObserver: ResizeObserver | null = null;
+let boxWindow = -1;
+
+/** The formula's width as it stands: its widest line, each the sum of its unbreakable pieces. */
+function widestLine(box: HTMLElement): number {
+  const html = box.querySelector(".katex-html");
+  if (!html) return 0;
+  let widest = 0;
+  let line = 0;
+  for (const part of html.children) {
+    if (part.classList.contains("katex-newline")) line = 0;
+    else if (part.classList.contains("katex-base")) widest = Math.max(widest, (line += part.getBoundingClientRect().width));
+  }
+  return widest;
+}
+
+/** Fade the edge of a box that has more to show than fits. */
+function markMore(box: HTMLElement) {
+  const left = box.scrollLeft > 1;
+  const right = box.scrollLeft + box.clientWidth < box.scrollWidth - 1;
+  const more = left && right ? "both" : left ? "left" : right ? "right" : "";
+  if (more) box.dataset.more = more;
+  else delete box.dataset.more;
+}
+
+function fitBoxes(entries: ResizeObserverEntry[]) {
+  // Reads and writes take turns, all boxes together, so that the page is laid out once for each way of setting.
+  let open: { box: HTMLElement; tex: string; room: number; ways: string[]; tried: number; best: number; scale: number }[] = [];
+  const tables: HTMLElement[] = [];
+  for (const { target } of entries) {
+    const box = target as HTMLElement;
+    const room = box.clientWidth;
+    if (room <= 0) continue; // not displayed: still observed, so checked when it appears
+    boxObserver?.unobserve(box);
+    const tex = boxes.get(box);
+    if (tex === null) tables.push(box);
+    else if (tex !== undefined) open.push({ box, tex, room, ways: [], tried: 0, best: 0, scale: 0 });
+  }
+  for (const { box, tex } of open) {
+    if (box.dataset.lines) box.innerHTML = renderTex(tex, true);
+    delete box.dataset.lines;
+    delete box.dataset.more;
+    box.style.removeProperty("--fit");
+  }
+  const settled: typeof open = [];
+  while (open.length) {
+    const scales = open.map((o) => o.room / (widestLine(o.box) + 2));
+    const next: typeof open = [];
+    open.forEach((o, i) => {
+      if (scales[i]! > o.scale) { o.scale = scales[i]!; o.best = o.tried; }
+      if (scales[i]! >= COMFORTABLE) return void settled.push(o);
+      if (!o.tried) o.ways = settings(o.tex);
+      const way = o.ways[o.tried++];
+      if (way === undefined) return void settled.push(o);
+      o.box.innerHTML = renderTex(way, true);
+      o.box.dataset.lines = String(o.tried);
+      next.push(o);
+    });
+    open = next;
+  }
+  for (const o of settled) {
+    if (Number(o.box.dataset.lines ?? 0) !== o.best) {
+      o.box.innerHTML = renderTex(o.best ? o.ways[o.best - 1]! : o.tex, true);
+      if (o.best) o.box.dataset.lines = String(o.best);
+      else delete o.box.dataset.lines;
+    }
+    if (o.scale < 1) o.box.style.setProperty("--fit", (o.scale < SMALLEST ? COMFORTABLE : o.scale).toFixed(3));
+  }
+  for (const o of settled) if (o.scale < SMALLEST) markMore(o.box);
+  tables.forEach(markMore);
+}
+
+function watchBox(box: HTMLElement, tex: string | null): () => void {
+  if (typeof ResizeObserver === "undefined") return () => {};
+  if (!boxObserver) {
+    boxObserver = new ResizeObserver(fitBoxes);
+    boxWindow = window.innerWidth;
+    const again = () => {
+      for (const b of boxes.keys()) {
+        boxObserver!.unobserve(b);
+        boxObserver!.observe(b);
+      }
+    };
+    window.addEventListener("resize", () => {
+      if (window.innerWidth === boxWindow) return;
+      boxWindow = window.innerWidth;
+      again();
+    });
+    document.fonts?.addEventListener?.("loadingdone", again);
+  }
+  boxes.set(box, tex);
+  boxObserver.observe(box);
+  return () => {
+    boxes.delete(box);
+    boxObserver?.unobserve(box);
+  };
+}
+
+function BlockTex({ v, html }: { v: string; html: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => (ref.current ? watchBox(ref.current, v) : undefined), [v, html]);
+  return <div ref={ref} className="math-block" onScroll={(e) => markMore(e.currentTarget)} dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
+/** A table, in a box of its own that scrolls sideways when the table is wider than the page. */
+export function TableBox({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => (ref.current ? watchBox(ref.current, null) : undefined), []);
+  return <div ref={ref} className="table-wrap" onScroll={(e) => markMore(e.currentTarget)}>{children}</div>;
+}
+
+/** A piece of code, likewise. */
+export function CodeBox({ lang, children }: { lang?: string; children: ReactNode }) {
+  const ref = useRef<HTMLPreElement>(null);
+  useLayoutEffect(() => (ref.current ? watchBox(ref.current, null) : undefined), []);
+  return <pre ref={ref} className="code-block" data-lang={lang} onScroll={(e) => markMore(e.currentTarget)}><code>{children}</code></pre>;
+}
+
 export const Tex = memo(function Tex({ v, display = false }: { v: string; display?: boolean }) {
   const html = renderTex(v, display);
-  return display ? <div className="math-block" dangerouslySetInnerHTML={{ __html: html }} /> : <InlineTex html={html} />;
+  return display ? <BlockTex v={v} html={html} /> : <InlineTex html={html} />;
 });
 
 /**
@@ -129,8 +284,8 @@ export const Tex = memo(function Tex({ v, display = false }: { v: string; displa
  * formula between dollar signs; those are typeset, where the plain `title` would print the formula's code.
  */
 export function SectionTitle({ s }: { s: { title: string; titleTex?: string } }) {
-  if (!s.titleTex) return <>{s.title}</>;
-  return <>{s.titleTex.split(/(\$[^$]+\$)/).map((part, i) => (part.startsWith("$") && part.length > 2 ? <Tex key={i} v={part.slice(1, -1)} /> : part))}</>;
+  if (!s.titleTex) return <>{typeset(s.title)}</>;
+  return <>{s.titleTex.split(/(\$[^$]+\$)/).map((part, i) => (part.startsWith("$") && part.length > 2 ? <Tex key={i} v={part.slice(1, -1)} /> : typeset(part)))}</>;
 }
 
 const GREEK_NAME = /(?<![A-Za-z\\])(alpha|beta|gamma|delta|epsilon|zeta|eta|theta|lambda|mu|nu|rho|sigma|tau|phi|psi|omega)(?![A-Za-z])/g;
@@ -158,32 +313,10 @@ export function Aliases({ aka }: { aka: string[] }) {
   );
 }
 
-/**
- * A glossary entry's formula on its own line (hover popover and glossary page).
- * A formula wider than the line scrolls sideways inside it, and the edge that has
- * more to show fades out so the reader can tell there is more.
- */
+/** A glossary entry's formula on its own line (hover popover and glossary page). */
 export function FormulaLine({ v, className }: { v: string; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [more, setMore] = useState<"" | "right" | "left" | "both">("");
-  useLayoutEffect(() => {
-    const box = ref.current?.querySelector<HTMLElement>(".math-block");
-    if (!box) return;
-    const update = () => {
-      const left = box.scrollLeft > 1;
-      const right = box.scrollLeft + box.clientWidth < box.scrollWidth - 1;
-      setMore(left && right ? "both" : left ? "left" : right ? "right" : "");
-    };
-    update();
-    box.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      box.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [v]);
   return (
-    <div ref={ref} className={`term-formula${className ? ` ${className}` : ""}`} data-more={more || undefined}>
+    <div className={`term-formula${className ? ` ${className}` : ""}`}>
       <Tex v={v} display />
     </div>
   );

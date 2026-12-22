@@ -64,7 +64,10 @@
   line-height: 1.6;
   position: relative;
 }
-.code-block code { all: unset; font-family: var(--font-mono); white-space: pre; }
+/* No ligatures: the font would draw ">=" as one sign, and a reader has to type it. */
+.code-block code { all: unset; font-family: var(--font-mono); font-variant-ligatures: none; white-space: pre; }
+/* The label has a line of its own, or a long first line runs underneath it. */
+.code-block[data-lang] { padding-top: 1.75rem; }
 .code-block[data-lang]::after {
   content: attr(data-lang);
   position: absolute;
@@ -113,7 +116,12 @@
   scrollbar-width: thin;
   scrollbar-color: var(--border-2) transparent;
 }
-.math-block .katex-display { margin: 0; }
+/* --fit: how much smaller a formula wider than its column is set (Tex.tsx). */
+.math-block .katex-display { margin: 0; font-size: calc(1em * var(--fit, 1)); }
+/* What scrolls sideways fades out at the edge that has more to show. */
+[data-more="right"]:is(.math-block, .table-wrap) { mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
+[data-more="left"]:is(.math-block, .table-wrap) { mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent); }
+[data-more="both"]:is(.math-block, .table-wrap) { mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }
 .math-block::-webkit-scrollbar { height: 4px; }
 .math-block::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 2px; }
 
@@ -145,6 +153,38 @@
 /* Figures of equal width where they stand under one another. Not in every cell: the setting widens the hyphen too ("off - the - shelf"). */
 .table-wrap td[style*="right"], .table-wrap td[style*="center"] { font-variant-numeric: tabular-nums; }
 .table-wrap tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 640px) {
+  .code-block { font-size: 0.78rem; }
+  .code-block[data-more] { padding-top: 1.75rem; }
+  .code-block[data-more]::before {
+    content: "Swipe sideways";
+    position: absolute;
+    top: 0.5rem;
+    left: 1.4em;
+    font: 400 0.66rem/1 var(--font-pixel);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  /* Closer columns and headings on two lines let most tables fit; one that is still too wide says that it scrolls. */
+  .table-wrap table { font-size: 0.84rem; }
+  .table-wrap :is(th, td) { padding-inline: 0.6em; }
+  .table-wrap :is(th, td):first-child { padding-left: 0; }
+  .table-wrap :is(th, td):last-child { padding-right: 0; }
+  .table-wrap th { white-space: normal; vertical-align: bottom; }
+  .table-wrap[data-more]::before {
+    content: "Swipe sideways to see the whole table";
+    position: sticky;
+    left: 0;
+    display: block;
+    width: max-content;
+    margin-bottom: 0.4rem;
+    font: 400 0.68rem/1.2 var(--font-pixel);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+}
 
 /* CO₂, 10⁻⁶ in running text (content/typeset.tsx). */
 sub.fig, sup.fig { position: relative; vertical-align: baseline; font-size: 0.7em; line-height: 0; font-variant-numeric: lining-nums; }
@@ -179,12 +219,9 @@ sup.fig { top: -0.42em; }
 .term-pop-kind { font: 400 0.66rem/1 var(--font-pixel); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); white-space: nowrap; }
 .term-pop-aka { font-size: 0.76rem; color: var(--text-3); margin-top: 0.15rem; }
 .term-pop-body { margin-top: 0.45rem; }
-/* A glossary entry's formula, on its own line; a wide one scrolls sideways inside it. */
+/* A glossary entry's formula, on its own line. */
 .term-formula { min-width: 0; max-width: 100%; color: var(--text); }
 .term-formula .math-block { margin: 0; padding: 0.3em 0 0.4em; }
-.term-formula[data-more="right"] .math-block { mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
-.term-formula[data-more="left"] .math-block { mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent); }
-.term-formula[data-more="both"] .math-block { mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }
 .term-pop-formula { margin-top: 0.45rem; }
 .term-pop-formula .katex { font-size: 1em; }
 .term-pop-formula + .term-pop-body { margin-top: 0.5rem; }
@@ -391,6 +428,11 @@ sup.fig { top: -0.42em; }
 .figure-svg .tone1 { fill: var(--surface-2); }
 .figure-svg .tone2 { fill: var(--surface-3); }
 .figure-svg .solid { fill: var(--text); stroke: none; }
+/* "solid" is ink and turns white in the dark theme. These two are dark in both: soot, black paint, the inside of a crack; and shadow. */
+.figure-svg .black { fill: var(--text); }
+:root[data-theme="night"] .figure-svg .black { fill: var(--bg-2); stroke: var(--text); stroke-width: 0.8; stroke-linejoin: round; }
+.figure-svg .shade { fill: var(--surface-3); }
+:root[data-theme="night"] .figure-svg .shade { fill: black; }
 .figure-svg .c1 { stroke: var(--w-1); } .figure-svg .c2 { stroke: var(--w-2); } .figure-svg .c3 { stroke: var(--w-3); }
 .figure-svg .c4 { stroke: var(--w-4); } .figure-svg .c5 { stroke: var(--w-5); } .figure-svg .c6 { stroke: var(--w-6); }
 .figure-svg .f1 { fill: var(--w-1); } .figure-svg .f2 { fill: var(--w-2); } .figure-svg .f3 { fill: var(--w-3); }

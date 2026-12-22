@@ -239,7 +239,7 @@ function ResultList({ results }: { results: ItemResult[] }) {
             <span className="result-n">{i + 1}</span>
             <span className="result-name">
               {r.item.repair ? "Second look: " : ""}
-              {r.label ?? sec?.title ?? meta?.title}
+              {r.label ?? (sec ? <SectionTitle s={sec} /> : meta?.title)}
               <span className="dim"> · {r.item.term ? "vocabulary" : `level ${r.item.level}`}</span>
             </span>
             <span className="result-state">{r.credit === 1 ? (r.item.term ? "right" : "first try") : r.credit > 0 ? "second try" : "missed"}</span>

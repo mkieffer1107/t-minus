@@ -67,19 +67,57 @@ describe("subscripts and superscripts typed as characters", () => {
 
   test("an opening bracket or quotation mark is held to the formula after it, and nothing else is", async () => {
     const { opening } = await import("../src/app/content/typeset");
-    expect(opening("The mass is small (")).toBe("(");
-    expect(opening('He wrote "')).toBe('"');
-    expect(opening("(")).toBe("(");
-    expect(opening('He called it "small" (')).toBe("(");
-    expect(opening('so called "small"')).toBe(""); // a closing mark
-    expect(opening("a function f(")).toBe(""); // not after a letter
-    expect(opening("The mass is ")).toBe("");
+    expect(opening("The mass is small (", "m")).toBe("(");
+    expect(opening('He wrote "', "m")).toBe('"');
+    expect(opening("(", "m")).toBe("(");
+    expect(opening('He called it "small" (', "m")).toBe("(");
+    expect(opening('so called "small"', "m")).toBe(""); // a closing mark
+    expect(opening("a function f(", "m")).toBe(""); // not after a letter
+    expect(opening("The mass is ", "m")).toBe("");
+    // The left side of an equation of which only the rest is a formula goes with it.
+    expect(opening("The receiver reports HDOP ", "= 2.4")).toBe("HDOP ");
+    expect(opening("a real part ", "\\approx 0")).toBe("part ");
+    expect(opening("The mass is ", "\\left(a + b\\right)")).toBe("");
   });
 
   test("a number keeps its unit on the same line, and only its unit", async () => {
     const { typeset } = await import("../src/app/content/typeset");
     const glued = (s: string) => String(typeset(s)).replaceAll("\u00a0", "_");
     expect(glued("550 km up at 7.6 km/s, 2,700 kg/m³, 32.00 g of oxygen, 500 °C, 9.81 m/s²")).toBe("550_km up at 7.6_km/s, 2,700_kg/m³, 32.00_g of oxygen, 500_°C, 9.81_m/s²");
+    expect(glued("100 nF, 5 mΩ, 21.1 dBK, 51 dB-Hz")).toStartWith("100_nF, 5_mΩ, 21.1_dBK, 51_dB");
     expect(glued("4.5 minutes, 3 satellites, 12 men, 2 Kelvin, 30 tanks, stage 2 at 40%")).toBe("4.5 minutes, 3 satellites, 12 men, 2 Kelvin, 30 tanks, stage 2 at 40%");
+    expect(String(typeset(" ms of lag, 5 V", true)).replaceAll("\u00a0", "_")).toBe("_ms of lag, 5_V"); // after "$\\tau = 40$"
+    expect(glued("30 mW, 750 mAh, 6 N·m/rad, 15 µrad, 36,000 rpm, 200 °/s, 9600 baud, 2 radars, 3 rad")).toBe("30_mW, 750_mAh, 6_N·m/rad, 15_µrad, 36,000_rpm, 200_°/s, 9600_baud, 2 radars, 3_rad");
+    expect(glued(" ms of lag")).toBe(" ms of lag");
+    expect(glued("≈ 5, > −3 dB, at 34.7° N, 90° North of it, x = y")).toBe("≈_5, >_−3_dB, at 34.7°_N, 90° North of it, x = y");
+    expect(glued("noise σ = 2 km, (K = 4), HDOP = 2.4, a margin = 3 dB, (|θ| > 45°)")).toBe("noise σ_=_2_km, (K_=_4), HDOP_=_2.4, a margin =_3_dB, (|θ|_>_45°)");
+  });
+
+  test("a line does not end at a hyphen with a stub beside it, but may at others", async () => {
+    const { typeset } = await import("../src/app/content/typeset");
+    const held = (s: string) => String(typeset(s)).replaceAll("-\u2060", "=");
+    expect(held("X-band, Ku-band, S-turns, dB-Hz, RS-25, TEA-TEB, S-IVB, 8-bit, Max-Q, start-up, re-entry")).toBe("X=band, Ku=band, S=turns, dB=Hz, RS=25, TEA=TEB, S=IVB, 8=bit, Max=Q, start=up, re=entry");
+    expect(held("a two-stage rocket, off-the-shelf parts, LOX-RP-1, 100-kilometer")).toBe("a two-stage rocket, off-the-shelf parts, LOX=RP=1, 100=kilometer");
+    expect(held("a gap - like this, and -5 alone")).toBe("a gap - like this, and -5 alone");
+    expect(held("thrust-to-weight, state-of-the-art")).toBe("thrust=to-weight, state=of-the-art");
+  });
+
+  test("the end of a word begun by a formula is held to it", async () => {
+    const { closing } = await import("../src/app/content/typeset");
+    expect(closing("-axis points north")).toBe("-axis");
+    expect(closing("-th term")).toBe("-th");
+    expect(closing(" - axis")).toBe("");
+    expect(closing(", so")).toBe("");
+  });
+
+  test("what a text gives up to the formulas beside it is never given to both", async () => {
+    const { lent } = await import("../src/app/content/typeset");
+    const math = (v: string): Inline => ({ t: "math", v });
+    expect(lent([text("reports HDOP "), math("= 2.4")], 0)).toEqual(["", "HDOP "]);
+    expect(lent([math("x"), text("-axis is "), math("\\approx 5")], 1)).toEqual(["-axis", "is "]);
+    expect(lent([math("a"), text("-axis "), math("= 5")], 1)).toEqual(["-axis", ""]);
+    expect(lent([math("m"), text(" ("), math("n")], 1)).toEqual(["", "("]);
+    expect(lent([text("The mass is "), ref], 0)).toEqual(["", ""]);
+    expect(lent([math("m")], 1)).toEqual(["", ""]);
   });
 });

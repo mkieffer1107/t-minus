@@ -402,7 +402,7 @@ function Graph({ learner, now, onPick, picked, children }: { learner: LearnerSta
         <span><LessonMark kind="lab" status="available" /> lab</span>
         <span><LessonMark kind="project" status="available" /> project</span>
         <span><svg className="mark" width={14} height={14} viewBox="-8 -8 16 16" aria-hidden="true"><circle r={3.4} className="node-due" /></svg> review due</span>
-        <span className="graph-hint">Drag or scroll to move; ⌘ or Ctrl and scroll to zoom in for names.</span>
+        <span className="graph-hint">Drag or scroll to move. For names, zoom in with + or with ⌘ or Ctrl and scroll.</span>
       </div>
     </>
   );

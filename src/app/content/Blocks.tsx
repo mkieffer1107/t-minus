@@ -12,8 +12,8 @@ import { Icon } from "../ui/Icon";
 import { useSeen } from "../ui/primitives";
 import { CodeStep } from "./CodeStep";
 import { Term } from "./Term";
-import { Tex } from "./Tex";
-import { opening, typeset } from "./typeset";
+import { CodeBox, TableBox, Tex } from "./Tex";
+import { lent, typeset } from "./typeset";
 import { opensSentence, sentenceCase } from "./sentence";
 
 export interface ContentCtx {
@@ -45,8 +45,9 @@ export function Inlines({ nodes, lead = true }: { nodes: Inline[]; lead?: boolea
       {nodes.map((n, i) => {
         switch (n.t) {
           case "text": {
-            const held = nodes[i + 1]?.t === "math" ? opening(n.v) : "";
-            return typeset(held ? n.v.slice(0, -held.length) : n.v);
+            const before = nodes[i - 1];
+            const [start, end] = lent(nodes, i);
+            return typeset(n.v.slice(start.length, n.v.length - end.length), before?.t === "math" && /\d$/.test(before.v));
           }
           case "em":
             return <em key={i}><Inlines nodes={n.c} lead={opens(i)} /></em>;
@@ -55,11 +56,12 @@ export function Inlines({ nodes, lead = true }: { nodes: Inline[]; lead?: boolea
           case "del":
             return <del key={i}><Inlines nodes={n.c} lead={opens(i)} /></del>;
           case "code":
-            return <code key={i}>{n.v}</code>;
+            // A short piece of code ("FREQ = 5") stays on one line; a long one may break at its spaces.
+            return <code key={i} className={n.v.length <= 18 ? "held" : undefined}>{n.v}</code>;
           case "math": {
-            const before = nodes[i - 1];
-            const held = before?.t === "text" ? opening(before.v) : "";
-            return held ? <span key={i} className="held">{held}<Tex v={n.v} /></span> : <Tex key={i} v={n.v} />;
+            const open = lent(nodes, i - 1)[1];
+            const close = lent(nodes, i + 1)[0];
+            return open || close ? <span key={i} className="held">{typeset(open)}<Tex v={n.v} />{close}</span> : <Tex key={i} v={n.v} />;
           }
           case "br":
             return <br key={i} />;
@@ -187,9 +189,7 @@ function BlockView({ b }: { b: Block }) {
       return <blockquote><Blocks blocks={b.c} /></blockquote>;
     case "code":
       return (
-        <pre className="code-block" data-lang={b.lang}>
-          <code>{b.v}</code>
-        </pre>
+        <CodeBox lang={b.lang === "cpp" ? "C++" : b.lang === "text" ? undefined : b.lang}>{b.v}</CodeBox>
       );
     case "math":
       return <Tex v={b.v} display />;
@@ -197,7 +197,7 @@ function BlockView({ b }: { b: Block }) {
       return <hr />;
     case "table":
       return (
-        <div className="table-wrap">
+        <TableBox>
           <table>
             <thead>
               <tr>
@@ -216,7 +216,7 @@ function BlockView({ b }: { b: Block }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableBox>
       );
     case "think":
       return <Think b={b} />;
@@ -498,7 +498,7 @@ function Measure({ b }: { b: Extract<Block, { t: "measure" }> }) {
   };
   return (
     <label className="measure">
-      <span className="measure-label">{b.label}</span>
+      <span className="measure-label">{typeset(b.label)}</span>
       <span className="measure-field">
         <input
           value={value}

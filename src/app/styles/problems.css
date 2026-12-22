@@ -82,7 +82,7 @@
 /* Hints and the way out: plain links. */
 .problem-aids { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.85rem; }
 .problem-aids .dim { margin-left: 0.25rem; text-decoration: none; }
-.hints { margin-top: 0.7rem; display: grid; gap: 0.6rem; }
+.hints { margin-top: 0.7rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
 .hint {
   padding: 0 0 0 0.8rem;
   border-left: 1px solid var(--border-2);

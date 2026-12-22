@@ -251,6 +251,7 @@ function LessonView({ meta, content }: { meta: LessonMeta; content: LessonConten
               Builds on {joinNodes(meta.prereqs.map((p) => <Link key={p} to={`/lesson/${p}`} className="lesson-link">{course.lessons[p]?.title ?? p}</Link>))}
               {missing.length === 0
                 ? meta.prereqs.length === 1 ? ", which you have mastered." : ", all mastered."
+                : learner.settings.freeRoam ? "."
                 : missing.length === meta.prereqs.length
                   ? `, not yet mastered. Read freely; practice opens once ${missing.length === 1 ? "it is" : "they are"} mastered.`
                   : <>. Practice opens once {joinNodes(missing.map((p) => course.lessons[p]?.title ?? p))} {missing.length === 1 ? "is" : "are"} mastered; read freely meanwhile.</>}
@@ -334,7 +335,7 @@ function LessonView({ meta, content }: { meta: LessonMeta; content: LessonConten
             })}
 
             {total > 0 && shown >= total && (allRead || readCount === total) && (
-              <LessonEnd meta={meta} ls={ls} status={status} steps={steps.length} stepsDone={stepsDone} missing={missing} now={now} />
+              <LessonEnd meta={meta} ls={ls} status={status} steps={steps.length} stepsDone={stepsDone} missing={learner.settings.freeRoam ? [] : missing} now={now} />
             )}
             {total > 0 && (
               <div className="notes-inline">

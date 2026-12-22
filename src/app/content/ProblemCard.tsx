@@ -264,7 +264,7 @@ export function ProblemCard({
             {inst.type !== "self" && (
               <span className="verdict-answer">
                 Answer: <Tex v={ans.tex} />
-                {ans.unit && <span className="verdict-unit"> {ans.unit}</span>}
+                {ans.unit && <span className="verdict-unit">{/^°(?!C)/.test(ans.unit) ? "" : " "}{ans.unit}</span>}
               </span>
             )}
           </div>

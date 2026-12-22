@@ -53,7 +53,7 @@
 .node:hover .node-body, .node:focus-visible .node-body { transform: scale(1.18); }
 .node-picked { fill: none; stroke: var(--text); stroke-width: 1; }
 .node:focus-visible .node-hit { stroke: var(--accent); stroke-width: 1; fill: none; }
-.node-label { font: 500 7.5px var(--font-ui); fill: var(--text-2); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.node-label { font: 500 6.75px var(--font-ui); fill: var(--text-2); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
 .node[data-status="locked"] .node-label { fill: var(--text-3); }
 /* Review due: a small solid dot at the mark's shoulder. */
 .node-due { fill: var(--warn); stroke: var(--bg); stroke-width: 1.5; }
@@ -215,11 +215,13 @@
 }
 @media (max-width: 600px) {
   .lesson-row { gap: 0.55rem; }
-  .lesson-row-num { width: 2rem; }
+  .lesson-row-num { width: 2.35rem; }
   .lesson-row-summary, .lesson-row-min { display: none; }
 }
 
 /* ───────── part page ───────── */
+.crumbs { display: flex; align-items: center; gap: 0.35em; margin-bottom: 0.9rem; font: 400 0.8125rem/1.4 var(--font-ui); color: var(--text-3); }
+.crumbs a { color: var(--text-2); }
 .part-kicker { color: var(--part); }
 .part-head h1 { margin-top: 0.35rem; }
 .part-blurb { font: 1.1rem/1.6 var(--font-body); color: var(--text-2); }
