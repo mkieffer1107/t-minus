@@ -224,7 +224,7 @@ export default function TurbopumpCutaway() {
         <>
           The top half of the casing is removed; the rotor turns at a rate tied to the speed control, shown hugely slowed. The pumps follow the affinity laws about the design point
           ({formatNumber(N_DESIGN, undefined, { sig: 3 })} rpm, 300 bar on 300 kg/s of oxygen and 330 bar on 120 kg/s of kerosene): pressure rise goes as <M>{"N^2"}</M> and power, <M>{"\\dot m\\,\\Delta p/(\\rho\\eta)"}</M>, as <M>{"N^3"}</M>. Lower the inlet pressure until the available suction head{" "}
-          <M>{"(p_{in}-p_v)/(\\rho g_0)"}</M> falls below the 18 m the inducer needs at design speed (it needs more at higher speed): the inducer cavitates and the head collapses. At this speed that happens below {cavitationInlet(rpm).toFixed(2)} bar{cavitationInlet(rpm) < INLET_RANGE[0] ? ", lower than the control goes" : ""}. Point at a part or tap it, or focus the drawing and use the arrow keys, to name it.
+          <M>{"(p_{in}-p_v)/(\\rho g_0)"}</M> falls below the 18 m the inducer needs at design speed (it needs more at higher speed): the inducer cavitates and the head collapses. At this speed that happens below {cavitationInlet(rpm).toFixed(2)} bar{cavitationInlet(rpm) < INLET_RANGE[0] ? ", lower than the control goes" : ""}.
         </>
       }
     >

@@ -108,7 +108,7 @@ export default function MaxQAscent({ tw: tw0 = 1.4 }: { tw?: number }) {
           />
           <Slider label="Liftoff thrust-to-weight" value={tw} onChange={setTw} min={1.15} max={2} step={0.05} format={(v) => v.toFixed(2)} />
           <Slider
-            label="Throttle from 4 to 15 km"
+            label={"Throttle from 4 to 15\u00a0km"}
             value={throttle}
             onChange={setThrottle}
             min={60}

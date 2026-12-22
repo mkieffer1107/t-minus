@@ -387,7 +387,7 @@ export function PracticePage({ id }: { id: string }) {
         <div className="page page-narrow">
           <Empty title={status === "locked" ? "Practice is locked" : "This one is resting"} icon={status === "locked" ? "lock" : "hourglass"}>
             {status === "locked"
-              ? "Master the lessons this builds on first, or switch on free-roam in Settings."
+              ? "Master the lessons this builds on first, or switch on free roam in Settings."
               : "It will be ready again after a couple of other tasks. Spaced retries beat immediate ones."}
             <div style={{ marginTop: "1rem" }}><Button to={`/lesson/${id}`}>Back to the lesson</Button></div>
           </Empty>

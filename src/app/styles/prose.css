@@ -119,9 +119,9 @@
 /* --fit: how much smaller a formula wider than its column is set (Tex.tsx). */
 .math-block .katex-display { margin: 0; font-size: calc(1em * var(--fit, 1)); }
 /* What scrolls sideways fades out at the edge that has more to show. */
-[data-more="right"]:is(.math-block, .table-wrap) { mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
-[data-more="left"]:is(.math-block, .table-wrap) { mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent); }
-[data-more="both"]:is(.math-block, .table-wrap) { mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }
+[data-more="right"]:is(.math-block, .table-wrap, .ruled-wrap) { mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
+[data-more="left"]:is(.math-block, .table-wrap, .ruled-wrap) { mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent); }
+[data-more="both"]:is(.math-block, .table-wrap, .ruled-wrap) { mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }
 .math-block::-webkit-scrollbar { height: 4px; }
 .math-block::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 2px; }
 
@@ -172,7 +172,7 @@
   .table-wrap :is(th, td):first-child { padding-left: 0; }
   .table-wrap :is(th, td):last-child { padding-right: 0; }
   .table-wrap th { white-space: normal; vertical-align: bottom; }
-  .table-wrap[data-more]::before {
+  :is(.table-wrap, .ruled-wrap)[data-more]::before {
     content: "Swipe sideways to see the whole table";
     position: sticky;
     left: 0;

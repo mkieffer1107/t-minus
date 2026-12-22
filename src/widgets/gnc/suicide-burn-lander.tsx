@@ -19,18 +19,18 @@ const fmtAlt = (m: number) => (m >= 1000 ? `${(m / 1000).toFixed(2)} km` : `${Ma
 function describe(r: Landing, L: Lander, tw: number, canStop: boolean): { text: string; tone: "good" | "bad" | "warn" } {
   switch (r.outcome) {
     case "soft":
-      return { text: `Soft touchdown, ${r.vTouch.toFixed(1)} m/s`, tone: "good" };
+      return { text: `Soft touchdown, ${r.vTouch.toFixed(1)}\u00a0m/s`, tone: "good" };
     case "crash":
-      if (tw <= 1) return { text: `Thrust below weight: hits at ${Math.round(r.vTouch)} m/s`, tone: "bad" };
-      return { text: `${canStop ? "Too late" : "Too little thrust to stop"}: hits at ${Math.round(r.vTouch)} m/s`, tone: "bad" };
+      if (tw <= 1) return { text: `Thrust below weight: hits at ${Math.round(r.vTouch)}\u00a0m/s`, tone: "bad" };
+      return { text: `${canStop ? "Too late" : "Too little thrust to stop"}: hits at ${Math.round(r.vTouch)}\u00a0m/s`, tone: "bad" };
     case "stopped-high":
-      return { text: `Too early: stops ${fmtAlt(r.hStop)} up, can't hover, falls at ${Math.round(r.vTouch)} m/s`, tone: "bad" };
+      return { text: `Too early: stops ${fmtAlt(r.hStop)} up, can't hover, falls at ${Math.round(r.vTouch)}\u00a0m/s`, tone: "bad" };
     case "hover-down":
       return { text: `Too early: stops ${fmtAlt(r.hStop)} up, hovers down safely`, tone: "warn" };
     case "hover-out":
-      return { text: `Too early: hovers until empty, falls at ${Math.round(r.vTouch)} m/s`, tone: "bad" };
+      return { text: `Too early: hovers until empty, falls at ${Math.round(r.vTouch)}\u00a0m/s`, tone: "bad" };
     case "out-of-propellant":
-      return { text: `Out of propellant ${fmtAlt(r.hStop)} up, hits at ${Math.round(r.vTouch)} m/s`, tone: "bad" };
+      return { text: `Out of propellant ${fmtAlt(r.hStop)} up, hits at ${Math.round(r.vTouch)}\u00a0m/s`, tone: "bad" };
   }
   return { text: L.name, tone: "warn" };
 }

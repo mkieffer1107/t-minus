@@ -12,7 +12,7 @@ import { S_SUN, SIGMA, withPrefix } from "./_thermal";
  */
 
 const W = 640;
-const X0 = 198; // left end of the bars = 1 W/m²
+const X0 = 206; // left end of the bars = 1 W/m²
 const X1 = 552; // 10⁹ W/m²
 const DECADES = 9;
 const PPD = (X1 - X0) / DECADES;

@@ -107,68 +107,70 @@ function EngineBox({ pa, thrust }: { pa: number; thrust: number }) {
 
   return (
     <Svg width={W} height={H} label="A rocket engine inside a control volume, with ambient pressure on the box and exhaust leaving through the exit plane">
+      {/* A little to the right of the middle: on a phone the thrust label needs all the room there is on the left. */}
+      <g transform="translate(8 0)">
+        <path d={plume} fill={C.s1} fillOpacity={0.14} />
+        <path d={gas} fill={C.s1} fillOpacity={0.5} />
+        <path d={wall} fill="none" stroke={C.fg} strokeWidth={2.4} strokeLinejoin="round" strokeLinecap="round" />
 
-      <path d={plume} fill={C.s1} fillOpacity={0.14} />
-      <path d={gas} fill={C.s1} fillOpacity={0.5} />
-      <path d={wall} fill="none" stroke={C.fg} strokeWidth={2.4} strokeLinejoin="round" strokeLinecap="round" />
+        {/* control volume */}
+        <rect
+          x={box.x0}
+          y={box.y0}
+          width={box.x1 - box.x0}
+          height={box.y1 - box.y0}
+          fill="none"
+          stroke={C.faint}
+          strokeWidth={1.3}
+          strokeDasharray="6 5"
+        />
+        <Label x={box.x0 + 8} y={box.y0 + 13} anchor="start" size={10.5} color={C.faint}>
+          control volume
+        </Label>
+        <Label x={box.x1 - 4} y={box.y1 - 11} anchor="end" size={10.5} color={C.faint}>
+          exit plane →
+        </Label>
 
-      {/* control volume */}
-      <rect
-        x={box.x0}
-        y={box.y0}
-        width={box.x1 - box.x0}
-        height={box.y1 - box.y0}
-        fill="none"
-        stroke={C.faint}
-        strokeWidth={1.3}
-        strokeDasharray="6 5"
-      />
-      <Label x={box.x0 + 8} y={box.y0 + 13} anchor="start" size={10.5} color={C.faint}>
-        control volume
-      </Label>
-      <Label x={box.x1 - 4} y={box.y1 - 11} anchor="end" size={10.5} color={C.faint}>
-        exit plane →
-      </Label>
+        {/* ambient pressure on every face except the exit plane */}
+        {[55, 80, 170, 195].map((y) => (
+          <Arrow key={`l${y}`} x1={box.x0 - La} y1={y} x2={box.x0} y2={y} color={2} width={1.8} head={7} />
+        ))}
+        {[160, 215, 270, 325].map((x) => (
+          <g key={`t${x}`}>
+            <Arrow x1={x} y1={box.y0 - La} x2={x} y2={box.y0} color={2} width={1.8} head={7} />
+            <Arrow x1={x} y1={box.y1 + La} x2={x} y2={box.y1} color={2} width={1.8} head={7} />
+          </g>
+        ))}
+        {[52, 198].map((y) => (
+          <Arrow key={`r${y}`} x1={box.x1 + La} y1={y} x2={box.x1} y2={y} color={2} width={1.8} head={7} />
+        ))}
+        <Label x={10} y={14} anchor="start" size={11} color={2}>
+          ambient pressure
+        </Label>
+        <Label x={10} y={30} anchor="start" size={12} color={2} mono>
+          {`pₐ = ${(pa / 1000).toFixed(pa < 10_000 ? 2 : 1)} kPa`}
+        </Label>
 
-      {/* ambient pressure on every face except the exit plane */}
-      {[55, 80, 170, 195].map((y) => (
-        <Arrow key={`l${y}`} x1={box.x0 - La} y1={y} x2={box.x0} y2={y} color={2} width={1.8} head={7} />
-      ))}
-      {[160, 215, 270, 325].map((x) => (
-        <g key={`t${x}`}>
-          <Arrow x1={x} y1={box.y0 - La} x2={x} y2={box.y0} color={2} width={1.8} head={7} />
-          <Arrow x1={x} y1={box.y1 + La} x2={x} y2={box.y1} color={2} width={1.8} head={7} />
-        </g>
-      ))}
-      {[52, 198].map((y) => (
-        <Arrow key={`r${y}`} x1={box.x1 + La} y1={y} x2={box.x1} y2={y} color={2} width={1.8} head={7} />
-      ))}
-      <Label x={10} y={14} anchor="start" size={11} color={2}>
-        ambient pressure
-      </Label>
-      <Label x={10} y={30} anchor="start" size={12} color={2} mono>
-        {`pₐ = ${(pa / 1000).toFixed(pa < 10_000 ? 2 : 1)} kPa`}
-      </Label>
+        {/* exhaust pressure on the exit plane */}
+        {[82, 104, 146, 168].map((y) => (
+          <Arrow key={`e${y}`} x1={box.x1 + Le} y1={y} x2={box.x1} y2={y} color={1} width={1.8} head={7} />
+        ))}
+        <Label x={box.x1 + Le + 8} y={160} anchor="start" size={12} color={1} mono>
+          {`pₑ = ${(ENGINE.pe / 1000).toFixed(0)} kPa`}
+        </Label>
 
-      {/* exhaust pressure on the exit plane */}
-      {[82, 104, 146, 168].map((y) => (
-        <Arrow key={`e${y}`} x1={box.x1 + Le} y1={y} x2={box.x1} y2={y} color={1} width={1.8} head={7} />
-      ))}
-      <Label x={box.x1 + Le + 8} y={160} anchor="start" size={12} color={1} mono>
-        {`pₑ = ${(ENGINE.pe / 1000).toFixed(0)} kPa`}
-      </Label>
+        {/* momentum leaving */}
+        <Arrow x1={392} y1={cy} x2={392 + MOMENTUM * pxPerN} y2={cy} color={1} width={4} head={14} />
+        <Label x={384} y={cy - 16} anchor="start" size={12} color={1} bold>
+          {`momentum out: ṁ·vₑₓᵢₜ = ${(MOMENTUM / 1000).toFixed(0)} kN`}
+        </Label>
 
-      {/* momentum leaving */}
-      <Arrow x1={392} y1={cy} x2={392 + MOMENTUM * pxPerN} y2={cy} color={1} width={4} head={14} />
-      <Label x={384} y={cy - 16} anchor="start" size={12} color={1} bold>
-        {`momentum out: ṁ·vₑₓᵢₜ = ${(MOMENTUM / 1000).toFixed(0)} kN`}
-      </Label>
-
-      {/* thrust on the engine */}
-      <Arrow x1={166} y1={cy} x2={166 - thrust * pxPerN} y2={cy} color={C.fg} width={4} head={14} />
-      <Label x={box.x0 - 7} y={cy - 17} anchor="end" size={12.5} color={C.fg} bold>
-        {`thrust F = ${(thrust / 1000).toFixed(0)} kN`}
-      </Label>
+        {/* thrust on the engine */}
+        <Arrow x1={166} y1={cy} x2={166 - thrust * pxPerN} y2={cy} color={C.fg} width={4} head={14} />
+        <Label x={box.x0 - 4} y={cy - 17} anchor="end" size={12.5} color={C.fg} bold>
+          {`thrust F = ${(thrust / 1000).toFixed(0)} kN`}
+        </Label>
+      </g>
     </Svg>
   );
 }

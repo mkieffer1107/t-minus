@@ -414,7 +414,7 @@ function Diagram({ c }: { c: Cycle }) {
       )}
       {c.battery && (
         <g>
-          <rect x={295} y={80} width={50} height={30} rx={5} fill={C.surface} stroke={COLOR.power} strokeWidth={2} />
+          <rect x={288} y={80} width={64} height={30} rx={5} fill={C.surface} stroke={COLOR.power} strokeWidth={2} />
           <Label x={320} y={99} size={10.5} bold>
             battery
           </Label>
@@ -442,16 +442,16 @@ function Diagram({ c }: { c: Cycle }) {
       {/* legend */}
       {kinds.map((k, i) => (
         <g key={k}>
-          <line x1={470} y1={262 + i * 18} x2={492} y2={262 + i * 18} stroke={COLOR[k]} strokeWidth={3.2} />
-          <Label x={498} y={266 + i * 18} anchor="start" size={10.5} color={C.muted}>
+          <line x1={456} y1={262 + i * 18} x2={478} y2={262 + i * 18} stroke={COLOR[k]} strokeWidth={3.2} />
+          <Label x={484} y={266 + i * 18} anchor="start" size={10.5} color={C.muted}>
             {KIND_LABEL[k]}
           </Label>
         </g>
       ))}
-      <Label x={470} y={268 + kinds.length * 18} anchor="start" size={10} color={C.faint}>
+      <Label x={456} y={268 + kinds.length * 18} anchor="start" size={10} color={C.faint}>
         {c.shaft === "motor" ? "FP/OP pumps · M motors" : c.pumps ? "FP/OP pumps · T turbine" : ""}
       </Label>
-      <Label x={470} y={282 + kinds.length * 18} anchor="start" size={10} color={C.faint}>
+      <Label x={456} y={285 + kinds.length * 18} anchor="start" size={10} color={C.faint}>
         {c.burners.length > 1 ? "FPB/OPB preburners" : c.burners.length > 0 ? (c.label === "Gas generator" ? "GG gas generator" : "PB preburner") : ""}
       </Label>
     </Svg>

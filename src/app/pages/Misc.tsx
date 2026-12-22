@@ -6,6 +6,7 @@ import { dayKey, liveStreak, type DayStats } from "../../core/engine/state";
 import { formatMinutes } from "../../core/format";
 import { widgetFolder, widgetNames, widgets } from "../../widgets/registry";
 import { ContentProvider, WidgetHost, type ContentCtx } from "../content/Blocks";
+import { TableBox } from "../content/Tex";
 import { course, partNumber } from "../course";
 import { Link, useRoute } from "../router";
 import { store, useLearner, useNow, usePlan, useProgress } from "../store";
@@ -186,7 +187,7 @@ export function LogPage() {
 
       <section className="progress-section">
         <h2>Day by day</h2>
-        <div className="ruled-wrap">
+        <TableBox className="ruled-wrap">
           <table className="ruled">
             <thead>
               <tr><th>Day</th><th>Pages read</th><th>Mastered</th><th>Problems</th><th>Accuracy</th><th>Time</th></tr>
@@ -204,7 +205,7 @@ export function LogPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableBox>
         <p className="table-note">
           Accuracy counts a right first answer as one and a right second answer as a half.
           {daysSinceStart > shown && (
@@ -218,7 +219,7 @@ export function LogPage() {
 
       <section className="progress-section">
         <h2>By part</h2>
-        <div className="ruled-wrap">
+        <TableBox className="ruled-wrap">
           <table className="ruled">
             <thead>
               <tr><th>Part</th><th>Status</th><th>Lessons</th><th>Material</th><th>Time spent</th><th>Accuracy</th><th>Due</th></tr>
@@ -252,7 +253,7 @@ export function LogPage() {
               })}
             </tbody>
           </table>
-        </div>
+        </TableBox>
       </section>
 
       <DataSection />

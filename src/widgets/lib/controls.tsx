@@ -1,5 +1,6 @@
 import katex from "katex";
 import { isValidElement, useEffect, useId, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
+import { typesetNote } from "../../app/content/typeset";
 import { formatNumber } from "../../core/format";
 import type { Playback } from "./hooks";
 
@@ -44,7 +45,7 @@ export function Figure({ title, caption, controls, readouts, children, kicker = 
       <div className="w-stage">{children}</div>
       {readouts && <div className="w-readouts">{readouts}</div>}
       {controls && <div className="w-controls">{controls}</div>}
-      {caption && <figcaption className="w-caption">{caption}</figcaption>}
+      {caption && <figcaption className="w-caption">{typesetNote(caption)}</figcaption>}
     </figure>
   );
 }

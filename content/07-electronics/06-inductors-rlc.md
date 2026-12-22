@@ -48,7 +48,11 @@ For one shape of coil we can write $L$ down. Take a long solenoid of $N$ turns, 
 
 $$L = \frac{\mu_0 N^2 A}{\ell}$$
 
-The $N$ is squared because each turn does two jobs: it helps make the field, and it feels the field. Put in some numbers. A coil of 1,000 turns, 5 cm long and 1 cm² in cross-section has $L = 4\pi\times10^{-7}\,\text{H/m} \times 10^6 \times 10^{-4}\,\text{m}^2/0.05\,\text{m} \approx 2.5\,\text{mH}$ with nothing but air inside. The iron in a real solenoid valve raises that many times over, which is why the coils later in this lesson are around 100 mH.
+The $N$ is squared because each turn does two jobs: it helps make the field, and it feels the field. Put in some numbers. A coil of 1,000 turns, 5 cm long and 1 cm² in cross-section, with nothing but air inside, has
+
+$$L = \frac{(4\pi\times10^{-7}\,\text{H/m})(1{,}000)^2(10^{-4}\,\text{m}^2)}{0.05\,\text{m}} \approx 2.5\,\text{mH}$$
+
+The iron in a real solenoid valve raises that many times over, which is why the coils later in this lesson are around 100 mH.
 
 So for an ideal coil the voltage is proportional to how fast the current is changing, and to nothing else:
 

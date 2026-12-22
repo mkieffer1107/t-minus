@@ -481,7 +481,7 @@ function Histories({ flight, t }: { flight: Flight; t: number }) {
 function LedgerView({ flight }: { flight: Flight }) {
   const L = flight.ledger;
   const W = 640;
-  const H = 136;
+  const H = 140;
   const x0 = 92;
   const scaleMax = Math.max(11_000, L.total.ideal + flight.marginDv + 200);
   const sx = (v: number) => ((W - x0 - 16) * v) / scaleMax;

@@ -104,7 +104,7 @@ function NozzleSketch({ d, sepTone, noSize = false }: { d: EngineDesign; sepTone
   const Ldiv = (0.8 * (Re - Rt)) / Math.tan((15 * Math.PI) / 180);
   const Ltot = Lc + Lconv + Ldiv;
   const s = Math.min(560 / Ltot, 170 / (2 * Math.max(Re, Rc)));
-  const x0 = 40;
+  const x0 = 48;
   const cy = 100;
   const X = (x: number) => x0 + x * s;
   const up = (r: number) => cy - r * s;
@@ -136,8 +136,8 @@ function NozzleSketch({ d, sepTone, noSize = false }: { d: EngineDesign; sepTone
         <>
           {/* Throat and exit dimension lines */}
           <line x1={X(xt)} x2={X(xt)} y1={up(Rt)} y2={dn(Rt)} stroke={C.accent} strokeWidth={1.5} />
-          <Label x={Math.max(X(xt) + 6, 82)} y={dn(Math.max(Rt, Rc)) + 20} size={11} color={C.accent} mono anchor="end">
-            {`Dₜ ${(d.Dt * 100).toFixed(1)} cm`}
+          <Label x={Math.max(X(xt) + 6, 90)} y={dn(Math.max(Rt, Rc)) + 20} size={11} color={C.accent} mono anchor="end">
+            {`Dₜ ${(d.Dt * 100).toFixed(d.Dt < 1 ? 1 : 0)} cm`}
           </Label>
           <line x1={xe + 6} x2={xe + 6} y1={up(Re)} y2={dn(Re)} stroke={C.accent} strokeWidth={1.5} />
           <Label x={Math.min(xe + 8, W - 4)} y={dn(Re) + 14} size={11} color={C.accent} mono anchor="end">

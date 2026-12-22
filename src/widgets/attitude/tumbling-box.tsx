@@ -127,7 +127,7 @@ export default function TumblingBox({ axis: axis0 = 1, nudge: nudge0 = 1 }: { ax
         <>
           <Readout
             label="Linear prediction"
-            value={stable ? `stable: wobbles at ${Math.sqrt(s).toFixed(2)} Ω` : `unstable: grows as exp(${Math.sqrt(-s).toFixed(2)} Ωt)`}
+            value={stable ? `stable: wobbles at ${Math.sqrt(s).toFixed(2)}\u00a0Ω` : `unstable: grows as exp(${Math.sqrt(-s).toFixed(2)}\u00a0Ωt)`}
             tone={stable ? "good" : "bad"}
           />
           <Readout label="Flips so far" value={`${flipsSoFar}`} tone={flipsSoFar > 0 ? "warn" : "default"} />

@@ -14,7 +14,7 @@
  * only ¹ ² ³ of them; for the rest the browser turns to the next font in the list, whose figures sit on the line and
  * are nearly full size, so that CO₂ reads "CO2".
  */
-import type { ReactNode } from "react";
+import { cloneElement, Fragment, isValidElement, type ReactNode } from "react";
 import type { Inline } from "../../core/types";
 
 const NUMBER_UNIT =
@@ -76,4 +76,25 @@ export function typeset(text: string, afterNumber = false): ReactNode {
   }
   out.push(s.slice(last));
   return out;
+}
+
+type Parent = { children?: ReactNode };
+const listOf = (children: ReactNode): ReactNode[] => (Array.isArray(children) ? children : [children]);
+
+/** Whether what is shown ends in a figure, so that a text after it may begin with its unit: `{height} km`. */
+function endsInDigit(node: ReactNode): boolean {
+  if (typeof node === "number") return true;
+  if (typeof node === "string") return /\d$/.test(node);
+  return isValidElement<Parent>(node) && endsInDigit(listOf(node.props.children).at(-1));
+}
+
+/**
+ * The same for the note under an interactive figure, which is written as elements: the text in it, through fragments and
+ * plain tags. What a component is given (the TeX of `<M>`) is left alone.
+ */
+export function typesetNote(node: ReactNode): ReactNode {
+  if (typeof node === "string") return typeset(node);
+  if (!isValidElement<Parent>(node) || !(node.type === Fragment || typeof node.type === "string") || node.props.children == null) return node;
+  const parts = listOf(node.props.children);
+  return cloneElement(node, undefined, ...parts.map((p, i) => (typeof p === "string" ? typeset(p, endsInDigit(parts[i - 1])) : typesetNote(p))));
 }

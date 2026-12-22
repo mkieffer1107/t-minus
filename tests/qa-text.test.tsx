@@ -3,7 +3,7 @@
  * and an alias that is a symbol typed as plain text ("I_sp") is typeset. And how CO₂ and 10⁻⁶ are.
  */
 import { describe, expect, test } from "bun:test";
-import { createElement } from "react";
+import { createElement, Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { opensSentence, sentenceCase } from "../src/app/content/sentence";
 import { aliasTex } from "../src/app/content/Tex";
@@ -119,5 +119,27 @@ describe("subscripts and superscripts typed as characters", () => {
     expect(lent([math("m"), text(" ("), math("n")], 1)).toEqual(["", "("]);
     expect(lent([text("The mass is "), ref], 0)).toEqual(["", ""]);
     expect(lent([math("m")], 1)).toEqual(["", ""]);
+  });
+});
+
+describe("the note under an interactive figure", () => {
+  test("is set like the text of a lesson, through its tags and past its values, and a component's own text is left alone", async () => {
+    const { typesetNote } = await import("../src/app/content/typeset");
+    const Tex = ({ children }: { children: string }) => createElement("i", null, children);
+    const note = createElement(
+      Fragment,
+      null,
+      "It enters at ", 120, " km with 5 kg/m² of ", createElement("b", null, "CO₂ at 3 bar"), " and ", createElement(Tex, null, "t = 40"), " s later",
+    );
+    const html = renderToStaticMarkup(createElement("p", null, typesetNote(note))).replaceAll("\u00a0", "_");
+    expect(html).toBe('<p>It enters at 120_km with 5_kg/m² of <b>CO<sub class="fig">2</sub> at 3_bar</b> and <i>t = 40</i>_s later</p>');
+  });
+
+  test("may be plain text, one element or nothing", async () => {
+    const { typesetNote } = await import("../src/app/content/typeset");
+    expect(typesetNote("5 kN")).toBe("5\u00a0kN");
+    expect(renderToStaticMarkup(createElement("p", null, typesetNote(createElement("b", null, "5 kN"))))).toBe("<p><b>5\u00a0kN</b></p>");
+    expect(typesetNote(undefined)).toBeUndefined();
+    expect(typesetNote(false)).toBe(false);
   });
 });

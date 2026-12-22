@@ -261,10 +261,10 @@ function BlockTex({ v, html }: { v: string; html: string }) {
 }
 
 /** A table, in a box of its own that scrolls sideways when the table is wider than the page. */
-export function TableBox({ children }: { children: ReactNode }) {
+export function TableBox({ className = "table-wrap", children }: { className?: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => (ref.current ? watchBox(ref.current, null) : undefined), []);
-  return <div ref={ref} className="table-wrap" onScroll={(e) => markMore(e.currentTarget)}>{children}</div>;
+  return <div ref={ref} className={className} onScroll={(e) => markMore(e.currentTarget)}>{children}</div>;
 }
 
 /** A piece of code, likewise. */

@@ -27,7 +27,7 @@ describe("suicide-burn-lander", () => {
     // 40% of 845 kN against 25.6 t: 1.35. With the test rocket selected it used to show the test rocket's 1.02.
     // The caption names the mass, because the lesson works the same ratio at 28 t, where it is 1.23.
     for (const vehicle of ["falcon", "hopper"]) {
-      const t = text(render(Lander, { vehicle }));
+      const t = text(render(Lander, { vehicle })).replaceAll("\u00a0", " "); // "25.6 t" is held on one line
       expect(t).toContain("W¦=¦1.35¦ at its ¦25.6¦ t dry mass");
       expect(t).not.toContain("1.02");
     }

@@ -38,7 +38,7 @@ const FROST = 273.15;
 const LIQUID_AIR = 82;
 
 const W = 640;
-const H = 292;
+const H = 298;
 const PX0 = 50;
 const PX1 = 630;
 const PY0 = 14;
@@ -104,7 +104,7 @@ export default function WallProfile({ inside = "lox", insulated = false }: { ins
   const setLayer = (i: number, patch: Partial<Layer>) => setLayers((ls) => ls.map((l, k) => (k === i ? { ...l, ...patch } : l)));
 
   // resistance bar
-  const BY = 264;
+  const BY = 270;
   const BH = 20;
   let bx = PX0;
 
@@ -194,7 +194,7 @@ export default function WallProfile({ inside = "lox", insulated = false }: { ins
             <Label x={xs[i]! + widths[i]! / 2} y={PY1 + 13} size={10.5} color={C.muted}>
               {MATS[l.mat].short}
             </Label>
-            <Label x={xs[i]! + widths[i]! / 2} y={PY1 + 26} size={10} color={C.faint} mono>
+            <Label x={xs[i]! + widths[i]! / 2} y={PY1 + 30} size={10} color={C.faint} mono>
               {`${Math.round(l.mm)} mm`}
             </Label>
           </g>
@@ -202,7 +202,7 @@ export default function WallProfile({ inside = "lox", insulated = false }: { ins
         <Label x={xSurf + FILM_W / 2} y={PY1 + 13} size={10.5} color={C.muted}>
           air film
         </Label>
-        <Label x={xSurf + FILM_W / 2} y={PY1 + 26} size={10} color={C.faint} mono>
+        <Label x={xSurf + FILM_W / 2} y={PY1 + 30} size={10} color={C.faint} mono>
           {`h = ${hOut}`}
         </Label>
         <line x1={xFilmEnd} x2={xFilmEnd} y1={PY0} y2={PY1} stroke={C.faint} strokeWidth={1} strokeDasharray="2 5" />
